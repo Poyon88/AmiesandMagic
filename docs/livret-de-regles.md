@@ -765,7 +765,7 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Deux emblèmes identiques se cumulent : leur effet se résout autant de fois qu'il y a d'exemplaires.
 - Un emblème à effet réagit à un seul type d'événement, indiqué sur la carte : entrée en jeu, mort, attaque ou activation d'une unité de son porteur, retour en main, passage sous 15 PV, début ou fin du tour de son porteur ; il ne réagit à aucun autre.
 - L'unité qui pose un emblème « à l'entrée en jeu » ne le déclenche pas par sa propre arrivée.
-- Un emblème « sous 15 PV » ne se déclenche qu'une seule fois, au moment où le héros de son porteur passe sous 15 PV.
+- Un emblème « sous 15 PV » ne se déclenche qu'une seule fois, au moment où le héros de son porteur passe sous 15 PV ; posé alors que ce héros est déjà sous 15 PV, il se déclenche aussitôt.
 - En fin de tour, les emblèmes se résolvent après les effets des unités du terrain, de la main et du cimetière.
 - Un emblème dont l'effet demande une cible « au choix » met le tour en pause le temps que son porteur choisisse.
 - Sans durée indiquée, un emblème est permanent.

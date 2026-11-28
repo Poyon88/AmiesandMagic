@@ -4151,7 +4151,10 @@ function placeEmblem(target: PlayerState, emblem: import("./types").Emblem): voi
     // La durée RESTANTE fait partie de l'identité : fusionner un emblème à 1
     // tour avec un autre à 3 en ferait expirer un trop tôt et l'autre trop tard.
     && e.duration === emblem.duration
-    && e.poseAuTour === emblem.poseAuTour);
+    && e.poseAuTour === emblem.poseAuTour
+    // Un emblème « sous 15 PV » qui a déjà parlé n'absorbe pas une nouvelle
+    // pose : celle-ci doit encore pouvoir parler, une fois.
+    && !!e.lowHpFired === !!emblem.lowHpFired);
   if (existant) {
     existant.stacks += emblem.stacks;
     return;
@@ -4271,6 +4274,12 @@ function fireEmblemsForEvent(
   (porteur.emblems ?? []).forEach((emblem, index) => {
     if (!emblem.composed) return;
     if ((emblem.trigger ?? "on_end_of_turn") !== evenement) return;
+    // « Sous 15 PV » : une seule fois par emblème. Drapeau posé AVANT la
+    // résolution — un effet qui blesse son propre héros ne le relance pas.
+    if (evenement === "on_low_hp") {
+      if (emblem.lowHpFired) return;
+      emblem.lowHpFired = true;
+    }
     noterEmblemeDeclenche(porteur.id, index);
     for (let n = 0; n < emblem.stacks; n++) {
       // Contexte d'origine posé ICI et non via `opts.emblemIndex` : ce dernier
@@ -11271,10 +11280,13 @@ function checkLowHpTriggers(state: GameState, depth = 0): void {
     // n'ont rien à voir avec les créatures. L'appel était d'abord dans la
     // boucle ci-dessous, donc conditionné à ce qu'une créature porte elle aussi
     // une capacité low_hp — un emblème n'aurait presque jamais parlé.
-    if (!p.lowHpEmblemsFired) {
-      p.lowHpEmblemsFired = true;
-      fireEmblemsForEvent("on_low_hp", p, state.players[state.players[0] === p ? 1 : 0]);
-    }
+    //
+    // Verrou à un coup PAR EMBLÈME (`Emblem.lowHpFired`), comme celui des
+    // créatures : il était d'abord au niveau du joueur, si bien qu'un emblème
+    // posé alors que le héros était DÉJÀ sous le seuil ne parlait jamais — le
+    // franchissement avait eu lieu avant lui. Posé sous le seuil, il parle au
+    // balayage suivant, c'est-à-dire dès sa pose.
+    fireEmblemsForEvent("on_low_hp", p, state.players[state.players[0] === p ? 1 : 0]);
 
     const frames: StackFrame[] = [];
     for (const ci of p.board) {

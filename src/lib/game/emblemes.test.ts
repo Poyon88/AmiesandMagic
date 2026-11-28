@@ -419,8 +419,9 @@ describe("réversibilité du don d'emblème", () => {
 describe("cadences PERMANENTES — l'emblème réagit, tour après tour", () => {
   /** Emblème posé par un sort, avec la cadence voulue. Le sort disparaît ; seul
    *  l'emblème reste, ce qui isole bien ce qu'on mesure. */
-  const poseParSort = (cadence: Capability["trigger"]) => {
+  const poseParSort = (cadence: Capability["trigger"], avant?: (s: ReturnType<typeof mkState>) => void) => {
     const s = etat();
+    avant?.(s);
     const sort = mkInstance(mkCard({
       name: "Décret", card_type: "spell", mana_cost: 1, attack: null, health: null,
       capabilities: [{ ...emblemeCompose(cadence, DEGATS_AU_HASARD), trigger: cadence }],
@@ -474,7 +475,7 @@ describe("cadences PERMANENTES — l'emblème réagit, tour après tour", () => 
   });
 
   it("« sous 15 PV » parle UNE fois, au franchissement", () => {
-    // Verrou à un coup au niveau du JOUEUR : sans lui, l'emblème reparlerait à
+    // Verrou à un coup PAR EMBLÈME : sans lui, l'emblème reparlerait à
     // chaque action tant que le héros reste sous le seuil.
     const { st, cibleId } = poseParSort("on_low_hp");
     expect(pv(st, cibleId)).toBe(40);
@@ -482,11 +483,23 @@ describe("cadences PERMANENTES — l'emblème réagit, tour après tour", () => 
     st.players[0].hero.hp = 10;
     let apres = applyAction(st, { type: "end_turn" });
     expect(pv(apres, cibleId)).toBe(38);
-    expect(apres.players[0].lowHpEmblemsFired).toBe(true);
+    expect(apres.players[0].emblems?.[0].lowHpFired).toBe(true);
 
     apres = applyAction(apres, { type: "end_turn" });
     apres = applyAction(apres, { type: "end_turn" });
     expect(pv(apres, cibleId)).toBe(38); // toujours 38 : il n'a parlé qu'une fois
+  });
+
+  it("« sous 15 PV » posé alors que le héros est DÉJÀ sous le seuil : parle dès la pose, une fois", () => {
+    // Cas d'origine : héros à 7 PV depuis plusieurs tours, l'unité qui pose
+    // l'emblème arrive ensuite — le verrou, alors au niveau du joueur, était
+    // déjà consommé par le franchissement et l'emblème restait muet.
+    const { st, cibleId } = poseParSort("on_low_hp", s => { s.players[0].hero.hp = 7; });
+    expect(pv(st, cibleId)).toBe(38);
+
+    let apres = applyAction(st, { type: "end_turn" });
+    apres = applyAction(apres, { type: "end_turn" });
+    expect(pv(apres, cibleId)).toBe(38);
   });
 
   it("une cadence ne parle PAS sur un autre événement", () => {

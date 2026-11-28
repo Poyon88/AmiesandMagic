@@ -1750,6 +1750,10 @@ export interface Emblem {
    *  celle du tour 1, ou expirerait avec elle — dans les deux cas une des deux
    *  poses serait faussée. */
   duration?: number;
+  /** Emblème « sous 15 PV » : il a déjà parlé. Verrou à UN COUP, jamais réarmé
+   *  — même resoigné au-dessus du seuil, le héros ne le redéclenche pas. Même
+   *  doctrine que `CardInstance.lowHpTriggerFired`. */
+  lowHpFired?: boolean;
   /** Emblème « début de tour » posé PENDANT LE TOUR DE SON PORTEUR : numéro de
    *  ce tour. Son début de tour est déjà passé, il n'a donc pas pu agir — ce
    *  tour-là ne compte pas dans sa durée (cf. finishEndTurn). Sans ça, un
@@ -1800,12 +1804,6 @@ export interface PlayerState {
   /** Faction et clan de référence, figés à l'initialisation. Ne sert qu'aux
    *  variantes qui en dépendent (découverte) ; absent sinon. */
   identite?: IdentiteDeck | null;
-  /** Seuil de PV déjà franchi : les emblèmes de cadence « sous 15 PV » ont
-   *  parlé. Verrou à UN COUP, jamais réarmé — même resoigné au-dessus du seuil,
-   *  le joueur ne les redéclenche pas. Même doctrine que
-   *  `CardInstance.lowHpTriggerFired`, mais au niveau du JOUEUR : un emblème n'a
-   *  pas de créature porteuse où poser son drapeau. */
-  lowHpEmblemsFired?: boolean;
   /** Emblèmes actifs de CE joueur — posés par son héros, ses cartes, ou par une
    *  carte adverse (malédiction). Effacés au démarrage, conservés d'un tour à
    *  l'autre. Portés par le joueur et non par le héros : un sort n'a pas de
