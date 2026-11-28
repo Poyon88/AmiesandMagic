@@ -3416,7 +3416,9 @@
     "enterrement_caption": "⚰ Gömme",
     "daily_win_essence": "Günün ilk zaferi: +{amount} öz",
     "turn_banner_mine": "Sıra sizde",
-    "turn_banner_theirs": "Rakibin sırası"
+    "turn_banner_theirs": "Rakibin sırası",
+    "end_victory": "Zafer",
+    "end_defeat": "Yenilgi"
   },
   "tutorial": {
     "page_eyebrow": "Düello sanatını öğren",

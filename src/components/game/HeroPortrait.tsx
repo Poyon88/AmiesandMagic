@@ -9,6 +9,7 @@ import { isBigHit } from "@/lib/fx/impactFx";
 import PremiumAura, { aAuraPremium } from "@/components/heroes/PremiumAura";
 import { lent } from "@/lib/fx/overlayMotion";
 import { useGameStore } from "@/lib/store/gameStore";
+import { herosEnDanger } from "@/lib/fx/danger";
 
 const HERO_IMAGES: Record<string, string> = {
   elves: "/images/heroes/elves.png",
@@ -79,9 +80,9 @@ export default function HeroPortrait({
     if (ev.casterId) return (ev.casterId === s.localPlayerId) !== isOpponent;
     return ev.heroId === hero.heroDefinition?.id; // évènement sans lanceur : repli sur le héros
   });
-  // En danger : sous le quart de ses PV (sur les PV AFFICHÉS, pour que l'anneau
-  // s'allume avec le chiffre et pas avant le coup qui l'y fait tomber).
-  const enDanger = pvAffiche > 0 && hero.maxHp > 0 && pvAffiche <= hero.maxHp * 0.25;
+  // En danger : même seuil que le chiffre rouge (sur les PV AFFICHÉS, pour que
+  // l'anneau s'allume avec le chiffre et pas avant le coup qui l'y fait tomber).
+  const enDanger = herosEnDanger(pvAffiche, hero.maxHp);
 
   return (
     // Boîte = le MÉDAILLON exactement (rond, 192 px / 208 px) : l'orbite du

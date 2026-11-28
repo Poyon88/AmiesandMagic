@@ -87,7 +87,7 @@ interface BoardCreatureProps {
  *  `size: 9` → 16 px pour une icône image (KeywordIcon rend à size × 1.8) dans
  *  une boîte de 18, soit un pixel de respiration sous l'anneau. */
 function StatusPip({
-  keyword, color, top, side, title, dimmed = false, barred = false,
+  keyword, color, top, side, title, dimmed = false, barred = false, alerte = false,
 }: {
   keyword: Keyword;
   color: string;
@@ -98,6 +98,9 @@ function StatusPip({
   dimmed?: boolean;
   /** Barre oblique — l'opacité seule se lit mal sur les illustrations claires. */
   barred?: boolean;
+  /** Charge ARMÉE (Contresort, Exclusion) : pastille pleine, lumineuse, qui bat
+   *  et émet une onde — à ne pas oublier avant de jouer. */
+  alerte?: boolean;
 }) {
   return (
     <div
@@ -105,13 +108,27 @@ function StatusPip({
       style={{
         position: "absolute", top, [side]: 4, zIndex: 3,
         width: 18, height: 18, borderRadius: "50%",
-        background: `${color}33`,
-        border: `1px solid ${color}${dimmed ? "55" : "88"}`,
+        background: alerte ? `${color}cc` : `${color}33`,
+        border: alerte ? "1px solid #fff" : `1px solid ${color}${dimmed ? "55" : "88"}`,
+        boxShadow: alerte ? `0 0 8px 2px ${color}` : undefined,
         display: "flex", alignItems: "center", justifyContent: "center",
         opacity: dimmed ? 0.55 : 1,
         filter: dimmed ? "grayscale(1)" : undefined,
+        animation: alerte ? "orbit-alerte-bat 1.9s ease-in-out infinite" : undefined,
       }}
+      className={alerte ? "orbit-alerte-anim" : undefined}
     >
+      {alerte && (
+        <span
+          aria-hidden
+          className="orbit-alerte-anim"
+          style={{
+            position: "absolute", inset: -1, borderRadius: "50%",
+            border: `1.5px solid ${color}`, opacity: 0, pointerEvents: "none",
+            animation: "orbit-alerte-onde 1.9s ease-out infinite",
+          }}
+        />
+      )}
       <KeywordIcon symbol={KEYWORD_SYMBOLS[keyword]} keyword={keyword} size={9} />
       {barred && (
         <span style={{
@@ -869,6 +886,7 @@ function BoardCreature({
       {/* Contresort active indicator */}
       {creature.contresortActive && (
         <StatusPip
+          alerte
           keyword={"contresort" as Keyword}
           color="#3b82f6"
           top={creature.hasDivineShield ? 26 : 4}
@@ -879,6 +897,7 @@ function BoardCreature({
       {/* Exclusion — même colonne, sous le bouclier et le contresort. */}
       {(creature.exclusionCharges ?? 0) > 0 && (
         <StatusPip
+          alerte
           keyword={"exclusion" as Keyword}
           color="#dc2626"
           top={4 + 22 * ((creature.hasDivineShield ? 1 : 0) + (creature.contresortActive ? 1 : 0))}

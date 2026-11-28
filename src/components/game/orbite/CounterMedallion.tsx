@@ -66,6 +66,9 @@ export interface MedallionProps {
   children: React.ReactNode;
   /** Dépensable MAINTENANT : halo pulsé et curseur. */
   actif?: boolean;
+  /** Charge ARMÉE à ne pas oublier (Contresort, Exclusion) : triplet « r, g, b »
+   *  de l'alerte. Le médaillon bat et émet une onde en continu. */
+  alerte?: string;
   onClick?: () => void;
   ariaLabel: string;
   /** Ancre DOM des animations de gain (`data-<kind>-badge`). */
@@ -75,7 +78,7 @@ export interface MedallionProps {
 
 /** Médaillon rond de compteur : disque teinté, icône dorée, anneau-jauge. */
 export default function CounterMedallion({
-  size, teinte, total, valeur, ecu, children, actif = false, onClick, ariaLabel, dataAttrs, bulle,
+  size, teinte, total, valeur, ecu, children, actif = false, alerte, onClick, ariaLabel, dataAttrs, bulle,
 }: MedallionProps) {
   const { attacher, handlers: poignees, consume } = bulle;
   const disque = size - 10;
@@ -95,15 +98,35 @@ export default function CounterMedallion({
       style={{ width: size, height: size, touchAction: "manipulation", WebkitTouchCallout: "none" }}
     >
       <SegmentRing size={size} total={total} allumes={valeur} />
+      {/* Onde d'alerte : deux échos décalés qui s'éloignent du médaillon. */}
+      {alerte && [0, 1].map((i) => (
+        <span
+          key={i}
+          aria-hidden
+          className="orbit-alerte-anim absolute rounded-full pointer-events-none"
+          style={{
+            left: 3, top: 3, width: size - 6, height: size - 6,
+            border: `2px solid rgb(${alerte})`,
+            boxShadow: `0 0 10px 2px rgba(${alerte}, 0.7)`,
+            opacity: 0,
+            animation: `orbit-alerte-onde 1.9s ease-out ${i * 0.95}s infinite`,
+          }}
+        />
+      ))}
       <span
-        className="absolute flex items-center justify-center rounded-full"
+        className={`absolute flex items-center justify-center rounded-full ${alerte ? "orbit-alerte-anim" : ""}`}
         style={{
           left: 5, top: 5, width: disque, height: disque,
           background: `radial-gradient(circle at 35% 30%, color-mix(in srgb, ${teinte} 70%, white 30%), ${teinte} 55%, color-mix(in srgb, ${teinte} 60%, black 40%))`,
           border: "2px solid var(--am-gold)",
           color: "var(--am-gold-bright)",
-          animation: actif ? "orbit-ready 1.6s ease-in-out infinite" : undefined,
-          boxShadow: actif ? undefined : "0 2px 6px rgba(0,0,0,0.55)",
+          animation: actif
+            ? "orbit-ready 1.6s ease-in-out infinite"
+            : alerte ? "orbit-alerte-bat 1.9s ease-in-out infinite" : undefined,
+          boxShadow: actif
+            ? undefined
+            : alerte ? `0 0 14px 3px rgba(${alerte}, 0.75), 0 2px 6px rgba(0,0,0,0.55)` : "0 2px 6px rgba(0,0,0,0.55)",
+          ...(alerte ? { border: `2px solid rgb(${alerte})` } : {}),
         }}
       >
         {children}

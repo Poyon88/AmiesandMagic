@@ -21,6 +21,7 @@ import { MAX_CONQUETE, MAX_EPARGNE, MAX_FOI, MAX_INVENTIONS_MACHINE } from "@/li
 import type { HeroDefinition } from "@/lib/game/types";
 import { useVocab } from "@/i18n/useVocab";
 import { useHeroText } from "@/i18n/useHeroText";
+import { herosEnDanger } from "@/lib/fx/danger";
 import { HERO_IMAGES } from "./HeroPowerOverlay";
 
 const CINZEL = "var(--font-cinzel), 'Cinzel', serif";
@@ -127,7 +128,12 @@ export function VersusOverlay() {
       dirX: 0, dirY: 0, big: true,
     }), 780);
     const fin = setTimeout(() => setCombattants(null), VERSUS_MS);
-    return () => { clearTimeout(debut); clearTimeout(choc); clearTimeout(fin); };
+    // PAS de nettoyage des minuteries, à dessein. `faitRef` interdit de les
+    // reposer : en mode strict (dev), React rejoue l'effet au montage — le
+    // nettoyage les annulait toutes et la seconde passe sortait aussitôt, si
+    // bien que le face-à-face ne s'affichait jamais. Elles ne font que poser un
+    // état et émettre des particules : sans danger après un démontage.
+    void debut; void choc; void fin;
   }, [phase, reduced]);
 
   if (typeof document === "undefined") return null;
@@ -386,14 +392,9 @@ export function PalierOverlay() {
 
 // ─── Héros en danger ─────────────────────────────────────────────────────────
 
-/** Part des PV de départ sous laquelle un héros est « en danger ». */
-export const SEUIL_DANGER = 0.25;
-export function herosEnDanger(pv: number, pvMax: number): boolean {
-  return pv > 0 && pvMax > 0 && pv <= pvMax * SEUIL_DANGER;
-}
-
 /**
- * HÉROS EN DANGER : quand SON propre héros passe sous le quart de ses PV, les
+ * HÉROS EN DANGER : quand SON propre héros tombe à 10 PV ou moins (seuil de
+ * `herosEnDanger`, celui où son chiffre passe au rouge), les
  * bords de l'écran rougissent et battent comme un cœur. Rien pour le héros
  * adverse ici — c'est son médaillon qui pulse (cf. HeroPortrait), pas l'écran :
  * l'alarme plein écran est réservée à ce qui vous menace.

@@ -1047,6 +1047,26 @@ export function bonusVersAutre(
     && !porteeValide(inst.targetScope, creatureScopes(inst.id));
 }
 
+/** Capacités d'entrée en jeu qui font ARRIVER des unités sur le terrain. */
+const ARRIVEES_ON_PLAY = new Set<string>([
+  "convocation", "convocation_simple", "convocations_multiples", "invocation", "invocations_multiples",
+]);
+
+/** ORDRE DE LA CARTE entre un bonus « à toutes les autres unités alliées » et
+ *  les arrivées d'unités. La cascade d'entrée en jeu joue les bonus avant les
+ *  convocations ; si la carte inscrit une arrivée AVANT le bonus, celui-ci doit
+ *  attendre pour que les nouvelles venues le reçoivent. Rend le rang du bonus
+ *  (pour ordonner plusieurs reports entre eux), ou `null` s'il se joue à sa
+ *  place habituelle : bonus sans portée « toutes » (sa cible est déjà connue),
+ *  ou inscrit avant toute arrivée. */
+function bonusApresArrivees(card: Card, kw: Keyword): number | null {
+  if (!porteeOnPlay(card, kw)) return null;
+  const caps = getCapabilities(card);
+  const rang = caps.findIndex(c => c.abilityId === kw && c.trigger === "on_play");
+  if (rang < 0) return null;
+  return caps.some((c, i) => i < rang && c.trigger === "on_play" && ARRIVEES_ON_PLAY.has(c.abilityId)) ? rang : null;
+}
+
 /** Instance À L'ENTRÉE (sans mode) d'un mot-clé, si la carte en porte une. */
 function instanceOnPlay(card: Card, kw: Keyword): KeywordInstance | undefined {
   return card.keyword_instances?.find(i => i.id === kw && !i.mode);
@@ -6366,10 +6386,21 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
 
     // Renforcement (invocation) : +X/+Y à la créature elle-même (défaut), à
     // une autre unité alliée désignée, ou à toutes les autres (portée « toutes »).
-    if (hasKwOnPlay(cardInstance, "renforcement")) {
+    //
+    // ORDRE DE LA CARTE : un bonus « à toutes les autres unités alliées » inscrit
+    // APRÈS une capacité qui fait arriver des unités (Convocation, Invocation…)
+    // attend ces arrivées — cf. `bonusApresArrivees`. Les trois bonus ci-dessous
+    // passent par `bonusOuReport`, qui les joue ici ou les remet à plus tard.
+    const bonusReportes: { rang: number; jouer: () => void }[] = [];
+    const bonusOuReport = (kw: Keyword, jouer: () => void) => {
+      const rang = bonusApresArrivees(cardInstance.card, kw);
+      if (rang == null) jouer();
+      else bonusReportes.push({ rang, jouer });
+    };
+    if (hasKwOnPlay(cardInstance, "renforcement")) bonusOuReport("renforcement", () => {
       const rf = instanceOnPlay(cardInstance.card, "renforcement");
       bonusOnPlay(cardInstance, "renforcement", rf?.x ?? 0, rf?.y ?? 0, action.targetInstanceId, player, opponent);
-    }
+    });
 
     // Discipline (invocation) : Renforcement d'elle-même SOUS CONDITION de
     // parité. La créature a déjà été posée sur le plateau (splice plus haut),
@@ -6380,19 +6411,19 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
     // faire payer, plutôt que de le recalculer : c'est LE coût réel de ce
     // déclenchement, et il couvre au passage l'entrée depuis le cimetière
     // (Seconde vie), où les réductions de main ne s'appliquent pas.
-    if (hasKwOnPlay(cardInstance, "discipline")) {
+    if (hasKwOnPlay(cardInstance, "discipline")) bonusOuReport("discipline", () => {
       const { x, y } = disciplineValues(cardInstance, undefined);
       if (boardIsDisciplined(player, manaCost)) bonusOnPlay(cardInstance, "discipline", x, y, action.targetInstanceId, player, opponent);
-    }
+    });
 
     // Usurpation (invocation) : +X/+Y par carte adverse déjà jouée, au
     // bénéficiaire réglé. La créature elle-même, si elle est une carte adverse,
     // vient de se compter (point de non-retour) et s'en retranche.
-    if (hasKwOnPlay(cardInstance, "usurpation")) {
+    if (hasKwOnPlay(cardInstance, "usurpation")) bonusOuReport("usurpation", () => {
       const { x, y } = usurpationValues(cardInstance, undefined);
       const n = usurpationCount(player, cardInstance);
       if (n > 0) bonusOnPlay(cardInstance, "usurpation", x * n, y * n, action.targetInstanceId, player, opponent);
-    }
+    });
 
     // Lien du sang (invocation) : le coût en vie de la carte a déjà été prélevé,
     // la garde de PV voit donc ce qu'il reste réellement au héros.
@@ -6594,6 +6625,10 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
         player.board.push(token);
       }
     }
+
+    // Bonus « à toutes » inscrits après une arrivée d'unités : les jetons et
+    // les unités invoquées sont maintenant en jeu, ils le reçoivent.
+    for (const b of bonusReportes.sort((p, q) => p.rang - q.rang)) b.jouer();
 
     // Malédiction: cible une unité ennemie, exilée fin du prochain tour adverse
     if (hasKwOnPlay(cardInstance, "malediction")) for (const tid of ciblesOnPlay(cardInstance, "malediction", action.targetInstanceId, player, opponent)) {

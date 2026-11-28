@@ -5,7 +5,21 @@ import { createPortal } from "react-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import type { DamageEvent } from "@/lib/game/types";
 import { isBigHit, isHugeHit } from "@/lib/fx/impactFx";
-import { lent } from "@/lib/fx/overlayMotion";
+import { lent, getInstanceCenter } from "@/lib/fx/overlayMotion";
+
+/** Évènement prêt à peindre. Le store relève la position de la cible AU DÉPART
+ *  de l'action ; une cible apparue PENDANT l'action (jeton invoqué par un effet,
+ *  puis frappé à son tour) n'était pas encore montée et recevait la sentinelle
+ *  « hors écran » — ses dégâts n'étaient jamais affichés. On retente donc ici,
+ *  au moment où le popup se monte (après son délai) : la cible est alors là. */
+function useEvenementPlace(event: DamageEvent): DamageEvent {
+  const [place] = useState(() => {
+    if (event.x >= -9000) return event;
+    const centre = typeof document === "undefined" ? null : getInstanceCenter(event.targetId);
+    return centre ? { ...event, x: centre.x, y: centre.y } : event;
+  });
+  return place;
+}
 
 interface DamageOverlayProps {
   events: DamageEvent[];
@@ -24,7 +38,8 @@ function DelayedPopup({ delay, children }: { delay: number; children: React.Reac
 // Reduced-motion popup: number + a plain opacity fade, no particle sprays, no
 // multi-keyframe scale/position arcs. Mirrors the Canvas layer, which already
 // suppresses its bursts under prefers-reduced-motion.
-function ReducedPopup({ event }: { event: DamageEvent }) {
+function ReducedPopup({ event: brut }: { event: DamageEvent }) {
+  const event = useEvenementPlace(brut);
   if (event.x < -9000) return null;
   const type = event.type ?? "damage";
   const { format } = config[type];
@@ -485,7 +500,8 @@ function DamagePopup({ event }: { event: DamageEvent }) {
   );
 }
 
-function EventPopup({ event }: { event: DamageEvent }) {
+function EventPopup({ event: brut }: { event: DamageEvent }) {
+  const event = useEvenementPlace(brut);
   if (event.x < -9000) return null;
 
   const type = event.type ?? "damage";

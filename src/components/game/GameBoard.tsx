@@ -10,7 +10,6 @@ import { ancrageDuBadge } from "@/lib/game/choice-timer";
 import { useVocab } from "@/i18n/useVocab";
 import { useGameStore, selectPowerTargetingColor } from "@/lib/store/gameStore";
 import { useTranslations } from "next-intl";
-import EssenceIcon from "@/components/shared/EssenceIcon";
 import { canPlayCard, canSuspendToEveil, canMutate, canAttack, canUseHeroPower, effectiveManaCost, getSpellSlotTargets, getValidTargets, heroPowerNeedsTarget, isIncinerationSlot, creatureTargetsIncinerationCamp, needsTarget } from "@/lib/game/engine";
 import HeroPortrait from "./HeroPortrait";
 import HeroOrbit from "./orbite/HeroOrbit";
@@ -44,6 +43,7 @@ import ImpactFxLayer from "./ImpactFxLayer";
 import { AmesOverlay, CoupFatalOverlay, EntreeUniqueOverlay } from "./MomentsForts";
 import AmbianceLayer, { genreAmbiance } from "./AmbianceLayer";
 import BandeauJeu from "./BandeauJeu";
+import EcranDeFin from "./EcranDeFin";
 import { BanniereDeTour, DangerOverlay, PalierOverlay, VersusOverlay } from "./MomentsRares";
 import SpellCastOverlay from "./SpellCastOverlay";
 import PowerArrowOverlay from "./PowerArrowOverlay";
@@ -2344,38 +2344,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
         <ActionHistoryStrip entries={actionHistory} />
       )}
       {isFinished && finale === "finie" && (
-        <motion.div
-          className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.45, ease: "easeOut" }}
-        >
-          <div className="text-center">
-            {/* Le verdict s'abat : grand, puis se pose. */}
-            <motion.h1
-              className={`text-6xl font-bold mb-4 ${
-                isWinner ? "text-success" : "text-accent"
-              }`}
-              initial={{ opacity: 0, scale: 2.4, letterSpacing: "0.3em" }}
-              animate={{ opacity: 1, scale: 1, letterSpacing: "0.04em" }}
-              transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            >
-              {isWinner ? "VICTORY" : "DEFEAT"}
-            </motion.h1>
-            {isWinner && dailyWinEssence != null && (
-              <p className="mb-6 flex items-center justify-center gap-2 text-xl font-semibold text-violet-200" role="status">
-                {t("daily_win_essence", { amount: dailyWinEssence })}
-                <EssenceIcon size={20} />
-              </p>
-            )}
-            <button
-              onClick={() => (window.location.href = "/")}
-              className="px-8 py-3 bg-primary hover:bg-primary-dark text-background font-bold rounded-xl text-lg transition-colors"
-            >
-              Return to Menu
-            </button>
-          </div>
-        </motion.div>
+        <EcranDeFin victoire={isWinner} essenceDuJour={dailyWinEssence} />
       )}
 
       {/* Multi-target spell banner */}

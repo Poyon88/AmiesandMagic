@@ -10,6 +10,7 @@ import {
   paletteFor,
   isBigHit,
   isHugeHit,
+  SHAKE_THRESHOLD,
   colonneAscendante,
   ondesMultiples,
   poussiereAuSol,
@@ -26,7 +27,7 @@ import {
   ashFall,
   soulRise,
 } from "@/lib/fx/impactFx";
-import { findInstanceEl, overlayRect, RALENTI_JEU, lent } from "@/lib/fx/overlayMotion";
+import { findInstanceEl, getInstanceCenter, overlayRect, RALENTI_JEU, lent } from "@/lib/fx/overlayMotion";
 
 // Pool size — a hit emits ~40-90 particles; 800 comfortably covers several
 // overlapping hits (Fureur chains, multi-target) without per-emit allocation.
@@ -333,7 +334,12 @@ export default function ImpactFxLayer() {
         sparkBurst(acquire, e.x, e.y, intensity, e.big, pal);
         directionalDebris(acquire, e.x, e.y, e.dirX, e.dirY, intensity, e.big, pal);
         embers(acquire, e.x, e.y, intensity, e.big, pal);
-        if (e.famille) signatureFamille(e.famille, e.x, e.y, pal);
+        // Le GESTE de la famille est réservé aux vrais coups (3 dégâts et plus).
+        // Les petits coups en rafale (Tempête : une goutte de 1 par éclair)
+        // gardent la teinte du sort mais pas sa gerbe — sinon quatre éclairs
+        // d'affilée empilaient quatre explosions par-dessus leurs propres
+        // impacts, et la résolution devenait illisible.
+        if (e.famille && e.amount >= SHAKE_THRESHOLD) signatureFamille(e.famille, e.x, e.y, pal);
         // Palier « énorme » : seconde salve et ondes en cascade.
         if (isHugeHit(e.amount)) {
           ondesMultiples(acquire, e.x, e.y, 3, pal);
@@ -467,22 +473,32 @@ export default function ImpactFxLayer() {
     for (const ev of damageEvents) {
       const evType = ev.type ?? "damage";
       if (!FX_TYPES.has(evType)) continue;
-      if (ev.x < -9000) continue; // target node was gone — nothing to draw
       const emit = () => {
         const familleSort = familleSortEnCours();
+        // Position inconnue au départ de l'action (cible apparue EN COURS :
+        // jeton invoqué par un effet, puis frappé) : on retente à l'émission,
+        // quand elle est montée. Toujours introuvable ⇒ rien à dessiner.
+        let x = ev.x;
+        let y = ev.y;
+        if (x < -9000) {
+          const centre = getInstanceCenter(ev.targetId);
+          if (!centre) return;
+          x = centre.x;
+          y = centre.y;
+        }
         const hasSrc = ev.srcX != null && ev.srcY != null && ev.srcX > -9000;
         let dirX = 0;
         let dirY = 0;
         if (hasSrc) {
-          const dx = ev.x - (ev.srcX as number);
-          const dy = ev.y - (ev.srcY as number);
+          const dx = x - (ev.srcX as number);
+          const dy = y - (ev.srcY as number);
           const len = Math.hypot(dx, dy) || 1;
           dirX = dx / len;
           dirY = dy / len;
         }
         emitImpact({
-          x: ev.x,
-          y: ev.y,
+          x,
+          y,
           amount: ev.amount,
           type: ev.type ?? "damage",
           dirX,

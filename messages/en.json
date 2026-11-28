@@ -3416,7 +3416,9 @@
     "enterrement_caption": "⚰ Burial",
     "daily_win_essence": "First win of the day: +{amount} essence",
     "turn_banner_mine": "Your turn",
-    "turn_banner_theirs": "Opponent's turn"
+    "turn_banner_theirs": "Opponent's turn",
+    "end_victory": "Victory",
+    "end_defeat": "Defeat"
   },
   "tutorial": {
     "page_eyebrow": "Master the Art of the Duel",

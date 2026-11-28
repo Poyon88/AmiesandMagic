@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import type { TempeteEvent } from "@/lib/store/gameStore";
@@ -55,10 +55,19 @@ export default function TempeteOverlay({ event, onComplete }: Props) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
-  // Resolve all missile geometries once at event time. Stable across
-  // re-renders so the animation doesn't reset if React re-renders mid-flight.
-  const missiles = useMemo<Missile[] | null>(() => {
-    if (!event || typeof window === "undefined") return null;
+  // Géométrie résolue UNE fois par évènement, mais APRÈS le rendu qui l'apporte
+  // (minuterie à 0, donc après l'engagement du DOM) : le store peut poser dans
+  // la même mise à jour l'évènement ET le plateau où se trouve la cible — un
+  // jeton invoqué en cours de Tempête. Résolue pendant le rendu, elle ne
+  // trouvait pas cette cible et son éclair n'était jamais dessiné.
+  const [missiles, setMissiles] = useState<Missile[] | null>(null);
+  useEffect(() => {
+    if (!event) return;
+    const t = setTimeout(() => setMissiles(construireMissiles(event)), 0);
+    return () => clearTimeout(t);
+  }, [event]);
+
+  function construireMissiles(event: TempeteEvent): Missile[] {
     const out: Missile[] = [];
     const skyY = -20;
     const skyZoneLeft = window.innerWidth * 0.15;
@@ -91,7 +100,7 @@ export default function TempeteOverlay({ event, onComplete }: Props) {
       });
     }
     return out;
-  }, [event]);
+  }
 
   useEffect(() => {
     if (!event) return;

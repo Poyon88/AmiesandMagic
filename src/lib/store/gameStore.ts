@@ -2924,6 +2924,9 @@ export const useGameStore = create<GameStore>((set, get) => {
     // dmgEvents (the engine deals the damage one HP at a time, so an
     // enemy hit twice still yields a single targetId entry).
     let tempeteEvent: TempeteEvent | null = null;
+    /** L'action résout-elle une Tempête ? Lu aussi par les vagues suivantes :
+     *  elles tirent leurs propres éclairs (cf. construireVague). */
+    let actionPorteTempete = false;
     {
       // Did THIS action resolve a Tempête effect? Three sources:
       //  - play_card: creature-side keyword OR spell_keywords entry (on-play)
@@ -2944,6 +2947,7 @@ export const useGameStore = create<GameStore>((set, get) => {
         const inst = source?.card.keyword_instances?.[action.instanceIdx];
         carriesTempete = inst?.id === "tempete" && inst?.mode === "tap";
       }
+      actionPorteTempete = carriesTempete;
       if (carriesTempete) {
         const opponentBoardIds = new Set(
           gameState.players[gameState.currentPlayerIndex === 0 ? 1 : 0].board.map((c) => c.instanceId),
@@ -3999,6 +4003,11 @@ export const useGameStore = create<GameStore>((set, get) => {
       bruitages: { overlay: string[]; death: string[] };
       /** Créatures apparues dans l'intervalle : portail + son avec la vague. */
       summonIds: string[];
+      /** Éclairs de Tempête de CET intervalle (cibles et décollages), ou null.
+       *  Sans eux, seule la 1re vague tirait : dès qu'un éclair déclenchait un
+       *  effet (une unité blessée qui invoque un jeton), les éclairs suivants
+       *  tombaient dans une vague muette — des dégâts sans projectile. */
+      eclairs: { targetIds: string[]; delaysMs: number[] } | null;
     };
 
     /** Tranche d'un registre plat appartenant à l'intervalle de `f`. */
@@ -4076,6 +4085,27 @@ export const useGameStore = create<GameStore>((set, get) => {
           : h.targetInstanceId;
         return { targetId, amount: h.amount ?? 1, type: h.type, ...getElementCenter(targetId), delayMs: delaisIntervalle[i] };
       });
+      // Tempête : un éclair par goutte tombée sur une UNITÉ (les héros n'en ont
+      // pas, comme en vague 1). Le « -1 » s'affiche à l'ARRIVÉE de l'éclair :
+      // tous les dégâts séquentiels de la vague sont décalés du trajet.
+      let eclairs: Vague["eclairs"] = null;
+      let dureeSeq = dernierIntervalle;
+      if (actionPorteTempete) {
+        const targetIds: string[] = [];
+        const delaysMs: number[] = [];
+        seq.forEach((ev) => {
+          if (ev.type !== "damage" || ev.targetId === "enemy_hero" || ev.targetId === "friendly_hero") return;
+          targetIds.push(ev.targetId);
+          delaysMs.push(ev.delayMs ?? 0);
+        });
+        if (targetIds.length > 0) {
+          eclairs = { targetIds, delaysMs };
+          for (const ev of seq) {
+            if (ev.type === "damage") ev.delayMs = (ev.delayMs ?? 0) + TEMPETE_BOLT_MS;
+          }
+          dureeSeq += TEMPETE_BOLT_MS;
+        }
+      }
       const seqCibles = new Set(seq.map((e) => e.targetId));
       // Même règle qu'en vague 1 : pour une cible touchée point par point, on
       // retire l'agrégat diffé et on garde les points, déjà décalés (les faire
@@ -4103,7 +4133,8 @@ export const useGameStore = create<GameStore>((set, get) => {
         dead,
         hasDeaths,
         seqCount: seq.length,
-        seqDuree: dernierIntervalle,
+        seqDuree: dureeSeq,
+        eclairs,
         reveals: relancesDeLIntervalle(f),
         arrows: grouperFleches(trancheDe(rawPowerStrikes, f, "powerStrikesBefore")),
         bruitages: repartirBruitages(trancheDe(rawAbilitySfx, f, "abilitySfxBefore")),
@@ -4153,11 +4184,14 @@ export const useGameStore = create<GameStore>((set, get) => {
         }, c);
         if (v.arrows.length > 0) c += POWER_ARROW_PRE_IMPACT_MS;
       }
+      // Clé de montage propre à la vague : l'overlay des éclairs se remonte.
+      const tsEclairs = Date.now() + 2000 + c;
       schedule(() => {
         set({
           gameState: v.impactState,
           damageEvents: v.dmg,
           ...(v.summonIds.length > 0 ? { summonEvents: v.summonIds } : {}),
+          ...(v.eclairs ? { tempeteEvent: { ...v.eclairs, timestamp: tsEclairs } } : {}),
         });
         if (v.summonIds.length > 0) playSfxBatch([{ type: "summon" }]);
       }, c);

@@ -404,6 +404,23 @@ body {
   50%      { box-shadow: 0 0 14px 4px rgba(244, 224, 154, 0.75); }
 }
 
+/* Charge ARMÉE (Contresort, Exclusion) : une onde part du médaillon comme un
+   écho de sonar, et son disque bat — pour qu'on ne l'oublie pas avant de jouer.
+   Transform + opacity seulement. */
+@keyframes orbit-alerte-onde {
+  0%   { transform: scale(0.85); opacity: 0.95; }
+  70%  { transform: scale(1.75); opacity: 0; }
+  100% { transform: scale(1.75); opacity: 0; }
+}
+@keyframes orbit-alerte-bat {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  12%      { transform: scale(1.14); filter: brightness(1.45); }
+  30%      { transform: scale(1); filter: brightness(1.1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit-alerte-anim { animation: none !important; }
+}
+
 /* ───────────────────────── Legacy game keyframes (unchanged) ───────────── */
 
 /* Target pulse animation - ring glow without opacity changes */
@@ -474,7 +491,7 @@ body {
   .statut-anim { animation: none !important; }
 }
 
-/* ── Héros en danger (sous le quart de ses PV) : battement de cœur ── */
+/* ── Héros en danger (10 PV ou moins) : battement de cœur ── */
 /* Double pulsation « poum-poum » puis silence, sur l'opacité seule. */
 @keyframes danger-coeur {
   0%, 100% { opacity: 0.35; }
@@ -490,6 +507,18 @@ body {
   18% { opacity: 0.6; transform: scale(1.01); }
   28% { opacity: 0.95; transform: scale(1.035); }
   46% { opacity: 0.45; transform: scale(1); }
+}
+/* Fin de tour imminente (15 dernières secondes) — un coup sec par période,
+   comme le tic d'une horloge : montée franche, longue retombée. */
+@keyframes chrono-battement {
+  0% { opacity: 0.3; }
+  12% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+@keyframes chrono-chiffre {
+  0% { transform: scale(1); }
+  12% { transform: scale(1.28); }
+  100% { transform: scale(1); }
 }
 @media (prefers-reduced-motion: reduce) {
   .danger-anim { animation: none !important; opacity: 0.6; }

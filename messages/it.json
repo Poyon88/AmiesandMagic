@@ -3416,7 +3416,9 @@
     "enterrement_caption": "⚰ Sepoltura",
     "daily_win_essence": "Prima vittoria del giorno: +{amount} essenza",
     "turn_banner_mine": "Tocca a te",
-    "turn_banner_theirs": "Turno avversario"
+    "turn_banner_theirs": "Turno avversario",
+    "end_victory": "Vittoria",
+    "end_defeat": "Sconfitta"
   },
   "tutorial": {
     "page_eyebrow": "Impara l'arte del duello",

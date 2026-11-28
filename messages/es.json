@@ -3416,7 +3416,9 @@
     "enterrement_caption": "⚰ Entierro",
     "daily_win_essence": "Primera victoria del día: +{amount} de esencia",
     "turn_banner_mine": "Te toca jugar",
-    "turn_banner_theirs": "Turno del rival"
+    "turn_banner_theirs": "Turno del rival",
+    "end_victory": "Victoria",
+    "end_defeat": "Derrota"
   },
   "tutorial": {
     "page_eyebrow": "Aprende el arte del duelo",

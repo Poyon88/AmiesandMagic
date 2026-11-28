@@ -157,22 +157,25 @@ export default function HeroOrbit(props: HeroOrbitProps) {
         ariaLabel={`Machine : ${machine.attack}/${machine.health}, ${machine.inventions} Invention(s)`} dataAttrs={dataBadge("invention")} bulle={b} />
     ),
   });
-  // Charges : petits médaillons sans jauge, un chiffre au-delà d'une charge.
-  const charge = (key: string, n: number, teinte: string, glyphe: string, titre: string, ligne: string) => counterItems.push({
-    key, size: TAILLE_MINI,
+  // Charges ARMÉES (Contresort, Exclusion) : médaillons sans jauge, un chiffre
+  // au-delà d'une charge. À la taille des compteurs (plus au format « mini »)
+  // et en ALERTE permanente — onde et battement — parce qu'une charge adverse
+  // oubliée coûte une carte : elle doit sauter aux yeux avant de jouer.
+  const charge = (key: string, n: number, teinte: string, alerte: string, glyphe: string, titre: string, ligne: string) => counterItems.push({
+    key, size: TAILLE,
     bulle: () => <BulleTexte titre={titre} lignes={[ligne]} />,
     render: (b) => (
-      <CounterMedallion size={TAILLE_MINI} teinte={teinte} total={0} valeur={0} ecu={n > 1 ? n : undefined}
+      <CounterMedallion size={TAILLE} teinte={teinte} alerte={alerte} total={0} valeur={0} ecu={n > 1 ? n : undefined}
         ariaLabel={`${titre} : ${n}`} dataAttrs={dataBadge(key)} bulle={b}>
-        <span style={{ fontSize: 14, lineHeight: 1 }}>{glyphe}</span>
+        <span style={{ fontSize: 19, lineHeight: 1 }}>{glyphe}</span>
       </CounterMedallion>
     ),
   });
   const cs = props.contresort ?? 0;
-  if (cs > 0) charge("contresort", cs, "var(--orbit-contresort)", "🚫", "Contresort armé",
+  if (cs > 0) charge("contresort", cs, "var(--orbit-contresort)", "248, 113, 113", "🚫", "Contresort armé",
     cs > 1 ? `Les ${cs} prochaines actions adverses sont annulées` : "La prochaine action adverse est annulée");
   const ex = props.exclusion ?? 0;
-  if (ex > 0) charge("exclusion", ex, "var(--orbit-exclusion)", "⛔", "Exclusion armée",
+  if (ex > 0) charge("exclusion", ex, "var(--orbit-exclusion)", "251, 146, 60", "⛔", "Exclusion armée",
     ex > 1 ? `Les ${ex} prochaines invocations d'unités adverses sont annulées` : "La prochaine invocation d'unité adverse est annulée");
   if (props.singleton) counterItems.push({
     key: "singulier", size: TAILLE_MINI,

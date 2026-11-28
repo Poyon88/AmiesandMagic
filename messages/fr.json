@@ -3416,7 +3416,9 @@
     "enterrement_caption": "⚰ Enterrement",
     "daily_win_essence": "Première victoire du jour : +{amount} essence",
     "turn_banner_mine": "À vous de jouer",
-    "turn_banner_theirs": "Tour adverse"
+    "turn_banner_theirs": "Tour adverse",
+    "end_victory": "Victoire",
+    "end_defeat": "Défaite"
   },
   "tutorial": {
     "page_eyebrow": "Apprends l'art du duel",

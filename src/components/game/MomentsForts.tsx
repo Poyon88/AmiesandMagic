@@ -303,7 +303,10 @@ export function CoupFatalOverlay({ onDebut, onFin }: CoupFatalProps) {
     timers.push(setTimeout(() => {
       for (const c of cibles) emitImpact({ x: c.x, y: c.y, amount: 12, type: "fatal", dirX: 0, dirY: 0, big: true });
     }, FATAL_CHARGE_MS + 260));
-    timers.push(setTimeout(finir, FATAL_TOTAL_MS));
+    // Fin : on RETIRE la mise en scène avant de rendre la main. Laissée en
+    // place, sa pénombre (z 98) recouvrait l'écran de fin (z 50) — le verdict
+    // s'affichait dans le noir.
+    timers.push(setTimeout(() => { setVises(null); finir(); }, FATAL_TOTAL_MS));
     return () => { for (const t of timers) clearTimeout(t); };
   }, [phase, reduced]);
 

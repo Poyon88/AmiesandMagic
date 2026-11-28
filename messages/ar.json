@@ -3416,7 +3416,9 @@
     "enterrement_caption": "⚰ الدفن",
     "daily_win_essence": "أول انتصار في اليوم: +{amount} جوهر",
     "turn_banner_mine": "دورك الآن",
-    "turn_banner_theirs": "دور الخصم"
+    "turn_banner_theirs": "دور الخصم",
+    "end_victory": "النصر",
+    "end_defeat": "الهزيمة"
   },
   "tutorial": {
     "page_eyebrow": "تعلّم فنون المبارزة",

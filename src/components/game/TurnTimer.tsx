@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
+import { createPortal } from "react-dom";
+import { AnimatePresence, motion } from "framer-motion";
 import { TURN_TIMER_SECONDS, CHOICE_TIMER_SECONDS } from "@/lib/game/constants";
 import { useAudioStore } from "@/lib/store/audioStore";
 import SfxEngine from "@/lib/audio/SfxEngine";
@@ -8,6 +10,8 @@ import AudioEngine from "@/lib/audio/AudioEngine";
 import { actionALExpiration } from "@/lib/game/choice-timer";
 
 const WARNING_THRESHOLD = 15;
+/** Dernières secondes : le battement double de cadence et se renforce. */
+const SEUIL_CRITIQUE = 5;
 
 interface TurnTimerProps {
   isMyTurn: boolean;
@@ -235,12 +239,54 @@ export default function TurnTimer({
   const percentage = (timeLeft / duration) * 100;
   const isLow = timeLeft <= WARNING_THRESHOLD;
 
+  // FIN DE TOUR IMMINENTE — pendant de l'alerte « héros en danger » : les bords
+  // de l'écran battent, ici en ambre et à la cadence de l'horloge (un coup par
+  // seconde, deux dans les cinq dernières). Mêmes conditions que l'alarme
+  // sonore : son propre tour, jamais pendant une fenêtre de choix. Coupé
+  // pendant une pause (animations) : le chrono est gelé, l'urgence aussi.
+  const urgence = isMyTurn && !inChoice && !isPaused && timeLeft > 0 && timeLeft <= WARNING_THRESHOLD;
+  const critique = urgence && timeLeft <= SEUIL_CRITIQUE;
+  const periode = critique ? "0.5s" : "1s";
+
   return (
     <div className="flex flex-col items-center gap-1">
+      {typeof document !== "undefined" && createPortal(
+        <AnimatePresence>
+          {urgence && (
+            <motion.div
+              key="urgence-chrono"
+              aria-hidden
+              // Même étage que l'alerte de danger : sous les bandeaux et les
+              // modales (z 50), au-dessus du plateau.
+              style={{ position: "fixed", inset: 0, zIndex: 44, pointerEvents: "none" }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: critique ? 1 : 0.75 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              <div
+                className="danger-anim"
+                style={{
+                  position: "absolute", inset: 0,
+                  // Le centre reste intact : on ne voile jamais les cartes.
+                  background: "radial-gradient(ellipse at 50% 50%, transparent 56%, rgba(214, 150, 20, 0.26) 84%, rgba(190, 110, 0, 0.5) 100%)",
+                  boxShadow: "inset 0 0 110px 26px rgba(232, 168, 30, 0.36)",
+                  animation: `chrono-battement ${periode} ease-out infinite`,
+                }}
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>,
+        document.body,
+      )}
       <div
         className={`text-xl font-bold ${
-          isLow ? "text-accent animate-pulse" : "text-foreground"
+          urgence ? "text-accent danger-anim" : isLow ? "text-accent animate-pulse" : "text-foreground"
         }`}
+        style={urgence ? {
+          animation: `chrono-chiffre ${periode} ease-out infinite`,
+          textShadow: "0 0 12px rgba(240, 180, 40, 0.85)",
+        } : undefined}
       >
         {timeLeft}s
       </div>

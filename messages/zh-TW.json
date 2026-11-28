@@ -3416,7 +3416,9 @@
     "enterrement_caption": "⚰ 掩埋",
     "daily_win_essence": "今日首勝:+{amount} 精華",
     "turn_banner_mine": "輪到你了",
-    "turn_banner_theirs": "對手回合"
+    "turn_banner_theirs": "對手回合",
+    "end_victory": "勝利",
+    "end_defeat": "敗北"
   },
   "tutorial": {
     "page_eyebrow": "學習決鬥的藝術",

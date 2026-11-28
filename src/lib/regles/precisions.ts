@@ -1006,8 +1006,9 @@ export const PRECISIONS: Precision[] = [
       "Discipline ne donne rien à personne si sa condition n'est pas remplie, quel que soit le bénéficiaire.",
       "Quand un Renforcement ou une Discipline visant une autre unité se déclenche en fin de tour, le joueur désigne l'unité alliée bénéficiaire à ce moment-là.",
       "Le bonus de Renforcement est permanent : il reste acquis à l'unité après avoir été donné.",
+      "Quand la même unité fait aussi arriver d'autres unités à son entrée en jeu (Convocation, Invocation), l'ordre inscrit sur la carte décide : avec la marque « A », les unités arrivées par une capacité inscrite avant le bonus le reçoivent, celles d'une capacité inscrite après ne le reçoivent pas.",
     ],
-    sources: ["game/renforcement-beneficiaire.test.ts", "game/renforcement-creature.test.ts"],
+    sources: ["game/renforcement-beneficiaire.test.ts", "game/renforcement-creature.test.ts", "game/bonus-ordre-arrivees.test.ts"],
   },
   {
     type: "theme",

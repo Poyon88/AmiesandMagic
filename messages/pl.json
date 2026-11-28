@@ -3416,7 +3416,9 @@
     "enterrement_caption": "⚰ Pochówek",
     "daily_win_essence": "Pierwsze zwycięstwo dnia: +{amount} esencji",
     "turn_banner_mine": "Twoja tura",
-    "turn_banner_theirs": "Tura przeciwnika"
+    "turn_banner_theirs": "Tura przeciwnika",
+    "end_victory": "Zwycięstwo",
+    "end_defeat": "Porażka"
   },
   "tutorial": {
     "page_eyebrow": "Poznaj sztukę pojedynku",

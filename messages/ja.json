@@ -3416,7 +3416,9 @@
     "enterrement_caption": "⚰ 埋葬",
     "daily_win_essence": "本日の初勝利:エッセンス+{amount}",
     "turn_banner_mine": "あなたのターン",
-    "turn_banner_theirs": "相手のターン"
+    "turn_banner_theirs": "相手のターン",
+    "end_victory": "勝利",
+    "end_defeat": "敗北"
   },
   "tutorial": {
     "page_eyebrow": "決闘の極意を学べ",
