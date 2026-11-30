@@ -435,6 +435,9 @@ export function composedValueText(cap: Capability): string | null {
   // Invocation désignée : X ne compte plus, rien à peindre.
   if (cap.composed!.content === "invocation" && designatedCardIds(cap.composed).length > 0) return null;
   if (cap.composed!.content === "tuteur" || cap.composed!.content === "transformation") return null;
+  // Dévoration : le moteur n'a pas de X (la victime est absorbée en entier) —
+  // un chiffre resté de la saisie s'affichait à côté de l'icône sans rien dire.
+  if (cap.composed!.content === "devoration") return null;
   // Appel Suprême composé : X est un PLAFOND optionnel — 0 = sans, rien à peindre.
   if (cap.composed!.content === "appel_supreme" && !(m.x && m.x > 0)) return null;
   // Couple X/Y : buff/debuff, ou don d'une capacité à couple (Gloire +X/+Y).
