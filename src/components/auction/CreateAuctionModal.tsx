@@ -48,6 +48,11 @@ export default function CreateAuctionModal({ userId, settings, onClose, onCreate
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
+  // Plusieurs cartes cochées : UNE ENCHÈRE PAR CARTE par défaut. Le lot (une
+  // seule enchère, un seul prix pour l'ensemble) reste possible, mais il faut
+  // le demander : coché par défaut, il masquait les cartes derrière la
+  // première du lot dans l'hôtel des ventes (« +4 objets »).
+  const [enLot, setEnLot] = useState(false);
 
   // Fetch user's sellable cards
   useEffect(() => {
@@ -110,7 +115,11 @@ export default function CreateAuctionModal({ userId, settings, onClose, onCreate
     // Message en français littéral et non traduit : le plancher est une règle
     // récente, les 8 locales seront alimentées quand le vocabulaire sera figé.
     if (plancher !== null && bid < plancher) {
-      setError(`La mise de départ doit être d'au moins ${plancher} or pour ce lot.`);
+      setError(
+        enLot || selected.size === 1
+          ? `La mise de départ doit être d'au moins ${plancher} or pour ce lot.`
+          : `La mise de départ doit être d'au moins ${plancher} or : elle s'applique à chaque carte, et la plus rare décide.`,
+      );
       return;
     }
 
@@ -130,25 +139,48 @@ export default function CreateAuctionModal({ userId, settings, onClose, onCreate
       quantity: 1,
     }));
 
-    setSubmitting(true);
-    const res = await fetch("/api/auctions", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        items,
-        starting_bid: bid,
-        buyout_price: buyout,
-        duration_minutes: duration,
-      }),
-    });
+    // Un lot = une requête portant tous les objets ; sinon une requête par
+    // objet, chacune avec la même mise, le même achat immédiat et la même durée.
+    const envois = enLot ? [items] : items.map((i) => [i]);
 
-    const data = await res.json();
-    if (data.error) {
-      setError(data.error);
-      setSubmitting(false);
-    } else {
-      onCreated();
+    setSubmitting(true);
+    let creees = 0;
+    for (const envoi of envois) {
+      let erreur: string | null = null;
+      try {
+        const res = await fetch("/api/auctions", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            items: envoi,
+            starting_bid: bid,
+            buyout_price: buyout,
+            duration_minutes: duration,
+          }),
+        });
+        const data = await res.json();
+        if (data.error) erreur = data.error;
+      } catch {
+        erreur = "Connexion interrompue.";
+      }
+      if (erreur) {
+        // On s'arrête au premier refus. Les enchères déjà créées existent :
+        // on retire leurs cartes de la sélection pour qu'un nouvel essai ne
+        // les remette pas en vente une seconde fois.
+        if (creees > 0) {
+          const faites = new Set(selectedCards.slice(0, creees).map(cardKey));
+          setSelected(new Set([...selected].filter((k) => !faites.has(k))));
+          setCards(cards.filter((c) => !faites.has(cardKey(c))));
+          setError(`${creees} enchère(s) créée(s), puis : ${erreur}`);
+        } else {
+          setError(erreur);
+        }
+        setSubmitting(false);
+        return;
+      }
+      creees++;
     }
+    onCreated();
   }
 
   // Les communes ne sont jamais mises aux enchères : on ne les propose pas,
@@ -343,6 +375,26 @@ export default function CreateAuctionModal({ userId, settings, onClose, onCreate
             ))}
           </div>
         </div>
+
+        {/* Vente séparée ou en lot — n'a de sens qu'à partir de deux cartes */}
+        {selected.size > 1 && (
+          <label style={{ display: "flex", alignItems: "flex-start", gap: 8, fontSize: 13, color: "#e0e0e0", marginBottom: 16, cursor: "pointer" }}>
+            <input
+              type="checkbox"
+              checked={enLot}
+              onChange={(e) => setEnLot(e.target.checked)}
+              style={{ marginTop: 2 }}
+            />
+            <span>
+              Vendre en un seul lot
+              <span style={{ display: "block", fontSize: 12, color: "#999", marginTop: 2 }}>
+                {enLot
+                  ? `Une seule enchère pour les ${selected.size} cartes : la mise vaut pour l'ensemble.`
+                  : `${selected.size} enchères séparées : la mise et la durée s'appliquent à chaque carte.`}
+              </span>
+            </span>
+          </label>
+        )}
 
         {/* Commission info */}
         <div style={{ fontSize: 12, color: "#999", marginBottom: 16 }}>

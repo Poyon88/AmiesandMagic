@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import type { AuctionWithDetails, AuctionBid } from "@/lib/auction/types";
 import GameCard from "@/components/cards/GameCard";
 
@@ -111,6 +111,7 @@ export default function AuctionDetail({ auctionId, userId }: AuctionDetailProps)
   // et découvrir une surenchère six secondes trop tard revient à ne pas la
   // découvrir. Loin de la fin, sonder aussi souvent ne servirait qu'à charger
   // le serveur.
+  const locale = useLocale();
   const auctionEndsAt = auction?.ends_at;
   const auctionStatus = auction?.status;
   useEffect(() => {
@@ -195,7 +196,10 @@ export default function AuctionDetail({ auctionId, userId }: AuctionDetailProps)
   }
 
   return (
-    <div style={{ maxWidth: 900, margin: "0 auto", padding: "24px 16px" }}>
+    // Page large : les cartes d'un lot se rangent côte à côte au lieu de
+    // s'empiler une par rangée. Le centrage et le repli en fenêtre étroite
+    // sont dans `.am-auction-detail` (globals.css).
+    <div style={{ maxWidth: 1680, margin: "0 auto", padding: "24px 16px" }}>
       {/* Back button */}
       <button
         onClick={() => router.push("/auction")}
@@ -213,9 +217,9 @@ export default function AuctionDetail({ auctionId, userId }: AuctionDetailProps)
         {t("back_to_auctions")}
       </button>
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }}>
+      <div className="am-auction-detail">
         {/* Left: items */}
-        <div>
+        <div style={{ minWidth: 0 }}>
           <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--primary)", margin: "0 0 16px", fontFamily: "var(--font-cinzel), serif" }}>
             {auction.items.length > 1
               ? t("lot")
@@ -231,7 +235,10 @@ export default function AuctionDetail({ auctionId, userId }: AuctionDetailProps)
                 {item.card ? (
                   <GameCard
                     card={item.card}
-                    size="md"
+                    // Taille selon le nombre : une carte seule s'affiche en
+                    // grand, un petit lot en moyen, et au-delà de quatre la
+                    // petite taille — un lot de dix tient alors sur un écran.
+                    size={auction.items.length === 1 ? "lg" : auction.items.length <= 4 ? "md" : "sm"}
                     count={item.quantity > 1 ? item.quantity : undefined}
                     forceRarityFrame
                     printNumber={item.print_number ?? undefined}
@@ -283,15 +290,16 @@ export default function AuctionDetail({ auctionId, userId }: AuctionDetailProps)
 
           {/* Seller info */}
           <div style={{ marginTop: 16, fontSize: 13, color: "#999" }}>
-            {t("seller")} <span style={{ color: "var(--foreground)" }}>{auction.seller_username ?? t("system")}</span>
-            {auction.seller_type === "admin" && (
-              <span style={{ marginLeft: 6, fontSize: 11, color: "var(--primary)" }}>{t("admin_badge")}</span>
-            )}
+            {/* Vente de la plateforme : c'est le JEU qui vend, pas le compte
+                administrateur qui a saisi l'annonce. */}
+            {t("seller")} <span style={{ color: "var(--foreground)" }}>
+              {auction.seller_type === "admin" ? "ARMIES OF LEGENDS" : auction.seller_username ?? t("system")}
+            </span>
           </div>
         </div>
 
-        {/* Right: bidding */}
-        <div>
+        {/* Right: bidding — reste en vue pendant qu'on parcourt un grand lot */}
+        <div className="am-auction-detail-panneau">
           {/* Status */}
           <div
             style={{
@@ -305,7 +313,9 @@ export default function AuctionDetail({ auctionId, userId }: AuctionDetailProps)
             <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 16 }}>
               <div>
                 <div style={{ fontSize: 12, color: "#999" }}>
-                  {auction.current_bid ? t("current_bid") : t("starting_bid")}
+                  {/* Enchère close : la mise affichée n'est plus « actuelle »,
+                      c'est la dernière. */}
+                  {!auction.current_bid ? t("starting_bid") : auction.status === "active" ? t("current_bid") : t("last_bid")}
                 </div>
                 <div style={{ fontSize: 28, fontWeight: 700, color: "#ffd54f", display: "flex", alignItems: "center", gap: 6 }}>
                   <GoldCoin size={26} /> {(auction.current_bid ?? auction.starting_bid).toLocaleString("fr-FR")}
@@ -326,7 +336,7 @@ export default function AuctionDetail({ auctionId, userId }: AuctionDetailProps)
             </div>
 
             <div style={{ fontSize: 13, color: "#999", marginBottom: 4 }}>
-              {t("bid_count", { count: auction.bid_count })} — {t("commission", { rate: auction.commission_rate })}
+              {t("bid_count", { count: auction.bid_count })}
             </div>
 
             {isCurrentBidder && !isExpired && (
@@ -340,6 +350,24 @@ export default function AuctionDetail({ auctionId, userId }: AuctionDetailProps)
                 {auction.status === "ended_sold" ? t("status_sold") : auction.status === "ended_unsold" ? t("status_unsold") : t("status_cancelled")}
               </div>
             )}
+            {/* Date de fin. Une vente se conclut à l'échéance, SAUF achat
+                immédiat : là, c'est l'heure de cet achat qui compte.
+                `settled_at` ne convient pas — le règlement se fait à la
+                demande, parfois des heures après la fin réelle. Rien pour une
+                annulation : aucune colonne n'en garde l'heure. */}
+            {(auction.status === "ended_sold" || auction.status === "ended_unsold") && (() => {
+              const gagnante = auction.status === "ended_sold" ? auction.bids?.[0] : undefined;
+              const quand = new Date(
+                gagnante?.is_buyout ? gagnante.created_at : auction.ends_at,
+              ).toLocaleString(locale, { dateStyle: "long", timeStyle: "short" });
+              return (
+                <div style={{ fontSize: 13, color: "#999", marginTop: 4 }}>
+                  {gagnante
+                    ? t("won_by_on", { name: gagnante.bidder_username ?? t("anonymous"), date: quand })
+                    : t("ended_on", { date: quand })}
+                </div>
+              );
+            })()}
           </div>
 
           {/* Bid form */}
@@ -458,54 +486,6 @@ export default function AuctionDetail({ auctionId, userId }: AuctionDetailProps)
               {success}
             </div>
           )}
-
-          {/* Bid history */}
-          <div
-            style={{
-              background: "var(--card-bg)",
-              border: "1px solid var(--card-border)",
-              borderRadius: 10,
-              padding: 16,
-            }}
-          >
-            <h3 style={{ fontSize: 14, fontWeight: 600, color: "var(--foreground)", margin: "0 0 12px" }}>
-              {t("bid_history")}
-            </h3>
-            {!auction.bids?.length ? (
-              <div style={{ fontSize: 13, color: "#666" }}>{t("no_bids_yet")}</div>
-            ) : (
-              <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                {auction.bids.map((bid) => (
-                  <div
-                    key={bid.id}
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      padding: "8px 10px",
-                      background: "var(--background)",
-                      borderRadius: 6,
-                      fontSize: 13,
-                    }}
-                  >
-                    <span style={{ color: bid.bidder_id === userId ? "var(--primary)" : "var(--foreground)" }}>
-                      {bid.bidder_username ?? t("anonymous")}
-                      {bid.is_buyout && <span style={{ color: "#2ecc71", marginLeft: 4 }}>{t("buyout_tag")}</span>}
-                    </span>
-                    <span style={{ color: "#ffd54f", fontWeight: 600, display: "flex", alignItems: "center", gap: 6 }}>
-                      {/* Répartition visible pour SES propres mises uniquement. */}
-                      {bid.bidder_id === userId && (bid.credits_amount ?? 0) > 0 && (
-                        <span style={{ color: "#9fc6ee", fontWeight: 500, fontSize: 11 }}>
-                          <CreditIcon size={11} /> {bid.credits_amount}
-                          {(bid.gold_amount ?? 0) > 0 && <> + <GoldCoin size={11} /> {bid.gold_amount}</>}
-                        </span>
-                      )}
-                      <span><GoldCoin size={13} /> {bid.amount.toLocaleString("fr-FR")}</span>
-                    </span>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
         </div>
       </div>
     </div>

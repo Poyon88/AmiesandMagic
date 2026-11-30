@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { titleFontScale } from "@/lib/game/card-title";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import type { AuctionWithDetails } from "@/lib/auction/types";
 import GameCard from "@/components/cards/GameCard";
 
@@ -42,6 +42,15 @@ export default function AuctionCard({ auction }: AuctionCardProps) {
   const t = useTranslations("auction");
   const timeLeft = useCountdown(auction.ends_at, t("ended"));
   const isExpired = timeLeft === t("ended");
+  const locale = useLocale();
+  // Enchère CLOSE (onglet « Mes enchères ») : le compte à rebours n'a plus de
+  // sens, la pastille dit l'issue — vendue, invendue, annulée.
+  const close = auction.status !== "active";
+  const issue = auction.status === "ended_sold"
+    ? { label: t("status_sold"), color: "#4caf50" }
+    : auction.status === "ended_unsold"
+      ? { label: t("status_unsold"), color: "#e74c3c" }
+      : { label: t("status_cancelled"), color: "#999" };
 
   const mainItem = auction.items?.[0];
   const mainCard = mainItem?.card ?? null;
@@ -63,7 +72,9 @@ export default function AuctionCard({ auction }: AuctionCardProps) {
         boxShadow: "inset 0 0 0 1px rgba(216,178,90,0.10), var(--am-shadow-sm)",
         borderRadius: 12,
         padding: 16,
-        opacity: isExpired ? 0.6 : 1,
+        // Estompée seulement si elle est échue SANS être réglée : une enchère
+        // remportée s'affiche pleine.
+        opacity: isExpired && !close ? 0.6 : 1,
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
@@ -168,13 +179,13 @@ export default function AuctionCard({ auction }: AuctionCardProps) {
               fontSize: 11,
               padding: "3px 8px",
               borderRadius: 6,
-              background: isExpired ? "#e74c3c22" : "#c8a84e22",
-              color: isExpired ? "#e74c3c" : "var(--primary)",
+              background: close ? `${issue.color}22` : isExpired ? "#e74c3c22" : "#c8a84e22",
+              color: close ? issue.color : isExpired ? "#e74c3c" : "var(--primary)",
               fontWeight: 500,
               whiteSpace: "nowrap",
             }}
           >
-            {timeLeft}
+            {close ? issue.label : timeLeft}
           </div>
         </div>
 
@@ -182,7 +193,7 @@ export default function AuctionCard({ auction }: AuctionCardProps) {
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "end" }}>
           <div>
             <div style={{ fontSize: 10, color: "#999", marginBottom: 2 }}>
-              {auction.current_bid ? t("current_bid") : t("starting_bid")}
+              {!auction.current_bid ? t("starting_bid") : close ? t("last_bid") : t("current_bid")}
             </div>
             <div style={{ fontSize: 18, fontWeight: 700, color: "#ffd54f", display: "flex", alignItems: "center", gap: 4 }}>
               <GoldCoin size={15} />
@@ -201,9 +212,17 @@ export default function AuctionCard({ auction }: AuctionCardProps) {
           </div>
         </div>
 
+        {/* Date de fin d'une enchère close (hors annulation, dont la base ne
+            garde pas l'heure). */}
+        {(auction.status === "ended_sold" || auction.status === "ended_unsold") && (
+          <div style={{ fontSize: 11, color: "#999", marginTop: 8 }}>
+            {t("ended_on", { date: new Date(auction.ends_at).toLocaleString(locale, { dateStyle: "medium", timeStyle: "short" }) })}
+          </div>
+        )}
+
         {/* Seller */}
         <div style={{ fontSize: 10, color: "#666", marginTop: "auto", paddingTop: 8, borderTop: "1px solid rgba(216,178,90,0.22)" }}>
-          {t("seller")} {auction.seller_username ?? t("system")}
+          {t("seller")} {auction.seller_type === "admin" ? "ARMIES OF LEGENDS" : auction.seller_username ?? t("system")}
         </div>
       </div>
     </div>

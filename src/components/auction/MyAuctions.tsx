@@ -1,25 +1,16 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import type { AuctionWithDetails } from "@/lib/auction/types";
 import { isPlayerSellingEnabled } from "@/lib/auction/flags";
 
-import GoldCoin from "@/components/shared/GoldCoin";
+import AuctionCard from "./AuctionCard";
 interface MyAuctionsProps {
   userId: string;
 }
 
-const STATUS_META: Record<string, { labelKey: string; color: string }> = {
-  active: { labelKey: "status_active", color: "#c8a84e" },
-  ended_sold: { labelKey: "status_sold", color: "#2ecc71" },
-  ended_unsold: { labelKey: "status_unsold", color: "#e74c3c" },
-  cancelled: { labelKey: "status_cancelled", color: "#999" },
-};
-
 export default function MyAuctions({ userId }: MyAuctionsProps) {
-  const router = useRouter();
   const t = useTranslations("auction");
   const sellingEnabled = isPlayerSellingEnabled();
   const [tab, setTab] = useState<"selling" | "bidding">(
@@ -101,65 +92,16 @@ export default function MyAuctions({ userId }: MyAuctionsProps) {
           {tab === "selling" ? t("no_sales") : t("no_bids_placed")}
         </div>
       ) : (
-        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-          {currentList.map((auction) => {
-            const mainCard = auction.items?.[0]?.card;
-            const statusMeta = STATUS_META[auction.status];
-            const statusLabel = statusMeta ? t(statusMeta.labelKey) : auction.status;
-            const statusColor = statusMeta?.color ?? "#999";
-            return (
-              <div
-                key={auction.id}
-                onClick={() => router.push(`/auction/${auction.id}`)}
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  padding: "14px 16px",
-                  background: "#2a2a45",
-                  border: "1px solid #3d3d5c",
-                  borderRadius: 8,
-                  cursor: "pointer",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = "#c8a84e";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = "#3d3d5c";
-                }}
-              >
-                <div>
-                  <div style={{ fontSize: 14, fontWeight: 600, color: "#e0e0e0" }}>
-                    {mainCard?.name ?? t("unknown_card")}
-                    {(auction.items?.length ?? 0) > 1 && (
-                      <span style={{ fontSize: 12, color: "#c8a84e", marginLeft: 6 }}>
-                        +{(auction.items?.length ?? 0) - 1}
-                      </span>
-                    )}
-                  </div>
-                  <div style={{ fontSize: 12, color: "#999", marginTop: 2 }}>
-                    {t("bid_count", { count: auction.bid_count })} — {t("ends_at", { date: new Date(auction.ends_at).toLocaleString("fr-FR") })}
-                  </div>
-                </div>
-                <div style={{ textAlign: "right" }}>
-                  <div style={{ fontSize: 16, fontWeight: 600, color: "#ffd54f" }}>
-                    <GoldCoin size={14} /> {(auction.current_bid ?? auction.starting_bid).toLocaleString("fr-FR")}
-                  </div>
-                  <span
-                    style={{
-                      fontSize: 11,
-                      padding: "2px 8px",
-                      borderRadius: 10,
-                      background: `${statusColor}22`,
-                      color: statusColor,
-                    }}
-                  >
-                    {statusLabel}
-                  </span>
-                </div>
+        // Même grille de vignettes que l'onglet « Parcourir » : la liste de
+        // lignes de texte ne montrait pas les cartes. Les plus récentes d'abord.
+        <div style={{ display: "grid", gap: 16, gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))" }}>
+          {[...currentList]
+            .sort((a, b) => new Date(b.ends_at).getTime() - new Date(a.ends_at).getTime())
+            .map((auction) => (
+              <div key={auction.id} className="am-hover-lift h-full">
+                <AuctionCard auction={auction} />
               </div>
-            );
-          })}
+            ))}
         </div>
       )}
     </div>

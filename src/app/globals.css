@@ -689,3 +689,23 @@ img {
 html:lang(ar) body :not(svg, svg *) {
   unicode-bidi: plaintext;
 }
+
+/* ─── Détail d'une enchère ───────────────────────────────────────────────
+   Deux colonnes SERRÉES l'une contre l'autre et centrées : la colonne des
+   cartes ne prend que la place de ses cartes (jusqu'à tout l'espace libre,
+   après quoi elles passent à la ligne), le panneau de mise la suit. Une
+   colonne élastique laissait un trou entre les cartes et le panneau dès que
+   le lot ne remplissait pas la rangée. Fenêtre étroite : une seule colonne,
+   le panneau sous les cartes. */
+.am-auction-detail {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(320px, 440px);
+  justify-content: center;
+  align-items: start;
+  gap: 32px;
+}
+.am-auction-detail-panneau { min-width: 0; position: sticky; top: 24px; }
+@media (max-width: 899px) {
+  .am-auction-detail { grid-template-columns: minmax(0, 1fr); }
+  .am-auction-detail-panneau { position: static; }
+}

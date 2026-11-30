@@ -49,7 +49,8 @@ describe("la pièce d'or est dessinée, jamais tapée", () => {
     const ECRANS_MONETAIRES = [
       "src/components/auction/AuctionCard.tsx",
       "src/components/auction/AuctionDetail.tsx",
-      "src/components/auction/MyAuctions.tsx",
+      // MyAuctions n'est plus ici : il n'affiche plus de montant lui-même, il
+      // rend des AuctionCard (vérifié ci-dessus), qui dessinent la pièce.
       "src/components/admin/EconomyManager.tsx",
       "src/components/payments/GoldShop.tsx",
       "src/components/shared/GoldBalance.tsx",
