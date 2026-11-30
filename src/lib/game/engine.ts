@@ -14331,6 +14331,11 @@ export function applyAction(state: GameState, action: GameAction): GameState {
     for (const c of p.board) c.lastBuffMode = undefined;
     for (const c of p.hand) c.lastBuffMode = undefined;
   }
+  // Annonces de sorts relancés (hors hash) : registre porté par l'ÉTAT, pas par
+  // un puits de module — il n'était donc jamais remis à zéro ici. Un état
+  // engagé qui le portait encore le faisait REJOUER par l'action suivante : le
+  // sort retardé de début de tour se ré-annonçait à la première carte jouée.
+  state.recastEvents = undefined;
   // Load the RNG position carried in the state so this action's random draws
   // continue the exact stream both clients share (rather than a module
   // singleton that can drift). Written back into `result` below.

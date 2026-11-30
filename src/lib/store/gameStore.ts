@@ -2378,6 +2378,12 @@ export const useGameStore = create<GameStore>((set, get) => {
       ? toutesFrontieres.slice(onAttackWave.checkpointsBefore)
       : toutesFrontieres;
     if (newState.animationCheckpoints) newState.animationCheckpoints = undefined;
+    // Un instantané de frontière est un clone de l'état EN COURS d'action : il
+    // embarque les annonces de sorts relancés déjà posées. Ces états sont
+    // peints, et l'un d'eux peut rester l'état engagé (fin de tour) — l'action
+    // suivante relisait alors l'annonce et rejouait la révélation. Le rang
+    // `recastsBefore` suffit à trancher ; la liste, elle, ne voyage pas.
+    for (const f of toutesFrontieres) f.state.recastEvents = undefined;
     const drawWave = frontieres.find(c => c.label === "pioche") ?? null;
     // Les frontières « mort » et « effet » se répètent ; seule « pioche » est
     // unique. On sépare donc par POSITION, pas par étiquette : tout ce qui
@@ -3686,6 +3692,40 @@ export const useGameStore = create<GameStore>((set, get) => {
     trimDrawsFromHand(impactState);
     trimDrawsFromHand(postDeathState);
 
+    // ÉTAT D'ENTRÉE : l'unité jouée posée sur un plateau encore INTACT. Sans lui,
+    // elle n'apparaissait qu'avec `impactState` — dans le même rendu que les
+    // dégâts de sa propre capacité d'entrée en jeu. Signalé sur Dévoration : la
+    // victime était dévorée avant que l'unité ne soit réellement en jeu, et
+    // celle-ci arrivait déjà grossie des statistiques absorbées.
+    // Bâti sur l'état d'AVANT l'action : seuls bougent la carte (main → plateau)
+    // et la mana payée ; tout le reste attend sa phase, comme avant.
+    let entryState: GameState | null = null;
+    if (playedCreatureId && (hasImpacts || hasDeaths)) {
+      const idx = impactState.players.findIndex((p) => p.board.some((c) => c.instanceId === playedCreatureId));
+      const posee = idx >= 0 ? impactState.players[idx].board.find((c) => c.instanceId === playedCreatureId) : undefined;
+      if (posee) {
+        const enMain = gameState.players[idx].hand.find((c) => c.instanceId === playedCreatureId);
+        // Le gain de Dévoration est le seul que l'unité se donne À ELLE-MÊME en
+        // frappant : on le retire le temps de la pose, il revient avec l'impact.
+        const dAtk = Math.max(0, (posee.devorationATKBonus ?? 0) - (enMain?.devorationATKBonus ?? 0));
+        const dPv = Math.max(0, (posee.devorationPVBonus ?? 0) - (enMain?.devorationPVBonus ?? 0));
+        entryState = cloneState(gameState);
+        const joueur = entryState.players[idx];
+        joueur.hand = joueur.hand.filter((c) => c.instanceId !== playedCreatureId);
+        // En QUEUE de plateau, comme dans `impactState` : pas de saut de case
+        // entre les deux états.
+        joueur.board.push({
+          ...(JSON.parse(JSON.stringify(posee)) as CardInstance),
+          devorationATKBonus: (posee.devorationATKBonus ?? 0) - dAtk,
+          devorationPVBonus: (posee.devorationPVBonus ?? 0) - dPv,
+          currentAttack: Math.max(0, posee.currentAttack - dAtk),
+          maxHealth: Math.max(1, posee.maxHealth - dPv),
+          currentHealth: Math.max(1, posee.currentHealth - dPv),
+        });
+        joueur.mana = visualEnd.players[idx].mana;
+      }
+    }
+
     // Pre-draw state: dead + summons already resolved, buffs applied, but the
     // newly-drawn cards are still held back.
     // État à l'instant de la PIOCHE : la frontière de pioche s'il y en a une
@@ -3795,6 +3835,9 @@ export const useGameStore = create<GameStore>((set, get) => {
     const LECTURE_POPUP_MS = lent(600);
     const dernierDelai = (evs: DamageEvent[]): number =>
       evs.reduce((m, e) => Math.max(m, e.delayMs ?? 0), 0);
+    /** Temps laissé à l'unité jouée pour se poser avant que sa capacité
+     *  d'entrée en jeu ne parte (fondu d'entrée : 400 ms). */
+    const ENTREE_AVANT_EFFET_MS = lent(500);
     const DRAW_MS = lent(1000);
     const DEATH_MS = lent(1000);
     const SUMMON_MS = lent(1400);
@@ -3842,7 +3885,8 @@ export const useGameStore = create<GameStore>((set, get) => {
         // cumulatif (plus bas) — on ne pousse pas le lot complet ici.
         ...(powerArrowEvent && !staggerEndTurnArrows ? { powerArrowEvent } : {}),
       }));
-      playSfxBatch(overlaySfx, abilitySfxByPhase.overlay);
+      // Le son de pose est déjà parti avec l'entrée de l'unité, s'il y en a une.
+      playSfxBatch(entryState ? overlaySfx.filter((e) => e.type !== "play_card") : overlaySfx, abilitySfxByPhase.overlay);
       // Attack lunge plays on BOTH the active and passive client, since this
       // runs inside dispatchAction which remote broadcasts go through too.
       if (isAttack && action.type === "attack") {
@@ -4391,6 +4435,18 @@ export const useGameStore = create<GameStore>((set, get) => {
       if (cursor === 0) phaseCostDiscard();
       else schedule(phaseCostDiscard, cursor);
       cursor += COST_DISCARD_MS;
+    }
+    // Entrée de l'unité jouée — AVANT l'ouverture : la flèche de sa capacité
+    // part d'une unité posée, pas d'une case vide. Le son de pose l'accompagne.
+    if (entryState) {
+      const etat = entryState;
+      const poser = () => {
+        set({ gameState: etat });
+        playSfxBatch(overlaySfx.filter((e) => e.type === "play_card"));
+      };
+      if (cursor === 0) poser();
+      else schedule(poser, cursor);
+      cursor += ENTREE_AVANT_EFFET_MS;
     }
     // Phase A (Overlay) — fires at t=cursor (0 if no power wave / cost discard).
     const overlayAt = cursor;
