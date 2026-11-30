@@ -2274,7 +2274,8 @@
         "renforcement": "+X/+Y à {cibles}.",
         "discipline": "Si toutes vos créatures en jeu ont un coût de même parité que celui de cette action, +X/+Y à {cibles}.",
         "usurpation": "+X/+Y à {cibles} par carte adverse que vous avez jouée.",
-        "guerison": "Restaure X PV à {cibles} et à votre héros."
+        "guerison": "Restaure X PV à {cibles} et à votre héros.",
+        "enterrement": "Chaque joueur place les X premières cartes de son deck dans son cimetière (fatigue par carte manquante)."
       },
       "creature": {
         "impact": "Inflige X dégâts à {cibles}.",
@@ -2309,7 +2310,8 @@
         "usurpation_soi": "Gagne +X ATK et +Y PV de façon permanente par carte adverse que vous avez jouée.",
         "silence_soi": "Perd tous ses mots-clés et ses stats reviennent à leur valeur d'origine.",
         "guerison_soi": "Récupère X PV.",
-        "tactique_soi": "Gagne X capacités tirées au hasard parmi celles des créatures de même coût."
+        "tactique_soi": "Gagne X capacités tirées au hasard parmi celles des créatures de même coût.",
+        "enterrement": "Chaque joueur place les X premières cartes de son deck dans son cimetière (fatigue par carte manquante)."
       },
       "cibles": {
         "all_enemies": "toutes les unités ennemies",

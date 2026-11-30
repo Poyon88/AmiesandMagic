@@ -2274,7 +2274,8 @@
         "renforcement": "{cibles}에게 +X/+Y.",
         "discipline": "필드에 있는 아군 크리처의 비용이 모두 이 액션의 비용과 홀짝이 같다면, {cibles}에게 +X/+Y.",
         "usurpation": "내가 사용한 상대 카드 1장당 {cibles}에게 +X/+Y.",
-        "guerison": "{cibles}와(과) 아군 영웅의 체력을 X 회복합니다."
+        "guerison": "{cibles}와(과) 아군 영웅의 체력을 X 회복합니다.",
+        "enterrement": "각 플레이어는 자신의 덱 맨 위 카드 X장을 자신의 묘지로 보냅니다(부족한 카드마다 피로 피해)."
       },
       "creature": {
         "impact": "{cibles}에게 피해를 X 줍니다.",
@@ -2309,7 +2310,8 @@
         "usurpation_soi": "당신이 사용한 상대 카드 한 장당 ATK +X, HP +Y를 영구적으로 얻습니다.",
         "silence_soi": "모든 키워드를 잃고 능력치가 원래 값으로 돌아갑니다.",
         "guerison_soi": "HP를 X 회복합니다.",
-        "tactique_soi": "비용이 같은 크리처들의 능력 중 무작위로 X개를 얻습니다."
+        "tactique_soi": "비용이 같은 크리처들의 능력 중 무작위로 X개를 얻습니다.",
+        "enterrement": "각 플레이어는 자신의 덱 맨 위 카드 X장을 자신의 묘지로 보냅니다(부족한 카드마다 피로 피해)."
       },
       "cibles": {
         "all_enemies": "모든 적 유닛",

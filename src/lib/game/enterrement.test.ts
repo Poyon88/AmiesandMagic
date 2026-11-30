@@ -1,7 +1,9 @@
 // ENTERREMENT X — les X premières cartes du deck du joueur VISÉ partent dans son
 // cimetière ; chaque carte manquante inflige la fatigue au héros visé.
 import { describe, expect, it } from "vitest";
-import { applyAction, getCreatureTargets } from "./engine";
+import { applyAction, creatureNeedsTarget, getCreatureTargets, getSpellTargetSlots } from "./engine";
+import { creatureScopes, scopedDescTemplate, spellScopes } from "./target-scope";
+import { getSpellKeywordDesc } from "./spell-keywords";
 import { mkCard, mkInstance, mkState } from "./test-harness";
 import type { Capability, CardInstance, GameAction, GameState, KeywordInstance, KeywordMode, SpellKeywordInstance } from "./types";
 
@@ -163,5 +165,73 @@ describe("forme composée (filtrable)", () => {
   it("bord allié : son propre deck", () => {
     const st = lancer(etat(), sortCompose(1, {}, "ally"));
     expect(noms(st.players[0].graveyard).filter((n) => n.startsWith("P1-"))).toEqual(["P1-0"]);
+  });
+});
+
+describe("portée « A » — les deux joueurs", () => {
+  const fossoyeurA = (x: number, mode?: KeywordMode) => mkInstance(mkCard({
+    name: "Fossoyeur", mana_cost: 1, attack: 1, health: 1,
+    keywords: ["enterrement"] as never,
+    keyword_instances: [{ id: "enterrement", x, targetScope: "all", ...(mode ? { mode } : {}) }] as KeywordInstance[],
+  }));
+  const sortA = (amount: number) => mkInstance(mkCard({
+    name: "Fosse commune", card_type: "spell", mana_cost: 0, attack: null, health: null, keywords: [],
+    spell_keywords: [{ id: "enterrement", amount, targetScope: "all" }] as SpellKeywordInstance[],
+  }));
+
+  it("seule la portée « deux camps » est ouverte, en unité comme en action", () => {
+    expect(creatureScopes("enterrement")).toEqual(["all"]);
+    expect(spellScopes("enterrement")).toEqual(["all"]);
+  });
+
+  it("unité à l'entrée : chaque joueur enterre ses X premières cartes, sans rien désigner", () => {
+    const c = fossoyeurA(2);
+    expect(creatureNeedsTarget(c.card)).toBe(false);
+    const st = jouer(etat(), c);
+    expect(noms(st.players[0].graveyard)).toEqual(["P1-0", "P1-1"]);
+    expect(noms(st.players[1].graveyard)).toEqual(["P2-0", "P2-1"]);
+  });
+
+  it("une cible désignée par erreur ne restreint pas la portée", () => {
+    const st = jouer(etat(), fossoyeurA(1), "enemy_hero");
+    expect(st.players[0].graveyard).toHaveLength(1);
+    expect(st.players[1].graveyard).toHaveLength(1);
+  });
+
+  it("unité en fin de tour : les deux decks, pas seulement l'adversaire", () => {
+    const s = etat();
+    s.players[0].board.push(fossoyeurA(2, "end_of_turn"));
+    const st = applyAction(s, { type: "end_turn" } as GameAction);
+    expect(noms(st.players[0].graveyard)).toEqual(["P1-0", "P1-1"]);
+    expect(noms(st.players[1].graveyard)).toEqual(["P2-0", "P2-1"]);
+  });
+
+  it("action : aucun créneau de cible, les deux decks enterrés", () => {
+    const s = etat();
+    const sort = sortA(3);
+    expect(getSpellTargetSlots(sort.card)).toEqual([]);
+    s.players[0].hand.push(sort);
+    const st = applyAction(s, { type: "play_card", cardInstanceId: sort.instanceId } as GameAction);
+    expect(noms(st.players[0].graveyard).filter((n) => n.startsWith("P1-"))).toEqual(["P1-0", "P1-1", "P1-2"]);
+    expect(noms(st.players[1].graveyard)).toEqual(["P2-0", "P2-1", "P2-2"]);
+  });
+
+  it("deck trop court : la fatigue frappe chaque joueur pour SES manques", () => {
+    const s = etat(1);
+    s.players[0].deck.push(carte("P1-b"), carte("P1-c"));
+    const pv = s.players.map((p) => p.hero.hp);
+    const st = jouer(s, fossoyeurA(2));
+    expect(st.players[0].hero.hp).toBe(pv[0]);
+    expect(st.players[1].hero.hp).toBe(pv[1] - 1);
+  });
+
+  it("deux animations d'enterrement, une par joueur", () => {
+    const st = jouer(etat(), fossoyeurA(1));
+    expect((st.enterrementEvents ?? []).map((e) => e.ownerId).sort()).toEqual(st.players.map((p) => p.id).sort());
+  });
+
+  it("la description nomme les deux joueurs", () => {
+    expect(scopedDescTemplate("creature", "enterrement", "all")).toContain("Chaque joueur");
+    expect(getSpellKeywordDesc({ id: "enterrement", amount: 3, targetScope: "all" } as SpellKeywordInstance)).toContain("Chaque joueur place les 3 premières cartes");
   });
 });

@@ -2274,7 +2274,8 @@
         "renforcement": "+X/+Y a {cibles}.",
         "discipline": "Se todas as suas criaturas em jogo tiverem um custo de mesma paridade que o desta ação, +X/+Y a {cibles}.",
         "usurpation": "+X/+Y para {cibles} por cada carta do adversário que você jogou.",
-        "guerison": "Restaura X PV de {cibles} e do seu herói."
+        "guerison": "Restaura X PV de {cibles} e do seu herói.",
+        "enterrement": "Cada jogador coloca as X primeiras cartas do seu baralho no seu cemitério (fadiga por carta em falta)."
       },
       "creature": {
         "impact": "Inflige X de dano a {cibles}.",
@@ -2309,7 +2310,8 @@
         "usurpation_soi": "Ganha +X ATQ e +Y PV de forma permanente por cada carta do adversário que você jogou.",
         "silence_soi": "Perde todas as suas palavras-chave e seus atributos voltam aos valores originais.",
         "guerison_soi": "Recupera X PV.",
-        "tactique_soi": "Ganha X habilidades aleatórias de criaturas do mesmo custo."
+        "tactique_soi": "Ganha X habilidades aleatórias de criaturas do mesmo custo.",
+        "enterrement": "Cada jogador coloca as X primeiras cartas do seu baralho no seu cemitério (fadiga por carta em falta)."
       },
       "cibles": {
         "all_enemies": "todas as unidades inimigas",

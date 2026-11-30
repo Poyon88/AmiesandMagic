@@ -21,7 +21,7 @@ import ComposedMarker from '@/components/cards/ComposedMarker';
 import AllAlliesMarker from "@/components/cards/AllAlliesMarker";
 import type { Capability } from '@/lib/game/types';
 import type { SpellKeywordInstance, TokenTemplate } from '@/lib/game/types';
-import { SOI_ARIA_FR, TARGET_SCOPE_FR, composedScope, composedSoi, creatureScopes, porteeValide, scopeAriaLabel, spellKwScope } from "@/lib/game/target-scope";
+import { SOI_ARIA_FR, porteeLibelle, composedScope, composedSoi, creatureScopes, porteeValide, scopeAriaLabel, spellKwScope } from "@/lib/game/target-scope";
 import type { TargetScope } from "@/lib/game/types";
 import { keywordIconFor } from "@/lib/game/keyword-labels";
 import { formatRaces } from "@/lib/game/races";
@@ -462,7 +462,7 @@ export default function CardVisual({ card, loading, compact = false, imageUrl, o
                 : grantScope == null ? porteeValide(card!.keywordTargetScope?.[kw], creatureScopes(forgeKeywordId(kw))) : undefined;
               const isAllAllies = portee != null;
               const badgeColor = grantScope === "target" ? "#cfd8dc" : fac.color;
-              const scopeNote = grantScope === "all_allies" ? ` · ${t('detail_note_all_allies')}` : portee ? ` · ${TARGET_SCOPE_FR[portee]}` : "";
+              const scopeNote = grantScope === "all_allies" ? ` · ${t('detail_note_all_allies')}` : portee ? ` · ${porteeLibelle(portee, forgeKeywordId(kw))}` : "";
               return (
                 <div key={kw} title={`${displayName}${scopeNote}: ${displayDesc}`} style={{ order: ((card!.type === "Unité" || card!.type === "Objet") ? keywordDisplayOrder({ keywords: card!.keywords as never }, kw) : grantedKeywordDisplayOrder({ keywords: card!.keywords as never, spell_keywords: card!.spellKeywords ?? null }, kw)),
                   minWidth: 19 * s, height: 19 * s, borderRadius: 6 * s,

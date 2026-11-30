@@ -2274,7 +2274,8 @@
         "renforcement": "+X/+Y auf {cibles}.",
         "discipline": "Wenn alle Ihre Kreaturen im Spiel Kosten mit derselben Parität wie diese Aktion haben, +X/+Y auf {cibles}.",
         "usurpation": "{cibles} erhalten +X/+Y für jede gegnerische Karte, die Ihr gespielt habt.",
-        "guerison": "Stellt {cibles} und deinem Helden X LP wieder her."
+        "guerison": "Stellt {cibles} und deinem Helden X LP wieder her.",
+        "enterrement": "Jeder Spieler legt die obersten X Karten seines Decks auf seinen Friedhof (Erschöpfung pro fehlende Karte)."
       },
       "creature": {
         "impact": "Fügt {cibles} X Schaden zu.",
@@ -2309,7 +2310,8 @@
         "usurpation_soi": "Erhält dauerhaft +X ANG und +Y LP für jede gegnerische Karte, die Ihr gespielt habt.",
         "silence_soi": "Verliert alle Schlüsselwörter, und ihre Werte kehren auf den Ausgangswert zurück.",
         "guerison_soi": "Stellt X LP wieder her.",
-        "tactique_soi": "Erhält X zufällige Fähigkeiten von Kreaturen mit gleichen Kosten."
+        "tactique_soi": "Erhält X zufällige Fähigkeiten von Kreaturen mit gleichen Kosten.",
+        "enterrement": "Jeder Spieler legt die obersten X Karten seines Decks auf seinen Friedhof (Erschöpfung pro fehlende Karte)."
       },
       "cibles": {
         "all_enemies": "alle feindlichen Einheiten",

@@ -2274,7 +2274,8 @@
         "renforcement": "{cibles}に+X/+Y。",
         "discipline": "自分の場のクリーチャーがすべてこのアクションと同じ偶奇のコストを持つ場合、{cibles}に+X/+Y。",
         "usurpation": "あなたがプレイした相手のカード1枚につき、{cibles}に+X/+Yを与える。",
-        "guerison": "{cibles}と自分のヒーローのHPをX回復する。"
+        "guerison": "{cibles}と自分のヒーローのHPをX回復する。",
+        "enterrement": "各プレイヤーは自分のデッキの上からX枚を自分の墓地に置く（足りない1枚ごとに疲労）。"
       },
       "creature": {
         "impact": "{cibles}にXダメージを与える。",
@@ -2309,7 +2310,8 @@
         "usurpation_soi": "あなたがプレイした相手のカード1枚につき、永続的に+X ATKと+Y HPを得る。",
         "silence_soi": "すべてのキーワードを失い、ステータスが元の値に戻る。",
         "guerison_soi": "HPをX回復する。",
-        "tactique_soi": "同じコストのクリーチャーの能力からランダムにX個を得る。"
+        "tactique_soi": "同じコストのクリーチャーの能力からランダムにX個を得る。",
+        "enterrement": "各プレイヤーは自分のデッキの上からX枚を自分の墓地に置く（足りない1枚ごとに疲労）。"
       },
       "cibles": {
         "all_enemies": "すべての敵ユニット",

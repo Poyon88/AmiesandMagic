@@ -35,12 +35,20 @@ const TOUS_CAMPS: TargetScope[] = ["all_enemies", "all_allies", "all"];
  *  l'effet composé « Renvoyer en main », qui règle le camp. */
 const PORTEE_RESTREINTE: Record<string, TargetScope[]> = {
   remontee: ["all_enemies"],
+  // Enterrement (2026-11-30) : le « A » vise les DEUX JOUEURS — chacun enterre
+  // les X premières cartes de son deck. Pas de « tous les ennemis » : il n'y a
+  // qu'un adversaire, c'est déjà la forme ciblée.
+  enterrement: ["all"],
 };
+
+/** Capacités dont la portée « toutes » désigne des JOUEURS (leurs decks), pas
+ *  des unités : les deux héros, l'adversaire d'abord. */
+const PORTEE_JOUEURS = new Set<string>(["enterrement"]);
 
 /** Capacités qui ciblent une CARTE du cimetière, pas une créature en jeu :
  *  « toutes » n'y a pas de sens. Incinération vise un camp entier (son
  *  cimetière), pas une unité. */
-const SORTS_HORS_PORTEE = new Set<string>(["rappel", "exhumation", "incineration", "enterrement"]);
+const SORTS_HORS_PORTEE = new Set<string>(["rappel", "exhumation", "incineration"]);
 
 function campsDuType(t: SpellTargetType | undefined): TargetScope[] {
   switch (t) {
@@ -76,6 +84,7 @@ export function spellScopes(id: SpellKeywordId | string): TargetScope[] {
 const CREATURE_SCOPES: Record<string, TargetScope[]> = {
   impact: ["all_enemies"],
   remontee: PORTEE_RESTREINTE.remontee,
+  enterrement: PORTEE_RESTREINTE.enterrement,
   retour_differe: TOUS_CAMPS,
   devoration: TOUS_CAMPS,
   affaiblissement: ["all_enemies"],
@@ -150,6 +159,8 @@ export function ciblesDePortee(
   opponent: PlayerState,
   exclude?: string,
 ): string[] {
+  // Sentinelles relatives à `owner`, comme une cible héros désignée à la main.
+  if (PORTEE_JOUEURS.has(id)) return ["enemy_hero", "friendly_hero"];
   const ids = creaturesDePortee(scope, owner, opponent, exclude).map((c) => c.instanceId);
   if (PORTEE_AVEC_OBJETS.has(id)) {
     const camps = scope === "all_enemies" ? [opponent] : scope === "all_allies" ? [owner] : [opponent, owner];
@@ -165,6 +176,13 @@ export const TARGET_SCOPE_FR: Record<TargetScope, string> = {
   all_allies: "toutes les unités alliées",
   all: "toutes les unités",
 };
+
+/** Libellé d'une portée POUR UNE CAPACITÉ donnée : « les deux joueurs » quand
+ *  elle vise des joueurs (Enterrement), le libellé d'unités sinon. */
+export function porteeLibelle(scope: TargetScope, id?: string, t?: (key: string) => string | undefined): string {
+  if (id && PORTEE_JOUEURS.has(id)) return t?.("vocab.target_scope.joueurs") ?? "les deux joueurs";
+  return t?.(`vocab.target_scope.cibles.${scope}`) ?? TARGET_SCOPE_FR[scope];
+}
 
 /** Forme courte, pour les sélecteurs de la forge. */
 export const TARGET_SCOPE_SHORT_FR: Record<TargetScope | "target", string> = {
@@ -238,8 +256,9 @@ export function composedSoi(cap: Pick<Capability, "composed"> | null | undefined
 }
 
 /** Libellé lu par les lecteurs d'écran sur le « A ». */
-export function scopeAriaLabel(scope: TargetScope): string {
-  return TARGET_SCOPE_FR[scope].charAt(0).toUpperCase() + TARGET_SCOPE_FR[scope].slice(1);
+export function scopeAriaLabel(scope: TargetScope, id?: string): string {
+  const l = id && PORTEE_JOUEURS.has(id) ? "les deux joueurs" : TARGET_SCOPE_FR[scope];
+  return l.charAt(0).toUpperCase() + l.slice(1);
 }
 
 // ─── description : variante « toutes » ────────────────────────────────────
@@ -269,6 +288,8 @@ const DESC_TOUTES_COMMUNES: Record<string, string> = {
   domination: "Prend le contrôle de {cibles} de coût ≤ X, dans la limite des places.",
   domination_any: "Prend le contrôle de {cibles}, dans la limite des places.",
   benediction: "Soigne complètement {cibles}.",
+  // Portée « joueurs » : pas de {cibles}, la phrase nomme les deux decks.
+  enterrement: "Chaque joueur place les X premières cartes de son deck dans son cimetière (fatigue par carte manquante).",
 };
 
 /** Variantes « toutes » des mots-clés de SORT (repli FR). */

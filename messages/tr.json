@@ -2274,7 +2274,8 @@
         "renforcement": "{cibles} +X/+Y verir.",
         "discipline": "Oyundaki tüm yaratıklarınızın maliyeti bu aksiyonun maliyetiyle aynı paritedeyse {cibles} +X/+Y verir.",
         "usurpation": "Oynadığınız her rakip kartı için {cibles} +X/+Y verir.",
-        "guerison": "{cibles} ve kahramanınıza X CP yeniler."
+        "guerison": "{cibles} ve kahramanınıza X CP yeniler.",
+        "enterrement": "Her oyuncu destesindeki ilk X kartı kendi mezarlığına koyar (eksik her kart için yorgunluk)."
       },
       "creature": {
         "impact": "{cibles} X hasar verir.",
@@ -2309,7 +2310,8 @@
         "usurpation_soi": "Oynadığınız her rakip kartı başına kalıcı olarak +X ATK ve +Y CAN kazanır.",
         "silence_soi": "Tüm anahtar sözcüklerini kaybeder ve statları orijinal değerlerine döner.",
         "guerison_soi": "X CAN yeniler.",
-        "tactique_soi": "Aynı maliyetli yaratıkların yetenekleri arasından rastgele seçilen X yetenek kazanır."
+        "tactique_soi": "Aynı maliyetli yaratıkların yetenekleri arasından rastgele seçilen X yetenek kazanır.",
+        "enterrement": "Her oyuncu destesindeki ilk X kartı kendi mezarlığına koyar (eksik her kart için yorgunluk)."
       },
       "cibles": {
         "all_enemies": "tüm düşman birimleri",

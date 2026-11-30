@@ -32,7 +32,7 @@ import { SPRINGS, lent } from "@/lib/fx/overlayMotion";
 import { useCardText } from "./CardTextProvider";
 import { useVocab } from "@/i18n/useVocab";
 import DetailEnJeu from "@/components/cards/DetailEnJeu";
-import { SOI_ARIA_FR, TARGET_SCOPE_FR, composedScope, composedSoi, kwInstanceScope, kwInstanceSoi, scopeAriaLabel, spellKwScope } from "@/lib/game/target-scope";
+import { SOI_ARIA_FR, porteeLibelle, composedScope, composedSoi, kwInstanceScope, kwInstanceSoi, scopeAriaLabel, spellKwScope } from "@/lib/game/target-scope";
 import { keywordIconFor } from "@/lib/game/keyword-labels";
 import { emitImpact } from "@/lib/fx/impactFx";
 
@@ -966,7 +966,7 @@ function HandCard({
               const def = SPELL_KEYWORDS[spellKw.id];
               if (!def) return null;
               const porteeSk = spellKwScope(spellKw);
-              const displayTitle = vocab.spellKeywordLabel(spellKw) + (porteeSk ? ` · ${TARGET_SCOPE_FR[porteeSk]}` : "");
+              const displayTitle = vocab.spellKeywordLabel(spellKw) + (porteeSk ? ` · ${porteeLibelle(porteeSk, spellKw.id)}` : "");
               // Format centralisé (cf. getSpellKeywordBadgeValue) — couvre la
               // paire neutre amount+health de Déchainement X/Y.
               const valueText = getSpellKeywordBadgeValue(spellKw);
@@ -984,7 +984,7 @@ function HandCard({
               }}>
                 <span style={{ position: "relative", display: "inline-flex", alignItems: "center", justifyContent: "center", width: 20, height: 20, flexShrink: 0 }}>
                   <KeywordIcon symbol={SPELL_KEYWORD_SYMBOLS[spellKw.id] || "✦"} size={20} keyword={spellKey} fill mode={spellKw.delay ? "delay" : "spell"} singulier={spellKw.singulier} />
-                  {porteeSk && <AllAlliesMarker size={8} color={keywordModeColor(spellKw.delay ? "delay" : "spell")} label={scopeAriaLabel(porteeSk)} />}
+                  {porteeSk && <AllAlliesMarker size={8} color={keywordModeColor(spellKw.delay ? "delay" : "spell")} label={scopeAriaLabel(porteeSk, spellKw.id)} />}
                 </span>
                 {valueText && <span style={{
                   fontSize: 12, fontWeight: 900, color: keywordModeColor(spellKw.delay ? "delay" : "spell") ?? "#fff",

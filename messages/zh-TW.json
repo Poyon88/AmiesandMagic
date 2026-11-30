@@ -2274,7 +2274,8 @@
         "renforcement": "{cibles}獲得 +X/+Y。",
         "discipline": "若你場上所有生物的費用與此行動的費用奇偶性相同,{cibles}獲得 +X/+Y。",
         "usurpation": "你每打出一張對手的牌,{cibles}便獲得 +X/+Y。",
-        "guerison": "為{cibles}和你的英雄恢復 X 點生命值。"
+        "guerison": "為{cibles}和你的英雄恢復 X 點生命值。",
+        "enterrement": "每位玩家將各自牌組頂端的 X 張牌放入各自的墓地（每缺少一張牌就受到疲勞傷害）。"
       },
       "creature": {
         "impact": "對{cibles}造成 X 點傷害。",
@@ -2309,7 +2310,8 @@
         "usurpation_soi": "你每打出一張對手的牌,便永久獲得 +X 攻擊與 +Y 生命。",
         "silence_soi": "失去所有關鍵字,數值恢復為原始值。",
         "guerison_soi": "恢復 X 點生命。",
-        "tactique_soi": "從費用相同的生物能力中隨機獲得 X 個能力。"
+        "tactique_soi": "從費用相同的生物能力中隨機獲得 X 個能力。",
+        "enterrement": "每位玩家將各自牌組頂端的 X 張牌放入各自的墓地（每缺少一張牌就受到疲勞傷害）。"
       },
       "cibles": {
         "all_enemies": "所有敵方單位",

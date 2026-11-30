@@ -2274,7 +2274,8 @@
         "renforcement": "+X/+Y dla {cibles}.",
         "discipline": "Jeśli wszystkie twoje stworzenia w grze mają koszt o takiej samej parzystości jak koszt tej akcji, +X/+Y dla {cibles}.",
         "usurpation": "+X/+Y dla {cibles} za każdą kartę przeciwnika, którą zagrałeś.",
-        "guerison": "Przywraca X PV {cibles} i twojemu bohaterowi."
+        "guerison": "Przywraca X PV {cibles} i twojemu bohaterowi.",
+        "enterrement": "Każdy gracz umieszcza X górnych kart swojej talii na swoim cmentarzu (zmęczenie za każdą brakującą kartę)."
       },
       "creature": {
         "impact": "Zadaje X obrażeń {cibles}.",
@@ -2309,7 +2310,8 @@
         "usurpation_soi": "Zyskuje na stałe +X ATK i +Y PV za każdą zagraną przez ciebie kartę przeciwnika.",
         "silence_soi": "Traci wszystkie swoje słowa kluczowe, a jego statystyki wracają do wartości początkowych.",
         "guerison_soi": "Odzyskuje X PV.",
-        "tactique_soi": "Zyskuje X losowych zdolności spośród zdolności stworów o tym samym koszcie."
+        "tactique_soi": "Zyskuje X losowych zdolności spośród zdolności stworów o tym samym koszcie.",
+        "enterrement": "Każdy gracz umieszcza X górnych kart swojej talii na swoim cmentarzu (zmęczenie za każdą brakującą kartę)."
       },
       "cibles": {
         "all_enemies": "wszystkie jednostki wroga",

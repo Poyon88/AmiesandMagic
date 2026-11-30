@@ -2274,7 +2274,8 @@
         "renforcement": "+X/+Y to {cibles}.",
         "discipline": "If all your creatures in play have a cost of the same parity as this action's cost, +X/+Y to {cibles}.",
         "usurpation": "+X/+Y to {cibles} for each opponent's card you have played.",
-        "guerison": "Restores X HP to {cibles} and to your hero."
+        "guerison": "Restores X HP to {cibles} and to your hero.",
+        "enterrement": "Each player puts the top X cards of their deck into their graveyard (fatigue for each missing card)."
       },
       "creature": {
         "impact": "Deals X damage to {cibles}.",
@@ -2309,7 +2310,8 @@
         "usurpation_soi": "Permanently gains +X ATK and +Y HP for each opponent's card you have played.",
         "silence_soi": "Loses all its keywords and its stats revert to their original values.",
         "guerison_soi": "Recovers X HP.",
-        "tactique_soi": "Gains X random abilities taken from creatures of the same cost."
+        "tactique_soi": "Gains X random abilities taken from creatures of the same cost.",
+        "enterrement": "Each player puts the top X cards of their deck into their graveyard (fatigue for each missing card)."
       },
       "cibles": {
         "all_enemies": "all enemy units",

@@ -802,6 +802,7 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Enterrement X place les X premières cartes du deck du joueur visé dans son cimetière, en partant du dessus.
 - Vous choisissez le joueur visé en désignant un héros : l'adversaire ou vous-même.
 - Quand aucun choix n'est possible (par exemple en fin de tour), c'est l'adversaire qui est visé.
+- Un Enterrement X marqué « A » ne désigne personne : chaque joueur enterre les X premières cartes de son propre deck, l'adversaire d'abord. La fatigue s'applique à chacun pour ses propres cartes manquantes.
 - Si le deck visé contient moins de X cartes, chaque carte manquante inflige la fatigue à son héros, comme une pioche à vide, avec des dégâts croissants.
 - Une carte enterrée n'a jamais été en jeu : ses effets « à la mort » ne se déclenchent pas.
 - Une carte enterrée dotée d'un effet « fin de tour, au cimetière » le déclenche à partir de la prochaine fin de tour de son propriétaire.

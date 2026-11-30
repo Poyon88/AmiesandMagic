@@ -6247,7 +6247,12 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
     // Enterrement X : les X premières cartes du deck du joueur visé (héros
     // cliqué, ou camp de l'unité cliquée) partent dans son cimetière.
     if (hasKwOnPlay(cardInstance, "enterrement")) {
-      resolveEnterrement(incinerationVictim(action.targetInstanceId, player, opponent), getKwX(cardInstance, "enterrement", undefined, 1));
+      // Portée « toutes » : les deux joueurs, l'adversaire d'abord.
+      const porteeEnt = porteeOnPlay(cardInstance.card, "enterrement");
+      const viseesEnt = porteeEnt ? ciblesDePortee("enterrement", porteeEnt, player, opponent) : [action.targetInstanceId];
+      for (const tid of viseesEnt) {
+        resolveEnterrement(incinerationVictim(tid, player, opponent), getKwX(cardInstance, "enterrement", undefined, 1));
+      }
     }
 
     // Retour différé : l'unité ciblée repart sous le deck de son propriétaire.

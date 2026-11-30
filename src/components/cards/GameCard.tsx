@@ -71,7 +71,7 @@ import CompagnonsNames from "./CompagnonsNames";
 import { designatedCardIds } from "@/lib/game/tuteur";
 import TokenNames from "./TokenNames";
 import { tokenCardsForKeyword, tokenCardsForComposed } from "@/lib/game/token-preview";
-import { SOI_ARIA_FR, TARGET_SCOPE_FR, composedScope, composedSoi, kwInstanceScope, kwInstanceSoi, scopeAriaLabel, spellKwScope } from "@/lib/game/target-scope";
+import { SOI_ARIA_FR, porteeLibelle, composedScope, composedSoi, kwInstanceScope, kwInstanceSoi, scopeAriaLabel, spellKwScope } from "@/lib/game/target-scope";
 import { keywordIconFor } from "@/lib/game/keyword-labels";
 import type { Tone } from "@/components/card/CardCounters";
 
@@ -500,7 +500,7 @@ export default function GameCard({
               const isAllAllies = portee != null;
               const grantSuffix = grantScope === "all_allies" ? " · conférée à tous les alliés"
                 : grantScope === "target" ? " · conférée à la cible"
-                : portee ? ` · ${TARGET_SCOPE_FR[portee]}` : "";
+                : portee ? ` · ${porteeLibelle(portee, kw)}` : "";
               const displayTitle = baseTitle + grantSuffix;
               const hasImg = !!iconOverrides[keywordIconFor(kw, entry.instance).keyword];
               const modeColor = keywordModeColor(mode);
@@ -517,7 +517,7 @@ export default function GameCard({
                   <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 33 * icoS, height: 33 * icoS, flexShrink: 0 }}>
                     <KeywordIcon {...keywordIconFor(kw, entry.instance)} size={33 * icoS} fill mode={mode} singulier={entry.singulier} />
                   </span>
-                  {portee && <AllAlliesMarker size={13 * icoS} color={modeColor} label={scopeAriaLabel(portee)} />}
+                  {portee && <AllAlliesMarker size={13 * icoS} color={modeColor} label={scopeAriaLabel(portee, kw)} />}
                   {kwInstanceSoi(instance ?? card.keyword_instances?.find((k) => k.id === kw)) && <AllAlliesMarker letter="S" size={13 * icoS} color={modeColor} label={SOI_ARIA_FR} />}
                 </span>
                 {keywordBadgeValue(kw, x, instance) != null && <span style={{ fontSize: 15 * s, fontWeight: 900, color: modeColor ?? "#fff", fontFamily: "'Cinzel',serif", textShadow: `0 0 3px ${modeColor ?? accentColor}, ${TEXT_CONTRAST_HALO}`, marginLeft: 1 * s }}>{keywordBadgeValue(kw, x, instance)}</span>}
@@ -533,7 +533,7 @@ export default function GameCard({
               // dropping a single icon is better than crashing the whole card.
               if (!def) return null;
               const porteeSk = spellKwScope(spellKw);
-              const displayTitle = vocab.spellKeywordLabel(spellKw) + (porteeSk ? ` · ${TARGET_SCOPE_FR[porteeSk]}` : "");
+              const displayTitle = vocab.spellKeywordLabel(spellKw) + (porteeSk ? ` · ${porteeLibelle(porteeSk, spellKw.id)}` : "");
               // Format centralisé (signe ±X/±Y d'après le libellé, paire
               // neutre amount+health de Déchainement, repli legacy Invocation).
               const valueText = getSpellKeywordBadgeValue(spellKw);
@@ -551,7 +551,7 @@ export default function GameCard({
               }}>
                 <span style={{ position: "relative", display: "inline-flex", alignItems: "center", justifyContent: "center", width: 33 * icoS, height: 33 * icoS, flexShrink: 0 }}>
                   <KeywordIcon symbol={SPELL_KEYWORD_SYMBOLS[spellKw.id] || "✦"} size={33 * icoS} keyword={spellKey} fill mode={spellKw.delay ? "delay" : "spell"} singulier={spellKw.singulier} />
-                  {porteeSk && <AllAlliesMarker size={13 * icoS} color={keywordModeColor(spellKw.delay ? "delay" : "spell")} label={scopeAriaLabel(porteeSk)} />}
+                  {porteeSk && <AllAlliesMarker size={13 * icoS} color={keywordModeColor(spellKw.delay ? "delay" : "spell")} label={scopeAriaLabel(porteeSk, spellKw.id)} />}
                 </span>
                 {valueText && <span style={{
                   fontSize: 15 * s, fontWeight: 900, color: keywordModeColor(spellKw.delay ? "delay" : "spell") ?? "#fff",
