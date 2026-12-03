@@ -1112,6 +1112,12 @@
       "perY": 0,
       "n": 0
     },
+    "pacte_du_demon": {
+      "base": 1.4,
+      "perX": 3,
+      "perY": 0,
+      "n": 0
+    },
     "canon": {
       "base": 1.4,
       "perX": 3.4,

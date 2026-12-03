@@ -169,6 +169,7 @@ export type Keyword =
   // +X/+X PERMANENT à la créature contre X PV de son propriétaire, si le héros
   // reste à 1 PV minimum ; sinon rien (multi-trigger, perte directe).
   | "lien_du_sang"
+  | "pacte_du_demon"
   // +X/+X aux créatures en main de la même faction que la source (multi-trigger)
   | "entrainement"
   // Polymorphic — +X/+Y PERMANENT à la 1re créature du DECK du propriétaire en
@@ -1493,6 +1494,13 @@ export interface CardInstance {
    *  premier recalcul d'aura. */
   devorationATKBonus: number;
   devorationPVBonus: number;
+  /** PACTE DU DÉMON X : instanceId du Démon de la MAIN lié à l'entrée en jeu,
+   *  et +X/+X reçu en échange. Le lien se VALIDE à chaque recalcul d'aura
+   *  (cf. `equippedToInstanceId`) : dès que ce Démon n'est plus dans la main du
+   *  contrôleur, les deux champs tombent et le bonus est retiré — blessures
+   *  conservées, la créature peut donc en mourir. */
+  pacteDemonId?: string;
+  pacteBonus?: number;
   // Persécution X: damage to hero on attack
   persecutionX: number;
   // Riposte X: counter-damage
@@ -1514,6 +1522,10 @@ export interface CardInstance {
   // in the deck / hand. Used by triggers like Instinct de meute that
   // need to know "did this die during the current turn?".
   diedOnTurn: number | null;
+  /** DÉVORÉE (Dévoration) : posé à l'instant où elle est tuée. Elle meurt
+   *  normalement (effets « à la mort ») mais quitte la partie au lieu de
+   *  rejoindre le cimetière, et ne ressuscite pas. */
+  devoree?: boolean;
   // Cycle éternel: flag for auto-play when drawn
   cycleEternelAutoPlay: boolean;
   /** INFESTATION : copie mélangée au deck par Infestation X. Piochée, elle est
@@ -1911,6 +1923,10 @@ export interface PlayerState {
    *  hash de synchro comme tout champ de PlayerState. Optionnel : les snapshots
    *  d'avant l'ajout ne le portent pas (lire avec `?? 0`). */
   espritDeCorpsDeclenchements?: number;
+  /** Unités de ce joueur mortes SANS rejoindre le cimetière (dévorées), pour
+   *  « un allié est mort ce tour » (Instinct de meute). Seul le tour courant
+   *  est conservé. Optionnel : absent des snapshots antérieurs. */
+  mortsHorsCimetiere?: Array<{ turn: number; faction: string | null }>;
   /** @deprecated Ancien compteur (créatures jouées par clan), plus lu ni écrit :
    *  gardé pour les snapshots `match_state` qui le portent encore. */
   espritDeCorpsPlayed?: Record<string, number>;

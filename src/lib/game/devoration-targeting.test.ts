@@ -66,7 +66,9 @@ describe("Dévoration — absorption des stats", () => {
     // Les bonus vivent dans des champs DÉDIÉS : recalculateAuras rebâtit
     // currentAttack depuis la base et effacerait un simple `+=`.
     expect([src.devorationATKBonus, src.devorationPVBonus]).toEqual([3, 5]);
-    expect(st.players[1].graveyard.map((c) => c.card.name)).toContain("Ennemi");
+    // Dévorée : elle quitte le plateau ET la partie, sans passer au cimetière.
+    expect(st.players[1].board).toHaveLength(0);
+    expect(st.players[1].graveyard).toHaveLength(0);
   });
 
   it("dévorer un ALLIÉ désigné fonctionne aussi (sacrifice assumé)", () => {
@@ -80,7 +82,55 @@ describe("Dévoration — absorption des stats", () => {
     });
 
     expect(sur(st).currentAttack).toBe(6); // 4 + 2
-    expect(st.players[0].graveyard.map((c) => c.card.name)).toContain("Allié");
+    expect(st.players[0].board.map((c) => c.card.name)).toEqual(["Ancêtre"]);
+    expect(st.players[0].graveyard).toHaveLength(0);
+  });
+});
+
+// Arbitrage du 2026-11-30 : une unité dévorée MEURT (ses effets « à la mort »
+// jouent, elle compte comme morte ce tour) mais son corps est RETIRÉ DE LA
+// PARTIE — il n'entre pas au cimetière et rien ne l'en ramène.
+describe("Dévoration — la victime quitte la partie", () => {
+  const devorer = (victime: ReturnType<typeof mkInstance>, camp: 0 | 1 = 1) => {
+    const s = mkState();
+    s.players[camp].board.push(victime);
+    const a = ancetre();
+    s.players[0].hand.push(a);
+    return applyAction(s, { type: "play_card", cardInstanceId: a.instanceId, targetInstanceId: victime.instanceId });
+  };
+  const partout = (st: GameState, nom: string) => st.players.flatMap((p) =>
+    [...p.board, ...p.hand, ...p.deck, ...p.graveyard]).filter((c) => c.card.name === nom);
+
+  it("ses effets « à la mort » se déclenchent quand même", () => {
+    const st = devorer(mkInstance(mkCard({ name: "Bombe", attack: 2, health: 2, keywords: ["malefice"] as never })));
+    // Maléfice à la mort (dégâts = son ATK, 2) : l'Ancêtre (4/4 + 2/2 = 6 PV) en prend 2.
+    expect(sur(st).currentHealth).toBe(4);
+    expect(partout(st, "Bombe")).toHaveLength(0);
+  });
+
+  it("Résurrection ne la ramène pas", () => {
+    const st = devorer(mkInstance(mkCard({ name: "Phénix", attack: 2, health: 2, keywords: ["resurrection"] as never })));
+    expect(partout(st, "Phénix")).toHaveLength(0);
+  });
+
+  it("Cycle éternel ne la remet pas dans le deck", () => {
+    const st = devorer(mkInstance(mkCard({ name: "Cyclique", attack: 2, health: 2, keywords: ["cycle_eternel"] as never })));
+    expect(partout(st, "Cyclique")).toHaveLength(0);
+  });
+
+  it("un allié dévoré compte comme mort ce tour (Instinct de meute)", () => {
+    const s = mkState();
+    const allie = mkInstance(mkCard({ name: "Allié", attack: 2, health: 3, faction: "Meute" as never }));
+    s.players[0].board.push(allie);
+    const a = ancetre();
+    const loup = mkInstance(mkCard({ name: "Loup", mana_cost: 1, attack: 1, health: 1, faction: "Meute" as never,
+      keywords: ["instinct_de_meute"] as never, effect_text: "Instinct de meute 2" }));
+    s.players[0].hand.push(a, loup);
+    s.players[0].mana = 20;
+    let st = applyAction(s, { type: "play_card", cardInstanceId: a.instanceId, targetInstanceId: allie.instanceId });
+    st = applyAction(st, { type: "play_card", cardInstanceId: loup.instanceId });
+    const l = st.players[0].board.find((c) => c.card.name === "Loup")!;
+    expect(l.currentAttack).toBeGreaterThan(1);
   });
 });
 
@@ -97,7 +147,8 @@ describe("Dévoration — le repli AU HASARD ne mange jamais son camp", () => {
       const st = applyAction(s, { type: "play_card", cardInstanceId: a.instanceId });
 
       expect(st.players[0].graveyard, `graine ${seed}`).toHaveLength(0);
-      expect(st.players[1].graveyard.map((c) => c.card.name)).toEqual(["Ennemi"]);
+      expect(st.players[1].graveyard).toHaveLength(0);
+      expect(st.players[1].board, `graine ${seed}`).toHaveLength(0); // l'ennemie a été dévorée
     }
   });
 
@@ -129,7 +180,7 @@ describe("Dévoration composée — une unité de la main adverse", () => {
     }] as unknown as Capability[],
   }));
 
-  it("la victime quitte la main pour le cimetière et la source absorbe ses stats", () => {
+  it("la victime quitte la main et la partie (pas de cimetière), la source absorbe ses stats", () => {
     const s0 = mkState();
     const proie = mkInstance(mkCard({ name: "Proie", attack: 3, health: 5 }));
     s0.players[1].hand = [proie, mkInstance(mkCard({ name: "Sort", card_type: "spell", attack: null, health: null }))];
@@ -140,7 +191,7 @@ describe("Dévoration composée — une unité de la main adverse", () => {
     const s = applyAction(s0, { type: "play_card", cardInstanceId: carte.instanceId });
 
     expect(s.players[1].hand.map((c) => c.card.name)).toEqual(["Sort"]);
-    expect(s.players[1].graveyard.map((c) => c.card.name)).toContain("Proie");
+    expect(s.players[1].graveyard).toHaveLength(0);
     const source = s.players[0].board.find((c) => c.card.name === "Rabatteuse")!;
     expect([source.currentAttack, source.currentHealth, source.maxHealth]).toEqual([4, 6, 6]);
     // La victime est signalée pour être MONTRÉE : elle sort d'une zone cachée.

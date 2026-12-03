@@ -470,6 +470,10 @@
         "label": "Blood Bond X",
         "desc": "Gains +X/+X and you lose X HP, if your HP allows it."
       },
+      "pacte_du_demon": {
+        "label": "Demon Pact X",
+        "desc": "If you have a Demon in hand: +X/+X while it stays there. It loses as much HP as this unit takes in damage."
+      },
       "esprit_de_corps": {
         "label": "Camaraderie",
         "desc": "Gains +1 ATK or +1 HP at random for each Camaraderie you have already triggered."
@@ -1426,6 +1430,8 @@
       "Elfes Corrompus": "Corrupted Elves",
       "Araignées Géantes": "Giant Spiders",
       "Démons": "Demons",
+      "Rejetons du Néant": "Spawn of the Void",
+      "Bêtes Abyssales": "Abyssal Beasts",
       "Orcs": "Orcs",
       "Gobelins": "Goblins",
       "Trolls": "Trolls",
@@ -2073,6 +2079,22 @@
         "all": "all Demons",
         "upto": "up to {n} Demons"
       },
+      "Rejetons du Néant": {
+        "def": "the Spawn of the Void",
+        "bare": "Spawn of the Void",
+        "de": "of the Spawn of the Void",
+        "one": "a Spawn of the Void",
+        "all": "all Spawn of the Void",
+        "upto": "up to {n} Spawn of the Void"
+      },
+      "Bêtes Abyssales": {
+        "def": "the Abyssal Beast",
+        "bare": "Abyssal Beast",
+        "de": "of the Abyssal Beast",
+        "one": "an Abyssal Beast",
+        "all": "all Abyssal Beasts",
+        "upto": "up to {n} Abyssal Beasts"
+      },
       "Orcs": {
         "def": "the Orc",
         "bare": "Orc",
@@ -2264,6 +2286,7 @@
         "domination": "Takes control of {cibles} with cost ≤ X, as space allows.",
         "domination_any": "Takes control of {cibles}, up to the available slots.",
         "benediction": "Fully heals {cibles}.",
+        "enterrement": "Each player puts the top X cards of their deck into their graveyard (fatigue for each missing card).",
         "poison": "Poisons {cibles}: they lose 1 HP at the end of each turn.",
         "peste": "Plagues {cibles}: each loses 1 HP at the end of its turn, and its Plague spreads to another unit when it dies.",
         "siphon": "Deals X damage to {cibles} and heals your hero for X per unit hit.",
@@ -2274,8 +2297,7 @@
         "renforcement": "+X/+Y to {cibles}.",
         "discipline": "If all your creatures in play have a cost of the same parity as this action's cost, +X/+Y to {cibles}.",
         "usurpation": "+X/+Y to {cibles} for each opponent's card you have played.",
-        "guerison": "Restores X HP to {cibles} and to your hero.",
-        "enterrement": "Each player puts the top X cards of their deck into their graveyard (fatigue for each missing card)."
+        "guerison": "Restores X HP to {cibles} and to your hero."
       },
       "creature": {
         "impact": "Deals X damage to {cibles}.",
@@ -2288,6 +2310,7 @@
         "domination": "Takes control of {cibles} with cost ≤ X, as space allows.",
         "domination_any": "Takes control of {cibles}, up to the available slots.",
         "benediction": "Fully heals {cibles}.",
+        "enterrement": "Each player puts the top X cards of their deck into their graveyard (fatigue for each missing card).",
         "neutralisation": "While it is in play, {cibles} are paralyzed and their abilities have no effect.",
         "malediction": "Curses {cibles} with cost ≤ X: they are exiled at the end of the opponent's next turn.",
         "malediction_any": "Curses {cibles}: they are exiled at the end of the next enemy turn.",
@@ -2310,8 +2333,7 @@
         "usurpation_soi": "Permanently gains +X ATK and +Y HP for each opponent's card you have played.",
         "silence_soi": "Loses all its keywords and its stats revert to their original values.",
         "guerison_soi": "Recovers X HP.",
-        "tactique_soi": "Gains X random abilities taken from creatures of the same cost.",
-        "enterrement": "Each player puts the top X cards of their deck into their graveyard (fatigue for each missing card)."
+        "tactique_soi": "Gains X random abilities taken from creatures of the same cost."
       },
       "cibles": {
         "all_enemies": "all enemy units",
@@ -3410,6 +3432,7 @@
     "activation_learned": "Cast {name}",
     "mutation_button": "Mutate",
     "mutation_button_title": "Mutation: transform this card (free, once only)",
+    "pacte_lie_title": "Demon Pact: this Demon takes the damage dealt to one of your units. If it leaves your hand, that unit loses its bonus.",
     "mutation_discover": "Mutation — Discovery {n}/2",
     "mutation_discover_subtitle": "Choose a common creature costing {x}",
     "mutation_pick_ability": "Mutation — Ability {n}/2",

@@ -9,7 +9,9 @@ import { labelUnite, sortGenerable } from '@/lib/card-engine/brief-generator';
 
 // POST /api/forge/brief-chat — ADMIN — un tour du chat de la Création assistée.
 //
-// Entrée  : { messages: [{ role: 'user'|'assistant', content }], brief }
+// Entrée  : { messages: [{ role: 'user'|'assistant', content, images? }], brief }
+//           images (messages de l'auteur) : [{ mime, data }] en base64 — des
+//           captures d'écran le plus souvent, que Claude lit avec le texte.
 // Sortie  : { message, brief, done, warnings }
 //
 // Claude interprète les réponses libres de l'auteur et tient à jour le brief
@@ -80,6 +82,23 @@ const FORMAT = `Réponds UNIQUEMENT par un objet JSON valide, sans backticks :
 }
 Le "brief" est TOUJOURS complet (reprends tout ce qui est déjà acquis, laisse vide ce qui n'est pas encore demandé). N'invente jamais d'id : si l'auteur cite une capacité, une race ou un clan absent des listes, propose l'équivalent le plus proche et demande confirmation.`;
 
+const MIMES_IMAGE = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif']);
+const IMAGES_PAR_MESSAGE = 4;
+/** ≈ 3,7 Mo d'image : au-delà, la requête dépasserait la limite de l'hébergeur. */
+const TAILLE_MAX_BASE64 = 5_000_000;
+
+type MessageRecu = { role: string; content: string; images?: unknown };
+type Bloc = { type: 'text'; text: string } | { type: 'image'; source: { type: 'base64'; media_type: string; data: string } };
+
+/** Images valides d'un message de l'auteur (les autres sont écartées). */
+function imagesValides(m: MessageRecu): { mime: string; data: string }[] {
+  if (m.role !== 'user' || !Array.isArray(m.images)) return [];
+  return (m.images as { mime?: unknown; data?: unknown }[])
+    .filter((i): i is { mime: string; data: string } => typeof i?.mime === 'string' && MIMES_IMAGE.has(i.mime)
+      && typeof i.data === 'string' && i.data.length > 0 && i.data.length <= TAILLE_MAX_BASE64 && /^[A-Za-z0-9+/=]+$/.test(i.data))
+    .slice(0, IMAGES_PAR_MESSAGE);
+}
+
 export async function POST(request: Request) {
   const auth = await requireAdmin();
   if (auth.error) return auth.error;
@@ -87,9 +106,19 @@ export async function POST(request: Request) {
 
   const body = await request.json().catch(() => ({}));
   const messages = (Array.isArray(body?.messages) ? body.messages : [])
-    .filter((m: { role?: string; content?: unknown }) => (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content.trim())
+    .filter((m: { role?: string; content?: unknown; images?: unknown }) => (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string'
+      && (m.content.trim() || imagesValides(m as MessageRecu).length > 0))
     .slice(-40)
-    .map((m: { role: string; content: string }) => ({ role: m.role, content: m.content.slice(0, 6000) }));
+    .map((m: MessageRecu) => {
+      const images = imagesValides(m);
+      const texte = m.content.slice(0, 6000).trim() || '(image jointe, sans commentaire)';
+      if (!images.length) return { role: m.role, content: texte };
+      const blocs: Bloc[] = [
+        ...images.map((i): Bloc => ({ type: 'image', source: { type: 'base64', media_type: i.mime, data: i.data } })),
+        { type: 'text', text: texte },
+      ];
+      return { role: m.role, content: blocs };
+    });
   if (!messages.length || messages[0].role !== 'user') {
     return NextResponse.json({ error: 'La conversation doit commencer par un message de l\'auteur' }, { status: 400 });
   }
@@ -100,6 +129,8 @@ export async function POST(request: Request) {
   const system = `Tu es l'assistant de création de cartes de la forge d'« Armies of Legends », un CCG médiéval-fantastique. Tu recueilles le BRIEF d'un lot de cartes que l'outil créera ensuite SEUL : le code choisit les capacités selon le brief et les équilibre au barème, Claude écrira les noms et textes. Ton rôle se limite au brief.
 
 Le premier message de l'interface (déjà affiché à l'auteur) lui a demandé de décrire le lot (périmètre). Enchaîne à partir de sa réponse.
+
+L'auteur peut JOINDRE DES IMAGES à ses messages (captures d'écran le plus souvent : un tableau de cartes manquantes, une carte existante, une liste). Lis-les attentivement et tiens-en compte comme d'une réponse écrite : reporte dans le brief ce qu'elles disent (nombres, coûts, types, noms) et dis en une phrase ce que tu en as retenu. Si une image est illisible ou ambiguë, demande une précision plutôt que de deviner.
 
 ${QUESTIONS}
 

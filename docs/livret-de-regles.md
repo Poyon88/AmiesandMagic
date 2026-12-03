@@ -375,6 +375,7 @@ Nom de la capacité, type de carte qui peut la porter, effet. X et Y sont les va
 - **Discipline +X/+Y** (unité et action) — Si tous les coûts de votre plateau ont la parité du sien, donne +X/+Y permanent à une autre unité alliée ciblée.
   - sur une action : Si toutes vos créatures en jeu ont un coût de même parité que celui de cette action, +X/+Y à une créature alliée ciblée.
 - **Lien du sang X** (unité) — Gagne +X/+X et vous perdez X PV, si vos PV le permettent.
+- **Pacte du Démon X** (unité) — Si vous avez un Démon en main : +X/+X tant qu'il y reste. Il perd autant de PV que cette unité subit de dégâts.
 - **Usurpation +X/+Y** (unité et action) — Donne +X/+Y permanent à une autre unité alliée ciblée par carte adverse que vous avez jouée.
   - sur une action : +X/+Y à une créature alliée ciblée par carte adverse que vous avez jouée.
 - **Esprit de corps** (unité) — Gagne +1 ATK ou +1 PV au hasard par Esprit de corps que vous avez déjà déclenché.
@@ -690,12 +691,13 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 **Dévoration**
 - À l'entrée en jeu, vous choisissez l'unité dévorée ; vous pouvez désigner une unité ennemie ou l'une de vos propres unités.
 - L'unité dévorée est détruite et l'unité qui dévore gagne définitivement son ATK et ses PV du moment (bonus compris).
-- L'unité dévorée meurt normalement : ses effets « à la mort » se déclenchent.
+- L'unité dévorée meurt : ses effets « à la mort » se déclenchent et elle compte comme morte ce tour.
+- L'unité dévorée ne va pas au cimetière : elle est retirée de la partie. Résurrection, Cycle éternel et les effets qui reprennent une unité au cimetière ne la ramènent pas.
 - Quand aucune cible n'est désignée, la victime est tirée au hasard parmi les unités ennemies uniquement ; sans unité ennemie en jeu, personne n'est dévoré.
 - Une unité ne peut pas se dévorer elle-même.
 - Dévoration tue l'unité visée et ajoute définitivement son ATK et ses PV du moment (bonus compris) à l'unité qui dévore.
 - Une Dévoration portée par une action ne détruit rien, faute d'unité pour absorber.
-- Une Dévoration qui vise une unité en main ou dans un deck l'envoie au cimetière de son propriétaire, sans déclencher ses effets « à la mort » ; l'unité qui dévore gagne son ATK et ses PV.
+- Une Dévoration qui vise une unité en main ou dans un deck la retire de la partie, sans déclencher ses effets « à la mort » ; l'unité qui dévore gagne son ATK et ses PV.
 - Une Dévoration qui vise une unité d'un cimetière la retire de la partie ; l'unité qui dévore gagne l'ATK et les PV inscrits sur la carte.
 - Hors du terrain, Dévoration ne prend que des unités : sans unité dans la zone visée, rien ne se passe.
 
@@ -808,6 +810,15 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Une carte enterrée dotée d'un effet « fin de tour, au cimetière » le déclenche à partir de la prochaine fin de tour de son propriétaire.
 - Une copie d'Infestation X ou une carte de Cycle éternel enterrée n'est jamais invoquée.
 - Un effet d'enterrement qui précise un filtre (race, capacité portée, type de carte…) prend les X premières cartes du deck qui y répondent, où qu'elles se trouvent ; s'il en manque, aucune fatigue n'est infligée.
+
+**Pacte du Démon X**
+- À l'entrée en jeu (ou à l'autre déclencheur choisi pour la carte), si vous avez au moins une unité Démon en main, l'une d'elles est liée au hasard et l'unité gagne +X/+X. Une action ne compte pas, même de race Démons.
+- Sans Démon en main à ce moment-là, rien ne se passe. Un pacte déjà noué ne se noue pas une seconde fois.
+- Chaque fois que l'unité subit des dégâts, le Démon lié, s'il est encore dans votre main, perd autant de PV : le coup entier, après Résistance ou Armure, même s'il dépasse les PV restants de l'unité. Le Poison et la Peste comptent.
+- Un Démon lié qui tombe à 0 PV part au cimetière sans déclencher ses effets de mort. Sinon, il garde ses blessures quand il est joué.
+- Dès que le Démon lié quitte votre main (joué, défaussé, tué, renvoyé au deck), l'unité perd son +X/+X. Ses blessures restent : elle peut en mourir, et ses effets de mort se déclenchent alors. Le pacte ne se reporte pas sur un autre Démon.
+- Le Silence, un changement de camp ou un retour en main rompent aussi le pacte.
+- L'adversaire ne voit pas quel Démon est lié ; vous le voyez marqué d'une chaîne dans votre main.
 
 **Entrainement X**
 - Entrainement X donne +X/+X à vos unités en main qui sont de la même faction que la carte qui le déclenche ; les unités d'une autre faction et les actions ne reçoivent rien.
@@ -1199,7 +1210,7 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - **Les Primordiaux** (neutre) — races : Élémentaire, Ondins, Sirènes, Léviathans, Cristallins, Troglodytes, Bêtes Chtoniennes, Salamandres, Sylphes, Néphélides — clans : La Colère des Flammes, Le Socle du Monde, La Vague Sans Fin, Le Souffle des Cimes
 - **Mercenaires** (spéciale) — races : Ogres, Dragons, Chiens, Phoenix, Anges, Ours, Loups, Fauves, Éléphants
 - **La Nécropole** (maléfique) — races : Squelettes, Zombies, Ghoules, Spectres, Vampires, Lich, Banshees, Homuncules de Sang, Gargouilles, Dhampirs, Chiroptères, Momies, Chimères nécrotiques, Vermines mortuaires, Poltergeists, Dullahans, Sluaghs — clans : Les Rangs Silencieux, Le Voile Hurlant, La Cour Écarlate, Le Cénacle Nécromant
-- **Les Légions du Chaos** (maléfique) — races : Elfes Corrompus, Araignées Géantes, Démons, Orcs, Gobelins, Trolls, Wargs, Guerriers du Chaos — clans : Les Cohortes Sanglantes, Les Princes des Abîmes, La Forêt Maudite, La Garde Noire
+- **Les Légions du Chaos** (maléfique) — races : Elfes Corrompus, Araignées Géantes, Démons, Rejetons du Néant, Bêtes Abyssales, Orcs, Gobelins, Trolls, Wargs, Guerriers du Chaos — clans : Les Cohortes Sanglantes, Les Princes des Abîmes, La Forêt Maudite, La Garde Noire
 
 ## 14. Le site et l'économie
 

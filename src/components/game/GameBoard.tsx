@@ -2064,6 +2064,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
                   cardInstance={cardInstance}
                   canPlay={playable}
                   boost={getBoost(cardInstance.instanceId)}
+                  pacteLie={myPlayer.board.some(c => c.pacteDemonId === cardInstance.instanceId)}
                   isSelected={
                     selectedCardInstanceId === cardInstance.instanceId
                   }

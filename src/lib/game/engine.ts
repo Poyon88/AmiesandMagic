@@ -2009,8 +2009,8 @@ function applyComposedToUnit(
       // HORS PLATEAU (main, deck) : `resolveDevoration` ne cherche sa victime
       // que sur les plateaux — une Dévoration visant la main adverse ne
       // trouvait personne et ne faisait RIEN (« Rabatteuse du Charnier »). La
-      // carte part au cimetière par le chemin de Détruire hors plateau (sans
-      // râle : en main, aucune capacité n'est active) et la source l'absorbe.
+      // carte quitte la partie (dévorée : ni cimetière, ni râle — en main,
+      // aucune capacité n'est active) et la source l'absorbe.
       if (![owner, opponent].some((p) => p.board.includes(u))) {
         if (u === source) return;
         // AU CIMETIÈRE : la carte est déjà morte (0 PV courants) — la source
@@ -2027,9 +2027,11 @@ function applyComposedToUnit(
         const atk = u.currentAttack, pv = u.currentHealth;
         const tenue = [owner, opponent].find((p) => p.hand.includes(u) || p.deck.includes(u));
         const zone = tenue?.hand.includes(u) ? "hand" as const : "deck" as const;
-        if (destroyOutsideBoard(u, owner, opponent)) {
+        if (tenue) {
+          if (zone === "hand") tenue.hand.splice(tenue.hand.indexOf(u), 1);
+          else tenue.deck.splice(tenue.deck.indexOf(u), 1);
           absorberDevoration(source, atk, pv);
-          if (tenue) devorationSink.push({ card: u.card, ownerId: tenue.id, zone });
+          devorationSink.push({ card: u.card, ownerId: tenue.id, zone });
         }
         return;
       }
@@ -3718,6 +3720,10 @@ function stripBoostsToBase(inst: CardInstance): void {
   inst.instinctDeMeuteATKBonus = 0;
   inst.devorationATKBonus = 0;
   inst.devorationPVBonus = 0;
+  // Pacte du Démon : le Silence rompt le pacte. `maxHealth` est rebâti plus bas
+  // sans ce bonus ; le Démon lié n'encaissera plus rien.
+  delete inst.pacteDemonId;
+  delete inst.pacteBonus;
   // Compteur de Gloire remis à zéro : son gain +X/+Y vient d'être effacé avec
   // le reste, l'indicateur de plateau ne doit plus l'annoncer.
   inst.gloireStacks = 0;
@@ -3755,6 +3761,10 @@ function returnInstanceToPlay(inst: CardInstance): void {
   delete inst.synergieAbilityId;
   delete inst.synergieSourcesThisTurn;
   delete inst.neutralisationTurnsLeft;
+  // Pacte du Démon : il ne suit pas la créature hors du plateau (son bonus est
+  // absent de `persistentStats`). Le Démon lié garde ses blessures.
+  delete inst.pacteDemonId;
+  delete inst.pacteBonus;
 
   // Une valeur relevée par un emblème ou un objet ne suit pas la créature hors
   // du plateau : la purge de `recalculateAuras` ne balaie que le plateau, elle
@@ -4326,6 +4336,25 @@ export function recalculateAuras(player: PlayerState, opponent: PlayerState) {
       }
     }
   }
+  // ── PACTE DU DÉMON : même validation, pour le Démon lié en MAIN ──────────
+  // Joué, défaussé, tué en main, renvoyé au deck, ou créature passée dans
+  // l'autre camp : le Démon n'est plus dans la main du contrôleur, le pacte est
+  // rompu et le +X/+X retiré. Les blessures RESTENT (arbitrage 2026-12-01) : on
+  // retranche X aux PV courants, sans plancher — une pactisée blessée au-delà
+  // de ses PV propres en meurt, par le balayage normal des morts.
+  for (const p of [player, opponent]) {
+    for (const c of p.board) {
+      if (!c.pacteDemonId || p.hand.some(h => h.instanceId === c.pacteDemonId)) continue;
+      const x = c.pacteBonus ?? 0;
+      delete c.pacteDemonId;
+      delete c.pacteBonus;
+      c.maxHealth -= x;
+      c.currentHealth -= x;
+      // Le recalcul ne règle pas les morts : on le signale à la fin de
+      // l'action (cf. `reglerPactesRompus`).
+      if (c.currentHealth <= 0) pacteMortel = true;
+    }
+  }
   // ── PURGE des dons du passage PRÉCÉDENT (emblèmes, puis objets) ──────────
   //
   // `applyGrantedKeyword` AJOUTE et ne retire jamais : c'est ici, et nulle part
@@ -4474,6 +4503,7 @@ export function recalculateAuras(player: PlayerState, opponent: PlayerState) {
     atk += c.richesseATKBonus;
     atk += c.instinctDeMeuteATKBonus;
     atk += c.devorationATKBonus;
+    atk += c.pacteBonus ?? 0;
     atk += bonusObjetDe(player, c).atk;
     c.currentAttack = atk;
   }
@@ -4485,6 +4515,7 @@ export function recalculateAuras(player: PlayerState, opponent: PlayerState) {
     atk += c.richesseATKBonus;
     atk += c.instinctDeMeuteATKBonus;
     atk += c.devorationATKBonus;
+    atk += c.pacteBonus ?? 0;
     atk += bonusObjetDe(opponent, c).atk;
     c.currentAttack = atk;
   }
@@ -4902,8 +4933,8 @@ export function startTurn(state: GameState): GameState {
       tokenCard = applyTokenTemplate(tokenCard, tmpl);
       creature.card = tokenCard;
       creature.currentAttack = x + creature.summonBonusATK + creature.necrophagieATKBonus + creature.richesseATKBonus + creature.loyauteATKBonus;
-      creature.currentHealth = x + creature.necrophagiePVBonus + creature.richessePVBonus + creature.loyautePVBonus;
-      creature.maxHealth = x + creature.necrophagiePVBonus + creature.richessePVBonus + creature.loyautePVBonus;
+      creature.currentHealth = x + creature.necrophagiePVBonus + creature.richessePVBonus + creature.loyautePVBonus + (creature.pacteBonus ?? 0);
+      creature.maxHealth = x + creature.necrophagiePVBonus + creature.richessePVBonus + creature.loyautePVBonus + (creature.pacteBonus ?? 0);
       // Les PV viennent d'être réécrits SANS les bonus d'aura : leurs compteurs
       // différentiels repartent de zéro, pour que le recalcul des auras les
       // repose. Laissés tels quels, il ne voyait aucun écart — la forme
@@ -4938,6 +4969,7 @@ export function startTurn(state: GameState): GameState {
       // Hors canal de dégâts, mais une blessure au sens de Blessure. Le Poison
       // est SA propre source, distincte de la créature qui a empoisonné.
       noteWound(creature, { key: "poison" });
+      reporterAuPacte(creature, 1, player);
     }
   }
 
@@ -5769,6 +5801,7 @@ function finishEndTurn(newState: GameState): GameState {
       if (!creature.isPlagued || creature.currentHealth <= 0) continue;
       creature.currentHealth -= 1;
       noteWound(creature, { key: "peste" });
+      reporterAuPacte(creature, 1, outgoing);
       touchee = true;
     }
     if (touchee) {
@@ -6445,6 +6478,12 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
       resolveLienDuSang(cardInstance, player, getKwX(cardInstance, "lien_du_sang", undefined, 1), undefined);
     }
 
+    // Pacte du Démon (invocation) : la porteuse a déjà quitté la main, elle ne
+    // peut donc pas se lier à elle-même.
+    if (hasKwOnPlay(cardInstance, "pacte_du_demon")) {
+      resolvePacteDuDemon(cardInstance, player, getKwX(cardInstance, "pacte_du_demon", undefined, 1));
+    }
+
     // Apprentissage (invocation) : la créature retire un sort de la main et le
     // mémorise. Le joueur l'a désigné dans la modale ; sans désignation (client
     // sans modale) rien n'est appris — mieux vaut ne rien faire que consommer
@@ -7081,7 +7120,7 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
             (g) =>
               g.diedOnTurn === currentTurnNumber &&
               g.card.faction === cardInstance.card.faction,
-          )
+          ) || allieDevoreCeTour(player, cardInstance.card.faction)
         : false;
       if (sameFactionDiedThisTurn) {
         cardInstance.instinctDeMeuteATKBonus = x;
@@ -10219,7 +10258,10 @@ function resolveDevoration(
   const atk = target.currentAttack, pv = target.currentHealth;
   // La victime meurt par mise à 0 des PV : elle passe donc par le traitement de
   // mort normal (râles d'agonie compris), au lieu d'être escamotée du plateau.
+  // Mais elle est DÉVORÉE : son corps ne rejoint pas le cimetière, il quitte la
+  // partie (cf. cleanDeadCreatures).
   target.currentHealth = 0;
+  target.devoree = true;
   absorberDevoration(source, atk, pv);
 }
 
@@ -10492,6 +10534,9 @@ function dealDamageToCreature(
   damageLedgerSink.push({ targetInstanceId: creature.instanceId, amount: damage });
   // Blessure : PV réellement perdus, toutes immunités et réductions passées.
   noteWound(creature, woundOriginOf(source));
+  // Pacte du Démon : le coup ENTIER (net des réductions, sans plafond aux PV
+  // restants) est reporté sur le Démon lié en main.
+  reporterAuPacte(creature, damage, currentBoardPlayers.find(p => p.board.includes(creature)));
 
   // Touché mortel : la blessure est mortelle quels que soient les PV restants.
   // Placé APRÈS toutes les immunités et réductions — un Bouclier qui absorbe
@@ -10570,6 +10615,12 @@ function dealDamageToCreature(
 // DEATH PROCESSING
 // ============================================================
 
+/** Une unité de `faction` de ce joueur est-elle morte DÉVORÉE ce tour ? Elle
+ *  n'est pas au cimetière : c'est la seule trace de sa mort. */
+function allieDevoreCeTour(player: PlayerState, faction: string): boolean {
+  return (player.mortsHorsCimetiere ?? []).some(m => m.turn === currentTurnNumber && m.faction === faction);
+}
+
 function cleanDeadCreatures(player: PlayerState): CardInstance[] {
   const dead: CardInstance[] = [];
   const alive: CardInstance[] = [];
@@ -10592,7 +10643,18 @@ function cleanDeadCreatures(player: PlayerState): CardInstance[] {
 
   player.board = alive;
   for (const d of dead) { delete d.synergieAbilityId; delete d.synergieSourcesThisTurn; delete d.neutralisationTurnsLeft; delete d.neutralisationComposeIds; }
-  player.graveyard.push(...dead);
+  // DÉVORÉES : mortes (elles restent dans `dead`, leurs effets « à la mort »
+  // se déclenchent) mais RETIRÉES DE LA PARTIE — rien à ramener du cimetière.
+  // On garde la trace de la mort pour « un allié est mort ce tour » (Instinct
+  // de meute), qui sinon ne lit que le cimetière.
+  const devorees = dead.filter(d => d.devoree);
+  if (devorees.length > 0) {
+    player.mortsHorsCimetiere = [
+      ...(player.mortsHorsCimetiere ?? []).filter(m => m.turn === currentTurnNumber),
+      ...devorees.map(d => ({ turn: currentTurnNumber, faction: d.card.faction ?? null })),
+    ];
+  }
+  player.graveyard.push(...dead.filter(d => !d.devoree));
 
   // UNITÉS TUÉES EN MAIN (dégâts d'un effet qui vise la main) : elles partent
   // au cimetière, SANS rien déclencher — en main, une unité n'a aucune
@@ -11564,7 +11626,10 @@ function resolveCreatureDeath(c: CardInstance, owner: PlayerState, enemy: Player
     // fois la copie ressuscitée sur le board ET la dépouille au
     // cimetière (visuellement et pour les comptages type "X morts ce
     // tour").
-    if (hasKw(c, "resurrection") && !c.hasUsedResurrection) {
+    // Une unité DÉVORÉE a quitté la partie : elle ne ressuscite pas. (Cycle
+    // éternel, auto-renvoi et Transformation exigent déjà la dépouille au
+    // cimetière — elle n'y est pas.)
+    if (hasKw(c, "resurrection") && !c.hasUsedResurrection && !c.devoree) {
       noterDeclenchement("resurrection", cleCreature(c));
       if (placesOccupees(owner) < MAX_BOARD_SIZE) {
         const newKeywords = c.card.keywords.filter(kw => kw !== "resurrection");
@@ -11787,6 +11852,62 @@ function resolveLienDuSang(source: CardInstance, owner: PlayerState, x: number, 
   if (x <= 0 || owner.hero.hp - x <= 0) return;
   owner.hero.hp -= x;
   withComposedMode(mode, () => applyRenforcementSelf(source, x, x));
+}
+
+// ─── Pacte du Démon X ───────────────────────────────────────────────────────
+//
+// À l'entrée en jeu, UNE fois : si le propriétaire tient au moins une unité
+// Démon en main, l'une d'elles est liée AU HASARD et la porteuse gagne +X/+X.
+// Sans Démon en main, rien — et rien ne se nouera plus tard.
+//
+// Le bonus vit dans `pacteBonus` (et non cuit dans `card`) parce qu'il est
+// RÉVOCABLE : `recalculateAuras` le retire dès que le Démon quitte la main.
+/** Une rupture de pacte a laissé une créature à 0 PV : `recalculateAuras` ne
+ *  règle pas les morts, la fin d'action s'en charge. Remis à faux par
+ *  `applyAction`. */
+let pacteMortel = false;
+
+/** Filet de FIN D'ACTION. Le Démon lié peut quitter la main par une douzaine
+ *  de chemins (joué, défaussé, coût de repli, tué en main, renvoyé au deck…)
+ *  dont aucun ne garantit un recalcul suivi d'un règlement des morts. On
+ *  valide donc les pactes une dernière fois ici, et on enterre la pactisée que
+ *  la perte de son bonus a achevée — avec ses effets de mort. */
+function reglerPactesRompus(state: GameState): void {
+  const a = state.players[state.currentPlayerIndex];
+  const b = state.players[state.currentPlayerIndex === 0 ? 1 : 0];
+  const orphelin = [a, b].some(p => p.board.some(c =>
+    c.pacteDemonId && !p.hand.some(h => h.instanceId === c.pacteDemonId)));
+  if (orphelin) recalculateAuras(a, b);
+  if (!pacteMortel) return;
+  pacteMortel = false;
+  settleDeathsBothSides(a, b);
+  recalculateAuras(a, b);
+}
+
+function resolvePacteDuDemon(source: CardInstance, owner: PlayerState, x: number): void {
+  if (x <= 0 || source.pacteDemonId || !owner.board.includes(source)) return;
+  const demons = owner.hand.filter(c => c.card.card_type === "creature" && hasRace(c.card, "Démons"));
+  // Aucun candidat : pas de tirage, le flux aléatoire reste intact.
+  if (demons.length === 0) return;
+  const lie = demons[Math.floor(rng() * demons.length)];
+  source.pacteDemonId = lie.instanceId;
+  source.pacteBonus = x;
+  source.currentAttack += x;
+  source.maxHealth += x;
+  source.currentHealth += x;
+  noterDeclenchement("pacte_du_demon", cleCreature(source));
+}
+
+/** Report des dégâts d'une pactisée sur son Démon lié, s'il est encore dans la
+ *  main du contrôleur. Écriture DIRECTE des PV : ce ne sont pas des dégâts
+ *  infligés au Démon (ni Touché mortel, ni registre, ni report en cascade).
+ *  À 0, le balayage des morts l'envoie au cimetière sans effet de mort, et le
+ *  recalcul qui suit constate la rupture du pacte. */
+function reporterAuPacte(creature: CardInstance, montant: number, controleur: PlayerState | undefined): void {
+  if (!creature.pacteDemonId || montant <= 0 || !controleur) return;
+  const demon = controleur.hand.find(c => c.instanceId === creature.pacteDemonId);
+  if (!demon) return;
+  demon.currentHealth = Math.max(0, demon.currentHealth - montant);
 }
 
 // ─── Discipline +X/+Y : la condition de parité ──────────────────────────────
@@ -12138,6 +12259,13 @@ function resolveCuratedKeywordEffect(
       // relit les PV à chaque déclenchement. À la mort, le héros paie et le gain
       // part au cimetière avec la carte, comme Renforcement.
       resolveLienDuSang(source, owner, inst?.x ?? x, inst?.mode);
+      return;
+    }
+    case "pacte_du_demon": {
+      // Hors entrée en jeu : même tirage, lu à l'instant du déclenchement. Un
+      // pacte déjà noué ne se renoue pas ; une porteuse qui n'est plus en jeu
+      // (mort, retour en main) ne noue rien.
+      resolvePacteDuDemon(source, owner, inst?.x ?? x);
       return;
     }
     case "esprit_de_corps": {
@@ -12620,6 +12748,7 @@ function resolveCuratedKeywordEffect(
       source.instinctDeMeuteX = xI;
       const died = source.card.faction
         ? owner.graveyard.some(g => g.instanceId !== source.instanceId && g.diedOnTurn === currentTurnNumber && g.card.faction === source.card.faction)
+          || allieDevoreCeTour(owner, source.card.faction)
         : false;
       if (died) {
         source.instinctDeMeuteATKBonus += xI;
@@ -14315,6 +14444,7 @@ export function applyAction(state: GameState, action: GameAction): GameState {
   damageOriginCtx = null;
   powerStrikeSink = [];
   composedStrikeMode = undefined;
+  pacteMortel = false;
   // GARDES DE PHASE — le moteur est la seule barrière commune aux deux clients
   // et au rejeu serveur ; les gardes du store ne valent que pour le client local.
   // Une partie terminée n'accepte plus rien (un second abandon inversait le
@@ -14379,6 +14509,10 @@ export function applyAction(state: GameState, action: GameAction): GameState {
     case "auto_resolve_pending_triggers": result = autoResolvePendingTriggers(state, action); break;
     default: result = state;
   }
+
+  // Pacte du Démon : pactes rompus pendant l'action, et morts qui en découlent.
+  // Avant les balayages ci-dessous, pour que leurs effets de mort y passent.
+  if (result !== state && result.phase === "playing") reglerPactesRompus(result);
 
   // « Sous 15 PV » : balayage post-action (couvre dégâts au héros, coût en
   // vie, fatigue… quel que soit le handler). Les frames poussées sont résolues

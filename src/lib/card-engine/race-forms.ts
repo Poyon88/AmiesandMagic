@@ -125,6 +125,8 @@ export const RACE_FORMS_FR: Record<string, Inflected> = {
   "Elfes Corrompus": { def: "l'Elfe Corrompu", bare: "Elfe Corrompu", de: "de l'Elfe Corrompu", one: "un Elfe Corrompu", all: "tous les Elfes Corrompus", upto: "jusqu'à {n} Elfes Corrompus" },
   "Araignées Géantes": { def: "l'Araignée Géante", bare: "Araignée Géante", de: "de l'Araignée Géante", one: "une Araignée Géante", all: "toutes les Araignées Géantes", upto: "jusqu'à {n} Araignées Géantes" },
   "Démons": { def: "le Démon", bare: "Démon", de: "du Démon", one: "un Démon", all: "tous les Démons", upto: "jusqu'à {n} Démons" },
+  "Rejetons du Néant": { def: "le Rejeton du Néant", bare: "Rejeton du Néant", de: "du Rejeton du Néant", one: "un Rejeton du Néant", all: "tous les Rejetons du Néant", upto: "jusqu'à {n} Rejetons du Néant" },
+  "Bêtes Abyssales": { def: "la Bête Abyssale", bare: "Bête Abyssale", de: "de la Bête Abyssale", one: "une Bête Abyssale", all: "toutes les Bêtes Abyssales", upto: "jusqu'à {n} Bêtes Abyssales" },
   "Orcs": { def: "l'Orc", bare: "Orc", de: "de l'Orc", one: "un Orc", all: "tous les Orcs", upto: "jusqu'à {n} Orcs" },
   "Gobelins": { def: "le Gobelin", bare: "Gobelin", de: "du Gobelin", one: "un Gobelin", all: "tous les Gobelins", upto: "jusqu'à {n} Gobelins" },
   "Trolls": { def: "le Troll", bare: "Troll", de: "du Troll", one: "un Troll", all: "tous les Trolls", upto: "jusqu'à {n} Trolls" },

@@ -58,7 +58,7 @@ export const ECHELLE_NOMS: Partial<Record<Echelle, string>> = {
  *  en armée sous 9 de mana. Clés de race, ou de clan pour les Élémentaires. */
 export const RACES_COLOSSALES: ReadonlySet<string> = new Set([
   "Géants", "Dragons", "Griffons", "Hommes-Arbres", "Trolls", "Ogres", "Golems", "Aigles Géants", "Phoenix",
-  "Sphinx", "Léviathans", "Araignées Géantes", "Bêtes Chtoniennes", "Chimères nécrotiques", "Qilins", "Oni", "Démons",
+  "Sphinx", "Léviathans", "Araignées Géantes", "Bêtes Chtoniennes", "Chimères nécrotiques", "Qilins", "Oni", "Démons", "Bêtes Abyssales",
   "La Colère des Flammes", "Le Socle du Monde", "La Vague Sans Fin", "Le Souffle des Cimes",
 ]);
 
@@ -411,4 +411,17 @@ export function sanitizePlan(raw: unknown): ConceptPlan | null {
   if (!concepts.length) return null;
   const lexique = (Array.isArray(r.lexique) ? r.lexique : []).map((x) => texte(x, 80)).filter(Boolean).slice(0, 30);
   return { seed, lexique, concepts };
+}
+
+/** Mention de rendu ajoutée en fin d'illustrationPrompt par la Création
+ *  assistée : une illustration PEINTE, jamais une photo. */
+export const RENDU_PEINT = "Painted fantasy illustration with visible brushwork, hand-painted concept art. Not a photograph, not photorealistic, no photographic or 3D-render look.";
+
+const TERMES_PHOTO = /\b(?:(?:not|no|non)[- ]+(?:an? )?)?(?:ultra[- ]?|hyper[- ]?)?(?:photo[- ]?realistic|photo[- ]?realism|hyper[- ]?realistic|photographic|photograph(?:y|s)?|photo|dslr|35 ?mm|bokeh|unreal engine|octane render|ray[- ]?tracing|8k|4k)\b,?\s*/gi;
+
+/** Retire les termes de photographie d'un prompt d'illustration et y ajoute la
+ *  mention de rendu peint (une seule fois). */
+export function sansRenduPhoto(prompt: string): string {
+  const nettoye = prompt.replace(RENDU_PEINT, "").replace(TERMES_PHOTO, "").replace(/\s{2,}/g, " ").replace(/\s+([,.;])/g, "$1").trim();
+  return `${nettoye}${/[.!?]$/.test(nettoye) ? "" : "."} ${RENDU_PEINT}`;
 }

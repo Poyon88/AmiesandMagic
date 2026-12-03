@@ -62,6 +62,10 @@ interface HandCardProps {
   // halo (mêmes couleurs que BoardCreature). "empower" (violet) réservé si un
   // jour un buff de capacité vise la main ; sinon "buff" (or).
   boost?: "buff" | "empower" | null;
+  /** PACTE DU DÉMON — ce Démon est lié à une unité pactisée du plateau : il
+   *  encaisse ses dégâts, et le jouer lui retire son bonus. Montré au seul
+   *  propriétaire (la main adverse n'est jamais rendue par ce composant). */
+  pacteLie?: boolean;
 }
 
 function HandCard({
@@ -72,6 +76,7 @@ function HandCard({
   onSelectForTargeting,
   onSuspendEveil,
   boost = null,
+  pacteLie = false,
 }: HandCardProps) {
   // Vue d'AFFICHAGE : les capacités Singulier retirées chez un joueur non
   // singleton restent visibles — une carte se lit pareil des deux côtés.
@@ -870,6 +875,14 @@ function HandCard({
               }}>{rangRepli + 1}</span>
             )}
           </div>
+        )}
+        {pacteLie && (
+          <div title={t("pacte_lie_title")} style={{
+            position: "absolute", bottom: 34, left: 4, zIndex: 4,
+            background: "#3b0a0acc", border: "1px solid #b91c1c", color: "#fecaca",
+            fontSize: 12, lineHeight: 1, padding: "3px 5px", borderRadius: 999,
+            boxShadow: "0 0 8px #b91c1caa", pointerEvents: "auto",
+          }}>⛓️</div>
         )}
         {isCostPaymentMode && isPendingCostSource && (
           <div style={{

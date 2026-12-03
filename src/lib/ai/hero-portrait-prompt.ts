@@ -160,6 +160,10 @@ export const GRANULAR_RACE_DESCRIPTORS: Record<string, string> = {
     'A humanoid spider-warrior — bipedal humanoid upper torso atop arachnid lower body (only upper half visible in this bust), eight glittering eyes across the brow, chitinous black armor, fanged maw.',
   'Démons':
     'A humanoid demon warrior — bipedal humanoid silhouette, crimson or obsidian skin, horns curving from the brow, glowing infernal eyes, fanged mouth, broad muscular shoulders.',
+  'Rejetons du Néant':
+    'A humanoid spawn of the void — bipedal silhouette of living darkness and starless black vapor, features half-dissolved into drifting tatters, hollow pale eyes, a lipless maw opening onto nothing, edges unravelling into the air.',
+  'Bêtes Abyssales':
+    'A humanoid abyssal beast — towering bipedal brute of the pit, obsidian hide cracked by veins of ember light, a crown of crooked horns, an oversized jaw crowded with teeth, heavy clawed hands, sulphur smoke curling from the nostrils.',
   'Gnomes':
     'A diminutive gnome tinkerer — small stature, oversized inventive goggles pushed onto a bushy beard, leather apron with tools, clever bright eyes, clockwork trinkets.',
   'Machines':

@@ -470,6 +470,10 @@
         "label": "血の絆 X",
         "desc": "+X/+Xを得て、HPがXを下回らない範囲で自分はXのHPを失う。"
       },
+      "pacte_du_demon": {
+        "label": "悪魔の契約 X",
+        "desc": "手札に悪魔がいる場合:それが手札にある間、+X/+X。このユニットがダメージを受けるたび、その悪魔は同じ量のHPを失う。"
+      },
       "esprit_de_corps": {
         "label": "団結心",
         "desc": "すでに発動した団結心1回につき、ランダムで+1 ATKまたは+1 HPを得る。"
@@ -1426,6 +1430,8 @@
       "Elfes Corrompus": "堕落したエルフ",
       "Araignées Géantes": "巨大蜘蛛",
       "Démons": "デーモン",
+      "Rejetons du Néant": "虚無の落とし子",
+      "Bêtes Abyssales": "深淵の獣",
       "Orcs": "オーク",
       "Gobelins": "ゴブリン",
       "Trolls": "トロル",
@@ -2073,6 +2079,22 @@
         "all": "すべてのデーモン",
         "upto": "デーモン{n}体まで"
       },
+      "Rejetons du Néant": {
+        "def": "虚無の落とし子",
+        "bare": "虚無の落とし子",
+        "de": "虚無の落とし子の",
+        "one": "虚無の落とし子1体",
+        "all": "すべての虚無の落とし子",
+        "upto": "最大{n}体の虚無の落とし子"
+      },
+      "Bêtes Abyssales": {
+        "def": "深淵の獣",
+        "bare": "深淵の獣",
+        "de": "深淵の獣の",
+        "one": "深淵の獣1体",
+        "all": "すべての深淵の獣",
+        "upto": "最大{n}体の深淵の獣"
+      },
       "Orcs": {
         "def": "オーク",
         "bare": "オーク",
@@ -2264,6 +2286,7 @@
         "domination": "コストX以下の{cibles}のコントロールを得る(空きの範囲内)。",
         "domination_any": "場の空きがある限り、{cibles}を支配下に置く。",
         "benediction": "{cibles}を完全に回復する。",
+        "enterrement": "各プレイヤーは自分のデッキの上からX枚を自分の墓地に置く（足りない1枚ごとに疲労）。",
         "poison": "{cibles}を毒状態にする：それらはターン終了時ごとにHPを1失う。",
         "peste": "{cibles}を疫病状態にする:それぞれターン終了時にHPを1失い、死亡時に疫病が別のユニットに移る。",
         "siphon": "{cibles}にXダメージを与え、ダメージを受けたユニット1体につきあなたのヒーローをX回復する。",
@@ -2274,8 +2297,7 @@
         "renforcement": "{cibles}に+X/+Y。",
         "discipline": "自分の場のクリーチャーがすべてこのアクションと同じ偶奇のコストを持つ場合、{cibles}に+X/+Y。",
         "usurpation": "あなたがプレイした相手のカード1枚につき、{cibles}に+X/+Yを与える。",
-        "guerison": "{cibles}と自分のヒーローのHPをX回復する。",
-        "enterrement": "各プレイヤーは自分のデッキの上からX枚を自分の墓地に置く（足りない1枚ごとに疲労）。"
+        "guerison": "{cibles}と自分のヒーローのHPをX回復する。"
       },
       "creature": {
         "impact": "{cibles}にXダメージを与える。",
@@ -2288,6 +2310,7 @@
         "domination": "コスト≤Xの{cibles}を、空きの範囲でコントロールする。",
         "domination_any": "場の空きがある限り、{cibles}を支配下に置く。",
         "benediction": "{cibles}を完全に回復する。",
+        "enterrement": "各プレイヤーは自分のデッキの上からX枚を自分の墓地に置く（足りない1枚ごとに疲労）。",
         "neutralisation": "場にいる間、{cibles}は麻痺し、その能力は無効になる。",
         "malediction": "コストX以下の{cibles}を呪う。次の相手ターン終了時に追放される。",
         "malediction_any": "{cibles}を呪う：それらは次の相手のターン終了時に追放される。",
@@ -2310,8 +2333,7 @@
         "usurpation_soi": "あなたがプレイした相手のカード1枚につき、永続的に+X ATKと+Y HPを得る。",
         "silence_soi": "すべてのキーワードを失い、ステータスが元の値に戻る。",
         "guerison_soi": "HPをX回復する。",
-        "tactique_soi": "同じコストのクリーチャーの能力からランダムにX個を得る。",
-        "enterrement": "各プレイヤーは自分のデッキの上からX枚を自分の墓地に置く（足りない1枚ごとに疲労）。"
+        "tactique_soi": "同じコストのクリーチャーの能力からランダムにX個を得る。"
       },
       "cibles": {
         "all_enemies": "すべての敵ユニット",
@@ -3410,6 +3432,7 @@
     "activation_learned": "{name}を唱える",
     "mutation_button": "変異",
     "mutation_button_title": "変異：このカードを変化させる（無料・1回のみ）",
+    "pacte_lie_title": "悪魔の契約:この悪魔があなたのユニット1体の代わりにダメージを受ける。手札から離れると、そのユニットはボーナスを失う。",
     "mutation_discover": "変異 — 発見 {n}/2",
     "mutation_discover_subtitle": "コスト{x}のコモンクリーチャーを1体選ぶ",
     "mutation_pick_ability": "変異 — 能力 {n}/2",

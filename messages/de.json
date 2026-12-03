@@ -470,6 +470,10 @@
         "label": "Blutsband X",
         "desc": "Erhält +X/+X, und du verlierst X LP, sofern deine LP es zulassen."
       },
+      "pacte_du_demon": {
+        "label": "Dämonenpakt X",
+        "desc": "Wenn du einen Dämon auf der Hand hast: +X/+X, solange er dort bleibt. Er verliert so viele LP, wie diese Einheit Schaden erleidet."
+      },
       "esprit_de_corps": {
         "label": "Korpsgeist",
         "desc": "Erhält zufällig +1 ANG oder +1 LP für jeden Korpsgeist, den du bereits ausgelöst hast."
@@ -1426,6 +1430,8 @@
       "Elfes Corrompus": "Verderbte Elfen",
       "Araignées Géantes": "Riesenspinnen",
       "Démons": "Dämonen",
+      "Rejetons du Néant": "Sprösslinge der Leere",
+      "Bêtes Abyssales": "Abgrundbestien",
       "Orcs": "Orks",
       "Gobelins": "Goblins",
       "Trolls": "Trolle",
@@ -2073,6 +2079,22 @@
         "all": "alle Dämonen",
         "upto": "bis zu {n} Dämonen"
       },
+      "Rejetons du Néant": {
+        "def": "der Sprössling der Leere",
+        "bare": "Sprössling der Leere",
+        "de": "des Sprösslings der Leere",
+        "one": "ein Sprössling der Leere",
+        "all": "alle Sprösslinge der Leere",
+        "upto": "bis zu {n} Sprösslinge der Leere"
+      },
+      "Bêtes Abyssales": {
+        "def": "die Abgrundbestie",
+        "bare": "Abgrundbestie",
+        "de": "der Abgrundbestie",
+        "one": "eine Abgrundbestie",
+        "all": "alle Abgrundbestien",
+        "upto": "bis zu {n} Abgrundbestien"
+      },
       "Orcs": {
         "def": "der Ork",
         "bare": "Ork",
@@ -2264,6 +2286,7 @@
         "domination": "Übernimmt die Kontrolle über {cibles} mit Kosten ≤ X, im Rahmen der freien Plätze.",
         "domination_any": "Übernimmt die Kontrolle über {cibles}, im Rahmen der verfügbaren Plätze.",
         "benediction": "Heilt {cibles} vollständig.",
+        "enterrement": "Jeder Spieler legt die obersten X Karten seines Decks auf seinen Friedhof (Erschöpfung pro fehlende Karte).",
         "poison": "Vergiftet {cibles}: Sie verlieren an jedem Zugende 1 LP.",
         "peste": "Verseucht {cibles}: Jede verliert am Ende ihres Zuges 1 LP, und ihre Pest geht bei ihrem Tod auf eine andere Einheit über.",
         "siphon": "Fügt {cibles} X Schaden zu und heilt deinen Helden um X pro getroffene Einheit.",
@@ -2274,8 +2297,7 @@
         "renforcement": "+X/+Y auf {cibles}.",
         "discipline": "Wenn alle Ihre Kreaturen im Spiel Kosten mit derselben Parität wie diese Aktion haben, +X/+Y auf {cibles}.",
         "usurpation": "{cibles} erhalten +X/+Y für jede gegnerische Karte, die Ihr gespielt habt.",
-        "guerison": "Stellt {cibles} und deinem Helden X LP wieder her.",
-        "enterrement": "Jeder Spieler legt die obersten X Karten seines Decks auf seinen Friedhof (Erschöpfung pro fehlende Karte)."
+        "guerison": "Stellt {cibles} und deinem Helden X LP wieder her."
       },
       "creature": {
         "impact": "Fügt {cibles} X Schaden zu.",
@@ -2288,6 +2310,7 @@
         "domination": "Übernimmt die Kontrolle über {cibles} mit Kosten ≤ X, soweit Plätze vorhanden sind.",
         "domination_any": "Übernimmt die Kontrolle über {cibles}, im Rahmen der verfügbaren Plätze.",
         "benediction": "Heilt {cibles} vollständig.",
+        "enterrement": "Jeder Spieler legt die obersten X Karten seines Decks auf seinen Friedhof (Erschöpfung pro fehlende Karte).",
         "neutralisation": "Solange sie im Spiel ist, sind {cibles} gelähmt und ihre Fähigkeiten wirkungslos.",
         "malediction": "Verflucht {cibles} mit Kosten ≤ X: Sie werden am Ende des nächsten gegnerischen Zuges verbannt.",
         "malediction_any": "Verflucht {cibles}: Sie werden am Ende des nächsten gegnerischen Zuges verbannt.",
@@ -2310,8 +2333,7 @@
         "usurpation_soi": "Erhält dauerhaft +X ANG und +Y LP für jede gegnerische Karte, die Ihr gespielt habt.",
         "silence_soi": "Verliert alle Schlüsselwörter, und ihre Werte kehren auf den Ausgangswert zurück.",
         "guerison_soi": "Stellt X LP wieder her.",
-        "tactique_soi": "Erhält X zufällige Fähigkeiten von Kreaturen mit gleichen Kosten.",
-        "enterrement": "Jeder Spieler legt die obersten X Karten seines Decks auf seinen Friedhof (Erschöpfung pro fehlende Karte)."
+        "tactique_soi": "Erhält X zufällige Fähigkeiten von Kreaturen mit gleichen Kosten."
       },
       "cibles": {
         "all_enemies": "alle feindlichen Einheiten",
@@ -3410,6 +3432,7 @@
     "activation_learned": "{name} wirken",
     "mutation_button": "Mutieren",
     "mutation_button_title": "Mutation: diese Karte verwandeln (kostenlos, nur einmal)",
+    "pacte_lie_title": "Dämonenpakt: Dieser Dämon erleidet den Schaden einer deiner Einheiten. Wenn er deine Hand verlässt, verliert sie ihren Bonus.",
     "mutation_discover": "Mutation — Entdeckung {n}/2",
     "mutation_discover_subtitle": "Wähle eine gewöhnliche Kreatur mit Kosten {x}",
     "mutation_pick_ability": "Mutation — Fähigkeit {n}/2",

@@ -470,6 +470,10 @@
         "label": "Laço de sangue X",
         "desc": "Ganha +X/+X e você perde X PV, se seus PV permitirem."
       },
+      "pacte_du_demon": {
+        "label": "Pacto do Demônio X",
+        "desc": "Se você tiver um Demônio na mão: +X/+X enquanto ele permanecer lá. Ele perde tantos PV quantos forem os danos sofridos por esta unidade."
+      },
       "esprit_de_corps": {
         "label": "Espírito de Corpo",
         "desc": "Ganha +1 ATQ ou +1 PV aleatoriamente por cada Espírito de Corpo que você já ativou."
@@ -1426,6 +1430,8 @@
       "Elfes Corrompus": "Elfos Corrompidos",
       "Araignées Géantes": "Aranhas Gigantes",
       "Démons": "Demônios",
+      "Rejetons du Néant": "Rebentos do Vazio",
+      "Bêtes Abyssales": "Feras Abissais",
       "Orcs": "Orcs",
       "Gobelins": "Goblins",
       "Trolls": "Trolls",
@@ -2073,6 +2079,22 @@
         "all": "todos os Demônios",
         "upto": "até {n} Demônios"
       },
+      "Rejetons du Néant": {
+        "def": "o Rebento do Vazio",
+        "bare": "Rebento do Vazio",
+        "de": "do Rebento do Vazio",
+        "one": "um Rebento do Vazio",
+        "all": "todos os Rebentos do Vazio",
+        "upto": "até {n} Rebentos do Vazio"
+      },
+      "Bêtes Abyssales": {
+        "def": "a Fera Abissal",
+        "bare": "Fera Abissal",
+        "de": "da Fera Abissal",
+        "one": "uma Fera Abissal",
+        "all": "todas as Feras Abissais",
+        "upto": "até {n} Feras Abissais"
+      },
       "Orcs": {
         "def": "o Orc",
         "bare": "Orc",
@@ -2264,6 +2286,7 @@
         "domination": "Assume o controle de {cibles} de custo ≤ X, dentro do limite de vagas.",
         "domination_any": "Assume o controle de {cibles}, dentro do limite de espaços.",
         "benediction": "Cura completamente {cibles}.",
+        "enterrement": "Cada jogador coloca as X primeiras cartas do seu baralho no seu cemitério (fadiga por carta em falta).",
         "poison": "Envenena {cibles}: elas perdem 1 PV a cada final de turno.",
         "peste": "Empesta {cibles}: cada uma perde 1 PV no fim do seu turno, e sua Peste passa para outra unidade quando morre.",
         "siphon": "Causa X de dano a {cibles} e cura seu herói em X por unidade atingida.",
@@ -2274,8 +2297,7 @@
         "renforcement": "+X/+Y a {cibles}.",
         "discipline": "Se todas as suas criaturas em jogo tiverem um custo de mesma paridade que o desta ação, +X/+Y a {cibles}.",
         "usurpation": "+X/+Y para {cibles} por cada carta do adversário que você jogou.",
-        "guerison": "Restaura X PV de {cibles} e do seu herói.",
-        "enterrement": "Cada jogador coloca as X primeiras cartas do seu baralho no seu cemitério (fadiga por carta em falta)."
+        "guerison": "Restaura X PV de {cibles} e do seu herói."
       },
       "creature": {
         "impact": "Inflige X de dano a {cibles}.",
@@ -2288,6 +2310,7 @@
         "domination": "Assume o controle de {cibles} com custo ≤ X, dentro do limite de espaços.",
         "domination_any": "Assume o controle de {cibles}, dentro do limite de espaços.",
         "benediction": "Cura completamente {cibles}.",
+        "enterrement": "Cada jogador coloca as X primeiras cartas do seu baralho no seu cemitério (fadiga por carta em falta).",
         "neutralisation": "Enquanto estiver em jogo, {cibles} ficam paralisadas e suas habilidades não têm efeito.",
         "malediction": "Amaldiçoa {cibles} de custo ≤ X: elas são exiladas no final do próximo turno do adversário.",
         "malediction_any": "Amaldiçoa {cibles}: elas são exiladas ao final do próximo turno adversário.",
@@ -2310,8 +2333,7 @@
         "usurpation_soi": "Ganha +X ATQ e +Y PV de forma permanente por cada carta do adversário que você jogou.",
         "silence_soi": "Perde todas as suas palavras-chave e seus atributos voltam aos valores originais.",
         "guerison_soi": "Recupera X PV.",
-        "tactique_soi": "Ganha X habilidades aleatórias de criaturas do mesmo custo.",
-        "enterrement": "Cada jogador coloca as X primeiras cartas do seu baralho no seu cemitério (fadiga por carta em falta)."
+        "tactique_soi": "Ganha X habilidades aleatórias de criaturas do mesmo custo."
       },
       "cibles": {
         "all_enemies": "todas as unidades inimigas",
@@ -3410,6 +3432,7 @@
     "activation_learned": "Lançar {name}",
     "mutation_button": "Mutar",
     "mutation_button_title": "Mutação: transformar esta carta (grátis, uma única vez)",
+    "pacte_lie_title": "Pacto do Demônio: este Demônio absorve o dano de uma das suas unidades. Se sair da sua mão, ela perde o bônus.",
     "mutation_discover": "Mutação — Descoberta {n}/2",
     "mutation_discover_subtitle": "Escolha uma criatura comum de custo {x}",
     "mutation_pick_ability": "Mutação — Habilidade {n}/2",

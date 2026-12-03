@@ -125,7 +125,7 @@ export async function creerCarte(
     try {
       const img = await json(await fetch("/api/cards/generate-image", {
         method: "POST", headers: { "Content-Type": "application/json" }, signal,
-        body: JSON.stringify({ prompt: texte.illustrationPrompt, highRes: true, aspectRatio: "3:4", ...(imageModel ? { model: imageModel } : {}) }),
+        body: JSON.stringify({ prompt: texte.illustrationPrompt, highRes: true, aspectRatio: "3:4", illustrationCarte: true, ...(imageModel ? { model: imageModel } : {}) }),
       }));
       imageBase64 = await compresser(img.imageBase64, img.mimeType);
       modeleProduit = typeof img.model === "string" ? img.model : null;

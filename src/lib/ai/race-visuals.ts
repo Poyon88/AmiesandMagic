@@ -70,6 +70,8 @@ export const RACE_VISUALS: Record<string, string> = {
   "Elfes Corrompus": "dark elf with ashen/obsidian skin, white hair, cruel features, malevolent aura",
   "Araignées Géantes": "enormous spider with dark chitin, multiple glowing eyes, venomous dripping fangs, web-covered",
   "Démons": "demonic creature with horns, cloven hooves, infernal flames, corrupted and terrifying; only some demons bear bat-like wings",
+  "Rejetons du Néant": "spawn of the void, a shifting mass of living darkness and starless black vapor, body half-dissolved into drifting tatters, hollow pale eyes and a lipless maw opening onto nothing, edges unravelling into the air, no solid flesh",
+  "Bêtes Abyssales": "abyssal beast risen from the pit, hulking quadruped predator with obsidian hide cracked by veins of ember light, a crown of crooked horns, too many teeth in an oversized jaw, heavy clawed forelimbs, sulphur smoke curling from its nostrils",
   // Nains (Guilde des Ingénieurs)
   "Gnomes": "small gnome, bushy beard, large nose, bright inquisitive eyes",
   // Légions du Chaos (Garde Noire)

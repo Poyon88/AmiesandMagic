@@ -68,6 +68,10 @@ export const RACE_ABILITY_RULES: Readonly<Record<string, RaceAbilityRule>> = {
   "Yétis": { interdits: ["Vol", "Esquive"] },
   "Léviathans": LOURDS,
   "Bêtes Chtoniennes": { interdits: ["Vol", "Esquive"] },
+  // Masse de la fosse, sans ailes : le Vol des Princes des Abîmes ne la concerne pas.
+  "Bêtes Abyssales": { interdits: ["Vol", "Esquive"] },
+  // Lambeau de vide : ni ailes (il dérive, il ne vole pas), ni cuirasse.
+  "Rejetons du Néant": { interdits: ["Vol", "Armure"] },
 
   // ─── Constructions ────────────────────────────────────────────────────
   "Golems": { interdits: [...INERTES.interdits, "Célérité", "Esquive"] },
@@ -168,6 +172,7 @@ export const THEME_ABILITY_RULES: Readonly<Record<string, RaceAbilityRule[]>> = 
   "Hommes-Arbres": [COLOSSES],
   "Léviathans": [COLOSSES],
   "Bêtes Chtoniennes": [COLOSSES],
+  "Bêtes Abyssales": [COLOSSES],
   "Golems": [COLOSSES, SANS_CHAIR],
   "Trolls": [COLOSSES],
   "Ogres": [COLOSSES],

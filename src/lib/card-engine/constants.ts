@@ -926,13 +926,16 @@ export const FACTIONS: Record<string, {
   "Elfes Noirs": {
     displayName: "Les Légions du Chaos",
     color: "#4A0E4E", accent: "#9B59B6", emoji: "🔮", bg: "#150520", alignment: "maléfique",
-    races: ["Elfes Corrompus", "Araignées Géantes", "Démons", "Orcs", "Gobelins", "Trolls", "Wargs", "Guerriers du Chaos"],
+    races: ["Elfes Corrompus", "Araignées Géantes", "Démons", "Rejetons du Néant", "Bêtes Abyssales", "Orcs", "Gobelins", "Trolls", "Wargs", "Guerriers du Chaos"],
     clans: [
       { names: ["Les Cohortes Sanglantes"], appliesTo: "Orcs" },
       { names: ["Les Cohortes Sanglantes"], appliesTo: "Gobelins" },
       { names: ["Les Cohortes Sanglantes"], appliesTo: "Trolls" },
       { names: ["Les Cohortes Sanglantes"], appliesTo: "Wargs" },
       { names: ["Les Princes des Abîmes"], appliesTo: "Démons" },
+      // Ce qui suit la cour démoniaque : rattachés aux SEULS Princes des Abîmes.
+      { names: ["Les Princes des Abîmes"], appliesTo: "Rejetons du Néant" },
+      { names: ["Les Princes des Abîmes"], appliesTo: "Bêtes Abyssales" },
       { names: ["La Forêt Maudite"], appliesTo: "Elfes Corrompus" },
       { names: ["La Forêt Maudite"], appliesTo: "Araignées Géantes" },
       { names: ["La Garde Noire"], appliesTo: "Guerriers du Chaos" },
@@ -945,6 +948,20 @@ export const FACTIONS: Record<string, {
     raceProfiles: {
       "Démons": { statWeights: { atk: 1.35, def: 0.80 }, likelyKeywords: { "Fureur": 0.65, "Sacrifice": 0.55, "Terreur X": 0.50, "Ombre": 0.45, "Vol": 0.30, "Carnage X": 0.40, "Persécution X": 0.45 } },
       "Araignées Géantes": { statWeights: { atk: 1.10, def: 0.90 }, likelyKeywords: { "Poison": 0.75, "Esquive": 0.50, "Invisible": 0.45 } },
+      // REJETONS DU NÉANT et BÊTES ABYSSALES (2026-12-01) — les deux autres
+      // peuples des Princes des Abîmes, qui passe de 1 à 3 races. Même arbitrage
+      // que les Yétis : SANS statWeights, le clan garde son corps (1.35/0.80).
+      // Aucun pouvoir du clan ni de l'ombrelle de faction : c'est la table qui
+      // les distingue du Démon (fureur, sacrifice, terreur).
+      //   · Rejeton du Néant — un lambeau de vide : insaisissable (Éthérée,
+      //     Esquive), il se scinde (Dédoublement), efface ce qu'il touche
+      //     (Silence), ronge les morts (Profanation X, Nécrophagie).
+      //   · Bête Abyssale — la masse de la fosse : elle écrase (Piétinement),
+      //     engloutit (Dévoration), se referme (Régénération X), encaisse
+      //     (Résistance X), chasse en meute (Instinct de meute X) et frappe
+      //     deux fois (Double Attaque).
+      "Rejetons du Néant": { likelyKeywords: { "Éthérée": 0.55, "Esquive": 0.50, "Dédoublement": 0.45, "Profanation X": 0.45, "Silence": 0.40, "Nécrophagie": 0.35 } },
+      "Bêtes Abyssales": { likelyKeywords: { "Piétinement": 0.60, "Dévoration": 0.50, "Régénération X": 0.45, "Résistance X": 0.40, "Instinct de meute X": 0.40, "Double Attaque": 0.35 } },
     },
     clanProfiles: {
       "Les Cohortes Sanglantes": { statWeights: { atk: 1.25, def: 0.90 }, likelyKeywords: { "Traque": 0.55, "Entrainement X": 0.50, "Gloire +X/+Y": 0.50, "Fureur": 0.45, "Catalyse": 0.45, "Convocation X": 0.40, "Entraide (Race)": 0.40, "Régénération X": 0.35, "Provocation": 0.35, "Célérité": 0.35, "Sacrifice": 0.30 } },

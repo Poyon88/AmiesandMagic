@@ -8,6 +8,7 @@ import { RACE_TYPICAL_GEAR, RACE_VISUALS, physiquePourGenre } from '@/lib/ai/rac
 import {
   FLAVOR_FORMS, FLAVOR_TONES, MOMENTS, TENUES, ancrageRace, auHasard, chargerCatalogue, conceptPourPrompt, consigneEchelle,
   echellePourCarte, kindPourEchelle, nameRuleText, premierMot, sanitizeConcept,
+  sansRenduPhoto,
 } from '@/lib/ai/card-concepts';
 
 export async function POST(request: Request) {
@@ -119,6 +120,11 @@ export async function POST(request: Request) {
   const conceptHint = concept
     ? `\n${conceptPourPrompt(concept, lexique)}`
     : existingName ? '' : `\n- Invente d'abord un CONCEPT original : qui est cette carte (métier, caste, âge, tempérament — pas forcément un guerrier en armure), ce que sa mécanique raconte d'elle, dans quelle scène et sous quel cadrage. Le nom, le texte d'ambiance et l'illustration en découlent.`;
+  // JAMAIS DE RENDU PHOTOGRAPHIQUE — forge manuelle, éditeur de carte et
+  // Création assistée. La consigne est donnée à Claude ET la mention est
+  // ajoutée d'office en fin de prompt (plus bas) : une consigne seule n'est pas
+  // fiable, et c'est le modèle d'image qui décide du rendu.
+  const sansPhotoHint = `\n- ILLUSTRATION PEINTE, JAMAIS PHOTORÉALISTE : dans "illustrationPrompt", demande une illustration de fantasy peinte (painted fantasy illustration, visible brushwork). N'emploie aucun terme de photographie : pas de « photo », « photograph », « photorealistic », « hyperrealistic », « DSLR », « 35mm », « lens », « bokeh », « 8k », « unreal engine », « ray tracing ».`;
   const assistHint = `${genderHint}${nameRuleHint}${notesHint}${mechanicsHint}${conceptHint}${catalogueHint}${forbiddenHint}`;
   // Échelle de la scène : celle du concept, sinon tirée au barème (forge à
   // l'unité, plans enregistrés avant l'échelle).
@@ -152,7 +158,7 @@ export async function POST(request: Request) {
 Génère les textes pour cette carte :
 
 SUJET PRINCIPAL — ${creatureSubject}
-- Faction: ${factionId} (thème/ambiance uniquement)${clanHint}${subTypeHint}${volHint}${existingHint}${extraHint}${assistHint}
+- Faction: ${factionId} (thème/ambiance uniquement)${clanHint}${subTypeHint}${volHint}${existingHint}${extraHint}${assistHint}${sansPhotoHint}
 - Type: ${type} | Rareté: ${rarityId} | Coût mana: ${stats.mana}
 - ${statsDesc}${kws}
 ${existingName ? `Le nom "${existingName}" est déjà choisi — garde-le tel quel.` : ''}
@@ -296,6 +302,8 @@ Réponds UNIQUEMENT en JSON valide sans backticks :
           "Elfes Corrompus": ["dark elf", "drow", "elfe noir", "elfe corrompu"],
           "Araignées Géantes": ["spider", "araignée"],
           "Démons": ["demon", "démon"],
+          "Rejetons du Néant": ["void spawn", "voidspawn", "spawn of the void", "rejeton du néant"],
+          "Bêtes Abyssales": ["abyssal beast", "pit beast", "bête abyssale"],
           "Gnomes": ["gnome", "tinker", "tinkerer"],
           "Guerriers du Chaos": ["chaos warrior", "chaos knight", "guerrier du chaos"],
           "Nagas": ["naga", "serpent guardian", "snake-bodied"],
@@ -351,6 +359,10 @@ Réponds UNIQUEMENT en JSON valide sans backticks :
         if (prefixe && !tete.startsWith(raceDesc.toLowerCase())) fixedPrompt = `${prefixe}. ${fixedPrompt}`;
         if (suffixe && !fixedPrompt.toLowerCase().includes(raceDesc.toLowerCase())) fixedPrompt = `${fixedPrompt.trim()} ${suffixe}`;
         parsed.illustrationPrompt = fixedPrompt;
+      }
+
+      if (typeof parsed.illustrationPrompt === 'string' && parsed.illustrationPrompt.trim()) {
+        parsed.illustrationPrompt = sansRenduPhoto(parsed.illustrationPrompt);
       }
 
       // Nom unique (Création assistée) : ni dans le catalogue, ni dans le lot.

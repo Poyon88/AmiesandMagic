@@ -470,6 +470,10 @@
         "label": "Legame di sangue X",
         "desc": "Ottiene +X/+X e tu perdi X PV, se i tuoi PV lo consentono."
       },
+      "pacte_du_demon": {
+        "label": "Patto del Demone X",
+        "desc": "Se hai un Demone in mano: +X/+X finché vi resta. Perde tanti PV quanti sono i danni subiti da questa unità."
+      },
       "esprit_de_corps": {
         "label": "Spirito di corpo",
         "desc": "Ottiene +1 ATT o +1 PV a caso per ogni Spirito di corpo che hai già attivato."
@@ -1426,6 +1430,8 @@
       "Elfes Corrompus": "Elfi Corrotti",
       "Araignées Géantes": "Ragni Giganti",
       "Démons": "Demoni",
+      "Rejetons du Néant": "Progenie del Nulla",
+      "Bêtes Abyssales": "Bestie Abissali",
       "Orcs": "Orchi",
       "Gobelins": "Goblin",
       "Trolls": "Troll",
@@ -2073,6 +2079,22 @@
         "all": "tutti i Demoni",
         "upto": "fino a {n} Demoni"
       },
+      "Rejetons du Néant": {
+        "def": "la Progenie del Nulla",
+        "bare": "Progenie del Nulla",
+        "de": "della Progenie del Nulla",
+        "one": "una Progenie del Nulla",
+        "all": "tutte le Progenie del Nulla",
+        "upto": "fino a {n} Progenie del Nulla"
+      },
+      "Bêtes Abyssales": {
+        "def": "la Bestia Abissale",
+        "bare": "Bestia Abissale",
+        "de": "della Bestia Abissale",
+        "one": "una Bestia Abissale",
+        "all": "tutte le Bestie Abissali",
+        "upto": "fino a {n} Bestie Abissali"
+      },
       "Orcs": {
         "def": "l'Orco",
         "bare": "Orco",
@@ -2264,6 +2286,7 @@
         "domination": "Prende il controllo di {cibles} di costo ≤ X, nei limiti dei posti disponibili.",
         "domination_any": "Prende il controllo di {cibles}, nei limiti dei posti disponibili.",
         "benediction": "Cura completamente {cibles}.",
+        "enterrement": "Ogni giocatore mette le prime X carte del proprio mazzo nel proprio cimitero (fatica per ogni carta mancante).",
         "poison": "Avvelena {cibles}: perdono 1 PV a ogni fine turno.",
         "peste": "Rende {cibles} appestate: ognuna perde 1 PV alla fine del proprio turno e, alla sua morte, la sua Peste passa a un'altra unità.",
         "siphon": "Infligge X danni a {cibles} e cura il tuo eroe di X per ogni unità colpita.",
@@ -2274,8 +2297,7 @@
         "renforcement": "+X/+Y a {cibles}.",
         "discipline": "Se tutte le tue creature in gioco hanno un costo della stessa parità di quello di questa azione, +X/+Y a {cibles}.",
         "usurpation": "+X/+Y a {cibles} per ogni carta dell'avversario che hai giocato.",
-        "guerison": "Ripristina X PV a {cibles} e al tuo eroe.",
-        "enterrement": "Ogni giocatore mette le prime X carte del proprio mazzo nel proprio cimitero (fatica per ogni carta mancante)."
+        "guerison": "Ripristina X PV a {cibles} e al tuo eroe."
       },
       "creature": {
         "impact": "Infligge X danni a {cibles}.",
@@ -2288,6 +2310,7 @@
         "domination": "Prende il controllo di {cibles} di costo ≤ X, entro il limite dei posti disponibili.",
         "domination_any": "Prende il controllo di {cibles}, nei limiti dei posti disponibili.",
         "benediction": "Cura completamente {cibles}.",
+        "enterrement": "Ogni giocatore mette le prime X carte del proprio mazzo nel proprio cimitero (fatica per ogni carta mancante).",
         "neutralisation": "Finché è in gioco, {cibles} sono paralizzate e le loro abilità sono senza effetto.",
         "malediction": "Maledice {cibles} con costo ≤ X: vengono esiliate alla fine del prossimo turno avversario.",
         "malediction_any": "Maledice {cibles}: vengono esiliate alla fine del prossimo turno avversario.",
@@ -2310,8 +2333,7 @@
         "usurpation_soi": "Ottiene +X ATK e +Y PV in modo permanente per ogni carta dell'avversario che hai giocato.",
         "silence_soi": "Perde tutte le sue parole chiave e le sue statistiche tornano al valore originale.",
         "guerison_soi": "Recupera X PV.",
-        "tactique_soi": "Ottiene X abilità casuali prese da creature dello stesso costo.",
-        "enterrement": "Ogni giocatore mette le prime X carte del proprio mazzo nel proprio cimitero (fatica per ogni carta mancante)."
+        "tactique_soi": "Ottiene X abilità casuali prese da creature dello stesso costo."
       },
       "cibles": {
         "all_enemies": "tutte le unità nemiche",
@@ -3410,6 +3432,7 @@
     "activation_learned": "Lancia {name}",
     "mutation_button": "Muta",
     "mutation_button_title": "Mutazione: trasforma questa carta (gratis, una sola volta)",
+    "pacte_lie_title": "Patto del Demone: questo Demone subisce i danni di una delle tue unità. Se lascia la tua mano, quell'unità perde il suo bonus.",
     "mutation_discover": "Mutazione — Scoperta {n}/2",
     "mutation_discover_subtitle": "Scegli una creatura comune di costo {x}",
     "mutation_pick_ability": "Mutazione — Abilità {n}/2",

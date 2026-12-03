@@ -28,7 +28,60 @@ import {
   type CardConcept, type ConceptPlan, type Echelle,
 } from "@/lib/ai/card-concepts";
 
-interface Msg { role: "user" | "assistant"; content: string }
+/** Image jointe à un message de l'auteur (base64 sans préfixe `data:`). */
+interface ImageJointe { mime: string; data: string }
+interface Msg { role: "user" | "assistant"; content: string; images?: ImageJointe[] }
+
+const IMAGES_PAR_MESSAGE = 4;
+/** Seules les images des derniers messages illustrés repartent au serveur :
+ *  le fil entier est renvoyé à chaque tour, et la requête a une taille limite. */
+const MESSAGES_ILLUSTRES_ENVOYES = 2;
+const COTE_MAX_IMAGE = 1568;
+
+/** Réduit une image (capture d'écran) à 1568 px de côté au plus, en JPEG. */
+function reduireImage(fichier: Blob): Promise<ImageJointe> {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(fichier);
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, COTE_MAX_IMAGE / Math.max(img.width, img.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(img.width * k));
+      canvas.height = Math.max(1, Math.round(img.height * k));
+      const ctx = canvas.getContext("2d");
+      URL.revokeObjectURL(url);
+      if (!ctx) { reject(new Error("Image illisible")); return; }
+      // Fond blanc : une capture PNG transparente deviendrait noire en JPEG.
+      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      resolve({ mime: "image/jpeg", data: canvas.toDataURL("image/jpeg", 0.85).split(",")[1] ?? "" });
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Image illisible")); };
+    img.src = url;
+  });
+}
+
+/** Fil tel qu'il part au serveur : images gardées sur les derniers messages
+ *  illustrés seulement, remplacées ailleurs par une mention. */
+function filPourEnvoi(fil: Msg[]): Msg[] {
+  let gardes = 0;
+  const sortie: Msg[] = [];
+  for (let i = fil.length - 1; i >= 0; i--) {
+    const m = fil[i];
+    if (!m.images?.length) { sortie.unshift(m); continue; }
+    if (gardes < MESSAGES_ILLUSTRES_ENVOYES) { gardes++; sortie.unshift(m); continue; }
+    sortie.unshift({ role: m.role, content: `${m.content}\n[${m.images.length} image(s) jointe(s) plus tôt, déjà prise(s) en compte]`.trim() });
+  }
+  return sortie;
+}
+
+/** Fil tel qu'il est ENREGISTRÉ avec le brief : sans les images (trop lourdes
+ *  pour la base), une mention à la place. */
+function filPourSauvegarde(fil: Msg[]): Msg[] {
+  return fil.map((m) => m.images?.length
+    ? { role: m.role, content: `${m.content}\n[${m.images.length} image(s) jointe(s)]`.trim() }
+    : m);
+}
 interface BriefRow { id: number; title: string; brief: CardBrief; created_at: string; updated_at: string; created_cards: number }
 interface Suivi { position: number; statut: "attente" | "encours" | "ok" | "erreur"; nom?: string; id?: number | null; erreur?: string; ratio?: number; image?: boolean; sujet?: string; voix?: string | null }
 
@@ -131,6 +184,8 @@ export default function AssistedForge() {
   const [done, setDone] = useState(false);
   const [warnings, setWarnings] = useState<string[]>([]);
   const [saisie, setSaisie] = useState("");
+  const [jointes, setJointes] = useState<ImageJointe[]>([]);
+  const fichierRef = useRef<HTMLInputElement | null>(null);
   const [attente, setAttente] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
   const [suivi, setSuivi] = useState<Suivi[]>([]);
@@ -188,15 +243,29 @@ export default function AssistedForge() {
     })).sort((a: Suivi, b: Suivi) => a.position - b.position));
   };
 
+  /** Joint des images au message en cours (collées, déposées ou choisies). */
+  const joindre = async (fichiers: Iterable<File>) => {
+    const images = [...fichiers].filter((f) => f.type.startsWith("image/"));
+    if (!images.length) return;
+    try {
+      const reduites = await Promise.all(images.map(reduireImage));
+      setJointes((j) => [...j, ...reduites.filter((r) => r.data)].slice(0, IMAGES_PAR_MESSAGE));
+      setErreur(null);
+    } catch {
+      setErreur("Image illisible : formats acceptés PNG, JPEG, WebP, GIF.");
+    }
+  };
+
   const envoyer = async () => {
     const texte = saisie.trim();
-    if (!texte || attente) return;
-    const fil: Msg[] = [...messages, { role: "user", content: texte }];
-    setMessages(fil); setSaisie(""); setAttente(true); setErreur(null);
+    const images = jointes;
+    if ((!texte && !images.length) || attente) return;
+    const fil: Msg[] = [...messages, { role: "user", content: texte, ...(images.length ? { images } : {}) }];
+    setMessages(fil); setSaisie(""); setJointes([]); setAttente(true); setErreur(null);
     try {
       const res = await fetch("/api/forge/brief-chat", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: fil, brief }),
+        body: JSON.stringify({ messages: filPourEnvoi(fil), brief }),
       });
       const d = await res.json();
       if (!res.ok) throw new Error(d?.error ?? `Erreur ${res.status}`);
@@ -209,14 +278,14 @@ export default function AssistedForge() {
       setBrief(d.brief); setDone(!!d.done); setWarnings(avertis);
     } catch (e) {
       setErreur(e instanceof Error ? e.message : "Erreur");
-      setMessages(messages); setSaisie(texte);
+      setMessages(messages); setSaisie(texte); setJointes(images);
     } finally {
       setAttente(false);
     }
   };
 
   const sauverBrief = async (planASauver: ConceptPlan | null = plan): Promise<number | null> => {
-    const corps = { title: brief.title, brief, chat: messages, plan: planASauver };
+    const corps = { title: brief.title, brief, chat: filPourSauvegarde(messages), plan: planASauver };
     const res = briefId
       ? await fetch("/api/forge/briefs", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: briefId, ...corps }) })
       : await fetch("/api/forge/briefs", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps) });
@@ -376,20 +445,59 @@ export default function AssistedForge() {
               alignSelf: m.role === "user" ? "flex-end" : "flex-start", maxWidth: "85%", fontSize: 12, lineHeight: 1.5,
               padding: "8px 12px", borderRadius: 10, whiteSpace: "normal",
               background: m.role === "user" ? "#6c5ce7" : "#f4f3fb", color: m.role === "user" ? "#fff" : "#333",
-            }}><Texte t={m.content} /></div>
+            }}>
+              {m.images?.length ? (
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: m.content ? 6 : 0 }}>
+                  {m.images.map((im, k) => (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img key={k} src={`data:${im.mime};base64,${im.data}`} alt="Image jointe" style={{ maxWidth: 220, maxHeight: 160, borderRadius: 6, display: "block" }} />
+                  ))}
+                </div>
+              ) : null}
+              {m.content ? <Texte t={m.content} /> : null}
+            </div>
           ))}
           {attente && <div style={{ fontSize: 11, color: "#999" }}>L&apos;assistant réfléchit…</div>}
           <div ref={finRef} />
         </div>
         {erreur && <div style={{ fontSize: 11, color: "#c0392b", margin: "6px 0" }}>{erreur}</div>}
+        {jointes.length > 0 && (
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 8 }}>
+            {jointes.map((im, k) => (
+              <div key={k} style={{ position: "relative" }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`data:${im.mime};base64,${im.data}`} alt="Image à envoyer" style={{ height: 64, borderRadius: 6, border: "1px solid #ddd", display: "block" }} />
+                <button
+                  onClick={() => setJointes((j) => j.filter((_, x) => x !== k))} title="Retirer l'image" aria-label="Retirer l'image"
+                  style={{ position: "absolute", top: -6, right: -6, width: 18, height: 18, borderRadius: 9, border: "none", background: "#333", color: "#fff", fontSize: 11, lineHeight: "18px", padding: 0, cursor: "pointer" }}
+                >×</button>
+              </div>
+            ))}
+          </div>
+        )}
         <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
+          <input
+            ref={fichierRef} type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden
+            onChange={(e) => { void joindre(e.target.files ?? []); e.target.value = ""; }}
+          />
+          <button
+            onClick={() => fichierRef.current?.click()} disabled={attente || enCours || jointes.length >= IMAGES_PAR_MESSAGE}
+            title="Joindre une image (ou la coller / la déposer dans la zone de texte)"
+            style={S.bouton(!attente && !enCours && jointes.length < IMAGES_PAR_MESSAGE)}
+          >Image</button>
           <textarea
             value={saisie} onChange={(e) => setSaisie(e.target.value)} disabled={attente || enCours}
             onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void envoyer(); } }}
-            placeholder="Votre réponse… (Entrée pour envoyer, Maj+Entrée pour un retour à la ligne)"
+            onPaste={(e) => {
+              const fichiers = [...e.clipboardData.files].filter((f) => f.type.startsWith("image/"));
+              if (fichiers.length) { e.preventDefault(); void joindre(fichiers); }
+            }}
+            onDragOver={(e) => { if (e.dataTransfer.types.includes("Files")) e.preventDefault(); }}
+            onDrop={(e) => { if (e.dataTransfer.files.length) { e.preventDefault(); void joindre(e.dataTransfer.files); } }}
+            placeholder="Votre réponse… (Entrée pour envoyer, Maj+Entrée pour un retour à la ligne — collez ou déposez une capture d'écran pour la joindre)"
             rows={2} style={{ flex: 1, fontSize: 12, padding: 8, borderRadius: 6, border: "1px solid #ddd", resize: "vertical", fontFamily: "inherit" }}
           />
-          <button onClick={envoyer} disabled={attente || enCours || !saisie.trim()} style={S.bouton(!attente && !enCours && !!saisie.trim())}>Envoyer</button>
+          <button onClick={envoyer} disabled={attente || enCours || (!saisie.trim() && !jointes.length)} style={S.bouton(!attente && !enCours && (!!saisie.trim() || jointes.length > 0))}>Envoyer</button>
         </div>
       </div>
 

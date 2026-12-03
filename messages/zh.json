@@ -470,6 +470,10 @@
         "label": "血契 X",
         "desc": "获得 +X/+X,并失去 X 点生命值(以你的生命值允许为限)。"
       },
+      "pacte_du_demon": {
+        "label": "恶魔契约 X",
+        "desc": "若你手牌中有恶魔:只要其留在手牌中,本单位获得+X/+X。本单位每受到1点伤害,该恶魔便失去等量生命值。"
+      },
       "esprit_de_corps": {
         "label": "团队精神",
         "desc": "你每已触发一次团队精神,便随机获得 +1 攻击或 +1 生命值。"
@@ -1426,6 +1430,8 @@
       "Elfes Corrompus": "堕落精灵",
       "Araignées Géantes": "巨型蜘蛛",
       "Démons": "恶魔",
+      "Rejetons du Néant": "虚空之裔",
+      "Bêtes Abyssales": "深渊兽",
       "Orcs": "兽人",
       "Gobelins": "哥布林",
       "Trolls": "巨魔",
@@ -2073,6 +2079,22 @@
         "all": "所有恶魔",
         "upto": "至多{n}个恶魔"
       },
+      "Rejetons du Néant": {
+        "def": "虚空之裔",
+        "bare": "虚空之裔",
+        "de": "虚空之裔的",
+        "one": "一个虚空之裔",
+        "all": "所有虚空之裔",
+        "upto": "最多{n}个虚空之裔"
+      },
+      "Bêtes Abyssales": {
+        "def": "深渊兽",
+        "bare": "深渊兽",
+        "de": "深渊兽的",
+        "one": "一只深渊兽",
+        "all": "所有深渊兽",
+        "upto": "最多{n}只深渊兽"
+      },
       "Orcs": {
         "def": "兽人",
         "bare": "兽人",
@@ -2264,6 +2286,7 @@
         "domination": "在场位允许的范围内,控制{cibles}(费用≤X)。",
         "domination_any": "在场地上限内，获得对{cibles}的控制权。",
         "benediction": "完全治疗{cibles}。",
+        "enterrement": "每位玩家将各自牌库顶的 X 张牌置入各自的墓地（每缺少一张受到疲劳伤害）。",
         "poison": "使{cibles}中毒：它们在每个回合结束时失去1点生命值。",
         "peste": "使{cibles}染疫:每个单位在回合结束时失去1点生命值,死亡时其瘟疫会传给另一个单位。",
         "siphon": "对{cibles}造成 X 点伤害,并为你的英雄每个被命中的单位恢复 X 点生命。",
@@ -2274,8 +2297,7 @@
         "renforcement": "使{cibles}获得+X/+Y。",
         "discipline": "如果您场上所有生物的费用奇偶性均与本行动相同，则使{cibles}获得+X/+Y。",
         "usurpation": "你每打出过一张对手的牌，{cibles}获得+X/+Y。",
-        "guerison": "为{cibles}和你的英雄恢复 X 点生命值。",
-        "enterrement": "每位玩家将各自牌库顶的 X 张牌置入各自的墓地（每缺少一张受到疲劳伤害）。"
+        "guerison": "为{cibles}和你的英雄恢复 X 点生命值。"
       },
       "creature": {
         "impact": "对{cibles}造成X点伤害。",
@@ -2288,6 +2310,7 @@
         "domination": "控制{cibles}中费用≤X的单位，受场位限制。",
         "domination_any": "在场地上限内，获得对{cibles}的控制权。",
         "benediction": "完全治愈{cibles}。",
+        "enterrement": "每位玩家将各自牌库顶的 X 张牌置入各自的墓地（每缺少一张受到疲劳伤害）。",
         "neutralisation": "在其在场期间，{cibles}被麻痹，其能力无效。",
         "malediction": "诅咒费用≤X的{cibles}：它们将在对手下个回合结束时被放逐。",
         "malediction_any": "诅咒{cibles}：它们将在下一个对方回合结束时被放逐。",
@@ -2310,8 +2333,7 @@
         "usurpation_soi": "你每打出过一张对手的牌，永久获得 +X 攻击力和 +Y 生命值。",
         "silence_soi": "失去所有关键词,属性恢复为原始值。",
         "guerison_soi": "恢复 X 点生命值。",
-        "tactique_soi": "随机获得 X 项同费用生物的能力。",
-        "enterrement": "每位玩家将各自牌库顶的 X 张牌置入各自的墓地（每缺少一张受到疲劳伤害）。"
+        "tactique_soi": "随机获得 X 项同费用生物的能力。"
       },
       "cibles": {
         "all_enemies": "所有敌方单位",
@@ -3410,6 +3432,7 @@
     "activation_learned": "施放{name}",
     "mutation_button": "变异",
     "mutation_button_title": "变异：转化这张卡牌（免费，仅一次）",
+    "pacte_lie_title": "恶魔契约:该恶魔承受你一个单位所受的伤害。若它离开你的手牌,该单位将失去加成。",
     "mutation_discover": "变异 — 发现 {n}/2",
     "mutation_discover_subtitle": "选择一个费用为 {x} 的普通生物",
     "mutation_pick_ability": "变异 — 能力 {n}/2",

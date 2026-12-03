@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { generateImage, GenerateImageError } from '@/lib/ai/generate-image';
 import { requireAdmin } from '@/lib/admin/requireAdmin';
+import { sansRenduPhoto } from '@/lib/ai/card-concepts';
 
 export async function POST(request: Request) {
   const auth = await requireAdmin();
@@ -13,6 +14,7 @@ export async function POST(request: Request) {
     highRes,
     aspectRatio,
     model,
+    illustrationCarte,
   } = (await request.json()) as {
     prompt?: string;
     referenceImageBase64?: string;
@@ -20,11 +22,15 @@ export async function POST(request: Request) {
     highRes?: boolean;
     aspectRatio?: string;
     model?: string;
+    /** Illustration d'une CARTE : jamais de rendu photographique, même si le
+     *  prompt a été saisi ou retouché à la main. Les autres usages de la route
+     *  (icônes, dos de carte, jetons, bandeaux) ne l'envoient pas. */
+    illustrationCarte?: boolean;
   };
 
   try {
     const result = await generateImage({
-      prompt: prompt ?? '',
+      prompt: illustrationCarte && prompt?.trim() ? sansRenduPhoto(prompt) : (prompt ?? ''),
       highRes,
       aspectRatio,
       referenceImageBase64,

@@ -1183,7 +1183,7 @@ export default function CardEditor() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         // Même format que la forge : l'illustration d'une carte est verticale.
-        body: JSON.stringify({ prompt, aspectRatio: "3:4" }),
+        body: JSON.stringify({ prompt, aspectRatio: "3:4", illustrationCarte: true }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || `Erreur ${res.status}`);

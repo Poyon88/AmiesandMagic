@@ -1222,6 +1222,21 @@ export const ABILITIES: Record<string, AbilityDef> = {
       desc: "Gagne +X/+X et vous perdez X PV, si vos PV le permettent.",
     },
   },
+  // Pacte du Démon X : +X/+X à l'entrée en jeu si un Démon est en main ; ce
+  // Démon, tiré au hasard, encaisse ensuite tous les dégâts que subit la
+  // porteuse, et le bonus tombe dès qu'il quitte la main. Arbitrages de
+  // l'auteur (2026-12-01). Pensée pour l'entrée en jeu ; les autres
+  // déclencheurs restent ouverts à l'auteur (un jeton n'a pas d'entrée en jeu),
+  // un pacte déjà noué ne se renoue pas.
+  pacte_du_demon: {
+    id: "pacte_du_demon", label: "Pacte du Démon X", symbol: "⛓️",
+    desc: "Si vous avez un Démon en main : +X/+X tant qu'il y reste. Il perd autant de PV que cette unité subit de dégâts.",
+    applicable_to: ["creature"],
+    creature: {
+      cost: 3, costPerX: 3, se: 2.5, minTier: 1, scalable: true, zone: "Terrain",
+      desc: "Si vous avez un Démon en main : +X/+X tant qu'il y reste. Il perd autant de PV que cette unité subit de dégâts.",
+    },
+  },
   usurpation: {
     id: "usurpation", label: "Usurpation +X/+Y", symbol: "⚜️",
     desc: "+X/+Y permanent à une autre unité alliée ciblée par carte adverse que vous avez jouée (ou à elle-même, ou à toutes les autres).",
@@ -2007,7 +2022,7 @@ export function creatureEngineId(a: AbilityDef): string {
 export const CURATED_MULTIMODE_IDS: ReadonlySet<string> = new Set([
   "appel_du_clan", "combustion", "convocation", "convocations_multiples", "dedoublement", "entrainement", "inspiration", "afflux",
   "ombre_du_passe", "pillage", "prescience", "remontee",
-  "savant", "suprematie", "tempete", "canon", "vampirisme", "cataclysme", "renforcement", "discipline", "usurpation", "lien_du_sang", "esprit_de_corps", "impact",
+  "savant", "suprematie", "tempete", "canon", "vampirisme", "cataclysme", "renforcement", "discipline", "usurpation", "lien_du_sang", "pacte_du_demon", "esprit_de_corps", "impact",
   // Chantier « tous déclencheurs » : effets d'invocation rejoués depuis
   // mort / attaque / retour / fin de tour / activation.
   "concentration", "loyaute", "catalyse", "solidarite", "appel_supreme", "rassemblement",

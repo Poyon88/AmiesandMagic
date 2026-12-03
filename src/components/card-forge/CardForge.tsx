@@ -2266,6 +2266,8 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
       "Elfes Corrompus": "a dark elf with ashen skin, white hair, cruel features, spiked dark armor, malevolent aura",
       "Araignées Géantes": "an enormous spider with dark chitin, multiple glowing eyes, venomous dripping fangs",
       "Démons": "a demonic creature with horns, bat-like wings, cloven hooves, infernal flames",
+      "Rejetons du Néant": "a spawn of the void, a shifting mass of living darkness and starless black vapor, body half-dissolved into drifting tatters, hollow pale eyes and a lipless maw opening onto nothing",
+      "Bêtes Abyssales": "an abyssal beast risen from the pit, hulking quadruped predator with obsidian hide cracked by veins of ember light, a crown of crooked horns, too many teeth in an oversized jaw, heavy clawed forelimbs",
       "Gnomes": "a small tinker gnome with goggles, a bushy beard, leather apron, mechanical gadgets and clockwork contraptions",
       "Guerriers du Chaos": "a towering chaos warrior in blackened spiked plate armor, corrupted heavy weapon, malevolent glowing runes, imposing and grim",
       "Nagas": "a serpent temple guardian, human torso rising from a long coiling snake body, fanned cobra hood, jewelled iridescent scales, Khmer gold ornaments",
@@ -2978,6 +2980,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
           // pas de repli qui ferait passer le rendu d'un modèle pour l'autre.
           highRes: !hasRef && !illusModel,
           aspectRatio: '3:4',
+          illustrationCarte: true,
           ...(illusModel ? { model: illusModel } : {}),
           ...(hasRef
             ? { referenceImageBase64: illusRefImageBase64, referenceImageMimeType: illusRefImageMime }
