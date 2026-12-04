@@ -5,8 +5,8 @@ import { GRAND_SIZES } from "../config";
 import { computeReward, podium, prizePool, rankLabel, rewardTable } from "../rewards";
 
 describe("qualification à 32", () => {
-  it("distribue 5 800 essences, 480 crédits et 1 Golden Ticket", () => {
-    expect(prizePool("qualification", 32)).toEqual({ cash: 0, credits: 480, essence: 5800, goldenTickets: 1 });
+  it("distribue 5 800 essences, 605 crédits et 1 Golden Ticket", () => {
+    expect(prizePool("qualification", 32)).toEqual({ cash: 0, credits: 605, essence: 5800, goldenTickets: 1 });
   });
 
   it("le vainqueur (5 victoires) remporte le Golden Ticket", () => {
@@ -17,17 +17,19 @@ describe("qualification à 32", () => {
 
 describe("grand tournoi", () => {
   // Valeurs de la maquette validée par l'utilisateur, crédits ×10 (arbitrage du
-  // 2026-11-06, suite à la division de l'or par 10).
+  // 2026-11-06, suite à la division de l'or par 10), puis crédits +25 %
+  // arrondis au multiple de 5 supérieur (arbitrage du 2026-12-04 : pas de
+  // gain en euros au lancement). Euros et essence inchangés.
   const MAQUETTE: Record<number, [number, number, number]> = {
-    16: [600, 2280, 5750],
-    32: [1150, 4560, 11400],
-    64: [2200, 9170, 22700],
-    128: [5000, 18390, 45250],
-    256: [10000, 36830, 90050],
-    512: [21000, 73660, 179500],
-    1024: [46000, 147570, 357000],
-    2048: [100000, 294640, 712500],
-    4096: [216000, 588780, 1423000],
+    16: [600, 2855, 5750],
+    32: [1150, 5710, 11400],
+    64: [2200, 11485, 22700],
+    128: [5000, 23030, 45250],
+    256: [10000, 46120, 90050],
+    512: [21000, 92240, 179500],
+    1024: [46000, 184790, 357000],
+    2048: [100000, 368955, 712500],
+    4096: [216000, 737285, 1423000],
   };
 
   it.each(GRAND_SIZES.map((s) => [s]))("prize pool à %i joueurs = maquette", (size) => {
@@ -45,9 +47,9 @@ describe("grand tournoi", () => {
 
   it("podium du 16 : 500 € / 100 € / rien en euros pour les 3e–4e", () => {
     expect(podium("grand", 16).map((r) => [r.rankLabel, r.cash, r.credits, r.essence])).toEqual([
-      ["1er", 500, 500, 1500],
-      ["2e", 100, 200, 550],
-      ["3e–4e", 0, 150, 350],
+      ["1er", 500, 625, 1500],
+      ["2e", 100, 250, 550],
+      ["3e–4e", 0, 190, 350],
     ]);
   });
 

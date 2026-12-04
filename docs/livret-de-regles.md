@@ -1344,7 +1344,7 @@ Réglés par l'équipe du jeu (ils peuvent changer) :
 - Là où les tickets sont fermés, on ne peut ni en acheter ni s'inscrire à un tournoi.
 - Là où les enchères sont fermées, on ne peut ni enchérir ni mettre en vente ; l'hôtel des ventes affiche le message d'indisponibilité.
 - Là où les gains en euros sont fermés, les montants en euros des tournois ne sont pas affichés.
-- Aucun gain en euros n'est versé au lancement du jeu : les montants affichés décrivent ce qui est prévu pour la suite, et ne concerneront alors que les joueurs des pays qui l'autorisent.
+- Aucun gain en euros n'est proposé au lancement du jeu : aucun montant en euros n'est affiché pour les tournois, quel que soit le pays. Les gains en euros sont prévus pour la suite et ne concerneront alors que les joueurs des pays qui les autorisent.
 - L'âge minimum pour acheter dépend du pays de connexion.
 - Quand le pays du joueur ne peut pas être déterminé, ou n'a pas de réglage propre, c'est le réglage général « tous les autres pays » qui s'applique.
 - La forge d'essence et l'achat de factions en pièces d'or ne dépendent pas du pays.
