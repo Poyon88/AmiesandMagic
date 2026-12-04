@@ -169,7 +169,9 @@ export const CGU: LegalDocument = {
         `Les récompenses décrites par les présentes Conditions sont des Biens virtuels. ` +
           `Toute dotation d'une autre nature fait l'objet d'un règlement distinct, qui ` +
           `prévaut sur les présentes, et n'est proposée que dans les pays où elle est ` +
-          `autorisée.`,
+          `autorisée. Aucune dotation en argent n'est proposée au lancement du Service : ` +
+          `les montants en euros éventuellement affichés décrivent ce qui est prévu pour ` +
+          `la suite, et ne concerneront que les joueurs des pays qui l'autorisent.`,
       ],
       todo:
         "À VALIDER PAR UN AVOCAT AVANT TOUTE OUVERTURE : le régime des tournois à ticket " +

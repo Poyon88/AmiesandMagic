@@ -149,6 +149,13 @@ export default async function TournoisPage() {
             {cashPrizes && ` ${t("footnote_cash", { wins: Math.min(...Object.keys(CASH_BY_WINS).map(Number)) })}`}
             {" "}{t("footnote_all")}
           </p>
+          {/* Renvoi de l'astérisque de « en argent réel* » : les montants en euros
+              sont AFFICHÉS, mais aucun versement n'existe au lancement. */}
+          {cashPrizes && (
+            <p className="mx-auto mt-2 max-w-3xl text-center text-xs text-am-ink-faint">
+              {t("footnote_cash_launch")}
+            </p>
+          )}
         </section>
       </div>
     </PageChrome>

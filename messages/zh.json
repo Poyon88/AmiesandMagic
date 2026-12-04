@@ -2447,7 +2447,6 @@
     "f_icons_desc": "传奇军团的卡牌插画精心绘制，既美观又易读：每种触发条件都有专属的彩色图标，无需阅读文字，一眼就能看懂卡牌效果。",
     "f4_title": "移动竞技场，终于名副其实。",
     "f4_desc": "锦标赛设有稀有卡牌与现金奖励——这一级别的对决此前只属于最顶级的桌面 TCG。",
-    "f4_note": "* 财务奖励仅在法律允许的国家和地区提供。",
     "f4_standings": "最终排名",
     "factions_title": "九支军队。第一支归你。",
     "factions_sub": "注册时选择你的阵营：它的全部经典卡牌（300多张）免费归你。其余阵营之后可以用传统集换式卡牌游戏的一小部分花费加入。",
@@ -2499,7 +2498,8 @@
     "nav_language": "语言",
     "f4_example": "示例排名：玩家为虚构，奖励标准为游戏实际标准。",
     "limited_run": "限量{count}张",
-    "limited_unique": "仅此一张"
+    "limited_unique": "仅此一张",
+    "f4_note": "* 现金奖励：上线时暂不提供。之后仅向所在国家法律允许的玩家开放。"
   },
   "auction": {
     "ended": "已结束",
@@ -3763,7 +3763,6 @@
     "participation_rewards": "限定版战场 + 英雄",
     "participation_desc": "每位参赛者均可获得,无论成绩如何",
     "prize_pool": "奖金池",
-    "real_money": "现金",
     "market_credits": "市场积分",
     "essences": "精华",
     "wins_count": "{count, plural, one {# 场胜利} other {# 场胜利}}",
@@ -3820,7 +3819,9 @@
     "signup_with_ticket": "报名(1 🎟️)",
     "signup_free": "报名(免费)",
     "signup_seats": "{count, plural, one {剩余 # 个名额} other {剩余 # 个名额}}",
-    "signup_tickets_in_hand": "{count, plural, one {持有 # 张门票} other {持有 # 张门票}}"
+    "signup_tickets_in_hand": "{count, plural, one {持有 # 张门票} other {持有 # 张门票}}",
+    "real_money": "现金*",
+    "footnote_cash_launch": "* 现金奖励在上线时暂不提供。之后仅限所在国家允许的玩家参与。"
   },
   "errors": {
     "title": "发生错误",
@@ -3974,10 +3975,10 @@
     "pack_gold_pack_s": "小金币袋",
     "pack_gold_pack_m": "金币袋",
     "pack_gold_pack_l": "大金币袋",
+    "pack_gold_pack_xl": "宝箱",
     "pack_ticket_pack_s": "单张门票",
     "pack_ticket_pack_m": "5 张套票",
-    "pack_ticket_pack_l": "12 张套票",
-    "pack_gold_pack_xl": "宝箱"
+    "pack_ticket_pack_l": "12 张套票"
   },
   "account": {
     "eyebrow": "账户",

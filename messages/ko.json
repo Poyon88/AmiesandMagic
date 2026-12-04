@@ -2447,7 +2447,6 @@
     "f_icons_desc": "정성껏 그려진 전설의 군단의 카드는 아름다울 뿐 아니라 읽기도 쉽습니다. 발동 조건마다 고유한 색상 아이콘 체계 덕분에 텍스트를 읽지 않아도 한눈에 효과를 이해할 수 있습니다.",
     "f4_title": "모바일 아레나, 드디어 제대로.",
     "f4_desc": "희귀 카드와 상금이 걸린 토너먼트. 지금까지 최대 규모의 데스크톱 TCG에서만 볼 수 있던 수준의 승부입니다.",
-    "f4_note": "* 금전적 보상은 법으로 허용되는 국가에서만 제공됩니다.",
     "f4_standings": "최종 순위",
     "factions_title": "아홉 개의 군대. 첫 번째는 당신의 것.",
     "factions_sub": "가입할 때 진영을 선택하세요. 300장이 넘는 해당 진영의 일반 카드를 모두 무료로 드립니다. 다른 진영은 일반 TCG 비용의 극히 일부로 추가할 수 있습니다.",
@@ -2499,7 +2498,8 @@
     "nav_language": "언어",
     "f4_example": "랭킹 예시: 플레이어는 가상의 인물이며, 점수 체계는 실제 게임과 동일합니다.",
     "limited_run": "{count}장",
-    "limited_unique": "단 한 장뿐인 카드"
+    "limited_unique": "단 한 장뿐인 카드",
+    "f4_note": "* 금전 보상: 출시 시에는 제공되지 않습니다. 이후 법률로 허용된 국가의 플레이어에게만 제공될 예정입니다."
   },
   "auction": {
     "ended": "종료됨",
@@ -3763,7 +3763,6 @@
     "participation_rewards": "한정판 플레이 매트 + 영웅",
     "participation_desc": "결과와 상관없이 모든 참가자에게 지급",
     "prize_pool": "상금 풀",
-    "real_money": "현금",
     "market_credits": "마켓 크레딧",
     "essences": "에센스",
     "wins_count": "{count, plural, one {#승} other {#승}}",
@@ -3820,7 +3819,9 @@
     "signup_with_ticket": "등록 (1 🎟️)",
     "signup_free": "등록 (무료)",
     "signup_seats": "{count, plural, one {남은 자리 #개} other {남은 자리 #개}}",
-    "signup_tickets_in_hand": "{count, plural, one {보유 티켓 #장} other {보유 티켓 #장}}"
+    "signup_tickets_in_hand": "{count, plural, one {보유 티켓 #장} other {보유 티켓 #장}}",
+    "real_money": "현금*",
+    "footnote_cash_launch": "* 금전 상금은 출시 시에는 제공되지 않습니다. 이후 이를 허용하는 국가의 플레이어에게만 제공됩니다."
   },
   "errors": {
     "title": "오류가 발생했습니다",
@@ -3974,10 +3975,10 @@
     "pack_gold_pack_s": "작은 주머니",
     "pack_gold_pack_m": "주머니",
     "pack_gold_pack_l": "큰 주머니",
+    "pack_gold_pack_xl": "상자",
     "pack_ticket_pack_s": "티켓 1장",
     "pack_ticket_pack_m": "5장 묶음",
-    "pack_ticket_pack_l": "12장 묶음",
-    "pack_gold_pack_xl": "상자"
+    "pack_ticket_pack_l": "12장 묶음"
   },
   "account": {
     "eyebrow": "계정",

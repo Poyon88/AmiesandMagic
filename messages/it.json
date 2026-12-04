@@ -2447,7 +2447,6 @@
     "f_icons_desc": "Illustrate con cura, le carte di Armies of Legends sono tanto belle quanto leggibili: grazie a un codice di icone colorate proprio di ogni innesco, ne capisci l'effetto con una semplice occhiata, senza nemmeno leggere il testo.",
     "f4_title": "L'arena mobile, finalmente all'altezza.",
     "f4_desc": "Tornei premiati con carte rare e montepremi in denaro — un livello di sfida finora riservato ai più grandi TCG desktop.",
-    "f4_note": "* Premi in denaro proposti solo nei paesi in cui la legge li consente.",
     "f4_standings": "Classifica finale",
     "factions_title": "Nove eserciti. Il primo è tuo.",
     "factions_sub": "Scegli la tua fazione all'iscrizione: tutte le sue carte classiche, più di 300, sono tue senza pagare. Le altre fazioni si aggiungono poi per una frazione del costo di un TCG classico.",
@@ -2499,7 +2498,8 @@
     "nav_language": "Lingua",
     "f4_example": "Classifica di esempio: i giocatori sono fittizi, il montepremi è quello del gioco.",
     "limited_run": "{count} esemplari",
-    "limited_unique": "Esemplare unico"
+    "limited_unique": "Esemplare unico",
+    "f4_note": "* Premi in denaro: non disponibili al lancio. In seguito saranno offerti solo ai giocatori dei Paesi in cui la legge li consente."
   },
   "auction": {
     "ended": "Terminata",
@@ -3763,7 +3763,6 @@
     "participation_rewards": "Plancia + Eroe in edizione limitata",
     "participation_desc": "Per ogni partecipante, indipendentemente dal risultato",
     "prize_pool": "Montepremi",
-    "real_money": "in denaro reale",
     "market_credits": "crediti mercato",
     "essences": "essenze",
     "wins_count": "{count, plural, one {# vittoria} other {# vittorie}}",
@@ -3820,7 +3819,9 @@
     "signup_with_ticket": "Iscriviti (1 🎟️)",
     "signup_free": "Iscriviti (gratis)",
     "signup_seats": "{count, plural, one {# posto rimasto} other {# posti rimasti}}",
-    "signup_tickets_in_hand": "{count, plural, one {# biglietto in mano} other {# biglietti in mano}}"
+    "signup_tickets_in_hand": "{count, plural, one {# biglietto in mano} other {# biglietti in mano}}",
+    "real_money": "in denaro reale*",
+    "footnote_cash_launch": "* Le vincite in denaro non sono disponibili al lancio. In seguito saranno riservate ai giocatori dei Paesi che le autorizzano."
   },
   "errors": {
     "title": "Si è verificato un errore",
@@ -3974,10 +3975,10 @@
     "pack_gold_pack_s": "Piccola borsa",
     "pack_gold_pack_m": "Borsa",
     "pack_gold_pack_l": "Grande borsa",
+    "pack_gold_pack_xl": "Forziere",
     "pack_ticket_pack_s": "Biglietto singolo",
     "pack_ticket_pack_m": "Carnet da 5",
-    "pack_ticket_pack_l": "Carnet da 12",
-    "pack_gold_pack_xl": "Forziere"
+    "pack_ticket_pack_l": "Carnet da 12"
   },
   "account": {
     "eyebrow": "Account",

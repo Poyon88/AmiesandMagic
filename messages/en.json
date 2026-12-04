@@ -2447,7 +2447,6 @@
     "f_icons_desc": "Lovingly illustrated, Armies of Legends cards are as readable as they are beautiful: thanks to a colour code of icons unique to each trigger, you grasp their effect at a single glance, without even reading the text.",
     "f4_title": "Mobile, at last worthy of the stakes.",
     "f4_desc": "Tournaments rewarded with rare cards and cash prizes — a level of stakes once reserved for desktop TCGs.",
-    "f4_note": "* Cash prizes offered only in countries where the law allows them.",
     "f4_standings": "Final standings",
     "factions_title": "Nine armies. The first one is yours.",
     "factions_sub": "Pick your faction when you sign up: all of its classic cards, more than 300, are yours at no cost. The other factions can be added later for a fraction of what a classic TCG costs.",
@@ -2499,7 +2498,8 @@
     "nav_language": "Language",
     "f4_example": "Sample standings: the players are fictional, the prize scale is the game's own.",
     "limited_run": "{count} copies",
-    "limited_unique": "One of a kind"
+    "limited_unique": "One of a kind",
+    "f4_note": "* Cash prizes: not available at launch. They will later be offered only to players in countries where the law permits them."
   },
   "auction": {
     "ended": "Ended",
@@ -3763,7 +3763,6 @@
     "participation_rewards": "Limited-edition Board + Hero",
     "participation_desc": "For every participant, regardless of result",
     "prize_pool": "Prize pool",
-    "real_money": "in real money",
     "market_credits": "market credits",
     "essences": "essences",
     "wins_count": "{count, plural, one {# win} other {# wins}}",
@@ -3820,7 +3819,9 @@
     "signup_with_ticket": "Register (1 🎟️)",
     "signup_free": "Register (free)",
     "signup_seats": "{count, plural, one {# spot left} other {# spots left}}",
-    "signup_tickets_in_hand": "{count, plural, one {# ticket in hand} other {# tickets in hand}}"
+    "signup_tickets_in_hand": "{count, plural, one {# ticket in hand} other {# tickets in hand}}",
+    "real_money": "in real money*",
+    "footnote_cash_launch": "* Cash winnings are not available at launch. They will later be reserved for players in countries that allow them."
   },
   "errors": {
     "title": "Something went wrong",
@@ -3974,10 +3975,10 @@
     "pack_gold_pack_s": "Small Purse",
     "pack_gold_pack_m": "Purse",
     "pack_gold_pack_l": "Large Purse",
+    "pack_gold_pack_xl": "Chest",
     "pack_ticket_pack_s": "Single Ticket",
     "pack_ticket_pack_m": "Pack of 5",
-    "pack_ticket_pack_l": "Pack of 12",
-    "pack_gold_pack_xl": "Chest"
+    "pack_ticket_pack_l": "Pack of 12"
   },
   "account": {
     "eyebrow": "Account",

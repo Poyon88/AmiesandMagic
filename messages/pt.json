@@ -2447,7 +2447,6 @@
     "f_icons_desc": "Ilustradas com esmero, as cartas de Armies of Legends são tão belas quanto legíveis: graças a um código de ícones coloridos próprio de cada gatilho, você entende o efeito delas num simples relance, sem sequer ler o texto.",
     "f4_title": "A arena mobile, finalmente à altura.",
     "f4_desc": "Torneios recompensados com cartas raras e premiações em dinheiro — um nível de disputa até então reservado aos maiores TCGs desktop.",
-    "f4_note": "* Dotações financeiras oferecidas somente nos países onde a lei as permite.",
     "f4_standings": "Classificação final",
     "factions_title": "Nove exércitos. O primeiro é teu.",
     "factions_sub": "Escolhe a tua facção no registo: todas as suas cartas clássicas, mais de 300, são tuas sem pagar. As outras facções juntam-se depois por uma fração do custo de um TCG clássico.",
@@ -2499,7 +2498,8 @@
     "nav_language": "Idioma",
     "f4_example": "Classificação de exemplo: os jogadores são fictícios, a tabela de prémios é a do jogo.",
     "limited_run": "{count} exemplares",
-    "limited_unique": "Exemplar único"
+    "limited_unique": "Exemplar único",
+    "f4_note": "* Prêmios em dinheiro: não disponíveis no lançamento. Serão oferecidos posteriormente apenas aos jogadores dos países em que a lei os autorize."
   },
   "auction": {
     "ended": "Encerrada",
@@ -3763,7 +3763,6 @@
     "participation_rewards": "Tabuleiro + Herói em edição limitada",
     "participation_desc": "Para cada participante, independentemente do resultado",
     "prize_pool": "Premiação total",
-    "real_money": "em dinheiro real",
     "market_credits": "créditos de mercado",
     "essences": "essências",
     "wins_count": "{count, plural, one {# vitória} other {# vitórias}}",
@@ -3820,7 +3819,9 @@
     "signup_with_ticket": "Inscrever-se (1 🎟️)",
     "signup_free": "Inscrever-se (grátis)",
     "signup_seats": "{count, plural, one {# vaga restante} other {# vagas restantes}}",
-    "signup_tickets_in_hand": "{count, plural, one {# ingresso em mãos} other {# ingressos em mãos}}"
+    "signup_tickets_in_hand": "{count, plural, one {# ingresso em mãos} other {# ingressos em mãos}}",
+    "real_money": "em dinheiro real*",
+    "footnote_cash_launch": "* Os ganhos em dinheiro não estão disponíveis no lançamento. Depois, serão reservados aos jogadores dos países que os autorizem."
   },
   "errors": {
     "title": "Ocorreu um erro",
@@ -3974,10 +3975,10 @@
     "pack_gold_pack_s": "Bolsa pequena",
     "pack_gold_pack_m": "Bolsa",
     "pack_gold_pack_l": "Bolsa grande",
+    "pack_gold_pack_xl": "Baú",
     "pack_ticket_pack_s": "Ingresso único",
     "pack_ticket_pack_m": "Pacote de 5",
-    "pack_ticket_pack_l": "Pacote de 12",
-    "pack_gold_pack_xl": "Baú"
+    "pack_ticket_pack_l": "Pacote de 12"
   },
   "account": {
     "eyebrow": "Conta",

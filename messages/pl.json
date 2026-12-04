@@ -2447,7 +2447,6 @@
     "f_icons_desc": "Starannie zilustrowane karty Armies of Legends są równie piękne, co czytelne: dzięki kolorowym ikonom przypisanym do każdego wyzwalacza zrozumiesz ich działanie jednym spojrzeniem, nawet bez czytania tekstu.",
     "f4_title": "Mobilna arena wreszcie na wysokim poziomie.",
     "f4_desc": "Turnieje z nagrodami w postaci rzadkich kart i gotówki — stawki dotąd zarezerwowane dla największych TCG na komputery.",
-    "f4_note": "* Nagrody finansowe są oferowane wyłącznie w krajach, w których zezwala na nie prawo.",
     "f4_standings": "Klasyfikacja końcowa",
     "factions_title": "Dziewięć armii. Pierwsza jest twoja.",
     "factions_sub": "Wybierz frakcję przy rejestracji: wszystkie jej klasyczne karty, ponad 300, są twoje za darmo. Pozostałe frakcje dodasz później za ułamek ceny klasycznego TCG.",
@@ -2499,7 +2498,8 @@
     "nav_language": "Język",
     "f4_example": "Przykład rankingu: gracze są fikcyjni, punktacja jest taka jak w grze.",
     "limited_run": "{count} egzemplarzy",
-    "limited_unique": "Jedyny egzemplarz"
+    "limited_unique": "Jedyny egzemplarz",
+    "f4_note": "* Nagrody pieniężne: niedostępne w momencie premiery. Później będą oferowane wyłącznie graczom z krajów, w których zezwala na to prawo."
   },
   "auction": {
     "ended": "Zakończona",
@@ -3763,7 +3763,6 @@
     "participation_rewards": "Plansza + Bohater w limitowanej edycji",
     "participation_desc": "Dla każdego uczestnika, niezależnie od wyniku",
     "prize_pool": "Pula nagród",
-    "real_money": "w prawdziwych pieniądzach",
     "market_credits": "kredyty rynkowe",
     "essences": "esencje",
     "wins_count": "{count, plural, one {# zwycięstwo} few {# zwycięstwa} many {# zwycięstw} other {# zwycięstwa}}",
@@ -3820,7 +3819,9 @@
     "signup_with_ticket": "Zapisz się (1 🎟️)",
     "signup_free": "Zapisz się (za darmo)",
     "signup_seats": "{count, plural, one {# pozostałe miejsce} few {# pozostałe miejsca} many {# pozostałych miejsc} other {# pozostałego miejsca}}",
-    "signup_tickets_in_hand": "{count, plural, one {# bilet w ręku} few {# bilety w ręku} many {# biletów w ręku} other {# biletu w ręku}}"
+    "signup_tickets_in_hand": "{count, plural, one {# bilet w ręku} few {# bilety w ręku} many {# biletów w ręku} other {# biletu w ręku}}",
+    "real_money": "w prawdziwych pieniądzach*",
+    "footnote_cash_launch": "* Wygrane pieniężne nie są dostępne w momencie premiery. Później będą zarezerwowane dla graczy z krajów, które na to zezwalają."
   },
   "errors": {
     "title": "Wystąpił błąd",
@@ -3974,10 +3975,10 @@
     "pack_gold_pack_s": "Mała sakwa",
     "pack_gold_pack_m": "Sakwa",
     "pack_gold_pack_l": "Duża sakwa",
+    "pack_gold_pack_xl": "Skrzynia",
     "pack_ticket_pack_s": "Pojedynczy bilet",
     "pack_ticket_pack_m": "Karnet na 5",
-    "pack_ticket_pack_l": "Karnet na 12",
-    "pack_gold_pack_xl": "Skrzynia"
+    "pack_ticket_pack_l": "Karnet na 12"
   },
   "account": {
     "eyebrow": "Konto",
