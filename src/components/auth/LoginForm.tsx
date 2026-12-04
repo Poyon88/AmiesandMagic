@@ -25,6 +25,11 @@ const CALLBACK_ERROR_CODES = new Set([
  *  l'utilisateur reçoit une erreur au lieu de son mail. */
 const RESEND_COOLDOWN_S = 60;
 
+// Le fournisseur Discord est DÉSACTIVÉ dans Supabase (Authentication →
+// Providers) : son bouton renvoyait une erreur brute au clic. À repasser à
+// `true` le jour où il est configuré — Google, lui, est actif.
+const DISCORD_ENABLED = false;
+
 export default function LoginForm() {
   const t = useTranslations("auth");
   const searchParams = useSearchParams();
@@ -499,6 +504,7 @@ export default function LoginForm() {
           </svg>
           {t("continue_google")}
         </button>
+        {DISCORD_ENABLED && (
         <button
           onClick={() => handleOAuth("discord")}
           className="am-btn am-btn-sheen w-full py-3 text-sm flex items-center justify-center gap-2 text-white hover:brightness-105"
@@ -509,6 +515,7 @@ export default function LoginForm() {
           </svg>
           {t("continue_discord")}
         </button>
+        )}
       </div>
     </AuthShell>
   );
