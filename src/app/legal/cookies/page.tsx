@@ -1,5 +1,6 @@
 import LegalDocumentView from "@/components/legal/LegalDocumentView";
 import { COOKIES } from "@/content/legal/cookies";
+import ModifierChoixDiagnostic from "@/components/consent/ModifierChoixDiagnostic";
 
 export const metadata = {
   title: "Cookies et traceurs | Armies of Legends",
@@ -11,5 +12,5 @@ export const metadata = {
 // Contenu FRANÇAIS faisant foi, rendu depuis src/content/legal/cookies.ts.
 // Volontairement hors du pipeline de traduction : cf. src/content/legal/types.ts.
 export default function Page() {
-  return <LegalDocumentView doc={COOKIES} />;
+  return <LegalDocumentView doc={COOKIES} apres={<ModifierChoixDiagnostic />} />;
 }

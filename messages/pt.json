@@ -4021,5 +4021,12 @@
     "lots_expired_recent": "Expirados recentemente",
     "history": "Histórico",
     "history_empty": "Nenhum movimento por enquanto."
+  },
+  "consent": {
+    "title": "Ajude-nos a corrigir bugs",
+    "body": "Você aceita que algumas das suas sessões sejam gravadas (telas, cliques, movimentos) para nos ajudar a reproduzir bugs? Os textos e o que você digita ficam ocultos. Você pode mudar de ideia a qualquer momento.",
+    "learn_more": "Saiba mais",
+    "accept": "Aceitar",
+    "refuse": "Recusar"
   }
 }

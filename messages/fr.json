@@ -2678,6 +2678,13 @@
     "faction_see_cards": "Voir les cartes de {faction} avant de décider →",
     "faction_browse": "Vous hésitez ? Découvrez chaque faction et ses cartes →"
   },
+  "consent": {
+    "title": "Nous aider à corriger les bugs",
+    "body": "Acceptez-vous que certaines de vos sessions soient enregistrées (écrans, clics, déplacements) pour nous aider à reproduire les bugs ? Les textes et vos saisies sont masqués. Vous pouvez changer d'avis à tout moment.",
+    "learn_more": "En savoir plus",
+    "accept": "Accepter",
+    "refuse": "Refuser"
+  },
   "common": {
     "brand": "Armies of Legends",
     "settings_title": "Réglages",

@@ -9,16 +9,20 @@ import { DATE_MISE_A_JOUR, EDITEUR, SERVICE } from "./editeur";
 //   - Cloudflare Turnstile sur les formulaires d'authentification ;
 //   - Stripe, uniquement sur SA page de paiement ;
 //   - stockage local du navigateur pour quelques préférences d'interface.
-// Ajoutés le 2026-12-04, tous deux SANS cookie ni stockage sur l'appareil :
-//   - Vercel Web Analytics (src/components/MesureAudience.tsx) ;
-//   - Sentry, suivi d'erreurs seul, sans relecture de session
-//     (src/lib/monitoring/sentry-options.ts).
-// Aucune publicité, aucun réseau social embarqué, rien de déposé sur
-// l'appareil au-delà du strict nécessaire : d'où l'absence de bandeau de
-// consentement. ⚠️ Cette dispense est À FAIRE VALIDER par le relecteur
-// juridique. ⚠️ Ajouter un seul traceur qui dépose ou lit quelque chose sur
-// l'appareil (statistiques à cookie, relecture de session, vidéo embarquée,
-// pixel) oblige à recueillir le consentement AVANT, et à réécrire cette page.
+// Ajoutés le 2026-12-04 :
+//   - Vercel Web Analytics (src/components/MesureAudience.tsx), sans cookie ni
+//     stockage sur l'appareil ;
+//   - Sentry (src/lib/monitoring/sentry-options.ts) : erreurs, performance et
+//     journaux sans rien écrire sur l'appareil ; RELECTURE DE SESSION, qui
+//     écrit dans le stockage de session du navigateur et n'est donc chargée
+//     qu'APRÈS accord (src/components/consent/BandeauDiagnostic.tsx). Le choix
+//     est retenu dans le stockage local, clé « am-consent-diagnostic ».
+// Aucune publicité, aucun réseau social embarqué.
+// ⚠️ À FAIRE VALIDER par le relecteur juridique : la dispense de consentement
+// pour la mesure d'audience, les erreurs, la performance et les journaux.
+// ⚠️ Ajouter un autre traceur qui dépose ou lit quelque chose sur l'appareil
+// (statistiques à cookie, vidéo embarquée, pixel) oblige à l'ajouter à la
+// demande de consentement AVANT de le charger, et à compléter cette page.
 
 export const COOKIES: LegalDocument = {
   title: "Cookies et traceurs",
@@ -26,10 +30,9 @@ export const COOKIES: LegalDocument = {
   intro: [
     `Un cookie est un petit fichier déposé par un site dans votre navigateur. ${SERVICE} ` +
       `n'utilise que ceux qui sont strictement nécessaires pour vous fournir le service ` +
-      `que vous demandez. Il ne comporte aucun traceur publicitaire ni aucun bouton de ` +
-      `réseau social, et sa mesure d'audience fonctionne sans cookie : c'est pourquoi ` +
-      `aucun bandeau de consentement ne vous est présenté, la loi n'en exigeant pas pour ` +
-      `ces éléments.`,
+      `que vous demandez, à une exception près : la relecture de session, décrite plus ` +
+      `bas, qui n'est activée que si vous l'acceptez. Le Service ne comporte aucun ` +
+      `traceur publicitaire ni aucun bouton de réseau social.`,
   ],
   sections: [
     {
@@ -61,19 +64,39 @@ export const COOKIES: LegalDocument = {
       ],
     },
     {
-      title: "Mesure d'audience et suivi d'erreurs",
+      title: "Mesure d'audience et diagnostic technique",
       body: [
-        `Deux outils nous aident à faire fonctionner le Service. Ni l'un ni l'autre ne ` +
-          `dépose de cookie ni n'enregistre quoi que ce soit sur votre appareil :`,
+        `Deux outils nous aident à faire fonctionner le Service. Dans les usages ` +
+          `ci-dessous, ni l'un ni l'autre ne dépose de cookie ni n'enregistre quoi que ce ` +
+          `soit sur votre appareil :`,
       ],
       items: [
         `Mesure d'audience (Vercel Web Analytics) : elle compte les pages consultées de ` +
           `façon agrégée — page vue, site de provenance, pays, type d'appareil et de ` +
           `navigateur. Elle ne vous suit pas d'un site à l'autre et ne permet pas de vous ` +
           `reconnaître d'un jour sur l'autre.`,
-        `Suivi d'erreurs (Sentry) : lorsqu'une erreur technique survient, un rapport nous ` +
-          `est transmis pour que nous puissions la corriger. Il ne contient ni vos ` +
-          `cookies, ni votre adresse email, ni votre nom de joueur.`,
+        `Diagnostic technique (Sentry) : lorsqu'une erreur survient, un rapport nous est ` +
+          `transmis pour que nous puissions la corriger, avec les messages techniques ` +
+          `d'avertissement et d'erreur de l'application. Nous mesurons aussi, sur une ` +
+          `partie des visites, la durée de chargement des pages. Ces données ne ` +
+          `contiennent ni vos cookies, ni votre adresse email, ni votre nom de joueur.`,
+      ],
+    },
+    {
+      title: "Relecture de session, avec votre accord",
+      body: [
+        `À votre première visite, nous vous demandons si vous acceptez que certaines de ` +
+          `vos sessions soient enregistrées. Cet enregistrement (Sentry) reproduit le ` +
+          `déroulement de votre visite — écrans affichés, clics, déplacements et ` +
+          `défilements — pour nous permettre de revoir ce qui s'est passé lorsqu'un bogue ` +
+          `survient. Les textes affichés et tout ce que vous saisissez sont masqués avant ` +
+          `de quitter votre navigateur ; les illustrations du jeu restent visibles.`,
+        `Si vous acceptez, un identifiant de session est conservé dans le stockage de ` +
+          `votre navigateur le temps de votre visite. Si vous refusez ou ne répondez pas, ` +
+          `rien n'est enregistré et le Service fonctionne exactement de la même façon.`,
+        `Votre réponse est retenue dans le stockage local de votre navigateur, pour ne ` +
+          `pas vous reposer la question à chaque visite. Vous pouvez la modifier à tout ` +
+          `moment avec le bouton situé en bas de cette page.`,
       ],
     },
     {

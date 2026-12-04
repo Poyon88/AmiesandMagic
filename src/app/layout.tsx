@@ -13,6 +13,7 @@ import { headers } from "next/headers";
 import { GeoProvider } from "@/components/shared/GeoProvider";
 import FeedbackHost from "@/components/feedback/FeedbackHost";
 import MesureAudience from "@/components/MesureAudience";
+import BandeauDiagnostic from "@/components/consent/BandeauDiagnostic";
 import { geoContext } from "@/lib/geo/rules";
 
 const geistSans = Geist({
@@ -94,6 +95,7 @@ export default async function RootLayout({
           <KeywordIconPreloader />
           <GeoProvider value={geo}>{children}</GeoProvider>
           <FeedbackHost />
+          <BandeauDiagnostic />
         </NextIntlClientProvider>
         <MesureAudience />
       </CorpsDuSite>

@@ -15,9 +15,13 @@ import { CNPD, DATE_MISE_A_JOUR, EDITEUR, SERVICE } from "./editeur";
 //     l'API d'Anthropic (src/lib/feedback/agent.ts) ;
 //   - anti-robot : Cloudflare Turnstile sur inscription, connexion et
 //     réinitialisation ; emails : Supabase Auth via le SMTP de Resend ;
-//   - suivi d'erreurs : Sentry, ajouté le 2026-12-04, réglé au plus strict
-//     (src/lib/monitoring/sentry-options.ts : ni identité, ni cookies, ni
-//     en-têtes, ni corps de requêtes, ni relecture de session) ;
+//   - diagnostic technique : Sentry, ajouté le 2026-12-04 (organisation en
+//     région UE, de.sentry.io). Erreurs, mesure de performance (10 % des
+//     requêtes), journaux `console.warn`/`console.error` — sans identité, ni
+//     cookies, ni en-têtes, ni corps de requêtes
+//     (src/lib/monitoring/sentry-options.ts). Relecture de session SUR
+//     CONSENTEMENT seulement (src/lib/consent/diagnostic.ts), texte et
+//     saisies masqués ;
 //   - mesure d'audience : Vercel Web Analytics, ajoutée le 2026-12-04, sans
 //     cookie (src/components/MesureAudience.tsx) ; statistiques d'activité
 //     internes calculées depuis nos tables (/admin/activite) ;
@@ -84,12 +88,22 @@ export const CONFIDENTIALITE: LegalDocument = {
           `pages et assurer la sécurité. Votre pays de connexion est déduit de votre ` +
           `adresse IP à chaque requête ; l'adresse IP elle-même n'est pas enregistrée dans ` +
           `notre base de données.`,
-        `Rapports d'erreur : lorsqu'une erreur technique survient, un rapport est ` +
-          `transmis à notre outil de suivi d'erreurs. Il contient la nature de l'erreur, ` +
-          `la page concernée, l'heure, et le type de navigateur et d'appareil. Il ne ` +
-          `contient ni votre adresse email, ni votre nom de joueur, ni vos cookies, ni le ` +
-          `contenu de vos saisies ; le prestataire reçoit votre adresse IP le temps ` +
-          `d'acheminer le rapport.`,
+        `Données de diagnostic technique : lorsqu'une erreur survient, un rapport est ` +
+          `transmis à notre outil de diagnostic. Il contient la nature de l'erreur, la ` +
+          `page concernée, l'heure, le type de navigateur et d'appareil, ainsi que les ` +
+          `messages techniques d'avertissement et d'erreur produits par l'application. ` +
+          `Nous mesurons aussi, sur une partie des visites, la durée de chargement des ` +
+          `pages et de traitement des requêtes. Ces données ne contiennent ni votre ` +
+          `adresse email, ni votre nom de joueur, ni vos cookies, ni le contenu de vos ` +
+          `saisies. Le prestataire reçoit votre adresse IP le temps d'acheminer les ` +
+          `données et en déduit une localisation approximative (pays, ville), qu'il ` +
+          `conserve avec le rapport ; l'adresse IP elle-même n'est pas conservée.`,
+        `Relecture de session, uniquement si vous l'acceptez : pour reproduire les ` +
+          `bogues, nous pouvons enregistrer le déroulement de certaines de vos visites — ` +
+          `les écrans affichés, vos clics, vos déplacements et défilements. Les textes ` +
+          `affichés et tout ce que vous saisissez sont masqués avant de quitter votre ` +
+          `navigateur ; les illustrations du jeu restent visibles. Sans votre accord, ` +
+          `rien n'est enregistré.`,
         `Mesure d'audience : nous comptons les pages consultées de façon agrégée (page ` +
           `vue, site de provenance, pays, type d'appareil et de navigateur). Cette mesure ` +
           `n'utilise aucun cookie, ne vous suit pas d'un site à l'autre et ne permet pas ` +
@@ -123,9 +137,11 @@ export const CONFIDENTIALITE: LegalDocument = {
           `fréquentation du Service de façon agrégée ; équilibrer le jeu à partir de ` +
           `statistiques de parties ; conserver la preuve de votre acceptation des ` +
           `conditions ; défendre nos droits en cas de litige.`,
-        `Consentement : uniquement pour d'éventuelles communications non indispensables ` +
-          `(lettre d'information, annonces), que nous n'envoyons pas à ce jour. Si nous ` +
-          `en proposions, vous pourriez retirer votre consentement à tout moment.`,
+        `Consentement : la relecture de session, que vous pouvez accepter ou refuser à ` +
+          `votre première visite, et dont vous pouvez retirer l'accord à tout moment ` +
+          `depuis la page « Cookies et traceurs » ; ainsi que d'éventuelles ` +
+          `communications non indispensables (lettre d'information, annonces), que nous ` +
+          `n'envoyons pas à ce jour.`,
       ],
       after: [
         `Nous ne vendons pas vos données, ne les utilisons pas à des fins publicitaires et ` +
@@ -159,8 +175,9 @@ export const CONFIDENTIALITE: LegalDocument = {
           `fichiers.`,
         `Vercel (Vercel Inc.) : hébergement de l'application et acheminement des pages, ` +
           `détermination du pays de connexion, mesure d'audience agrégée et sans cookie.`,
-        `Sentry (Functional Software, Inc.) : réception et conservation des rapports ` +
-          `d'erreur techniques.`,
+        `Sentry (Functional Software, Inc.) : réception et conservation des données de ` +
+          `diagnostic technique et, si vous l'avez acceptée, des relectures de session. ` +
+          `Ces données sont hébergées dans l'Union européenne.`,
         `Stripe (Stripe Payments Europe, Limited, Irlande) : paiement en ligne. Stripe ` +
           `agit aussi comme responsable de traitement distinct pour ses propres ` +
           `obligations, notamment la lutte contre la fraude et le blanchiment.`,
@@ -181,8 +198,9 @@ export const CONFIDENTIALITE: LegalDocument = {
       todo:
         "À VÉRIFIER : dénomination de l'entité contractante de chaque prestataire, accord de " +
         "sous-traitance (DPA) signé avec chacun, région d'hébergement du projet Supabase " +
-        "et des fonctions Vercel, région de stockage choisie chez Sentry (UE ou États-Unis) " +
-        "et durée de conservation réglée pour les rapports d'erreur.",
+        "et des fonctions Vercel, et durée de conservation réglée chez Sentry pour les " +
+        "erreurs et pour les relectures de session (organisation créée en région UE le " +
+        "2026-12-04).",
     },
     {
       title: "Transferts hors de l'Espace économique européen",
@@ -282,8 +300,9 @@ export const CONFIDENTIALITE: LegalDocument = {
       title: "Cookies",
       body: [
         `Le Service n'utilise que des cookies et des éléments de stockage strictement ` +
-          `nécessaires à son fonctionnement ; il ne comporte aucun traceur publicitaire, ` +
-          `et sa mesure d'audience fonctionne sans cookie. Le détail figure sur la page « Cookies et traceurs ».`,
+          `nécessaires à son fonctionnement, à une exception près : la relecture de ` +
+          `session, qui n'est activée qu'avec votre accord. Il ne comporte aucun traceur ` +
+          `publicitaire, et sa mesure d'audience fonctionne sans cookie. Le détail figure sur la page « Cookies et traceurs ».`,
       ],
     },
     {

@@ -1,4 +1,5 @@
 import LegalShell, { LegalSection } from "@/components/legal/LegalShell";
+import type { ReactNode } from "react";
 import type { LegalDocument } from "@/content/legal/types";
 
 // En constante plutôt qu'en littéral JSX : évite l'échappement manuel des
@@ -17,7 +18,14 @@ const NOTES_VISIBLES = process.env.LEGAL_NOTES === "1";
 // toutes les pages de /legal. Le contenu fait foi en français et n'est
 // pas traduit (cf. src/content/legal/types.ts).
 
-export default function LegalDocumentView({ doc }: { doc: LegalDocument }) {
+export default function LegalDocumentView({
+  doc,
+  apres,
+}: {
+  doc: LegalDocument;
+  /** Contenu interactif propre à une page, rendu après les sections. */
+  apres?: ReactNode;
+}) {
   return (
     <LegalShell
       title={doc.title}
@@ -67,6 +75,7 @@ export default function LegalDocumentView({ doc }: { doc: LegalDocument }) {
           </LegalSection>
         ))}
       </div>
+      {apres}
     </LegalShell>
   );
 }

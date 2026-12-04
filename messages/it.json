@@ -4021,5 +4021,12 @@
     "lots_expired_recent": "Scaduti di recente",
     "history": "Cronologia",
     "history_empty": "Nessun movimento per ora."
+  },
+  "consent": {
+    "title": "Aiutaci a correggere i bug",
+    "body": "Accetti che alcune delle tue sessioni vengano registrate (schermate, clic, spostamenti) per aiutarci a riprodurre i bug? I testi e i dati che inserisci sono nascosti. Puoi cambiare idea in qualsiasi momento.",
+    "learn_more": "Scopri di più",
+    "accept": "Accetta",
+    "refuse": "Rifiuta"
   }
 }

@@ -4021,5 +4021,12 @@
     "lots_expired_recent": "Yakın zamanda süresi dolanlar",
     "history": "Geçmiş",
     "history_empty": "Henüz hiçbir hareket yok."
+  },
+  "consent": {
+    "title": "Hataları düzeltmemize yardım edin",
+    "body": "Hataları yeniden oluşturabilmemize yardımcı olmak için bazı oturumlarınızın (ekranlar, tıklamalar, hareketler) kaydedilmesini kabul ediyor musunuz? Metinler ve girdiğiniz bilgiler gizlenir. Fikrinizi istediğiniz zaman değiştirebilirsiniz.",
+    "learn_more": "Daha fazla bilgi",
+    "accept": "Kabul et",
+    "refuse": "Reddet"
   }
 }

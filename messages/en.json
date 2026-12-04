@@ -4021,5 +4021,12 @@
     "lots_expired_recent": "Recently expired",
     "history": "History",
     "history_empty": "No activity yet."
+  },
+  "consent": {
+    "title": "Help Us Fix Bugs",
+    "body": "Do you agree to have some of your sessions recorded (screens, clicks, movements) to help us reproduce bugs? Text and anything you type are masked. You can change your mind at any time.",
+    "learn_more": "Learn more",
+    "accept": "Accept",
+    "refuse": "Decline"
   }
 }

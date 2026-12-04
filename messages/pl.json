@@ -4021,5 +4021,12 @@
     "lots_expired_recent": "Niedawno wygasłe",
     "history": "Historia",
     "history_empty": "Na razie brak operacji."
+  },
+  "consent": {
+    "title": "Pomóż nam naprawiać błędy",
+    "body": "Czy zgadzasz się na nagrywanie części Twoich sesji (ekrany, kliknięcia, ruchy kursora), aby pomóc nam odtwarzać błędy? Teksty i wpisywane przez Ciebie dane są ukrywane. Możesz zmienić zdanie w dowolnym momencie.",
+    "learn_more": "Dowiedz się więcej",
+    "accept": "Zgadzam się",
+    "refuse": "Odmawiam"
   }
 }

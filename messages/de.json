@@ -4021,5 +4021,12 @@
     "lots_expired_recent": "Kürzlich abgelaufen",
     "history": "Verlauf",
     "history_empty": "Noch keine Bewegungen."
+  },
+  "consent": {
+    "title": "Hilf uns, Fehler zu beheben",
+    "body": "Bist du damit einverstanden, dass einige deiner Sitzungen aufgezeichnet werden (Bildschirme, Klicks, Bewegungen), damit wir Fehler reproduzieren können? Texte und deine Eingaben werden ausgeblendet. Du kannst deine Meinung jederzeit ändern.",
+    "learn_more": "Mehr erfahren",
+    "accept": "Akzeptieren",
+    "refuse": "Ablehnen"
   }
 }
