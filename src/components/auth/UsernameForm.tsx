@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import AuthShell, { authFieldClass, authLabelClass } from "@/components/auth/AuthShell";
@@ -13,12 +14,22 @@ const ERROR_KEYS = new Set([
   "too_short", "too_long", "invalid_chars", "reserved", "taken",
 ]);
 
-export default function UsernameForm({ initialValue }: { initialValue: string }) {
+export default function UsernameForm({
+  initialValue,
+  needsCgu,
+}: {
+  initialValue: string;
+  /** Vrai tant que le compte n'a jamais accepté les conditions — le cas de
+   *  toute inscription par Google, qui ne passe pas par le formulaire email. */
+  needsCgu: boolean;
+}) {
   const t = useTranslations("auth");
   const router = useRouter();
   // Vide plutôt que pré-rempli avec le pseudo généré : on demande un choix, pas
   // une validation passive d'un `Player_3f2a9c1d` que personne n'a voulu.
   const [username, setUsername] = useState(initialValue);
+  // Jamais précochée : une case cochée par défaut ne vaut pas consentement.
+  const [cguAccepted, setCguAccepted] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -35,16 +46,24 @@ export default function UsernameForm({ initialValue }: { initialValue: string })
       return;
     }
 
+    // Doublon volontaire du bouton désactivé : une soumission au clavier ne
+    // doit pas contourner la case. Le serveur revérifie de toute façon.
+    if (needsCgu && !cguAccepted) {
+      setError(t("cgu_required"));
+      return;
+    }
+
     setLoading(true);
     try {
       const res = await fetch("/api/profile/username", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username: value }),
+        body: JSON.stringify({ username: value, cguAccepted: needsCgu ? cguAccepted : undefined }),
       });
       if (!res.ok) {
         const { error: code } = (await res.json().catch(() => ({}))) as { error?: string };
-        setError(code && ERROR_KEYS.has(code) ? t(`username_${code}`) : t("generic_error"));
+        if (code === "cgu_required") setError(t("cgu_required"));
+        else setError(code && ERROR_KEYS.has(code) ? t(`username_${code}`) : t("generic_error"));
         return;
       }
       router.push("/");
@@ -87,9 +106,40 @@ export default function UsernameForm({ initialValue }: { initialValue: string })
             {t("username_rules")}
           </p>
         </div>
+        {needsCgu && (
+          <div>
+            <label className="flex items-start gap-2.5 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={cguAccepted}
+                onChange={(e) => setCguAccepted(e.target.checked)}
+                className="mt-0.5 h-4 w-4 shrink-0 accent-[color:var(--am-gold)] cursor-pointer"
+              />
+              <span className="text-sm text-am-ink-soft font-[family-name:var(--font-crimson),serif]">
+                {t("cgu_accept")}
+              </span>
+            </label>
+            <div className="mt-1.5 ml-[26px] flex flex-wrap gap-x-4 gap-y-1">
+              {[
+                { href: "/legal/cgu", label: t("cgu_link") },
+                { href: "/legal/confidentialite", label: t("privacy_link") },
+              ].map(({ href, label }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs text-am-gold hover:underline font-[family-name:var(--font-crimson),serif]"
+                >
+                  {label} ↗
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
         <button
           type="submit"
-          disabled={loading}
+          disabled={loading || (needsCgu && !cguAccepted)}
           className="am-btn am-btn-gold am-btn-sheen w-full py-3 text-base disabled:opacity-50"
         >
           {loading ? t("loading") : t("onboarding_submit")}

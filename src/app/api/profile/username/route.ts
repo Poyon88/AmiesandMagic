@@ -4,7 +4,12 @@ import { cookies } from "next/headers";
 import { getAdminClient } from "@/lib/admin/requireAdmin";
 import { normalizeUsername, validateUsername } from "@/lib/auth/username";
 
-// POST /api/profile/username — { username }
+// POST /api/profile/username — { username, cguAccepted? }
+//
+// Cet écran est le SEUL passage obligé d'un compte créé par Google : le
+// formulaire d'inscription par email, qui recueille l'acceptation des
+// conditions, n'est jamais vu. L'acceptation est donc exigée ici tant que
+// `profiles.cgu_accepted_at` est vide, et horodatée par le SERVEUR.
 //
 // Pourquoi une route serveur plutôt qu'un update client :
 // supabase-migration-rls-hardening.sql retire `UPDATE` sur `profiles` aux rôles
@@ -39,7 +44,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "unauthenticated" }, { status: 401 });
   }
 
-  let body: { username?: unknown };
+  let body: { username?: unknown; cguAccepted?: unknown };
   try {
     body = await request.json();
   } catch {
@@ -58,9 +63,31 @@ export async function POST(request: Request) {
   }
 
   const supabase = getAdminClient();
+
+  // Conditions déjà acceptées (inscription par email dont le pseudo a été
+  // suffixé) : on ne redemande rien et on ne touche pas à l'horodatage
+  // d'origine. Sinon, pas de pseudo sans acceptation explicite — une case
+  // absente ou décochée ne vaut jamais consentement.
+  const { data: profil, error: lectureErr } = await supabase
+    .from("profiles")
+    .select("cgu_accepted_at")
+    .eq("id", user.id)
+    .maybeSingle();
+  if (lectureErr) {
+    return NextResponse.json({ error: "server_error" }, { status: 500 });
+  }
+  const cguManquantes = !profil?.cgu_accepted_at;
+  if (cguManquantes && body.cguAccepted !== true) {
+    return NextResponse.json({ error: "cgu_required" }, { status: 422 });
+  }
+
   const { error } = await supabase
     .from("profiles")
-    .update({ username, username_confirmed: true })
+    .update({
+      username,
+      username_confirmed: true,
+      ...(cguManquantes ? { cgu_accepted_at: new Date().toISOString() } : {}),
+    })
     .eq("id", user.id);
 
   if (error) {
