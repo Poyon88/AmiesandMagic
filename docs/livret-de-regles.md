@@ -1219,7 +1219,7 @@ Ce chapitre décrit ce qui fonctionne **aujourd'hui** hors des parties. Ce que l
 ### Montants en vigueur
 
 Fixés dans le jeu :
-- Bourses de pièces d'or : Petite bourse — 20 pièces d'or pour 1,99 € ; Bourse — 55 pièces d'or pour 4,99 € ; Grande bourse — 120 pièces d'or pour 9,99 €. Le prix facturé est celui affiché sur la page de paiement.
+- Bourses de pièces d'or : Petite bourse — 20 pièces d'or pour 1,99 € ; Bourse — 55 pièces d'or pour 4,99 € ; Grande bourse — 120 pièces d'or pour 9,99 € ; Coffre — 500 pièces d'or pour 40,00 €. Le prix facturé est celui affiché sur la page de paiement.
 - Carnets de tickets de tournoi : 1 ticket pour 2,50 € ; 5 tickets pour 11,50 € ; 12 tickets pour 25,00 €.
 - Validité d'un ticket : 365 jours à partir de l'achat.
 - Une session de paiement non terminée expire après 30 minutes.

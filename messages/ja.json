@@ -2678,6 +2678,13 @@
     "faction_see_cards": "決める前に{faction}のカードを見る →",
     "faction_browse": "迷っていますか?各陣営とそのカードを見てみましょう →"
   },
+  "consent": {
+    "title": "バグ修正にご協力ください",
+    "body": "バグを再現するために、一部のセッション(画面、クリック、移動)の記録を許可しますか?テキストや入力内容はマスクされます。いつでも設定を変更できます。",
+    "learn_more": "詳しく見る",
+    "accept": "許可する",
+    "refuse": "許可しない"
+  },
   "common": {
     "brand": "伝説の軍団",
     "settings_title": "設定",
@@ -3969,7 +3976,8 @@
     "pack_gold_pack_l": "大きな袋",
     "pack_ticket_pack_s": "チケット1枚",
     "pack_ticket_pack_m": "5枚つづり",
-    "pack_ticket_pack_l": "12枚つづり"
+    "pack_ticket_pack_l": "12枚つづり",
+    "pack_gold_pack_xl": "宝箱"
   },
   "account": {
     "eyebrow": "アカウント",
@@ -4021,12 +4029,5 @@
     "lots_expired_recent": "最近期限切れ",
     "history": "履歴",
     "history_empty": "まだ履歴はありません。"
-  },
-  "consent": {
-    "title": "バグ修正にご協力ください",
-    "body": "バグを再現するために、一部のセッション(画面、クリック、移動)の記録を許可しますか?テキストや入力内容はマスクされます。いつでも設定を変更できます。",
-    "learn_more": "詳しく見る",
-    "accept": "許可する",
-    "refuse": "許可しない"
   }
 }

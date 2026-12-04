@@ -1,6 +1,7 @@
 "use client";
 
-// Boutique de pièces d'or. Trois paliers, redirection vers Stripe Checkout.
+// Boutique de pièces d'or. Quatre paliers (trois bourses et le coffre),
+// redirection vers Stripe Checkout.
 //
 // Ce composant n'a AUCUNE notion de prix à facturer : il envoie un code de pack
 // et suit l'URL que le serveur lui rend. Un montant qui viendrait d'ici serait
@@ -103,9 +104,9 @@ export default function GoldShop({ packs }: { packs: PublicPack[] }) {
 
       {!ouvert && <GeoNotice className="mx-auto mt-8 max-w-xl" />}
 
-      <div className="mt-10 grid gap-6 md:grid-cols-3">
+      <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {packs.map((p) => (
-          <AmPanel key={p.code} corners className="flex flex-col items-center gap-4 p-8 text-center">
+          <AmPanel key={p.code} corners className="flex flex-col items-center gap-4 p-6 text-center">
             <span className="font-display text-sm uppercase tracking-[0.24em] text-am-arcane-bright/80">
               {t.has(`pack_${p.code}`) ? t(`pack_${p.code}`) : p.label}
             </span>

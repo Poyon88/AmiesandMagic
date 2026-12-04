@@ -58,6 +58,7 @@ redélivre ses événements ; un rejeu ne doit jamais recréditer.
 | `STRIPE_PRICE_GOLD_PACK_S` | serveur | `price_…` du petit pack. |
 | `STRIPE_PRICE_GOLD_PACK_M` | serveur | `price_…` du pack moyen. |
 | `STRIPE_PRICE_GOLD_PACK_L` | serveur | `price_…` du grand pack. |
+| `STRIPE_PRICE_GOLD_PACK_XL` | serveur | `price_…` du coffre (500 pièces d'or). |
 | `NEXT_PUBLIC_SITE_URL` | serveur | Base des URL de retour. À défaut, l'origine de la requête. |
 
 Les montants d'or de chaque pack sont dans `src/lib/payments/config.ts`. Les

@@ -2678,6 +2678,13 @@
     "faction_see_cards": "Ver las cartas de {faction} antes de decidir →",
     "faction_browse": "¿Dudas? Descubre cada facción y sus cartas →"
   },
+  "consent": {
+    "title": "Ayúdanos a corregir errores",
+    "body": "¿Aceptas que se graben algunas de tus sesiones (pantallas, clics, desplazamientos) para ayudarnos a reproducir los errores? Los textos y lo que escribas se ocultan. Puedes cambiar de opinión en cualquier momento.",
+    "learn_more": "Más información",
+    "accept": "Aceptar",
+    "refuse": "Rechazar"
+  },
   "common": {
     "brand": "Armies of Legends",
     "settings_title": "Ajustes",
@@ -3969,7 +3976,8 @@
     "pack_gold_pack_l": "Bolsa grande",
     "pack_ticket_pack_s": "Ticket único",
     "pack_ticket_pack_m": "Pack de 5",
-    "pack_ticket_pack_l": "Pack de 12"
+    "pack_ticket_pack_l": "Pack de 12",
+    "pack_gold_pack_xl": "Cofre"
   },
   "account": {
     "eyebrow": "Cuenta",
@@ -4021,12 +4029,5 @@
     "lots_expired_recent": "Expirados recientemente",
     "history": "Historial",
     "history_empty": "Aún no hay ningún movimiento."
-  },
-  "consent": {
-    "title": "Ayúdanos a corregir errores",
-    "body": "¿Aceptas que se graben algunas de tus sesiones (pantallas, clics, desplazamientos) para ayudarnos a reproducir los errores? Los textos y lo que escribas se ocultan. Puedes cambiar de opinión en cualquier momento.",
-    "learn_more": "Más información",
-    "accept": "Aceptar",
-    "refuse": "Rechazar"
   }
 }

@@ -2678,6 +2678,13 @@
     "faction_see_cards": "See {faction}'s cards before deciding →",
     "faction_browse": "Not sure? Discover each faction and its cards →"
   },
+  "consent": {
+    "title": "Help Us Fix Bugs",
+    "body": "Do you agree to have some of your sessions recorded (screens, clicks, movements) to help us reproduce bugs? Text and anything you type are masked. You can change your mind at any time.",
+    "learn_more": "Learn more",
+    "accept": "Accept",
+    "refuse": "Decline"
+  },
   "common": {
     "brand": "Armies of Legends",
     "settings_title": "Settings",
@@ -3969,7 +3976,8 @@
     "pack_gold_pack_l": "Large Purse",
     "pack_ticket_pack_s": "Single Ticket",
     "pack_ticket_pack_m": "Pack of 5",
-    "pack_ticket_pack_l": "Pack of 12"
+    "pack_ticket_pack_l": "Pack of 12",
+    "pack_gold_pack_xl": "Chest"
   },
   "account": {
     "eyebrow": "Account",
@@ -4021,12 +4029,5 @@
     "lots_expired_recent": "Recently expired",
     "history": "History",
     "history_empty": "No activity yet."
-  },
-  "consent": {
-    "title": "Help Us Fix Bugs",
-    "body": "Do you agree to have some of your sessions recorded (screens, clicks, movements) to help us reproduce bugs? Text and anything you type are masked. You can change your mind at any time.",
-    "learn_more": "Learn more",
-    "accept": "Accept",
-    "refuse": "Decline"
   }
 }

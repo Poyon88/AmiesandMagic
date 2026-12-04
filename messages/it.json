@@ -2678,6 +2678,13 @@
     "faction_see_cards": "Guarda le carte di {faction} prima di decidere →",
     "faction_browse": "Sei indeciso? Scopri ogni fazione e le sue carte →"
   },
+  "consent": {
+    "title": "Aiutaci a correggere i bug",
+    "body": "Accetti che alcune delle tue sessioni vengano registrate (schermate, clic, spostamenti) per aiutarci a riprodurre i bug? I testi e i dati che inserisci sono nascosti. Puoi cambiare idea in qualsiasi momento.",
+    "learn_more": "Scopri di più",
+    "accept": "Accetta",
+    "refuse": "Rifiuta"
+  },
   "common": {
     "brand": "Armies of Legends",
     "settings_title": "Impostazioni",
@@ -3969,7 +3976,8 @@
     "pack_gold_pack_l": "Grande borsa",
     "pack_ticket_pack_s": "Biglietto singolo",
     "pack_ticket_pack_m": "Carnet da 5",
-    "pack_ticket_pack_l": "Carnet da 12"
+    "pack_ticket_pack_l": "Carnet da 12",
+    "pack_gold_pack_xl": "Forziere"
   },
   "account": {
     "eyebrow": "Account",
@@ -4021,12 +4029,5 @@
     "lots_expired_recent": "Scaduti di recente",
     "history": "Cronologia",
     "history_empty": "Nessun movimento per ora."
-  },
-  "consent": {
-    "title": "Aiutaci a correggere i bug",
-    "body": "Accetti che alcune delle tue sessioni vengano registrate (schermate, clic, spostamenti) per aiutarci a riprodurre i bug? I testi e i dati che inserisci sono nascosti. Puoi cambiare idea in qualsiasi momento.",
-    "learn_more": "Scopri di più",
-    "accept": "Accetta",
-    "refuse": "Rifiuta"
   }
 }

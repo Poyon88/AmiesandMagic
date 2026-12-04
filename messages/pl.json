@@ -2678,6 +2678,13 @@
     "faction_see_cards": "Zobacz karty: {faction}, zanim zdecydujesz →",
     "faction_browse": "Wahasz się? Poznaj każdą frakcję i jej karty →"
   },
+  "consent": {
+    "title": "Pomóż nam naprawiać błędy",
+    "body": "Czy zgadzasz się na nagrywanie części Twoich sesji (ekrany, kliknięcia, ruchy kursora), aby pomóc nam odtwarzać błędy? Teksty i wpisywane przez Ciebie dane są ukrywane. Możesz zmienić zdanie w dowolnym momencie.",
+    "learn_more": "Dowiedz się więcej",
+    "accept": "Zgadzam się",
+    "refuse": "Odmawiam"
+  },
   "common": {
     "brand": "Armies of Legends",
     "settings_title": "Ustawienia",
@@ -3969,7 +3976,8 @@
     "pack_gold_pack_l": "Duża sakwa",
     "pack_ticket_pack_s": "Pojedynczy bilet",
     "pack_ticket_pack_m": "Karnet na 5",
-    "pack_ticket_pack_l": "Karnet na 12"
+    "pack_ticket_pack_l": "Karnet na 12",
+    "pack_gold_pack_xl": "Skrzynia"
   },
   "account": {
     "eyebrow": "Konto",
@@ -4021,12 +4029,5 @@
     "lots_expired_recent": "Niedawno wygasłe",
     "history": "Historia",
     "history_empty": "Na razie brak operacji."
-  },
-  "consent": {
-    "title": "Pomóż nam naprawiać błędy",
-    "body": "Czy zgadzasz się na nagrywanie części Twoich sesji (ekrany, kliknięcia, ruchy kursora), aby pomóc nam odtwarzać błędy? Teksty i wpisywane przez Ciebie dane są ukrywane. Możesz zmienić zdanie w dowolnym momencie.",
-    "learn_more": "Dowiedz się więcej",
-    "accept": "Zgadzam się",
-    "refuse": "Odmawiam"
   }
 }

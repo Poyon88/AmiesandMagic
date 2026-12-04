@@ -2678,6 +2678,13 @@
     "faction_see_cards": "Karar vermeden önce {faction} kartlarını gör →",
     "faction_browse": "Kararsız mısın? Her fraksiyonu ve kartlarını keşfet →"
   },
+  "consent": {
+    "title": "Hataları düzeltmemize yardım edin",
+    "body": "Hataları yeniden oluşturabilmemize yardımcı olmak için bazı oturumlarınızın (ekranlar, tıklamalar, hareketler) kaydedilmesini kabul ediyor musunuz? Metinler ve girdiğiniz bilgiler gizlenir. Fikrinizi istediğiniz zaman değiştirebilirsiniz.",
+    "learn_more": "Daha fazla bilgi",
+    "accept": "Kabul et",
+    "refuse": "Reddet"
+  },
   "common": {
     "brand": "Armies of Legends",
     "settings_title": "Ayarlar",
@@ -3969,7 +3976,8 @@
     "pack_gold_pack_l": "Büyük kese",
     "pack_ticket_pack_s": "Tek bilet",
     "pack_ticket_pack_m": "5'li bilet destesi",
-    "pack_ticket_pack_l": "12'li bilet destesi"
+    "pack_ticket_pack_l": "12'li bilet destesi",
+    "pack_gold_pack_xl": "Sandık"
   },
   "account": {
     "eyebrow": "Hesap",
@@ -4021,12 +4029,5 @@
     "lots_expired_recent": "Yakın zamanda süresi dolanlar",
     "history": "Geçmiş",
     "history_empty": "Henüz hiçbir hareket yok."
-  },
-  "consent": {
-    "title": "Hataları düzeltmemize yardım edin",
-    "body": "Hataları yeniden oluşturabilmemize yardımcı olmak için bazı oturumlarınızın (ekranlar, tıklamalar, hareketler) kaydedilmesini kabul ediyor musunuz? Metinler ve girdiğiniz bilgiler gizlenir. Fikrinizi istediğiniz zaman değiştirebilirsiniz.",
-    "learn_more": "Daha fazla bilgi",
-    "accept": "Kabul et",
-    "refuse": "Reddet"
   }
 }

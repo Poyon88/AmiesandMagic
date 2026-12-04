@@ -2678,6 +2678,13 @@
     "faction_see_cards": "결정하기 전에 {faction} 카드 보기 →",
     "faction_browse": "고민 중이신가요? 각 진영과 카드를 살펴보세요 →"
   },
+  "consent": {
+    "title": "버그 수정에 도움 주기",
+    "body": "버그를 재현하는 데 도움이 되도록 일부 세션(화면, 클릭, 이동)이 기록되는 것에 동의하시겠습니까? 텍스트와 입력한 내용은 가려집니다. 언제든지 마음을 바꾸실 수 있습니다.",
+    "learn_more": "자세히 알아보기",
+    "accept": "동의",
+    "refuse": "거부"
+  },
   "common": {
     "brand": "전설의 군단",
     "settings_title": "설정",
@@ -3969,7 +3976,8 @@
     "pack_gold_pack_l": "큰 주머니",
     "pack_ticket_pack_s": "티켓 1장",
     "pack_ticket_pack_m": "5장 묶음",
-    "pack_ticket_pack_l": "12장 묶음"
+    "pack_ticket_pack_l": "12장 묶음",
+    "pack_gold_pack_xl": "상자"
   },
   "account": {
     "eyebrow": "계정",
@@ -4021,12 +4029,5 @@
     "lots_expired_recent": "최근 만료됨",
     "history": "내역",
     "history_empty": "아직 내역이 없습니다."
-  },
-  "consent": {
-    "title": "버그 수정에 도움 주기",
-    "body": "버그를 재현하는 데 도움이 되도록 일부 세션(화면, 클릭, 이동)이 기록되는 것에 동의하시겠습니까? 텍스트와 입력한 내용은 가려집니다. 언제든지 마음을 바꾸실 수 있습니다.",
-    "learn_more": "자세히 알아보기",
-    "accept": "동의",
-    "refuse": "거부"
   }
 }

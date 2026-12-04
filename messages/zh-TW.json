@@ -2678,6 +2678,13 @@
     "faction_see_cards": "決定前先查看{faction}的卡牌 →",
     "faction_browse": "猶豫不決嗎?來看看每個陣營及其卡牌 →"
   },
+  "consent": {
+    "title": "協助我們修復錯誤",
+    "body": "您是否同意錄製部分遊戲過程（畫面、點擊、移動），以協助我們重現錯誤？文字與您輸入的內容都會被遮蔽。您可以隨時改變心意。",
+    "learn_more": "瞭解更多",
+    "accept": "接受",
+    "refuse": "拒絕"
+  },
   "common": {
     "brand": "傳奇軍團",
     "settings_title": "設定",
@@ -3969,7 +3976,8 @@
     "pack_gold_pack_l": "大金幣袋",
     "pack_ticket_pack_s": "單張門票",
     "pack_ticket_pack_m": "5 張套票",
-    "pack_ticket_pack_l": "12 張套票"
+    "pack_ticket_pack_l": "12 張套票",
+    "pack_gold_pack_xl": "寶箱"
   },
   "account": {
     "eyebrow": "帳號",
@@ -4021,12 +4029,5 @@
     "lots_expired_recent": "近期已過期",
     "history": "紀錄",
     "history_empty": "目前尚無任何異動。"
-  },
-  "consent": {
-    "title": "協助我們修復錯誤",
-    "body": "您是否同意錄製部分遊戲過程（畫面、點擊、移動），以協助我們重現錯誤？文字與您輸入的內容都會被遮蔽。您可以隨時改變心意。",
-    "learn_more": "瞭解更多",
-    "accept": "接受",
-    "refuse": "拒絕"
   }
 }

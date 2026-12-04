@@ -2678,6 +2678,13 @@
     "faction_see_cards": "决定前先看看{faction}的卡牌 →",
     "faction_browse": "犹豫不决？了解每个阵营及其卡牌 →"
   },
+  "consent": {
+    "title": "帮助我们修复漏洞",
+    "body": "您是否同意录制您的部分会话(屏幕、点击、移动),以帮助我们重现漏洞?文本内容和您输入的信息均会被遮蔽。您可以随时更改决定。",
+    "learn_more": "了解更多",
+    "accept": "接受",
+    "refuse": "拒绝"
+  },
   "common": {
     "brand": "传奇军团",
     "settings_title": "设置",
@@ -3969,7 +3976,8 @@
     "pack_gold_pack_l": "大金币袋",
     "pack_ticket_pack_s": "单张门票",
     "pack_ticket_pack_m": "5 张套票",
-    "pack_ticket_pack_l": "12 张套票"
+    "pack_ticket_pack_l": "12 张套票",
+    "pack_gold_pack_xl": "宝箱"
   },
   "account": {
     "eyebrow": "账户",
@@ -4021,12 +4029,5 @@
     "lots_expired_recent": "近期已过期",
     "history": "历史记录",
     "history_empty": "暂无任何变动。"
-  },
-  "consent": {
-    "title": "帮助我们修复漏洞",
-    "body": "您是否同意录制您的部分会话(屏幕、点击、移动),以帮助我们重现漏洞?文本内容和您输入的信息均会被遮蔽。您可以随时更改决定。",
-    "learn_more": "了解更多",
-    "accept": "接受",
-    "refuse": "拒绝"
   }
 }
