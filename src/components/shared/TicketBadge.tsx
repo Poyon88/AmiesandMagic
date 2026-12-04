@@ -1,11 +1,15 @@
 "use client";
 
 // Tickets de tournoi disponibles, dans l'en-tête — se charge lui-même, comme
-// EssenceBadge et CreditBadge. Masqué tant que le joueur n'a ni ticket ni
-// dette de tickets : un « 0 » permanent n'apprend rien. L'inscription à un
-// tournoi recharge la page, le compte est donc relu à la source.
+// EssenceBadge et CreditBadge. Affiché MÊME À ZÉRO (demande du 2026-12-04) :
+// c'est le raccourci vers la boutique, et un joueur sans ticket est justement
+// celui qui doit apprendre que les tickets existent. Seule exception : un pays
+// où les tickets ne sont pas vendus — un « 0 » qu'on ne peut pas remplir n'a
+// rien à faire là. L'inscription à un tournoi recharge la page, le compte est
+// donc relu à la source.
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useGeo } from "@/components/shared/GeoProvider";
 
 interface TicketsResponse {
   available: number;
@@ -31,6 +35,7 @@ function TicketIcon({ size = 14 }: { size?: number }) {
 
 export default function TicketBadge() {
   const [etat, setEtat] = useState<TicketsResponse | null>(null);
+  const ticketsEnVente = useGeo().features.tickets;
 
   useEffect(() => {
     let vivant = true;
@@ -43,7 +48,8 @@ export default function TicketBadge() {
     return () => { vivant = false; };
   }, []);
 
-  if (!etat || (etat.available === 0 && etat.debt === 0)) return null;
+  if (!etat) return null;
+  if (!ticketsEnVente && etat.available === 0 && etat.debt === 0) return null;
 
   const prochain = etat.tickets[0]?.last_day;
   const echeance = prochain
@@ -60,7 +66,9 @@ export default function TicketBadge() {
       title={
         etat.debt > 0
           ? `Dette de ${etat.debt} ticket${etat.debt > 1 ? "s" : ""} de tournoi`
-          : `Tickets de tournoi${echeance}`
+          : etat.available === 0
+            ? "Tickets de tournoi — vous n'en avez aucun"
+            : `Tickets de tournoi${echeance}`
       }
     >
       <TicketIcon />
