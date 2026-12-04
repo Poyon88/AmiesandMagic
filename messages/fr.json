@@ -3969,7 +3969,7 @@
     "tickets_note": "Chaque ticket est valable <b>365 jours</b> à compter de l'achat. Il n'est ni transférable, ni revendable, ni convertible en euros. Un ticket dépensé dans un tournoi qui est ensuite annulé vous est rendu, avec sa date d'expiration d'origine.",
     "gold_eyebrow": "Enchères",
     "gold_title": "Bourses de pièces d'or",
-    "gold_subtitle": "Les pièces d'or servent aux enchères de cartes en édition limitée. Elles n'ouvrent aucun tournoi.",
+    "gold_subtitle": "Les pièces d'or servent aux enchères de cartes en édition limitée et à l'achat de factions. Elles n'ouvrent aucun tournoi.",
     "gold_debt": "Vous devez <b>{debt}</b> <coin></coin> à la suite d'un remboursement. Vos enchères restent bloquées, et tout gain ou achat épongera cette dette en priorité.",
     "gold_note": "Les pièces d'or sont une monnaie interne au jeu. Elles ne sont ni convertibles en euros, ni transférables, ni remboursables — hors remboursement du paiement d'origine. Paiement traité par Stripe : aucune donnée bancaire ne transite par Armies of Legends.",
     "pack_gold_pack_s": "Petite bourse",

@@ -2447,6 +2447,7 @@
     "f_icons_desc": "Liebevoll illustriert, sind die Karten von Armies of Legends ebenso schön wie lesbar: Dank eines Farbcodes der Symbole, der jedem Auslöser eigen ist, erfasst du ihre Wirkung auf einen Blick – ganz ohne den Text zu lesen.",
     "f4_title": "Die mobile Arena — endlich auf Augenhöhe.",
     "f4_desc": "Turniere mit seltenen Karten und Geldpreisen — ein Niveau, das bisher den größten Desktop-TCGs vorbehalten war.",
+    "f4_note": "* Finanzielle Preisgelder: Zum Start nicht verfügbar. Sie werden später ausschließlich Spielern in Ländern angeboten, in denen das Gesetz dies erlaubt.",
     "f4_standings": "Endstand",
     "factions_title": "Neun Armeen. Die erste gehört dir.",
     "factions_sub": "Wähle deine Fraktion bei der Anmeldung: Alle ihre klassischen Karten, über 300, gehören dir kostenlos. Die anderen Fraktionen kommen später für einen Bruchteil der Kosten eines klassischen TCG hinzu.",
@@ -2498,8 +2499,7 @@
     "nav_language": "Sprache",
     "f4_example": "Beispiel-Rangliste: Die Spieler sind erfunden, die Preisstaffel ist die des Spiels.",
     "limited_run": "{count} Exemplare",
-    "limited_unique": "Einzelstück",
-    "f4_note": "* Finanzielle Preisgelder: Zum Start nicht verfügbar. Sie werden später ausschließlich Spielern in Ländern angeboten, in denen das Gesetz dies erlaubt."
+    "limited_unique": "Einzelstück"
   },
   "auction": {
     "ended": "Beendet",
@@ -3763,6 +3763,7 @@
     "participation_rewards": "Spielfeld + Held in limitierter Auflage",
     "participation_desc": "Für jeden Teilnehmer, unabhängig vom Ergebnis",
     "prize_pool": "Preisgeld",
+    "real_money": "in echtem Geld*",
     "market_credits": "Marktguthaben",
     "essences": "Essenzen",
     "wins_count": "{count, plural, one {# Sieg} other {# Siege}}",
@@ -3793,6 +3794,7 @@
     "footnote_rounds": "Ein Spieler, der in Runde <i>r</i> ausscheidet, hat <i>r</i>−1 Partien gewonnen.",
     "footnote_credits": "Marktguthaben verfällt {days} Tage nach dem Erhalt.",
     "footnote_cash": "Geld wird ab {wins} Siegen ausgezahlt;",
+    "footnote_cash_launch": "* Geldgewinne sind zum Start nicht verfügbar. Später sind sie ausschließlich Spielern in Ländern vorbehalten, die dies erlauben.",
     "footnote_all": "Credits, Essenz und Kosmetika gehen an alle ausgezeichneten Teilnehmer.",
     "step_label": "SCHRITT {n}",
     "step_ticket_title": "Turnierticket",
@@ -3819,9 +3821,7 @@
     "signup_with_ticket": "Anmelden (1 🎟️)",
     "signup_free": "Anmelden (kostenlos)",
     "signup_seats": "{count, plural, one {# Platz übrig} other {# Plätze übrig}}",
-    "signup_tickets_in_hand": "{count, plural, one {# Ticket auf der Hand} other {# Tickets auf der Hand}}",
-    "real_money": "in echtem Geld*",
-    "footnote_cash_launch": "* Geldgewinne sind zum Start nicht verfügbar. Später sind sie ausschließlich Spielern in Ländern vorbehalten, die dies erlauben."
+    "signup_tickets_in_hand": "{count, plural, one {# Ticket auf der Hand} other {# Tickets auf der Hand}}"
   },
   "errors": {
     "title": "Ein Fehler ist aufgetreten",
@@ -3969,7 +3969,6 @@
     "tickets_note": "Jedes Ticket ist ab Kaufdatum <b>365 Tage</b> gültig. Es ist weder übertragbar noch weiterverkäuflich noch in Euro umtauschbar. Ein Ticket, das in einem später abgesagten Turnier eingesetzt wurde, wird dir mit seinem ursprünglichen Ablaufdatum zurückgegeben.",
     "gold_eyebrow": "Auktionen",
     "gold_title": "Goldbeutel",
-    "gold_subtitle": "Goldmünzen dienen für Auktionen von Karten in limitierter Auflage. Sie ermöglichen keine Turnierteilnahme.",
     "gold_debt": "Du schuldest <b>{debt}</b> <coin></coin> infolge einer Erstattung. Deine Auktionen bleiben gesperrt, und jeder Gewinn oder Kauf wird vorrangig mit dieser Schuld verrechnet.",
     "gold_note": "Goldmünzen sind eine spielinterne Währung. Sie sind weder in Euro umtauschbar noch übertragbar noch erstattungsfähig – außer bei Erstattung der ursprünglichen Zahlung. Die Zahlung wird über Stripe abgewickelt: Es laufen keine Bankdaten über Armies of Legends.",
     "pack_gold_pack_s": "Kleiner Beutel",
@@ -3978,7 +3977,8 @@
     "pack_gold_pack_xl": "Truhe",
     "pack_ticket_pack_s": "Einzelticket",
     "pack_ticket_pack_m": "5er-Block",
-    "pack_ticket_pack_l": "12er-Block"
+    "pack_ticket_pack_l": "12er-Block",
+    "gold_subtitle": "Goldmünzen dienen zum Bieten auf Karten in limitierter Auflage und zum Kauf von Fraktionen. Für Turniere kannst du sie nicht verwenden."
   },
   "account": {
     "eyebrow": "Konto",

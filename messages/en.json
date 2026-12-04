@@ -2447,6 +2447,7 @@
     "f_icons_desc": "Lovingly illustrated, Armies of Legends cards are as readable as they are beautiful: thanks to a colour code of icons unique to each trigger, you grasp their effect at a single glance, without even reading the text.",
     "f4_title": "Mobile, at last worthy of the stakes.",
     "f4_desc": "Tournaments rewarded with rare cards and cash prizes — a level of stakes once reserved for desktop TCGs.",
+    "f4_note": "* Cash prizes: not available at launch. They will later be offered only to players in countries where the law permits them.",
     "f4_standings": "Final standings",
     "factions_title": "Nine armies. The first one is yours.",
     "factions_sub": "Pick your faction when you sign up: all of its classic cards, more than 300, are yours at no cost. The other factions can be added later for a fraction of what a classic TCG costs.",
@@ -2498,8 +2499,7 @@
     "nav_language": "Language",
     "f4_example": "Sample standings: the players are fictional, the prize scale is the game's own.",
     "limited_run": "{count} copies",
-    "limited_unique": "One of a kind",
-    "f4_note": "* Cash prizes: not available at launch. They will later be offered only to players in countries where the law permits them."
+    "limited_unique": "One of a kind"
   },
   "auction": {
     "ended": "Ended",
@@ -3763,6 +3763,7 @@
     "participation_rewards": "Limited-edition Board + Hero",
     "participation_desc": "For every participant, regardless of result",
     "prize_pool": "Prize pool",
+    "real_money": "in real money*",
     "market_credits": "market credits",
     "essences": "essences",
     "wins_count": "{count, plural, one {# win} other {# wins}}",
@@ -3793,6 +3794,7 @@
     "footnote_rounds": "A player eliminated in round <i>r</i> has won <i>r</i>−1 matches.",
     "footnote_credits": "Market credits expire {days} days after being earned.",
     "footnote_cash": "Money is paid out starting from {wins} wins;",
+    "footnote_cash_launch": "* Cash winnings are not available at launch. They will later be reserved for players in countries that allow them.",
     "footnote_all": "Credits, essence, and cosmetics go to all rewarded participants.",
     "step_label": "STEP {n}",
     "step_ticket_title": "Tournament Ticket",
@@ -3819,9 +3821,7 @@
     "signup_with_ticket": "Register (1 🎟️)",
     "signup_free": "Register (free)",
     "signup_seats": "{count, plural, one {# spot left} other {# spots left}}",
-    "signup_tickets_in_hand": "{count, plural, one {# ticket in hand} other {# tickets in hand}}",
-    "real_money": "in real money*",
-    "footnote_cash_launch": "* Cash winnings are not available at launch. They will later be reserved for players in countries that allow them."
+    "signup_tickets_in_hand": "{count, plural, one {# ticket in hand} other {# tickets in hand}}"
   },
   "errors": {
     "title": "Something went wrong",
@@ -3969,7 +3969,6 @@
     "tickets_note": "Each ticket is valid for <b>365 days</b> from the date of purchase. It is non-transferable, non-resellable, and cannot be converted into euros. A ticket spent on a tournament that is later canceled is returned to you with its original expiration date.",
     "gold_eyebrow": "Auctions",
     "gold_title": "Gold Coin Purses",
-    "gold_subtitle": "Gold coins are used for limited edition card auctions. They do not grant entry to any tournament.",
     "gold_debt": "You owe <b>{debt}</b> <coin></coin> following a refund. Your auctions remain blocked, and any winnings or purchases will first go toward paying off this debt.",
     "gold_note": "Gold coins are an in-game currency. They cannot be converted into euros, transferred, or refunded — except through a refund of the original payment. Payment processed by Stripe: no banking data passes through Armies of Legends.",
     "pack_gold_pack_s": "Small Purse",
@@ -3978,7 +3977,8 @@
     "pack_gold_pack_xl": "Chest",
     "pack_ticket_pack_s": "Single Ticket",
     "pack_ticket_pack_m": "Pack of 5",
-    "pack_ticket_pack_l": "Pack of 12"
+    "pack_ticket_pack_l": "Pack of 12",
+    "gold_subtitle": "Gold coins are used to bid on limited-edition cards and to purchase factions. They do not grant entry to any tournament."
   },
   "account": {
     "eyebrow": "Account",

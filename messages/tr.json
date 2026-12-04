@@ -2447,6 +2447,7 @@
     "f_icons_desc": "Özenle çizilen Armies of Legends kartları hem güzel hem okunaklıdır: her tetikleyiciye özgü renkli simgeler sayesinde, metni okumadan bile etkisini tek bakışta anlarsın.",
     "f4_title": "Mobil arena, nihayet hak ettiği seviyede.",
     "f4_desc": "Nadir kartlar ve para ödülleriyle ödüllendirilen turnuvalar — şimdiye kadar yalnızca en büyük masaüstü TCG'lere özgü bir rekabet seviyesi.",
+    "f4_note": "* Nakit ödüller: Lansman sırasında mevcut değildir. Daha sonra yalnızca yasaların izin verdiği ülkelerdeki oyunculara sunulacaktır.",
     "f4_standings": "Final sıralaması",
     "factions_title": "Dokuz ordu. İlki senin.",
     "factions_sub": "Kayıt sırasında fraksiyonunu seç: tüm klasik kartları, 300'den fazla, ücretsiz senin olur. Diğer fraksiyonlar sonradan klasik bir TCG'nin maliyetinin çok küçük bir kısmıyla eklenir.",
@@ -2498,8 +2499,7 @@
     "nav_language": "Dil",
     "f4_example": "Örnek sıralama: oyuncular kurgusaldır, puan tablosu oyunun gerçek tablosudur.",
     "limited_run": "{count} adet",
-    "limited_unique": "Tek adet",
-    "f4_note": "* Nakit ödüller: Lansman sırasında mevcut değildir. Daha sonra yalnızca yasaların izin verdiği ülkelerdeki oyunculara sunulacaktır."
+    "limited_unique": "Tek adet"
   },
   "auction": {
     "ended": "Sona erdi",
@@ -3763,6 +3763,7 @@
     "participation_rewards": "Oyun tahtası + Sınırlı sürüm Kahraman",
     "participation_desc": "Sonucu ne olursa olsun her katılımcıya",
     "prize_pool": "Ödül havuzu",
+    "real_money": "gerçek para*",
     "market_credits": "pazar kredisi",
     "essences": "öz",
     "wins_count": "{count, plural, one {# galibiyet} other {# galibiyet}}",
@@ -3793,6 +3794,7 @@
     "footnote_rounds": "<i>r</i>. turda elenen oyuncu <i>r</i>−1 maç kazanmıştır.",
     "footnote_credits": "Pazar kredileri kazanıldıktan {days} gün sonra sona erer.",
     "footnote_cash": "Nakit ödül {wins} galibiyetten itibaren verilir;",
+    "footnote_cash_launch": "* Nakit kazançlar lansman sırasında mevcut değildir. Daha sonra yalnızca bu kazançlara izin veren ülkelerdeki oyunculara sunulacaktır.",
     "footnote_all": "Krediler, öz ve kozmetikler ödül alan tüm katılımcılara verilir.",
     "step_label": "ADIM {n}",
     "step_ticket_title": "Turnuva Bileti",
@@ -3819,9 +3821,7 @@
     "signup_with_ticket": "Kayıt ol (1 🎟️)",
     "signup_free": "Kayıt ol (ücretsiz)",
     "signup_seats": "{count, plural, one {# yer kaldı} other {# yer kaldı}}",
-    "signup_tickets_in_hand": "{count, plural, one {elinizde # bilet} other {elinizde # bilet}}",
-    "real_money": "gerçek para*",
-    "footnote_cash_launch": "* Nakit kazançlar lansman sırasında mevcut değildir. Daha sonra yalnızca bu kazançlara izin veren ülkelerdeki oyunculara sunulacaktır."
+    "signup_tickets_in_hand": "{count, plural, one {elinizde # bilet} other {elinizde # bilet}}"
   },
   "errors": {
     "title": "Bir hata oluştu",
@@ -3969,7 +3969,6 @@
     "tickets_note": "Her bilet satın alma tarihinden itibaren <b>365 gün</b> geçerlidir. Devredilemez, yeniden satılamaz ve euroya çevrilemez. Daha sonra iptal edilen bir turnuvada harcanan bilet, özgün son kullanma tarihiyle size iade edilir.",
     "gold_eyebrow": "Açık artırmalar",
     "gold_title": "Altın keseleri",
-    "gold_subtitle": "Altınlar, sınırlı sayıdaki kartların açık artırmalarında kullanılır. Hiçbir turnuvaya giriş sağlamaz.",
     "gold_debt": "Bir iade nedeniyle <b>{debt}</b> <coin></coin> borcunuz var. Açık artırmalarınız engelli kalır; her kazanç veya satın alma bu borcu öncelikle kapatır.",
     "gold_note": "Altınlar oyun içi bir para birimidir. Euroya çevrilemez, devredilemez ve iade edilemez; yalnızca özgün ödemenin iadesi hariçtir. Ödeme Stripe tarafından işlenir: Armies of Legends üzerinden hiçbir bankacılık verisi geçmez.",
     "pack_gold_pack_s": "Küçük kese",
@@ -3978,7 +3977,8 @@
     "pack_gold_pack_xl": "Sandık",
     "pack_ticket_pack_s": "Tek bilet",
     "pack_ticket_pack_m": "5'li bilet destesi",
-    "pack_ticket_pack_l": "12'li bilet destesi"
+    "pack_ticket_pack_l": "12'li bilet destesi",
+    "gold_subtitle": "Altın paralar, sınırlı sayıdaki kartların müzayedelerinde ve hizip satın almada kullanılır. Hiçbir turnuvanın kapısını açmaz."
   },
   "account": {
     "eyebrow": "Hesap",

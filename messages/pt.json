@@ -2447,6 +2447,7 @@
     "f_icons_desc": "Ilustradas com esmero, as cartas de Armies of Legends são tão belas quanto legíveis: graças a um código de ícones coloridos próprio de cada gatilho, você entende o efeito delas num simples relance, sem sequer ler o texto.",
     "f4_title": "A arena mobile, finalmente à altura.",
     "f4_desc": "Torneios recompensados com cartas raras e premiações em dinheiro — um nível de disputa até então reservado aos maiores TCGs desktop.",
+    "f4_note": "* Prêmios em dinheiro: não disponíveis no lançamento. Serão oferecidos posteriormente apenas aos jogadores dos países em que a lei os autorize.",
     "f4_standings": "Classificação final",
     "factions_title": "Nove exércitos. O primeiro é teu.",
     "factions_sub": "Escolhe a tua facção no registo: todas as suas cartas clássicas, mais de 300, são tuas sem pagar. As outras facções juntam-se depois por uma fração do custo de um TCG clássico.",
@@ -2498,8 +2499,7 @@
     "nav_language": "Idioma",
     "f4_example": "Classificação de exemplo: os jogadores são fictícios, a tabela de prémios é a do jogo.",
     "limited_run": "{count} exemplares",
-    "limited_unique": "Exemplar único",
-    "f4_note": "* Prêmios em dinheiro: não disponíveis no lançamento. Serão oferecidos posteriormente apenas aos jogadores dos países em que a lei os autorize."
+    "limited_unique": "Exemplar único"
   },
   "auction": {
     "ended": "Encerrada",
@@ -3763,6 +3763,7 @@
     "participation_rewards": "Tabuleiro + Herói em edição limitada",
     "participation_desc": "Para cada participante, independentemente do resultado",
     "prize_pool": "Premiação total",
+    "real_money": "em dinheiro real*",
     "market_credits": "créditos de mercado",
     "essences": "essências",
     "wins_count": "{count, plural, one {# vitória} other {# vitórias}}",
@@ -3793,6 +3794,7 @@
     "footnote_rounds": "Um jogador eliminado na rodada <i>r</i> venceu <i>r</i>−1 partidas.",
     "footnote_credits": "Os créditos de mercado expiram {days} dias após serem obtidos.",
     "footnote_cash": "O dinheiro é pago a partir de {wins} vitórias;",
+    "footnote_cash_launch": "* Os ganhos em dinheiro não estão disponíveis no lançamento. Depois, serão reservados aos jogadores dos países que os autorizem.",
     "footnote_all": "Créditos, essência e cosméticos vão para todos os participantes premiados.",
     "step_label": "ETAPA {n}",
     "step_ticket_title": "Ingresso de torneio",
@@ -3819,9 +3821,7 @@
     "signup_with_ticket": "Inscrever-se (1 🎟️)",
     "signup_free": "Inscrever-se (grátis)",
     "signup_seats": "{count, plural, one {# vaga restante} other {# vagas restantes}}",
-    "signup_tickets_in_hand": "{count, plural, one {# ingresso em mãos} other {# ingressos em mãos}}",
-    "real_money": "em dinheiro real*",
-    "footnote_cash_launch": "* Os ganhos em dinheiro não estão disponíveis no lançamento. Depois, serão reservados aos jogadores dos países que os autorizem."
+    "signup_tickets_in_hand": "{count, plural, one {# ingresso em mãos} other {# ingressos em mãos}}"
   },
   "errors": {
     "title": "Ocorreu um erro",
@@ -3969,7 +3969,6 @@
     "tickets_note": "Cada ingresso é válido por <b>365 dias</b> a partir da compra. Não é transferível, nem revendável, nem conversível em euros. Um ingresso gasto em um torneio que depois é cancelado é devolvido a você, com a data de expiração original.",
     "gold_eyebrow": "Leilões",
     "gold_title": "Bolsas de moedas de ouro",
-    "gold_subtitle": "As moedas de ouro servem para leilões de cartas de edição limitada. Elas não dão entrada em nenhum torneio.",
     "gold_debt": "Você deve <b>{debt}</b> <coin></coin> após um reembolso. Seus leilões continuam bloqueados, e qualquer ganho ou compra abaterá essa dívida em prioridade.",
     "gold_note": "As moedas de ouro são uma moeda interna do jogo. Não são conversíveis em euros, nem transferíveis, nem reembolsáveis — exceto pelo reembolso do pagamento original. Pagamento processado pela Stripe: nenhum dado bancário passa pelo Armies of Legends.",
     "pack_gold_pack_s": "Bolsa pequena",
@@ -3978,7 +3977,8 @@
     "pack_gold_pack_xl": "Baú",
     "pack_ticket_pack_s": "Ingresso único",
     "pack_ticket_pack_m": "Pacote de 5",
-    "pack_ticket_pack_l": "Pacote de 12"
+    "pack_ticket_pack_l": "Pacote de 12",
+    "gold_subtitle": "As moedas de ouro servem para os leilões de cartas em edição limitada e para a compra de facções. Elas não dão acesso a nenhum torneio."
   },
   "account": {
     "eyebrow": "Conta",

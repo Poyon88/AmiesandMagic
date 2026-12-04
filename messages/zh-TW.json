@@ -2447,6 +2447,7 @@
     "f_icons_desc": "傳奇軍團 的卡牌經過精心繪製,既美觀又易讀:每種觸發條件都有專屬的彩色圖示,不必閱讀文字,一眼就能理解其效果。",
     "f4_title": "行動競技場,終於名副其實。",
     "f4_desc": "錦標賽提供稀有卡牌與現金獎勵——這樣的賽事規模,過去僅屬於最大型的桌面集換式卡牌遊戲。",
+    "f4_note": "* 現金獎勵：遊戲上線時暫不開放。之後僅提供給所在國家或地區法律允許的玩家。",
     "f4_standings": "最終排名",
     "factions_title": "九支軍團,第一支屬於你。",
     "factions_sub": "註冊時選擇你的陣營:其全部經典卡牌(300 多張)免費歸你所有。其他陣營之後可另行加入,花費遠低於一般集換式卡牌遊戲。",
@@ -2498,8 +2499,7 @@
     "nav_language": "語言",
     "f4_example": "排名範例:玩家皆為虛構,計分規則則與遊戲相同。",
     "limited_run": "{count} 張",
-    "limited_unique": "唯一一張",
-    "f4_note": "* 現金獎勵：遊戲上線時暫不開放。之後僅提供給所在國家或地區法律允許的玩家。"
+    "limited_unique": "唯一一張"
   },
   "auction": {
     "ended": "已結束",
@@ -3763,6 +3763,7 @@
     "participation_rewards": "戰場 + 限量版英雄",
     "participation_desc": "每位參賽者皆可獲得,無論成績如何",
     "prize_pool": "獎金池",
+    "real_money": "現金*",
     "market_credits": "市集點數",
     "essences": "精華",
     "wins_count": "{count, plural, one {# 勝} other {# 勝}}",
@@ -3793,6 +3794,7 @@
     "footnote_rounds": "在第 <i>r</i> 輪被淘汰的玩家已贏得 <i>r</i>−1 場比賽。",
     "footnote_credits": "市集點數於獲得後 {days} 天到期。",
     "footnote_cash": "獎金須達 {wins} 勝才會發放；",
+    "footnote_cash_launch": "* 現金獎金於遊戲上線時暫不開放。之後僅限所在國家或地區允許的玩家參與。",
     "footnote_all": "點數、精華與外觀將發放給所有獲得獎勵的參賽者。",
     "step_label": "步驟 {n}",
     "step_ticket_title": "錦標賽門票",
@@ -3819,9 +3821,7 @@
     "signup_with_ticket": "報名（1 🎟️）",
     "signup_free": "報名（免費）",
     "signup_seats": "{count, plural, other {剩餘 # 個名額}}",
-    "signup_tickets_in_hand": "{count, plural, other {持有 # 張門票}}",
-    "real_money": "現金*",
-    "footnote_cash_launch": "* 現金獎金於遊戲上線時暫不開放。之後僅限所在國家或地區允許的玩家參與。"
+    "signup_tickets_in_hand": "{count, plural, other {持有 # 張門票}}"
   },
   "errors": {
     "title": "發生錯誤",
@@ -3969,7 +3969,6 @@
     "tickets_note": "每張門票自購買日起 <b>365 天</b>內有效,不可轉讓、不可轉售,亦不可兌換為歐元。若門票用於之後被取消的錦標賽,將連同原到期日一併退還。",
     "gold_eyebrow": "拍賣",
     "gold_title": "金幣袋",
-    "gold_subtitle": "金幣用於限量版卡牌的拍賣,無法用於參加任何錦標賽。",
     "gold_debt": "因退款,您欠款 <b>{debt}</b> <coin></coin>。您的拍賣仍被封鎖,之後的任何收益或購買將優先抵銷此筆債務。",
     "gold_note": "金幣為遊戲內部貨幣,不可兌換為歐元、不可轉讓,亦不可退款——原始付款的退款除外。付款由 Stripe 處理:Armies of Legends 不會經手任何銀行資料。",
     "pack_gold_pack_s": "小金幣袋",
@@ -3978,7 +3977,8 @@
     "pack_gold_pack_xl": "寶箱",
     "pack_ticket_pack_s": "單張門票",
     "pack_ticket_pack_m": "5 張套票",
-    "pack_ticket_pack_l": "12 張套票"
+    "pack_ticket_pack_l": "12 張套票",
+    "gold_subtitle": "金幣可用於限量版卡牌的競標與陣營的購買,但無法用來參加任何錦標賽。"
   },
   "account": {
     "eyebrow": "帳號",
