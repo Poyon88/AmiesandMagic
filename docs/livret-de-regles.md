@@ -1262,7 +1262,8 @@ Réglés par l'équipe du jeu (ils peuvent changer) :
 - La dette est affichée en rouge à côté du solde dans l'en-tête, et rappelée dans la boutique.
 
 ### La boutique
-- La boutique est réservée aux joueurs connectés et présente, dans l'ordre : les factions, les tickets de tournoi, les bourses de pièces d'or.
+- La boutique est réservée aux joueurs connectés et présente, dans l'ordre : les bourses et le coffre de pièces d'or, puis les factions.
+- Les tickets de tournoi s'achètent sur leur propre page, distincte de la boutique : on y arrive depuis la page des tournois ou en cliquant sur son compteur de tickets, en haut de l'écran.
 - Les factions se paient en pièces d'or ; les tickets et les bourses d'or se paient en euros.
 - Débloquer une faction donne toutes ses cartes communes ; cela ne donne aucune carte de rareté supérieure.
 - Toutes les factions sont au même prix, et la boutique affiche pour chacune le nombre de cartes communes jouables qu'elle contient.
@@ -1272,8 +1273,9 @@ Réglés par l'équipe du jeu (ils peuvent changer) :
 - Si l'or manque, l'achat est refusé et rien n'est débité.
 - Une faction peut aussi être débloquée depuis sa page de présentation, où l'on voit ses cartes.
 - Le déblocage d'une faction est définitif et rattaché au compte, sauf reprise à la suite d'un remboursement (voir « Remboursements »).
-- La boutique vend trois bourses de pièces d'or et trois carnets de tickets de tournoi, le prix au ticket baissant avec la taille du carnet.
-- Chaque ticket a sa propre date d'expiration, comptée à partir de l'achat ; la boutique indique le nombre de tickets détenus et la date du premier à expirer.
+- La boutique vend trois bourses et un coffre de pièces d'or.
+- La page des tickets vend trois carnets de tickets de tournoi, le prix au ticket baissant avec la taille du carnet.
+- Chaque ticket a sa propre date d'expiration, comptée à partir de l'achat ; la page des tickets indique le nombre de tickets détenus et la date du premier à expirer.
 
 ### Payer en euros
 - Avant le premier achat en euros, le joueur doit certifier, en cochant une case, qu'il a au moins l'âge minimum exigé dans son pays ; cette confirmation n'est demandée qu'une fois.

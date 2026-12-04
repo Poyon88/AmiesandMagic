@@ -76,7 +76,7 @@ export default function TournamentSignup({
     return (
       <div className="flex flex-col items-start gap-1">
         <p className="text-sm text-red-400">{t("signup_blocked")}</p>
-        <Link href="/boutique" className="text-xs text-am-ink-3 underline">
+        <Link href="/tickets" className="text-xs text-am-ink-3 underline">
           {t("signup_debt", { count: ticketDebt })}
         </Link>
       </div>
@@ -88,7 +88,7 @@ export default function TournamentSignup({
   if (requiresTicket && ticketsAvailable <= 0) {
     return (
       <div className="flex flex-col items-start gap-2">
-        <Link href="/boutique" className="am-btn am-btn-gold am-btn-sheen px-6 py-3 text-sm">
+        <Link href="/tickets" className="am-btn am-btn-gold am-btn-sheen px-6 py-3 text-sm">
           {t("signup_get_ticket")}
         </Link>
         <span className="text-xs text-am-ink-3">{t("signup_no_ticket")}</span>

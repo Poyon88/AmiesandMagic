@@ -2,7 +2,7 @@
 
 // Tickets de tournoi disponibles, dans l'en-tête — se charge lui-même, comme
 // EssenceBadge et CreditBadge. Affiché MÊME À ZÉRO (demande du 2026-12-04) :
-// c'est le raccourci vers la boutique, et un joueur sans ticket est justement
+// c'est le raccourci vers la page des tickets, et un joueur sans ticket est justement
 // celui qui doit apprendre que les tickets existent. Seule exception : un pays
 // où les tickets ne sont pas vendus — un « 0 » qu'on ne peut pas remplir n'a
 // rien à faire là. L'inscription à un tournoi recharge la page, le compte est
@@ -58,7 +58,7 @@ export default function TicketBadge() {
 
   return (
     <Link
-      href="/boutique"
+      href="/tickets"
       className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-am-bg-0/60 border text-sm font-semibold text-amber-200 ${
         etat.debt > 0 ? "border-red-500/60" : "border-amber-400/40"
       }`}

@@ -1,6 +1,6 @@
 "use client";
 
-// Boutique de TICKETS de tournoi.
+// Boutique de TICKETS de tournoi — contenu de la page /tickets.
 //
 // Un ticket est un bien détenu : on l'achète ici, on le garde jusqu'à un an, et
 // on le dépense dans le tournoi de son choix. Comme pour l'or, ce composant

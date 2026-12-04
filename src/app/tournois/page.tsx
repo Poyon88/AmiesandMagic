@@ -90,7 +90,7 @@ export default async function TournoisPage() {
             b: (chunks) => <strong className="text-am-gold">{chunks}</strong>,
           })}{" "}
           ·{" "}
-          <Link href="/boutique" className="underline hover:text-am-gold">{t("get_tickets")}</Link>
+          <Link href="/tickets" className="underline hover:text-am-gold">{t("get_tickets")}</Link>
         </p>
 
         <h2 className="mt-12 font-display text-xl text-am-gold">{t("open_title")}</h2>

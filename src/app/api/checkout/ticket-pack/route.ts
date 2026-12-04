@@ -73,7 +73,9 @@ export async function POST(request: Request) {
     customer_update: { address: "auto" },
     expires_at: Math.floor(Date.now() / 1000) + CHECKOUT_EXPIRY_MINUTES * 60,
     success_url: `${base}/paiement/succes?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${base}/paiement/annule`,
+    // `retour=tickets` : la page d'annulation renvoie vers /tickets et non vers
+    // la boutique, qui ne vend plus de tickets.
+    cancel_url: `${base}/paiement/annule?retour=tickets`,
   });
 
   // `ticket_amount` est figé ICI, depuis la configuration serveur : le webhook
