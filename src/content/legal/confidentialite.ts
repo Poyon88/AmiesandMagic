@@ -15,7 +15,13 @@ import { CNPD, DATE_MISE_A_JOUR, EDITEUR, SERVICE } from "./editeur";
 //     l'API d'Anthropic (src/lib/feedback/agent.ts) ;
 //   - anti-robot : Cloudflare Turnstile sur inscription, connexion et
 //     réinitialisation ; emails : Supabase Auth via le SMTP de Resend ;
-//   - AUCUN outil de mesure d'audience ni de publicité.
+//   - suivi d'erreurs : Sentry, ajouté le 2026-12-04, réglé au plus strict
+//     (src/lib/monitoring/sentry-options.ts : ni identité, ni cookies, ni
+//     en-têtes, ni corps de requêtes, ni relecture de session) ;
+//   - mesure d'audience : Vercel Web Analytics, ajoutée le 2026-12-04, sans
+//     cookie (src/components/MesureAudience.tsx) ; statistiques d'activité
+//     internes calculées depuis nos tables (/admin/activite) ;
+//   - AUCUN outil de publicité.
 //
 // Les DURÉES de conservation sont des PROPOSITIONS : aucune purge automatique
 // n'existe dans le code. Les écrire ici engage à les appliquer.
@@ -78,6 +84,16 @@ export const CONFIDENTIALITE: LegalDocument = {
           `pages et assurer la sécurité. Votre pays de connexion est déduit de votre ` +
           `adresse IP à chaque requête ; l'adresse IP elle-même n'est pas enregistrée dans ` +
           `notre base de données.`,
+        `Rapports d'erreur : lorsqu'une erreur technique survient, un rapport est ` +
+          `transmis à notre outil de suivi d'erreurs. Il contient la nature de l'erreur, ` +
+          `la page concernée, l'heure, et le type de navigateur et d'appareil. Il ne ` +
+          `contient ni votre adresse email, ni votre nom de joueur, ni vos cookies, ni le ` +
+          `contenu de vos saisies ; le prestataire reçoit votre adresse IP le temps ` +
+          `d'acheminer le rapport.`,
+        `Mesure d'audience : nous comptons les pages consultées de façon agrégée (page ` +
+          `vue, site de provenance, pays, type d'appareil et de navigateur). Cette mesure ` +
+          `n'utilise aucun cookie, ne vous suit pas d'un site à l'autre et ne permet pas ` +
+          `de vous reconnaître d'un jour sur l'autre.`,
       ],
       after: [
         `Votre nom de joueur est public : il est visible des autres joueurs, notamment en ` +
@@ -103,7 +119,8 @@ export const CONFIDENTIALITE: LegalDocument = {
           `avez l'âge requis pour acheter et que la vente est ouverte dans votre pays.`,
         `Intérêt légitime : protéger le Service contre les robots, la fraude, la triche ` +
           `et les abus ; établir de façon fiable le résultat des parties ; appliquer les ` +
-          `restrictions par pays ; corriger les bogues ; équilibrer le jeu à partir de ` +
+          `restrictions par pays ; détecter et corriger les bogues ; mesurer la ` +
+          `fréquentation du Service de façon agrégée ; équilibrer le jeu à partir de ` +
           `statistiques de parties ; conserver la preuve de votre acceptation des ` +
           `conditions ; défendre nos droits en cas de litige.`,
         `Consentement : uniquement pour d'éventuelles communications non indispensables ` +
@@ -141,7 +158,9 @@ export const CONFIDENTIALITE: LegalDocument = {
         `Supabase (Supabase, Inc.) : authentification, base de données et stockage des ` +
           `fichiers.`,
         `Vercel (Vercel Inc.) : hébergement de l'application et acheminement des pages, ` +
-          `détermination du pays de connexion.`,
+          `détermination du pays de connexion, mesure d'audience agrégée et sans cookie.`,
+        `Sentry (Functional Software, Inc.) : réception et conservation des rapports ` +
+          `d'erreur techniques.`,
         `Stripe (Stripe Payments Europe, Limited, Irlande) : paiement en ligne. Stripe ` +
           `agit aussi comme responsable de traitement distinct pour ses propres ` +
           `obligations, notamment la lutte contre la fraude et le blanchiment.`,
@@ -161,8 +180,9 @@ export const CONFIDENTIALITE: LegalDocument = {
       ],
       todo:
         "À VÉRIFIER : dénomination de l'entité contractante de chaque prestataire, accord de " +
-        "sous-traitance (DPA) signé avec chacun, et région d'hébergement du projet Supabase " +
-        "et des fonctions Vercel.",
+        "sous-traitance (DPA) signé avec chacun, région d'hébergement du projet Supabase " +
+        "et des fonctions Vercel, région de stockage choisie chez Sentry (UE ou États-Unis) " +
+        "et durée de conservation réglée pour les rapports d'erreur.",
     },
     {
       title: "Transferts hors de l'Espace économique européen",
@@ -262,8 +282,8 @@ export const CONFIDENTIALITE: LegalDocument = {
       title: "Cookies",
       body: [
         `Le Service n'utilise que des cookies et des éléments de stockage strictement ` +
-          `nécessaires à son fonctionnement ; il ne comporte ni mesure d'audience ni ` +
-          `traceur publicitaire. Le détail figure sur la page « Cookies et traceurs ».`,
+          `nécessaires à son fonctionnement ; il ne comporte aucun traceur publicitaire, ` +
+          `et sa mesure d'audience fonctionne sans cookie. Le détail figure sur la page « Cookies et traceurs ».`,
       ],
     },
     {

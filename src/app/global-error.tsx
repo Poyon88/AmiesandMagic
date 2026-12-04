@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import * as Sentry from "@sentry/nextjs";
 
 // Dernier filet : cette frontière REMPLACE le layout racine quand celui-ci
 // plante. Ni provider i18n, ni globals.css, ni polices du site ne sont garantis
@@ -15,6 +16,9 @@ export default function GlobalError({
 }) {
   useEffect(() => {
     console.error(error);
+    // Une frontière d'erreur INTERCEPTE l'exception : sans cet appel, Sentry ne
+    // la verrait jamais.
+    Sentry.captureException(error);
   }, [error]);
 
   return (

@@ -12,6 +12,7 @@ import LocaleMigration from "@/components/LocaleMigration";
 import { headers } from "next/headers";
 import { GeoProvider } from "@/components/shared/GeoProvider";
 import FeedbackHost from "@/components/feedback/FeedbackHost";
+import MesureAudience from "@/components/MesureAudience";
 import { geoContext } from "@/lib/geo/rules";
 
 const geistSans = Geist({
@@ -94,6 +95,7 @@ export default async function RootLayout({
           <GeoProvider value={geo}>{children}</GeoProvider>
           <FeedbackHost />
         </NextIntlClientProvider>
+        <MesureAudience />
       </CorpsDuSite>
     </html>
   );

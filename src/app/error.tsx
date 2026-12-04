@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import * as Sentry from "@sentry/nextjs";
 import { useTranslations } from "next-intl";
 import AmPanel from "@/components/ui/AmPanel";
 import AmHeading from "@/components/ui/AmHeading";
@@ -19,6 +20,9 @@ export default function ErrorPage({
 
   useEffect(() => {
     console.error(error);
+    // Une frontière d'erreur INTERCEPTE l'exception : sans cet appel, Sentry ne
+    // la verrait jamais.
+    Sentry.captureException(error);
   }, [error]);
 
   return (
