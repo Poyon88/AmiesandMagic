@@ -1262,8 +1262,8 @@ Réglés par l'équipe du jeu (ils peuvent changer) :
 - La dette est affichée en rouge à côté du solde dans l'en-tête, et rappelée dans la boutique.
 
 ### La boutique
-- La boutique est réservée aux joueurs connectés et présente, dans l'ordre : la forge d'essence, les factions, les tickets de tournoi, les bourses de pièces d'or.
-- Les factions se paient en pièces d'or ; les tickets et les bourses d'or se paient en euros ; la forge se paie en essence.
+- La boutique est réservée aux joueurs connectés et présente, dans l'ordre : les factions, les tickets de tournoi, les bourses de pièces d'or.
+- Les factions se paient en pièces d'or ; les tickets et les bourses d'or se paient en euros.
 - Débloquer une faction donne toutes ses cartes communes ; cela ne donne aucune carte de rareté supérieure.
 - Toutes les factions sont au même prix, et la boutique affiche pour chacune le nombre de cartes communes jouables qu'elle contient.
 - Le forfait « Toutes les factions » débloque d'un coup les communes de toutes les factions manquantes, ainsi que celles des factions qui sortiront plus tard.
@@ -1299,6 +1299,7 @@ Réglés par l'équipe du jeu (ils peuvent changer) :
 - Un ticket offert par l'administration n'est jamais repris par un remboursement.
 
 ### L'essence et la forge d'essence
+- La forge d'essence a sa propre page, distincte de la boutique : on y arrive en cliquant sur son solde d'essence, en haut de l'écran.
 - La forge d'essence échange un montant fixe d'essence contre une carte en édition limitée tirée au hasard parmi les exemplaires qui n'appartiennent encore à personne.
 - Le bouton de forge reste inactif tant que le joueur n'a pas assez d'essence, et une jauge montre sa progression vers la prochaine forge.
 - Le tirage se fait en cascade : d'abord la rareté, puis la faction, puis le clan, puis la carte.

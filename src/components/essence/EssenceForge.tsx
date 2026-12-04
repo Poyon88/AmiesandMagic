@@ -1,6 +1,6 @@
 "use client";
 
-// Forge d'ESSENCE — section de la boutique.
+// Forge d'ESSENCE — contenu de la page /essence.
 //
 // Le coût affiché vient des constantes, mais c'est `craft_with_essence` qui
 // tranche : un solde insuffisant est refusé côté serveur quoi qu'affiche le

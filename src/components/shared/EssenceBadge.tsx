@@ -36,10 +36,10 @@ export default function EssenceBadge() {
 
   return (
     <Link
-      href="/boutique#forge"
+      href="/essence"
       className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-am-bg-0/60 border border-violet-400/40 text-sm font-semibold text-violet-200"
       aria-label={`${essence} essence`}
-      title="Essence — forgez une carte limitée à la boutique"
+      title="Essence — forgez une carte limitée"
     >
       <EssenceIcon size={14} />
       {essence.toLocaleString("fr-FR")}

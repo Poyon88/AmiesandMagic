@@ -17,7 +17,7 @@ export default async function EssencePage() {
   const t = await getTranslations("account");
 
   return (
-    <PageChrome backHref="/boutique#forge" backLabel={t("essence_back")}>
+    <PageChrome backHref="/essence" backLabel={t("essence_back")}>
       <div className="mx-auto max-w-3xl px-4 pb-16">
         <AmHeading eyebrow={t("eyebrow")} subtitle={t("essence_subtitle")}>
           {t("essence_title")}

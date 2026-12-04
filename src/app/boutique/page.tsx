@@ -3,7 +3,6 @@ import { redirect } from "next/navigation";
 import TicketShop from "@/components/payments/TicketShop";
 import GoldShop from "@/components/payments/GoldShop";
 import FactionShop from "@/components/payments/FactionShop";
-import EssenceForge from "@/components/essence/EssenceForge";
 import { publicGoldPacks, publicTicketPacks } from "@/lib/payments/config";
 import PageChrome from "@/components/shared/PageChrome";
 
@@ -24,10 +23,11 @@ export default async function BoutiquePage() {
   // qu'un nouveau joueur puisse s'offrir sans carte bancaire — et celle qui
   // ouvre le plus de jeu. Elle se charge côté client et disparaît d'elle-même
   // tant que la migration n'est pas appliquée.
+  //
+  // La forge d'essence n'est PAS ici : elle a sa propre page, /essence
+  // (l'essence ne s'achète pas).
   return (
     <PageChrome>
-      {/* Masquée d'elle-même tant que la migration essence n'est pas appliquée. */}
-      <EssenceForge />
       <FactionShop />
       <div className="mx-auto max-w-5xl px-4">
         <div className="am-rule-diamond mx-auto w-40" aria-hidden="true" />
