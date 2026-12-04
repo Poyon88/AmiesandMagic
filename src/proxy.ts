@@ -75,7 +75,11 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
+  // `_vercel` : script et collecte de Vercel Web Analytics
+  // (/_vercel/insights/*). Sans cette exclusion, un visiteur NON connecté —
+  // précisément celui que la mesure d'audience doit compter — était renvoyé
+  // vers /login au chargement du script.
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|mp4)$).*)",
+    "/((?!_next/static|_next/image|_vercel|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|mp4)$).*)",
   ],
 };
