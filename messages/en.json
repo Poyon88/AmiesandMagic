@@ -3939,6 +3939,7 @@
     "reveal_continue": "Continue",
     "factions_eyebrow": "Factions",
     "factions_title": "Expand Your Army",
+    "factions_subtitle": "Each unlocked faction gives you all of its common cards.",
     "balance": "Your balance: <b>{balance}</b> <coin></coin>",
     "faction_debt": "A debt of <b>{debt}</b> <coin></coin> prevents you from buying a faction. It will be paid off from your future gold winnings or purchases.",
     "purchase_error": "The purchase could not be completed.",
@@ -3946,7 +3947,6 @@
     "unlocked_one": "Faction unlocked: {faction}.",
     "bundle_label": "All Factions",
     "bundle_desc": "The {count} factions you're missing, and all those to come.",
-    "bundle_launch": "Launch price — less than two factions bought separately.",
     "buying": "Buying…",
     "not_enough_gold": "Not enough gold",
     "take_bundle": "Get the bundle",
@@ -3978,7 +3978,7 @@
     "pack_ticket_pack_s": "Single Ticket",
     "pack_ticket_pack_m": "Pack of 5",
     "pack_ticket_pack_l": "Pack of 12",
-    "factions_subtitle": "Each unlocked faction gives you all of its common cards."
+    "bundle_launch": "Launch price."
   },
   "account": {
     "eyebrow": "Account",

@@ -3939,6 +3939,7 @@
     "reveal_continue": "Dalej",
     "factions_eyebrow": "Frakcje",
     "factions_title": "Rozbuduj swoją armię",
+    "factions_subtitle": "Każda odblokowana frakcja daje ci wszystkie swoje zwykłe karty.",
     "balance": "Twoje saldo: <b>{balance}</b> <coin></coin>",
     "faction_debt": "Dług w wysokości <b>{debt}</b> <coin></coin> uniemożliwia ci zakup frakcji. Zostanie spłacony z twoich przyszłych wygranych lub zakupów złota.",
     "purchase_error": "Nie udało się dokonać zakupu.",
@@ -3946,7 +3947,6 @@
     "unlocked_one": "Odblokowano frakcję: {faction}.",
     "bundle_label": "Wszystkie frakcje",
     "bundle_desc": "Brakujące ci frakcje w liczbie {count} oraz wszystkie przyszłe.",
-    "bundle_launch": "Cena premierowa — mniej niż za dwie frakcje kupione osobno.",
     "buying": "Kupowanie…",
     "not_enough_gold": "Za mało złota",
     "take_bundle": "Weź pakiet",
@@ -3978,7 +3978,7 @@
     "pack_ticket_pack_s": "Pojedynczy bilet",
     "pack_ticket_pack_m": "Karnet na 5",
     "pack_ticket_pack_l": "Karnet na 12",
-    "factions_subtitle": "Każda odblokowana frakcja daje ci wszystkie swoje zwykłe karty."
+    "bundle_launch": "Cena premierowa."
   },
   "account": {
     "eyebrow": "Konto",

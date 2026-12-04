@@ -3939,6 +3939,7 @@
     "reveal_continue": "Devam et",
     "factions_eyebrow": "Fraksiyonlar",
     "factions_title": "Ordunuzu Genişletin",
+    "factions_subtitle": "Açılan her fraksiyon, tüm sıradan kartlarını size verir.",
     "balance": "Bakiyeniz: <b>{balance}</b> <coin></coin>",
     "faction_debt": "<b>{debt}</b> <coin></coin> borcunuz fraksiyon satın almanızı engelliyor. Borç, sonraki kazançlarınızdan veya altın alımlarınızdan düşülecek.",
     "purchase_error": "Satın alma tamamlanamadı.",
@@ -3946,7 +3947,6 @@
     "unlocked_one": "Fraksiyon açıldı: {faction}.",
     "bundle_label": "Tüm Fraksiyonlar",
     "bundle_desc": "Eksik olduğunuz {count} fraksiyon ve gelecek olan tüm fraksiyonlar.",
-    "bundle_launch": "Lansman fiyatı: ayrı ayrı satın alınan iki fraksiyondan daha ucuz.",
     "buying": "Satın alınıyor…",
     "not_enough_gold": "Yetersiz altın",
     "take_bundle": "Paketi al",
@@ -3978,7 +3978,7 @@
     "pack_ticket_pack_s": "Tek bilet",
     "pack_ticket_pack_m": "5'li bilet destesi",
     "pack_ticket_pack_l": "12'li bilet destesi",
-    "factions_subtitle": "Açılan her fraksiyon, tüm sıradan kartlarını size verir."
+    "bundle_launch": "Lansman fiyatı."
   },
   "account": {
     "eyebrow": "Hesap",

@@ -3947,7 +3947,7 @@
     "unlocked_one": "Faction débloquée : {faction}.",
     "bundle_label": "Toutes les factions",
     "bundle_desc": "Les {count} factions qu'il vous manque, et toutes celles à venir.",
-    "bundle_launch": "Prix de lancement — moins que deux factions achetées séparément.",
+    "bundle_launch": "Prix de lancement.",
     "buying": "Achat…",
     "not_enough_gold": "Or insuffisant",
     "take_bundle": "Prendre le forfait",

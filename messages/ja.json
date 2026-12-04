@@ -3939,6 +3939,7 @@
     "reveal_continue": "続ける",
     "factions_eyebrow": "ファクション",
     "factions_title": "軍団を拡大しよう",
+    "factions_subtitle": "解放した陣営ごとに、そのコモンカードがすべて手に入ります。",
     "balance": "残高：<b>{balance}</b> <coin></coin>",
     "faction_debt": "<b>{debt}</b> <coin></coin>の負債があるため、ファクションを購入できません。今後のゴールドの獲得や購入で相殺されます。",
     "purchase_error": "購入を完了できませんでした。",
@@ -3946,7 +3947,6 @@
     "unlocked_one": "ファクション解放：{faction}",
     "bundle_label": "全ファクション",
     "bundle_desc": "未所持の{count}ファクションと、今後追加されるすべてのファクション。",
-    "bundle_launch": "発売記念価格――2ファクションを個別に購入するよりお得です。",
     "buying": "購入中…",
     "not_enough_gold": "ゴールドが足りません",
     "take_bundle": "バンドルを入手",
@@ -3978,7 +3978,7 @@
     "pack_ticket_pack_s": "チケット1枚",
     "pack_ticket_pack_m": "5枚つづり",
     "pack_ticket_pack_l": "12枚つづり",
-    "factions_subtitle": "解放した陣営ごとに、そのコモンカードがすべて手に入ります。"
+    "bundle_launch": "発売記念価格。"
   },
   "account": {
     "eyebrow": "アカウント",

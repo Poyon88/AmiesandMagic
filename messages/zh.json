@@ -3939,6 +3939,7 @@
     "reveal_continue": "继续",
     "factions_eyebrow": "阵营",
     "factions_title": "扩充你的军队",
+    "factions_subtitle": "每解锁一个阵营,即可获得该阵营的全部普通卡牌。",
     "balance": "你的余额:<b>{balance}</b> <coin></coin>",
     "faction_debt": "你有 <b>{debt}</b> <coin></coin> 的负债,无法购买阵营。该负债将从你之后获得的金币或购买金币中抵扣。",
     "purchase_error": "购买未能完成。",
@@ -3946,7 +3947,6 @@
     "unlocked_one": "已解锁阵营:{faction}。",
     "bundle_label": "全部阵营",
     "bundle_desc": "你尚缺的 {count} 个阵营,以及未来所有新阵营。",
-    "bundle_launch": "首发价——比单独购买两个阵营还便宜。",
     "buying": "购买中…",
     "not_enough_gold": "金币不足",
     "take_bundle": "获取礼包",
@@ -3978,7 +3978,7 @@
     "pack_ticket_pack_s": "单张门票",
     "pack_ticket_pack_m": "5 张套票",
     "pack_ticket_pack_l": "12 张套票",
-    "factions_subtitle": "每解锁一个阵营,即可获得该阵营的全部普通卡牌。"
+    "bundle_launch": "首发特价。"
   },
   "account": {
     "eyebrow": "账户",

@@ -3939,6 +3939,7 @@
     "reveal_continue": "Weiter",
     "factions_eyebrow": "Fraktionen",
     "factions_title": "Erweitere deine Armee",
+    "factions_subtitle": "Jede freigeschaltete Fraktion gibt dir alle ihre gewöhnlichen Karten.",
     "balance": "Dein Guthaben: <b>{balance}</b> <coin></coin>",
     "faction_debt": "Eine Schuld von <b>{debt}</b> <coin></coin> hindert dich daran, eine Fraktion zu kaufen. Sie wird mit deinen nächsten Gewinnen oder Goldkäufen verrechnet.",
     "purchase_error": "Der Kauf konnte nicht abgeschlossen werden.",
@@ -3946,7 +3947,6 @@
     "unlocked_one": "Fraktion freigeschaltet: {faction}.",
     "bundle_label": "Alle Fraktionen",
     "bundle_desc": "Die {count} Fraktionen, die dir fehlen, und alle kommenden.",
-    "bundle_launch": "Einführungspreis – weniger als zwei einzeln gekaufte Fraktionen.",
     "buying": "Kauf…",
     "not_enough_gold": "Nicht genug Gold",
     "take_bundle": "Paket nehmen",
@@ -3978,7 +3978,7 @@
     "pack_ticket_pack_s": "Einzelticket",
     "pack_ticket_pack_m": "5er-Block",
     "pack_ticket_pack_l": "12er-Block",
-    "factions_subtitle": "Jede freigeschaltete Fraktion gibt dir alle ihre gewöhnlichen Karten."
+    "bundle_launch": "Einführungspreis."
   },
   "account": {
     "eyebrow": "Konto",

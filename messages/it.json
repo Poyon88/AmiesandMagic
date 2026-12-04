@@ -3939,6 +3939,7 @@
     "reveal_continue": "Continua",
     "factions_eyebrow": "Fazioni",
     "factions_title": "Espandi il tuo esercito",
+    "factions_subtitle": "Ogni fazione sbloccata ti dà tutte le sue carte comuni.",
     "balance": "Il tuo saldo: <b>{balance}</b> <coin></coin>",
     "faction_debt": "Un debito di <b>{debt}</b> <coin></coin> ti impedisce di acquistare una fazione. Verrà saldato con i tuoi prossimi guadagni o acquisti di oro.",
     "purchase_error": "Non è stato possibile completare l'acquisto.",
@@ -3946,7 +3947,6 @@
     "unlocked_one": "Fazione sbloccata: {faction}.",
     "bundle_label": "Tutte le fazioni",
     "bundle_desc": "Le {count} fazioni che ti mancano, e tutte quelle in arrivo.",
-    "bundle_launch": "Prezzo di lancio: meno di due fazioni acquistate separatamente.",
     "buying": "Acquisto in corso…",
     "not_enough_gold": "Oro insufficiente",
     "take_bundle": "Prendi il pacchetto",
@@ -3978,7 +3978,7 @@
     "pack_ticket_pack_s": "Biglietto singolo",
     "pack_ticket_pack_m": "Carnet da 5",
     "pack_ticket_pack_l": "Carnet da 12",
-    "factions_subtitle": "Ogni fazione sbloccata ti dà tutte le sue carte comuni."
+    "bundle_launch": "Prezzo di lancio."
   },
   "account": {
     "eyebrow": "Account",

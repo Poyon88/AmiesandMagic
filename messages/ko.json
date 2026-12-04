@@ -3939,6 +3939,7 @@
     "reveal_continue": "계속",
     "factions_eyebrow": "진영",
     "factions_title": "군대 확장하기",
+    "factions_subtitle": "해금한 진영마다 해당 진영의 모든 일반 카드를 받습니다.",
     "balance": "보유 잔액: <b>{balance}</b> <coin></coin>",
     "faction_debt": "<b>{debt}</b> <coin></coin>의 부채가 있어 진영을 구매할 수 없습니다. 부채는 앞으로의 골드 획득이나 구매 시 상환됩니다.",
     "purchase_error": "구매를 완료하지 못했습니다.",
@@ -3946,7 +3947,6 @@
     "unlocked_one": "진영 해금: {faction}",
     "bundle_label": "모든 진영",
     "bundle_desc": "아직 없는 {count}개 진영과 앞으로 추가될 모든 진영.",
-    "bundle_launch": "출시 기념 특가 — 진영 두 개를 따로 구매하는 것보다 저렴합니다.",
     "buying": "구매 중…",
     "not_enough_gold": "골드가 부족합니다",
     "take_bundle": "패키지 받기",
@@ -3978,7 +3978,7 @@
     "pack_ticket_pack_s": "티켓 1장",
     "pack_ticket_pack_m": "5장 묶음",
     "pack_ticket_pack_l": "12장 묶음",
-    "factions_subtitle": "해금한 진영마다 해당 진영의 모든 일반 카드를 받습니다."
+    "bundle_launch": "출시 기념 가격"
   },
   "account": {
     "eyebrow": "계정",

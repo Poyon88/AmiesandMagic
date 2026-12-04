@@ -3939,6 +3939,7 @@
     "reveal_continue": "Continuar",
     "factions_eyebrow": "Facções",
     "factions_title": "Expanda seu exército",
+    "factions_subtitle": "Cada facção desbloqueada concede a você todas as suas cartas comuns.",
     "balance": "Seu saldo: <b>{balance}</b> <coin></coin>",
     "faction_debt": "Uma dívida de <b>{debt}</b> <coin></coin> impede você de comprar uma facção. Ela será abatida dos seus próximos ganhos ou compras de ouro.",
     "purchase_error": "Não foi possível concluir a compra.",
@@ -3946,7 +3947,6 @@
     "unlocked_one": "Facção desbloqueada: {faction}.",
     "bundle_label": "Todas as facções",
     "bundle_desc": "As {count} facções que faltam para você, e todas as futuras.",
-    "bundle_launch": "Preço de lançamento — menos que duas facções compradas separadamente.",
     "buying": "Comprando…",
     "not_enough_gold": "Ouro insuficiente",
     "take_bundle": "Obter o pacote",
@@ -3978,7 +3978,7 @@
     "pack_ticket_pack_s": "Ingresso único",
     "pack_ticket_pack_m": "Pacote de 5",
     "pack_ticket_pack_l": "Pacote de 12",
-    "factions_subtitle": "Cada facção desbloqueada concede a você todas as suas cartas comuns."
+    "bundle_launch": "Preço de lançamento."
   },
   "account": {
     "eyebrow": "Conta",

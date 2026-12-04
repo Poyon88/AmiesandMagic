@@ -3939,6 +3939,7 @@
     "reveal_continue": "متابعة",
     "factions_eyebrow": "الفصائل",
     "factions_title": "وسّع جيشك",
+    "factions_subtitle": "كل فصيل يتم فتحه يمنحك جميع بطاقاته الشائعة.",
     "balance": "رصيدك: <b>{balance}</b> <coin></coin>",
     "faction_debt": "يمنعك دين قدره <b>{debt}</b> <coin></coin> من شراء فصيل. سيُسدَّد من أرباحك القادمة أو من مشترياتك من الذهب.",
     "purchase_error": "تعذّر إتمام عملية الشراء.",
@@ -3946,7 +3947,6 @@
     "unlocked_one": "تم فتح الفصيل: {faction}.",
     "bundle_label": "جميع الفصائل",
     "bundle_desc": "الفصائل الـ{count} التي تنقصك، وكل الفصائل القادمة.",
-    "bundle_launch": "سعر الإطلاق — أقل من سعر فصيلين يُشتريان بشكل منفصل.",
     "buying": "جارٍ الشراء…",
     "not_enough_gold": "الذهب غير كافٍ",
     "take_bundle": "احصل على الحزمة",
@@ -3978,7 +3978,7 @@
     "pack_ticket_pack_s": "تذكرة واحدة",
     "pack_ticket_pack_m": "دفتر من 5",
     "pack_ticket_pack_l": "دفتر من 12",
-    "factions_subtitle": "كل فصيل يتم فتحه يمنحك جميع بطاقاته الشائعة."
+    "bundle_launch": "سعر الإطلاق."
   },
   "account": {
     "eyebrow": "الحساب",

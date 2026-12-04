@@ -3939,6 +3939,7 @@
     "reveal_continue": "繼續",
     "factions_eyebrow": "陣營",
     "factions_title": "擴充你的軍隊",
+    "factions_subtitle": "每解鎖一個陣營,即可獲得該陣營的所有普通卡牌。",
     "balance": "你的餘額:<b>{balance}</b> <coin></coin>",
     "faction_debt": "你有 <b>{debt}</b> <coin></coin> 的債務,無法購買陣營。債務將從你之後獲得或購買的金幣中扣除。",
     "purchase_error": "購買未能完成。",
@@ -3946,7 +3947,6 @@
     "unlocked_one": "已解鎖陣營:{faction}。",
     "bundle_label": "所有陣營",
     "bundle_desc": "你尚未擁有的 {count} 個陣營,以及未來推出的所有陣營。",
-    "bundle_launch": "首發優惠價——比分開購買兩個陣營還便宜。",
     "buying": "購買中…",
     "not_enough_gold": "金幣不足",
     "take_bundle": "選擇套組",
@@ -3978,7 +3978,7 @@
     "pack_ticket_pack_s": "單張門票",
     "pack_ticket_pack_m": "5 張套票",
     "pack_ticket_pack_l": "12 張套票",
-    "factions_subtitle": "每解鎖一個陣營,即可獲得該陣營的所有普通卡牌。"
+    "bundle_launch": "限時上市價。"
   },
   "account": {
     "eyebrow": "帳號",
