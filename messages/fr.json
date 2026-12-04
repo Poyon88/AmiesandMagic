@@ -3939,7 +3939,7 @@
     "reveal_continue": "Continuer",
     "factions_eyebrow": "Factions",
     "factions_title": "Étendre votre armée",
-    "factions_subtitle": "Chaque faction débloquée vous donne toutes ses cartes communes. Les cartes rares et au-delà restent l'affaire des enchères.",
+    "factions_subtitle": "Chaque faction débloquée vous donne toutes ses cartes communes.",
     "balance": "Votre solde : <b>{balance}</b> <coin></coin>",
     "faction_debt": "Une dette de <b>{debt}</b> <coin></coin> vous empêche d'acheter une faction. Elle s'épongera sur vos prochains gains ou achats d'or.",
     "purchase_error": "L'achat n'a pas pu aboutir.",

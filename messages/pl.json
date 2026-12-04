@@ -3939,7 +3939,6 @@
     "reveal_continue": "Dalej",
     "factions_eyebrow": "Frakcje",
     "factions_title": "Rozbuduj swoją armię",
-    "factions_subtitle": "Każda odblokowana frakcja daje ci wszystkie swoje karty zwykłe. Karty rzadkie i lepsze pozostają domeną aukcji.",
     "balance": "Twoje saldo: <b>{balance}</b> <coin></coin>",
     "faction_debt": "Dług w wysokości <b>{debt}</b> <coin></coin> uniemożliwia ci zakup frakcji. Zostanie spłacony z twoich przyszłych wygranych lub zakupów złota.",
     "purchase_error": "Nie udało się dokonać zakupu.",
@@ -3969,6 +3968,7 @@
     "tickets_note": "Każdy bilet jest ważny przez <b>365 dni</b> od daty zakupu. Nie można go przekazać, odsprzedać ani wymienić na euro. Bilet wydany na turniej, który został następnie anulowany, zostanie ci zwrócony z pierwotną datą ważności.",
     "gold_eyebrow": "Aukcje",
     "gold_title": "Sakwy ze złotem",
+    "gold_subtitle": "Złote monety służą do licytacji kart z edycji limitowanej i do zakupu frakcji. Nie otwierają dostępu do żadnych turniejów.",
     "gold_debt": "Przez zwrot płatności jesteś winien <b>{debt}</b> <coin></coin>. Twoje aukcje pozostają zablokowane, a każda wygrana lub zakup w pierwszej kolejności pokryje ten dług.",
     "gold_note": "Złote monety to waluta wewnątrzgrowa. Nie można ich wymienić na euro, przekazać ani zwrócić — poza zwrotem pierwotnej płatności. Płatność obsługuje Stripe: żadne dane bankowe nie przechodzą przez Armies of Legends.",
     "pack_gold_pack_s": "Mała sakwa",
@@ -3978,7 +3978,7 @@
     "pack_ticket_pack_s": "Pojedynczy bilet",
     "pack_ticket_pack_m": "Karnet na 5",
     "pack_ticket_pack_l": "Karnet na 12",
-    "gold_subtitle": "Złote monety służą do licytacji kart z edycji limitowanej i do zakupu frakcji. Nie otwierają dostępu do żadnych turniejów."
+    "factions_subtitle": "Każda odblokowana frakcja daje ci wszystkie swoje zwykłe karty."
   },
   "account": {
     "eyebrow": "Konto",

@@ -3939,7 +3939,6 @@
     "reveal_continue": "Continua",
     "factions_eyebrow": "Fazioni",
     "factions_title": "Espandi il tuo esercito",
-    "factions_subtitle": "Ogni fazione sbloccata ti dà tutte le sue carte comuni. Le carte rare e superiori restano affare delle aste.",
     "balance": "Il tuo saldo: <b>{balance}</b> <coin></coin>",
     "faction_debt": "Un debito di <b>{debt}</b> <coin></coin> ti impedisce di acquistare una fazione. Verrà saldato con i tuoi prossimi guadagni o acquisti di oro.",
     "purchase_error": "Non è stato possibile completare l'acquisto.",
@@ -3969,6 +3968,7 @@
     "tickets_note": "Ogni biglietto è valido <b>365 giorni</b> dalla data di acquisto. Non è trasferibile, rivendibile né convertibile in euro. Un biglietto speso in un torneo poi annullato ti viene restituito, con la sua data di scadenza originale.",
     "gold_eyebrow": "Aste",
     "gold_title": "Borse di monete d'oro",
+    "gold_subtitle": "Le monete d'oro servono per le aste di carte in edizione limitata e per l'acquisto di fazioni. Non danno accesso a nessun torneo.",
     "gold_debt": "Devi <b>{debt}</b> <coin></coin> a seguito di un rimborso. Le tue aste restano bloccate e ogni guadagno o acquisto andrà prima di tutto a coprire questo debito.",
     "gold_note": "Le monete d'oro sono una valuta interna al gioco. Non sono convertibili in euro, né trasferibili, né rimborsabili, salvo rimborso del pagamento originale. Pagamento gestito da Stripe: nessun dato bancario transita per Armies of Legends.",
     "pack_gold_pack_s": "Piccola borsa",
@@ -3978,7 +3978,7 @@
     "pack_ticket_pack_s": "Biglietto singolo",
     "pack_ticket_pack_m": "Carnet da 5",
     "pack_ticket_pack_l": "Carnet da 12",
-    "gold_subtitle": "Le monete d'oro servono per le aste di carte in edizione limitata e per l'acquisto di fazioni. Non danno accesso a nessun torneo."
+    "factions_subtitle": "Ogni fazione sbloccata ti dà tutte le sue carte comuni."
   },
   "account": {
     "eyebrow": "Account",

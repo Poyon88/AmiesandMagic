@@ -3939,7 +3939,6 @@
     "reveal_continue": "Continuar",
     "factions_eyebrow": "Facções",
     "factions_title": "Expanda seu exército",
-    "factions_subtitle": "Cada facção desbloqueada dá a você todas as suas cartas comuns. As cartas raras e superiores ficam por conta dos leilões.",
     "balance": "Seu saldo: <b>{balance}</b> <coin></coin>",
     "faction_debt": "Uma dívida de <b>{debt}</b> <coin></coin> impede você de comprar uma facção. Ela será abatida dos seus próximos ganhos ou compras de ouro.",
     "purchase_error": "Não foi possível concluir a compra.",
@@ -3969,6 +3968,7 @@
     "tickets_note": "Cada ingresso é válido por <b>365 dias</b> a partir da compra. Não é transferível, nem revendável, nem conversível em euros. Um ingresso gasto em um torneio que depois é cancelado é devolvido a você, com a data de expiração original.",
     "gold_eyebrow": "Leilões",
     "gold_title": "Bolsas de moedas de ouro",
+    "gold_subtitle": "As moedas de ouro servem para os leilões de cartas em edição limitada e para a compra de facções. Elas não dão acesso a nenhum torneio.",
     "gold_debt": "Você deve <b>{debt}</b> <coin></coin> após um reembolso. Seus leilões continuam bloqueados, e qualquer ganho ou compra abaterá essa dívida em prioridade.",
     "gold_note": "As moedas de ouro são uma moeda interna do jogo. Não são conversíveis em euros, nem transferíveis, nem reembolsáveis — exceto pelo reembolso do pagamento original. Pagamento processado pela Stripe: nenhum dado bancário passa pelo Armies of Legends.",
     "pack_gold_pack_s": "Bolsa pequena",
@@ -3978,7 +3978,7 @@
     "pack_ticket_pack_s": "Ingresso único",
     "pack_ticket_pack_m": "Pacote de 5",
     "pack_ticket_pack_l": "Pacote de 12",
-    "gold_subtitle": "As moedas de ouro servem para os leilões de cartas em edição limitada e para a compra de facções. Elas não dão acesso a nenhum torneio."
+    "factions_subtitle": "Cada facção desbloqueada concede a você todas as suas cartas comuns."
   },
   "account": {
     "eyebrow": "Conta",

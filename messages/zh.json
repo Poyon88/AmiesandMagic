@@ -3939,7 +3939,6 @@
     "reveal_continue": "继续",
     "factions_eyebrow": "阵营",
     "factions_title": "扩充你的军队",
-    "factions_subtitle": "每解锁一个阵营,即可获得其全部普通卡牌。稀有及以上的卡牌则需通过拍卖获取。",
     "balance": "你的余额:<b>{balance}</b> <coin></coin>",
     "faction_debt": "你有 <b>{debt}</b> <coin></coin> 的负债,无法购买阵营。该负债将从你之后获得的金币或购买金币中抵扣。",
     "purchase_error": "购买未能完成。",
@@ -3969,6 +3968,7 @@
     "tickets_note": "每张门票自购买之日起 <b>365 天</b>内有效。不可转让、不可转售,也不可兑换为欧元。在之后被取消的锦标赛中使用的门票将退还给您,并保留原有效期。",
     "gold_eyebrow": "拍卖",
     "gold_title": "金币袋",
+    "gold_subtitle": "金币可用于限量版卡牌拍卖和购买阵营,但无法用于参加任何锦标赛。",
     "gold_debt": "由于一次退款,您欠 <b>{debt}</b> <coin></coin>。您的拍卖仍被冻结,之后的任何收益或购买都将优先用于抵扣该欠款。",
     "gold_note": "金币是游戏内货币,不可兑换为欧元、不可转让,也不可退还——原始支付退款除外。支付由 Stripe 处理:Armies of Legends 不会接触任何银行数据。",
     "pack_gold_pack_s": "小金币袋",
@@ -3978,7 +3978,7 @@
     "pack_ticket_pack_s": "单张门票",
     "pack_ticket_pack_m": "5 张套票",
     "pack_ticket_pack_l": "12 张套票",
-    "gold_subtitle": "金币可用于限量版卡牌拍卖和购买阵营,但无法用于参加任何锦标赛。"
+    "factions_subtitle": "每解锁一个阵营,即可获得该阵营的全部普通卡牌。"
   },
   "account": {
     "eyebrow": "账户",

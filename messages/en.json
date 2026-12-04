@@ -3939,7 +3939,6 @@
     "reveal_continue": "Continue",
     "factions_eyebrow": "Factions",
     "factions_title": "Expand Your Army",
-    "factions_subtitle": "Each unlocked faction gives you all of its common cards. Rare cards and above remain a matter for the auctions.",
     "balance": "Your balance: <b>{balance}</b> <coin></coin>",
     "faction_debt": "A debt of <b>{debt}</b> <coin></coin> prevents you from buying a faction. It will be paid off from your future gold winnings or purchases.",
     "purchase_error": "The purchase could not be completed.",
@@ -3969,6 +3968,7 @@
     "tickets_note": "Each ticket is valid for <b>365 days</b> from the date of purchase. It is non-transferable, non-resellable, and cannot be converted into euros. A ticket spent on a tournament that is later canceled is returned to you with its original expiration date.",
     "gold_eyebrow": "Auctions",
     "gold_title": "Gold Coin Purses",
+    "gold_subtitle": "Gold coins are used to bid on limited-edition cards and to purchase factions. They do not grant entry to any tournament.",
     "gold_debt": "You owe <b>{debt}</b> <coin></coin> following a refund. Your auctions remain blocked, and any winnings or purchases will first go toward paying off this debt.",
     "gold_note": "Gold coins are an in-game currency. They cannot be converted into euros, transferred, or refunded — except through a refund of the original payment. Payment processed by Stripe: no banking data passes through Armies of Legends.",
     "pack_gold_pack_s": "Small Purse",
@@ -3978,7 +3978,7 @@
     "pack_ticket_pack_s": "Single Ticket",
     "pack_ticket_pack_m": "Pack of 5",
     "pack_ticket_pack_l": "Pack of 12",
-    "gold_subtitle": "Gold coins are used to bid on limited-edition cards and to purchase factions. They do not grant entry to any tournament."
+    "factions_subtitle": "Each unlocked faction gives you all of its common cards."
   },
   "account": {
     "eyebrow": "Account",

@@ -3939,7 +3939,6 @@
     "reveal_continue": "계속",
     "factions_eyebrow": "진영",
     "factions_title": "군대 확장하기",
-    "factions_subtitle": "해금한 진영마다 해당 진영의 모든 일반 카드를 받습니다. 희귀 이상의 카드는 경매에서만 얻을 수 있습니다.",
     "balance": "보유 잔액: <b>{balance}</b> <coin></coin>",
     "faction_debt": "<b>{debt}</b> <coin></coin>의 부채가 있어 진영을 구매할 수 없습니다. 부채는 앞으로의 골드 획득이나 구매 시 상환됩니다.",
     "purchase_error": "구매를 완료하지 못했습니다.",
@@ -3969,6 +3968,7 @@
     "tickets_note": "각 티켓은 구매일로부터 <b>365일</b> 동안 유효합니다. 양도, 재판매, 현금(유로) 전환이 불가능합니다. 토너먼트에 사용한 티켓은 해당 토너먼트가 취소되면 원래 만료일 그대로 반환됩니다.",
     "gold_eyebrow": "경매",
     "gold_title": "골드 주머니",
+    "gold_subtitle": "금화는 한정판 카드 경매와 진영 구매에 사용됩니다. 토너먼트 참가에는 사용할 수 없습니다.",
     "gold_debt": "환불로 인해 <b>{debt}</b> <coin></coin>을(를) 갚아야 합니다. 경매가 계속 차단되며, 획득하거나 구매하는 골드는 우선적으로 이 부채에 충당됩니다.",
     "gold_note": "골드는 게임 내 화폐입니다. 유로로 전환하거나 양도할 수 없으며, 원 결제의 환불을 제외하고는 환불되지 않습니다. 결제는 Stripe에서 처리되며, 은행 정보는 Armies of Legends를 거치지 않습니다.",
     "pack_gold_pack_s": "작은 주머니",
@@ -3978,7 +3978,7 @@
     "pack_ticket_pack_s": "티켓 1장",
     "pack_ticket_pack_m": "5장 묶음",
     "pack_ticket_pack_l": "12장 묶음",
-    "gold_subtitle": "금화는 한정판 카드 경매와 진영 구매에 사용됩니다. 토너먼트 참가에는 사용할 수 없습니다."
+    "factions_subtitle": "해금한 진영마다 해당 진영의 모든 일반 카드를 받습니다."
   },
   "account": {
     "eyebrow": "계정",

@@ -3939,7 +3939,6 @@
     "reveal_continue": "Weiter",
     "factions_eyebrow": "Fraktionen",
     "factions_title": "Erweitere deine Armee",
-    "factions_subtitle": "Jede freigeschaltete Fraktion gibt dir alle ihre gewöhnlichen Karten. Seltene und höhere Karten bleiben den Auktionen vorbehalten.",
     "balance": "Dein Guthaben: <b>{balance}</b> <coin></coin>",
     "faction_debt": "Eine Schuld von <b>{debt}</b> <coin></coin> hindert dich daran, eine Fraktion zu kaufen. Sie wird mit deinen nächsten Gewinnen oder Goldkäufen verrechnet.",
     "purchase_error": "Der Kauf konnte nicht abgeschlossen werden.",
@@ -3969,6 +3968,7 @@
     "tickets_note": "Jedes Ticket ist ab Kaufdatum <b>365 Tage</b> gültig. Es ist weder übertragbar noch weiterverkäuflich noch in Euro umtauschbar. Ein Ticket, das in einem später abgesagten Turnier eingesetzt wurde, wird dir mit seinem ursprünglichen Ablaufdatum zurückgegeben.",
     "gold_eyebrow": "Auktionen",
     "gold_title": "Goldbeutel",
+    "gold_subtitle": "Goldmünzen dienen zum Bieten auf Karten in limitierter Auflage und zum Kauf von Fraktionen. Für Turniere kannst du sie nicht verwenden.",
     "gold_debt": "Du schuldest <b>{debt}</b> <coin></coin> infolge einer Erstattung. Deine Auktionen bleiben gesperrt, und jeder Gewinn oder Kauf wird vorrangig mit dieser Schuld verrechnet.",
     "gold_note": "Goldmünzen sind eine spielinterne Währung. Sie sind weder in Euro umtauschbar noch übertragbar noch erstattungsfähig – außer bei Erstattung der ursprünglichen Zahlung. Die Zahlung wird über Stripe abgewickelt: Es laufen keine Bankdaten über Armies of Legends.",
     "pack_gold_pack_s": "Kleiner Beutel",
@@ -3978,7 +3978,7 @@
     "pack_ticket_pack_s": "Einzelticket",
     "pack_ticket_pack_m": "5er-Block",
     "pack_ticket_pack_l": "12er-Block",
-    "gold_subtitle": "Goldmünzen dienen zum Bieten auf Karten in limitierter Auflage und zum Kauf von Fraktionen. Für Turniere kannst du sie nicht verwenden."
+    "factions_subtitle": "Jede freigeschaltete Fraktion gibt dir alle ihre gewöhnlichen Karten."
   },
   "account": {
     "eyebrow": "Konto",

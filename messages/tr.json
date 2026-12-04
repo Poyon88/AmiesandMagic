@@ -3939,7 +3939,6 @@
     "reveal_continue": "Devam et",
     "factions_eyebrow": "Fraksiyonlar",
     "factions_title": "Ordunuzu Genişletin",
-    "factions_subtitle": "Açtığınız her fraksiyon size tüm sıradan kartlarını verir. Nadir ve üstü kartlar açık artırmalara kalır.",
     "balance": "Bakiyeniz: <b>{balance}</b> <coin></coin>",
     "faction_debt": "<b>{debt}</b> <coin></coin> borcunuz fraksiyon satın almanızı engelliyor. Borç, sonraki kazançlarınızdan veya altın alımlarınızdan düşülecek.",
     "purchase_error": "Satın alma tamamlanamadı.",
@@ -3969,6 +3968,7 @@
     "tickets_note": "Her bilet satın alma tarihinden itibaren <b>365 gün</b> geçerlidir. Devredilemez, yeniden satılamaz ve euroya çevrilemez. Daha sonra iptal edilen bir turnuvada harcanan bilet, özgün son kullanma tarihiyle size iade edilir.",
     "gold_eyebrow": "Açık artırmalar",
     "gold_title": "Altın keseleri",
+    "gold_subtitle": "Altın paralar, sınırlı sayıdaki kartların müzayedelerinde ve hizip satın almada kullanılır. Hiçbir turnuvanın kapısını açmaz.",
     "gold_debt": "Bir iade nedeniyle <b>{debt}</b> <coin></coin> borcunuz var. Açık artırmalarınız engelli kalır; her kazanç veya satın alma bu borcu öncelikle kapatır.",
     "gold_note": "Altınlar oyun içi bir para birimidir. Euroya çevrilemez, devredilemez ve iade edilemez; yalnızca özgün ödemenin iadesi hariçtir. Ödeme Stripe tarafından işlenir: Armies of Legends üzerinden hiçbir bankacılık verisi geçmez.",
     "pack_gold_pack_s": "Küçük kese",
@@ -3978,7 +3978,7 @@
     "pack_ticket_pack_s": "Tek bilet",
     "pack_ticket_pack_m": "5'li bilet destesi",
     "pack_ticket_pack_l": "12'li bilet destesi",
-    "gold_subtitle": "Altın paralar, sınırlı sayıdaki kartların müzayedelerinde ve hizip satın almada kullanılır. Hiçbir turnuvanın kapısını açmaz."
+    "factions_subtitle": "Açılan her fraksiyon, tüm sıradan kartlarını size verir."
   },
   "account": {
     "eyebrow": "Hesap",
