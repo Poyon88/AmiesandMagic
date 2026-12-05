@@ -7,6 +7,8 @@ import { composedIcon } from "@/lib/game/composed-display";
 import { keywordModeColor } from "@/lib/game/keyword-labels";
 import { useVocab } from "@/i18n/useVocab";
 import type { DelayedSpell } from "@/lib/game/types";
+import useCoarsePointer from "@/hooks/useCoarsePointer";
+import CardPeek from "./CardPeek";
 
 const AMBRE = keywordModeColor("delay") ?? "#D4A373";
 
@@ -23,6 +25,10 @@ export default function DelayedSpellStrip({
 }) {
   const vocab = useVocab();
   const [survole, setSurvole] = useState<string | null>(null);
+  // LECTURE AU DOIGT : l'infobulle ne s'ouvrait qu'au survol. Sur un écran
+  // tactile, un tap sur le jeton ouvre la carte en grand.
+  const tactile = useCoarsePointer();
+  const [lu, setLu] = useState<string | null>(null);
   if (!spells?.length) return null;
 
   return (
@@ -46,7 +52,15 @@ export default function DelayedSpellStrip({
             className="relative"
             onMouseEnter={() => setSurvole(d.id)}
             onMouseLeave={() => setSurvole(null)}
+            onClick={tactile ? (e) => { e.stopPropagation(); setSurvole(null); setLu(d.id); } : undefined}
           >
+            {lu === d.id && (
+              <CardPeek
+                card={d.card}
+                caption={dernier ? "Au début du prochain tour" : `Dans ${d.turnsLeft} tours`}
+                onClose={() => setLu(null)}
+              />
+            )}
             <div
               className="flex items-center gap-[2px] rounded px-[3px] py-[1px]"
               style={{
@@ -69,7 +83,7 @@ export default function DelayedSpellStrip({
               </span>
             </div>
 
-            {survole === d.id && (
+            {survole === d.id && !tactile && (
               <div
                 className="absolute z-50 rounded px-2 py-1"
                 style={{

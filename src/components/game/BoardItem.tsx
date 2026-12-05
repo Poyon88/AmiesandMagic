@@ -9,6 +9,8 @@ import { OBJET_TEINTE, OBJET_RGB, OBJET_GLYPHE } from "@/lib/game/objet-theme";
 import { SPRINGS } from "@/lib/fx/overlayMotion";
 import { titleFontScale } from "@/lib/game/card-title";
 import useCoarsePointer from "@/hooks/useCoarsePointer";
+import useLongPress, { LONG_PRESS_RESET_STYLE } from "@/hooks/useLongPress";
+import CardPeek from "./CardPeek";
 
 interface BoardItemProps {
   item: CardInstance;
@@ -60,6 +62,10 @@ function BoardItem({
   const [arme, setArme] = useState(false);
   const minuteur = useRef<ReturnType<typeof setTimeout> | null>(null);
   const grossierPointeur = useCoarsePointer();
+  // LECTURE AU DOIGT : le texte de l'objet ne vivait que dans `title`, donc au
+  // survol — jamais sur un écran tactile. Un appui long l'ouvre en grand.
+  const [lecture, setLecture] = useState(false);
+  const appuiLong = useLongPress(() => setLecture(true));
   useEffect(() => () => { if (minuteur.current) clearTimeout(minuteur.current); }, []);
 
   const cliquerCroix = useCallback((e: React.MouseEvent) => {
@@ -90,7 +96,13 @@ function BoardItem({
       }}
       exit={{ opacity: 0, scale: 0.8 }}
       transition={SPRINGS.boardSettle}
-      onClick={ciblable ? onTarget : cliquable ? onEquip : undefined}
+      {...appuiLong.handlers}
+      onClick={() => {
+        // Le tap synthétisé après un appui long ne doit ni cibler ni équiper.
+        if (appuiLong.consume()) return;
+        if (ciblable) onTarget?.();
+        else if (cliquable) onEquip?.();
+      }}
       onMouseLeave={() => { if (arme) { setArme(false); if (minuteur.current) clearTimeout(minuteur.current); } }}
       title={
         ciblable ? `${card.name}\nClic : cibler cet objet`
@@ -102,6 +114,7 @@ function BoardItem({
       }
       className="relative shrink-0 rounded-md overflow-hidden select-none group"
       style={{
+        ...LONG_PRESS_RESET_STYLE,
         width: 52,
         height: 72,
         cursor: cliquable ? "pointer" : "default",
@@ -212,6 +225,14 @@ function BoardItem({
         >
           {arme ? "Sûr ?" : "×"}
         </button>
+      )}
+
+      {lecture && (
+        <CardPeek
+          card={card}
+          caption={bearerName ? `Porté par ${bearerName}` : undefined}
+          onClose={() => setLecture(false)}
+        />
       )}
 
       {/* Objet LIBRE : un liseré discret rappelle qu'il ne sert à rien tant

@@ -1,5 +1,6 @@
 "use client";
 
+import useOverlayFit from "@/hooks/useOverlayFit";
 import { useState, useRef, useEffect } from "react";
 import { titleFontScale } from "@/lib/game/card-title";
 import Image from "next/image";
@@ -400,6 +401,9 @@ export default function MulliganOverlay({
   // during the reveal animation.
   const mulliganHandSizeRef = useRef(hand.length);
   const displayedHand = hand.slice(0, mulliganHandSizeRef.current);
+  // Téléphone : la rangée est réduite pour que le bouton de confirmation reste
+  // à l'écran (4 cartes de 200×280 ne tiennent pas dans 390 px de haut).
+  const { compact, zoom } = useOverlayFit({ cardW: 200, cardH: 284, count: Math.max(1, displayedHand.length), reservedH: 140 });
 
   // Initial reveal — staggered flips, one card at a time, after the reveal
   // delay. Fires exactly once. We deliberately do NOT return a cleanup
@@ -553,20 +557,20 @@ export default function MulliganOverlay({
   }
 
   return (
-    <div className="fixed inset-0 bg-black/85 z-50 flex items-center justify-center">
-      <div className="text-center max-w-4xl px-6">
-        <h1 className="text-2xl font-bold text-foreground mb-2">Mulligan</h1>
-        <p className="text-foreground/50 mb-4 text-sm">
+    <div className="fixed inset-0 bg-black/85 z-50 flex overflow-y-auto">
+      <div className={`text-center max-w-4xl m-auto ${compact ? "px-2 py-1" : "px-6"}`}>
+        <h1 className={`font-bold text-foreground ${compact ? "text-base mb-0" : "text-2xl mb-2"}`}>Mulligan</h1>
+        <p className={`text-foreground/50 text-sm ${compact ? "mb-0 text-xs" : "mb-4"}`}>
           Sélectionnez les cartes à remplacer, puis confirmez.
         </p>
 
         {phase === "selecting" && (
-          <div className={`mb-8 text-xl font-bold tabular-nums ${timeLeft <= 10 ? "text-red-400 animate-pulse" : "text-foreground/70"}`}>
+          <div className={`${compact ? "mb-1 text-sm" : "mb-8 text-xl"} font-bold tabular-nums ${timeLeft <= 10 ? "text-red-400 animate-pulse" : "text-foreground/70"}`}>
             ⏱ {timeLeft}s
           </div>
         )}
 
-        <div className="flex justify-center gap-5 mb-10">
+        <div className={`flex justify-center gap-5 ${compact ? "mb-2" : "mb-10"}`} style={{ zoom }}>
           {displayedHand.map((cardInstance) => (
             <MulliganCard
               key={cardInstance.instanceId}
@@ -584,7 +588,7 @@ export default function MulliganOverlay({
           onClick={handleConfirmClick}
           disabled={phase !== "selecting"}
           data-no-global-click-sfx="true"
-          className="px-8 py-3 bg-primary hover:bg-primary-dark text-background font-bold rounded-xl text-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+          className={`bg-primary hover:bg-primary-dark text-background font-bold rounded-xl transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${compact ? "px-6 py-2 text-base min-h-[44px]" : "px-8 py-3 text-lg"}`}
         >
           {phase === "initial"
             ? "Révélation en cours..."

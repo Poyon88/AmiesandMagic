@@ -678,6 +678,13 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
   // reaches — because under the portrait it got buried by a full 8-card hand on
   // iPad. Desktop keeps the portrait click/double-click.
   const coarse = useCoarsePointer();
+  // TÉLÉPHONE : le canevas y est réduit à ~0,35, si bien qu'un bouton de 46 px
+  // de dessin n'en fait plus que 16 à l'écran — intappable. `touchK` est le
+  // facteur qui ramène les commandes vitales (fin de tour, annuler, pouvoir
+  // héroïque, réglages, repli de la main, « Activer ») à ~40 px réels. Il vaut
+  // 1 partout ailleurs : tablette et bureau gardent leur mise en page.
+  const phone = coarse && boardScale < 0.45;
+  const touchK = phone ? Math.min(2.6, 40 / (46 * boardScale)) : 1;
   const numeroDeTour = gameState?.turnNumber;
   useEffect(() => { setHandHidden(false); }, [numeroDeTour]);
 
@@ -1313,6 +1320,8 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
       <div
         data-board-scale={boardScale}
         style={{
+          // Lu par les commandes qui s'agrandissent sur téléphone (cf. touchK).
+          ["--touch-k" as string]: touchK,
           position: "absolute",
           left: "50%",
           top: "50%",
@@ -1416,9 +1425,10 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
           // cœur sombre, roue dentée dessinée (le caractère ⚙ changeait
           // d'allure d'un système à l'autre et restait gris sur gris).
           className={`group absolute z-30 w-11 h-11 rounded-full flex items-center justify-center cursor-pointer transition-[filter,transform] duration-150 hover:brightness-125 hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8c44a] ${
-            isMtgo ? "top-[26%] right-[2%]" : "top-[1%] right-[2%]"
+            isMtgo ? (phone ? "top-[22%] right-[2%]" : "top-[26%] right-[2%]") : "top-[1%] right-[2%]"
           }`}
           style={{
+            zoom: touchK,
             background: "linear-gradient(180deg, #e8c44a 0%, #c8a84e 50%, #8a6e2f 100%)",
             boxShadow: "0 0 0 1.5px #3a2a10, 0 3px 8px rgba(0,0,0,0.55)",
           }}
@@ -1945,15 +1955,26 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             jamais — c'est pourquoi le pouvoir héroïque tactile est rattaché ICI :
             avec 8 cartes en main, le bouton placé sous le portrait était recouvert
             par la dernière carte et devenait intappable sur iPad. */}
-        <div className="absolute right-[2%] top-[44%] -translate-y-1/2 z-[42] flex flex-col items-center gap-3">
+        <div
+          // Téléphone : la colonne s'agrandit (zoom) et passe sur DEUX rangées
+          // — [annuler][chrono] puis [pouvoir][fin de tour] — pour tenir entre
+          // la pioche adverse et le portrait du joueur, qu'une colonne de
+          // quatre éléments agrandis recouvrirait.
+          className={`absolute right-[2%] -translate-y-1/2 z-[42] ${
+            phone ? "top-[43%] grid items-center justify-items-end gap-x-3 gap-y-2" : "top-[44%] flex flex-col items-center gap-3"
+          }`}
+          style={phone ? { zoom: touchK, gridTemplateColumns: "auto auto" } : undefined}
+        >
           {targetingMode !== "none" && (
             <button
               onClick={clearSelection}
               className="text-sm text-accent hover:text-accent/80 transition-colors bg-black/50 px-4 py-3 rounded min-h-[44px]"
+              style={phone ? { gridColumn: 1, gridRow: 1 } : undefined}
             >
               {t("cancel_targeting")}
             </button>
           )}
+          <div style={phone ? { gridColumn: 2, gridRow: 1 } : { display: "contents" }}>
           <TurnTimer
             // `isMyTurn()` BRUT, et non `myTurn` (qui vaut faux pendant toute
             // animation) : c'est ce filtre qui empêchait le repli automatique de
@@ -1976,9 +1997,11 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             onPendingTimeout={handleAutoResolvePending}
             isChoiceMine={isChoiceMine}
           />
+          </div>
           <button
             onClick={handleEndTurn}
             disabled={!myTurn}
+            style={phone ? { gridColumn: 2, gridRow: 2 } : undefined}
             className={`relative w-[140px] h-[46px] transition-all ${
               myTurn
                 ? "hover:scale-105 hover:brightness-110 cursor-pointer"
@@ -2000,6 +2023,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
               droit (cf. commentaire ci-dessus). Tactile uniquement ; sur desktop
               le clic/double-clic du portrait pilote le pouvoir. */}
           {coarse && myHeroDef && (
+            <div style={phone ? { gridColumn: 1, gridRow: 2 } : { display: "contents" }}>
             <HeroPowerButton
               heroDef={myHeroDef}
               isOpponent={false}
@@ -2008,8 +2032,32 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
               mana={myPlayer.mana}
               onClick={handleHeroPowerButtonTap}
             />
+            </div>
           )}
         </div>
+
+        {/* ============= REPLI DE LA MAIN (tactile) =============
+            La main se replie à la MOLETTE, geste qu'un écran tactile n'a pas :
+            sans ce bouton, rien ne permettait d'y voir ce qu'une main pleine
+            recouvre. Tactile seulement — au pointeur fin, la molette suffit
+            (le bouton y avait été retiré à la demande de l'auteur). */}
+        {coarse && myPlayer.hand.length > 0 && (
+          <button
+            onClick={(e) => { e.stopPropagation(); setHandHidden((v) => !v); }}
+            aria-label={t("hand_show")}
+            aria-expanded={!handHidden}
+            className="absolute bottom-[1.5%] right-[2%] z-[43] w-11 h-11 rounded-full flex items-center justify-center text-lg font-bold cursor-pointer active:scale-95"
+            style={{
+              zoom: touchK,
+              color: "#e8c44a",
+              background: "rgba(20,14,6,0.82)",
+              border: "1.5px solid #8a6e2f",
+              boxShadow: "0 3px 8px rgba(0,0,0,0.55)",
+            }}
+          >
+            <span aria-hidden="true" style={{ transform: handHidden ? "rotate(180deg)" : "none", transition: "transform 0.2s" }}>⌄</span>
+          </button>
+        )}
 
         {/* ============= PLAYER HAND =============
             The hand fans (negative gap) only once the card COUNT would overflow
@@ -2051,6 +2099,8 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
                     title={t("mutation_button_title")}
                     style={{
                       position: "absolute", top: -22, left: "50%", transform: "translateX(-50%)", zIndex: 40,
+                      // Téléphone : agrandi vers le haut (cf. touchK).
+                      transformOrigin: "bottom center", scale: "var(--touch-k, 1)",
                       padding: "2px 10px", borderRadius: 999, border: "1px solid #a855f7",
                       background: "linear-gradient(180deg, #3b1d5e, #1e0f33)", color: "#e9d5ff",
                       fontFamily: "'Cinzel', serif", fontSize: 11, fontWeight: 700, cursor: "pointer",
@@ -2087,11 +2137,10 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
                     //
                     // C'est HandCard qui décide du GESTE : ce rappel n'est
                     // atteint que par un double-clic (pointeur fin) ou par le
-                    // second tap armé d'un sort (tactile). Une créature n'y
-                    // arrive donc jamais depuis un écran tactile, où le glisser
-                    // reste son geste propre — inutile de re-tester `coarse`
-                    // ici, deux endroits qui énoncent la même règle finissent
-                    // toujours par diverger.
+                    // second tap d'une carte armée (tactile) — sorts, et depuis
+                    // 2026-12 unités et objets aussi, posés en bout de rangée.
+                    // Inutile de re-tester `coarse` ici : deux endroits qui
+                    // énoncent la même règle finissent toujours par diverger.
                     // `occupeUnePlace` et non « est une créature » : un OBJET
                     // se pose lui aussi directement sur la table. L'envoyer dans
                     // le chemin des sorts lui aurait cherché une cible qu'il n'a

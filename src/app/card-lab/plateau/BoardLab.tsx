@@ -13,6 +13,8 @@
 //   ?terrain=5                  unités par rangée (défaut : 5, 8 au plus)
 //   ?historique=7               vignettes dans la bande d'historique (défaut : 3)
 //   ?image=<url>                illustration du plateau à essayer
+//   ?tactile=1                  simule un pointeur grossier (téléphone, tablette)
+//   ?modale=selection|divination|mulligan   ouvre la modale par-dessus le plateau
 //   ?large=<url>                sa version 21:9 (centre identique à ?image)
 import { useEffect } from "react";
 import GameBoard from "@/components/game/GameBoard";
@@ -32,6 +34,16 @@ export default function BoardLab() {
 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
+    // `?tactile=1` : fait répondre « oui » à `(pointer: coarse)`, pour juger la
+    // mise en page tactile depuis un navigateur de bureau. Posé AVANT que le
+    // plateau ne soit monté (il attend l'état d'essai, plus bas).
+    if (q.get("tactile")) {
+      const origine = window.matchMedia.bind(window);
+      window.matchMedia = (requete: string) =>
+        requete.includes("pointer: coarse")
+          ? ({ ...origine(requete), matches: true, media: requete, addEventListener() {}, removeEventListener() {} } as unknown as MediaQueryList)
+          : origine(requete);
+    }
     const borne = (cle: string, defaut: number, max: number) =>
       Math.max(0, Math.min(max, Number(q.get(cle) ?? defaut) || 0));
     const main = borne("main", 7, 14);
@@ -58,6 +70,13 @@ export default function BoardLab() {
       adversaire.deck.push(unite(i + 200, 2));
     }
     etat.turnStartedAt = Date.now();
+    // `?modale=` : juge une modale de partie à la taille de la fenêtre.
+    const modale = q.get("modale");
+    if (modale === "mulligan") {
+      etat.phase = "mulligan";
+      etat.mulliganReady = [false, false];
+      moi.hand.length = Math.min(moi.hand.length, 4);
+    }
     const historique = borne("historique", 3, 7);
 
     useGameStore.setState({
@@ -72,6 +91,11 @@ export default function BoardLab() {
         card: unite(i + 300, 2).card,
         timestamp: Date.now() - i * 1000,
       })),
+      ...(modale === "selection"
+        ? { targetingMode: "selection" as const, selectionCards: [0, 1, 2].map((i) => unite(i + 400, 2 + i).card) }
+        : modale === "divination"
+          ? { targetingMode: "divination" as const, divinationCards: [0, 1, 2].map((i) => unite(i + 500, 2 + i)) }
+          : {}),
       boardImageUrl: q.get("image"),
       boardImageWideUrl: q.get("large"),
     });

@@ -12,11 +12,11 @@ interface ConvocationRaceOverlayProps {
 export default function ConvocationRaceOverlay({ templates, onSelect, onCancel }: ConvocationRaceOverlayProps) {
   const t = useTranslations("game");
   return (
-    <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center">
+    <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-2">
       <div style={{
         background: "#1a1a2e", borderRadius: 12, padding: 24,
         border: "1px solid #f1c40f66", boxShadow: "0 4px 24px rgba(0,0,0,0.5)",
-        maxWidth: 500, width: "90%",
+        maxWidth: 500, width: "90%", maxHeight: "100%",
         display: "flex", flexDirection: "column", gap: 16,
       }}>
         <div style={{ textAlign: "center" }}>
@@ -28,7 +28,7 @@ export default function ConvocationRaceOverlay({ templates, onSelect, onCancel }
           </p>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(120px, 1fr))", gap: 8, maxHeight: 400, overflowY: "auto" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(120px, 1fr))", gap: 8, maxHeight: 400, minHeight: 0, flex: "0 1 auto", overflowY: "auto" }}>
           {templates.map(t => (
             <button
               key={t.id}
@@ -65,7 +65,7 @@ export default function ConvocationRaceOverlay({ templates, onSelect, onCancel }
         <button
           onClick={onCancel}
           style={{
-            padding: "8px 20px", borderRadius: 8, cursor: "pointer",
+            padding: "8px 20px", minHeight: 44, flexShrink: 0, borderRadius: 8, cursor: "pointer",
             background: "#ffffff08", border: "1px solid #555",
             color: "#999", fontFamily: "'Cinzel',serif", fontSize: 11,
             transition: "all 0.15s",

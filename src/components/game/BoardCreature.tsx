@@ -635,6 +635,10 @@ function BoardCreature({
             top: -22,
             left: "50%",
             transform: "translateX(-50%)",
+            // Téléphone : agrandie (cf. --touch-k, posée par GameBoard), vers le
+            // haut pour ne pas recouvrir la carte.
+            transformOrigin: "bottom center",
+            scale: "var(--touch-k, 1)",
             zIndex: 15,
             padding: "3px 10px",
             fontSize: 9,

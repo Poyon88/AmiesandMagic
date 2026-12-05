@@ -11,6 +11,7 @@ import { useTranslations } from "next-intl";
 import GameCard from "@/components/cards/GameCard";
 import KeywordIcon from "@/components/shared/KeywordIcon";
 import { useGameStore } from "@/lib/store/gameStore";
+import useOverlayFit from "@/hooks/useOverlayFit";
 import { useVocab } from "@/i18n/useVocab";
 import { composedIcon } from "@/lib/game/composed-display";
 import { applyKeywordValueToLabel, keywordIconFor } from "@/lib/game/keyword-labels";
@@ -122,14 +123,17 @@ export default function MutationOverlay({ carte, pool, onConfirm, onCancel }: Pr
 
   const titre = etape <= 2 ? t("mutation_discover", { n: etape }) : t("mutation_pick_ability", { n: etape - 2 });
   const offre = etape === 1 ? offre1 : offre2;
+  // Téléphone : la rangée (offre, ou carte + liste de capacités) est réduite
+  // pour tenir dans l'écran.
+  const { compact, zoom } = useOverlayFit({ cardW: etape <= 2 ? 264 : 290, cardH: 368, count: etape <= 2 ? offre.length : 2, reservedH: 124 });
 
   return (
-    <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center">
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}>
-        <div style={{ fontSize: 20, fontWeight: 700, color: "#fff", fontFamily: "'Cinzel', serif", textAlign: "center", textShadow: "0 2px 8px rgba(0,0,0,0.95)" }}>
+    <div className="fixed inset-0 bg-black/60 z-50 flex overflow-y-auto">
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: compact ? 8 : 18, margin: "auto", padding: compact ? 8 : 0 }}>
+        <div style={{ fontSize: compact ? 16 : 20, fontWeight: 700, color: "#fff", fontFamily: "'Cinzel', serif", textAlign: "center", textShadow: "0 2px 8px rgba(0,0,0,0.95)" }}>
           🧬 {titre}
         </div>
-        <p style={{ fontSize: 14, color: "#bbb", textAlign: "center", fontFamily: "'Crimson Text', serif", marginTop: -10 }}>
+        <p style={{ fontSize: 14, color: "#bbb", textAlign: "center", fontFamily: "'Crimson Text', serif", marginTop: compact ? -6 : -10 }}>
           {etape <= 2 ? t("mutation_discover_subtitle", { x }) : t("mutation_pick_subtitle")}
         </p>
 
@@ -137,7 +141,7 @@ export default function MutationOverlay({ carte, pool, onConfirm, onCancel }: Pr
           offre.length === 0 ? (
             <p style={{ color: "#f87171", fontFamily: "'Crimson Text', serif" }}>{t("mutation_empty")}</p>
           ) : (
-            <div style={{ display: "flex", gap: 20, justifyContent: "center", flexWrap: "wrap" }}>
+            <div style={{ display: "flex", gap: 20, justifyContent: "center", flexWrap: "wrap", zoom }}>
               {offre.map((card, i) => (
                 <div
                   key={card.id}
@@ -151,7 +155,7 @@ export default function MutationOverlay({ carte, pool, onConfirm, onCancel }: Pr
                     boxShadow: survol === i ? "0 0 20px #a855f766" : "0 4px 12px rgba(0,0,0,0.3)",
                   }}
                 >
-                  <GameCard card={card} size="md" tokens={tokenTemplates} />
+                  <GameCard card={card} size="md" tokens={tokenTemplates} disableHoverZoom={compact} />
                 </div>
               ))}
             </div>
@@ -159,8 +163,8 @@ export default function MutationOverlay({ carte, pool, onConfirm, onCancel }: Pr
         )}
 
         {etape >= 3 && (
-          <div style={{ display: "flex", gap: 20, alignItems: "flex-start" }}>
-            <GameCard card={(etape === 3 ? a : b)!} size="md" tokens={tokenTemplates} />
+          <div style={{ display: "flex", gap: 20, alignItems: "flex-start", zoom }}>
+            <GameCard card={(etape === 3 ? a : b)!} size="md" tokens={tokenTemplates} disableHoverZoom={compact} />
             <ChoixCapacite
               key={etape}
               source={(etape === 3 ? a : b)!}
@@ -171,7 +175,7 @@ export default function MutationOverlay({ carte, pool, onConfirm, onCancel }: Pr
 
         <button
           onClick={onCancel}
-          style={{ padding: "6px 18px", borderRadius: 8, border: "1px solid #666", background: "rgba(0,0,0,0.5)", color: "#ddd", cursor: "pointer", fontFamily: "'Cinzel', serif", fontSize: 12 }}
+          style={{ padding: "6px 18px", minHeight: compact ? 44 : undefined, borderRadius: 8, border: "1px solid #666", background: "rgba(0,0,0,0.5)", color: "#ddd", cursor: "pointer", fontFamily: "'Cinzel', serif", fontSize: 12 }}
         >
           {t("mutation_cancel")}
         </button>

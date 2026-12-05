@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import type { CardInstance } from "@/lib/game/types";
 import GameCard from "@/components/cards/GameCard";
 import { useGameStore } from "@/lib/store/gameStore";
+import useOverlayFit from "@/hooks/useOverlayFit";
 
 interface DivinationOverlayProps {
   cards: CardInstance[];
@@ -36,6 +37,8 @@ export default function DivinationOverlay({ cards, onChoose, onCancel }: Divinat
   // Position AFFICHÉE de la carte qui était réellement au sommet du deck.
   const bonneReponse = deckPickerOrder ? deckPickerOrder.indexOf(0) : -1;
   const [choix, setChoix] = useState<number | null>(null);
+  // Téléphone : la rangée est réduite pour tenir dans l'écran.
+  const { compact, zoom } = useOverlayFit({ cardW: 264, cardH: 368, count: cards.length, reservedH: 124 });
   // The picker is shared between Divination (chosen card → top of deck) and
   // Traque du destin (chosen card → hand, rest shuffled to bottom). Branch on
   // the keyword of the card currently being summoned so the title/subtitle
@@ -91,22 +94,22 @@ export default function DivinationOverlay({ cards, onChoose, onCancel }: Divinat
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center">
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 24 }}>
+    <div className="fixed inset-0 bg-black/50 z-50 flex overflow-y-auto">
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: compact ? 8 : 24, margin: "auto", padding: compact ? 8 : 0 }}>
         {/* Title */}
         <div style={{
-          fontSize: 20, fontWeight: 700, color: "#fff",
+          fontSize: compact ? 16 : 20, fontWeight: 700, color: "#fff",
           fontFamily: "'Cinzel', serif", textAlign: "center",
           textShadow: "0 2px 8px rgba(0,0,0,0.95), 0 0 3px #000",
         }}>
           {title}
         </div>
-        <p style={{ fontSize: 14, color: "#bbb", textAlign: "center", fontFamily: "'Crimson Text', serif", marginTop: -12 }}>
+        <p style={{ fontSize: 14, color: "#bbb", textAlign: "center", fontFamily: "'Crimson Text', serif", marginTop: compact ? -6 : -12 }}>
           {subtitle}
         </p>
 
         {/* Cards */}
-        <div style={{ display: "flex", gap: 20, justifyContent: "center" }}>
+        <div style={{ display: "flex", gap: 20, justifyContent: "center", flexWrap: compact ? "wrap" : "nowrap", zoom }}>
           {cards.map((cardInstance, i) => (
             <div
               key={cardInstance.instanceId}
@@ -122,7 +125,7 @@ export default function DivinationOverlay({ cards, onChoose, onCancel }: Divinat
                 boxShadow: bordure(i) === "transparent" ? "0 4px 12px rgba(0,0,0,0.3)" : `0 0 20px ${bordure(i)}66`,
               }}
             >
-              <GameCard card={cardInstance.card} size="md" tokens={tokenTemplates} />
+              <GameCard card={cardInstance.card} size="md" tokens={tokenTemplates} disableHoverZoom={compact} />
             </div>
           ))}
         </div>
@@ -134,7 +137,7 @@ export default function DivinationOverlay({ cards, onChoose, onCancel }: Divinat
         {!isPresage && !isFoi && !isConquete && <button
           onClick={onCancel}
           style={{
-            padding: "8px 24px", borderRadius: 8,
+            padding: "8px 24px", borderRadius: 8, minHeight: compact ? 44 : undefined,
             background: "#333", border: "1px solid #555", color: "#aaa",
             fontSize: 13, fontFamily: "'Cinzel', serif", cursor: "pointer",
             transition: "all 0.15s",

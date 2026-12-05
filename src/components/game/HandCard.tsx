@@ -627,12 +627,20 @@ function HandCard({
           const isFromTouch = lastTapWasTouch.current;
           lastTapWasTouch.current = false;
 
-          // Mobile double-tap for spells: first tap arms + shows the
-          // description, second tap fires the cast. Desktop clicks (no
-          // preceding touchstart) and cost-payment / non-playable taps
-          // skip this entirely. Drag-to-board already cleared the arm
-          // in handleTouchMove, so dropped spells fire normally.
-          if (isSpell && isFromTouch && !isCostPaymentMode && canPlay) {
+          // Mobile double-tap: first tap arms + shows the description,
+          // second tap plays the card. Desktop clicks (no preceding
+          // touchstart) and cost-payment / non-playable taps skip this
+          // entirely. Drag-to-board already cleared the arm in
+          // handleTouchMove, so dropped cards fire normally.
+          //
+          // UNITÉS ET OBJETS aussi (2026-12) : le glisser était leur seul geste
+          // au tactile, et sur un téléphone la carte de main fait ~60 px de
+          // large — un glisser précis y est pénible, et sa moindre panne
+          // rendait les unités injouables. Le second tap les pose en BOUT de
+          // rangée (cf. le rappel `onClick` de GameBoard) ; le glisser reste le
+          // geste qui laisse choisir la place. Un descriptif ouvert par appui
+          // long garde son comportement : le tap suivant le referme.
+          if ((isSpell || !detailsOpenedByTouch.current) && isFromTouch && !isCostPaymentMode && canPlay) {
             if (armedForCast.current) {
               disarmCast();
               onClick?.();
@@ -681,8 +689,8 @@ function HandCard({
           // plusieurs cartes.
           //
           // Pointeur grossier exclu : le tactile a déjà ses gestes propres — le
-          // double-tap armé des sorts (armForCast) et le glisser pour les
-          // créatures — que ce gestionnaire doublerait.
+          // double-tap armé (armForCast) et le glisser — que ce gestionnaire
+          // doublerait.
           if (coarse) return;
           if (longPress.consume()) return;
           if (pointerDragRef.current) return;

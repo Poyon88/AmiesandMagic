@@ -51,20 +51,25 @@ export default function ChoiceTimerBadge({ startedAt, seconds, paused = false }:
   const urgent = reste <= 5;
   const teinte = urgent ? "#e74c3c" : "#c8a84e";
   const part = seconds > 0 ? reste / seconds : 0;
+  // TÉLÉPHONE (paysage, ~390 px de haut) : centré en haut, le badge recouvrait
+  // le titre des modales de choix. Il passe dans le coin haut-gauche, sans son
+  // libellé — le chiffre et la jauge suffisent. Lu au rendu : le badge n'existe
+  // que côté client (cf. `monte`) et se redessine à chaque seconde.
+  const compact = window.innerHeight < 600;
 
   return createPortal(
     <div
       style={{
         position: "fixed",
-        top: 18,
-        left: "50%",
-        transform: "translateX(-50%)",
+        top: compact ? "calc(6px + env(safe-area-inset-top))" : 18,
+        left: compact ? "calc(8px + env(safe-area-inset-left))" : "50%",
+        transform: compact ? undefined : "translateX(-50%)",
         zIndex: 120, // au-dessus des modales de choix
         pointerEvents: "none",
         display: "flex",
         alignItems: "center",
-        gap: 10,
-        padding: "7px 16px",
+        gap: compact ? 6 : 10,
+        padding: compact ? "3px 10px" : "7px 16px",
         borderRadius: 999,
         border: `1px solid ${teinte}`,
         background: "rgba(10,8,18,0.92)",
@@ -76,14 +81,16 @@ export default function ChoiceTimerBadge({ startedAt, seconds, paused = false }:
       role="timer"
       aria-live="off"
     >
-      <span style={{ fontSize: 11, letterSpacing: "0.14em", opacity: 0.85 }}>
-        TEMPS RESTANT
-      </span>
-      <span style={{ fontSize: 20, fontWeight: 700, minWidth: 34, textAlign: "right" }}>
+      {!compact && (
+        <span style={{ fontSize: 11, letterSpacing: "0.14em", opacity: 0.85 }}>
+          TEMPS RESTANT
+        </span>
+      )}
+      <span style={{ fontSize: compact ? 16 : 20, fontWeight: 700, minWidth: compact ? 28 : 34, textAlign: "right" }}>
         {reste}s
       </span>
       {/* Jauge : la proportion se lit d'un coup d'œil, sans compter les chiffres. */}
-      <span style={{ position: "relative", width: 76, height: 5, borderRadius: 3, background: "rgba(255,255,255,0.14)" }}>
+      <span style={{ position: "relative", width: compact ? 40 : 76, height: 5, borderRadius: 3, background: "rgba(255,255,255,0.14)" }}>
         <span
           style={{
             position: "absolute", inset: 0, width: `${part * 100}%`,

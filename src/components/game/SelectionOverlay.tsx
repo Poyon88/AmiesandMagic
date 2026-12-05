@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import type { Card } from "@/lib/game/types";
 import GameCard from "@/components/cards/GameCard";
 import { useGameStore } from "@/lib/store/gameStore";
+import useOverlayFit from "@/hooks/useOverlayFit";
 
 interface SelectionOverlayProps {
   cards: Card[];
@@ -20,24 +21,27 @@ export default function SelectionOverlay({ cards, onChoose, title, subtitle, bad
   const t = useTranslations("game");
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const tokenTemplates = useGameStore((s) => s.tokenTemplates);
+  // Téléphone : la rangée est réduite pour tenir dans l'écran, et la modale
+  // défile si elle déborde quand même (plus de cinq cartes).
+  const { compact, zoom } = useOverlayFit({ cardW: 264, cardH: 390, count: cards.length, reservedH: 76 });
 
   return (
-    <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center">
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 24 }}>
+    <div className="fixed inset-0 bg-black/50 z-50 flex overflow-y-auto">
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: compact ? 8 : 24, margin: "auto", padding: compact ? 8 : 0 }}>
         {/* Title */}
         <div style={{
-          fontSize: 20, fontWeight: 700, color: "#fff",
+          fontSize: compact ? 16 : 20, fontWeight: 700, color: "#fff",
           fontFamily: "'Cinzel', serif", textAlign: "center",
           textShadow: "0 2px 8px rgba(0,0,0,0.95), 0 0 3px #000",
         }}>
           {title ?? t('selection_title')}
         </div>
-        <p style={{ fontSize: 14, color: "#bbb", textAlign: "center", fontFamily: "'Crimson Text', serif", marginTop: -12 }}>
+        <p style={{ fontSize: 14, color: "#bbb", textAlign: "center", fontFamily: "'Crimson Text', serif", marginTop: compact ? -6 : -12 }}>
           {subtitle ?? t('selection_subtitle')}
         </p>
 
         {/* Cards */}
-        <div style={{ display: "flex", gap: 20, justifyContent: "center", flexWrap: "wrap" }}>
+        <div style={{ display: "flex", gap: 20, justifyContent: "center", flexWrap: "wrap", zoom }}>
           {cards.map((card, i) => (
             <div
               key={`${card.id}-${i}`}
@@ -61,7 +65,7 @@ export default function SelectionOverlay({ cards, onChoose, title, subtitle, bad
                   {badges[card.id]}
                 </div>
               )}
-              <GameCard card={card} size="md" tokens={tokenTemplates} />
+              <GameCard card={card} size="md" tokens={tokenTemplates} disableHoverZoom={compact} />
             </div>
           ))}
         </div>
