@@ -332,6 +332,33 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
       vv?.removeEventListener("scroll", update);
     };
   }, [coarse]);
+
+  // PAS DE ZOOM DE PAGE EN PARTIE. Sur iPhone, écarter deux doigts sur le
+  // plateau zoomait la PAGE (Safari ignore `user-scalable=no`) : le navigateur
+  // redessine alors à plus grande échelle les calques du plateau — canevas
+  // large, flous, WebGL des héros — et tue l'onglet, faute de mémoire, sans la
+  // moindre erreur JavaScript (constaté le 2026-12-05 : la partie « se
+  // relançait »). Le pincement reste celui du descriptif de carte, qui pose
+  // ses propres écouteurs (cf. DetailEnJeu) : ceux-ci ne font qu'empêcher le
+  // geste par défaut du navigateur, ils n'arrêtent pas la propagation.
+  // `pan-x pan-y` et non `none` : les modales défilantes doivent le rester.
+  useEffect(() => {
+    const racine = document.documentElement;
+    const avant = racine.style.touchAction;
+    racine.style.touchAction = "pan-x pan-y";
+    const bloquer = (e: Event) => e.preventDefault();
+    const bloquerPincement = (e: TouchEvent) => { if (e.touches.length > 1) e.preventDefault(); };
+    // gesture* : évènements propres à Safari, premier signal d'un pincement.
+    document.addEventListener("gesturestart", bloquer, { passive: false });
+    document.addEventListener("gesturechange", bloquer, { passive: false });
+    document.addEventListener("touchmove", bloquerPincement, { passive: false });
+    return () => {
+      racine.style.touchAction = avant;
+      document.removeEventListener("gesturestart", bloquer);
+      document.removeEventListener("gesturechange", bloquer);
+      document.removeEventListener("touchmove", bloquerPincement);
+    };
+  }, []);
   // Guards against the second click of a double-click on a targeted hero
   // power instantly cancelling the targeting that the first click opened.
   const justOpenedHeroTargetingRef = useRef<number>(0);
