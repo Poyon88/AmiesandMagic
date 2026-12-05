@@ -93,6 +93,8 @@ export default function TurnTimer({
 
   const hasFiredWarningRef = useRef(false);
   const warningAudioRef = useRef<HTMLAudioElement | null>(null);
+  // `src` de l'alarme au lancement : l'élément vient d'un pool partagé.
+  const warningSrcRef = useRef<string | undefined>(undefined);
 
   // Single source of truth for "what should we display now". Wraps the
   // setTimeLeft call and optionally fires onTimeUp when we reach zero on
@@ -153,7 +155,7 @@ export default function TurnTimer({
   useEffect(() => {
     AudioEngine.getInstance().resume();
     hasFiredWarningRef.current = false;
-    SfxEngine.getInstance().stop(warningAudioRef.current);
+    SfxEngine.getInstance().stop(warningAudioRef.current, warningSrcRef.current);
     warningAudioRef.current = null;
   }, [turnNumber]);
 
@@ -163,7 +165,7 @@ export default function TurnTimer({
   // tic-tac continuait par-dessus la musique de victoire ou de défaite, et la
   // musique restait coupée si l'alerte des 15 s venait de la mettre en pause.
   useEffect(() => () => {
-    SfxEngine.getInstance().stop(warningAudioRef.current);
+    SfxEngine.getInstance().stop(warningAudioRef.current, warningSrcRef.current);
     warningAudioRef.current = null;
     AudioEngine.getInstance().resume();
   }, []);
@@ -232,6 +234,7 @@ export default function TurnTimer({
     const url = audio.standardSfxUrls["timer_warning"];
     if (url && audio.userHasInteracted && !audio.settings.sfxMuted) {
       warningAudioRef.current = SfxEngine.getInstance().play(url);
+      warningSrcRef.current = warningAudioRef.current?.src;
     }
     AudioEngine.getInstance().pause();
   }, [timeLeft, isMyTurn, inChoice, anchor, duration, pauseOffsetMsRef]);

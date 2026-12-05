@@ -36,14 +36,22 @@ export default function useOverlayFit({ cardW, cardH, count, gap = 20, reservedH
   const [taille, setTaille] = useState<{ w: number; h: number } | null>(null);
 
   useEffect(() => {
-    const vv = window.visualViewport;
-    const mesurer = () => setTaille({ w: vv?.width ?? window.innerWidth, h: vv?.height ?? window.innerHeight });
+    // Fenêtre de MISE EN PAGE (clientWidth/Height de la racine), et surtout pas
+    // `visualViewport` ni `innerWidth` : sur iPhone ces deux-là suivent le zoom
+    // de page (pincement), si bien que la modale se redimensionnait PENDANT que
+    // l'on zoomait dessus. La fenêtre de mise en page, elle, ne bouge qu'au
+    // changement d'orientation ou de taille.
+    const racine = document.documentElement;
+    const mesurer = () => setTaille((avant) => {
+      const w = racine.clientWidth, h = racine.clientHeight;
+      return avant && avant.w === w && avant.h === h ? avant : { w, h };
+    });
     mesurer();
     window.addEventListener("resize", mesurer);
-    vv?.addEventListener("resize", mesurer);
+    window.addEventListener("orientationchange", mesurer);
     return () => {
       window.removeEventListener("resize", mesurer);
-      vv?.removeEventListener("resize", mesurer);
+      window.removeEventListener("orientationchange", mesurer);
     };
   }, []);
 

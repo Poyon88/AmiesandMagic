@@ -18,7 +18,8 @@ class SfxEngine {
   private static instance: SfxEngine;
 
   private pool: HTMLAudioElement[] = [];
-  private preloaded = new Map<string, HTMLAudioElement>();
+  /** URL déjà demandées au préchargement. */
+  private preloaded = new Set<string>();
   private _volume = 0.5;
   private _muted = false;
   /** Chaîne en cours (cf. playChain). Le jeton invalide les rappels d'une
@@ -43,15 +44,11 @@ class SfxEngine {
   play(url: string): HTMLAudioElement | null {
     if (this._muted || this._volume <= 0 || !url) return null;
 
-    // Try to use a preloaded element (clone it for concurrent playback)
-    const preloaded = this.preloaded.get(url);
-    if (preloaded) {
-      const clone = preloaded.cloneNode(true) as HTMLAudioElement;
-      clone.volume = this._volume;
-      clone.play().catch(() => {});
-      return clone;
-    }
-
+    // Toujours un élément du POOL, jamais un clone. Cloner l'élément préchargé
+    // à chaque lecture créait un lecteur audio de plus par bruitage, que rien
+    // ne libérait. Sur iPhone, où des coupures de son puis la mort de l'onglet
+    // ont été signalées (2026-12-05), c'est la cause soupçonnée. Le pool est
+    // borné (MAX_POOL_SIZE) et le fichier vient du cache HTTP (cf. preload).
     // Find an idle element in the pool
     let el = this.pool.find((e) => e.paused || e.ended);
 
@@ -129,22 +126,28 @@ class SfxEngine {
     this.chainEl = null;
   }
 
-  /** Stop and reset a tracked SFX audio element returned by `play()`. */
-  stop(el: HTMLAudioElement | null | undefined) {
+  /** Stop and reset a tracked SFX audio element returned by `play()`.
+   *
+   *  `src` : la valeur de `el.src` relevée juste après `play()`. Les éléments
+   *  sont ceux du pool : celui-ci a pu être repris depuis par un AUTRE son, que
+   *  l'on ne doit pas couper. */
+  stop(el: HTMLAudioElement | null | undefined, src?: string) {
     if (!el) return;
+    if (src !== undefined && el.src !== src) return;
     try {
       el.pause();
       el.currentTime = 0;
     } catch { /* ignore */ }
   }
 
+  /** Met les fichiers dans le cache HTTP, sans garder d'élément audio par
+   *  son : chaque élément chargé immobilise un lecteur du système, et il y en
+   *  avait un par bruitage du catalogue pendant toute la session. */
   preload(urls: string[]) {
     for (const url of urls) {
       if (!url || this.preloaded.has(url)) continue;
-      const el = new Audio();
-      el.preload = "auto";
-      el.src = url;
-      this.preloaded.set(url, el);
+      this.preloaded.add(url);
+      if (typeof fetch === "function") fetch(url, { mode: "no-cors" }).catch(() => {});
     }
   }
 
