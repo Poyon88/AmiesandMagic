@@ -2,7 +2,7 @@
 // couvrait pas la largeur — un canevas 16:9 entre deux bandes. Le terrain
 // s'élargit désormais jusqu'aux écrans ultra-larges ; ces tests gardent le gabarit.
 import { describe, expect, it } from "vitest";
-import { DESIGN_H, DESIGN_W, DESIGN_W_MAX, gabaritPlateau } from "./board-fit";
+import { DESIGN_H, DESIGN_H_PHONE, DESIGN_W, DESIGN_W_MAX, gabaritPlateau, largeurMin } from "./board-fit";
 
 describe("gabarit du plateau", () => {
   it("écran 16:9 : rien ne change (1920 de large, sans bande)", () => {
@@ -67,5 +67,22 @@ describe("gabarit du plateau", () => {
       expect(g.largeur * g.echelle, `${w}×${h}`).toBeLessThanOrEqual(w + 0.001);
       expect(DESIGN_H * g.echelle, `${w}×${h}`).toBeLessThanOrEqual(h + 0.001);
     }
+  });
+
+  // Téléphone (2026-12) : un canevas moins haut, pour que tout y soit plus grand.
+  it("téléphone : canevas de 760 de haut, échelle ~1,4 fois celle du bureau", () => {
+    const bureau = gabaritPlateau(750, 369);
+    const tel = gabaritPlateau(750, 369, DESIGN_H_PHONE);
+    expect(tel.echelle).toBeCloseTo(369 / DESIGN_H_PHONE, 6);
+    expect(tel.echelle / bureau.echelle).toBeGreaterThan(1.35);
+    // Le canevas couvre toute la largeur, sans bande.
+    expect(tel.largeur).toBe(Math.floor(750 / tel.echelle));
+    expect(tel.largeur).toBeGreaterThanOrEqual(largeurMin(DESIGN_H_PHONE));
+    expect(tel.bandes).toBe(false);
+  });
+
+  it("téléphone : la hauteur par défaut reste celle du bureau", () => {
+    expect(gabaritPlateau(1920, 1080)).toEqual(gabaritPlateau(1920, 1080, DESIGN_H));
+    expect(largeurMin(DESIGN_H)).toBe(DESIGN_W);
   });
 });

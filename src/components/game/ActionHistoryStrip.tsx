@@ -32,7 +32,7 @@ import { HERO_IMAGES } from "./HeroPowerOverlay";
  * et ne descend pas sur la pioche et le cimetière du joueur : dépliée, ce qui
  * dépasse passe dans une seconde colonne.
  */
-export default function ActionHistoryStrip({ entries }: { entries: ActionHistoryEntry[] }) {
+export default function ActionHistoryStrip({ entries, compact = false }: { entries: ActionHistoryEntry[]; /** Téléphone : repliée, la bande ne montre que son bouton. */ compact?: boolean }) {
   const t = useTranslations("game");
   const [expanded, setExpanded] = useState(false);
   const zone = useZoneSousLeHeros();
@@ -43,7 +43,9 @@ export default function ActionHistoryStrip({ entries }: { entries: ActionHistory
   const ordered = [...entries].reverse();
   // Replié (défaut) : seule la dernière action reste visible, pour ne pas
   // occuper toute la hauteur en permanence. Le reste s'ouvre à la demande.
-  const visible = expanded ? ordered : ordered.slice(0, 1);
+  // Téléphone (`compact`) : même la dernière vignette est de trop dans la
+  // colonne latérale — repliée, la bande se réduit à son bouton.
+  const visible = expanded ? ordered : ordered.slice(0, compact ? 0 : 1);
   const hidden = ordered.length - visible.length;
 
   return (

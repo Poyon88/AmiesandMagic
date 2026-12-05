@@ -34,7 +34,7 @@ import SynergieOverlay from "./SynergieOverlay";
 import CostPaymentOverlay from "./CostPaymentOverlay";
 import EffectLog from "./EffectLog";
 import ActionHistoryStrip from "./ActionHistoryStrip";
-import { DESIGN_H, DESIGN_W, gabaritPlateau } from "./board-fit";
+import { DESIGN_H, DESIGN_H_PHONE, SEUIL_TELEPHONE_H, gabaritPlateau, largeurMin } from "./board-fit";
 import TurnTimer from "./TurnTimer";
 import ChoiceTimerBadge from "./ChoiceTimerBadge";
 import TargetingArrow from "./TargetingArrow";
@@ -71,6 +71,16 @@ import { onPlaySfxChain } from "@/lib/game/on-play-sfx";
 import useLongPress from "@/hooks/useLongPress";
 import { useScreenShake } from "@/hooks/useScreenShake";
 import { lent } from "@/lib/fx/overlayMotion";
+
+/** Téléphone : largeur de dessin réservée à chaque colonne latérale (héros,
+ *  icônes, fin de tour) — rangées et main tiennent entre les deux. */
+const COTE_TELEPHONE = 235;
+/** Téléphone : les colonnes de héros (portrait, écu, mana) sont réduites pour
+ *  tenir dans la colonne latérale. */
+const ZOOM_HEROS_TELEPHONE = 0.78;
+/** Téléphone : chrono, fin de tour et pouvoir héroïque — moins agrandis que
+ *  les autres commandes, le bouton de fin de tour étant déjà large. */
+const ZOOM_FIN_DE_TOUR_TELEPHONE = 1.6;
 
 // The board is a canvas of fixed design HEIGHT (DESIGN_H) whose width follows
 // the window between 16:9 (DESIGN_W) and ultrawide (DESIGN_W_MAX), scaled uniformly to fit the
@@ -265,7 +275,15 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
   const [boardScale, setBoardScale] = useState(1);
   // Largeur du canevas en pixels de dessin : 1920 en 16:9, davantage sur une
   // fenêtre plus large (jusqu'aux écrans ultra-larges) — le terrain occupe alors la largeur.
-  const [boardWidth, setBoardWidth] = useState(DESIGN_W);
+  const [boardWidth, setBoardWidth] = useState(largeurMin(DESIGN_H));
+  // TÉLÉPHONE : écran tactile de moins de 500 px de haut (paysage). Le plateau
+  // y prend son gabarit propre — canevas moins haut (cf. board-fit), disposition
+  // compacte, zones resserrées — repéré partout ci-dessous par `phone`.
+  // Tablette et bureau ne sont pas concernés.
+  const coarse = useCoarsePointer();
+  const [phone, setPhone] = useState(false);
+  const designH = phone ? DESIGN_H_PHONE : DESIGN_H;
+  const designW = largeurMin(designH);
   // Vrai quand des bandes entourent encore le canevas (fenêtre plus large
   // qu'un écran ultra-large, ou plus haute que 16:9).
   const [boardBands, setBoardBands] = useState(false);
@@ -285,10 +303,12 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
       // safe-area) rather than window.innerHeight / 100vh, which overshoots under
       // the collapsible iOS Safari toolbar and forces the user to scroll.
       const availW =
-        el?.clientWidth || (typeof window !== "undefined" ? window.innerWidth : DESIGN_W);
+        el?.clientWidth || (typeof window !== "undefined" ? window.innerWidth : largeurMin(DESIGN_H));
       const availH =
         el?.clientHeight || (typeof window !== "undefined" ? window.innerHeight : DESIGN_H);
-      const gabarit = gabaritPlateau(availW, availH);
+      const telephone = coarse && availH < SEUIL_TELEPHONE_H;
+      const gabarit = gabaritPlateau(availW, availH, telephone ? DESIGN_H_PHONE : DESIGN_H);
+      setPhone(telephone);
       setBoardScale(gabarit.echelle);
       setBoardWidth(gabarit.largeur);
       setBoardBands(gabarit.bandes);
@@ -311,7 +331,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
       vv?.removeEventListener("resize", update);
       vv?.removeEventListener("scroll", update);
     };
-  }, []);
+  }, [coarse]);
   // Guards against the second click of a double-click on a targeted hero
   // power instantly cancelling the targeting that the first click opened.
   const justOpenedHeroTargetingRef = useRef<number>(0);
@@ -531,7 +551,9 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
   const boardArtLarge = !!boardImageWideUrl;
   const boardLayout = useGameStore((s) => s.boardLayout);
   const boardGraveyardImageUrl = useGameStore((s) => s.boardGraveyardImageUrl);
-  const isMtgo = boardLayout === "mtgo";
+  // Téléphone : toujours la disposition compacte (icônes de pioche et de
+  // cimetière), les grandes tuiles de l'autre n'y tiennent pas.
+  const isMtgo = boardLayout === "mtgo" && !phone;
   const opponentCardBackUrl = useGameStore((s) => s.opponentCardBackUrl);
   const myCardBackUrl = useGameStore((s) => s.myCardBackUrl);
   // Icon-matched highlight colour while targeting an activatable power (null
@@ -578,12 +600,18 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
   // overflow (~11 cards), then fans negative, floored at -56 (the previous max
   // overlap) so even a very large hand stays on-canvas.
   const HAND_CARD_FOOTPRINT = 169;
-  const HAND_USABLE_W = boardWidth - 48;
+  // Téléphone : la main laisse libres les deux colonnes latérales (icônes à
+  // gauche, héros et repli à droite) au lieu de courir d'un bord à l'autre.
+  const HAND_USABLE_W = boardWidth - (phone ? 2 * COTE_TELEPHONE : 48);
+  // Téléphone : une rangée trop garnie pour tenir entre les deux colonnes
+  // latérales rétrécit d'un bloc (jusqu'à 6 unités, taille pleine).
+  const zoomRangee = (unites: number, objets: number) =>
+    phone ? Math.min(1, (boardWidth - 2 * COTE_TELEPHONE) / (unites * 177 + objets * 60 + 16)) : 1;
   const handCount = myPlayer?.hand.length ?? 0;
   const handGap =
     handCount > 1
       ? Math.max(
-          -56,
+          phone ? -100 : -56,
           Math.min(4, Math.floor((HAND_USABLE_W - HAND_CARD_FOOTPRINT * handCount) / (handCount - 1)))
         )
       : 4;
@@ -677,14 +705,13 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
   // END TURN column (right edge, mid-height) — a zone the centered hand never
   // reaches — because under the portrait it got buried by a full 8-card hand on
   // iPad. Desktop keeps the portrait click/double-click.
-  const coarse = useCoarsePointer();
-  // TÉLÉPHONE : le canevas y est réduit à ~0,35, si bien qu'un bouton de 46 px
-  // de dessin n'en fait plus que 16 à l'écran — intappable. `touchK` est le
-  // facteur qui ramène les commandes vitales (fin de tour, annuler, pouvoir
-  // héroïque, réglages, repli de la main, « Activer ») à ~40 px réels. Il vaut
-  // 1 partout ailleurs : tablette et bureau gardent leur mise en page.
-  const phone = coarse && boardScale < 0.45;
-  const touchK = phone ? Math.min(2.6, 40 / (46 * boardScale)) : 1;
+  // TÉLÉPHONE : même sur son canevas propre (échelle ~0,5), un bouton de 46 px
+  // de dessin n'en fait que 22 à l'écran. `touchK` agrandit les commandes
+  // vitales (annuler, pouvoir héroïque, réglages, repli de la main, « Activer »,
+  // icônes de pioche et de cimetière) à ~40 px réels. Facteur FIXE et non
+  // calculé sur l'échelle : la mise en page téléphone garde ainsi les mêmes
+  // proportions sur tous les écrans. Il vaut 1 ailleurs.
+  const touchK = phone ? 1.8 : 1;
   const numeroDeTour = gameState?.turnNumber;
   useEffect(() => { setHandHidden(false); }, [numeroDeTour]);
 
@@ -1292,7 +1319,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
           bandes qui subsistent autour du canevas (fenêtre plus large qu'un écran
           ultra-large, ou plus haute que 16:9). Le décor couvre ainsi toute la fenêtre.
           Débordement de 6 % pour que le flou ne laisse pas voir ses bords. */}
-      {(boardBands || (!boardArtLarge && boardWidth > DESIGN_W)) && (
+      {(boardBands || (!boardArtLarge && boardWidth > designW)) && (
         <div
           aria-hidden="true"
           style={{ position: "absolute", inset: 0, overflow: "hidden", pointerEvents: "none" }}
@@ -1326,7 +1353,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
           left: "50%",
           top: "50%",
           width: boardWidth,
-          height: DESIGN_H,
+          height: designH,
           transform: `translate(-50%, -50%) scale(${boardScale})`,
           transformOrigin: "center center",
           overflow: "visible",
@@ -1338,7 +1365,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
         className="overflow-visible"
         style={{
           width: boardWidth,
-          height: DESIGN_H,
+          height: designH,
           position: "relative",
           filter: finale === "encours"
             // Coup fatal : le plateau se vide de ses couleurs autour du héros.
@@ -1374,10 +1401,10 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             top: 0,
             bottom: 0,
             left: "50%",
-            width: boardArtLarge ? boardWidth : DESIGN_W,
+            width: boardArtLarge ? boardWidth : designW,
             transform: "translateX(-50%)",
             zIndex: -1,
-            ...(!boardArtLarge && boardWidth > DESIGN_W
+            ...(!boardArtLarge && boardWidth > designW
               ? {
                   maskImage: "linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%)",
                   WebkitMaskImage: "linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%)",
@@ -1406,7 +1433,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
         {/* Ambiance vivante, par héros : l'adversaire en haut, soi en bas. */}
         <AmbianceLayer
           largeur={boardWidth}
-          hauteur={DESIGN_H}
+          hauteur={designH}
           haut={genreAmbiance(oppHeroDef?.faction, oppHeroDef?.clan)}
           bas={genreAmbiance(myHeroDef?.faction, myHeroDef?.clan)}
         />
@@ -1425,7 +1452,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
           // cœur sombre, roue dentée dessinée (le caractère ⚙ changeait
           // d'allure d'un système à l'autre et restait gris sur gris).
           className={`group absolute z-30 w-11 h-11 rounded-full flex items-center justify-center cursor-pointer transition-[filter,transform] duration-150 hover:brightness-125 hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8c44a] ${
-            isMtgo ? (phone ? "top-[22%] right-[2%]" : "top-[26%] right-[2%]") : "top-[1%] right-[2%]"
+            isMtgo ? "top-[26%] right-[2%]" : phone ? "top-[1%] right-[1%]" : "top-[1%] right-[2%]"
           }`}
           style={{
             zoom: touchK,
@@ -1471,7 +1498,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             so the hand-back stack hugs the opponent's hero portrait at the
             top-left — MTG Arena style. In classic layout it stays where
             it always was. */}
-        {opponent.hand.length > 0 && (
+        {opponent.hand.length > 0 && !phone && (
           <div
             className={`absolute z-20 flex items-center gap-3 ${
               isMtgo
@@ -1531,7 +1558,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             figurine or the legacy portrait. Skipped when a 3D skin is
             set (handled in the Hero3DViewer wrapper instead). */}
         {!opponent.hero.heroDefinition?.glbUrl && (
-        <div data-colonne-heros-adverse className="absolute left-[1%] top-[10%] lg:top-[3%] z-20 flex flex-col items-center gap-1">
+        <div data-colonne-heros-adverse className={`absolute left-[1%] z-20 flex flex-col items-center gap-1 ${phone ? "top-[1%]" : "top-[10%] lg:top-[3%]"}`} style={phone ? { zoom: ZOOM_HEROS_TELEPHONE } : undefined}>
           {/* The visible HeroPowerButton has been removed to mirror the
               3D-hero UX: left-click on the portrait selects the hero
               (or activates power on own hero), right-click opens the
@@ -1571,7 +1598,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             creature row) so it doesn't crush the hand-count / mana UI. At lg+
             it snaps back to the top-left corner. */}
         {opponent.hero.heroDefinition?.glbUrl && (
-          <div data-colonne-heros-adverse className="absolute left-[1%] top-[10%] lg:top-[3%] z-20 flex flex-col items-center gap-1">
+          <div data-colonne-heros-adverse className={`absolute left-[1%] z-20 flex flex-col items-center gap-1 ${phone ? "top-[1%]" : "top-[10%] lg:top-[3%]"}`} style={phone ? { zoom: ZOOM_HEROS_TELEPHONE } : undefined}>
             <HeroOrbit {...opponentOrbit}>
             <Hero3DViewer
               hero={opponent.hero}
@@ -1605,16 +1632,24 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             Hidden in MTGO layout — the large clickable graveyard tile on
             the top-left and the deck stack on the top-right replace it. */}
         {!isMtgo && (
-        <div className="absolute top-[2%] left-[2%] z-30 flex items-center gap-3">
+        <div className={`absolute z-30 flex items-center ${phone ? "top-[47%] left-[0.5%]" : "top-[2%] left-[2%] gap-3"}`} style={phone ? { zoom: touchK } : undefined}>
+          {/* Téléphone : la main adverse n'a pas de dos de carte (pas la place),
+              son compte rejoint les icônes. */}
+          {phone && (
+            <div className="flex flex-col items-center px-2 py-1 text-foreground/75">
+              <span className="text-lg">🃏</span>
+              <span className="text-[10px]">{opponent.hand.length}</span>
+            </div>
+          )}
           <button
             data-graveyard-pile="opponent"
-            onClick={() => setGraveyardView("opponent")}
-            className="flex flex-col items-center text-foreground/40 hover:text-foreground/60 transition-colors"
+            onClick={() => cliquerPileCimetiere("opponent")}
+            className={`flex flex-col items-center transition-colors ${phone ? "px-2 py-1 text-foreground/75" : "text-foreground/40 hover:text-foreground/60"}`}
           >
             <span className="text-lg">💀</span>
             <span className="text-[10px]">{opponent.graveyard.length}</span>
           </button>
-          <div data-cycle-deck="opponent" className="flex flex-col items-center text-foreground/30">
+          <div data-cycle-deck="opponent" className={`flex flex-col items-center ${phone ? "px-2 py-1 text-foreground/75" : "text-foreground/30"}`}>
             <span className="text-lg">📚</span>
             <span className="text-[10px]">{opponent.deck.length}</span>
           </div>
@@ -1654,8 +1689,11 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
 
         {/* ============= OPPONENT BOARD (creatures) ============= */}
         <div
-          className="absolute top-[14%] left-0 right-0 h-[24%] flex justify-center items-center gap-2 px-8 overflow-visible"
+          className={`absolute left-0 right-0 flex justify-center items-center overflow-visible ${phone ? "top-[1%] h-[31.5%]" : "top-[14%] h-[24%] px-8"}`}
         >
+          {/* Enveloppe de la rangée : c'est elle qui rétrécit (zoom) quand la
+              rangée est trop garnie pour un téléphone. */}
+          <div className="flex justify-center items-center gap-2" style={{ zoom: zoomRangee(opponent.board.length, objetsDe(opponent).length) }}>
           {/* AnimatePresence TOUJOURS monté : rendu seulement si le plateau
               n'était pas vide, il était démonté avec ses enfants quand la
               dernière créature mourait, et celle-ci s'effaçait sans jouer
@@ -1701,6 +1739,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
               isTargetable={validTargets.includes(o.instanceId)}
               onTarget={() => handleSelectTarget(o.instanceId)} />
           ))}
+          </div>
         </div>
 
         {/* ============= PLAYER BOARD (creatures + drop zone) ============= */}
@@ -1713,9 +1752,9 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
           onDrop={handleDropOnBoard}
           onDragOver={handleDragOver}
           onDragLeave={handleDragLeave}
-          className="absolute top-[46%] left-0 right-0 h-[24%] flex items-center justify-center px-8 transition-all overflow-visible"
+          className={`absolute left-0 right-0 flex items-center justify-center transition-all overflow-visible ${phone ? "top-[33.5%] h-[31.5%]" : "top-[46%] h-[24%] px-8"}`}
         >
-          <div ref={myBoardRef} className="flex justify-center gap-2 min-h-[88px] items-center">
+          <div ref={myBoardRef} className="flex justify-center gap-2 min-h-[88px] items-center" style={{ zoom: zoomRangee(myPlayer.board.length, mesObjets.length) }}>
           {myPlayer.board.length === 0 && pendingPreview ? (
             // Plateau vide : sans ce cas, l'aperçu serait avalé par le message
             // « glissez une carte ici » et la créature n'apparaîtrait jamais.
@@ -1819,16 +1858,16 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
         {/* ============= PLAYER GRAVEYARD + DECK (legacy compact icon) =============
             Hidden in MTGO layout for the same reason as the opponent's. */}
         {!isMtgo && (
-        <div className="absolute bottom-[18%] left-[2%] z-40 flex items-center gap-3">
+        <div className={`absolute z-40 flex items-center ${phone ? "bottom-[2%] left-[0.5%]" : "bottom-[18%] left-[2%] gap-3"}`} style={phone ? { zoom: touchK } : undefined}>
           <button
             data-graveyard-pile="my"
-            onClick={() => setGraveyardView("my")}
-            className="flex flex-col items-center text-foreground/40 hover:text-foreground/60 transition-colors"
+            onClick={() => cliquerPileCimetiere("my")}
+            className={`flex flex-col items-center transition-colors ${phone ? "px-2 py-1 text-foreground/75" : "text-foreground/40 hover:text-foreground/60"}`}
           >
             <span className="text-lg">💀</span>
             <span className="text-[10px]">{myPlayer.graveyard.length}</span>
           </button>
-          <div data-cycle-deck="my" className="flex flex-col items-center text-foreground/30">
+          <div data-cycle-deck="my" className={`flex flex-col items-center ${phone ? "px-2 py-1 text-foreground/75" : "text-foreground/30"}`}>
             <span className="text-lg">📚</span>
             <span className="text-[10px]">{myPlayer.deck.length}</span>
           </div>
@@ -1871,7 +1910,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             legacy portrait. Skipped entirely when a 3D skin is set
             (handled in the Hero3DViewer wrapper instead). */}
         {!myPlayer.hero.heroDefinition?.glbUrl && (
-        <div className="absolute right-[1%] bottom-[28%] lg:bottom-[1%] z-40 flex flex-col items-center gap-1">
+        <div className={`absolute right-[1%] z-40 flex flex-col items-center gap-1 ${phone ? "bottom-[19%]" : "bottom-[28%] lg:bottom-[1%]"}`} style={phone ? { zoom: ZOOM_HEROS_TELEPHONE } : undefined}>
           {allAttackButton}
           {/* On desktop the portrait click/double-click drives the power
               (mirrors the 3D-hero UX). On touch, double-tap is unreliable and
@@ -1914,7 +1953,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             Under lg (< 1024px) the figurine floats above the hand of cards so
             it never collides with them; at lg+ it anchors to the corner. */}
         {myPlayer.hero.heroDefinition?.glbUrl && (
-          <div className="absolute right-[1%] bottom-[28%] lg:bottom-[1%] z-40 flex flex-col items-center gap-1">
+          <div className={`absolute right-[1%] z-40 flex flex-col items-center gap-1 ${phone ? "bottom-[19%]" : "bottom-[28%] lg:bottom-[1%]"}`} style={phone ? { zoom: ZOOM_HEROS_TELEPHONE } : undefined}>
             {allAttackButton}
             <HeroOrbit {...myOrbit}>
             <Hero3DViewer
@@ -1955,26 +1994,34 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             jamais — c'est pourquoi le pouvoir héroïque tactile est rattaché ICI :
             avec 8 cartes en main, le bouton placé sous le portrait était recouvert
             par la dernière carte et devenait intappable sur iPad. */}
+        {/* Téléphone : « Annuler » quitte la colonne de droite (pleine) pour le
+            bord gauche, entre les icônes adverses et celles du joueur. */}
+        {phone && targetingMode !== "none" && (
+          <button
+            onClick={clearSelection}
+            className="absolute left-[1%] top-[57%] z-[42] text-sm text-accent bg-black/70 px-4 py-3 rounded min-h-[44px]"
+            style={{ zoom: touchK }}
+            aria-label={t("cancel_targeting")}
+          >
+            {t("action_cancel")}
+          </button>
+        )}
         <div
-          // Téléphone : la colonne s'agrandit (zoom) et passe sur DEUX rangées
-          // — [annuler][chrono] puis [pouvoir][fin de tour] — pour tenir entre
-          // la pioche adverse et le portrait du joueur, qu'une colonne de
-          // quatre éléments agrandis recouvrirait.
-          className={`absolute right-[2%] -translate-y-1/2 z-[42] ${
-            phone ? "top-[43%] grid items-center justify-items-end gap-x-3 gap-y-2" : "top-[44%] flex flex-col items-center gap-3"
+          // Téléphone : la colonne part du haut (sous les réglages) au lieu
+          // d'être centrée à mi-hauteur, où se tient désormais le héros.
+          className={`absolute z-[42] flex flex-col items-center ${
+            phone ? "right-[1%] top-[13%] gap-2" : "right-[2%] top-[44%] -translate-y-1/2 gap-3"
           }`}
-          style={phone ? { zoom: touchK, gridTemplateColumns: "auto auto" } : undefined}
+          style={phone ? { zoom: ZOOM_FIN_DE_TOUR_TELEPHONE } : undefined}
         >
-          {targetingMode !== "none" && (
+          {targetingMode !== "none" && !phone && (
             <button
               onClick={clearSelection}
               className="text-sm text-accent hover:text-accent/80 transition-colors bg-black/50 px-4 py-3 rounded min-h-[44px]"
-              style={phone ? { gridColumn: 1, gridRow: 1 } : undefined}
             >
               {t("cancel_targeting")}
             </button>
           )}
-          <div style={phone ? { gridColumn: 2, gridRow: 1 } : { display: "contents" }}>
           <TurnTimer
             // `isMyTurn()` BRUT, et non `myTurn` (qui vaut faux pendant toute
             // animation) : c'est ce filtre qui empêchait le repli automatique de
@@ -1997,11 +2044,9 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             onPendingTimeout={handleAutoResolvePending}
             isChoiceMine={isChoiceMine}
           />
-          </div>
           <button
             onClick={handleEndTurn}
             disabled={!myTurn}
-            style={phone ? { gridColumn: 2, gridRow: 2 } : undefined}
             className={`relative w-[140px] h-[46px] transition-all ${
               myTurn
                 ? "hover:scale-105 hover:brightness-110 cursor-pointer"
@@ -2023,7 +2068,6 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
               droit (cf. commentaire ci-dessus). Tactile uniquement ; sur desktop
               le clic/double-clic du portrait pilote le pouvoir. */}
           {coarse && myHeroDef && (
-            <div style={phone ? { gridColumn: 1, gridRow: 2 } : { display: "contents" }}>
             <HeroPowerButton
               heroDef={myHeroDef}
               isOpponent={false}
@@ -2032,7 +2076,6 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
               mana={myPlayer.mana}
               onClick={handleHeroPowerButtonTap}
             />
-            </div>
           )}
         </div>
 
@@ -2069,13 +2112,22 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
           // (tactile/iPad). pointer-events-none sur le conteneur pleine largeur
           // pour que ses zones vides laissent passer les clics vers le héros /
           // cimetière ; chaque carte réactive les events (pointer-events-auto).
-          className={`absolute bottom-0 left-0 right-0 flex justify-center px-6 pb-4 pt-1 overflow-visible z-[41] transition-transform duration-300 ease-out ${
+          className={`absolute bottom-0 left-0 right-0 flex justify-center pt-1 overflow-visible z-[41] transition-transform duration-300 ease-out ${phone ? "pb-1" : "px-6 pb-4"} ${
             handHidden ? "pointer-events-auto cursor-pointer" : "pointer-events-none"
           }`}
           // Repliée : glissée sous le bord, 28 px de liseré restent visibles et
           // le conteneur redevient cliquable — un clic sur le liseré déplie.
           // Dépliée : pointer-events-none (cf. ci-dessus), chaque carte réactive.
-          style={{ gap: handGap, transform: handHidden ? "translateY(calc(100% - 28px))" : "none" }}
+          style={{
+            // Un `gap` négatif n'existe pas en CSS : le chevauchement passe par
+            // la marge de chaque carte (cf. plus bas), le gap ne porte que
+            // l'écart positif.
+            gap: Math.max(0, handGap),
+            transform: handHidden ? "translateY(calc(100% - 28px))" : "none",
+            // Téléphone : la main se tasse ENTRE les deux colonnes latérales
+            // (les cartes se chevauchent) au lieu de recouvrir icônes et héros.
+            ...(phone ? { paddingLeft: COTE_TELEPHONE, paddingRight: COTE_TELEPHONE } : {}),
+          }}
           onClick={handHidden ? () => setHandHidden(false) : undefined}
           // Les cartes (pointer-events auto quand la main est dépliée) laissent
           // remonter la molette jusqu'ici ; repliée, c'est le liseré du
@@ -2083,13 +2135,13 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
           onWheel={(e) => basculerMainMolette(e.deltaY)}
           title={handHidden ? t("hand_show") : undefined}
         >
-          {myPlayer.hand.map((cardInstance) => {
+          {myPlayer.hand.map((cardInstance, rang) => {
             const playable =
               myTurn && canPlayCard(gameState, cardInstance.instanceId);
             return (
               // Repliée : les cartes ne réagissent plus (ni survol-zoom ni clic),
               // seul le liseré du conteneur répond.
-              <div key={cardInstance.instanceId} style={{ pointerEvents: handHidden ? "none" : "auto", position: "relative" }}>
+              <div key={cardInstance.instanceId} style={{ pointerEvents: handHidden ? "none" : "auto", position: "relative", marginLeft: rang > 0 && handGap < 0 ? handGap : undefined }}>
                 {/* MUTATION X : bouton au-dessus de la carte, seulement quand la
                     mutation est réellement possible (cf. canMutate). */}
                 {myTurn && !handHidden && canMutate(gameState, cardInstance.instanceId) && (
@@ -2391,7 +2443,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
           Masquée pendant un overlay plein écran (mulligan, sélection…) pour
           ne pas encombrer une modale — elle n'a rien à dire à ce moment-là. */}
       {!mulliganOverlayRequired && !isFinished && (
-        <ActionHistoryStrip entries={actionHistory} />
+        <ActionHistoryStrip entries={actionHistory} compact={phone} />
       )}
       {isFinished && finale === "finie" && (
         <EcranDeFin victoire={isWinner} essenceDuJour={dailyWinEssence} />

@@ -21,6 +21,15 @@
 // src/lib/fx/overlayMotion.ts) et supposent une échelle uniforme.
 export const DESIGN_W = 1920;
 export const DESIGN_H = 1080;
+// TÉLÉPHONE (paysage, ~390 px de haut). Réduire le canevas de bureau d'un bloc
+// y donne des cartes de ~58 px de large : illisibles, intappables. Le plateau
+// téléphone est donc un canevas MOINS HAUT (760 au lieu de 1080) — de quoi
+// empiler les deux rangées et la main (3 × 237) sans les marges du bureau —
+// si bien qu'à hauteur d'écran égale tout y est ~1,4 fois plus grand. Sa mise
+// en page propre (zones resserrées, icônes compactes) vit dans GameBoard.
+export const DESIGN_H_PHONE = 760;
+/** Sous cette hauteur disponible, un écran tactile est un téléphone. */
+export const SEUIL_TELEPHONE_H = 500;
 /** Rapport largeur/hauteur le plus large que le terrain accepte. */
 export const RATIO_MAX = 2.4;
 export const DESIGN_W_MAX = Math.round(DESIGN_H * RATIO_MAX);
@@ -36,19 +45,26 @@ export interface GabaritPlateau {
 }
 
 /** Échelle du canevas pour tenir dans la zone disponible. */
-export function echellePlateau(availW: number, availH: number): number {
-  return Math.min(availW / DESIGN_W, availH / DESIGN_H);
+export function echellePlateau(availW: number, availH: number, hauteur: number = DESIGN_H): number {
+  return Math.min(availW / largeurMin(hauteur), availH / hauteur);
+}
+
+/** Largeur 16:9 d'un canevas de cette hauteur (1920 pour 1080). */
+export function largeurMin(hauteur: number): number {
+  return Math.round((hauteur * DESIGN_W) / DESIGN_H);
 }
 
 /** Gabarit pour une zone disponible donnée. Zone pas encore mesurée : le
  *  gabarit d'origine, sans bande. */
-export function gabaritPlateau(availW: number, availH: number): GabaritPlateau {
-  if (!(availW > 0) || !(availH > 0)) return { echelle: 1, largeur: DESIGN_W, bandes: false };
-  const echelle = echellePlateau(availW, availH);
+export function gabaritPlateau(availW: number, availH: number, hauteur: number = DESIGN_H): GabaritPlateau {
+  const min = largeurMin(hauteur);
+  const max = Math.round(hauteur * RATIO_MAX);
+  if (!(availW > 0) || !(availH > 0)) return { echelle: 1, largeur: min, bandes: false };
+  const echelle = echellePlateau(availW, availH, hauteur);
   // Arrondi à l'entier : une largeur fractionnaire décalerait d'un demi-pixel
   // tout ce qui est centré dans le canevas.
-  const largeur = Math.min(DESIGN_W_MAX, Math.max(DESIGN_W, Math.floor(availW / echelle)));
+  const largeur = Math.min(max, Math.max(min, Math.floor(availW / echelle)));
   // Deux pixels d'écart sont un arrondi, pas une bande.
-  const bandes = availW - largeur * echelle > 2 || availH - DESIGN_H * echelle > 2;
+  const bandes = availW - largeur * echelle > 2 || availH - hauteur * echelle > 2;
   return { echelle, largeur, bandes };
 }

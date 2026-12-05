@@ -14,6 +14,11 @@
 // l'écran : dans la carte hôte, elle serait rognée par la main ou le plateau.
 // Le portail laisse passer la souris : le survol reste celui de la carte hôte,
 // qui garde donc la main sur l'ouverture et la fermeture.
+//
+// TÉLÉPHONE : la carte hôte y fait ~80 px de large, son descriptif à 1× est
+// illisible et pincer une cible pareille est pénible. Le descriptif s'ouvre
+// donc d'emblée dans le portail, à TOUTE LA HAUTEUR de l'écran (texte à peu
+// près en taille réelle), sans tenir compte de l'agrandissement mémorisé.
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import GameCard, { type CarteEnJeu } from "./GameCard";
@@ -25,6 +30,11 @@ const LARGEUR_MD = 260;
 const MARGE_ECRAN = 8;
 
 const KEYFRAMES = "@keyframes am-detail-en-jeu { from { opacity: 0 } to { opacity: 1 } }";
+
+/** Écran tactile de moins de 500 px de haut : un téléphone en paysage (même
+ *  seuil que le gabarit du plateau, cf. board-fit). */
+const surTelephone = () =>
+  typeof window !== "undefined" && window.innerHeight < 500 && window.matchMedia?.("(pointer: coarse)").matches === true;
 
 const ecart = (t: TouchList) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
 
@@ -47,7 +57,7 @@ export default function DetailEnJeu({ visible, largeur, card, enJeu, effectiveMa
 
   // Position de la carte hôte À L'ÉCRAN (zooms des ancêtres compris).
   useLayoutEffect(() => {
-    if (visible && k > 1 && ancre.current) setCadre(ancre.current.getBoundingClientRect());
+    if (visible && (k > 1 || surTelephone()) && ancre.current) setCadre(ancre.current.getBoundingClientRect());
   }, [visible, k]);
 
   // Écouteurs NATIFS non passifs : il faut pouvoir empêcher le défilement de
@@ -102,19 +112,22 @@ export default function DetailEnJeu({ visible, largeur, card, enJeu, effectiveMa
     </div>
   );
 
-  const agrandie = k > 1 && cadre != null && typeof document !== "undefined";
+  const telephone = surTelephone();
+  const agrandie = (k > 1 || telephone) && cadre != null && typeof document !== "undefined";
   let portail: React.ReactNode = null;
   if (agrandie) {
-    const w = cadre.width * k;
-    const h = cadre.height * k;
     const vw = window.innerWidth, vh = window.innerHeight;
+    // Téléphone : toute la hauteur de l'écran, quelle que soit la carte hôte.
+    const ke = telephone ? (vh - 2 * MARGE_ECRAN) / cadre.height : k;
+    const w = cadre.width * ke;
+    const h = cadre.height * ke;
     // Centrée sur la carte hôte, puis ramenée dans l'écran.
     const left = Math.min(Math.max(MARGE_ECRAN, cadre.left + cadre.width / 2 - w / 2), Math.max(MARGE_ECRAN, vw - w - MARGE_ECRAN));
     const top = Math.min(Math.max(MARGE_ECRAN, cadre.top + cadre.height / 2 - h / 2), Math.max(MARGE_ECRAN, vh - h - MARGE_ECRAN));
     portail = createPortal(
       <div style={{
         position: "fixed", left, top, width: w, height: h, zIndex: 220,
-        pointerEvents: "none", borderRadius: rayon * k, overflow: "hidden",
+        pointerEvents: "none", borderRadius: rayon * ke, overflow: "hidden",
         filter: "drop-shadow(0 12px 30px rgba(0,0,0,0.75))",
       }}>
         {carte(w / LARGEUR_MD)}
