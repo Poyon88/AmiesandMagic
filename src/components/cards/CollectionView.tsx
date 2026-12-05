@@ -11,6 +11,7 @@ import { getFormatFilter } from "@/lib/game/format-legality";
 import { isCardOwned, type Entitlements, type OwnershipContext } from "@/lib/game/collection";
 import { getEffectiveAlignment } from "@/lib/card-engine/constants";
 import { useVocab } from "@/i18n/useVocab";
+import { VirtuosoGrid } from "react-virtuoso";
 import GameCard from "./GameCard";
 import ExpertCardFrame from "./ExpertCardFrame";
 import AmAtmosphere from "@/components/ui/AmAtmosphere";
@@ -307,7 +308,7 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
             />
 
             {/* Mana cost filter */}
-            <div className="flex items-center gap-1">
+            <div className="flex flex-wrap items-center gap-1">
               <span className={FILTER_LABEL_CLS}>{t("mana_label")}</span>
               {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((cost) => (
                 <button
@@ -327,7 +328,7 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
             </div>
 
             {/* Type filter */}
-            <div className="flex gap-1">
+            <div className="flex flex-wrap gap-1">
               <button
                 onClick={() =>
                   setTypeFilter(typeFilter === "creature" ? null : "creature")
@@ -385,7 +386,7 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
           {/* Second row: Faction, Rarity, Keyword */}
           <div className="mt-4 flex flex-wrap items-center gap-4 border-t border-am-gold/15 pt-4">
             {/* Faction filter */}
-            <div className="flex items-center gap-1">
+            <div className="flex flex-wrap items-center gap-1">
               <span className={FILTER_LABEL_CLS}>{t("faction_label")}</span>
               <select
                 value={factionFilter ?? ""}
@@ -400,9 +401,9 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
             </div>
 
             {/* Rarity filter */}
-            <div className="flex items-center gap-1">
+            <div className="flex flex-wrap items-center gap-1">
               <span className={FILTER_LABEL_CLS}>{t("rarity_label")}</span>
-              <div className="flex gap-1">
+              <div className="flex flex-wrap gap-1">
                 {RARITIES.map((r) => (
                   <button
                     key={r}
@@ -438,7 +439,7 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
             </button>
 
             {/* Keyword filter */}
-            <div className="flex items-center gap-1">
+            <div className="flex flex-wrap items-center gap-1">
               <span className={FILTER_LABEL_CLS}>{t("capability_label")}</span>
               <select
                 value={keywordFilter ?? ""}
@@ -458,7 +459,7 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
             </div>
 
             {/* Race filter */}
-            <div className="flex items-center gap-1">
+            <div className="flex flex-wrap items-center gap-1">
               <span className={FILTER_LABEL_CLS}>{t("race_label")}</span>
               <select
                 value={raceFilter ?? ""}
@@ -473,7 +474,7 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
             </div>
 
             {/* Clan filter */}
-            <div className="flex items-center gap-1">
+            <div className="flex flex-wrap items-center gap-1">
               <span className={FILTER_LABEL_CLS}>{t("clan_label")}</span>
               <select
                 value={clanFilter ?? ""}
@@ -489,7 +490,7 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
             </div>
 
             {/* Alignment filter — dérivé de la faction, pas d'une colonne. */}
-            <div className="flex items-center gap-1">
+            <div className="flex flex-wrap items-center gap-1">
               <span className={FILTER_LABEL_CLS}>{t("alignment_label")}</span>
               <select
                 value={alignmentFilter ?? ""}
@@ -504,7 +505,7 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
             </div>
 
             {/* Format filter */}
-            <div className="flex items-center gap-1">
+            <div className="flex flex-wrap items-center gap-1">
               <span className={FILTER_LABEL_CLS}>{t("format_label")}</span>
               <select
                 value={formatFilter}
@@ -519,7 +520,7 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
             </div>
 
             {/* Set filter */}
-            <div className="flex items-center gap-1">
+            <div className="flex flex-wrap items-center gap-1">
               <span className={FILTER_LABEL_CLS}>{t("set_label")}</span>
               <select
                 value={filterSet}
@@ -534,7 +535,7 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
             </div>
 
             {/* Year filter */}
-            <div className="flex items-center gap-1">
+            <div className="flex flex-wrap items-center gap-1">
               <span className={FILTER_LABEL_CLS}>{t("year_label")}</span>
               <select
                 value={filterYear}
@@ -581,23 +582,36 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
             {t("no_cards_match")}
           </div>
         ) : (
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] justify-items-center gap-5">
-            {displayItems.map((item, i) => {
+          // Grille VIRTUALISÉE sur le défilement de la fenêtre : seules les
+          // rangées visibles existent dans le DOM. Un compte qui voit tout le
+          // catalogue rendait ~3 000 GameCard d'un coup (167 000 nœuds), de
+          // quoi geler un téléphone. Sur écran étroit, la grille passe à deux
+          // colonnes de cartes réduites (cf. .am-collection-grid).
+          <>
+          <style>{`
+            .am-collection-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); justify-items: center; gap: 20px; }
+            .am-collection-item { position: relative; z-index: 0; }
+            .am-collection-item:hover { z-index: 30; }
+            @media (max-width: 600px) {
+              .am-collection-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 6px; }
+              .am-collection-item > * { zoom: 0.6; }
+            }
+          `}</style>
+          <VirtuosoGrid
+            useWindowScroll
+            data={displayItems}
+            // Rangées tenues prêtes hors écran : sans cette marge, un défilement
+            // rapide au doigt montrait des cases vides.
+            increaseViewportBy={{ top: 600, bottom: 1200 }}
+            computeItemKey={(_, item) => item.key}
+            listClassName="am-collection-grid"
+            itemClassName="am-collection-item"
+            itemContent={(_, item) => {
               const rarity = item.card.rarity ?? "Commune";
               const isExpert = rarity !== "Commune";
-              // Lift the whole cell above its neighbours on hover so the
-              // 1.5× zoom renders in front of adjacent cards instead of
-              // being clipped by later ones in DOM order. `relative` makes
-              // the z-index actually apply; the inner GameCard's own zoom
-              // z-index is trapped inside this cell otherwise.
-              const hoverLift = "relative z-0 hover:z-30";
-              const animProps =
-                i < 24
-                  ? {
-                      className: `${hoverLift} am-animate-rise`,
-                      style: { animationDelay: `${0.02 * i + 0.05}s` } as const,
-                    }
-                  : { className: hoverLift };
+              // Le survol remonte la cellule (.am-collection-item:hover) pour
+              // que le zoom 1.5× passe devant les cartes voisines.
+              const animProps = {};
               const inner = isExpert ? (
                 <ExpertCardFrame rarity={rarity}>
                   <GameCard
@@ -622,7 +636,7 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
                 // coupe le zoom au survol : la carte se regarde, elle ne se
                 // manipule pas.
                 return (
-                  <div key={item.key} {...animProps} aria-disabled>
+                  <div {...animProps} aria-disabled>
                     <div className="relative">
                       <div className="pointer-events-none opacity-40 grayscale">{inner}</div>
                       <span
@@ -645,7 +659,7 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
               // motif en infobulle. Le brouillon n'apparaît qu'aux admin/testeur.
               if (cardStatusOf(item.card) !== "playable") {
                 return (
-                  <div key={item.key} {...animProps}>
+                  <div {...animProps}>
                     <div className="relative">
                       <div className={estIndisponible(item.card) ? "opacity-50 grayscale" : undefined}>{inner}</div>
                       <CardStatusBadge
@@ -658,9 +672,10 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
                 );
               }
 
-              return <div key={item.key} {...animProps}>{inner}</div>;
-            })}
-          </div>
+              return <div {...animProps}>{inner}</div>;
+            }}
+          />
+          </>
         )}
       </div>
     </div>

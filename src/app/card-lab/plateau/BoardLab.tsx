@@ -16,6 +16,9 @@
 //   ?tactile=1                  simule un pointeur grossier (téléphone, tablette)
 //   ?modale=selection|divination|mulligan   ouvre la modale par-dessus le plateau
 //   ?large=<url>                sa version 21:9 (centre identique à ?image)
+//   ?renvoi=1                   l'ADVERSAIRE a la main et tient une unité « renvoie toutes
+//                               les unités en main » ; la jouer depuis la console :
+//                               __banc.jouerRenvoi()
 import { useEffect } from "react";
 import GameBoard from "@/components/game/GameBoard";
 import { useGameStore } from "@/lib/store/gameStore";
@@ -70,6 +73,18 @@ export default function BoardLab() {
       adversaire.deck.push(unite(i + 200, 2));
     }
     etat.turnStartedAt = Date.now();
+    let renvoi: string | null = null;
+    if (q.get("renvoi")) {
+      const carte = mkInstance(mkCard({
+        name: "Tempête d'essai", mana_cost: 1, attack: 5, health: 5, faction: "Mercenaires", rarity: "Commune", card_type: "creature",
+        capabilities: [{ uid: "cx_0", trigger: "on_play", abilityId: "_composed", effectKind: "immediate", position: 0,
+          composed: { target: { side: "any", count: "all", entity: "unit", location: "board", designation: "automatic" }, content: "bounce", magnitude: { x: 1 } } }],
+      } as unknown as Parameters<typeof mkCard>[0]));
+      adversaire.hand.push(carte);
+      adversaire.mana = adversaire.maxMana = 10;
+      etat.currentPlayerIndex = 1;
+      renvoi = carte.instanceId;
+    }
     // `?modale=` : juge une modale de partie à la taille de la fenêtre.
     const modale = q.get("modale");
     if (modale === "mulligan") {
@@ -99,6 +114,13 @@ export default function BoardLab() {
       boardImageUrl: q.get("image"),
       boardImageWideUrl: q.get("large"),
     });
+    if (renvoi) {
+      const id = renvoi;
+      (window as unknown as { __banc?: unknown }).__banc = {
+        store: useGameStore,
+        jouerRenvoi: () => useGameStore.getState().dispatchAction({ type: "play_card", cardInstanceId: id }),
+      };
+    }
     return () => useGameStore.setState({ gameState: null });
   }, []);
 

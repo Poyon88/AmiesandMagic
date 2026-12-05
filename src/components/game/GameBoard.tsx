@@ -281,7 +281,12 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
   // compacte, zones resserrées — repéré partout ci-dessous par `phone`.
   // Tablette et bureau ne sont pas concernés.
   const coarse = useCoarsePointer();
-  const [phone, setPhone] = useState(false);
+  // Estimation dès le premier rendu (le plateau n'est jamais rendu côté
+  // serveur : il attend l'état de partie) — sans elle, l'illustration du plateau
+  // partait d'abord en version d'origine avant de basculer sur la version
+  // allégée, soit deux téléchargements. La mesure ci-dessous fait foi ensuite.
+  const [phone, setPhone] = useState(() =>
+    typeof window !== "undefined" && window.innerHeight < SEUIL_TELEPHONE_H && window.matchMedia?.("(pointer: coarse)").matches === true);
   const designH = phone ? DESIGN_H_PHONE : DESIGN_H;
   const designW = largeurMin(designH);
   // Vrai quand des bandes entourent encore le canevas (fenêtre plus large
@@ -576,6 +581,15 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
   // couvre le terrain élargi), sinon l'illustration 16:9.
   const boardArtUrl = boardImageWideUrl || boardImageUrl || "/images/battlefield.jpg";
   const boardArtLarge = !!boardImageWideUrl;
+  // Fond flouté des bords : sur téléphone, une copie réduite par l'optimiseur
+  // d'images suffit largement (elle est floutée de 28 px) et évite de
+  // télécharger une seconde fois une illustration de plusieurs mégaoctets.
+  const boardBackdropUrl = phone ? `/_next/image?url=${encodeURIComponent(boardArtUrl)}&w=640&q=75` : boardArtUrl;
+  // Héros en 3D : jamais sur téléphone. Deux contextes WebGL animés en continu
+  // y coûtent trop de mémoire et de batterie pour une figurine de 60 px ; le
+  // portrait 2D prend leur place.
+  const oppEn3D = !phone && !!gameState?.players.find((p) => p.id !== localPlayerId)?.hero.heroDefinition?.glbUrl;
+  const moiEn3D = !phone && !!gameState?.players.find((p) => p.id === localPlayerId)?.hero.heroDefinition?.glbUrl;
   const boardLayout = useGameStore((s) => s.boardLayout);
   const boardGraveyardImageUrl = useGameStore((s) => s.boardGraveyardImageUrl);
   // Téléphone : toujours la disposition compacte (icônes de pioche et de
@@ -1355,7 +1369,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             style={{
               position: "absolute",
               inset: "-6%",
-              backgroundImage: `url("${boardArtUrl}")`,
+              backgroundImage: `url("${boardBackdropUrl}")`,
               backgroundSize: "cover",
               backgroundPosition: "center",
               filter: "blur(28px) brightness(0.6) saturate(1.1)",
@@ -1446,8 +1460,11 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             priority
             className="object-cover select-none pointer-events-none"
             sizes="(min-resolution: 2dppx) 100vw, 100vw"
-            quality={100}
-            unoptimized
+            // Téléphone : l'optimiseur sert une version webp/avif à la taille
+            // de l'écran (certaines illustrations sont des PNG de 9 Mo). Ailleurs
+            // l'original, sans recompression.
+            quality={phone ? 75 : 100}
+            unoptimized={!phone}
             draggable={false}
             // Base brightness lift: the raw board art renders too dark on both
             // Chrome and Firefox, so give the artwork a small always-on brightness
@@ -1584,7 +1601,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             lives in the same corner whether the opponent uses a 3D
             figurine or the legacy portrait. Skipped when a 3D skin is
             set (handled in the Hero3DViewer wrapper instead). */}
-        {!opponent.hero.heroDefinition?.glbUrl && (
+        {!oppEn3D && (
         <div data-colonne-heros-adverse className={`absolute left-[1%] z-20 flex flex-col items-center gap-1 ${phone ? "top-[1%]" : "top-[10%] lg:top-[3%]"}`} style={phone ? { zoom: ZOOM_HEROS_TELEPHONE } : undefined}>
           {/* The visible HeroPowerButton has been removed to mirror the
               3D-hero UX: left-click on the portrait selects the hero
@@ -1624,7 +1641,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             On smaller screens the figurine sits lower (just above the opponent
             creature row) so it doesn't crush the hand-count / mana UI. At lg+
             it snaps back to the top-left corner. */}
-        {opponent.hero.heroDefinition?.glbUrl && (
+        {oppEn3D && (
           <div data-colonne-heros-adverse className={`absolute left-[1%] z-20 flex flex-col items-center gap-1 ${phone ? "top-[1%]" : "top-[10%] lg:top-[3%]"}`} style={phone ? { zoom: ZOOM_HEROS_TELEPHONE } : undefined}>
             <HeroOrbit {...opponentOrbit}>
             <Hero3DViewer
@@ -1936,7 +1953,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             same corner whether the player uses a 3D figurine or the
             legacy portrait. Skipped entirely when a 3D skin is set
             (handled in the Hero3DViewer wrapper instead). */}
-        {!myPlayer.hero.heroDefinition?.glbUrl && (
+        {!moiEn3D && (
         <div className={`absolute right-[1%] z-40 flex flex-col items-center gap-1 ${phone ? "bottom-[19%]" : "bottom-[28%] lg:bottom-[1%]"}`} style={phone ? { zoom: ZOOM_HEROS_TELEPHONE } : undefined}>
           {allAttackButton}
           {/* On desktop the portrait click/double-click drives the power
@@ -1979,7 +1996,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
         {/* ============= PLAYER 3D HERO (bottom-right) =============
             Under lg (< 1024px) the figurine floats above the hand of cards so
             it never collides with them; at lg+ it anchors to the corner. */}
-        {myPlayer.hero.heroDefinition?.glbUrl && (
+        {moiEn3D && (
           <div className={`absolute right-[1%] z-40 flex flex-col items-center gap-1 ${phone ? "bottom-[19%]" : "bottom-[28%] lg:bottom-[1%]"}`} style={phone ? { zoom: ZOOM_HEROS_TELEPHONE } : undefined}>
             {allAttackButton}
             <HeroOrbit {...myOrbit}>

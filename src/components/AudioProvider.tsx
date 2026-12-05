@@ -127,21 +127,19 @@ export default function AudioProvider() {
   useEffect(() => {
     if (userHasInteracted) return;
 
+    // `touchend` et non `touchstart` : sur iPhone, seul le RELÂCHER du doigt
+    // (ou le clic) autorise la lecture audio. Amorcé au `touchstart`, le jeu se
+    // croyait débloqué alors que Safari refusait encore la première lecture —
+    // la musique restait muette jusqu'au changement de piste suivant.
+    const evenements = ["click", "keydown", "touchend"] as const;
     const unlock = () => {
       setUserHasInteracted();
-      document.removeEventListener("click", unlock);
-      document.removeEventListener("keydown", unlock);
-      document.removeEventListener("touchstart", unlock);
+      for (const e of evenements) document.removeEventListener(e, unlock);
     };
-
-    document.addEventListener("click", unlock, { once: true });
-    document.addEventListener("keydown", unlock, { once: true });
-    document.addEventListener("touchstart", unlock, { once: true });
+    for (const e of evenements) document.addEventListener(e, unlock, { once: true });
 
     return () => {
-      document.removeEventListener("click", unlock);
-      document.removeEventListener("keydown", unlock);
-      document.removeEventListener("touchstart", unlock);
+      for (const e of evenements) document.removeEventListener(e, unlock);
     };
   }, [userHasInteracted, setUserHasInteracted]);
 

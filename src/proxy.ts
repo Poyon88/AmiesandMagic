@@ -80,6 +80,6 @@ export const config = {
   // précisément celui que la mesure d'audience doit compter — était renvoyé
   // vers /login au chargement du script.
   matcher: [
-    "/((?!_next/static|_next/image|_vercel|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|mp4)$).*)",
+    "/((?!_next/static|_next/image|_vercel|favicon.ico|manifest.webmanifest|.*\\.(?:svg|png|jpg|jpeg|gif|webp|mp4)$).*)",
   ],
 };

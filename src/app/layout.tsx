@@ -56,6 +56,10 @@ export const metadata: Metadata = {
   other: { google: "notranslate" },
   title: "Armies of Legends",
   description: "A fantasy collectible card game",
+  // Jeu ajouté à l'écran d'accueil d'un iPhone : s'ouvre sans la barre Safari,
+  // la barre d'état posée par-dessus le fond (cf. src/app/manifest.ts).
+  appleWebApp: { capable: true, title: "Armies of Legends", statusBarStyle: "black-translucent" },
+  icons: { apple: "/icone-app/180.png" },
 };
 
 export default async function RootLayout({
