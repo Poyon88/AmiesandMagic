@@ -36,6 +36,34 @@ const STYLE = {
   button: { padding: "6px 20px", borderRadius: 6, border: "none", background: "#333", color: "#fff", fontSize: 10, fontFamily: "'Cinzel',serif", fontWeight: 700, cursor: "pointer" } as React.CSSProperties,
 };
 
+/** Redimensionne une image importée et la rend en WebP. On monte à 1600 px
+ *  pour que le dos reste net en main, même sur un écran à 2× DPR. */
+function preparerImage(file: File): Promise<{ base64: string; mimeType: string; dataUrl: string }> {
+  return new Promise((resolve, reject) => {
+    const img = new window.Image();
+    img.onload = () => {
+      const MAX_DIM = 1600;
+      let { width, height } = img;
+      if (width > MAX_DIM || height > MAX_DIM) {
+        const ratio = Math.min(MAX_DIM / width, MAX_DIM / height);
+        width = Math.round(width * ratio);
+        height = Math.round(height * ratio);
+      }
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d")!;
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(img, 0, 0, width, height);
+      const dataUrl = canvas.toDataURL("image/webp", 0.95);
+      resolve({ base64: dataUrl.split(",")[1], mimeType: "image/webp", dataUrl });
+    };
+    img.onerror = () => reject(new Error("Image illisible"));
+    img.src = URL.createObjectURL(file);
+  });
+}
+
 export default function CardBackManager() {
   const [cardBacks, setCardBacks] = useState<CardBack[]>([]);
   const [loading, setLoading] = useState(true);
@@ -46,6 +74,7 @@ export default function CardBackManager() {
   const [newRarity, setNewRarity] = useState<string>("Commune");
   const [newFaction, setNewFaction] = useState<string>("");
   const [newClan, setNewClan] = useState<string>("");
+  const [replacingId, setReplacingId] = useState<number | null>(null);
   const [newMaxPrints, setNewMaxPrints] = useState<number | null>(null);
   const [newIsDefault, setNewIsDefault] = useState(false);
   // « Du mois » (abonnement) : mois de l'édition, ou "" pour un élément normal.
@@ -69,34 +98,30 @@ export default function CardBackManager() {
 
   useEffect(() => { load(); }, [load]);
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    const image = await preparerImage(file);
+    setNewImage({ base64: image.base64, mimeType: image.mimeType });
+    setNewImagePreview(image.dataUrl);
+  };
 
-    const img = new window.Image();
-    img.onload = () => {
-      // Upload at higher resolution so even at 2× DPR the in-hand card back
-      // stays crisp. Previously capped at 1024px — bumped to 1600px wide.
-      const MAX_DIM = 1600;
-      let { width, height } = img;
-      if (width > MAX_DIM || height > MAX_DIM) {
-        const ratio = Math.min(MAX_DIM / width, MAX_DIM / height);
-        width = Math.round(width * ratio);
-        height = Math.round(height * ratio);
-      }
-      const canvas = document.createElement("canvas");
-      canvas.width = width;
-      canvas.height = height;
-      const ctx = canvas.getContext("2d")!;
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = "high";
-      ctx.drawImage(img, 0, 0, width, height);
-      const dataUrl = canvas.toDataURL("image/webp", 0.95);
-      const base64 = dataUrl.split(",")[1];
-      setNewImage({ base64, mimeType: "image/webp" });
-      setNewImagePreview(dataUrl);
-    };
-    img.src = URL.createObjectURL(file);
+  /** Remplace l'image d'un dos existant. */
+  const handleReplaceImage = async (cb: CardBack, file: File | undefined) => {
+    if (!file) return;
+    setReplacingId(cb.id);
+    try {
+      const image = await preparerImage(file);
+      await handleUpdateField(cb, { imageBase64: image.base64, imageMimeType: image.mimeType });
+    } finally {
+      setReplacingId(null);
+    }
+  };
+
+  /** Enregistre le nom saisi, s'il a changé et n'est pas vide. */
+  const handleRename = (cb: CardBack, valeur: string) => {
+    const nom = valeur.trim();
+    if (nom && nom !== cb.name) handleUpdateField(cb, { name: nom });
   };
 
   const handleAdd = async () => {
@@ -358,14 +383,41 @@ export default function CardBackManager() {
       {cardBacks.map((cb) => (
         <div key={cb.id} style={STYLE.card}>
           <div style={{ display: "flex", gap: 14, alignItems: "flex-start" }}>
-            <img
-              src={cb.image_url}
-              alt={cb.name}
-              style={{ width: 90, height: 126, objectFit: "cover", borderRadius: 6, border: "1px solid #e0e0e0", flexShrink: 0 }}
-            />
+            <div style={{ flexShrink: 0, width: 90 }}>
+              <img
+                src={cb.image_url}
+                alt={cb.name}
+                style={{ width: 90, height: 126, objectFit: "cover", borderRadius: 6, border: "1px solid #e0e0e0", opacity: replacingId === cb.id ? 0.4 : 1 }}
+              />
+              <label style={{ display: "block", marginTop: 4, fontSize: 10, textAlign: "center", color: "#555", cursor: "pointer", textDecoration: "underline" }}>
+                {replacingId === cb.id ? "Envoi…" : "Changer l'image"}
+                <input
+                  type="file"
+                  accept="image/*"
+                  disabled={replacingId === cb.id}
+                  onChange={(e) => { handleReplaceImage(cb, e.target.files?.[0]); e.target.value = ""; }}
+                  style={{ display: "none" }}
+                />
+              </label>
+            </div>
             <div style={{ flex: 1 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
-                <h3 style={{ ...STYLE.title, margin: 0 }}>{cb.name}</h3>
+                {/* Nom modifiable : enregistré en quittant le champ ou sur Entrée.
+                    La clé le réinitialise quand le nom change en base. */}
+                <input
+                  key={cb.name}
+                  defaultValue={cb.name}
+                  aria-label="Nom du dos"
+                  title="Cliquez pour renommer"
+                  onBlur={(e) => { handleRename(cb, e.target.value); if (!e.target.value.trim()) e.target.value = cb.name; }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") e.currentTarget.blur();
+                    if (e.key === "Escape") { e.currentTarget.value = cb.name; e.currentTarget.blur(); }
+                  }}
+                  style={{ ...STYLE.title, margin: 0, flex: 1, minWidth: 120, padding: "2px 6px", border: "1px solid transparent", borderRadius: 4, background: "transparent" }}
+                  onFocus={(e) => { e.currentTarget.style.borderColor = "#ccc"; e.currentTarget.style.background = "#fff"; }}
+                  onBlurCapture={(e) => { e.currentTarget.style.borderColor = "transparent"; e.currentTarget.style.background = "transparent"; }}
+                />
                 <span style={{
                   ...STYLE.badge,
                   background: cb.is_active ? "#e8f5e9" : "#fde8e8",
