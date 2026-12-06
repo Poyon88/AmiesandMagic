@@ -52,6 +52,9 @@ export default async function PlayPage() {
   const validDecks = (decks ?? [])
     .filter((deck) => !objets.has(deck.id as number) && !indisponibles.has(deck.id as number))
     .filter((deck) => !formatEstFerme(deck.format_id as number | null, formatsConnus, false))
+    // Un deck dont le héros a été repris (lot d'abonnement remboursé) n'a plus
+    // de héros : il ne se lance pas tant que le joueur n'en a pas choisi un.
+    .filter((deck) => deck.hero_id != null)
     .map((deck) => ({
       ...deck,
       cardCount: (deck.deck_cards as { quantity: number }[]).reduce(

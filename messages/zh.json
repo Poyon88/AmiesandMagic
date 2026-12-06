@@ -3606,6 +3606,8 @@
     "cards_count_label": "{count}/{size} 张牌",
     "valid_suffix": " （有效）",
     "edit": "编辑",
+    "format_unavailable": "当前不可用",
+    "format_unavailable_hint": "该赛制当前不可用:你可以先创建卡组,但需等到该赛制开放后才能使用。",
     "confirm": "确认",
     "delete": "删除",
     "admire_your_armies": "欣赏你的军队",
@@ -3633,9 +3635,7 @@
     "unplayable_badge": "缺少 {count} 张卡牌",
     "items_badge": "包含{count, plural, one {# 个物品} other {# 个物品}} — 待移除",
     "unplayable_reason": "此卡组包含你已不再拥有的阵营卡牌：{factions}。卡组保持完整——重新获得该阵营即可继续使用。",
-    "unplayable_rebuy": "前往商店购买",
-    "format_unavailable": "当前不可用",
-    "format_unavailable_hint": "该赛制当前不可用:你可以先创建卡组,但需等到该赛制开放后才能使用。"
+    "unplayable_rebuy": "前往商店购买"
   },
   "cardBacks": {
     "eyebrow": "展示你的风格",
@@ -3915,7 +3915,8 @@
     "email_waiver": "付款前，您已要求将本次购买立即计入您的账户，并确认一旦到账即丧失14天的撤回权。所购内容已到账。",
     "email_contact": "对本次购买有疑问？请写信至 {email}。",
     "email_product_gold": "金币：{count}",
-    "email_product_tickets": "锦标赛门票：{count}"
+    "email_product_tickets": "锦标赛门票：{count}",
+    "email_product_subscription": "您的月度订阅({gold} 金币、{tickets} 张锦标赛门票及当月版本)"
   },
   "shop": {
     "forge_eyebrow": "精华",
@@ -3986,7 +3987,22 @@
     "pack_gold_pack_xl": "宝箱",
     "pack_ticket_pack_s": "单张门票",
     "pack_ticket_pack_m": "5 张套票",
-    "pack_ticket_pack_l": "12 张套票"
+    "pack_ticket_pack_l": "12 张套票",
+    "sub_eyebrow": "订阅",
+    "sub_title": "当月版本",
+    "sub_subtitle": "每月一位专属英雄、一块专属棋盘和一款专属卡背,仅限订阅者获得,并附赠锦标赛门票和金币。",
+    "sub_edition": "{month}版",
+    "sub_item_hero": "英雄",
+    "sub_item_board": "棋盘",
+    "sub_item_card_back": "卡背",
+    "sub_line_edition": "当月版本:一位罕见英雄、一块棋盘和一款卡背,仅限本月订阅者获得,日后绝不再发放。",
+    "sub_line_tickets": "每次付款获得 {count, plural, other {# 张锦标赛门票}}。",
+    "sub_line_gold": "每次付款获得 {gold} <coin></coin>,连续订阅每满一个季度,额外 +{step}。",
+    "sub_price": "每月 {price}",
+    "sub_cta": "立即订阅",
+    "sub_manage": "管理我的订阅",
+    "sub_already": "您已订阅。",
+    "sub_note": "无需长期绑定:可随时取消,取消将在已付费月份结束时生效。已获得的内容将继续保留。付款由 Stripe 处理:Armies of Legends 不会接触任何银行数据。"
   },
   "account": {
     "eyebrow": "账户",
@@ -4037,6 +4053,29 @@
     "lots_none": "暂无有效批次。参加锦标赛可获得市场积分。",
     "lots_expired_recent": "近期已过期",
     "history": "历史记录",
-    "history_empty": "暂无任何变动。"
+    "history_empty": "暂无任何变动。",
+    "item_subscription": "月度订阅",
+    "sub_title": "我的订阅",
+    "sub_subtitle": "您的月度订阅及已收到的奖励。",
+    "sub_welcome": "谢谢!您的订阅已登记。付款确认后,您将立即收到第一份奖励,通常不到一分钟:若尚未显示,请刷新此页面。",
+    "sub_state_active": "订阅进行中",
+    "sub_state_past_due": "付款待处理",
+    "sub_state_none": "您尚未订阅。",
+    "sub_past_due_hint": "您的上次扣款被拒绝。请更新支付方式:我们将再次尝试扣款,在此期间您的订阅时长将予以保留。",
+    "sub_months": "{count, plural, =0 {即将迎来第一个月} other {已连续订阅 # 个月}}",
+    "sub_renews_on": "下次扣款日期:{date}。",
+    "sub_ends_on": "已申请取消:您的订阅将于 {date} 结束。",
+    "sub_next_gold": "下次奖励:{gold} <coin></coin>",
+    "sub_manage": "管理我的订阅",
+    "sub_portal_error": "无法打开管理页面。",
+    "sub_see_offer": "查看订阅方案",
+    "sub_col_month": "月份",
+    "sub_col_lot": "奖励",
+    "sub_col_edition": "版本",
+    "sub_lot": "{gold} <coin></coin> · {tickets, plural, other {# 张门票}}",
+    "sub_edition_delivered": "已发放",
+    "sub_edition_pending": "等待发布",
+    "sub_edition_none": "本月已领取",
+    "sub_edition_revoked": "奖励已收回(已退款)"
   }
 }

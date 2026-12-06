@@ -3606,6 +3606,8 @@
     "cards_count_label": "{count}/{size} kart",
     "valid_suffix": " (Poprawna)",
     "edit": "Edytuj",
+    "format_unavailable": "obecnie niedostępny",
+    "format_unavailable_hint": "Ten format jest obecnie niedostępny: możesz stworzyć talię, ale będzie można nią zagrać dopiero po otwarciu formatu.",
     "confirm": "Potwierdź",
     "delete": "Usuń",
     "admire_your_armies": "Podziwiaj swoje armie",
@@ -3633,9 +3635,7 @@
     "unplayable_badge": "Brakujące karty: {count}",
     "items_badge": "Zawiera {count, plural, one {# przedmiot} few {# przedmioty} many {# przedmiotów} other {# przedmiotu}} — do usunięcia",
     "unplayable_reason": "Ta talia zawiera karty frakcji, których już nie posiadasz: {factions}. Pozostaje nienaruszona — odzyskaj frakcję, aby znów nią zagrać.",
-    "unplayable_rebuy": "Odzyskaj w sklepie",
-    "format_unavailable": "obecnie niedostępny",
-    "format_unavailable_hint": "Ten format jest obecnie niedostępny: możesz stworzyć talię, ale będzie można nią zagrać dopiero po otwarciu formatu."
+    "unplayable_rebuy": "Odzyskaj w sklepie"
   },
   "cardBacks": {
     "eyebrow": "Pokaż swój styl",
@@ -3915,7 +3915,8 @@
     "email_waiver": "Przed zapłatą zażądałeś(-aś) natychmiastowego dostarczenia tego zakupu na swoje konto i przyjąłeś(-aś) do wiadomości, że z chwilą jego dostarczenia tracisz 14-dniowe prawo odstąpienia od umowy. Zakup został dostarczony.",
     "email_contact": "Masz pytanie dotyczące tego zakupu? Napisz do nas: {email}.",
     "email_product_gold": "złote monety: {count}",
-    "email_product_tickets": "bilety turniejowe: {count}"
+    "email_product_tickets": "bilety turniejowe: {count}",
+    "email_product_subscription": "Twoja miesięczna subskrypcja ({gold} sztuk złota, {tickets} biletów turniejowych i edycja miesiąca)"
   },
   "shop": {
     "forge_eyebrow": "Esencja",
@@ -3986,7 +3987,22 @@
     "pack_gold_pack_xl": "Skrzynia",
     "pack_ticket_pack_s": "Pojedynczy bilet",
     "pack_ticket_pack_m": "Karnet na 5",
-    "pack_ticket_pack_l": "Karnet na 12"
+    "pack_ticket_pack_l": "Karnet na 12",
+    "sub_eyebrow": "Subskrypcja",
+    "sub_title": "Edycja miesiąca",
+    "sub_subtitle": "Co miesiąc bohater, plansza i rewers karty dostępne tylko dla subskrybentów, a do tego bilety turniejowe i sztuki złota.",
+    "sub_edition": "Edycja: {month}",
+    "sub_item_hero": "Bohater",
+    "sub_item_board": "Plansza",
+    "sub_item_card_back": "Rewers karty",
+    "sub_line_edition": "Edycja miesiąca: niepospolity bohater, plansza i rewers karty, dostępne tylko dla subskrybentów z danego miesiąca i nigdy nie wydawane ponownie.",
+    "sub_line_tickets": "{count, plural, one {# bilet turniejowy} few {# bilety turniejowe} many {# biletów turniejowych} other {# biletu turniejowego}} przy każdej płatności.",
+    "sub_line_gold": "{gold} <coin></coin> przy każdej płatności, a potem +{step} za każdy kwartał nieprzerwanej subskrypcji.",
+    "sub_price": "{price} miesięcznie",
+    "sub_cta": "Subskrybuj",
+    "sub_manage": "Zarządzaj subskrypcją",
+    "sub_already": "Już masz subskrypcję.",
+    "sub_note": "Bez zobowiązań: możesz zrezygnować w dowolnej chwili, ze skutkiem na koniec opłaconego miesiąca. To, co otrzymałeś, zostaje u ciebie. Płatność obsługuje Stripe: żadne dane bankowe nie przechodzą przez Armies of Legends."
   },
   "account": {
     "eyebrow": "Konto",
@@ -4037,6 +4053,29 @@
     "lots_none": "Brak aktywnych pul. Za turnieje otrzymuje się kredyty rynkowe.",
     "lots_expired_recent": "Niedawno wygasłe",
     "history": "Historia",
-    "history_empty": "Na razie brak operacji."
+    "history_empty": "Na razie brak operacji.",
+    "item_subscription": "Subskrypcja miesięczna",
+    "sub_title": "Moja subskrypcja",
+    "sub_subtitle": "Twoja miesięczna subskrypcja i otrzymane nagrody.",
+    "sub_welcome": "Dziękujemy! Twoja subskrypcja została zapisana. Pierwsza paczka pojawi się zaraz po potwierdzeniu płatności, zwykle w mniej niż minutę: jeśli jeszcze jej nie widać, odśwież stronę.",
+    "sub_state_active": "Subskrypcja aktywna",
+    "sub_state_past_due": "Płatność oczekuje",
+    "sub_state_none": "Nie masz subskrypcji.",
+    "sub_past_due_hint": "Ostatnie pobranie opłaty zostało odrzucone. Zaktualizuj metodę płatności: zostanie podjęta kolejna próba, a twój staż do tego czasu zostaje zachowany.",
+    "sub_months": "{count, plural, =0 {Pierwszy miesiąc wkrótce} one {# miesiąc nieprzerwanej subskrypcji} few {# miesiące nieprzerwanej subskrypcji} many {# miesięcy nieprzerwanej subskrypcji} other {# miesiąca nieprzerwanej subskrypcji}}",
+    "sub_renews_on": "Następne pobranie opłaty: {date}.",
+    "sub_ends_on": "Zgłoszono rezygnację: subskrypcja wygasa {date}.",
+    "sub_next_gold": "Następna paczka: {gold} <coin></coin>",
+    "sub_manage": "Zarządzaj subskrypcją",
+    "sub_portal_error": "Nie udało się otworzyć portalu zarządzania.",
+    "sub_see_offer": "Zobacz ofertę subskrypcji",
+    "sub_col_month": "Miesiąc",
+    "sub_col_lot": "Paczka",
+    "sub_col_edition": "Edycja",
+    "sub_lot": "{gold} <coin></coin> · {tickets, plural, one {# bilet} few {# bilety} many {# biletów} other {# biletu}}",
+    "sub_edition_delivered": "Dostarczona",
+    "sub_edition_pending": "Oczekuje na wydanie",
+    "sub_edition_none": "Już odebrana w tym miesiącu",
+    "sub_edition_revoked": "Paczka odebrana (zwrócono pieniądze)"
   }
 }

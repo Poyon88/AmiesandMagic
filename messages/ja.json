@@ -3606,6 +3606,8 @@
     "cards_count_label": "{count}/{size} 枚",
     "valid_suffix": " （有効）",
     "edit": "編集",
+    "format_unavailable": "現在利用できません",
+    "format_unavailable_hint": "このフォーマットは現在利用できません。デッキは作成できますが、プレイできるのはフォーマットの開放後になります。",
     "confirm": "確認",
     "delete": "削除",
     "admire_your_armies": "自分の軍を眺めよう",
@@ -3633,9 +3635,7 @@
     "unplayable_badge": "{count}枚のカードが不足",
     "items_badge": "{count, plural, other {#個}}のアイテムを含む — 削除が必要",
     "unplayable_reason": "このデッキには、もう所持していないファクション（{factions}）のカードが含まれています。デッキ自体はそのまま保持されます — 再びプレイするにはファクションを再入手してください。",
-    "unplayable_rebuy": "ショップで入手する",
-    "format_unavailable": "現在利用できません",
-    "format_unavailable_hint": "このフォーマットは現在利用できません。デッキは作成できますが、プレイできるのはフォーマットの開放後になります。"
+    "unplayable_rebuy": "ショップで入手する"
   },
   "cardBacks": {
     "eyebrow": "スタイルを見せよう",
@@ -3915,7 +3915,8 @@
     "email_waiver": "お支払いの前に、この購入分をただちにアカウントへ付与するよう求め、付与された時点で14日間の撤回権を失うことを承諾されました。購入分は付与済みです。",
     "email_contact": "このご購入についてのお問い合わせは {email} までご連絡ください。",
     "email_product_gold": "ゴールドコイン：{count}",
-    "email_product_tickets": "トーナメントチケット：{count}"
+    "email_product_tickets": "トーナメントチケット：{count}",
+    "email_product_subscription": "月額サブスクリプション({gold}ゴールド、トーナメントチケット{tickets}枚、今月のエディション)"
   },
   "shop": {
     "forge_eyebrow": "エッセンス",
@@ -3986,7 +3987,22 @@
     "pack_gold_pack_xl": "宝箱",
     "pack_ticket_pack_s": "チケット1枚",
     "pack_ticket_pack_m": "5枚つづり",
-    "pack_ticket_pack_l": "12枚つづり"
+    "pack_ticket_pack_l": "12枚つづり",
+    "sub_eyebrow": "サブスクリプション",
+    "sub_title": "今月のエディション",
+    "sub_subtitle": "毎月、購読者限定のヒーロー・ボード・カード裏面が手に入り、トーナメントチケットとゴールドも付いてきます。",
+    "sub_edition": "{month}のエディション",
+    "sub_item_hero": "ヒーロー",
+    "sub_item_board": "ボード",
+    "sub_item_card_back": "カード裏面",
+    "sub_line_edition": "今月のエディション:アンコモンのヒーロー、ボード、カード裏面。今月の購読者限定で、再配布は一切ありません。",
+    "sub_line_tickets": "{count, plural, one {トーナメントチケット#枚} other {トーナメントチケット#枚}}を毎回のお支払いごとに付与。",
+    "sub_line_gold": "毎回のお支払いごとに{gold} <coin></coin>。継続して購読すると3か月ごとに+{step}。",
+    "sub_price": "月額{price}",
+    "sub_cta": "購読する",
+    "sub_manage": "サブスクリプションを管理",
+    "sub_already": "すでに購読しています。",
+    "sub_note": "契約の縛りなし:いつでも解約でき、支払い済みの月の終了時に反映されます。すでに受け取った内容はそのままお手元に残ります。お支払いはStripeが処理し、銀行情報がArmies of Legendsを経由することは一切ありません。"
   },
   "account": {
     "eyebrow": "アカウント",
@@ -4037,6 +4053,29 @@
     "lots_none": "有効なロットはありません。トーナメントでマーケットクレジットを獲得できます。",
     "lots_expired_recent": "最近期限切れ",
     "history": "履歴",
-    "history_empty": "まだ履歴はありません。"
+    "history_empty": "まだ履歴はありません。",
+    "item_subscription": "月額サブスクリプション",
+    "sub_title": "マイサブスクリプション",
+    "sub_subtitle": "月額サブスクリプションと受け取ったセットです。",
+    "sub_welcome": "ありがとうございます!サブスクリプションを登録しました。最初のセットは支払いの確認後、通常1分以内に届きます。まだ表示されない場合は、このページを再読み込みしてください。",
+    "sub_state_active": "購読中",
+    "sub_state_past_due": "支払い待ち",
+    "sub_state_none": "購読していません。",
+    "sub_past_due_hint": "前回の引き落としが拒否されました。お支払い方法を更新してください。再度引き落としが行われ、それまで継続期間は保持されます。",
+    "sub_months": "{count, plural, =0 {初月はこれから} one {継続購読#か月} other {継続購読#か月}}",
+    "sub_renews_on": "次回の引き落としは{date}です。",
+    "sub_ends_on": "解約が申請されました。サブスクリプションは{date}に終了します。",
+    "sub_next_gold": "次回のセット:{gold} <coin></coin>",
+    "sub_manage": "サブスクリプションを管理",
+    "sub_portal_error": "管理ポータルを開けませんでした。",
+    "sub_see_offer": "サブスクリプションのご案内を見る",
+    "sub_col_month": "月",
+    "sub_col_lot": "セット",
+    "sub_col_edition": "エディション",
+    "sub_lot": "{gold} <coin></coin> · {tickets, plural, one {#枚のチケット} other {#枚のチケット}}",
+    "sub_edition_delivered": "配布済み",
+    "sub_edition_pending": "リリース待ち",
+    "sub_edition_none": "今月はすでに受け取り済み",
+    "sub_edition_revoked": "セット回収済み(返金済み)"
   }
 }

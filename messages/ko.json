@@ -3606,6 +3606,8 @@
     "cards_count_label": "카드 {count}/{size}장",
     "valid_suffix": " (유효)",
     "edit": "수정",
+    "format_unavailable": "현재 이용 불가",
+    "format_unavailable_hint": "이 포맷은 현재 이용할 수 없습니다. 덱은 만들 수 있지만, 포맷이 열려야 플레이할 수 있습니다.",
     "confirm": "확인",
     "delete": "삭제",
     "admire_your_armies": "군대를 감상하라",
@@ -3633,9 +3635,7 @@
     "unplayable_badge": "부족한 카드 {count}장",
     "items_badge": "{count, plural, one {아이템 #개 포함} other {아이템 #개 포함}} — 제거 필요",
     "unplayable_reason": "이 덱에는 더 이상 보유하지 않은 진영의 카드가 포함되어 있습니다: {factions}. 덱은 그대로 유지되며, 해당 진영을 되찾으면 다시 사용할 수 있습니다.",
-    "unplayable_rebuy": "상점에서 되찾기",
-    "format_unavailable": "현재 이용 불가",
-    "format_unavailable_hint": "이 포맷은 현재 이용할 수 없습니다. 덱은 만들 수 있지만, 포맷이 열려야 플레이할 수 있습니다."
+    "unplayable_rebuy": "상점에서 되찾기"
   },
   "cardBacks": {
     "eyebrow": "나만의 스타일을 뽐내세요",
@@ -3915,7 +3915,8 @@
     "email_waiver": "결제 전에 이 구매 상품을 즉시 계정에 지급해 줄 것을 요청하셨고, 지급되는 즉시 14일의 청약철회권을 잃는다는 점을 확인하셨습니다. 구매 상품은 지급되었습니다.",
     "email_contact": "이 구매에 대해 문의가 있으신가요? {email}로 연락해 주세요.",
     "email_product_gold": "골드 코인: {count}",
-    "email_product_tickets": "토너먼트 티켓: {count}"
+    "email_product_tickets": "토너먼트 티켓: {count}",
+    "email_product_subscription": "월간 구독({gold}골드, 토너먼트 티켓 {tickets}장, 이달의 에디션)"
   },
   "shop": {
     "forge_eyebrow": "에센스",
@@ -3986,7 +3987,22 @@
     "pack_gold_pack_xl": "상자",
     "pack_ticket_pack_s": "티켓 1장",
     "pack_ticket_pack_m": "5장 묶음",
-    "pack_ticket_pack_l": "12장 묶음"
+    "pack_ticket_pack_l": "12장 묶음",
+    "sub_eyebrow": "구독",
+    "sub_title": "이달의 에디션",
+    "sub_subtitle": "매달 구독자 전용 영웅, 보드, 카드 뒷면을 토너먼트 티켓과 골드와 함께 받아 보세요.",
+    "sub_edition": "{month} 에디션",
+    "sub_item_hero": "영웅",
+    "sub_item_board": "보드",
+    "sub_item_card_back": "카드 뒷면",
+    "sub_line_edition": "이달의 에디션: 희귀 등급 영웅, 보드, 카드 뒷면을 이번 달 구독자에게만 제공하며 다시 배포하지 않습니다.",
+    "sub_line_tickets": "{count, plural, one {토너먼트 티켓 #장} other {토너먼트 티켓 #장}}을 결제할 때마다 지급됩니다.",
+    "sub_line_gold": "결제할 때마다 {gold} <coin></coin>, 이후 끊김 없이 구독한 분기마다 +{step}.",
+    "sub_price": "월 {price}",
+    "sub_cta": "구독하기",
+    "sub_manage": "내 구독 관리",
+    "sub_already": "이미 구독 중입니다.",
+    "sub_note": "약정 없음: 언제든지 해지할 수 있으며, 결제한 달이 끝날 때 적용됩니다. 이미 받은 보상은 그대로 유지됩니다. 결제는 Stripe에서 처리하며 Armies of Legends는 어떠한 금융 정보도 전달받지 않습니다."
   },
   "account": {
     "eyebrow": "계정",
@@ -4037,6 +4053,29 @@
     "lots_none": "활성 묶음이 없습니다. 토너먼트에서 마켓 크레딧을 얻을 수 있습니다.",
     "lots_expired_recent": "최근 만료됨",
     "history": "내역",
-    "history_empty": "아직 내역이 없습니다."
+    "history_empty": "아직 내역이 없습니다.",
+    "item_subscription": "월간 구독",
+    "sub_title": "내 구독",
+    "sub_subtitle": "월간 구독과 받은 보상 내역입니다.",
+    "sub_welcome": "감사합니다! 구독이 등록되었습니다. 결제가 확인되는 즉시 첫 보상이 지급되며, 보통 1분 이내에 도착합니다. 아직 보이지 않으면 페이지를 새로고침하세요.",
+    "sub_state_active": "구독 중",
+    "sub_state_past_due": "결제 대기 중",
+    "sub_state_none": "구독 중이 아닙니다.",
+    "sub_past_due_hint": "마지막 결제가 거절되었습니다. 결제 수단을 업데이트해 주세요. 결제를 다시 시도하며, 그때까지 구독 기간은 유지됩니다.",
+    "sub_months": "{count, plural, =0 {첫 달 예정} one {#개월 연속 구독} other {#개월 연속 구독}}",
+    "sub_renews_on": "다음 결제일: {date}",
+    "sub_ends_on": "해지가 요청되었습니다. 구독은 {date}에 종료됩니다.",
+    "sub_next_gold": "다음 보상: {gold} <coin></coin>",
+    "sub_manage": "내 구독 관리",
+    "sub_portal_error": "관리 포털을 열 수 없습니다.",
+    "sub_see_offer": "구독 상품 보기",
+    "sub_col_month": "월",
+    "sub_col_lot": "보상",
+    "sub_col_edition": "에디션",
+    "sub_lot": "{gold} <coin></coin> · {tickets, plural, one {티켓 #장} other {티켓 #장}}",
+    "sub_edition_delivered": "지급 완료",
+    "sub_edition_pending": "출시 대기 중",
+    "sub_edition_none": "이번 달 이미 수령함",
+    "sub_edition_revoked": "보상 회수됨(환불)"
   }
 }

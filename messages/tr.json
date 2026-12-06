@@ -3606,6 +3606,8 @@
     "cards_count_label": "{count}/{size} kart",
     "valid_suffix": " (Geçerli)",
     "edit": "Düzenle",
+    "format_unavailable": "şu anda mevcut değil",
+    "format_unavailable_hint": "Bu format şu anda mevcut değil: desteyi oluşturabilirsiniz, ancak yalnızca format açıldığında oynanabilir.",
     "confirm": "Onayla",
     "delete": "Sil",
     "admire_your_armies": "Ordularına hayran kal",
@@ -3633,9 +3635,7 @@
     "unplayable_badge": "{count} eksik kart",
     "items_badge": "{count, plural, one {# eşya} other {# eşya}} içeriyor — çıkarılmalı",
     "unplayable_reason": "Bu deste artık sahip olmadığınız hiziplere ait kartlar içeriyor: {factions}. Deste olduğu gibi duruyor — tekrar oynamak için hizbi geri alın.",
-    "unplayable_rebuy": "Mağazadan geri al",
-    "format_unavailable": "şu anda mevcut değil",
-    "format_unavailable_hint": "Bu format şu anda mevcut değil: desteyi oluşturabilirsiniz, ancak yalnızca format açıldığında oynanabilir."
+    "unplayable_rebuy": "Mağazadan geri al"
   },
   "cardBacks": {
     "eyebrow": "Tarzını sergile",
@@ -3915,7 +3915,8 @@
     "email_waiver": "Ödemeden önce bu satın alımın hesabınıza hemen yüklenmesini talep ettiniz ve yüklendiği anda 14 günlük cayma hakkınızı kaybettiğinizi kabul ettiniz. Satın alım yüklendi.",
     "email_contact": "Bu satın alımla ilgili bir sorunuz mu var? Bize {email} adresinden yazın.",
     "email_product_gold": "altın: {count}",
-    "email_product_tickets": "turnuva bileti: {count}"
+    "email_product_tickets": "turnuva bileti: {count}",
+    "email_product_subscription": "aylık aboneliğiniz ({gold} altın, {tickets} turnuva bileti ve ayın sürümü)"
   },
   "shop": {
     "forge_eyebrow": "Öz",
@@ -3986,7 +3987,22 @@
     "pack_gold_pack_xl": "Sandık",
     "pack_ticket_pack_s": "Tek bilet",
     "pack_ticket_pack_m": "5'li bilet destesi",
-    "pack_ticket_pack_l": "12'li bilet destesi"
+    "pack_ticket_pack_l": "12'li bilet destesi",
+    "sub_eyebrow": "Abonelik",
+    "sub_title": "Ayın Sürümü",
+    "sub_subtitle": "Her ay abonelere özel bir kahraman, bir oyun tahtası ve bir kart arkası; ayrıca turnuva biletleri ve altınlar.",
+    "sub_edition": "{month} Sürümü",
+    "sub_item_hero": "Kahraman",
+    "sub_item_board": "Oyun tahtası",
+    "sub_item_card_back": "Kart arkası",
+    "sub_line_edition": "Ayın sürümü: nadir bir kahraman, bir oyun tahtası ve bir kart arkası; yalnızca bu ayın abonelerine özeldir ve bir daha asla dağıtılmaz.",
+    "sub_line_tickets": "Her ödemede {count, plural, one {# turnuva bileti} other {# turnuva bileti}}.",
+    "sub_line_gold": "Her ödemede {gold} <coin></coin>, ardından kesintisiz abonelikte her çeyrek için +{step}.",
+    "sub_price": "Aylık {price}",
+    "sub_cta": "Abone ol",
+    "sub_manage": "Aboneliğimi yönet",
+    "sub_already": "Zaten abonesiniz.",
+    "sub_note": "Taahhüt yok: istediğiniz zaman iptal edebilirsiniz, iptal ödenen ayın sonunda geçerli olur. Aldıklarınız size ait kalır. Ödeme Stripe tarafından işlenir: Armies of Legends üzerinden hiçbir banka bilgisi geçmez."
   },
   "account": {
     "eyebrow": "Hesap",
@@ -4037,6 +4053,29 @@
     "lots_none": "Aktif lot yok. Turnuvalar pazar kredisi kazandırır.",
     "lots_expired_recent": "Yakın zamanda süresi dolanlar",
     "history": "Geçmiş",
-    "history_empty": "Henüz hiçbir hareket yok."
+    "history_empty": "Henüz hiçbir hareket yok.",
+    "item_subscription": "Aylık abonelik",
+    "sub_title": "Aboneliğim",
+    "sub_subtitle": "Aylık aboneliğiniz ve aldığınız ödüller.",
+    "sub_welcome": "Teşekkürler! Aboneliğiniz kaydedildi. İlk ödülünüz ödeme onaylanır onaylanmaz, genellikle bir dakikadan kısa sürede gelir: henüz görünmüyorsa bu sayfayı yenileyin.",
+    "sub_state_active": "Abonelik devam ediyor",
+    "sub_state_past_due": "Ödeme bekleniyor",
+    "sub_state_none": "Abone değilsiniz.",
+    "sub_past_due_hint": "Son tahsilatınız reddedildi. Ödeme yönteminizi güncelleyin: yeniden denenecek ve o zamana kadar kıdeminiz korunur.",
+    "sub_months": "{count, plural, =0 {İlk ay yakında} one {# ay kesintisiz abonelik} other {# ay kesintisiz abonelik}}",
+    "sub_renews_on": "Sonraki tahsilat: {date}.",
+    "sub_ends_on": "İptal talep edildi: aboneliğiniz {date} tarihinde sona erecek.",
+    "sub_next_gold": "Sonraki ödül: {gold} <coin></coin>",
+    "sub_manage": "Aboneliğimi yönet",
+    "sub_portal_error": "Yönetim portalı açılamadı.",
+    "sub_see_offer": "Abonelik teklifini gör",
+    "sub_col_month": "Ay",
+    "sub_col_lot": "Ödül",
+    "sub_col_edition": "Sürüm",
+    "sub_lot": "{gold} <coin></coin> · {tickets, plural, one {# bilet} other {# bilet}}",
+    "sub_edition_delivered": "Teslim edildi",
+    "sub_edition_pending": "Çıkış bekleniyor",
+    "sub_edition_none": "Bu ay zaten alındı",
+    "sub_edition_revoked": "Ödül geri alındı (iade edildi)"
   }
 }

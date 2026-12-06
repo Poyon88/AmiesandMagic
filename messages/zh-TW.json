@@ -3606,6 +3606,8 @@
     "cards_count_label": "{count}/{size} 張卡牌",
     "valid_suffix": " (有效)",
     "edit": "編輯",
+    "format_unavailable": "目前無法使用",
+    "format_unavailable_hint": "此賽制目前尚未開放:你可以先建立牌組,但需等到賽制開放後才能使用。",
     "confirm": "確認",
     "delete": "刪除",
     "admire_your_armies": "欣賞你的軍隊",
@@ -3633,9 +3635,7 @@
     "unplayable_badge": "缺少 {count} 張卡牌",
     "items_badge": "包含 {count, plural, one {# 張物品} other {# 張物品}} — 需移除",
     "unplayable_reason": "此牌組包含您已不再擁有的陣營卡牌:{factions}。牌組仍完整保留,取回該陣營即可再次使用。",
-    "unplayable_rebuy": "前往商店取回",
-    "format_unavailable": "目前無法使用",
-    "format_unavailable_hint": "此賽制目前尚未開放:你可以先建立牌組,但需等到賽制開放後才能使用。"
+    "unplayable_rebuy": "前往商店取回"
   },
   "cardBacks": {
     "eyebrow": "展現你的風格",
@@ -3915,7 +3915,8 @@
     "email_waiver": "付款前，您已要求將本次購買立即計入您的帳戶，並確認一旦入帳即喪失14天的撤回權。所購內容已入帳。",
     "email_contact": "對本次購買有疑問？請來信至 {email}。",
     "email_product_gold": "金幣：{count}",
-    "email_product_tickets": "錦標賽門票：{count}"
+    "email_product_tickets": "錦標賽門票：{count}",
+    "email_product_subscription": "您的月度訂閱（{gold} 枚金幣、{tickets} 張錦標賽票券及本月版本）"
   },
   "shop": {
     "forge_eyebrow": "精華",
@@ -3986,7 +3987,22 @@
     "pack_gold_pack_xl": "寶箱",
     "pack_ticket_pack_s": "單張門票",
     "pack_ticket_pack_m": "5 張套票",
-    "pack_ticket_pack_l": "12 張套票"
+    "pack_ticket_pack_l": "12 張套票",
+    "sub_eyebrow": "訂閱",
+    "sub_title": "本月版本",
+    "sub_subtitle": "每月專屬訂閱者的英雄、戰場與卡背，另附錦標賽票券與金幣。",
+    "sub_edition": "{month}版本",
+    "sub_item_hero": "英雄",
+    "sub_item_board": "戰場",
+    "sub_item_card_back": "卡背",
+    "sub_line_edition": "本月版本：一名稀有英雄、一款戰場與一款卡背，僅限本月訂閱者獲得，日後不會再次發放。",
+    "sub_line_tickets": "每次付款可獲得{count, plural, one {# 張錦標賽票券} other {# 張錦標賽票券}}。",
+    "sub_line_gold": "每次付款獲得 {gold} <coin></coin>，連續訂閱每滿一季再額外增加 +{step}。",
+    "sub_price": "每月 {price}",
+    "sub_cta": "立即訂閱",
+    "sub_manage": "管理我的訂閱",
+    "sub_already": "您已訂閱。",
+    "sub_note": "無需綁約：可隨時取消，於已付費的當月結束時生效。已領取的內容仍歸您所有。付款由 Stripe 處理：Armies of Legends 不會經手任何銀行資料。"
   },
   "account": {
     "eyebrow": "帳號",
@@ -4037,6 +4053,29 @@
     "lots_none": "目前沒有有效批次。參加錦標賽可獲得市場點數。",
     "lots_expired_recent": "近期已過期",
     "history": "紀錄",
-    "history_empty": "目前尚無任何異動。"
+    "history_empty": "目前尚無任何異動。",
+    "item_subscription": "月度訂閱",
+    "sub_title": "我的訂閱",
+    "sub_subtitle": "您的月度訂閱與已領取的獎勵。",
+    "sub_welcome": "謝謝！您的訂閱已登記。付款確認後，您將立即收到第一份獎勵，通常不到一分鐘；若尚未顯示，請重新整理此頁面。",
+    "sub_state_active": "訂閱中",
+    "sub_state_past_due": "付款待處理",
+    "sub_state_none": "您尚未訂閱。",
+    "sub_past_due_hint": "您上次的扣款遭拒。請更新付款方式：系統將會重新嘗試扣款，在此之前您的訂閱資歷會保留。",
+    "sub_months": "{count, plural, =0 {即將開始第一個月} one {連續訂閱 # 個月} other {連續訂閱 # 個月}}",
+    "sub_renews_on": "下次扣款日：{date}。",
+    "sub_ends_on": "已申請取消：您的訂閱將於 {date} 結束。",
+    "sub_next_gold": "下一份獎勵：{gold} <coin></coin>",
+    "sub_manage": "管理我的訂閱",
+    "sub_portal_error": "無法開啟管理入口。",
+    "sub_see_offer": "查看訂閱方案",
+    "sub_col_month": "月份",
+    "sub_col_lot": "獎勵",
+    "sub_col_edition": "版本",
+    "sub_lot": "{gold} <coin></coin> · {tickets, plural, one {# 張票券} other {# 張票券}}",
+    "sub_edition_delivered": "已發放",
+    "sub_edition_pending": "等待發行",
+    "sub_edition_none": "本月已領取",
+    "sub_edition_revoked": "獎勵已收回（已退款）"
   }
 }

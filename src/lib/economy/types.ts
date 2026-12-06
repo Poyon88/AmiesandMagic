@@ -8,6 +8,7 @@ export type TransactionType =
   | 'shop_card'
   | 'shop_cosmetic'
   | 'refund'
+  | 'subscription'
   | 'auction_escrow'
   | 'auction_refund'
   | 'auction_sale'

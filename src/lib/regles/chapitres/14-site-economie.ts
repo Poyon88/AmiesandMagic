@@ -4,7 +4,7 @@ import { LIMITED_PRINT_COUNTS, RARITY_MAP } from "@/lib/card-engine/constants";
 import { CREDIT_EXPIRY_ALERT_DAYS, ESSENCE_CRAFT_COST, ESSENCE_CRAFT_HERO_ONE_IN, ESSENCE_CRAFT_ODDS, ESSENCE_DAILY_WIN } from "@/lib/economy/constants";
 import { DELAI_INACTIVITE_MS } from "@/lib/game/match-result";
 import { SUPPORTED_LOCALES } from "@/i18n/config";
-import { CHECKOUT_EXPIRY_MINUTES, GOLD_PACKS, TICKET_PACKS, TICKET_VALIDITY_DAYS } from "@/lib/payments/config";
+import { CHECKOUT_EXPIRY_MINUTES, GOLD_PACKS, SUBSCRIPTION, TICKET_PACKS, TICKET_VALIDITY_DAYS, subscriptionGoldFor } from "@/lib/payments/config";
 import { CREDIT_LIFETIME_DAYS } from "@/lib/tournaments/config";
 import { ECONOMIE } from "../economie";
 import type { Chapitre, ContexteLivret } from "../livret";
@@ -46,6 +46,7 @@ Fixés dans le jeu :
 - Bourses de pièces d'or : ${GOLD_PACKS.map((p) => `${p.label} — ${p.gold} pièces d'or pour ${euros(p.displayPriceCents)}`).join(" ; ")}. Le prix facturé est celui affiché sur la page de paiement.
 - Carnets de tickets de tournoi : ${TICKET_PACKS.map((p) => `${p.tickets} ticket${p.tickets > 1 ? "s" : ""} pour ${euros(p.displayPriceCents)}`).join(" ; ")}.
 - Validité d'un ticket : ${TICKET_VALIDITY_DAYS} jours à partir de l'achat.
+- Abonnement mensuel : ${euros(SUBSCRIPTION.displayPriceCents)} par mois. Chaque lot contient ${SUBSCRIPTION.tickets} tickets de tournoi, l'édition du mois et des pièces d'or : ${subscriptionGoldFor(1)} les trois premiers mois, puis ${SUBSCRIPTION.goldStep} de plus par trimestre d'abonnement ininterrompu (${subscriptionGoldFor(4)} du 4e au 6e mois, ${subscriptionGoldFor(7)} du 7e au 9e, et ainsi de suite).
 - Une session de paiement non terminée expire après ${CHECKOUT_EXPIRY_MINUTES} minutes.
 - Première victoire du jour : ${ESSENCE_DAILY_WIN} essence, une seule fois par jour. Le jour change à minuit en temps universel (UTC).
 - Forge d'essence : ${ESSENCE_CRAFT_COST} essence par forge. Deux tirages : d'abord héros (1 sur ${ESSENCE_CRAFT_HERO_ONE_IN}) ou carte, puis la rareté : ${ESSENCE_CRAFT_ODDS.map((o) => `${o.label} ${o.odds}`).join(" ; ")}.

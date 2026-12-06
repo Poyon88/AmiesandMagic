@@ -12,7 +12,7 @@ import GoldCoin from "@/components/shared/GoldCoin";
 
 interface PaymentRow {
   id: string;
-  type: "tournament_entry" | "gold_pack" | "ticket_pack";
+  type: "tournament_entry" | "gold_pack" | "ticket_pack" | "subscription";
   reference: string | null;
   amount_cents: number;
   currency: string;
@@ -68,6 +68,8 @@ export default function PaymentHistory() {
                   </span>
                 ) : p.type === "ticket_pack" ? (
                   t("item_ticket_pack", { count: p.ticket_amount })
+                ) : p.type === "subscription" ? (
+                  t("item_subscription")
                 ) : (
                   // Chemin historique : plus aucun paiement de ce type n'est créé.
                   t("item_tournament_entry")

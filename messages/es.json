@@ -3606,6 +3606,8 @@
     "cards_count_label": "{count}/{size} cartas",
     "valid_suffix": " (Válido)",
     "edit": "Editar",
+    "format_unavailable": "no disponible actualmente",
+    "format_unavailable_hint": "Este formato no está disponible actualmente: puedes crear el mazo, pero solo se podrá jugar cuando se abra el formato.",
     "confirm": "Confirmar",
     "delete": "Eliminar",
     "admire_your_armies": "Contempla tus ejércitos",
@@ -3633,9 +3635,7 @@
     "unplayable_badge": "{count} carta(s) faltante(s)",
     "items_badge": "Contiene {count, plural, one {# objeto} other {# objetos}} — a retirar",
     "unplayable_reason": "Este deck contiene cartas de facción(es) que ya no posees: {factions}. Permanece intacto: recupera la facción para volver a jugarlo.",
-    "unplayable_rebuy": "Recuperar en la tienda",
-    "format_unavailable": "no disponible actualmente",
-    "format_unavailable_hint": "Este formato no está disponible actualmente: puedes crear el mazo, pero solo se podrá jugar cuando se abra el formato."
+    "unplayable_rebuy": "Recuperar en la tienda"
   },
   "cardBacks": {
     "eyebrow": "Muestra tu estilo",
@@ -3915,7 +3915,8 @@
     "email_waiver": "Antes de pagar, solicitaste que esta compra se abonara de inmediato en tu cuenta y reconociste que pierdes tu derecho de desistimiento de 14 días en cuanto se abone. La compra ha sido abonada.",
     "email_contact": "¿Alguna pregunta sobre esta compra? Escríbenos a {email}.",
     "email_product_gold": "monedas de oro: {count}",
-    "email_product_tickets": "tickets de torneo: {count}"
+    "email_product_tickets": "tickets de torneo: {count}",
+    "email_product_subscription": "su suscripción mensual ({gold} monedas de oro, {tickets} tickets de torneo y la edición del mes)"
   },
   "shop": {
     "forge_eyebrow": "Esencia",
@@ -3986,7 +3987,22 @@
     "pack_gold_pack_xl": "Cofre",
     "pack_ticket_pack_s": "Ticket único",
     "pack_ticket_pack_m": "Pack de 5",
-    "pack_ticket_pack_l": "Pack de 12"
+    "pack_ticket_pack_l": "Pack de 12",
+    "sub_eyebrow": "Suscripción",
+    "sub_title": "La edición del mes",
+    "sub_subtitle": "Cada mes, un héroe, un tablero y un reverso de carta reservados a los suscriptores, con tickets de torneo y monedas de oro.",
+    "sub_edition": "Edición de {month}",
+    "sub_item_hero": "Héroe",
+    "sub_item_board": "Tablero",
+    "sub_item_card_back": "Reverso de carta",
+    "sub_line_edition": "La edición del mes: un héroe poco común, un tablero y un reverso de carta, reservados a los suscriptores de este mes y nunca redistribuidos.",
+    "sub_line_tickets": "{count, plural, one {# ticket de torneo} other {# tickets de torneo}} en cada pago.",
+    "sub_line_gold": "{gold} <coin></coin> en cada pago, y después +{step} por trimestre de suscripción ininterrumpida.",
+    "sub_price": "{price} al mes",
+    "sub_cta": "Suscribirse",
+    "sub_manage": "Gestionar mi suscripción",
+    "sub_already": "Ya estás suscrito.",
+    "sub_note": "Sin compromiso: puedes cancelar en cualquier momento, con efecto al final del mes pagado. Lo que hayas recibido es tuyo para siempre. Pago procesado por Stripe: ningún dato bancario pasa por Armies of Legends."
   },
   "account": {
     "eyebrow": "Cuenta",
@@ -4037,6 +4053,29 @@
     "lots_none": "Ningún lote activo. Los torneos otorgan créditos de mercado.",
     "lots_expired_recent": "Expirados recientemente",
     "history": "Historial",
-    "history_empty": "Aún no hay ningún movimiento."
+    "history_empty": "Aún no hay ningún movimiento.",
+    "item_subscription": "Suscripción mensual",
+    "sub_title": "Mi suscripción",
+    "sub_subtitle": "Tu suscripción mensual y los lotes recibidos.",
+    "sub_welcome": "¡Gracias! Tu suscripción ha quedado registrada. Tu primer lote llegará en cuanto se confirme el pago, normalmente en menos de un minuto: recarga esta página si aún no aparece.",
+    "sub_state_active": "Suscripción activa",
+    "sub_state_past_due": "Pago pendiente",
+    "sub_state_none": "No estás suscrito.",
+    "sub_past_due_hint": "Tu último cobro fue rechazado. Actualiza tu método de pago: se hará un nuevo intento y, mientras tanto, se conserva tu antigüedad.",
+    "sub_months": "{count, plural, =0 {Primer mes próximamente} one {# mes de suscripción ininterrumpida} other {# meses de suscripción ininterrumpida}}",
+    "sub_renews_on": "Próximo cobro el {date}.",
+    "sub_ends_on": "Cancelación solicitada: tu suscripción termina el {date}.",
+    "sub_next_gold": "Próximo lote: {gold} <coin></coin>",
+    "sub_manage": "Gestionar mi suscripción",
+    "sub_portal_error": "No se pudo abrir el portal de gestión.",
+    "sub_see_offer": "Ver la oferta de suscripción",
+    "sub_col_month": "Mes",
+    "sub_col_lot": "Lote",
+    "sub_col_edition": "Edición",
+    "sub_lot": "{gold} <coin></coin> · {tickets, plural, one {# ticket} other {# tickets}}",
+    "sub_edition_delivered": "Entregada",
+    "sub_edition_pending": "Pendiente de lanzamiento",
+    "sub_edition_none": "Ya recibida este mes",
+    "sub_edition_revoked": "Lote retirado (reembolsado)"
   }
 }

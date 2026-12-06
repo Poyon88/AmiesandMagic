@@ -1224,6 +1224,7 @@ Fixés dans le jeu :
 - Bourses de pièces d'or : Petite bourse — 20 pièces d'or pour 1,99 € ; Bourse — 55 pièces d'or pour 4,99 € ; Grande bourse — 120 pièces d'or pour 9,99 € ; Coffre — 500 pièces d'or pour 40,00 €. Le prix facturé est celui affiché sur la page de paiement.
 - Carnets de tickets de tournoi : 1 ticket pour 2,50 € ; 5 tickets pour 11,50 € ; 12 tickets pour 25,00 €.
 - Validité d'un ticket : 365 jours à partir de l'achat.
+- Abonnement mensuel : 14,99 € par mois. Chaque lot contient 4 tickets de tournoi, l'édition du mois et des pièces d'or : 50 les trois premiers mois, puis 10 de plus par trimestre d'abonnement ininterrompu (60 du 4e au 6e mois, 70 du 7e au 9e, et ainsi de suite).
 - Une session de paiement non terminée expire après 30 minutes.
 - Première victoire du jour : 100 essence, une seule fois par jour. Le jour change à minuit en temps universel (UTC).
 - Forge d'essence : 2000 essence par forge. Deux tirages : d'abord héros (1 sur 100) ou carte, puis la rareté : Unique 1 sur 1 000 ; Épique 1 sur 100 ; Rare 1 sur 10 ; Peu Commune le reste.
@@ -1427,6 +1428,25 @@ Réglés par l'équipe du jeu (ils peuvent changer) :
 ### Tickets de tournoi
 - Un ticket de tournoi s'achète en boutique, à l'unité ou par carnet, et se garde jusqu'à sa date de péremption.
 - L'achat de tickets est réservé aux joueurs ayant déclaré avoir l'âge minimum de leur pays, et il est fermé dans certains pays.
+
+### Abonnement mensuel
+- L'abonnement se souscrit dans la boutique. Il n'y est proposé que lorsque l'édition du mois en cours est sortie : s'il n'apparaît pas dans la boutique, il n'est pas en vente.
+- Il est réservé aux joueurs ayant déclaré avoir l'âge minimum de leur pays, et n'est vendu que dans les pays où l'achat de pièces d'or et les tickets de tournoi sont tous deux ouverts.
+- Un joueur ne peut avoir qu'un seul abonnement en cours.
+- Chaque paiement réussi livre un lot : des pièces d'or, des tickets de tournoi et l'édition du mois. Le lot arrive quand le paiement est confirmé, à la souscription puis à chaque échéance mensuelle.
+- L'édition du mois réunit un héros peu commun, un plateau et un dos de carte de la même faction. Elle est la même pour tous les abonnés.
+- L'édition reçue est celle du mois calendaire du paiement, à l'heure de Paris.
+- Une édition n'est donnée qu'aux abonnés qui paient ce mois-là : elle ne s'obtient ni à la forge d'essence, ni aux enchères, ni plus tard.
+- Les exemplaires d'une édition sont numérotés dans l'ordre d'arrivée, sans limite de nombre, et ne se vendent pas aux enchères.
+- Un joueur ne reçoit qu'une fois l'édition d'un mois : s'il paie deux fois le même mois (résiliation puis nouvel abonnement), le second paiement donne les pièces d'or et les tickets, pas une seconde édition.
+- Si l'édition du mois n'est pas encore sortie au moment d'une échéance, les pièces d'or et les tickets sont crédités tout de suite et l'édition est livrée automatiquement à sa sortie.
+- L'or du lot augmente tous les trois mois d'abonnement ininterrompu, sans plafond.
+- L'ancienneté se compte en paiements successifs d'un même abonnement : elle repart de zéro si l'abonnement se termine, même si le joueur se réabonne ensuite.
+- Un prélèvement refusé ne termine pas l'abonnement tout de suite : de nouvelles tentatives sont faites, le joueur en est averti, et son ancienneté est conservée s'il régularise.
+- L'abonnement est sans engagement : il se résilie depuis « Mon abonnement », avec effet à la fin du mois déjà payé. Ce qui a été reçu reste acquis.
+- Les tickets d'un lot ont la même durée de validité que des tickets achetés.
+- Si un mois d'abonnement est remboursé, tout le lot de ce mois est repris : l'or (avec dette s'il a été dépensé), les tickets (avec dette s'ils ont été joués) et l'édition ; l'abonnement prend fin.
+- Un deck qui utilisait le héros, le plateau ou le dos d'une édition reprise les perd ; sans héros, il ne peut plus être lancé tant que le joueur n'en a pas choisi un autre.
 
 ### Tournois — ce qui existe aujourd'hui
 - La page des tournois liste les tournois ouverts ou en cours, avec leur nom, leur type, leur nombre de places et leur date de début.
