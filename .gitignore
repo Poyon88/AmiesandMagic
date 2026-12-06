@@ -69,3 +69,6 @@ Armies-and-Magic-Capacites.pdf
 
 # Rapports de scripts/review-vocab-consistency.mjs
 .i18n-review/
+
+# Impeccable : fiche de décision de la refonte vitrine (travail local)
+.impeccable/decision-payload.json
