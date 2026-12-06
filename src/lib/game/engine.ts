@@ -3159,7 +3159,9 @@ function runComposedCapsForCard(
   // l'appel final ; sans ce drapeau, chaque appel intercalé les reposerait.
   // `apresChaque` : appelé après CHAQUE effet résolu ici — le sort y règle ses
   // morts et leurs râles (settleSpellDeaths), comme après chaque mécanique curée.
-  opts?: { only?: (cap: import("./types").Capability) => boolean; skipEmblems?: boolean; apresChaque?: () => void },
+  opts?: { only?: (cap: import("./types").Capability) => boolean; skipEmblems?: boolean; apresChaque?: () => void;
+    /** Appelé juste avant CHAQUE effet résolu ici (réponses Blessure du sort). */
+    avantChaque?: () => void },
 ): void {
   // Un SORT pose ici ses emblèmes, à sa résolution.
   //
@@ -3213,6 +3215,7 @@ function runComposedCapsForCard(
         { only: (c) => c.uid === cap.uid }));
       continue;
     }
+    opts?.avantChaque?.();
     withComposedMode(triggerToKeywordMode(trigger), () =>
       resolveComposedEffect(cap.composed!, source, owner, opponent, chosen, trigger === "spell_resolution",
         { trigger, capUid: cap.uid, sourceCard: card }));
@@ -7826,7 +7829,8 @@ function resolveSpellCardCorps(
       Math.min(cap.position ?? Number.POSITIVE_INFINITY, nbCreneaux);
     const resoudreComposesDu = (creneau: number) => {
       runComposedCapsForCard(card, "spell_resolution", null, caster, opponent, targetMap, undefined,
-        { only: (cap) => creneauCompose(cap) === creneau, skipEmblems: true, apresChaque: () => settleSpellDeaths(ctx) });
+        { only: (cap) => creneauCompose(cap) === creneau, skipEmblems: true, apresChaque: () => settleSpellDeaths(ctx),
+          avantChaque: interrompreSurBlessure });
       settleSpellDeaths(ctx);
     };
 
@@ -7839,6 +7843,7 @@ function resolveSpellCardCorps(
 
     // Phase 2 — effets composables (ancien système spell_effects).
     if (card.spell_effects?.effects?.length) {
+      interrompreSurBlessure();
       resolveComposableEffects(ctx, card.spell_effects.effects);
       settleSpellDeaths(ctx);
     }
@@ -7852,6 +7857,7 @@ function resolveSpellCardCorps(
     // déjà trié dans l'ordre d'auteur — le même que celui de l'affichage.
     dons.forEach((cap, j) => {
       resoudreComposesDu(instances.length + j);
+      interrompreSurBlessure();
       applyGrantCapability(cap, caster, targetMap);
     });
 
@@ -7860,7 +7866,8 @@ function resolveSpellCardCorps(
     // de la liste d'auteur, dons compris. C'est aussi l'appel qui pose les
     // emblèmes, une seule fois — d'où `skipEmblems` sur tous les intercalés.
     runComposedCapsForCard(card, "spell_resolution", null, caster, opponent, targetMap, undefined,
-      { only: (cap) => creneauCompose(cap) === nbCreneaux, apresChaque: () => settleSpellDeaths(ctx) });
+      { only: (cap) => creneauCompose(cap) === nbCreneaux, apresChaque: () => settleSpellDeaths(ctx),
+        avantChaque: interrompreSurBlessure });
     settleSpellDeaths(ctx);
 
     // Repli legacy (cartes sans mots-clés ni effets composables).
@@ -8033,6 +8040,15 @@ function resolveSpellKeywords(
     const kw = keywords[i];
     const def = SPELL_KEYWORDS[kw.id];
     if (!def) continue;
+    // BLESSURE ENTRE DEUX EFFETS (2026-12-06, « Embuscade parfaite » : Impact 3
+    // puis Tempête 3 sur une porteuse à 4 PV). Une créature blessée par un effet
+    // PRÉCÉDENT du sort, et encore en vie, répond avant que celui-ci ne
+    // commence — sinon « sans mourir » n'était jugé qu'après la 1re goutte de
+    // la Tempête, qui l'avait déjà tuée. Posé AVANT chaque effet et non après :
+    // la blessure du DERNIER effet reste réglée par le balayage de fin d'action,
+    // le seul qui sache poser un « au choix » à la propriétaire. No-op sans
+    // blessure en attente (aucun `rng()` consommé).
+    interrompreSurBlessure();
     noteAbilitySfx(kw.id, "spell_resolution");
     noterDeclenchement(kw.id, cleSourceCourante());
     // Resolve target: use keyword's implicit slot or first target slot

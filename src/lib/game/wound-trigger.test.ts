@@ -533,3 +533,54 @@ describe("blessure — interrompt Tempête et la répartition au hasard", () => 
     expect(st.players[0].board[0].currentHealth).toBe(3);
   });
 });
+
+// ── Blessure ENTRE deux effets d'un même sort ───────────────────────────────
+//
+// « Embuscade parfaite » (Impact 3 puis Tempête 3) sur une porteuse à 4 PV :
+// l'Impact la laisse à 1 PV, blessée et VIVANTE — elle doit répondre avant que
+// la Tempête ne commence. La réponse n'était balayée qu'après la 1re goutte,
+// qui la tuait : « sans mourir » était jugé trop tard et rien ne partait.
+describe("blessure — répond entre deux effets d'un même sort", () => {
+  function embuscade() {
+    return mkInstance(mkCard({
+      name: "Embuscade", card_type: "spell", mana_cost: 0, attack: null, health: null,
+      spell_keywords: [{ id: "impact", amount: 3 }, { id: "tempete", amount: 3 }] as never,
+    }));
+  }
+
+  it("Impact puis Tempête : la blessée par l'Impact répond avant la 1re goutte", () => {
+    const s = mkState();
+    const cible = coriace(4);
+    s.players[1].board = [cible];
+    const sort = embuscade();
+    s.players[0].hand = [sort];
+
+    const st = applyAction(s, { type: "play_card", cardInstanceId: sort.instanceId, targetMap: { kw_0: cible.instanceId } });
+
+    // 4 − 3 = 1, réponse +5 = 6, puis trois gouttes répondues : 6 − 1 + 5 − 1 + 5 − 1 + 5 = 18.
+    expect(st.players[1].board).toHaveLength(1);
+    expect(st.players[1].board[0].currentHealth).toBe(18);
+    expect(st.effectStack ?? []).toEqual([]);
+  });
+
+  it("deux effets composés de dégâts : la réponse passe entre les deux", () => {
+    const s = mkState();
+    s.players[1].board = [coriace(4)];
+    const degats = (uid: string, x: number): Capability => ({
+      uid, trigger: "spell_resolution", effectKind: "immediate", abilityId: "_composed", targets: [],
+      composed: { content: "deal_damage", magnitude: { x },
+        target: { entity: "unit", count: "all", side: "enemy", location: "board", designation: "automatic" } },
+    });
+    const sort = mkInstance(mkCard({
+      name: "Double salve", card_type: "spell", mana_cost: 0, attack: null, health: null,
+      capabilities: [degats("s0", 3), degats("s1", 3)],
+    }));
+    s.players[0].hand = [sort];
+
+    const st = lance(s, sort.instanceId);
+
+    // 4 − 3 = 1, +5 = 6, − 3 = 3, +5 = 8. Sans réponse intercalée : morte au 2e effet.
+    expect(st.players[1].board).toHaveLength(1);
+    expect(st.players[1].board[0].currentHealth).toBe(8);
+  });
+});

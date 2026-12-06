@@ -669,6 +669,7 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - L'effet se déclenche à chaque blessure, sans limite par source ni par tour : une même unité ennemie qui la blesse deux fois dans le tour le déclenche deux fois.
 - Une action qui frappe l'unité en plusieurs points (Tempête X, dégâts répartis au hasard) déclenche l'effet à chaque point qui la blesse.
 - Le coup d'une Double attaque est un seul paquet de dégâts : il ne déclenche l'effet qu'une fois.
+- Une action à plusieurs effets : l'unité blessée par un effet, et encore en vie, répond avant que l'effet suivant de l'action ne commence. Blessée par le premier effet puis tuée par le second, elle a donc déjà répondu.
 - Les dégâts infligés par une réponse « Blessure » ne déclenchent aucun effet « Blessure », ni chez l'adversaire ni chez vous.
 - En combat, l'attaquant blessé par la riposte de sa cible déclenche lui aussi son effet « Blessure ».
 - Les dégâts de Poison comptent comme une blessure, à chaque tour où ils s'appliquent ; s'ils tuent l'unité, rien ne se déclenche.
