@@ -13,6 +13,7 @@
 //   2026-08-15  supabase-migration-stripe-payments.sql
 //   2026-08-16  supabase-migration-tournament-tickets.sql   (09:44)
 //   2026-08-16  supabase-migration-faction-shop.sql         (18:20)
+//   2026-12-06  supabase-migration-abonnement.sql
 //
 // Volontairement HORS de la chaîne — ces fichiers retouchent les mêmes objets
 // sans en changer le comportement, et ne se chargent pas hors Supabase :
@@ -33,6 +34,7 @@ export const PAYMENTS_SQL_CHAIN = [
   "supabase-migration-stripe-payments.sql",
   "supabase-migration-tournament-tickets.sql",
   "supabase-migration-faction-shop.sql",
+  "supabase-migration-abonnement.sql",
 ] as const;
 
 // Objets Supabase attendus par les migrations mais définis ailleurs. `profiles`
@@ -47,6 +49,46 @@ export const PAYMENTS_SQL_PREAMBLE = `
     starter_faction text,
     all_commons_unlocked boolean NOT NULL DEFAULT false,
     legacy_full_access boolean NOT NULL DEFAULT false
+  );
+
+  -- Collection : héros, plateaux, dos et leurs exemplaires. Réclamés par
+  -- l'abonnement, qui livre une édition et la reprend au remboursement. Mêmes
+  -- colonnes et contraintes qu'en production, sans ce qui ne sert pas ici.
+  CREATE TABLE heroes (
+    id serial PRIMARY KEY, name text, rarity text NOT NULL DEFAULT 'Commune',
+    max_prints integer, is_active boolean NOT NULL DEFAULT true, faction text, clan text
+  );
+  CREATE TABLE hero_prints (
+    id bigserial PRIMARY KEY, hero_id integer NOT NULL REFERENCES heroes(id) ON DELETE CASCADE,
+    print_number integer NOT NULL, max_prints integer NOT NULL,
+    owner_id uuid REFERENCES auth.users(id) ON DELETE SET NULL, assigned_at timestamptz,
+    created_at timestamptz NOT NULL DEFAULT now(), UNIQUE (hero_id, print_number)
+  );
+  CREATE TABLE user_hero_prints (
+    id bigserial PRIMARY KEY, user_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+    hero_id bigint NOT NULL REFERENCES heroes(id) ON DELETE CASCADE,
+    acquired_at timestamptz NOT NULL DEFAULT now(), UNIQUE (user_id, hero_id)
+  );
+  CREATE FUNCTION sync_hero_prints(p_hero_id integer) RETURNS void LANGUAGE sql AS $$ SELECT $$;
+  CREATE FUNCTION trg_heroes_sync_prints() RETURNS trigger LANGUAGE plpgsql AS $$
+    BEGIN PERFORM sync_hero_prints(NEW.id); RETURN NEW; END $$;
+  CREATE TABLE game_boards (id serial PRIMARY KEY, name text, rarity text NOT NULL DEFAULT 'Commune', faction text);
+  CREATE TABLE card_backs (id serial PRIMARY KEY, name text, rarity text NOT NULL DEFAULT 'Commune', faction text);
+  CREATE TABLE user_board_prints (
+    id bigserial PRIMARY KEY, board_id integer NOT NULL REFERENCES game_boards(id) ON DELETE CASCADE,
+    print_number integer NOT NULL, max_prints integer NOT NULL,
+    owner_id uuid REFERENCES auth.users(id) ON DELETE SET NULL, is_tradeable boolean DEFAULT true,
+    assigned_at timestamptz, created_at timestamptz DEFAULT now(), UNIQUE (board_id, print_number)
+  );
+  CREATE TABLE user_card_back_prints (
+    id bigserial PRIMARY KEY, card_back_id integer NOT NULL REFERENCES card_backs(id) ON DELETE CASCADE,
+    print_number integer NOT NULL, max_prints integer NOT NULL,
+    owner_id uuid REFERENCES auth.users(id) ON DELETE SET NULL, is_tradeable boolean DEFAULT true,
+    assigned_at timestamptz, created_at timestamptz DEFAULT now(), UNIQUE (card_back_id, print_number)
+  );
+  CREATE TABLE decks (
+    id serial PRIMARY KEY, user_id uuid NOT NULL, name text,
+    hero_id integer, board_id integer, card_back_id integer
   );
 `;
 
