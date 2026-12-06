@@ -223,14 +223,15 @@ Une unité morte garde donc ses bonus au cimetière, et les retrouve si elle rev
 - Un seul clan : c'est lui qui définit le style de jeu.
 - Jusqu'à 4 cartes Mercenaires (sans clan ni allégeance, elles s'ajoutent à n'importe quel deck).
 - On ne mélange pas une faction bonne et une faction maléfique.
-- Répartition par rareté (mode Expert) : 2 Uniques, 4 Épiques, 6 Rares, 8 Peu Communes, 30 Communes.
+- Répartition par rareté : 2 Uniques, 4 Épiques, 6 Rares, 8 Peu Communes, 30 Communes.
 - Copies : 1 exemplaire par carte non commune, 3 exemplaires par Commune.
 - Une même capacité nommée ne peut pas figurer plus de 12 fois dans le deck. Dispensées de ce plafond : Vol, Chant.
 - Les objets ne se mettent pas dans un deck.
 
-**Formats.** Deux réglages se combinent :
-- le mode — **Classique** (Communes seulement, 50 cartes à égalité de puissance) ou **Expert** (répartition par rareté ci-dessus) ;
-- l'étendue — **Standard** (cartes des deux dernières années) ou **Étendu** (toute la collection).
+**Format.** Le jeu se joue en **Expert · Standard** : la répartition par rareté ci-dessus, avec les cartes des deux dernières années. C'est le format de tous les decks et de toutes les parties.
+- Un format **Classique · Standard** (Communes seulement, 50 cartes à égalité de puissance, mêmes deux dernières années) existe pour les **compétitions**. Il est fermé le reste du temps et n'apparaît alors nulle part dans le jeu.
+- Tant qu'un format est fermé, on ne peut ni créer, ni modifier, ni jouer un deck de ce format. Les decks déjà construits restent dans la liste, marqués « Format fermé » : on peut les consulter et les supprimer.
+- Quand une compétition ouvre le Classique, il devient disponible pour tous les joueurs : decks enregistrables, et une recherche de partie propre à ce format.
 
 **Singulier.** Un deck sans aucune carte en double est dit singulier. Certaines capacités portent la condition Singulier (icône bicolore) : elles n'agissent que si le **deck de départ** de leur contrôleur ne contenait aucun doublon.
 - Cet état est fixé au lancement de la partie et ne change plus : les cartes conquises, générées ou copiées en cours de partie n'y changent rien.
@@ -1438,9 +1439,9 @@ Réglés par l'équipe du jeu (ils peuvent changer) :
 - Dans les pays où les tournois à ticket sont fermés, l'inscription à ces tournois est refusée.
 
 ### Jouer une partie — trouver un adversaire
-- Pour jouer, le joueur choisit un format puis un de ses decks construits pour ce format, et lance la recherche.
+- Pour jouer, le joueur choisit un de ses decks et lance la recherche. Quand plusieurs formats sont ouverts, il choisit d'abord le format, puis un deck construit pour lui.
 - Seuls les decks complets sont proposés : le nombre exact de cartes, aucun objet, aucune carte retirée ou exclue du jeu.
-- Le format mis en avant et présélectionné est Classique · Standard.
+- Le format du jeu est Expert · Standard : seul format ouvert hors compétition, il est aussi le premier proposé et présélectionné quand un autre format est ouvert.
 - Le joueur est opposé à celui qui attend depuis le plus longtemps dans le même format ; il n'y a ni classement ni niveau pris en compte.
 - Deux joueurs ne sont jamais appariés s'ils ont choisi des formats différents.
 - La recherche affiche le temps d'attente et peut être annulée à tout moment.
@@ -1457,6 +1458,8 @@ Réglés par l'équipe du jeu (ils peuvent changer) :
 - Une partie restée sans aucune activité au-delà du délai d'inactivité est fermée par un passage automatique quotidien.
 
 ### Formats au lancement d'une partie
-- Quatre formats combinent un mode (Classique ou Expert) et une étendue (Standard ou Étendu) ; seuls les formats actifs sont proposés.
+- Seuls les formats ouverts sont proposés. Hors compétition, un seul l'est — Expert · Standard — et l'écran de jeu ne montre alors aucun choix de format.
 - Un deck est attaché à un format à sa construction ; l'écran de jeu ne propose pour un format que les decks construits pour lui.
 - Si le joueur n'a aucun deck pour le format choisi, il ne peut pas lancer la recherche dans ce format.
+- Un deck d'un format fermé n'est pas proposé pour jouer, et la recherche est refusée dans un format fermé ou avec un deck construit pour un autre format.
+- Quand un format est fermé, les joueurs qui attendaient un adversaire dans ce format sortent de la file ; les parties déjà lancées vont à leur terme.

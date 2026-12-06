@@ -2539,6 +2539,7 @@
     "ended_on": "Beendet am {date}",
     "bid_button": "Bieten",
     "already_owned": "Du besitzt diese Karte bereits: Du kannst nicht darauf bieten.",
+    "already_bidding": "Du bist bereits Höchstbietender bei einer anderen Auktion für diese Karte: Du kannst nicht auf beide bieten.",
     "buyout_immediate": "Sofortkauf",
     "cancel_auction": "Auktion abbrechen",
     "bid_history": "Gebotshistorie",
@@ -2596,8 +2597,7 @@
     "ends_at": "Endet: {date}",
     "status_active": "Aktiv",
     "page_title": "Auktionshaus — Armies of Legends",
-    "detail_page_title": "Auktionsdetail — Armies of Legends",
-    "already_bidding": "Du bist bereits Höchstbietender bei einer anderen Auktion für diese Karte: Du kannst nicht auf beide bieten."
+    "detail_page_title": "Auktionsdetail — Armies of Legends"
   },
   "auth": {
     "forgot_email_required": "Bitte gib deine E-Mail-Adresse ein, bevor du eine Zurücksetzung anforderst.",
@@ -3455,7 +3455,9 @@
     "turn_banner_mine": "Du bist am Zug",
     "turn_banner_theirs": "Gegnerischer Zug",
     "end_victory": "Sieg",
-    "end_defeat": "Niederlage"
+    "end_defeat": "Niederlage",
+    "queue_format_closed": "Dieses Format ist geschlossen, oder dieses Deck gehört nicht dazu.",
+    "format_closed": "geschlossen"
   },
   "tutorial": {
     "page_eyebrow": "Lerne die Kunst des Duells",
@@ -3632,7 +3634,10 @@
     "unplayable_badge": "{count} fehlende Karte(n)",
     "items_badge": "Enthält {count, plural, one {# Objekt} other {# Objekte}} — zu entfernen",
     "unplayable_reason": "Dieses Deck enthält Karten aus Fraktion(en), die du nicht mehr besitzt: {factions}. Es bleibt unverändert – hol dir die Fraktion zurück, um es wieder zu spielen.",
-    "unplayable_rebuy": "Im Shop zurückholen"
+    "unplayable_rebuy": "Im Shop zurückholen",
+    "view": "Ansehen",
+    "format_closed": "Format geschlossen",
+    "format_closed_deck": "Das Format dieses Decks ist geschlossen: Du kannst es ansehen oder löschen, aber weder bearbeiten noch spielen."
   },
   "cardBacks": {
     "eyebrow": "Zeig deinen Stil",

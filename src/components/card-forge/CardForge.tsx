@@ -6566,8 +6566,8 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                   <button
                     onClick={() => toggleFormatActif(fmt)}
                     title={fmt.is_active
-                      ? "Diffusé aux joueurs — cliquer pour le masquer de l'écran « Jouer »"
-                      : "Masqué — cliquer pour le diffuser à nouveau"}
+                      ? "Ouvert aux joueurs — cliquer pour le FERMER : il disparaît du jeu, ses decks sont figés et sa file d'attente vidée"
+                      : "Fermé — cliquer pour l'OUVRIR à tous les joueurs (compétition)"}
                     style={{
                       fontSize: 8, padding: "2px 8px", borderRadius: 4, fontFamily: "'Cinzel',serif", fontWeight: 700,
                       background: fmt.is_active ? "#e8f5e9" : "#fde8e8",
@@ -6576,7 +6576,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                       cursor: "pointer",
                     }}
                   >
-                    {fmt.is_active ? tf('active_m') : tf('inactive')}
+                    {fmt.is_active ? "Ouvert" : "Fermé"}
                   </button>
                 </div>
                 {fmt.description && <p style={{ fontSize: 9, color: "#888", marginBottom: 8 }}>{fmt.description}</p>}

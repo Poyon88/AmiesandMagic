@@ -2539,6 +2539,7 @@
     "ended_on": "종료: {date}",
     "bid_button": "입찰",
     "already_owned": "이미 보유한 카드입니다. 이 카드에는 입찰할 수 없습니다.",
+    "already_bidding": "이 카드의 다른 경매에서 이미 최고 입찰자입니다. 두 경매에 동시에 입찰할 수는 없습니다.",
     "buyout_immediate": "즉시 구매",
     "cancel_auction": "경매 취소",
     "bid_history": "입찰 내역",
@@ -2596,8 +2597,7 @@
     "ends_at": "종료: {date}",
     "status_active": "진행 중",
     "page_title": "경매장 — 전설의 군단",
-    "detail_page_title": "경매 상세 — 전설의 군단",
-    "already_bidding": "이 카드의 다른 경매에서 이미 최고 입찰자입니다. 두 경매에 동시에 입찰할 수는 없습니다."
+    "detail_page_title": "경매 상세 — 전설의 군단"
   },
   "auth": {
     "forgot_email_required": "재설정을 요청하기 전에 이메일을 입력하세요.",
@@ -3455,7 +3455,9 @@
     "turn_banner_mine": "당신의 차례",
     "turn_banner_theirs": "상대의 차례",
     "end_victory": "승리",
-    "end_defeat": "패배"
+    "end_defeat": "패배",
+    "queue_format_closed": "이 포맷은 닫혀 있거나, 이 덱이 해당 포맷에 속하지 않습니다.",
+    "format_closed": "닫힘"
   },
   "tutorial": {
     "page_eyebrow": "결투의 기술을 배워 보세요",
@@ -3632,7 +3634,10 @@
     "unplayable_badge": "부족한 카드 {count}장",
     "items_badge": "{count, plural, one {아이템 #개 포함} other {아이템 #개 포함}} — 제거 필요",
     "unplayable_reason": "이 덱에는 더 이상 보유하지 않은 진영의 카드가 포함되어 있습니다: {factions}. 덱은 그대로 유지되며, 해당 진영을 되찾으면 다시 사용할 수 있습니다.",
-    "unplayable_rebuy": "상점에서 되찾기"
+    "unplayable_rebuy": "상점에서 되찾기",
+    "view": "보기",
+    "format_closed": "닫힌 포맷",
+    "format_closed_deck": "이 덱의 포맷은 닫혀 있습니다. 덱을 보거나 삭제할 수는 있지만, 수정하거나 플레이할 수는 없습니다."
   },
   "cardBacks": {
     "eyebrow": "나만의 스타일을 뽐내세요",

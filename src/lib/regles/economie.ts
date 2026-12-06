@@ -310,9 +310,9 @@ export const ECONOMIE: Precision[] = [
     type: "theme",
     theme: "Jouer une partie — trouver un adversaire",
     regles: [
-      "Pour jouer, le joueur choisit un format puis un de ses decks construits pour ce format, et lance la recherche.",
+      "Pour jouer, le joueur choisit un de ses decks et lance la recherche. Quand plusieurs formats sont ouverts, il choisit d'abord le format, puis un deck construit pour lui.",
       "Seuls les decks complets sont proposés : le nombre exact de cartes, aucun objet, aucune carte retirée ou exclue du jeu.",
-      "Le format mis en avant et présélectionné est Classique · Standard.",
+      "Le format du jeu est Expert · Standard : seul format ouvert hors compétition, il est aussi le premier proposé et présélectionné quand un autre format est ouvert.",
       "Le joueur est opposé à celui qui attend depuis le plus longtemps dans le même format ; il n'y a ni classement ni niveau pris en compte.",
       "Deux joueurs ne sont jamais appariés s'ils ont choisi des formats différents.",
       "La recherche affiche le temps d'attente et peut être annulée à tout moment.",
@@ -321,7 +321,7 @@ export const ECONOMIE: Precision[] = [
       "Relancer la recherche juste après avoir été apparié ramène à la partie qui vient de commencer, pas à une nouvelle.",
       "Au lancement, la configuration de la partie est figée : decks, héros, cartes et règles en vigueur. Modifier son deck ensuite ne change rien à la partie en cours.",
     ],
-    sources: ["src/components/game/MatchmakingQueue.tsx", "src/app/play/page.tsx", "src/lib/game/format-order.ts", "supabase-migration-card-status.sql", "src/app/api/matches/[id]/setup/route.ts"],
+    sources: ["src/components/game/MatchmakingQueue.tsx", "src/app/play/page.tsx", "src/lib/game/format-order.ts", "supabase-migration-card-status.sql", "supabase-migration-formats-fermes.sql", "src/app/api/matches/[id]/setup/route.ts"],
   },
   {
     type: "theme",
@@ -339,10 +339,12 @@ export const ECONOMIE: Precision[] = [
     type: "theme",
     theme: "Formats au lancement d'une partie",
     regles: [
-      "Quatre formats combinent un mode (Classique ou Expert) et une étendue (Standard ou Étendu) ; seuls les formats actifs sont proposés.",
+      "Seuls les formats ouverts sont proposés. Hors compétition, un seul l'est — Expert · Standard — et l'écran de jeu ne montre alors aucun choix de format.",
       "Un deck est attaché à un format à sa construction ; l'écran de jeu ne propose pour un format que les decks construits pour lui.",
       "Si le joueur n'a aucun deck pour le format choisi, il ne peut pas lancer la recherche dans ce format.",
+      "Un deck d'un format fermé n'est pas proposé pour jouer, et la recherche est refusée dans un format fermé ou avec un deck construit pour un autre format.",
+      "Quand un format est fermé, les joueurs qui attendaient un adversaire dans ce format sortent de la file ; les parties déjà lancées vont à leur terme.",
     ],
-    sources: ["supabase-migration-deck-formats-2x2.sql", "src/app/play/page.tsx", "src/components/game/MatchmakingQueue.tsx"],
+    sources: ["supabase-migration-deck-formats-2x2.sql", "supabase-migration-formats-fermes.sql", "src/lib/game/format-access.ts", "src/app/play/page.tsx", "src/components/game/MatchmakingQueue.tsx", "src/app/api/formats/route.ts"],
   },
 ];

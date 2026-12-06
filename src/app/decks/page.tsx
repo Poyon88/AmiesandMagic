@@ -6,6 +6,7 @@ import { readFactionUnlocks } from "@/lib/game/factionUnlocks";
 import { deckPlayability } from "@/lib/game/deckPlayability";
 import { objetsParDeck } from "@/lib/decks/objetsParDeck";
 import { indisponiblesParDeck } from "@/lib/decks/indisponiblesParDeck";
+import { formatEstFerme, formatsProposes } from "@/lib/game/format-access";
 
 export const dynamic = "force-dynamic";
 
@@ -96,11 +97,16 @@ export default async function DecksPage() {
   const formatById = new Map<number, { code: string; name: string }>();
   const { data: formats } = await supabase
     .from("formats")
-    .select("id, code, name")
+    .select("id, code, name, is_active")
     .order("id");
-  for (const f of (formats ?? []) as { id: number; code: string; name: string }[]) {
+  const tousFormats = (formats ?? []) as { id: number; code: string; name: string; is_active: boolean }[];
+  for (const f of tousFormats) {
     formatById.set(f.id, { code: f.code, name: f.name });
   }
+  // Formats fermés : les decks concernés restent listés, mais figés. Et tant
+  // qu'un seul format est proposé, le nommer sur chaque deck n'apprend rien.
+  const isAdmin = profile?.role === "admin";
+  const unSeulFormat = formatsProposes(tousFormats, isAdmin).length <= 1;
 
   // Hero thumbnails fetched via a separate lookup (decks.hero_id → heroes.id),
   // not an embedded FK join, per the project's Supabase guidelines.
@@ -143,6 +149,7 @@ export default async function DecksPage() {
       formatId,
       formatCode: formatId != null ? formatById.get(formatId)?.code ?? null : null,
       formatName: formatId != null ? formatById.get(formatId)?.name ?? null : null,
+      formatFerme: formatEstFerme(formatId, tousFormats, isAdmin),
       // Absent de la table ⇒ jouable : c'est le cas de l'immense majorité, et
       // le défaut ne doit jamais être « injouable ».
       missingFactions: playabilityByDeck.get(deck.id as number)?.missingFactions ?? [],
@@ -152,5 +159,5 @@ export default async function DecksPage() {
     };
   });
 
-  return <DeckList decks={decksWithCount} />;
+  return <DeckList decks={decksWithCount} unSeulFormat={unSeulFormat} />;
 }

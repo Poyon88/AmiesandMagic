@@ -2539,6 +2539,7 @@
     "ended_on": "结束于 {date}",
     "bid_button": "出价",
     "already_owned": "你已拥有这张卡牌，无法对其出价。",
+    "already_bidding": "你已是这张卡牌另一场拍卖的最高出价者:不能同时对两场拍卖出价。",
     "buyout_immediate": "立即购买",
     "cancel_auction": "取消拍卖",
     "bid_history": "出价记录",
@@ -2596,8 +2597,7 @@
     "ends_at": "截止：{date}",
     "status_active": "进行中",
     "page_title": "拍卖行 — 传奇军团",
-    "detail_page_title": "拍卖详情 — 传奇军团",
-    "already_bidding": "你已是这张卡牌另一场拍卖的最高出价者:不能同时对两场拍卖出价。"
+    "detail_page_title": "拍卖详情 — 传奇军团"
   },
   "auth": {
     "forgot_email_required": "请先输入邮箱地址，再申请重置密码。",
@@ -3455,7 +3455,9 @@
     "turn_banner_mine": "轮到你了",
     "turn_banner_theirs": "对手回合",
     "end_victory": "胜利",
-    "end_defeat": "失败"
+    "end_defeat": "失败",
+    "queue_format_closed": "该赛制已关闭,或此牌组不属于该赛制。",
+    "format_closed": "已关闭"
   },
   "tutorial": {
     "page_eyebrow": "学习决斗之道",
@@ -3632,7 +3634,10 @@
     "unplayable_badge": "缺少 {count} 张卡牌",
     "items_badge": "包含{count, plural, one {# 个物品} other {# 个物品}} — 待移除",
     "unplayable_reason": "此卡组包含你已不再拥有的阵营卡牌：{factions}。卡组保持完整——重新获得该阵营即可继续使用。",
-    "unplayable_rebuy": "前往商店购买"
+    "unplayable_rebuy": "前往商店购买",
+    "view": "查看",
+    "format_closed": "赛制已关闭",
+    "format_closed_deck": "此牌组的赛制已关闭:你可以查看或删除它,但无法编辑或使用它进行游戏。"
   },
   "cardBacks": {
     "eyebrow": "展示你的风格",

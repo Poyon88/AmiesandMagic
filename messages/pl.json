@@ -2539,6 +2539,7 @@
     "ended_on": "Zakończona: {date}",
     "bid_button": "Licytuj",
     "already_owned": "Masz już tę kartę – nie możesz na nią licytować.",
+    "already_bidding": "Jesteś już najwyższym licytującym w innej aukcji tej karty – nie możesz licytować w obu jednocześnie.",
     "buyout_immediate": "Kup teraz",
     "cancel_auction": "Anuluj aukcję",
     "bid_history": "Historia ofert",
@@ -2596,8 +2597,7 @@
     "ends_at": "Koniec: {date}",
     "status_active": "Aktywna",
     "page_title": "Dom Aukcyjny — Armies of Legends",
-    "detail_page_title": "Szczegóły aukcji — Armies of Legends",
-    "already_bidding": "Jesteś już najwyższym licytującym w innej aukcji tej karty – nie możesz licytować w obu jednocześnie."
+    "detail_page_title": "Szczegóły aukcji — Armies of Legends"
   },
   "auth": {
     "forgot_email_required": "Podaj swój adres e-mail, zanim poprosisz o zresetowanie hasła.",
@@ -3455,7 +3455,9 @@
     "turn_banner_mine": "Twoja tura",
     "turn_banner_theirs": "Tura przeciwnika",
     "end_victory": "Zwycięstwo",
-    "end_defeat": "Porażka"
+    "end_defeat": "Porażka",
+    "queue_format_closed": "Ten format jest zamknięty albo ta talia do niego nie należy.",
+    "format_closed": "zamknięty"
   },
   "tutorial": {
     "page_eyebrow": "Poznaj sztukę pojedynku",
@@ -3632,7 +3634,10 @@
     "unplayable_badge": "Brakujące karty: {count}",
     "items_badge": "Zawiera {count, plural, one {# przedmiot} few {# przedmioty} many {# przedmiotów} other {# przedmiotu}} — do usunięcia",
     "unplayable_reason": "Ta talia zawiera karty frakcji, których już nie posiadasz: {factions}. Pozostaje nienaruszona — odzyskaj frakcję, aby znów nią zagrać.",
-    "unplayable_rebuy": "Odzyskaj w sklepie"
+    "unplayable_rebuy": "Odzyskaj w sklepie",
+    "view": "Przeglądaj",
+    "format_closed": "Format zamknięty",
+    "format_closed_deck": "Format tej talii jest zamknięty: możesz ją przeglądać lub usunąć, ale nie możesz jej edytować ani nią grać."
   },
   "cardBacks": {
     "eyebrow": "Pokaż swój styl",

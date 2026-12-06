@@ -22,13 +22,13 @@ const parId = [
 describe("orderFormatsForPlay", () => {
   it("place le format mis en avant en TÊTE", () => {
     expect(orderFormatsForPlay(parId).map((f) => f.code)).toEqual([
-      "classique-standard", "expert-standard", "expert-etendu", "classique-etendu",
+      "expert-standard", "expert-etendu", "classique-etendu", "classique-standard",
     ]);
   });
 
   it("conserve l'ordre de la base pour les autres", () => {
     const reste = orderFormatsForPlay(parId).slice(1).map((f) => f.id);
-    expect(reste).toEqual([1, 2, 3]);
+    expect(reste).toEqual([2, 3, 4]);
   });
 
   it("ne filtre RIEN : la diffusion est décidée par is_active, pas ici", () => {
@@ -42,13 +42,12 @@ describe("orderFormatsForPlay", () => {
 
 describe("defaultFormatId", () => {
   it("présélectionne le format mis en avant", () => {
-    expect(defaultFormatId(parId)).toBe(4);
+    expect(defaultFormatId(parId)).toBe(1);
   });
 
   it("retombe sur le premier diffusé quand le format mis en avant est MASQUÉ", () => {
-    // Cas réel : l'admin désactive Classique · Standard depuis la forge.
     const sansMisEnAvant = parId.filter((f) => f.code !== FEATURED_FORMAT_CODE);
-    expect(defaultFormatId(sansMisEnAvant)).toBe(1);
+    expect(defaultFormatId(sansMisEnAvant)).toBe(2);
   });
 
   it("aucun format diffusé : null, pas une erreur", () => {

@@ -45,6 +45,13 @@ export default function MatchmakingQueue({
   // (format-order) : sans ça, le premier bouton de la liste et celui qui est
   // coché pouvaient différer.
   const formatsAffiches = orderFormatsForPlay(formats);
+  // Refus de la file (check_violation) : format fermé entre-temps, ou carte du
+  // deck devenue indisponible. Le RPC ne distingue les deux que par son message.
+  const messageRefus = useCallback(
+    (message: string) =>
+      /format/.test(message) ? t("queue_format_closed") : tStatus("cannot_add"),
+    [t, tStatus],
+  );
   const [selectedFormatId, setSelectedFormatId] = useState<number | null>(
     defaultFormatId(formats)
   );
@@ -128,7 +135,7 @@ export default function MatchmakingQueue({
           // pendant l'attente — le RPC nous a retirés de la file, on le dit
           // au lieu de laisser le joueur attendre un adversaire pour rien.
           if (rpcError.code === "23514") {
-            setError(tStatus("cannot_add"));
+            setError(messageRefus(rpcError.message));
             setInQueue(false);
             inQueueRef.current = false;
             cleanupTimers();
@@ -143,7 +150,7 @@ export default function MatchmakingQueue({
         console.error("[matchmaking] poll exception", err);
       }
     },
-    [userId, supabase, navigateToMatch, tStatus, cleanupTimers, cleanupChannel]
+    [userId, supabase, navigateToMatch, messageRefus, cleanupTimers, cleanupChannel]
   );
 
   const schedulePoll = useCallback(
@@ -210,7 +217,7 @@ export default function MatchmakingQueue({
         p_format_id: selectedFormatId,
       });
       if (rpcError) {
-        setError(rpcError.code === "23514" ? tStatus("cannot_add") : rpcError.message);
+        setError(rpcError.code === "23514" ? messageRefus(rpcError.message) : rpcError.message);
         setInQueue(false);
         inQueueRef.current = false;
         cleanupTimers();
@@ -297,7 +304,8 @@ export default function MatchmakingQueue({
                 </div>
               ) : (
                 <>
-                  {formats.length > 0 && (
+                  {/* Un seul format : rien à choisir, on ne montre pas de sélecteur. */}
+                  {formats.length > 1 && (
                     <div className="mb-6">
                       <label className="block text-[11px] font-display tracking-[0.22em] uppercase text-am-gold/80 mb-3">
                         {t('queue_format_label')}
@@ -318,6 +326,8 @@ export default function MatchmakingQueue({
                             }`}
                           >
                             {vocab.formatName(f.code, f.name)}
+                            {/* Visible de l'admin seul : un joueur ne reçoit pas les formats fermés. */}
+                            {!f.is_active && ` · ${t("format_closed")}`}
                           </button>
                         ))}
                       </div>

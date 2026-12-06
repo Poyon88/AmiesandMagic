@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import type { Card, Keyword, CardSet, GameFormat, DeckMode, DeckExtent, SpellKeywordInstance } from "@/lib/game/types";
 import { getFormatFilter, parseFormatCode } from "@/lib/game/format-legality";
+import { etenduesProposees, modesProposes } from "@/lib/game/format-access";
 import { isCardOwned, type Entitlements, type OwnershipContext } from "@/lib/game/collection";
 import { DECK_SIZE, CAPABILITY_LIMIT_EXEMPT, capabilityLimitFor } from "@/lib/game/constants";
 import { ABILITIES } from "@/lib/game/abilities";
@@ -89,6 +90,9 @@ interface DeckBuilderProps {
   existingDeckCards: { card_id: number; quantity: number }[];
   sets: CardSet[];
   formats: GameFormat[];
+  /** Deck d'un format FERMÉ : consultable, pas modifiable (le verrou est en
+   *  base ; ici on évite seulement de laisser croire le contraire). */
+  fige?: boolean;
   collectedCardIds: number[];
   isTester: boolean;
   /** Admin ou testeur : seuls ces comptes peuvent mettre un BROUILLON en deck
@@ -191,6 +195,7 @@ export default function DeckBuilder({
   existingDeckCards,
   sets,
   formats,
+  fige = false,
   collectedCardIds,
   isTester,
   canUseDrafts = false,
@@ -226,7 +231,8 @@ export default function DeckBuilder({
     return map;
   });
   const [selectedFormatId, setSelectedFormatId] = useState<number | null>(
-    existingDeck?.format_id ?? null
+    // Un seul format proposé : il n'y a rien à choisir, il est retenu d'office.
+    existingDeck?.format_id ?? (formats.length === 1 ? formats[0].id : null)
   );
 
   // Faction du deck (déclarée tôt : pilote héros/plateaux/dos/cartes).
@@ -708,6 +714,11 @@ export default function DeckBuilder({
     }
   }
 
+  // Modes et étendues offerts par les formats proposés : un format fermé ne
+  // laisse aucune option derrière lui.
+  const modes = modesProposes(formats);
+  const etendues = etenduesProposees(formats);
+
   // Résout la paire (mode, étendue) vers le format_id correspondant.
   function resolveFormat(mode: DeckMode, extent: DeckExtent) {
     const code = `${mode}-${extent}`;
@@ -716,6 +727,10 @@ export default function DeckBuilder({
   }
 
   async function saveDeck() {
+    if (fige) {
+      setError(t("format_closed_deck"));
+      return;
+    }
     if (!deckName.trim()) {
       setError(t("enter_deck_name"));
       return;
@@ -1030,6 +1045,11 @@ export default function DeckBuilder({
             la place à la liste des cartes en dessous. Onglets 1 & 2 : pas de
             plafond — elles s'écoulent dans le scroll unique du panneau, sinon le
             plateau/dos passent sous le pli (invisibles sur iPad). */}
+        {fige && (
+          <p role="status" className="m-4 mb-0 rounded-lg border border-am-gold/30 bg-am-bg-2 px-3 py-2 text-xs text-am-ink-soft">
+            {t("format_closed_deck")}
+          </p>
+        )}
         <div style={{ flexShrink: 0, overflowY: tab === 3 ? "auto" : "visible", maxHeight: tab === 3 ? "55vh" : undefined }}>
 
         {/* ===== Onglet 1 — Préparation : nom, faction, format ===== */}
@@ -1065,6 +1085,8 @@ export default function DeckBuilder({
               </select>
               <p className="mt-1.5 text-[11px] text-am-ink-faint font-[family-name:var(--font-crimson),serif] italic">{t("faction_hint")}</p>
             </div>
+            {/* Un seul format proposé, ou deck figé : pas de choix à montrer. */}
+            {formats.length > 1 && !fige && (
             <div>
               <label className="block text-[11px] font-bold uppercase tracking-wider text-am-gold mb-1.5">{t("format")}</label>
               <div className="flex gap-2">
@@ -1073,29 +1095,32 @@ export default function DeckBuilder({
                   onChange={(e) => {
                     const m = e.target.value as DeckMode | "";
                     if (!m) { setSelectedFormatId(null); return; }
-                    resolveFormat(m, formatExtent || "standard");
+                    resolveFormat(m, formatExtent || etendues[0] || "standard");
                   }}
                   className="am-gild-border flex-1 px-3 py-2 bg-am-bg-2 rounded-lg text-am-ink-soft text-sm focus:outline-none focus:ring-2 focus:ring-am-gold/60 focus:ring-offset-2 focus:ring-offset-am-bg-0"
                 >
                   <option value="">{t("mode_placeholder")}</option>
-                  <option value="classique">{t("mode_classic")}</option>
-                  <option value="expert">{t("mode_expert")}</option>
+                  {modes.map((m) => (
+                    <option key={m} value={m}>{m === "classique" ? t("mode_classic") : t("mode_expert")}</option>
+                  ))}
                 </select>
                 <select
                   value={formatExtent}
                   onChange={(e) => {
                     const x = e.target.value as DeckExtent | "";
                     if (!x) { setSelectedFormatId(null); return; }
-                    resolveFormat(formatMode || "classique", x);
+                    resolveFormat(formatMode || modes[0] || "expert", x);
                   }}
                   className="am-gild-border flex-1 px-3 py-2 bg-am-bg-2 rounded-lg text-am-ink-soft text-sm focus:outline-none focus:ring-2 focus:ring-am-gold/60 focus:ring-offset-2 focus:ring-offset-am-bg-0"
                 >
                   <option value="">{t("extent_placeholder")}</option>
-                  <option value="standard">{t("extent_standard")}</option>
-                  <option value="etendu">{t("extent_extended")}</option>
+                  {etendues.map((x) => (
+                    <option key={x} value={x}>{x === "standard" ? t("extent_standard") : t("extent_extended")}</option>
+                  ))}
                 </select>
               </div>
             </div>
+            )}
           </div>
         </div>
         )}
@@ -1423,7 +1448,7 @@ export default function DeckBuilder({
               variant="gold"
               size="md"
               onClick={saveDeck}
-              disabled={saving}
+              disabled={saving || fige}
               className="flex-1 rounded-lg"
             >
               {saving ? t("saving") : existingDeck ? t("save_deck") : t("create_deck")}

@@ -61,6 +61,12 @@ export default function FormatManager() {
       <h1 style={{ fontSize: 18, fontFamily: "'Cinzel',serif", fontWeight: 700, color: "#333", marginBottom: 24, letterSpacing: 1 }}>
         Gestion des Formats
       </h1>
+      <p style={{ fontSize: 11, color: "#666", lineHeight: 1.6, marginBottom: 18 }}>
+        Un format <strong>fermé</strong> n&apos;existe pas pour les joueurs : aucun bouton, aucun deck
+        enregistrable, pas de file d&apos;attente. Leurs decks de ce format restent visibles, figés et
+        supprimables. Les admins y gardent accès pour préparer un événement. Ouvrir un format le rend
+        disponible à tous, jusqu&apos;à ce qu&apos;il soit refermé ici.
+      </p>
 
       {formats.map(fmt => (
         <div key={fmt.id} style={STYLE.card}>
@@ -69,8 +75,8 @@ export default function FormatManager() {
             <button
               onClick={() => toggleActif(fmt)}
               title={fmt.is_active
-                ? "Diffusé aux joueurs — cliquer pour le masquer de l'écran « Jouer »"
-                : "Masqué — cliquer pour le diffuser à nouveau"}
+                ? "Ouvert aux joueurs — cliquer pour le FERMER : il disparaît du jeu, ses decks sont figés et sa file d'attente vidée"
+                : "Fermé — cliquer pour l'OUVRIR à tous les joueurs (compétition)"}
               style={{
                 ...STYLE.badge,
                 background: fmt.is_active ? "#e8f5e9" : "#fde8e8",
@@ -79,7 +85,7 @@ export default function FormatManager() {
                 cursor: "pointer",
               }}
             >
-              {fmt.is_active ? "Actif" : "Inactif"}
+              {fmt.is_active ? "Ouvert" : "Fermé"}
             </button>
           </div>
 

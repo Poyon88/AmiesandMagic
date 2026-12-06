@@ -587,10 +587,8 @@ function BeginnerGuide() {
             Sélection, Faveur…).</>,
         ]} />
         <P>
-          Deux <Hi>formats</Hi> encadrent enfin ce que vous pouvez jouer. Le mode <Hi>Classique</Hi> n'autorise que les
-          Communes — {DECK_SIZE} cartes à égalité de puissance ; le mode <Hi>Expert</Hi> ouvre les slots de rareté
-          ci-dessus. L'étendue <Hi>Standard</Hi> ne retient que les cartes des deux dernières années, l'étendue
-          <Hi> Étendu</Hi> accepte toute la collection.
+          Enfin, un deck ne retient que les cartes des <Hi>deux dernières années</Hi> : les plus anciennes sortent
+          du jeu au fil des éditions.
         </P>
       </Section>
     </>

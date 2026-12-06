@@ -2539,6 +2539,7 @@
     "ended_on": "Terminata il {date}",
     "bid_button": "Fai un'offerta",
     "already_owned": "Possiedi già questa carta: non puoi fare offerte su di essa.",
+    "already_bidding": "Sei già il miglior offerente in un'altra asta per questa carta: non puoi puntare su entrambe.",
     "buyout_immediate": "Acquisto immediato",
     "cancel_auction": "Annulla l'asta",
     "bid_history": "Storico delle offerte",
@@ -2596,8 +2597,7 @@
     "ends_at": "Fine: {date}",
     "status_active": "Attiva",
     "page_title": "Casa d'Aste — Armies of Legends",
-    "detail_page_title": "Dettaglio Asta — Armies of Legends",
-    "already_bidding": "Sei già il miglior offerente in un'altra asta per questa carta: non puoi puntare su entrambe."
+    "detail_page_title": "Dettaglio Asta — Armies of Legends"
   },
   "auth": {
     "forgot_email_required": "Inserisci la tua email prima di richiedere un reset.",
@@ -3455,7 +3455,9 @@
     "turn_banner_mine": "Tocca a te",
     "turn_banner_theirs": "Turno avversario",
     "end_victory": "Vittoria",
-    "end_defeat": "Sconfitta"
+    "end_defeat": "Sconfitta",
+    "queue_format_closed": "Questo formato è chiuso, oppure questo mazzo non ne fa parte.",
+    "format_closed": "chiuso"
   },
   "tutorial": {
     "page_eyebrow": "Impara l'arte del duello",
@@ -3632,7 +3634,10 @@
     "unplayable_badge": "{count} carta/e mancante/i",
     "items_badge": "Contiene {count, plural, one {# oggetto} other {# oggetti}} — da rimuovere",
     "unplayable_reason": "Questo mazzo contiene carte di fazione/i che non possiedi più: {factions}. Rimane intatto — recupera la fazione per rigiocarlo.",
-    "unplayable_rebuy": "Recupera nel negozio"
+    "unplayable_rebuy": "Recupera nel negozio",
+    "view": "Consulta",
+    "format_closed": "Formato chiuso",
+    "format_closed_deck": "Il formato di questo mazzo è chiuso: puoi consultarlo o eliminarlo, ma non modificarlo né giocarlo."
   },
   "cardBacks": {
     "eyebrow": "Mostra il tuo stile",

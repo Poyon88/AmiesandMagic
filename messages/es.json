@@ -2539,6 +2539,7 @@
     "ended_on": "Finalizada el {date}",
     "bid_button": "Pujar",
     "already_owned": "Ya posees esta carta: no puedes pujar por ella.",
+    "already_bidding": "Ya eres el mejor postor en otra subasta de esta carta: no puedes pujar en las dos.",
     "buyout_immediate": "Compra inmediata",
     "cancel_auction": "Cancelar la subasta",
     "bid_history": "Historial de pujas",
@@ -2596,8 +2597,7 @@
     "ends_at": "Fin: {date}",
     "status_active": "Activa",
     "page_title": "Casa de Subastas — Armies of Legends",
-    "detail_page_title": "Detalle de Subasta — Armies of Legends",
-    "already_bidding": "Ya eres el mejor postor en otra subasta de esta carta: no puedes pujar en las dos."
+    "detail_page_title": "Detalle de Subasta — Armies of Legends"
   },
   "auth": {
     "forgot_email_required": "Introduce tu email antes de solicitar un restablecimiento.",
@@ -3455,7 +3455,9 @@
     "turn_banner_mine": "Te toca jugar",
     "turn_banner_theirs": "Turno del rival",
     "end_victory": "Victoria",
-    "end_defeat": "Derrota"
+    "end_defeat": "Derrota",
+    "queue_format_closed": "Este formato está cerrado, o este mazo no forma parte de él.",
+    "format_closed": "cerrado"
   },
   "tutorial": {
     "page_eyebrow": "Aprende el arte del duelo",
@@ -3632,7 +3634,10 @@
     "unplayable_badge": "{count} carta(s) faltante(s)",
     "items_badge": "Contiene {count, plural, one {# objeto} other {# objetos}} — a retirar",
     "unplayable_reason": "Este deck contiene cartas de facción(es) que ya no posees: {factions}. Permanece intacto: recupera la facción para volver a jugarlo.",
-    "unplayable_rebuy": "Recuperar en la tienda"
+    "unplayable_rebuy": "Recuperar en la tienda",
+    "view": "Consultar",
+    "format_closed": "Formato cerrado",
+    "format_closed_deck": "El formato de este mazo está cerrado: puedes consultarlo o eliminarlo, pero no modificarlo ni jugarlo."
   },
   "cardBacks": {
     "eyebrow": "Muestra tu estilo",

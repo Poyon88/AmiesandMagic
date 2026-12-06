@@ -45,11 +45,11 @@ export async function GET() {
   return NextResponse.json(data);
 }
 
-/** PATCH /api/formats — bascule la diffusion d'un format (admin).
+/** PATCH /api/formats — ouvre ou ferme un format (admin).
  *
- *  Un format inactif disparaît de l'écran « Jouer » : c'est ainsi qu'on masque
- *  les Étendus sans les supprimer, en gardant les decks et les parties qui les
- *  référencent. */
+ *  Un format inactif est FERMÉ : absent du jeu, decks figés, file refusée (le
+ *  verrou est en base, cf. supabase-migration-formats-fermes.sql). On ne
+ *  supprime rien : decks et parties qui le référencent restent. */
 export async function PATCH(request: Request) {
   const auth = await requireAdmin();
   if (auth.error) return auth.error;
@@ -66,5 +66,16 @@ export async function PATCH(request: Request) {
     .single();
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+
+  // Fermeture : on sort de la file ceux qui y attendaient dans ce format (le
+  // RPC les refuserait de toute façon, mais leur ligne resterait). Les parties
+  // en cours vont à leur terme.
+  if (!is_active) {
+    const { error: purgeError } = await auth.supabase
+      .from('matchmaking_queue')
+      .delete()
+      .eq('format_id', id);
+    if (purgeError) console.error('[formats] purge de la file', purgeError.message);
+  }
   return NextResponse.json(data);
 }

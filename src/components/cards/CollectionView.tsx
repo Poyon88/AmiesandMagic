@@ -504,7 +504,8 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
               </select>
             </div>
 
-            {/* Format filter */}
+            {/* Format filter — sans objet tant qu'un seul format est proposé */}
+            {formats.length > 1 && (
             <div className="flex flex-wrap items-center gap-1">
               <span className={FILTER_LABEL_CLS}>{t("format_label")}</span>
               <select
@@ -518,6 +519,7 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
                 ))}
               </select>
             </div>
+            )}
 
             {/* Set filter */}
             <div className="flex flex-wrap items-center gap-1">

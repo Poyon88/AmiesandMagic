@@ -2539,6 +2539,7 @@
     "ended_on": "Bitiş: {date}",
     "bid_button": "Teklif Ver",
     "already_owned": "Bu karta zaten sahipsiniz: üzerine teklif veremezsiniz.",
+    "already_bidding": "Bu kart için başka bir müzayedede zaten en yüksek teklifi veren sizsiniz: ikisine birden teklif veremezsiniz.",
     "buyout_immediate": "Hemen Satın Al",
     "cancel_auction": "Müzayedeyi iptal et",
     "bid_history": "Teklif geçmişi",
@@ -2596,8 +2597,7 @@
     "ends_at": "Bitiş: {date}",
     "status_active": "Aktif",
     "page_title": "Müzayede Evi — Armies of Legends",
-    "detail_page_title": "Müzayede Detayı — Armies of Legends",
-    "already_bidding": "Bu kart için başka bir müzayedede zaten en yüksek teklifi veren sizsiniz: ikisine birden teklif veremezsiniz."
+    "detail_page_title": "Müzayede Detayı — Armies of Legends"
   },
   "auth": {
     "forgot_email_required": "Sıfırlama talep etmeden önce e-posta adresini gir.",
@@ -3455,7 +3455,9 @@
     "turn_banner_mine": "Sıra sizde",
     "turn_banner_theirs": "Rakibin sırası",
     "end_victory": "Zafer",
-    "end_defeat": "Yenilgi"
+    "end_defeat": "Yenilgi",
+    "queue_format_closed": "Bu format kapalı veya bu deste bu formata ait değil.",
+    "format_closed": "kapalı"
   },
   "tutorial": {
     "page_eyebrow": "Düello sanatını öğren",
@@ -3632,7 +3634,10 @@
     "unplayable_badge": "{count} eksik kart",
     "items_badge": "{count, plural, one {# eşya} other {# eşya}} içeriyor — çıkarılmalı",
     "unplayable_reason": "Bu deste artık sahip olmadığınız hiziplere ait kartlar içeriyor: {factions}. Deste olduğu gibi duruyor — tekrar oynamak için hizbi geri alın.",
-    "unplayable_rebuy": "Mağazadan geri al"
+    "unplayable_rebuy": "Mağazadan geri al",
+    "view": "Görüntüle",
+    "format_closed": "Format kapalı",
+    "format_closed_deck": "Bu destenin formatı kapalı: desteyi görüntüleyebilir veya silebilirsiniz, ancak düzenleyemez ya da oynayamazsınız."
   },
   "cardBacks": {
     "eyebrow": "Tarzını sergile",

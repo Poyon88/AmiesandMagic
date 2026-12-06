@@ -2539,6 +2539,7 @@
     "ended_on": "結束於 {date}",
     "bid_button": "出價",
     "already_owned": "你已擁有這張卡牌，無法對其出價。",
+    "already_bidding": "你已經是這張卡牌另一場拍賣的最高出價者，無法同時對兩場拍賣出價。",
     "buyout_immediate": "直接購買",
     "cancel_auction": "取消拍賣",
     "bid_history": "出價紀錄",
@@ -2596,8 +2597,7 @@
     "ends_at": "結束時間：{date}",
     "status_active": "進行中",
     "page_title": "拍賣行 — 傳奇軍團",
-    "detail_page_title": "拍賣詳情 — 傳奇軍團",
-    "already_bidding": "你已經是這張卡牌另一場拍賣的最高出價者，無法同時對兩場拍賣出價。"
+    "detail_page_title": "拍賣詳情 — 傳奇軍團"
   },
   "auth": {
     "forgot_email_required": "請先輸入你的電子郵件，再申請重設密碼。",
@@ -3455,7 +3455,9 @@
     "turn_banner_mine": "輪到你了",
     "turn_banner_theirs": "對手回合",
     "end_victory": "勝利",
-    "end_defeat": "敗北"
+    "end_defeat": "敗北",
+    "queue_format_closed": "此賽制已關閉,或這副牌組不屬於該賽制。",
+    "format_closed": "已關閉"
   },
   "tutorial": {
     "page_eyebrow": "學習決鬥的藝術",
@@ -3632,7 +3634,10 @@
     "unplayable_badge": "缺少 {count} 張卡牌",
     "items_badge": "包含 {count, plural, one {# 張物品} other {# 張物品}} — 需移除",
     "unplayable_reason": "此牌組包含您已不再擁有的陣營卡牌:{factions}。牌組仍完整保留,取回該陣營即可再次使用。",
-    "unplayable_rebuy": "前往商店取回"
+    "unplayable_rebuy": "前往商店取回",
+    "view": "檢視",
+    "format_closed": "賽制已關閉",
+    "format_closed_deck": "此牌組的賽制已關閉:你可以檢視或刪除牌組,但無法編輯或使用它進行遊戲。"
   },
   "cardBacks": {
     "eyebrow": "展現你的風格",
