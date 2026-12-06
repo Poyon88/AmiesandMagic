@@ -256,6 +256,9 @@ export async function PUT(request: Request) {
 
       const { data: urlData } = supabase.storage.from('board-images').getPublicUrl(filePath);
       updates.image_url = urlData.publicUrl;
+      // La version large avait pour centre l'ANCIENNE image : elle ne vaut
+      // plus. Elle se refait depuis /admin/boards.
+      updates.image_url_wide = null;
     }
 
     // Élément du mois : sa faction est celle de l'édition, elle ne change plus

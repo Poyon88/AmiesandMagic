@@ -51,6 +51,31 @@ const STYLE = {
   button: { padding: "6px 20px", borderRadius: 6, border: "none", background: "#333", color: "#fff", fontSize: 10, fontFamily: "'Cinzel',serif", fontWeight: 700, cursor: "pointer" } as React.CSSProperties,
 };
 
+/** Redimensionne une image importée (1920 × 1080 au plus) et la rend en WebP. */
+function preparerImage(file: File): Promise<{ base64: string; mimeType: string; dataUrl: string }> {
+  return new Promise((resolve, reject) => {
+    const img = new window.Image();
+    img.onload = () => {
+      const MAX_WIDTH = 1920;
+      const MAX_HEIGHT = 1080;
+      let { width, height } = img;
+      if (width > MAX_WIDTH || height > MAX_HEIGHT) {
+        const ratio = Math.min(MAX_WIDTH / width, MAX_HEIGHT / height);
+        width = Math.round(width * ratio);
+        height = Math.round(height * ratio);
+      }
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      canvas.getContext("2d")!.drawImage(img, 0, 0, width, height);
+      const dataUrl = canvas.toDataURL("image/webp", 0.85);
+      resolve({ base64: dataUrl.split(",")[1], mimeType: "image/webp", dataUrl });
+    };
+    img.onerror = () => reject(new Error("Image illisible"));
+    img.src = URL.createObjectURL(file);
+  });
+}
+
 export default function BoardManager() {
   const [boards, setBoards] = useState<GameBoard[]>([]);
   const [loading, setLoading] = useState(true);
@@ -62,6 +87,7 @@ export default function BoardManager() {
   const [newRarity, setNewRarity] = useState<string>("Commune");
   const [newFaction, setNewFaction] = useState<string>("");
   const [newClan, setNewClan] = useState<string>("");
+  const [replacingId, setReplacingId] = useState<number | null>(null);
   const [newMaxPrints, setNewMaxPrints] = useState<number | null>(null);
   const [newIsDefault, setNewIsDefault] = useState(false);
   // « Du mois » (abonnement) : mois de l'édition, ou "" pour un élément normal.
@@ -101,34 +127,32 @@ export default function BoardManager() {
 
   useEffect(() => { loadBoards(); loadMusicTracks(); }, [loadBoards, loadMusicTracks]);
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    const image = await preparerImage(file);
+    setNewImage({ base64: image.base64, mimeType: image.mimeType });
+    setNewImagePreview(image.dataUrl);
+  };
 
-    const img = new window.Image();
-    img.onload = () => {
-      const MAX_WIDTH = 1920;
-      const MAX_HEIGHT = 1080;
-      let { width, height } = img;
+  /** Remplace l'image d'un plateau existant. Sa version large, dérivée de
+   *  l'ancienne image, est retirée par le serveur : elle est à refaire. */
+  const handleReplaceImage = async (board: GameBoard, file: File | undefined) => {
+    if (!file) return;
+    if (board.image_url_wide && !confirm("Ce plateau a une version large, tirée de l'image actuelle : elle sera retirée et devra être refaite. Continuer ?")) return;
+    setReplacingId(board.id);
+    try {
+      const image = await preparerImage(file);
+      await handleUpdateField(board, { imageBase64: image.base64, imageMimeType: image.mimeType });
+    } finally {
+      setReplacingId(null);
+    }
+  };
 
-      if (width > MAX_WIDTH || height > MAX_HEIGHT) {
-        const ratio = Math.min(MAX_WIDTH / width, MAX_HEIGHT / height);
-        width = Math.round(width * ratio);
-        height = Math.round(height * ratio);
-      }
-
-      const canvas = document.createElement("canvas");
-      canvas.width = width;
-      canvas.height = height;
-      const ctx = canvas.getContext("2d")!;
-      ctx.drawImage(img, 0, 0, width, height);
-
-      const dataUrl = canvas.toDataURL("image/webp", 0.85);
-      const base64 = dataUrl.split(",")[1];
-      setNewImage({ base64, mimeType: "image/webp" });
-      setNewImagePreview(dataUrl);
-    };
-    img.src = URL.createObjectURL(file);
+  /** Enregistre le nom saisi, s'il a changé et n'est pas vide. */
+  const handleRename = (board: GameBoard, valeur: string) => {
+    const nom = valeur.trim();
+    if (nom && nom !== board.name) handleUpdateField(board, { name: nom });
   };
 
   const handleAdd = async () => {
@@ -463,14 +487,41 @@ export default function BoardManager() {
       {boards.filter((b) => !onlyWithoutWide || !b.image_url_wide).map((board) => (
         <div key={board.id} style={STYLE.card}>
           <div style={{ display: "flex", gap: 14, alignItems: "flex-start" }}>
-            <img
-              src={board.image_url}
-              alt={board.name}
-              style={{ width: 180, height: 100, objectFit: "cover", borderRadius: 6, border: "1px solid #e0e0e0", flexShrink: 0 }}
-            />
+            <div style={{ flexShrink: 0, width: 180 }}>
+              <img
+                src={board.image_url}
+                alt={board.name}
+                style={{ width: 180, height: 100, objectFit: "cover", borderRadius: 6, border: "1px solid #e0e0e0", opacity: replacingId === board.id ? 0.4 : 1 }}
+              />
+              <label style={{ display: "block", marginTop: 4, fontSize: 10, textAlign: "center", color: "#555", cursor: "pointer", textDecoration: "underline" }}>
+                {replacingId === board.id ? "Envoi…" : "Changer l'image"}
+                <input
+                  type="file"
+                  accept="image/*"
+                  disabled={replacingId === board.id}
+                  onChange={(e) => { handleReplaceImage(board, e.target.files?.[0]); e.target.value = ""; }}
+                  style={{ display: "none" }}
+                />
+              </label>
+            </div>
             <div style={{ flex: 1 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
-                <h3 style={{ ...STYLE.title, margin: 0 }}>{board.name}</h3>
+                {/* Nom modifiable : enregistré en quittant le champ ou sur Entrée.
+                    La clé le réinitialise quand le nom change en base. */}
+                <input
+                  key={board.name}
+                  defaultValue={board.name}
+                  aria-label="Nom du plateau"
+                  title="Cliquez pour renommer"
+                  onBlur={(e) => { handleRename(board, e.target.value); if (!e.target.value.trim()) e.target.value = board.name; }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") e.currentTarget.blur();
+                    if (e.key === "Escape") { e.currentTarget.value = board.name; e.currentTarget.blur(); }
+                  }}
+                  style={{ ...STYLE.title, margin: 0, flex: 1, minWidth: 120, padding: "2px 6px", border: "1px solid transparent", borderRadius: 4, background: "transparent" }}
+                  onFocus={(e) => { e.currentTarget.style.borderColor = "#ccc"; e.currentTarget.style.background = "#fff"; }}
+                  onBlurCapture={(e) => { e.currentTarget.style.borderColor = "transparent"; e.currentTarget.style.background = "transparent"; }}
+                />
                 <span style={{
                   ...STYLE.badge,
                   background: board.is_active ? "#e8f5e9" : "#fde8e8",
