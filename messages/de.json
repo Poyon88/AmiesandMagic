@@ -3456,8 +3456,7 @@
     "turn_banner_theirs": "Gegnerischer Zug",
     "end_victory": "Sieg",
     "end_defeat": "Niederlage",
-    "queue_format_closed": "Dieses Format ist geschlossen, oder dieses Deck gehört nicht dazu.",
-    "format_closed": "geschlossen"
+    "queue_format_closed": "Dieses Format ist geschlossen, oder dieses Deck gehört nicht dazu."
   },
   "tutorial": {
     "page_eyebrow": "Lerne die Kunst des Duells",

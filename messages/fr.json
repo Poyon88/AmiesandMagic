@@ -3393,7 +3393,6 @@
     "queue_select_deck_label": "Sélectionnez votre deck :",
     "queue_no_deck_for_format": "Aucun deck pour ce format. Créez-en un dans le deck builder.",
     "queue_format_closed": "Ce format est fermé, ou ce deck n'en fait pas partie.",
-    "format_closed": "fermé",
     "queue_find_match": "Trouver une partie",
     "queue_back_to_menu": "Retour au menu",
     "queue_searching": "Recherche d'un adversaire…",

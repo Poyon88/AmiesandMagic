@@ -3456,8 +3456,7 @@
     "turn_banner_theirs": "Opponent's turn",
     "end_victory": "Victory",
     "end_defeat": "Defeat",
-    "queue_format_closed": "This format is closed, or this deck doesn't belong to it.",
-    "format_closed": "closed"
+    "queue_format_closed": "This format is closed, or this deck doesn't belong to it."
   },
   "tutorial": {
     "page_eyebrow": "Master the Art of the Duel",

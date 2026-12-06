@@ -17,7 +17,7 @@ export default async function PlayPage() {
   if (!user) redirect("/login");
 
   // Fetch user's valid decks (50 cards) and formats
-  const [{ data: decks }, { data: tousFormats }, { data: profile }] = await Promise.all([
+  const [{ data: decks }, { data: tousFormats }] = await Promise.all([
     supabase
       .from("decks")
       .select(
@@ -32,14 +32,13 @@ export default async function PlayPage() {
       .from("formats")
       .select("*")
       .order("id"),
-    supabase.from("profiles").select("role").eq("id", user.id).single(),
   ]);
 
-  // Un format fermé n'existe pas pour un joueur : ni bouton, ni deck à lancer.
-  // L'admin les garde tous, pour éprouver un événement avant de l'ouvrir.
-  const isAdmin = profile?.role === "admin";
+  // Un format fermé n'existe pas sur cet écran : ni bouton, ni deck à lancer —
+  // pour PERSONNE, admin compris. L'admin garde le droit de construire un deck
+  // dans un format fermé ; pour le jouer, il ouvre le format.
   const formatsConnus = (tousFormats ?? []) as GameFormat[];
-  const formats = formatsProposes(formatsConnus, isAdmin);
+  const formats = formatsProposes(formatsConnus, false);
 
   // Un deck qui contient encore des objets (enregistré avant la règle) ne se
   // lance pas : la page des decks le signale, le constructeur dit quoi retirer.
@@ -52,7 +51,7 @@ export default async function PlayPage() {
 
   const validDecks = (decks ?? [])
     .filter((deck) => !objets.has(deck.id as number) && !indisponibles.has(deck.id as number))
-    .filter((deck) => !formatEstFerme(deck.format_id as number | null, formatsConnus, isAdmin))
+    .filter((deck) => !formatEstFerme(deck.format_id as number | null, formatsConnus, false))
     .map((deck) => ({
       ...deck,
       cardCount: (deck.deck_cards as { quantity: number }[]).reduce(

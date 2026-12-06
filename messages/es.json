@@ -3456,8 +3456,7 @@
     "turn_banner_theirs": "Turno del rival",
     "end_victory": "Victoria",
     "end_defeat": "Derrota",
-    "queue_format_closed": "Este formato está cerrado, o este mazo no forma parte de él.",
-    "format_closed": "cerrado"
+    "queue_format_closed": "Este formato está cerrado, o este mazo no forma parte de él."
   },
   "tutorial": {
     "page_eyebrow": "Aprende el arte del duelo",

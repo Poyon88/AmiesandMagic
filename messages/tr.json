@@ -3456,8 +3456,7 @@
     "turn_banner_theirs": "Rakibin sırası",
     "end_victory": "Zafer",
     "end_defeat": "Yenilgi",
-    "queue_format_closed": "Bu format kapalı veya bu deste bu formata ait değil.",
-    "format_closed": "kapalı"
+    "queue_format_closed": "Bu format kapalı veya bu deste bu formata ait değil."
   },
   "tutorial": {
     "page_eyebrow": "Düello sanatını öğren",

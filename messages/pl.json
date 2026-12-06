@@ -3456,8 +3456,7 @@
     "turn_banner_theirs": "Tura przeciwnika",
     "end_victory": "Zwycięstwo",
     "end_defeat": "Porażka",
-    "queue_format_closed": "Ten format jest zamknięty albo ta talia do niego nie należy.",
-    "format_closed": "zamknięty"
+    "queue_format_closed": "Ten format jest zamknięty albo ta talia do niego nie należy."
   },
   "tutorial": {
     "page_eyebrow": "Poznaj sztukę pojedynku",

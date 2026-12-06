@@ -3456,8 +3456,7 @@
     "turn_banner_theirs": "دور الخصم",
     "end_victory": "النصر",
     "end_defeat": "الهزيمة",
-    "queue_format_closed": "هذا النمط مغلق، أو أن هذه المجموعة لا تنتمي إليه.",
-    "format_closed": "مغلق"
+    "queue_format_closed": "هذا النمط مغلق، أو أن هذه المجموعة لا تنتمي إليه."
   },
   "tutorial": {
     "page_eyebrow": "تعلّم فنون المبارزة",

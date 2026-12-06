@@ -3456,8 +3456,7 @@
     "turn_banner_theirs": "相手のターン",
     "end_victory": "勝利",
     "end_defeat": "敗北",
-    "queue_format_closed": "このフォーマットは終了したか、このデッキは対象外です。",
-    "format_closed": "終了"
+    "queue_format_closed": "このフォーマットは終了したか、このデッキは対象外です。"
   },
   "tutorial": {
     "page_eyebrow": "決闘の極意を学べ",

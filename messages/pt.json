@@ -3456,8 +3456,7 @@
     "turn_banner_theirs": "Turno do adversário",
     "end_victory": "Vitória",
     "end_defeat": "Derrota",
-    "queue_format_closed": "Este formato está fechado, ou este deck não faz parte dele.",
-    "format_closed": "fechado"
+    "queue_format_closed": "Este formato está fechado, ou este deck não faz parte dele."
   },
   "tutorial": {
     "page_eyebrow": "Aprenda a arte do duelo",

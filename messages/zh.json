@@ -3456,8 +3456,7 @@
     "turn_banner_theirs": "对手回合",
     "end_victory": "胜利",
     "end_defeat": "失败",
-    "queue_format_closed": "该赛制已关闭,或此牌组不属于该赛制。",
-    "format_closed": "已关闭"
+    "queue_format_closed": "该赛制已关闭,或此牌组不属于该赛制。"
   },
   "tutorial": {
     "page_eyebrow": "学习决斗之道",

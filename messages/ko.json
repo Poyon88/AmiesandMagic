@@ -3456,8 +3456,7 @@
     "turn_banner_theirs": "상대의 차례",
     "end_victory": "승리",
     "end_defeat": "패배",
-    "queue_format_closed": "이 포맷은 닫혀 있거나, 이 덱이 해당 포맷에 속하지 않습니다.",
-    "format_closed": "닫힘"
+    "queue_format_closed": "이 포맷은 닫혀 있거나, 이 덱이 해당 포맷에 속하지 않습니다."
   },
   "tutorial": {
     "page_eyebrow": "결투의 기술을 배워 보세요",

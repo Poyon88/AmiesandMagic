@@ -3456,8 +3456,7 @@
     "turn_banner_theirs": "Ход противника",
     "end_victory": "Победа",
     "end_defeat": "Поражение",
-    "queue_format_closed": "Этот формат закрыт, или эта колода в него не входит.",
-    "format_closed": "закрыт"
+    "queue_format_closed": "Этот формат закрыт, или эта колода в него не входит."
   },
   "tutorial": {
     "page_eyebrow": "Постигни искусство дуэли",

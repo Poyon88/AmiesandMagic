@@ -326,8 +326,6 @@ export default function MatchmakingQueue({
                             }`}
                           >
                             {vocab.formatName(f.code, f.name)}
-                            {/* Visible de l'admin seul : un joueur ne reçoit pas les formats fermés. */}
-                            {!f.is_active && ` · ${t("format_closed")}`}
                           </button>
                         ))}
                       </div>
