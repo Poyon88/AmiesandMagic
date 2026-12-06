@@ -7,6 +7,10 @@
     {
       "path": "/api/cron/feedback-triage",
       "schedule": "30 4 * * *"
+    },
+    {
+      "path": "/api/cron/subscription-edition-check",
+      "schedule": "0 5 * * *"
     }
   ]
 }

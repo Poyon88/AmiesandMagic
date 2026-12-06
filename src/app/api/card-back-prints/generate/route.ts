@@ -19,6 +19,13 @@ export async function POST(request: Request) {
       .single();
     if (fetchErr || !cb) throw new Error(fetchErr?.message ?? 'Dos introuvable');
 
+    // Réservé à l'abonnement : cf. board-prints/generate.
+    const { data: reserve } = await supabaseAdmin
+      .from('card_backs').select('subscription_only').eq('id', cb.id).maybeSingle();
+    if (reserve?.subscription_only) {
+      return NextResponse.json({ error: 'Dos réservé à l\'abonnement : pas d\'exemplaires à générer' }, { status: 400 });
+    }
+
     if (!cb.rarity || cb.rarity === 'Commune') {
       return NextResponse.json({ error: 'Les dos communs n\'ont pas d\'exemplaires limités' }, { status: 400 });
     }

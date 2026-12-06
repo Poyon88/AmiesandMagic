@@ -16,6 +16,7 @@ const menuItems = [
   { label: "Bruitages", href: "/admin/sfx", icon: "🔊" },
   { label: "Enchères", href: "/admin/auctions", icon: "🔨" },
   { label: "Tournois", href: "/admin/tournaments", icon: "🏆" },
+  { label: "Abonnement", href: "/admin/abonnement", icon: "📅" },
   { label: "Pays", href: "/admin/pays", icon: "🌍" },
   { label: "Showcase", href: "/admin/showcase", icon: "🎭" },
   { label: "Vitrine", href: "/admin/vitrine", icon: "🖼️" },

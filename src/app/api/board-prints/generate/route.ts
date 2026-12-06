@@ -21,6 +21,16 @@ export async function POST(request: Request) {
       .single();
     if (boardErr || !board) throw new Error(boardErr?.message ?? 'Plateau introuvable');
 
+    // Réservé à l'abonnement : ses exemplaires ne naissent qu'à la livraison
+    // d'une édition. En générer ici créerait des exemplaires libres, attribuables
+    // ou vendables hors abonnement. (Lecture à part : sans effet tant que la
+    // colonne n'existe pas.)
+    const { data: reserve } = await supabaseAdmin
+      .from('game_boards').select('subscription_only').eq('id', board.id).maybeSingle();
+    if (reserve?.subscription_only) {
+      return NextResponse.json({ error: 'Plateau réservé à l\'abonnement : pas d\'exemplaires à générer' }, { status: 400 });
+    }
+
     if (!board.rarity || board.rarity === 'Commune') {
       return NextResponse.json({ error: 'Les plateaux communs n\'ont pas d\'exemplaires limités' }, { status: 400 });
     }
