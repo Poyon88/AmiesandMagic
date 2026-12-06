@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { useTranslations } from "next-intl";
 import { useVocab } from "@/i18n/useVocab";
+import { FACTIONS } from "@/lib/card-engine/constants";
 import type { AuctionWithDetails, AuctionFilters, AuctionSettings } from "@/lib/auction/types";
 import AuctionCard from "./AuctionCard";
 import CreateAuctionModal from "./CreateAuctionModal";
@@ -183,8 +184,8 @@ export default function AuctionHouse({ userId }: AuctionHouseProps) {
               className={SELECT_CLASS}
             >
               <option value="">{t("all_factions")}</option>
-              {["Lumière", "Ténèbres", "Nature", "Feu", "Eau", "Terre", "Air", "Neutre"].map((f) => (
-                <option key={f} value={f}>{f}</option>
+              {Object.keys(FACTIONS).map((f) => (
+                <option key={f} value={f}>{vocab.factionName(f)}</option>
               ))}
             </select>
 

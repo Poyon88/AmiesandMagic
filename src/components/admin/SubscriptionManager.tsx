@@ -6,7 +6,7 @@
 // mois. Les retenir ici les RÉSERVE à l'abonnement. Publier livre l'édition à
 // ceux qui l'attendent ; une édition publiée ne se modifie plus.
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { FACTIONS } from "@/lib/card-engine/constants";
+import { FACTIONS, getFactionDisplayName } from "@/lib/card-engine/constants";
 import { SUBSCRIPTION, subscriptionGoldFor } from "@/lib/payments/config";
 import { editionMonth, nextEditionMonth } from "@/lib/payments/subscription";
 
@@ -164,7 +164,7 @@ export default function SubscriptionManager() {
                   onChange={(ev) => modifier(month, { faction: ev.target.value || null, hero_id: null, board_id: null, card_back_id: null })}
                 >
                   <option value="">—</option>
-                  {FACTION_NAMES.map((f) => <option key={f} value={f}>{f}</option>)}
+                  {FACTION_NAMES.map((f) => <option key={f} value={f}>{getFactionDisplayName(f)}</option>)}
                 </select>
               </div>
               {([
