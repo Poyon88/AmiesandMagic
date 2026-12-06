@@ -4,6 +4,7 @@ import { createClient } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
 import type { PlaceBidPayload } from '@/lib/auction/types';
 import { gateFeature } from '@/lib/geo/rules';
+import { blocageMise } from '@/lib/auction/ownership';
 
 async function getAuthUser() {
   const cookieStore = await cookies();
@@ -48,6 +49,22 @@ export async function POST(
   }
 
   const supabase = getAdminClient();
+
+  // Un seul exemplaire par carte limitée : pas de mise sur une carte déjà
+  // possédée, ni sur une carte où l'on mène déjà une autre enchère.
+  const blocage = await blocageMise(supabase, user.id, id);
+  if (blocage) {
+    return NextResponse.json(
+      {
+        error: blocage === 'already_owned'
+          ? 'Vous possédez déjà cette carte.'
+          : 'Vous menez déjà une autre enchère sur cette carte.',
+        code: blocage,
+      },
+      { status: 400 },
+    );
+  }
+
   const { data, error } = await supabase.rpc('place_bid', {
     p_auction_id: id,
     p_bidder_id: user.id,

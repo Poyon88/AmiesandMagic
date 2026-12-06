@@ -1,7 +1,7 @@
 "use client";
 
-// Révélation d'une forge d'essence, en QUATRE temps : rareté → faction → clan
-// → carte (ou héros). Inspiré du reveal Sorare, sans indices.
+// Révélation d'une forge d'essence, en CINQ temps, dans l'ordre des tirages :
+// type (carte ou héros) → rareté → faction → clan → l'objet. Inspiré du reveal Sorare, sans indices.
 //
 // Le résultat est déjà acquis côté serveur quand ce composant s'ouvre : il ne
 // fait que DÉVOILER. Chaque étape avance seule (~1,6 s) ou au clic ; « Passer »
@@ -17,9 +17,28 @@ import { HaloBloom, ExpandingRing, OrbitingSparkles, RadialFlash } from "@/compo
 import { RARITY_MAP } from "@/lib/card-engine/constants";
 import type { Card } from "@/lib/game/types";
 import type { CraftResult } from "@/lib/economy/types";
+import SfxEngine from "@/lib/audio/SfxEngine";
+import { useAudioStore } from "@/lib/store/audioStore";
+import { sonDeRarete, sonDuType } from "@/lib/essence/sons";
 
 const STEP_MS = 1600;
-const DERNIERE = 3;
+const DERNIERE = 4;
+/** Le héros est l'évènement rare : son annonce a droit à tout son jingle. */
+const PREMIERE_MS = { card: STEP_MS + 600, hero: 3200 } as const;
+// Teinte de la 1re étape : NEUTRE vis-à-vis de la rareté, qui n'est pas encore
+// tirée — la colorer la dévoilerait une étape trop tôt.
+const TEINTE_TYPE = { card: "#c4b5fd", hero: "#ffd54f" } as const;
+
+// Habillage sonore. Un jingle pour le type tiré (carte ou héros), une frappe
+// d'enclume par indice suivant, montée d'un ton à chaque étape, puis un jingle
+// propre à la rareté quand l'objet paraît — le même pour une carte et un héros.
+// Les jingles s'importent depuis l'admin (cf. src/lib/essence/sons.ts) ;
+// l'ouverture et la frappe sont des fichiers fixes de `public/sfx/essence/`. Volume et sourdine : ceux des bruitages.
+const SON = "/sfx/essence";
+const SON_OUVERTURE = `${SON}/ouverture.mp3`;
+const SON_FRAPPE = `${SON}/frappe.mp3`;
+/** Hauteur de la frappe aux étapes rareté / faction / clan (≈ +2 demi-tons). */
+const TON_FRAPPE = [1, 1.12, 1.26];
 
 function rgb(hex: string): string {
   const h = hex.replace("#", "");
@@ -38,18 +57,48 @@ export default function EssenceReveal({
   const t = useTranslations("shop");
   const vocab = useVocab();
   const rar = RARITY_MAP[result.rarity] ?? RARITY_MAP["Peu Commune"];
-  const couleur = rgb(rar.color);
-  // Plus la rareté est haute, plus l'effet est appuyé.
-  const intensite = 1 + (rar.tier ?? 1) + (result.kind === "hero" ? 1 : 0);
+  const estHeros = result.kind === "hero";
+  // Teinte de l'étape en cours (cf. TEINTE_TYPE).
+  const teinte = etape === 0 ? TEINTE_TYPE[result.kind] : rar.color;
+  const couleur = rgb(teinte);
+  // Plus la rareté est haute, plus l'effet est appuyé — une fois connue.
+  const intensite = etape === 0 ? (estHeros ? 4 : 1) : 1 + (rar.tier ?? 1) + (estHeros ? 1 : 0);
 
   const avancer = useCallback(() => setEtape((e) => Math.min(DERNIERE, e + 1)), []);
+
+  // Sons importés depuis l'admin, chargés au démarrage par AudioProvider.
+  const sonsImportes = useAudioStore((s) => s.abilitySfxUrls);
+  const sonType = sonDuType(result.kind, sonsImportes);
+  const jingle = sonDeRarete(result.rarity, sonsImportes);
+
+  // Tout en cache dès l'ouverture : le jingle ne doit pas arriver en retard.
+  useEffect(() => {
+    SfxEngine.getInstance().preload([SON_OUVERTURE, sonType, SON_FRAPPE, jingle]);
+  }, [jingle, sonType]);
+
+  // Le son de l'étape. Une étape passée au clic coupe le sien : le suivant part
+  // net, sans traîne de l'ancien dessous.
+  useEffect(() => {
+    const moteur = SfxEngine.getInstance();
+    const lances = (etape >= DERNIERE
+      ? [moteur.play(jingle)]
+      : etape === 0
+        ? [moteur.play(SON_OUVERTURE), moteur.play(sonType)]
+        : [moteur.play(SON_FRAPPE, { rate: TON_FRAPPE[etape - 1] ?? 1 })]
+    ).filter((el): el is HTMLAudioElement => !!el).map((el) => ({ el, src: el.src }));
+    return () => {
+      // Le jingle final, lui, va au bout même si on ferme la fenêtre.
+      if (etape >= DERNIERE) return;
+      for (const { el, src } of lances) moteur.stop(el, src);
+    };
+  }, [etape, jingle, sonType]);
 
   useEffect(() => {
     if (etape >= DERNIERE) return;
     // La première étape dure un peu plus : c'est le moment du suspense.
-    const t = setTimeout(avancer, etape === 0 ? STEP_MS + 600 : STEP_MS);
+    const t = setTimeout(avancer, etape === 0 ? PREMIERE_MS[result.kind] : STEP_MS);
     return () => clearTimeout(t);
-  }, [etape, avancer]);
+  }, [etape, avancer, result.kind]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -61,8 +110,8 @@ export default function EssenceReveal({
   }, [etape, avancer, onClose]);
 
   const indices: { label: string; valeur: string }[] = [
-    // Un héros est annoncé comme tel dès la première étape.
-    { label: t("reveal_rarity"), valeur: result.kind === "hero" ? t("odds_hero") : vocab.rarityLabel(result.rarity) },
+    { label: t("reveal_kind"), valeur: estHeros ? t("kind_hero") : t("kind_card") },
+    { label: t("reveal_rarity"), valeur: vocab.rarityLabel(result.rarity) },
     { label: t("reveal_faction"), valeur: result.faction ? vocab.factionName(result.faction) : t("reveal_no_faction") },
     { label: t("reveal_clan"), valeur: result.clan ? vocab.clanName(result.clan) : t("reveal_no_clan") },
   ];
@@ -83,11 +132,11 @@ export default function EssenceReveal({
         <RadialFlash color={couleur} duration={1.6} />
         <HaloBloom color={couleur} size={260 + intensite * 40} duration={1.8} />
         <ExpandingRing color={couleur} size={160} duration={1.2} />
-        {etape === 0 && intensite >= 3 && (
+        {etape <= 1 && intensite >= 3 && (
           <OrbitingSparkles
             count={6 + intensite * 3}
             lightColor="#fff"
-            hexColor={rar.color}
+            hexColor={teinte}
             baseRadius={140}
             spread={80}
           />
@@ -96,7 +145,7 @@ export default function EssenceReveal({
 
       {/* Bandeau des indices déjà révélés */}
       <div className="relative z-10 mb-8 flex flex-wrap justify-center gap-3">
-        {indices.slice(0, Math.min(etape + 1, 3)).map((it, i) => (
+        {indices.slice(0, Math.min(etape + 1, DERNIERE)).map((it, i) => (
           <motion.div
             key={it.label}
             initial={{ opacity: 0, y: -14, scale: 0.9 }}
@@ -104,13 +153,14 @@ export default function EssenceReveal({
             transition={{ duration: 0.45, ease: "backOut" }}
             className="rounded-lg border px-4 py-2 text-center"
             style={{
+              // À la 1re étape, tout reste à la teinte neutre du type.
               borderColor: `rgba(${couleur}, 0.6)`,
               background: `rgba(${couleur}, 0.08)`,
               boxShadow: i === etape ? `0 0 24px rgba(${couleur}, 0.45)` : undefined,
             }}
           >
             <div className="text-[10px] uppercase tracking-[0.22em] text-am-ink-3">{it.label}</div>
-            <div className="font-display text-sm md:text-base" style={{ color: i === 0 ? rar.color : undefined }}>
+            <div className="font-display text-sm md:text-base" style={{ color: i === 0 ? TEINTE_TYPE[result.kind] : i === 1 ? rar.color : undefined }}>
               {it.valeur}
             </div>
           </motion.div>
@@ -132,7 +182,7 @@ export default function EssenceReveal({
               <div className="mb-3 text-xs uppercase tracking-[0.3em] text-am-ink-3">{indices[etape].label}</div>
               <div
                 className="font-display text-4xl md:text-6xl"
-                style={{ color: rar.color, textShadow: `0 0 30px rgba(${couleur}, 0.8)` }}
+                style={{ color: teinte, textShadow: `0 0 30px rgba(${couleur}, 0.8)` }}
               >
                 {indices[etape].valeur}
               </div>
@@ -156,7 +206,7 @@ export default function EssenceReveal({
                   disableHoverZoom
                 />
               ) : result.kind === "hero" && result.hero ? (
-                <PremiumAura rarete="Légendaire">
+                <PremiumAura rarete={result.rarity}>
                   <div className="flex h-72 w-56 flex-col items-center justify-end overflow-hidden rounded-2xl border border-amber-300/60 bg-am-bg-1">
                     {result.hero.thumbnail_url && (
                       // eslint-disable-next-line @next/next/no-img-element

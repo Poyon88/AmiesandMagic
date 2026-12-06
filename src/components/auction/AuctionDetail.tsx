@@ -161,7 +161,7 @@ export default function AuctionDetail({ auctionId, userId }: AuctionDetailProps)
 
     const data = await res.json();
     if (data.error) {
-      setError(data.error);
+      setError(data.code === "already_owned" || data.code === "already_bidding" ? t(data.code) : data.error);
     } else {
       setSuccess(isBuyout ? t("buyout_success") : t("bid_placed"));
       // Sa propre mise est le seul moment où réécrire le champ est légitime :
@@ -370,8 +370,25 @@ export default function AuctionDetail({ auctionId, userId }: AuctionDetailProps)
             })()}
           </div>
 
+          {/* Un seul exemplaire par carte limitée : pas de mise possible. */}
+          {auction.status === "active" && !isExpired && !isSeller && auction.viewer_bid_block && (
+            <div
+              role="note"
+              style={{
+                background: "var(--card-bg)",
+                border: "1px solid var(--card-border)",
+                borderRadius: 8,
+                padding: 14,
+                fontSize: 13,
+                color: "var(--text-secondary, #aaa)",
+              }}
+            >
+              {t(auction.viewer_bid_block)}
+            </div>
+          )}
+
           {/* Bid form */}
-          {auction.status === "active" && !isExpired && !isSeller && (
+          {auction.status === "active" && !isExpired && !isSeller && !auction.viewer_bid_block && (
             <div
               style={{
                 background: "var(--card-bg)",

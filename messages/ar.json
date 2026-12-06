@@ -2538,6 +2538,7 @@
     "won_by_on": "فاز بها {name} في {date}",
     "ended_on": "انتهى في {date}",
     "bid_button": "زايد",
+    "already_owned": "أنت تملك هذه البطاقة بالفعل: لا يمكنك المزايدة عليها.",
     "buyout_immediate": "شراء فوري",
     "cancel_auction": "إلغاء المزاد",
     "bid_history": "سجل المزايدات",
@@ -2595,7 +2596,8 @@
     "ends_at": "ينتهي: {date}",
     "status_active": "نشط",
     "page_title": "دار المزادات — جيوش الأساطير",
-    "detail_page_title": "تفاصيل المزاد — جيوش الأساطير"
+    "detail_page_title": "تفاصيل المزاد — جيوش الأساطير",
+    "already_bidding": "أنت بالفعل صاحب أعلى عرض في مزاد آخر على هذه البطاقة، ولا يمكنك المزايدة في المزادين معًا."
   },
   "auth": {
     "forgot_email_required": "أدخل بريدك الإلكتروني قبل طلب إعادة التعيين.",
@@ -3921,13 +3923,16 @@
     "forge_button": "صهر · {cost}",
     "forge_need": "تحتاج إلى {cost} من الجوهر",
     "forge_error": "فشل الصهر.",
-    "odds_caption": "الاحتمالات",
-    "odds_hero": "بطل فريد",
+    "odds_kind_caption": "السحب الأول: بطاقة أو بطل",
+    "odds_rarity_caption": "السحب الثاني: الندرة",
+    "kind_card": "بطاقة",
+    "kind_hero": "بطل",
     "odds_one_in": "1 من كل {n}",
     "odds_rest": "الباقي",
     "forge_note": "يُسحب الفصيل ثم العشيرة من بين تلك التي لا تزال لها نسخ متاحة. إذا نفدت ندرة ما، ينزل المصهر درجة واحدة.",
     "forge_history": "سجل جوهري",
     "reveal_aria": "كشف نتيجة مصهر الجوهر",
+    "reveal_kind": "النوع",
     "reveal_rarity": "الندرة",
     "reveal_faction": "الفصيل",
     "reveal_clan": "العشيرة",
@@ -3947,6 +3952,7 @@
     "unlocked_one": "تم فتح الفصيل: {faction}.",
     "bundle_label": "جميع الفصائل",
     "bundle_desc": "الفصائل الـ{count} التي تنقصك، وكل الفصائل القادمة.",
+    "bundle_launch": "سعر الإطلاق.",
     "buying": "جارٍ الشراء…",
     "not_enough_gold": "الذهب غير كافٍ",
     "take_bundle": "احصل على الحزمة",
@@ -3977,8 +3983,7 @@
     "pack_gold_pack_xl": "صندوق",
     "pack_ticket_pack_s": "تذكرة واحدة",
     "pack_ticket_pack_m": "دفتر من 5",
-    "pack_ticket_pack_l": "دفتر من 12",
-    "bundle_launch": "سعر الإطلاق."
+    "pack_ticket_pack_l": "دفتر من 12"
   },
   "account": {
     "eyebrow": "الحساب",

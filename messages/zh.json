@@ -2538,6 +2538,7 @@
     "won_by_on": "由 {name} 于 {date} 拍得",
     "ended_on": "结束于 {date}",
     "bid_button": "出价",
+    "already_owned": "你已拥有这张卡牌，无法对其出价。",
     "buyout_immediate": "立即购买",
     "cancel_auction": "取消拍卖",
     "bid_history": "出价记录",
@@ -2595,7 +2596,8 @@
     "ends_at": "截止：{date}",
     "status_active": "进行中",
     "page_title": "拍卖行 — 传奇军团",
-    "detail_page_title": "拍卖详情 — 传奇军团"
+    "detail_page_title": "拍卖详情 — 传奇军团",
+    "already_bidding": "你已是这张卡牌另一场拍卖的最高出价者:不能同时对两场拍卖出价。"
   },
   "auth": {
     "forgot_email_required": "请先输入邮箱地址，再申请重置密码。",
@@ -3921,13 +3923,16 @@
     "forge_button": "锻造 · {cost}",
     "forge_need": "你需要 {cost} 精华",
     "forge_error": "锻造失败。",
-    "odds_caption": "概率",
-    "odds_hero": "独一无二的英雄",
+    "odds_kind_caption": "第一次抽取:卡牌或英雄",
+    "odds_rarity_caption": "第二次抽取:稀有度",
+    "kind_card": "卡牌",
+    "kind_hero": "英雄",
     "odds_one_in": "{n} 分之 1",
     "odds_rest": "其余",
     "forge_note": "先从仍有空余存量的阵营中抽取阵营,再抽取氏族。若某稀有度已耗尽,锻造将降一级。",
     "forge_history": "我的精华记录",
     "reveal_aria": "精华锻造揭晓",
+    "reveal_kind": "类型",
     "reveal_rarity": "稀有度",
     "reveal_faction": "阵营",
     "reveal_clan": "氏族",
@@ -3947,6 +3952,7 @@
     "unlocked_one": "已解锁阵营:{faction}。",
     "bundle_label": "全部阵营",
     "bundle_desc": "你尚缺的 {count} 个阵营,以及未来所有新阵营。",
+    "bundle_launch": "首发特价。",
     "buying": "购买中…",
     "not_enough_gold": "金币不足",
     "take_bundle": "获取礼包",
@@ -3977,8 +3983,7 @@
     "pack_gold_pack_xl": "宝箱",
     "pack_ticket_pack_s": "单张门票",
     "pack_ticket_pack_m": "5 张套票",
-    "pack_ticket_pack_l": "12 张套票",
-    "bundle_launch": "首发特价。"
+    "pack_ticket_pack_l": "12 张套票"
   },
   "account": {
     "eyebrow": "账户",

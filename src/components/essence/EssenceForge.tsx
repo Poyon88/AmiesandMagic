@@ -16,7 +16,7 @@ import { AmButton } from "@/components/ui/AmButton";
 import EssenceIcon from "@/components/shared/EssenceIcon";
 import { announceEssence } from "@/components/shared/EssenceBadge";
 import EssenceReveal from "@/components/essence/EssenceReveal";
-import { ESSENCE_CRAFT_COST, ESSENCE_CRAFT_ODDS } from "@/lib/economy/constants";
+import { ESSENCE_CRAFT_COST, ESSENCE_CRAFT_HERO_ONE_IN, ESSENCE_CRAFT_ODDS } from "@/lib/economy/constants";
 import { RARITY_MAP } from "@/lib/card-engine/constants";
 import type { CraftResult } from "@/lib/economy/types";
 
@@ -106,11 +106,25 @@ export default function EssenceForge() {
         {error && <p className="text-sm text-red-300" role="alert">{error}</p>}
 
         <table className="mt-4 w-full max-w-xs text-sm">
-          <caption className="mb-2 text-xs uppercase tracking-[0.2em] text-am-ink-3">{t("odds_caption")}</caption>
+          <caption className="mb-2 text-xs uppercase tracking-[0.2em] text-am-ink-3">{t("odds_kind_caption")}</caption>
+          <tbody>
+            <tr className="border-t border-white/5">
+              <td className="py-1 text-left text-amber-200">{t("kind_hero")}</td>
+              <td className="py-1 text-right text-am-ink-2">{t("odds_one_in", { n: nombre.format(ESSENCE_CRAFT_HERO_ONE_IN) })}</td>
+            </tr>
+            <tr className="border-t border-white/5">
+              <td className="py-1 text-left">{t("kind_card")}</td>
+              <td className="py-1 text-right text-am-ink-2">{t("odds_rest")}</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table className="mt-2 w-full max-w-xs text-sm">
+          <caption className="mb-2 text-xs uppercase tracking-[0.2em] text-am-ink-3">{t("odds_rarity_caption")}</caption>
           <tbody>
             {ESSENCE_CRAFT_ODDS.map((o) => (
               <tr key={o.key} className="border-t border-white/5">
-                <td className="py-1 text-left" style={{ color: RARITY_MAP[o.rarity]?.color }}>{o.key === "hero" ? t("odds_hero") : vocab.rarityLabel(o.rarity)}</td>
+                <td className="py-1 text-left" style={{ color: RARITY_MAP[o.rarity]?.color }}>{vocab.rarityLabel(o.rarity)}</td>
                 <td className="py-1 text-right text-am-ink-2">{o.oneIn ? t("odds_one_in", { n: nombre.format(o.oneIn) }) : t("odds_rest")}</td>
               </tr>
             ))}

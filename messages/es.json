@@ -2538,6 +2538,7 @@
     "won_by_on": "Ganada por {name} el {date}",
     "ended_on": "Finalizada el {date}",
     "bid_button": "Pujar",
+    "already_owned": "Ya posees esta carta: no puedes pujar por ella.",
     "buyout_immediate": "Compra inmediata",
     "cancel_auction": "Cancelar la subasta",
     "bid_history": "Historial de pujas",
@@ -2595,7 +2596,8 @@
     "ends_at": "Fin: {date}",
     "status_active": "Activa",
     "page_title": "Casa de Subastas — Armies of Legends",
-    "detail_page_title": "Detalle de Subasta — Armies of Legends"
+    "detail_page_title": "Detalle de Subasta — Armies of Legends",
+    "already_bidding": "Ya eres el mejor postor en otra subasta de esta carta: no puedes pujar en las dos."
   },
   "auth": {
     "forgot_email_required": "Introduce tu email antes de solicitar un restablecimiento.",
@@ -3921,13 +3923,16 @@
     "forge_button": "Forjar · {cost}",
     "forge_need": "Necesitas {cost} de esencia",
     "forge_error": "La forja ha fallado.",
-    "odds_caption": "Probabilidades",
-    "odds_hero": "Héroe único",
+    "odds_kind_caption": "Primera tirada: carta o héroe",
+    "odds_rarity_caption": "Segunda tirada: rareza",
+    "kind_card": "Carta",
+    "kind_hero": "Héroe",
     "odds_one_in": "1 entre {n}",
     "odds_rest": "el resto",
     "forge_note": "Primero se sortea la facción y luego el clan entre los que aún tienen ejemplares libres. Si una rareza está agotada, la forja baja un nivel.",
     "forge_history": "Historial de mi esencia",
     "reveal_aria": "Revelación de la forja de esencia",
+    "reveal_kind": "Tipo",
     "reveal_rarity": "Rareza",
     "reveal_faction": "Facción",
     "reveal_clan": "Clan",
@@ -3947,6 +3952,7 @@
     "unlocked_one": "Facción desbloqueada: {faction}.",
     "bundle_label": "Todas las facciones",
     "bundle_desc": "Las {count} facciones que te faltan y todas las que vendrán.",
+    "bundle_launch": "Precio de lanzamiento.",
     "buying": "Comprando…",
     "not_enough_gold": "Oro insuficiente",
     "take_bundle": "Obtener el paquete",
@@ -3977,8 +3983,7 @@
     "pack_gold_pack_xl": "Cofre",
     "pack_ticket_pack_s": "Ticket único",
     "pack_ticket_pack_m": "Pack de 5",
-    "pack_ticket_pack_l": "Pack de 12",
-    "bundle_launch": "Precio de lanzamiento."
+    "pack_ticket_pack_l": "Pack de 12"
   },
   "account": {
     "eyebrow": "Cuenta",

@@ -67,8 +67,16 @@ async function carte(rarity: string, faction: string, clan: string | null, n = 1
   return id;
 }
 
-async function forger(u: string, roll?: number): Promise<Craft> {
-  return (await un<{ r: Craft }>("SELECT craft_with_essence($1, $2) AS r", [u, roll ?? null])).r;
+/** `roll` = tirage de RARETÉ ; `heros` force le tirage de NATURE (défaut : carte). */
+async function forger(u: string, roll?: number, heros = false): Promise<Craft> {
+  return (await un<{ r: Craft }>("SELECT craft_with_essence($1, $2, $3) AS r",
+    [u, roll ?? null, heros ? 0.005 : 0.5])).r;
+}
+
+async function heros(rarity: string, n = 1, faction = "Humains", clan = "Aube"): Promise<number> {
+  return (await un<{ id: number }>(
+    "INSERT INTO heroes (name, rarity, max_prints, faction, clan) VALUES ('h',$1,$2,$3,$4) RETURNING id",
+    [rarity, n, faction, clan])).id;
 }
 
 beforeEach(async () => {
@@ -76,10 +84,11 @@ beforeEach(async () => {
   await db.exec(PREAMBLE);
   await db.exec(sql("supabase-economy.sql"));
   await db.exec(sql("supabase-migration-essence.sql"));
+  await db.exec(sql("supabase-migration-essence-deux-tirages.sql"));
 });
 
-// Bandes cumulées : < 0.0001 héros L, < 0.0011 L, < 0.0111 É, < 0.1111 R, sinon PC.
-const ROLL = { heros: 0.00005, leg: 0.0005, epi: 0.005, rare: 0.05, pc: 0.5 };
+// Tirage de rareté, bandes cumulées : < 0.001 L, < 0.011 É, < 0.111 R, sinon PC.
+const ROLL = { leg: 0.0005, epi: 0.005, rare: 0.05, pc: 0.5 };
 
 describe("solde", () => {
   it("refuse sous 2000 sans rien débiter ni attribuer", async () => {
@@ -138,9 +147,9 @@ describe("tirage", () => {
     const pris = await carte("Rare", "Elfes", "X", 2);
     await db.query("UPDATE card_prints SET owner_id = gen_random_uuid() WHERE card_id = $1", [pris]);
     const plein = await carte("Rare", "Nains", "Y", 50);
-    const u = await joueur(40_000);
+    // Un joueur par forge : une carte déjà possédée sort du tirage de son détenteur.
     for (let i = 0; i < 20; i++) {
-      expect(await forger(u, ROLL.rare)).toMatchObject({ rarity: "Rare", faction: "Nains", clan: "Y", id: plein });
+      expect(await forger(await joueur(2000), ROLL.rare)).toMatchObject({ rarity: "Rare", faction: "Nains", clan: "Y", id: plein });
     }
   });
 
@@ -148,9 +157,8 @@ describe("tirage", () => {
     await carte("Rare", "Elfes", "A", 50, { status: "draft" });
     await carte("Rare", "Elfes", "B", 50, { setType: "special" });
     const ok = await carte("Peu Commune", "Nains", "C", 50);
-    const u = await joueur(10_000);
     for (let i = 0; i < 5; i++) {
-      expect(await forger(u, ROLL.rare)).toMatchObject({ id: ok, fallback: true });
+      expect(await forger(await joueur(2000), ROLL.rare)).toMatchObject({ id: ok, fallback: true });
     }
   });
 
@@ -170,36 +178,116 @@ describe("tirage", () => {
     const c = await carte("Peu Commune", "Elfes", "A", 3);
     const a = await joueur(6000);
     const b = await joueur(6000);
+    const d = await joueur(6000);
     await forger(a, ROLL.pc);
     await forger(b, ROLL.pc);
-    await forger(a, ROLL.pc);
+    await forger(d, ROLL.pc);
     const { rows } = await db.query<{ print_number: number }>(
       "SELECT print_number FROM card_prints WHERE card_id=$1 AND owner_id IS NOT NULL ORDER BY 1", [c]);
     expect(rows.map((r) => r.print_number)).toEqual([1, 2, 3]);
-    expect(await forger(b, ROLL.pc)).toEqual({ error: "pool_empty" });
+    expect(await forger(await joueur(2000), ROLL.pc)).toEqual({ error: "pool_empty" });
   });
 });
 
-describe("héros légendaire", () => {
+describe("déjà possédé", () => {
+  it("une carte déjà possédée ne se reforge pas, même s'il reste des exemplaires", async () => {
+    const a = await carte("Rare", "Elfes", "A", 5);
+    const b = await carte("Rare", "Nains", "B", 5);
+    const u = await joueur(4000);
+    const premiere = await forger(u, ROLL.rare);
+    const seconde = await forger(u, ROLL.rare);
+    expect(new Set([premiere.id, seconde.id])).toEqual(new Set([a, b]));
+  });
+
+  it("toute la rareté tirée est possédée → repli d'un cran", async () => {
+    await carte("Rare", "Elfes", "A", 5);
+    const pc = await carte("Peu Commune", "Nains", "B", 5);
+    const u = await joueur(4000);
+    await forger(u, ROLL.rare);
+    expect(await forger(u, ROLL.rare)).toMatchObject({ id: pc, rarity: "Peu Commune", fallback: true });
+  });
+
+  it("tout est possédé → refus sans débit, mais un autre joueur peut forger", async () => {
+    const seule = await carte("Peu Commune", "Elfes", "A", 5);
+    const u = await joueur(4000);
+    await forger(u, ROLL.pc);
+    expect(await forger(u, ROLL.pc)).toMatchObject({ error: "pool_empty" });
+    expect(await essence(u)).toBe(2000);
+    const autre = await joueur(2000);
+    expect(await forger(autre, ROLL.pc)).toMatchObject({ id: seule });
+  });
+
+  it("un héros déjà possédé ne se reforge pas", async () => {
+    const h1 = await heros("Épique", 3);
+    const h2 = await heros("Épique", 3, "Orcs", "Crocs");
+    const u = await joueur(4000);
+    const premier = await forger(u, ROLL.epi, true);
+    const second = await forger(u, ROLL.epi, true);
+    expect(new Set([premier.id, second.id])).toEqual(new Set([h1, h2]));
+  });
+});
+
+describe("héros — premier tirage", () => {
   it("les exemplaires naissent avec le héros (trigger) et se forgent", async () => {
-    const { id: h } = await un<{ id: number }>(
-      "INSERT INTO heroes (name, rarity, max_prints, faction, clan) VALUES ('h','Légendaire',2,'Humains','Aube') RETURNING id");
+    const h = await heros("Légendaire", 2);
     await un("INSERT INTO heroes (name) VALUES ('commun')"); // Commune : aucun exemplaire
     expect((await un<{ n: number }>("SELECT count(*)::int n FROM hero_prints")).n).toBe(2);
 
     const u = await joueur(2000);
-    expect(await forger(u, ROLL.heros)).toMatchObject({
-      kind: "hero", rarity: "Légendaire", faction: "Humains", clan: "Aube", id: h, print_number: 1, max_prints: 2 });
+    expect(await forger(u, ROLL.leg, true)).toMatchObject({
+      kind: "hero", rarity: "Légendaire", faction: "Humains", clan: "Aube", id: h, print_number: 1, max_prints: 2,
+      fallback: false });
     expect((await un<{ n: number }>("SELECT count(*)::int n FROM user_hero_prints WHERE user_id=$1 AND hero_id=$2", [u, h])).n).toBe(1);
   });
 
-  it("héros épuisés → repli sur une carte Légendaire", async () => {
-    await un("INSERT INTO heroes (name, rarity, max_prints) VALUES ('h','Légendaire',1)");
+  it("le tirage de nature « carte » ne donne jamais de héros", async () => {
+    await heros("Légendaire");
+    const leg = await carte("Légendaire", "Orcs", "D", 1);
+    const u = await joueur(2000);
+    expect(await forger(u, ROLL.leg)).toMatchObject({ kind: "card", id: leg, fallback: false });
+  });
+
+  it("le héros porte la rareté tirée au second tirage", async () => {
+    const pc = await heros("Peu Commune");
+    const rare = await heros("Rare");
+    const epi = await heros("Épique");
+    const u = await joueur(10_000);
+    expect(await forger(u, ROLL.rare, true)).toMatchObject({ kind: "hero", id: rare, rarity: "Rare" });
+    expect(await forger(u, ROLL.epi, true)).toMatchObject({ kind: "hero", id: epi, rarity: "Épique" });
+    expect(await forger(u, ROLL.pc, true)).toMatchObject({ kind: "hero", id: pc, rarity: "Peu Commune" });
+  });
+
+  it("pas de héros de la rareté tirée → la plus proche AU-DESSUS", async () => {
+    const epi = await heros("Épique");
+    await heros("Légendaire");
+    const u = await joueur(2000);
+    // Tiré Peu Commune : ni PC ni Rare, on monte à Épique (pas jusqu'à Légendaire).
+    expect(await forger(u, ROLL.pc, true)).toMatchObject({ kind: "hero", id: epi, rarity: "Épique", fallback: false });
+  });
+
+  it("rien au-dessus → la plus proche en dessous", async () => {
+    await heros("Peu Commune");
+    const rare = await heros("Rare");
+    const u = await joueur(2000);
+    expect(await forger(u, ROLL.leg, true)).toMatchObject({ kind: "hero", id: rare, rarity: "Rare", fallback: true });
+  });
+
+  it("plus aucun héros libre → une carte de la rareté tirée", async () => {
+    await heros("Légendaire");
     const autre = await joueur(0);
     await db.query("UPDATE hero_prints SET owner_id = $1", [autre]);
     const leg = await carte("Légendaire", "Orcs", "D", 1);
     const u = await joueur(2000);
-    expect(await forger(u, ROLL.heros)).toMatchObject({ kind: "card", id: leg, fallback: true });
+    expect(await forger(u, ROLL.leg, true)).toMatchObject({ kind: "card", id: leg, fallback: true });
+  });
+
+  it("le journal garde ce qui avait été tiré", async () => {
+    await heros("Épique");
+    const u = await joueur(2000);
+    await forger(u, ROLL.pc, true);
+    const { m } = await un<{ m: Record<string, unknown> }>(
+      "SELECT metadata AS m FROM essence_transactions WHERE user_id = $1 AND type = 'craft'", [u]);
+    expect(m).toMatchObject({ kind: "hero", rarity: "Épique", drawn_kind: "hero", drawn_rarity: "Peu Commune" });
   });
 
   it("augmenter max_prints ajoute les numéros manquants", async () => {

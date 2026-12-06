@@ -41,7 +41,10 @@ class SfxEngine {
     return SfxEngine.instance;
   }
 
-  play(url: string): HTMLAudioElement | null {
+  /** `rate` : vitesse de lecture, hauteur comprise (1 = normal). Sert à monter
+   *  d'un ton un même son d'une étape à l'autre. Toujours réécrite : l'élément
+   *  vient du pool et garderait sinon la vitesse du son précédent. */
+  play(url: string, opts?: { rate?: number }): HTMLAudioElement | null {
     if (this._muted || this._volume <= 0 || !url) return null;
 
     // Toujours un élément du POOL, jamais un clone. Cloner l'élément préchargé
@@ -66,6 +69,11 @@ class SfxEngine {
 
     el.src = url;
     el.volume = this._volume;
+    const rate = opts?.rate ?? 1;
+    // Les deux : charger une source remet `playbackRate` à la valeur par défaut.
+    el.defaultPlaybackRate = rate;
+    el.playbackRate = rate;
+    (el as HTMLAudioElement & { preservesPitch?: boolean }).preservesPitch = false;
     el.play().catch(() => {});
     return el;
   }

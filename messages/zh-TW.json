@@ -2538,6 +2538,7 @@
     "won_by_on": "由 {name} 於 {date} 得標",
     "ended_on": "結束於 {date}",
     "bid_button": "出價",
+    "already_owned": "你已擁有這張卡牌，無法對其出價。",
     "buyout_immediate": "直接購買",
     "cancel_auction": "取消拍賣",
     "bid_history": "出價紀錄",
@@ -2595,7 +2596,8 @@
     "ends_at": "結束時間：{date}",
     "status_active": "進行中",
     "page_title": "拍賣行 — 傳奇軍團",
-    "detail_page_title": "拍賣詳情 — 傳奇軍團"
+    "detail_page_title": "拍賣詳情 — 傳奇軍團",
+    "already_bidding": "你已經是這張卡牌另一場拍賣的最高出價者，無法同時對兩場拍賣出價。"
   },
   "auth": {
     "forgot_email_required": "請先輸入你的電子郵件，再申請重設密碼。",
@@ -3921,13 +3923,16 @@
     "forge_button": "鍛造 · {cost}",
     "forge_need": "你需要 {cost} 精華",
     "forge_error": "鍛造失敗。",
-    "odds_caption": "機率",
-    "odds_hero": "唯一英雄",
+    "odds_kind_caption": "第一次抽取:卡牌或英雄",
+    "odds_rarity_caption": "第二次抽取:稀有度",
+    "kind_card": "卡牌",
+    "kind_hero": "英雄",
     "odds_one_in": "{n} 分之 1",
     "odds_rest": "其餘",
     "forge_note": "系統會先從仍有可用數量的陣營中抽出陣營,再抽出氏族。若該稀有度已被抽完,鍛造將降一階。",
     "forge_history": "我的精華紀錄",
     "reveal_aria": "精華鍛造揭曉",
+    "reveal_kind": "類型",
     "reveal_rarity": "稀有度",
     "reveal_faction": "陣營",
     "reveal_clan": "氏族",
@@ -3947,6 +3952,7 @@
     "unlocked_one": "已解鎖陣營:{faction}。",
     "bundle_label": "所有陣營",
     "bundle_desc": "你尚未擁有的 {count} 個陣營,以及未來推出的所有陣營。",
+    "bundle_launch": "限時上市價。",
     "buying": "購買中…",
     "not_enough_gold": "金幣不足",
     "take_bundle": "選擇套組",
@@ -3977,8 +3983,7 @@
     "pack_gold_pack_xl": "寶箱",
     "pack_ticket_pack_s": "單張門票",
     "pack_ticket_pack_m": "5 張套票",
-    "pack_ticket_pack_l": "12 張套票",
-    "bundle_launch": "限時上市價。"
+    "pack_ticket_pack_l": "12 張套票"
   },
   "account": {
     "eyebrow": "帳號",

@@ -17,7 +17,8 @@ export const REWARD_QUEST_MEDIUM = 25;
 export const REWARD_QUEST_LARGE = 50;
 
 // ─── Essence ──────────────────────────────────────────────────────────────────
-// Le tirage RÉEL vit dans `craft_with_essence` (supabase-migration-essence.sql) ;
+// Le tirage RÉEL vit dans `craft_with_essence`
+// (supabase-migration-essence-deux-tirages.sql) ;
 // ces valeurs ne servent qu'à l'AFFICHAGE. Toute modification doit être
 // reportée dans le SQL, faute de quoi la boutique annoncerait d'autres chances
 // que celles appliquées.
@@ -30,8 +31,10 @@ export const ESSENCE_CRAFT_COST = 2000;
  *  `grant_daily_win_essence` (supabase-migration-essence-daily-win.sql) ; seul
  *  le montant est ici, passé par le serveur à la fonction. */
 export const ESSENCE_DAILY_WIN = 100;
+/** 1er tirage : héros ou carte. */
+export const ESSENCE_CRAFT_HERO_ONE_IN = 100;
+/** 2e tirage : la rareté, mêmes chances pour une carte et pour un héros. */
 export const ESSENCE_CRAFT_ODDS: ReadonlyArray<{ key: string; label: string; odds: string; rarity: string; oneIn: number | null }> = [
-  { key: 'hero', label: 'Héros unique', odds: '1 sur 10 000', rarity: 'Légendaire', oneIn: 10000 },
   { key: 'Légendaire', label: 'Unique', odds: '1 sur 1 000', rarity: 'Légendaire', oneIn: 1000 },
   { key: 'Épique', label: 'Épique', odds: '1 sur 100', rarity: 'Épique', oneIn: 100 },
   { key: 'Rare', label: 'Rare', odds: '1 sur 10', rarity: 'Rare', oneIn: 10 },

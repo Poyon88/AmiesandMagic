@@ -2538,6 +2538,7 @@
     "won_by_on": "Arrematada por {name} em {date}",
     "ended_on": "Terminada em {date}",
     "bid_button": "Dar lance",
+    "already_owned": "Você já possui esta carta: não é possível dar lances nela.",
     "buyout_immediate": "Compra imediata",
     "cancel_auction": "Cancelar leilão",
     "bid_history": "Histórico de lances",
@@ -2595,7 +2596,8 @@
     "ends_at": "Término: {date}",
     "status_active": "Ativo",
     "page_title": "Casa de Leilões — Armies of Legends",
-    "detail_page_title": "Detalhes do Leilão — Armies of Legends"
+    "detail_page_title": "Detalhes do Leilão — Armies of Legends",
+    "already_bidding": "Você já é o maior licitante em outro leilão desta carta: não é possível dar lances em ambos."
   },
   "auth": {
     "forgot_email_required": "Insira seu e-mail antes de solicitar uma redefinição.",
@@ -3921,13 +3923,16 @@
     "forge_button": "Forjar · {cost}",
     "forge_need": "Você precisa de {cost} de essência",
     "forge_error": "A forja falhou.",
-    "odds_caption": "Chances",
-    "odds_hero": "Herói único",
+    "odds_kind_caption": "Primeiro sorteio: carta ou herói",
+    "odds_rarity_caption": "Segundo sorteio: raridade",
+    "kind_card": "Carta",
+    "kind_hero": "Herói",
     "odds_one_in": "1 em {n}",
     "odds_rest": "o restante",
     "forge_note": "A facção e depois o clã são sorteados entre os que ainda têm exemplares livres. Se uma raridade estiver esgotada, a forja desce um nível.",
     "forge_history": "Histórico da minha essência",
     "reveal_aria": "Revelação da forja de essência",
+    "reveal_kind": "Tipo",
     "reveal_rarity": "Raridade",
     "reveal_faction": "Facção",
     "reveal_clan": "Clã",
@@ -3947,6 +3952,7 @@
     "unlocked_one": "Facção desbloqueada: {faction}.",
     "bundle_label": "Todas as facções",
     "bundle_desc": "As {count} facções que faltam para você, e todas as futuras.",
+    "bundle_launch": "Preço de lançamento.",
     "buying": "Comprando…",
     "not_enough_gold": "Ouro insuficiente",
     "take_bundle": "Obter o pacote",
@@ -3977,8 +3983,7 @@
     "pack_gold_pack_xl": "Baú",
     "pack_ticket_pack_s": "Ingresso único",
     "pack_ticket_pack_m": "Pacote de 5",
-    "pack_ticket_pack_l": "Pacote de 12",
-    "bundle_launch": "Preço de lançamento."
+    "pack_ticket_pack_l": "Pacote de 12"
   },
   "account": {
     "eyebrow": "Conta",

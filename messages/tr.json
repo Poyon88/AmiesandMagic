@@ -2538,6 +2538,7 @@
     "won_by_on": "{name} kazandı — {date}",
     "ended_on": "Bitiş: {date}",
     "bid_button": "Teklif Ver",
+    "already_owned": "Bu karta zaten sahipsiniz: üzerine teklif veremezsiniz.",
     "buyout_immediate": "Hemen Satın Al",
     "cancel_auction": "Müzayedeyi iptal et",
     "bid_history": "Teklif geçmişi",
@@ -2595,7 +2596,8 @@
     "ends_at": "Bitiş: {date}",
     "status_active": "Aktif",
     "page_title": "Müzayede Evi — Armies of Legends",
-    "detail_page_title": "Müzayede Detayı — Armies of Legends"
+    "detail_page_title": "Müzayede Detayı — Armies of Legends",
+    "already_bidding": "Bu kart için başka bir müzayedede zaten en yüksek teklifi veren sizsiniz: ikisine birden teklif veremezsiniz."
   },
   "auth": {
     "forgot_email_required": "Sıfırlama talep etmeden önce e-posta adresini gir.",
@@ -3921,13 +3923,16 @@
     "forge_button": "Dövün · {cost}",
     "forge_need": "{cost} öze ihtiyacınız var",
     "forge_error": "Dövme başarısız oldu.",
-    "odds_caption": "Şanslar",
-    "odds_hero": "Eşsiz Kahraman",
+    "odds_kind_caption": "İlk çekiliş: kart veya kahraman",
+    "odds_rarity_caption": "İkinci çekiliş: nadirlik",
+    "kind_card": "Kart",
+    "kind_hero": "Kahraman",
     "odds_one_in": "{n} içinde 1",
     "odds_rest": "geri kalanı",
     "forge_note": "Önce hâlâ boşta kopyası olan fraksiyonlar arasından fraksiyon, ardından klan çekilir. Bir nadirlik tükenmişse dövme bir kademe aşağı iner.",
     "forge_history": "Öz geçmişim",
     "reveal_aria": "Öz demirhanesi ortaya çıkışı",
+    "reveal_kind": "Tür",
     "reveal_rarity": "Nadirlik",
     "reveal_faction": "Fraksiyon",
     "reveal_clan": "Klan",
@@ -3947,6 +3952,7 @@
     "unlocked_one": "Fraksiyon açıldı: {faction}.",
     "bundle_label": "Tüm Fraksiyonlar",
     "bundle_desc": "Eksik olduğunuz {count} fraksiyon ve gelecek olan tüm fraksiyonlar.",
+    "bundle_launch": "Lansman fiyatı.",
     "buying": "Satın alınıyor…",
     "not_enough_gold": "Yetersiz altın",
     "take_bundle": "Paketi al",
@@ -3977,8 +3983,7 @@
     "pack_gold_pack_xl": "Sandık",
     "pack_ticket_pack_s": "Tek bilet",
     "pack_ticket_pack_m": "5'li bilet destesi",
-    "pack_ticket_pack_l": "12'li bilet destesi",
-    "bundle_launch": "Lansman fiyatı."
+    "pack_ticket_pack_l": "12'li bilet destesi"
   },
   "account": {
     "eyebrow": "Hesap",

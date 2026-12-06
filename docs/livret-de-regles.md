@@ -1224,7 +1224,11 @@ Fixés dans le jeu :
 - Validité d'un ticket : 365 jours à partir de l'achat.
 - Une session de paiement non terminée expire après 30 minutes.
 - Première victoire du jour : 100 essence, une seule fois par jour. Le jour change à minuit en temps universel (UTC).
-- Forge d'essence : 2000 essence par forge. Chances : Héros unique 1 sur 10 000 ; Unique 1 sur 1 000 ; Épique 1 sur 100 ; Rare 1 sur 10 ; Peu Commune le reste.
+- Forge d'essence : 2000 essence par forge. Deux tirages : d'abord héros (1 sur 100) ou carte, puis la rareté : Unique 1 sur 1 000 ; Épique 1 sur 100 ; Rare 1 sur 10 ; Peu Commune le reste.
+- Forge d'essence, héros : s'il ne reste aucun héros disponible dans la rareté tirée, la forge donne un héros de la rareté la plus proche au-dessus ; à défaut, de la plus proche en dessous ; s'il ne reste aucun héros, elle donne une carte de la rareté tirée.
+- Forge d'essence, cartes : si la rareté tirée est épuisée, la forge descend d'un cran.
+- Un seul exemplaire par joueur : la forge ne donne jamais une carte en édition limitée ni un héros que le joueur possède déjà. S'il possède tout ce qui reste, la forge est refusée et l'essence n'est pas débitée.
+- Enchères : un joueur ne peut ni enchérir ni acheter immédiatement un lot contenant une carte dont il possède déjà un exemplaire, ou une carte sur laquelle il est déjà le meilleur enchérisseur d'une autre vente en cours. S'il est surenchéri sur cette autre vente, il peut de nouveau miser.
 - Exemplaires d'une édition limitée, par rareté : Unique 1, Épique 10, Rare 100, Peu Commune 1000.
 - Mise de départ minimale aux enchères, par rareté (en pièces d'or) : Peu Commune 5, Rare 10, Épique 15, Unique 20.
 - Crédits marché : un lot expire 30 jours après son attribution ; l'alerte part quand il lui reste moins de 3 jours.

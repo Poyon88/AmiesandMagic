@@ -44,6 +44,24 @@
         "value": "georgia",
         "createdAt": "2026-12-04T10:30:01.044Z",
         "reason": "Exception documentée dans le code : global-error.tsx remplace le layout racine, les polices du site n'y sont pas garanties, d'où une police système. Antérieur à cette session."
+      },
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "src/components/essence/EssenceHistory.tsx"
+        ],
+        "createdAt": "2026-12-06T09:40:23.957Z",
+        "reason": "user confirmed: le violet est la couleur voulue de l'essence"
+      },
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "src/components/essence/EssenceForge.tsx"
+        ],
+        "createdAt": "2026-12-06T09:40:23.970Z",
+        "reason": "user confirmed: le violet est la couleur voulue de l'essence"
       }
     ]
   }

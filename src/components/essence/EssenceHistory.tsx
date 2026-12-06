@@ -23,7 +23,7 @@ export default function EssenceHistory() {
     if (tx.type === "reward_daily_win") return null;
     if (tx.type !== "craft") return tx.description;
     const m = tx.metadata as { kind?: string; rarity?: string; faction?: string; clan?: string; print_number?: number; max_prints?: number };
-    const quoi = m.kind === "hero" ? tShop("odds_hero") : vocab.rarityLabel(m.rarity);
+    const quoi = m.kind === "hero" ? `${tShop("kind_hero")} · ${vocab.rarityLabel(m.rarity)}` : vocab.rarityLabel(m.rarity);
     const ou = [m.faction ? vocab.factionName(m.faction) : null, m.clan ? vocab.clanName(m.clan) : null].filter(Boolean).join(" · ");
     const numero = m.print_number ? ` ${t("print_ref", { n: m.print_number, max: m.max_prints ?? 0 })}` : "";
     return `${quoi}${ou ? ` — ${ou}` : ""}${numero}`;

@@ -43,6 +43,8 @@ export interface Auction {
 export interface AuctionWithDetails extends Auction {
   items: AuctionItemWithCard[];
   seller_username?: string;
+  /** Détail seulement : pourquoi le visiteur ne peut pas miser, sinon null. */
+  viewer_bid_block?: "already_owned" | "already_bidding" | null;
   current_bidder_username?: string;
 }
 

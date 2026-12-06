@@ -2538,6 +2538,7 @@
     "won_by_on": "Vinta da {name} il {date}",
     "ended_on": "Terminata il {date}",
     "bid_button": "Fai un'offerta",
+    "already_owned": "Possiedi già questa carta: non puoi fare offerte su di essa.",
     "buyout_immediate": "Acquisto immediato",
     "cancel_auction": "Annulla l'asta",
     "bid_history": "Storico delle offerte",
@@ -2595,7 +2596,8 @@
     "ends_at": "Fine: {date}",
     "status_active": "Attiva",
     "page_title": "Casa d'Aste — Armies of Legends",
-    "detail_page_title": "Dettaglio Asta — Armies of Legends"
+    "detail_page_title": "Dettaglio Asta — Armies of Legends",
+    "already_bidding": "Sei già il miglior offerente in un'altra asta per questa carta: non puoi puntare su entrambe."
   },
   "auth": {
     "forgot_email_required": "Inserisci la tua email prima di richiedere un reset.",
@@ -3921,13 +3923,16 @@
     "forge_button": "Forgia · {cost}",
     "forge_need": "Ti servono {cost} essenza",
     "forge_error": "La forgiatura è fallita.",
-    "odds_caption": "Probabilità",
-    "odds_hero": "Eroe unico",
+    "odds_kind_caption": "Primo sorteggio: carta o eroe",
+    "odds_rarity_caption": "Secondo sorteggio: rarità",
+    "kind_card": "Carta",
+    "kind_hero": "Eroe",
     "odds_one_in": "1 su {n}",
     "odds_rest": "il resto",
     "forge_note": "La fazione e poi il clan vengono estratti tra quelli che hanno ancora esemplari liberi. Se una rarità è esaurita, la forgia scende di un livello.",
     "forge_history": "Cronologia della mia essenza",
     "reveal_aria": "Rivelazione della forgia dell'essenza",
+    "reveal_kind": "Tipo",
     "reveal_rarity": "Rarità",
     "reveal_faction": "Fazione",
     "reveal_clan": "Clan",
@@ -3947,6 +3952,7 @@
     "unlocked_one": "Fazione sbloccata: {faction}.",
     "bundle_label": "Tutte le fazioni",
     "bundle_desc": "Le {count} fazioni che ti mancano, e tutte quelle in arrivo.",
+    "bundle_launch": "Prezzo di lancio.",
     "buying": "Acquisto in corso…",
     "not_enough_gold": "Oro insufficiente",
     "take_bundle": "Prendi il pacchetto",
@@ -3977,8 +3983,7 @@
     "pack_gold_pack_xl": "Forziere",
     "pack_ticket_pack_s": "Biglietto singolo",
     "pack_ticket_pack_m": "Carnet da 5",
-    "pack_ticket_pack_l": "Carnet da 12",
-    "bundle_launch": "Prezzo di lancio."
+    "pack_ticket_pack_l": "Carnet da 12"
   },
   "account": {
     "eyebrow": "Account",

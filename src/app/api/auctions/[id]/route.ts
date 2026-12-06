@@ -4,6 +4,7 @@ import { createClient } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
 
 import { attachPrintNumbers } from '@/lib/auction/prints';
+import { blocageMise } from '@/lib/auction/ownership';
 async function getAuthUser() {
   const cookieStore = await cookies();
   const supabaseAuth = createServerClient(
@@ -94,6 +95,9 @@ export async function GET(
   const result = {
     ...data,
     seller_username: sellerProfile?.username ?? null,
+    // Raison pour laquelle le visiteur ne peut pas miser (carte déjà possédée,
+    // ou déjà en tête d'une autre enchère sur la même carte), sinon null.
+    viewer_bid_block: await blocageMise(supabase, user.id, id),
     // Les lots de crédits consommés (identifiants internes) ne quittent pas le
     // serveur : seule la répartition crédits / or est utile à l'écran.
     bids: (bids ?? []).map(({ credit_allocations: _lots, ...b }) => ({

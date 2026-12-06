@@ -2538,6 +2538,7 @@
     "won_by_on": "{name} が落札 — {date}",
     "ended_on": "終了日時：{date}",
     "bid_button": "入札する",
+    "already_owned": "すでにこのカードを所持しているため、入札できません。",
     "buyout_immediate": "即決購入",
     "cancel_auction": "入札をキャンセル",
     "bid_history": "入札履歴",
@@ -2595,7 +2596,8 @@
     "ends_at": "終了: {date}",
     "status_active": "開催中",
     "page_title": "オークションハウス — 伝説の軍団",
-    "detail_page_title": "オークション詳細 — 伝説の軍団"
+    "detail_page_title": "オークション詳細 — 伝説の軍団",
+    "already_bidding": "このカードの別のオークションで、すでにあなたが最高入札者です。両方に入札することはできません。"
   },
   "auth": {
     "forgot_email_required": "リセットをリクエストする前にメールアドレスを入力してください。",
@@ -3921,13 +3923,16 @@
     "forge_button": "鍛造 · {cost}",
     "forge_need": "エッセンスが{cost}必要です",
     "forge_error": "鍛造に失敗しました。",
-    "odds_caption": "確率",
-    "odds_hero": "ユニークヒーロー",
+    "odds_kind_caption": "1回目の抽選:カードまたはヒーロー",
+    "odds_rarity_caption": "2回目の抽選:レアリティ",
+    "kind_card": "カード",
+    "kind_hero": "ヒーロー",
     "odds_one_in": "{n}分の1",
     "odds_rest": "その他",
     "forge_note": "まだ空きのある枚数が残っている中から、ファクション、次にクランが抽選されます。レアリティが売り切れの場合、鍛造は一段階下がります。",
     "forge_history": "エッセンス履歴",
     "reveal_aria": "エッセンス鍛造の結果発表",
+    "reveal_kind": "種類",
     "reveal_rarity": "レアリティ",
     "reveal_faction": "ファクション",
     "reveal_clan": "クラン",
@@ -3947,6 +3952,7 @@
     "unlocked_one": "ファクション解放：{faction}",
     "bundle_label": "全ファクション",
     "bundle_desc": "未所持の{count}ファクションと、今後追加されるすべてのファクション。",
+    "bundle_launch": "発売記念価格。",
     "buying": "購入中…",
     "not_enough_gold": "ゴールドが足りません",
     "take_bundle": "バンドルを入手",
@@ -3977,8 +3983,7 @@
     "pack_gold_pack_xl": "宝箱",
     "pack_ticket_pack_s": "チケット1枚",
     "pack_ticket_pack_m": "5枚つづり",
-    "pack_ticket_pack_l": "12枚つづり",
-    "bundle_launch": "発売記念価格。"
+    "pack_ticket_pack_l": "12枚つづり"
   },
   "account": {
     "eyebrow": "アカウント",
