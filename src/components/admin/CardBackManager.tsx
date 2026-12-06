@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { FACTIONS, getFactionDisplayName, getRarityLabel } from "@/lib/card-engine/constants";
+import { AIDE_DU_MOIS, DU_MOIS, OptionsMois, nomDuMois, useEditions } from "@/components/admin/editionDuMois";
 
 interface CardBack {
   id: number;
@@ -44,6 +45,9 @@ export default function CardBackManager() {
   const [newFaction, setNewFaction] = useState<string>("");
   const [newMaxPrints, setNewMaxPrints] = useState<number | null>(null);
   const [newIsDefault, setNewIsDefault] = useState(false);
+  // « Du mois » (abonnement) : mois de l'édition, ou "" pour un élément normal.
+  const [newMois, setNewMois] = useState<string>("");
+  const { editions, reload: loadEditions, editionDe, moisLibres } = useEditions("card_back_id");
   const [error, setError] = useState<string | null>(null);
   const [generatingId, setGeneratingId] = useState<number | null>(null);
   const [genMessage, setGenMessage] = useState<string | null>(null);
@@ -111,6 +115,8 @@ export default function CardBackManager() {
           faction: newFaction || null,
           max_prints: effectiveMaxPrints,
           is_default: newIsDefault,
+          // Le serveur le passe alors Peu Commun, sans tirage, et le rattache.
+          ...(newMois ? { subscription_month: newMois } : {}),
         }),
       });
       const data = await res.json();
@@ -126,7 +132,8 @@ export default function CardBackManager() {
       setNewFaction("");
       setNewMaxPrints(null);
       setNewIsDefault(false);
-      await load();
+      setNewMois("");
+      await Promise.all([load(), loadEditions()]);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Erreur réseau");
     }
@@ -135,12 +142,15 @@ export default function CardBackManager() {
 
   const handleUpdateField = async (cb: CardBack, updates: Record<string, unknown>) => {
     try {
-      await fetch("/api/card-backs", {
+      const res = await fetch("/api/card-backs", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id: cb.id, ...updates }),
       });
-      await load();
+      // Un refus (édition publiée, faction différente…) doit se voir : sans
+      // cela le sélecteur reviendrait à sa valeur sans explication.
+      setError(res.ok ? null : ((await res.json().catch(() => null))?.error ?? `Erreur ${res.status}`));
+      await Promise.all([load(), loadEditions()]);
     } catch (err) {
       console.error("Erreur update:", err);
     }
@@ -233,15 +243,19 @@ export default function CardBackManager() {
           <div style={{ minWidth: 120 }}>
             <label style={STYLE.label}>Rareté</label>
             <select
-              value={newRarity}
+              value={newMois ? DU_MOIS : newRarity}
               onChange={(e) => {
-                const r = e.target.value;
+                const duMois = e.target.value === DU_MOIS;
+                const r = duMois ? "Peu Commune" : e.target.value;
                 setNewRarity(r);
-                setNewMaxPrints(r === "Commune" ? null : (DEFAULT_MAX_PRINTS[r] ?? null));
+                setNewMois(duMois ? (moisLibres[0] ?? "") : "");
+                setNewMaxPrints(duMois || r === "Commune" ? null : (DEFAULT_MAX_PRINTS[r] ?? null));
+                if (duMois) setNewIsDefault(false);
               }}
               style={{ width: "100%", padding: "6px 10px", borderRadius: 5, border: "1px solid #e0e0e0", fontSize: 12, marginTop: 4 }}
             >
               {RARITIES.map((r) => <option key={r} value={r}>{getRarityLabel(r)}</option>)}
+              <option value={DU_MOIS}>Dos du mois (abonnement)</option>
             </select>
           </div>
           <div style={{ minWidth: 140 }}>
@@ -255,7 +269,20 @@ export default function CardBackManager() {
               {FACTION_IDS.map((f) => <option key={f} value={f}>{getFactionDisplayName(f)} — {f}</option>)}
             </select>
           </div>
-          {newRarity !== "Commune" && (
+          {newMois && (
+            <div style={{ minWidth: 220 }}>
+              <label style={STYLE.label}>Mois de l&apos;édition</label>
+              <select
+                value={newMois}
+                onChange={(e) => setNewMois(e.target.value)}
+                title={AIDE_DU_MOIS}
+                style={{ width: "100%", padding: "6px 10px", borderRadius: 5, border: "1px solid #e0e0e0", fontSize: 12, marginTop: 4 }}
+              >
+                <OptionsMois mois={moisLibres} editions={editions} cle="card_back_id" moisCourant={newMois} />
+              </select>
+            </div>
+          )}
+          {!newMois && newRarity !== "Commune" && (
             <div style={{ minWidth: 90 }}>
               <label style={STYLE.label}>Exemplaires</label>
               <input
@@ -335,17 +362,51 @@ export default function CardBackManager() {
                 <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                   <span style={STYLE.label}>Rareté :</span>
                   <select
-                    value={cb.rarity ?? "Commune"}
+                    value={editionDe(cb.id) ? DU_MOIS : (cb.rarity ?? "Commune")}
+                    disabled={!!editionDe(cb.id)?.published_at}
+                    title={editionDe(cb.id)?.published_at ? "Édition publiée : elle ne se modifie plus" : undefined}
                     onChange={(e) => {
                       const newR = e.target.value;
+                      if (newR === DU_MOIS) {
+                        handleUpdateField(cb, { subscription_month: moisLibres[0] ?? null });
+                        return;
+                      }
                       const mp = newR === "Commune" ? null : (cb.max_prints ?? DEFAULT_MAX_PRINTS[newR] ?? null);
-                      handleUpdateField(cb, { rarity: newR, max_prints: mp, ...(newR !== "Commune" && cb.is_default ? { is_default: false } : {}) });
+                      handleUpdateField(cb, {
+                        rarity: newR, max_prints: mp,
+                        ...(newR !== "Commune" && cb.is_default ? { is_default: false } : {}),
+                        // Il quitte son édition en reprenant une rareté normale.
+                        ...(editionDe(cb.id) ? { subscription_month: null } : {}),
+                      });
                     }}
                     style={{ padding: "3px 8px", borderRadius: 4, border: "1px solid #e0e0e0", fontSize: 11 }}
                   >
                     {RARITIES.map((r) => <option key={r} value={r}>{getRarityLabel(r)}</option>)}
+                    <option value={DU_MOIS}>Dos du mois (abonnement)</option>
                   </select>
                 </div>
+                {editionDe(cb.id) && (
+                  <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                    <span style={STYLE.label}>Mois :</span>
+                    {editionDe(cb.id)!.published_at ? (
+                      <span style={{ fontSize: 11, fontWeight: 700, color: "#6b3fa0" }}>
+                        {nomDuMois(editionDe(cb.id)!.month)} (édition publiée)
+                      </span>
+                    ) : (
+                      <select
+                        value={editionDe(cb.id)!.month}
+                        onChange={(e) => handleUpdateField(cb, { subscription_month: e.target.value })}
+                        title={AIDE_DU_MOIS}
+                        style={{ padding: "3px 8px", borderRadius: 4, border: "1px solid #e0e0e0", fontSize: 11 }}
+                      >
+                        <OptionsMois
+                          mois={moisLibres} editions={editions} cle="card_back_id"
+                          idCourant={cb.id} moisCourant={editionDe(cb.id)!.month}
+                        />
+                      </select>
+                    )}
+                  </div>
+                )}
                 <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                   <span style={STYLE.label}>Faction :</span>
                   <select
@@ -362,7 +423,7 @@ export default function CardBackManager() {
                     ))}
                   </select>
                 </div>
-                {(cb.rarity ?? "Commune") !== "Commune" && (
+                {(cb.rarity ?? "Commune") !== "Commune" && !editionDe(cb.id) && (
                   <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                     <span style={STYLE.label}>Exemplaires :</span>
                     <input

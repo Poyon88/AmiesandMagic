@@ -3,6 +3,7 @@ import { createServerClient } from '@supabase/ssr';
 import { createClient } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
 import { requireAdmin } from '@/lib/admin/requireAdmin';
+import { CHAMPS_DU_MOIS, appliquerMoisEdition, dansUneEdition } from '@/lib/payments/subscription-editions';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -51,7 +52,7 @@ export async function POST(request: Request) {
   const supabase = auth.supabase;
 
   try {
-    const { name, imageBase64, imageMimeType, rarity, max_prints, is_default, faction } = await request.json();
+    const { name, imageBase64, imageMimeType, rarity, max_prints, is_default, faction, subscription_month } = await request.json();
     if (!name || !imageBase64 || !imageMimeType) {
       return NextResponse.json({ error: 'Nom et image requis' }, { status: 400 });
     }
@@ -72,7 +73,15 @@ export async function POST(request: Request) {
     if (rarity != null) insertData.rarity = rarity;
     if (max_prints != null) insertData.max_prints = max_prints;
     if (faction != null) insertData.faction = faction;
-    if (is_default === true) {
+    // Dos du mois (abonnement) : Peu Commun, sans tirage, réservé dès la
+    // création. Voir subscription-editions.ts.
+    const duMois = typeof subscription_month === 'string';
+    if (duMois) {
+      insertData.rarity = CHAMPS_DU_MOIS.rarity;
+      delete insertData.max_prints;
+      insertData.subscription_only = true;
+    }
+    if (is_default === true && !duMois) {
       await supabase.from('card_backs').update({ is_default: false }).eq('is_default', true);
       insertData.is_default = true;
     }
@@ -83,6 +92,13 @@ export async function POST(request: Request) {
       .select('id')
       .single();
     if (error) throw new Error(error.message);
+
+    if (duMois && inserted?.id) {
+      const refus = await appliquerMoisEdition(supabase, 'card_back_id', inserted.id, subscription_month);
+      if (refus) {
+        return NextResponse.json({ error: `Dos créé, mais pas rattaché à l'édition : ${refus}.` }, { status: 409 });
+      }
+    }
 
     return NextResponse.json({ success: true, id: inserted?.id });
   } catch (err) {
@@ -100,7 +116,7 @@ export async function PUT(request: Request) {
   const supabase = auth.supabase;
 
   try {
-    const { id, name, is_active, rarity, max_prints, is_default, imageBase64, imageMimeType, faction } = await request.json();
+    const { id, name, is_active, rarity, max_prints, is_default, imageBase64, imageMimeType, faction, subscription_month } = await request.json();
     if (!id) return NextResponse.json({ error: 'ID requis' }, { status: 400 });
 
     const updates: Record<string, unknown> = {};
@@ -131,9 +147,24 @@ export async function PUT(request: Request) {
       updates.image_url = urlData.publicUrl;
     }
 
+    // Élément du mois : sa faction est celle de l'édition, elle ne change plus
+    // tant qu'il y est rattaché.
+    if (faction !== undefined && subscription_month === undefined && await dansUneEdition(supabase, 'card_back_id', id)) {
+      return NextResponse.json(
+        { error: "Ce dos appartient à une édition d'abonnement : retirez-le de l'édition avant de changer sa faction." },
+        { status: 409 },
+      );
+    }
+    if (typeof subscription_month === 'string') Object.assign(updates, CHAMPS_DU_MOIS);
+
     if (Object.keys(updates).length > 0) {
       const { error } = await supabase.from('card_backs').update(updates).eq('id', id);
       if (error) throw new Error(error.message);
+    }
+
+    {
+      const refus = await appliquerMoisEdition(supabase, 'card_back_id', id, subscription_month);
+      if (refus) return NextResponse.json({ error: `Édition : ${refus}.` }, { status: 409 });
     }
 
     return NextResponse.json({ success: true });

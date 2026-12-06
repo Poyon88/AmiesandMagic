@@ -115,3 +115,25 @@ describe("retirer un héros du mois", () => {
     expect(heros(1).subscription_only).toBe(false);
   });
 });
+
+describe("plateaux et dos du mois", () => {
+  it("un plateau se rattache comme un héros, et perd ses exemplaires libres", async () => {
+    tables.user_board_prints.push({ id: 1, board_id: 10, owner_id: null }, { id: 2, board_id: 10, owner_id: null });
+    expect(await affecterEdition(db, "board_id", 10, "2027-01-01")).toBeNull();
+    expect(edition("2027-01-01")).toMatchObject({ board_id: 10, faction: "Elfes" });
+    expect(tables.game_boards[0].subscription_only).toBe(true);
+    // Aucun exemplaire ne doit rester attribuable ou vendable hors abonnement.
+    expect(tables.user_board_prints).toEqual([]);
+  });
+
+  it("héros puis plateau de la même faction : une seule édition, complète à deux tiers", async () => {
+    await affecterEdition(db, "hero_id", 1, "2027-01-01");
+    expect(await affecterEdition(db, "board_id", 10, "2027-01-01")).toBeNull();
+    expect(edition("2027-01-01")).toMatchObject({ hero_id: 1, board_id: 10, faction: "Elfes" });
+  });
+
+  it("un plateau sans faction n'entre pas dans une édition", async () => {
+    tables.game_boards[0].faction = null;
+    expect(await affecterEdition(db, "board_id", 10, "2027-01-01")).toMatch(/doit avoir une faction/);
+  });
+});

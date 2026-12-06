@@ -14,7 +14,7 @@ import { applyKeywordValueToLabel } from "@/lib/game/keyword-labels";
 import { MAX_EFFETS_POUVOIR } from "@/lib/game/hero-power";
 import { decrirePouvoir } from "@/lib/game/hero-power-text";
 import { autoTrimDarkBorders } from "@/lib/card-back-frames";
-import { editionMonth, nextEditionMonth } from "@/lib/payments/subscription";
+import { AIDE_DU_MOIS, DU_MOIS, OptionsMois, nomDuMois, useEditions } from "@/components/admin/editionDuMois";
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars -- utilisé uniquement comme type (typeof RACES[number])
 const RACES = [
@@ -66,23 +66,6 @@ function raceDisplayLabel(r: string): string {
 }
 
 const RARITIES = ["Commune", "Peu Commune", "Rare", "Épique", "Légendaire"];
-
-/** Valeur du sélecteur de rareté pour un héros du mois (abonnement). Ce n'est
- *  PAS une rareté en base : un héros du mois est Peu Commun, réservé à
- *  l'abonnement et rattaché à l'édition d'un mois. */
-const HEROS_DU_MOIS = "__heros_du_mois";
-
-interface EditionAdmin { month: string; faction: string | null; hero_id: number | null; published_at: string | null }
-
-const nomDuMois = (month: string) =>
-  new Date(`${month}T12:00:00Z`).toLocaleDateString("fr-FR", { month: "long", year: "numeric", timeZone: "UTC" });
-
-/** Le mois en cours et les onze suivants (clés AAAA-MM-01, mois de Paris). */
-function moisProposes(): string[] {
-  const mois = [editionMonth()];
-  while (mois.length < 12) mois.push(nextEditionMonth(mois[mois.length - 1]));
-  return mois;
-}
 const DEFAULT_MAX_PRINTS: Record<string, number> = {
   "Légendaire": 1,
   "Épique": 10,
@@ -292,24 +275,7 @@ export default function HeroManager() {
   // ou "" s'il n'est pas un héros du mois. Les éditions connues donnent, pour
   // chaque héros déjà rattaché, son mois et si l'édition est publiée.
   const [moisEdition, setMoisEdition] = useState<string>("");
-  const [editions, setEditions] = useState<EditionAdmin[]>([]);
-  const loadEditions = useCallback(async () => {
-    const res = await fetch("/api/admin/subscription");
-    const json = await res.json().catch(() => null);
-    // Sans la migration de l'abonnement, la route échoue : pas de héros du mois.
-    setEditions(res.ok && Array.isArray(json?.editions) ? json.editions : []);
-  }, []);
-  useEffect(() => {
-    let actif = true;
-    fetch("/api/admin/subscription")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((j) => { if (actif && Array.isArray(j?.editions)) setEditions(j.editions); })
-      .catch(() => {});
-    return () => { actif = false; };
-  }, []);
-  const editionDuHeros = (heroId: number) => editions.find((e) => e.hero_id === heroId) ?? null;
-  // Mois encore modifiables : une édition publiée ne change plus de héros.
-  const moisLibres = moisProposes().filter((m) => !editions.find((e) => e.month === m)?.published_at);
+  const { editions, reload: loadEditions, editionDe: editionDuHeros, moisLibres } = useEditions("hero_id");
 
   // null = mode création ; number = id du héros en cours d'édition.
   const [editingHeroId, setEditingHeroId] = useState<number | null>(null);
@@ -1111,11 +1077,11 @@ export default function HeroManager() {
               </div>
               <div>
                 <label style={STYLE.label}>Rareté</label>
-                <select value={moisEdition ? HEROS_DU_MOIS : rarity} onChange={(e) => {
+                <select value={moisEdition ? DU_MOIS : rarity} onChange={(e) => {
                   const choix = e.target.value;
                   // « Héros du mois » : Peu Commun d'office, rattaché à une
                   // édition — on propose le premier mois encore libre.
-                  const duMois = choix === HEROS_DU_MOIS;
+                  const duMois = choix === DU_MOIS;
                   const r = duMois ? "Peu Commune" : choix;
                   setRarity(r);
                   setMoisEdition(duMois ? (moisLibres[0] ?? "") : "");
@@ -1123,7 +1089,7 @@ export default function HeroManager() {
                   if (r !== "Commune") setIsDefault(false);
                 }} style={STYLE.input}>
                   {RARITIES.map(r => <option key={r} value={r}>{getRarityLabel(r)}</option>)}
-                  <option value={HEROS_DU_MOIS}>Héros du mois (abonnement)</option>
+                  <option value={DU_MOIS}>Héros du mois (abonnement)</option>
                 </select>
               </div>
             </div>
@@ -1172,21 +1138,10 @@ export default function HeroManager() {
               <div>
                 <label style={STYLE.label}>Mois de l&apos;édition</label>
                 <select value={moisEdition} onChange={(e) => setMoisEdition(e.target.value)} style={STYLE.input}>
-                  {moisLibres.map((m) => {
-                    const ed = editions.find((e) => e.month === m);
-                    const occupe = ed?.hero_id != null && ed.hero_id !== editingHeroId;
-                    return (
-                      <option key={m} value={m}>
-                        {nomDuMois(m)}
-                        {ed?.faction ? ` — ${getFactionDisplayName(ed.faction)}` : ""}
-                        {occupe ? " (remplace le héros déjà choisi)" : ""}
-                      </option>
-                    );
-                  })}
+                  <OptionsMois mois={moisLibres} editions={editions} cle="hero_id" idCourant={editingHeroId} moisCourant={moisEdition} />
                 </select>
                 <div style={{ fontSize: 10, color: "#666", fontFamily: "'Crimson Text',serif", fontStyle: "italic", marginTop: 3 }}>
-                  Peu Commun, réservé aux abonnés de ce mois : ni forge, ni enchères, tirage illimité numéroté dans
-                  l&apos;ordre d&apos;arrivée. L&apos;édition prend la faction du héros ; elle se publie dans Abonnement.
+                  {AIDE_DU_MOIS}
                 </div>
               </div>
             ) : rarity !== "Commune" ? (

@@ -8,7 +8,7 @@ import { validateFactionClan } from '@/lib/validation/faction-clan';
 import { requireAdmin } from '@/lib/admin/requireAdmin';
 import { HERO_HP_MAX, HERO_HP_MIN, pvDeDepartValides } from '@/lib/game/hero-hp';
 import { MAX_EFFETS_POUVOIR } from '@/lib/game/hero-power';
-import { affecterEdition, desaffecterEdition } from '@/lib/payments/subscription-editions';
+import { affecterEdition, appliquerMoisEdition, dansUneEdition } from '@/lib/payments/subscription-editions';
 
 const ALLOWED_POWER_MODES = new Set(['grant_keyword', 'spell_trigger', 'aura', 'composed']);
 
@@ -475,6 +475,13 @@ export async function PUT(request: Request) {
     // Héros du mois : une chaîne rattache le héros à l'édition de ce mois,
     // `null` l'en retire. Absent du corps : on n'y touche pas.
     const moisEdition = body.subscription_month as unknown;
+    // Sa faction est celle de l'édition : elle ne change plus tant qu'il y est.
+    if (updates.faction !== undefined && moisEdition === undefined && await dansUneEdition(supabase, 'hero_id', id)) {
+      return NextResponse.json(
+        { error: "Ce héros appartient à une édition d'abonnement : retirez-le de l'édition avant de changer sa faction." },
+        { status: 409 },
+      );
+    }
     if (typeof moisEdition === 'string') {
       updates.rarity = 'Peu Commune';
       updates.max_prints = null;
@@ -486,10 +493,8 @@ export async function PUT(request: Request) {
       if (error) throw new Error(error.message);
     }
 
-    if (typeof moisEdition === 'string' || moisEdition === null) {
-      const refus = typeof moisEdition === 'string'
-        ? await affecterEdition(supabase, 'hero_id', id, moisEdition)
-        : await desaffecterEdition(supabase, 'hero_id', id);
+    {
+      const refus = await appliquerMoisEdition(supabase, 'hero_id', id, moisEdition);
       if (refus) return NextResponse.json({ error: `Édition : ${refus}.` }, { status: 409 });
     }
 

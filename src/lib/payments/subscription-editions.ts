@@ -122,3 +122,25 @@ export async function desaffecterEdition(
   await liberer(supabase, item, id);
   return null;
 }
+
+/** Champs imposés à un élément « du mois » : Peu Commun, sans tirage (ses
+ *  exemplaires ne naissent qu'à la livraison), jamais élément par défaut. */
+export const CHAMPS_DU_MOIS = { rarity: "Peu Commune", max_prints: null, is_default: false } as const;
+
+/** L'élément appartient-il à une édition ? (Sa faction ne doit alors plus
+ *  changer : l'édition est thématique.) */
+export async function dansUneEdition(supabase: SupabaseClient, key: EditionItemKey, id: number): Promise<boolean> {
+  const { data } = await supabase.from("subscription_editions").select("month").eq(key, id).limit(1);
+  return !!data && data.length > 0;
+}
+
+/** Applique le `subscription_month` reçu par une route d'administration :
+ *  une chaîne rattache l'élément à l'édition de ce mois, `null` l'en retire,
+ *  toute autre valeur (champ absent) ne fait rien. Rend un motif de refus ou null. */
+export async function appliquerMoisEdition(
+  supabase: SupabaseClient, key: EditionItemKey, id: number, valeur: unknown,
+): Promise<string | null> {
+  if (typeof valeur === "string") return affecterEdition(supabase, key, id, valeur);
+  if (valeur === null) return desaffecterEdition(supabase, key, id);
+  return null;
+}

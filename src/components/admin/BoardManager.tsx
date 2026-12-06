@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { FACTIONS, getFactionDisplayName, getRarityLabel } from "@/lib/card-engine/constants";
+import { AIDE_DU_MOIS, DU_MOIS, OptionsMois, nomDuMois, useEditions } from "@/components/admin/editionDuMois";
 
 const FACTION_IDS = Object.keys(FACTIONS);
 
@@ -60,6 +61,9 @@ export default function BoardManager() {
   const [newFaction, setNewFaction] = useState<string>("");
   const [newMaxPrints, setNewMaxPrints] = useState<number | null>(null);
   const [newIsDefault, setNewIsDefault] = useState(false);
+  // « Du mois » (abonnement) : mois de l'édition, ou "" pour un élément normal.
+  const [newMois, setNewMois] = useState<string>("");
+  const { editions, reload: loadEditions, editionDe, moisLibres } = useEditions("board_id");
   const [musicTracks, setMusicTracks] = useState<MusicTrack[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [generatingId, setGeneratingId] = useState<number | null>(null);
@@ -144,6 +148,8 @@ export default function BoardManager() {
           faction: newFaction || null,
           max_prints: effectiveMaxPrints,
           is_default: newIsDefault,
+          // Le serveur le passe alors Peu Commun, sans tirage, et le rattache.
+          ...(newMois ? { subscription_month: newMois } : {}),
         }),
       });
       const data = await res.json();
@@ -160,7 +166,8 @@ export default function BoardManager() {
       setNewFaction("");
       setNewMaxPrints(null);
       setNewIsDefault(false);
-      await loadBoards();
+      setNewMois("");
+      await Promise.all([loadBoards(), loadEditions()]);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Erreur réseau");
       console.error("Erreur ajout:", err);
@@ -170,12 +177,15 @@ export default function BoardManager() {
 
   const handleUpdateField = async (board: GameBoard, updates: Record<string, unknown>) => {
     try {
-      await fetch("/api/boards", {
+      const res = await fetch("/api/boards", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id: board.id, ...updates }),
       });
-      await loadBoards();
+      // Un refus (édition publiée, faction différente…) doit se voir : sans
+      // cela le sélecteur reviendrait à sa valeur sans explication.
+      setError(res.ok ? null : ((await res.json().catch(() => null))?.error ?? `Erreur ${res.status}`));
+      await Promise.all([loadBoards(), loadEditions()]);
     } catch (err) {
       console.error("Erreur update:", err);
     }
@@ -334,15 +344,19 @@ export default function BoardManager() {
           <div style={{ minWidth: 120 }}>
             <label style={STYLE.label}>Rareté</label>
             <select
-              value={newRarity}
+              value={newMois ? DU_MOIS : newRarity}
               onChange={(e) => {
-                const r = e.target.value;
+                const duMois = e.target.value === DU_MOIS;
+                const r = duMois ? "Peu Commune" : e.target.value;
                 setNewRarity(r);
-                setNewMaxPrints(r === "Commune" ? null : (DEFAULT_MAX_PRINTS[r] ?? null));
+                setNewMois(duMois ? (moisLibres[0] ?? "") : "");
+                setNewMaxPrints(duMois || r === "Commune" ? null : (DEFAULT_MAX_PRINTS[r] ?? null));
+                if (duMois) setNewIsDefault(false);
               }}
               style={{ width: "100%", padding: "6px 10px", borderRadius: 5, border: "1px solid #e0e0e0", fontSize: 12, marginTop: 4 }}
             >
               {RARITIES.map((r) => <option key={r} value={r}>{getRarityLabel(r)}</option>)}
+              <option value={DU_MOIS}>Plateau du mois (abonnement)</option>
             </select>
           </div>
           <div style={{ minWidth: 140 }}>
@@ -356,7 +370,20 @@ export default function BoardManager() {
               {FACTION_IDS.map((f) => <option key={f} value={f}>{getFactionDisplayName(f)} — {f}</option>)}
             </select>
           </div>
-          {newRarity !== "Commune" && (
+          {newMois && (
+            <div style={{ minWidth: 220 }}>
+              <label style={STYLE.label}>Mois de l&apos;édition</label>
+              <select
+                value={newMois}
+                onChange={(e) => setNewMois(e.target.value)}
+                title={AIDE_DU_MOIS}
+                style={{ width: "100%", padding: "6px 10px", borderRadius: 5, border: "1px solid #e0e0e0", fontSize: 12, marginTop: 4 }}
+              >
+                <OptionsMois mois={moisLibres} editions={editions} cle="board_id" moisCourant={newMois} />
+              </select>
+            </div>
+          )}
+          {!newMois && newRarity !== "Commune" && (
             <div style={{ minWidth: 90 }}>
               <label style={STYLE.label}>Exemplaires</label>
               <input
@@ -440,17 +467,51 @@ export default function BoardManager() {
                 <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                   <span style={STYLE.label}>Rareté :</span>
                   <select
-                    value={board.rarity ?? "Commune"}
+                    value={editionDe(board.id) ? DU_MOIS : (board.rarity ?? "Commune")}
+                    disabled={!!editionDe(board.id)?.published_at}
+                    title={editionDe(board.id)?.published_at ? "Édition publiée : elle ne se modifie plus" : undefined}
                     onChange={(e) => {
                       const newR = e.target.value;
+                      if (newR === DU_MOIS) {
+                        handleUpdateField(board, { subscription_month: moisLibres[0] ?? null });
+                        return;
+                      }
                       const mp = newR === "Commune" ? null : (board.max_prints ?? DEFAULT_MAX_PRINTS[newR] ?? null);
-                      handleUpdateField(board, { rarity: newR, max_prints: mp, ...(newR !== "Commune" && board.is_default ? { is_default: false } : {}) });
+                      handleUpdateField(board, {
+                        rarity: newR, max_prints: mp,
+                        ...(newR !== "Commune" && board.is_default ? { is_default: false } : {}),
+                        // Il quitte son édition en reprenant une rareté normale.
+                        ...(editionDe(board.id) ? { subscription_month: null } : {}),
+                      });
                     }}
                     style={{ padding: "3px 8px", borderRadius: 4, border: "1px solid #e0e0e0", fontSize: 11 }}
                   >
                     {RARITIES.map((r) => <option key={r} value={r}>{getRarityLabel(r)}</option>)}
+                    <option value={DU_MOIS}>Plateau du mois (abonnement)</option>
                   </select>
                 </div>
+                {editionDe(board.id) && (
+                  <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                    <span style={STYLE.label}>Mois :</span>
+                    {editionDe(board.id)!.published_at ? (
+                      <span style={{ fontSize: 11, fontWeight: 700, color: "#6b3fa0" }}>
+                        {nomDuMois(editionDe(board.id)!.month)} (édition publiée)
+                      </span>
+                    ) : (
+                      <select
+                        value={editionDe(board.id)!.month}
+                        onChange={(e) => handleUpdateField(board, { subscription_month: e.target.value })}
+                        title={AIDE_DU_MOIS}
+                        style={{ padding: "3px 8px", borderRadius: 4, border: "1px solid #e0e0e0", fontSize: 11 }}
+                      >
+                        <OptionsMois
+                          mois={moisLibres} editions={editions} cle="board_id"
+                          idCourant={board.id} moisCourant={editionDe(board.id)!.month}
+                        />
+                      </select>
+                    )}
+                  </div>
+                )}
                 <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                   <span style={STYLE.label}>Faction :</span>
                   <select
@@ -465,7 +526,7 @@ export default function BoardManager() {
                     ))}
                   </select>
                 </div>
-                {(board.rarity ?? "Commune") !== "Commune" && (
+                {(board.rarity ?? "Commune") !== "Commune" && !editionDe(board.id) && (
                   <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                     <span style={STYLE.label}>Exemplaires :</span>
                     <input

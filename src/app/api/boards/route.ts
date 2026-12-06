@@ -6,6 +6,7 @@ import { validateFactionClan, validateRace } from '@/lib/validation/faction-clan
 import { requireAdmin } from '@/lib/admin/requireAdmin';
 import sharp from 'sharp';
 import { deplierLarge, estLarge } from '@/lib/boards/wide';
+import { CHAMPS_DU_MOIS, appliquerMoisEdition, dansUneEdition } from '@/lib/payments/subscription-editions';
 
 async function getAuthUser() {
   const cookieStore = await cookies();
@@ -55,7 +56,7 @@ export async function POST(request: Request) {
       name,
       imageBase64, imageMimeType, imageUrl,
       music_track_id, tense_track_id, victory_track_id, defeat_track_id,
-      rarity, max_prints, is_default,
+      rarity, max_prints, is_default, subscription_month,
       // MTGO layout extras: optional layout id ("classic" | "mtgo") and
       // optional graveyard image (base64 + mime). Stored in the new
       // `layout` and `graveyard_image_url` columns added by migration.
@@ -149,10 +150,18 @@ export async function POST(request: Request) {
     if (defeat_track_id != null) insertData.defeat_track_id = defeat_track_id;
     if (rarity != null) insertData.rarity = rarity;
     if (max_prints != null) insertData.max_prints = max_prints;
+    // Plateau du mois (abonnement) : Peu Commun, sans tirage, réservé dès la
+    // création. Voir subscription-editions.ts.
+    const duMois = typeof subscription_month === 'string';
+    if (duMois) {
+      insertData.rarity = CHAMPS_DU_MOIS.rarity;
+      delete insertData.max_prints;
+      insertData.subscription_only = true;
+    }
     if (fc.faction) insertData.faction = fc.faction;
     if (rc.race) insertData.race = rc.race;
     if (fc.clan) insertData.clan = fc.clan;
-    if (is_default === true) {
+    if (is_default === true && !duMois) {
       // Only one default allowed — clear any previous one.
       await supabase.from('game_boards').update({ is_default: false }).eq('is_default', true);
       insertData.is_default = true;
@@ -171,6 +180,13 @@ export async function POST(request: Request) {
       await supabase.from('game_board_music_tracks').insert({ board_id: inserted.id, track_id: music_track_id });
     }
 
+    if (duMois && inserted?.id) {
+      const refus = await appliquerMoisEdition(supabase, 'board_id', inserted.id, subscription_month);
+      if (refus) {
+        return NextResponse.json({ error: `Plateau créé, mais pas rattaché à l'édition : ${refus}.` }, { status: 409 });
+      }
+    }
+
     return NextResponse.json({ success: true });
   } catch (err) {
     return NextResponse.json(
@@ -187,7 +203,7 @@ export async function PUT(request: Request) {
   const supabase = auth.supabase;
 
   try {
-    const { id, name, is_active, music_track_id, music_track_ids, tense_track_id, victory_track_id, defeat_track_id, imageBase64, imageMimeType, rarity, max_prints, is_default, faction, race, clan } = await request.json();
+    const { id, name, is_active, music_track_id, music_track_ids, tense_track_id, victory_track_id, defeat_track_id, imageBase64, imageMimeType, rarity, max_prints, is_default, faction, race, clan, subscription_month } = await request.json();
     if (!id) return NextResponse.json({ error: 'ID requis' }, { status: 400 });
 
     const updates: Record<string, unknown> = {};
@@ -236,9 +252,24 @@ export async function PUT(request: Request) {
       updates.image_url = urlData.publicUrl;
     }
 
+    // Élément du mois : sa faction est celle de l'édition, elle ne change plus
+    // tant qu'il y est rattaché.
+    if (faction !== undefined && subscription_month === undefined && await dansUneEdition(supabase, 'board_id', id)) {
+      return NextResponse.json(
+        { error: "Ce plateau appartient à une édition d'abonnement : retirez-le de l'édition avant de changer sa faction." },
+        { status: 409 },
+      );
+    }
+    if (typeof subscription_month === 'string') Object.assign(updates, CHAMPS_DU_MOIS);
+
     if (Object.keys(updates).length > 0) {
       const { error } = await supabase.from('game_boards').update(updates).eq('id', id);
       if (error) throw new Error(error.message);
+    }
+
+    {
+      const refus = await appliquerMoisEdition(supabase, 'board_id', id, subscription_month);
+      if (refus) return NextResponse.json({ error: `Édition : ${refus}.` }, { status: 409 });
     }
 
     // Replace playlist membership when the caller passed music_track_ids.
