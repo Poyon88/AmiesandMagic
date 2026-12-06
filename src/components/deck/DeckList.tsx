@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { useVocab } from "@/i18n/useVocab";
 import { DECK_SIZE } from "@/lib/game/constants";
+import { FEATURED_FORMAT_CODE } from "@/lib/game/format-order";
 import AmAtmosphere from "@/components/ui/AmAtmosphere";
 import { AmButton } from "@/components/ui/AmButton";
 
@@ -33,7 +34,6 @@ interface DeckWithCount {
   unavailableCount?: number;
 }
 
-const ALL = "__all__";
 const NONE = "__none__";
 
 export default function DeckList({
@@ -54,30 +54,42 @@ export default function DeckList({
   // cours…) : affiché sur la carte du deck, sinon le deck « reste là » sans
   // explication.
   const [deleteError, setDeleteError] = useState<{ id: number; message: string } | null>(null);
-  const [selectedFormat, setSelectedFormat] = useState<string>(ALL);
+  const [choixFormat, setChoixFormat] = useState<string | null>(null);
 
-  // Distinct format buckets present among the user's decks, in format-id order,
-  // with a "Sans format" bucket last when some deck has no format set.
+  // Formats dans lesquels le joueur A des decks — et seulement ceux-là : un
+  // format sans deck n'a pas de bouton. Le format du jeu (Expert · Standard)
+  // vient en tête, les autres dans l'ordre de la base, « Sans format » en
+  // dernier.
   const formatOptions = (() => {
-    const byId = new Map<number, string>();
+    const byId = new Map<number, { label: string; featured: boolean }>();
     let hasNone = false;
     for (const d of decks) {
-      if (d.formatId != null) byId.set(d.formatId, vocab.formatName(d.formatCode, d.formatName ?? t("format_number", { id: d.formatId })));
-      else hasNone = true;
+      if (d.formatId != null) {
+        byId.set(d.formatId, {
+          label: vocab.formatName(d.formatCode, d.formatName ?? t("format_number", { id: d.formatId })),
+          featured: d.formatCode === FEATURED_FORMAT_CODE,
+        });
+      } else hasNone = true;
     }
     const opts = [...byId.entries()]
-      .sort((a, b) => a[0] - b[0])
-      .map(([id, name]) => ({ value: String(id), label: name }));
+      .sort((a, b) => Number(b[1].featured) - Number(a[1].featured) || a[0] - b[0])
+      .map(([id, f]) => ({ value: String(id), label: f.label }));
     if (hasNone) opts.push({ value: NONE, label: t("no_format") });
     return opts;
   })();
 
-  const filteredDecks =
-    selectedFormat === ALL
-      ? decks
-      : selectedFormat === NONE
-        ? decks.filter((d) => d.formatId == null)
-        : decks.filter((d) => String(d.formatId) === selectedFormat);
+  // Pas de « Tous » : on regarde un format à la fois, celui du jeu par défaut.
+  // Un choix devenu sans objet (dernier deck du format supprimé) retombe sur
+  // le défaut au lieu d'afficher une liste vide.
+  const plusieursFormats = formatOptions.length > 1;
+  const selectedFormat =
+    formatOptions.find((o) => o.value === choixFormat)?.value ?? formatOptions[0]?.value ?? null;
+
+  const filteredDecks = !plusieursFormats
+    ? decks
+    : selectedFormat === NONE
+      ? decks.filter((d) => d.formatId == null)
+      : decks.filter((d) => String(d.formatId) === selectedFormat);
 
   async function handleDelete(deckId: number) {
     setDeletingId(deckId);
@@ -117,9 +129,9 @@ export default function DeckList({
               {t("my_decks")}
             </h1>
             <p className="mt-2 font-[family-name:var(--font-crimson),serif] text-sm italic text-am-ink-soft">
-              {selectedFormat === ALL
-                ? t("decks_in_armory", { count: filteredDecks.length })
-                : t("decks_in_format", { count: filteredDecks.length })}
+              {plusieursFormats
+                ? t("decks_in_format", { count: filteredDecks.length })
+                : t("decks_in_armory", { count: filteredDecks.length })}
             </p>
           </div>
           <div className="flex gap-3">
@@ -143,18 +155,18 @@ export default function DeckList({
         <div className="am-rule-diamond am-animate-fade my-8" style={{ animationDelay: "0.1s" }} />
 
         {/* Format filter — only when decks span more than one format bucket */}
-        {formatOptions.length > 1 && (
+        {plusieursFormats && (
           <div className="am-animate-fade mb-8 flex flex-wrap items-center justify-center gap-2" style={{ animationDelay: "0.12s" }}>
             <span className="font-[family-name:var(--font-cinzel),serif] mr-1 text-xs uppercase tracking-[0.18em] text-am-ink-soft">
               {t("format")}
             </span>
-            {[{ value: ALL, label: t("all") }, ...formatOptions].map((opt) => {
+            {formatOptions.map((opt) => {
               const active = selectedFormat === opt.value;
               return (
                 <button
                   key={opt.value}
                   type="button"
-                  onClick={() => setSelectedFormat(opt.value)}
+                  onClick={() => setChoixFormat(opt.value)}
                   aria-pressed={active}
                   className={`font-[family-name:var(--font-cinzel),serif] rounded-full border px-4 py-1.5 text-sm tracking-wide transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-am-gold focus-visible:ring-offset-2 focus-visible:ring-offset-am-bg-0 ${
                     active
@@ -181,15 +193,6 @@ export default function DeckList({
               onClick={() => router.push("/decks/builder")}
             >
               {t("create_first_deck")}
-            </AmButton>
-          </div>
-        ) : filteredDecks.length === 0 ? (
-          <div className="am-glass am-animate-rise flex flex-col items-center gap-6 px-6 py-20 text-center">
-            <p className="font-[family-name:var(--font-crimson),serif] text-xl italic text-am-ink-soft">
-              {t("no_decks_in_format")}
-            </p>
-            <AmButton variant="ghost" size="md" onClick={() => setSelectedFormat(ALL)}>
-              {t("show_all_decks")}
             </AmButton>
           </div>
         ) : (

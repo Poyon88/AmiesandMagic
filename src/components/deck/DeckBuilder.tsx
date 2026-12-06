@@ -8,6 +8,7 @@ import { createClient } from "@/lib/supabase/client";
 import type { Card, Keyword, CardSet, GameFormat, DeckMode, DeckExtent, SpellKeywordInstance } from "@/lib/game/types";
 import { getFormatFilter, parseFormatCode } from "@/lib/game/format-legality";
 import { etenduesProposees, modesProposes } from "@/lib/game/format-access";
+import { defaultFormatId } from "@/lib/game/format-order";
 import { isCardOwned, type Entitlements, type OwnershipContext } from "@/lib/game/collection";
 import { DECK_SIZE, CAPABILITY_LIMIT_EXEMPT, capabilityLimitFor } from "@/lib/game/constants";
 import { ABILITIES } from "@/lib/game/abilities";
@@ -231,8 +232,9 @@ export default function DeckBuilder({
     return map;
   });
   const [selectedFormatId, setSelectedFormatId] = useState<number | null>(
-    // Un seul format proposé : il n'y a rien à choisir, il est retenu d'office.
-    existingDeck?.format_id ?? (formats.length === 1 ? formats[0].id : null)
+    // Nouveau deck : le format du jeu (Expert · Standard) d'office, sinon le
+    // premier proposé. Le joueur n'a un choix à faire que s'il en veut un autre.
+    existingDeck?.format_id ?? defaultFormatId(formats)
   );
 
   // Faction du deck (déclarée tôt : pilote héros/plateaux/dos/cartes).
