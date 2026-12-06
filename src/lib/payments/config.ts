@@ -68,6 +68,34 @@ export function publicTicketPacks() {
   }));
 }
 
+/** ABONNEMENT MENSUEL.
+ *
+ *  Chaque paiement réussi livre un lot : `tickets` tickets de tournoi, de l'or
+ *  (`goldBase`, plus `goldStep` par trimestre ininterrompu, sans plafond) et
+ *  l'édition du mois. Ces trois nombres sont la SOURCE UNIQUE du contenu du
+ *  lot : le webhook les passe à `apply_subscription_invoice_paid`, qui les
+ *  fige sur le paiement (cf. supabase-migration-abonnement.sql).
+ *
+ *  Comme pour les packs, le prix est de l'AFFICHAGE : le Price Stripe
+ *  (récurrent, mensuel) fait foi. */
+export const SUBSCRIPTION = {
+  priceEnvVar: "STRIPE_PRICE_SUBSCRIPTION",
+  displayPriceCents: 1499,
+  tickets: 4,
+  goldBase: 50,
+  goldStep: 10,
+} as const;
+
+/** Or du lot au N-ième mois ininterrompu (1 = premier mois). Même formule que
+ *  `subscription_gold_for` en base ; ici pour l'AFFICHAGE du prochain lot. */
+export function subscriptionGoldFor(monthIndex: number): number {
+  return SUBSCRIPTION.goldBase + SUBSCRIPTION.goldStep * Math.floor((Math.max(monthIndex, 1) - 1) / 3);
+}
+
+/** Statuts Stripe d'un abonnement EN COURS : le joueur est abonné, y compris
+ *  pendant les relances d'un prélèvement refusé (`past_due`). */
+export const SUBSCRIPTION_LIVE_STATUSES: readonly string[] = ["active", "trialing", "past_due"];
+
 /** Durée de validité d'un ticket, en jours. La base porte la même valeur en
  *  défaut de `grant_tournament_tickets` ; elle est passée explicitement à
  *  chaque octroi pour que la règle se lise ici, du côté du catalogue. */

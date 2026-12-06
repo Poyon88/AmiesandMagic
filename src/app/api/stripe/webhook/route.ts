@@ -21,6 +21,9 @@ import { NextResponse } from "next/server";
 import type Stripe from "stripe";
 import { getStripe, getAdminClient } from "@/lib/payments/stripe";
 import { sendPurchaseConfirmation } from "@/lib/payments/confirmation-email";
+import {
+  cancelAfterRefund, handleInvoicePaid, handleInvoicePaymentFailed, handleSubscriptionChange,
+} from "@/lib/payments/subscription-webhook";
 
 // Corps brut obligatoire : ce handler ne doit jamais être servi depuis un cache.
 export const dynamic = "force-dynamic";
@@ -29,8 +32,25 @@ interface WebhookOutcome {
   status: string;
   reason?: string;
   payment_id?: string;
-  gold?: number;
-  tickets?: number;
+  // Ce que la base a fait de l'achat : une partie a pu éponger une dette.
+  gold?: { credited: number; debt_absorbed: number };
+  tickets?: { granted: number; debt_absorbed: number };
+  /** Reprise d'un paiement d'abonnement : l'abonnement à résilier chez Stripe. */
+  stripe_subscription_id?: string | null;
+}
+
+const idOf = (v: string | { id: string } | null | undefined): string | null =>
+  typeof v === "string" ? v : v?.id ?? null;
+
+/** Reprise d'un paiement remboursé ou perdu en litige — même chemin pour les
+ *  deux. Pour un abonnement, la base termine l'abonnement ; on le résilie
+ *  ensuite chez Stripe. */
+async function reprendre(stripe: Stripe, supabase: ReturnType<typeof getAdminClient>, intentId: string): Promise<string> {
+  const { data, error } = await supabase.rpc("apply_charge_refunded", { p_payment_intent_id: intentId });
+  if (error) throw error;
+  const outcome = data as WebhookOutcome;
+  if (outcome.status === "refunded") await cancelAfterRefund(stripe, outcome.stripe_subscription_id);
+  return outcome.status;
 }
 
 export async function POST(request: Request) {
@@ -110,8 +130,9 @@ export async function POST(request: Request) {
             waiverAt: session.metadata?.withdrawal_waiver_at,
             amountCents: session.amount_total ?? 0,
             currency: session.currency ?? "eur",
-            gold: outcome.gold,
-            tickets: outcome.tickets,
+            // Ce que le joueur a ACHETÉ, dette épongée comprise.
+            gold: outcome.gold ? outcome.gold.credited + outcome.gold.debt_absorbed : undefined,
+            tickets: outcome.tickets ? outcome.tickets.granted + outcome.tickets.debt_absorbed : undefined,
             sessionId: session.id,
           });
         }
@@ -136,11 +157,43 @@ export async function POST(request: Request) {
           console.warn("[stripe/webhook] charge.refunded sans payment_intent", charge.id);
           break;
         }
-        const { data, error } = await supabase.rpc("apply_charge_refunded", {
-          p_payment_intent_id: intentId,
-        });
-        if (error) throw error;
-        console.info("[stripe/webhook] refunded", intentId, (data as WebhookOutcome).status);
+        console.info("[stripe/webhook] refunded", intentId, await reprendre(stripe, supabase, intentId));
+        break;
+      }
+
+      // Litige perdu : les fonds sont repris par la banque sans `charge.refunded`.
+      // Même reprise qu'un remboursement.
+      case "charge.dispute.funds_withdrawn": {
+        const dispute = event.data.object as Stripe.Dispute;
+        const intentId = idOf(dispute.payment_intent);
+        if (!intentId) {
+          console.warn("[stripe/webhook] litige sans payment_intent", dispute.id);
+          break;
+        }
+        console.info("[stripe/webhook] litige", intentId, await reprendre(stripe, supabase, intentId));
+        break;
+      }
+
+      // ── Abonnement mensuel ────────────────────────────────────────────────
+      // Le lot du mois, à la souscription comme à chaque échéance.
+      case "invoice.paid": {
+        const invoice = event.data.object as Stripe.Invoice;
+        console.info("[stripe/webhook] invoice.paid", invoice.id, await handleInvoicePaid(stripe, supabase, invoice.id));
+        break;
+      }
+
+      case "invoice.payment_failed": {
+        const invoice = event.data.object as Stripe.Invoice;
+        console.info("[stripe/webhook] invoice.payment_failed", invoice.id,
+          await handleInvoicePaymentFailed(supabase, invoice.id, idOf(invoice.customer)));
+        break;
+      }
+
+      case "customer.subscription.created":
+      case "customer.subscription.updated":
+      case "customer.subscription.deleted": {
+        const sub = event.data.object as Stripe.Subscription;
+        console.info("[stripe/webhook]", event.type, sub.id, await handleSubscriptionChange(stripe, supabase, sub.id));
         break;
       }
 

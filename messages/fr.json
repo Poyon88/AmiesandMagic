@@ -3915,7 +3915,8 @@
     "email_waiver": "Avant de payer, vous avez demandé que cet achat soit crédité immédiatement sur votre compte et reconnu perdre votre droit de rétractation de 14 jours dès qu'il l'est. L'achat a été crédité.",
     "email_contact": "Une question sur cet achat ? Écrivez-nous à {email}.",
     "email_product_gold": "pièces d'or : {count}",
-    "email_product_tickets": "tickets de tournoi : {count}"
+    "email_product_tickets": "tickets de tournoi : {count}",
+    "email_product_subscription": "votre abonnement mensuel ({gold} pièces d'or, {tickets} tickets de tournoi et l'édition du mois)"
   },
   "shop": {
     "forge_eyebrow": "Essence",

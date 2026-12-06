@@ -24,7 +24,9 @@ export interface PurchaseConfirmation {
   currency: string;
   gold?: number;
   tickets?: number;
-  /** Identifiant de session Stripe : clé d'idempotence de l'envoi. */
+  /** Lot d'un mois d'abonnement : or et tickets livrés avec l'édition. */
+  subscription?: { gold: number; tickets: number };
+  /** Identifiant de session (ou de facture) Stripe : clé d'idempotence de l'envoi. */
   sessionId: string;
 }
 
@@ -70,15 +72,17 @@ export async function sendPurchaseConfirmation(p: PurchaseConfirmation): Promise
 /** Objet et paragraphes de l'email, dans la langue du joueur au moment de
  *  l'achat. Séparé de l'envoi pour pouvoir être éprouvé sans réseau. */
 export async function purchaseConfirmationContent(
-  p: Pick<PurchaseConfirmation, "locale" | "waiverAt" | "amountCents" | "currency" | "gold" | "tickets">,
+  p: Pick<PurchaseConfirmation, "locale" | "waiverAt" | "amountCents" | "currency" | "gold" | "tickets" | "subscription">,
 ): Promise<{ subject: string; lines: string[] }> {
   const locale = isLocale(p.locale) ? p.locale : DEFAULT_LOCALE;
   const messages = (await import(`../../../messages/${locale}.json`)).default;
   const t = createTranslator({ locale, messages, namespace: "retractation" });
 
-  const produit = p.tickets
-    ? t("email_product_tickets", { count: p.tickets })
-    : t("email_product_gold", { count: p.gold ?? 0 });
+  const produit = p.subscription
+    ? t("email_product_subscription", { gold: p.subscription.gold, tickets: p.subscription.tickets })
+    : p.tickets
+      ? t("email_product_tickets", { count: p.tickets })
+      : t("email_product_gold", { count: p.gold ?? 0 });
   const montant = new Intl.NumberFormat(locale, {
     style: "currency",
     currency: p.currency.toUpperCase(),

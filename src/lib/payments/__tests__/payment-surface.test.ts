@@ -61,7 +61,11 @@ describe("le catalogue ne fuit pas côté navigateur", () => {
 });
 
 describe("aucun montant ne peut venir du client", () => {
-  const routes = ["src/app/api/checkout/gold-pack/route.ts", "src/app/api/checkout/ticket-pack/route.ts"];
+  const routes = [
+    "src/app/api/checkout/gold-pack/route.ts",
+    "src/app/api/checkout/ticket-pack/route.ts",
+    "src/app/api/checkout/subscription/route.ts",
+  ];
 
   it.each(routes)("%s ne lit aucun montant dans le corps de la requête", (route) => {
     const src = read(route);
