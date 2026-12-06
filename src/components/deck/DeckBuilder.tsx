@@ -823,10 +823,14 @@ export default function DeckBuilder({
 
       if (deckId) {
         // Update existing deck
-        await supabase
+        // L'erreur DOIT arrêter l'enregistrement : la base refuse un plateau
+        // ou un dos d'un autre clan, et continuer réécrirait les cartes d'un
+        // deck dont l'en-tête n'a pas été enregistré.
+        const { error: majErr } = await supabase
           .from("decks")
           .update({ name: deckName.trim(), hero_id: selectedHeroId, format_id: selectedFormatId, board_id: selectedBoardId, card_back_id: selectedCardBackId, updated_at: new Date().toISOString() })
           .eq("id", deckId);
+        if (majErr) throw majErr;
 
         // Delete old cards and re-insert
         await supabase.from("deck_cards").delete().eq("deck_id", deckId);
