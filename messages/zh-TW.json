@@ -3589,6 +3589,8 @@
     "passive": "被動",
     "mana": "法力",
     "no_board_available": "沒有可用的戰場。",
+    "board_other_clan": "此牌盤僅限{clan}的牌組使用。",
+    "boards_other_clans": "不提供與牌組氏族不同的其他氏族牌盤。",
     "no_card_back_available": "沒有可用的牌背。",
     "format_number": "賽制 {id}",
     "no_format": "無賽制",
@@ -3636,8 +3638,8 @@
     "items_badge": "包含 {count, plural, one {# 張物品} other {# 張物品}} — 需移除",
     "unplayable_reason": "此牌組包含您已不再擁有的陣營卡牌:{factions}。牌組仍完整保留,取回該陣營即可再次使用。",
     "unplayable_rebuy": "前往商店取回",
-    "board_other_clan": "此牌盤僅限{clan}的牌組使用。",
-    "boards_other_clans": "不提供與牌組氏族不同的其他氏族牌盤。"
+    "card_back_other_clan": "此卡背僅限{clan}的牌組使用。",
+    "card_backs_other_clans": "不提供與牌組所屬氏族不同的其他氏族卡背。"
   },
   "cardBacks": {
     "eyebrow": "展現你的風格",

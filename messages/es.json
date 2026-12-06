@@ -3589,6 +3589,8 @@
     "passive": "PASIVO",
     "mana": "MANA",
     "no_board_available": "Ningún tablero disponible.",
+    "board_other_clan": "Este tablero está reservado a los mazos del clan {clan}.",
+    "boards_other_clans": "No se ofrecen los tableros de un clan distinto al del mazo.",
     "no_card_back_available": "Ningún dorso disponible.",
     "format_number": "Formato {id}",
     "no_format": "Sin formato",
@@ -3636,8 +3638,8 @@
     "items_badge": "Contiene {count, plural, one {# objeto} other {# objetos}} — a retirar",
     "unplayable_reason": "Este deck contiene cartas de facción(es) que ya no posees: {factions}. Permanece intacto: recupera la facción para volver a jugarlo.",
     "unplayable_rebuy": "Recuperar en la tienda",
-    "board_other_clan": "Este tablero está reservado a los mazos del clan {clan}.",
-    "boards_other_clans": "No se ofrecen los tableros de un clan distinto al del mazo."
+    "card_back_other_clan": "Este reverso de carta está reservado para los mazos del clan {clan}.",
+    "card_backs_other_clans": "No se ofrecen reversos de otro clan distinto al del mazo."
   },
   "cardBacks": {
     "eyebrow": "Muestra tu estilo",

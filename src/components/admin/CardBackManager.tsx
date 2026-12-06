@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
-import { FACTIONS, getFactionDisplayName, getRarityLabel } from "@/lib/card-engine/constants";
+import { FACTIONS, getAllClanNames, getFactionDisplayName, getRarityLabel } from "@/lib/card-engine/constants";
 import { AIDE_DU_MOIS, DU_MOIS, OptionsMois, nomDuMois, useEditions } from "@/components/admin/editionDuMois";
 
 interface CardBack {
@@ -14,6 +14,8 @@ interface CardBack {
   max_prints: number | null;
   is_default: boolean;
   faction: string | null;
+  /** Dos de clan : réservé aux decks de ce clan (null = toute la faction). */
+  clan?: string | null;
   created_at: string;
 }
 
@@ -43,6 +45,7 @@ export default function CardBackManager() {
   const [newImagePreview, setNewImagePreview] = useState<string | null>(null);
   const [newRarity, setNewRarity] = useState<string>("Commune");
   const [newFaction, setNewFaction] = useState<string>("");
+  const [newClan, setNewClan] = useState<string>("");
   const [newMaxPrints, setNewMaxPrints] = useState<number | null>(null);
   const [newIsDefault, setNewIsDefault] = useState(false);
   // « Du mois » (abonnement) : mois de l'édition, ou "" pour un élément normal.
@@ -98,6 +101,10 @@ export default function CardBackManager() {
 
   const handleAdd = async () => {
     if (!newName.trim() || !newImage) return;
+    if (newMois && !newClan) {
+      setError("Un dos du mois doit avoir un clan : il est réservé aux decks de ce clan.");
+      return;
+    }
     setSaving(true);
     setError(null);
     try {
@@ -113,6 +120,7 @@ export default function CardBackManager() {
           imageMimeType: newImage.mimeType,
           rarity: newRarity,
           faction: newFaction || null,
+          clan: newClan || null,
           max_prints: effectiveMaxPrints,
           is_default: newIsDefault,
           // Le serveur le passe alors Peu Commun, sans tirage, et le rattache.
@@ -130,6 +138,7 @@ export default function CardBackManager() {
       setNewImagePreview(null);
       setNewRarity("Commune");
       setNewFaction("");
+      setNewClan("");
       setNewMaxPrints(null);
       setNewIsDefault(false);
       setNewMois("");
@@ -262,11 +271,24 @@ export default function CardBackManager() {
             <label style={STYLE.label}>Faction</label>
             <select
               value={newFaction}
-              onChange={(e) => setNewFaction(e.target.value)}
+              onChange={(e) => { setNewFaction(e.target.value); setNewClan(""); }}
               style={{ width: "100%", padding: "6px 10px", borderRadius: 5, border: "1px solid #e0e0e0", fontSize: 12, marginTop: 4 }}
             >
               <option value="">— Aucune —</option>
               {FACTION_IDS.map((f) => <option key={f} value={f}>{getFactionDisplayName(f)} — {f}</option>)}
+            </select>
+          </div>
+          <div style={{ minWidth: 140 }}>
+            <label style={STYLE.label}>Clan</label>
+            <select
+              value={newClan}
+              onChange={(e) => setNewClan(e.target.value)}
+              disabled={!newFaction}
+              title="Un dos de clan n'est utilisable que dans un deck de ce clan."
+              style={{ width: "100%", padding: "6px 10px", borderRadius: 5, border: "1px solid #e0e0e0", fontSize: 12, marginTop: 4 }}
+            >
+              <option value="">— Toute la faction —</option>
+              {getAllClanNames(newFaction).map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </div>
           {newMois && (
@@ -411,7 +433,7 @@ export default function CardBackManager() {
                   <span style={STYLE.label}>Faction :</span>
                   <select
                     value={cb.faction ?? ""}
-                    onChange={(e) => handleUpdateField(cb, { faction: e.target.value || null })}
+                    onChange={(e) => handleUpdateField(cb, { faction: e.target.value || null, clan: null })}
                     style={{ padding: "3px 8px", borderRadius: 4, border: "1px solid #e0e0e0", fontSize: 11 }}
                   >
                     <option value="">— Aucune —</option>
@@ -423,6 +445,23 @@ export default function CardBackManager() {
                     ))}
                   </select>
                 </div>
+                {cb.faction && (
+                  <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                    <span style={STYLE.label}>Clan :</span>
+                    <select
+                      value={cb.clan ?? ""}
+                      onChange={(e) => handleUpdateField(cb, { clan: e.target.value || null })}
+                      title="Un dos de clan n'est utilisable que dans un deck de ce clan."
+                      style={{ padding: "3px 8px", borderRadius: 4, border: "1px solid #e0e0e0", fontSize: 11 }}
+                    >
+                      <option value="">— Toute la faction —</option>
+                      {/* Le clan en base reste proposé même s'il a quitté la liste. */}
+                      {[...new Set([...getAllClanNames(cb.faction), ...(cb.clan ? [cb.clan] : [])])].map((c) => (
+                        <option key={c} value={c}>{c}</option>
+                      ))}
+                    </select>
+                  </div>
+                )}
                 {(cb.rarity ?? "Commune") !== "Commune" && !editionDe(cb.id) && (
                   <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                     <span style={STYLE.label}>Exemplaires :</span>

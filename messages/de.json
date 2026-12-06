@@ -3589,6 +3589,8 @@
     "passive": "PASSIV",
     "mana": "MANA",
     "no_board_available": "Kein Spielfeld verfügbar.",
+    "board_other_clan": "Dieses Spielbrett ist Decks des Clans {clan} vorbehalten.",
+    "boards_other_clans": "Spielbretter eines anderen Clans als dem des Decks werden nicht angeboten.",
     "no_card_back_available": "Kein Kartenboden verfügbar.",
     "format_number": "Format {id}",
     "no_format": "Kein Format",
@@ -3636,8 +3638,8 @@
     "items_badge": "Enthält {count, plural, one {# Objekt} other {# Objekte}} — zu entfernen",
     "unplayable_reason": "Dieses Deck enthält Karten aus Fraktion(en), die du nicht mehr besitzt: {factions}. Es bleibt unverändert – hol dir die Fraktion zurück, um es wieder zu spielen.",
     "unplayable_rebuy": "Im Shop zurückholen",
-    "board_other_clan": "Dieses Spielbrett ist Decks des Clans {clan} vorbehalten.",
-    "boards_other_clans": "Spielbretter eines anderen Clans als dem des Decks werden nicht angeboten."
+    "card_back_other_clan": "Dieser Kartenrücken ist den Decks des Clans {clan} vorbehalten.",
+    "card_backs_other_clans": "Kartenrücken anderer Clans als dem des Decks werden nicht angeboten."
   },
   "cardBacks": {
     "eyebrow": "Zeig deinen Stil",

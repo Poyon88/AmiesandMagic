@@ -3589,6 +3589,8 @@
     "passive": "PASİF",
     "mana": "MANA",
     "no_board_available": "Kullanılabilir tahta yok.",
+    "board_other_clan": "Bu tahta yalnızca {clan} destelerine ayrılmıştır.",
+    "boards_other_clans": "Destenin klanından farklı bir klana ait tahtalar sunulmaz.",
     "no_card_back_available": "Kullanılabilir kart arkası yok.",
     "format_number": "Format {id}",
     "no_format": "Formatsız",
@@ -3636,8 +3638,8 @@
     "items_badge": "{count, plural, one {# eşya} other {# eşya}} içeriyor — çıkarılmalı",
     "unplayable_reason": "Bu deste artık sahip olmadığınız hiziplere ait kartlar içeriyor: {factions}. Deste olduğu gibi duruyor — tekrar oynamak için hizbi geri alın.",
     "unplayable_rebuy": "Mağazadan geri al",
-    "board_other_clan": "Bu tahta yalnızca {clan} destelerine ayrılmıştır.",
-    "boards_other_clans": "Destenin klanından farklı bir klana ait tahtalar sunulmaz."
+    "card_back_other_clan": "Bu kart arkası yalnızca {clan} destelerine özeldir.",
+    "card_backs_other_clans": "Destenin klanından farklı bir klana ait kart arkaları sunulmaz."
   },
   "cardBacks": {
     "eyebrow": "Tarzını sergile",

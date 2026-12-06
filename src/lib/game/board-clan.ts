@@ -1,5 +1,6 @@
-// Plateaux de clan : un plateau rattaché à un clan ne s'utilise que dans un
-// deck de ce clan. Un plateau sans clan reste ouvert à toute sa faction.
+// Plateaux et dos de carte de clan : rattachés à un clan, ils ne s'utilisent
+// que dans un deck de ce clan. Sans clan, ils restent ouverts à toute leur
+// faction. `plateauPermis` vaut pour les deux.
 //
 // Helpers purs, partagés par le sélecteur de plateau et la validation
 // d'enregistrement du DeckBuilder.

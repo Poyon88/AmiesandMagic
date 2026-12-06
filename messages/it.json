@@ -3589,6 +3589,8 @@
     "passive": "PASSIVO",
     "mana": "MANA",
     "no_board_available": "Nessun tabellone disponibile.",
+    "board_other_clan": "Questo tabellone è riservato ai mazzi del clan {clan}.",
+    "boards_other_clans": "I tabelloni di un clan diverso da quello del mazzo non vengono proposti.",
     "no_card_back_available": "Nessun retro disponibile.",
     "format_number": "Formato {id}",
     "no_format": "Senza formato",
@@ -3636,8 +3638,8 @@
     "items_badge": "Contiene {count, plural, one {# oggetto} other {# oggetti}} — da rimuovere",
     "unplayable_reason": "Questo mazzo contiene carte di fazione/i che non possiedi più: {factions}. Rimane intatto — recupera la fazione per rigiocarlo.",
     "unplayable_rebuy": "Recupera nel negozio",
-    "board_other_clan": "Questo tabellone è riservato ai mazzi del clan {clan}.",
-    "boards_other_clans": "I tabelloni di un clan diverso da quello del mazzo non vengono proposti."
+    "card_back_other_clan": "Questo dorso di carta è riservato ai mazzi del clan {clan}.",
+    "card_backs_other_clans": "I dorsi di un clan diverso da quello del mazzo non sono disponibili."
   },
   "cardBacks": {
     "eyebrow": "Mostra il tuo stile",

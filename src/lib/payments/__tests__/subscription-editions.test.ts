@@ -56,6 +56,12 @@ beforeEach(() => {
       { id: 10, rarity: "Peu Commune", faction: "Elfes", clan: "Sylvains", subscription_only: false },
       { id: 11, rarity: "Peu Commune", faction: "Elfes", clan: null, subscription_only: false },
     ],
+    card_backs: [
+      { id: 20, rarity: "Peu Commune", faction: "Elfes", clan: "Sylvains", subscription_only: false },
+      { id: 21, rarity: "Peu Commune", faction: "Elfes", clan: null, subscription_only: false },
+      { id: 22, rarity: "Peu Commune", faction: "Elfes", clan: "Les Hauts-Elfes", subscription_only: false },
+    ],
+    user_card_back_prints: [],
     hero_prints: [],
     user_board_prints: [],
     subscription_editions: [],
@@ -162,5 +168,18 @@ describe("clan du plateau du mois", () => {
     expect(await affecterEdition(db, "board_id", 10, "2027-01-01")).toBeNull();
     expect(await affecterEdition(db, "hero_id", 1, "2027-01-01")).toBeNull();
     expect(await affecterEdition(db, "hero_id", 2, "2027-01-01")).toBeNull();
+  });
+});
+
+describe("clan du dos du mois", () => {
+  it("un dos sans clan n'entre pas dans une édition", async () => {
+    expect(await affecterEdition(db, "card_back_id", 21, "2027-01-01")).toMatch(/doit avoir un clan/);
+  });
+
+  it("plateau et dos d'une même édition sont du même clan", async () => {
+    expect(await affecterEdition(db, "board_id", 10, "2027-01-01")).toBeNull();
+    expect(await affecterEdition(db, "card_back_id", 22, "2027-01-01")).toMatch(/plateau est du clan Sylvains, le dos de carte du clan Les Hauts-Elfes/);
+    expect(await affecterEdition(db, "card_back_id", 20, "2027-01-01")).toBeNull();
+    expect(edition("2027-01-01")).toMatchObject({ board_id: 10, card_back_id: 20 });
   });
 });

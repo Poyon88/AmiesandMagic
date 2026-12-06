@@ -3589,6 +3589,8 @@
     "passive": "패시브",
     "mana": "마나",
     "no_board_available": "사용 가능한 보드가 없습니다.",
+    "board_other_clan": "이 보드는 {clan} 덱 전용입니다.",
+    "boards_other_clans": "덱의 클랜과 다른 클랜의 보드는 제공되지 않습니다.",
     "no_card_back_available": "사용 가능한 카드 뒷면이 없습니다.",
     "format_number": "포맷 {id}",
     "no_format": "포맷 없음",
@@ -3636,8 +3638,8 @@
     "items_badge": "{count, plural, one {아이템 #개 포함} other {아이템 #개 포함}} — 제거 필요",
     "unplayable_reason": "이 덱에는 더 이상 보유하지 않은 진영의 카드가 포함되어 있습니다: {factions}. 덱은 그대로 유지되며, 해당 진영을 되찾으면 다시 사용할 수 있습니다.",
     "unplayable_rebuy": "상점에서 되찾기",
-    "board_other_clan": "이 보드는 {clan} 덱 전용입니다.",
-    "boards_other_clans": "덱의 클랜과 다른 클랜의 보드는 제공되지 않습니다."
+    "card_back_other_clan": "이 카드 뒷면은 {clan} 덱 전용입니다.",
+    "card_backs_other_clans": "덱의 클랜과 다른 클랜의 카드 뒷면은 제공되지 않습니다."
   },
   "cardBacks": {
     "eyebrow": "나만의 스타일을 뽐내세요",

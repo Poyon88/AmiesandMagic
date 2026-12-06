@@ -78,6 +78,8 @@ interface CardBackRow {
   max_prints: number | null;
   is_default: boolean;
   faction: string | null;
+  /** Dos de clan : réservé aux decks de ce clan (null = toute la faction). */
+  clan?: string | null;
 }
 
 interface OwnedCardBackPrint {
@@ -273,7 +275,7 @@ export default function DeckBuilder({
   );
   const [cardBackPickerOpen, setCardBackPickerOpen] = useState(false);
   const ownedCardBackIds = useMemo(() => new Set(ownedCardBackPrints.map((p) => p.card_back_id)), [ownedCardBackPrints]);
-  const accessibleCardBacks = useMemo(
+  const dosDeLaFaction = useMemo(
     () => cardBacks.filter((cb) =>
       selectedFaction != null && cb.faction === selectedFaction &&
       ((cb.rarity ?? "Commune") === "Commune" || ownedCardBackIds.has(cb.id))),
@@ -549,11 +551,14 @@ export default function DeckBuilder({
     return { factions: factionSet, allFactions, clans: clanSet, alignments: alignmentSet, violations, alignmentConflict, mercenairesCount, maxMercenaires, capabilityCounts };
   }, [deckCards, canUseDrafts, tStatus]);
 
-  // Plateaux de clan : seuls ceux du clan du deck (héros, à défaut cartes) sont
+  // Plateaux et dos de clan : seuls ceux du clan du deck (héros, à défaut cartes) sont
   // proposés ; les plateaux sans clan restent ouverts à toute la faction.
   const clanDeck = clanDuDeck(heroes.find((h) => h.id === selectedHeroId)?.clan, deckStats.clans);
   const accessibleBoards = boardsDeLaFaction.filter((b) => plateauPermis(b.clan, clanDeck));
   const plateauxEcartes = boardsDeLaFaction.length - accessibleBoards.length;
+  // Même règle pour les dos de carte.
+  const accessibleCardBacks = dosDeLaFaction.filter((cb) => plateauPermis(cb.clan, clanDeck));
+  const dosEcartes = dosDeLaFaction.length - accessibleCardBacks.length;
 
   // Récap des mots-clés (capacités nommées) du deck, trié pour un affichage
   // stable : du plus fréquent au plus rare, puis par libellé. Chaque entrée
@@ -803,6 +808,10 @@ export default function DeckBuilder({
     // la règle garde son plateau tant qu'on ne le change pas.
     if (selectedBoard && selectedBoardId !== existingDeck?.board_id && !plateauPermis(selectedBoard.clan, clanDeck)) {
       setError(t("board_other_clan", { clan: selectedBoard.clan ?? "" }));
+      return;
+    }
+    if (selectedCardBack && selectedCardBackId !== existingDeck?.card_back_id && !plateauPermis(selectedCardBack.clan, clanDeck)) {
+      setError(t("card_back_other_clan", { clan: selectedCardBack.clan ?? "" }));
       return;
     }
 
@@ -1179,6 +1188,10 @@ export default function DeckBuilder({
                   setSelectedBoardId((id) => {
                     const b = boards.find((x) => x.id === id);
                     return b && plateauPermis(b.clan, clan) ? id : null;
+                  });
+                  setSelectedCardBackId((id) => {
+                    const cb = cardBacks.find((x) => x.id === id);
+                    return cb && plateauPermis(cb.clan, clan) ? id : null;
                   });
                 }}
                 onContextMenu={(e) => { e.preventDefault(); setPowerPopup({ hero, x: e.clientX, y: e.clientY }); }}
@@ -1646,6 +1659,9 @@ export default function DeckBuilder({
                 className="text-am-ink-soft hover:text-am-ink text-xl leading-none px-2"
               >×</button>
             </div>
+            {dosEcartes > 0 && (
+              <p className="px-4 pt-3 text-[11px] text-am-ink-faint italic">{t("card_backs_other_clans")}</p>
+            )}
             <div className="overflow-y-auto p-4 grid grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
               {accessibleCardBacks.length === 0 ? (
                 <div className="col-span-full text-center text-am-ink-soft py-10 text-sm italic">
@@ -1678,6 +1694,7 @@ export default function DeckBuilder({
                       <div className="text-xs font-bold text-am-ink">{cb.name}</div>
                       <div className="text-[10px] text-am-ink-soft flex items-center gap-2">
                         <span>{vocab.rarityLabel(cb.rarity ?? "Commune")}</span>
+                        {cb.clan && <span>{cb.clan}</span>}
                         {!isCommon && prints.length > 0 && (
                           <span className="text-am-gold">
                             {prints.map((p) => `${p.print_number}/${p.max_prints}`).join(", ")}

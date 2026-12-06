@@ -1097,7 +1097,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
   const cbFactionDef = cbFaction ? FACTIONS[cbFaction as keyof typeof FACTIONS] : null;
   const cbFactionRaces = cbFactionDef?.races
     ?? getAllRaces().sort();
-  const cbFactionClans: string[] = getClanNamesForRace(cbFaction, cbRace);
+  const cbFactionClans: string[] = cbRace ? getClanNamesForRace(cbFaction, cbRace) : getAllClanNames(cbFaction);
 
   const bdFactionDef = bdFaction ? FACTIONS[bdFaction as keyof typeof FACTIONS] : null;
   const bdFactionRaces = bdFactionDef?.races
@@ -1354,8 +1354,8 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
       setCbMessage({ ok: false, msg: "Un dos du mois est unique : ne gardez qu'une variante." });
       return;
     }
-    if (cbMois && !cbFaction) {
-      setCbMessage({ ok: false, msg: "Un dos du mois doit avoir une faction : celle de l'édition." });
+    if (cbMois && (!cbFaction || !cbClan)) {
+      setCbMessage({ ok: false, msg: "Un dos du mois doit avoir une faction et un clan : il est réservé aux decks de ce clan." });
       return;
     }
 
@@ -1383,7 +1383,10 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
             rarity: cbMois ? "Peu Commune" : cbRarity,
             max_prints: cbMois ? null : effectiveMax,
             is_default: cbMois ? false : isDefault,
-            ...(cbMois ? { faction: cbFaction, subscription_month: cbMois } : {}),
+            // Faction et clan choisis : le dos est rangé dans sa faction, et un
+            // dos de clan est réservé aux decks de ce clan.
+            ...(cbFaction ? { faction: cbFaction, clan: cbClan || null } : {}),
+            ...(cbMois ? { subscription_month: cbMois } : {}),
           }),
         });
         const data = await res.json();

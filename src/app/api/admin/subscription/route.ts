@@ -74,7 +74,7 @@ export async function PUT(request: Request) {
     if (refus) return NextResponse.json({ error: `Édition refusée : ${refus}.` }, { status: 400 });
     choix[item.key] = v;
   }
-  const refusClan = await refusClanEdition(db, choix.hero_id, choix.board_id);
+  const refusClan = await refusClanEdition(db, choix);
   if (refusClan) return NextResponse.json({ error: `Édition refusée : ${refusClan}.` }, { status: 400 });
 
   const { data: saved, error } = await db

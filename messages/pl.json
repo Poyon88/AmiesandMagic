@@ -3589,6 +3589,8 @@
     "passive": "PASYWNA",
     "mana": "MANA",
     "no_board_available": "Brak dostępnych plansz.",
+    "board_other_clan": "Ta plansza jest zarezerwowana dla talii klanu {clan}.",
+    "boards_other_clans": "Plansze należące do innego klanu niż klan talii nie są dostępne.",
     "no_card_back_available": "Brak dostępnych rewersów.",
     "format_number": "Format {id}",
     "no_format": "Bez formatu",
@@ -3636,8 +3638,8 @@
     "items_badge": "Zawiera {count, plural, one {# przedmiot} few {# przedmioty} many {# przedmiotów} other {# przedmiotu}} — do usunięcia",
     "unplayable_reason": "Ta talia zawiera karty frakcji, których już nie posiadasz: {factions}. Pozostaje nienaruszona — odzyskaj frakcję, aby znów nią zagrać.",
     "unplayable_rebuy": "Odzyskaj w sklepie",
-    "board_other_clan": "Ta plansza jest zarezerwowana dla talii klanu {clan}.",
-    "boards_other_clans": "Plansze należące do innego klanu niż klan talii nie są dostępne."
+    "card_back_other_clan": "Ten rewers karty jest zarezerwowany dla talii klanu {clan}.",
+    "card_backs_other_clans": "Rewersy należące do innego klanu niż klan talii nie są dostępne."
   },
   "cardBacks": {
     "eyebrow": "Pokaż swój styl",

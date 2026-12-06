@@ -1,3 +1,4 @@
+import { validateFactionClan } from '@/lib/validation/faction-clan';
 import { NextResponse } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
 import { createClient } from '@supabase/supabase-js';
@@ -52,7 +53,10 @@ export async function POST(request: Request) {
   const supabase = auth.supabase;
 
   try {
-    const { name, imageBase64, imageMimeType, rarity, max_prints, is_default, faction, subscription_month } = await request.json();
+    const { name, imageBase64, imageMimeType, rarity, max_prints, is_default, faction, clan, subscription_month } = await request.json();
+    // Clan : validé contre la faction (un dos de clan est réservé aux decks de ce clan).
+    const fc = validateFactionClan(faction ?? null, clan ?? null);
+    if (!fc.ok) return NextResponse.json({ error: fc.error }, { status: 400 });
     if (!name || !imageBase64 || !imageMimeType) {
       return NextResponse.json({ error: 'Nom et image requis' }, { status: 400 });
     }
@@ -73,6 +77,7 @@ export async function POST(request: Request) {
     if (rarity != null) insertData.rarity = rarity;
     if (max_prints != null) insertData.max_prints = max_prints;
     if (faction != null) insertData.faction = faction;
+    if (fc.clan) insertData.clan = fc.clan;
     // Dos du mois (abonnement) : Peu Commun, sans tirage, réservé dès la
     // création. Voir subscription-editions.ts.
     const duMois = typeof subscription_month === 'string';
@@ -116,7 +121,7 @@ export async function PUT(request: Request) {
   const supabase = auth.supabase;
 
   try {
-    const { id, name, is_active, rarity, max_prints, is_default, imageBase64, imageMimeType, faction, subscription_month } = await request.json();
+    const { id, name, is_active, rarity, max_prints, is_default, imageBase64, imageMimeType, faction, clan, subscription_month } = await request.json();
     if (!id) return NextResponse.json({ error: 'ID requis' }, { status: 400 });
 
     const updates: Record<string, unknown> = {};
@@ -125,6 +130,17 @@ export async function PUT(request: Request) {
     if (rarity !== undefined) updates.rarity = rarity;
     if (max_prints !== undefined) updates.max_prints = max_prints;
     if (faction !== undefined) updates.faction = faction;
+    if (clan !== undefined) {
+      // Clan envoyé seul : validé contre la faction ACTUELLE du dos.
+      let factionDeReference = faction ?? null;
+      if (faction === undefined) {
+        const { data: actuel } = await supabase.from('card_backs').select('faction').eq('id', id).single();
+        factionDeReference = actuel?.faction ?? null;
+      }
+      const fc = validateFactionClan(factionDeReference, clan ?? null);
+      if (!fc.ok) return NextResponse.json({ error: fc.error }, { status: 400 });
+      updates.clan = fc.clan;
+    }
 
     if (is_default === true) {
       await supabase.from('card_backs').update({ is_default: false }).eq('is_default', true).neq('id', id);
@@ -152,6 +168,13 @@ export async function PUT(request: Request) {
     if (faction !== undefined && subscription_month === undefined && await dansUneEdition(supabase, 'card_back_id', id)) {
       return NextResponse.json(
         { error: "Ce dos appartient à une édition d'abonnement : retirez-le de l'édition avant de changer sa faction." },
+        { status: 409 },
+      );
+    }
+    // Idem pour son clan : le dos du mois est celui d'un clan.
+    if (clan !== undefined && faction === undefined && subscription_month === undefined && await dansUneEdition(supabase, 'card_back_id', id)) {
+      return NextResponse.json(
+        { error: "Ce dos appartient à une édition d'abonnement : retirez-le de l'édition avant de changer son clan." },
         { status: 409 },
       );
     }

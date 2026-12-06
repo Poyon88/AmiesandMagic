@@ -3589,6 +3589,8 @@
     "passive": "被动",
     "mana": "法力",
     "no_board_available": "暂无可用战场。",
+    "board_other_clan": "该战场仅限{clan}的卡组使用。",
+    "boards_other_clans": "不会提供与卡组所属氏族不同的其他氏族的战场。",
     "no_card_back_available": "暂无可用卡背。",
     "format_number": "赛制 {id}",
     "no_format": "无赛制",
@@ -3636,8 +3638,8 @@
     "items_badge": "包含{count, plural, one {# 个物品} other {# 个物品}} — 待移除",
     "unplayable_reason": "此卡组包含你已不再拥有的阵营卡牌：{factions}。卡组保持完整——重新获得该阵营即可继续使用。",
     "unplayable_rebuy": "前往商店购买",
-    "board_other_clan": "该战场仅限{clan}的卡组使用。",
-    "boards_other_clans": "不会提供与卡组所属氏族不同的其他氏族的战场。"
+    "card_back_other_clan": "此卡背仅限{clan}的卡组使用。",
+    "card_backs_other_clans": "不提供与卡组所属氏族不同的其他氏族卡背。"
   },
   "cardBacks": {
     "eyebrow": "展示你的风格",

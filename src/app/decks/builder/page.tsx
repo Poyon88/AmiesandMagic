@@ -73,7 +73,7 @@ export default async function DeckBuilderPage({
       .eq("owner_id", user.id),
     supabase
       .from("card_backs")
-      .select("id, name, image_url, rarity, max_prints, is_default, faction")
+      .select("id, name, image_url, rarity, max_prints, is_default, faction, clan")
       .eq("is_active", true),
     supabase
       .from("user_card_back_prints")

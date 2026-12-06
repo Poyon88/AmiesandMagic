@@ -3589,6 +3589,8 @@
     "passive": "パッシブ",
     "mana": "マナ",
     "no_board_available": "利用可能なボードがありません。",
+    "board_other_clan": "このボードは{clan}のデッキ専用です。",
+    "boards_other_clans": "デッキのクランと異なるクランのボードは表示されません。",
     "no_card_back_available": "利用可能な裏面がありません。",
     "format_number": "フォーマット {id}",
     "no_format": "フォーマットなし",
@@ -3636,8 +3638,8 @@
     "items_badge": "{count, plural, other {#個}}のアイテムを含む — 削除が必要",
     "unplayable_reason": "このデッキには、もう所持していないファクション（{factions}）のカードが含まれています。デッキ自体はそのまま保持されます — 再びプレイするにはファクションを再入手してください。",
     "unplayable_rebuy": "ショップで入手する",
-    "board_other_clan": "このボードは{clan}のデッキ専用です。",
-    "boards_other_clans": "デッキのクランと異なるクランのボードは表示されません。"
+    "card_back_other_clan": "このカードバックは{clan}のデッキ専用です。",
+    "card_backs_other_clans": "デッキのクランと異なるクランのカードバックは選択できません。"
   },
   "cardBacks": {
     "eyebrow": "スタイルを見せよう",

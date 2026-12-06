@@ -3589,6 +3589,8 @@
     "passive": "PASSIVE",
     "mana": "MANA",
     "no_board_available": "No board available.",
+    "board_other_clan": "This board is reserved for decks of {clan}.",
+    "boards_other_clans": "Boards from a clan other than the deck's clan are not offered.",
     "no_card_back_available": "No card back available.",
     "format_number": "Format {id}",
     "no_format": "No format",
@@ -3636,8 +3638,8 @@
     "items_badge": "Contains {count, plural, one {# item} other {# items}} — must be removed",
     "unplayable_reason": "This deck contains cards from faction(s) you no longer own: {factions}. It remains intact — reacquire the faction to play it again.",
     "unplayable_rebuy": "Get it in the shop",
-    "board_other_clan": "This board is reserved for decks of {clan}.",
-    "boards_other_clans": "Boards from a clan other than the deck's clan are not offered."
+    "card_back_other_clan": "This card back is reserved for decks of {clan}.",
+    "card_backs_other_clans": "Card backs from a clan other than the deck's clan are not available."
   },
   "cardBacks": {
     "eyebrow": "Show your style",
