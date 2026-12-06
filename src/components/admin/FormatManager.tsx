@@ -62,10 +62,11 @@ export default function FormatManager() {
         Gestion des Formats
       </h1>
       <p style={{ fontSize: 11, color: "#666", lineHeight: 1.6, marginBottom: 18 }}>
-        Un format <strong>fermé</strong> n&apos;existe pas pour les joueurs : aucun bouton, aucun deck
-        enregistrable, pas de file d&apos;attente. Leurs decks de ce format restent visibles, figés et
-        supprimables. Les admins y gardent accès pour préparer un événement. Ouvrir un format le rend
-        disponible à tous, jusqu&apos;à ce qu&apos;il soit refermé ici.
+        Un format <strong>fermé</strong> ne se joue pas : absent de l&apos;écran « Jouer », file
+        d&apos;attente refusée (sauf aux admins, par appel direct). Les joueurs peuvent tout de même
+        construire des decks en Classique · Standard, signalé « non disponible actuellement » ; les
+        Étendus fermés ne leur sont pas proposés. Ouvrir un format le rend jouable par tous, jusqu&apos;à
+        ce qu&apos;il soit refermé ici.
       </p>
 
       {formats.map(fmt => (
@@ -75,7 +76,7 @@ export default function FormatManager() {
             <button
               onClick={() => toggleActif(fmt)}
               title={fmt.is_active
-                ? "Ouvert aux joueurs — cliquer pour le FERMER : il disparaît du jeu, ses decks sont figés et sa file d'attente vidée"
+                ? "Ouvert aux joueurs — cliquer pour le FERMER : il ne se joue plus et sa file d'attente est vidée"
                 : "Fermé — cliquer pour l'OUVRIR à tous les joueurs (compétition)"}
               style={{
                 ...STYLE.badge,

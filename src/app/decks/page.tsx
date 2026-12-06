@@ -6,7 +6,7 @@ import { readFactionUnlocks } from "@/lib/game/factionUnlocks";
 import { deckPlayability } from "@/lib/game/deckPlayability";
 import { objetsParDeck } from "@/lib/decks/objetsParDeck";
 import { indisponiblesParDeck } from "@/lib/decks/indisponiblesParDeck";
-import { formatEstFerme, formatsProposes } from "@/lib/game/format-access";
+import { formatEstFerme } from "@/lib/game/format-access";
 
 export const dynamic = "force-dynamic";
 
@@ -103,10 +103,8 @@ export default async function DecksPage() {
   for (const f of tousFormats) {
     formatById.set(f.id, { code: f.code, name: f.name });
   }
-  // Formats fermés : les decks concernés restent listés, mais figés. Et tant
-  // qu'un seul format est proposé, le nommer sur chaque deck n'apprend rien.
-  const isAdmin = profile?.role === "admin";
-  const unSeulFormat = formatsProposes(tousFormats, isAdmin).length <= 1;
+  // Format fermé : le deck reste modifiable, mais ne se joue pas — on le dit,
+  // à tout le monde, admin compris.
 
   // Hero thumbnails fetched via a separate lookup (decks.hero_id → heroes.id),
   // not an embedded FK join, per the project's Supabase guidelines.
@@ -149,7 +147,7 @@ export default async function DecksPage() {
       formatId,
       formatCode: formatId != null ? formatById.get(formatId)?.code ?? null : null,
       formatName: formatId != null ? formatById.get(formatId)?.name ?? null : null,
-      formatFerme: formatEstFerme(formatId, tousFormats, isAdmin),
+      formatFerme: formatEstFerme(formatId, tousFormats, false),
       // Absent de la table ⇒ jouable : c'est le cas de l'immense majorité, et
       // le défaut ne doit jamais être « injouable ».
       missingFactions: playabilityByDeck.get(deck.id as number)?.missingFactions ?? [],
@@ -159,5 +157,5 @@ export default async function DecksPage() {
     };
   });
 
-  return <DeckList decks={decksWithCount} unSeulFormat={unSeulFormat} />;
+  return <DeckList decks={decksWithCount} />;
 }

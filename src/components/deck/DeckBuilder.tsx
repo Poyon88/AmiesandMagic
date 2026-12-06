@@ -91,9 +91,6 @@ interface DeckBuilderProps {
   existingDeckCards: { card_id: number; quantity: number }[];
   sets: CardSet[];
   formats: GameFormat[];
-  /** Deck d'un format FERMÉ : consultable, pas modifiable (le verrou est en
-   *  base ; ici on évite seulement de laisser croire le contraire). */
-  fige?: boolean;
   collectedCardIds: number[];
   isTester: boolean;
   /** Admin ou testeur : seuls ces comptes peuvent mettre un BROUILLON en deck
@@ -196,7 +193,6 @@ export default function DeckBuilder({
   existingDeckCards,
   sets,
   formats,
-  fige = false,
   collectedCardIds,
   isTester,
   canUseDrafts = false,
@@ -721,9 +717,9 @@ export default function DeckBuilder({
   const modes = modesProposes(formats);
   const etendues = etenduesProposees(formats);
 
-  // Un format fermé n'arrive ici que pour qui a le droit d'y construire : on le
-  // propose, en disant qu'il n'est pas disponible — le deck se crée, il ne se
-  // joue pas tant que le format n'est pas ouvert.
+  // Un format fermé mais constructible (compétition) : on le propose, en
+  // disant qu'il n'est pas disponible — le deck se crée, il ne se joue pas
+  // tant que le format n'est pas ouvert.
   const indisponible = (mode: DeckMode, extent: DeckExtent) =>
     formats.find((f) => f.code === `${mode}-${extent}`)?.is_active === false;
   const suffixeIndisponible = (ferme: boolean) => (ferme ? ` — ${t("format_unavailable")}` : "");
@@ -736,10 +732,6 @@ export default function DeckBuilder({
   }
 
   async function saveDeck() {
-    if (fige) {
-      setError(t("format_closed_deck"));
-      return;
-    }
     if (!deckName.trim()) {
       setError(t("enter_deck_name"));
       return;
@@ -1054,11 +1046,6 @@ export default function DeckBuilder({
             la place à la liste des cartes en dessous. Onglets 1 & 2 : pas de
             plafond — elles s'écoulent dans le scroll unique du panneau, sinon le
             plateau/dos passent sous le pli (invisibles sur iPad). */}
-        {fige && (
-          <p role="status" className="m-4 mb-0 rounded-lg border border-am-gold/30 bg-am-bg-2 px-3 py-2 text-xs text-am-ink-soft">
-            {t("format_closed_deck")}
-          </p>
-        )}
         <div style={{ flexShrink: 0, overflowY: tab === 3 ? "auto" : "visible", maxHeight: tab === 3 ? "55vh" : undefined }}>
 
         {/* ===== Onglet 1 — Préparation : nom, faction, format ===== */}
@@ -1094,8 +1081,8 @@ export default function DeckBuilder({
               </select>
               <p className="mt-1.5 text-[11px] text-am-ink-faint font-[family-name:var(--font-crimson),serif] italic">{t("faction_hint")}</p>
             </div>
-            {/* Un seul format proposé, ou deck figé : pas de choix à montrer. */}
-            {formats.length > 1 && !fige && (
+            {/* Un seul format proposé : pas de choix à montrer. */}
+            {formats.length > 1 && (
             <div>
               <label className="block text-[11px] font-bold uppercase tracking-wider text-am-gold mb-1.5">{t("format")}</label>
               <div className="flex gap-2">
@@ -1116,6 +1103,8 @@ export default function DeckBuilder({
                     </option>
                   ))}
                 </select>
+{/* Une seule étendue proposée : rien à choisir. */}
+                {etendues.length > 1 && (
                 <select
                   value={formatExtent}
                   onChange={(e) => {
@@ -1133,6 +1122,7 @@ export default function DeckBuilder({
                     </option>
                   ))}
                 </select>
+                )}
               </div>
               {selectedFormat && !selectedFormat.is_active && (
                 <p className="mt-1.5 text-[11px] text-am-ink-faint font-[family-name:var(--font-crimson),serif] italic">{t("format_unavailable_hint")}</p>
@@ -1466,7 +1456,7 @@ export default function DeckBuilder({
               variant="gold"
               size="md"
               onClick={saveDeck}
-              disabled={saving || fige}
+              disabled={saving}
               className="flex-1 rounded-lg"
             >
               {saving ? t("saving") : existingDeck ? t("save_deck") : t("create_deck")}

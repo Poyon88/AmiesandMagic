@@ -6566,7 +6566,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                   <button
                     onClick={() => toggleFormatActif(fmt)}
                     title={fmt.is_active
-                      ? "Ouvert aux joueurs — cliquer pour le FERMER : il disparaît du jeu, ses decks sont figés et sa file d'attente vidée"
+                      ? "Ouvert aux joueurs — cliquer pour le FERMER : il ne se joue plus et sa file d'attente est vidée"
                       : "Fermé — cliquer pour l'OUVRIR à tous les joueurs (compétition)"}
                     style={{
                       fontSize: 8, padding: "2px 8px", borderRadius: 4, fontFamily: "'Cinzel',serif", fontWeight: 700,

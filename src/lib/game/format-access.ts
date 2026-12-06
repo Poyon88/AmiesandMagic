@@ -1,17 +1,32 @@
 // Formats ouverts et fermés.
 //
-// Un format inactif (`is_active = false`) est FERMÉ : absent de l'interface,
-// ses decks sont figés (consultables, supprimables, ni modifiables ni
-// jouables). Seuls les admins y gardent accès, pour préparer un événement
-// avant de l'ouvrir depuis /admin/formats.
+// Un format inactif (`is_active = false`) est FERMÉ : il ne se joue pas — ni
+// bouton sur « Jouer », ni file d'attente (verrou en base,
+// supabase-migration-formats-fermes.sql ; admins exemptés).
 //
-// Le vrai verrou est en base (supabase-migration-formats-fermes.sql) ; ce
-// fichier ne sert qu'à faire dire la même chose à tous les écrans.
+// Fermé ne veut pas dire inconstructible : le format de COMPÉTITION reste
+// proposé au deck builder, marqué « non disponible actuellement », pour qu'un
+// joueur prépare son deck avant l'ouverture. Les autres formats fermés (les
+// Étendus) ne sont proposés à personne d'autre qu'aux admins.
 
 import type { DeckExtent, DeckMode, GameFormat } from "./types";
 
-/** Formats qu'un écran peut PROPOSER : les ouverts pour un joueur, tous pour
- *  un admin. Ordre reçu conservé. */
+/** Formats de compétition : fermés hors événement, mais constructibles. */
+export const FORMATS_DE_COMPETITION: readonly string[] = ["classique-standard"];
+
+/** Formats dans lesquels on peut CONSTRUIRE un deck : les ouverts et ceux de
+ *  compétition pour un joueur, tous pour un admin. Ordre reçu conservé. */
+export function formatsConstructibles<F extends Pick<GameFormat, "is_active" | "code">>(
+  formats: readonly F[],
+  isAdmin: boolean,
+): F[] {
+  return isAdmin
+    ? [...formats]
+    : formats.filter((f) => f.is_active || FORMATS_DE_COMPETITION.includes(f.code));
+}
+
+/** Formats qu'on peut JOUER : les ouverts pour un joueur, tous pour un admin.
+ *  Ordre reçu conservé. */
 export function formatsProposes<F extends Pick<GameFormat, "is_active">>(
   formats: readonly F[],
   isAdmin: boolean,

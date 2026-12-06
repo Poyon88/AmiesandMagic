@@ -1,19 +1,17 @@
--- Formats fermés : un format inactif (`formats.is_active = false`) n'est plus
--- seulement masqué, il est VERROUILLÉ.
+-- Formats fermés : un format inactif (`formats.is_active = false`) ne se JOUE
+-- plus.
 --
 -- Pourquoi : en bêta seul Expert · Standard est proposé ; Classique · Standard
 -- est réservé à des compétitions ad hoc, ouvertes à la main depuis
--- /admin/formats. Jusqu'ici `is_active` ne retirait que des boutons : le
--- navigateur écrit directement dans `decks`, et la file d'attente ne regardait
--- ni l'état du format ni le format du deck.
+-- /admin/formats. Jusqu'ici `is_active` ne retirait que des boutons : la file
+-- d'attente ne regardait ni l'état du format ni le format du deck.
 --
 -- Règle, pour TOUT format inactif :
---   * ni création ni modification d'un deck de ce format (la suppression reste
---     permise : un deck figé se consulte et se supprime) ;
---   * pas d'entrée en file d'attente ;
---   * les admins sont exemptés (préparer un événement avant de l'ouvrir) ;
---   * les écritures sans utilisateur connecté (service role, SQL Editor) ne
---     sont pas concernées : le verrou vise les joueurs, pas la maintenance.
+--   * pas d'entrée en file d'attente (les admins sont exemptés, pour éprouver
+--     un événement avant de l'ouvrir) ;
+--   * les decks, eux, ne sont PAS verrouillés : un joueur peut préparer un deck
+--     Classique en dehors d'une compétition, il ne peut simplement pas le
+--     lancer. Aucun déclencheur sur `decks` ni `deck_cards`.
 --
 -- Additive : aucune donnée modifiée. Retour arrière en fin de fichier.
 
@@ -37,56 +35,7 @@ AS $$
     );
 $$;
 
--- 2. Decks -------------------------------------------------------------------
--- OLD comme NEW : on ne crée pas un deck dans un format fermé, on n'y fait pas
--- entrer un deck existant, et on n'en fait pas SORTIR un deck figé.
-CREATE OR REPLACE FUNCTION public.decks_refuse_format_ferme()
-RETURNS trigger
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path TO 'public'
-AS $$
-BEGIN
-  IF public.format_est_ferme(NEW.format_id)
-     OR (TG_OP = 'UPDATE' AND public.format_est_ferme(OLD.format_id)) THEN
-    RAISE EXCEPTION 'format is closed'
-      USING errcode = 'check_violation';
-  END IF;
-  RETURN NEW;
-END;
-$$;
-
-DROP TRIGGER IF EXISTS decks_refuse_format_ferme ON public.decks;
-CREATE TRIGGER decks_refuse_format_ferme
-  BEFORE INSERT OR UPDATE ON public.decks
-  FOR EACH ROW EXECUTE FUNCTION public.decks_refuse_format_ferme();
-
--- 3. Contenu des decks -------------------------------------------------------
--- Pas sur DELETE : supprimer un deck figé supprime ses cartes en cascade.
-CREATE OR REPLACE FUNCTION public.deck_cards_refuse_format_ferme()
-RETURNS trigger
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path TO 'public'
-AS $$
-DECLARE
-  v_format_id integer;
-BEGIN
-  SELECT format_id INTO v_format_id FROM public.decks WHERE id = NEW.deck_id;
-  IF public.format_est_ferme(v_format_id) THEN
-    RAISE EXCEPTION 'format is closed'
-      USING errcode = 'check_violation';
-  END IF;
-  RETURN NEW;
-END;
-$$;
-
-DROP TRIGGER IF EXISTS deck_cards_refuse_format_ferme ON public.deck_cards;
-CREATE TRIGGER deck_cards_refuse_format_ferme
-  BEFORE INSERT OR UPDATE ON public.deck_cards
-  FOR EACH ROW EXECUTE FUNCTION public.deck_cards_refuse_format_ferme();
-
--- 4. Matchmaking -------------------------------------------------------------
+-- 2. Matchmaking -------------------------------------------------------------
 -- Reprise à l'identique de la définition en base (2026-12-06), plus l'étape
 -- 1a : le deck est celui de l'appelant ET du format demandé, et ce format est
 -- ouvert pour lui. Placée APRÈS la reconnexion : fermer un format ne coupe pas
@@ -200,9 +149,5 @@ END;
 $function$;
 
 -- Retour arrière :
---   DROP TRIGGER decks_refuse_format_ferme ON public.decks;
---   DROP TRIGGER deck_cards_refuse_format_ferme ON public.deck_cards;
---   DROP FUNCTION public.decks_refuse_format_ferme();
---   DROP FUNCTION public.deck_cards_refuse_format_ferme();
---   puis rejouer la section 7 de supabase-migration-card-status.sql
---   (find_match_or_enqueue) et DROP FUNCTION public.format_est_ferme(integer);
+--   rejouer la section 7 de supabase-migration-card-status.sql
+--   (find_match_or_enqueue), puis DROP FUNCTION public.format_est_ferme(integer);

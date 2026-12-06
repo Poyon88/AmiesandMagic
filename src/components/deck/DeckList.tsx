@@ -19,7 +19,7 @@ interface DeckWithCount {
   formatId?: number | null;
   formatCode?: string | null;
   formatName?: string | null;
-  /** Format fermé : le deck se consulte et se supprime, rien d'autre. */
+  /** Format fermé : le deck se modifie, mais ne se joue pas pour l'instant. */
   formatFerme?: boolean;
   /** Factions à racheter pour rendre le deck jouable. Vide = rien à faire.
    *  Non vide seulement après une reprise de faction (remboursement Stripe). */
@@ -36,14 +36,7 @@ interface DeckWithCount {
 
 const NONE = "__none__";
 
-export default function DeckList({
-  decks,
-  unSeulFormat = false,
-}: {
-  decks: DeckWithCount[];
-  /** Un seul format proposé au joueur : on ne le nomme pas sur chaque deck. */
-  unSeulFormat?: boolean;
-}) {
+export default function DeckList({ decks }: { decks: DeckWithCount[] }) {
   const router = useRouter();
   const t = useTranslations("deck");
   const tStatus = useTranslations("cardStatus");
@@ -243,14 +236,15 @@ export default function DeckList({
                       {t("cards_count_label", { count: deck.cardCount, size: DECK_SIZE })}
                       {isValid && t("valid_suffix")}
                     </span>
-                    {deck.formatName && (deck.formatFerme || !unSeulFormat) && (
+                    {/* Tous les decks du même format : le nommer sur chacun n'apprend rien. */}
+                    {deck.formatName && plusieursFormats && (
                       <span className="inline-flex items-center rounded-full border border-am-arcane/40 bg-am-arcane/10 px-3 py-1 text-xs font-medium text-am-arcane-bright">
                         {vocab.formatName(deck.formatCode, deck.formatName)}
                       </span>
                     )}
                     {deck.formatFerme && (
                       <span className="inline-flex items-center gap-1.5 rounded-full border border-am-gold/40 bg-am-bg-2 px-3 py-1 text-xs font-semibold text-am-ink-soft">
-                        {t("format_closed")}
+                        {t("format_unavailable")}
                       </span>
                     )}
                     {missing > 0 && (
@@ -296,7 +290,7 @@ export default function DeckList({
                       }
                       className="flex-1 rounded-lg bg-am-azure/15 py-2 text-sm font-medium text-am-azure transition-colors hover:bg-am-azure/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-am-azure focus-visible:ring-offset-2 focus-visible:ring-offset-am-bg-0"
                     >
-                      {deck.formatFerme ? t("view") : t("edit")}
+                      {t("edit")}
                     </button>
 
                     {confirmDeleteId === deck.id ? (

@@ -2,9 +2,8 @@
 // `supabase-migration-formats-fermes.sql` dans un Postgres in-process (PGlite),
 // comme les bancs des paiements et des enchères.
 //
-// Ce que le verrou doit tenir, pour un format inactif : ni création ni
-// modification de deck, pas de file d'attente, suppression permise, admins et
-// maintenance (sans utilisateur connecté) exemptés.
+// Ce que le verrou doit tenir, pour un format inactif : pas de file d'attente
+// (admins exemptés). Les decks, eux, restent libres.
 import { PGlite } from "@electric-sql/pglite";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -92,83 +91,31 @@ beforeEach(async () => {
 });
 
 describe("decks d'un format fermé", () => {
-  it("un joueur ne peut pas en CRÉER", async () => {
-    await expect(
-      en(JOUEUR, `INSERT INTO decks (user_id, name, format_id) VALUES ('${JOUEUR}', 'x', ${CLASSIQUE})`),
-    ).rejects.toThrow(/format is closed/);
-  });
-
-  it("un joueur crée librement dans un format ouvert", async () => {
-    await en(JOUEUR, `INSERT INTO decks (user_id, name, format_id) VALUES ('${JOUEUR}', 'x', ${EXPERT})`);
-    const [{ n }] = await en<{ n: number }>(null, `SELECT count(*)::int AS n FROM decks`);
-    expect(n).toBe(1);
-  });
-
-  it("un deck figé ne se modifie pas, même pour le renommer", async () => {
-    const id = await deckExistant(JOUEUR, CLASSIQUE);
-    await expect(en(JOUEUR, `UPDATE decks SET name = 'y' WHERE id = ${id}`)).rejects.toThrow(/format is closed/);
-  });
-
-  it("un deck figé ne SORT pas de son format", async () => {
-    const id = await deckExistant(JOUEUR, CLASSIQUE);
-    await expect(
-      en(JOUEUR, `UPDATE decks SET format_id = ${EXPERT} WHERE id = ${id}`),
-    ).rejects.toThrow(/format is closed/);
-  });
-
-  it("un deck ouvert n'ENTRE pas dans un format fermé", async () => {
-    const id = await deckExistant(JOUEUR, EXPERT);
-    await expect(
-      en(JOUEUR, `UPDATE decks SET format_id = ${CLASSIQUE} WHERE id = ${id}`),
-    ).rejects.toThrow(/format is closed/);
-  });
-
-  it("on n'ajoute ni ne change de carte dans un deck figé", async () => {
-    const id = await deckExistant(JOUEUR, CLASSIQUE);
-    await expect(
-      en(JOUEUR, `INSERT INTO deck_cards (deck_id, card_id) VALUES (${id}, 2)`),
-    ).rejects.toThrow(/format is closed/);
-    await expect(
-      en(JOUEUR, `UPDATE deck_cards SET quantity = 2 WHERE deck_id = ${id}`),
-    ).rejects.toThrow(/format is closed/);
-  });
-
-  it("un deck figé se SUPPRIME, cartes comprises", async () => {
-    const id = await deckExistant(JOUEUR, CLASSIQUE);
-    await en(JOUEUR, `DELETE FROM decks WHERE id = ${id}`);
-    const [{ n }] = await en<{ n: number }>(null, `SELECT count(*)::int AS n FROM deck_cards`);
-    expect(n).toBe(0);
-  });
-
-  it("un testeur est logé à la même enseigne qu'un joueur", async () => {
-    await expect(
-      en(TESTEUR, `INSERT INTO decks (user_id, name, format_id) VALUES ('${TESTEUR}', 'x', ${CLASSIQUE})`),
-    ).rejects.toThrow(/format is closed/);
-  });
-
-  it("un admin crée et modifie malgré la fermeture", async () => {
+  it("restent libres : un joueur en crée et en modifie hors compétition", async () => {
+    // Décision du 2026-12-06 : on prépare un deck Classique quand on veut, on
+    // ne le JOUE que format ouvert. Le verrou est sur la file, pas sur le deck.
     const [{ id }] = await en<{ id: number }>(
-      ADMIN,
-      `INSERT INTO decks (user_id, name, format_id) VALUES ('${ADMIN}', 'x', ${CLASSIQUE}) RETURNING id`,
+      JOUEUR,
+      `INSERT INTO decks (user_id, name, format_id) VALUES ('${JOUEUR}', 'x', ${CLASSIQUE}) RETURNING id`,
     );
-    await en(ADMIN, `INSERT INTO deck_cards (deck_id, card_id) VALUES (${id}, 1)`);
-    await en(ADMIN, `UPDATE decks SET name = 'y' WHERE id = ${id}`);
-  });
-
-  it("la maintenance (sans utilisateur connecté) n'est pas concernée", async () => {
-    const id = await deckExistant(JOUEUR, CLASSIQUE);
-    await en(null, `UPDATE deck_cards SET quantity = 3 WHERE deck_id = ${id}`);
-  });
-
-  it("format ROUVERT : tout repasse pour le joueur", async () => {
-    const id = await deckExistant(JOUEUR, CLASSIQUE);
-    await en(null, `UPDATE formats SET is_active = true WHERE id = ${CLASSIQUE}`);
+    await en(JOUEUR, `INSERT INTO deck_cards (deck_id, card_id) VALUES (${id}, 1)`);
     await en(JOUEUR, `UPDATE decks SET name = 'y' WHERE id = ${id}`);
-    await en(JOUEUR, `INSERT INTO deck_cards (deck_id, card_id) VALUES (${id}, 2)`);
+    await expect(file(JOUEUR, id, CLASSIQUE)).rejects.toThrow(/format is closed/);
   });
 });
 
 describe("file d'attente", () => {
+  it("un testeur est logé à la même enseigne qu'un joueur", async () => {
+    const id = await deckExistant(TESTEUR, CLASSIQUE);
+    await expect(file(TESTEUR, id, CLASSIQUE)).rejects.toThrow(/format is closed/);
+  });
+
+  it("format ROUVERT : la file repasse", async () => {
+    const id = await deckExistant(JOUEUR, CLASSIQUE);
+    await en(null, `UPDATE formats SET is_active = true WHERE id = ${CLASSIQUE}`);
+    expect((await file(JOUEUR, id, CLASSIQUE))[0].m).toBeNull();
+  });
+
   it("refuse un format fermé", async () => {
     const id = await deckExistant(JOUEUR, CLASSIQUE);
     await expect(file(JOUEUR, id, CLASSIQUE)).rejects.toThrow(/format is closed/);

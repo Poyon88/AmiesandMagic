@@ -1,6 +1,6 @@
 // Formats fermés : ce que chaque écran a le droit de proposer.
 import { describe, expect, it } from "vitest";
-import { etenduesProposees, formatEstFerme, formatsProposes, modesProposes } from "./format-access";
+import { etenduesProposees, formatEstFerme, formatsConstructibles, formatsProposes, modesProposes } from "./format-access";
 import type { GameFormat } from "./types";
 
 const fmt = (id: number, code: string, is_active: boolean): GameFormat =>
@@ -21,6 +21,18 @@ describe("formatsProposes", () => {
 
   it("un admin les voit tous, dans l'ordre reçu", () => {
     expect(formatsProposes(beta, true).map((f) => f.id)).toEqual([1, 2, 3, 4]);
+  });
+});
+
+describe("formatsConstructibles", () => {
+  it("un joueur construit en Expert et, déjà, en Classique de compétition", () => {
+    expect(formatsConstructibles(beta, false).map((f) => f.code)).toEqual([
+      "expert-standard", "classique-standard",
+    ]);
+  });
+
+  it("les Étendus fermés ne sont constructibles que par un admin", () => {
+    expect(formatsConstructibles(beta, true)).toHaveLength(4);
   });
 });
 

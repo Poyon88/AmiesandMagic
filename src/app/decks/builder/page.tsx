@@ -8,7 +8,7 @@ import { localizeCardsInPlace } from "@/lib/cards/localizeCard";
 import { normalizeLocale } from "@/i18n/config";
 import { fetchAllRows } from "@/lib/supabase/fetchAllRows";
 import type { Card, GameFormat } from "@/lib/game/types";
-import { formatEstFerme, formatsProposes } from "@/lib/game/format-access";
+import { formatsConstructibles } from "@/lib/game/format-access";
 
 export const dynamic = "force-dynamic";
 
@@ -124,15 +124,18 @@ export default async function DeckBuilderPage({
     }
   }
 
-  // Formats fermés : absents pour un joueur, tous présents pour un admin. Un
-  // deck existant d'un format fermé s'ouvre FIGÉ — son format est alors joint à
-  // la liste pour que l'écran sache encore le nommer et en appliquer les règles.
+  // Formats constructibles : les ouverts et le format de compétition (signalé
+  // « non disponible actuellement » quand il est fermé) ; tous pour un admin.
+  // Le format d'un deck existant est toujours joint : on ne perd pas la main
+  // sur un deck parce que son format n'est plus proposé.
   const isAdmin = profile?.role === "admin";
   const tousFormats = (formats ?? []) as GameFormat[];
-  const fige = formatEstFerme(existingDeck?.format_id, tousFormats, isAdmin);
+  const constructibles = formatsConstructibles(tousFormats, isAdmin);
   const formatsDuBuilder = [
-    ...formatsProposes(tousFormats, isAdmin),
-    ...(fige ? tousFormats.filter((f) => f.id === existingDeck?.format_id) : []),
+    ...constructibles,
+    ...tousFormats.filter(
+      (f) => f.id === existingDeck?.format_id && !constructibles.some((c) => c.id === f.id),
+    ),
   ];
 
   return (
@@ -144,7 +147,6 @@ export default async function DeckBuilderPage({
       existingDeckCards={existingDeckCards}
       sets={sets ?? []}
       formats={formatsDuBuilder}
-      fige={fige}
       collectedCardIds={collectedCardIds}
       isTester={isTester}
       canUseDrafts={profile?.role === "admin" || profile?.role === "testeur"}

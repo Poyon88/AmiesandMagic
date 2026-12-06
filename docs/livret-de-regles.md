@@ -228,10 +228,10 @@ Une unité morte garde donc ses bonus au cimetière, et les retrouve si elle rev
 - Une même capacité nommée ne peut pas figurer plus de 12 fois dans le deck. Dispensées de ce plafond : Vol, Chant.
 - Les objets ne se mettent pas dans un deck.
 
-**Format.** Le jeu se joue en **Expert · Standard** : la répartition par rareté ci-dessus, avec les cartes des deux dernières années. C'est le format de tous les decks et de toutes les parties.
-- Un format **Classique · Standard** (Communes seulement, 50 cartes à égalité de puissance, mêmes deux dernières années) existe pour les **compétitions**. Il est fermé le reste du temps et n'apparaît alors nulle part dans le jeu.
-- Tant qu'un format est fermé, on ne peut ni créer, ni modifier, ni jouer un deck de ce format. Les decks déjà construits restent dans la liste, marqués « Format fermé » : on peut les consulter et les supprimer.
-- Quand une compétition ouvre le Classique, il devient disponible pour tous les joueurs : decks enregistrables, et une recherche de partie propre à ce format.
+**Format.** Le jeu se joue en **Expert · Standard** : la répartition par rareté ci-dessus, avec les cartes des deux dernières années. C'est le format proposé par défaut à la création d'un deck, et le seul dans lequel on joue hors compétition.
+- Un format **Classique · Standard** (Communes seulement, 50 cartes à égalité de puissance, mêmes deux dernières années) existe pour les **compétitions**. Il est fermé le reste du temps.
+- Tant que le Classique est fermé, on peut déjà **construire** un deck Classique — le deck builder le propose avec la mention « non disponible actuellement » — mais pas le **jouer** : il n'apparaît pas sur l'écran de jeu, et le deck porte la même mention dans la liste des decks.
+- Quand une compétition ouvre le Classique, il devient jouable pour tous les joueurs, avec une recherche de partie propre à ce format.
 
 **Singulier.** Un deck sans aucune carte en double est dit singulier. Certaines capacités portent la condition Singulier (icône bicolore) : elles n'agissent que si le **deck de départ** de leur contrôleur ne contenait aucun doublon.
 - Cet état est fixé au lancement de la partie et ne change plus : les cartes conquises, générées ou copiées en cours de partie n'y changent rien.

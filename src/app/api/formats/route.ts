@@ -47,9 +47,9 @@ export async function GET() {
 
 /** PATCH /api/formats — ouvre ou ferme un format (admin).
  *
- *  Un format inactif est FERMÉ : absent du jeu, decks figés, file refusée (le
- *  verrou est en base, cf. supabase-migration-formats-fermes.sql). On ne
- *  supprime rien : decks et parties qui le référencent restent. */
+ *  Un format inactif est FERMÉ : il ne se joue pas, file refusée (verrou en
+ *  base, cf. supabase-migration-formats-fermes.sql). Ses decks restent, et
+ *  restent modifiables. */
 export async function PATCH(request: Request) {
   const auth = await requireAdmin();
   if (auth.error) return auth.error;
