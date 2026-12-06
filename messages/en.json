@@ -2713,6 +2713,18 @@
     "mark_all_read": "Mark All as Read",
     "no_notifications": "No Notifications",
     "see_auction": "View auction",
+    "gift_title": "A Note for You",
+    "gift_received": "You received",
+    "gift_tickets": "{count, plural, one {# tournament ticket} other {# tournament tickets}}",
+    "gift_kind_card": "Card",
+    "gift_kind_hero": "Hero",
+    "gift_kind_board": "Board",
+    "gift_kind_card_back": "Card Back",
+    "gift_signature": "The Armies of Legends Team",
+    "gift_close": "Close",
+    "gift_next": "Next note",
+    "gift_notif_title": "A Note for You",
+    "gift_notif_body": "The team has written to you. Open to read it.",
     "rotate_device": "Rotate Your Device",
     "rotate_device_hint": "Armies of Legends is played in landscape mode. Turn your device sideways to continue.",
     "home": "Home"
@@ -2988,6 +3000,8 @@
     "mode_title_low_hp": "When your hero drops below 15 HP (once only)",
     "mode_title_wound": "Wound: when it takes damage without dying (on each wound)",
     "grant_scope_target": "Granted to the targeted creature",
+    "grant_mode_title": "When the ability will trigger on the unit that receives it",
+    "grant_mode_none": "Trigger: none",
     "grant_scope_all_allies": "Granted to all allied units",
     "required_caps": "Required",
     "transformation_token": "TRANSFORMATION TOKEN",
@@ -3473,7 +3487,8 @@
     "turn_banner_mine": "Your turn",
     "turn_banner_theirs": "Opponent's turn",
     "end_victory": "Victory",
-    "end_defeat": "Defeat"
+    "end_defeat": "Defeat",
+    "deck_destroyed_caption": "💀 Destroyed"
   },
   "tutorial": {
     "page_eyebrow": "Master the Art of the Duel",
@@ -4000,6 +4015,7 @@
     "sub_item_hero": "Hero",
     "sub_item_board": "Board",
     "sub_item_card_back": "Card back",
+    "sub_line_edition": "The edition of the month: a hero, a board, and a card back in limited edition, exclusive to this month's subscribers and never reissued.",
     "sub_line_tickets": "{count, plural, one {# tournament ticket} other {# tournament tickets}}.",
     "sub_line_gold": "{gold} <coin></coin> (this amount increases by +{step} for each uninterrupted quarter of subscription).",
     "sub_price": "{price} per month",
@@ -4022,8 +4038,7 @@
     "pack_gold_pack_xl": "Chest",
     "pack_ticket_pack_s": "Single Ticket",
     "pack_ticket_pack_m": "Pack of 5",
-    "pack_ticket_pack_l": "Pack of 12",
-    "sub_line_edition": "The edition of the month: a hero, a board, and a card back in limited edition, exclusive to this month's subscribers and never reissued."
+    "pack_ticket_pack_l": "Pack of 12"
   },
   "account": {
     "eyebrow": "Account",

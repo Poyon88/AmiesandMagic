@@ -14,6 +14,7 @@ const menuItems = [
   { label: "Économie", href: "/admin/economy", icon: "💰" },
   { label: "Musiques", href: "/admin/music", icon: "🎵" },
   { label: "Bruitages", href: "/admin/sfx", icon: "🔊" },
+  { label: "Envois", href: "/admin/envois", icon: "🎁" },
   { label: "Enchères", href: "/admin/auctions", icon: "🔨" },
   { label: "Tournois", href: "/admin/tournaments", icon: "🏆" },
   { label: "Abonnement", href: "/admin/abonnement", icon: "📅" },

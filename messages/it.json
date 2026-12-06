@@ -2713,6 +2713,18 @@
     "mark_all_read": "Segna tutto come letto",
     "no_notifications": "Nessuna notifica",
     "see_auction": "Guarda l'asta",
+    "gift_title": "Un messaggio per te",
+    "gift_received": "Hai ricevuto",
+    "gift_tickets": "{count, plural, one {# biglietto del torneo} other {# biglietti del torneo}}",
+    "gift_kind_card": "Carta",
+    "gift_kind_hero": "Eroe",
+    "gift_kind_board": "Campo di battaglia",
+    "gift_kind_card_back": "Dorso della carta",
+    "gift_signature": "Il team di Armies of Legends",
+    "gift_close": "Chiudi",
+    "gift_next": "Messaggio successivo",
+    "gift_notif_title": "Un messaggio per te",
+    "gift_notif_body": "Il team ti ha scritto. Apri per leggerlo.",
     "rotate_device": "Ruota il telefono",
     "rotate_device_hint": "Armies of Legends si gioca in modalità orizzontale. Ruota il dispositivo per continuare.",
     "home": "Home"
@@ -2988,6 +3000,8 @@
     "mode_title_low_hp": "Quando il tuo eroe scende sotto i 15 PV (solo una volta)",
     "mode_title_wound": "Ferita: quando subisce danni senza morire (a ogni ferita)",
     "grant_scope_target": "Conferita alla creatura bersaglio",
+    "grant_mode_title": "Quando si attiverà l'abilità nell'unità che la riceve",
+    "grant_mode_none": "Innesco: nessuno",
     "grant_scope_all_allies": "Conferita a tutte le unità alleate",
     "required_caps": "Richiesto",
     "transformation_token": "TOKEN DI TRASFORMAZIONE",
@@ -3473,7 +3487,8 @@
     "turn_banner_mine": "Tocca a te",
     "turn_banner_theirs": "Turno avversario",
     "end_victory": "Vittoria",
-    "end_defeat": "Sconfitta"
+    "end_defeat": "Sconfitta",
+    "deck_destroyed_caption": "💀 Distrutto"
   },
   "tutorial": {
     "page_eyebrow": "Impara l'arte del duello",
@@ -4000,6 +4015,7 @@
     "sub_item_hero": "Eroe",
     "sub_item_board": "Campo di gioco",
     "sub_item_card_back": "Dorso della carta",
+    "sub_line_edition": "L'edizione del mese: un eroe, un piano di gioco e un dorso di carta in edizione limitata, riservati agli abbonati di questo mese e mai ridistribuiti.",
     "sub_line_tickets": "{count, plural, one {# ticket del torneo} other {# ticket del torneo}}.",
     "sub_line_gold": "{gold} <coin></coin> (questo importo aumenterà di +{step} per ogni trimestre di abbonamento ininterrotto).",
     "sub_price": "{price} al mese",
@@ -4022,8 +4038,7 @@
     "pack_gold_pack_xl": "Forziere",
     "pack_ticket_pack_s": "Biglietto singolo",
     "pack_ticket_pack_m": "Carnet da 5",
-    "pack_ticket_pack_l": "Carnet da 12",
-    "sub_line_edition": "L'edizione del mese: un eroe, un piano di gioco e un dorso di carta in edizione limitata, riservati agli abbonati di questo mese e mai ridistribuiti."
+    "pack_ticket_pack_l": "Carnet da 12"
   },
   "account": {
     "eyebrow": "Account",

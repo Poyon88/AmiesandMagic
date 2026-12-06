@@ -10,6 +10,7 @@ import TokenCascadePicker from "@/components/admin/TokenCascadePicker";
 import ComposedEffectsEditor from "@/components/card-forge/ComposedEffectsEditor";
 import { FACTIONS, getFactionDisplayName, getClanNamesForRace, getRarityLabel } from "@/lib/card-engine/constants";
 import { ABILITIES, XY_ABILITY_IDS } from "@/lib/game/abilities";
+import { pouvoirDeclenchable } from "@/lib/game/hero-power";
 import { applyKeywordValueToLabel } from "@/lib/game/keyword-labels";
 import { MAX_EFFETS_POUVOIR } from "@/lib/game/hero-power";
 import { decrirePouvoir } from "@/lib/game/hero-power-text";
@@ -1235,6 +1236,11 @@ export default function HeroManager() {
                   <div style={{ fontSize: 10, color: "#888", fontFamily: "'Cinzel',serif", letterSpacing: 1, marginBottom: 6, fontWeight: 700 }}>
                     POUVOIR HÉROÏQUE
                   </div>
+                  {powerMode === "spell_trigger" && powerKeywordId && !pouvoirDeclenchable(powerKeywordId) && (
+                    <div role="alert" style={{ fontSize: 11, color: "#8a5a00", background: "#fff6e0", border: "1px solid #f0d58a", borderRadius: 6, padding: "6px 8px", marginBottom: 8 }}>
+                      « {previewLabel} » ne peut pas être déclenchée une fois par un héros : en partie, ce pouvoir serait payé sans rien faire. Choisis une autre capacité, ou le mode « effet composé ».
+                    </div>
+                  )}
 
                   <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr 1fr", gap: 8 }}>
                     <div>

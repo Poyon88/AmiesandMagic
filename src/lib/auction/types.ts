@@ -9,7 +9,11 @@ export type NotificationType =
   | 'auction_cancelled'
   | 'credits_expiring'
   | 'feedback_reply'
-  | 'feedback_shipped';
+  | 'feedback_shipped'
+  | 'subscription_delivered'
+  | 'subscription_payment_failed'
+  | 'subscription_edition_missing'
+  | 'reward_gift';
 
 export interface AuctionSettings {
   id: number;

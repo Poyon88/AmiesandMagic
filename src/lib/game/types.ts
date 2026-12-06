@@ -387,7 +387,13 @@ export interface KeywordInstance {
   grantY?: number;
   /** INVENTION : déclencheur de la capacité ajoutée, UNE FOIS SUR LA MACHINE.
    *  Absent = à l'arrivée en jeu (ou permanente, pour un mot-clé passif). Ne pas
-   *  confondre avec `mode`, le déclencheur de l'Invention elle-même. */
+   *  confondre avec `mode`, le déclencheur de l'Invention elle-même.
+   *
+   *  CAPACITÉ DE CRÉATURE PORTÉE PAR UNE ACTION (don, cf. `grantScope`) :
+   *  déclencheur qu'elle prendra CHEZ L'UNITÉ QUI LA REÇOIT — « confère Savant,
+   *  qui se déclenchera à la fin du tour ». Absent = le mot-clé seul, comme
+   *  avant : suffisant pour une passive, mais une capacité « à l'arrivée en
+   *  jeu » conférée à une unité déjà posée ne se déclenche alors jamais. */
   grantMode?: KeywordMode;
   /** Mot-clé "invocations_multiples" : coût en mana de CHAQUE invocation, dans
    *  l'ordre (ex. [3, 5] = une créature à 3 puis une à 5). Stocké dans la
@@ -618,6 +624,9 @@ export interface Capability {
   faction?: string;
   /** GRANT uniquement : destinataires de la capacité conférée. */
   grantScope?: "target" | "all_allies";
+  /** effectKind "grant" : déclencheur que la capacité conférée portera chez
+   *  l'unité qui la reçoit (cf. `KeywordInstance.grantMode`). */
+  grantTrigger?: CapabilityTrigger;
   /** Capacité ciblée (mot-clé de sort ou de créature) : portée « toutes » au
    *  lieu d'une cible choisie. Cf. TargetScope. */
   targetScope?: TargetScope;
@@ -2250,7 +2259,7 @@ export interface GameState {
   // Vidé par le store après planification ; exclu du hash d'état.
   /** ENTERREMENT : cartes passées du deck au cimetière pendant l'action, par
    *  propriétaire. Animation seule : vidé par le store, exclu du hash. */
-  enterrementEvents?: Array<{ ownerId: string; cards: Card[] }>;
+  enterrementEvents?: Array<{ ownerId: string; cards: Card[]; variant?: "destruction" }>;
   /** ÉCLOSION : copies d'Infestation piochées et invoquées d'office pendant
    *  l'action, par propriétaire. Animation seule : vidé par le store, exclu du hash. */
   eclosionEvents?: Array<{ ownerId: string; cards: Card[] }>;

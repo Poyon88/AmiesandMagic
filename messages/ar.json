@@ -2713,6 +2713,18 @@
     "mark_all_read": "تحديد الكل كمقروء",
     "no_notifications": "لا توجد إشعارات",
     "see_auction": "عرض المزاد",
+    "gift_title": "رسالة لك",
+    "gift_received": "لقد استلمت",
+    "gift_tickets": "{count, plural, one {# تذكرة بطولة} two {# تذكرتا بطولة} few {# تذاكر بطولة} many {# تذكرة بطولة} other {# تذكرة بطولة}}",
+    "gift_kind_card": "بطاقة",
+    "gift_kind_hero": "بطل",
+    "gift_kind_board": "لوحة اللعب",
+    "gift_kind_card_back": "ظهر البطاقة",
+    "gift_signature": "فريق جيوش الأساطير",
+    "gift_close": "إغلاق",
+    "gift_next": "الرسالة التالية",
+    "gift_notif_title": "رسالة لك",
+    "gift_notif_body": "كتب لك الفريق رسالة. افتح لقراءتها.",
     "rotate_device": "قم بتدوير هاتفك",
     "rotate_device_hint": "تُلعب جيوش الأساطير في الوضع الأفقي. اجعل جهازك أفقيًا للمتابعة.",
     "home": "الرئيسية"
@@ -2988,6 +3000,8 @@
     "mode_title_low_hp": "عندما تنخفض نقاط حياة بطلك إلى أقل من 15 (مرة واحدة فقط)",
     "mode_title_wound": "جرح: عندما تتلقى ضررًا دون أن تموت (عند كل جرح)",
     "grant_scope_target": "تُمنح للمخلوق المستهدف",
+    "grant_mode_title": "متى سيتم تفعيل القدرة لدى الوحدة التي تتلقاها",
+    "grant_mode_none": "المحفّز: لا شيء",
     "grant_scope_all_allies": "تُمنح لجميع الوحدات الحليفة",
     "required_caps": "مطلوب",
     "transformation_token": "رمز التحويل",
@@ -3473,7 +3487,8 @@
     "turn_banner_mine": "دورك الآن",
     "turn_banner_theirs": "دور الخصم",
     "end_victory": "النصر",
-    "end_defeat": "الهزيمة"
+    "end_defeat": "الهزيمة",
+    "deck_destroyed_caption": "💀 مدمَّرة"
   },
   "tutorial": {
     "page_eyebrow": "تعلّم فنون المبارزة",
@@ -4000,6 +4015,7 @@
     "sub_item_hero": "بطل",
     "sub_item_board": "لوحة",
     "sub_item_card_back": "ظهر البطاقة",
+    "sub_line_edition": "إصدار الشهر: بطل ولوحة لعب وظهر بطاقة بإصدار محدود، حصريًا لمشتركي هذا الشهر ولن يُعاد توزيعها أبدًا.",
     "sub_line_tickets": "{count, plural, zero {# تذكرة بطولة} one {تذكرة بطولة واحدة} two {تذكرتا بطولة} few {# تذاكر بطولة} many {# تذكرة بطولة} other {# تذكرة بطولة}}.",
     "sub_line_gold": "{gold} <coin></coin> (سيزداد هذا المبلغ بمقدار +{step} عن كل ربع سنة متواصل من الاشتراك).",
     "sub_price": "{price} شهريًا",
@@ -4022,8 +4038,7 @@
     "pack_gold_pack_xl": "صندوق",
     "pack_ticket_pack_s": "تذكرة واحدة",
     "pack_ticket_pack_m": "دفتر من 5",
-    "pack_ticket_pack_l": "دفتر من 12",
-    "sub_line_edition": "إصدار الشهر: بطل ولوحة لعب وظهر بطاقة بإصدار محدود، حصريًا لمشتركي هذا الشهر ولن يُعاد توزيعها أبدًا."
+    "pack_ticket_pack_l": "دفتر من 12"
   },
   "account": {
     "eyebrow": "الحساب",

@@ -265,6 +265,20 @@ export const ECONOMIE: Precision[] = [
   },
   {
     type: "theme",
+    theme: "Mots et récompenses de l'équipe",
+    regles: [
+      "L'équipe peut remettre à un joueur de l'or, de l'essence, des tickets de tournoi, des cartes, un héros, un plateau ou un dos de carte, accompagnés d'un mot.",
+      "La récompense est déjà sur le compte quand le mot s'affiche : il n'y a rien à réclamer.",
+      "Le mot s'ouvre dans une fenêtre à la visite suivante du joueur, avec le détail de ce qu'il a reçu ; il se relit ensuite depuis la cloche des notifications.",
+      "Le mot est affiché dans la langue de l'interface du joueur quand une traduction existe, sinon en anglais, sinon en français.",
+      "Un objet que le joueur possède déjà ne lui est pas remis une seconde fois ; le reste de la récompense lui est remis normalement.",
+      "Un héros, un plateau ou un dos de carte offert est soit un exemplaire hors série, numéroté après le tirage et non revendable, soit un exemplaire du tirage numéroté.",
+      "Les tickets offerts expirent comme des tickets achetés, et remboursent d'abord une éventuelle dette de tickets.",
+    ],
+    sources: ["supabase-migration-envois.sql ; test src/lib/envois/__tests__/deliver.test.ts", "src/components/shared/RewardGiftModal.tsx ; src/components/shared/NotificationBell.tsx", "src/lib/envois/message.ts ; test src/lib/envois/__tests__/mot-ia.test.ts", "src/app/api/envois/route.ts"],
+  },
+  {
+    type: "theme",
     theme: "Crédits marché",
     regles: [
       "Les crédits marché sont une monnaie d'enchère distincte de l'or ; ils ne se convertissent jamais en or.",

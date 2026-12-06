@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useNotificationStore } from "@/lib/store/notificationStore";
+import { EVENEMENT_OUVRIR_MOT } from "@/components/shared/RewardGiftModal";
 
 export default function NotificationBell() {
   const t = useTranslations("common");
@@ -61,8 +62,20 @@ export default function NotificationBell() {
     return auctionId ? `/auction/${auctionId}` : null;
   }
 
-  function handleClickNotif(id: string, isRead: boolean, href: string | null) {
+  /** Envoi visé par une notification « mot de l'équipe », ou `null`. */
+  function sendIdOf(notif: { type?: string; metadata?: Record<string, unknown> }): string | null {
+    const id = notif.metadata?.send_id;
+    return notif.type === "reward_gift" && typeof id === "string" && id.length > 0 ? id : null;
+  }
+
+  function handleClickNotif(id: string, isRead: boolean, href: string | null, sendId: string | null = null) {
     if (!isRead) markAsRead([id]);
+    if (sendId) {
+      // Pas de page à ouvrir : le mot se lit dans sa fenêtre (RewardGiftModal).
+      setOpen(false);
+      window.dispatchEvent(new CustomEvent(EVENEMENT_OUVRIR_MOT, { detail: sendId }));
+      return;
+    }
     if (href) {
       // Le panneau se ferme AVANT la navigation : sinon il reste ouvert
       // par-dessus la page d'arrivée, la cloche n'ayant pas été cliquée.
@@ -80,6 +93,7 @@ export default function NotificationBell() {
     credits_expiring: "⏳",
     feedback_reply: "💬",
     feedback_shipped: "✅",
+    reward_gift: "🎁",
   };
 
   return (
@@ -174,11 +188,11 @@ export default function NotificationBell() {
               {notifications.map((notif) => (
                 <div
                   key={notif.id}
-                  onClick={() => handleClickNotif(notif.id, notif.is_read, hrefOf(notif))}
+                  onClick={() => handleClickNotif(notif.id, notif.is_read, hrefOf(notif), sendIdOf(notif))}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
                       e.preventDefault();
-                      handleClickNotif(notif.id, notif.is_read, hrefOf(notif));
+                      handleClickNotif(notif.id, notif.is_read, hrefOf(notif), sendIdOf(notif));
                     }
                   }}
                   role="button"
@@ -200,10 +214,10 @@ export default function NotificationBell() {
                           color: notif.is_read ? "#999" : "var(--foreground)",
                         }}
                       >
-                        {notif.title}
+                        {notif.type === "reward_gift" ? t('gift_notif_title') : notif.title}
                       </div>
                       <div style={{ fontSize: 12, color: "#666", marginTop: 2 }}>
-                        {notif.message}
+                        {notif.type === "reward_gift" ? t('gift_notif_body') : notif.message}
                       </div>
                       <div style={{ fontSize: 10, color: "#555", marginTop: 4 }}>
                         {new Date(notif.created_at).toLocaleString("fr-FR")}

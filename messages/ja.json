@@ -2713,6 +2713,18 @@
     "mark_all_read": "すべて既読にする",
     "no_notifications": "通知はありません",
     "see_auction": "オークションを見る",
+    "gift_title": "あなたへのメッセージ",
+    "gift_received": "受け取ったもの",
+    "gift_tickets": "{count, plural, one {大会チケット×#} other {大会チケット×#}}",
+    "gift_kind_card": "カード",
+    "gift_kind_hero": "ヒーロー",
+    "gift_kind_board": "ボード",
+    "gift_kind_card_back": "カードバック",
+    "gift_signature": "Armies of Legends チームより",
+    "gift_close": "閉じる",
+    "gift_next": "次のメッセージ",
+    "gift_notif_title": "あなたへのメッセージ",
+    "gift_notif_body": "運営チームからメッセージが届いています。開いて確認しましょう。",
     "rotate_device": "端末を回転させてください",
     "rotate_device_hint": "伝説の軍団は横画面でプレイします。端末を横向きにしてください。",
     "home": "ホーム"
@@ -2988,6 +3000,8 @@
     "mode_title_low_hp": "自分のヒーローのHPが15未満になったとき（1回のみ）",
     "mode_title_wound": "負傷:死亡せずにダメージを受けたとき(負傷するたび)",
     "grant_scope_target": "対象クリーチャーに付与",
+    "grant_mode_title": "能力を受け取ったユニットで、その能力が発動するタイミング",
+    "grant_mode_none": "発動条件：なし",
     "grant_scope_all_allies": "全味方ユニットに付与",
     "required_caps": "必須",
     "transformation_token": "変身トークン",
@@ -3473,7 +3487,8 @@
     "turn_banner_mine": "あなたのターン",
     "turn_banner_theirs": "相手のターン",
     "end_victory": "勝利",
-    "end_defeat": "敗北"
+    "end_defeat": "敗北",
+    "deck_destroyed_caption": "💀 破壊された"
   },
   "tutorial": {
     "page_eyebrow": "決闘の極意を学べ",
@@ -4000,6 +4015,7 @@
     "sub_item_hero": "ヒーロー",
     "sub_item_board": "ボード",
     "sub_item_card_back": "カード裏面",
+    "sub_line_edition": "今月のエディション:限定版のヒーロー、プレイマット、カードバックが、今月の購読者だけに提供され、再配布は一切ありません。",
     "sub_line_tickets": "{count, plural, other {大会チケット#枚}}",
     "sub_line_gold": "{gold} <coin></coin>(この金額は、購読を中断せず3か月続けるごとに+{step}ずつ増加します)",
     "sub_price": "月額{price}",
@@ -4022,8 +4038,7 @@
     "pack_gold_pack_xl": "宝箱",
     "pack_ticket_pack_s": "チケット1枚",
     "pack_ticket_pack_m": "5枚つづり",
-    "pack_ticket_pack_l": "12枚つづり",
-    "sub_line_edition": "今月のエディション:限定版のヒーロー、プレイマット、カードバックが、今月の購読者だけに提供され、再配布は一切ありません。"
+    "pack_ticket_pack_l": "12枚つづり"
   },
   "account": {
     "eyebrow": "アカウント",

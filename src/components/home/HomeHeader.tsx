@@ -6,6 +6,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import GoldBalance from "@/components/shared/GoldBalance";
 import NotificationBell from "@/components/shared/NotificationBell";
+import RewardGiftModal from "@/components/shared/RewardGiftModal";
 import EssenceBadge from "@/components/shared/EssenceBadge";
 import CreditBadge from "@/components/shared/CreditBadge";
 import TicketBadge from "@/components/shared/TicketBadge";
@@ -184,6 +185,7 @@ export default function HomeHeader({ username, goldBalance, goldDebt = 0, backHr
       </header>
 
       <SettingsModal isOpen={settingsOpen} onClose={() => setSettingsOpen(false)} />
+      <RewardGiftModal />
     </>
   );
 }

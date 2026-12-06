@@ -435,6 +435,7 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - En version « toutes », Exécution X d'une unité détruit toutes les unités ET tous les objets ennemis, et ne touche rien dans votre camp.
 - Une action Exécution X « toutes les ennemies » détruit aussi les objets ennemis ; vos propres objets restent en place.
 - Quand une unité déclenche Exécution X à sa mort, c'est son propriétaire qui choisit la cible, même si elle meurt pendant le tour adverse.
+- Une unité détruite dans un deck part au cimetière de son propriétaire ; elle est montrée aux deux joueurs avant de le rejoindre.
 
 **Silence**
 - Portée par une unité, Silence vise une AUTRE unité, alliée ou ennemie ; Transcendance ne protège pas la cible.
@@ -745,6 +746,8 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Une Convocation conférée crée le token désigné par la carte qui la confère ; une unité qui a déjà sa propre Convocation garde son token.
 - Une capacité conférée qui se déclenche depuis la main ou le cimetière et qui demande une cible la choisit au hasard.
 - Une capacité conférée avec un Retard X compte à partir du moment où elle est conférée : elle se déclenche au début de votre X-ième tour suivant, une seule fois.
+- Une action peut conférer une capacité avec un déclencheur précis (à la fin du tour, à l'attaque, à la mort…) : l'unité qui la reçoit la déclenche alors à ce moment-là, et la couleur de l'icône sur l'action l'indique (par exemple Savant conféré « fin du tour » : +1/+1 par action de votre cimetière à la fin de chacun de vos tours).
+- Conférée sans déclencheur, une capacité qui se déclenche à l'arrivée en jeu ne fait rien sur une unité déjà posée.
 
 **Pioche et effets « à la pioche »**
 - Piocher dans un deck vide inflige la fatigue à votre héros : 1 dégât la première fois, puis 1 de plus à chaque nouvelle pioche à vide.
@@ -1410,6 +1413,15 @@ Réglés par l'équipe du jeu (ils peuvent changer) :
 
 ### Notifications
 - Le joueur est notifié quand il est surenchéri (avec le détail de ce qui lui est rendu), quand il remporte une vente et quand une vente où il menait est annulée.
+
+### Mots et récompenses de l'équipe
+- L'équipe peut remettre à un joueur de l'or, de l'essence, des tickets de tournoi, des cartes, un héros, un plateau ou un dos de carte, accompagnés d'un mot.
+- La récompense est déjà sur le compte quand le mot s'affiche : il n'y a rien à réclamer.
+- Le mot s'ouvre dans une fenêtre à la visite suivante du joueur, avec le détail de ce qu'il a reçu ; il se relit ensuite depuis la cloche des notifications.
+- Le mot est affiché dans la langue de l'interface du joueur quand une traduction existe, sinon en anglais, sinon en français.
+- Un objet que le joueur possède déjà ne lui est pas remis une seconde fois ; le reste de la récompense lui est remis normalement.
+- Un héros, un plateau ou un dos de carte offert est soit un exemplaire hors série, numéroté après le tirage et non revendable, soit un exemplaire du tirage numéroté.
+- Les tickets offerts expirent comme des tickets achetés, et remboursent d'abord une éventuelle dette de tickets.
 
 ### Crédits marché
 - Les crédits marché sont une monnaie d'enchère distincte de l'or ; ils ne se convertissent jamais en or.

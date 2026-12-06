@@ -104,3 +104,26 @@ describe("sur le PLATEAU, rien ne change", () => {
     expect(next.players[1].graveyard.map((c) => c.card.name)).toEqual(["EnJeu"]);
   });
 });
+
+describe("les cartes détruites dans un deck sont montrées", () => {
+  it("chaque carte détruite est annoncée à l'animation, chez son propriétaire", () => {
+    const s = mkState();
+    s.players[1].deck = [creature("A"), creature("B"), creature("C"), creature("D"), sort("S1")];
+
+    const next = lancer(s, jugement({}));
+
+    const annonces = next.enterrementEvents ?? [];
+    expect(annonces).toHaveLength(3);
+    expect(annonces.every((e) => e.variant === "destruction" && e.ownerId === next.players[1].id)).toBe(true);
+    // Ce sont exactement les cartes arrivées au cimetière.
+    expect(annonces.flatMap((e) => e.cards.map((c) => c.name)).sort())
+      .toEqual(next.players[1].graveyard.map((c) => c.card.name).sort());
+  });
+
+  it("une unité détruite SUR LE PLATEAU n'en fait pas partie", () => {
+    const s = mkState();
+    s.players[1].board = [creature("Sur le plateau")];
+    const next = lancer(s, jugement({ location: "board", count: 1 }));
+    expect(next.enterrementEvents ?? []).toHaveLength(0);
+  });
+});

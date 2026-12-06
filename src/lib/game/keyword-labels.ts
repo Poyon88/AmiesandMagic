@@ -260,7 +260,10 @@ export function buildKeywordDisplayEntries(
     return {
       kw: id,
       x: instance.x ?? (instance.mode === undefined ? xFromText[id] : undefined),
-      mode: instance.mode ?? defaultDisplayMode(id),
+      // Capacité conférée par une action : c'est le déclencheur qu'elle prendra
+      // chez la receveuse qui teinte l'icône. L'Invention porte un `grantMode`
+      // d'un autre sens (celui de la pièce de machine) : il ne la colore pas.
+      mode: instance.mode ?? (id !== "invention" ? instance.grantMode : undefined) ?? defaultDisplayMode(id),
       instanceIdx,
       instance,
       ...(instance.singulier === true ? { singulier: true } : {}),

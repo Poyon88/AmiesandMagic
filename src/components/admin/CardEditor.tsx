@@ -1,6 +1,7 @@
 "use client";
 
 import StyleGuidePicker from "@/components/card-forge/StyleGuidePicker";
+import { grantModesFor, LIBELLE_MODE_DON } from "@/lib/card-forge/keyword-instances";
 import { useState, useEffect, useCallback, useMemo } from "react";
 import { REPLI_TEINTE, REPLI_GLYPHE } from "@/lib/game/repli-theme";
 import { EVEIL_TEINTE, EVEIL_GLYPHE } from "@/lib/game/eveil-theme";
@@ -224,6 +225,9 @@ export default function CardEditor() {
   // Spell-only: per-conferred-keyword grant scope. Missing entry = "target"
   // (single allied creature); "all_allies" = every allied creature on cast.
   const [keywordGrantScope, setKeywordGrantScope] = useState<Record<string, "all_allies">>({});
+  // ACTION : déclencheur que la capacité conférée prendra chez l'unité qui la
+  // reçoit (keyword_instances.grantMode). Absent = le mot-clé seul.
+  const [keywordGrantMode, setKeywordGrantMode] = useState<Record<string, KeywordMode>>({});
   // Recherche dans la grille des capacités (plus d'une centaine de puces).
   const [rechercheKw, setRechercheKw] = useState("");
   // Unité : portée « toutes » d'une capacité CIBLÉE (id moteur → portée).
@@ -502,6 +506,7 @@ export default function CardEditor() {
     const aleatoires: Record<string, boolean> = {};
     const planchers: Record<string, number> = {};
     const grantScopes: Record<string, "all_allies"> = {};
+    const grantModes: Record<string, KeywordMode> = {};
     const targetScopes: Record<string, TargetScope> = {};
     const recipients: Record<string, "self"> = {};
     let neutraliseLoaded = "";
@@ -523,6 +528,8 @@ export default function CardEditor() {
       if ((inst.randomX === true || inst.id === "forge") && (inst.minX ?? 1) > 1) planchers[inst.id] = inst.minX!;
       if (inst.x != null) parsedX[inst.id] = inst.x;
       if (inst.grantScope === "all_allies") grantScopes[inst.id] = "all_allies";
+      // Sur une unité, `grantMode` appartient à l'Invention (pièce de machine).
+      if (card.card_type === "spell" && inst.grantMode) grantModes[inst.id] = inst.grantMode;
       if (inst.targetScope) targetScopes[inst.id] = inst.targetScope;
       if (inst.recipient === "self") recipients[inst.id] = "self";
       if (inst.id === "neutralisation") neutraliseLoaded = inst.grantAbilityId ?? "";
@@ -561,6 +568,7 @@ export default function CardEditor() {
     setKeywordMinX(planchers);
     setKeywordXValues(parsedX);
     setKeywordGrantScope(grantScopes);
+    setKeywordGrantMode(grantModes);
     setKeywordTargetScope(targetScopes);
     setKeywordRecipient(recipients);
     setNeutraliseAbilityId(neutraliseLoaded);
@@ -894,6 +902,13 @@ export default function CardEditor() {
           if (!isSpellCard && BONUS_BENEFICIAIRE_FORGE.has(id) && keywordRecipient[id] === "self") return { ...(inst ?? { id: id as Keyword }), recipient: "self" };
           return inst;
         })
+        // Don d'une action : déclencheur conféré (crée l'instance au besoin).
+        .map((inst, i): KeywordInstance | null => {
+          const id = activeKeywords[i];
+          const gm = isSpellCard ? keywordGrantMode[id] : undefined;
+          if (!gm || !grantModesFor(id).includes(gm)) return inst;
+          return { ...(inst ?? { id: id as Keyword }), grantMode: gm };
+        })
         .map((inst, i): KeywordInstance | null => {
           const id = activeKeywords[i];
           if (keywordSingulier[id] !== true) return inst;
@@ -996,7 +1011,7 @@ export default function CardEditor() {
       console.warn("[card-save] refresh failed after successful save:", err);
     }
     setSaving(false);
-  }, [selectedCard, editFields, porteStats, newImageFile, sfxPlayFile, clearSfxPlay, keywordXValues, keywordModes, keywordSingulier, keywordDelay, keywordRandomX, keywordMinX, keywordGrantScope, keywordTargetScope, keywordRecipient, neutraliseAbilityId, rfY, dscY, usY, afY, glY, dcY, dcRandomY, fdaY, ssY, purY, foY, invY, inventionPart, invocCosts, invocRace, invocFaction, compagnonsCardIds, tuteurCardIds, transformationCardIds, composedCaps]);
+  }, [selectedCard, editFields, porteStats, newImageFile, sfxPlayFile, clearSfxPlay, keywordXValues, keywordModes, keywordSingulier, keywordDelay, keywordRandomX, keywordMinX, keywordGrantScope, keywordGrantMode, keywordTargetScope, keywordRecipient, neutraliseAbilityId, rfY, dscY, usY, afY, glY, dcY, dcRandomY, fdaY, ssY, purY, foY, invY, inventionPart, invocCosts, invocRace, invocFaction, compagnonsCardIds, tuteurCardIds, transformationCardIds, composedCaps]);
 
   // Delete
   const handleDelete = useCallback(async (id: number) => {
@@ -2289,7 +2304,7 @@ export default function CardEditor() {
               if (active.length === 0) return null;
               return (
                 <div style={{ marginBottom: 8, padding: "8px 10px", borderRadius: 6, background: "#f2fbf4", border: "1px solid #cdeccf" }}>
-                  <div style={{ ...S.label, color: "#27ae60", marginBottom: 6 }}>Portée des capacités conférées</div>
+                  <div style={{ ...S.label, color: "#27ae60", marginBottom: 6 }}>Portée et déclencheur des capacités conférées</div>
                   <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                     {active.map(kw => {
                       const label = KEYWORD_LABELS[kw as Keyword] ?? kw;
@@ -2297,6 +2312,24 @@ export default function CardEditor() {
                       return (
                         <div key={kw} style={{ display: "flex", alignItems: "center", gap: 8 }}>
                           <span style={{ fontSize: 9, fontFamily: "'Cinzel',serif", fontWeight: 600, color: "#333", flex: 1 }}>{label}</span>
+                          {/* Déclencheur que la capacité prendra CHEZ L'UNITÉ qui la
+                              reçoit. Proposé seulement aux capacités qui en acceptent
+                              plusieurs : une passive ou un râle n'a rien à choisir. */}
+                          {grantModesFor(kw).length > 0 && (
+                            <select
+                              value={keywordGrantMode[kw] ?? ""}
+                              title="Quand la capacité se déclenchera chez l'unité qui la reçoit"
+                              onChange={(e) => setKeywordGrantMode(prev => {
+                                const next = { ...prev };
+                                if (e.target.value) next[kw] = e.target.value as KeywordMode; else delete next[kw];
+                                return next;
+                              })}
+                              style={{ fontSize: 9, fontFamily: "'Cinzel',serif", padding: "2px 4px", borderRadius: 4, border: `1px solid ${keywordGrantMode[kw] ? "#27ae60" : "#ddd"}`, background: "#fff", color: "#333" }}
+                            >
+                              <option value="">Déclencheur : aucun (mot-clé seul)</option>
+                              {grantModesFor(kw).map((m) => <option key={m} value={m}>{LIBELLE_MODE_DON[m] ?? m}</option>)}
+                            </select>
+                          )}
                           <div style={{ display: "inline-flex", gap: 3 }}>
                             {([["target", "Créature ciblée", "#888"], ["all_allies", "Tous alliés", "#27ae60"]] as const).map(([val, lbl, color]) => {
                               const activeScope = scope === val;

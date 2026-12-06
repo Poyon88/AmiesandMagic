@@ -2713,6 +2713,18 @@
     "mark_all_read": "Tümünü okundu işaretle",
     "no_notifications": "Bildirim yok",
     "see_auction": "Müzayedeyi gör",
+    "gift_title": "Size bir not var",
+    "gift_received": "Aldığınız hediye",
+    "gift_tickets": "{count, plural, one {# turnuva bileti} other {# turnuva bileti}}",
+    "gift_kind_card": "Kart",
+    "gift_kind_hero": "Kahraman",
+    "gift_kind_board": "Oyun Tahtası",
+    "gift_kind_card_back": "Kart Arkası",
+    "gift_signature": "Armies of Legends Ekibi",
+    "gift_close": "Kapat",
+    "gift_next": "Sonraki not",
+    "gift_notif_title": "Size bir not var",
+    "gift_notif_body": "Ekip size yazdı. Okumak için açın.",
     "rotate_device": "Telefonunu döndür",
     "rotate_device_hint": "Armies of Legends yatay modda oynanır. Devam etmek için cihazını yatay konuma getir.",
     "home": "Ana Sayfa"
@@ -2988,6 +3000,8 @@
     "mode_title_low_hp": "Kahramanınız 15 CP'nin altına düştüğünde (yalnızca bir kez)",
     "mode_title_wound": "Yaralanma: hasar alıp ölmediğinde (her yaralanmada)",
     "grant_scope_target": "Hedeflenen yaratığa verilir",
+    "grant_mode_title": "Yeteneğin, onu alan birimde ne zaman tetikleneceği",
+    "grant_mode_none": "Tetikleyici: yok",
     "grant_scope_all_allies": "Tüm müttefik birimlere verilir",
     "required_caps": "Gerekli",
     "transformation_token": "DÖNÜŞÜM TOKENI",
@@ -3473,7 +3487,8 @@
     "turn_banner_mine": "Sıra sizde",
     "turn_banner_theirs": "Rakibin sırası",
     "end_victory": "Zafer",
-    "end_defeat": "Yenilgi"
+    "end_defeat": "Yenilgi",
+    "deck_destroyed_caption": "💀 Yok edildi"
   },
   "tutorial": {
     "page_eyebrow": "Düello sanatını öğren",
@@ -4000,6 +4015,7 @@
     "sub_item_hero": "Kahraman",
     "sub_item_board": "Oyun tahtası",
     "sub_item_card_back": "Kart arkası",
+    "sub_line_edition": "Ayın sürümü: yalnızca bu ayın aboneleri için ayrılmış, sınırlı sayıda bir kahraman, bir oyun tahtası ve bir kart arkası; bir daha asla dağıtılmayacak.",
     "sub_line_tickets": "{count, plural, one {# turnuva bileti} other {# turnuva bileti}}.",
     "sub_line_gold": "{gold} <coin></coin> (bu miktar, kesintisiz her abonelik çeyreği için +{step} artırılacaktır).",
     "sub_price": "Aylık {price}",
@@ -4022,8 +4038,7 @@
     "pack_gold_pack_xl": "Sandık",
     "pack_ticket_pack_s": "Tek bilet",
     "pack_ticket_pack_m": "5'li bilet destesi",
-    "pack_ticket_pack_l": "12'li bilet destesi",
-    "sub_line_edition": "Ayın sürümü: yalnızca bu ayın aboneleri için ayrılmış, sınırlı sayıda bir kahraman, bir oyun tahtası ve bir kart arkası; bir daha asla dağıtılmayacak."
+    "pack_ticket_pack_l": "12'li bilet destesi"
   },
   "account": {
     "eyebrow": "Hesap",

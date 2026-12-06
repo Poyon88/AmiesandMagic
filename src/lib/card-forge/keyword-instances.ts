@@ -13,7 +13,8 @@
 // reste décrit par le seul `keywords[]`, et l'adaptateur lui attribue son
 // déclencheur naturel.
 
-import { CREATURE_LABEL_TO_ENGINE_ID, RANDOM_X_ABILITY_IDS, XY_ABILITY_IDS } from "@/lib/game/abilities";
+import { CREATURE_LABEL_TO_ENGINE_ID, RANDOM_X_ABILITY_IDS, XY_ABILITY_IDS, grantTriggersFor } from "@/lib/game/abilities";
+import { modeForCreatureTrigger } from "@/lib/game/capability-adapter";
 import type { CapabilityTrigger, Keyword, KeywordInstance, KeywordMode } from "@/lib/game/types";
 import { BENEFICIAIRE_REGLABLE, creatureScopes, porteeValide } from "@/lib/game/target-scope";
 import { clampRetard } from "@/lib/game/retard";
@@ -175,6 +176,9 @@ export interface BuildKeywordInstancesInput {
   modes?: Record<string, KeywordMode>;
   /** Portée du don, sorts uniquement. */
   grantScopes?: Record<string, "target" | "all_allies">;
+  /** ACTION seulement : déclencheur que la capacité conférée prendra chez
+   *  l'unité qui la reçoit, par libellé forge (cf. `grantModesFor`). */
+  grantModes?: Record<string, KeywordMode>;
   /** Vrai pour un SORT : bascule les branches « côté créature ». */
   isSpellCard?: boolean;
   /** Unité : portée « toutes » d'une capacité CIBLÉE, par libellé (cf.
@@ -200,10 +204,31 @@ export interface BuildKeywordInstancesInput {
   extras?: ForgeKeywordExtras;
 }
 
+/** Déclencheurs qu'une capacité de créature peut prendre quand une ACTION la
+ *  confère à une unité déjà en jeu. Vide ⇒ rien à choisir (passive, râle
+ *  d'agonie : ils n'ont qu'un seul moment).
+ *
+ *  L'entrée en jeu n'y figure pas : c'est le réglage par défaut (aucun
+ *  déclencheur transporté), sans effet sur une unité déjà posée. Retard et les
+ *  déclencheurs « en main » / « au cimetière » non plus : ils décrivent une
+ *  carte qui n'est pas sur le plateau. */
+export function grantModesFor(id: string): KeywordMode[] {
+  return grantTriggersFor(id, "board")
+    .filter((t) => t !== "on_play" && t !== "on_delay" && !t.endsWith("_in_hand") && !t.endsWith("_in_graveyard"))
+    .map((t) => modeForCreatureTrigger(t))
+    .filter((m): m is KeywordMode => m !== undefined);
+}
+
+/** Libellés des déclencheurs conférés, pour les deux éditeurs. */
+export const LIBELLE_MODE_DON: Partial<Record<KeywordMode, string>> = {
+  death: "À la mort", tap: "Activable", return: "Au retour en main", end_of_turn: "À la fin du tour",
+  start_of_turn: "Au début du tour", attack: "À l'attaque", draw: "À la pioche", low_hp: "À bas PV", wound: "À la blessure",
+};
+
 /** Construit les `keyword_instances` à persister. Fonction PURE — aucun accès à
  *  l'état React — pour être testable et réutilisable côté tokens. */
 export function buildKeywordInstances(input: BuildKeywordInstancesInput): KeywordInstance[] {
-  const { labels, xValues = {}, yValues = {}, modes = {}, grantScopes = {}, isSpellCard = false, singulier = {}, randomX = {}, minX = {}, targetScopes = {}, recipients = {}, delays = {}, extras = {} } = input;
+  const { labels, xValues = {}, yValues = {}, modes = {}, grantScopes = {}, grantModes = {}, isSpellCard = false, singulier = {}, randomX = {}, minX = {}, targetScopes = {}, recipients = {}, delays = {}, extras = {} } = input;
 
   return labels
     .map((label): KeywordInstance | null => {
@@ -217,6 +242,9 @@ export function buildKeywordInstances(input: BuildKeywordInstancesInput): Keywor
       else if (!isSpellCard && BENEFICIAIRE_REGLABLE.has(id) && recipients[label] === "self") inst = { ...(inst ?? { id }), recipient: "self" };
       // Retard X : le nombre de tours voyage avec le mode "delay".
       if (!isSpellCard && modes[label] === "delay") inst = { ...(inst ?? { id }), mode: "delay", delay: clampRetard(delays[label] ?? 1) };
+      // Don d'une action : le déclencheur conféré crée l'instance au besoin,
+      // et un déclencheur que la capacité n'accepte pas est écarté.
+      if (isSpellCard && grantModes[label] && grantModesFor(id).includes(grantModes[label])) inst = { ...(inst ?? { id }), grantMode: grantModes[label] };
       if (singulier[label] !== true) return inst;
       return { ...(inst ?? { id }), singulier: true };
     })

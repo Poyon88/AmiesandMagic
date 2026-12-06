@@ -2713,6 +2713,18 @@
     "mark_all_read": "Oznacz wszystkie jako przeczytane",
     "no_notifications": "Brak powiadomień",
     "see_auction": "Zobacz aukcję",
+    "gift_title": "Wiadomość dla Ciebie",
+    "gift_received": "Otrzymujesz",
+    "gift_tickets": "{count, plural, one {# bilet turniejowy} few {# bilety turniejowe} many {# biletów turniejowych} other {# biletu turniejowego}}",
+    "gift_kind_card": "Karta",
+    "gift_kind_hero": "Bohater",
+    "gift_kind_board": "Plansza",
+    "gift_kind_card_back": "Rewers karty",
+    "gift_signature": "Zespół Armies of Legends",
+    "gift_close": "Zamknij",
+    "gift_next": "Następna wiadomość",
+    "gift_notif_title": "Wiadomość dla Ciebie",
+    "gift_notif_body": "Zespół do Ciebie napisał. Otwórz, aby przeczytać.",
     "rotate_device": "Obróć telefon",
     "rotate_device_hint": "Armies of Legends działa w trybie poziomym. Ustaw urządzenie poziomo, aby kontynuować.",
     "home": "Strona główna"
@@ -2988,6 +3000,8 @@
     "mode_title_low_hp": "Gdy twój bohater spadnie poniżej 15 PZ (tylko raz)",
     "mode_title_wound": "Rana: gdy otrzyma obrażenia i nie zginie (przy każdej ranie)",
     "grant_scope_target": "Nadawana wybranemu stworzeniu",
+    "grant_mode_title": "Kiedy zdolność aktywuje się u jednostki, która ją otrzymuje",
+    "grant_mode_none": "Wyzwalacz: brak",
     "grant_scope_all_allies": "Nadawana wszystkim sojuszniczym jednostkom",
     "required_caps": "Wymagany",
     "transformation_token": "TOKEN TRANSFORMACJI",
@@ -3473,7 +3487,8 @@
     "turn_banner_mine": "Twoja tura",
     "turn_banner_theirs": "Tura przeciwnika",
     "end_victory": "Zwycięstwo",
-    "end_defeat": "Porażka"
+    "end_defeat": "Porażka",
+    "deck_destroyed_caption": "💀 Zniszczona"
   },
   "tutorial": {
     "page_eyebrow": "Poznaj sztukę pojedynku",
@@ -4000,6 +4015,7 @@
     "sub_item_hero": "Bohater",
     "sub_item_board": "Plansza",
     "sub_item_card_back": "Rewers karty",
+    "sub_line_edition": "Edycja miesiąca: bohater, plansza i rewers karty w limitowanej edycji, dostępne wyłącznie dla subskrybentów z tego miesiąca i nigdy nie trafią do ponownej dystrybucji.",
     "sub_line_tickets": "{count, plural, one {# bilet turniejowy} few {# bilety turniejowe} many {# biletów turniejowych} other {# biletu turniejowego}}.",
     "sub_line_gold": "{gold} <coin></coin> (ta kwota zwiększy się o +{step} za każdy nieprzerwany kwartał subskrypcji).",
     "sub_price": "{price} miesięcznie",
@@ -4022,8 +4038,7 @@
     "pack_gold_pack_xl": "Skrzynia",
     "pack_ticket_pack_s": "Pojedynczy bilet",
     "pack_ticket_pack_m": "Karnet na 5",
-    "pack_ticket_pack_l": "Karnet na 12",
-    "sub_line_edition": "Edycja miesiąca: bohater, plansza i rewers karty w limitowanej edycji, dostępne wyłącznie dla subskrybentów z tego miesiąca i nigdy nie trafią do ponownej dystrybucji."
+    "pack_ticket_pack_l": "Karnet na 12"
   },
   "account": {
     "eyebrow": "Konto",

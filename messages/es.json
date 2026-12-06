@@ -2713,6 +2713,18 @@
     "mark_all_read": "Marcar todo como leído",
     "no_notifications": "Sin notificaciones",
     "see_auction": "Ver la subasta",
+    "gift_title": "Un mensaje para ti",
+    "gift_received": "Has recibido",
+    "gift_tickets": "{count, plural, one {# ticket de torneo} other {# tickets de torneo}}",
+    "gift_kind_card": "Carta",
+    "gift_kind_hero": "Héroe",
+    "gift_kind_board": "Tablero",
+    "gift_kind_card_back": "Reverso de carta",
+    "gift_signature": "El equipo de Armies of Legends",
+    "gift_close": "Cerrar",
+    "gift_next": "Siguiente mensaje",
+    "gift_notif_title": "Un mensaje para ti",
+    "gift_notif_body": "El equipo te ha escrito. Ábrelo para leerlo.",
     "rotate_device": "Gira tu teléfono",
     "rotate_device_hint": "Armies of Legends se juega en modo horizontal. Gira tu dispositivo para continuar.",
     "home": "Inicio"
@@ -2988,6 +3000,8 @@
     "mode_title_low_hp": "Cuando tu héroe cae por debajo de 15 PV (solo una vez)",
     "mode_title_wound": "Herida: cuando recibe daño sin morir (con cada herida)",
     "grant_scope_target": "Otorgada a la criatura objetivo",
+    "grant_mode_title": "Cuándo se activará la capacidad en la unidad que la recibe",
+    "grant_mode_none": "Activador: ninguno",
     "grant_scope_all_allies": "Otorgada a todas las unidades aliadas",
     "required_caps": "Requerido",
     "transformation_token": "TOKEN DE TRANSFORMACIÓN",
@@ -3473,7 +3487,8 @@
     "turn_banner_mine": "Te toca jugar",
     "turn_banner_theirs": "Turno del rival",
     "end_victory": "Victoria",
-    "end_defeat": "Derrota"
+    "end_defeat": "Derrota",
+    "deck_destroyed_caption": "💀 Destruida"
   },
   "tutorial": {
     "page_eyebrow": "Aprende el arte del duelo",
@@ -4000,6 +4015,7 @@
     "sub_item_hero": "Héroe",
     "sub_item_board": "Tablero",
     "sub_item_card_back": "Reverso de carta",
+    "sub_line_edition": "La edición del mes: un héroe, un tablero y un reverso de carta en edición limitada, reservados a los suscriptores de este mes y que nunca se volverán a distribuir.",
     "sub_line_tickets": "{count, plural, one {# ticket de torneo} other {# tickets de torneo}}.",
     "sub_line_gold": "{gold} <coin></coin> (esta cantidad aumentará en +{step} por cada trimestre ininterrumpido de suscripción).",
     "sub_price": "{price} al mes",
@@ -4022,8 +4038,7 @@
     "pack_gold_pack_xl": "Cofre",
     "pack_ticket_pack_s": "Ticket único",
     "pack_ticket_pack_m": "Pack de 5",
-    "pack_ticket_pack_l": "Pack de 12",
-    "sub_line_edition": "La edición del mes: un héroe, un tablero y un reverso de carta en edición limitada, reservados a los suscriptores de este mes y que nunca se volverán a distribuir."
+    "pack_ticket_pack_l": "Pack de 12"
   },
   "account": {
     "eyebrow": "Cuenta",

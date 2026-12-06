@@ -22,7 +22,7 @@ interface CycleEternelOverlayProps {
  *
  *  `cycle` : vert recyclage (Cycle éternel, la dépouille qui repart dans le deck).
  *  `compagnons` : ambre fauve (les cartes liées qu'on mélange au deck). */
-export type DeckReturnVariant = "cycle" | "compagnons" | "infestation" | "enterrement" | "eclosion";
+export type DeckReturnVariant = "cycle" | "compagnons" | "infestation" | "enterrement" | "eclosion" | "destruction";
 
 const PALETTES: Record<DeckReturnVariant, {
   vif: string; profond: string; clair: string; fond: string;
@@ -63,6 +63,16 @@ const PALETTES: Record<DeckReturnVariant, {
     teinteParticule: 270,
     captionKey: "enterrement_caption",
   },
+  // Destruction : cartes détruites DANS LE DECK (Exécution visant le deck).
+  // Même trajet que l'Enterrement, vers le cimetière, en rouge sombre.
+  destruction: {
+    vif: "235, 90, 80",
+    profond: "170, 50, 45",
+    clair: "250, 170, 160",
+    fond: "linear-gradient(135deg, #241012 0%, #401a1c 60%, #17090a 100%)",
+    teinteParticule: 5,
+    captionKey: "deck_destroyed_caption",
+  },
   // Éclosion : une copie d'Infestation piochée, invoquée d'office. Même teinte
   // qu'Infestation, mais c'est la seule variante qui joue À L'ENVERS : la carte
   // SORT de la pile, se montre, puis descend vers le plateau de son camp.
@@ -99,7 +109,7 @@ export default function CycleEternelOverlay({ event, onComplete, variant = "cycl
     for (let i = 0; i < event.entries.length; i++) {
       const entry = event.entries[i];
       const camp = entry.ownerIsLocal ? "my" : "opponent";
-      const sel = variant === "enterrement" ? `[data-graveyard-pile="${camp}"]` : `[data-cycle-deck="${camp}"]`;
+      const sel = variant === "enterrement" || variant === "destruction" ? `[data-graveyard-pile="${camp}"]` : `[data-cycle-deck="${camp}"]`;
       const el = typeof document !== "undefined"
         ? document.querySelector(sel) ?? document.querySelector(`[data-cycle-deck="${camp}"]`)
         : null;

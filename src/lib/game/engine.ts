@@ -215,7 +215,9 @@ let deckEffectSink: Array<{ ownerId: string; abilityId: "preincanter" | "fortifi
 let compagnonsSink: Array<{ ownerId: string; cards: Card[]; variant?: "infestation" }> = [];
 // ENTERREMENT : cartes enterrées pendant l'action (animation). Même cycle de vie
 // que compagnonsSink ; rattaché à state.enterrementEvents, hors hash.
-let enterrementSink: Array<{ ownerId: string; cards: Card[] }> = [];
+// `variant: "destruction"` : cartes DÉTRUITES dans un deck (Exécution visant le
+// deck) — même trajet vers le cimetière, habillage propre.
+let enterrementSink: Array<{ ownerId: string; cards: Card[]; variant?: "destruction" }> = [];
 // ÉCLOSION : copies d'Infestation piochées et invoquées d'office pendant
 // l'action. Animation seule (la copie sort de la pile et rejoint le plateau) ;
 // rattaché à state.eclosionEvents, hors hash.
@@ -1720,14 +1722,16 @@ function applyGrantCapability(
   // Ce résolveur n'est appelé que depuis la phase 3 d'un sort : le drapeau ne
   // peut donc pas fuir vers un don de créature.
   const params = grantParamsFor(cap.abilityId, boosted(cap.abilityId, cap.params?.x), boosted(cap.abilityId, cap.params?.y));
+  // `grantTrigger` : le déclencheur que la capacité prendra chez la receveuse
+  // (« confère Savant, à la fin du tour »). Absent ⇒ le mot-clé seul.
   if (scope === "all_allies") {
-    for (const ally of owner.board) applyGrantedKeyword(ally, cap.abilityId, params, true);
+    for (const ally of owner.board) applyGrantedKeyword(ally, cap.abilityId, params, true, cap.grantTrigger);
     return;
   }
   const id = targetMap["grant_target"] ?? targetMap["kw_0"] ?? targetMap["target_0"];
   const target =
     id && id !== "enemy_hero" && id !== "friendly_hero" ? findCreatureOnBoard(owner, id) : null;
-  if (target) applyGrantedKeyword(target, cap.abilityId, params, true);
+  if (target) applyGrantedKeyword(target, cap.abilityId, params, true, cap.grantTrigger);
 }
 
 // ── Interpréteur d'effets composés (modèle hybride) ─────────────────────────
@@ -3326,11 +3330,22 @@ function resolveCreatureKeywordAsHeroPower(
       soignerHeros(player.hero, amount);
       break;
     }
+    case "prescience": {
+      // « Piochez jusqu'à avoir X cartes en main ». Capacité d'unité sans forme
+      // action : sans ce cas, le pouvoir était payé (mana, utilisation) et ne
+      // piochait rien — signalé sur Lioraë, « Renouveau ».
+      const x = params?.amount ?? 0;
+      while (player.hand.length < x && player.deck.length > 0) drawCard(player);
+      break;
+    }
     default:
-      // Unknown / unsupported creature keyword in mode 2 → silent no-op.
+      // Capacité d'unité que ce mode ne sait pas rejouer : rien ne se passe.
+      // L'éditeur de héros ne doit pas la proposer (cf. pouvoirDeclenchable, hero-power.ts).
+      console.warn(`[engine] Pouvoir de héros : la capacité « ${keywordId} » n'a pas de résolution en mode « déclencher une fois ».`);
       break;
   }
 }
+
 
 function maxAttacksFor(ci: CardInstance): number {
   // Double Attaque inflicts damage twice WITHIN a single combat
@@ -4088,7 +4103,14 @@ function destroyOutsideBoard(u: CardInstance, a: PlayerState, b: PlayerState): b
     const iMain = p.hand.indexOf(u);
     if (iMain !== -1) { discardFromHand(p, iMain, [a, b]); return true; }
     const iDeck = p.deck.indexOf(u);
-    if (iDeck !== -1) { p.deck.splice(iDeck, 1); p.graveyard.push(u); return true; }
+    if (iDeck !== -1) {
+      p.deck.splice(iDeck, 1);
+      p.graveyard.push(u);
+      // Sans cela, seul le compteur du deck baissait : la carte est montrée
+      // avant de rejoindre le cimetière.
+      enterrementSink.push({ ownerId: p.id, cards: [u.card], variant: "destruction" });
+      return true;
+    }
   }
   return false;
 }
@@ -14834,6 +14856,11 @@ export function canPlayCard(state: GameState, cardInstanceId: string): boolean {
         // cimetière, mais ses cibles sont dans la main.
         const uid = sl.slot.includes("#") ? sl.slot.split("#")[0] : null;
         const enMain = !!uid && getCapabilities(card.card).find(c => c.uid === uid)?.composed?.target?.location === "hand";
+        // Un créneau HÉROS n'a rien à désigner : sa cible existe toujours. Il
+        // n'apparaît dans aucune liste de cibles à choisir, et passait donc
+        // pour « vide » — une action qui ne vise que le héros adverse
+        // (« Piétinement Coordonné ») était injouable.
+        if (!requiresPlayerSelection(sl.type)) return false;
         return (enMain
           ? getComposedGraveyardTargets(state, card.card, uid, card.instanceId)
           : getSpellSlotTargets(state, card.card, sl)).length === 0;
@@ -14877,7 +14904,7 @@ export function creatureCanCastLearnedSpell(state: GameState, creatureInstanceId
   // AUCUNE cible se consumerait dans le vide. Ici la conséquence serait pire —
   // le joueur y perdrait le tour d'activation de sa créature.
   const slots = getSpellTargetSlots(spell.card);
-  if (slots.length > 0 && slots.every(sl => getSpellSlotTargets(state, spell.card, sl).length === 0)) {
+  if (slots.length > 0 && slots.every(sl => requiresPlayerSelection(sl.type) && getSpellSlotTargets(state, spell.card, sl).length === 0)) {
     return false;
   }
   return true;

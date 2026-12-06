@@ -2544,7 +2544,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
       {/* Compagnons — même mise en scène, habillage ambre : les cartes liées
           filent vers la pile de deck du contrôleur. */}
       <CycleEternelOverlay event={compagnonsEvent} onComplete={clearCompagnonsEvent} variant={compagnonsEvent?.variant ?? "compagnons"} />
-      <CycleEternelOverlay event={enterrementEvent} onComplete={clearEnterrementEvent} variant="enterrement" />
+      <CycleEternelOverlay event={enterrementEvent} onComplete={clearEnterrementEvent} variant={enterrementEvent?.variant === "destruction" ? "destruction" : "enterrement"} />
       <CycleEternelOverlay event={eclosionEvent} onComplete={clearEclosionEvent} variant="eclosion" />
       <ExileCostOverlay event={exileCostEvent} onComplete={clearExileCostEvent} />
       <TopdeckCostOverlay event={topdeckCostEvent} onComplete={clearTopdeckCostEvent} />

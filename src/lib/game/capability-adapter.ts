@@ -236,6 +236,9 @@ function deriveSpellCapabilities(card: Card): Capability[] {
       effectKind: "grant",
       abilityId: kw,
       grantScope: scope,
+      // Déclencheur CHEZ LA RECEVEUSE. Une passive n'en a pas : la présence du
+      // mot-clé lui suffit, et un mode posé à tort la rendrait muette.
+      ...(inst?.grantMode && !AUTOMATIC_ABILITY_IDS.has(kw) ? { grantTrigger: triggerForCreatureMode(kw, inst.grantMode) } : {}),
       // `y` : second membre des mots-clés à couple (Gloire +X/+Y). Sans lui le
       // don retombait sur le +Y=1 de repli, quelle que soit la saisie du forge.
       params: pruneParams({ x: inst?.x, y: inst?.y }),

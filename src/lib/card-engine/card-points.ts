@@ -139,12 +139,15 @@ function termesNommes(b: Bareme, cap: Capability, ligneForcee?: string, multExte
   const signe = id === "peste" && cap.trigger === "spell_resolution" ? -1 : 1;
   const mult = signe * multExterne
     * multDeclencheur(b, cap.trigger)
+    // Don d'une action avec déclencheur : la capacité vaut ce qu'elle vaut
+    // sous CE déclencheur, chez l'unité qui la reçoit.
+    * (cap.effectKind === "grant" && cap.grantTrigger ? multDeclencheur(b, cap.grantTrigger) : 1)
     * (scope ? b.portee[scope] : 1)
     * multFiltre(b, { race: [cap.race], clan: [cap.clan], faction: [cap.faction] })
     * (cap.singulier ? b.singulier : 1)
     * multRetard(b, cap.delay)
     * (random ? b.hasard : 1);
-  const ligne = ligneForcee ?? `${libelleCapacite(id)}${x !== undefined && x > 1 ? ` ${Math.round(x * 10) / 10}` : ""} · ${libelleDeclencheur(cap.trigger)}`;
+  const ligne = ligneForcee ?? `${libelleCapacite(id)}${x !== undefined && x > 1 ? ` ${Math.round(x * 10) / 10}` : ""} · ${libelleDeclencheur(cap.trigger)}${cap.effectKind === "grant" && cap.grantTrigger ? ` → ${libelleDeclencheur(cap.grantTrigger)}` : ""}`;
   return termesLineaires(`cap.${id}`, ligne, mult, xEffectif(x, random, p.minX), y);
 }
 

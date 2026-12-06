@@ -2713,6 +2713,18 @@
     "mark_all_read": "全部标为已读",
     "no_notifications": "暂无通知",
     "see_auction": "查看拍卖",
+    "gift_title": "给您的一封信",
+    "gift_received": "您获得了",
+    "gift_tickets": "{count, plural, one {# 张锦标赛门票} other {# 张锦标赛门票}}",
+    "gift_kind_card": "卡牌",
+    "gift_kind_hero": "英雄",
+    "gift_kind_board": "战场",
+    "gift_kind_card_back": "卡背",
+    "gift_signature": "Armies of Legends 团队",
+    "gift_close": "关闭",
+    "gift_next": "下一封",
+    "gift_notif_title": "给您的一封信",
+    "gift_notif_body": "团队给您写了一封信,打开即可阅读。",
     "rotate_device": "请旋转设备",
     "rotate_device_hint": "传奇军团需横屏游玩，请将设备横置后继续。",
     "home": "首页"
@@ -2988,6 +3000,8 @@
     "mode_title_low_hp": "当你的英雄生命值低于15时（仅一次）",
     "mode_title_wound": "受伤:受到伤害但未死亡时(每次受伤)",
     "grant_scope_target": "赋予目标生物",
+    "grant_mode_title": "该能力将在获得它的单位上何时触发",
+    "grant_mode_none": "触发条件:无",
     "grant_scope_all_allies": "赋予所有我方单位",
     "required_caps": "必填",
     "transformation_token": "变形衍生物",
@@ -3473,7 +3487,8 @@
     "turn_banner_mine": "轮到你了",
     "turn_banner_theirs": "对手回合",
     "end_victory": "胜利",
-    "end_defeat": "失败"
+    "end_defeat": "失败",
+    "deck_destroyed_caption": "💀 已摧毁"
   },
   "tutorial": {
     "page_eyebrow": "学习决斗之道",
@@ -4000,6 +4015,7 @@
     "sub_item_hero": "英雄",
     "sub_item_board": "棋盘",
     "sub_item_card_back": "卡背",
+    "sub_line_edition": "本月特刊:限量版英雄、战场和卡背,仅限本月订阅用户获得,绝不再次发放。",
     "sub_line_tickets": "{count, plural, other {# 张锦标赛门票}}。",
     "sub_line_gold": "{gold} <coin></coin>(订阅每连续满一个季度,该数额将增加 +{step})。",
     "sub_price": "每月 {price}",
@@ -4022,8 +4038,7 @@
     "pack_gold_pack_xl": "宝箱",
     "pack_ticket_pack_s": "单张门票",
     "pack_ticket_pack_m": "5 张套票",
-    "pack_ticket_pack_l": "12 张套票",
-    "sub_line_edition": "本月特刊:限量版英雄、战场和卡背,仅限本月订阅用户获得,绝不再次发放。"
+    "pack_ticket_pack_l": "12 张套票"
   },
   "account": {
     "eyebrow": "账户",

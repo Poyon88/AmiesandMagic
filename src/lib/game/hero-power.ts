@@ -12,6 +12,21 @@
 //   - effet composé : `targetMap["hp_<i>#<n>"]`, l'uid de sa capacité synthétique
 //     étant `hp_<i>` — l'effet 0 garde donc l'uid historique `hp_0`.
 import type { HeroDefinition, HeroPowerAction, HeroPowerEffect } from "./types";
+import { SPELL_KEYWORDS } from "./spell-keywords";
+
+/** Capacités d'UNITÉ (sans forme action) que le pouvoir de héros sait rejouer
+ *  en mode « déclencher l'effet une fois » — celles qui ont leur cas dans
+ *  `resolveCreatureKeywordAsHeroPower` (engine.ts). À tenir d'accord avec lui. */
+const CAPACITES_UNITE_REJOUABLES: ReadonlySet<string> = new Set([
+  "convocation", "convocation_simple", "corruption", "domination", "malediction", "sacrifice", "vampirisme", "prescience",
+]);
+
+/** Le mode « déclencher l'effet une fois » sait-il résoudre cette capacité ?
+ *  Faux ⇒ le pouvoir serait payé (mana, utilisation) sans rien faire : c'est ce
+ *  qui arrivait à « Renouveau » (Prescience) avant que son cas soit écrit. */
+export function pouvoirDeclenchable(keywordId: string): boolean {
+  return Object.hasOwn(SPELL_KEYWORDS, keywordId) || CAPACITES_UNITE_REJOUABLES.has(keywordId);
+}
 
 /** Plafond d'effets par pouvoir (arbitrage auteur). */
 export const MAX_EFFETS_POUVOIR = 3;

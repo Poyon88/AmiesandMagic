@@ -6,7 +6,7 @@
 // familles : le générique (rien à stocker), les couples X/Y, et les capacités à
 // donnée annexe.
 import { describe, expect, it } from "vitest";
-import { buildKeywordInstances, FORGE_TO_GAME_KEYWORD, GAME_TO_FORGE_KEYWORD } from "./keyword-instances";
+import { buildKeywordInstances, grantModesFor, FORGE_TO_GAME_KEYWORD, GAME_TO_FORGE_KEYWORD } from "./keyword-instances";
 import { CREATURE_LABEL_TO_ENGINE_ID } from "@/lib/game/abilities";
 
 describe("buildKeywordInstances — cas générique", () => {
@@ -103,5 +103,25 @@ describe("table libellé ↔ id", () => {
       expect(GAME_TO_FORGE_KEYWORD[id], `id sans libellé : ${id}`).toBeTruthy();
     }
     expect(GAME_TO_FORGE_KEYWORD["ranged"]).toBe("Vol");
+  });
+});
+
+describe("déclencheur d'une capacité conférée par une action", () => {
+  it("propose les déclencheurs d'une capacité à plusieurs moments, sans l'entrée en jeu ni Retard", () => {
+    const modes = grantModesFor("savant");
+    expect(modes).toContain("end_of_turn");
+    expect(modes).not.toContain("delay");
+    expect(modes.every((m) => !m.includes("_in_"))).toBe(true);
+  });
+  it("ne propose rien pour une passive", () => {
+    expect(grantModesFor("taunt")).toEqual([]);
+  });
+  it("le déclencheur crée l'instance sur une action, et n'existe pas sur une unité", () => {
+    const base = { labels: ["Savant"], grantModes: { Savant: "end_of_turn" as const } };
+    expect(buildKeywordInstances({ ...base, isSpellCard: true })).toEqual([{ id: "savant", grantMode: "end_of_turn" }]);
+    expect(buildKeywordInstances({ ...base, isSpellCard: false })).toEqual([]);
+  });
+  it("un déclencheur que la capacité n'accepte pas est écarté", () => {
+    expect(buildKeywordInstances({ labels: ["Provocation"], grantModes: { Provocation: "end_of_turn" }, isSpellCard: true })).toEqual([]);
   });
 });

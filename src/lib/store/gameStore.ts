@@ -455,7 +455,7 @@ export interface CycleEternelEvent {
   entries: CycleEternelEntry[];
   timestamp: number;
   /** Habillage de l'overlay (canal Compagnons) : absent = celui du canal. */
-  variant?: "infestation" | "enterrement" | "eclosion";
+  variant?: "infestation" | "enterrement" | "eclosion" | "destruction";
 }
 
 /** Coût d'EXIL payé : X cartes retirées du dessus d'un deck. Elles ne rejoignent
@@ -2741,7 +2741,9 @@ export const useGameStore = create<GameStore>((set, get) => {
     const enterrementEntries: CycleEternelEntry[] = rawEnterrement.flatMap((e) =>
       e.cards.map((card) => ({ card, ownerIsLocal: e.ownerId === localPlayerId })));
     const enterrementEvent: CycleEternelEvent | null = enterrementEntries.length > 0
-      ? { entries: enterrementEntries, timestamp: Date.now(), variant: "enterrement" }
+      // « Détruite » seulement si TOUTES les cartes le sont : mêlées à un
+      // Enterrement de la même action, elles gardent son habillage.
+      ? { entries: enterrementEntries, timestamp: Date.now(), variant: rawEnterrement.every((e) => e.variant === "destruction") ? "destruction" : "enterrement" }
       : null;
 
     // ÉCLOSION : copies d'Infestation piochées et posées d'office en jeu.

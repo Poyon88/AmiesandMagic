@@ -2713,6 +2713,18 @@
     "mark_all_read": "全部標示為已讀",
     "no_notifications": "沒有通知",
     "see_auction": "查看拍賣",
+    "gift_title": "給你的一封信",
+    "gift_received": "你獲得了",
+    "gift_tickets": "{count, plural, one {# 張錦標賽門票} other {# 張錦標賽門票}}",
+    "gift_kind_card": "卡牌",
+    "gift_kind_hero": "英雄",
+    "gift_kind_board": "戰場",
+    "gift_kind_card_back": "卡背",
+    "gift_signature": "Armies of Legends 團隊",
+    "gift_close": "關閉",
+    "gift_next": "下一封信",
+    "gift_notif_title": "給你的一封信",
+    "gift_notif_body": "團隊給你寫了一封信，點開即可閱讀。",
     "rotate_device": "請旋轉你的手機",
     "rotate_device_hint": "傳奇軍團 需以橫向模式進行遊戲。請將裝置橫放以繼續。",
     "home": "首頁"
@@ -2988,6 +3000,8 @@
     "mode_title_low_hp": "當你的英雄生命值降到 15 以下時（僅限一次）",
     "mode_title_wound": "受傷:受到傷害但未死亡時(每次受傷)",
     "grant_scope_target": "賦予指定的生物",
+    "grant_mode_title": "當獲得此能力的單位觸發該能力時",
+    "grant_mode_none": "觸發條件:無",
     "grant_scope_all_allies": "賦予所有友方單位",
     "required_caps": "必需",
     "transformation_token": "轉化代幣",
@@ -3473,7 +3487,8 @@
     "turn_banner_mine": "輪到你了",
     "turn_banner_theirs": "對手回合",
     "end_victory": "勝利",
-    "end_defeat": "敗北"
+    "end_defeat": "敗北",
+    "deck_destroyed_caption": "💀 已摧毀"
   },
   "tutorial": {
     "page_eyebrow": "學習決鬥的藝術",
@@ -4000,6 +4015,7 @@
     "sub_item_hero": "英雄",
     "sub_item_board": "戰場",
     "sub_item_card_back": "卡背",
+    "sub_line_edition": "本月精選版:限量英雄、牌桌與卡背,僅限本月訂閱者獲得,絕不再次發放。",
     "sub_line_tickets": "{count, plural, other {# 張錦標賽門票}}。",
     "sub_line_gold": "{gold} <coin></coin>(訂閱每連續滿一季，此數量將增加 +{step})",
     "sub_price": "每月 {price}",
@@ -4022,8 +4038,7 @@
     "pack_gold_pack_xl": "寶箱",
     "pack_ticket_pack_s": "單張門票",
     "pack_ticket_pack_m": "5 張套票",
-    "pack_ticket_pack_l": "12 張套票",
-    "sub_line_edition": "本月精選版:限量英雄、牌桌與卡背,僅限本月訂閱者獲得,絕不再次發放。"
+    "pack_ticket_pack_l": "12 張套票"
   },
   "account": {
     "eyebrow": "帳號",

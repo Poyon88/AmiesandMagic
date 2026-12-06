@@ -30,7 +30,7 @@ import TokenCascadePicker from "@/components/admin/TokenCascadePicker";
 import { SPELL_KEYWORDS, ALL_SPELL_KEYWORDS, SPELL_KEYWORD_LABELS } from "@/lib/game/spell-keywords";
 import { ALL_KEYWORDS, KEYWORD_LABELS } from "@/lib/game/keyword-labels";
 import { ABILITIES, abilityIconKeys, COUT_OPTIONNEL, creatureEngineId, RANDOM_X_ABILITY_IDS, XY_ABILITY_IDS, isItemAuthorable, isTokenAuthorable, tokenRequiresMode, TOKEN_FIRING_MODES, type AbilityDef } from "@/lib/game/abilities";
-import { FORGE_TO_GAME_KEYWORD, GAME_TO_FORGE_KEYWORD, buildKeywordInstances } from "@/lib/card-forge/keyword-instances";
+import { FORGE_TO_GAME_KEYWORD, GAME_TO_FORGE_KEYWORD, LIBELLE_MODE_DON, buildKeywordInstances, grantModesFor } from "@/lib/card-forge/keyword-instances";
 import { movePowerUnified, unifiedPowerList } from "@/lib/card-forge/power-order";
 import { positionAfterExisting } from "@/lib/game/composed-position";
 import { describeComposedCap } from "@/lib/game/composed-display";
@@ -1885,6 +1885,9 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
   // Missing entry = "target" (single allied creature); "all_allies" = every
   // allied creature on cast. Saved into card.keyword_instances.grantScope.
   const [keywordGrantScope, setKeywordGrantScope] = useState<Record<string, "all_allies">>({});
+  // ACTION : déclencheur que la capacité conférée prendra chez l'unité qui la
+  // reçoit (keyword_instances.grantMode), par libellé forge.
+  const [keywordGrantMode, setKeywordGrantMode] = useState<Record<string, KeywordMode>>({});
   // Unité : portée « toutes » d'une capacité CIBLÉE (libellé forge → portée).
   // Absente = une cible. Persistée dans keyword_instances[i].targetScope.
   const [keywordTargetScope, setKeywordTargetScope] = useState<Record<string, TargetScope>>({});
@@ -2017,6 +2020,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
       yValues: keywordYValues,
       modes: keywordModes,
       grantScopes: keywordGrantScope,
+      grantModes: keywordGrantMode,
       targetScopes: keywordTargetScope,
       recipients: porteStats ? keywordRecipient : {},
       isSpellCard,
@@ -2638,6 +2642,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
     setKeywordXValues({});
     setKeywordModes({}); setKeywordSingulier({}); setKeywordDelay({}); setKeywordRandomX({}); setKeywordMinX({});
     setKeywordGrantScope({});
+    setKeywordGrantMode({});
     setKeywordTargetScope({});
     setKeywordRecipient({});
     setSpellKeywords([]);
@@ -2791,6 +2796,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
         yValues: keywordYValues,
         modes: keywordModes,
         grantScopes: keywordGrantScope,
+        grantModes: keywordGrantMode,
         targetScopes: keywordTargetScope,
         recipients: porteStats ? keywordRecipient : {},
         isSpellCard,
@@ -2925,7 +2931,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
     } finally {
       setSaving(false);
     }
-  }, [cardImages, type, spellKeywords, spellEffectsData, convocationTokenId, convocationTokens, cardSetId, cardYear, cardMonth, lycanthropieTokenId, entraideRace, sfxPlayFile, sfxDeathFile, sfxExileFile, keywordModes, keywordSingulier, keywordDelay, keywordRandomX, keywordMinX, keywordGrantScope, keywordTargetScope, keywordRecipient, keywordYValues, afY, rfY, glY, dcY, dcRandomY, fdaY, invocCosts, invocRace, invocFaction, compagnonsCardIds, tuteurCardIds, transformationCardIds, composedCaps, conferAbilityId, conferX, conferY, inventionPart, declenchementTriggers, neutraliseAbilityId, resetCardForm]);
+  }, [cardImages, type, spellKeywords, spellEffectsData, convocationTokenId, convocationTokens, cardSetId, cardYear, cardMonth, lycanthropieTokenId, entraideRace, sfxPlayFile, sfxDeathFile, sfxExileFile, keywordModes, keywordSingulier, keywordDelay, keywordRandomX, keywordMinX, keywordGrantScope, keywordGrantMode, keywordTargetScope, keywordRecipient, keywordYValues, afY, rfY, glY, dcY, dcRandomY, fdaY, invocCosts, invocRace, invocFaction, compagnonsCardIds, tuteurCardIds, transformationCardIds, composedCaps, conferAbilityId, conferX, conferY, inventionPart, declenchementTriggers, neutraliseAbilityId, resetCardForm]);
 
   const [generatingImage, setGeneratingImage] = useState(false);
   // Modèle d'image IMPOSÉ pour comparer deux rendus sur la même carte. Vide =
@@ -4229,6 +4235,24 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                             {/* Grant-scope picker — spells only. ◯ = créature
                                 ciblée (blanc), ⦿ = toutes les unités alliées
                                 (vert). Drives the green/white icon on the card. */}
+                            {/* Déclencheur que la capacité conférée prendra CHEZ
+                                L'UNITÉ qui la reçoit — actions seulement, et
+                                seulement si la capacité en accepte plusieurs. */}
+                            {selected && !porteStats && grantModesFor(FORGE_TO_GAME_KEYWORD[id] ?? "").length > 0 && (
+                              <select
+                                value={keywordGrantMode[id] ?? ""}
+                                title={tf('grant_mode_title')}
+                                onChange={(e) => setKeywordGrantMode(prev => {
+                                  const next = { ...prev };
+                                  if (e.target.value) next[id] = e.target.value as KeywordMode; else delete next[id];
+                                  return next;
+                                })}
+                                style={{ marginLeft: 4, fontSize: 9, padding: "1px 3px", borderRadius: 3, border: `1px solid ${keywordGrantMode[id] ? "#27ae60" : "#bbb"}`, background: "#fff", color: "#333", maxWidth: 130 }}
+                              >
+                                <option value="">{tf('grant_mode_none')}</option>
+                                {grantModesFor(FORGE_TO_GAME_KEYWORD[id] ?? "").map((m) => <option key={m} value={m}>{LIBELLE_MODE_DON[m] ?? m}</option>)}
+                              </select>
+                            )}
                             {selected && !porteStats && (
                               <div style={{ display: "inline-flex", gap: 2, marginLeft: 4 }}>
                                 {([["target", "◯", "#888", tf('grant_scope_target')], ["all_allies", "⦿", "#27ae60", tf('grant_scope_all_allies')]] as const).map(([val, sym, color, title]) => {

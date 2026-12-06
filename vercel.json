@@ -11,6 +11,10 @@
     {
       "path": "/api/cron/subscription-edition-check",
       "schedule": "0 5 * * *"
+    },
+    {
+      "path": "/api/cron/envois-programmes",
+      "schedule": "30 5 * * *"
     }
   ]
 }

@@ -2713,6 +2713,18 @@
     "mark_all_read": "Alle als gelesen markieren",
     "no_notifications": "Keine Benachrichtigungen",
     "see_auction": "Auktion ansehen",
+    "gift_title": "Eine Nachricht für dich",
+    "gift_received": "Du hast erhalten",
+    "gift_tickets": "{count, plural, one {# Turnierticket} other {# Turniertickets}}",
+    "gift_kind_card": "Karte",
+    "gift_kind_hero": "Held",
+    "gift_kind_board": "Spielfeld",
+    "gift_kind_card_back": "Kartenrückseite",
+    "gift_signature": "Das Armies of Legends-Team",
+    "gift_close": "Schließen",
+    "gift_next": "Nächste Nachricht",
+    "gift_notif_title": "Eine Nachricht für dich",
+    "gift_notif_body": "Das Team hat dir geschrieben. Öffne die Nachricht, um sie zu lesen.",
     "rotate_device": "Gerät drehen",
     "rotate_device_hint": "Armies of Legends wird im Querformat gespielt. Drehen Sie Ihr Gerät horizontal, um fortzufahren.",
     "home": "Startseite"
@@ -2988,6 +3000,8 @@
     "mode_title_low_hp": "Wenn Ihr Held unter 15 LP fällt (nur einmal)",
     "mode_title_wound": "Verwundung: wenn sie Schaden erleidet, ohne zu sterben (bei jeder Verwundung)",
     "grant_scope_target": "Dem Zielgeschöpf verliehen",
+    "grant_mode_title": "Wann die Fähigkeit bei der Einheit ausgelöst wird, die sie erhält",
+    "grant_mode_none": "Auslöser: keiner",
     "grant_scope_all_allies": "Allen verbündeten Einheiten verliehen",
     "required_caps": "Erforderlich",
     "transformation_token": "TRANSFORMATIONS-TOKEN",
@@ -3473,7 +3487,8 @@
     "turn_banner_mine": "Du bist am Zug",
     "turn_banner_theirs": "Gegnerischer Zug",
     "end_victory": "Sieg",
-    "end_defeat": "Niederlage"
+    "end_defeat": "Niederlage",
+    "deck_destroyed_caption": "💀 Zerstört"
   },
   "tutorial": {
     "page_eyebrow": "Lerne die Kunst des Duells",
@@ -4000,6 +4015,7 @@
     "sub_item_hero": "Held",
     "sub_item_board": "Spielbrett",
     "sub_item_card_back": "Kartenrücken",
+    "sub_line_edition": "Die Edition des Monats: ein Held, ein Spielfeld und ein Kartenrücken in limitierter Auflage – exklusiv für die Abonnenten dieses Monats und nie wieder erhältlich.",
     "sub_line_tickets": "{count, plural, one {# Turnierticket} other {# Turniertickets}}.",
     "sub_line_gold": "{gold} <coin></coin> (dieser Betrag erhöht sich für jedes ununterbrochene Abonnementquartal um +{step}).",
     "sub_price": "{price} pro Monat",
@@ -4022,8 +4038,7 @@
     "pack_gold_pack_xl": "Truhe",
     "pack_ticket_pack_s": "Einzelticket",
     "pack_ticket_pack_m": "5er-Block",
-    "pack_ticket_pack_l": "12er-Block",
-    "sub_line_edition": "Die Edition des Monats: ein Held, ein Spielfeld und ein Kartenrücken in limitierter Auflage – exklusiv für die Abonnenten dieses Monats und nie wieder erhältlich."
+    "pack_ticket_pack_l": "12er-Block"
   },
   "account": {
     "eyebrow": "Konto",

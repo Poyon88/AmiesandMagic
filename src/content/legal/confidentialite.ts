@@ -13,6 +13,10 @@ import { CNPD, DATE_MISE_A_JOUR, EDITEUR, SERVICE } from "./editeur";
 //     tickets), enchères, parties (match_actions, match_mulligans, résultats) ;
 //   - retours joueurs : fils, messages, captures (bucket privé), triés par
 //     l'API d'Anthropic (src/lib/feedback/agent.ts) ;
+//   - envois de l'équipe (2026-12-06) : mot et récompense remis à des joueurs
+//     (reward_sends, reward_send_recipients). L'API d'Anthropic ne reçoit que
+//     la phrase de sélection et le texte du mot, écrits par l'admin — aucune
+//     donnée de joueur (src/lib/envois/ia.ts, src/lib/envois/message.ts) ;
 //   - anti-robot : Cloudflare Turnstile sur inscription, connexion et
 //     réinitialisation ; emails : Supabase Auth via le SMTP de Resend ;
 //   - diagnostic technique : Sentry, ajouté le 2026-12-04 (organisation en
@@ -158,6 +162,11 @@ export const CONFIDENTIALITE: LegalDocument = {
           `jointes lui sont transmis à cette seule fin. Les réponses qui concernent votre ` +
           `Compte, un paiement, une réclamation, la modération ou une question juridique ` +
           `sont relues par une personne avant de vous être envoyées.`,
+        `Lorsque notre équipe vous adresse un mot accompagnant une récompense, ce mot peut ` +
+          `être rédigé et traduit avec l'aide du même prestataire, et la description du ` +
+          `groupe de joueurs visé peut lui être soumise pour être convertie en critères. ` +
+          `Seuls ces textes, écrits par notre équipe, lui sont transmis : ni votre pseudo ` +
+          `ni aucune donnée de votre Compte ne lui sont envoyés à cette occasion.`,
         `Aucune décision produisant des effets juridiques ou vous affectant de manière ` +
           `significative — sanction, fermeture de Compte, refus de remboursement — n'est ` +
           `prise sur le seul fondement d'un traitement automatisé.`,
@@ -184,7 +193,8 @@ export const CONFIDENTIALITE: LegalDocument = {
         `Cloudflare (Cloudflare, Inc.) : vérification anti-robot Turnstile lors de ` +
           `l'inscription, de la connexion et de la réinitialisation du mot de passe.`,
         `Resend (Resend, Inc.) : envoi des emails du Service.`,
-        `Anthropic : tri assisté des retours des joueurs, décrit à la section précédente.`,
+        `Anthropic : tri assisté des retours des joueurs, aide à la rédaction et à la ` +
+          `traduction des mots de l'équipe, décrits à la section précédente.`,
       ],
       after: [
         `Google et Discord n'interviennent que si vous choisissez de vous connecter par ` +
