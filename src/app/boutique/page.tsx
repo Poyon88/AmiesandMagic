@@ -5,6 +5,7 @@ import FactionShop from "@/components/payments/FactionShop";
 import SubscriptionOffer, { type SubscriptionOfferData } from "@/components/payments/SubscriptionOffer";
 import { publicGoldPacks, SUBSCRIPTION, subscriptionGoldFor } from "@/lib/payments/config";
 import { editionMonth, liveSubscription, publishedEdition } from "@/lib/payments/subscription";
+import { mapHeroRow, type HeroRow } from "@/lib/game/match-setup";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import PageChrome from "@/components/shared/PageChrome";
 
@@ -20,14 +21,14 @@ async function offreAbonnement(supabase: SupabaseClient): Promise<SubscriptionOf
 
   const [hero, board, back] = await Promise.all([
     edition.hero_id == null ? null
-      : supabase.from("heroes").select("name, thumbnail_url").eq("id", edition.hero_id).maybeSingle(),
+      : supabase.from("heroes").select("*").eq("id", edition.hero_id).maybeSingle(),
     edition.board_id == null ? null
       : supabase.from("game_boards").select("name, image_url").eq("id", edition.board_id).maybeSingle(),
     edition.card_back_id == null ? null
       : supabase.from("card_backs").select("name, image_url").eq("id", edition.card_back_id).maybeSingle(),
   ]);
   const items: SubscriptionOfferData["items"] = [];
-  if (hero?.data) items.push({ kind: "hero", name: hero.data.name, image: hero.data.thumbnail_url ?? null });
+  if (hero?.data) items.push({ kind: "hero", name: hero.data.name, image: hero.data.thumbnail_url ?? null, hero: mapHeroRow(hero.data as HeroRow) ?? undefined });
   if (board?.data) items.push({ kind: "board", name: board.data.name, image: board.data.image_url ?? null });
   if (back?.data) items.push({ kind: "card_back", name: back.data.name, image: back.data.image_url ?? null });
 

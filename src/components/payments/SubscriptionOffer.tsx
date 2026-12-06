@@ -17,6 +17,8 @@ import { GeoNotice, useGeo } from "@/components/shared/GeoProvider";
 import AdultConfirm from "@/components/shared/AdultConfirm";
 import WithdrawalWaiverConfirm from "@/components/shared/WithdrawalWaiverConfirm";
 import { useVocab } from "@/i18n/useVocab";
+import HeroPowerDescriptionOverlay from "@/components/game/HeroPowerDescriptionOverlay";
+import type { HeroDefinition } from "@/lib/game/types";
 
 export interface SubscriptionOfferData {
   priceCents: number;
@@ -26,7 +28,9 @@ export interface SubscriptionOfferData {
   /** Clé du mois (AAAA-MM-01) et contenu de l'édition publiée. */
   month: string;
   faction: string | null;
-  items: { kind: "hero" | "board" | "card_back"; name: string; image: string | null }[];
+  /** `hero` : la définition complète du héros de l'édition, pour montrer son
+   *  pouvoir au clic droit (ou au toucher) sur sa vignette. */
+  items: { kind: "hero" | "board" | "card_back"; name: string; image: string | null; hero?: HeroDefinition }[];
 }
 
 export default function SubscriptionOffer({ offer, subscribed }: { offer: SubscriptionOfferData; subscribed: boolean }) {
@@ -40,6 +44,7 @@ export default function SubscriptionOffer({ offer, subscribed }: { offer: Subscr
   const [error, setError] = useState<string | null>(null);
   const [accord, setAccord] = useState(false);
   const [majorite, setMajorite] = useState<number | null>(null);
+  const [pouvoir, setPouvoir] = useState<HeroDefinition | null>(null);
 
   const euros = new Intl.NumberFormat(locale, { style: "currency", currency: "EUR", numberingSystem: "latn" })
     .format(offer.priceCents / 100);
@@ -80,15 +85,25 @@ export default function SubscriptionOffer({ offer, subscribed }: { offer: Subscr
       </AmHeading>
 
       <AmPanel corners className="mt-10 p-6 md:p-8">
-        <p className="text-center font-display text-sm uppercase tracking-[0.24em] text-am-arcane-bright/80">
+        <p className="text-center font-display text-lg font-bold uppercase tracking-[0.12em] text-am-ink md:text-xl">
           {t("sub_edition", { month: mois })}
-          {offer.faction ? ` · ${vocab.factionName(offer.faction)}` : ""}
+          {offer.faction && (
+            <>
+              <span className="text-am-ink-faint"> · </span>
+              <span className="text-am-ember">{vocab.factionName(offer.faction)}</span>
+            </>
+          )}
         </p>
 
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
           {offer.items.map((item) => (
             <div key={item.kind} className="flex flex-col items-center gap-3 text-center">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-am-gold/25 bg-am-bg-2">
+              <div
+                className={`relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-am-gold/25 bg-am-bg-2${item.hero ? " cursor-help" : ""}`}
+                // Clic droit à la souris ; simple toucher sur tablette, où il n'existe pas.
+                onContextMenu={item.hero ? (e) => { e.preventDefault(); setPouvoir(item.hero ?? null); } : undefined}
+                onClick={item.hero ? () => setPouvoir(item.hero ?? null) : undefined}
+              >
                 {item.image && (
                   <Image src={item.image} alt="" fill unoptimized sizes="(min-width: 640px) 300px, 100vw" className="object-cover" />
                 )}
@@ -126,6 +141,7 @@ export default function SubscriptionOffer({ offer, subscribed }: { offer: Subscr
         <p className="mt-8 text-center text-xs text-am-ink-3">{t("sub_note")}</p>
       </AmPanel>
 
+      {pouvoir && <HeroPowerDescriptionOverlay heroDef={pouvoir} onClose={() => setPouvoir(null)} />}
       {accord && (
         <WithdrawalWaiverConfirm
           onCancel={() => setAccord(false)}
