@@ -1051,7 +1051,19 @@
         "appel_any": "mette in gioco la prima unità del tuo mazzo",
         "appel_item_any": "mette in gioco il primo oggetto del tuo mazzo",
         "dechainement_any": "gioca {x} azioni casuali",
-        "dechainement_one_any": "gioca un'azione casuale"
+        "dechainement_one_any": "gioca un'azione casuale",
+        "discard_self_filtered_one": "scartate {x} carta{filter} a caso",
+        "discard_self_filtered_many": "scartate {x} carte{filter} a caso",
+        "discard_self_one": "scartate {x} carta a caso",
+        "discard_self_many": "scartate {x} carte a caso",
+        "discard_active_filtered_one": "il giocatore attivo scarta {x} carta{filter} a caso",
+        "discard_active_filtered_many": "il giocatore attivo scarta {x} carte{filter} a caso",
+        "discard_active_one": "il giocatore attivo scarta {x} carta a caso",
+        "discard_active_many": "il giocatore attivo scarta {x} carte a caso",
+        "discard_both_filtered_one": "ogni giocatore scarta {x} carta{filter} a caso",
+        "discard_both_filtered_many": "ogni giocatore scarta {x} carte{filter} a caso",
+        "discard_both_one": "ogni giocatore scarta {x} carta a caso",
+        "discard_both_many": "ogni giocatore scarta {x} carte a caso"
       },
       "siphon": {
         "heal": "e cura il tuo eroe di {x} PV",
@@ -3261,7 +3273,12 @@
     "retard_spell_title": "Ritardo: l'effetto si attiva all'inizio dell'X-esimo turno successivo di chi lo lancia, con bersaglio scelto in quel momento",
     "label_retard": "Ritardo",
     "trigger_on_end_of_turn_in_graveyard": "A fine turno, finché è nel cimitero",
-    "content_enterrement": "Sepoltura (mazzo → cimitero, filtrabile)"
+    "content_enterrement": "Sepoltura (mazzo → cimitero, filtrabile)",
+    "label_discard_victim": "GIOCATORE BERSAGLIO",
+    "discard_victim_opponent": "Avversario",
+    "discard_victim_self": "Tu (proprietario della carta)",
+    "discard_victim_active": "Giocatore attivo (quello di turno)",
+    "discard_victim_both": "Entrambi i giocatori (X carte ciascuno)"
   },
   "game": {
     "hero_power_grant": "Conferisce {kw} a una creatura",
@@ -3592,6 +3609,8 @@
     "board_other_clan": "Questo tabellone è riservato ai mazzi del clan {clan}.",
     "boards_other_clans": "I tabelloni di un clan diverso da quello del mazzo non vengono proposti.",
     "no_card_back_available": "Nessun retro disponibile.",
+    "card_back_other_clan": "Questo dorso di carta è riservato ai mazzi del clan {clan}.",
+    "card_backs_other_clans": "I dorsi di un clan diverso da quello del mazzo non sono disponibili.",
     "format_number": "Formato {id}",
     "no_format": "Senza formato",
     "compose_your_army": "Componi il tuo esercito",
@@ -3637,9 +3656,7 @@
     "unplayable_badge": "{count} carta/e mancante/i",
     "items_badge": "Contiene {count, plural, one {# oggetto} other {# oggetti}} — da rimuovere",
     "unplayable_reason": "Questo mazzo contiene carte di fazione/i che non possiedi più: {factions}. Rimane intatto — recupera la fazione per rigiocarlo.",
-    "unplayable_rebuy": "Recupera nel negozio",
-    "card_back_other_clan": "Questo dorso di carta è riservato ai mazzi del clan {clan}.",
-    "card_backs_other_clans": "I dorsi di un clan diverso da quello del mazzo non sono disponibili."
+    "unplayable_rebuy": "Recupera nel negozio"
   },
   "cardBacks": {
     "eyebrow": "Mostra il tuo stile",

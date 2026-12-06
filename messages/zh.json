@@ -1051,7 +1051,19 @@
         "appel_any": "将你牌库中的首个单位置入场上",
         "appel_item_any": "将你牌库中的首个物品置入场上",
         "dechainement_any": "打出{x}张随机行动牌",
-        "dechainement_one_any": "打出一张随机行动牌"
+        "dechainement_one_any": "打出一张随机行动牌",
+        "discard_self_filtered_one": "随机弃掉{x}张{filter}牌",
+        "discard_self_filtered_many": "随机弃掉{x}张{filter}牌",
+        "discard_self_one": "随机弃掉{x}张牌",
+        "discard_self_many": "随机弃掉{x}张牌",
+        "discard_active_filtered_one": "当前玩家随机弃掉{x}张{filter}牌",
+        "discard_active_filtered_many": "当前玩家随机弃掉{x}张{filter}牌",
+        "discard_active_one": "当前玩家随机弃掉{x}张牌",
+        "discard_active_many": "当前玩家随机弃掉{x}张牌",
+        "discard_both_filtered_one": "每位玩家随机弃掉{x}张{filter}牌",
+        "discard_both_filtered_many": "每位玩家随机弃掉{x}张{filter}牌",
+        "discard_both_one": "每位玩家随机弃掉{x}张牌",
+        "discard_both_many": "每位玩家随机弃掉{x}张牌"
       },
       "siphon": {
         "heal": "并为你的英雄恢复{x}点生命值",
@@ -3261,7 +3273,12 @@
     "retard_spell_title": "延迟：效果在施放者之后第 X 个回合开始时触发，目标在那时选择",
     "label_retard": "延迟",
     "trigger_on_end_of_turn_in_graveyard": "回合结束时，只要仍在墓地中",
-    "content_enterrement": "埋葬（牌库→墓地，可筛选）"
+    "content_enterrement": "埋葬（牌库→墓地，可筛选）",
+    "label_discard_victim": "目标玩家",
+    "discard_victim_opponent": "对手",
+    "discard_victim_self": "你(卡牌持有者)",
+    "discard_victim_active": "当前玩家(当前回合的玩家)",
+    "discard_victim_both": "双方玩家(各X张牌)"
   },
   "game": {
     "hero_power_grant": "赋予一个生物{kw}",
@@ -3592,6 +3609,8 @@
     "board_other_clan": "该战场仅限{clan}的卡组使用。",
     "boards_other_clans": "不会提供与卡组所属氏族不同的其他氏族的战场。",
     "no_card_back_available": "暂无可用卡背。",
+    "card_back_other_clan": "此卡背仅限{clan}的卡组使用。",
+    "card_backs_other_clans": "不提供与卡组所属氏族不同的其他氏族卡背。",
     "format_number": "赛制 {id}",
     "no_format": "无赛制",
     "compose_your_army": "组建你的军队",
@@ -3637,9 +3656,7 @@
     "unplayable_badge": "缺少 {count} 张卡牌",
     "items_badge": "包含{count, plural, one {# 个物品} other {# 个物品}} — 待移除",
     "unplayable_reason": "此卡组包含你已不再拥有的阵营卡牌：{factions}。卡组保持完整——重新获得该阵营即可继续使用。",
-    "unplayable_rebuy": "前往商店购买",
-    "card_back_other_clan": "此卡背仅限{clan}的卡组使用。",
-    "card_backs_other_clans": "不提供与卡组所属氏族不同的其他氏族卡背。"
+    "unplayable_rebuy": "前往商店购买"
   },
   "cardBacks": {
     "eyebrow": "展示你的风格",

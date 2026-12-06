@@ -687,7 +687,7 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 
 **Défausse ciblée et Pillage X**
 - Pillage X fait défausser X cartes au hasard de la main adverse vers son cimetière ; si la main compte moins de X cartes, elle est entièrement défaussée.
-- Un effet de défausse frappe toujours la main de l'adversaire, jamais celle de celui qui le joue.
+- Un effet de défausse frappe la main de l'adversaire, sauf si la carte désigne un autre joueur : « défaussez » vise celui qui la joue, « le joueur actif » celui dont c'est le tour quand l'effet se résout, « chaque joueur » les deux — X cartes chacun, le joueur actif d'abord.
 - Quand un effet de défausse précise un type de carte ou un coût minimum (borne incluse), seules les cartes qui y répondent peuvent être défaussées ; s'il n'y en a aucune, rien n'est défaussé.
 
 **Dévoration**

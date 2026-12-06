@@ -4,12 +4,12 @@ import { describe, expect, it } from "vitest";
 import { applyAction } from "./engine";
 import { describeComposedCap } from "./composed-display";
 import { mkCard, mkInstance, mkState } from "./test-harness";
-import type { Capability, CardInstance, ComposedPoolFilter, GameState } from "./types";
+import type { Capability, CardInstance, ComposedPoolFilter, DiscardVictim, GameState } from "./types";
 
-function capDefausse(x: number, pool?: ComposedPoolFilter): Capability {
+function capDefausse(x: number, pool?: ComposedPoolFilter, discardVictim?: DiscardVictim, trigger = "spell_resolution"): Capability {
   return {
-    uid: "cx_0", trigger: "spell_resolution", effectKind: "immediate", abilityId: "_composed",
-    composed: { content: "discard", magnitude: { x }, ...(pool ? { pool } : {}) },
+    uid: "cx_0", trigger, effectKind: "immediate", abilityId: "_composed",
+    composed: { content: "discard", magnitude: { x }, ...(pool ? { pool } : {}), ...(discardVictim ? { discardVictim } : {}) },
   } as unknown as Capability;
 }
 
@@ -70,5 +70,64 @@ describe("défausse composée", () => {
   it("annonce le filtre sur la carte", () => {
     const texte = describeComposedCap(capDefausse(2, { cardType: "spell", minCost: 3 }));
     expect(texte.toLowerCase()).toContain("l'adversaire défausse 2 cartes de type action de coût 3 ou plus au hasard");
+  });
+});
+
+describe("défausse composée — joueur visé", () => {
+  function lancerSur(victime: DiscardVictim, x = 1): GameState {
+    const s = mkState();
+    s.players[0].hand = [unite("Alliée 1", 2), unite("Alliée 2", 2)];
+    s.players[1].hand = [unite("Ennemie 1", 2), unite("Ennemie 2", 2)];
+    const carte = mkInstance(mkCard({
+      name: "Le Pillard", card_type: "spell", attack: null, health: null,
+      capabilities: [capDefausse(x, undefined, victime)] as never,
+    }));
+    s.players[0].hand.push(carte);
+    return applyAction(s, { type: "play_card", cardInstanceId: carte.instanceId });
+  }
+  const defaussees = (s: GameState, i: 0 | 1) => s.players[i].graveyard.filter(c => c.card.name !== "Le Pillard").length;
+
+  it("« vous » : le lanceur défausse, l'adversaire garde sa main", () => {
+    const s = lancerSur("self");
+    expect(defaussees(s, 0)).toBe(1);
+    expect(s.players[1].hand).toHaveLength(2);
+  });
+
+  it("« joueur actif » pendant son propre tour : le lanceur défausse", () => {
+    const s = lancerSur("active");
+    expect(defaussees(s, 0)).toBe(1);
+    expect(s.players[1].hand).toHaveLength(2);
+  });
+
+  it("« les deux » : X cartes CHACUN", () => {
+    const s = lancerSur("both", 2);
+    expect(defaussees(s, 0)).toBe(2);
+    expect(defaussees(s, 1)).toBe(2);
+  });
+
+  it("« joueur actif » sur un râle déclenché au tour ADVERSE : l'adversaire du porteur défausse", () => {
+    const s = mkState();
+    // Le porteur appartient au joueur 1 ; c'est le tour du joueur 0, qui le tue.
+    const porteur = mkInstance(mkCard({
+      name: "Porteur", attack: 0, health: 1,
+      capabilities: [capDefausse(1, undefined, "active", "on_death")] as never,
+    }));
+    const tueur = mkInstance(mkCard({ name: "Tueur", attack: 5, health: 5 }));
+    tueur.hasSummoningSickness = false;
+    s.players[1].board = [porteur];
+    s.players[0].board = [tueur];
+    s.players[0].hand = [unite("Main active", 2)];
+    s.players[1].hand = [unite("Main du porteur", 2)];
+    const apres = applyAction(s, { type: "attack", attackerInstanceId: tueur.instanceId, targetInstanceId: porteur.instanceId });
+    expect(noms(apres.players[0].graveyard)).toEqual(["Main active"]);
+    expect(apres.players[1].hand).toHaveLength(1);
+  });
+
+  it.each([
+    ["self", "défaussez 1 carte au hasard"],
+    ["active", "le joueur actif défausse 1 carte au hasard"],
+    ["both", "chaque joueur défausse 1 carte au hasard"],
+  ] as const)("annonce le joueur visé (%s)", (victime, attendu) => {
+    expect(describeComposedCap(capDefausse(1, undefined, victime)).toLowerCase()).toContain(attendu);
   });
 });

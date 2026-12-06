@@ -26,7 +26,7 @@ import { ALL_SPELL_KEYWORDS, SPELL_KEYWORDS, SPELL_KEYWORD_LABELS, SPELL_KEYWORD
 import { buildSpellEffectCatalog, instantiatePreset } from "@/lib/card-forge/spell-effect-catalog";
 import { getAllRaces, FACTIONS, getFactionDisplayName } from "@/lib/card-engine/constants";
 import { MAX_MANA } from "@/lib/game/constants";
-import type { CardType, Capability, ComposedEffect, ComposedEffectContent, ComposedPoolFilter, CapabilityTrigger, SpellKeywordId, SpellKeywordInstance, TargetSpec, TokenTemplate } from "@/lib/game/types";
+import type { CardType, Capability, ComposedEffect, ComposedEffectContent, ComposedPoolFilter, CapabilityTrigger, DiscardVictim, SpellKeywordId, SpellKeywordInstance, TargetSpec, TokenTemplate } from "@/lib/game/types";
 import { BENEFICIAIRE_REGLABLE, porteeValide, spellScopes, zonesDeCible } from "@/lib/game/target-scope";
 import type { TargetScope } from "@/lib/game/types";
 import MachinePartEditor from "./MachinePartEditor";
@@ -59,7 +59,7 @@ const COMPOSED_CONTENTS: { v: ComposedEffectContent; l: string; target: "none" |
   // pool (race / faction / clan / mot-clé) et le plafond X (0 = sans) → main.
   { v: "appel_supreme", l: "Appel Suprême (deck → main, la plus chère, filtres)", target: "none" },
   { v: "draw_cards", l: "Piocher", target: "none" },
-  { v: "discard", l: "Défausser (adversaire)", target: "none" },
+  { v: "discard", l: "Défausser (Pillage)", target: "none" },
   { v: "summon_token", l: "Invoquer un token", target: "none" },
   { v: "gain_mana", l: "Gagner du mana", target: "none" },
   { v: "exhumation", l: "Ressusciter (cimetière)", target: "unit" },
@@ -853,6 +853,8 @@ export default function ComposedEffectsEditor({
                   // pool en silence, sans case à l'écran pour s'en apercevoir.
                   pool: POOL_CONTENTS.has(v) ? poolSansTypeHorsPerimetre(eff.pool, v)
                     : undefined,
+                  // Le joueur visé n'a de sens que pour la défausse.
+                  discardVictim: v === "discard" ? eff.discardVictim : undefined,
                   // Le token ne survit qu'entre contenus qui en portent un.
                   tokenId: v === "summon_token" || (v === "grant_keyword" && TOKEN_GRANT_IDS.has(eff.grantAbilityId ?? "")) ? eff.tokenId : undefined,
                   // Idem pour la carte désignée d'une Invocation.
@@ -1117,6 +1119,13 @@ export default function ComposedEffectsEditor({
 
                   {eff.content === "discard" && (
                     <>
+                      <span style={labelStyle}>{tr('label_discard_victim')}</span>
+                      {sel<DiscardVictim>(eff.discardVictim ?? "opponent", [
+                        { v: "opponent", l: tr('discard_victim_opponent') },
+                        { v: "self", l: tr('discard_victim_self') },
+                        { v: "active", l: tr('discard_victim_active') },
+                        { v: "both", l: tr('discard_victim_both') },
+                      ], (v) => patchEffect(idx, { discardVictim: v === "opponent" ? undefined : v }))}
                       <span style={labelStyle}>{tr('label_pool_min_cost')}</span>
                       {numInput(eff.pool?.minCost ?? 0, (n) => patchPool(idx, { minCost: n || undefined }))}
                     </>

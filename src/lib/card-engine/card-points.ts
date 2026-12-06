@@ -150,6 +150,17 @@ function termesNommes(b: Bareme, cap: Capability, ligneForcee?: string, multExte
 
 const DEGATS_REPARTIS = new Set(["deal_damage", "siphon", "heal"]);
 
+/** Défausse composée : sa valeur dépend de QUI défausse. Chez l'adversaire
+ *  c'est un gain (+1) ; chez soi, le même montant devient un coût (−1) ;
+ *  « chaque joueur » s'annule. « Joueur actif » ne vaut rien non plus : selon
+ *  le déclencheur il frappe l'un ou l'autre, et le barème ne sait pas à qui le
+ *  tour appartiendra — mieux vaut ne rien créditer que rendre la carte moins
+ *  chère sur une hypothèse. */
+function signeDefausse(c: ComposedEffect): number {
+  if (c.content !== "discard") return 1;
+  return c.discardVictim === "self" ? -1 : c.discardVictim === "active" || c.discardVictim === "both" ? 0 : 1;
+}
+
 function termesComposes(b: Bareme, cap: Capability, c: ComposedEffect): Terme[] {
   const m = c.magnitude ?? {};
   const random = m.randomX === true;
@@ -169,7 +180,8 @@ function termesComposes(b: Bareme, cap: Capability, c: ComposedEffect): Terme[] 
     * (hasard ? b.hasard : 1)
     * (cap.singulier ? b.singulier : 1)
     * multRetard(b, cap.delay)
-    * Math.max(1, c.occurrences ?? 1);
+    * Math.max(1, c.occurrences ?? 1)
+    * signeDefausse(c);
   const ligne = `${c.content}${m.x ? ` ${m.x}` : ""}${t?.count === "all" ? ` (toutes${t && zonesDeCible(t).length > 1 ? `, ${zonesDeCible(t).length} zones` : ""})` : ""} · ${libelleDeclencheur(cap.trigger)}`;
   const out = termesLineaires(`comp.${c.content}`, ligne, mult, xEffectif(m.x, random, m.minX), m.y);
   // Don d'une capacité : le contenu a son socle, plus une part de la valeur de

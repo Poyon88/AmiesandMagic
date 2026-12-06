@@ -1051,7 +1051,19 @@
         "appel_any": "destenizdeki ilk birimi oyuna sokar",
         "appel_item_any": "destenizdeki ilk eşyayı oyuna sokar",
         "dechainement_any": "rastgele {x} aksiyon oynar",
-        "dechainement_one_any": "rastgele bir aksiyon oynar"
+        "dechainement_one_any": "rastgele bir aksiyon oynar",
+        "discard_self_filtered_one": "rastgele {x} kart{filter} at",
+        "discard_self_filtered_many": "rastgele {x} kart{filter} at",
+        "discard_self_one": "rastgele {x} kart at",
+        "discard_self_many": "rastgele {x} kart at",
+        "discard_active_filtered_one": "aktif oyuncu rastgele {x} kart{filter} atar",
+        "discard_active_filtered_many": "aktif oyuncu rastgele {x} kart{filter} atar",
+        "discard_active_one": "aktif oyuncu rastgele {x} kart atar",
+        "discard_active_many": "aktif oyuncu rastgele {x} kart atar",
+        "discard_both_filtered_one": "her oyuncu rastgele {x} kart{filter} atar",
+        "discard_both_filtered_many": "her oyuncu rastgele {x} kart{filter} atar",
+        "discard_both_one": "her oyuncu rastgele {x} kart atar",
+        "discard_both_many": "her oyuncu rastgele {x} kart atar"
       },
       "siphon": {
         "heal": "ve kahramanınızı {x} CP iyileştirir",
@@ -3261,7 +3273,12 @@
     "retard_spell_title": "Gecikme: etki, oynayanın X. sonraki turunun başında tetiklenir; hedef o anda seçilir",
     "label_retard": "Gecikme",
     "trigger_on_end_of_turn_in_graveyard": "Turun sonunda, mezarlıkta olduğu sürece",
-    "content_enterrement": "Gömme (deste → mezarlık, filtrelenebilir)"
+    "content_enterrement": "Gömme (deste → mezarlık, filtrelenebilir)",
+    "label_discard_victim": "HEDEF OYUNCU",
+    "discard_victim_opponent": "Rakip",
+    "discard_victim_self": "Siz (kartın sahibi)",
+    "discard_victim_active": "Aktif oyuncu (sırası olan)",
+    "discard_victim_both": "Her iki oyuncu (her biri X kart)"
   },
   "game": {
     "hero_power_grant": "Bir yaratığa {kw} verir",
@@ -3592,6 +3609,8 @@
     "board_other_clan": "Bu tahta yalnızca {clan} destelerine ayrılmıştır.",
     "boards_other_clans": "Destenin klanından farklı bir klana ait tahtalar sunulmaz.",
     "no_card_back_available": "Kullanılabilir kart arkası yok.",
+    "card_back_other_clan": "Bu kart arkası yalnızca {clan} destelerine özeldir.",
+    "card_backs_other_clans": "Destenin klanından farklı bir klana ait kart arkaları sunulmaz.",
     "format_number": "Format {id}",
     "no_format": "Formatsız",
     "compose_your_army": "Ordunu oluştur",
@@ -3637,9 +3656,7 @@
     "unplayable_badge": "{count} eksik kart",
     "items_badge": "{count, plural, one {# eşya} other {# eşya}} içeriyor — çıkarılmalı",
     "unplayable_reason": "Bu deste artık sahip olmadığınız hiziplere ait kartlar içeriyor: {factions}. Deste olduğu gibi duruyor — tekrar oynamak için hizbi geri alın.",
-    "unplayable_rebuy": "Mağazadan geri al",
-    "card_back_other_clan": "Bu kart arkası yalnızca {clan} destelerine özeldir.",
-    "card_backs_other_clans": "Destenin klanından farklı bir klana ait kart arkaları sunulmaz."
+    "unplayable_rebuy": "Mağazadan geri al"
   },
   "cardBacks": {
     "eyebrow": "Tarzını sergile",

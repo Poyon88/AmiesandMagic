@@ -1051,7 +1051,19 @@
         "appel_any": "wprowadza do gry pierwszą jednostkę z waszej talii",
         "appel_item_any": "wprowadza do gry pierwszy przedmiot z waszej talii",
         "dechainement_any": "zagrywa {x} losowych akcji",
-        "dechainement_one_any": "zagrywa jedną losową akcję"
+        "dechainement_one_any": "zagrywa jedną losową akcję",
+        "discard_self_filtered_one": "odrzuć losowo {x} kartę{filter}",
+        "discard_self_filtered_many": "odrzuć losowo {x} kart{filter}",
+        "discard_self_one": "odrzuć losowo {x} kartę",
+        "discard_self_many": "odrzuć losowo {x} kart",
+        "discard_active_filtered_one": "aktywny gracz odrzuca losowo {x} kartę{filter}",
+        "discard_active_filtered_many": "aktywny gracz odrzuca losowo {x} kart{filter}",
+        "discard_active_one": "aktywny gracz odrzuca losowo {x} kartę",
+        "discard_active_many": "aktywny gracz odrzuca losowo {x} kart",
+        "discard_both_filtered_one": "każdy gracz odrzuca losowo {x} kartę{filter}",
+        "discard_both_filtered_many": "każdy gracz odrzuca losowo {x} kart{filter}",
+        "discard_both_one": "każdy gracz odrzuca losowo {x} kartę",
+        "discard_both_many": "każdy gracz odrzuca losowo {x} kart"
       },
       "siphon": {
         "heal": "i leczy twojego bohatera o {x} PZ",
@@ -3261,7 +3273,12 @@
     "retard_spell_title": "Opóźnienie: efekt wyzwala się na początku X-tej następnej tury zagrywającego, cel wybierany w tym momencie",
     "label_retard": "Opóźnienie",
     "trigger_on_end_of_turn_in_graveyard": "Na koniec tury, dopóki jest na cmentarzu",
-    "content_enterrement": "Pochówek (talia → cmentarz, z filtrem)"
+    "content_enterrement": "Pochówek (talia → cmentarz, z filtrem)",
+    "label_discard_victim": "WYBRANY GRACZ",
+    "discard_victim_opponent": "Przeciwnik",
+    "discard_victim_self": "Ty (właściciel karty)",
+    "discard_victim_active": "Aktywny gracz (ten, którego jest tura)",
+    "discard_victim_both": "Obaj gracze (po X kart każdy)"
   },
   "game": {
     "hero_power_grant": "Nadaje {kw} stworzeniu",
@@ -3592,6 +3609,8 @@
     "board_other_clan": "Ta plansza jest zarezerwowana dla talii klanu {clan}.",
     "boards_other_clans": "Plansze należące do innego klanu niż klan talii nie są dostępne.",
     "no_card_back_available": "Brak dostępnych rewersów.",
+    "card_back_other_clan": "Ten rewers karty jest zarezerwowany dla talii klanu {clan}.",
+    "card_backs_other_clans": "Rewersy należące do innego klanu niż klan talii nie są dostępne.",
     "format_number": "Format {id}",
     "no_format": "Bez formatu",
     "compose_your_army": "Skomponuj swoją armię",
@@ -3637,9 +3656,7 @@
     "unplayable_badge": "Brakujące karty: {count}",
     "items_badge": "Zawiera {count, plural, one {# przedmiot} few {# przedmioty} many {# przedmiotów} other {# przedmiotu}} — do usunięcia",
     "unplayable_reason": "Ta talia zawiera karty frakcji, których już nie posiadasz: {factions}. Pozostaje nienaruszona — odzyskaj frakcję, aby znów nią zagrać.",
-    "unplayable_rebuy": "Odzyskaj w sklepie",
-    "card_back_other_clan": "Ten rewers karty jest zarezerwowany dla talii klanu {clan}.",
-    "card_backs_other_clans": "Rewersy należące do innego klanu niż klan talii nie są dostępne."
+    "unplayable_rebuy": "Odzyskaj w sklepie"
   },
   "cardBacks": {
     "eyebrow": "Pokaż swój styl",

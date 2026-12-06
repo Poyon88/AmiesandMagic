@@ -1051,7 +1051,19 @@
         "appel_any": "bringt die erste Einheit deines Decks ins Spiel",
         "appel_item_any": "bringt den ersten Gegenstand deines Decks ins Spiel",
         "dechainement_any": "spielt {x} zufällige Aktionen",
-        "dechainement_one_any": "spielt eine zufällige Aktion"
+        "dechainement_one_any": "spielt eine zufällige Aktion",
+        "discard_self_filtered_one": "werft {x} zufällige Karte{filter} ab",
+        "discard_self_filtered_many": "werft {x} zufällige Karten{filter} ab",
+        "discard_self_one": "werft {x} zufällige Karte ab",
+        "discard_self_many": "werft {x} zufällige Karten ab",
+        "discard_active_filtered_one": "der aktive Spieler wirft {x} zufällige Karte{filter} ab",
+        "discard_active_filtered_many": "der aktive Spieler wirft {x} zufällige Karten{filter} ab",
+        "discard_active_one": "der aktive Spieler wirft {x} zufällige Karte ab",
+        "discard_active_many": "der aktive Spieler wirft {x} zufällige Karten ab",
+        "discard_both_filtered_one": "jeder Spieler wirft {x} zufällige Karte{filter} ab",
+        "discard_both_filtered_many": "jeder Spieler wirft {x} zufällige Karten{filter} ab",
+        "discard_both_one": "jeder Spieler wirft {x} zufällige Karte ab",
+        "discard_both_many": "jeder Spieler wirft {x} zufällige Karten ab"
       },
       "siphon": {
         "heal": "und heilt Euren Helden um {x} LP",
@@ -3261,7 +3273,12 @@
     "retard_spell_title": "Verzögerung: Der Effekt wird zu Beginn des X-ten folgenden Zuges des Wirkenden ausgelöst, das Ziel wird erst dann gewählt",
     "label_retard": "Verzögerung",
     "trigger_on_end_of_turn_in_graveyard": "Am Zugende, solange sie im Friedhof ist",
-    "content_enterrement": "Begräbnis (Deck → Friedhof, filterbar)"
+    "content_enterrement": "Begräbnis (Deck → Friedhof, filterbar)",
+    "label_discard_victim": "BETROFFENER SPIELER",
+    "discard_victim_opponent": "Gegner",
+    "discard_victim_self": "Du (Besitzer der Karte)",
+    "discard_victim_active": "Aktiver Spieler (der Spieler am Zug)",
+    "discard_victim_both": "Beide Spieler (je X Karten)"
   },
   "game": {
     "hero_power_grant": "Verleiht einer Kreatur {kw}",
@@ -3592,6 +3609,8 @@
     "board_other_clan": "Dieses Spielbrett ist Decks des Clans {clan} vorbehalten.",
     "boards_other_clans": "Spielbretter eines anderen Clans als dem des Decks werden nicht angeboten.",
     "no_card_back_available": "Kein Kartenboden verfügbar.",
+    "card_back_other_clan": "Dieser Kartenrücken ist den Decks des Clans {clan} vorbehalten.",
+    "card_backs_other_clans": "Kartenrücken anderer Clans als dem des Decks werden nicht angeboten.",
     "format_number": "Format {id}",
     "no_format": "Kein Format",
     "compose_your_army": "Stelle deine Armee zusammen",
@@ -3637,9 +3656,7 @@
     "unplayable_badge": "{count} fehlende Karte(n)",
     "items_badge": "Enthält {count, plural, one {# Objekt} other {# Objekte}} — zu entfernen",
     "unplayable_reason": "Dieses Deck enthält Karten aus Fraktion(en), die du nicht mehr besitzt: {factions}. Es bleibt unverändert – hol dir die Fraktion zurück, um es wieder zu spielen.",
-    "unplayable_rebuy": "Im Shop zurückholen",
-    "card_back_other_clan": "Dieser Kartenrücken ist den Decks des Clans {clan} vorbehalten.",
-    "card_backs_other_clans": "Kartenrücken anderer Clans als dem des Decks werden nicht angeboten."
+    "unplayable_rebuy": "Im Shop zurückholen"
   },
   "cardBacks": {
     "eyebrow": "Zeig deinen Stil",

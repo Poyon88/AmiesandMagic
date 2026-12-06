@@ -1051,7 +1051,19 @@
         "appel_any": "將你牌組的第 1 個單位放入場上",
         "appel_item_any": "將你牌組的第 1 個物品放入場上",
         "dechainement_any": "隨機使用 {x} 個行動",
-        "dechainement_one_any": "隨機使用一個行動"
+        "dechainement_one_any": "隨機使用一個行動",
+        "discard_self_filtered_one": "隨機棄掉 {x} 張{filter}牌",
+        "discard_self_filtered_many": "隨機棄掉 {x} 張{filter}牌",
+        "discard_self_one": "隨機棄掉 {x} 張牌",
+        "discard_self_many": "隨機棄掉 {x} 張牌",
+        "discard_active_filtered_one": "當前玩家隨機棄掉 {x} 張{filter}牌",
+        "discard_active_filtered_many": "當前玩家隨機棄掉 {x} 張{filter}牌",
+        "discard_active_one": "當前玩家隨機棄掉 {x} 張牌",
+        "discard_active_many": "當前玩家隨機棄掉 {x} 張牌",
+        "discard_both_filtered_one": "每位玩家隨機棄掉 {x} 張{filter}牌",
+        "discard_both_filtered_many": "每位玩家隨機棄掉 {x} 張{filter}牌",
+        "discard_both_one": "每位玩家隨機棄掉 {x} 張牌",
+        "discard_both_many": "每位玩家隨機棄掉 {x} 張牌"
       },
       "siphon": {
         "heal": "並為你的英雄恢復 {x} 點生命",
@@ -3261,7 +3273,12 @@
     "retard_spell_title": "延遲：效果於施放者後續第 X 個回合開始時觸發,屆時才選擇目標",
     "label_retard": "延遲",
     "trigger_on_end_of_turn_in_graveyard": "回合結束時,若其在墓地中",
-    "content_enterrement": "埋葬（牌組 → 墓地,可篩選）"
+    "content_enterrement": "埋葬（牌組 → 墓地,可篩選）",
+    "label_discard_victim": "目標玩家",
+    "discard_victim_opponent": "對手",
+    "discard_victim_self": "你(卡牌擁有者)",
+    "discard_victim_active": "當前玩家(正在進行回合者)",
+    "discard_victim_both": "雙方玩家(各 X 張牌)"
   },
   "game": {
     "hero_power_grant": "賦予一隻生物{kw}",
@@ -3592,6 +3609,8 @@
     "board_other_clan": "此牌盤僅限{clan}的牌組使用。",
     "boards_other_clans": "不提供與牌組氏族不同的其他氏族牌盤。",
     "no_card_back_available": "沒有可用的牌背。",
+    "card_back_other_clan": "此卡背僅限{clan}的牌組使用。",
+    "card_backs_other_clans": "不提供與牌組所屬氏族不同的其他氏族卡背。",
     "format_number": "賽制 {id}",
     "no_format": "無賽制",
     "compose_your_army": "組建你的軍隊",
@@ -3637,9 +3656,7 @@
     "unplayable_badge": "缺少 {count} 張卡牌",
     "items_badge": "包含 {count, plural, one {# 張物品} other {# 張物品}} — 需移除",
     "unplayable_reason": "此牌組包含您已不再擁有的陣營卡牌:{factions}。牌組仍完整保留,取回該陣營即可再次使用。",
-    "unplayable_rebuy": "前往商店取回",
-    "card_back_other_clan": "此卡背僅限{clan}的牌組使用。",
-    "card_backs_other_clans": "不提供與牌組所屬氏族不同的其他氏族卡背。"
+    "unplayable_rebuy": "前往商店取回"
   },
   "cardBacks": {
     "eyebrow": "展現你的風格",

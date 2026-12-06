@@ -1051,7 +1051,19 @@
         "appel_any": "덱의 첫 번째 유닛을 필드에 내보냅니다",
         "appel_item_any": "덱의 첫 번째 아이템을 필드에 내보냅니다",
         "dechainement_any": "무작위 액션 {x}개를 사용합니다",
-        "dechainement_one_any": "무작위 액션 1개를 사용합니다"
+        "dechainement_one_any": "무작위 액션 1개를 사용합니다",
+        "discard_self_filtered_one": "{filter} 카드 {x}장을 무작위로 버립니다",
+        "discard_self_filtered_many": "{filter} 카드 {x}장을 무작위로 버립니다",
+        "discard_self_one": "카드 {x}장을 무작위로 버립니다",
+        "discard_self_many": "카드 {x}장을 무작위로 버립니다",
+        "discard_active_filtered_one": "현재 플레이어는 {filter} 카드 {x}장을 무작위로 버립니다",
+        "discard_active_filtered_many": "현재 플레이어는 {filter} 카드 {x}장을 무작위로 버립니다",
+        "discard_active_one": "현재 플레이어는 카드 {x}장을 무작위로 버립니다",
+        "discard_active_many": "현재 플레이어는 카드 {x}장을 무작위로 버립니다",
+        "discard_both_filtered_one": "각 플레이어는 {filter} 카드 {x}장을 무작위로 버립니다",
+        "discard_both_filtered_many": "각 플레이어는 {filter} 카드 {x}장을 무작위로 버립니다",
+        "discard_both_one": "각 플레이어는 카드 {x}장을 무작위로 버립니다",
+        "discard_both_many": "각 플레이어는 카드 {x}장을 무작위로 버립니다"
       },
       "siphon": {
         "heal": "그리고 내 영웅의 체력을 {x} 회복합니다",
@@ -3261,7 +3273,12 @@
     "retard_spell_title": "지연: 시전자의 이후 X번째 턴 시작 시 효과가 발동하며, 대상은 그때 선택됩니다",
     "label_retard": "지연",
     "trigger_on_end_of_turn_in_graveyard": "턴 종료 시, 묘지에 있는 동안",
-    "content_enterrement": "매장 (덱 → 묘지, 필터 가능)"
+    "content_enterrement": "매장 (덱 → 묘지, 필터 가능)",
+    "label_discard_victim": "대상 플레이어",
+    "discard_victim_opponent": "상대",
+    "discard_victim_self": "나 (카드 소유자)",
+    "discard_victim_active": "현재 플레이어 (자신의 턴인 플레이어)",
+    "discard_victim_both": "양쪽 플레이어 (각각 X장)"
   },
   "game": {
     "hero_power_grant": "크리처 하나에게 {kw} 부여",
@@ -3592,6 +3609,8 @@
     "board_other_clan": "이 보드는 {clan} 덱 전용입니다.",
     "boards_other_clans": "덱의 클랜과 다른 클랜의 보드는 제공되지 않습니다.",
     "no_card_back_available": "사용 가능한 카드 뒷면이 없습니다.",
+    "card_back_other_clan": "이 카드 뒷면은 {clan} 덱 전용입니다.",
+    "card_backs_other_clans": "덱의 클랜과 다른 클랜의 카드 뒷면은 제공되지 않습니다.",
     "format_number": "포맷 {id}",
     "no_format": "포맷 없음",
     "compose_your_army": "군대를 구성하라",
@@ -3637,9 +3656,7 @@
     "unplayable_badge": "부족한 카드 {count}장",
     "items_badge": "{count, plural, one {아이템 #개 포함} other {아이템 #개 포함}} — 제거 필요",
     "unplayable_reason": "이 덱에는 더 이상 보유하지 않은 진영의 카드가 포함되어 있습니다: {factions}. 덱은 그대로 유지되며, 해당 진영을 되찾으면 다시 사용할 수 있습니다.",
-    "unplayable_rebuy": "상점에서 되찾기",
-    "card_back_other_clan": "이 카드 뒷면은 {clan} 덱 전용입니다.",
-    "card_backs_other_clans": "덱의 클랜과 다른 클랜의 카드 뒷면은 제공되지 않습니다."
+    "unplayable_rebuy": "상점에서 되찾기"
   },
   "cardBacks": {
     "eyebrow": "나만의 스타일을 뽐내세요",

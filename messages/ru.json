@@ -1051,7 +1051,19 @@
         "appel_any": "выводит в игру первого юнита из вашей колоды",
         "appel_item_any": "выводит в игру первый предмет из вашей колоды",
         "dechainement_any": "разыгрывает {x} случайных действий",
-        "dechainement_one_any": "разыгрывает одно случайное действие"
+        "dechainement_one_any": "разыгрывает одно случайное действие",
+        "discard_self_filtered_one": "сбросьте {x} случайную карту{filter}",
+        "discard_self_filtered_many": "сбросьте {x} случайных карт{filter}",
+        "discard_self_one": "сбросьте {x} случайную карту",
+        "discard_self_many": "сбросьте {x} случайных карт",
+        "discard_active_filtered_one": "активный игрок сбрасывает {x} случайную карту{filter}",
+        "discard_active_filtered_many": "активный игрок сбрасывает {x} случайных карт{filter}",
+        "discard_active_one": "активный игрок сбрасывает {x} случайную карту",
+        "discard_active_many": "активный игрок сбрасывает {x} случайных карт",
+        "discard_both_filtered_one": "каждый игрок сбрасывает {x} случайную карту{filter}",
+        "discard_both_filtered_many": "каждый игрок сбрасывает {x} случайных карт{filter}",
+        "discard_both_one": "каждый игрок сбрасывает {x} случайную карту",
+        "discard_both_many": "каждый игрок сбрасывает {x} случайных карт"
       },
       "siphon": {
         "heal": "и лечит вашего героя на {x} ЕЗ",
@@ -3261,7 +3273,12 @@
     "retard_spell_title": "Задержка: эффект срабатывает в начале X-го следующего хода заклинателя, цель выбирается в этот момент",
     "label_retard": "Задержка",
     "trigger_on_end_of_turn_in_graveyard": "В конце хода, пока она на кладбище",
-    "content_enterrement": "Погребение (колода → кладбище, с фильтром)"
+    "content_enterrement": "Погребение (колода → кладбище, с фильтром)",
+    "label_discard_victim": "ЦЕЛЕВОЙ ИГРОК",
+    "discard_victim_opponent": "Противник",
+    "discard_victim_self": "Вы (владелец карты)",
+    "discard_victim_active": "Активный игрок (чей сейчас ход)",
+    "discard_victim_both": "Оба игрока (по X карт каждый)"
   },
   "game": {
     "hero_power_grant": "Дарует {kw} существу",
@@ -3592,6 +3609,8 @@
     "board_other_clan": "Это поле доступно только колодам {clan}.",
     "boards_other_clans": "Поля других кланов, кроме клана колоды, недоступны.",
     "no_card_back_available": "Нет доступных рубашек.",
+    "card_back_other_clan": "Эта рубашка карты предназначена только для колод клана {clan}.",
+    "card_backs_other_clans": "Рубашки других кланов, отличных от клана колоды, недоступны.",
     "format_number": "Формат {id}",
     "no_format": "Без формата",
     "compose_your_army": "Собери свою армию",
@@ -3637,9 +3656,7 @@
     "unplayable_badge": "Не хватает карт: {count}",
     "items_badge": "Содержит {count, plural, one {# предмет} few {# предмета} many {# предметов} other {# предмета}} — нужно убрать",
     "unplayable_reason": "В этой колоде есть карты фракций, которых у вас больше нет: {factions}. Колода осталась нетронутой — верните фракцию, чтобы снова играть ею.",
-    "unplayable_rebuy": "Вернуть в магазине",
-    "card_back_other_clan": "Эта рубашка карты предназначена только для колод клана {clan}.",
-    "card_backs_other_clans": "Рубашки других кланов, отличных от клана колоды, недоступны."
+    "unplayable_rebuy": "Вернуть в магазине"
   },
   "cardBacks": {
     "eyebrow": "Покажи свой стиль",

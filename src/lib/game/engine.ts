@@ -2402,6 +2402,24 @@ function proprietaireApresVol(u: CardInstance, voleur: PlayerState, vole: Player
   return u.trueOwnerId ?? vole.id;
 }
 
+/** Joueur(s) frappé(s) par une défausse composée, dans l'ordre de résolution.
+ *  Le joueur ACTIF se lit sur l'état en cours de mutation — c'est celui dont
+ *  c'est le tour à l'instant où l'effet se résout, pas à celui où la carte a
+ *  été jouée. Hors action (état absent), on retombe sur le porteur : un effet
+ *  ne se résout hors de son tour que par un déclencheur, qui passe par
+ *  applyAction. */
+function victimesDeDefausse(
+  victime: import("./types").DiscardVictim | undefined,
+  owner: PlayerState,
+  opponent: PlayerState,
+): PlayerState[] {
+  if (victime === "self") return [owner];
+  if (victime !== "active" && victime !== "both") return [opponent];
+  const idActif = currentActionState?.players[currentActionState.currentPlayerIndex]?.id;
+  const actif = idActif === opponent.id ? opponent : owner;
+  return victime === "active" ? [actif] : [actif, actif === owner ? opponent : owner];
+}
+
 function resolveComposedEffect(
   composed: import("./types").ComposedEffect,
   source: CardInstance | null,
@@ -2657,12 +2675,16 @@ function resolveComposedEffect(
       return;
     }
     case "discard":
-      // Au hasard parmi les cartes de la main ADVERSE qui passent le filtre,
+      // Au hasard parmi les cartes de la main VISÉE qui passent le filtre,
       // réévaluées à chaque carte : les index glissent après chaque retrait.
-      for (let i = 0; i < x; i++) {
-        const eligibles = opponent.hand.flatMap((c, idx) => matchesPoolFilter(c.card, composed.pool) ? [idx] : []);
-        if (eligibles.length === 0) break;
-        discardFromHand(opponent, eligibles[Math.floor(rng() * eligibles.length)], [owner, opponent]);
+      // La main visée est celle de l'adversaire sauf réglage contraire
+      // (`discardVictim`) ; « les deux » ⇒ X cartes CHACUN.
+      for (const victime of victimesDeDefausse(composed.discardVictim, owner, opponent)) {
+        for (let i = 0; i < x; i++) {
+          const eligibles = victime.hand.flatMap((c, idx) => matchesPoolFilter(c.card, composed.pool) ? [idx] : []);
+          if (eligibles.length === 0) break;
+          discardFromHand(victime, eligibles[Math.floor(rng() * eligibles.length)], [owner, opponent]);
+        }
       }
       return;
     case "summon_token": {

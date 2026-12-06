@@ -1051,7 +1051,19 @@
         "appel_any": "pone en juego la 1ª unidad de tu mazo",
         "appel_item_any": "pone en juego el 1er objeto de tu mazo",
         "dechainement_any": "juega {x} acciones aleatorias",
-        "dechainement_one_any": "juega una acción aleatoria"
+        "dechainement_one_any": "juega una acción aleatoria",
+        "discard_self_filtered_one": "descarta {x} carta{filter} al azar",
+        "discard_self_filtered_many": "descarta {x} cartas{filter} al azar",
+        "discard_self_one": "descarta {x} carta al azar",
+        "discard_self_many": "descarta {x} cartas al azar",
+        "discard_active_filtered_one": "el jugador activo descarta {x} carta{filter} al azar",
+        "discard_active_filtered_many": "el jugador activo descarta {x} cartas{filter} al azar",
+        "discard_active_one": "el jugador activo descarta {x} carta al azar",
+        "discard_active_many": "el jugador activo descarta {x} cartas al azar",
+        "discard_both_filtered_one": "cada jugador descarta {x} carta{filter} al azar",
+        "discard_both_filtered_many": "cada jugador descarta {x} cartas{filter} al azar",
+        "discard_both_one": "cada jugador descarta {x} carta al azar",
+        "discard_both_many": "cada jugador descarta {x} cartas al azar"
       },
       "siphon": {
         "heal": "y cura a tu héroe {x} PV",
@@ -3261,7 +3273,12 @@
     "retard_spell_title": "Retraso: el efecto se activa al comienzo del X-ésimo turno siguiente del lanzador, con el objetivo elegido en ese momento",
     "label_retard": "Retraso",
     "trigger_on_end_of_turn_in_graveyard": "Al final del turno, mientras esté en el cementerio",
-    "content_enterrement": "Entierro (mazo → cementerio, filtrable)"
+    "content_enterrement": "Entierro (mazo → cementerio, filtrable)",
+    "label_discard_victim": "JUGADOR OBJETIVO",
+    "discard_victim_opponent": "Adversario",
+    "discard_victim_self": "Tú (propietario de la carta)",
+    "discard_victim_active": "Jugador activo (el que tiene el turno)",
+    "discard_victim_both": "Ambos jugadores (X cartas cada uno)"
   },
   "game": {
     "hero_power_grant": "Otorga {kw} a una criatura",
@@ -3592,6 +3609,8 @@
     "board_other_clan": "Este tablero está reservado a los mazos del clan {clan}.",
     "boards_other_clans": "No se ofrecen los tableros de un clan distinto al del mazo.",
     "no_card_back_available": "Ningún dorso disponible.",
+    "card_back_other_clan": "Este reverso de carta está reservado para los mazos del clan {clan}.",
+    "card_backs_other_clans": "No se ofrecen reversos de otro clan distinto al del mazo.",
     "format_number": "Formato {id}",
     "no_format": "Sin formato",
     "compose_your_army": "Compone tu ejército",
@@ -3637,9 +3656,7 @@
     "unplayable_badge": "{count} carta(s) faltante(s)",
     "items_badge": "Contiene {count, plural, one {# objeto} other {# objetos}} — a retirar",
     "unplayable_reason": "Este deck contiene cartas de facción(es) que ya no posees: {factions}. Permanece intacto: recupera la facción para volver a jugarlo.",
-    "unplayable_rebuy": "Recuperar en la tienda",
-    "card_back_other_clan": "Este reverso de carta está reservado para los mazos del clan {clan}.",
-    "card_backs_other_clans": "No se ofrecen reversos de otro clan distinto al del mazo."
+    "unplayable_rebuy": "Recuperar en la tienda"
   },
   "cardBacks": {
     "eyebrow": "Muestra tu estilo",

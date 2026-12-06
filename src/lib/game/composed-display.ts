@@ -140,6 +140,18 @@ export const COMPOSED_FR: Record<string, string> = {
   "content.discard_filtered_many": "l'adversaire défausse {x} cartes{filter} au hasard",
   "content.discard_one": "l'adversaire défausse {x} carte au hasard",
   "content.discard_many": "l'adversaire défausse {x} cartes au hasard",
+  "content.discard_self_filtered_one": "défaussez {x} carte{filter} au hasard",
+  "content.discard_self_filtered_many": "défaussez {x} cartes{filter} au hasard",
+  "content.discard_self_one": "défaussez {x} carte au hasard",
+  "content.discard_self_many": "défaussez {x} cartes au hasard",
+  "content.discard_active_filtered_one": "le joueur actif défausse {x} carte{filter} au hasard",
+  "content.discard_active_filtered_many": "le joueur actif défausse {x} cartes{filter} au hasard",
+  "content.discard_active_one": "le joueur actif défausse {x} carte au hasard",
+  "content.discard_active_many": "le joueur actif défausse {x} cartes au hasard",
+  "content.discard_both_filtered_one": "chaque joueur défausse {x} carte{filter} au hasard",
+  "content.discard_both_filtered_many": "chaque joueur défausse {x} cartes{filter} au hasard",
+  "content.discard_both_one": "chaque joueur défausse {x} carte au hasard",
+  "content.discard_both_many": "chaque joueur défausse {x} cartes au hasard",
   "content.summon_one": "invoque un {token}",
   "content.summon_many": "invoque {x} {token}",
   "content.token_one": "token",
@@ -826,8 +838,11 @@ function describeContentBody(eff: ComposedEffect, tokens: TokenTemplate[] | unde
       return frag(t, x > 1 ? "content.draw_cards_many" : "content.draw_cards_one", { x: xAff });
     case "discard": {
       const filter = describePoolFilter(eff, t);
-      if (filter) return frag(t, x > 1 ? "content.discard_filtered_many" : "content.discard_filtered_one", { x: xAff, filter });
-      return frag(t, x > 1 ? "content.discard_many" : "content.discard_one", { x: xAff });
+      // Adversaire (défaut) : clés historiques, sans préfixe de joueur.
+      const v = eff.discardVictim && eff.discardVictim !== "opponent" ? `${eff.discardVictim}_` : "";
+      const nb = x > 1 ? "many" : "one";
+      if (filter) return frag(t, `content.discard_${v}filtered_${nb}`, { x: xAff, filter });
+      return frag(t, `content.discard_${v}${nb}`, { x: xAff });
     }
     case "summon_token": {
       // NOM SEUL. Les stats du token — et depuis peu ses effets composés, qu'une

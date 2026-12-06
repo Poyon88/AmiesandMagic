@@ -1051,7 +1051,19 @@
         "appel_any": "تضع في اللعب أول وحدة من مجموعة أوراقك",
         "appel_item_any": "تضع في اللعب أول غرض من مجموعة أوراقك",
         "dechainement_any": "تلعب {x} إجراءات عشوائية",
-        "dechainement_one_any": "تلعب إجراءً عشوائيًا"
+        "dechainement_one_any": "تلعب إجراءً عشوائيًا",
+        "discard_self_filtered_one": "تخلَّص من {x} بطاقة{filter} عشوائيًا",
+        "discard_self_filtered_many": "تخلَّص من {x} بطاقات{filter} عشوائيًا",
+        "discard_self_one": "تخلَّص من {x} بطاقة عشوائيًا",
+        "discard_self_many": "تخلَّص من {x} بطاقات عشوائيًا",
+        "discard_active_filtered_one": "يتخلص اللاعب النشط من {x} بطاقة{filter} عشوائيًا",
+        "discard_active_filtered_many": "يتخلص اللاعب النشط من {x} بطاقات{filter} عشوائيًا",
+        "discard_active_one": "يتخلص اللاعب النشط من {x} بطاقة عشوائيًا",
+        "discard_active_many": "يتخلص اللاعب النشط من {x} بطاقات عشوائيًا",
+        "discard_both_filtered_one": "يتخلص كل لاعب من {x} بطاقة{filter} عشوائيًا",
+        "discard_both_filtered_many": "يتخلص كل لاعب من {x} بطاقات{filter} عشوائيًا",
+        "discard_both_one": "يتخلص كل لاعب من {x} بطاقة عشوائيًا",
+        "discard_both_many": "يتخلص كل لاعب من {x} بطاقات عشوائيًا"
       },
       "siphon": {
         "heal": "ويشفي بطلك بمقدار {x} نقطة حياة",
@@ -3261,7 +3273,12 @@
     "retard_spell_title": "تأخير: يُفعَّل التأثير عند بداية الدور رقم X التالي للاعب، ويُختار الهدف في تلك اللحظة",
     "label_retard": "تأخير",
     "trigger_on_end_of_turn_in_graveyard": "في نهاية الدور، ما دامت في المقبرة",
-    "content_enterrement": "الدفن (المجموعة ← المقبرة، قابل للتصفية)"
+    "content_enterrement": "الدفن (المجموعة ← المقبرة، قابل للتصفية)",
+    "label_discard_victim": "اللاعب المستهدف",
+    "discard_victim_opponent": "الخصم",
+    "discard_victim_self": "أنت (مالك البطاقة)",
+    "discard_victim_active": "اللاعب النشط (صاحب الدور الحالي)",
+    "discard_victim_both": "كلا اللاعبين (X بطاقات لكل منهما)"
   },
   "game": {
     "hero_power_grant": "تمنح {kw} لمخلوق",
@@ -3592,6 +3609,8 @@
     "board_other_clan": "هذه اللوحة مخصصة لمجموعات أوراق {clan} فقط.",
     "boards_other_clans": "لا تُعرض اللوحات التابعة لعشيرة غير عشيرة المجموعة.",
     "no_card_back_available": "لا يوجد ظهر بطاقة متاح.",
+    "card_back_other_clan": "ظهر البطاقة هذا مخصص لمجموعات أوراق اللعب الخاصة بـ{clan}.",
+    "card_backs_other_clans": "لا تتوفر أظهر البطاقات الخاصة بعشيرة أخرى غير عشيرة المجموعة.",
     "format_number": "الصيغة {id}",
     "no_format": "بلا صيغة",
     "compose_your_army": "كوّن جيشك",
@@ -3637,9 +3656,7 @@
     "unplayable_badge": "{count} بطاقة ناقصة",
     "items_badge": "يحتوي على {count, plural, one {# غرض} other {# أغراض}} — يجب إزالتها",
     "unplayable_reason": "تحتوي هذه المجموعة على بطاقات من فصائل لم تعد تملكها: {factions}. وهي باقية كما هي — استعد الفصيل لتتمكن من اللعب بها مجددًا.",
-    "unplayable_rebuy": "استعادة من المتجر",
-    "card_back_other_clan": "ظهر البطاقة هذا مخصص لمجموعات أوراق اللعب الخاصة بـ{clan}.",
-    "card_backs_other_clans": "لا تتوفر أظهر البطاقات الخاصة بعشيرة أخرى غير عشيرة المجموعة."
+    "unplayable_rebuy": "استعادة من المتجر"
   },
   "cardBacks": {
     "eyebrow": "أظهر أسلوبك",

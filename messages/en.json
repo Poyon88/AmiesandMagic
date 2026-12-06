@@ -1051,7 +1051,19 @@
         "appel_any": "puts the top unit from your deck into play",
         "appel_item_any": "puts the top item from your deck into play",
         "dechainement_any": "plays {x} random actions",
-        "dechainement_one_any": "plays a random action"
+        "dechainement_one_any": "plays a random action",
+        "discard_self_filtered_one": "discard {x} random card{filter}",
+        "discard_self_filtered_many": "discard {x} random cards{filter}",
+        "discard_self_one": "discard {x} random card",
+        "discard_self_many": "discard {x} random cards",
+        "discard_active_filtered_one": "the active player discards {x} random card{filter}",
+        "discard_active_filtered_many": "the active player discards {x} random cards{filter}",
+        "discard_active_one": "the active player discards {x} random card",
+        "discard_active_many": "the active player discards {x} random cards",
+        "discard_both_filtered_one": "each player discards {x} random card{filter}",
+        "discard_both_filtered_many": "each player discards {x} random cards{filter}",
+        "discard_both_one": "each player discards {x} random card",
+        "discard_both_many": "each player discards {x} random cards"
       },
       "siphon": {
         "heal": "and heals your hero for {x} HP",
@@ -3261,7 +3273,12 @@
     "retard_spell_title": "Delay: the effect triggers at the start of the caster's Xth following turn, with the target chosen at that time",
     "label_retard": "Delay",
     "trigger_on_end_of_turn_in_graveyard": "At end of turn, while in the graveyard",
-    "content_enterrement": "Burial (deck → graveyard, filterable)"
+    "content_enterrement": "Burial (deck → graveyard, filterable)",
+    "label_discard_victim": "TARGETED PLAYER",
+    "discard_victim_opponent": "Opponent",
+    "discard_victim_self": "You (card owner)",
+    "discard_victim_active": "Active player (whose turn it is)",
+    "discard_victim_both": "Both players (X cards each)"
   },
   "game": {
     "hero_power_grant": "Grants {kw} to a creature",
@@ -3592,6 +3609,8 @@
     "board_other_clan": "This board is reserved for decks of {clan}.",
     "boards_other_clans": "Boards from a clan other than the deck's clan are not offered.",
     "no_card_back_available": "No card back available.",
+    "card_back_other_clan": "This card back is reserved for decks of {clan}.",
+    "card_backs_other_clans": "Card backs from a clan other than the deck's clan are not available.",
     "format_number": "Format {id}",
     "no_format": "No format",
     "compose_your_army": "Build Your Army",
@@ -3637,9 +3656,7 @@
     "unplayable_badge": "{count} missing card(s)",
     "items_badge": "Contains {count, plural, one {# item} other {# items}} — must be removed",
     "unplayable_reason": "This deck contains cards from faction(s) you no longer own: {factions}. It remains intact — reacquire the faction to play it again.",
-    "unplayable_rebuy": "Get it in the shop",
-    "card_back_other_clan": "This card back is reserved for decks of {clan}.",
-    "card_backs_other_clans": "Card backs from a clan other than the deck's clan are not available."
+    "unplayable_rebuy": "Get it in the shop"
   },
   "cardBacks": {
     "eyebrow": "Show your style",

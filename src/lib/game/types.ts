@@ -979,7 +979,15 @@ export interface ComposedEffect {
    *  jeu — un `TargetSpec` ferait suspendre la pile d'effets sur un choix de
    *  cible plateau qui n'existe pas (cf. frameNeedsChoice). */
   pool?: ComposedPoolFilter;
+  /** content === "discard" : QUI défausse. Absent ⇒ l'adversaire du porteur,
+   *  comme toujours (aucune migration). `active` = le joueur dont c'est le tour
+   *  au moment où l'effet se résout, quel que soit le propriétaire de la carte
+   *  — « à la fin de chaque tour, le joueur actif défausse 1 carte ». `both` :
+   *  chaque joueur défausse X cartes, le joueur actif d'abord. */
+  discardVictim?: DiscardVictim;
 }
+
+export type DiscardVictim = "opponent" | "self" | "active" | "both";
 
 /** Filtre du pool de cartes proposées par une Sélection composée. Champs
  *  cumulatifs (ET logique) ; un champ absent ne filtre rien. */
