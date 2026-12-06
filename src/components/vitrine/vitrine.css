@@ -497,6 +497,11 @@
   }
   .vt select option:hover, .vt select option:focus-visible { background: var(--vt-bg-3); color: var(--vt-ink); outline: none; }
   .vt select option:checked { color: var(--vt-ink); font-weight: 700; }
+  /* Option proposée mais pas utilisable pour l'instant (format fermé) : en
+     italique estompé. Règle écrite ici, hors couche : une classe utilitaire
+     posée sur l'option perd contre « .vt select option » ci-dessus. */
+  .vt select option[data-indisponible] { font-style: italic; color: var(--vt-ink-3); }
+  .vt select option[data-indisponible]:hover, .vt select option[data-indisponible]:focus-visible { color: var(--vt-ink-2); }
   /* La coche passe à droite : les libellés restent alignés à gauche. */
   .vt select option::checkmark { order: 1; margin-left: auto; padding-left: 16px; content: "✓"; color: var(--vt-accent); font-weight: 800; }
   .vt select optgroup { color: var(--vt-ink-3); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }

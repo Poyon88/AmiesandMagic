@@ -723,9 +723,10 @@ export default function DeckBuilder({
   const indisponible = (mode: DeckMode, extent: DeckExtent) =>
     formats.find((f) => f.code === `${mode}-${extent}`)?.is_active === false;
   const suffixeIndisponible = (ferme: boolean) => (ferme ? ` — ${t("format_unavailable")}` : "");
-  // Une option non disponible se lit en italique estompé, pour se distinguer
-  // d'un coup d'œil de celles qui se jouent.
-  const classeOption = (ferme: boolean) => (ferme ? "italic text-am-ink-faint" : undefined);
+  // Une option non disponible se lit en italique estompé (règle
+  // `option[data-indisponible]` de vitrine.css), pour se distinguer d'un coup
+  // d'œil de celles qui se jouent.
+  const attrIndisponible = (ferme: boolean) => (ferme ? "" : undefined);
 
   // Résout la paire (mode, étendue) vers le format_id correspondant.
   function resolveFormat(mode: DeckMode, extent: DeckExtent) {
@@ -1100,7 +1101,7 @@ export default function DeckBuilder({
                 >
                   <option value="">{t("mode_placeholder")}</option>
                   {modes.map((m) => (
-                    <option key={m} value={m} className={classeOption(indisponible(m, formatExtent || etendues[0] || "standard"))}>
+                    <option key={m} value={m} data-indisponible={attrIndisponible(indisponible(m, formatExtent || etendues[0] || "standard"))}>
                       {m === "classique" ? t("mode_classic") : t("mode_expert")}
                       {suffixeIndisponible(indisponible(m, formatExtent || etendues[0] || "standard"))}
                     </option>
@@ -1119,7 +1120,7 @@ export default function DeckBuilder({
                 >
                   <option value="">{t("extent_placeholder")}</option>
                   {etendues.map((x) => (
-                    <option key={x} value={x} className={classeOption(indisponible(formatMode || modes[0] || "expert", x))}>
+                    <option key={x} value={x} data-indisponible={attrIndisponible(indisponible(formatMode || modes[0] || "expert", x))}>
                       {x === "standard" ? t("extent_standard") : t("extent_extended")}
                       {suffixeIndisponible(indisponible(formatMode || modes[0] || "expert", x))}
                     </option>
