@@ -135,3 +135,57 @@ describe("ce que la coupure ne doit PAS bloquer", () => {
     expect(audible(engine)).toBe("suivant.mp3");
   });
 });
+
+// Veille de l'écran sur iPhone : le système met l'élément audio en pause sans
+// prévenir le moteur, et rien ne le relançait au réveil.
+describe("la musique reprend au réveil de l'écran", () => {
+  let engine: AudioEngine;
+  const actif = (e: AudioEngine) =>
+    (e as unknown as { activeElement: FakeAudio }).activeElement;
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    (globalThis as unknown as { Audio: unknown }).Audio = FakeAudio;
+    (AudioEngine as unknown as { instance: AudioEngine | undefined }).instance = undefined;
+    engine = AudioEngine.getInstance();
+    engine.setMuted(false);
+    engine.setVolume(1);
+  });
+  afterEach(() => { vi.useRealTimers(); });
+
+  it("un morceau coupé par le système repart", () => {
+    engine.playMusic("plateau.mp3");
+    actif(engine).pause(); // la veille
+    expect(audible(engine)).toBeNull();
+
+    engine.reprendreApresVeille();
+    expect(audible(engine)).toBe("plateau.mp3");
+  });
+
+  it("un fondu surpris par la veille aboutit sur le morceau ENTRANT", () => {
+    engine.playMusic("a.mp3");
+    engine.playMusic("b.mp3");
+    actif(engine).pause();
+    nextEl(engine).pause();
+
+    engine.reprendreApresVeille();
+    expect(audible(engine)).toBe("b.mp3");
+  });
+
+  it("la coupure du chrono n'est PAS levée par le réveil", () => {
+    engine.playMusic("plateau.mp3");
+    engine.pause();
+
+    engine.reprendreApresVeille();
+    expect(audible(engine)).toBeNull();
+  });
+
+  it("une musique arrêtée ne ressuscite pas, même en plein fondu de sortie", () => {
+    engine.playMusic("plateau.mp3");
+    engine.stopMusic(true);
+    actif(engine).pause(); // la veille tombe pendant le fondu
+
+    engine.reprendreApresVeille();
+    expect(audible(engine)).toBeNull();
+  });
+});

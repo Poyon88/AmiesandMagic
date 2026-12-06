@@ -1,5 +1,6 @@
 "use client";
 
+import useScreenWakeLock from "@/hooks/useScreenWakeLock";
 import { useEffect, useState, useCallback, useRef } from "react";
 import { firstPlayerIndexForMatch, seedForMatch } from "@/lib/game/first-player";
 import { useParams } from "next/navigation";
@@ -55,6 +56,8 @@ async function finaliserPartie(matchId: string, claimedWinner: string | null): P
 
 export default function GamePage() {
   const { matchId } = useParams<{ matchId: string }>();
+  // Écran maintenu allumé pendant la partie (sinon veille ⇒ musique coupée).
+  useScreenWakeLock();
   const supabase = createClient();
   const t = useTranslations("game");
   const channelRef = useRef<ReturnType<typeof supabase.channel> | null>(null);

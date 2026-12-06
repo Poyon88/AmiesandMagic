@@ -22,9 +22,61 @@ class AudioEngine {
   private _playlist: string[] = [];
   private _playlistHandler: (() => void) | null = null;
 
+  /** Écouteur de geste armé quand la reprise après veille a été refusée. */
+  private _gesteArme = false;
+
   private constructor() {
     this.activeElement = this.createElement();
     this.nextElement = this.createElement();
+    // Veille de l'écran (iPhone/iPad) : le système met les éléments audio en
+    // pause et ne les relance PAS au réveil. Rien dans le pilote audio ne le
+    // voit — pour lui le bon morceau est « déjà en place » — donc la musique
+    // restait muette jusqu'au prochain changement de contexte.
+    if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") this.reprendreApresVeille();
+      });
+      // Retour depuis le cache avant/arrière de Safari : pas de visibilitychange.
+      window.addEventListener?.("pageshow", () => this.reprendreApresVeille());
+    }
+  }
+
+  /**
+   * Relance la musique que le SYSTÈME a coupée (veille, appel, bascule d'app).
+   * Ne touche à rien si elle est coupée volontairement (alerte du chrono) ou
+   * arrêtée, ni si elle sonne déjà.
+   */
+  reprendreApresVeille() {
+    if (this._paused || !this._currentUrl) return;
+    // Fondu surpris par la veille : le morceau entrant a été mis en pause, on
+    // termine la bascule pour n'avoir qu'un élément à relancer.
+    if (this.fadeTimer) {
+      if (!this.nextElement.paused) return; // le fondu suit son cours
+      this.finishFadeNow();
+    }
+    if (!this.activeElement.paused) return;
+    // Un morceau de playlist fini pendant la veille ne se rejoue pas : on passe
+    // au suivant (son « ended » a pu ne jamais aboutir).
+    if (this.activeElement.ended && this._playlist.length > 1) {
+      this.playOneFromPlaylist(this.pickNext(), false);
+      return;
+    }
+    this.applyVolume(this.activeElement);
+    this.activeElement.play().catch(() => this.armerRepriseAuGeste());
+  }
+
+  /** Safari peut refuser une lecture sans geste : on retente au premier toucher. */
+  private armerRepriseAuGeste() {
+    if (this._gesteArme || typeof document === "undefined") return;
+    this._gesteArme = true;
+    const retenter = () => {
+      this._gesteArme = false;
+      document.removeEventListener("pointerdown", retenter);
+      document.removeEventListener("keydown", retenter);
+      this.reprendreApresVeille();
+    };
+    document.addEventListener("pointerdown", retenter);
+    document.addEventListener("keydown", retenter);
   }
 
   static getInstance(): AudioEngine {
@@ -210,9 +262,11 @@ class AudioEngine {
     // Arrêt explicite : la coupure du chrono n'a plus lieu d'être, et une
     // lecture ultérieure ne doit pas être bloquée par un drapeau périmé.
     this._paused = false;
+    // Vidé dès maintenant, fondu ou non : plus rien n'est « censé sonner », la
+    // reprise après veille ne doit pas ressusciter un morceau arrêté.
+    this._currentUrl = "";
 
     if (!fadeOut || this.activeElement.paused) {
-      this._currentUrl = "";
       this.activeElement.pause();
       this.activeElement.src = "";
       return;
