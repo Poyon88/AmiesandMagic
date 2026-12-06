@@ -3392,6 +3392,7 @@
     "queue_format_label": "フォーマット：",
     "queue_select_deck_label": "デッキを選択：",
     "queue_no_deck_for_format": "このフォーマットのデッキがありません。デッキビルダーで作成してください。",
+    "queue_format_closed": "このフォーマットは終了したか、このデッキは対象外です。",
     "queue_find_match": "対戦を探す",
     "queue_back_to_menu": "メニューに戻る",
     "queue_searching": "対戦相手を検索中…",
@@ -3455,8 +3456,7 @@
     "turn_banner_mine": "あなたのターン",
     "turn_banner_theirs": "相手のターン",
     "end_victory": "勝利",
-    "end_defeat": "敗北",
-    "queue_format_closed": "このフォーマットは終了したか、このデッキは対象外です。"
+    "end_defeat": "敗北"
   },
   "tutorial": {
     "page_eyebrow": "決闘の極意を学べ",
@@ -3606,6 +3606,9 @@
     "cards_count_label": "{count}/{size} 枚",
     "valid_suffix": " （有効）",
     "edit": "編集",
+    "view": "確認する",
+    "format_closed": "フォーマット終了",
+    "format_closed_deck": "このデッキのフォーマットは終了しています。確認または削除はできますが、編集やプレイはできません。",
     "confirm": "確認",
     "delete": "削除",
     "admire_your_armies": "自分の軍を眺めよう",
@@ -3634,9 +3637,8 @@
     "items_badge": "{count, plural, other {#個}}のアイテムを含む — 削除が必要",
     "unplayable_reason": "このデッキには、もう所持していないファクション（{factions}）のカードが含まれています。デッキ自体はそのまま保持されます — 再びプレイするにはファクションを再入手してください。",
     "unplayable_rebuy": "ショップで入手する",
-    "view": "確認する",
-    "format_closed": "フォーマット終了",
-    "format_closed_deck": "このデッキのフォーマットは終了しています。確認または削除はできますが、編集やプレイはできません。"
+    "format_unavailable": "現在利用できません",
+    "format_unavailable_hint": "このフォーマットは現在利用できません。デッキは作成できますが、プレイできるのはフォーマットの開放後になります。"
   },
   "cardBacks": {
     "eyebrow": "スタイルを見せよう",

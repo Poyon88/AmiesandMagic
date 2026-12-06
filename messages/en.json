@@ -3392,6 +3392,7 @@
     "queue_format_label": "Format:",
     "queue_select_deck_label": "Select your deck:",
     "queue_no_deck_for_format": "No deck for this format. Create one in the deck builder.",
+    "queue_format_closed": "This format is closed, or this deck doesn't belong to it.",
     "queue_find_match": "Find a Match",
     "queue_back_to_menu": "Back to Menu",
     "queue_searching": "Searching for an opponent…",
@@ -3455,8 +3456,7 @@
     "turn_banner_mine": "Your turn",
     "turn_banner_theirs": "Opponent's turn",
     "end_victory": "Victory",
-    "end_defeat": "Defeat",
-    "queue_format_closed": "This format is closed, or this deck doesn't belong to it."
+    "end_defeat": "Defeat"
   },
   "tutorial": {
     "page_eyebrow": "Master the Art of the Duel",
@@ -3606,6 +3606,9 @@
     "cards_count_label": "{count}/{size} cards",
     "valid_suffix": " (Valid)",
     "edit": "Edit",
+    "view": "View",
+    "format_closed": "Format closed",
+    "format_closed_deck": "This deck's format is closed: you can view or delete it, but not edit or play it.",
     "confirm": "Confirm",
     "delete": "Delete",
     "admire_your_armies": "Admire Your Armies",
@@ -3634,9 +3637,8 @@
     "items_badge": "Contains {count, plural, one {# item} other {# items}} — must be removed",
     "unplayable_reason": "This deck contains cards from faction(s) you no longer own: {factions}. It remains intact — reacquire the faction to play it again.",
     "unplayable_rebuy": "Get it in the shop",
-    "view": "View",
-    "format_closed": "Format closed",
-    "format_closed_deck": "This deck's format is closed: you can view or delete it, but not edit or play it."
+    "format_unavailable": "currently unavailable",
+    "format_unavailable_hint": "This format is currently unavailable: you can build the deck, but it can only be played once the format opens."
   },
   "cardBacks": {
     "eyebrow": "Show your style",

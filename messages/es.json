@@ -3392,6 +3392,7 @@
     "queue_format_label": "Formato:",
     "queue_select_deck_label": "Selecciona tu mazo:",
     "queue_no_deck_for_format": "Ningún mazo para este formato. Crea uno en el constructor de mazos.",
+    "queue_format_closed": "Este formato está cerrado, o este mazo no forma parte de él.",
     "queue_find_match": "Buscar partida",
     "queue_back_to_menu": "Volver al menú",
     "queue_searching": "Buscando adversario…",
@@ -3455,8 +3456,7 @@
     "turn_banner_mine": "Te toca jugar",
     "turn_banner_theirs": "Turno del rival",
     "end_victory": "Victoria",
-    "end_defeat": "Derrota",
-    "queue_format_closed": "Este formato está cerrado, o este mazo no forma parte de él."
+    "end_defeat": "Derrota"
   },
   "tutorial": {
     "page_eyebrow": "Aprende el arte del duelo",
@@ -3606,6 +3606,9 @@
     "cards_count_label": "{count}/{size} cartas",
     "valid_suffix": " (Válido)",
     "edit": "Editar",
+    "view": "Consultar",
+    "format_closed": "Formato cerrado",
+    "format_closed_deck": "El formato de este mazo está cerrado: puedes consultarlo o eliminarlo, pero no modificarlo ni jugarlo.",
     "confirm": "Confirmar",
     "delete": "Eliminar",
     "admire_your_armies": "Contempla tus ejércitos",
@@ -3634,9 +3637,8 @@
     "items_badge": "Contiene {count, plural, one {# objeto} other {# objetos}} — a retirar",
     "unplayable_reason": "Este deck contiene cartas de facción(es) que ya no posees: {factions}. Permanece intacto: recupera la facción para volver a jugarlo.",
     "unplayable_rebuy": "Recuperar en la tienda",
-    "view": "Consultar",
-    "format_closed": "Formato cerrado",
-    "format_closed_deck": "El formato de este mazo está cerrado: puedes consultarlo o eliminarlo, pero no modificarlo ni jugarlo."
+    "format_unavailable": "no disponible actualmente",
+    "format_unavailable_hint": "Este formato no está disponible actualmente: puedes crear el mazo, pero solo se podrá jugar cuando se abra el formato."
   },
   "cardBacks": {
     "eyebrow": "Muestra tu estilo",

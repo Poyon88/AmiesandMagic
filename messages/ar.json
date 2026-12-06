@@ -3392,6 +3392,7 @@
     "queue_format_label": "النمط:",
     "queue_select_deck_label": "اختر مجموعة أوراقك:",
     "queue_no_deck_for_format": "لا توجد مجموعة أوراق لهذا النمط. أنشئ واحدة في منشئ المجموعات.",
+    "queue_format_closed": "هذا النمط مغلق، أو أن هذه المجموعة لا تنتمي إليه.",
     "queue_find_match": "ابحث عن مباراة",
     "queue_back_to_menu": "العودة إلى القائمة",
     "queue_searching": "جارٍ البحث عن خصم…",
@@ -3455,8 +3456,7 @@
     "turn_banner_mine": "دورك الآن",
     "turn_banner_theirs": "دور الخصم",
     "end_victory": "النصر",
-    "end_defeat": "الهزيمة",
-    "queue_format_closed": "هذا النمط مغلق، أو أن هذه المجموعة لا تنتمي إليه."
+    "end_defeat": "الهزيمة"
   },
   "tutorial": {
     "page_eyebrow": "تعلّم فنون المبارزة",
@@ -3606,6 +3606,9 @@
     "cards_count_label": "{count}/{size} بطاقة",
     "valid_suffix": " (صالح)",
     "edit": "تعديل",
+    "view": "عرض",
+    "format_closed": "النمط مغلق",
+    "format_closed_deck": "نمط هذه المجموعة مغلق: يمكنك عرضها أو حذفها، ولكن لا يمكنك تعديلها أو اللعب بها.",
     "confirm": "تأكيد",
     "delete": "حذف",
     "admire_your_armies": "تأمّل جيوشك",
@@ -3634,9 +3637,8 @@
     "items_badge": "يحتوي على {count, plural, one {# غرض} other {# أغراض}} — يجب إزالتها",
     "unplayable_reason": "تحتوي هذه المجموعة على بطاقات من فصائل لم تعد تملكها: {factions}. وهي باقية كما هي — استعد الفصيل لتتمكن من اللعب بها مجددًا.",
     "unplayable_rebuy": "استعادة من المتجر",
-    "view": "عرض",
-    "format_closed": "النمط مغلق",
-    "format_closed_deck": "نمط هذه المجموعة مغلق: يمكنك عرضها أو حذفها، ولكن لا يمكنك تعديلها أو اللعب بها."
+    "format_unavailable": "غير متاح حاليًا",
+    "format_unavailable_hint": "هذا النمط غير متاح حاليًا: يمكنك إنشاء الرزمة، لكن لن يمكن اللعب بها إلا عند افتتاح النمط."
   },
   "cardBacks": {
     "eyebrow": "أظهر أسلوبك",

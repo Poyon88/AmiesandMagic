@@ -3392,6 +3392,7 @@
     "queue_format_label": "Format:",
     "queue_select_deck_label": "Wybierz swoją talię:",
     "queue_no_deck_for_format": "Brak talii dla tego formatu. Utwórz ją w kreatorze talii.",
+    "queue_format_closed": "Ten format jest zamknięty albo ta talia do niego nie należy.",
     "queue_find_match": "Znajdź grę",
     "queue_back_to_menu": "Powrót do menu",
     "queue_searching": "Szukanie przeciwnika…",
@@ -3455,8 +3456,7 @@
     "turn_banner_mine": "Twoja tura",
     "turn_banner_theirs": "Tura przeciwnika",
     "end_victory": "Zwycięstwo",
-    "end_defeat": "Porażka",
-    "queue_format_closed": "Ten format jest zamknięty albo ta talia do niego nie należy."
+    "end_defeat": "Porażka"
   },
   "tutorial": {
     "page_eyebrow": "Poznaj sztukę pojedynku",
@@ -3606,6 +3606,9 @@
     "cards_count_label": "{count}/{size} kart",
     "valid_suffix": " (Poprawna)",
     "edit": "Edytuj",
+    "view": "Przeglądaj",
+    "format_closed": "Format zamknięty",
+    "format_closed_deck": "Format tej talii jest zamknięty: możesz ją przeglądać lub usunąć, ale nie możesz jej edytować ani nią grać.",
     "confirm": "Potwierdź",
     "delete": "Usuń",
     "admire_your_armies": "Podziwiaj swoje armie",
@@ -3634,9 +3637,8 @@
     "items_badge": "Zawiera {count, plural, one {# przedmiot} few {# przedmioty} many {# przedmiotów} other {# przedmiotu}} — do usunięcia",
     "unplayable_reason": "Ta talia zawiera karty frakcji, których już nie posiadasz: {factions}. Pozostaje nienaruszona — odzyskaj frakcję, aby znów nią zagrać.",
     "unplayable_rebuy": "Odzyskaj w sklepie",
-    "view": "Przeglądaj",
-    "format_closed": "Format zamknięty",
-    "format_closed_deck": "Format tej talii jest zamknięty: możesz ją przeglądać lub usunąć, ale nie możesz jej edytować ani nią grać."
+    "format_unavailable": "obecnie niedostępny",
+    "format_unavailable_hint": "Ten format jest obecnie niedostępny: możesz stworzyć talię, ale będzie można nią zagrać dopiero po otwarciu formatu."
   },
   "cardBacks": {
     "eyebrow": "Pokaż swój styl",

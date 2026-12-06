@@ -50,7 +50,7 @@ describe("modes et étendues proposés", () => {
   it("événement ouvert : le classique revient, pas l'étendu", () => {
     const evenement = beta.map((f) => (f.id === 4 ? { ...f, is_active: true } : f));
     const ouverts = formatsProposes(evenement, false);
-    expect(modesProposes(ouverts)).toEqual(["classique", "expert"]);
+    expect(modesProposes(ouverts)).toEqual(["expert", "classique"]);
     expect(etenduesProposees(ouverts)).toEqual(["standard"]);
   });
 });

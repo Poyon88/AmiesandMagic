@@ -721,6 +721,13 @@ export default function DeckBuilder({
   const modes = modesProposes(formats);
   const etendues = etenduesProposees(formats);
 
+  // Un format fermé n'arrive ici que pour qui a le droit d'y construire : on le
+  // propose, en disant qu'il n'est pas disponible — le deck se crée, il ne se
+  // joue pas tant que le format n'est pas ouvert.
+  const indisponible = (mode: DeckMode, extent: DeckExtent) =>
+    formats.find((f) => f.code === `${mode}-${extent}`)?.is_active === false;
+  const suffixeIndisponible = (ferme: boolean) => (ferme ? ` — ${t("format_unavailable")}` : "");
+
   // Résout la paire (mode, étendue) vers le format_id correspondant.
   function resolveFormat(mode: DeckMode, extent: DeckExtent) {
     const code = `${mode}-${extent}`;
@@ -1103,7 +1110,10 @@ export default function DeckBuilder({
                 >
                   <option value="">{t("mode_placeholder")}</option>
                   {modes.map((m) => (
-                    <option key={m} value={m}>{m === "classique" ? t("mode_classic") : t("mode_expert")}</option>
+                    <option key={m} value={m}>
+                      {m === "classique" ? t("mode_classic") : t("mode_expert")}
+                      {suffixeIndisponible(indisponible(m, formatExtent || etendues[0] || "standard"))}
+                    </option>
                   ))}
                 </select>
                 <select
@@ -1117,10 +1127,16 @@ export default function DeckBuilder({
                 >
                   <option value="">{t("extent_placeholder")}</option>
                   {etendues.map((x) => (
-                    <option key={x} value={x}>{x === "standard" ? t("extent_standard") : t("extent_extended")}</option>
+                    <option key={x} value={x}>
+                      {x === "standard" ? t("extent_standard") : t("extent_extended")}
+                      {suffixeIndisponible(indisponible(formatMode || modes[0] || "expert", x))}
+                    </option>
                   ))}
                 </select>
               </div>
+              {selectedFormat && !selectedFormat.is_active && (
+                <p className="mt-1.5 text-[11px] text-am-ink-faint font-[family-name:var(--font-crimson),serif] italic">{t("format_unavailable_hint")}</p>
+              )}
             </div>
             )}
           </div>

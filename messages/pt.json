@@ -3392,6 +3392,7 @@
     "queue_format_label": "Formato:",
     "queue_select_deck_label": "Selecione seu deck:",
     "queue_no_deck_for_format": "Nenhum deck para este formato. Crie um no construtor de decks.",
+    "queue_format_closed": "Este formato está fechado, ou este deck não faz parte dele.",
     "queue_find_match": "Encontrar uma partida",
     "queue_back_to_menu": "Voltar ao menu",
     "queue_searching": "Procurando um adversário…",
@@ -3455,8 +3456,7 @@
     "turn_banner_mine": "Sua vez de jogar",
     "turn_banner_theirs": "Turno do adversário",
     "end_victory": "Vitória",
-    "end_defeat": "Derrota",
-    "queue_format_closed": "Este formato está fechado, ou este deck não faz parte dele."
+    "end_defeat": "Derrota"
   },
   "tutorial": {
     "page_eyebrow": "Aprenda a arte do duelo",
@@ -3606,6 +3606,9 @@
     "cards_count_label": "{count}/{size} cartas",
     "valid_suffix": " (Válido)",
     "edit": "Editar",
+    "view": "Consultar",
+    "format_closed": "Formato fechado",
+    "format_closed_deck": "O formato deste deck está fechado: você pode consultá-lo ou excluí-lo, mas não pode modificá-lo nem jogá-lo.",
     "confirm": "Confirmar",
     "delete": "Excluir",
     "admire_your_armies": "Contemple seus exércitos",
@@ -3634,9 +3637,8 @@
     "items_badge": "Contém {count, plural, one {# objeto} other {# objetos}} — a remover",
     "unplayable_reason": "Este deck contém cartas de facção(ões) que você não possui mais: {factions}. Ele permanece intacto — recupere a facção para jogá-lo novamente.",
     "unplayable_rebuy": "Resgatar na loja",
-    "view": "Consultar",
-    "format_closed": "Formato fechado",
-    "format_closed_deck": "O formato deste deck está fechado: você pode consultá-lo ou excluí-lo, mas não pode modificá-lo nem jogá-lo."
+    "format_unavailable": "atualmente indisponível",
+    "format_unavailable_hint": "Este formato não está disponível no momento: você pode criar o deck, mas ele só poderá ser jogado quando o formato for aberto."
   },
   "cardBacks": {
     "eyebrow": "Mostre seu estilo",

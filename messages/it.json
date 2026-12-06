@@ -3392,6 +3392,7 @@
     "queue_format_label": "Formato:",
     "queue_select_deck_label": "Seleziona il tuo mazzo:",
     "queue_no_deck_for_format": "Nessun mazzo per questo formato. Creane uno nel deck builder.",
+    "queue_format_closed": "Questo formato è chiuso, oppure questo mazzo non ne fa parte.",
     "queue_find_match": "Trova una partita",
     "queue_back_to_menu": "Torna al menu",
     "queue_searching": "Ricerca di un avversario…",
@@ -3455,8 +3456,7 @@
     "turn_banner_mine": "Tocca a te",
     "turn_banner_theirs": "Turno avversario",
     "end_victory": "Vittoria",
-    "end_defeat": "Sconfitta",
-    "queue_format_closed": "Questo formato è chiuso, oppure questo mazzo non ne fa parte."
+    "end_defeat": "Sconfitta"
   },
   "tutorial": {
     "page_eyebrow": "Impara l'arte del duello",
@@ -3606,6 +3606,9 @@
     "cards_count_label": "{count}/{size} carte",
     "valid_suffix": " (Valido)",
     "edit": "Modifica",
+    "view": "Consulta",
+    "format_closed": "Formato chiuso",
+    "format_closed_deck": "Il formato di questo mazzo è chiuso: puoi consultarlo o eliminarlo, ma non modificarlo né giocarlo.",
     "confirm": "Conferma",
     "delete": "Elimina",
     "admire_your_armies": "Ammira i tuoi eserciti",
@@ -3634,9 +3637,8 @@
     "items_badge": "Contiene {count, plural, one {# oggetto} other {# oggetti}} — da rimuovere",
     "unplayable_reason": "Questo mazzo contiene carte di fazione/i che non possiedi più: {factions}. Rimane intatto — recupera la fazione per rigiocarlo.",
     "unplayable_rebuy": "Recupera nel negozio",
-    "view": "Consulta",
-    "format_closed": "Formato chiuso",
-    "format_closed_deck": "Il formato di questo mazzo è chiuso: puoi consultarlo o eliminarlo, ma non modificarlo né giocarlo."
+    "format_unavailable": "attualmente non disponibile",
+    "format_unavailable_hint": "Questo formato non è attualmente disponibile: puoi creare il mazzo, ma potrà essere giocato solo all'apertura del formato."
   },
   "cardBacks": {
     "eyebrow": "Mostra il tuo stile",

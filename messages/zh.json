@@ -3392,6 +3392,7 @@
     "queue_format_label": "赛制：",
     "queue_select_deck_label": "选择你的牌组：",
     "queue_no_deck_for_format": "该赛制下暂无牌组，请在牌组构建器中创建。",
+    "queue_format_closed": "该赛制已关闭,或此牌组不属于该赛制。",
     "queue_find_match": "寻找对局",
     "queue_back_to_menu": "返回主菜单",
     "queue_searching": "正在寻找对手…",
@@ -3455,8 +3456,7 @@
     "turn_banner_mine": "轮到你了",
     "turn_banner_theirs": "对手回合",
     "end_victory": "胜利",
-    "end_defeat": "失败",
-    "queue_format_closed": "该赛制已关闭,或此牌组不属于该赛制。"
+    "end_defeat": "失败"
   },
   "tutorial": {
     "page_eyebrow": "学习决斗之道",
@@ -3606,6 +3606,9 @@
     "cards_count_label": "{count}/{size} 张牌",
     "valid_suffix": " （有效）",
     "edit": "编辑",
+    "view": "查看",
+    "format_closed": "赛制已关闭",
+    "format_closed_deck": "此牌组的赛制已关闭:你可以查看或删除它,但无法编辑或使用它进行游戏。",
     "confirm": "确认",
     "delete": "删除",
     "admire_your_armies": "欣赏你的军队",
@@ -3634,9 +3637,8 @@
     "items_badge": "包含{count, plural, one {# 个物品} other {# 个物品}} — 待移除",
     "unplayable_reason": "此卡组包含你已不再拥有的阵营卡牌：{factions}。卡组保持完整——重新获得该阵营即可继续使用。",
     "unplayable_rebuy": "前往商店购买",
-    "view": "查看",
-    "format_closed": "赛制已关闭",
-    "format_closed_deck": "此牌组的赛制已关闭:你可以查看或删除它,但无法编辑或使用它进行游戏。"
+    "format_unavailable": "当前不可用",
+    "format_unavailable_hint": "该赛制当前不可用:你可以先创建卡组,但需等到该赛制开放后才能使用。"
   },
   "cardBacks": {
     "eyebrow": "展示你的风格",

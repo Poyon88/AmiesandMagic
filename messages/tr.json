@@ -3392,6 +3392,7 @@
     "queue_format_label": "Format:",
     "queue_select_deck_label": "Destenizi seçin:",
     "queue_no_deck_for_format": "Bu format için deste yok. Deste oluşturucuda bir tane oluşturun.",
+    "queue_format_closed": "Bu format kapalı veya bu deste bu formata ait değil.",
     "queue_find_match": "Maç bul",
     "queue_back_to_menu": "Menüye dön",
     "queue_searching": "Rakip aranıyor…",
@@ -3455,8 +3456,7 @@
     "turn_banner_mine": "Sıra sizde",
     "turn_banner_theirs": "Rakibin sırası",
     "end_victory": "Zafer",
-    "end_defeat": "Yenilgi",
-    "queue_format_closed": "Bu format kapalı veya bu deste bu formata ait değil."
+    "end_defeat": "Yenilgi"
   },
   "tutorial": {
     "page_eyebrow": "Düello sanatını öğren",
@@ -3606,6 +3606,9 @@
     "cards_count_label": "{count}/{size} kart",
     "valid_suffix": " (Geçerli)",
     "edit": "Düzenle",
+    "view": "Görüntüle",
+    "format_closed": "Format kapalı",
+    "format_closed_deck": "Bu destenin formatı kapalı: desteyi görüntüleyebilir veya silebilirsiniz, ancak düzenleyemez ya da oynayamazsınız.",
     "confirm": "Onayla",
     "delete": "Sil",
     "admire_your_armies": "Ordularına hayran kal",
@@ -3634,9 +3637,8 @@
     "items_badge": "{count, plural, one {# eşya} other {# eşya}} içeriyor — çıkarılmalı",
     "unplayable_reason": "Bu deste artık sahip olmadığınız hiziplere ait kartlar içeriyor: {factions}. Deste olduğu gibi duruyor — tekrar oynamak için hizbi geri alın.",
     "unplayable_rebuy": "Mağazadan geri al",
-    "view": "Görüntüle",
-    "format_closed": "Format kapalı",
-    "format_closed_deck": "Bu destenin formatı kapalı: desteyi görüntüleyebilir veya silebilirsiniz, ancak düzenleyemez ya da oynayamazsınız."
+    "format_unavailable": "şu anda mevcut değil",
+    "format_unavailable_hint": "Bu format şu anda mevcut değil: desteyi oluşturabilirsiniz, ancak yalnızca format açıldığında oynanabilir."
   },
   "cardBacks": {
     "eyebrow": "Tarzını sergile",

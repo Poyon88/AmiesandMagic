@@ -31,9 +31,10 @@ export function formatEstFerme(
   return f != null && !f.is_active;
 }
 
-/** Modes proposés par une liste de formats, dans l'ordre d'affichage. */
+/** Modes proposés par une liste de formats, dans l'ordre d'affichage : Expert,
+ *  le mode du jeu, d'abord. */
 export function modesProposes(formats: readonly Pick<GameFormat, "code">[]): DeckMode[] {
-  return (["classique", "expert"] as const).filter((m) =>
+  return (["expert", "classique"] as const).filter((m) =>
     formats.some((f) => f.code.startsWith(`${m}-`)),
   );
 }

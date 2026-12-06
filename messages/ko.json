@@ -3392,6 +3392,7 @@
     "queue_format_label": "포맷:",
     "queue_select_deck_label": "덱을 선택하세요:",
     "queue_no_deck_for_format": "이 포맷에 맞는 덱이 없습니다. 덱 빌더에서 만들어 보세요.",
+    "queue_format_closed": "이 포맷은 닫혀 있거나, 이 덱이 해당 포맷에 속하지 않습니다.",
     "queue_find_match": "게임 찾기",
     "queue_back_to_menu": "메뉴로 돌아가기",
     "queue_searching": "상대를 찾는 중…",
@@ -3455,8 +3456,7 @@
     "turn_banner_mine": "당신의 차례",
     "turn_banner_theirs": "상대의 차례",
     "end_victory": "승리",
-    "end_defeat": "패배",
-    "queue_format_closed": "이 포맷은 닫혀 있거나, 이 덱이 해당 포맷에 속하지 않습니다."
+    "end_defeat": "패배"
   },
   "tutorial": {
     "page_eyebrow": "결투의 기술을 배워 보세요",
@@ -3606,6 +3606,9 @@
     "cards_count_label": "카드 {count}/{size}장",
     "valid_suffix": " (유효)",
     "edit": "수정",
+    "view": "보기",
+    "format_closed": "닫힌 포맷",
+    "format_closed_deck": "이 덱의 포맷은 닫혀 있습니다. 덱을 보거나 삭제할 수는 있지만, 수정하거나 플레이할 수는 없습니다.",
     "confirm": "확인",
     "delete": "삭제",
     "admire_your_armies": "군대를 감상하라",
@@ -3634,9 +3637,8 @@
     "items_badge": "{count, plural, one {아이템 #개 포함} other {아이템 #개 포함}} — 제거 필요",
     "unplayable_reason": "이 덱에는 더 이상 보유하지 않은 진영의 카드가 포함되어 있습니다: {factions}. 덱은 그대로 유지되며, 해당 진영을 되찾으면 다시 사용할 수 있습니다.",
     "unplayable_rebuy": "상점에서 되찾기",
-    "view": "보기",
-    "format_closed": "닫힌 포맷",
-    "format_closed_deck": "이 덱의 포맷은 닫혀 있습니다. 덱을 보거나 삭제할 수는 있지만, 수정하거나 플레이할 수는 없습니다."
+    "format_unavailable": "현재 이용 불가",
+    "format_unavailable_hint": "이 포맷은 현재 이용할 수 없습니다. 덱은 만들 수 있지만, 포맷이 열려야 플레이할 수 있습니다."
   },
   "cardBacks": {
     "eyebrow": "나만의 스타일을 뽐내세요",

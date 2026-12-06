@@ -3392,6 +3392,7 @@
     "queue_format_label": "Format:",
     "queue_select_deck_label": "Wähle dein Deck:",
     "queue_no_deck_for_format": "Kein Deck für dieses Format. Erstelle eines im Deck-Builder.",
+    "queue_format_closed": "Dieses Format ist geschlossen, oder dieses Deck gehört nicht dazu.",
     "queue_find_match": "Partie finden",
     "queue_back_to_menu": "Zurück zum Menü",
     "queue_searching": "Suche nach einem Gegner…",
@@ -3455,8 +3456,7 @@
     "turn_banner_mine": "Du bist am Zug",
     "turn_banner_theirs": "Gegnerischer Zug",
     "end_victory": "Sieg",
-    "end_defeat": "Niederlage",
-    "queue_format_closed": "Dieses Format ist geschlossen, oder dieses Deck gehört nicht dazu."
+    "end_defeat": "Niederlage"
   },
   "tutorial": {
     "page_eyebrow": "Lerne die Kunst des Duells",
@@ -3606,6 +3606,9 @@
     "cards_count_label": "{count}/{size} Karten",
     "valid_suffix": " (Gültig)",
     "edit": "Bearbeiten",
+    "view": "Ansehen",
+    "format_closed": "Format geschlossen",
+    "format_closed_deck": "Das Format dieses Decks ist geschlossen: Du kannst es ansehen oder löschen, aber weder bearbeiten noch spielen.",
     "confirm": "Bestätigen",
     "delete": "Löschen",
     "admire_your_armies": "Bewundere deine Armeen",
@@ -3634,9 +3637,8 @@
     "items_badge": "Enthält {count, plural, one {# Objekt} other {# Objekte}} — zu entfernen",
     "unplayable_reason": "Dieses Deck enthält Karten aus Fraktion(en), die du nicht mehr besitzt: {factions}. Es bleibt unverändert – hol dir die Fraktion zurück, um es wieder zu spielen.",
     "unplayable_rebuy": "Im Shop zurückholen",
-    "view": "Ansehen",
-    "format_closed": "Format geschlossen",
-    "format_closed_deck": "Das Format dieses Decks ist geschlossen: Du kannst es ansehen oder löschen, aber weder bearbeiten noch spielen."
+    "format_unavailable": "derzeit nicht verfügbar",
+    "format_unavailable_hint": "Dieses Format ist derzeit nicht verfügbar: Du kannst das Deck erstellen, es kann aber erst gespielt werden, wenn das Format freigeschaltet wird."
   },
   "cardBacks": {
     "eyebrow": "Zeig deinen Stil",
