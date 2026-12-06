@@ -1335,6 +1335,7 @@ Réglés par l'équipe du jeu (ils peuvent changer) :
 - Les cartes que le joueur ne possède pas peuvent être affichées dans la collection, grisées et marquées « Verrouillée » ; elles ne sont pas utilisables en deck.
 - Les joueurs ne peuvent pas mettre leurs cartes en vente : seules les enchères proposées par la plateforme sont ouvertes, et les joueurs peuvent y enchérir.
 - Les dos de cartes et les plateaux communs sont disponibles pour tous ; ceux de rareté supérieure existent en exemplaires numérotés et il faut en posséder un pour l'utiliser.
+- Un plateau appartient à une faction et ne se choisit que pour un deck de cette faction. Certains plateaux sont en plus rattachés à un clan : ils ne se choisissent que pour un deck de ce clan, c'est-à-dire celui de son héros ou, si le héros n'a pas de clan, celui de ses cartes.
 - Les héros communs sont disponibles pour tous ; les autres héros se possèdent à l'exemplaire.
 
 ### Les cartes jouables en deck

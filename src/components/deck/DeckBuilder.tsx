@@ -1,5 +1,6 @@
 "use client";
 
+import { clanDuDeck, plateauPermis } from "@/lib/game/board-clan";
 import { useState, useMemo, useRef, useEffect } from "react";
 import { pvDeDepart } from "@/lib/game/hero-hp";
 import { useTranslations } from "next-intl";
@@ -28,6 +29,7 @@ interface HeroRow {
   name: string;
   race: string;
   faction: string | null;
+  clan?: string | null;
   power_name: string;
   power_type: string;
   power_cost: number;
@@ -57,6 +59,8 @@ interface BoardRow {
   max_prints: number | null;
   is_default: boolean;
   faction: string | null;
+  /** Plateau de clan : réservé aux decks de ce clan (null = toute la faction). */
+  clan?: string | null;
 }
 
 interface OwnedBoardPrint {
@@ -255,7 +259,7 @@ export default function DeckBuilder({
   );
   const [boardPickerOpen, setBoardPickerOpen] = useState(false);
   const ownedBoardIds = useMemo(() => new Set(ownedBoardPrints.map((p) => p.board_id)), [ownedBoardPrints]);
-  const accessibleBoards = useMemo(
+  const boardsDeLaFaction = useMemo(
     () => boards.filter((b) =>
       selectedFaction != null && b.faction === selectedFaction &&
       ((b.rarity ?? "Commune") === "Commune" || ownedBoardIds.has(b.id))),
@@ -545,6 +549,12 @@ export default function DeckBuilder({
     return { factions: factionSet, allFactions, clans: clanSet, alignments: alignmentSet, violations, alignmentConflict, mercenairesCount, maxMercenaires, capabilityCounts };
   }, [deckCards, canUseDrafts, tStatus]);
 
+  // Plateaux de clan : seuls ceux du clan du deck (héros, à défaut cartes) sont
+  // proposés ; les plateaux sans clan restent ouverts à toute la faction.
+  const clanDeck = clanDuDeck(heroes.find((h) => h.id === selectedHeroId)?.clan, deckStats.clans);
+  const accessibleBoards = boardsDeLaFaction.filter((b) => plateauPermis(b.clan, clanDeck));
+  const plateauxEcartes = boardsDeLaFaction.length - accessibleBoards.length;
+
   // Récap des mots-clés (capacités nommées) du deck, trié pour un affichage
   // stable : du plus fréquent au plus rare, puis par libellé. Chaque entrée
   // porte la clé d'icône côté créature (`creature.id ?? id`, qui sert aussi à
@@ -787,6 +797,13 @@ export default function DeckBuilder({
         setError(t("deck_contains_unowned"));
         return;
       }
+    }
+
+    // Plateau de clan : réservé aux decks de ce clan. Un deck enregistré avant
+    // la règle garde son plateau tant qu'on ne le change pas.
+    if (selectedBoard && selectedBoardId !== existingDeck?.board_id && !plateauPermis(selectedBoard.clan, clanDeck)) {
+      setError(t("board_other_clan", { clan: selectedBoard.clan ?? "" }));
+      return;
     }
 
     setSaving(true);
@@ -1155,7 +1172,15 @@ export default function DeckBuilder({
             {factionHeroes.map((hero) => (
               <button
                 key={hero.id}
-                onClick={() => setSelectedHeroId(hero.id)}
+                onClick={() => {
+                  setSelectedHeroId(hero.id);
+                  // Le héros fixe le clan du deck : un plateau d'un autre clan tombe.
+                  const clan = clanDuDeck(hero.clan, deckStats.clans);
+                  setSelectedBoardId((id) => {
+                    const b = boards.find((x) => x.id === id);
+                    return b && plateauPermis(b.clan, clan) ? id : null;
+                  });
+                }}
                 onContextMenu={(e) => { e.preventDefault(); setPowerPopup({ hero, x: e.clientX, y: e.clientY }); }}
                 title={t("right_click_power")}
                 className={`relative rounded-lg overflow-hidden border-2 transition-all text-left ${
@@ -1553,6 +1578,9 @@ export default function DeckBuilder({
                 className="text-am-ink-soft hover:text-am-ink text-xl leading-none px-2"
               >×</button>
             </div>
+            {plateauxEcartes > 0 && (
+              <p className="px-4 pt-3 text-[11px] text-am-ink-faint italic">{t("boards_other_clans")}</p>
+            )}
             <div className="overflow-y-auto p-4 grid grid-cols-2 md:grid-cols-3 gap-3">
               {accessibleBoards.length === 0 ? (
                 <div className="col-span-full text-center text-am-ink-soft py-10 text-sm italic">
@@ -1585,6 +1613,7 @@ export default function DeckBuilder({
                       <div className="text-xs font-bold text-am-ink">{b.name}</div>
                       <div className="text-[10px] text-am-ink-soft flex items-center gap-2">
                         <span>{vocab.rarityLabel(b.rarity ?? "Commune")}</span>
+                        {b.clan && <span>{b.clan}</span>}
                         {!isCommon && prints.length > 0 && (
                           <span className="text-am-gold">
                             {prints.map((p) => `${p.print_number}/${p.max_prints}`).join(", ")}

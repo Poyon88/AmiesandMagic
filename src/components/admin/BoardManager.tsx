@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
-import { FACTIONS, getFactionDisplayName, getRarityLabel } from "@/lib/card-engine/constants";
+import { FACTIONS, getAllClanNames, getFactionDisplayName, getRarityLabel } from "@/lib/card-engine/constants";
 import { AIDE_DU_MOIS, DU_MOIS, OptionsMois, nomDuMois, useEditions } from "@/components/admin/editionDuMois";
 
 const FACTION_IDS = Object.keys(FACTIONS);
@@ -29,6 +29,8 @@ interface GameBoard {
   max_prints: number | null;
   is_default: boolean;
   faction: string | null;
+  /** Plateau de clan : réservé aux decks de ce clan (null = toute la faction). */
+  clan: string | null;
   created_at: string;
   game_board_music_tracks?: { track_id: number }[] | null;
 }
@@ -59,6 +61,7 @@ export default function BoardManager() {
   const [newMusicTrackId, setNewMusicTrackId] = useState<number | null>(null);
   const [newRarity, setNewRarity] = useState<string>("Commune");
   const [newFaction, setNewFaction] = useState<string>("");
+  const [newClan, setNewClan] = useState<string>("");
   const [newMaxPrints, setNewMaxPrints] = useState<number | null>(null);
   const [newIsDefault, setNewIsDefault] = useState(false);
   // « Du mois » (abonnement) : mois de l'édition, ou "" pour un élément normal.
@@ -146,6 +149,7 @@ export default function BoardManager() {
           music_track_id: newMusicTrackId,
           rarity: newRarity,
           faction: newFaction || null,
+          clan: newClan || null,
           max_prints: effectiveMaxPrints,
           is_default: newIsDefault,
           // Le serveur le passe alors Peu Commun, sans tirage, et le rattache.
@@ -164,6 +168,7 @@ export default function BoardManager() {
       setNewMusicTrackId(null);
       setNewRarity("Commune");
       setNewFaction("");
+      setNewClan("");
       setNewMaxPrints(null);
       setNewIsDefault(false);
       setNewMois("");
@@ -363,11 +368,24 @@ export default function BoardManager() {
             <label style={STYLE.label}>Faction</label>
             <select
               value={newFaction}
-              onChange={(e) => setNewFaction(e.target.value)}
+              onChange={(e) => { setNewFaction(e.target.value); setNewClan(""); }}
               style={{ width: "100%", padding: "6px 10px", borderRadius: 5, border: "1px solid #e0e0e0", fontSize: 12, marginTop: 4 }}
             >
               <option value="">— Aucune —</option>
               {FACTION_IDS.map((f) => <option key={f} value={f}>{getFactionDisplayName(f)} — {f}</option>)}
+            </select>
+          </div>
+          <div style={{ minWidth: 140 }}>
+            <label style={STYLE.label}>Clan</label>
+            <select
+              value={newClan}
+              onChange={(e) => setNewClan(e.target.value)}
+              disabled={!newFaction}
+              title="Un plateau de clan n'est utilisable que dans un deck de ce clan."
+              style={{ width: "100%", padding: "6px 10px", borderRadius: 5, border: "1px solid #e0e0e0", fontSize: 12, marginTop: 4 }}
+            >
+              <option value="">— Toute la faction —</option>
+              {getAllClanNames(newFaction).map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </div>
           {newMois && (
@@ -516,7 +534,7 @@ export default function BoardManager() {
                   <span style={STYLE.label}>Faction :</span>
                   <select
                     value={board.faction ?? ""}
-                    onChange={(e) => handleUpdateField(board, { faction: e.target.value || null })}
+                    onChange={(e) => handleUpdateField(board, { faction: e.target.value || null, clan: null })}
                     style={{ padding: "3px 8px", borderRadius: 4, border: "1px solid #e0e0e0", fontSize: 11 }}
                   >
                     <option value="">— Aucune —</option>
@@ -526,6 +544,23 @@ export default function BoardManager() {
                     ))}
                   </select>
                 </div>
+                {board.faction && (
+                  <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                    <span style={STYLE.label}>Clan :</span>
+                    <select
+                      value={board.clan ?? ""}
+                      onChange={(e) => handleUpdateField(board, { clan: e.target.value || null })}
+                      title="Un plateau de clan n'est utilisable que dans un deck de ce clan."
+                      style={{ padding: "3px 8px", borderRadius: 4, border: "1px solid #e0e0e0", fontSize: 11 }}
+                    >
+                      <option value="">— Toute la faction —</option>
+                      {/* Le clan en base reste proposé même s'il a quitté la liste. */}
+                      {[...new Set([...getAllClanNames(board.faction), ...(board.clan ? [board.clan] : [])])].map((c) => (
+                        <option key={c} value={c}>{c}</option>
+                      ))}
+                    </select>
+                  </div>
+                )}
                 {(board.rarity ?? "Commune") !== "Commune" && !editionDe(board.id) && (
                   <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                     <span style={STYLE.label}>Exemplaires :</span>

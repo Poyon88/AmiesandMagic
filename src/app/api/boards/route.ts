@@ -213,7 +213,13 @@ export async function PUT(request: Request) {
     // Faction / clan / race (assignation depuis l'admin). Validés contre la
     // liste FACTIONS. Une faction nulle efface l'affectation.
     if (faction !== undefined || clan !== undefined) {
-      const fc = validateFactionClan(faction ?? null, clan ?? null);
+      // Clan envoyé seul : validé contre la faction ACTUELLE du plateau.
+      let factionDeReference = faction ?? null;
+      if (faction === undefined) {
+        const { data: actuel } = await supabase.from('game_boards').select('faction').eq('id', id).single();
+        factionDeReference = actuel?.faction ?? null;
+      }
+      const fc = validateFactionClan(factionDeReference, clan ?? null);
       if (!fc.ok) return NextResponse.json({ error: fc.error }, { status: 400 });
       if (faction !== undefined) updates.faction = fc.faction;
       if (clan !== undefined) updates.clan = fc.clan;

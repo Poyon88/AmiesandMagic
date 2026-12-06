@@ -3589,6 +3589,8 @@
     "passive": "PASSIF",
     "mana": "MANA",
     "no_board_available": "Aucun plateau disponible.",
+    "board_other_clan": "Ce plateau est réservé aux decks du clan {clan}.",
+    "boards_other_clans": "Les plateaux d'un autre clan que celui du deck ne sont pas proposés.",
     "no_card_back_available": "Aucun dos disponible.",
     "format_number": "Format {id}",
     "no_format": "Sans format",
