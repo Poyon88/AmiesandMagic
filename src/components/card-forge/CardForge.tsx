@@ -1613,8 +1613,8 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
       setBdMessage({ ok: false, msg: "Un plateau du mois est unique : ne gardez qu'une variante." });
       return;
     }
-    if (bdMois && !bdFaction) {
-      setBdMessage({ ok: false, msg: "Un plateau du mois doit avoir une faction : celle de l'édition." });
+    if (bdMois && (!bdFaction || !bdClan)) {
+      setBdMessage({ ok: false, msg: "Un plateau du mois doit avoir une faction et un clan : il est réservé aux decks de ce clan." });
       return;
     }
     setBdSaving(true);

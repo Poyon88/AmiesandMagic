@@ -52,7 +52,10 @@ beforeEach(() => {
       { id: 3, rarity: "Peu Commune", faction: "Nains", subscription_only: false },
       { id: 4, rarity: "Rare", faction: "Elfes", subscription_only: false },
     ],
-    game_boards: [{ id: 10, rarity: "Peu Commune", faction: "Elfes", subscription_only: false }],
+    game_boards: [
+      { id: 10, rarity: "Peu Commune", faction: "Elfes", clan: "Sylvains", subscription_only: false },
+      { id: 11, rarity: "Peu Commune", faction: "Elfes", clan: null, subscription_only: false },
+    ],
     hero_prints: [],
     user_board_prints: [],
     subscription_editions: [],
@@ -135,5 +138,29 @@ describe("plateaux et dos du mois", () => {
   it("un plateau sans faction n'entre pas dans une édition", async () => {
     tables.game_boards[0].faction = null;
     expect(await affecterEdition(db, "board_id", 10, "2027-01-01")).toMatch(/doit avoir une faction/);
+  });
+});
+
+describe("clan du plateau du mois", () => {
+  it("un plateau sans clan n'entre pas dans une édition", async () => {
+    expect(await affecterEdition(db, "board_id", 11, "2027-01-01")).toMatch(/doit avoir un clan/);
+    expect(edition("2027-01-01")).toBeUndefined();
+  });
+
+  it("refuse un plateau d'un autre clan que le héros déjà retenu, et l'inverse", async () => {
+    heros(1).clan = "Les Hauts-Elfes";
+    expect(await affecterEdition(db, "hero_id", 1, "2027-01-01")).toBeNull();
+    expect(await affecterEdition(db, "board_id", 10, "2027-01-01")).toMatch(/clan Les Hauts-Elfes/);
+
+    heros(2).clan = "Les Hauts-Elfes";
+    expect(await affecterEdition(db, "board_id", 10, "2027-02-01")).toBeNull();
+    expect(await affecterEdition(db, "hero_id", 2, "2027-02-01")).toMatch(/clan Sylvains/);
+  });
+
+  it("accepte un héros du même clan, ou sans clan", async () => {
+    heros(1).clan = "Sylvains";
+    expect(await affecterEdition(db, "board_id", 10, "2027-01-01")).toBeNull();
+    expect(await affecterEdition(db, "hero_id", 1, "2027-01-01")).toBeNull();
+    expect(await affecterEdition(db, "hero_id", 2, "2027-01-01")).toBeNull();
   });
 });

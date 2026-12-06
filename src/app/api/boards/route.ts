@@ -266,6 +266,13 @@ export async function PUT(request: Request) {
         { status: 409 },
       );
     }
+    // Idem pour son clan : le plateau du mois est celui d'un clan.
+    if (clan !== undefined && faction === undefined && subscription_month === undefined && await dansUneEdition(supabase, 'board_id', id)) {
+      return NextResponse.json(
+        { error: "Ce plateau appartient à une édition d'abonnement : retirez-le de l'édition avant de changer son clan." },
+        { status: 409 },
+      );
+    }
     if (typeof subscription_month === 'string') Object.assign(updates, CHAMPS_DU_MOIS);
 
     if (Object.keys(updates).length > 0) {

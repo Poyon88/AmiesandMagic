@@ -133,6 +133,10 @@ export default function BoardManager() {
 
   const handleAdd = async () => {
     if (!newName.trim() || !newImage) return;
+    if (newMois && !newClan) {
+      setError("Un plateau du mois doit avoir un clan : il est réservé aux decks de ce clan.");
+      return;
+    }
     setSaving(true);
     setError(null);
     try {

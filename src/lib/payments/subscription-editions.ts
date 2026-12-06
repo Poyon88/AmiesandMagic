@@ -1,6 +1,8 @@
 // Éditions de l'abonnement — règles de composition, côté administration.
 //
 // Une édition réunit un héros, un plateau et un dos de la faction du mois.
+// Le plateau est celui d'un CLAN de cette faction (il n'est utilisable que
+// dans un deck de ce clan) ; le héros, s'il a un clan, est du même.
 // Ces trois éléments deviennent RÉSERVÉS à l'abonnement dès qu'ils sont
 // retenus : la forge ne les tire pas, on n'en génère aucun exemplaire libre,
 // ils ne se vendent pas aux enchères. Une édition PUBLIÉE ne se modifie plus —
@@ -89,6 +91,11 @@ export async function affecterEdition(
     return `l'édition de ${month.slice(0, 7)} est à la faction ${cible.faction}`;
   }
 
+  // Le plateau du mois est celui d'un clan, et le héros du mois doit pouvoir
+  // le jouer : s'il a lui-même un clan, c'est le même.
+  const refusClan = await refusDeClan(supabase, key, id, cible);
+  if (refusClan) return refusClan;
+
   // L'élément vient peut-être d'une autre édition, pas encore publiée : il la quitte.
   const { data: ancienne } = await supabase
     .from("subscription_editions").select("month, published_at").eq(key, id).neq("month", month).maybeSingle();
@@ -106,6 +113,46 @@ export async function affecterEdition(
 
   if (remplace != null) await liberer(supabase, item, remplace);
   await reserver(supabase, item, id);
+  return null;
+}
+
+/** Clan d'un héros ou d'un plateau (les dos n'en ont pas). */
+async function clanDe(supabase: SupabaseClient, table: "heroes" | "game_boards", id: number): Promise<string | null> {
+  const { data } = await supabase.from(table).select("clan").eq("id", id).maybeSingle();
+  return (data?.clan as string | null | undefined) ?? null;
+}
+
+/** Même règle, pour une édition composée d'un bloc (écran des éditions) :
+ *  le plateau a un clan, et le héros, s'il en a un, est du même. */
+export async function refusClanEdition(
+  supabase: SupabaseClient, heroId: number | null, boardId: number | null,
+): Promise<string | null> {
+  if (boardId == null) return null;
+  const clan = await clanDe(supabase, "game_boards", boardId);
+  if (!clan) return "le plateau du mois doit avoir un clan";
+  if (heroId == null) return null;
+  const clanHeros = await clanDe(supabase, "heroes", heroId);
+  return clanHeros && clanHeros !== clan
+    ? `le héros est du clan ${clanHeros}, le plateau du clan ${clan}`
+    : null;
+}
+
+async function refusDeClan(
+  supabase: SupabaseClient, key: EditionItemKey, id: number, cible: Record<string, unknown> | null,
+): Promise<string | null> {
+  if (key === "card_back_id") return null;
+  const clan = await clanDe(supabase, key === "board_id" ? "game_boards" : "heroes", id);
+  if (key === "board_id" && !clan) return "le plateau du mois doit avoir un clan";
+
+  const autreCle = key === "board_id" ? "hero_id" : "board_id";
+  const autreId = cible?.[autreCle] as number | null | undefined;
+  if (autreId == null || !clan) return null;
+  const autreClan = await clanDe(supabase, autreCle === "board_id" ? "game_boards" : "heroes", autreId);
+  if (autreClan && autreClan !== clan) {
+    return key === "board_id"
+      ? `le héros de cette édition est du clan ${autreClan}`
+      : `le plateau de cette édition est du clan ${autreClan}`;
+  }
   return null;
 }
 

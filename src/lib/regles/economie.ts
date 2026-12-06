@@ -301,6 +301,7 @@ export const ECONOMIE: Precision[] = [
       "Un joueur ne peut avoir qu'un seul abonnement en cours.",
       "Chaque paiement réussi livre un lot : des pièces d'or, des tickets de tournoi et l'édition du mois. Le lot arrive quand le paiement est confirmé, à la souscription puis à chaque échéance mensuelle.",
       "L'édition du mois réunit un héros peu commun, un plateau et un dos de carte de la même faction. Elle est la même pour tous les abonnés.",
+      "Le plateau du mois est celui d'un clan de cette faction : il ne se choisit que pour un deck de ce clan. Le héros du mois, s'il appartient à un clan, est du même clan que le plateau.",
       "L'édition reçue est celle du mois calendaire du paiement, à l'heure de Paris.",
       "Une édition n'est donnée qu'aux abonnés qui paient ce mois-là : elle ne s'obtient ni à la forge d'essence, ni aux enchères, ni plus tard.",
       "Les exemplaires d'une édition sont numérotés dans l'ordre d'arrivée, sans limite de nombre, et ne se vendent pas aux enchères.",
