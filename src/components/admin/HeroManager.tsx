@@ -14,6 +14,7 @@ import { applyKeywordValueToLabel } from "@/lib/game/keyword-labels";
 import { MAX_EFFETS_POUVOIR } from "@/lib/game/hero-power";
 import { decrirePouvoir } from "@/lib/game/hero-power-text";
 import { autoTrimDarkBorders } from "@/lib/card-back-frames";
+import { editionMonth, nextEditionMonth } from "@/lib/payments/subscription";
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars -- utilisé uniquement comme type (typeof RACES[number])
 const RACES = [
@@ -65,6 +66,23 @@ function raceDisplayLabel(r: string): string {
 }
 
 const RARITIES = ["Commune", "Peu Commune", "Rare", "Épique", "Légendaire"];
+
+/** Valeur du sélecteur de rareté pour un héros du mois (abonnement). Ce n'est
+ *  PAS une rareté en base : un héros du mois est Peu Commun, réservé à
+ *  l'abonnement et rattaché à l'édition d'un mois. */
+const HEROS_DU_MOIS = "__heros_du_mois";
+
+interface EditionAdmin { month: string; faction: string | null; hero_id: number | null; published_at: string | null }
+
+const nomDuMois = (month: string) =>
+  new Date(`${month}T12:00:00Z`).toLocaleDateString("fr-FR", { month: "long", year: "numeric", timeZone: "UTC" });
+
+/** Le mois en cours et les onze suivants (clés AAAA-MM-01, mois de Paris). */
+function moisProposes(): string[] {
+  const mois = [editionMonth()];
+  while (mois.length < 12) mois.push(nextEditionMonth(mois[mois.length - 1]));
+  return mois;
+}
 const DEFAULT_MAX_PRINTS: Record<string, number> = {
   "Légendaire": 1,
   "Épique": 10,
@@ -154,6 +172,8 @@ interface HeroRow {
   is_active: boolean;
   rarity: string | null;
   max_prints: number | null;
+  /** Réservé à l'abonnement : héros d'une édition du mois. */
+  subscription_only?: boolean;
   /** Visage par défaut de sa RACE. Historique — les deux niveaux au-dessus
    *  sont indépendants, un héros peut porter les trois. */
   is_default: boolean;
@@ -268,6 +288,28 @@ export default function HeroManager() {
   const [rarity, setRarity] = useState<string>("Commune");
   const [maxPrints, setMaxPrints] = useState<number | null>(null);
   const [isDefault, setIsDefault] = useState(false);
+  // Héros du mois (abonnement) : mois de l'édition à laquelle il est rattaché,
+  // ou "" s'il n'est pas un héros du mois. Les éditions connues donnent, pour
+  // chaque héros déjà rattaché, son mois et si l'édition est publiée.
+  const [moisEdition, setMoisEdition] = useState<string>("");
+  const [editions, setEditions] = useState<EditionAdmin[]>([]);
+  const loadEditions = useCallback(async () => {
+    const res = await fetch("/api/admin/subscription");
+    const json = await res.json().catch(() => null);
+    // Sans la migration de l'abonnement, la route échoue : pas de héros du mois.
+    setEditions(res.ok && Array.isArray(json?.editions) ? json.editions : []);
+  }, []);
+  useEffect(() => {
+    let actif = true;
+    fetch("/api/admin/subscription")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => { if (actif && Array.isArray(j?.editions)) setEditions(j.editions); })
+      .catch(() => {});
+    return () => { actif = false; };
+  }, []);
+  const editionDuHeros = (heroId: number) => editions.find((e) => e.hero_id === heroId) ?? null;
+  // Mois encore modifiables : une édition publiée ne change plus de héros.
+  const moisLibres = moisProposes().filter((m) => !editions.find((e) => e.month === m)?.published_at);
 
   // null = mode création ; number = id du héros en cours d'édition.
   const [editingHeroId, setEditingHeroId] = useState<number | null>(null);
@@ -437,6 +479,7 @@ export default function HeroManager() {
     setThumbnailMimeType(null);
     setThumbnailPreview(null);
     setRarity("Commune");
+    setMoisEdition("");
     setMaxPrints(null);
     setIsDefault(false);
     setEditingHeroId(null);
@@ -490,6 +533,7 @@ export default function HeroManager() {
 
     setRarity(hero.rarity ?? "Commune");
     setMaxPrints(hero.max_prints ?? null);
+    setMoisEdition(editionDuHeros(hero.id)?.month ?? "");
     setIsDefault(!!hero.is_default);
 
     setThumbnailBase64(null);
@@ -934,7 +978,15 @@ export default function HeroManager() {
         rarity,
         is_default: rarity === "Commune" ? isDefault : false,
       };
-      if (rarity !== "Commune") body.max_prints = maxPrints ?? DEFAULT_MAX_PRINTS[rarity] ?? null;
+      if (moisEdition) {
+        // Héros du mois : le serveur le passe Peu Commun, sans tirage, et le
+        // rattache à l'édition.
+        body.subscription_month = moisEdition;
+      } else {
+        if (rarity !== "Commune") body.max_prints = maxPrints ?? DEFAULT_MAX_PRINTS[rarity] ?? null;
+        // En édition : un héros qui n'est plus « du mois » quitte son édition.
+        if (isEditing && editingHeroId !== null && editionDuHeros(editingHeroId)) body.subscription_month = null;
+      }
       // Safety net : every base64 image that ships in this POST body is
       // re-compressed to WebP@768 right before send. Covers the case where
       // images were generated/uploaded before the per-handler compression
@@ -971,7 +1023,7 @@ export default function HeroManager() {
       }
       setMessage(`Héros "${name.trim()}" ${isEditing ? "modifié" : "créé"}`);
       resetForm();
-      await loadHeroes();
+      await Promise.all([loadHeroes(), loadEditions()]);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Erreur réseau");
     } finally {
@@ -1059,13 +1111,19 @@ export default function HeroManager() {
               </div>
               <div>
                 <label style={STYLE.label}>Rareté</label>
-                <select value={rarity} onChange={(e) => {
-                  const r = e.target.value;
+                <select value={moisEdition ? HEROS_DU_MOIS : rarity} onChange={(e) => {
+                  const choix = e.target.value;
+                  // « Héros du mois » : Peu Commun d'office, rattaché à une
+                  // édition — on propose le premier mois encore libre.
+                  const duMois = choix === HEROS_DU_MOIS;
+                  const r = duMois ? "Peu Commune" : choix;
                   setRarity(r);
-                  setMaxPrints(r === "Commune" ? null : (DEFAULT_MAX_PRINTS[r] ?? null));
+                  setMoisEdition(duMois ? (moisLibres[0] ?? "") : "");
+                  setMaxPrints(duMois || r === "Commune" ? null : (DEFAULT_MAX_PRINTS[r] ?? null));
                   if (r !== "Commune") setIsDefault(false);
                 }} style={STYLE.input}>
                   {RARITIES.map(r => <option key={r} value={r}>{getRarityLabel(r)}</option>)}
+                  <option value={HEROS_DU_MOIS}>Héros du mois (abonnement)</option>
                 </select>
               </div>
             </div>
@@ -1110,7 +1168,28 @@ export default function HeroManager() {
                 )}
               </div>
             </div>
-            {rarity !== "Commune" ? (
+            {moisEdition ? (
+              <div>
+                <label style={STYLE.label}>Mois de l&apos;édition</label>
+                <select value={moisEdition} onChange={(e) => setMoisEdition(e.target.value)} style={STYLE.input}>
+                  {moisLibres.map((m) => {
+                    const ed = editions.find((e) => e.month === m);
+                    const occupe = ed?.hero_id != null && ed.hero_id !== editingHeroId;
+                    return (
+                      <option key={m} value={m}>
+                        {nomDuMois(m)}
+                        {ed?.faction ? ` — ${getFactionDisplayName(ed.faction)}` : ""}
+                        {occupe ? " (remplace le héros déjà choisi)" : ""}
+                      </option>
+                    );
+                  })}
+                </select>
+                <div style={{ fontSize: 10, color: "#666", fontFamily: "'Crimson Text',serif", fontStyle: "italic", marginTop: 3 }}>
+                  Peu Commun, réservé aux abonnés de ce mois : ni forge, ni enchères, tirage illimité numéroté dans
+                  l&apos;ordre d&apos;arrivée. L&apos;édition prend la faction du héros ; elle se publie dans Abonnement.
+                </div>
+              </div>
+            ) : rarity !== "Commune" ? (
               <div>
                 <label style={STYLE.label}>Exemplaires</label>
                 <input type="number" min={1} value={maxPrints ?? ""}
@@ -1929,6 +2008,13 @@ export default function HeroManager() {
               </div>
 
               <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap", fontSize: 11, color: "#555", marginBottom: 10, paddingBottom: 10, borderBottom: "1px solid #eee" }}>
+                {editionDuHeros(hero.id) && (
+                  <div style={{ fontWeight: 700, color: "#6b3fa0" }}>
+                    Héros du mois — {nomDuMois(editionDuHeros(hero.id)!.month)}
+                    {editionDuHeros(hero.id)!.published_at ? " (édition publiée)" : " (édition à publier)"}
+                  </div>
+                )}
+                {!editionDuHeros(hero.id) && (
                 <div>
                   <span style={STYLE.label}>Rareté : </span>
                   <select value={hero.rarity ?? "Commune"}
@@ -1941,7 +2027,8 @@ export default function HeroManager() {
                     {RARITIES.map(r => <option key={r} value={r}>{getRarityLabel(r)}</option>)}
                   </select>
                 </div>
-                {(hero.rarity ?? "Commune") !== "Commune" && (
+                )}
+                {(hero.rarity ?? "Commune") !== "Commune" && !editionDuHeros(hero.id) && (
                   <div>
                     <span style={STYLE.label}>Exemplaires : </span>
                     <input type="number" min={1} value={hero.max_prints ?? ""}

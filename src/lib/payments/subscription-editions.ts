@@ -59,3 +59,66 @@ export async function reserver(supabase: SupabaseClient, item: (typeof EDITION_I
 export async function liberer(supabase: SupabaseClient, item: (typeof EDITION_ITEMS)[number], id: number) {
   await supabase.from(item.table).update({ subscription_only: false }).eq("id", id);
 }
+
+const MOIS = /^\d{4}-(0[1-9]|1[0-2])-01$/;
+type Item = (typeof EDITION_ITEMS)[number];
+const itemDe = (key: EditionItemKey): Item => EDITION_ITEMS.find((i) => i.key === key)!;
+
+/** Affecte un élément à l'édition d'un mois — depuis sa propre fiche (héros,
+ *  plateau, dos), sans passer par l'écran des éditions.
+ *
+ *  Rend un motif de refus, ou null si c'est fait. L'élément devient réservé à
+ *  l'abonnement ; celui qu'il remplace, et l'édition qu'il quitte le cas
+ *  échéant, sont libérés. Une édition publiée ne se touche plus. */
+export async function affecterEdition(
+  supabase: SupabaseClient, key: EditionItemKey, id: number, month: string,
+): Promise<string | null> {
+  if (!MOIS.test(month)) return "mois invalide (AAAA-MM-01)";
+  const item = itemDe(key);
+
+  const { data: row } = await supabase.from(item.table).select("faction").eq("id", id).maybeSingle();
+  if (!row?.faction) return `le ${item.nom} doit avoir une faction`;
+
+  const { data: cible } = await supabase.from("subscription_editions").select("*").eq("month", month).maybeSingle();
+  if (cible?.published_at) return "cette édition est publiée : elle ne se modifie plus";
+  if (cible?.[key] === id) return null;
+
+  // Une édition est thématique : ses trois éléments sont de la même faction.
+  const autres = EDITION_ITEMS.filter((i) => i.key !== key && cible?.[i.key] != null);
+  if (cible && autres.length > 0 && cible.faction !== row.faction) {
+    return `l'édition de ${month.slice(0, 7)} est à la faction ${cible.faction}`;
+  }
+
+  // L'élément vient peut-être d'une autre édition, pas encore publiée : il la quitte.
+  const { data: ancienne } = await supabase
+    .from("subscription_editions").select("month, published_at").eq(key, id).neq("month", month).maybeSingle();
+  if (ancienne?.published_at) return `le ${item.nom} appartient à une édition déjà publiée`;
+  if (ancienne) await supabase.from("subscription_editions").update({ [key]: null }).eq("month", ancienne.month);
+
+  const refus = await refusElement(supabase, item, id, row.faction, month);
+  if (refus) return refus;
+
+  const remplace = (cible?.[key] as number | null | undefined) ?? null;
+  const { error } = await supabase
+    .from("subscription_editions")
+    .upsert({ month, faction: row.faction, [key]: id }, { onConflict: "month" });
+  if (error) return error.message;
+
+  if (remplace != null) await liberer(supabase, item, remplace);
+  await reserver(supabase, item, id);
+  return null;
+}
+
+/** Retire un élément de son édition (non publiée) et le rend au catalogue
+ *  normal. Rend un motif de refus, ou null (y compris s'il n'était dans aucune). */
+export async function desaffecterEdition(
+  supabase: SupabaseClient, key: EditionItemKey, id: number,
+): Promise<string | null> {
+  const item = itemDe(key);
+  const { data: edition } = await supabase
+    .from("subscription_editions").select("month, published_at").eq(key, id).maybeSingle();
+  if (edition?.published_at) return `le ${item.nom} appartient à une édition publiée : il ne peut plus en sortir`;
+  if (edition) await supabase.from("subscription_editions").update({ [key]: null }).eq("month", edition.month);
+  await liberer(supabase, item, id);
+  return null;
+}

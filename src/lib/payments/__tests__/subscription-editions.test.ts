@@ -1,0 +1,117 @@
+// Rattachement d'un élément à l'édition d'un mois, depuis sa fiche (« Héros du
+// mois »). Ce qu'on protège : l'exclusivité — un élément retenu est réservé,
+// celui qu'il remplace est libéré, et une édition publiée ne bouge plus.
+//
+// Supabase est remplacé par une petite base en mémoire qui comprend les
+// filtres utilisés par subscription-editions.ts.
+import { beforeEach, describe, expect, it } from "vitest";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { affecterEdition, desaffecterEdition } from "../subscription-editions";
+
+type Row = Record<string, unknown>;
+let tables: Record<string, Row[]>;
+
+function from(table: string) {
+  const rows = () => (tables[table] ??= []);
+  const filtres: ((r: Row) => boolean)[] = [];
+  let ecriture: { type: "update" | "delete"; patch?: Row } | null = null;
+  const q = {
+    select: () => q,
+    limit: () => q,
+    eq: (c: string, v: unknown) => { filtres.push((r) => r[c] === v); return q; },
+    neq: (c: string, v: unknown) => { filtres.push((r) => r[c] !== v); return q; },
+    is: (c: string, v: unknown) => { filtres.push((r) => (r[c] ?? null) === v); return q; },
+    not: (c: string, _op: string, v: unknown) => { filtres.push((r) => (r[c] ?? null) !== v); return q; },
+    update: (patch: Row) => { ecriture = { type: "update", patch }; return q; },
+    delete: () => { ecriture = { type: "delete" }; return q; },
+    upsert: async (row: Row, { onConflict }: { onConflict: string }) => {
+      const existante = rows().find((r) => r[onConflict] === row[onConflict]);
+      if (existante) Object.assign(existante, row); else rows().push({ ...row });
+      return { error: null };
+    },
+    maybeSingle: async () => ({ data: rows().find((r) => filtres.every((f) => f(r))) ?? null }),
+    then: (ok: (v: { data: Row[]; error: null }) => unknown) => {
+      const touchees = rows().filter((r) => filtres.every((f) => f(r)));
+      if (ecriture?.type === "update") touchees.forEach((r) => Object.assign(r, ecriture!.patch));
+      if (ecriture?.type === "delete") tables[table] = rows().filter((r) => !touchees.includes(r));
+      return ok({ data: touchees, error: null });
+    },
+  };
+  return q;
+}
+const db = { from } as unknown as SupabaseClient;
+
+const heros = (id: number) => tables.heroes.find((h) => h.id === id)!;
+const edition = (month: string) => tables.subscription_editions.find((e) => e.month === month);
+
+beforeEach(() => {
+  tables = {
+    heroes: [
+      { id: 1, rarity: "Peu Commune", faction: "Elfes", subscription_only: false },
+      { id: 2, rarity: "Peu Commune", faction: "Elfes", subscription_only: false },
+      { id: 3, rarity: "Peu Commune", faction: "Nains", subscription_only: false },
+      { id: 4, rarity: "Rare", faction: "Elfes", subscription_only: false },
+    ],
+    game_boards: [{ id: 10, rarity: "Peu Commune", faction: "Elfes", subscription_only: false }],
+    hero_prints: [],
+    user_board_prints: [],
+    subscription_editions: [],
+  };
+});
+
+describe("affecter un héros au mois", () => {
+  it("crée l'édition à la faction du héros et le réserve à l'abonnement", async () => {
+    expect(await affecterEdition(db, "hero_id", 1, "2027-01-01")).toBeNull();
+    expect(edition("2027-01-01")).toMatchObject({ hero_id: 1, faction: "Elfes" });
+    expect(heros(1).subscription_only).toBe(true);
+  });
+
+  it("remplace le héros déjà choisi, qui retourne au catalogue normal", async () => {
+    await affecterEdition(db, "hero_id", 1, "2027-01-01");
+    expect(await affecterEdition(db, "hero_id", 2, "2027-01-01")).toBeNull();
+    expect(edition("2027-01-01")?.hero_id).toBe(2);
+    expect(heros(1).subscription_only).toBe(false);
+    expect(heros(2).subscription_only).toBe(true);
+  });
+
+  it("changer de mois : le héros quitte l'ancienne édition", async () => {
+    await affecterEdition(db, "hero_id", 1, "2027-01-01");
+    expect(await affecterEdition(db, "hero_id", 1, "2027-02-01")).toBeNull();
+    expect(edition("2027-01-01")?.hero_id).toBeNull();
+    expect(edition("2027-02-01")?.hero_id).toBe(1);
+  });
+
+  it("refuse un héros d'une autre faction que les éléments déjà retenus", async () => {
+    await affecterEdition(db, "board_id", 10, "2027-01-01"); // plateau Elfes
+    expect(await affecterEdition(db, "hero_id", 3, "2027-01-01")).toMatch(/faction Elfes/);
+    expect(heros(3).subscription_only).toBe(false);
+  });
+
+  it("refuse un héros qui n'est pas Peu Commun, ou déjà détenu par un joueur", async () => {
+    expect(await affecterEdition(db, "hero_id", 4, "2027-01-01")).toMatch(/Peu Commun/);
+    tables.hero_prints.push({ id: 1, hero_id: 1, owner_id: "joueur" });
+    expect(await affecterEdition(db, "hero_id", 1, "2027-01-01")).toMatch(/déjà détenu/);
+  });
+
+  it("une édition PUBLIÉE ne se modifie plus, ni en entrée ni en sortie", async () => {
+    await affecterEdition(db, "hero_id", 1, "2027-01-01");
+    edition("2027-01-01")!.published_at = "2026-12-20T10:00:00Z";
+    expect(await affecterEdition(db, "hero_id", 2, "2027-01-01")).toMatch(/publiée/);
+    expect(await affecterEdition(db, "hero_id", 1, "2027-02-01")).toMatch(/déjà publiée/);
+    expect(await desaffecterEdition(db, "hero_id", 1)).toMatch(/publiée/);
+    expect(heros(1).subscription_only).toBe(true);
+  });
+
+  it("mois mal formé : refusé", async () => {
+    expect(await affecterEdition(db, "hero_id", 1, "2027-01-15")).toMatch(/mois invalide/);
+  });
+});
+
+describe("retirer un héros du mois", () => {
+  it("le sort de son édition et le rend au catalogue normal", async () => {
+    await affecterEdition(db, "hero_id", 1, "2027-01-01");
+    expect(await desaffecterEdition(db, "hero_id", 1)).toBeNull();
+    expect(edition("2027-01-01")?.hero_id).toBeNull();
+    expect(heros(1).subscription_only).toBe(false);
+  });
+});

@@ -8,6 +8,7 @@ import { validateFactionClan } from '@/lib/validation/faction-clan';
 import { requireAdmin } from '@/lib/admin/requireAdmin';
 import { HERO_HP_MAX, HERO_HP_MIN, pvDeDepartValides } from '@/lib/game/hero-hp';
 import { MAX_EFFETS_POUVOIR } from '@/lib/game/hero-power';
+import { affecterEdition, desaffecterEdition } from '@/lib/payments/subscription-editions';
 
 const ALLOWED_POWER_MODES = new Set(['grant_keyword', 'spell_trigger', 'aura', 'composed']);
 
@@ -312,6 +313,16 @@ export async function POST(request: Request) {
     if (typeof max_prints === 'number') insert.max_prints = max_prints;
     if (typeof is_active === 'boolean') insert.is_active = is_active;
 
+    // Héros du mois (abonnement) : Peu Commun, sans tirage — ses exemplaires
+    // ne naissent qu'à la livraison de l'édition. Réservé DÈS la création :
+    // aucun exemplaire libre ne doit exister, même un instant, pour la forge.
+    const moisEdition = typeof body.subscription_month === 'string' ? body.subscription_month : null;
+    if (moisEdition) {
+      insert.rarity = 'Peu Commune';
+      delete insert.max_prints;
+      insert.subscription_only = true;
+    }
+
     // Trois niveaux de « défaut », indépendants : race, clan, faction. Chacun a
     // son index partiel d'unicité — on libère donc le titulaire précédent avant
     // de poser le drapeau, sinon l'insertion est rejetée par la base.
@@ -332,6 +343,18 @@ export async function POST(request: Request) {
       .select('*')
       .single();
     if (error) throw new Error(error.message);
+
+    if (moisEdition) {
+      const refus = await affecterEdition(supabase, 'hero_id', data.id as number, moisEdition);
+      if (refus) {
+        // Le héros existe, réservé mais dans aucune édition : on le dit, il se
+        // rattache depuis sa fiche ou depuis /admin/abonnement.
+        return NextResponse.json(
+          { error: `Héros créé, mais pas rattaché à l'édition : ${refus}.`, hero: data },
+          { status: 409 },
+        );
+      }
+    }
 
     return NextResponse.json({ success: true, hero: data });
   } catch (err) {
@@ -449,9 +472,25 @@ export async function PUT(request: Request) {
       }
     }
 
+    // Héros du mois : une chaîne rattache le héros à l'édition de ce mois,
+    // `null` l'en retire. Absent du corps : on n'y touche pas.
+    const moisEdition = body.subscription_month as unknown;
+    if (typeof moisEdition === 'string') {
+      updates.rarity = 'Peu Commune';
+      updates.max_prints = null;
+      updates.is_default = false;
+    }
+
     if (Object.keys(updates).length > 0) {
       const { error } = await supabase.from('heroes').update(updates).eq('id', id);
       if (error) throw new Error(error.message);
+    }
+
+    if (typeof moisEdition === 'string' || moisEdition === null) {
+      const refus = typeof moisEdition === 'string'
+        ? await affecterEdition(supabase, 'hero_id', id, moisEdition)
+        : await desaffecterEdition(supabase, 'hero_id', id);
+      if (refus) return NextResponse.json({ error: `Édition : ${refus}.` }, { status: 409 });
     }
 
     return NextResponse.json({ success: true });
