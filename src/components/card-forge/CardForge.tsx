@@ -16,7 +16,7 @@ import { useTranslations } from "next-intl";
 import Image from "next/image";
 import Link from "next/link";
 import { generateCardStats, buildId } from "@/lib/card-engine/generator";
-import { getAllRaces, alignementAEnregistrer, RARITIES, FACTIONS, TYPES, KEYWORDS, CREATURE_LABEL_TO_ENGINE_ID, RARITY_WEIGHTS_BY_MANA, RARITY_MAP, ALIGNMENTS, CURATED_KEYWORD_MODES, getClanNamesForRace, getFactionForRace, getFactionDisplayName, getRarityLabel } from "@/lib/card-engine/constants";
+import { getAllRaces, alignementAEnregistrer, RARITIES, FACTIONS, TYPES, KEYWORDS, CREATURE_LABEL_TO_ENGINE_ID, RARITY_WEIGHTS_BY_MANA, RARITY_MAP, ALIGNMENTS, CURATED_KEYWORD_MODES, getClanNamesForRace, getAllClanNames, getFactionForRace, getFactionDisplayName, getRarityLabel } from "@/lib/card-engine/constants";
 import CardVisual, { KEYWORD_SYMBOLS } from "./CardVisual";
 import ComposedEffectsEditor, { BONUS_BENEFICIAIRE_FORGE, RecipientButtons, ScopeButtons } from "./ComposedEffectsEditor";
 import BalanceEditor from "./BalanceEditor";
@@ -1102,7 +1102,9 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
   const bdFactionDef = bdFaction ? FACTIONS[bdFaction as keyof typeof FACTIONS] : null;
   const bdFactionRaces = bdFactionDef?.races
     ?? getAllRaces().sort();
-  const bdFactionClans: string[] = getClanNamesForRace(bdFaction, bdRace);
+  // Sans race, on propose TOUS les clans de la faction : la race d'un plateau
+  // est facultative, son clan ne doit pas en dépendre (plateau du mois).
+  const bdFactionClans: string[] = bdRace ? getClanNamesForRace(bdFaction, bdRace) : getAllClanNames(bdFaction);
 
   function generateCardBackPrompt() {
     const factionDef = cbFaction ? FACTIONS[cbFaction as keyof typeof FACTIONS] : null;
