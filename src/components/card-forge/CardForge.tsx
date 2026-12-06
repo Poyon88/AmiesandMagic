@@ -46,6 +46,7 @@ import { AURA_SOI_OU_TOUTES, creatureScopes, porteeValide } from "@/lib/game/tar
 import type { TargetScope } from "@/lib/game/types";
 import { correspondRecherche } from "@/lib/card-forge/recherche-capacites";
 import RetardSelect from "./RetardSelect";
+import { AIDE_DU_MOIS, DU_MOIS, OptionsMois, useEditions } from "@/components/admin/editionDuMois";
 
 // ─── API CALL ────────────────────────────────────────────────────────────────
 
@@ -343,6 +344,10 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
   const [cbInstructions, setCbInstructions] = useState("");
   const [cbRarity, setCbRarity] = useState<string>("Commune");
   const [cbMaxPrints, setCbMaxPrints] = useState<number | null>(null);
+  // « Du mois » : mois de l'édition d'abonnement à laquelle rattacher le dos
+  // (ou le plateau, `bdMois`) dès sa création. null = élément ordinaire.
+  const [cbMois, setCbMois] = useState<string | null>(null);
+  const { editions: editionsAbo, moisLibres: moisLibresAbo, reload: rechargerEditionsAbo } = useEditions("board_id");
   const [cbIsDefault, setCbIsDefault] = useState(false);
   const [cbPrompt, setCbPrompt] = useState("");
   const [cbImageBase64, setCbImageBase64] = useState<string | null>(null);
@@ -640,6 +645,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
   const [bdInstructions, setBdInstructions] = useState("");
   const [bdRarity, setBdRarity] = useState<string>("Commune");
   const [bdMaxPrints, setBdMaxPrints] = useState<number | null>(null);
+  const [bdMois, setBdMois] = useState<string | null>(null);
   const [bdIsDefault, setBdIsDefault] = useState(false);
   const [bdVariantMode, setBdVariantMode] = useState<1 | 3>(1);
   const [bdRefImageBase64, setBdRefImageBase64] = useState<string | null>(null);
@@ -1341,6 +1347,15 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
       picks.push({ base64: cbImageBase64, mime: cbImageMime });
     }
     if (picks.length === 0) return;
+    // Une édition n'a qu'un dos, et il prend la faction du mois.
+    if (cbMois && picks.length > 1) {
+      setCbMessage({ ok: false, msg: "Un dos du mois est unique : ne gardez qu'une variante." });
+      return;
+    }
+    if (cbMois && !cbFaction) {
+      setCbMessage({ ok: false, msg: "Un dos du mois doit avoir une faction : celle de l'édition." });
+      return;
+    }
 
     setCbSaving(true);
     setCbMessage(null);
@@ -1363,9 +1378,10 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
             name: variantName,
             imageBase64: p.base64,
             imageMimeType: p.mime,
-            rarity: cbRarity,
-            max_prints: effectiveMax,
-            is_default: isDefault,
+            rarity: cbMois ? "Peu Commune" : cbRarity,
+            max_prints: cbMois ? null : effectiveMax,
+            is_default: cbMois ? false : isDefault,
+            ...(cbMois ? { faction: cbFaction, subscription_month: cbMois } : {}),
           }),
         });
         const data = await res.json();
@@ -1381,6 +1397,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
 
     if (ok > 0 && !firstError) {
       setCbMessage({ ok: true, msg: multi ? tf('backs_saved', { n: ok }) : tf('back_saved', { name: baseName }) });
+      if (cbMois) { setCbMois(null); rechargerEditionsAbo(); }
       setCbName("");
       setCbImageBase64(null);
       setCbImageMime(null);
@@ -1591,6 +1608,15 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
       .map((i) => bdVariations[i])
       .filter((v): v is BdVariation => !!v);
     if (picks.length === 0) return;
+    // Une édition n'a qu'un plateau, et il prend la faction du mois.
+    if (bdMois && picks.length > 1) {
+      setBdMessage({ ok: false, msg: "Un plateau du mois est unique : ne gardez qu'une variante." });
+      return;
+    }
+    if (bdMois && !bdFaction) {
+      setBdMessage({ ok: false, msg: "Un plateau du mois doit avoir une faction : celle de l'édition." });
+      return;
+    }
     setBdSaving(true);
     setBdMessage(null);
     const baseName = bdName.trim();
@@ -1646,9 +1672,10 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
           body: JSON.stringify({
             name,
             imageUrl: urlData.publicUrl,
-            rarity: bdRarity,
-            max_prints: effectiveMax,
-            is_default: isDefault,
+            rarity: bdMois ? "Peu Commune" : bdRarity,
+            max_prints: bdMois ? null : effectiveMax,
+            is_default: bdMois ? false : isDefault,
+            ...(bdMois ? { subscription_month: bdMois } : {}),
             layout: layoutId,
             graveyardImageBase64: layoutId === "mtgo" ? bdGraveyardBase64 ?? undefined : undefined,
             graveyardImageMimeType: layoutId === "mtgo" ? bdGraveyardMime ?? undefined : undefined,
@@ -1669,6 +1696,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
     }
     if (ok > 0 && !firstError) {
       setBdMessage({ ok: true, msg: multi ? tf('boards_saved', { n: ok }) : tf('board_saved_named', { name: baseName }) });
+      if (bdMois) { setBdMois(null); rechargerEditionsAbo(); }
       setBdName("");
       setBdVariations([]);
       setBdSelectedIdxs([]);
@@ -5589,7 +5617,13 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                     )}
                     <div>
                       <label style={{ fontSize: 8, color: "#888", letterSpacing: 1 }}>{tf('rarity_label')}</label>
-                      <select value={cbRarity} onChange={e => {
+                      <select value={cbMois ? DU_MOIS : cbRarity} onChange={e => {
+                        if (e.target.value === DU_MOIS) {
+                          setCbMois(moisLibresAbo[0] ?? null);
+                          setCbIsDefault(false);
+                          return;
+                        }
+                        setCbMois(null);
                         const r = e.target.value;
                         setCbRarity(r);
                         setCbMaxPrints(r === "Commune" ? null : (CB_DEFAULT_MAX_PRINTS[r] ?? null));
@@ -5597,9 +5631,20 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                       }}
                         style={{ width: "100%", padding: "6px 8px", borderRadius: 6, border: "1px solid #ddd", fontSize: 11, fontFamily: "'Cinzel',serif", marginTop: 2 }}>
                         {["Commune", "Peu Commune", "Rare", "Épique", "Légendaire"].map(r => <option key={r} value={r}>{getRarityLabel(r)}</option>)}
+                        <option value={DU_MOIS} disabled={moisLibresAbo.length === 0}>Dos du mois (abonnement)</option>
                       </select>
                     </div>
-                    {cbRarity !== "Commune" && (
+                    {cbMois && (
+                      <div>
+                        <label style={{ fontSize: 8, color: "#888", letterSpacing: 1 }}>MOIS DE L&apos;ÉDITION</label>
+                        <select value={cbMois} onChange={e => setCbMois(e.target.value)} title={AIDE_DU_MOIS}
+                          style={{ width: "100%", padding: "6px 8px", borderRadius: 6, border: "1px solid #ddd", fontSize: 11, fontFamily: "'Cinzel',serif", marginTop: 2 }}>
+                          <OptionsMois mois={moisLibresAbo} editions={editionsAbo} cle="card_back_id" />
+                        </select>
+                        <div style={{ fontSize: 9, color: "#888", marginTop: 3, lineHeight: 1.4 }}>{AIDE_DU_MOIS}</div>
+                      </div>
+                    )}
+                    {!cbMois && cbRarity !== "Commune" && (
                       <div>
                         <label style={{ fontSize: 8, color: "#888", letterSpacing: 1 }}>{tf('copies_label')}</label>
                         <input type="number" min={1} value={cbMaxPrints ?? ""}
@@ -5607,7 +5652,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                           style={{ width: "100%", padding: "6px 8px", borderRadius: 6, border: "1px solid #ddd", fontSize: 11, fontFamily: "'Cinzel',serif", marginTop: 2 }} />
                       </div>
                     )}
-                    {cbRarity === "Commune" && (
+                    {!cbMois && cbRarity === "Commune" && (
                       <div style={{ display: "flex", alignItems: "center", paddingTop: 18 }}>
                         <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 10, color: "#333", cursor: "pointer" }}>
                           <input type="checkbox" checked={cbIsDefault} onChange={e => setCbIsDefault(e.target.checked)} />
@@ -5966,7 +6011,13 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                     )}
                     <div>
                       <label style={{ fontSize: 8, color: "#888", letterSpacing: 1 }}>{tf('rarity_label')}</label>
-                      <select value={bdRarity} onChange={e => {
+                      <select value={bdMois ? DU_MOIS : bdRarity} onChange={e => {
+                        if (e.target.value === DU_MOIS) {
+                          setBdMois(moisLibresAbo[0] ?? null);
+                          setBdIsDefault(false);
+                          return;
+                        }
+                        setBdMois(null);
                         const r = e.target.value;
                         setBdRarity(r);
                         setBdMaxPrints(r === "Commune" ? null : (BD_DEFAULT_MAX_PRINTS[r] ?? null));
@@ -5978,9 +6029,19 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                         <option value="Rare">Rare</option>
                         <option value="Épique">Épique</option>
                         <option value="Légendaire">Unique</option>
+                        <option value={DU_MOIS} disabled={moisLibresAbo.length === 0}>Plateau du mois (abonnement)</option>
                       </select>
                     </div>
-                    {bdRarity !== "Commune" ? (
+                    {bdMois ? (
+                      <div style={{ gridColumn: "span 3" }}>
+                        <label style={{ fontSize: 8, color: "#888", letterSpacing: 1 }}>MOIS DE L&apos;ÉDITION</label>
+                        <select value={bdMois} onChange={e => setBdMois(e.target.value)} title={AIDE_DU_MOIS}
+                          style={{ width: "100%", padding: "6px 8px", borderRadius: 6, border: "1px solid #ddd", fontSize: 11, fontFamily: "'Cinzel',serif", marginTop: 2 }}>
+                          <OptionsMois mois={moisLibresAbo} editions={editionsAbo} cle="board_id" />
+                        </select>
+                        <div style={{ fontSize: 9, color: "#888", marginTop: 3, lineHeight: 1.4 }}>{AIDE_DU_MOIS}</div>
+                      </div>
+                    ) : bdRarity !== "Commune" ? (
                       <div style={{ gridColumn: "span 3" }}>
                         <label style={{ fontSize: 8, color: "#888", letterSpacing: 1 }}>{tf('copies_label')}</label>
                         <input type="number" value={bdMaxPrints ?? ""} onChange={e => setBdMaxPrints(e.target.value ? parseInt(e.target.value) : null)}
