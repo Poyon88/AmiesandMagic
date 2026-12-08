@@ -31,6 +31,7 @@ import { BENEFICIAIRE_REGLABLE, porteeValide, spellScopes, zonesDeCible } from "
 import type { TargetScope } from "@/lib/game/types";
 import MachinePartEditor from "./MachinePartEditor";
 import RetardSelect from "./RetardSelect";
+import DureeEmblemeInput from "./DureeEmblemeInput";
 
 const COMPOSED_CONTENTS: { v: ComposedEffectContent; l: string; target: "none" | "unit" | "unit_or_hero"; xy?: boolean }[] = [
   { v: "deal_damage", l: "Infliger des dégâts", target: "unit_or_hero" },
@@ -563,6 +564,9 @@ export default function ComposedEffectsEditor({
                 {kw.id === "forge" && (
                   <PlancherAleatoireInput value={kw.minX} plafond={kw.amount || 20}
                     title={tr('forge_min_hint')} onChange={(v) => patchCurated(idx, { minX: v })} />
+                )}
+                {def.params.includes("duration") && (
+                  <DureeEmblemeInput value={kw.duration} onChange={(n) => patchCurated(idx, { duration: n })} />
                 )}
                 {def.params.includes("attack") && (
                   <label style={{ fontSize: 9, color: "#e74c3c" }}>ATK {numInput(kw.attack ?? 1, (n) => patchCurated(idx, { attack: n }))}</label>

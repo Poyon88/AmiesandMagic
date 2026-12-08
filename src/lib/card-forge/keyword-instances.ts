@@ -110,6 +110,7 @@ const LIBELLE_RETOUR_FORCE: Record<string, string> = {
   // décochant la case à la réédition d'un token — capacité perdue en silence.
   commandement: "Commandement X",
   terreur: "Terreur X",
+  fierte_du_clan: "Fierté du clan X",
   apprentissage: "Apprentissage X",
 };
 

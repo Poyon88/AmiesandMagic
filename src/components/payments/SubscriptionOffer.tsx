@@ -1,13 +1,12 @@
 "use client";
 
-// Offre d'abonnement mensuel, en tête de la boutique.
+// Offre d'abonnement mensuel, sur la page /abonnement.
 //
 // Comme les autres boutiques, ce composant n'envoie AUCUN montant : il demande
 // l'ouverture d'une souscription et suit l'URL que le serveur lui rend. Le lot
 // n'arrive qu'après le paiement, par le webhook Stripe.
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import AmPanel from "@/components/ui/AmPanel";
 import AmHeading from "@/components/ui/AmHeading";
@@ -19,21 +18,17 @@ import WithdrawalWaiverConfirm from "@/components/shared/WithdrawalWaiverConfirm
 import { useVocab } from "@/i18n/useVocab";
 import HeroPowerDescriptionOverlay from "@/components/game/HeroPowerDescriptionOverlay";
 import type { HeroDefinition } from "@/lib/game/types";
+import type { SubscriptionOfferData } from "@/lib/payments/subscription-offer";
 
-export interface SubscriptionOfferData {
-  priceCents: number;
-  tickets: number;
-  gold: number;
-  goldStep: number;
-  /** Clé du mois (AAAA-MM-01) et contenu de l'édition publiée. */
-  month: string;
-  faction: string | null;
-  /** `hero` : la définition complète du héros de l'édition, pour montrer son
-   *  pouvoir au clic droit (ou au toucher) sur sa vignette. */
-  items: { kind: "hero" | "board" | "card_back"; name: string; image: string | null; hero?: HeroDefinition }[];
-}
-
-export default function SubscriptionOffer({ offer, subscribed }: { offer: SubscriptionOfferData; subscribed: boolean }) {
+export default function SubscriptionOffer({
+  offer, subscribed, titre = "h1",
+}: {
+  offer: SubscriptionOfferData;
+  /** Abonné : l'offre reste visible (c'est l'édition qu'il reçoit), sans bouton. */
+  subscribed: boolean;
+  /** `h2` quand le suivi de l'abonné ouvre la page à sa place. */
+  titre?: "h1" | "h2";
+}) {
   const t = useTranslations("shop");
   const locale = useLocale();
   const vocab = useVocab();
@@ -48,7 +43,7 @@ export default function SubscriptionOffer({ offer, subscribed }: { offer: Subscr
 
   const euros = new Intl.NumberFormat(locale, { style: "currency", currency: "EUR", numberingSystem: "latn" })
     .format(offer.priceCents / 100);
-  const mois = new Date(`${offer.month}T12:00:00Z`)
+  const mois = offer.month && new Date(`${offer.month}T12:00:00Z`)
     .toLocaleDateString(locale, { month: "long", year: "numeric", timeZone: "UTC", numberingSystem: "latn" });
 
   async function subscribe() {
@@ -80,13 +75,13 @@ export default function SubscriptionOffer({ offer, subscribed }: { offer: Subscr
 
   return (
     <section className="mx-auto max-w-5xl px-4 pt-12">
-      <AmHeading eyebrow={t("sub_eyebrow")} subtitle={t("sub_subtitle")}>
+      <AmHeading as={titre} eyebrow={t("sub_eyebrow")} subtitle={t("sub_subtitle")}>
         {t("sub_title")}
       </AmHeading>
 
       <AmPanel corners className="mt-10 p-6 md:p-8">
         <p className="text-center font-display text-lg font-bold uppercase tracking-[0.12em] text-am-ink md:text-xl">
-          {t("sub_edition", { month: mois })}
+          {mois ? t("sub_edition", { month: mois }) : t("sub_soon_title")}
           {offer.faction && (
             <>
               <span className="text-am-ink-faint"> · </span>
@@ -95,7 +90,9 @@ export default function SubscriptionOffer({ offer, subscribed }: { offer: Subscr
           )}
         </p>
 
-        <div className="mt-6 grid gap-4 sm:grid-cols-3">
+        {!mois && <p className="mx-auto mt-4 max-w-xl text-center text-sm text-am-ink-2">{t("sub_soon")}</p>}
+
+        {offer.items.length > 0 && <div className="mt-6 grid gap-4 sm:grid-cols-3">
           {offer.items.map((item) => (
             <div key={item.kind} className="flex flex-col items-center gap-3 text-center">
               <div
@@ -112,7 +109,7 @@ export default function SubscriptionOffer({ offer, subscribed }: { offer: Subscr
               <span className="text-sm font-semibold text-am-ink">{item.name}</span>
             </div>
           ))}
-        </div>
+        </div>}
 
         <ul className="mx-auto mt-8 max-w-xl space-y-2 text-sm text-am-ink-2">
           <li>{t("sub_line_edition")}</li>
@@ -125,9 +122,10 @@ export default function SubscriptionOffer({ offer, subscribed }: { offer: Subscr
         <div className="mt-8 flex flex-col items-center gap-3">
           <span className="text-2xl font-bold text-am-gold">{t("sub_price", { price: euros })}</span>
           {subscribed ? (
-            <Link href="/compte/abonnement" className="text-sm text-am-gold underline-offset-2 hover:underline">
-              {t("sub_manage")}
-            </Link>
+            <p className="text-sm text-am-jade">{t("sub_already")}</p>
+          ) : !offer.forSale ? (
+            // Hors vente : la page présente l'offre, sans moyen de souscrire.
+            mois && <p className="max-w-xl text-center text-sm text-am-ink-2">{t("sub_unavailable")}</p>
           ) : ouvert ? (
             <AmButton onClick={() => setAccord(true)} disabled={pending} className="w-full max-w-xs">
               {pending ? t("redirecting") : t("sub_cta")}

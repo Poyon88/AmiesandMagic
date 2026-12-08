@@ -344,8 +344,8 @@
         "desc": "Guadagna +1 ATK e +1 PV per ogni tipo di razza diverso tra i tuoi alleati in gioco."
       },
       "fierte_du_clan": {
-        "label": "Orgoglio del clan",
-        "desc": "Finché è in gioco, le tue unità {clan_de} evocate arrivano con +1/+1."
+        "label": "Orgoglio del clan X",
+        "desc": "Finché è in gioco, le tue unità {clan_de} evocate arrivano con +X/+X."
       },
       "solidarite": {
         "label": "Solidarietà X",
@@ -605,6 +605,10 @@
       "tuteur": {
         "label": "Tutore",
         "desc": "Aggiunge alla tua mano le carte designate alla creazione (la stessa carta può essere designata più volte)."
+      },
+      "serment_du_sang": {
+        "label": "Giuramento di sangue X",
+        "desc": "Ogni volta che ferisci il tuo eroe, ottiene +X/+X in modo permanente."
       }
     },
     "spell_keywords": {
@@ -678,6 +682,11 @@
         "label": "Dominazione X",
         "desc": "Prende il controllo dell'unità nemica bersaglio di costo ≤ X.",
         "desc_any": "Prende il controllo dell'unità nemica bersaglio."
+      },
+      "fierte_du_clan": {
+        "label": "Orgoglio del clan X",
+        "desc": "Pone un emblema permanente: le tue unità {clan_de} evocate arrivano con +X/+X.",
+        "desc_timed": "Pone un emblema per {turns} turno/i: le tue unità {clan_de} evocate arrivano con +X/+X."
       },
       "appel_du_clan": {
         "label": "Richiamo del Clan X",
@@ -3483,12 +3492,12 @@
     "infestation_caption": "🪳 Infestazione",
     "infestation_eclosion_caption": "🪳 Infestazione — schiusa",
     "enterrement_caption": "⚰ Sepoltura",
+    "deck_destroyed_caption": "💀 Distrutto",
     "daily_win_essence": "Prima vittoria del giorno: +{amount} essenza",
     "turn_banner_mine": "Tocca a te",
     "turn_banner_theirs": "Turno avversario",
     "end_victory": "Vittoria",
-    "end_defeat": "Sconfitta",
-    "deck_destroyed_caption": "💀 Distrutto"
+    "end_defeat": "Sconfitta"
   },
   "tutorial": {
     "page_eyebrow": "Impara l'arte del duello",
@@ -4022,6 +4031,11 @@
     "sub_cta": "Abbonati",
     "sub_manage": "Gestisci il mio abbonamento",
     "sub_already": "Sei già abbonato.",
+    "sub_soon_title": "Edizione del mese in arrivo",
+    "sub_soon": "L'edizione di questo mese non è ancora uscita. L'abbonamento sarà disponibile non appena verrà pubblicata.",
+    "sub_unavailable": "L'abbonamento non è al momento disponibile per la sottoscrizione.",
+    "sub_teaser_cta": "Scopri l'abbonamento",
+    "sub_badge_title": "Abbonamento — l'edizione del mese, ticket e monete d'oro",
     "sub_note": "Senza vincoli: puoi disdire in qualsiasi momento. Ciò che hai già ricevuto resta tuo. Pagamento gestito da Stripe: nessun dato bancario transita attraverso Armies of Legends.",
     "per_ticket": "ovvero {price} a biglietto",
     "redirecting": "Reindirizzamento…",

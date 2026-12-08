@@ -344,8 +344,8 @@
         "desc": "Gains +1 ATK and +1 HP for each different race type among your allies in play."
       },
       "fierte_du_clan": {
-        "label": "Clan Pride",
-        "desc": "While in play, your summoned {clan_de} units arrive with +1/+1."
+        "label": "Clan Pride X",
+        "desc": "While in play, your summoned {clan_de} units arrive with +X/+X."
       },
       "solidarite": {
         "label": "Solidarity X",
@@ -605,6 +605,10 @@
       "tuteur": {
         "label": "Tutor",
         "desc": "Adds the cards designated at creation to your hand (the same card may be designated several times)."
+      },
+      "serment_du_sang": {
+        "label": "Blood Oath X",
+        "desc": "Each time you damage your own hero, gain +X/+X permanently."
       }
     },
     "spell_keywords": {
@@ -678,6 +682,11 @@
         "label": "Domination X",
         "desc": "Takes control of the targeted enemy unit with cost ≤ X.",
         "desc_any": "Takes control of the targeted enemy unit."
+      },
+      "fierte_du_clan": {
+        "label": "Clan Pride X",
+        "desc": "Places a permanent emblem: your summoned {clan_de} units arrive with +X/+X.",
+        "desc_timed": "Places an emblem for {turns} turn(s): your summoned {clan_de} units arrive with +X/+X."
       },
       "appel_du_clan": {
         "label": "Clan Call X",
@@ -3483,12 +3492,12 @@
     "infestation_caption": "🪳 Infestation",
     "infestation_eclosion_caption": "🪳 Infestation — hatching",
     "enterrement_caption": "⚰ Burial",
+    "deck_destroyed_caption": "💀 Destroyed",
     "daily_win_essence": "First win of the day: +{amount} essence",
     "turn_banner_mine": "Your turn",
     "turn_banner_theirs": "Opponent's turn",
     "end_victory": "Victory",
-    "end_defeat": "Defeat",
-    "deck_destroyed_caption": "💀 Destroyed"
+    "end_defeat": "Defeat"
   },
   "tutorial": {
     "page_eyebrow": "Master the Art of the Duel",
@@ -4022,6 +4031,11 @@
     "sub_cta": "Subscribe",
     "sub_manage": "Manage my subscription",
     "sub_already": "You are already subscribed.",
+    "sub_soon_title": "Upcoming Monthly Edition",
+    "sub_soon": "This month's edition hasn't been released yet. The subscription will be available as soon as it launches.",
+    "sub_unavailable": "The subscription is not open for sign-ups at the moment.",
+    "sub_teaser_cta": "Discover the subscription",
+    "sub_badge_title": "Subscription — the monthly edition, tickets, and gold coins",
     "sub_note": "No commitment: cancel anytime. What you've already received is yours to keep. Payment is processed by Stripe: no banking data passes through Armies of Legends.",
     "per_ticket": "or {price} per ticket",
     "redirecting": "Redirecting…",

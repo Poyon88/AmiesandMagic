@@ -344,8 +344,8 @@
         "desc": "Erhält +1 ATK und +1 LP für jeden unterschiedlichen Rassentyp unter deinen verbündeten Einheiten im Spiel."
       },
       "fierte_du_clan": {
-        "label": "Clanstolz",
-        "desc": "Solange sie im Spiel ist, erhalten eure beschworenen Einheiten {clan_de} +1/+1."
+        "label": "Clanstolz X",
+        "desc": "Solange sie im Spiel ist, erhalten eure beschworenen Einheiten {clan_de} +X/+X."
       },
       "solidarite": {
         "label": "Solidarität X",
@@ -605,6 +605,10 @@
       "tuteur": {
         "label": "Tutor",
         "desc": "Fügt die bei der Erstellung bestimmten Karten deiner Hand hinzu (dieselbe Karte kann mehrfach bestimmt werden)."
+      },
+      "serment_du_sang": {
+        "label": "Blutschwur X",
+        "desc": "Jedes Mal, wenn du deinen eigenen Helden verwundest, erhält diese Einheit dauerhaft +X/+X."
       }
     },
     "spell_keywords": {
@@ -678,6 +682,11 @@
         "label": "Dominanz X",
         "desc": "Übernimmt die Kontrolle über die ausgewählte feindliche Einheit mit Kosten ≤ X.",
         "desc_any": "Übernimmt die Kontrolle über die anvisierte gegnerische Einheit."
+      },
+      "fierte_du_clan": {
+        "label": "Clanstolz X",
+        "desc": "Legt ein permanentes Emblem: Deine beschworenen Einheiten {clan_de} erscheinen mit +X/+X.",
+        "desc_timed": "Legt ein Emblem für {turns} Runde(n): Deine beschworenen Einheiten {clan_de} erscheinen mit +X/+X."
       },
       "appel_du_clan": {
         "label": "Clanruf X",
@@ -3483,12 +3492,12 @@
     "infestation_caption": "🪳 Befall",
     "infestation_eclosion_caption": "🪳 Befall — Schlüpfen",
     "enterrement_caption": "⚰ Begräbnis",
+    "deck_destroyed_caption": "💀 Zerstört",
     "daily_win_essence": "Erster Sieg des Tages: +{amount} Essenz",
     "turn_banner_mine": "Du bist am Zug",
     "turn_banner_theirs": "Gegnerischer Zug",
     "end_victory": "Sieg",
-    "end_defeat": "Niederlage",
-    "deck_destroyed_caption": "💀 Zerstört"
+    "end_defeat": "Niederlage"
   },
   "tutorial": {
     "page_eyebrow": "Lerne die Kunst des Duells",
@@ -4022,6 +4031,11 @@
     "sub_cta": "Abonnieren",
     "sub_manage": "Mein Abonnement verwalten",
     "sub_already": "Du hast bereits abonniert.",
+    "sub_soon_title": "Edition des Monats erscheint bald",
+    "sub_soon": "Die Edition dieses Monats ist noch nicht erschienen. Das Abonnement wird angeboten, sobald sie veröffentlicht wird.",
+    "sub_unavailable": "Das Abonnement kann derzeit nicht abgeschlossen werden.",
+    "sub_teaser_cta": "Abonnement entdecken",
+    "sub_badge_title": "Abonnement – die Edition des Monats, Tickets und Goldmünzen",
     "sub_note": "Keine Bindung: jederzeit kündbar. Bereits erhaltene Inhalte bleiben dir erhalten. Die Zahlung wird über Stripe abgewickelt: Es laufen keine Bankdaten über Armies of Legends.",
     "per_ticket": "also {price} pro Ticket",
     "redirecting": "Weiterleitung …",

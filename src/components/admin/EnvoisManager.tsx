@@ -578,7 +578,7 @@ export default function EnvoisManager() {
                 </button>
               ) : (
                 <>
-                  <button style={{ ...S.primaire, background: "#b3261e", borderColor: "#b3261e" }} disabled={occupe === "envoi"} onClick={envoyer}>
+                  <button style={{ ...S.primaire, background: "#b3261e", border: "1px solid #b3261e" }} disabled={occupe === "envoi"} onClick={envoyer}>
                     {occupe === "envoi" ? "Envoi en cours…" : date ? "Confirmer la programmation" : `Confirmer : créditer ${nb} joueur${nb > 1 ? "s" : ""} maintenant`}
                   </button>
                   <button style={S.btn} disabled={occupe === "envoi"} onClick={() => setAConfirmer(false)}>Annuler</button>

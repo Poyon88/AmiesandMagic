@@ -46,6 +46,7 @@ import { AURA_SOI_OU_TOUTES, creatureScopes, porteeValide } from "@/lib/game/tar
 import type { TargetScope } from "@/lib/game/types";
 import { correspondRecherche } from "@/lib/card-forge/recherche-capacites";
 import RetardSelect from "./RetardSelect";
+import DureeEmblemeInput from "./DureeEmblemeInput";
 import { AIDE_DU_MOIS, DU_MOIS, OptionsMois, useEditions } from "@/components/admin/editionDuMois";
 
 // ─── API CALL ────────────────────────────────────────────────────────────────
@@ -3851,6 +3852,14 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                                   </>
                                 );
                               })()}
+                              {def.params.includes("duration") && (
+                                <DureeEmblemeInput value={kw.duration}
+                                  onChange={n => setSpellKeywords(prev => prev.map((k, i) => i === idx ? { ...k, duration: n } : k))} />
+                              )}
+                              {/* Sans clan, l'action ne désigne aucune unité : l'emblème n'est pas posé. */}
+                              {kw.id === "fierte_du_clan" && !clan && (
+                                <div style={{ fontSize: 8, color: "#c0392b", marginTop: 2 }}>Sans clan sur la carte, cet effet ne fait rien.</div>
+                              )}
                               {def.params.includes("attack") && (
                                 <div>
                                   <label style={{ fontSize: 7, color: "#e74c3c" }}>ATK</label>

@@ -32,7 +32,10 @@ interface Props {
   ownedPrints: OwnedPrint[];
 }
 
-const RARITIES = ["Commune", "Peu Commune", "Rare", "Épique", "Légendaire"];
+// La collection ne montre que les éditions LIMITÉES : les communs, donnés à
+// tout le monde, n'ont rien à collectionner (ils restent proposés dans le
+// constructeur de deck).
+const RARITIES = ["Peu Commune", "Rare", "Épique", "Légendaire"];
 const RARITY_COLORS: Record<string, string> = {
   "Commune": "#aaaaaa",
   "Peu Commune": "#4caf50",
@@ -63,20 +66,14 @@ export default function CardBackCollectionView({ cardBacks, ownedPrints }: Props
     const items: { back: CardBack; print?: OwnedPrint; key: string }[] = [];
     for (const back of cardBacks) {
       if (rarityFilter && (back.rarity ?? "Commune") !== rarityFilter) continue;
-      const isCommon = (back.rarity ?? "Commune") === "Commune";
+      if ((back.rarity ?? "Commune") === "Commune") continue;
       const prints = printsByBack.get(back.id) ?? [];
-
-      if (isCommon) {
+      if (prints.length === 0) {
         if (ownedOnly) continue;
         items.push({ back, key: `back-${back.id}` });
       } else {
-        if (prints.length === 0) {
-          if (ownedOnly) continue;
-          items.push({ back, key: `back-${back.id}` });
-        } else {
-          for (const p of prints) {
-            items.push({ back, print: p, key: `print-${p.id}` });
-          }
+        for (const p of prints) {
+          items.push({ back, print: p, key: `print-${p.id}` });
         }
       }
     }
@@ -161,8 +158,7 @@ export default function CardBackCollectionView({ cardBacks, ownedPrints }: Props
               {displayItems.map(({ back, print, key }, i) => {
                 const rarity = back.rarity ?? "Commune";
                 const color = RARITY_COLORS[rarity];
-                const isCommon = rarity === "Commune";
-                const owned = isCommon || !!print;
+                const owned = !!print;
                 const selected = back.is_default;
                 return (
                   <div
@@ -213,7 +209,7 @@ export default function CardBackCollectionView({ cardBacks, ownedPrints }: Props
                             {print.print_number}/{print.max_prints}
                           </span>
                         )}
-                        {!isCommon && !print && (
+                        {!print && (
                           <span className="text-[9px] text-am-ink-faint italic shrink-0">{t("not_owned")}</span>
                         )}
                       </div>

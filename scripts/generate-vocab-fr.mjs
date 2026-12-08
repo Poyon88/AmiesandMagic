@@ -23,7 +23,7 @@ const FR_PATH = path.join(ROOT, "messages", "fr.json");
 // résolvant l'alias @/* via tsconfig, puis on l'importe pour lire les valeurs.
 const entry = `
 export { KEYWORD_LABELS } from "@/lib/game/keyword-labels";
-export { DESC_COUT_LIBRE } from "@/lib/game/abilities";
+export { DESC_COUT_LIBRE, DESC_EMBLEME_TEMPORAIRE } from "@/lib/game/abilities";
 export { SPELL_KEYWORDS } from "@/lib/game/spell-keywords";
 export { COMPOSED_FR } from "@/lib/game/composed-display";
 export { FACTIONS, RARITIES, KEYWORDS, KEYWORD_DESC_BY_ID, ALIGNMENTS, RACES_SANS_FACTION } from "@/lib/card-engine/constants";
@@ -44,10 +44,10 @@ const built = await esbuild.build({
 
 const tmp = path.join(ROOT, "scripts", ".vocab-bundle.mjs");
 fs.writeFileSync(tmp, built.outputFiles[0].text);
-let DESC_COUT_LIBRE, KEYWORD_LABELS, SPELL_KEYWORDS, COMPOSED_FR, FACTIONS, RARITIES, KEYWORDS, KEYWORD_DESC_BY_ID, ALIGNMENTS, RACES_SANS_FACTION;
+let DESC_COUT_LIBRE, DESC_EMBLEME_TEMPORAIRE, KEYWORD_LABELS, SPELL_KEYWORDS, COMPOSED_FR, FACTIONS, RARITIES, KEYWORDS, KEYWORD_DESC_BY_ID, ALIGNMENTS, RACES_SANS_FACTION;
 let RACE_FORMS_FR, CLAN_FORMS_FR, FACTION_FORMS_FR, MARKERS_FR, SPELL_SCOPE_DESC_FR, CREATURE_SCOPE_DESC_FR, TARGET_SCOPE_CIBLES_FR;
 try {
-  ({ DESC_COUT_LIBRE, KEYWORD_LABELS, SPELL_KEYWORDS, COMPOSED_FR, FACTIONS, RARITIES, KEYWORDS, KEYWORD_DESC_BY_ID, ALIGNMENTS, RACES_SANS_FACTION,
+  ({ DESC_COUT_LIBRE, DESC_EMBLEME_TEMPORAIRE, KEYWORD_LABELS, SPELL_KEYWORDS, COMPOSED_FR, FACTIONS, RARITIES, KEYWORDS, KEYWORD_DESC_BY_ID, ALIGNMENTS, RACES_SANS_FACTION,
      RACE_FORMS_FR, CLAN_FORMS_FR, FACTION_FORMS_FR, MARKERS_FR, SPELL_SCOPE_DESC_FR, CREATURE_SCOPE_DESC_FR, TARGET_SCOPE_CIBLES_FR } = await import(`file://${tmp}?t=${Date.now()}`));
 } finally {
   fs.rmSync(tmp, { force: true });
@@ -89,6 +89,8 @@ for (const [id, def] of Object.entries(SPELL_KEYWORDS ?? {})) {
   if (def.desc) vocab.spell_keywords[id].desc = def.desc;
   const libre = DESC_COUT_LIBRE?.[id]?.spell;
   if (libre) vocab.spell_keywords[id].desc_any = libre;
+  const temporaire = DESC_EMBLEME_TEMPORAIRE?.[id];
+  if (temporaire) vocab.spell_keywords[id].desc_timed = temporaire;
 }
 
 // Effets composés : fragments de phrase paramétriques (source unique

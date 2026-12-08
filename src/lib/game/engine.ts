@@ -1886,13 +1886,24 @@ function soignerHeros(hero: import("./types").HeroState, x: number): number {
   return hero.hp - avant;
 }
 
+/** Joueur RESPONSABLE d'un effet composé, pour Serment du sang : son
+ *  propriétaire — sauf quand l'effet vient d'un emblème de MALÉDICTION, rangé
+ *  chez `owner` mais posé par l'adversaire. Le camp d'un emblème étant
+ *  implicite, seul le contexte d'origine (`e:<porteur>:<indice>`) le dit. */
+function auteurCompose(owner: PlayerState): PlayerState | null {
+  const m = damageOriginCtx?.key.match(/^e:(.+):(\d+)$/);
+  if (m && m[1] === owner.id && owner.emblems?.[Number(m[2])]?.malediction) return null;
+  return owner;
+}
+
 function applyComposedToHero(
   content: import("./types").ComposedEffectContent,
   hero: import("./types").HeroState,
   x: number,
   source?: CardInstance | null,
+  auteur?: PlayerState | null,
 ): void {
-  if (estDegatsComposes(content)) dealDamageToHero(hero, x, source);
+  if (estDegatsComposes(content)) dealDamageToHero(hero, x, source, auteur);
   else if (content === "heal") soignerHeros(hero, x);
 }
 
@@ -3009,7 +3020,7 @@ function resolveComposedEffect(
     const joueur = [owner, opponent].find(p => p.id === camp);
     if (joueur && (estDegatsComposes(composed.content) || composed.content === "heal")) {
       recordPowerStrike(source, heroStrikeSentinel(joueur.hero, owner, opponent), composed.content, x);
-      applyComposedToHero(composed.content, joueur.hero, x, source);
+      applyComposedToHero(composed.content, joueur.hero, x, source, auteurCompose(owner));
       soinDeSiphon(composed, owner, x);
     }
     return;
@@ -3060,7 +3071,7 @@ function resolveComposedEffect(
       if (ref.kind === "hero") {
         // applyComposedToHero ne connaît que dégâts et soin : les autres
         // contenus tirés sur un héros sont des passes perdues, comme un doublon.
-        applyComposedToHero(composed.content, ref.hero, px, source);
+        applyComposedToHero(composed.content, ref.hero, px, source, auteurCompose(owner));
         const heroOwner = ref.hero === owner.hero ? owner : opponent;
         const idx = currentPlayerIds.indexOf(heroOwner.id);
         // Les points séquentiels ne portent qu'un popup de dégât/soin. Pour les
@@ -3093,7 +3104,7 @@ function resolveComposedEffect(
     exclutPorteuse(composed, opts?.trigger, source),
     composed.content === "domination" && fromSpell)) {
     if (t.kind === "hero") {
-      applyComposedToHero(composed.content, t.hero, x, source);
+      applyComposedToHero(composed.content, t.hero, x, source, auteurCompose(owner));
       recordPowerStrike(source, heroStrikeSentinel(t.hero, owner, opponent), composed.content, x);
       soinDeSiphon(composed, owner, x);
     } else {
@@ -4208,6 +4219,8 @@ function placeEmblem(target: PlayerState, emblem: import("./types").Emblem): voi
     // La durée RESTANTE fait partie de l'identité : fusionner un emblème à 1
     // tour avec un autre à 3 en ferait expirer un trop tôt et l'autre trop tard.
     && e.duration === emblem.duration
+    // Fierté du clan : deux clans différents sont deux emblèmes distincts.
+    && (e.sourceClan ?? null) === (emblem.sourceClan ?? null)
     && e.poseAuTour === emblem.poseAuTour
     // Un emblème « sous 15 PV » qui a déjà parlé n'absorbe pas une nouvelle
     // pose : celle-ci doit encore pouvoir parler, une fois.
@@ -4692,6 +4705,10 @@ export function recalculateAuras(player: PlayerState, opponent: PlayerState) {
       // en fin ou en début de tour (buildTurnPhaseQueue), pas ici.
       if (!aura.abilityId) continue;
       if (aura.abilityId === "commandement" || aura.abilityId === "terreur") continue;
+      // Fierté du clan : l'emblème agit LUI-MÊME à la pose d'une unité (cf.
+      // playCard). Le conférer ici ferait de chaque alliée un porteur de plus,
+      // et le bonus se multiplierait par la taille du plateau.
+      if (aura.abilityId === "fierte_du_clan") continue;
       // Même règle d'amplitude que les autres dons : sans elle, une aura de
       // Gloire accordait +1/+1 quelles que soient les valeurs du pouvoir.
       const params = grantParamsFor(aura.abilityId, aura.params?.amount, aura.params?.amountY);
@@ -5055,7 +5072,7 @@ export function startTurn(state: GameState): GameState {
 function drawCard(player: PlayerState, autoPlayDepth = 0): CardInstance | null {
   if (player.deck.length === 0) {
     player.fatigueDamage++;
-    dealDamageToHero(player.hero, player.fatigueDamage);
+    dealDamageToHero(player.hero, player.fatigueDamage, null, player);
     return null;
   }
   const card = player.deck.shift()!;
@@ -6076,7 +6093,7 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
   player.mana -= manaCost;
   // Pay life cost directly — armor protects from damage, not voluntary
   // self-payment. Coherent with canPlayCard's `hp - life_cost > 0` check.
-  if (lifeCost > 0) player.hero.hp -= lifeCost;
+  if (lifeCost > 0) { player.hero.hp -= lifeCost; noterBlessureDeSoi(player); }
   // EXIL : les cartes quittent le deck sans rejoindre AUCUNE zone. Un simple
   // `splice` suffit donc — les pousser au cimetière les rendrait récupérables
   // (Exhumation, Résurrection, Rappel), ce qui viderait le coût de son sens.
@@ -7029,16 +7046,30 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
     // sangMeleHealthBonus), appelé juste après la mise en jeu. Plus de bonus PV
     // permanent cuit ici — sinon le PV ne redescendait jamais (bug signalé).
 
-    // Fierté du clan: handled as an aura — units of same clan summoned get +1/+1
-    // Check if existing allies with Fierté du clan buff the newly summoned unit
+    // FIERTÉ DU CLAN X : l'unité posée arrive avec +X/+X par allié du même clan
+    // qui porte la capacité. X se lit sur CHAQUE porteur (ils s'additionnent),
+    // dans l'ordre de Commandement X : X de la carte, X d'un don, puis le X
+    // implicite — 1, l'ancien forfait, pour les cartes qui n'en déclarent aucun.
     if (cardInstance.card.clan) {
       for (const ally of player.board) {
         if (ally !== cardInstance && hasKw(ally, "fierte_du_clan") && ally.card.clan === cardInstance.card.clan) {
-          cardInstance.summonBonusATK += 1;
-          cardInstance.currentAttack += 1;
-          cardInstance.currentHealth += 1;
-          cardInstance.maxHealth += 1;
+          const propre = getKwX(ally, "fierte_du_clan", undefined, 0);
+          const x = propre > 0 ? propre : (ally.grantedKeywordX["fierte_du_clan"] ?? KEYWORD_DEFAULT_X.fierte_du_clan);
+          cardInstance.summonBonusATK += x;
+          cardInstance.currentAttack += x;
+          cardInstance.currentHealth += x;
+          cardInstance.maxHealth += x;
         }
+      }
+      // Emblèmes de Fierté du clan (forme action) : même bonus, X par pile,
+      // pour les unités du clan de l'action qui l'a posé.
+      for (const e of player.emblems ?? []) {
+        if (e.abilityId !== "fierte_du_clan" || e.sourceClan !== cardInstance.card.clan) continue;
+        const x = e.stacks * (e.params?.amount ?? KEYWORD_DEFAULT_X.fierte_du_clan);
+        cardInstance.summonBonusATK += x;
+        cardInstance.currentAttack += x;
+        cardInstance.currentHealth += x;
+        cardInstance.maxHealth += x;
       }
     }
 
@@ -7422,14 +7453,14 @@ function resolveSpellEffect(
           dealDamageToHero(opponent.hero, amount);
           break;
         case "friendly_hero":
-          dealDamageToHero(caster.hero, amount);
+          dealDamageToHero(caster.hero, amount, null, caster);
           break;
         case "any":
         case "any_creature": {
           if (targetInstanceId === "enemy_hero") {
             dealDamageToHero(opponent.hero, amount);
           } else if (targetInstanceId === "friendly_hero") {
-            dealDamageToHero(caster.hero, amount);
+            dealDamageToHero(caster.hero, amount, null, caster);
           } else if (targetInstanceId) {
             const target = findCreatureOnBoard(caster, targetInstanceId) ?? findCreatureOnBoard(opponent, targetInstanceId);
             if (target) dealDamageToCreature(target, amount, false, true, caster.hero);
@@ -7761,6 +7792,8 @@ function spellResolutionInstances(card: Card): SpellKeywordInstance[] {
       ...(c.params?.minX != null ? { minX: c.params.minX } : {}),
       // Portée « toutes » (déjà validée par l'adaptateur).
       ...(c.targetScope ? { targetScope: c.targetScope } : {}),
+      // Durée de l'emblème posé (Fierté du clan X) ; absente = permanent.
+      ...(c.duration != null ? { duration: c.duration } : {}),
       // Invention : la capacité ajoutée à la machine.
       ...(c.machinePart ?? {}),
     }));
@@ -8131,7 +8164,7 @@ function resolveSpellKeywords(
         if (targetId === "enemy_hero") {
           dealDamageToHero(ctx.opponent.hero, amount);
         } else if (targetId === "friendly_hero") {
-          dealDamageToHero(ctx.caster.hero, amount);
+          dealDamageToHero(ctx.caster.hero, amount, null, ctx.caster);
         } else if (targetId) {
           const target = findCreatureOnBoard(ctx.caster, targetId) ?? findCreatureOnBoard(ctx.opponent, targetId);
           if (target) dealDamageToCreature(target, amount, spellPierces, true, ctx.caster.hero);
@@ -8284,6 +8317,24 @@ function resolveSpellKeywords(
       case "exclusion": {
         // Même principe contre les invocations d'unités adverses.
         ctx.caster.exclusion = (ctx.caster.exclusion ?? 0) + Math.max(1, kw.amount ?? 1);
+        break;
+      }
+      case "fierte_du_clan": {
+        // Forme action : pose chez le lanceur un emblème de Fierté du clan X,
+        // au clan de l'ACTION — lu à chaque pose d'unité (cf. playCard). Une
+        // action sans clan ne désigne personne : rien n'est posé. Durée de
+        // l'instance, absente = permanent ; plusieurs poses s'additionnent.
+        const clan = ctx.card.clan;
+        if (!clan) break;
+        placeEmblem(ctx.caster, {
+          abilityId: "fierte_du_clan",
+          params: { amount: Math.max(1, kw.amount ?? KEYWORD_DEFAULT_X.fierte_du_clan) },
+          stacks: 1,
+          ...(kw.duration != null && kw.duration > 0 ? { duration: kw.duration } : {}),
+          sourceClan: clan,
+          sourceCardId: ctx.card.id,
+          sourceName: ctx.card.name,
+        });
         break;
       }
       case "precision": {
@@ -8865,7 +8916,7 @@ function resolveAtomicEffect(ctx: SpellResolutionContext, rawEffect: AtomicEffec
       if (targetId === "enemy_hero") {
         dealDamageToHero(ctx.opponent.hero, amount);
       } else if (targetId === "friendly_hero") {
-        dealDamageToHero(ctx.caster.hero, amount);
+        dealDamageToHero(ctx.caster.hero, amount, null, ctx.caster);
       } else if (targetId) {
         const target = findCreatureOnBoard(ctx.caster, targetId) ?? findCreatureOnBoard(ctx.opponent, targetId);
         if (target) dealDamageToCreature(target, amount, false, true, ctx.caster.hero);
@@ -10002,7 +10053,7 @@ function resolveEnterrement(victim: PlayerState, x: number): void {
     const carte = victim.deck.shift();
     if (!carte) {
       victim.fatigueDamage++;
-      dealDamageToHero(victim.hero, victim.fatigueDamage);
+      dealDamageToHero(victim.hero, victim.fatigueDamage, null, victim);
       continue;
     }
     carte.cycleEternelAutoPlay = false;
@@ -10463,6 +10514,12 @@ function dealDamageToHero(
   hero: import("./types").HeroState,
   damage: number,
   source?: CardInstance | import("./types").HeroState | null,
+  // Joueur RESPONSABLE des dégâts, quand ce peut être celui du héros touché :
+  // lanceur d'une action, contrôleur d'un effet, joueur en fatigue. Sert au
+  // seul Serment du sang (blessure de soi). Absent aux sites où la source est
+  // forcément adverse — attaque, Riposte, Maléfice… — qui ne déclenchent donc
+  // jamais.
+  auteur?: PlayerState | null,
 ) {
   if (damage <= 0) return;
   // Seuil de colère, versant héros. Pas de garde `fromSpell` ici : cette
@@ -10485,6 +10542,33 @@ function dealDamageToHero(
   }
   hero.hp -= damage;
   applyLifesteal(source, hero, damage);
+  // Des PV ont réellement été perdus (une armure qui absorbe tout est sortie
+  // plus haut) : si le joueur s'est blessé lui-même, ses Serments répondent.
+  if (auteur && auteur.hero === hero) noterBlessureDeSoi(auteur);
+}
+
+// ─── Serment du sang X ───────────────────────────────────────────────────────
+//
+// +X/+X PERMANENT à chaque BLESSURE que son contrôleur inflige à son propre
+// héros, quel que soit le nombre de points : dégâts de ses propres cartes
+// (`auteur` de dealDamageToHero), coût en vie, Lien du sang, fatigue. Plateau
+// seulement — une unité en main n'a aucune capacité active. Aucune limite : un
+// effet qui frappe trois fois déclenche trois fois.
+//
+// UN SEUL point d'entrée, parce que la perte de PV n'en a pas : deux écritures
+// directes de `hero.hp` (coût en vie, Lien du sang) contournent
+// dealDamageToHero. Un nouveau chemin d'auto-blessure doit appeler ceci.
+//
+// X : instance de la carte, puis don (`grantedKeywordX`), puis 1.
+function noterBlessureDeSoi(joueur: PlayerState): void {
+  for (const unite of joueur.board) {
+    if (unite.currentHealth <= 0 || !hasKw(unite, "serment_du_sang")) continue;
+    const propre = getKwX(unite, "serment_du_sang", undefined, 0);
+    const x = propre > 0 ? propre : (unite.grantedKeywordX["serment_du_sang"] ?? 1);
+    if (x <= 0) continue;
+    noterDeclenchement("serment_du_sang", cleSourceCourante(unite));
+    applyRenforcementSelf(unite, x, x);
+  }
 }
 
 // `source` = ce qui inflige les dégâts (unité OU héros). Optionnel : les sources
@@ -11912,6 +11996,9 @@ function resolveLienDuSang(source: CardInstance, owner: PlayerState, x: number, 
   if (x <= 0 || owner.hero.hp - x <= 0) return;
   owner.hero.hp -= x;
   withComposedMode(mode, () => applyRenforcementSelf(source, x, x));
+  // Perte de PV voulue par son propre contrôleur : ses Serments du sang
+  // répondent (la porteuse d'un Lien du sang peut elle-même en porter un).
+  noterBlessureDeSoi(owner);
 }
 
 // ─── Pacte du Démon X ───────────────────────────────────────────────────────
@@ -15332,7 +15419,7 @@ export function impactTargetIds(_controller: PlayerState, other: PlayerState): s
 function applyImpactTo(targetId: string | undefined, x: number, source: CardInstance | null, controller: PlayerState, other: PlayerState): void {
   if (!targetId || x <= 0) return;
   if (targetId === "enemy_hero") { dealDamageToHero(other.hero, x, source); return; }
-  if (targetId === "friendly_hero") { dealDamageToHero(controller.hero, x, source); return; }
+  if (targetId === "friendly_hero") { dealDamageToHero(controller.hero, x, source, controller); return; }
   const target = findCreatureOnBoard(controller, targetId) ?? findCreatureOnBoard(other, targetId);
   if (target) dealDamageToCreature(target, x, false, true, source, false);
 }

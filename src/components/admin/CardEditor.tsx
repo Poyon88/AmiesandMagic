@@ -1,5 +1,6 @@
 "use client";
 
+import DureeEmblemeInput from "@/components/card-forge/DureeEmblemeInput";
 import StyleGuidePicker from "@/components/card-forge/StyleGuidePicker";
 import { grantModesFor, LIBELLE_MODE_DON } from "@/lib/card-forge/keyword-instances";
 import { useState, useEffect, useCallback, useMemo } from "react";
@@ -2006,6 +2007,10 @@ export default function CardEditor() {
                             </>
                           );
                         })()}
+                        {def.params.includes("duration") && (
+                          <DureeEmblemeInput value={kw.duration}
+                            onChange={n => setSpellKws(spellKws.map((k, i) => i === idx ? { ...k, duration: n } : k))} />
+                        )}
                         {def.params.includes("attack") && (
                           <div>
                             <label style={{ fontSize: 7, color: "#e74c3c" }}>ATK</label>

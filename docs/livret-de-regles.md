@@ -338,7 +338,8 @@ Nom de la capacité, type de carte qui peut la porter, effet. X et Y sont les va
 - **Sang mêlé** (unité) — Gagne +1 ATK et +1 PV pour chaque type de race différent parmi vos alliés en jeu.
 - **Instinct de meute X** (unité) — +X/+X si un allié {faction_de} est mort ce tour.
 - **Totem** (unité) — Gagne les capacités de vos {race_pl} en jeu.
-- **Fierté du clan** (unité) — Tant qu'elle est en jeu, vos unités {clan_de} invoquées arrivent avec +1/+1.
+- **Fierté du clan X** (unité et action) — Tant qu'elle est en jeu, vos unités {clan_de} invoquées arrivent avec +X/+X.
+  - sur une action : Pose un emblème permanent : vos unités {clan_de} invoquées arrivent avec +X/+X.
 - **Appel du clan X** (unité et action) — Met en jeu gratuitement la 1re unité {clan_de} de coût ≤ X du dessus de votre deck.
   - sur une action : Met en jeu gratuitement la 1re unité {clan_de} de coût ≤ X de votre deck.
 - **Appel Suprême** (unité et action) — Ajoute en main la carte au coût le plus élevé de votre deck (au hasard si égalité).
@@ -375,6 +376,7 @@ Nom de la capacité, type de carte qui peut la porter, effet. X et Y sont les va
   - sur une action : +X/+Y à une créature alliée ciblée.
 - **Discipline +X/+Y** (unité et action) — Si tous les coûts de votre plateau ont la parité du sien, donne +X/+Y permanent à une autre unité alliée ciblée.
   - sur une action : Si toutes vos créatures en jeu ont un coût de même parité que celui de cette action, +X/+Y à une créature alliée ciblée.
+- **Serment du sang X** (unité) — Chaque fois que vous blessez votre propre héros, gagne +X/+X de façon permanente.
 - **Lien du sang X** (unité) — Gagne +X/+X et vous perdez X PV, si vos PV le permettent.
 - **Pacte du Démon X** (unité) — Si vous avez un Démon en main : +X/+X tant qu'il y reste. Il perd autant de PV que cette unité subit de dégâts.
 - **Usurpation +X/+Y** (unité et action) — Donne +X/+Y permanent à une autre unité alliée ciblée par carte adverse que vous avez jouée.
@@ -495,6 +497,17 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Lancer l'action mémorisée révèle une unité dans l'Ombre.
 - L'action mémorisée disparaît définitivement si l'unité meurt (elle ne va pas au cimetière), si elle retourne en main, ou si elle est réduite au silence.
 - Bien que lancée gratuitement, l'action mémorisée garde son coût imprimé pour les effets qui lisent le coût (par exemple Discipline +X/+Y).
+
+**Serment du sang X**
+- Chaque fois que vous blessez votre propre héros, une unité avec Serment du sang X gagne +X ATK et +X PV de façon permanente (ses PV maximum augmentent aussi).
+- Le gain est de +X/+X par blessure, quel que soit le nombre de PV perdus : perdre 5 PV d'un coup ne donne qu'un seul gain.
+- Il n'y a aucune limite : chaque blessure donne un gain, autant de fois qu'il y en a dans le tour.
+- Comptent comme des blessures que vous vous infligez : les dégâts de vos propres cartes à votre héros, les PV payés pour jouer une carte, les PV perdus par Lien du sang, et la fatigue d'un deck vide.
+- Ne comptent pas : les attaques et les actions adverses, les ripostes des unités adverses, ni un emblème posé chez vous par l'adversaire, même s'il vous blesse pendant votre tour.
+- Une blessure entièrement absorbée par l'armure de votre héros ne donne rien : aucun PV n'a été perdu.
+- Seules les unités en jeu au moment de la blessure gagnent le bonus : une unité en main ne compte rien, et les blessures subies avant son arrivée sont perdues pour elle.
+- Le bonus reste acquis : soigner votre héros ne le retire pas.
+- Un Serment du sang sans valeur indiquée vaut Serment du sang 1.
 
 **Gloire +X/+Y**
 - Chaque fois qu'une unité avec Gloire +X/+Y survit à des dégâts de combat, elle gagne +X/+Y de façon permanente (ses PV maximum augmentent aussi).
@@ -1153,6 +1166,15 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Par défaut le bénéficiaire est une autre unité alliée que vous ciblez (la porteuse ne reçoit rien) ; avec « S » la porteuse se les donne à elle-même ; avec « A » chaque autre unité alliée reçoit son propre tirage, selon son propre coût.
 - Lancée par une action, Tactique donne à chaque unité visée X capacités correspondant à son coût.
 
+**Fierté du clan X**
+- Fierté du clan X donne +X ATK et +X PV à chaque unité du même clan que vous posez tant que l'unité qui la porte est en jeu ; l'unité qui la porte n'en profite pas elle-même.
+- Une Fierté du clan sans valeur indiquée vaut Fierté du clan 1.
+- Les Fiertés du clan de plusieurs unités s'additionnent.
+- Le bonus est reçu à l'arrivée et reste acquis : l'unité le garde quand celle qui porte Fierté du clan quitte le terrain.
+- Sur une action, Fierté du clan X pose un emblème auprès de votre héros : tant qu'il est là, chaque unité du clan de cette action que vous posez arrive avec +X ATK et +X PV. Les unités déjà en jeu n'en profitent pas.
+- L'emblème est permanent, sauf si l'action indique un nombre de tours : il disparaît alors après ce nombre de fins de vos tours, et les bonus déjà reçus restent acquis.
+- Deux actions identiques s'empilent sur le même emblème ; leurs bonus s'ajoutent entre eux et à ceux des unités qui portent Fierté du clan.
+
 **Terreur X**
 - Terreur X réduit de X l'ATK des unités ennemies, sans jamais la faire descendre sous 0 ; elle n'affecte pas les unités de son propre camp.
 - Une Terreur sans valeur indiquée vaut Terreur 1.
@@ -1340,6 +1362,7 @@ Réglés par l'équipe du jeu (ils peuvent changer) :
 - Les dos de cartes et les plateaux communs sont disponibles pour tous ; ceux de rareté supérieure existent en exemplaires numérotés et il faut en posséder un pour l'utiliser.
 - Un plateau ou un dos de carte appartient à une faction et ne se choisit que pour un deck de cette faction. Certains sont en plus rattachés à un clan : ils ne se choisissent que pour un deck de ce clan, c'est-à-dire celui de son héros ou, si le héros n'a pas de clan, celui de ses cartes.
 - Les héros communs sont disponibles pour tous ; les autres héros se possèdent à l'exemplaire.
+- Les rubriques des héros, des dos de cartes et des plateaux ne montrent que les éditions limitées : les communs, disponibles pour tous, n'y figurent pas et se choisissent directement dans le constructeur de deck.
 
 ### Les cartes jouables en deck
 - Un deck ne peut contenir que des cartes que le joueur possède.
@@ -1443,7 +1466,8 @@ Réglés par l'équipe du jeu (ils peuvent changer) :
 - L'achat de tickets est réservé aux joueurs ayant déclaré avoir l'âge minimum de leur pays, et il est fermé dans certains pays.
 
 ### Abonnement mensuel
-- L'abonnement se souscrit dans la boutique. Il n'y est proposé que lorsque l'édition du mois en cours est sortie : s'il n'apparaît pas dans la boutique, il n'est pas en vente.
+- L'abonnement a sa propre page, distincte de la boutique : on y arrive par le bouton « Abonnement », en haut de l'écran, ou par le bandeau placé en tête de la boutique. Elle présente l'offre du mois et, pour l'abonné, l'état de son abonnement et les lots reçus.
+- L'abonnement ne peut être souscrit que lorsque l'édition du mois en cours est sortie : d'ici là, sa page présente l'offre sans bouton pour s'abonner.
 - Il est réservé aux joueurs ayant déclaré avoir l'âge minimum de leur pays, et n'est vendu que dans les pays où l'achat de pièces d'or et les tickets de tournoi sont tous deux ouverts.
 - Un joueur ne peut avoir qu'un seul abonnement en cours.
 - Chaque paiement réussi livre un lot : des pièces d'or, des tickets de tournoi et l'édition du mois. Le lot arrive quand le paiement est confirmé, à la souscription puis à chaque échéance mensuelle.

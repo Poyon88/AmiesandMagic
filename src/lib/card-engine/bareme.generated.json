@@ -844,7 +844,7 @@
     },
     "fierte_du_clan": {
       "base": 9.14,
-      "perX": 0,
+      "perX": 7.73,
       "perY": 0,
       "n": 8
     },
@@ -1109,6 +1109,12 @@
     "lien_du_sang": {
       "base": 1.4,
       "perX": 3,
+      "perY": 0,
+      "n": 0
+    },
+    "serment_du_sang": {
+      "base": 2.99,
+      "perX": 4,
       "perY": 0,
       "n": 0
     },

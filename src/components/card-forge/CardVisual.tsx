@@ -137,7 +137,7 @@ export const KEYWORD_SYMBOLS: Record<string, string> = {
   "Sang mêlé":        "🧬",
   "Instinct de meute X": "🐺",
   "Totem":            "🗿",
-  "Fierté du clan":   "🏰",
+  "Fierté du clan X": "🏰",
   "Appel du clan X":  "📯",
   "Solidarité X":     "🤜",
   "Rassemblement X":  "🏴",

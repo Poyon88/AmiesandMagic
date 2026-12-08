@@ -344,8 +344,8 @@
         "desc": "场上每有一种不同种族的友方单位，此单位获得 +1 攻击和 +1 生命值。"
       },
       "fierte_du_clan": {
-        "label": "氏族荣耀",
-        "desc": "只要它在场，你召唤的{clan_de}单位都会以+1/+1进场。"
+        "label": "氏族荣耀X",
+        "desc": "只要它在场，你召唤的{clan_de}单位都会以+X/+X进场。"
       },
       "solidarite": {
         "label": "团结 X",
@@ -605,6 +605,10 @@
       "tuteur": {
         "label": "导师",
         "desc": "将创建时指定的牌加入你的手牌（同一张牌可指定多次）。"
+      },
+      "serment_du_sang": {
+        "label": "血誓 X",
+        "desc": "每当你伤害自己的英雄时,获得永久+X/+X。"
       }
     },
     "spell_keywords": {
@@ -678,6 +682,11 @@
         "label": "支配 X",
         "desc": "夺取被指定的费用 ≤ X 的敌方单位的控制权。",
         "desc_any": "夺取目标敌方单位的控制权。"
+      },
+      "fierte_du_clan": {
+        "label": "氏族荣耀X",
+        "desc": "放置一个永久徽记:你召唤的{clan_de}单位入场时获得+X/+X。",
+        "desc_timed": "放置一个持续{turns}回合的徽记:你召唤的{clan_de}单位入场时获得+X/+X。"
       },
       "appel_du_clan": {
         "label": "族群召唤 X",
@@ -3483,12 +3492,12 @@
     "infestation_caption": "🪳 侵染",
     "infestation_eclosion_caption": "🪳 侵染 — 孵化",
     "enterrement_caption": "⚰ 埋葬",
+    "deck_destroyed_caption": "💀 已摧毁",
     "daily_win_essence": "每日首胜:+{amount} 精华",
     "turn_banner_mine": "轮到你了",
     "turn_banner_theirs": "对手回合",
     "end_victory": "胜利",
-    "end_defeat": "失败",
-    "deck_destroyed_caption": "💀 已摧毁"
+    "end_defeat": "失败"
   },
   "tutorial": {
     "page_eyebrow": "学习决斗之道",
@@ -4022,6 +4031,11 @@
     "sub_cta": "立即订阅",
     "sub_manage": "管理我的订阅",
     "sub_already": "您已订阅。",
+    "sub_soon_title": "本月版本即将推出",
+    "sub_soon": "本月版本尚未发布。发布后即可订阅。",
+    "sub_unavailable": "订阅目前暂未开放。",
+    "sub_teaser_cta": "了解订阅",
+    "sub_badge_title": "订阅——本月版本、门票与金币",
     "sub_note": "无需长期绑定:可随时取消。已领取的内容将继续保留。付款由 Stripe 处理:Armies of Legends 不会接触任何银行数据。",
     "per_ticket": "合每张 {price}",
     "redirecting": "正在跳转…",

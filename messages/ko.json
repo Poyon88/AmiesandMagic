@@ -344,8 +344,8 @@
         "desc": "전장에 있는 아군의 서로 다른 종족 종류마다 공격력 +1, 체력 +1을 얻습니다."
       },
       "fierte_du_clan": {
-        "label": "氏族의 긍지",
-        "desc": "이 유닛이 전장에 있는 동안, 소환되는 {clan_de} 유닛은 +1/+1로 등장합니다."
+        "label": "氏族의 긍지 X",
+        "desc": "이 유닛이 전장에 있는 동안, 소환되는 {clan_de} 유닛은 +X/+X로 등장합니다."
       },
       "solidarite": {
         "label": "연대 X",
@@ -605,6 +605,10 @@
       "tuteur": {
         "label": "스승",
         "desc": "제작 시 지정된 카드를 손으로 가져옵니다(같은 카드를 여러 번 지정할 수 있습니다)."
+      },
+      "serment_du_sang": {
+        "label": "피의 맹세 X",
+        "desc": "자신의 영웅에게 피해를 줄 때마다 영구적으로 +X/+X를 얻습니다."
       }
     },
     "spell_keywords": {
@@ -678,6 +682,11 @@
         "label": "지배 X",
         "desc": "비용이 X 이하인 대상 적 유닛의 통제권을 얻습니다.",
         "desc_any": "대상 적 유닛의 통제권을 얻습니다."
+      },
+      "fierte_du_clan": {
+        "label": "氏族의 긍지 X",
+        "desc": "영구 문장을 설치합니다: 소환되는 {clan_de} 아군 유닛이 +X/+X를 받고 등장합니다.",
+        "desc_timed": "{turns}턴 동안 지속되는 문장을 설치합니다: 소환되는 {clan_de} 아군 유닛이 +X/+X를 받고 등장합니다."
       },
       "appel_du_clan": {
         "label": "氏族의 부름 X",
@@ -3483,12 +3492,12 @@
     "infestation_caption": "🪳 감염",
     "infestation_eclosion_caption": "🪳 감염 — 부화",
     "enterrement_caption": "⚰ 매장",
+    "deck_destroyed_caption": "💀 파괴됨",
     "daily_win_essence": "오늘의 첫 승리: 정수 +{amount}",
     "turn_banner_mine": "당신의 차례",
     "turn_banner_theirs": "상대의 차례",
     "end_victory": "승리",
-    "end_defeat": "패배",
-    "deck_destroyed_caption": "💀 파괴됨"
+    "end_defeat": "패배"
   },
   "tutorial": {
     "page_eyebrow": "결투의 기술을 배워 보세요",
@@ -4022,6 +4031,11 @@
     "sub_cta": "구독하기",
     "sub_manage": "내 구독 관리",
     "sub_already": "이미 구독 중입니다.",
+    "sub_soon_title": "출시 예정 이달의 에디션",
+    "sub_soon": "이달의 에디션이 아직 출시되지 않았습니다. 출시되는 즉시 구독을 이용하실 수 있습니다.",
+    "sub_unavailable": "현재 구독 가입을 받고 있지 않습니다.",
+    "sub_teaser_cta": "구독 알아보기",
+    "sub_badge_title": "구독 — 이달의 에디션, 티켓, 금화",
     "sub_note": "약정 없음: 언제든지 해지할 수 있습니다. 이미 받은 보상은 그대로 유지됩니다. 결제는 Stripe에서 처리되며, 은행 정보는 Armies of Legends를 거치지 않습니다.",
     "per_ticket": "티켓당 {price}",
     "redirecting": "이동 중…",

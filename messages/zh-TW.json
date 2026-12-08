@@ -344,8 +344,8 @@
         "desc": "你場上的盟友每有一種不同的種族,便獲得 +1 攻擊力與 +1 生命值。"
       },
       "fierte_du_clan": {
-        "label": "氏族榮耀",
-        "desc": "此單位在場時,你召喚的{clan_de}單位進場時獲得 +1/+1。"
+        "label": "氏族榮耀X",
+        "desc": "此單位在場時,你召喚的{clan_de}單位進場時獲得 +X/+X。"
       },
       "solidarite": {
         "label": "團結 X",
@@ -605,6 +605,10 @@
       "tuteur": {
         "label": "導師",
         "desc": "將創建時指定的卡牌加入你的手牌（同一張卡牌可被指定多次）。"
+      },
+      "serment_du_sang": {
+        "label": "血之誓約 X",
+        "desc": "每當你傷害自己的英雄時，此牌永久獲得 +X/+X。"
       }
     },
     "spell_keywords": {
@@ -678,6 +682,11 @@
         "label": "支配 X",
         "desc": "控制目標費用 ≤ X 的敵方單位。",
         "desc_any": "控制目標敵方單位。"
+      },
+      "fierte_du_clan": {
+        "label": "氏族榮耀X",
+        "desc": "設置永久徽記:你召喚的{clan_de}單位入場時獲得 +X/+X。",
+        "desc_timed": "設置持續 {turns} 回合的徽記:你召喚的{clan_de}單位入場時獲得 +X/+X。"
       },
       "appel_du_clan": {
         "label": "氏族召喚 X",
@@ -3483,12 +3492,12 @@
     "infestation_caption": "🪳 侵蝕",
     "infestation_eclosion_caption": "🪳 侵蝕 — 孵化",
     "enterrement_caption": "⚰ 掩埋",
+    "deck_destroyed_caption": "💀 已摧毀",
     "daily_win_essence": "今日首勝:+{amount} 精華",
     "turn_banner_mine": "輪到你了",
     "turn_banner_theirs": "對手回合",
     "end_victory": "勝利",
-    "end_defeat": "敗北",
-    "deck_destroyed_caption": "💀 已摧毀"
+    "end_defeat": "敗北"
   },
   "tutorial": {
     "page_eyebrow": "學習決鬥的藝術",
@@ -4022,6 +4031,11 @@
     "sub_cta": "立即訂閱",
     "sub_manage": "管理我的訂閱",
     "sub_already": "您已訂閱。",
+    "sub_soon_title": "本月版本即將推出",
+    "sub_soon": "本月版本尚未發行，發行後即可訂閱。",
+    "sub_unavailable": "目前暫不開放訂閱。",
+    "sub_teaser_cta": "了解訂閱方案",
+    "sub_badge_title": "訂閱——當月版本、票券與金幣",
     "sub_note": "無需綁約：可隨時取消。已領取的內容將為您保留。付款由 Stripe 處理：任何銀行資料皆不會經過傳奇軍團。",
     "per_ticket": "每張 {price}",
     "redirecting": "跳轉中…",

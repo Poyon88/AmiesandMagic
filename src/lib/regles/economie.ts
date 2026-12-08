@@ -147,6 +147,7 @@ export const ECONOMIE: Precision[] = [
       "Les dos de cartes et les plateaux communs sont disponibles pour tous ; ceux de rareté supérieure existent en exemplaires numérotés et il faut en posséder un pour l'utiliser.",
       "Un plateau ou un dos de carte appartient à une faction et ne se choisit que pour un deck de cette faction. Certains sont en plus rattachés à un clan : ils ne se choisissent que pour un deck de ce clan, c'est-à-dire celui de son héros ou, si le héros n'a pas de clan, celui de ses cartes.",
       "Les héros communs sont disponibles pour tous ; les autres héros se possèdent à l'exemplaire.",
+      "Les rubriques des héros, des dos de cartes et des plateaux ne montrent que les éditions limitées : les communs, disponibles pour tous, n'y figurent pas et se choisissent directement dans le constructeur de deck.",
     ],
     sources: ["src/components/home/CollectionHub.tsx", "src/lib/card-engine/constants.ts", "src/app/api/profile/faction/route.ts:15-17, 69-90 ; supabase-migration-faction-shop.sql", "src/lib/game/collection.ts:7, 148", "src/lib/game/collection.ts:133-143 ; supabase-migration-essence.sql", "src/lib/game/collection.ts", "src/lib/card-engine/constants.ts:15-21 ; src/app/api/card-prints/generate/route.ts", "src/components/cards/CollectionView.tsx:226-231 ; src/app/collection/page.tsx", "src/components/cards/CollectionView.tsx:208-221, 554-574, 636", "src/lib/auction/pricing.ts:3-7, 15-20", "src/lib/auction/flags.ts:3-10 (drapeau éteint par défaut)", "src/components/card-backs/CardBackCollectionView.tsx:162-165, 213 ; src/app/api/boards/mine/route.ts", "src/lib/game/board-clan.ts ; src/components/deck/DeckBuilder.tsx", "src/app/api/heroes/owned/route.ts"],
   },
@@ -310,7 +311,8 @@ export const ECONOMIE: Precision[] = [
     type: "theme",
     theme: "Abonnement mensuel",
     regles: [
-      "L'abonnement se souscrit dans la boutique. Il n'y est proposé que lorsque l'édition du mois en cours est sortie : s'il n'apparaît pas dans la boutique, il n'est pas en vente.",
+      "L'abonnement a sa propre page, distincte de la boutique : on y arrive par le bouton « Abonnement », en haut de l'écran, ou par le bandeau placé en tête de la boutique. Elle présente l'offre du mois et, pour l'abonné, l'état de son abonnement et les lots reçus.",
+      "L'abonnement ne peut être souscrit que lorsque l'édition du mois en cours est sortie : d'ici là, sa page présente l'offre sans bouton pour s'abonner.",
       "Il est réservé aux joueurs ayant déclaré avoir l'âge minimum de leur pays, et n'est vendu que dans les pays où l'achat de pièces d'or et les tickets de tournoi sont tous deux ouverts.",
       "Un joueur ne peut avoir qu'un seul abonnement en cours.",
       "Chaque paiement réussi livre un lot : des pièces d'or, des tickets de tournoi et l'édition du mois. Le lot arrive quand le paiement est confirmé, à la souscription puis à chaque échéance mensuelle.",
@@ -329,7 +331,7 @@ export const ECONOMIE: Precision[] = [
       "Si un mois d'abonnement est remboursé, tout le lot de ce mois est repris : l'or (avec dette s'il a été dépensé), les tickets (avec dette s'ils ont été joués) et l'édition ; l'abonnement prend fin.",
       "Un deck qui utilisait le héros, le plateau ou le dos d'une édition reprise les perd ; sans héros, il ne peut plus être lancé tant que le joueur n'en a pas choisi un autre.",
     ],
-    sources: ["src/app/boutique/page.tsx", "src/app/api/checkout/subscription/route.ts", "src/lib/payments/subscription-webhook.ts", "src/lib/payments/config.ts", "supabase-migration-abonnement.sql", "src/lib/payments/__tests__/abonnement.test.ts", "src/lib/payments/__tests__/abonnement-routes.test.ts", "src/app/compte/abonnement/page.tsx", "src/app/play/page.tsx"],
+    sources: ["src/app/boutique/page.tsx", "src/lib/payments/subscription-offer.ts", "src/app/api/checkout/subscription/route.ts", "src/lib/payments/subscription-webhook.ts", "src/lib/payments/config.ts", "supabase-migration-abonnement.sql", "src/lib/payments/__tests__/abonnement.test.ts", "src/lib/payments/__tests__/abonnement-routes.test.ts", "src/app/abonnement/page.tsx", "src/components/payments/SubscriptionOffer.tsx", "src/app/play/page.tsx"],
   },
   {
     type: "theme",

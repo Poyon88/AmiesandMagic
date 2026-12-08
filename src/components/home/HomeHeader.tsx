@@ -10,6 +10,7 @@ import RewardGiftModal from "@/components/shared/RewardGiftModal";
 import EssenceBadge from "@/components/shared/EssenceBadge";
 import CreditBadge from "@/components/shared/CreditBadge";
 import TicketBadge from "@/components/shared/TicketBadge";
+import SubscriptionBadge from "@/components/shared/SubscriptionBadge";
 import SettingsModal from "@/components/shared/SettingsModal";
 import LanguageSelector from "@/components/shared/LanguageSelector";
 import { useTranslations } from "next-intl";
@@ -158,6 +159,8 @@ export default function HomeHeader({ username, goldBalance, goldDebt = 0, backHr
           <CreditBadge />
 
           <TicketBadge />
+
+          <SubscriptionBadge />
 
           <NotificationBell />
 

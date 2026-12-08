@@ -82,7 +82,7 @@ export async function POST(request: Request) {
     billing_address_collection: "required",
     customer_update: { address: "auto" },
     expires_at: Math.floor(Date.now() / 1000) + CHECKOUT_EXPIRY_MINUTES * 60,
-    success_url: `${base}/compte/abonnement?bienvenue=1`,
+    success_url: `${base}/abonnement?bienvenue=1`,
     cancel_url: `${base}/boutique`,
   });
 

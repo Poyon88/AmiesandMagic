@@ -7,7 +7,7 @@
 // fait que DÉVOILER. Chaque étape avance seule (~1,6 s) ou au clic ; « Passer »
 // saute directement à la carte. Fermer n'est possible qu'à la dernière étape,
 // pour qu'un clic impatient n'escamote pas la carte.
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { useVocab } from "@/i18n/useVocab";
@@ -18,6 +18,7 @@ import { RARITY_MAP } from "@/lib/card-engine/constants";
 import type { Card } from "@/lib/game/types";
 import type { CraftResult } from "@/lib/economy/types";
 import SfxEngine from "@/lib/audio/SfxEngine";
+import AudioEngine from "@/lib/audio/AudioEngine";
 import { useAudioStore } from "@/lib/store/audioStore";
 import { sonDeRarete, sonDuType } from "@/lib/essence/sons";
 
@@ -39,6 +40,14 @@ const SON_OUVERTURE = `${SON}/ouverture.mp3`;
 const SON_FRAPPE = `${SON}/frappe.mp3`;
 /** Hauteur de la frappe aux étapes rareté / faction / clan (≈ +2 demi-tons). */
 const TON_FRAPPE = [1, 1.12, 1.26];
+
+/** Garde-fou de la reprise : un jingle dont `ended` ne part jamais ne doit pas
+ *  laisser le joueur sans musique. */
+const REPRISE_MAX_MS = 12000;
+/** Reprise de la musique encore en attente (fin du jingle final). Au niveau du
+ *  module : une nouvelle forge lancée entre-temps doit pouvoir l'annuler, sinon
+ *  la musique repartirait au milieu de la révélation suivante. */
+let annulerReprise: (() => void) | null = null;
 
 function rgb(hex: string): string {
   const h = hex.replace("#", "");
@@ -76,6 +85,32 @@ export default function EssenceReveal({
     SfxEngine.getInstance().preload([SON_OUVERTURE, sonType, SON_FRAPPE, jingle]);
   }, [jingle, sonType]);
 
+  // La musique se tait pendant toute la révélation, pour laisser la place aux
+  // jingles. Elle reprend à la fermeture — ou à la fin du jingle final s'il
+  // sonne encore, puisque lui va au bout.
+  const jingleFinal = useRef<{ el: HTMLAudioElement; src: string } | null>(null);
+  useEffect(() => {
+    annulerReprise?.();
+    AudioEngine.getInstance().pause();
+    return () => {
+      const j = jingleFinal.current;
+      const enCours = !!j && j.el.src === j.src && !j.el.paused && !j.el.ended;
+      if (!j || !enCours) { AudioEngine.getInstance().resume(); return; }
+      const reprendre = () => {
+        annulerReprise?.();
+        AudioEngine.getInstance().resume();
+      };
+      const reste = Number.isFinite(j.el.duration) ? (j.el.duration - j.el.currentTime) * 1000 + 200 : REPRISE_MAX_MS;
+      const chrono = setTimeout(reprendre, Math.min(Math.max(reste, 0), REPRISE_MAX_MS));
+      j.el.addEventListener("ended", reprendre);
+      annulerReprise = () => {
+        clearTimeout(chrono);
+        j.el.removeEventListener("ended", reprendre);
+        annulerReprise = null;
+      };
+    };
+  }, []);
+
   // Le son de l'étape. Une étape passée au clic coupe le sien : le suivant part
   // net, sans traîne de l'ancien dessous.
   useEffect(() => {
@@ -86,6 +121,7 @@ export default function EssenceReveal({
         ? [moteur.play(SON_OUVERTURE), moteur.play(sonType)]
         : [moteur.play(SON_FRAPPE, { rate: TON_FRAPPE[etape - 1] ?? 1 })]
     ).filter((el): el is HTMLAudioElement => !!el).map((el) => ({ el, src: el.src }));
+    if (etape >= DERNIERE) jingleFinal.current = lances[0] ?? null;
     return () => {
       // Le jingle final, lui, va au bout même si on ferme la fenêtre.
       if (etape >= DERNIERE) return;

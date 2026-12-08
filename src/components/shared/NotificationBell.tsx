@@ -53,7 +53,7 @@ export default function NotificationBell() {
   function hrefOf(notif: { type?: string; metadata?: Record<string, unknown> }): string | null {
     if (notif.type === "credits_expiring") return "/compte/credits";
     if (notif.type === "subscription_edition_missing") return "/admin/abonnement";
-    if (notif.type?.startsWith("subscription_")) return "/compte/abonnement";
+    if (notif.type?.startsWith("subscription_")) return "/abonnement";
     if (notif.type === "feedback_reply" || notif.type === "feedback_shipped") {
       const fil = notif.metadata?.thread_id;
       return typeof fil === "string" && fil.length > 0 ? `/compte/retours/${fil}` : "/compte/retours";

@@ -58,7 +58,9 @@ export interface AbilitySpellMeta {
   label?: string;
   /** Override of `AbilityDef.desc` for the spell side; defaults to it. */
   desc?: string;
-  params: ("amount" | "attack" | "health")[];
+  /** `duration` : l'effet pose un emblème dont l'auteur règle la durée en tours
+   *  (champ `duration` de l'instance ; vide = permanent). */
+  params: ("amount" | "attack" | "health" | "duration")[];
   needsTarget: boolean;
   targetType?: SpellTargetType;
 }
@@ -864,11 +866,22 @@ export const ABILITIES: Record<string, AbilityDef> = {
     applicable_to: ["creature"],
     creature: { cost: 25, costPerX: 0, se: 5.5, minTier: 4, scalable: false, zone: "Race" },
   },
+  // FIERTÉ DU CLAN X — `cost` inchangé : X = 1 garde le prix de l'ancien forfait
+  // (+1/+1). Même escompte faible que Commandement X : le bonus se multiplie par
+  // le nombre d'unités du clan posées ensuite. `costPerX` est à revoir après essai.
   fierte_du_clan: {
-    id: "fierte_du_clan", label: "Fierté du clan", symbol: "🏰",
-    desc: "Tant qu'elle est en jeu, vos unités {clan_de} invoquées arrivent avec +1/+1.",
-    applicable_to: ["creature"],
-    creature: { cost: 13, costPerX: 0, se: 3.0, minTier: 2, scalable: false, zone: "Clan" },
+    id: "fierte_du_clan", label: "Fierté du clan X", symbol: "🏰",
+    desc: "Tant qu'elle est en jeu, vos unités {clan_de} invoquées arrivent avec +X/+X.",
+    applicable_to: ["creature", "spell"],
+    creature: { cost: 13, costPerX: 11, se: 3.0, minTier: 2, scalable: true, zone: "Clan" },
+    // Forme action : une action ne reste pas en jeu, elle POSE donc un emblème
+    // chez son lanceur (PlayerState.emblems, abilityId + sourceClan). Le clan est
+    // celui de l'ACTION ; la durée se règle sur l'instance (`duration`, vide =
+    // permanent). Plusieurs emblèmes s'additionnent, entre eux et avec les unités.
+    spell: {
+      desc: "Pose un emblème permanent : vos unités {clan_de} invoquées arrivent avec +X/+X.",
+      params: ["amount", "duration"], needsTarget: false,
+    },
   },
   appel_du_clan: {
     id: "appel_du_clan", label: "Appel du clan X", symbol: "📯",
@@ -1198,6 +1211,17 @@ export const ABILITIES: Record<string, AbilityDef> = {
       desc: "Si toutes vos créatures en jeu ont un coût de même parité que celui de cette action, +X/+Y à une créature alliée ciblée.",
       params: ["attack", "health"], needsTarget: true, targetType: "friendly_creature",
     },
+  },
+  // SERMENT DU SANG X — +X/+X permanent à chaque BLESSURE que son contrôleur
+  // inflige à son propre héros, quel que soit le nombre de points (cf.
+  // noterBlessureDeSoi). Réactive pure, sur le plateau seulement. Chiffrée
+  // comme Gloire, l'autre gain permanent piloté par un événement : à revoir
+  // après essai, sa valeur dépend entièrement du deck qui l'entoure.
+  serment_du_sang: {
+    id: "serment_du_sang", label: "Serment du sang X", symbol: "🩸",
+    desc: "Chaque fois que vous blessez votre propre héros, gagne +X/+X de façon permanente.",
+    applicable_to: ["creature"],
+    creature: { cost: 11, costPerX: 4, se: 2.5, minTier: 1, scalable: true, zone: "Terrain" },
   },
   // Usurpation : Renforcement MULTIPLIÉ par le nombre de cartes ADVERSES que le
   // contrôleur a jouées depuis la main pendant la partie (Conquête en tête,
@@ -1836,7 +1860,7 @@ export interface DerivedSpellKeywordDef {
   label: string;
   symbol: string;
   desc: string;
-  params: ("amount" | "attack" | "health")[];
+  params: ("amount" | "attack" | "health" | "duration")[];
   needsTarget: boolean;
   targetType?: SpellTargetType;
 }
@@ -1872,6 +1896,8 @@ export const KEYWORD_DEFAULT_X: Readonly<Record<string, number>> = {
   regeneration: 2,
   // Nombre d'unités renvoyées, forfaitaire à 1 jusqu'au 2026-11-15.
   remontee: 1,
+  // Bonus d'arrivée des unités du clan, forfaitaire à +1/+1 jusqu'au 2026-12-08.
+  fierte_du_clan: 1,
 };
 
 export const RANDOM_X_ABILITY_IDS: ReadonlySet<string> = new Set(["selection", "selection_magique", "renfort_royal", "faveur", "tresor"]);
@@ -2203,7 +2229,7 @@ export const AUTOMATIC_ABILITY_IDS: ReadonlySet<string> = new Set([
   "ombre", "taunt", "vol", "ranged", "ancre", "divine_shield", "celerite",
   "charge", "raid", "drain_de_vie", "bravoure",
   // Réactifs (déclenchés au combat / à la mort d'autrui / à la défausse)
-  "augure", "fureur", "gloire", "riposte", "persecution", "souffle_de_feu", "pietinement",
+  "augure", "fureur", "gloire", "serment_du_sang", "riposte", "persecution", "souffle_de_feu", "pietinement",
   "liaison_de_vie", "paralysie", "poison", "peste", "necrophagie", "richesse",
   // Touché mortel : réactif de COMBAT pur, lu par simple présence
   // (`isLethalTouch` → `hasKw`), exactement comme Précision, Poison ou
@@ -2369,7 +2395,7 @@ export const COUT_OPTIONNEL: Readonly<Record<string, "max" | "exact">> = {
  *  `noterDeclenchement`. Chaque id listé ici DOIT avoir son appel dans
  *  engine.ts : `synergie.test.ts` le vérifie. */
 export const REACTIVES_SYNERGISABLES: readonly string[] = [
-  "divine_shield", "paralysie", "poison", "gloire", "riposte", "liaison_de_vie", "drain_de_vie",
+  "divine_shield", "paralysie", "poison", "gloire", "serment_du_sang", "riposte", "liaison_de_vie", "drain_de_vie",
   "esquive", "souffle_de_feu", "augure", "persecution", "pietinement", "fureur", "regeneration",
   "lycanthropie", "malefice", "carnage", "sacrifice_demoniaque", "heritage", "resurrection",
   "pacte_de_sang", "cycle_eternel", "necrophagie", "richesse",
@@ -2405,6 +2431,14 @@ export function xEquivalentCoutLibre(id: string): number {
  *  contenu, cibles — cf. `ComposedEffect.grantCapability`) au lieu d'une
  *  capacité du registre. Même valeur que l'`abilityId` des capacités composées. */
 export const GRANT_COMPOSED_ID = "_composed";
+
+/** Descriptions FR de la forme ACTION quand l'emblème posé a une DURÉE
+ *  (`SpellKeywordInstance.duration`) : `{turns}` y est remplacé par le nombre de
+ *  tours. Graine de `vocab.spell_keywords.{id}.desc_timed` (generate-vocab-fr),
+ *  et repli runtime. Sans durée, la description ordinaire dit « permanent ». */
+export const DESC_EMBLEME_TEMPORAIRE: Readonly<Record<string, string>> = {
+  fierte_du_clan: "Pose un emblème pour {turns} tour(s) : vos unités {clan_de} invoquées arrivent avec +X/+X.",
+};
 
 /** Descriptions FR quand le coût n'est PAS renseigné — la mention du coût
  *  disparaît. Graine de `vocab.keywords.{id}.desc_any` / `vocab.spell_keywords.

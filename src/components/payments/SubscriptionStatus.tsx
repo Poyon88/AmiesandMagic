@@ -1,9 +1,10 @@
 "use client";
 
-// « Mon abonnement » : état, ancienneté, prochain lot, lots reçus. La
+// « Mon abonnement », sur la page /abonnement : état, ancienneté, prochain
+// lot, lots reçus. Rien pour qui n'est pas abonné, hors ses anciens lots :
+// l'offre, sur la même page, parle pour elle. La
 // résiliation et le moyen de paiement se gèrent dans le portail Stripe.
 import { useState } from "react";
-import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import AmPanel from "@/components/ui/AmPanel";
 import GoldCoin from "@/components/shared/GoldCoin";
@@ -62,8 +63,8 @@ export default function SubscriptionStatus({
         </AmPanel>
       )}
 
-      <AmPanel corners className="p-6">
-        {subscription ? (
+      {subscription && (
+        <AmPanel corners className="p-6">
           <div className="space-y-3 text-sm text-am-ink-2">
             <p className="text-lg font-semibold text-am-ink">
               {subscription.status === "past_due" ? t("sub_state_past_due") : t("sub_state_active")}
@@ -87,13 +88,8 @@ export default function SubscriptionStatus({
             </AmButton>
             {error && <p className="text-red-300" role="alert">{error}</p>}
           </div>
-        ) : (
-          <div className="space-y-3 text-sm text-am-ink-2">
-            <p className="text-lg font-semibold text-am-ink">{t("sub_state_none")}</p>
-            <Link href="/boutique" className="text-am-gold underline-offset-2 hover:underline">{t("sub_see_offer")}</Link>
-          </div>
-        )}
-      </AmPanel>
+        </AmPanel>
+      )}
 
       {deliveries.length > 0 && (
         <AmPanel className="overflow-x-auto p-0">

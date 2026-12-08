@@ -77,7 +77,7 @@
 - ⚱️ **Martyr** — Mort : toutes vos unités de même race en jeu gagnent +1/+1 permanent.
 - 🐺 **Instinct de meute X** — Invocation : gagne +X ATK et +X PV si une unité alliée de même faction a rejoint le cimetière depuis le jeu ce tour.
 - 🗿 **Totem** — Cette unité gagne les capacités de toutes les unités de même race alliées en jeu.
-- 🏰 **Fierté du clan** — Tant que cette unité est en jeu, les unités de même clan invoquées arrivent avec +1/+1.
+- 🏰 **Fierté du clan X** — Tant que cette unité est en jeu, les unités de même clan invoquées arrivent avec +X/+X. Sur une action : pose un emblème (permanent ou pour un nombre de tours) qui donne ce bonus aux unités du clan de l'action.
 - 📯 **Appel du clan X** — Invocation : mettez en jeu gratuitement la première unité de même clan avec un coût inférieur ou égal à X depuis le dessus de votre deck.
 - 🤜 **Solidarité X** — Invocation : piochez X cartes si vous contrôlez 2 autres unités de même race.
 - 📖 **Apprentissage X** — Retire un sort de coût ≤ X de votre main et le mémorise : la créature peut le lancer, autant de fois qu'elle peut s'activer, sans payer de mana (les coûts additionnels restent dus). X vide : n'importe quel coût

@@ -169,6 +169,9 @@ export type Keyword =
   // +X/+X PERMANENT à la créature contre X PV de son propriétaire, si le héros
   // reste à 1 PV minimum ; sinon rien (multi-trigger, perte directe).
   | "lien_du_sang"
+  // +X/+X PERMANENT à chaque blessure que son contrôleur inflige à son propre
+  // héros (ses cartes, coût en vie, Lien du sang, fatigue) — plateau seulement.
+  | "serment_du_sang"
   | "pacte_du_demon"
   // +X/+X aux créatures en main de la même faction que la source (multi-trigger)
   | "entrainement"
@@ -315,6 +318,9 @@ export type SpellKeywordId =
   // Exclusion X côté SORT : même principe, contre les INVOCATIONS d'unités
   // adverses (PlayerState.exclusion).
   | "exclusion"
+  // Fierté du clan X côté SORT : pose chez le lanceur un EMBLÈME de registre
+  // (durée réglable, clan de l'action) lu à chaque pose d'unité.
+  | "fierte_du_clan"
   // Divination côté SORT : même modale de deck que Creuser/Présage
   // (onPlayDeckPickers lit spell_keywords) ; l'index choisi voyage dans
   // targetMap["divination_0"].
@@ -446,6 +452,10 @@ export interface SpellKeywordInstance {
   /** RETARD X : l'effet ne se résout pas au lancement mais au début du X-ième
    *  tour suivant du lanceur (1–3), cibles choisies à ce moment-là. */
   delay?: number;
+  /** DURÉE D'EMBLÈME, en tours du lanceur, pour les effets qui en posent un
+   *  (Fierté du clan X). Absente ou ≤ 0 ⇒ permanent — même contrat que
+   *  `Capability.duration`. */
+  duration?: number;
   /** SÉLECTION au hasard : même contrat que `KeywordInstance.randomX`. */
   randomX?: boolean;
   /** Plancher A du « ? » : même contrat que `KeywordInstance.minX`. */
@@ -1756,6 +1766,11 @@ export interface Emblem {
    *  On les fige à la pose, seul moment où la carte est encore là. */
   sourceFaction?: string | null;
   sourceAlignment?: string | null;
+  /** Clan de la carte qui a posé l'emblème, pour les emblèmes qui en dépendent
+   *  (Fierté du clan X : seules les unités de CE clan arrivent renforcées).
+   *  Fait partie de l'identité de cumul : deux Fiertés de clans différents ne
+   *  fusionnent pas. Absent pour tous les autres emblèmes. */
+  sourceClan?: string | null;
   /** Condition de DÉCLENCHEMENT permanente : l'emblème parle chaque fois que
    *  cet événement se produit chez SON PORTEUR (une de ses créatures attaque,
    *  meurt, revient en main, s'active, entre en jeu ; ou sa fin de tour ; ou son

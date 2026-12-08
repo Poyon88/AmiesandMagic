@@ -344,8 +344,8 @@
         "desc": "Zyskuje +1 ATK i +1 PV za każdy różny typ rasy wśród twoich sojuszników w grze."
       },
       "fierte_du_clan": {
-        "label": "Duma klanu",
-        "desc": "Dopóki jest w grze, twoje przywołane jednostki {clan_de} pojawiają się z +1/+1."
+        "label": "Duma klanu X",
+        "desc": "Dopóki jest w grze, twoje przywołane jednostki {clan_de} pojawiają się z +X/+X."
       },
       "solidarite": {
         "label": "Solidarność X",
@@ -605,6 +605,10 @@
       "tuteur": {
         "label": "Opiekun",
         "desc": "Dodaje do twojej ręki karty wskazane przy tworzeniu (ta sama karta może być wskazana kilka razy)."
+      },
+      "serment_du_sang": {
+        "label": "Przysięga krwi X",
+        "desc": "Za każdym razem, gdy zranisz własnego bohatera, zyskuje na stałe +X/+X."
       }
     },
     "spell_keywords": {
@@ -678,6 +682,11 @@
         "label": "Dominacja X",
         "desc": "Przejmuje kontrolę nad wskazaną jednostką przeciwnika o koszcie ≤ X.",
         "desc_any": "Przejmuje kontrolę nad wskazaną jednostką przeciwnika."
+      },
+      "fierte_du_clan": {
+        "label": "Duma klanu X",
+        "desc": "Umieszcza trwały emblemat: przyzwane jednostki {clan_de} otrzymują +X/+X na wejściu.",
+        "desc_timed": "Umieszcza emblemat na {turns} tur: przyzwane jednostki {clan_de} otrzymują +X/+X na wejściu."
       },
       "appel_du_clan": {
         "label": "Zew klanu X",
@@ -3483,12 +3492,12 @@
     "infestation_caption": "🪳 Plaga",
     "infestation_eclosion_caption": "🪳 Plaga — wylęg",
     "enterrement_caption": "⚰ Pochówek",
+    "deck_destroyed_caption": "💀 Zniszczona",
     "daily_win_essence": "Pierwsze zwycięstwo dnia: +{amount} esencji",
     "turn_banner_mine": "Twoja tura",
     "turn_banner_theirs": "Tura przeciwnika",
     "end_victory": "Zwycięstwo",
-    "end_defeat": "Porażka",
-    "deck_destroyed_caption": "💀 Zniszczona"
+    "end_defeat": "Porażka"
   },
   "tutorial": {
     "page_eyebrow": "Poznaj sztukę pojedynku",
@@ -4022,6 +4031,11 @@
     "sub_cta": "Subskrybuj",
     "sub_manage": "Zarządzaj subskrypcją",
     "sub_already": "Już masz subskrypcję.",
+    "sub_soon_title": "Edycja miesiąca już wkrótce",
+    "sub_soon": "Edycja z tego miesiąca jeszcze się nie ukazała. Subskrypcja będzie dostępna od chwili jej premiery.",
+    "sub_unavailable": "Subskrypcja nie jest obecnie dostępna.",
+    "sub_teaser_cta": "Poznaj subskrypcję",
+    "sub_badge_title": "Subskrypcja — edycja miesiąca, bilety i złote monety",
     "sub_note": "Bez zobowiązań: możesz zrezygnować w dowolnym momencie. To, co już otrzymałeś, pozostaje Twoje. Płatność obsługuje Stripe: Armies of Legends nie przetwarza żadnych danych bankowych.",
     "per_ticket": "czyli {price} za bilet",
     "redirecting": "Przekierowanie…",

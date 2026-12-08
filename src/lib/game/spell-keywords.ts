@@ -1,5 +1,5 @@
 import type { SpellKeywordId, SpellKeywordInstance, SpellTargetType, Card, ConvocationTokenDef, TokenTemplate } from "./types";
-import { SPELL_KEYWORDS as ABILITIES_SPELL_KEYWORDS, ABILITIES, COUT_OPTIONNEL, DESC_COUT_LIBRE, KEYWORD_DEFAULT_X, type DerivedSpellKeywordDef } from "./abilities";
+import { SPELL_KEYWORDS as ABILITIES_SPELL_KEYWORDS, ABILITIES, COUT_OPTIONNEL, DESC_COUT_LIBRE, DESC_EMBLEME_TEMPORAIRE, KEYWORD_DEFAULT_X, type DerivedSpellKeywordDef } from "./abilities";
 import type { SafeT } from "@/i18n/config";
 import { plageAleatoire, resolveMarkers, singulierHelp, singulierLabel } from "./desc-markers";
 import { badgeAleatoire } from "./random-range";
@@ -157,6 +157,12 @@ function getSpellKeywordDescBase(
   let desc = libre
     ? (t?.(`vocab.spell_keywords.${kw.id}.desc_any`) ?? DESC_COUT_LIBRE[kw.id]?.spell ?? def.desc)
     : (t?.(`vocab.spell_keywords.${kw.id}.desc`) ?? def.desc);
+  // Emblème à DURÉE : la phrase annonce le nombre de tours au lieu de
+  // « permanent ». Remplacé ici, avant resolveMarkers, qui ne connaît pas {turns}.
+  if (kw.duration != null && kw.duration > 0 && DESC_EMBLEME_TEMPORAIRE[kw.id]) {
+    desc = (t?.(`vocab.spell_keywords.${kw.id}.desc_timed`) ?? DESC_EMBLEME_TEMPORAIRE[kw.id])
+      .replace("{turns}", String(kw.duration));
+  }
   // Portée « toutes » : la phrase parle de TOUTES les créatures du camp, pas
   // d'une cible (cf. target-scope.ts).
   desc = scopedDescTemplate("spell", kw.id, kw.targetScope, t, libre) ?? desc;

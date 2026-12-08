@@ -127,6 +127,22 @@ export const PRECISIONS: Precision[] = [
   },
   {
     type: "capacite",
+    theme: "Serment du sang X",
+    regles: [
+      "Chaque fois que vous blessez votre propre héros, une unité avec Serment du sang X gagne +X ATK et +X PV de façon permanente (ses PV maximum augmentent aussi).",
+      "Le gain est de +X/+X par blessure, quel que soit le nombre de PV perdus : perdre 5 PV d'un coup ne donne qu'un seul gain.",
+      "Il n'y a aucune limite : chaque blessure donne un gain, autant de fois qu'il y en a dans le tour.",
+      "Comptent comme des blessures que vous vous infligez : les dégâts de vos propres cartes à votre héros, les PV payés pour jouer une carte, les PV perdus par Lien du sang, et la fatigue d'un deck vide.",
+      "Ne comptent pas : les attaques et les actions adverses, les ripostes des unités adverses, ni un emblème posé chez vous par l'adversaire, même s'il vous blesse pendant votre tour.",
+      "Une blessure entièrement absorbée par l'armure de votre héros ne donne rien : aucun PV n'a été perdu.",
+      "Seules les unités en jeu au moment de la blessure gagnent le bonus : une unité en main ne compte rien, et les blessures subies avant son arrivée sont perdues pour elle.",
+      "Le bonus reste acquis : soigner votre héros ne le retire pas.",
+      "Un Serment du sang sans valeur indiquée vaut Serment du sang 1.",
+    ],
+    sources: ["game/serment-du-sang.test.ts"],
+  },
+  {
+    type: "capacite",
     theme: "Gloire +X/+Y",
     regles: [
       "Chaque fois qu'une unité avec Gloire +X/+Y survit à des dégâts de combat, elle gagne +X/+Y de façon permanente (ses PV maximum augmentent aussi).",
@@ -1166,6 +1182,20 @@ export const PRECISIONS: Precision[] = [
       "Lancée par une action, Tactique donne à chaque unité visée X capacités correspondant à son coût.",
     ],
     sources: ["game/tactique-hasard.test.ts", "game/mutation.ts"],
+  },
+  {
+    type: "capacite",
+    theme: "Fierté du clan X",
+    regles: [
+      "Fierté du clan X donne +X ATK et +X PV à chaque unité du même clan que vous posez tant que l'unité qui la porte est en jeu ; l'unité qui la porte n'en profite pas elle-même.",
+      "Une Fierté du clan sans valeur indiquée vaut Fierté du clan 1.",
+      "Les Fiertés du clan de plusieurs unités s'additionnent.",
+      "Le bonus est reçu à l'arrivée et reste acquis : l'unité le garde quand celle qui porte Fierté du clan quitte le terrain.",
+      "Sur une action, Fierté du clan X pose un emblème auprès de votre héros : tant qu'il est là, chaque unité du clan de cette action que vous posez arrive avec +X ATK et +X PV. Les unités déjà en jeu n'en profitent pas.",
+      "L'emblème est permanent, sauf si l'action indique un nombre de tours : il disparaît alors après ce nombre de fins de vos tours, et les bonus déjà reçus restent acquis.",
+      "Deux actions identiques s'empilent sur le même emblème ; leurs bonus s'ajoutent entre eux et à ceux des unités qui portent Fierté du clan.",
+    ],
+    sources: ["game/fierte-du-clan-x.test.ts"],
   },
   {
     type: "capacite",

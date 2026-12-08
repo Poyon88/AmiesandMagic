@@ -344,8 +344,8 @@
         "desc": "Gagne +1 ATK et +1 PV pour chaque type de race différent parmi vos alliés en jeu."
       },
       "fierte_du_clan": {
-        "label": "Fierté du clan",
-        "desc": "Tant qu'elle est en jeu, vos unités {clan_de} invoquées arrivent avec +1/+1."
+        "label": "Fierté du clan X",
+        "desc": "Tant qu'elle est en jeu, vos unités {clan_de} invoquées arrivent avec +X/+X."
       },
       "solidarite": {
         "label": "Solidarité X",
@@ -469,6 +469,10 @@
       "lien_du_sang": {
         "label": "Lien du sang X",
         "desc": "Gagne +X/+X et vous perdez X PV, si vos PV le permettent."
+      },
+      "serment_du_sang": {
+        "label": "Serment du sang X",
+        "desc": "Chaque fois que vous blessez votre propre héros, gagne +X/+X de façon permanente."
       },
       "pacte_du_demon": {
         "label": "Pacte du Démon X",
@@ -678,6 +682,11 @@
         "label": "Domination X",
         "desc": "Prend le contrôle de l'unité ennemie ciblée de coût ≤ X.",
         "desc_any": "Prend le contrôle de l'unité ennemie ciblée."
+      },
+      "fierte_du_clan": {
+        "label": "Fierté du clan X",
+        "desc": "Pose un emblème permanent : vos unités {clan_de} invoquées arrivent avec +X/+X.",
+        "desc_timed": "Pose un emblème pour {turns} tour(s) : vos unités {clan_de} invoquées arrivent avec +X/+X."
       },
       "appel_du_clan": {
         "label": "Appel du clan X",
@@ -4022,6 +4031,11 @@
     "sub_cta": "S'abonner",
     "sub_manage": "Gérer mon abonnement",
     "sub_already": "Vous êtes déjà abonné.",
+    "sub_soon_title": "Édition du mois à paraître",
+    "sub_soon": "L'édition de ce mois n'est pas encore sortie. L'abonnement sera proposé dès sa parution.",
+    "sub_unavailable": "L'abonnement n'est pas ouvert à la souscription pour le moment.",
+    "sub_teaser_cta": "Découvrir l'abonnement",
+    "sub_badge_title": "Abonnement — l'édition du mois, des tickets et des pièces d'or",
     "sub_note": "Sans engagement : résiliable à tout moment. Ce que vous avez reçu reste acquis. Paiement traité par Stripe : aucune donnée bancaire ne transite par Armies of Legends.",
     "per_ticket": "soit {price} le ticket",
     "redirecting": "Redirection…",

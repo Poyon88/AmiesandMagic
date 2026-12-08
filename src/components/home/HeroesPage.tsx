@@ -58,7 +58,10 @@ export default function HeroesPage({ username, goldBalance }: HeroesPageProps) {
       })
       .then((data) => {
         if (cancelled) return;
-        setHeroes(data.heroes);
+        // La collection ne montre que les éditions LIMITÉES. La route rend
+        // aussi les héros communs, donnés à tout le monde : ils servent au
+        // constructeur de deck, pas ici.
+        setHeroes(data.heroes.filter((h) => (h.rarity ?? "Commune") !== "Commune"));
       })
       .catch(() => {
         if (cancelled) return;

@@ -344,8 +344,8 @@
         "desc": "場にいる味方の異なる種族の種類ごとに+1 ATK、+1 HPを得る。"
       },
       "fierte_du_clan": {
-        "label": "一族の誇り",
-        "desc": "場にいる限り、召喚される{clan_de}ユニットは+1/+1の状態で場に出る。"
+        "label": "一族の誇りX",
+        "desc": "場にいる限り、召喚される{clan_de}ユニットは+X/+Xの状態で場に出る。"
       },
       "solidarite": {
         "label": "連帯 X",
@@ -605,6 +605,10 @@
       "tuteur": {
         "label": "チューター",
         "desc": "作成時に指定したカードを手札に加える（同じカードを複数回指定できる）。"
+      },
+      "serment_du_sang": {
+        "label": "血の誓い X",
+        "desc": "自分のヒーローにダメージを与えるたび、+X/+Xを永続的に得る。"
       }
     },
     "spell_keywords": {
@@ -678,6 +682,11 @@
         "label": "支配 X",
         "desc": "対象のコスト X 以下の敵ユニット1体のコントロールを得る。",
         "desc_any": "対象の敵ユニットを支配下に置く。"
+      },
+      "fierte_du_clan": {
+        "label": "一族の誇りX",
+        "desc": "永続のエンブレムを設置する:召喚される{clan_de}の味方ユニットは+X/+Xを得て場に出る。",
+        "desc_timed": "{turns}ターンの間エンブレムを設置する:召喚される{clan_de}の味方ユニットは+X/+Xを得て場に出る。"
       },
       "appel_du_clan": {
         "label": "氏族の呼び声 X",
@@ -3483,12 +3492,12 @@
     "infestation_caption": "🪳 侵食",
     "infestation_eclosion_caption": "🪳 侵食 — 孵化",
     "enterrement_caption": "⚰ 埋葬",
+    "deck_destroyed_caption": "💀 破壊された",
     "daily_win_essence": "本日の初勝利:エッセンス+{amount}",
     "turn_banner_mine": "あなたのターン",
     "turn_banner_theirs": "相手のターン",
     "end_victory": "勝利",
-    "end_defeat": "敗北",
-    "deck_destroyed_caption": "💀 破壊された"
+    "end_defeat": "敗北"
   },
   "tutorial": {
     "page_eyebrow": "決闘の極意を学べ",
@@ -4022,6 +4031,11 @@
     "sub_cta": "購読する",
     "sub_manage": "サブスクリプションを管理",
     "sub_already": "すでに購読しています。",
+    "sub_soon_title": "今月のエディション発売予定",
+    "sub_soon": "今月のエディションはまだ発売されていません。発売され次第、サブスクリプションをご利用いただけます。",
+    "sub_unavailable": "現在、サブスクリプションは受け付けていません。",
+    "sub_teaser_cta": "サブスクリプションを見る",
+    "sub_badge_title": "サブスクリプション — 今月のエディション、チケット、ゴールド",
     "sub_note": "契約期間の縛りはなく、いつでも解約できます。すでに受け取った特典はそのままご利用いただけます。お支払いはStripeが処理し、銀行情報がArmies of Legendsを経由することはありません。",
     "per_ticket": "チケット1枚あたり{price}",
     "redirecting": "移動中…",
