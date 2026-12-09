@@ -470,6 +470,10 @@
         "label": "血契 X",
         "desc": "获得 +X/+X,并失去 X 点生命值(以你的生命值允许为限)。"
       },
+      "serment_du_sang": {
+        "label": "血誓 X",
+        "desc": "每当你伤害自己的英雄时,获得永久+X/+X。"
+      },
       "pacte_du_demon": {
         "label": "恶魔契约 X",
         "desc": "若你手牌中有恶魔:只要其留在手牌中,本单位获得+X/+X。本单位每受到1点伤害,该恶魔便失去等量生命值。"
@@ -605,10 +609,6 @@
       "tuteur": {
         "label": "导师",
         "desc": "将创建时指定的牌加入你的手牌（同一张牌可指定多次）。"
-      },
-      "serment_du_sang": {
-        "label": "血誓 X",
-        "desc": "每当你伤害自己的英雄时,获得永久+X/+X。"
       }
     },
     "spell_keywords": {
@@ -668,6 +668,10 @@
       "soleil": {
         "label": "日 X",
         "desc": "若这是本回合打出的第一张牌，此牌的所有数值提升X点。"
+      },
+      "savant": {
+        "label": "学者",
+        "desc": "你的墓地中每有一张行动,目标友方单位获得+1/+1。"
       },
       "divination": {
         "label": "预言",
@@ -2318,6 +2322,7 @@
         "renforcement": "使{cibles}获得+X/+Y。",
         "discipline": "如果您场上所有生物的费用奇偶性均与本行动相同，则使{cibles}获得+X/+Y。",
         "usurpation": "你每打出过一张对手的牌，{cibles}获得+X/+Y。",
+        "savant": "你的墓地中每有一张行动,{cibles}获得+1/+1。",
         "guerison": "为{cibles}和你的英雄恢复 X 点生命值。"
       },
       "creature": {
@@ -3361,15 +3366,8 @@
     "seconde_vie_hint": "二次生命：双击一张符合条件的卡牌。",
     "seconde_vie_blocked_turn": "现在不是您的回合。",
     "graveyard_empty": "墓地中没有卡牌",
-    "cost_default_card_name": "卡牌",
-    "cost_pay_title": "支付 {name} 的费用",
-    "cost_discard_label": "🃏 {count, plural, one {弃置 # 张牌} other {弃置 # 张牌}}",
-    "cost_topdeck_label": "{count, plural, one {将 # 张卡放回牌库} other {将 # 张卡放回牌库}}",
-    "cost_retreat_label": "{count, plural, one {将 # 个生物收回手牌} other {将 # 个生物收回手牌}}",
     "cost_topdeck_order_hint": "最先选择的卡将被放在牌库最上方。",
-    "cost_hand_order_hint": "您的点击将先填满弃牌堆，再填充回置。",
     "topdeck_cost_caption": "{count, plural, one {回置} other {回置 ×#}}",
-    "cost_sacrifice_label": "☠ {count, plural, one {牺牲 # 个生物} other {牺牲 # 个生物}}",
     "convocation_title": "📣 召集",
     "convocation_subtitle": "选择要召唤的token种族",
     "cycle_eternel_caption": "♻ 永恒循环",
@@ -3497,7 +3495,19 @@
     "turn_banner_mine": "轮到你了",
     "turn_banner_theirs": "对手回合",
     "end_victory": "胜利",
-    "end_defeat": "失败"
+    "end_defeat": "失败",
+    "cost_step_surtitre": "第{n}步 · 费用",
+    "cost_step_discard": "{count, plural, one {选择一张要弃置的卡牌} other {选择 # 张要弃置的卡牌}}",
+    "cost_step_topdeck": "{count, plural, one {选择一张放回牌库顶的卡牌} other {选择 # 张放回牌库顶的卡牌}}",
+    "cost_step_sacrifice": "{count, plural, one {选择一个要献祭的生物} other {选择 # 个要献祭的生物}}",
+    "cost_step_retreat": "{count, plural, one {选择一个要收回手牌的生物} other {选择 # 个要收回手牌的生物}}",
+    "cost_step_recall_life": "+ {count} 生命值",
+    "cost_step_recall_exile": "{count, plural, one {放逐牌库中的 # 张卡牌} other {放逐牌库中的 # 张卡牌}}",
+    "target_step_surtitre": "第{n}步 · 目标",
+    "target_step_multi_surtitre": "第{n}步 · 目标 {i}/{total}",
+    "target_step_default": "选择一个目标",
+    "action_ok": "确定",
+    "action_back": "返回"
   },
   "tutorial": {
     "page_eyebrow": "学习决斗之道",

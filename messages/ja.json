@@ -470,6 +470,10 @@
         "label": "血の絆 X",
         "desc": "+X/+Xを得て、HPがXを下回らない範囲で自分はXのHPを失う。"
       },
+      "serment_du_sang": {
+        "label": "血の誓い X",
+        "desc": "自分のヒーローにダメージを与えるたび、+X/+Xを永続的に得る。"
+      },
       "pacte_du_demon": {
         "label": "悪魔の契約 X",
         "desc": "手札に悪魔がいる場合:それが手札にある間、+X/+X。このユニットがダメージを受けるたび、その悪魔は同じ量のHPを失う。"
@@ -605,10 +609,6 @@
       "tuteur": {
         "label": "チューター",
         "desc": "作成時に指定したカードを手札に加える（同じカードを複数回指定できる）。"
-      },
-      "serment_du_sang": {
-        "label": "血の誓い X",
-        "desc": "自分のヒーローにダメージを与えるたび、+X/+Xを永続的に得る。"
       }
     },
     "spell_keywords": {
@@ -668,6 +668,10 @@
       "soleil": {
         "label": "太陽X",
         "desc": "このターン最初に出したカードなら、このカードのすべての数値がXだけ上昇する。"
+      },
+      "savant": {
+        "label": "賢者",
+        "desc": "墓地にあるアクション1枚につき、対象の味方ユニットに+1/+1。"
       },
       "divination": {
         "label": "占術",
@@ -2318,6 +2322,7 @@
         "renforcement": "{cibles}に+X/+Y。",
         "discipline": "自分の場のクリーチャーがすべてこのアクションと同じ偶奇のコストを持つ場合、{cibles}に+X/+Y。",
         "usurpation": "あなたがプレイした相手のカード1枚につき、{cibles}に+X/+Yを与える。",
+        "savant": "墓地にあるアクション1枚につき、{cibles}に+1/+1。",
         "guerison": "{cibles}と自分のヒーローのHPをX回復する。"
       },
       "creature": {
@@ -3361,15 +3366,8 @@
     "seconde_vie_hint": "セカンドライフ：対象となるカードをダブルクリックしてください。",
     "seconde_vie_blocked_turn": "あなたのターンではありません。",
     "graveyard_empty": "墓地にカードはありません",
-    "cost_default_card_name": "カード",
-    "cost_pay_title": "{name} のコストを支払う",
-    "cost_discard_label": "🃏 {count, plural, one {カードを # 枚捨てる} other {カードを # 枚捨てる}}",
-    "cost_topdeck_label": "{count, plural, one {カード#枚をデッキに戻す} other {カード#枚をデッキに戻す}}",
-    "cost_retreat_label": "{count, plural, one {クリーチャー#体を手札に戻す} other {クリーチャー#体を手札に戻す}}",
     "cost_topdeck_order_hint": "最初に指定したカードがデッキの一番上になります。",
-    "cost_hand_order_hint": "クリックはまず捨て札を、その後リプレイスを埋めます。",
     "topdeck_cost_caption": "{count, plural, one {リプレイス} other {リプレイス×#}}",
-    "cost_sacrifice_label": "☠ {count, plural, one {クリーチャーを # 体生贄に捧げる} other {クリーチャーを # 体生贄に捧げる}}",
     "convocation_title": "📣 招集",
     "convocation_subtitle": "召喚するトークンの種族を選んでください",
     "cycle_eternel_caption": "♻ 永遠のサイクル",
@@ -3497,7 +3495,19 @@
     "turn_banner_mine": "あなたのターン",
     "turn_banner_theirs": "相手のターン",
     "end_victory": "勝利",
-    "end_defeat": "敗北"
+    "end_defeat": "敗北",
+    "cost_step_surtitre": "ステップ {n} · コスト",
+    "cost_step_discard": "{count, plural, one {捨てるカードを1枚選んでください} other {捨てるカードを#枚選んでください}}",
+    "cost_step_topdeck": "{count, plural, one {デッキの上に戻すカードを1枚選んでください} other {デッキの上に戻すカードを#枚選んでください}}",
+    "cost_step_sacrifice": "{count, plural, one {生贄にするクリーチャーを1体選んでください} other {生贄にするクリーチャーを#体選んでください}}",
+    "cost_step_retreat": "{count, plural, one {手札に戻すクリーチャーを1体選んでください} other {手札に戻すクリーチャーを#体選んでください}}",
+    "cost_step_recall_life": "+ {count} PV",
+    "cost_step_recall_exile": "{count, plural, one {デッキのカード#枚を追放} other {デッキのカード#枚を追放}}",
+    "target_step_surtitre": "ステップ {n} · 対象",
+    "target_step_multi_surtitre": "ステップ {n} · 対象 {i}/{total}",
+    "target_step_default": "対象を選んでください",
+    "action_ok": "OK",
+    "action_back": "戻る"
   },
   "tutorial": {
     "page_eyebrow": "決闘の極意を学べ",

@@ -470,6 +470,10 @@
         "label": "Kan Bağı X",
         "desc": "+X/+X kazanır ve siz X CAN kaybedersiniz, canınız yeterliyse."
       },
+      "serment_du_sang": {
+        "label": "Kan Yemini X",
+        "desc": "Kendi kahramanınıza her hasar verdiğinizde kalıcı olarak +X/+X kazanır."
+      },
       "pacte_du_demon": {
         "label": "Şeytan Paktı X",
         "desc": "Elinizde bir Demon varsa: o elinizde kaldığı sürece +X/+X. Bu birimin aldığı hasar kadar Demon da CAN kaybeder."
@@ -605,10 +609,6 @@
       "tuteur": {
         "label": "Öğretmen",
         "desc": "Oluşturma sırasında belirlenen kartları elinize ekler (aynı kart birden fazla kez belirlenebilir)."
-      },
-      "serment_du_sang": {
-        "label": "Kan Yemini X",
-        "desc": "Kendi kahramanınıza her hasar verdiğinizde kalıcı olarak +X/+X kazanır."
       }
     },
     "spell_keywords": {
@@ -668,6 +668,10 @@
       "soleil": {
         "label": "Güneş X",
         "desc": "Tur içinde oynanan ilk kart buysa bu kartın tüm değerleri X artar."
+      },
+      "savant": {
+        "label": "Âlim",
+        "desc": "Mezarlığınızdaki her aksiyon için hedeflenen bir müttefik birliğe +1/+1 verir."
       },
       "divination": {
         "label": "Kehanet",
@@ -2318,6 +2322,7 @@
         "renforcement": "{cibles} +X/+Y verir.",
         "discipline": "Oyundaki tüm yaratıklarınızın maliyeti bu aksiyonun maliyetiyle aynı paritedeyse {cibles} +X/+Y verir.",
         "usurpation": "Oynadığınız her rakip kartı için {cibles} +X/+Y verir.",
+        "savant": "Mezarlığınızdaki her aksiyon için {cibles} +1/+1 verir.",
         "guerison": "{cibles} ve kahramanınıza X CP yeniler."
       },
       "creature": {
@@ -3361,15 +3366,8 @@
     "seconde_vie_hint": "İkinci can: uygun bir karta çift tıklayın.",
     "seconde_vie_blocked_turn": "Sıra sizde değil.",
     "graveyard_empty": "Mezarlıkta kart yok",
-    "cost_default_card_name": "kart",
-    "cost_pay_title": "{name} maliyetlerini ödeyin",
-    "cost_discard_label": "🃏 {count, plural, one {# kart at} other {# kart at}}",
-    "cost_topdeck_label": "{count, plural, one {# kartı destenin üstüne geri koy} other {# kartı destenin üstüne geri koy}}",
-    "cost_retreat_label": "{count, plural, one {# yaratığı ele geri al} other {# yaratığı ele geri al}}",
     "cost_topdeck_order_hint": "İlk seçilen kart destenin en üstüne gelir.",
-    "cost_hand_order_hint": "Tıklamalarınız önce atılanları, sonra geri çekilmeyi doldurur.",
     "topdeck_cost_caption": "{count, plural, one {Geri Çekilme} other {Geri Çekilme ×#}}",
-    "cost_sacrifice_label": "☠ {count, plural, one {# yaratığı feda et} other {# yaratığı feda et}}",
     "convocation_title": "📣 Çağrı",
     "convocation_subtitle": "Çağrılacak jetonun ırkını seçin",
     "cycle_eternel_caption": "♻ Ebedi Döngü",
@@ -3497,7 +3495,19 @@
     "turn_banner_mine": "Sıra sizde",
     "turn_banner_theirs": "Rakibin sırası",
     "end_victory": "Zafer",
-    "end_defeat": "Yenilgi"
+    "end_defeat": "Yenilgi",
+    "cost_step_surtitre": "Adım {n} · Bedel",
+    "cost_step_discard": "{count, plural, one {Harcanacak bir kart seçin} other {Harcanacak # kart seçin}}",
+    "cost_step_topdeck": "{count, plural, one {Destenizin üstüne geri koymak için bir kart seçin} other {Destenizin üstüne geri koymak için # kart seçin}}",
+    "cost_step_sacrifice": "{count, plural, one {Feda edilecek bir yaratık seçin} other {Feda edilecek # yaratık seçin}}",
+    "cost_step_retreat": "{count, plural, one {Ele geri döndürülecek bir yaratık seçin} other {Ele geri döndürülecek # yaratık seçin}}",
+    "cost_step_recall_life": "+ {count} CP",
+    "cost_step_recall_exile": "{count, plural, one {desteden # kartı sürgün et} other {desteden # kartı sürgün et}}",
+    "target_step_surtitre": "Adım {n} · Hedef",
+    "target_step_multi_surtitre": "Adım {n} · Hedef {i}/{total}",
+    "target_step_default": "Bir hedef seçin",
+    "action_ok": "Tamam",
+    "action_back": "Geri"
   },
   "tutorial": {
     "page_eyebrow": "Düello sanatını öğren",

@@ -470,6 +470,10 @@
         "label": "رابطة الدم X",
         "desc": "تكسب +X/+X وتخسر X نقاط حياة، إذا سمحت نقاط حياتك بذلك."
       },
+      "serment_du_sang": {
+        "label": "قسم الدم X",
+        "desc": "في كل مرة تُصيب فيها بطلك بالأذى، تكتسب +X/+X بشكل دائم."
+      },
       "pacte_du_demon": {
         "label": "ميثاق الشيطان X",
         "desc": "إذا كان لديك شيطان في يدك: +X/+X ما دام فيها. يفقد من نقاط الحياة بقدر ما تتلقاه هذه الوحدة من ضرر."
@@ -605,10 +609,6 @@
       "tuteur": {
         "label": "المعلّم",
         "desc": "يضيف إلى يدك البطاقات المحددة عند الإنشاء (يمكن تحديد البطاقة نفسها أكثر من مرة)."
-      },
-      "serment_du_sang": {
-        "label": "قسم الدم X",
-        "desc": "في كل مرة تُصيب فيها بطلك بالأذى، تكتسب +X/+X بشكل دائم."
       }
     },
     "spell_keywords": {
@@ -668,6 +668,10 @@
       "soleil": {
         "label": "شمس X",
         "desc": "إذا كانت هذه أول بطاقة تُلعب في الدور، تزداد جميع قيم هذه البطاقة بمقدار X."
+      },
+      "savant": {
+        "label": "عالِم",
+        "desc": "+1/+1 لوحدة حليفة مستهدفة مقابل كل إجراء في مقبرتك."
       },
       "divination": {
         "label": "عرافة",
@@ -2318,6 +2322,7 @@
         "renforcement": "+X/+Y لـ{cibles}.",
         "discipline": "إذا كانت تكلفة جميع مخلوقاتك في اللعب من نفس زوجية تكلفة هذا الإجراء، +X/+Y لـ{cibles}.",
         "usurpation": "+X/+Y لـ{cibles} عن كل بطاقة للخصم لعبتها.",
+        "savant": "+1/+1 لـ{cibles} مقابل كل إجراء في مقبرتك.",
         "guerison": "تستعيد X نقطة حياة لـ{cibles} ولبطلك."
       },
       "creature": {
@@ -3361,15 +3366,8 @@
     "seconde_vie_hint": "حياة ثانية: انقر نقرًا مزدوجًا على بطاقة مؤهلة.",
     "seconde_vie_blocked_turn": "ليس دورك.",
     "graveyard_empty": "لا توجد بطاقات في المقبرة",
-    "cost_default_card_name": "بطاقة",
-    "cost_pay_title": "ادفع تكاليف {name}",
-    "cost_discard_label": "🃏 {count, plural, one {تجاهل # بطاقة} two {تجاهل # بطاقتين} few {تجاهل # بطاقات} many {تجاهل # بطاقة} other {تجاهل # بطاقة}}",
-    "cost_topdeck_label": "{count, plural, one {تراجع: أعد # بطاقة إلى أعلى المجموعة} two {تراجع: أعد # بطاقتين إلى أعلى المجموعة} few {تراجع: أعد # بطاقات إلى أعلى المجموعة} many {تراجع: أعد # بطاقة إلى أعلى المجموعة} other {تراجع: أعد # بطاقة إلى أعلى المجموعة}}",
-    "cost_retreat_label": "{count, plural, one {أعد # مخلوقًا إلى اليد} two {أعد # مخلوقين إلى اليد} few {أعد # مخلوقات إلى اليد} many {أعد # مخلوقًا إلى اليد} other {أعد # مخلوق إلى اليد}}",
     "cost_topdeck_order_hint": "البطاقة الأولى المحددة ستكون في أعلى المجموعة.",
-    "cost_hand_order_hint": "نقراتك تملأ التجاهل أولًا ثم التراجع.",
     "topdeck_cost_caption": "{count, plural, one {تراجع} other {تراجع ×#}}",
-    "cost_sacrifice_label": "☠ {count, plural, one {ضحِّ بمخلوق #} two {ضحِّ بمخلوقين #} few {ضحِّ بـ # مخلوقات} many {ضحِّ بـ # مخلوقًا} other {ضحِّ بـ # مخلوق}}",
     "convocation_title": "📣 استدعاء",
     "convocation_subtitle": "اختر سلالة الرمز المراد استدعاؤه",
     "cycle_eternel_caption": "♻ الدورة الأبدية",
@@ -3497,7 +3495,19 @@
     "turn_banner_mine": "دورك الآن",
     "turn_banner_theirs": "دور الخصم",
     "end_victory": "النصر",
-    "end_defeat": "الهزيمة"
+    "end_defeat": "الهزيمة",
+    "cost_step_surtitre": "المرحلة {n} · التكلفة",
+    "cost_step_discard": "{count, plural, one {اختر بطاقة لتتخلص منها} other {اختر # بطاقات لتتخلص منها}}",
+    "cost_step_topdeck": "{count, plural, one {اختر بطاقة لإعادتها إلى أعلى مجموعتك} other {اختر # بطاقات لإعادتها إلى أعلى مجموعتك}}",
+    "cost_step_sacrifice": "{count, plural, one {اختر مخلوقًا للتضحية به} other {اختر # مخلوقات للتضحية بها}}",
+    "cost_step_retreat": "{count, plural, one {اختر مخلوقًا لإعادته إلى يدك} other {اختر # مخلوقات لإعادتها إلى يدك}}",
+    "cost_step_recall_life": "+ {count} نقطة حياة",
+    "cost_step_recall_exile": "{count, plural, one {نفي # بطاقة من المجموعة} other {نفي # بطاقات من المجموعة}}",
+    "target_step_surtitre": "المرحلة {n} · الهدف",
+    "target_step_multi_surtitre": "المرحلة {n} · الهدف {i}/{total}",
+    "target_step_default": "اختر هدفًا",
+    "action_ok": "حسنًا",
+    "action_back": "رجوع"
   },
   "tutorial": {
     "page_eyebrow": "تعلّم فنون المبارزة",

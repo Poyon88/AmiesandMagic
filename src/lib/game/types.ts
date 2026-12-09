@@ -255,6 +255,9 @@ export type SpellKeywordId =
   | "renforcement"
   | "discipline"
   | "usurpation"
+  // Savant côté SORT : +1/+1 à l'alliée ciblée par action au cimetière du
+  // lanceur, calculé une fois à la résolution.
+  | "savant"
   | "guerison"
   | "benediction"
   | "invocation"

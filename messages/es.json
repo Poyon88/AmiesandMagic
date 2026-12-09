@@ -470,6 +470,10 @@
         "label": "Vínculo de sangre X",
         "desc": "Gana +X/+X y pierdes X PV, si tus PV lo permiten."
       },
+      "serment_du_sang": {
+        "label": "Juramento de sangre X",
+        "desc": "Cada vez que hieres a tu propio héroe, gana +X/+X de forma permanente."
+      },
       "pacte_du_demon": {
         "label": "Pacto del Demonio X",
         "desc": "Si tienes un Demonio en la mano: +X/+X mientras permanezca allí. Pierde tantos PV como daño sufra esta unidad."
@@ -605,10 +609,6 @@
       "tuteur": {
         "label": "Tutor",
         "desc": "Añade a tu mano las cartas designadas al crearla (una misma carta puede designarse varias veces)."
-      },
-      "serment_du_sang": {
-        "label": "Juramento de sangre X",
-        "desc": "Cada vez que hieres a tu propio héroe, gana +X/+X de forma permanente."
       }
     },
     "spell_keywords": {
@@ -668,6 +668,10 @@
       "soleil": {
         "label": "Sol X",
         "desc": "Si es la primera carta jugada en el turno, todos los valores de esta carta aumentan en X."
+      },
+      "savant": {
+        "label": "Sabio",
+        "desc": "+1/+1 a una unidad aliada objetivo por cada acción en tu cementerio."
       },
       "divination": {
         "label": "Adivinación",
@@ -2318,6 +2322,7 @@
         "renforcement": "+X/+Y a {cibles}.",
         "discipline": "Si todas tus criaturas en juego tienen un coste de la misma paridad que esta acción, +X/+Y a {cibles}.",
         "usurpation": "+X/+Y a {cibles} por cada carta del adversario que hayas jugado.",
+        "savant": "+1/+1 a {cibles} por cada acción en tu cementerio.",
         "guerison": "Restaura X PV a {cibles} y a tu héroe."
       },
       "creature": {
@@ -3361,15 +3366,8 @@
     "seconde_vie_hint": "Segunda vida: haz doble clic en una carta elegible.",
     "seconde_vie_blocked_turn": "No es tu turno.",
     "graveyard_empty": "No hay cartas en el cementerio",
-    "cost_default_card_name": "carta",
-    "cost_pay_title": "Paga los costes de {name}",
-    "cost_discard_label": "🃏 {count, plural, one {Descartar # carta} other {Descartar # cartas}}",
-    "cost_topdeck_label": "{count, plural, one {Replegar # carta al mazo} other {Replegar # cartas al mazo}}",
-    "cost_retreat_label": "{count, plural, one {Devolver # criatura a la mano} other {Devolver # criaturas a la mano}}",
     "cost_topdeck_order_hint": "La primera carta designada quedará encima del mazo.",
-    "cost_hand_order_hint": "Tus clics llenan primero el descarte, luego el repliegue.",
     "topdeck_cost_caption": "{count, plural, one {Repliegue} other {Repliegue ×#}}",
-    "cost_sacrifice_label": "☠ {count, plural, one {Sacrificar # criatura} other {Sacrificar # criaturas}}",
     "convocation_title": "📣 Convocación",
     "convocation_subtitle": "Elige la raza del token a invocar",
     "cycle_eternel_caption": "♻ Ciclo Eterno",
@@ -3497,7 +3495,19 @@
     "turn_banner_mine": "Te toca jugar",
     "turn_banner_theirs": "Turno del rival",
     "end_victory": "Victoria",
-    "end_defeat": "Derrota"
+    "end_defeat": "Derrota",
+    "cost_step_surtitre": "Paso {n} · Coste",
+    "cost_step_discard": "{count, plural, one {Elige una carta para descartar} other {Elige # cartas para descartar}}",
+    "cost_step_topdeck": "{count, plural, one {Elige una carta para devolver a la parte superior de tu mazo} other {Elige # cartas para devolver a la parte superior de tu mazo}}",
+    "cost_step_sacrifice": "{count, plural, one {Elige una criatura para sacrificar} other {Elige # criaturas para sacrificar}}",
+    "cost_step_retreat": "{count, plural, one {Elige una criatura para devolver a tu mano} other {Elige # criaturas para devolver a tu mano}}",
+    "cost_step_recall_life": "+ {count} PV",
+    "cost_step_recall_exile": "{count, plural, one {exilio de # carta del mazo} other {exilio de # cartas del mazo}}",
+    "target_step_surtitre": "Paso {n} · Objetivo",
+    "target_step_multi_surtitre": "Paso {n} · Objetivo {i}/{total}",
+    "target_step_default": "Elige un objetivo",
+    "action_ok": "Aceptar",
+    "action_back": "Volver"
   },
   "tutorial": {
     "page_eyebrow": "Aprende el arte del duelo",

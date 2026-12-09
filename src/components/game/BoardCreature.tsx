@@ -9,7 +9,7 @@ import Image from "next/image";
 import type { CardInstance, GameAction, Keyword } from "@/lib/game/types";
 import { useGameStore, selectPowerTargetingColor } from "@/lib/store/gameStore";
 import { primaryThresholdGlow } from "@/lib/game/threshold-glow";
-import { tapKeywordNeedsTarget, espritDeCorpsPoints, usurpationCount, peutActiverPouvoir, pouvoirsActivables, type PouvoirActivable } from "@/lib/game/engine";
+import { tapKeywordNeedsTarget, espritDeCorpsPoints, usurpationCount, peutActiverPouvoir, peutPayerRetraite, pouvoirsActivables, type PouvoirActivable } from "@/lib/game/engine";
 import { getTokenManaCost } from "@/lib/game/abilities";
 import { KEYWORD_SYMBOLS, buildKeywordDisplayEntries, keywordModeColor, keywordBadgeValue, valeursAffichees, TEXT_CONTRAST_HALO } from "@/lib/game/keyword-labels";
 import { displayCardOf } from "@/lib/game/singulier";
@@ -220,6 +220,13 @@ function BoardCreature({
   // Only the player's own board creatures can be sacrificed for a cost.
   const canSelectForSacrifice = isCostPaymentMode && isOwn;
   const isSelectedForRetreat = selectedRetreatIds.includes(creature.instanceId);
+  // CANDIDATE à l'étape de coût en cours : une de mes créatures, que l'étape
+  // peut prendre. Une créature Ancrée ne remonte pas en main : elle n'est pas
+  // candidate à la retraite, et s'efface comme les créatures adverses.
+  const coutSurLePlateau = useGameStore(s => (s.pendingCostCard?.sacrificeNeeded ?? 0) + (s.pendingCostCard?.retreatNeeded ?? 0) > 0);
+  const estCandidateAuCout = canSelectForSacrifice && coutSurLePlateau
+    && (!retraiteDemandee || peutPayerRetraite(creature));
+  const horsEtapeDeCout = isCostPaymentMode && coutSurLePlateau && !estCandidateAuCout;
 
   // First tap-mode keyword instance the player can activate right now.
   // Returns the index inside `keywordInstances`; null when no eligible
@@ -298,6 +305,7 @@ function BoardCreature({
   let border = "2px solid #3d3d5c";
   if (isSelectedForSacrifice) border = "2px solid #a060a0";
   else if (isSelectedForRetreat) border = `2px solid ${RETRAITE_TEINTE}`;
+  else if (estCandidateAuCout) border = "2px solid #f4e09a";
   else if (isSelected) border = "2px solid #f1c40f";
   else if (isValidTarget) border = `2px solid ${powerTargetColor ?? "#e74c3c"}`;
   else if (canAttack) border = "2px solid #2ecc71";
@@ -586,9 +594,12 @@ function BoardCreature({
         transform: isZoomed ? "translateX(-50%)" : "none",
         zoom: isZoomed ? 1.55 : 1,
         background: "linear-gradient(160deg, #1a1a2e, #0d0d1a)",
+        // Étape de coût : ce qui ne peut pas être désigné passe en retrait.
+        filter: horsEtapeDeCout ? "brightness(0.55) saturate(0.6)" : undefined,
         border,
         boxShadow: isSelectedForSacrifice ? "0 0 16px #a060a088"
           : isSelectedForRetreat ? `0 0 16px ${RETRAITE_TEINTE}88`
+          : estCandidateAuCout ? "0 0 14px #f4e09a66"
           : isSelected ? "0 0 14px #f1c40f44"
           : isValidTarget ? `0 0 14px ${powerTargetColor ?? "#e74c3c"}44`
           : canAttack ? "0 0 12px #2ecc7166"

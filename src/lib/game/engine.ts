@@ -8423,6 +8423,19 @@ function resolveSpellKeywords(
         applyRenforcementSelf(target, (kw.attack ?? 0) * n, (kw.health ?? 0) * n);
         break;
       }
+      // Savant (sort) : le bonus de la forme unité, donné UNE fois à l'alliée
+      // ciblée — +1/+1 par action dans le cimetière du lanceur, cuit dans la
+      // carte. L'action en cours n'y est pas encore (playCard ne l'y pousse
+      // qu'après sa résolution) : elle ne se compte donc pas.
+      case "savant": {
+        if (!targetId) break;
+        const n = ctx.caster.graveyard.filter(c => c.card.card_type === "spell").length;
+        if (n === 0) break;
+        const target = findCreatureOnBoard(ctx.caster, targetId);
+        if (!target) break;
+        applyRenforcementSelf(target, n, n);
+        break;
+      }
       case "affaiblissement": {
         // Miroir debuff de Renforcement : -X ATK / -Y PV à la créature ennemie
         // ciblée. Peut la tuer (PV ≤ 0) → morts balayées après (cleanDeadCreatures).

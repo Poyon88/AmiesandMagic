@@ -127,6 +127,19 @@ export const PRECISIONS: Precision[] = [
   },
   {
     type: "capacite",
+    theme: "Savant",
+    regles: [
+      "Sur une unité, Savant lui donne une fois +1 ATK et +1 PV par action dans votre cimetière, au moment où la capacité se déclenche.",
+      "Sur une action, Savant donne ce même bonus à une unité alliée ciblée : +1 ATK et +1 PV par action déjà dans votre cimetière.",
+      "L'action qui porte Savant ne se compte pas elle-même : elle ne rejoint le cimetière qu'après s'être résolue. Jouée sans aucune action au cimetière, elle ne donne rien.",
+      "Seules les actions de votre cimetière comptent : ni les unités, ni les objets, ni le cimetière adverse.",
+      "Le bonus est calculé une seule fois et reste acquis : il ne change pas quand d'autres actions rejoignent ou quittent le cimetière ensuite.",
+      "Une action Savant réglée sur toutes vos unités donne le même bonus à chacune.",
+    ],
+    sources: ["game/savant-action.test.ts"],
+  },
+  {
+    type: "capacite",
     theme: "Serment du sang X",
     regles: [
       "Chaque fois que vous blessez votre propre héros, une unité avec Serment du sang X gagne +X ATK et +X PV de façon permanente (ses PV maximum augmentent aussi).",

@@ -470,6 +470,10 @@
         "label": "Blood Bond X",
         "desc": "Gains +X/+X and you lose X HP, if your HP allows it."
       },
+      "serment_du_sang": {
+        "label": "Blood Oath X",
+        "desc": "Each time you damage your own hero, gain +X/+X permanently."
+      },
       "pacte_du_demon": {
         "label": "Demon Pact X",
         "desc": "If you have a Demon in hand: +X/+X while it stays there. It loses as much HP as this unit takes in damage."
@@ -605,10 +609,6 @@
       "tuteur": {
         "label": "Tutor",
         "desc": "Adds the cards designated at creation to your hand (the same card may be designated several times)."
-      },
-      "serment_du_sang": {
-        "label": "Blood Oath X",
-        "desc": "Each time you damage your own hero, gain +X/+X permanently."
       }
     },
     "spell_keywords": {
@@ -668,6 +668,10 @@
       "soleil": {
         "label": "Sun X",
         "desc": "If this is the first card played this turn, all of this card's values are increased by X."
+      },
+      "savant": {
+        "label": "Savant",
+        "desc": "+1/+1 to an allied unit targeted, for each action in your graveyard."
       },
       "divination": {
         "label": "Divination",
@@ -2318,6 +2322,7 @@
         "renforcement": "+X/+Y to {cibles}.",
         "discipline": "If all your creatures in play have a cost of the same parity as this action's cost, +X/+Y to {cibles}.",
         "usurpation": "+X/+Y to {cibles} for each opponent's card you have played.",
+        "savant": "+1/+1 to {cibles} for each action in your graveyard.",
         "guerison": "Restores X HP to {cibles} and to your hero."
       },
       "creature": {
@@ -3361,15 +3366,8 @@
     "seconde_vie_hint": "Second life: double-click an eligible card.",
     "seconde_vie_blocked_turn": "It's not your turn.",
     "graveyard_empty": "No cards in the graveyard",
-    "cost_default_card_name": "card",
-    "cost_pay_title": "Pay the costs of {name}",
-    "cost_discard_label": "🃏 {count, plural, one {Discard # card} other {Discard # cards}}",
-    "cost_topdeck_label": "{count, plural, one {Topdeck # card} other {Topdeck # cards}}",
-    "cost_retreat_label": "{count, plural, one {Return # creature to hand} other {Return # creatures to hand}}",
     "cost_topdeck_order_hint": "The first card selected will end up on top of the deck.",
-    "cost_hand_order_hint": "Your clicks fill the discard first, then the topdeck.",
     "topdeck_cost_caption": "{count, plural, one {Retreat} other {Retreat ×#}}",
-    "cost_sacrifice_label": "☠ {count, plural, one {Sacrifice # creature} other {Sacrifice # creatures}}",
     "convocation_title": "📣 Summon",
     "convocation_subtitle": "Choose the race of the token to summon",
     "cycle_eternel_caption": "♻ Eternal Cycle",
@@ -3497,7 +3495,19 @@
     "turn_banner_mine": "Your turn",
     "turn_banner_theirs": "Opponent's turn",
     "end_victory": "Victory",
-    "end_defeat": "Defeat"
+    "end_defeat": "Defeat",
+    "cost_step_surtitre": "Step {n} · Cost",
+    "cost_step_discard": "{count, plural, one {Choose a card to discard} other {Choose # cards to discard}}",
+    "cost_step_topdeck": "{count, plural, one {Choose a card to put back on top of your deck} other {Choose # cards to put back on top of your deck}}",
+    "cost_step_sacrifice": "{count, plural, one {Choose a creature to sacrifice} other {Choose # creatures to sacrifice}}",
+    "cost_step_retreat": "{count, plural, one {Choose a creature to return to your hand} other {Choose # creatures to return to your hand}}",
+    "cost_step_recall_life": "+ {count} HP",
+    "cost_step_recall_exile": "{count, plural, one {exile # card from the deck} other {exile # cards from the deck}}",
+    "target_step_surtitre": "Step {n} · Target",
+    "target_step_multi_surtitre": "Step {n} · Target {i}/{total}",
+    "target_step_default": "Choose a target",
+    "action_ok": "OK",
+    "action_back": "Back"
   },
   "tutorial": {
     "page_eyebrow": "Master the Art of the Duel",

@@ -9,6 +9,7 @@
 // Le TON ne change que la lueur intérieure et la couleur du sur-titre ; le
 // cadre doré reste le même, pour que tous se lisent comme une même famille.
 
+import type { ReactNode } from "react";
 import { motion } from "framer-motion";
 
 type Ton = "attente" | "cible" | "arcane";
@@ -48,10 +49,43 @@ interface Props {
   surtitre?: string;
   /** Décalage sous le chrono de choix, qui occupe le même point d'ancrage. */
   sousLeChrono?: boolean;
+  /** Ligne discrète SOUS le message : compteur, rappel d'un coût sans choix… */
+  detail?: string;
+  /** Boutons de l'étape (OK, Retour, Annuler). C'est la SEULE zone cliquable du
+   *  bandeau : le reste laisse passer les clics vers le plateau. */
+  actions?: ReactNode;
   children: string;
 }
 
-export default function BandeauJeu({ ton = "cible", surtitre, sousLeChrono = false, children }: Props) {
+/** Bouton d'un bandeau d'étape. 44 px de haut : la cible tactile minimale. */
+export function BoutonBandeau({ children, onClick, disabled = false, principal = false }: {
+  children: ReactNode; onClick: () => void; disabled?: boolean; principal?: boolean;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      // Le clic global du plateau (annulation au clic sur le fond) ne doit pas
+      // voir ces boutons.
+      onPointerDown={(e) => e.stopPropagation()}
+      style={{
+        minHeight: 44, minWidth: 96, padding: "0 18px", borderRadius: 6,
+        fontFamily: "var(--font-cinzel), serif", fontSize: 13, fontWeight: 700, letterSpacing: "0.06em",
+        cursor: disabled ? "not-allowed" : "pointer",
+        color: principal ? (disabled ? "rgba(255,255,255,0.35)" : "var(--am-bg-0)") : "var(--am-ink)",
+        background: principal
+          ? (disabled ? "rgba(255,255,255,0.08)" : "linear-gradient(180deg, var(--am-gold-bright), var(--am-gold))")
+          : "rgba(255,255,255,0.06)",
+        border: `1px solid ${principal && !disabled ? "var(--am-gold-bright)" : "rgba(244, 224, 154, 0.3)"}`,
+      }}
+    >
+      {children}
+    </button>
+  );
+}
+
+export default function BandeauJeu({ ton = "cible", surtitre, sousLeChrono = false, detail, actions, children }: Props) {
   const lueur = LUEUR[ton];
   return (
     // Centrage par un conteneur fixe pleine largeur : le `transform` reste libre
@@ -78,7 +112,7 @@ export default function BandeauJeu({ ton = "cible", surtitre, sousLeChrono = fal
         <div
           style={{
             display: "flex", flexDirection: "column", alignItems: "center", gap: 3,
-            padding: surtitre ? "8px 30px 10px" : "11px 30px",
+            padding: actions ? "8px 30px 12px" : surtitre ? "8px 30px 10px" : "11px 30px",
             borderRadius: 4,
             background: `radial-gradient(120% 140% at 50% 0%, rgba(${lueur}, 0.26) 0%, rgba(${lueur}, 0) 60%), linear-gradient(180deg, var(--am-bg-3) 0%, var(--am-bg-1) 55%, var(--am-bg-0) 100%)`,
             // Filet intérieur : la gravure qui double la jante.
@@ -110,6 +144,21 @@ export default function BandeauJeu({ ton = "cible", surtitre, sousLeChrono = fal
             </span>
             <Losange tourne={ton === "attente"} />
           </span>
+          {detail && (
+            <span
+              style={{
+                fontFamily: "var(--font-crimson), 'Crimson Text', serif", fontSize: 14,
+                color: "var(--am-ink-soft, rgba(255,255,255,0.7))", textAlign: "center", lineHeight: 1.3,
+              }}
+            >
+              {detail}
+            </span>
+          )}
+          {actions && (
+            <div className="pointer-events-auto" style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 10, marginTop: 6 }}>
+              {actions}
+            </div>
+          )}
         </div>
       </motion.div>
     </div>

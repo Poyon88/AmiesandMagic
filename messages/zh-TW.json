@@ -470,6 +470,10 @@
         "label": "血契 X",
         "desc": "獲得 +X/+X,且你失去 X 點生命(須有足夠生命)。"
       },
+      "serment_du_sang": {
+        "label": "血之誓約 X",
+        "desc": "每當你傷害自己的英雄時，此牌永久獲得 +X/+X。"
+      },
       "pacte_du_demon": {
         "label": "惡魔契約 X",
         "desc": "若你手牌中有惡魔:+X/+X,直到其離開你的手牌。該惡魔會失去等同於此單位所受傷害的生命值。"
@@ -605,10 +609,6 @@
       "tuteur": {
         "label": "導師",
         "desc": "將創建時指定的卡牌加入你的手牌（同一張卡牌可被指定多次）。"
-      },
-      "serment_du_sang": {
-        "label": "血之誓約 X",
-        "desc": "每當你傷害自己的英雄時，此牌永久獲得 +X/+X。"
       }
     },
     "spell_keywords": {
@@ -668,6 +668,10 @@
       "soleil": {
         "label": "日 X",
         "desc": "若這是本回合打出的第一張牌,此牌的所有數值提高 X。"
+      },
+      "savant": {
+        "label": "博學者",
+        "desc": "你的墓地中每有一張行動,目標友方單位便獲得+1/+1。"
       },
       "divination": {
         "label": "占卜",
@@ -2318,6 +2322,7 @@
         "renforcement": "{cibles}獲得 +X/+Y。",
         "discipline": "若你場上所有生物的費用與此行動的費用奇偶性相同,{cibles}獲得 +X/+Y。",
         "usurpation": "你每打出一張對手的牌,{cibles}便獲得 +X/+Y。",
+        "savant": "你的墓地中每有一張行動,{cibles}便獲得+1/+1。",
         "guerison": "為{cibles}和你的英雄恢復 X 點生命值。"
       },
       "creature": {
@@ -3361,15 +3366,8 @@
     "seconde_vie_hint": "第二生命:雙擊符合條件的卡牌。",
     "seconde_vie_blocked_turn": "現在不是你的回合。",
     "graveyard_empty": "墓地中沒有卡牌",
-    "cost_default_card_name": "卡牌",
-    "cost_pay_title": "支付{name}的費用",
-    "cost_discard_label": "🃏 {count, plural, other {棄置 # 張卡牌}}",
-    "cost_topdeck_label": "{count, plural, other {回置 # 張卡牌至牌庫頂}}",
-    "cost_retreat_label": "{count, plural, other {將 # 個生物收回手牌}}",
     "cost_topdeck_order_hint": "第一張指定的卡牌最後會位於牌庫頂。",
-    "cost_hand_order_hint": "你的點擊會先填滿棄牌,再填滿回置。",
     "topdeck_cost_caption": "{count, plural, one {回置} other {回置 ×#}}",
-    "cost_sacrifice_label": "☠ {count, plural, other {犧牲 # 個生物}}",
     "convocation_title": "📣 召集",
     "convocation_subtitle": "選擇要召喚的衍生物種族",
     "cycle_eternel_caption": "♻ 永恆循環",
@@ -3497,7 +3495,19 @@
     "turn_banner_mine": "輪到你了",
     "turn_banner_theirs": "對手回合",
     "end_victory": "勝利",
-    "end_defeat": "敗北"
+    "end_defeat": "敗北",
+    "cost_step_surtitre": "步驟 {n} · 費用",
+    "cost_step_discard": "{count, plural, one {選擇一張要棄置的牌} other {選擇 # 張要棄置的牌}}",
+    "cost_step_topdeck": "{count, plural, one {選擇一張要放回牌庫頂的牌} other {選擇 # 張要放回牌庫頂的牌}}",
+    "cost_step_sacrifice": "{count, plural, one {選擇一個要獻祭的生物} other {選擇 # 個要獻祭的生物}}",
+    "cost_step_retreat": "{count, plural, one {選擇一個要收回手牌的生物} other {選擇 # 個要收回手牌的生物}}",
+    "cost_step_recall_life": "+ {count} 生命值",
+    "cost_step_recall_exile": "{count, plural, one {放逐牌庫中 # 張牌} other {放逐牌庫中 # 張牌}}",
+    "target_step_surtitre": "步驟 {n} · 目標",
+    "target_step_multi_surtitre": "步驟 {n} · 目標 {i}/{total}",
+    "target_step_default": "選擇一個目標",
+    "action_ok": "確定",
+    "action_back": "返回"
   },
   "tutorial": {
     "page_eyebrow": "學習決鬥的藝術",

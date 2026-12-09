@@ -666,6 +666,21 @@ export interface ActionHistoryEntry {
 /** Nombre d'entrées conservées dans la bande latérale. */
 export const ACTION_HISTORY_MAX = 7;
 
+
+/** Coût additionnel à DÉSIGNER pour la carte en cours de pose (défausse,
+ *  repli, sacrifice, retraite). `origine` dit par quelle entrée la pose est
+ *  arrivée — `playCardDirect` (unité ou objet, avec sa place sur le plateau) ou
+ *  `selectCardInHand` (tout le reste) : une fois le coût validé, la suite
+ *  repasse par CETTE entrée, pour ne garder qu'une seule cascade. */
+export interface CoutEnCours {
+  instanceId: string;
+  discardNeeded: number;
+  sacrificeNeeded: number;
+  topdeckNeeded: number;
+  retreatNeeded: number;
+  boardPosition: number | null;
+  origine?: "direct" | "main";
+}
 interface GameStore {
   // State
   gameState: GameState | null;
@@ -702,7 +717,13 @@ interface GameStore {
   // with a discard_cost, sacrifice_cost or topdeck_cost > 0. The player picks N
   // cards from hand (défausse et/ou repli) and/or N creatures from board, then
   // confirms via CostPaymentOverlay.
-  pendingCostCard: { instanceId: string; discardNeeded: number; sacrificeNeeded: number; topdeckNeeded: number; retreatNeeded: number; boardPosition: number | null } | null;
+  pendingCostCard: CoutEnCours | null;
+  /** Coût DÉSIGNÉ puis validé (OK de l'étape de coût), le temps des étapes de
+   *  cible qui suivent. Rien n'est encore payé : ce souvenir permet de REVENIR
+   *  à l'étape de coût (`retourAuCout`) et de numéroter les étapes suivantes.
+   *  Remis à null dès que la carte part, que le parcours est annulé ou qu'une
+   *  autre carte est jouée. */
+  coutConfirme: CoutEnCours | null;
   selectedDiscardIds: string[];
   selectedSacrificeIds: string[];
   /** REPLI : cartes de la main désignées pour retourner sur le deck. L'ORDRE
@@ -918,7 +939,7 @@ interface GameStore {
 
   // Game actions
   dispatchAction: (action: GameAction) => GameAction | null;
-  playCardDirect: (instanceId: string, boardPosition?: number) => GameAction | null;
+  playCardDirect: (instanceId: string, boardPosition?: number, opts?: { coutsRegles?: boolean }) => GameAction | null;
   /** Sélectionne une carte de la main et ouvre ce qu'elle réclame (paiement de
    *  coût, ciblage, modale de deck…). Sans rien à réclamer, elle est JOUÉE.
    *
@@ -926,7 +947,7 @@ interface GameStore {
    *  lancerait la carte renvoie `null` au lieu de la jouer. C'est ce qui rend le
    *  SIMPLE clic sûr sur un sort à cible — il ne peut qu'ouvrir le ciblage,
    *  jamais lancer. Le double-clic, lui, appelle sans le drapeau. */
-  selectCardInHand: (instanceId: string, opts?: { ciblageSeulement?: boolean }) => GameAction | null;
+  selectCardInHand: (instanceId: string, opts?: { ciblageSeulement?: boolean; coutsRegles?: boolean }) => GameAction | null;
   /** ÉVEIL — met une carte de la MAIN en éveil (0 mana, une place sous le
    *  plafond). */
   suspendToEveil: (instanceId: string) => GameAction | null;
@@ -973,6 +994,10 @@ interface GameStore {
   toggleTopdeckSelection: (instanceId: string) => void;
   confirmCostPayment: () => GameAction | null;
   cancelCostPayment: () => void;
+  /** « Retour » depuis l'étape de cible : rouvre l'étape de coût avec sa
+   *  sélection intacte. Sans effet hors d'un parcours de coût, ou une fois
+   *  qu'une fenêtre a révélé des cartes (deck, Sélection). */
+  retourAuCout: () => void;
   activateHeroPower: () => GameAction | null;
   /** Clic sur le compteur d'Épargne : ouvre le picker. Renvoie toujours null
    *  (rien n'est diffusé tant que le joueur n'a pas choisi). */
@@ -1761,7 +1786,8 @@ export const useGameStore = create<GameStore>((set, get) => {
     // Les cibles déjà collectées voyagent avec la modale : un sort qui porte une
     // cible ET un mot-clé de deck se résout dans cet ordre, et sans ce report la
     // cible serait perdue (bug « Corde tendue »).
-    return openNextDeckPicker(gs, cardInst.card, instanceId, player.deck, { carriedMap });
+    // Deck APRÈS le repli désigné, comme pour les modales ouvertes d'entrée.
+    return openNextDeckPicker(gs, cardInst.card, instanceId, deckApresRepliCourant(player), { carriedMap });
   };
 
   /** X de Creuser — même calcul qu'à la résolution (amplification comprise),
@@ -1790,6 +1816,27 @@ export const useGameStore = create<GameStore>((set, get) => {
   /** Deck après le REPLI en cours de paiement (cartes désignées remises sur le
    *  dessus, dans l'ordre du moteur). Identique à `deckApresRepli` du flux de
    *  coûts ; ici pour les modales ENCHAÎNÉES, qui repartaient du deck brut. */
+  /** Une pose peut-elle DÉMARRER maintenant ?
+   *
+   *  Non tant qu'un coût est en cours de désignation pour une autre pose : faire
+   *  glisser une seconde carte jouable écrasait le parcours en cours (ou partait
+   *  avec les cartes désignées pour la première). `suite` = la pose reprend
+   *  après son étape de coût : elle garde alors ce qui a été désigné.
+   *
+   *  Toute pose NEUVE repart de listes vides : `dispatchAction` reverse ces
+   *  listes dans n'importe quel `play_card`, une sélection restée d'un parcours
+   *  abandonné en pleine cible serait donc payée par la carte suivante. */
+  const entreeDePoseAdmise = (suite: boolean | undefined): boolean => {
+    if (suite) return true;
+    if (get().targetingMode === "cost_payment") return false;
+    const e = get();
+    if (e.coutConfirme || e.selectedDiscardIds.length || e.selectedSacrificeIds.length
+      || e.selectedRetreatIds.length || e.selectedTopdeckIds.length) {
+      set({ coutConfirme: null, selectedDiscardIds: [], selectedSacrificeIds: [], selectedRetreatIds: [], selectedTopdeckIds: [] });
+    }
+    return true;
+  };
+
   const deckApresRepliCourant = (player: PlayerState): CardInstance[] => {
     const ids = get().selectedTopdeckIds;
     if (ids.length === 0) return player.deck;
@@ -2003,6 +2050,7 @@ export const useGameStore = create<GameStore>((set, get) => {
   alternativeOptions: [],
   pendingTriggerPrompt: null,
   pendingCostCard: null,
+  coutConfirme: null,
   selectedDiscardIds: [],
   selectedSacrificeIds: [],
   selectedRetreatIds: [],
@@ -3778,6 +3826,7 @@ export const useGameStore = create<GameStore>((set, get) => {
         selectedAttackerInstanceId: null,
         ...overlay,
         pendingCostCard: null,
+        coutConfirme: null,
         selectedDiscardIds: [],
         selectedSacrificeIds: [],
         selectedRetreatIds: [],
@@ -3814,6 +3863,7 @@ export const useGameStore = create<GameStore>((set, get) => {
       validTargets: [],
       targetingMode: "none",
       pendingCostCard: null,
+      coutConfirme: null,
       selectedDiscardIds: [],
       selectedSacrificeIds: [],
       selectedRetreatIds: [],
@@ -4621,9 +4671,10 @@ export const useGameStore = create<GameStore>((set, get) => {
     return action;
   },
 
-  playCardDirect: (instanceId, boardPosition) => {
+  playCardDirect: (instanceId, boardPosition, opts) => {
     const { gameState } = get();
     if (!gameState) return null;
+    if (!entreeDePoseAdmise(opts?.coutsRegles)) return null;
     // Table des réponses de deck REMISE À ZÉRO : une pose abandonnée en cours
     // de modale (annulation, carte injouable) laisserait sinon ses choix en
     // place, et la pose suivante croirait avoir déjà répondu.
@@ -4648,7 +4699,7 @@ export const useGameStore = create<GameStore>((set, get) => {
     // Alternative-cost gating: if the card requires discards, sacrifices or
     // replis, open the cost-payment flow first. Targeting (creature/graveyard/
     // etc.) resumes after confirmCostPayment.
-    if (card) {
+    if (card && !opts?.coutsRegles) {
       const discardNeeded = getDiscardCost(card.card);
       const sacrificeNeeded = getSacrificeCost(card.card);
       const topdeckNeeded = getTopdeckCost(card.card);
@@ -4656,7 +4707,7 @@ export const useGameStore = create<GameStore>((set, get) => {
       if (discardNeeded > 0 || sacrificeNeeded > 0 || topdeckNeeded > 0 || retreatNeeded > 0) {
         set({
           targetingMode: "cost_payment",
-          pendingCostCard: { instanceId, discardNeeded, sacrificeNeeded, topdeckNeeded, retreatNeeded, boardPosition: boardPosition ?? null },
+          pendingCostCard: { instanceId, discardNeeded, sacrificeNeeded, topdeckNeeded, retreatNeeded, boardPosition: boardPosition ?? null, origine: "direct" },
           selectedDiscardIds: [],
           selectedSacrificeIds: [],
           selectedRetreatIds: [],
@@ -4723,7 +4774,7 @@ export const useGameStore = create<GameStore>((set, get) => {
     }
 
     // MODALES DE DECK (Divination / Creuser / Présage), dans l'ordre d'auteur.
-    if (card && openNextDeckPicker(gameState, card.card, instanceId, player.deck, {
+    if (card && openNextDeckPicker(gameState, card.card, instanceId, deckApresRepliCourant(player), {
       boardPosition: boardPosition ?? null,
     })) {
       return null;
@@ -4731,7 +4782,9 @@ export const useGameStore = create<GameStore>((set, get) => {
 
     if (card && creatureNeedsTraqueDuDestin(card.card)) {
       const x = getTraqueDuDestinX(card.card);
-      const deckCards = player.deck.slice(0, Math.min(x, player.deck.length));
+      // Deck APRÈS le repli désigné : c'est lui que le moteur lira.
+      const deckVu = deckApresRepliCourant(player);
+      const deckCards = deckVu.slice(0, Math.min(x, deckVu.length));
       if (deckCards.length > 0) {
         set({
           selectedCardInstanceId: instanceId,
@@ -4791,6 +4844,7 @@ export const useGameStore = create<GameStore>((set, get) => {
   selectCardInHand: (instanceId, opts) => {
     const { gameState } = get();
     if (!gameState) return null;
+    if (!entreeDePoseAdmise(opts?.coutsRegles)) return null;
 
     // Toutes les feuilles « rien à réclamer, on joue » passent par ici. Sous
     // `ciblageSeulement`, elles s'arrêtent : le simple clic d'un sort à cible
@@ -4834,7 +4888,7 @@ export const useGameStore = create<GameStore>((set, get) => {
           : !canPlayCard(gameState, instanceId)) return null;
 
     // Alternative-cost gating — see playCardDirect for the same pattern.
-    {
+    if (!opts?.coutsRegles) {
       const discardNeeded = getDiscardCost(card.card);
       const sacrificeNeeded = getSacrificeCost(card.card);
       const topdeckNeeded = getTopdeckCost(card.card);
@@ -4842,7 +4896,7 @@ export const useGameStore = create<GameStore>((set, get) => {
       if (discardNeeded > 0 || sacrificeNeeded > 0 || topdeckNeeded > 0 || retreatNeeded > 0) {
         set({
           targetingMode: "cost_payment",
-          pendingCostCard: { instanceId, discardNeeded, sacrificeNeeded, topdeckNeeded, retreatNeeded, boardPosition: null },
+          pendingCostCard: { instanceId, discardNeeded, sacrificeNeeded, topdeckNeeded, retreatNeeded, boardPosition: null, origine: "main" },
           selectedDiscardIds: [],
           selectedSacrificeIds: [],
           selectedRetreatIds: [],
@@ -4892,7 +4946,7 @@ export const useGameStore = create<GameStore>((set, get) => {
     // cible est collectée par le bloc de ciblage plus bas, puis ces mêmes
     // modales sont ouvertes depuis `selectTarget` via `openDeckPickerIfNeeded`.
     const deckApresCiblage = card.card.card_type === "spell" && needsTarget(card.card);
-    if (!deckApresCiblage && openNextDeckPicker(gameState, card.card, instanceId, player.deck, {
+    if (!deckApresCiblage && openNextDeckPicker(gameState, card.card, instanceId, deckApresRepliCourant(player), {
       boardPosition: null,
     })) {
       return null;
@@ -4925,7 +4979,9 @@ export const useGameStore = create<GameStore>((set, get) => {
     // picker UI; the engine branches on the keyword).
     if (card.card.card_type === "creature" && creatureNeedsTraqueDuDestin(card.card)) {
       const x = getTraqueDuDestinX(card.card);
-      const deckCards = player.deck.slice(0, Math.min(x, player.deck.length));
+      // Deck APRÈS le repli désigné : c'est lui que le moteur lira.
+      const deckVu = deckApresRepliCourant(player);
+      const deckCards = deckVu.slice(0, Math.min(x, deckVu.length));
       if (deckCards.length > 0) {
         set({
           selectedCardInstanceId: instanceId,
@@ -5844,6 +5900,7 @@ export const useGameStore = create<GameStore>((set, get) => {
       attackPowerCollected: [],
       pendingCreatureChain: null,
       pendingCostCard: null,
+      coutConfirme: null,
       selectedDiscardIds: [],
       selectedSacrificeIds: [],
       selectedRetreatIds: [],
@@ -6041,156 +6098,60 @@ export const useGameStore = create<GameStore>((set, get) => {
     if (selectedRetreatIds.length !== pendingCostCard.retreatNeeded) return null;
 
     const player = gameState.players[gameState.currentPlayerIndex];
-    const card = carteJouable(player, pendingCostCard.instanceId);
-    if (!card) {
+    if (!carteJouable(player, pendingCostCard.instanceId)) {
       get().cancelCostPayment();
       return null;
     }
-    const instanceId = pendingCostCard.instanceId;
-    const boardPosition = pendingCostCard.boardPosition;
 
-    // Exit cost_payment mode but KEEP the selected IDs — dispatchAction merges
-    // them automatically into any subsequent play_card action.
-    set({ targetingMode: "none", pendingCostCard: null });
+    // L'étape de coût est validée, RIEN n'est payé : les listes désignées
+    // restent en place (dispatchAction les reverse dans le `play_card` final)
+    // et le coût est mémorisé pour pouvoir y revenir (`retourAuCout`).
+    set({ targetingMode: "none", pendingCostCard: null, coutConfirme: pendingCostCard });
 
-    // Now route through the standard targeting checks (creature/graveyard/
-    // divination/selection/spell), exactly like playCardDirect / selectCardInHand
-    // do after their canPlayCard check. Mirroring keeps the flow consistent.
-
-    // Le REPLI se paie DANS le moteur, donc après ces pickers — mais il change
-    // le dessus du deck, que Divination et Traque du destin donnent justement à
-    // voir. Sans cette vue anticipée, le joueur choisissait parmi les cartes
-    // d'AVANT son repli, et le moteur appliquait son index à une pile qui avait
-    // bougé : une carte pour une autre. On reconstruit donc le deck tel qu'il
-    // sera, dans le même ordre que le moteur (première désignée sur le dessus).
-    const deckApresRepli = selectedTopdeckIds.length > 0
-      ? [
-        ...selectedTopdeckIds
-          .map(id => player.hand.find(c => c.instanceId === id))
-          .filter((c): c is NonNullable<typeof c> => !!c),
-        ...player.deck,
-      ]
-      : player.deck;
-
-    if (creatureNeedsTarget(card.card)) {
-      const targets = getCreatureTargets(gameState, card.card);
-      if (targets.length > 0) {
-        set({
-          selectedCardInstanceId: instanceId,
-          selectedAttackerInstanceId: null,
-          validTargets: targets,
-          targetingMode: "creature",
-          pendingBoardPosition: boardPosition,
-        });
-        return null;
-      }
-    }
-    if (creatureNeedsGraveyardTarget(card.card)) {
-      const gravTargets = getGraveyardTargets(gameState, card.card);
-      if (gravTargets.length > 0) {
-        set({
-          selectedCardInstanceId: instanceId,
-          selectedAttackerInstanceId: null,
-          validTargets: gravTargets,
-          targetingMode: "graveyard",
-          pendingBoardPosition: boardPosition,
-        });
-        return null;
-      }
-    }
-    // MODALES DE DECK, dans l'ordre d'auteur. `deckApresRepli` et non
-    // `player.deck` : le Repli vient de remettre des cartes sur le DESSUS, et
-    // ce sont celles-là que ces mots-clés révéleront.
-    if (openNextDeckPicker(gameState, card.card, instanceId, deckApresRepli, {
-      boardPosition,
-    })) {
-      return null;
-    }
-
-    if (creatureNeedsTraqueDuDestin(card.card)) {
-      const x = getTraqueDuDestinX(card.card);
-      const deckCards = deckApresRepli.slice(0, Math.min(x, deckApresRepli.length));
-      if (deckCards.length > 0) {
-        set({
-          selectedCardInstanceId: instanceId,
-          selectedAttackerInstanceId: null,
-          validTargets: [],
-          targetingMode: "divination",
-          divinationCards: deckCards,
-          deckPickerOrder: null,
-        learnPickerFor: null,
-          pendingBoardPosition: boardPosition,
-        });
-        return null;
-      }
-    }
-    // Sélections « 1 parmi 3 » de la créature, une par mot-clé, dans l'ordre
-    // d'auteur (cf. openCreaturePickerIfNeeded) — remplace trois blocs qui ne
-    // s'excluaient pas seulement entre eux : le premier servi coupait les autres.
-    if (openCreaturePickerIfNeeded(gameState, instanceId, { boardPosition: boardPosition })) {
-      return null;
-    }
-
-    if (card.card.card_type === "spell" && needsTarget(card.card)) {
-      // L'état est passé pour Remontée X : pas plus de créneaux que de cibles.
-      const slots = getSpellTargetSlots(card.card, gameState);
-      const selectableSlots = slots.filter(s => requiresPlayerSelection(s.type));
-      if (selectableSlots.length > 0) {
-        const firstSlot = selectableSlots[0];
-        if (firstSlot.type === "friendly_graveyard" || firstSlot.type === "friendly_graveyard_to_board") {
-          const kwIndex = parseInt(firstSlot.slot.replace("kw_", ""));
-          const gravTargets = getSpellGraveyardTargets(gameState, card.card, kwIndex);
-          if (gravTargets.length > 0) {
-            set({
-              selectedCardInstanceId: instanceId,
-              selectedAttackerInstanceId: null,
-              validTargets: gravTargets,
-              targetingMode: "graveyard",
-              spellTargetSlots: selectableSlots,
-              currentTargetSlotIndex: 0,
-              collectedTargetMap: {},
-            });
-            return null;
-          }
-        } else {
-          const targets = getSpellSlotTargets(gameState, card.card, firstSlot);
-          // Même garde que le chemin principal : pas de mode ciblage sans
-          // cible éligible, sinon la flèche s'affiche dans le vide — on laisse
-          // le flux retomber sur le dispatch direct plus bas.
-          if (targets.length > 0) {
-          set({
-            selectedCardInstanceId: instanceId,
-            selectedAttackerInstanceId: null,
-            validTargets: targets,
-            targetingMode: selectableSlots.length === 1 ? "spell" : "spell_multi",
-            spellTargetSlots: selectableSlots,
-            currentTargetSlotIndex: 0,
-            collectedTargetMap: {},
-          });
-          return null;
-          }
-        }
-      }
-    }
-
-    // No additional targeting needed — dispatch directly. dispatchAction
-    // merges selectedDiscardIds/selectedSacrificeIds into the action.
-    return get().dispatchAction({
-      type: "play_card",
-      cardInstanceId: instanceId,
-      boardPosition: boardPosition ?? undefined,
-    });
+    // La SUITE repasse par l'entrée d'origine, porte des coûts sautée. Elle
+    // était recopiée ici à la main et avait divergé de l'original : pas
+    // d'Apprentissage, pas de cimetière composé, pas de Sélection sur une
+    // action sans cible, modale de deck ouverte avant le ciblage d'une action
+    // (bug « Corde tendue »). Une seule cascade ⇒ plus rien à tenir en miroir.
+    // Les modales de deck y lisent le deck APRÈS repli (deckApresRepliCourant).
+    const suite = { coutsRegles: true } as const;
+    return pendingCostCard.origine === "main"
+      ? get().selectCardInHand(pendingCostCard.instanceId, suite)
+      : get().playCardDirect(pendingCostCard.instanceId, pendingCostCard.boardPosition ?? undefined, suite);
   },
 
   cancelCostPayment: () => {
     set({
       targetingMode: "none",
       pendingCostCard: null,
+      coutConfirme: null,
       selectedDiscardIds: [],
       selectedSacrificeIds: [],
       selectedRetreatIds: [],
       selectedTopdeckIds: [],
       selectedCardInstanceId: null,
+    });
+  },
+
+  retourAuCout: () => {
+    const { coutConfirme, targetingMode } = get();
+    if (!coutConfirme) return;
+    // Seulement depuis un CIBLAGE : une modale de deck ou une Sélection a
+    // révélé des cartes, en revenir serait regarder puis changer d'avis.
+    if (targetingMode !== "spell" && targetingMode !== "spell_multi" && targetingMode !== "creature") return;
+    set({
+      targetingMode: "cost_payment",
+      pendingCostCard: coutConfirme,
+      coutConfirme: null,
+      selectedCardInstanceId: coutConfirme.instanceId,
+      selectedAttackerInstanceId: null,
+      validTargets: [],
+      pendingBoardPosition: null,
+      spellTargetSlots: [],
+      currentTargetSlotIndex: 0,
+      collectedTargetMap: {},
+      creatureComposedCollected: [],
+      pendingCreatureChain: null,
     });
   },
 
@@ -6569,3 +6530,23 @@ useGameStore.subscribe((s) => {
   gs.mutationPool ??= viviersRetenus.mutationPool;
   gs.linkedCardPool ??= viviersRetenus.linkedCardPool;
 });
+
+// ─── Cibles d'une pose dont le coût est déjà désigné ────────────────────────
+//
+// Le coût se paie DANS le moteur, avant l'effet : une créature désignée au
+// sacrifice ou à la retraite aura quitté le plateau quand la cible sera lue.
+// Elle ne doit donc pas être proposée comme cible — l'effet partirait dans le
+// vide. Les listes de cibles sont posées à une vingtaine d'endroits de la
+// cascade (entrée, créneau suivant, enchaînement de créature…) : on filtre ICI,
+// en un seul point, plutôt qu'à chacun — un site ajouté demain en hérite.
+//
+// Ne touche que le ciblage d'une POSE (créature, action) : les cimetières, les
+// déclencheurs en attente et les pouvoirs de héros ne sont pas concernés.
+useGameStore.subscribe((s) => {
+  if (s.targetingMode !== "creature" && s.targetingMode !== "spell" && s.targetingMode !== "spell_multi") return;
+  if (s.selectedSacrificeIds.length === 0 && s.selectedRetreatIds.length === 0) return;
+  const partent = new Set([...s.selectedSacrificeIds, ...s.selectedRetreatIds]);
+  if (!s.validTargets.some((id) => partent.has(id))) return;
+  useGameStore.setState({ validTargets: s.validTargets.filter((id) => !partent.has(id)) });
+});
+

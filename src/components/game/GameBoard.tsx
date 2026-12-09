@@ -31,7 +31,7 @@ import SelectionOverlay from "./SelectionOverlay";
 import MutationOverlay from "./MutationOverlay";
 import ChoixOuOverlay from "./ChoixOuOverlay";
 import SynergieOverlay from "./SynergieOverlay";
-import CostPaymentOverlay from "./CostPaymentOverlay";
+import EtapeCout from "./EtapeCout";
 import EffectLog from "./EffectLog";
 import ActionHistoryStrip from "./ActionHistoryStrip";
 import { DESIGN_H, DESIGN_H_PHONE, SEUIL_TELEPHONE_H, gabaritPlateau, largeurMin } from "./board-fit";
@@ -42,7 +42,7 @@ import DamageOverlay from "./DamageOverlay";
 import ImpactFxLayer from "./ImpactFxLayer";
 import { AmesOverlay, CoupFatalOverlay, EntreeUniqueOverlay } from "./MomentsForts";
 import AmbianceLayer, { genreAmbiance } from "./AmbianceLayer";
-import BandeauJeu from "./BandeauJeu";
+import BandeauJeu, { BoutonBandeau } from "./BandeauJeu";
 import EcranDeFin from "./EcranDeFin";
 import { BanniereDeTour, DangerOverlay, PalierOverlay, VersusOverlay } from "./MomentsRares";
 import SpellCastOverlay from "./SpellCastOverlay";
@@ -133,6 +133,8 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
     selectedCardInstanceId,
     pendingBoardPosition,
     pendingCostCard,
+    coutConfirme,
+    retourAuCout,
     pendingTapSourceId,
     validTargets,
     targetingMode,
@@ -520,8 +522,8 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
   }, [targetingMode]);
 
   // Overlays plein écran (fond noir) qui masquent le plateau et supportent le
-  // peek. Bandeaux (spell_multi / pending_trigger) et CostPaymentOverlay
-  // (non-modal, plateau visible) exclus.
+  // peek. Bandeaux (spell_multi / pending_trigger, étape de coût) exclus :
+  // non modaux, le plateau reste visible.
   const PEEKABLE_MODES = ["selection", "divination", "graveyard"] as const;
   const isPeekableOverlayActive = (PEEKABLE_MODES as readonly string[]).includes(targetingMode);
 
@@ -994,23 +996,39 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
     return inst ? effectiveManaCost(inst, myPlayer) : 0;
   })();
 
+  /** Revient au créneau de cible PRÉCÉDENT d'une action à plusieurs cibles.
+   *  Rend faux s'il n'y a pas de créneau où revenir. Partagé par le clic droit,
+   *  l'appui long et le bouton « Retour » du bandeau d'étape. */
+  const reculerDUnCreneau = (): boolean => {
+    if (targetingMode !== "spell_multi" || currentTargetSlotIndex <= 0) return false;
+    const prevSlot = spellTargetSlots[currentTargetSlotIndex - 1];
+    const prevMap = { ...useGameStore.getState().collectedTargetMap };
+    delete prevMap[prevSlot.slot];
+    const card = gameState?.players[gameState.currentPlayerIndex].hand.find(c => c.instanceId === selectedCardInstanceId);
+    const prevTargets = card && gameState ? getSpellSlotTargets(gameState, card.card, prevSlot) : [];
+    useGameStore.setState({
+      currentTargetSlotIndex: currentTargetSlotIndex - 1,
+      collectedTargetMap: prevMap,
+      validTargets: prevTargets,
+    });
+    return true;
+  };
+  // Étape de CIBLE qui suit une étape de coût : le bandeau y porte « Retour »
+  // et « Annuler », les autres boutons d'annulation s'effacent devant lui.
+  const cibleApresCout = !!coutConfirme
+    && (targetingMode === "spell" || targetingMode === "spell_multi" || targetingMode === "creature");
+  const bandeauPorteAnnuler = targetingMode === "cost_payment" || cibleApresCout;
+  const boutonsDEtapeDeCible = (
+    <>
+      <BoutonBandeau onClick={clearSelection}>{t("action_cancel")}</BoutonBandeau>
+      <BoutonBandeau onClick={() => { if (!reculerDUnCreneau()) retourAuCout(); }}>{t("action_back")}</BoutonBandeau>
+    </>
+  );
+
   // Long-press equivalent of the board-level right-click: backs out of a
   // multi-target spell slot or cancels the active targeting mode entirely.
   const boardCancelLongPress = useLongPress(() => {
-    if (targetingMode === "spell_multi" && currentTargetSlotIndex > 0) {
-      const prevSlot = spellTargetSlots[currentTargetSlotIndex - 1];
-      const prevMap = { ...useGameStore.getState().collectedTargetMap };
-      delete prevMap[prevSlot.slot];
-      const card = gameState?.players[gameState.currentPlayerIndex].hand.find(c => c.instanceId === selectedCardInstanceId);
-      const prevTargets = card && gameState ? getSpellSlotTargets(gameState, card.card, prevSlot) : [];
-      useGameStore.setState({
-        currentTargetSlotIndex: currentTargetSlotIndex - 1,
-        collectedTargetMap: prevMap,
-        validTargets: prevTargets,
-      });
-    } else if (targetingMode !== "none") {
-      clearSelection();
-    }
+    if (!reculerDUnCreneau() && targetingMode !== "none") clearSelection();
   });
 
   if (!gameState || !myPlayer || !opponent) {
@@ -1332,21 +1350,13 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
         if (!(e.target as HTMLElement).closest('[data-hand-card="true"]')) {
           window.dispatchEvent(new CustomEvent("dismiss-card-detail"));
         }
-        if (e.target === e.currentTarget) clearSelection();
+        // Pendant une étape de COÛT, un clic égaré sur le fond ne doit pas
+        // jeter la sélection en cours : on annule par le bouton du bandeau.
+        if (e.target === e.currentTarget && targetingMode !== "cost_payment") clearSelection();
       }}
       onContextMenu={(e) => {
-        if (targetingMode === "spell_multi" && currentTargetSlotIndex > 0) {
+        if (reculerDUnCreneau()) {
           e.preventDefault();
-          const prevSlot = spellTargetSlots[currentTargetSlotIndex - 1];
-          const prevMap = { ...useGameStore.getState().collectedTargetMap };
-          delete prevMap[prevSlot.slot];
-          const card = gameState?.players[gameState.currentPlayerIndex].hand.find(c => c.instanceId === selectedCardInstanceId);
-          const prevTargets = card && gameState ? getSpellSlotTargets(gameState, card.card, prevSlot) : [];
-          useGameStore.setState({
-            currentTargetSlotIndex: currentTargetSlotIndex - 1,
-            collectedTargetMap: prevMap,
-            validTargets: prevTargets,
-          });
         } else if (targetingMode !== "none") {
           e.preventDefault();
           clearSelection();
@@ -2040,7 +2050,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             par la dernière carte et devenait intappable sur iPad. */}
         {/* Téléphone : « Annuler » quitte la colonne de droite (pleine) pour le
             bord gauche, entre les icônes adverses et celles du joueur. */}
-        {phone && targetingMode !== "none" && (
+        {phone && targetingMode !== "none" && !bandeauPorteAnnuler && (
           <button
             onClick={clearSelection}
             className="absolute left-[1%] top-[57%] z-[42] text-sm text-accent bg-black/70 px-4 py-3 rounded min-h-[44px]"
@@ -2058,7 +2068,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
           }`}
           style={phone ? { zoom: ZOOM_FIN_DE_TOUR_TELEPHONE } : undefined}
         >
-          {targetingMode !== "none" && !phone && (
+          {targetingMode !== "none" && !phone && !bandeauPorteAnnuler && (
             <button
               onClick={clearSelection}
               className="text-sm text-accent hover:text-accent/80 transition-colors bg-black/50 px-4 py-3 rounded min-h-[44px]"
@@ -2477,7 +2487,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
           }}
         />
       )}
-      <CostPaymentOverlay onConfirmedAction={broadcast} />
+      <EtapeCout onConfirmedAction={broadcast} />
       {/* Action history (EffectLog) hidden for now per design feedback —
           the entries are still being logged in the store, the overlay
           is just not rendered. Re-enable by removing the comment when
@@ -2495,8 +2505,23 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
 
       {/* Multi-target spell banner */}
       {targetingMode === "spell_multi" && spellTargetSlots.length > 0 && (
-        <BandeauJeu ton="arcane" surtitre={`Cible ${currentTargetSlotIndex + 1}/${spellTargetSlots.length}`}>
+        <BandeauJeu
+          ton="arcane"
+          surtitre={cibleApresCout
+            ? t("target_step_multi_surtitre", { n: 2, i: currentTargetSlotIndex + 1, total: spellTargetSlots.length })
+            : `Cible ${currentTargetSlotIndex + 1}/${spellTargetSlots.length}`}
+          actions={cibleApresCout ? boutonsDEtapeDeCible : undefined}
+        >
           {spellTargetSlots[currentTargetSlotIndex]?.label ?? "Choisissez une cible"}
+        </BandeauJeu>
+      )}
+
+      {/* Cible UNIQUE d'une carte dont le coût vient d'être désigné : ces modes
+          n'ont pas de bandeau d'ordinaire. Ici il annonce l'étape et permet de
+          revenir au coût — le ciblage lui-même, flèche comprise, ne change pas. */}
+      {cibleApresCout && targetingMode !== "spell_multi" && (
+        <BandeauJeu ton="arcane" surtitre={t("target_step_surtitre", { n: 2 })} actions={boutonsDEtapeDeCible}>
+          {t("target_step_default")}
         </BandeauJeu>
       )}
 

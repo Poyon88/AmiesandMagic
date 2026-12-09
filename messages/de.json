@@ -470,6 +470,10 @@
         "label": "Blutsband X",
         "desc": "Erhält +X/+X, und du verlierst X LP, sofern deine LP es zulassen."
       },
+      "serment_du_sang": {
+        "label": "Blutschwur X",
+        "desc": "Jedes Mal, wenn du deinen eigenen Helden verwundest, erhält diese Einheit dauerhaft +X/+X."
+      },
       "pacte_du_demon": {
         "label": "Dämonenpakt X",
         "desc": "Wenn du einen Dämon auf der Hand hast: +X/+X, solange er dort bleibt. Er verliert so viele LP, wie diese Einheit Schaden erleidet."
@@ -605,10 +609,6 @@
       "tuteur": {
         "label": "Tutor",
         "desc": "Fügt die bei der Erstellung bestimmten Karten deiner Hand hinzu (dieselbe Karte kann mehrfach bestimmt werden)."
-      },
-      "serment_du_sang": {
-        "label": "Blutschwur X",
-        "desc": "Jedes Mal, wenn du deinen eigenen Helden verwundest, erhält diese Einheit dauerhaft +X/+X."
       }
     },
     "spell_keywords": {
@@ -668,6 +668,10 @@
       "soleil": {
         "label": "Sonne X",
         "desc": "Wenn dies die erste in diesem Zug gespielte Karte ist, werden alle Werte dieser Karte um X erhöht."
+      },
+      "savant": {
+        "label": "Gelehrter",
+        "desc": "+1/+1 für eine verbündete Einheit als Ziel, pro Aktion in deinem Friedhof."
       },
       "divination": {
         "label": "Weissagung",
@@ -2318,6 +2322,7 @@
         "renforcement": "+X/+Y auf {cibles}.",
         "discipline": "Wenn alle Ihre Kreaturen im Spiel Kosten mit derselben Parität wie diese Aktion haben, +X/+Y auf {cibles}.",
         "usurpation": "{cibles} erhalten +X/+Y für jede gegnerische Karte, die Ihr gespielt habt.",
+        "savant": "+1/+1 für {cibles} pro Aktion in deinem Friedhof.",
         "guerison": "Stellt {cibles} und deinem Helden X LP wieder her."
       },
       "creature": {
@@ -3361,15 +3366,8 @@
     "seconde_vie_hint": "Zweites Leben: Doppelklickt eine berechtigte Karte.",
     "seconde_vie_blocked_turn": "Sie sind nicht am Zug.",
     "graveyard_empty": "Keine Karten im Friedhof",
-    "cost_default_card_name": "Karte",
-    "cost_pay_title": "Bezahle die Kosten von {name}",
-    "cost_discard_label": "🃏 {count, plural, one {# Karte abwerfen} other {# Karten abwerfen}}",
-    "cost_topdeck_label": "{count, plural, one {# Karte auf das Deck zurücklegen} other {# Karten auf das Deck zurücklegen}}",
-    "cost_retreat_label": "{count, plural, one {# Kreatur auf die Hand zurücknehmen} other {# Kreaturen auf die Hand zurücknehmen}}",
     "cost_topdeck_order_hint": "Die zuerst gewählte Karte landet oben auf dem Deck.",
-    "cost_hand_order_hint": "Ihre Klicks füllen zuerst den Friedhof, dann den Rückzug.",
     "topdeck_cost_caption": "{count, plural, one {Rückzug} other {Rückzug ×#}}",
-    "cost_sacrifice_label": "☠ {count, plural, one {# Kreatur opfern} other {# Kreaturen opfern}}",
     "convocation_title": "📣 Herbeirufung",
     "convocation_subtitle": "Wähle die Rasse des zu beschworenen Tokens",
     "cycle_eternel_caption": "♻ Ewiger Kreislauf",
@@ -3497,7 +3495,19 @@
     "turn_banner_mine": "Du bist am Zug",
     "turn_banner_theirs": "Gegnerischer Zug",
     "end_victory": "Sieg",
-    "end_defeat": "Niederlage"
+    "end_defeat": "Niederlage",
+    "cost_step_surtitre": "Schritt {n} · Kosten",
+    "cost_step_discard": "{count, plural, one {Wähle eine Karte zum Abwerfen} other {Wähle # Karten zum Abwerfen}}",
+    "cost_step_topdeck": "{count, plural, one {Wähle eine Karte, die auf dein Deck zurückgelegt wird} other {Wähle # Karten, die auf dein Deck zurückgelegt werden}}",
+    "cost_step_sacrifice": "{count, plural, one {Wähle eine Kreatur zum Opfern} other {Wähle # Kreaturen zum Opfern}}",
+    "cost_step_retreat": "{count, plural, one {Wähle eine Kreatur, die auf die Hand zurückkehrt} other {Wähle # Kreaturen, die auf die Hand zurückkehren}}",
+    "cost_step_recall_life": "+ {count} LP",
+    "cost_step_recall_exile": "{count, plural, one {# Karte aus dem Deck verbannen} other {# Karten aus dem Deck verbannen}}",
+    "target_step_surtitre": "Schritt {n} · Ziel",
+    "target_step_multi_surtitre": "Schritt {n} · Ziel {i}/{total}",
+    "target_step_default": "Wähle ein Ziel",
+    "action_ok": "OK",
+    "action_back": "Zurück"
   },
   "tutorial": {
     "page_eyebrow": "Lerne die Kunst des Duells",

@@ -470,6 +470,10 @@
         "label": "피의 유대 X",
         "desc": "+X/+X를 얻고 체력이 허락하면 체력 X를 잃습니다."
       },
+      "serment_du_sang": {
+        "label": "피의 맹세 X",
+        "desc": "자신의 영웅에게 피해를 줄 때마다 영구적으로 +X/+X를 얻습니다."
+      },
       "pacte_du_demon": {
         "label": "악마의 계약 X",
         "desc": "손에 악마가 있으면 그 악마가 손에 남아 있는 동안 +X/+X를 얻습니다. 이 유닛이 받는 피해만큼 그 악마도 체력을 잃습니다."
@@ -605,10 +609,6 @@
       "tuteur": {
         "label": "스승",
         "desc": "제작 시 지정된 카드를 손으로 가져옵니다(같은 카드를 여러 번 지정할 수 있습니다)."
-      },
-      "serment_du_sang": {
-        "label": "피의 맹세 X",
-        "desc": "자신의 영웅에게 피해를 줄 때마다 영구적으로 +X/+X를 얻습니다."
       }
     },
     "spell_keywords": {
@@ -668,6 +668,10 @@
       "soleil": {
         "label": "태양 X",
         "desc": "이번 턴에 처음으로 사용하는 카드라면, 이 카드의 모든 수치가 X 증가합니다."
+      },
+      "savant": {
+        "label": "학자",
+        "desc": "묘지에 있는 액션 하나당 대상으로 지정된 아군 유닛에게 +1/+1."
       },
       "divination": {
         "label": "점술",
@@ -2318,6 +2322,7 @@
         "renforcement": "{cibles}에게 +X/+Y.",
         "discipline": "필드에 있는 아군 크리처의 비용이 모두 이 액션의 비용과 홀짝이 같다면, {cibles}에게 +X/+Y.",
         "usurpation": "내가 사용한 상대 카드 1장당 {cibles}에게 +X/+Y.",
+        "savant": "묘지에 있는 액션 하나당 {cibles}에게 +1/+1.",
         "guerison": "{cibles}와(과) 아군 영웅의 체력을 X 회복합니다."
       },
       "creature": {
@@ -3361,15 +3366,8 @@
     "seconde_vie_hint": "두 번째 삶: 사용 가능한 카드를 더블클릭하세요.",
     "seconde_vie_blocked_turn": "당신의 차례가 아닙니다.",
     "graveyard_empty": "묘지에 카드가 없습니다",
-    "cost_default_card_name": "카드",
-    "cost_pay_title": "{name}의 비용을 지불하세요",
-    "cost_discard_label": "🃏 {count, plural, other {카드 #장 버리기}}",
-    "cost_topdeck_label": "{count, plural, other {카드 #장 덱 위로 후퇴}}",
-    "cost_retreat_label": "{count, plural, other {크리처 #체 손으로 되돌리기}}",
     "cost_topdeck_order_hint": "처음 지정한 카드가 덱의 맨 위에 놓입니다.",
-    "cost_hand_order_hint": "클릭하면 먼저 버리는 카드가 채워지고, 그다음 후퇴 카드가 채워집니다.",
     "topdeck_cost_caption": "{count, plural, one {후퇴} other {후퇴 ×#}}",
-    "cost_sacrifice_label": "☠ {count, plural, other {크리처 #체 희생}}",
     "convocation_title": "📣 소환",
     "convocation_subtitle": "소환할 토큰의 종족을 선택하세요",
     "cycle_eternel_caption": "♻ 영원의 순환",
@@ -3497,7 +3495,19 @@
     "turn_banner_mine": "당신의 차례",
     "turn_banner_theirs": "상대의 차례",
     "end_victory": "승리",
-    "end_defeat": "패배"
+    "end_defeat": "패배",
+    "cost_step_surtitre": "{n}단계 · 비용",
+    "cost_step_discard": "{count, plural, one {버릴 카드를 선택하세요} other {버릴 카드를 #장 선택하세요}}",
+    "cost_step_topdeck": "{count, plural, one {덱 맨 위에 되돌릴 카드를 선택하세요} other {덱 맨 위에 되돌릴 카드를 # 장 선택하세요}}",
+    "cost_step_sacrifice": "{count, plural, one {희생할 크리처를 선택하세요} other {희생할 크리처를 # 마리 선택하세요}}",
+    "cost_step_retreat": "{count, plural, one {손으로 되돌릴 크리처를 선택하세요} other {손으로 되돌릴 크리처를 # 마리 선택하세요}}",
+    "cost_step_recall_life": "+ {count} PV",
+    "cost_step_recall_exile": "{count, plural, one {덱에서 카드 # 장 추방} other {덱에서 카드 # 장 추방}}",
+    "target_step_surtitre": "{n}단계 · 대상",
+    "target_step_multi_surtitre": "{n}단계 · 대상 {i}/{total}",
+    "target_step_default": "대상을 선택하세요",
+    "action_ok": "확인",
+    "action_back": "뒤로"
   },
   "tutorial": {
     "page_eyebrow": "결투의 기술을 배워 보세요",

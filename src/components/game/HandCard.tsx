@@ -124,6 +124,11 @@ function HandCard({
   const isSelectedForDiscard = selectedDiscardIds.includes(cardInstance.instanceId);
   const rangRepli = selectedTopdeckIds.indexOf(cardInstance.instanceId);
   const isSelectedForTopdeck = rangRepli !== -1;
+  // CANDIDATE à l'étape de coût en cours : une carte de la main que le joueur
+  // peut désigner (défausse ou repli). Elle est mise en évidence ; les autres
+  // cartes s'effacent, pour que l'œil aille droit à ce qui se choisit.
+  const coutSurLaMain = (pendingCostCard?.discardNeeded ?? 0) + (pendingCostCard?.topdeckNeeded ?? 0) > 0;
+  const estCandidateAuCout = isCostPaymentMode && coutSurLaMain && !isPendingCostSource;
 
   /** Un clic en mode paiement, quand la carte réclame DEUX coûts de main
    *  (défausse ET repli). Un même clic ne peut pas payer les deux, et laisser
@@ -283,7 +288,9 @@ function HandCard({
   useEffect(() => () => { detachePointeurRef.current?.(); }, []);
 
   const handlePointerDown = (e: React.PointerEvent) => {
-    if (e.pointerType !== "mouse" || e.button !== 0 || !canPlay) return;
+    // Pas de glisser pendant une étape de coût : on y DÉSIGNE des cartes, et
+    // lâcher une autre carte jouable écrasait le parcours en cours.
+    if (e.pointerType !== "mouse" || e.button !== 0 || !canPlay || isCostPaymentMode) return;
     pointerStartRef.current = { x: e.clientX, y: e.clientY };
     pointerDragRef.current = false;
     pointerIdRef.current = e.pointerId;
@@ -369,6 +376,7 @@ function HandCard({
   const borderColor = isSelectedForDiscard ? "#e74c3c"
     : isSelectedForTopdeck ? REPLI_TEINTE
     : (isCostPaymentMode && isPendingCostSource) ? "#c8a84e"
+    : estCandidateAuCout ? "#f4e09a"
     : isSelected ? "#c8a84e"
     : thresholdGlow ? `rgb(${thresholdGlow.rgb})`
     : (canPlay && !isCostPaymentMode) ? "#2ecc71"
@@ -448,7 +456,7 @@ function HandCard({
     // Second doigt : pincement du descriptif, pas un glisser.
     if (e.touches.length > 1) { touchStartRef.current = null; return; }
     lastTapWasTouch.current = true;
-    if (!canPlay) return;
+    if (!canPlay || isCostPaymentMode) return;
     const t = e.touches[0];
     if (!t) return;
     touchStartRef.current = { x: t.clientX, y: t.clientY };
@@ -732,13 +740,17 @@ function HandCard({
           // border-radius + overflow: hidden to keep the image rounded.
           overflow: "visible",
           cursor: isCostPaymentMode
-            ? (isPendingCostSource ? "default" : "pointer")
+            ? (estCandidateAuCout ? "pointer" : "default")
             : isDragging ? "grabbing" : canPlay ? "grab" : "not-allowed",
           // Non-playable cards (e.g. the whole hand during the opponent's turn)
           // stay readable at 0.9 — the desaturated border already signals
           // "can't play this now", so heavy dimming just made the hand hard to
           // read (was 0.75).
-          opacity: isDragging ? 0.5 : (isCostPaymentMode || canPlay) ? 1 : 0.9,
+          // Étape de coût : candidates et carte en cours de pose à pleine
+          // opacité, le reste de la main en retrait.
+          opacity: isDragging ? 0.5
+            : isCostPaymentMode ? ((estCandidateAuCout || isPendingCostSource) ? 1 : 0.55)
+            : canPlay ? 1 : 0.9,
           transition: "border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease",
           transform: isZoomed ? "translateX(-50%)" : "none",
           zoom: isZoomed ? 1.3 : 1,

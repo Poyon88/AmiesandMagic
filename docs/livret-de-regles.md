@@ -212,6 +212,8 @@ Une unité morte garde donc ses bonus au cimetière, et les retrouve si elle rev
 - **Exil** : N cartes sont retirées du dessus de son deck, définitivement.
 - **Repli** : il replace N cartes de sa main sur le dessus de son deck, dans l'ordre qu'il choisit — la dernière posée sera la première repiochée.
 
+Quand un coût demande de désigner des cartes ou des unités, le joueur le fait d'abord, puis choisit les cibles de la carte. Rien n'est payé tant que la carte n'est pas jouée : il peut revenir sur son choix ou tout annuler. Une unité désignée pour un sacrifice ou une retraite ne peut pas être prise pour cible par la carte qu'elle sert à payer.
+
 **Éveil.** Le seul coût alternatif : il **remplace** le mana. Une carte à coût d'éveil se met en éveil depuis la main, gratuitement, dans une zone dédiée. À chacun de ses tours, le joueur y verse autant de points qu'il veut, un point par mana. Le dernier point la fait entrer en jeu. 3 cartes en éveil au maximum à la fois.
 
 **Réductions de coût.** Certaines capacités réduisent le coût en mana : Canalisation (actions, selon le terrain), Entraide (selon les alliés de même race), Concentration. Elles ne touchent jamais les coûts additionnels. Un coût réduit s'affiche en bleu clair.
@@ -303,7 +305,8 @@ Nom de la capacité, type de carte qui peut la porter, effet. X et Y sont les va
 - **Persécution X** (unité) — Chaque fois que cette unité attaque, inflige X dégâts au héros adverse.
 - **Piétinement** (unité) — En attaque, les dégâts excédant les PV de la créature ciblée vont au héros adverse.
 - **Ombre du passé** (unité) — +1/+1 par unité {race_bare} dans votre cimetière.
-- **Savant** (unité) — Gagne +1 ATK et +1 PV par action dans votre cimetière.
+- **Savant** (unité et action) — Gagne +1 ATK et +1 PV par action dans votre cimetière.
+  - sur une action : +1/+1 à une unité alliée ciblée par action dans votre cimetière.
 - **Profanation X** (unité) — Exile jusqu'à X cartes de votre cimetière, les plus récentes d'abord : +1/+1 par carte exilée.
 - **Prescience X** (unité) — Piochez des cartes jusqu'à avoir X cartes en main.
 - **Suprématie** (unité) — Gagne +1 ATK et +1 PV par carte dans votre main au moment de l'invocation.
@@ -497,6 +500,14 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Lancer l'action mémorisée révèle une unité dans l'Ombre.
 - L'action mémorisée disparaît définitivement si l'unité meurt (elle ne va pas au cimetière), si elle retourne en main, ou si elle est réduite au silence.
 - Bien que lancée gratuitement, l'action mémorisée garde son coût imprimé pour les effets qui lisent le coût (par exemple Discipline +X/+Y).
+
+**Savant**
+- Sur une unité, Savant lui donne une fois +1 ATK et +1 PV par action dans votre cimetière, au moment où la capacité se déclenche.
+- Sur une action, Savant donne ce même bonus à une unité alliée ciblée : +1 ATK et +1 PV par action déjà dans votre cimetière.
+- L'action qui porte Savant ne se compte pas elle-même : elle ne rejoint le cimetière qu'après s'être résolue. Jouée sans aucune action au cimetière, elle ne donne rien.
+- Seules les actions de votre cimetière comptent : ni les unités, ni les objets, ni le cimetière adverse.
+- Le bonus est calculé une seule fois et reste acquis : il ne change pas quand d'autres actions rejoignent ou quittent le cimetière ensuite.
+- Une action Savant réglée sur toutes vos unités donne le même bonus à chacune.
 
 **Serment du sang X**
 - Chaque fois que vous blessez votre propre héros, une unité avec Serment du sang X gagne +X ATK et +X PV de façon permanente (ses PV maximum augmentent aussi).

@@ -470,6 +470,10 @@
         "label": "Legame di sangue X",
         "desc": "Ottiene +X/+X e tu perdi X PV, se i tuoi PV lo consentono."
       },
+      "serment_du_sang": {
+        "label": "Giuramento di sangue X",
+        "desc": "Ogni volta che ferisci il tuo eroe, ottiene +X/+X in modo permanente."
+      },
       "pacte_du_demon": {
         "label": "Patto del Demone X",
         "desc": "Se hai un Demone in mano: +X/+X finché vi resta. Perde tanti PV quanti sono i danni subiti da questa unità."
@@ -605,10 +609,6 @@
       "tuteur": {
         "label": "Tutore",
         "desc": "Aggiunge alla tua mano le carte designate alla creazione (la stessa carta può essere designata più volte)."
-      },
-      "serment_du_sang": {
-        "label": "Giuramento di sangue X",
-        "desc": "Ogni volta che ferisci il tuo eroe, ottiene +X/+X in modo permanente."
       }
     },
     "spell_keywords": {
@@ -668,6 +668,10 @@
       "soleil": {
         "label": "Sole X",
         "desc": "Se è la prima carta giocata nel turno, tutti i valori di questa carta aumentano di X."
+      },
+      "savant": {
+        "label": "Sapiente",
+        "desc": "+1/+1 a un'unità alleata bersaglio per ogni azione nel tuo cimitero."
       },
       "divination": {
         "label": "Divinazione",
@@ -2318,6 +2322,7 @@
         "renforcement": "+X/+Y a {cibles}.",
         "discipline": "Se tutte le tue creature in gioco hanno un costo della stessa parità di quello di questa azione, +X/+Y a {cibles}.",
         "usurpation": "+X/+Y a {cibles} per ogni carta dell'avversario che hai giocato.",
+        "savant": "+1/+1 a {cibles} per ogni azione nel tuo cimitero.",
         "guerison": "Ripristina X PV a {cibles} e al tuo eroe."
       },
       "creature": {
@@ -3361,15 +3366,8 @@
     "seconde_vie_hint": "Seconda vita: fai doppio clic su una carta idonea.",
     "seconde_vie_blocked_turn": "Non è il vostro turno.",
     "graveyard_empty": "Nessuna carta nel cimitero",
-    "cost_default_card_name": "carta",
-    "cost_pay_title": "Paga i costi di {name}",
-    "cost_discard_label": "🃏 {count, plural, one {Scarta # carta} other {Scarta # carte}}",
-    "cost_topdeck_label": "{count, plural, one {Ripiega # carta sul deck} other {Ripiega # carte sul deck}}",
-    "cost_retreat_label": "{count, plural, one {Riporta # creatura in mano} other {Riporta # creature in mano}}",
     "cost_topdeck_order_hint": "La prima carta designata finirà in cima al deck.",
-    "cost_hand_order_hint": "I vostri clic riempiono prima la scarti, poi il ripiego.",
     "topdeck_cost_caption": "{count, plural, one {Ripiego} other {Ripiego ×#}}",
-    "cost_sacrifice_label": "☠ {count, plural, one {Sacrifica # creatura} other {Sacrifica # creature}}",
     "convocation_title": "📣 Convocazione",
     "convocation_subtitle": "Scegli la razza del token da evocare",
     "cycle_eternel_caption": "♻ Ciclo Eterno",
@@ -3497,7 +3495,19 @@
     "turn_banner_mine": "Tocca a te",
     "turn_banner_theirs": "Turno avversario",
     "end_victory": "Vittoria",
-    "end_defeat": "Sconfitta"
+    "end_defeat": "Sconfitta",
+    "cost_step_surtitre": "Fase {n} · Costo",
+    "cost_step_discard": "{count, plural, one {Scegli una carta da scartare} other {Scegli # carte da scartare}}",
+    "cost_step_topdeck": "{count, plural, one {Scegli una carta da rimettere in cima al mazzo} other {Scegli # carte da rimettere in cima al mazzo}}",
+    "cost_step_sacrifice": "{count, plural, one {Scegli una creatura da sacrificare} other {Scegli # creature da sacrificare}}",
+    "cost_step_retreat": "{count, plural, one {Scegli una creatura da riportare in mano} other {Scegli # creature da riportare in mano}}",
+    "cost_step_recall_life": "+ {count} PV",
+    "cost_step_recall_exile": "{count, plural, one {esilio di # carta del mazzo} other {esilio di # carte del mazzo}}",
+    "target_step_surtitre": "Fase {n} · Bersaglio",
+    "target_step_multi_surtitre": "Fase {n} · Bersaglio {i}/{total}",
+    "target_step_default": "Scegli un bersaglio",
+    "action_ok": "OK",
+    "action_back": "Indietro"
   },
   "tutorial": {
     "page_eyebrow": "Impara l'arte del duello",

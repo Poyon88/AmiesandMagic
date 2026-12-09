@@ -631,8 +631,16 @@ export const ABILITIES: Record<string, AbilityDef> = {
   savant: {
     id: "savant", label: "Savant", symbol: "📚",
     desc: "Gagne +1 ATK et +1 PV par action dans votre cimetière.",
-    applicable_to: ["creature"],
+    applicable_to: ["creature", "spell"],
     creature: { cost: 10, costPerX: 0, se: 2.5, minTier: 2, scalable: false, zone: "Cimetière" },
+    // Forme action : le MÊME bonus, calculé une fois à la résolution et donné
+    // à une alliée ciblée (ou à toutes, par la portée). Définitif, comme un
+    // Renforcement. L'action elle-même ne se compte pas : elle n'est pas encore
+    // au cimetière quand elle se résout.
+    spell: {
+      desc: "+1/+1 à une unité alliée ciblée par action dans votre cimetière.",
+      params: [], needsTarget: true, targetType: "friendly_creature",
+    },
   },
   profanation: {
     id: "profanation", label: "Profanation X", symbol: "⚰️",

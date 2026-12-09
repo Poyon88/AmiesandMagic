@@ -470,6 +470,10 @@
         "label": "Więź krwi X",
         "desc": "Zyskuje +X/+X, a ty tracisz X PZ, o ile pozwalają na to twoje PZ."
       },
+      "serment_du_sang": {
+        "label": "Przysięga krwi X",
+        "desc": "Za każdym razem, gdy zranisz własnego bohatera, zyskuje na stałe +X/+X."
+      },
       "pacte_du_demon": {
         "label": "Pakt Demona X",
         "desc": "Jeśli masz Demona na ręce: +X/+X, dopóki w niej pozostaje. Traci tyle PV, ile obrażeń otrzymuje ta jednostka."
@@ -605,10 +609,6 @@
       "tuteur": {
         "label": "Opiekun",
         "desc": "Dodaje do twojej ręki karty wskazane przy tworzeniu (ta sama karta może być wskazana kilka razy)."
-      },
-      "serment_du_sang": {
-        "label": "Przysięga krwi X",
-        "desc": "Za każdym razem, gdy zranisz własnego bohatera, zyskuje na stałe +X/+X."
       }
     },
     "spell_keywords": {
@@ -668,6 +668,10 @@
       "soleil": {
         "label": "Słońce X",
         "desc": "Jeśli to pierwsza karta zagrana w danej turze, wszystkie wartości tej karty są zwiększone o X."
+      },
+      "savant": {
+        "label": "Uczony",
+        "desc": "+1/+1 dla wybranej sojuszniczej jednostki za każdą akcję na twoim cmentarzu."
       },
       "divination": {
         "label": "Wróżba",
@@ -2318,6 +2322,7 @@
         "renforcement": "+X/+Y dla {cibles}.",
         "discipline": "Jeśli wszystkie twoje stworzenia w grze mają koszt o takiej samej parzystości jak koszt tej akcji, +X/+Y dla {cibles}.",
         "usurpation": "+X/+Y dla {cibles} za każdą kartę przeciwnika, którą zagrałeś.",
+        "savant": "+1/+1 dla {cibles} za każdą akcję na twoim cmentarzu.",
         "guerison": "Przywraca X PV {cibles} i twojemu bohaterowi."
       },
       "creature": {
@@ -3361,15 +3366,8 @@
     "seconde_vie_hint": "Drugie życie: kliknij dwukrotnie kwalifikującą się kartę.",
     "seconde_vie_blocked_turn": "To nie twoja tura.",
     "graveyard_empty": "Brak kart na cmentarzu",
-    "cost_default_card_name": "karta",
-    "cost_pay_title": "Zapłać koszty: {name}",
-    "cost_discard_label": "🃏 {count, plural, one {Odrzuć # kartę} few {Odrzuć # karty} many {Odrzuć # kart} other {Odrzuć # karty}}",
-    "cost_topdeck_label": "{count, plural, one {Odwrót: odłóż # kartę na talię} few {Odwrót: odłóż # karty na talię} many {Odwrót: odłóż # kart na talię} other {Odwrót: odłóż # karty na talię}}",
-    "cost_retreat_label": "{count, plural, one {Zabierz # stworzenie na rękę} few {Zabierz # stworzenia na rękę} many {Zabierz # stworzeń na rękę} other {Zabierz # stworzenia na rękę}}",
     "cost_topdeck_order_hint": "Pierwsza wskazana karta znajdzie się na wierzchu talii.",
-    "cost_hand_order_hint": "Twoje kliknięcia najpierw wypełniają odrzucone, potem odwrót.",
     "topdeck_cost_caption": "{count, plural, one {Odwrót} other {Odwrót ×#}}",
-    "cost_sacrifice_label": "☠ {count, plural, one {Poświęć # stworzenie} few {Poświęć # stworzenia} many {Poświęć # stworzeń} other {Poświęć # stworzenia}}",
     "convocation_title": "📣 Zwołanie",
     "convocation_subtitle": "Wybierz rasę żetonu do przyzwania",
     "cycle_eternel_caption": "♻ Wieczny Cykl",
@@ -3497,7 +3495,19 @@
     "turn_banner_mine": "Twoja tura",
     "turn_banner_theirs": "Tura przeciwnika",
     "end_victory": "Zwycięstwo",
-    "end_defeat": "Porażka"
+    "end_defeat": "Porażka",
+    "cost_step_surtitre": "Etap {n} · Koszt",
+    "cost_step_discard": "{count, plural, one {Wybierz kartę do odrzucenia} few {Wybierz # karty do odrzucenia} many {Wybierz # kart do odrzucenia} other {Wybierz # karty do odrzucenia}}",
+    "cost_step_topdeck": "{count, plural, one {Wybierz kartę do odłożenia na wierzch talii} few {Wybierz # karty do odłożenia na wierzch talii} many {Wybierz # kart do odłożenia na wierzch talii} other {Wybierz # karty do odłożenia na wierzch talii}}",
+    "cost_step_sacrifice": "{count, plural, one {Wybierz stworzenie do poświęcenia} few {Wybierz # stworzenia do poświęcenia} many {Wybierz # stworzeń do poświęcenia} other {Wybierz # stworzenia do poświęcenia}}",
+    "cost_step_retreat": "{count, plural, one {Wybierz stworzenie do zabrania na rękę} few {Wybierz # stworzenia do zabrania na rękę} many {Wybierz # stworzeń do zabrania na rękę} other {Wybierz # stworzenia do zabrania na rękę}}",
+    "cost_step_recall_life": "+ {count} PŻ",
+    "cost_step_recall_exile": "{count, plural, one {wygnanie # karty z talii} few {wygnanie # kart z talii} many {wygnanie # kart z talii} other {wygnanie # karty z talii}}",
+    "target_step_surtitre": "Etap {n} · Cel",
+    "target_step_multi_surtitre": "Etap {n} · Cel {i}/{total}",
+    "target_step_default": "Wybierz cel",
+    "action_ok": "OK",
+    "action_back": "Wstecz"
   },
   "tutorial": {
     "page_eyebrow": "Poznaj sztukę pojedynku",

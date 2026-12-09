@@ -40,7 +40,9 @@ export default function TargetingArrow({
   const modeRef = useRef(targetingMode);
   modeRef.current = targetingMode;
 
-  const isActive = targetingMode !== "none" && sourceInstanceId !== null;
+  // Pas de flèche pendant la désignation d'un COÛT : on y choisit des cartes à
+  // payer, pas une cible — le bandeau d'étape dit quoi faire.
+  const isActive = targetingMode !== "none" && targetingMode !== "cost_payment" && sourceInstanceId !== null;
 
   useEffect(() => {
     setMounted(true);

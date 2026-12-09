@@ -307,6 +307,7 @@ export const SPELL_SCOPE_DESC_FR: Record<string, string> = {
   renforcement: "+X/+Y à {cibles}.",
   discipline: "Si toutes vos créatures en jeu ont un coût de même parité que celui de cette action, +X/+Y à {cibles}.",
   usurpation: "+X/+Y à {cibles} par carte adverse que vous avez jouée.",
+  savant: "+1/+1 à {cibles} par action dans votre cimetière.",
   guerison: "Restaure X PV à {cibles} et à votre héros.",
 };
 

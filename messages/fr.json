@@ -669,6 +669,10 @@
         "label": "Soleil X",
         "desc": "Si c'est la première carte jouée dans le tour, toutes les valeurs de cette carte sont augmentées de X."
       },
+      "savant": {
+        "label": "Savant",
+        "desc": "+1/+1 à une unité alliée ciblée par action dans votre cimetière."
+      },
       "divination": {
         "label": "Divination",
         "desc": "Révèle les 3 premières cartes du deck ; replacez-en 1 dessus et 2 dessous, dans l'ordre choisi."
@@ -2318,6 +2322,7 @@
         "renforcement": "+X/+Y à {cibles}.",
         "discipline": "Si toutes vos créatures en jeu ont un coût de même parité que celui de cette action, +X/+Y à {cibles}.",
         "usurpation": "+X/+Y à {cibles} par carte adverse que vous avez jouée.",
+        "savant": "+1/+1 à {cibles} par action dans votre cimetière.",
         "guerison": "Restaure X PV à {cibles} et à votre héros."
       },
       "creature": {
@@ -3361,15 +3366,20 @@
     "seconde_vie_hint": "Seconde vie : double-cliquez une carte éligible.",
     "seconde_vie_blocked_turn": "Ce n'est pas votre tour.",
     "graveyard_empty": "Aucune carte dans le cimetière",
-    "cost_default_card_name": "carte",
-    "cost_pay_title": "Payez les coûts de {name}",
-    "cost_discard_label": "🃏 {count, plural, one {Défausser # carte} other {Défausser # cartes}}",
-    "cost_topdeck_label": "{count, plural, one {Replier # carte sur le deck} other {Replier # cartes sur le deck}}",
-    "cost_retreat_label": "{count, plural, one {Remonter # créature en main} other {Remonter # créatures en main}}",
     "cost_topdeck_order_hint": "La première carte désignée finira sur le dessus du deck.",
-    "cost_hand_order_hint": "Vos clics remplissent d'abord la défausse, puis le repli.",
+    "cost_step_surtitre": "Étape {n} · Coût",
+    "cost_step_discard": "{count, plural, one {Choisissez une carte à défausser} other {Choisissez # cartes à défausser}}",
+    "cost_step_topdeck": "{count, plural, one {Choisissez une carte à replacer sur votre deck} other {Choisissez # cartes à replacer sur votre deck}}",
+    "cost_step_sacrifice": "{count, plural, one {Choisissez une créature à sacrifier} other {Choisissez # créatures à sacrifier}}",
+    "cost_step_retreat": "{count, plural, one {Choisissez une créature à remonter en main} other {Choisissez # créatures à remonter en main}}",
+    "cost_step_recall_life": "+ {count} PV",
+    "cost_step_recall_exile": "{count, plural, one {exil de # carte du deck} other {exil de # cartes du deck}}",
+    "target_step_surtitre": "Étape {n} · Cible",
+    "target_step_multi_surtitre": "Étape {n} · Cible {i}/{total}",
+    "target_step_default": "Choisissez une cible",
+    "action_ok": "OK",
+    "action_back": "Retour",
     "topdeck_cost_caption": "{count, plural, one {Repli} other {Repli ×#}}",
-    "cost_sacrifice_label": "☠ {count, plural, one {Sacrifier # créature} other {Sacrifier # créatures}}",
     "convocation_title": "📣 Convocation",
     "convocation_subtitle": "Choisissez la race du token à invoquer",
     "cycle_eternel_caption": "♻ Cycle Éternel",
