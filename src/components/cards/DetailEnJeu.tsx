@@ -36,6 +36,20 @@ const KEYFRAMES = "@keyframes am-detail-en-jeu { from { opacity: 0 } to { opacit
 const surTelephone = () =>
   typeof window !== "undefined" && window.innerHeight < 500 && window.matchMedia?.("(pointer: coarse)").matches === true;
 
+// DESCRIPTIFS OUVERTS — signalés à la page par un attribut sur <body>, pour que
+// ce qui flotte AU-DESSUS de la main et du plateau (la colonne du chrono et du
+// bouton de fin de tour) passe derrière la carte consultée au lieu de mordre
+// sur son texte (cf. globals.css, `.am-colonne-tour`). Un compteur et non un
+// booléen : au survol, une carte peut s'ouvrir avant que la précédente ne se
+// soit refermée.
+let descriptifsOuverts = 0;
+function signalerDescriptif(delta: 1 | -1) {
+  if (typeof document === "undefined") return;
+  descriptifsOuverts = Math.max(0, descriptifsOuverts + delta);
+  if (descriptifsOuverts > 0) document.body.dataset.amDetailCarte = "1";
+  else delete document.body.dataset.amDetailCarte;
+}
+
 const ecart = (t: TouchList) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
 
 export default function DetailEnJeu({ visible, largeur, card, enJeu, effectiveManaCost, rayon = 10, onAwaken, awakenTitle }: {
@@ -59,6 +73,12 @@ export default function DetailEnJeu({ visible, largeur, card, enJeu, effectiveMa
   useLayoutEffect(() => {
     if (visible && (k > 1 || surTelephone()) && ancre.current) setCadre(ancre.current.getBoundingClientRect());
   }, [visible, k]);
+
+  useEffect(() => {
+    if (!visible) return;
+    signalerDescriptif(1);
+    return () => signalerDescriptif(-1);
+  }, [visible]);
 
   // Écouteurs NATIFS non passifs : il faut pouvoir empêcher le défilement de
   // la page (molette) et le zoom du navigateur (pincement) sur la carte.

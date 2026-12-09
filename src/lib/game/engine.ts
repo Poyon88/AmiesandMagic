@@ -15642,6 +15642,58 @@ export function getGraveyardTargets(state: GameState, card: Card): string[] {
   return [];
 }
 
+// ─── Pour quel(s) effet(s) le joueur choisit-il ? ───────────────────────────
+//
+// Sur une UNITÉ, un seul choix sert tous ses effets du même genre : la carte
+// désignée au cimetière va à l'Exhumation, puis à l'Héritage, puis au Rappel
+// (cf. playCard), et la cible désignée sur le plateau sert tous ses mots-clés
+// ciblés. L'interface doit pouvoir le DIRE (« pour quel effet je choisis »)
+// sans recopier ces listes privées : ces trois fonctions les lui exposent.
+
+/** Mots-clés d'entrée en jeu que sert le choix du CIMETIÈRE, dans l'ordre où
+ *  le moteur les applique : le premier reçoit la carte choisie. */
+export function effetsDuChoixCimetiere(card: Card): Keyword[] {
+  if (card.card_type !== "creature") return [];
+  const ordreDuMoteur: Keyword[] = ["exhumation", "heritage_du_cimetiere", "rappel"];
+  return ordreDuMoteur.filter(kw => card.keywords.includes(kw) && cardHasKwOnPlay(card, kw));
+}
+
+/** Ce que sert la CIBLE désignée à l'entrée en jeu d'une unité : ses mots-clés
+ *  ciblés, dans l'ordre de la carte (le premier dicte les cibles proposées,
+ *  cf. getCreatureTargets), ou à défaut sa capacité composée « au choix ». */
+export function effetsDeLaCibleDUnite(card: Card): { motsCles: Keyword[]; compose: import("./types").Capability | null } {
+  if (card.card_type !== "creature") return { motsCles: [], compose: null };
+  const motsCles = card.keywords.filter((kw) => {
+    if (!cardHasKwOnPlay(card, kw)) return false;
+    if (BONUS_A_BENEFICIAIRE.has(kw)) return bonusVersAutre(instanceOnPlay(card, kw));
+    if (porteeOnPlay(card, kw)) return false;
+    if ((ACTIONS_CIBLEES_DE_CREATURE as readonly string[]).includes(kw)) return !kwInstanceSoi(instanceOnPlay(card, kw));
+    return CREATURE_TARGETING_KEYWORDS.includes(kw);
+  });
+  return { motsCles: [...new Set(motsCles)], compose: motsCles.length ? null : firstOnPlayComposedChoiceCap(card) ?? null };
+}
+
+/** L'effet d'une ACTION qu'alimente un créneau de cible : son mot-clé
+ *  (`kw_i`, `kw_i:k`), sa capacité composée (`uid#i`), le don d'un mot-clé
+ *  (`grant_target`), ou un créneau hérité des anciens effets. */
+export function effetDuCreneau(card: Card, slot: SpellTargetSlot):
+  | { genre: "motcle"; instance: SpellKeywordInstance }
+  | { genre: "compose"; capacite: import("./types").Capability }
+  | { genre: "don" }
+  | { genre: "herite"; label: string | null } {
+  const kw = /^kw_(\d+)(?::\d+)?$/.exec(slot.slot);
+  if (kw) {
+    // `kw_${i}` indexe la vue IMMÉDIATE (les effets à Retard en sont écartés).
+    const instance = immediateSpellView(card).spell_keywords?.[Number(kw[1])];
+    if (instance) return { genre: "motcle", instance };
+  }
+  if (slot.slot === "grant_target") return { genre: "don" };
+  const uid = /^(.+)#\d+$/.exec(slot.slot)?.[1];
+  const capacite = uid ? getCapabilities(card).find(c => c.uid === uid) : undefined;
+  if (capacite) return { genre: "compose", capacite };
+  return { genre: "herite", label: slot.label ?? null };
+}
+
 export function creatureNeedsDivination(card: Card): boolean {
   // Gaté sur le mode on-play : une Divination en tap/mort/etc. ne doit pas
   // ouvrir la modale à l'invocation (elle se résout au hasard au déclenchement).

@@ -56,11 +56,17 @@ interface BoardCreatureProps {
    *  entry (gentle fade + slight rise). Distinct from `summoning` (portal FX).
    *  Piloté par la logique de jeu (store), donc jamais rejoué sur un remount. */
   entering?: boolean;
-  /** OBJET porté par cette créature, s'il y en a un. Passé par le plateau
-   *  plutôt que dérivé ici : le lien vit côté objet, et `BoardCreature` n'a pas
-   *  accès à la liste des objets du joueur. */
-  /** Objets portés (2 au plus). */
-  equippedItems?: CardInstance[];
+  /** LANGUETTES des objets portés (2 au plus), déjà rendues par le plateau :
+   *  le lien vit côté objet, et `BoardCreature` n'a ni la liste des objets du
+   *  joueur ni leurs gestes (déplacer, sacrifier, cibler). Elles s'accrochent
+   *  HORS de la carte, côté extérieur du plateau — sous mes créatures,
+   *  au-dessus de celles de l'adversaire — pour laisser le couloir central aux
+   *  flèches d'attaque. */
+  languettes?: React.ReactNode;
+  /** Empreinte de ce que montrent les languettes (objets, état cliquable,
+   *  ciblable, en cours d'équipement). `languettes` est un nœud neuf à chaque
+   *  rendu du plateau : c'est cette chaîne que la mémoïsation compare. */
+  languettesCle?: string;
   onClick?: () => void;
   onMouseEnter?: () => void;
   onMouseLeave?: () => void;
@@ -155,7 +161,7 @@ function BoardCreature({
   onMouseEnter,
   onMouseLeave,
   onAction,
-  equippedItems = [],
+  languettes,
 }: BoardCreatureProps) {
   // Vue d'AFFICHAGE (cf. HandCard) : capacités Singulier toujours visibles.
   const card = displayCardOf(creature);
@@ -818,33 +824,6 @@ function BoardCreature({
         <StatusPip keyword={"peste" as Keyword} color="#c9b037" top={creature.isPoisoned ? 36 : 14} side="left" title="Pestiférée" />
       )}
 
-      {/* OBJET ÉQUIPÉ — pastille bronze. Elle existe parce que le lien
-          porteur↔objet est autrement INVISIBLE sur le plateau : l'objet montre
-          bien qu'il sert, mais rien ne disait QUI il servait, et une créature
-          soudain à +2/+2 restait inexpliquée. Le survol donne le nom et le
-          bonus. */}
-      {equippedItems.length > 0 && (
-        <div
-          title={equippedItems.map(o => `${o.card.name} — +${o.card.attack ?? 0}/+${o.card.health ?? 0}`).join("\n")}
-          style={{
-            position: "absolute", top: 4, left: 4, zIndex: 3,
-            width: 18, height: 18, borderRadius: "50%",
-            background: `rgba(${OBJET_RGB},0.25)`,
-            border: `1px solid ${OBJET_TEINTE}`,
-            display: "flex", alignItems: "center", justifyContent: "center",
-            color: OBJET_TEINTE, fontSize: 10, lineHeight: 1,
-          }}
-        >
-          {OBJET_GLYPHE}
-          {/* Deux objets : le compte, collé à la pastille. */}
-          {equippedItems.length > 1 && (
-            <span style={{ position: "absolute", right: -6, bottom: -5, fontSize: 9, fontWeight: 900, color: OBJET_TEINTE, textShadow: "0 0 2px #000, 0 0 2px #000" }}>
-              ×{equippedItems.length}
-            </span>
-          )}
-        </div>
-      )}
-
       {/* Divine Shield indicator */}
       {creature.hasDivineShield && (
         <StatusPip keyword={"divine_shield" as Keyword} color="#f1c40f" top={4} side="right" title="Bouclier divin" />
@@ -1156,6 +1135,21 @@ function BoardCreature({
       />
       </div>{/* close clip-wrapper */}
     </div>
+      {/* OBJETS ÉQUIPÉS — languettes accrochées à la créature, HORS de la
+          carte : enfants de l'enveloppe (et non de la carte), elles suivent ses
+          animations sans déclencher son agrandissement au survol. */}
+      {languettes && (
+        <div
+          style={{
+            position: "absolute", left: 0, width: W, zIndex: 5,
+            ...(isOwn ? { top: H + 3 } : { bottom: H + 3 }),
+            display: "flex", flexDirection: "column", gap: 2,
+            pointerEvents: "none",
+          }}
+        >
+          {languettes}
+        </div>
+      )}
     </motion.div>
   );
 }
@@ -1178,7 +1172,8 @@ function propsEqual(a: BoardCreatureProps, b: BoardCreatureProps): boolean {
     a.damageDelayMs === b.damageDelayMs &&
     a.boostKind === b.boostKind &&
     a.summoning === b.summoning &&
-    a.entering === b.entering
+    a.entering === b.entering &&
+    a.languettesCle === b.languettesCle
   );
 }
 

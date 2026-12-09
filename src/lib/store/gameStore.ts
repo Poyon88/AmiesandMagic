@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { cleDuChoix, pileApres } from "@/lib/game/choix-en-cours";
 import { reglesDeCetteBuild, reglesInitiales, type ReglesDecouverte } from "@/lib/game/decouverte";
 import type { Capability, GameState, GameAction, Card, CardInstance, DamageEvent, DeathFxEvent, HeroDefinition, HeroPowerAction, KeywordMode, PlayerState, SpellTargetSlot, TokenTemplate } from "@/lib/game/types";
 import { effetsDuPouvoir } from "@/lib/game/hero-power";
@@ -724,6 +725,11 @@ interface GameStore {
    *  Remis à null dès que la carte part, que le parcours est annulé ou qu'une
    *  autre carte est jouée. */
   coutConfirme: CoutEnCours | null;
+  /** Pile des CHOIX déjà ouverts pour la pose en cours (coût, cible, fenêtre
+   *  de deck…), dans l'ordre : sa longueur est le RANG de l'étape affichée
+   *  (« Étape 2 · … »). Tenue par un abonné du magasin, en fin de fichier —
+   *  cf. `cleDuChoix` / `pileApres` (choix-en-cours.ts). */
+  pileDesChoix: string[];
   selectedDiscardIds: string[];
   selectedSacrificeIds: string[];
   /** REPLI : cartes de la main désignées pour retourner sur le deck. L'ORDRE
@@ -2051,6 +2057,7 @@ export const useGameStore = create<GameStore>((set, get) => {
   pendingTriggerPrompt: null,
   pendingCostCard: null,
   coutConfirme: null,
+  pileDesChoix: [],
   selectedDiscardIds: [],
   selectedSacrificeIds: [],
   selectedRetreatIds: [],
@@ -6548,5 +6555,18 @@ useGameStore.subscribe((s) => {
   const partent = new Set([...s.selectedSacrificeIds, ...s.selectedRetreatIds]);
   if (!s.validTargets.some((id) => partent.has(id))) return;
   useGameStore.setState({ validTargets: s.validTargets.filter((id) => !partent.has(id)) });
+});
+
+// ─── Rang de l'étape en cours ───────────────────────────────────────────────
+//
+// Les modes de choix s'ouvrent à une cinquantaine d'endroits de la cascade de
+// pose : plutôt que d'y compter les étapes une à une, on observe ICI les
+// changements de choix. Un choix déjà vu (« Retour ») ramène à son rang, un
+// nouveau s'ajoute, la fin de la pose vide la pile. Elle survit au passage par
+// « aucun mode » entre un coût validé et la cible qui le suit (`coutConfirme`).
+useGameStore.subscribe((s) => {
+  const suivante = pileApres(s.pileDesChoix, cleDuChoix(s), !!s.coutConfirme);
+  if (suivante.length === s.pileDesChoix.length && suivante.every((c, i) => c === s.pileDesChoix[i])) return;
+  useGameStore.setState({ pileDesChoix: suivante });
 });
 

@@ -501,6 +501,11 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - L'action mémorisée disparaît définitivement si l'unité meurt (elle ne va pas au cimetière), si elle retourne en main, ou si elle est réduite au silence.
 - Bien que lancée gratuitement, l'action mémorisée garde son coût imprimé pour les effets qui lisent le coût (par exemple Discipline +X/+Y).
 
+**Un seul choix pour plusieurs effets d'une unité**
+- Quand une unité arrive en jeu avec plusieurs capacités qui demandent de choisir une carte de votre cimetière, vous ne choisissez qu'une fois. La carte choisie va à l'Exhumation d'abord, puis à l'Héritage du cimetière, puis au Rappel ; une capacité dont la carte a déjà été prise en choisit une autre seule.
+- De même, quand une unité arrive en jeu avec plusieurs capacités qui visent une unité, la cible que vous désignez les sert toutes.
+- Pendant le choix, le haut de l'écran nomme la capacité qui recevra votre choix et indique les autres capacités qu'il sert aussi.
+
 **Savant**
 - Sur une unité, Savant lui donne une fois +1 ATK et +1 PV par action dans votre cimetière, au moment où la capacité se déclenche.
 - Sur une action, Savant donne ce même bonus à une unité alliée ciblée : +1 ATK et +1 PV par action déjà dans votre cimetière.

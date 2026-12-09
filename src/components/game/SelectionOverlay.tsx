@@ -26,7 +26,7 @@ export default function SelectionOverlay({ cards, onChoose, title, subtitle, bad
   const { compact, zoom } = useOverlayFit({ cardW: 264, cardH: 390, count: cards.length, reservedH: 76 });
 
   return (
-    <div className="fixed inset-0 bg-black/50 z-50 flex overflow-y-auto">
+    <div className="fixed inset-0 bg-black/50 z-50 flex overflow-y-auto" style={{ paddingTop: "var(--am-bandeau-choix, 0px)" }}>
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: compact ? 8 : 24, margin: "auto", padding: compact ? 8 : 0 }}>
         {/* Title */}
         <div style={{

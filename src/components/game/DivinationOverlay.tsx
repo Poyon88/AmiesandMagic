@@ -8,6 +8,12 @@ import { useGameStore } from "@/lib/store/gameStore";
 import useOverlayFit from "@/hooks/useOverlayFit";
 
 interface DivinationOverlayProps {
+  /** Nom et phrase de l'effet RÉEL quand la fenêtre sert un mot-clé de deck
+   *  ordinaire (Divination, Creuser, Traque du destin) : ils remplacent le
+   *  titre générique « Divination », faux pour Creuser. Sans effet sur les
+   *  fenêtres à texte propre (Présage, Apprentissage, Foi, Conquête). */
+  titre?: string;
+  sousTitre?: string;
   cards: CardInstance[];
   onChoose: (index: number) => void;
   onCancel: () => void;
@@ -16,7 +22,7 @@ interface DivinationOverlayProps {
 /** Durée d'affichage de la réponse avant que l'action ne parte, en ms. */
 const PRESAGE_REVEAL_MS = 1400;
 
-export default function DivinationOverlay({ cards, onChoose, onCancel }: DivinationOverlayProps) {
+export default function DivinationOverlay({ cards, onChoose, onCancel, titre, sousTitre }: DivinationOverlayProps) {
   const t = useTranslations("game");
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const tokenTemplates = useGameStore((s) => s.tokenTemplates);
@@ -46,6 +52,9 @@ export default function DivinationOverlay({ cards, onChoose, onCancel }: Divinat
   const isTraqueDuDestin = useGameStore((s) => {
     // Déclencheur de fin/début de tour en attente (pas de carte en cours de pose).
     if (s.pendingTriggerId && s.gameState?.pendingTriggers?.find((t) => t.id === s.pendingTriggerId)?.deckPick) return true;
+    // Une fenêtre qui porte son mot-clé (Divination, Creuser, Présage) n'est
+    // pas une Traque, même si la carte posée porte AUSSI Traque du destin.
+    if (s.deckPickerKeyword) return false;
     const id = s.selectedCardInstanceId;
     if (!id || !s.gameState) return false;
     for (const p of s.gameState.players) {
@@ -62,7 +71,7 @@ export default function DivinationOverlay({ cards, onChoose, onCancel }: Divinat
     ? t('apprentissage_title')
     : isPresage
       ? t('presage_title')
-      : isTraqueDuDestin ? t('divination_traque_title') : t('divination_title');
+      : titre ?? (isTraqueDuDestin ? t('divination_traque_title') : t('divination_title'));
   const subtitle = isConquete
     ? t('conquete_subtitle')
     : isFoi
@@ -73,7 +82,7 @@ export default function DivinationOverlay({ cards, onChoose, onCancel }: Divinat
     ? (choix === null
         ? t('presage_subtitle')
         : choix === bonneReponse ? t('presage_hit') : t('presage_miss'))
-    : isTraqueDuDestin ? t('divination_traque_subtitle') : t('divination_subtitle');
+    : sousTitre ?? (isTraqueDuDestin ? t('divination_traque_subtitle') : t('divination_subtitle'));
 
   // Présage annonce la réponse AVANT d'envoyer l'action : sans ce temps mort, le
   // joueur voit sa carte arriver (ou pas) sans jamais savoir laquelle il fallait
@@ -94,7 +103,7 @@ export default function DivinationOverlay({ cards, onChoose, onCancel }: Divinat
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 z-50 flex overflow-y-auto">
+    <div className="fixed inset-0 bg-black/50 z-50 flex overflow-y-auto" style={{ paddingTop: "var(--am-bandeau-choix, 0px)" }}>
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: compact ? 8 : 24, margin: "auto", padding: compact ? 8 : 0 }}>
         {/* Title */}
         <div style={{

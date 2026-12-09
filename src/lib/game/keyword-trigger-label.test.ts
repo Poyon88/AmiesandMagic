@@ -196,7 +196,7 @@ describe("Câblage", () => {
     // de la carte — l'emblème y est seulement POSÉ, et parlera aux entrées
     // suivantes. Le mode seul ne pouvait pas porter cette distinction, il fallait
     // la capacité entière.
-    expect(AVEC_COMPOSES.length).toBe(1); // GameCard ; SpellCastOverlay n'en a pas
+    expect(AVEC_COMPOSES.length).toBe(2); // GameCard et SpellCastOverlay (annonce d'une action)
     for (const f of AVEC_COMPOSES) expect(lire(f), f).toContain("vocab.composedBadge(cap)");
   });
 

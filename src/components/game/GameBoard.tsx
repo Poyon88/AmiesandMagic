@@ -7,7 +7,8 @@ import { MAX_HAND_SIZE, MAX_BOARD_SIZE, MAX_CONQUETE } from "@/lib/game/constant
 import { getEquipCost, objetsDe, occupeUnePlace, peutRecevoirObjet, placesOccupees } from "@/lib/game/items";
 import { canPlayFromGraveyard, getOnAttackChoiceSlots, hasSecondeVie } from "@/lib/game/engine";
 import { ancrageDuBadge } from "@/lib/game/choice-timer";
-import { useVocab } from "@/i18n/useVocab";
+import { useSafeT, useVocab } from "@/i18n/useVocab";
+import { effetsDuChoixEnCours } from "@/lib/game/choix-en-cours";
 import { useGameStore, selectPowerTargetingColor } from "@/lib/store/gameStore";
 import { useTranslations } from "next-intl";
 import { canPlayCard, canSuspendToEveil, canMutate, canAttack, canUseHeroPower, effectiveManaCost, getSpellSlotTargets, getValidTargets, heroPowerNeedsTarget, isIncinerationSlot, creatureTargetsIncinerationCamp, needsTarget } from "@/lib/game/engine";
@@ -32,6 +33,7 @@ import MutationOverlay from "./MutationOverlay";
 import ChoixOuOverlay from "./ChoixOuOverlay";
 import SynergieOverlay from "./SynergieOverlay";
 import EtapeCout from "./EtapeCout";
+import { useCardText } from "./CardTextProvider";
 import EffectLog from "./EffectLog";
 import ActionHistoryStrip from "./ActionHistoryStrip";
 import { DESIGN_H, DESIGN_H_PHONE, SEUIL_TELEPHONE_H, gabaritPlateau, largeurMin } from "./board-fit";
@@ -135,6 +137,17 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
     pendingCostCard,
     coutConfirme,
     retourAuCout,
+    pileDesChoix,
+    deckPickerKeyword,
+    learnPickerFor,
+    selectionPickerKeyword,
+    pendingHeroPowerSelection,
+    pendingEpargneSelection,
+    pendingFoiSelection,
+    pendingConqueteSelection,
+    pouvoirEnCours,
+    pendingTapInstanceIdx,
+    pendingTapComposedUid,
     pendingTapSourceId,
     validTargets,
     targetingMode,
@@ -612,6 +625,21 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
     if (!gameState || !isMyTurn() || !canMutate(gameState, mutationEnCours)) setMutationEnCours(null);
   }, [gameState, mutationEnCours, isMyTurn]);
   const pendingEquipItemId = useGameStore((s) => s.pendingEquipItemId);
+  // « POUR QUEL EFFET JE CHOISIS ? » — les effets que sert le choix en cours,
+  // le premier recevant le choix (cf. choix-en-cours.ts). Vide hors d'un choix.
+  const safeT = useSafeT();
+  const { localizeName } = useCardText();
+  const effetsDuChoix = useMemo(() => effetsDuChoixEnCours({
+    gameState, targetingMode, selectedCardInstanceId, spellTargetSlots, currentTargetSlotIndex,
+    pendingComposedGraveyard, deckPickerKeyword, learnPickerFor, selectionPickerKeyword,
+    pendingHeroPowerSelection, pendingEpargneSelection, pendingFoiSelection, pendingConqueteSelection,
+    pouvoirEnCours, pendingTapSourceId, pendingTapInstanceIdx, pendingTapComposedUid, pendingEquipItemId,
+  }, safeT), [
+    gameState, targetingMode, selectedCardInstanceId, spellTargetSlots, currentTargetSlotIndex,
+    pendingComposedGraveyard, deckPickerKeyword, learnPickerFor, selectionPickerKeyword,
+    pendingHeroPowerSelection, pendingEpargneSelection, pendingFoiSelection, pendingConqueteSelection,
+    pouvoirEnCours, pendingTapSourceId, pendingTapInstanceIdx, pendingTapComposedUid, pendingEquipItemId, safeT,
+  ]);
   // `myPlayer` peut être null avant le retour anticipé plus bas, et un hook ne
   // peut pas attendre celui-ci (règle des hooks) : les deux dérivés ci-dessous
   // tiennent donc le cas nul eux-mêmes.
@@ -649,7 +677,9 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
   // Téléphone : une rangée trop garnie pour tenir entre les deux colonnes
   // latérales rétrécit d'un bloc (jusqu'à 6 unités, taille pleine).
   const zoomRangee = (unites: number, objets: number) =>
-    phone ? Math.min(1, (boardWidth - 2 * COTE_TELEPHONE) / (unites * 177 + objets * 60 + 16)) : 1;
+    // `objets` = objets LIBRES seulement : un objet équipé est rangé sous son
+    // porteur et ne tient plus de place dans la rangée.
+    phone ? Math.min(1, (boardWidth - 2 * COTE_TELEPHONE) / (unites * 177 + objets * 110 + 16)) : 1;
   const handCount = myPlayer?.hand.length ?? 0;
   const handGap =
     handCount > 1
@@ -1018,6 +1048,33 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
   const cibleApresCout = !!coutConfirme
     && (targetingMode === "spell" || targetingMode === "spell_multi" || targetingMode === "creature");
   const bandeauPorteAnnuler = targetingMode === "cost_payment" || cibleApresCout;
+
+  // Le bandeau d'effet : sur-titre « [Étape n ·] Nom [+ Nom] », la phrase du
+  // premier effet, et une ligne discrète (rang de la cible, autres effets
+  // servis). Le rang ne s'affiche qu'à partir de la deuxième étape : annoncer
+  // « Étape 1 » sans savoir s'il y en aura une autre ne dirait rien.
+  const MODES_DE_CHOIX = ["creature", "spell", "spell_multi", "graveyard", "divination", "selection", "hero_power", "tap"];
+  const bandeauDEffet = (() => {
+    if (!MODES_DE_CHOIX.includes(targetingMode)) return null;
+    const noms = effetsDuChoix.map(e => e.nom).filter(Boolean);
+    const plusieursCibles = targetingMode === "spell_multi" && spellTargetSlots.length > 1;
+    // Rien à dire de plus que le ciblage ordinaire : on n'ajoute pas un
+    // bandeau vide à l'écran.
+    if (noms.length === 0 && !effetsDuChoix[0]?.phrase && !cibleApresCout && !plusieursCibles) return null;
+    const rang = pileDesChoix.length;
+    return {
+      surtitre: [rang >= 2 ? t("step_rank", { n: rang }) : null, noms.join(" + ") || null].filter(Boolean).join(" · ") || undefined,
+      texte: effetsDuChoix[0]?.phrase ?? t("target_step_default"),
+      detail: [
+        plusieursCibles ? t("target_step_count", { i: currentTargetSlotIndex + 1, total: spellTargetSlots.length }) : null,
+        noms.length > 1 ? t("choice_also_serves", { effets: noms.slice(1).join(", ") }) : null,
+      ].filter(Boolean).join(" — ") || undefined,
+    };
+  })();
+  const objetAEquiper = pendingEquipItemId ? mesObjets.find(o => o.instanceId === pendingEquipItemId) : undefined;
+  // Les fenêtres de choix descendent SOUS le bandeau au lieu de se centrer
+  // dessous : hauteur réservée en haut de l'écran, lue par elles en CSS.
+  const reserveBandeau = bandeauDEffet ? (choiceTimer ? 72 : 16) + (bandeauDEffet.detail ? 118 : 96) : 0;
   const boutonsDEtapeDeCible = (
     <>
       <BoutonBandeau onClick={clearSelection}>{t("action_cancel")}</BoutonBandeau>
@@ -1030,6 +1087,43 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
   const boardCancelLongPress = useLongPress(() => {
     if (!reculerDUnCreneau() && targetingMode !== "none") clearSelection();
   });
+
+  /** Objets LIBRES : ceux qui attendent un porteur, seuls à tenir dans la
+   *  rangée. Un objet équipé se range en languette contre sa créature. */
+  const objetsLibres = (objets: CardInstance[]) => objets.filter(o => !o.equippedToInstanceId);
+
+  /** Les LANGUETTES d'une créature : ses objets équipés, avec leurs gestes
+   *  (déplacer, sacrifier, cibler), et l'empreinte que `BoardCreature` compare
+   *  pour savoir s'il doit se redessiner. Rien si elle ne porte rien. */
+  const languettesDe = (creature: CardInstance, objets: CardInstance[], aMoi: boolean) => {
+    const portes = objets.filter(o => o.equippedToInstanceId === creature.instanceId);
+    if (portes.length === 0) return {};
+    const fine = portes.length > 1;
+    const etat = portes.map(o => [
+      o.instanceId, pendingEquipItemId === o.instanceId ? "e" : "", validTargets.includes(o.instanceId) ? "c" : "",
+      aMoi && peutEquiper(o) ? "q" : "", aMoi && myTurn ? "s" : "",
+    ].join(""));
+    return {
+      languettesCle: etat.join("|"),
+      languettes: portes.map(o => (
+        <BoardItem
+          key={o.instanceId}
+          forme="languette"
+          fine={fine}
+          item={o}
+          isOwn={aMoi}
+          bearerName={creature.card.name}
+          isEquipping={pendingEquipItemId === o.instanceId}
+          canEquip={aMoi && peutEquiper(o)}
+          canSacrifice={aMoi && myTurn}
+          onEquip={aMoi ? () => startEquipItem(o.instanceId) : undefined}
+          onSacrifice={aMoi ? () => { const a = sacrificeItem(o.instanceId); if (a) broadcast(a); } : undefined}
+          isTargetable={validTargets.includes(o.instanceId)}
+          onTarget={() => handleSelectTarget(o.instanceId)}
+        />
+      )),
+    };
+  };
 
   if (!gameState || !myPlayer || !opponent) {
     return (
@@ -1341,6 +1435,9 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
         paddingBottom: "env(safe-area-inset-bottom)",
         paddingLeft: "env(safe-area-inset-left)",
         paddingRight: "env(safe-area-inset-right)",
+        // Hauteur que le bandeau d'effet occupe en haut de l'écran : les
+        // fenêtres de choix (cimetière, deck, Sélection) la laissent libre.
+        ["--am-bandeau-choix" as string]: `${reserveBandeau}px`,
       }}
       {...boardCancelLongPress.handlers}
       onClick={(e) => {
@@ -1747,7 +1844,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
         >
           {/* Enveloppe de la rangée : c'est elle qui rétrécit (zoom) quand la
               rangée est trop garnie pour un téléphone. */}
-          <div className="flex justify-center items-center gap-2" style={{ zoom: zoomRangee(opponent.board.length, objetsDe(opponent).length) }}>
+          <div className="flex justify-center items-center gap-2" style={{ zoom: zoomRangee(opponent.board.length, objetsLibres(objetsDe(opponent)).length) }}>
           {/* AnimatePresence TOUJOURS monté : rendu seulement si le plateau
               n'était pas vide, il était démonté avec ses enfants quand la
               dernière créature mourait, et celle-ci s'effaçait sans jouer
@@ -1759,7 +1856,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
                   key={creature.instanceId}
                   creature={creature}
                   isOwn={false}
-                  equippedItems={objetsDe(opponent).filter(o => o.equippedToInstanceId === creature.instanceId)}
+                  {...languettesDe(creature, objetsDe(opponent), false)}
                   isValidTarget={validTargets.includes(creature.instanceId)}
                   damageAmount={getDamage(creature.instanceId)}
                   damageDelayMs={getDamageDelay(creature.instanceId)}
@@ -1788,7 +1885,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
               occupent une de ses places, il faut donc les VOIR : sans eux, un
               plateau adverse « à trois créatures » paraîtrait avoir cinq places
               libres alors qu'il n'en a qu'une. Aucun geste possible dessus. */}
-          {objetsDe(opponent).map((o) => (
+          {objetsLibres(objetsDe(opponent)).map((o) => (
             <BoardItem key={o.instanceId} item={o} isOwn={false}
               isTargetable={validTargets.includes(o.instanceId)}
               onTarget={() => handleSelectTarget(o.instanceId)} />
@@ -1808,7 +1905,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
           onDragLeave={handleDragLeave}
           className={`absolute left-0 right-0 flex items-center justify-center transition-all overflow-visible ${phone ? "top-[33.5%] h-[31.5%]" : "top-[46%] h-[24%] px-8"}`}
         >
-          <div ref={myBoardRef} className="flex justify-center gap-2 min-h-[88px] items-center" style={{ zoom: zoomRangee(myPlayer.board.length, mesObjets.length) }}>
+          <div ref={myBoardRef} className="flex justify-center gap-2 min-h-[88px] items-center" style={{ zoom: zoomRangee(myPlayer.board.length, objetsLibres(mesObjets).length) }}>
           {myPlayer.board.length === 0 && pendingPreview ? (
             // Plateau vide : sans ce cas, l'aperçu serait avalé par le message
             // « glissez une carte ici » et la créature n'apparaîtrait jamais.
@@ -1840,7 +1937,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
                       key={creature.instanceId}
                       creature={creature}
                       isOwn={true}
-                      equippedItems={mesObjets.filter(o => o.equippedToInstanceId === creature.instanceId)}
+                      {...languettesDe(creature, mesObjets, true)}
                       canAttack={canAtt}
                       isSelected={
                         selectedAttackerInstanceId === creature.instanceId
@@ -1889,7 +1986,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
               partagent le même plafond de places, et les montrer ailleurs
               donnerait à croire le contraire.
               Clic = équiper ou déplacer, clic droit = sacrifier. */}
-          {mesObjets.map((o) => (
+          {objetsLibres(mesObjets).map((o) => (
             <BoardItem
               key={o.instanceId}
               item={o}
@@ -2063,7 +2160,9 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
         <div
           // Téléphone : la colonne part du haut (sous les réglages) au lieu
           // d'être centrée à mi-hauteur, où se tient désormais le héros.
-          className={`absolute z-[42] flex flex-col items-center ${
+          // `am-colonne-tour` : passe DERRIÈRE la carte dont on lit le
+          // descriptif (cf. DetailEnJeu et globals.css).
+          className={`am-colonne-tour absolute z-[42] flex flex-col items-center ${
             phone ? "right-[1%] top-[13%] gap-2" : "right-[2%] top-[44%] -translate-y-1/2 gap-3"
           }`}
           style={phone ? { zoom: ZOOM_FIN_DE_TOUR_TELEPHONE } : undefined}
@@ -2434,6 +2533,12 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
       {targetingMode === "divination" && divinationCards.length > 0 && !overlayPeeked && (
         <DivinationOverlay
           cards={divinationCards}
+          // Creuser et la Traque partagent la fenêtre de la Divination : le
+          // nom et la phrase de l'effet RÉEL remplacent son titre générique.
+          // Seulement pour Creuser : Divination et Traque gardent leur
+          // consigne (« choisissez la carte à placer sur le dessus… »).
+          titre={deckPickerKeyword === "creuser" ? effetsDuChoix[0]?.nom || undefined : undefined}
+          sousTitre={deckPickerKeyword === "creuser" ? effetsDuChoix[0]?.phrase ?? undefined : undefined}
           onChoose={(idx) => {
             const action = selectTarget(String(idx));
             if (action) broadcast(action);
@@ -2480,6 +2585,8 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
       {targetingMode === "selection" && selectionCards.length > 0 && !overlayPeeked && (
         <SelectionOverlay
           cards={selectionCards}
+          // Sélection magique, Royale, Trésor, Épargne : chacune son nom.
+          title={effetsDuChoix[0]?.nom || undefined}
           {...decouverteOverlay}
           onChoose={(cardId) => {
             const action = selectTarget(String(cardId));
@@ -2503,25 +2610,27 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
         <EcranDeFin victoire={isWinner} essenceDuJour={dailyWinEssence} />
       )}
 
-      {/* Multi-target spell banner */}
-      {targetingMode === "spell_multi" && spellTargetSlots.length > 0 && (
+      {/* BANDEAU D'EFFET — pour quel effet le joueur choisit, dans TOUS les
+          modes de choix d'une pose : cible sur le plateau, cimetière, fenêtre
+          de deck, Sélection, pouvoir de héros, capacité activée. Monté après
+          les fenêtres, il passe devant elles ; elles descendent d'autant (cf.
+          `--am-bandeau-choix`). Le ciblage lui-même ne change pas. */}
+      {bandeauDEffet && (
         <BandeauJeu
           ton="arcane"
-          surtitre={cibleApresCout
-            ? t("target_step_multi_surtitre", { n: 2, i: currentTargetSlotIndex + 1, total: spellTargetSlots.length })
-            : `Cible ${currentTargetSlotIndex + 1}/${spellTargetSlots.length}`}
+          sousLeChrono={!!choiceTimer}
+          surtitre={bandeauDEffet.surtitre}
+          detail={bandeauDEffet.detail}
           actions={cibleApresCout ? boutonsDEtapeDeCible : undefined}
         >
-          {spellTargetSlots[currentTargetSlotIndex]?.label ?? "Choisissez une cible"}
+          {bandeauDEffet.texte}
         </BandeauJeu>
       )}
 
-      {/* Cible UNIQUE d'une carte dont le coût vient d'être désigné : ces modes
-          n'ont pas de bandeau d'ordinaire. Ici il annonce l'étape et permet de
-          revenir au coût — le ciblage lui-même, flèche comprise, ne change pas. */}
-      {cibleApresCout && targetingMode !== "spell_multi" && (
-        <BandeauJeu ton="arcane" surtitre={t("target_step_surtitre", { n: 2 })} actions={boutonsDEtapeDeCible}>
-          {t("target_step_default")}
+      {/* Équipement d'un objet : on désigne la créature qui le portera. */}
+      {targetingMode === "equip" && objetAEquiper && (
+        <BandeauJeu ton="arcane" surtitre={localizeName(objetAEquiper.card)}>
+          {t("equip_step")}
         </BandeauJeu>
       )}
 
@@ -2542,7 +2651,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
 
       {/* Déclencheur interactif en attente (Remontée mort/retour, ou effet
           composé de fin de tour). Le message reflète l'effet réel. */}
-      {targetingMode === "pending_trigger" && (
+      {targetingMode === "pending_trigger" && alternativeOptions.length === 0 && (
         // ChoiceTimerBadge occupe EXACTEMENT le même point d'ancrage (fixed,
         // haut, centré) et passe devant : le libellé de l'effet en attente se
         // retrouvait tronqué en son milieu. Le bandeau descend donc sous le

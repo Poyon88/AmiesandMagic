@@ -126,6 +126,16 @@ export const PRECISIONS: Precision[] = [
     sources: ["game/apprentissage.test.ts"],
   },
   {
+    type: "theme",
+    theme: "Un seul choix pour plusieurs effets d'une unité",
+    regles: [
+      "Quand une unité arrive en jeu avec plusieurs capacités qui demandent de choisir une carte de votre cimetière, vous ne choisissez qu'une fois. La carte choisie va à l'Exhumation d'abord, puis à l'Héritage du cimetière, puis au Rappel ; une capacité dont la carte a déjà été prise en choisit une autre seule.",
+      "De même, quand une unité arrive en jeu avec plusieurs capacités qui visent une unité, la cible que vous désignez les sert toutes.",
+      "Pendant le choix, le haut de l'écran nomme la capacité qui recevra votre choix et indique les autres capacités qu'il sert aussi.",
+    ],
+    sources: ["game/choix-en-cours.test.ts", "game/engine.ts"],
+  },
+  {
     type: "capacite",
     theme: "Savant",
     regles: [

@@ -33,14 +33,35 @@ interface BoardItemProps {
    *  DÉSIGNE l'objet, avant tout geste d'équipement. */
   isTargetable?: boolean;
   onTarget?: () => void;
+  /** `libre` (défaut) : l'objet attend un porteur, il tient dans la rangée en
+   *  carte étroite. `languette` : il est équipé, rangé sous sa créature. */
+  forme?: "libre" | "languette";
+  /** Languette AFFINÉE : la créature porte deux objets, empilés. */
+  fine?: boolean;
 }
+
+/** Carte étroite d'un objet LIBRE, en px avant échelle : la hauteur d'une
+ *  créature (168), 60 % de sa largeur. Même `zoom` qu'elle, pour s'aligner. */
+export const OBJET_LIBRE_L = 72;
+export const OBJET_LIBRE_H = 168;
+export const OBJET_ZOOM = 1.41;
+/** Hauteur d'une languette (objet équipé), seule puis empilée par deux. */
+export const LANGUETTE_H = 19;
+export const LANGUETTE_H_FINE = 15;
 
 /** UN OBJET SUR LA TABLE.
  *
- *  Volontairement PLUS PETIT qu'une créature, et sans bouclier de PV : un objet
- *  n'est ni attaquable, ni destructible, et lui donner la même silhouette
- *  qu'une unité laisserait croire le contraire. Ce que la vignette doit dire,
- *  c'est qu'il occupe une place, ce qu'il apporte, et s'il sert déjà.
+ *  Deux formes, une seule logique de gestes :
+ *   • LIBRE — une carte ÉTROITE dans la rangée, à la hauteur des créatures,
+ *     illustration en pleines couleurs. Plus étroite qu'une unité et sans écus
+ *     d'ATK / PV : un objet n'est ni attaquable ni destructible, lui donner la
+ *     silhouette d'une unité laisserait croire le contraire.
+ *   • LANGUETTE — une fois équipé, il quitte la rangée et se range SOUS sa
+ *     créature (au-dessus, chez l'adversaire) : le lien porteur ↔ objet se lit
+ *     sans survol, et la rangée s'allège au lieu de s'allonger.
+ *
+ *  La vignette d'origine (52×72 px, illustration à 55 %, nom en 7 px) pesait un
+ *  dixième d'une créature : on ne la voyait pas.
  *
  *  Clic gauche pour l'équiper (ou le déplacer). Le SACRIFICE passe par une
  *  croix au survol, en DEUX temps.
@@ -54,7 +75,7 @@ interface BoardItemProps {
  *  « laisser tomber ». Signalé en partie. */
 function BoardItem({
   item, isOwn, isEquipping, bearerName, canEquip, canSacrifice, onEquip, onSacrifice,
-  isTargetable, onTarget,
+  isTargetable, onTarget, forme = "libre", fine = false,
 }: BoardItemProps) {
   // Sacrifice EN DEUX TEMPS : la croix demande d'abord « Sûr ? ». L'armement
   // se désarme seul au bout de trois secondes — sans quoi une question oubliée
@@ -85,61 +106,138 @@ function BoardItem({
   const ciblable = !!isTargetable && !!onTarget;
   const cliquable = ciblable || (isOwn && canEquip && !!onEquip);
 
+  const titre = ciblable ? `${card.name}\nClic : cibler cet objet`
+    : isOwn
+      ? `${card.name}${bearerName ? ` — porté par ${bearerName}` : ""} · +${atk}/+${pv}\n`
+        + `Clic : ${equipe ? "déplacer" : "équiper"} (${cout} mana)\n`
+        + `Croix : sacrifier (gratuit, libère la place)`
+      : `${card.name}${bearerName ? ` — porté par ${bearerName}` : ""} · +${atk}/+${pv}`;
+  const halo = ciblable
+    // Même rouge que le halo de cible d'une créature.
+    ? "0 0 0 2px #e74c3c, 0 0 14px rgba(231,76,60,0.8)"
+    : isEquipping
+      ? `0 0 0 2px ${OBJET_TEINTE}, 0 0 14px rgba(${OBJET_RGB},0.8)`
+      : `0 2px 8px rgba(0,0,0,0.55)`;
+  const gestes = {
+    ...appuiLong.handlers,
+    onClick: (e: React.MouseEvent) => {
+      // Une languette vit sur la créature : son clic ne doit pas aussi
+      // sélectionner ou faire attaquer le porteur.
+      e.stopPropagation();
+      // Le tap synthétisé après un appui long ne doit ni cibler ni équiper.
+      if (appuiLong.consume()) return;
+      if (ciblable) onTarget?.();
+      else if (cliquable) onEquip?.();
+    },
+    onMouseLeave: () => { if (arme) { setArme(false); if (minuteur.current) clearTimeout(minuteur.current); } },
+  };
+  // SACRIFICE — croix au survol, en deux temps. Visible d'office sur un
+  // pointeur GROSSIER : un écran tactile n'a pas de survol, et une commande qui
+  // ne se révèle qu'au survol y serait purement et simplement absente.
+  const croix = isOwn && canSacrifice && onSacrifice ? (
+    <button
+      onClick={cliquerCroix}
+      title={arme ? "Confirmer le sacrifice" : "Sacrifier cet objet (gratuit, libère la place)"}
+      className={grossierPointeur || arme ? "" : "opacity-0 group-hover:opacity-100"}
+      style={{
+        position: "absolute", top: 0, right: 0, zIndex: 4,
+        padding: arme ? "0 4px" : "0 4px",
+        height: forme === "languette" ? "100%" : 16, lineHeight: forme === "languette" ? undefined : "16px",
+        border: "none", borderBottomLeftRadius: forme === "languette" ? 0 : 5, cursor: "pointer",
+        background: arme ? "#b03030" : "rgba(0,0,0,0.78)",
+        color: arme ? "#fff" : "#e8dcc8",
+        fontSize: arme ? 8 : 11,
+        fontFamily: "'Cinzel',serif", fontWeight: 700,
+        transition: "opacity 0.12s",
+      }}
+    >
+      {arme ? "Sûr ?" : "×"}
+    </button>
+  ) : null;
+  const lectureEnGrand = lecture ? (
+    <CardPeek
+      card={card}
+      caption={bearerName ? `Porté par ${bearerName}` : undefined}
+      onClose={() => setLecture(false)}
+    />
+  ) : null;
+
+  // ── LANGUETTE : objet équipé, rangé contre sa créature ─────────────────────
+  if (forme === "languette") {
+    const h = fine ? LANGUETTE_H_FINE : LANGUETTE_H;
+    return (
+      <motion.div
+        data-instance-id={item.instanceId}
+        initial={{ opacity: 0, scaleY: 0.4 }}
+        animate={{ opacity: 1, scaleY: 1 }}
+        exit={{ opacity: 0, scaleY: 0.4 }}
+        transition={SPRINGS.boardSettle}
+        {...gestes}
+        title={titre}
+        className="relative overflow-hidden select-none group"
+        style={{
+          ...LONG_PRESS_RESET_STYLE,
+          width: "100%", height: h, borderRadius: 4,
+          display: "flex", alignItems: "center", gap: 3,
+          cursor: cliquable ? "pointer" : "default",
+          border: `1px solid ${OBJET_TEINTE}`,
+          boxShadow: halo,
+          background: `linear-gradient(180deg, #2a1d0e, #15100a)`,
+          pointerEvents: "auto",
+        }}
+      >
+        {/* Vignette de l'illustration : ce qui fait reconnaître l'objet. */}
+        <div style={{ position: "relative", width: h + 4, height: "100%", flex: "none", borderRight: `1px solid rgba(${OBJET_RGB},0.6)` }}>
+          {card.image_url
+            ? <Image src={card.image_url} alt="" fill sizes="40px" className="object-cover" />
+            : <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", color: OBJET_TEINTE, fontSize: h * 0.6 }}>{OBJET_GLYPHE}</span>}
+        </div>
+        <span style={{
+          flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap",
+          // Un nom long gagne quelques lettres avant la troncature.
+          fontFamily: "'Cinzel',serif", fontWeight: 700, lineHeight: 1,
+          fontSize: (fine ? 7 : 8) - (card.name.length > 15 ? 1 : 0),
+          color: "#f1e4cc", textShadow: "0 1px 2px rgba(0,0,0,0.9)",
+        }}>
+          {card.name}
+        </span>
+        <span style={{
+          flex: "none", paddingRight: 4,
+          fontFamily: "'Cinzel',serif", fontWeight: 700, fontSize: fine ? 7 : 8, lineHeight: 1,
+          // Bronze éclairci : la teinte pleine manquait de contraste sur le fond sombre.
+          color: "#f3c98a",
+        }}>
+          +{atk}/+{pv}
+        </span>
+        {croix}
+        {lectureEnGrand}
+      </motion.div>
+    );
+  }
+
+  // ── LIBRE : carte étroite dans la rangée ──────────────────────────────────
   return (
     <motion.div
       layout
       data-instance-id={item.instanceId}
       initial={{ opacity: 0, scale: 0.8 }}
-      animate={{
-        opacity: 1,
-        scale: isEquipping ? 1.06 : 1,
-      }}
+      animate={{ opacity: 1, scale: isEquipping ? 1.05 : 1 }}
       exit={{ opacity: 0, scale: 0.8 }}
       transition={SPRINGS.boardSettle}
-      {...appuiLong.handlers}
-      onClick={() => {
-        // Le tap synthétisé après un appui long ne doit ni cibler ni équiper.
-        if (appuiLong.consume()) return;
-        if (ciblable) onTarget?.();
-        else if (cliquable) onEquip?.();
-      }}
-      onMouseLeave={() => { if (arme) { setArme(false); if (minuteur.current) clearTimeout(minuteur.current); } }}
-      title={
-        ciblable ? `${card.name}\nClic : cibler cet objet`
-        : isOwn
-          ? `${card.name}${bearerName ? ` — porté par ${bearerName}` : ""}\n`
-            + `Clic : ${equipe ? "déplacer" : "équiper"} (${cout} mana)\n`
-            + `Croix : sacrifier (gratuit, libère la place)`
-          : card.name
-      }
-      className="relative shrink-0 rounded-md overflow-hidden select-none group"
+      {...gestes}
+      title={titre}
+      className="relative shrink-0 overflow-hidden select-none group"
       style={{
         ...LONG_PRESS_RESET_STYLE,
-        width: 52,
-        height: 72,
+        width: OBJET_LIBRE_L, height: OBJET_LIBRE_H, zoom: OBJET_ZOOM, borderRadius: 8,
         cursor: cliquable ? "pointer" : "default",
-        // Bordure bronze, plus marquée quand l'objet sert déjà : d'un coup d'œil
-        // on distingue l'objet AU TRAVAIL de celui qui attend un porteur.
-        border: `1px solid ${equipe ? OBJET_TEINTE : `rgba(${OBJET_RGB},0.45)`}`,
-        boxShadow: ciblable
-          // Même rouge que le halo de cible d'une créature.
-          ? "0 0 0 2px #e74c3c, 0 0 14px rgba(231,76,60,0.8)"
-          : isEquipping
-          ? `0 0 0 2px ${OBJET_TEINTE}, 0 0 14px rgba(${OBJET_RGB},0.8)`
-          : equipe ? `0 0 8px rgba(${OBJET_RGB},0.35)` : "none",
+        border: `2px solid ${OBJET_TEINTE}`,
+        boxShadow: halo,
         background: "#12100c",
-        opacity: equipe ? 1 : 0.92,
       }}
     >
       {card.image_url && (
-        <Image
-          src={card.image_url}
-          alt={card.name}
-          fill
-          sizes="52px"
-          className="object-cover"
-          style={{ opacity: 0.55 }}
-        />
+        <Image src={card.image_url} alt={card.name} fill sizes="110px" className="object-cover" />
       )}
 
       {/* Coût d'ÉQUIPEMENT, en haut à gauche. Ce n'est PAS le coût de mana de la
@@ -149,100 +247,40 @@ function BoardItem({
       <div
         className="absolute top-0 left-0 flex items-center justify-center font-bold"
         style={{
-          minWidth: 16, height: 16, padding: "0 3px",
+          minWidth: 22, height: 18, padding: "0 4px",
           background: OBJET_TEINTE, color: "#1a1208",
-          fontSize: 10, borderBottomRightRadius: 5,
+          fontSize: 11, borderBottomRightRadius: 6,
           fontFamily: "'Cinzel',serif",
         }}
       >
         {OBJET_GLYPHE}{cout}
       </div>
 
-      {/* Bonus conféré. Masqué s'il est nul : un objet de pures capacités ne
-          doit pas afficher un « 0/0 » qui ne veut rien dire. */}
-      {/* Coût d'ÉQUIPEMENT — sur la vignette, pas seulement dans l'infobulle :
-          un écran tactile n'a pas de survol, et c'est le prix du clic. */}
+      {/* Pied : nom puis bonus, sur un dégradé pour rester lisibles sur
+          l'illustration. Bonus TOUJOURS affiché, zéros compris : « +0/+1 » dit
+          ce que l'objet donne. */}
       <div
-        className="absolute top-0 left-0 font-bold"
+        className="absolute inset-x-0 bottom-0 text-center"
         style={{
-          padding: "0 3px", background: "rgba(0,0,0,0.78)",
-          color: OBJET_TEINTE, fontSize: 9, borderBottomRightRadius: 5,
+          padding: "14px 3px 4px",
+          background: "linear-gradient(0deg, rgba(10,8,5,0.95) 0%, rgba(10,8,5,0.8) 55%, transparent 100%)",
           fontFamily: "'Cinzel',serif",
         }}
       >
-        ⚒{cout}
-      </div>
-
-      {/* Bonus TOUJOURS affiché, zéros compris : « +0/+1 » dit ce que l'objet
-          donne, là où une vignette nue laisserait croire qu'il ne donne rien. */}
-      {(
-        <div
-          className="absolute bottom-0 right-0 font-bold"
-          style={{
-            padding: "0 3px", background: "rgba(0,0,0,0.78)",
-            color: OBJET_TEINTE, fontSize: 9, borderTopLeftRadius: 5,
-            fontFamily: "'Cinzel',serif",
-          }}
-        >
+        <div style={{
+          fontSize: 9 * titleFontScale(card.name, { charsPerLine: 11, maxLines: 2 }),
+          lineHeight: 1.1, color: "#f1e4cc", fontWeight: 700,
+          textShadow: "0 1px 3px rgba(0,0,0,0.95)",
+        }}>
+          {card.name}
+        </div>
+        <div style={{ marginTop: 2, fontSize: 11, fontWeight: 700, color: OBJET_TEINTE }}>
           +{atk}/+{pv}
         </div>
-      )}
-
-      <div
-        className="absolute left-0 right-0 text-center px-0.5"
-        style={{
-          bottom: 11,
-          fontSize: 7 * titleFontScale(card.name, { charsPerLine: 9, maxLines: 2 }),
-          lineHeight: 1.05,
-          color: "#e8dcc8",
-          textShadow: "0 1px 3px rgba(0,0,0,0.95)",
-          fontFamily: "'Cinzel',serif",
-        }}
-      >
-        {card.name}
       </div>
 
-      {/* SACRIFICE — croix au survol, en deux temps.
-          Visible d'office sur un pointeur GROSSIER : un écran tactile n'a pas
-          de survol, et une commande qui ne se révèle qu'au survol y serait
-          purement et simplement absente. */}
-      {isOwn && canSacrifice && onSacrifice && (
-        <button
-          onClick={cliquerCroix}
-          title={arme ? "Confirmer le sacrifice" : "Sacrifier cet objet (gratuit, libère la place)"}
-          className={grossierPointeur || arme ? "" : "opacity-0 group-hover:opacity-100"}
-          style={{
-            position: "absolute", top: 0, right: 0, zIndex: 4,
-            padding: arme ? "0 4px" : "0 3px",
-            height: 14, lineHeight: "14px",
-            border: "none", borderBottomLeftRadius: 5, cursor: "pointer",
-            background: arme ? "#b03030" : "rgba(0,0,0,0.72)",
-            color: arme ? "#fff" : "#e8dcc8",
-            fontSize: arme ? 8 : 10,
-            fontFamily: "'Cinzel',serif", fontWeight: 700,
-            transition: "opacity 0.12s",
-          }}
-        >
-          {arme ? "Sûr ?" : "×"}
-        </button>
-      )}
-
-      {lecture && (
-        <CardPeek
-          card={card}
-          caption={bearerName ? `Porté par ${bearerName}` : undefined}
-          onClose={() => setLecture(false)}
-        />
-      )}
-
-      {/* Objet LIBRE : un liseré discret rappelle qu'il ne sert à rien tant
-          qu'aucune créature ne le porte — et qu'il mange pourtant une place. */}
-      {!equipe && (
-        <div
-          className="absolute inset-x-0 top-0 h-0.5"
-          style={{ background: `rgba(${OBJET_RGB},0.55)` }}
-        />
-      )}
+      {croix}
+      {lectureEnGrand}
     </motion.div>
   );
 }

@@ -14,8 +14,11 @@
 //   ?historique=7               vignettes dans la bande d'historique (défaut : 3)
 //   ?image=<url>                illustration du plateau à essayer
 //   ?tactile=1                  simule un pointeur grossier (téléphone, tablette)
-//   ?modale=selection|divination|mulligan   ouvre la modale par-dessus le plateau
+//   ?modale=selection|divination|mulligan|cimetiere|action   ouvre la modale par-dessus le plateau
+//                               (cimetiere : une unité à Exhumation 3 + Rappel 2 en cours de pose, 16 cartes)
 //   ?large=<url>                sa version 21:9 (centre identique à ?image)
+//   ?objets=1 [&illus=<url>]    objets sur les deux rangées : une créature à un objet, une à
+//                               deux objets, un objet libre — pour régler languettes et cartes étroites
 //   ?renvoi=1                   l'ADVERSAIRE a la main et tient une unité « renvoie toutes
 //                               les unités en main » ; la jouer depuis la console :
 //                               __banc.jouerRenvoi()
@@ -66,6 +69,27 @@ export default function BoardLab() {
       if (b) { b.isPlagued = true; b.isPoisoned = true; }
       if (c) { c.isPlagued = true; c.isPoisoned = true; c.isParalyzed = true; }
     }
+    // `?objets=1` : les trois cas d'affichage d'un objet, chez les deux joueurs.
+    if (q.get("objets")) {
+      const objet = (name: string, atk: number, pv: number, image?: string) =>
+        mkInstance(mkCard({
+          name, card_type: "item", mana_cost: 2, attack: atk, health: pv, equip_cost: 1,
+          faction: "Mercenaires", rarity: "Commune", image_url: image ?? null,
+        } as unknown as Parameters<typeof mkCard>[0]));
+      for (const joueur of [moi, adversaire]) {
+        const [a, b] = joueur.board;
+        const liste = [
+          objet("Bouclier de chêne", 0, 2, q.get("illus") ?? undefined),
+          objet("Épée du veilleur", 2, 0, q.get("illus") ?? undefined),
+          objet("Heaume des anciens rois", 1, 1, q.get("illus") ?? undefined),
+          objet("Lanterne des brumes", 0, 1, q.get("illus") ?? undefined),
+        ];
+        if (a) liste[0].equippedToInstanceId = a.instanceId;
+        if (b) { liste[1].equippedToInstanceId = b.instanceId; liste[2].equippedToInstanceId = b.instanceId; }
+        joueur.items = liste;
+      }
+      moi.mana = moi.maxMana = 10;
+    }
     for (let i = 0; i < main; i++) moi.hand.push(unite(i + 40, 1 + (i % 6)));
     for (let i = 0; i < 5; i++) adversaire.hand.push(unite(i + 60, 2));
     for (let i = 0; i < 30; i++) {
@@ -92,6 +116,18 @@ export default function BoardLab() {
       etat.mulliganReady = [false, false];
       moi.hand.length = Math.min(moi.hand.length, 4);
     }
+    // Fenêtre du CIMETIÈRE : une unité à Exhumation + Rappel en cours de pose,
+    // devant 16 cartes — le cas qui a motivé le bandeau d'effet.
+    let poseAuCimetiere: string | null = null;
+    if (modale === "cimetiere") {
+      const fossoyeur = mkInstance(mkCard({
+        name: "Héritière des tombes", mana_cost: 4, attack: 3, health: 3, faction: "Mercenaires", rarity: "Commune",
+        keywords: ["rappel", "exhumation"], keyword_instances: [{ id: "rappel", x: 2 }, { id: "exhumation", x: 3 }],
+      } as unknown as Parameters<typeof mkCard>[0]));
+      moi.hand.push(fossoyeur);
+      for (let i = 0; i < 16; i++) moi.graveyard.push(unite(i + 600, 1 + (i % 3)));
+      poseAuCimetiere = fossoyeur.instanceId;
+    }
     const historique = borne("historique", 3, 7);
 
     useGameStore.setState({
@@ -110,7 +146,21 @@ export default function BoardLab() {
         ? { targetingMode: "selection" as const, selectionCards: [0, 1, 2].map((i) => unite(i + 400, 2 + i).card) }
         : modale === "divination"
           ? { targetingMode: "divination" as const, divinationCards: [0, 1, 2].map((i) => unite(i + 500, 2 + i)) }
-          : {}),
+          : poseAuCimetiere
+            ? { targetingMode: "graveyard" as const, selectedCardInstanceId: poseAuCimetiere, validTargets: moi.graveyard.map((c) => c.instanceId) }
+            : modale === "action"
+              // Annonce d'une ACTION à capacité d'action + effet composé : les
+              // deux doivent se lire sur la carte montrée.
+              ? { spellCastEvent: { spellName: "Conseil d'essai", effectText: "", timestamp: Date.now(), card: mkCard({
+                  name: "Conseil d'essai", mana_cost: 8, faction: "Elfes", rarity: "Commune", card_type: "spell", keywords: [],
+                  spell_keywords: [{ id: "afflux", amount: 8 }],
+                  capabilities: [
+                    { uid: "sk_0", params: { x: 8 }, targets: [], trigger: "spell_resolution", abilityId: "afflux", effectKind: "immediate" },
+                    { uid: "cx_0", trigger: "spell_resolution", abilityId: "_composed", effectKind: "immediate", position: 0,
+                      composed: { pool: { race: "Hommes-Arbres" }, content: "selection", magnitude: { x: 10, randomX: true } } },
+                  ],
+                } as unknown as Parameters<typeof mkCard>[0]) } }
+              : {}),
       boardImageUrl: q.get("image"),
       boardImageWideUrl: q.get("large"),
     });

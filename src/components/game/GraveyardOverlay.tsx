@@ -104,6 +104,8 @@ export default function GraveyardOverlay({
   return (
     <div
       className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-8"
+      // Sous le bandeau d'effet du haut de l'écran, quand il y en a un.
+      style={{ paddingTop: "calc(2rem + var(--am-bandeau-choix, 0px))" }}
       // Clic sur le fond (hors du panneau) : ferme l'aperçu s'il y en a un,
       // sinon ferme l'overlay. `e.target === e.currentTarget` isole le fond des
       // clics remontés depuis le panneau.
@@ -114,7 +116,8 @@ export default function GraveyardOverlay({
       }}
     >
       <div
-        className="bg-secondary rounded-xl border border-card-border max-w-4xl w-full max-h-[80vh] flex flex-col"
+        className="bg-secondary rounded-xl border border-card-border max-w-6xl w-full flex flex-col"
+        style={{ maxHeight: "calc(80vh - var(--am-bandeau-choix, 0px))" }}
         // Clic dans le panneau mais hors d'une carte (marges, en-tête, vide
         // sous la grille) : referme l'aperçu. Les cartes stoppent la
         // propagation pour ne pas annuler le tap qui vient de l'ouvrir.
@@ -161,13 +164,17 @@ export default function GraveyardOverlay({
         )}
 
         {/* Cards */}
-        <div className="flex-1 overflow-y-auto p-4">
+        <div className="flex-1 overflow-y-auto overflow-x-hidden p-4">
           {cards.length === 0 ? (
             <p className="text-center text-foreground/30 py-8">
               {t('graveyard_empty')}
             </p>
           ) : (
-            <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-3">
+            // Colonnes à la largeur RÉELLE d'une carte (180 px) : la grille en
+            // paliers (3 à 6 colonnes) donnait des cases de 134 px, sur
+            // lesquelles chaque carte débordait chez sa voisine — et la
+            // dernière hors de la fenêtre, d'où un défilement horizontal.
+            <div className="grid gap-3 justify-center" style={{ gridTemplateColumns: "repeat(auto-fill, 180px)" }}>
               {cards.map((cardInstance, i) => {
                 const isSelectable = selectableInstanceIds?.includes(cardInstance.instanceId);
                 const isPicked = highlightedInstanceIds?.includes(cardInstance.instanceId);

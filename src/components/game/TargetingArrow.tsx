@@ -42,7 +42,10 @@ export default function TargetingArrow({
 
   // Pas de flèche pendant la désignation d'un COÛT : on y choisit des cartes à
   // payer, pas une cible — le bandeau d'étape dit quoi faire.
-  const isActive = targetingMode !== "none" && targetingMode !== "cost_payment" && sourceInstanceId !== null;
+  // Ni dans une FENÊTRE (cimetière, deck, Sélection) : on y clique une carte,
+  // on ne vise rien, et la flèche se dessinait par-dessus la fenêtre.
+  const SANS_FLECHE = ["none", "cost_payment", "graveyard", "divination", "selection"];
+  const isActive = !SANS_FLECHE.includes(targetingMode) && sourceInstanceId !== null;
 
   useEffect(() => {
     setMounted(true);

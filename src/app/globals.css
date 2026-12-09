@@ -709,3 +709,13 @@ html:lang(ar) body :not(svg, svg *) {
   .am-auction-detail { grid-template-columns: minmax(0, 1fr); }
   .am-auction-detail-panneau { position: static; }
 }
+
+/* Colonne du chrono et du bouton « Fin de tour » : elle flotte au-dessus de la
+   main (z-42 contre z-41) pour rester cliquable quand la main est pleine. Tant
+   qu'un descriptif de carte est ouvert (DetailEnJeu pose l'attribut sur
+   <body>), elle passe derrière : sinon elle mordait sur le texte de la carte
+   consultée. Elle reste visible et cliquable partout où la carte ne la couvre
+   pas. */
+body[data-am-detail-carte] .am-colonne-tour {
+  z-index: 0;
+}

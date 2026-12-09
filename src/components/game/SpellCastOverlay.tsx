@@ -27,6 +27,10 @@ import { useCardText } from "./CardTextProvider";
 import CompagnonsNames from "@/components/cards/CompagnonsNames";
 import TokenNames from "@/components/cards/TokenNames";
 import { tokenCardsForKeyword, tokenCardsForComposed } from "@/lib/game/token-preview";
+import ComposedMarker from "@/components/cards/ComposedMarker";
+import { composedCapsOf, composedIcon, composedTriggerMode } from "@/lib/game/composed-display";
+import { composedDisplayOrder, grantedKeywordDisplayOrder, keywordDisplayOrder, spellKeywordDisplayOrder } from "@/lib/game/composed-position";
+import { designatedCardIds } from "@/lib/game/tuteur";
 
 interface SpellCastOverlayProps {
   event: SpellCastEvent | null;
@@ -361,6 +365,12 @@ export default function SpellCastOverlay({ event, onComplete }: SpellCastOverlay
                 {/* Spacer pushes the text description toward the bottom so the middle of the card stays visible */}
                 <div style={{ flex: 1 }} />
 
+                {/* Les trois listes (capacités, capacités d'action, effets
+                    composés) partagent UN conteneur en colonne, chaque ligne
+                    à son rang d'auteur — comme au verso de la carte. Sans la
+                    troisième, une action ne montrait qu'une partie de ses
+                    effets. */}
+                <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
                 {/* Keyword details */}
                 {card.keywords && card.keywords.length > 0 && (() => {
                   // Passe par buildKeywordDisplayEntries (comme les autres surfaces)
@@ -370,7 +380,7 @@ export default function SpellCastOverlay({ event, onComplete }: SpellCastOverlay
                     .filter((e) => !isCreatureKwShadowedBySpell(e.kw, card.spell_keywords));
                   if (entries.length === 0) return null;
                   return (
-                  <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
+                  <div style={{ display: "contents" }}>
                     {entries.map((entry, idx) => {
                       const { kw, instance } = entry;
                       const x = entry.x ?? (xVals as Record<string, number>)[kw];
@@ -383,7 +393,7 @@ export default function SpellCastOverlay({ event, onComplete }: SpellCastOverlay
                       const grantScope = instance?.grantScope ?? "target";
                       const grantNote = grantScope === "all_allies" ? t('spell_grant_all_allies') : t('spell_grant_target');
                       return (
-                        <div key={`${kw}-${entry.instanceIdx ?? `legacy-${idx}`}`} style={{ display: "flex", alignItems: "flex-start", gap: 6 }}>
+                        <div key={`${kw}-${entry.instanceIdx ?? `legacy-${idx}`}`} style={{ order: card.card_type === "creature" ? keywordDisplayOrder(card, kw) : grantedKeywordDisplayOrder(card, kw), display: "flex", alignItems: "flex-start", gap: 6 }}>
                           <span style={{ flexShrink: 0 }}>
                             <KeywordIcon symbol={KEYWORD_SYMBOLS[kw] || "✦"} size={16} keyword={kw} singulier={entry.singulier} />
                           </span>
@@ -408,12 +418,12 @@ export default function SpellCastOverlay({ event, onComplete }: SpellCastOverlay
 
                 {/* Spell keyword details */}
                 {card.spell_keywords && card.spell_keywords.length > 0 && (
-                  <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
+                  <div style={{ display: "contents" }}>
                     {card.spell_keywords.map((spellKw, i) => {
                       const label = vocab.spellKeywordLabel(spellKw);
                       const desc = vocab.spellKeywordDesc(spellKw, card, tokenTemplates);
                       return (
-                        <div key={`sk_${i}`} style={{ display: "flex", alignItems: "flex-start", gap: 6 }}>
+                        <div key={`sk_${i}`} style={{ order: spellKeywordDisplayOrder(i), display: "flex", alignItems: "flex-start", gap: 6 }}>
                           <span style={{ flexShrink: 0 }}>
                             <KeywordIcon symbol={SPELL_KEYWORD_SYMBOLS[spellKw.id] || "✦"} size={16} keyword={`spell_${spellKw.id}`} mode={spellKw.delay ? "delay" : "spell"} singulier={spellKw.singulier} />
                           </span>
@@ -431,6 +441,35 @@ export default function SpellCastOverlay({ event, onComplete }: SpellCastOverlay
                     })}
                   </div>
                 )}
+
+                {/* Effets composés */}
+                {composedCapsOf(card.capabilities).length > 0 && (
+                  <div style={{ display: "contents" }}>
+                    {composedCapsOf(card.capabilities).map((cap, i) => {
+                      const ic = composedIcon(cap);
+                      const cmode = composedTriggerMode(cap);
+                      const nm = vocab.composedName(cap);
+                      const badge = vocab.composedBadge(cap);
+                      return (
+                        <div key={`cx_${i}`} style={{ order: composedDisplayOrder(cap), display: "flex", alignItems: "flex-start", gap: 6 }}>
+                          <span style={{ position: "relative", flexShrink: 0, display: "inline-flex", lineHeight: 0 }}>
+                            <KeywordIcon symbol={ic.symbol} size={16} keyword={ic.keyword} mode={cmode} singulier={cap.singulier} />
+                            <ComposedMarker mode={cmode} size={8} />
+                          </span>
+                          <div>
+                            {nm && <div style={{ fontSize: "0.8rem", color: keywordModeColor(cmode) ?? accentColor, fontWeight: 700, textShadow: "0 1px 2px rgba(0,0,0,0.9)" }}>{nm}{badge ? <span style={{ color: badge.color }}> ({badge.label})</span> : null}</div>}
+                            <div style={{ fontSize: "0.7rem", color: "#eee", lineHeight: 1.35, fontFamily: "'Crimson Text', serif", textShadow: "0 1px 2px rgba(0,0,0,0.9)" }}>
+                              {vocab.composedDesc(cap, tokenTemplates)}
+                            </div>
+                            <TokenNames cards={tokenCardsForComposed(cap.composed, tokenTemplates)} scale={0.95} />
+                            {designatedCardIds(cap.composed).length > 0 && <CompagnonsNames ids={designatedCardIds(cap.composed)} icon={cap.composed?.content === "tuteur" ? "🎓" : cap.composed?.content === "transformation" ? "🦋" : "📣"} scale={0.95} />}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+                </div>
 
                 {/* Effect text */}
                 {cleaned && (
