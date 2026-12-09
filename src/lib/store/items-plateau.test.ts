@@ -178,13 +178,20 @@ describe("Le sacrifice ne doit PAS être à portée de réflexe", () => {
   const SRC = fs.readFileSync(
     path.join(process.cwd(), "src/components/game/BoardItem.tsx"), "utf8");
 
-  it("aucun clic droit sur la vignette d'objet", () => {
+  it("le clic droit ne fait que LIRE l'objet, jamais le sacrifier", () => {
     // Le sacrifice y était, et c'était une faute : le clic droit a déjà deux
     // sens dans le jeu — annuler un ciblage (GameBoard) et afficher le détail
     // d'une carte (GameCard). Un joueur qui armait l'équipement puis se ravisait
     // faisait clic droit pour annuler, curseur encore sur l'objet, et le
     // détruisait. Irréversible, gratuit, sans confirmation. Signalé en partie.
-    expect(SRC).not.toContain("onContextMenu");
+    //
+    // Le clic droit est revenu depuis, pour son second sens seulement : ouvrir
+    // le descriptif, comme sur une unité. Le sacrifice ne part que de la croix.
+    const clicDroit = SRC.slice(SRC.indexOf("onContextMenu:"), SRC.indexOf("onMouseLeave:"));
+    expect(clicDroit).toContain("setLecture(true)");
+    expect(clicDroit).not.toContain("onSacrifice");
+    expect(clicDroit).not.toContain("onEquip");
+    expect(SRC.match(/onSacrifice\?\.\(\)/g)).toHaveLength(1);
   });
 
   it("le sacrifice se confirme en DEUX temps", () => {

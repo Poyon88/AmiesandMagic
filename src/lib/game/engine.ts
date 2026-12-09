@@ -4525,11 +4525,26 @@ export function recalculateAuras(player: PlayerState, opponent: PlayerState) {
         if (!avaitDeja) (porteur.itemGrantedKeywords ??= []).push(idPose);
         // `applyGrantedKeyword` reconstruit le tableau en conservant l'identité
         // des anciennes entrées : ce qui n'y était pas vient d'être posé.
+        const liees = slot.instance?.linkedCardIds;
+        let posee = false;
         for (const inst of porteur.card.keyword_instances ?? []) {
           if (instancesAvant.includes(inst)) continue;
+          posee = true;
           (porteur.itemGrantedInstances ??= []).push({
             id: inst.id as unknown as string, mode: inst.mode,
           });
+        }
+        // CARTES LIÉES (Tuteur, Compagnons, Transformation) : la désignation
+        // vit sur l'instance de l'objet et doit suivre le don. Sans elle le
+        // porteur héritait d'un Tuteur VIDE, muet à chaque déclenchement. Carte
+        // recopiée plutôt que mutée : la lecture des capacités est mémoïsée par
+        // identité de carte.
+        if (posee && liees?.length) {
+          porteur.card = {
+            ...porteur.card,
+            keyword_instances: (porteur.card.keyword_instances ?? []).map((inst) =>
+              instancesAvant.includes(inst) ? inst : { ...inst, linkedCardIds: [...liees] }),
+          };
         }
       }
 

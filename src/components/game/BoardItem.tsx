@@ -11,6 +11,7 @@ import { titleFontScale } from "@/lib/game/card-title";
 import useCoarsePointer from "@/hooks/useCoarsePointer";
 import useLongPress, { LONG_PRESS_RESET_STYLE } from "@/hooks/useLongPress";
 import CardPeek from "./CardPeek";
+import { useGameStore } from "@/lib/store/gameStore";
 
 interface BoardItemProps {
   item: CardInstance;
@@ -87,6 +88,9 @@ function BoardItem({
   // survol — jamais sur un écran tactile. Un appui long l'ouvre en grand.
   const [lecture, setLecture] = useState(false);
   const appuiLong = useLongPress(() => setLecture(true));
+  // Un ciblage est en cours : le clic droit y veut dire « annuler » (GameBoard),
+  // il ne doit pas ouvrir en plus le descriptif.
+  const ciblageEnCours = useGameStore((s) => s.targetingMode !== "none");
   useEffect(() => () => { if (minuteur.current) clearTimeout(minuteur.current); }, []);
 
   const cliquerCroix = useCallback((e: React.MouseEvent) => {
@@ -110,8 +114,9 @@ function BoardItem({
     : isOwn
       ? `${card.name}${bearerName ? ` — porté par ${bearerName}` : ""} · +${atk}/+${pv}\n`
         + `Clic : ${equipe ? "déplacer" : "équiper"} (${cout} mana)\n`
-        + `Croix : sacrifier (gratuit, libère la place)`
-      : `${card.name}${bearerName ? ` — porté par ${bearerName}` : ""} · +${atk}/+${pv}`;
+        + `Croix : sacrifier (gratuit, libère la place)\n`
+        + `Clic droit : descriptif`
+      : `${card.name}${bearerName ? ` — porté par ${bearerName}` : ""} · +${atk}/+${pv}\nClic : descriptif`;
   const halo = ciblable
     // Même rouge que le halo de cible d'une créature.
     ? "0 0 0 2px #e74c3c, 0 0 14px rgba(231,76,60,0.8)"
@@ -128,6 +133,17 @@ function BoardItem({
       if (appuiLong.consume()) return;
       if (ciblable) onTarget?.();
       else if (cliquable) onEquip?.();
+      // Rien à faire de ce clic (objet adverse, tour de l'autre, mana court) :
+      // il ouvre le descriptif plutôt que de rester muet.
+      else if (!ciblageEnCours) setLecture(true);
+    },
+    // DESCRIPTIF au clic droit, comme pour une unité. Ce geste ne fait QUE
+    // lire : la destruction de l'objet reste derrière la croix à confirmer.
+    onContextMenu: (e: React.MouseEvent) => {
+      if (ciblageEnCours) return;
+      e.preventDefault();
+      e.stopPropagation();
+      setLecture(true);
     },
     onMouseLeave: () => { if (arme) { setArme(false); if (minuteur.current) clearTimeout(minuteur.current); } },
   };
