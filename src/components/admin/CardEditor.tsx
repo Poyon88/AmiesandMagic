@@ -117,6 +117,7 @@ interface DbCard {
   entraide_race: string | null;
   set_id: number | null;
   discoverable?: boolean | null;
+  deckable?: boolean | null;
   status?: CardStatus | null;
   status_reason?: string | null;
   status_changed_at?: string | null;
@@ -268,6 +269,8 @@ export default function CardEditor() {
   const [statusDraft, setStatusDraft] = useState<CardStatus>("draft");
   const [statusReasonDraft, setStatusReasonDraft] = useState("");
   const [statusImpact, setStatusImpact] = useState<{ decks: number; exemplairesDetenus: number; dons: number } | null>(null);
+  // Hors deck : ce que la case toucherait sur une carte déjà en circulation.
+  const [horsDeckImpact, setHorsDeckImpact] = useState<{ decks: number; exemplairesDetenus: number; dons: number } | null>(null);
   const [statusSaving, setStatusSaving] = useState(false);
 
   // View
@@ -479,6 +482,7 @@ export default function CardEditor() {
     setStatusDraft(cardStatusOf(card));
     setStatusReasonDraft(card.status_reason ?? "");
     setStatusImpact(null);
+    setHorsDeckImpact(null);
 
     // Parse X values from effect_text suffix like [Riposte 2, Carnage 3]
     const xMatch = (card.effect_text || "").match(/\[([^\]]+)\]$/);
@@ -606,6 +610,7 @@ export default function CardEditor() {
       // `?? true` : les cartes d'avant la colonne remontent `undefined` et
       // doivent rester découvrables, pas basculer en « non » par accident.
       discoverable: card.discoverable ?? true,
+      deckable: card.deckable ?? true,
       card_year: card.card_year,
       card_month: card.card_month,
       life_cost: card.life_cost ?? 0,
@@ -950,6 +955,7 @@ export default function CardEditor() {
         entraide_race: activeKeywords.includes("entraide") ? (editFields.entraide_race || null) : null,
         set_id: editFields.set_id || null,
         discoverable: editFields.discoverable ?? true,
+        deckable: (editFields.deckable as boolean | null | undefined) ?? true,
         card_year: editFields.card_year || null,
         card_month: editFields.card_month || null,
         life_cost: (editFields.life_cost as number) || 0,
@@ -1058,6 +1064,7 @@ export default function CardEditor() {
           rarity: editFields.rarity || null,
           set_id: editFields.set_id || null,
           discoverable: editFields.discoverable ?? true,
+          deckable: (editFields.deckable as boolean | null | undefined) ?? true,
         },
         updateId: cardId,
         partial: true,
@@ -1868,6 +1875,50 @@ export default function CardEditor() {
                 Invocation X, Concentration…). Elle reste collectionnable, jouable en
                 deck et piochable.
               </div>
+            </div>
+
+            {/* Hors deck — plus fort que « non découvrable » : la carte ne va
+                dans aucun deck, aucune collection, aucun tirage. Elle n'existe
+                en partie que désignée par une autre carte. */}
+            <div style={{ marginBottom: 8 }}>
+              <label style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer" }}>
+                <input
+                  type="checkbox"
+                  checked={editFields.deckable === false}
+                  onChange={e => {
+                    updateField("deckable", !e.target.checked);
+                    setHorsDeckImpact(null);
+                    // Carte déjà en circulation : dire ce que la case va toucher.
+                    if (e.target.checked && selectedCard) {
+                      fetch(`/api/cards/status-impact?id=${selectedCard.id}`)
+                        .then(r => (r.ok ? r.json() : null))
+                        .then(d => { if (d) setHorsDeckImpact(d); })
+                        .catch(() => { /* information seulement */ });
+                    }
+                  }}
+                  style={{ cursor: "pointer" }}
+                />
+                <span style={{
+                  fontSize: 10, fontFamily: "'Cinzel',serif", fontWeight: 700,
+                  color: editFields.deckable === false ? "#c0392b" : "#2e7d32",
+                }}>
+                  {editFields.deckable === false ? "Hors deck (O)" : "Hors deck (N)"}
+                </span>
+              </label>
+              <div style={{ fontSize: 8, color: "#888", marginTop: 3, lineHeight: 1.5 }}>
+                Cochée, la carte ne se met dans AUCUN deck (admin et testeur compris),
+                n&apos;apparaît pas dans la collection, ne sort d&apos;aucun tirage, ni de la
+                forge d&apos;essence, ni aux enchères. Elle n&apos;arrive en partie que désignée
+                par une autre carte (Invocation désignée, Tuteur, Transformation, Compagnons).
+              </div>
+              {editFields.deckable === false && horsDeckImpact
+                && (horsDeckImpact.decks > 0 || horsDeckImpact.exemplairesDetenus > 0 || horsDeckImpact.dons > 0) && (
+                <div style={{ fontSize: 9, color: "#8a5a00", background: "#fff6e0", border: "1px solid #f0d58a", borderRadius: 4, padding: "4px 6px", marginTop: 4, lineHeight: 1.5 }}>
+                  Déjà en circulation : présente dans {horsDeckImpact.decks} ligne(s) de deck,
+                  {" "}{horsDeckImpact.exemplairesDetenus} exemplaire(s) détenu(s), {horsDeckImpact.dons} don(s).
+                  Ces decks deviendront invalides (ils restent intacts) et la carte disparaîtra des collections.
+                </div>
+              )}
             </div>
 
             {/* Generate prints button */}

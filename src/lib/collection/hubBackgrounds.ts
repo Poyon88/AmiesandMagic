@@ -75,7 +75,7 @@ export async function getHubBgCandidates(
   ] = await Promise.all([
     // Paginé : sinon le fond du hub tire au sort dans un catalogue tronqué.
     fetchAllRows(
-      (from, to) => supabase.from("cards").select("id, rarity, image_url, set_id").order("id").range(from, to),
+      (from, to) => supabase.from("cards").select("id, rarity, image_url, set_id").eq("deckable", true).order("id").range(from, to),
       { label: "Lecture du catalogue" },
     ).then((data) => ({ data })),
     supabase.from("user_collections").select("card_id").eq("user_id", userId),

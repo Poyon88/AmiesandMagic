@@ -278,7 +278,7 @@ export async function POST(request: Request) {
   const cardIds = items.map((i) => i.card_id).filter((id): id is number => id != null);
   if (cardIds.length > 0) {
     const { data: rarityRows } = await supabase
-      .from('cards').select('id, rarity, status').in('id', cardIds);
+      .from('cards').select('id, rarity, status, deckable').in('id', cardIds);
     // Statut : une carte EXCLUE ne reviendra jamais, on ne vend pas une carte
     // morte ; un BROUILLON n'est pas encore public. Une RETIRÉE reste vendable
     // (elle reviendra). Les enchères déjà ouvertes vont à leur terme.
@@ -286,6 +286,14 @@ export async function POST(request: Request) {
     if (bloquees.length > 0) {
       return NextResponse.json(
         { error: 'Une carte exclue du jeu ou en brouillon ne peut pas être mise aux enchères.' },
+        { status: 400 },
+      );
+    }
+    // Hors deck : la carte ne se possède pas, elle n'arrive en partie que
+    // désignée par une autre.
+    if ((rarityRows ?? []).some((r) => r.deckable === false)) {
+      return NextResponse.json(
+        { error: 'Une carte hors deck ne peut pas être mise aux enchères.' },
         { status: 400 },
       );
     }

@@ -376,10 +376,14 @@ export default function GamePage() {
             else console.warn("[match] Compagnons : chargement des cartes liées en échec :", res.status);
           }
           linkedRows.sort((a, b) => a.id - b.id);
-          // Pas d'excludeSpecialSets ni d'onlyPlayable ici : une carte liée est
-          // une désignation EXPLICITE de l'auteur, pas un tirage — elle doit se
-          // résoudre même hors des pools aléatoires.
-          factionCards.push(...linkedRows);
+          // Aucun filtre ici : une carte liée est une désignation EXPLICITE de
+          // l'auteur, pas un tirage — elle doit se résoudre même hors des
+          // viviers. Mais elle est rangée À PART (linkedCardPool) et non dans
+          // factionCards, où Sélection, Faveur ou Invocation X pourraient la
+          // tirer — une carte hors deck ne doit arriver que désignée.
+          useGameStore.getState().setLinkedCardPool(linkedRows);
+        } else {
+          useGameStore.getState().setLinkedCardPool([]);
         }
 
         // Determine which board the match uses: the second player's deck board,
@@ -545,6 +549,7 @@ export default function GamePage() {
                     tokenTemplates: local.tokenTemplates,
                     machineTemplates: local.machineTemplates,
                     mutationPool: local.mutationPool,
+                    linkedCardPool: local.linkedCardPool,
                   });
                   lastSeqRef.current = snapSeq;
                 }
@@ -627,6 +632,7 @@ export default function GamePage() {
                   tokenTemplates: local.tokenTemplates,
                   machineTemplates: local.machineTemplates,
                   mutationPool: local.mutationPool,
+                  linkedCardPool: local.linkedCardPool,
                 });
                 console.warn("[match] checkpoint mismatch — adopted authoritative snapshot", { seq: cur.seq });
               }
@@ -863,8 +869,8 @@ export default function GamePage() {
     (seq: number) => {
       const gs = useGameStore.getState().gameState;
       if (!gs) return;
-      const { factionCardPool: _f, allSpellsPool: _a, tokenTemplates: _t, machineTemplates: _m, mutationPool: _mu, ...lean } = gs;
-      void _f; void _a; void _t; void _m; void _mu;
+      const { factionCardPool: _f, allSpellsPool: _a, tokenTemplates: _t, machineTemplates: _m, mutationPool: _mu, linkedCardPool: _l, ...lean } = gs;
+      void _f; void _a; void _t; void _m; void _mu; void _l;
       supabase
         .from("match_state")
         .upsert(

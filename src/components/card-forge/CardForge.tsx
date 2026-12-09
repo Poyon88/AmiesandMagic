@@ -1958,6 +1958,8 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
   // l'écarte des offres sans cesser d'être collectionnable, deck-able, piochable
   // ni jouable — même portée que les sets « spéciaux », à la carte.
   const [cardDiscoverable, setCardDiscoverable] = useState(true);
+  // Carte HORS DECK : ni deck, ni collection, ni tirage (cf. cards.deckable).
+  const [cardHorsDeck, setCardHorsDeck] = useState(false);
   const [cardYear, setCardYear] = useState<number | null>(null);
   const [cardMonth, setCardMonth] = useState<number | null>(null);
   const [sets, setSets] = useState<CardSet[]>([]);
@@ -2654,6 +2656,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
     setAfY(1); setRfY(1); setGlY(1); setDcY(1); setDcRandomY(false); setFdaY(1);
     setKeywordYValues({});
     setCardDiscoverable(true);
+    setCardHorsDeck(false);
     setInvocCosts([]); setInvocRace(""); setInvocFaction("");
     setCompagnonsCardIds([]);
     setTuteurCardIds([]);
@@ -2875,6 +2878,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
             entraide_race: gameKeywords.includes("entraide") ? (entraideRace || null) : null,
             set_id: cardSetId || null,
             discoverable: cardDiscoverable,
+            deckable: !cardHorsDeck,
             card_year: cardYear || null,
             card_month: cardMonth || null,
             life_cost: forgeCard.lifeCost ?? 0,
@@ -3297,6 +3301,23 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                   Sélection, Invocation X, Invocations multiples, Déchainement,
                   Concentration, Épargne. Elle reste collectionnable, jouable dans
                   un deck et piochable normalement.
+                </div>
+                <label style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer", marginTop: 8 }}>
+                  <input
+                    type="checkbox"
+                    checked={cardHorsDeck}
+                    onChange={e => setCardHorsDeck(e.target.checked)}
+                    style={{ cursor: "pointer" }}
+                  />
+                  <span style={{ fontSize: 10, fontFamily: "'Cinzel',serif", color: cardHorsDeck ? "#c0392b" : "#2e7d32", fontWeight: 700 }}>
+                    {cardHorsDeck ? "Hors deck (O)" : "Hors deck (N)"}
+                  </span>
+                </label>
+                <div style={{ fontSize: 8, color: "#888", marginTop: 4, lineHeight: 1.5 }}>
+                  Cochée, la carte ne se met dans AUCUN deck, n&apos;apparaît pas dans la
+                  collection et ne sort d&apos;aucun tirage : elle n&apos;arrive en partie que
+                  désignée par une autre carte (Invocation désignée, Tuteur,
+                  Transformation, Compagnons).
                 </div>
               </Sec>
 

@@ -637,7 +637,7 @@ export default function DeckBuilder({
   }, [slotAllocation]);
 
   function canAddCard(card: Card): string | null {
-    if (!estAjoutableAuDeck(card)) return t("no_items_in_deck");
+    if (!estAjoutableAuDeck(card)) return card.card_type === "item" ? t("no_items_in_deck") : tStatus("cannot_add");
     if (!statutPermetLeDeck(card, canUseDrafts)) return tStatus("cannot_add");
     if (!isCardOwned(card, ownership)) return t("card_not_owned");
     if (totalCards >= DECK_SIZE) return t("deck_full");

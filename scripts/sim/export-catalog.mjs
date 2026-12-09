@@ -9,7 +9,7 @@ const env = Object.fromEntries(readFileSync(".env.local", "utf8").split("\n")
   .map((l) => { const i = l.indexOf("="); return [l.slice(0, i).trim(), l.slice(i + 1).trim().replace(/^"|"$/g, "")]; }));
 const sb = createClient(env.NEXT_PUBLIC_SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
 
-const COLS = "id, name, mana_cost, card_type, attack, health, effect_text, keywords, keyword_instances, spell_keywords, spell_effects, capabilities, faction, race, clan, rarity, card_alignment, convocation_token_id, convocation_tokens, lycanthropie_token_id, entraide_race, set_id, life_cost, discard_cost, sacrifice_cost, exile_cost, topdeck_cost, eveil_cost, equip_cost, discoverable, status";
+const COLS = "id, name, mana_cost, card_type, attack, health, effect_text, keywords, keyword_instances, spell_keywords, spell_effects, capabilities, faction, race, clan, rarity, card_alignment, convocation_token_id, convocation_tokens, lycanthropie_token_id, entraide_race, set_id, life_cost, discard_cost, sacrifice_cost, exile_cost, topdeck_cost, eveil_cost, equip_cost, discoverable, deckable, status";
 
 async function tout(table, cols, filtre = (q) => q) {
   const out = [];

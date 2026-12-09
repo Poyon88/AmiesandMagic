@@ -28,7 +28,9 @@ export default async function CollectionPage() {
       (from, to) =>
         supabase.from("cards").select("*").order("mana_cost").order("name").order("id").range(from, to),
       { label: "Lecture du catalogue" },
-    ).then((data) => ({ data })),
+      // Cartes HORS DECK : ni possédées ni listées, pour aucun compte. On les
+      // consulte depuis la carte qui les fait apparaître (cartes liées).
+    ).then((data) => ({ data: data.filter((c) => c.deckable !== false) })),
     supabase
       .from("sets")
       .select("*")

@@ -1192,6 +1192,12 @@ export interface Card {
    *  découvrable : un chemin qui ne sélectionne pas la colonne ne doit pas faire
    *  disparaître la carte des pools en silence. */
   discoverable?: boolean | null;
+  /** Carte constructible en DECK ? `false` = « hors deck » : jamais dans un
+   *  deck, ni dans la collection, ni dans un tirage — elle n'arrive en partie
+   *  que désignée par une autre carte (Invocation désignée, Tuteur,
+   *  Transformation, Compagnons), cf. `estAjoutableAuDeck` et `tirables`.
+   *  `undefined` vaut constructible, comme pour `discoverable`. */
+  deckable?: boolean | null;
   /** Cycle de vie (colonne `status`) — cf. `CardStatus`. `undefined` vaut
    *  JOUABLE : un chemin qui ne sélectionne pas la colonne ne doit pas rendre
    *  une carte injouable en silence. */
@@ -2112,6 +2118,15 @@ export interface GameState {
    *  factions (cf. buildMutationPool). Statique, hors clonage, hash et snapshot
    *  comme les autres viviers. */
   mutationPool?: Card[];
+  /** Cartes LIÉES hors des viviers : désignées par id par une autre carte
+   *  (Compagnons, Tuteur, Transformation, Invocation désignée, pouvoir de héros)
+   *  mais absentes de `factionCardPool` / `allSpellsPool` — autre faction,
+   *  brouillon, set spécial, non découvrable, HORS DECK. Lu par les seules
+   *  recherches PAR ID (cf. `carteDesignee`) : rangées à part, elles ne peuvent
+   *  sortir d'aucun tirage. Statique, comme les autres viviers. Absent des
+   *  parties lancées avant le 2026-12-08, dont les cartes liées sont restées
+   *  dans `factionCardPool`. */
+  linkedCardPool?: Card[];
   factionCardPool?: Card[];  // cards from deck factions + Mercenaires for Sélection X
   // Global pool of all spell cards (every faction, every set). Loaded once
   // at match start and used by Concentration X to draw a random replacement

@@ -104,15 +104,40 @@ export function excludeNonDiscoverable<T extends { discoverable?: boolean | null
   return cards.filter((c) => c.discoverable !== false);
 }
 
+/** Écarte des POOLS DE TIRAGE les cartes HORS DECK (`deckable === false`).
+ *
+ *  Une carte hors deck n'arrive en partie que DÉSIGNÉE par une autre (Invocation
+ *  désignée, Tuteur, Transformation, Compagnons) : elle n'a sa place dans aucun
+ *  tirage. Même point de passage que les filtres voisins — la construction des
+ *  pools — et même convention : `undefined` vaut constructible. */
+export function excludeHorsDeck<T extends { deckable?: boolean | null }>(cards: T[]): T[] {
+  return cards.filter((c) => c.deckable !== false);
+}
+
+/** Les cartes qu'un TIRAGE peut proposer : hors sets spéciaux, découvrables,
+ *  constructibles en deck et jouables. Composition UNIQUE des quatre filtres,
+ *  appelée partout où un vivier se construit (match, rejeu, simulation) — une
+ *  règle ajoutée ici vaut pour tous, sans site à retrouver. */
+export function tirables<T extends { set_id?: number | null; discoverable?: boolean | null; deckable?: boolean | null; status?: CardStatus | null }>(
+  cards: T[],
+  specialSetIds: SpecialSetIds | undefined,
+): T[] {
+  return onlyPlayable(excludeHorsDeck(excludeNonDiscoverable(excludeSpecialSets(cards, specialSetIds))));
+}
+
 /** Une carte peut-elle entrer dans un deck construit ?
  *
  *  Les OBJETS n'y entrent jamais : on les trouve EN JEU (Trésor, Compagnons,
  *  Tuteur, Sélection, Faveur, Épargne…). Règle appliquée à trois étages — le
  *  constructeur (canAddCard, violations), le lancement de partie, et un
  *  déclencheur Postgres sur `deck_cards` (supabase-migration-deck-sans-objets.sql),
- *  l'enregistrement d'un deck se faisant depuis le navigateur. */
-export function estAjoutableAuDeck(card: Pick<Card, "card_type">): boolean {
-  return card.card_type !== "item";
+ *  l'enregistrement d'un deck se faisant depuis le navigateur.
+ *
+ *  Les cartes HORS DECK (`deckable === false`) non plus, pour la même raison et
+ *  par les mêmes trois étages (supabase-migration-cards-hors-deck.sql) — sans
+ *  exception pour les comptes admin ou testeur. */
+export function estAjoutableAuDeck(card: Pick<Card, "card_type"> & { deckable?: boolean | null }): boolean {
+  return card.card_type !== "item" && card.deckable !== false;
 }
 
 /** Nombre d'exemplaires d'objets dans un deck (quantités comprises). Sert aux
@@ -122,7 +147,9 @@ export function objetsDansLeDeck(
   entries: Iterable<{ card: Pick<Card, "card_type">; quantity: number }>,
 ): number {
   let n = 0;
-  for (const { card, quantity } of entries) if (!estAjoutableAuDeck(card)) n += quantity;
+  // Le TYPE seul : une carte hors deck qui n'est pas un objet est comptée avec
+  // les cartes indisponibles (cf. cartesIndisponiblesDansLeDeck), pas ici.
+  for (const { card, quantity } of entries) if (card.card_type === "item") n += quantity;
   return n;
 }
 
@@ -163,10 +190,14 @@ export function statutPermetLeDeck(
  *  Un deck qui en contient est INVALIDE, mais reste intact en base : il redevient
  *  valide tout seul si la carte redevient jouable. */
 export function cartesIndisponiblesDansLeDeck(
-  entries: Iterable<{ card: { status?: CardStatus | null }; quantity: number }>,
+  entries: Iterable<{ card: { status?: CardStatus | null; deckable?: boolean | null }; quantity: number }>,
   isAdminOrTester: boolean,
 ): number {
   let n = 0;
-  for (const { card, quantity } of entries) if (!statutPermetLeDeck(card, isAdminOrTester)) n += quantity;
+  // Une carte passée HORS DECK après coup compte ici aussi, et pour tous les
+  // comptes : même sort qu'une carte retirée — deck invalide, mais intact.
+  for (const { card, quantity } of entries) {
+    if (card.deckable === false || !statutPermetLeDeck(card, isAdminOrTester)) n += quantity;
+  }
   return n;
 }

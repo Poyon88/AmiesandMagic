@@ -162,8 +162,11 @@ export const ECONOMIE: Precision[] = [
       "Les cartes encore en préparation ne sont pas visibles des joueurs.",
       "Une partie déjà commencée va à son terme même si une de ses cartes est retirée entre-temps.",
       "Les cartes d'un set spécial ne sortent jamais des tirages au hasard, ni en partie ni à la forge d'essence ; la collection, le deck et la pioche du joueur ne sont pas concernés par cette restriction.",
+      "Certaines cartes sont hors deck : elles ne peuvent être ajoutées à aucun deck, ne figurent pas dans la collection et ne s'obtiennent nulle part (ni forge d'essence, ni enchères).",
+      "Une carte hors deck n'arrive en partie que lorsqu'une autre carte la désigne nommément — en l'invoquant, en l'ajoutant à la main, en se transformant en elle ou en la mêlant au deck. Aucun tirage au hasard ne la propose.",
+      "Un deck qui contient une carte devenue hors deck est invalide et ne peut pas lancer de partie, mais il n'est pas modifié : le joueur doit la remplacer.",
     ],
-    sources: ["src/lib/game/deckPlayability.ts:6-9 ; messages/fr.json", "src/lib/game/deck-rules.ts:149-160 ; supabase-migration-card-status.sql", "supabase-migration-card-status.sql:7-8 ; src/components/cards/CollectionView.tsx", "supabase-migration-card-status.sql:10-11, 200-205 ; src/lib/game/deck-rules.ts", "supabase-migration-card-status.sql", "src/lib/game/deck-rules.ts", "src/lib/game/deck-rules.ts:82-85 ; supabase-migration-essence.sql:18-19, 226"],
+    sources: ["src/lib/game/hors-deck.test.ts ; supabase-migration-cards-hors-deck.sql", "src/lib/game/deckPlayability.ts:6-9 ; messages/fr.json", "src/lib/game/deck-rules.ts:149-160 ; supabase-migration-card-status.sql", "supabase-migration-card-status.sql:7-8 ; src/components/cards/CollectionView.tsx", "supabase-migration-card-status.sql:10-11, 200-205 ; src/lib/game/deck-rules.ts", "supabase-migration-card-status.sql", "src/lib/game/deck-rules.ts", "src/lib/game/deck-rules.ts:82-85 ; supabase-migration-essence.sql:18-19, 226"],
   },
   {
     type: "theme",

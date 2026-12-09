@@ -33,6 +33,8 @@ export async function GET(request: Request) {
   if (q) req = req.ilike("name", motif(q));
   // Héros, plateaux et dos Communs sont déjà à tout le monde : rien à offrir.
   if (kind !== "card") req = req.neq("rarity", "Commune");
+  // Une carte hors deck ne se possède pas : rien à offrir non plus.
+  else req = req.eq("deckable", true);
   const { data, error } = await req;
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
   const { objets } = await detaillerObjets(db, (data ?? []).map((l) => ({ kind, id: l.id as number, mode: "extra" as const })));

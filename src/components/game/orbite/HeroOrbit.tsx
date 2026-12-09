@@ -310,5 +310,6 @@ function carteSource(state: GameState | null, id: number | undefined): Card | nu
   }
   return state.allSpellsPool?.find((c) => c.id === id)
     ?? state.factionCardPool?.find((c) => c.id === id)
+    ?? state.linkedCardPool?.find((c) => c.id === id)
     ?? null;
 }

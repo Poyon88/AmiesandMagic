@@ -404,7 +404,20 @@ function markAnimationCheckpoint(label: import("./types").AnimationCheckpointLab
 // des options de Sélection ou de remplacer des sorts (Concentration). Même
 // patron que currentTokenTemplates. Absent (test appelant un handler en
 // direct) ⇒ les effets concernés fizzlent proprement (aucune option).
-let currentCardPools: { factionCardPool?: Card[]; allSpellsPool?: Card[]; mutationPool?: Card[] } = {};
+let currentCardPools: { factionCardPool?: Card[]; allSpellsPool?: Card[]; mutationPool?: Card[]; linkedCardPool?: Card[] } = {};
+
+/** Carte DÉSIGNÉE par id (Compagnons, Tuteur, Transformation, Invocation
+ *  désignée) : cherchée dans les viviers du match, puis dans les cartes liées
+ *  rangées à part (`linkedCardPool`). C'est le SEUL lecteur de ce dernier — un
+ *  tirage au hasard n'y a pas accès, donc une carte hors deck ne peut arriver
+ *  que nommée. */
+function viviersParId(factionPool: Card[] | undefined, spellsPool: Card[] | undefined): Map<number, Card> {
+  const byId = new Map<number, Card>();
+  for (const c of [...(factionPool ?? []), ...(spellsPool ?? []), ...(currentCardPools.linkedCardPool ?? [])]) {
+    if (!byId.has(c.id)) byId.set(c.id, c);
+  }
+  return byId;
+}
 // Code du format du match (set dans applyAction depuis state.formatCode). Lu
 // par Invocation X pour restreindre le pool aux cartes légales dans le format
 // en cours, y compris depuis les déclencheurs curés sans accès au GameState.
@@ -9772,8 +9785,7 @@ function sacrificeItem(state: GameState, action: import("./types").SacrificeItem
  *  forme B ne porte plus la Transformation de A. */
 function transformer(source: CardInstance, owner: PlayerState, opponent: PlayerState, cibleId: number | undefined): void {
   if (cibleId == null) return;
-  const cible = currentCardPools.factionCardPool?.find(c => c.id === cibleId)
-    ?? currentCardPools.allSpellsPool?.find(c => c.id === cibleId);
+  const cible = viviersParId(currentCardPools.factionCardPool, currentCardPools.allSpellsPool).get(cibleId);
   if (!cible || cible.card_type !== "creature") {
     console.warn(`[engine] Transformation : carte cible ${cibleId} introuvable ou non-créature pour « ${source.card.name} ».`);
     return;
@@ -9965,7 +9977,7 @@ function appliquerComposeAObjet(
 }
 
 function cloneStateForAction(state: GameState): GameState {
-  const next = deepClone({ ...state, factionCardPool: undefined, allSpellsPool: undefined, mutationPool: undefined } as GameState);
+  const next = deepClone({ ...state, factionCardPool: undefined, allSpellsPool: undefined, mutationPool: undefined, linkedCardPool: undefined } as GameState);
   // Les VIVIERS sont écartés du clonage — ils pèsent des milliers de cartes et
   // ne changent jamais — puis RÉ-ATTACHÉS ICI, par référence.
   //
@@ -9983,6 +9995,7 @@ function cloneStateForAction(state: GameState): GameState {
   next.factionCardPool = state.factionCardPool;
   next.allSpellsPool = state.allSpellsPool;
   next.mutationPool = state.mutationPool;
+  next.linkedCardPool = state.linkedCardPool;
   currentBoardPlayers = next.players;
   currentActionState = next;
   return next;
@@ -14562,7 +14575,7 @@ export function applyAction(state: GameState, action: GameAction): GameState {
   // qui jetterait en plein enchaînement laisserait sinon le compteur en l'air
   // et brûlerait la marge de la SUIVANTE.
   drawTriggerDepth = 0;
-  currentCardPools = { factionCardPool: state.factionCardPool, allSpellsPool: state.allSpellsPool, mutationPool: state.mutationPool };
+  currentCardPools = { factionCardPool: state.factionCardPool, allSpellsPool: state.allSpellsPool, mutationPool: state.mutationPool, linkedCardPool: state.linkedCardPool };
   currentFormatCode = state.formatCode ?? null;
   pendingTriggerSink = [];
   frameSink = [];
@@ -15998,10 +16011,7 @@ function resolveCompagnons(
     );
     return;
   }
-  const byId = new Map<number, Card>();
-  for (const c of [...(factionPool ?? []), ...(spellsPool ?? [])]) {
-    if (!byId.has(c.id)) byId.set(c.id, c);
-  }
+  const byId = viviersParId(factionPool, spellsPool);
   const added: CardInstance[] = [];
   for (const id of ids) {
     const def = byId.get(id);
@@ -16161,7 +16171,7 @@ function resolveDesignatedSummon(
   sourceName: string,
 ): void {
   if (placesOccupees(owner) >= MAX_BOARD_SIZE) return;
-  const def = [...(factionPool ?? []), ...(spellsPool ?? [])].find((c) => c.id === cardId);
+  const def = viviersParId(factionPool, spellsPool).get(cardId);
   if (!def) {
     console.warn(`[engine] Invocation désignée : carte id=${cardId} introuvable dans les pools du match pour « ${sourceName} » — no-op.`);
     return;
@@ -16196,8 +16206,7 @@ function resolveTuteur(
     console.warn(`[engine] Tuteur : aucune carte désignée sur « ${sourceName} » — no-op.`);
     return;
   }
-  const byId = new Map<number, Card>();
-  for (const c of [...(factionPool ?? []), ...(spellsPool ?? [])]) if (!byId.has(c.id)) byId.set(c.id, c);
+  const byId = viviersParId(factionPool, spellsPool);
   // Dans l'ORDRE d'auteur, une instance NEUVE par entrée (deux fois le même id
   // = deux exemplaires) ; on s'arrête à la main pleine, les suivantes sont
   // perdues comme une pioche sur main pleine.

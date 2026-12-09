@@ -83,6 +83,8 @@ export interface ViviersSim {
   allSpellsPool: Card[];
   /** Vivier de Mutation X ; absent ⇒ aucune mutation possible. */
   mutationPool?: Card[];
+  /** Cartes liées hors des viviers (cf. GameState.linkedCardPool). */
+  linkedCardPool?: Card[];
   tokens: TokenTemplate[];
   machines?: Card[];
   formatCode?: FormatCode | null;
@@ -260,6 +262,7 @@ export function simulerPartie(
     state.tokenTemplates = pools.tokens;
     state.machineTemplates = pools.machines ?? [];
     state.mutationPool = pools.mutationPool ?? [];
+    state.linkedCardPool = pools.linkedCardPool ?? [];
     noterPioches(state);
 
     while (actions < MAX_ACTIONS) {

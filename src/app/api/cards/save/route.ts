@@ -85,7 +85,7 @@ export async function GET() {
   // nous-mêmes les BROUILLONS pour qui n'est ni admin ni testeur.
   const { data: profil } = await supabaseAdmin.from('profiles').select('role').eq('id', user.id).maybeSingle();
   const voitBrouillons = profil?.role === 'admin' || profil?.role === 'testeur';
-  const COLONNES = 'id, name, mana_cost, card_type, attack, health, effect_text, flavor_text, keywords, keyword_instances, spell_keywords, spell_effects, capabilities, image_url, illustration_prompt, faction, race, race2, clan, rarity, card_alignment, convocation_token_id, convocation_tokens, lycanthropie_token_id, entraide_race, set_id, card_year, card_month, sfx_play_url, sfx_death_url, sfx_exile_url, life_cost, discard_cost, sacrifice_cost, exile_cost, topdeck_cost, retreat_cost, eveil_cost, equip_cost, discoverable, status, status_reason, status_changed_at, style_guide_id, created_at';
+  const COLONNES = 'id, name, mana_cost, card_type, attack, health, effect_text, flavor_text, keywords, keyword_instances, spell_keywords, spell_effects, capabilities, image_url, illustration_prompt, faction, race, race2, clan, rarity, card_alignment, convocation_token_id, convocation_tokens, lycanthropie_token_id, entraide_race, set_id, card_year, card_month, sfx_play_url, sfx_death_url, sfx_exile_url, life_cost, discard_cost, sacrifice_cost, exile_cost, topdeck_cost, retreat_cost, eveil_cost, equip_cost, discoverable, deckable, status, status_reason, status_changed_at, style_guide_id, created_at';
 
   // Lecture PAGINÉE : c'est la liste que charge l'éditeur de cartes. Sans
   // `.range()`, PostgREST plafonnait la réponse à 1 000 lignes sur les 1 713 de
@@ -162,6 +162,8 @@ export async function POST(request: Request) {
         // collectionnable ni jouable. Absente de cette liste blanche, la case
         // serait silencieusement ignorée à l'édition.
         'discoverable',
+        // Carte HORS DECK (deckable = false) : ni deck, ni collection, ni tirage.
+        'deckable',
         // Cycle de vie (brouillon / jouable / retirée / exclue) et son motif.
         'status',
         'status_reason',
@@ -345,6 +347,10 @@ export async function POST(request: Request) {
       set_id: card.set_id || null,
       // Défaut DÉCOUVRABLE : une carte créée sans y penser reste dans les tirages.
       discoverable: card.discoverable ?? true,
+      // Hors deck : écrit SEULEMENT si l'appelant le fournit. Un `?? true`
+      // remettrait la carte en deck à chaque sauvegarde qui omet le champ ; à
+      // la création, le défaut de la colonne (true) s'applique.
+      ...(typeof card.deckable === 'boolean' ? { deckable: card.deckable } : {}),
       card_year: card.card_year || null,
       card_month: card.card_month || null,
       rarity: card.rarity || null,

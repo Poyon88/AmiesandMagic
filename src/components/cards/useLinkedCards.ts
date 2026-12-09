@@ -52,7 +52,7 @@ export function useLinkedCards(ids: readonly number[] | undefined): Card[] {
 
   // Pools du match : source prioritaire, aucune requête.
   const depuisPools = new Map<number, Card>();
-  for (const c of [...(pools?.factionCardPool ?? []), ...(pools?.allSpellsPool ?? [])]) {
+  for (const c of [...(pools?.factionCardPool ?? []), ...(pools?.allSpellsPool ?? []), ...(pools?.linkedCardPool ?? [])]) {
     if (!depuisPools.has(c.id)) depuisPools.set(c.id, c);
   }
 

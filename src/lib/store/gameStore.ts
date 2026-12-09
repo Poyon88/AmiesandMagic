@@ -815,6 +815,9 @@ interface GameStore {
   machineTemplates: Card[];
   /** Vivier de Mutation X, chargé par la page de match (cf. buildMutationPool). */
   mutationPool: Card[];
+  /** Cartes liées hors des viviers, chargées par la page de match (cf.
+   *  `GameState.linkedCardPool`). */
+  linkedCardPool: Card[];
   effectLog: { id: string; text: string; timestamp: number }[];
   // Bande latérale d'historique — les ACTION_HISTORY_MAX dernières entrées,
   // plus ancienne en tête (le composant inverse pour l'affichage).
@@ -897,6 +900,7 @@ interface GameStore {
   setTokenTemplates: (templates: TokenTemplate[]) => void;
   setMachineTemplates: (templates: Card[]) => void;
   setMutationPool: (pool: Card[]) => void;
+  setLinkedCardPool: (pool: Card[]) => void;
   setBoardImageUrl: (url: string | null) => void;
   setBoardImageWideUrl: (url: string | null) => void;
   setBoardLayout: (layout: string) => void;
@@ -2038,6 +2042,7 @@ export const useGameStore = create<GameStore>((set, get) => {
   tokenTemplates: [],
   machineTemplates: [],
   mutationPool: [],
+  linkedCardPool: [],
   effectLog: [],
   actionHistory: [],
   damageEvents: [],
@@ -2106,6 +2111,7 @@ export const useGameStore = create<GameStore>((set, get) => {
     state.tokenTemplates = get().tokenTemplates;
     state.machineTemplates = get().machineTemplates;
     state.mutationPool = get().mutationPool;
+    state.linkedCardPool = get().linkedCardPool;
     // Nouvelle partie : les phases d'une séquence antérieure sont périmées, et
     // leur `phaseUnlock` ne viendra donc plus lever le verrou — on le lève ici.
     animEpoch++;
@@ -2128,6 +2134,7 @@ export const useGameStore = create<GameStore>((set, get) => {
   setTokenTemplates: (templates) => set({ tokenTemplates: templates }),
   setMachineTemplates: (templates) => set({ machineTemplates: templates }),
   setMutationPool: (pool) => set({ mutationPool: pool }),
+  setLinkedCardPool: (pool) => set({ linkedCardPool: pool }),
   setBoardImageUrl: (url) => set({ boardImageUrl: url }),
   setBoardImageWideUrl: (url) => set({ boardImageWideUrl: url }),
   setBoardLayout: (layout) => set({ boardLayout: layout }),
@@ -3596,11 +3603,12 @@ export const useGameStore = create<GameStore>((set, get) => {
 
     // Deep clone helper — factionCardPool / allSpellsPool carry non-serialisable refs, keep them aside.
     const cloneState = (state: GameState): GameState => {
-      const { factionCardPool, allSpellsPool, mutationPool, ...rest } = state;
+      const { factionCardPool, allSpellsPool, mutationPool, linkedCardPool, ...rest } = state;
       const cloned = JSON.parse(JSON.stringify(rest)) as GameState;
       cloned.factionCardPool = factionCardPool;
       cloned.allSpellsPool = allSpellsPool;
       cloned.mutationPool = mutationPool;
+      cloned.linkedCardPool = linkedCardPool;
       return cloned;
     };
 
@@ -6534,7 +6542,7 @@ export const useGameStore = create<GameStore>((set, get) => {
 //
 // On retient donc les derniers viviers vus et on les ré-attache, par référence,
 // à tout état qui arrive sans — en le signalant, pour trouver la fuite.
-type Viviers = Pick<GameState, "factionCardPool" | "allSpellsPool" | "tokenTemplates" | "machineTemplates" | "mutationPool">;
+type Viviers = Pick<GameState, "factionCardPool" | "allSpellsPool" | "tokenTemplates" | "machineTemplates" | "mutationPool" | "linkedCardPool">;
 let viviersRetenus: Viviers | null = null;
 useGameStore.subscribe((s) => {
   const gs = s.gameState;
@@ -6546,6 +6554,7 @@ useGameStore.subscribe((s) => {
       tokenTemplates: gs.tokenTemplates ?? viviersRetenus?.tokenTemplates,
       machineTemplates: gs.machineTemplates ?? viviersRetenus?.machineTemplates,
       mutationPool: gs.mutationPool ?? viviersRetenus?.mutationPool,
+      linkedCardPool: gs.linkedCardPool ?? viviersRetenus?.linkedCardPool,
     };
     return;
   }
@@ -6558,4 +6567,5 @@ useGameStore.subscribe((s) => {
   gs.tokenTemplates ??= viviersRetenus.tokenTemplates;
   gs.machineTemplates ??= viviersRetenus.machineTemplates;
   gs.mutationPool ??= viviersRetenus.mutationPool;
+  gs.linkedCardPool ??= viviersRetenus.linkedCardPool;
 });

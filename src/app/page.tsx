@@ -36,6 +36,7 @@ export default async function HomePage() {
       .from("cards")
       .select("id, faction, image_url")
       .eq("status", "playable")
+      .eq("deckable", true)
       .eq("card_type", "creature")
       .in("rarity", ["Légendaire", "Épique"])
       .not("image_url", "is", null)

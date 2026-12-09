@@ -81,7 +81,9 @@ export async function GET() {
         .not("set_id", "is", null)
         // Seules les cartes JOUABLES s'achètent réellement : un brouillon ou une
         // carte retirée/exclue gonflerait le nombre affiché avant paiement.
-        .eq("status", "playable");
+        .eq("status", "playable")
+        // Une carte hors deck ne s'obtient pas avec la faction.
+        .eq("deckable", true);
       if (error) console.warn(`[faction-shop] comptage des communes de ${id} en échec :`, error.message);
       return [id, count ?? 0] as const;
     }),

@@ -6,14 +6,14 @@
 // tirages en ligne. Ici tout part d'un catalogue déjà en mémoire. Si la règle de
 // la page change, la reporter ici (test : match-pools.test.ts).
 import { FACTIONS } from "@/lib/card-engine/constants";
-import { excludeNonDiscoverable, excludeSpecialSets, onlyPlayable } from "@/lib/game/deck-rules";
+import { tirables } from "@/lib/game/deck-rules";
 import { isManaSpark } from "@/lib/game/mana-spark";
 import { designatedCardIds } from "@/lib/game/tuteur";
 import type { Card, HeroDefinition } from "@/lib/game/types";
 import { effetsDuPouvoir } from "@/lib/game/hero-power";
 import { buildMutationPool } from "@/lib/game/match-setup";
 
-export interface Viviers { factionCardPool: Card[]; allSpellsPool: Card[]; mutationPool: Card[] }
+export interface Viviers { factionCardPool: Card[]; allSpellsPool: Card[]; mutationPool: Card[]; linkedCardPool: Card[] }
 
 /** Factions dont la page charge les cartes pour ce match : celles des decks,
  *  les Mercenaires, toutes les factions du même ALIGNEMENT, et le renfort
@@ -60,13 +60,11 @@ export function viviersDuMatch(
 ): Viviers {
   const factions = factionsDuMatch(decks);
   const parId = [...catalogue].sort((a, b) => a.id - b.id);
-  const factionCards = onlyPlayable(excludeNonDiscoverable(excludeSpecialSets(
-    parId.filter((c) => c.faction && factions.has(c.faction)), specialSetIds)));
+  const factionCards = tirables(parId.filter((c) => c.faction && factions.has(c.faction)), specialSetIds);
   // L'Étincelle de mana est ajoutée si sa faction n'est pas dans le match.
   const etincelle = parId.find((c) => c.card_type === "spell" && isManaSpark(c));
   if (etincelle && !factionCards.some((c) => c.id === etincelle.id)) factionCards.push(etincelle);
-  const allSpells = onlyPlayable(excludeNonDiscoverable(excludeSpecialSets(
-    parId.filter((c) => c.card_type === "spell"), specialSetIds)));
+  const allSpells = tirables(parId.filter((c) => c.card_type === "spell"), specialSetIds);
 
   const lies = new Set<number>();
   decks.flat().forEach(({ card }) => idsLies(card, lies));
@@ -80,10 +78,12 @@ export function viviersDuMatch(
   const charges = new Set([...factionCards, ...allSpells].map((c) => c.id));
   const manquants = [...lies].filter((id) => !charges.has(id)).sort((a, b) => a - b);
   const parIdMap = new Map(parId.map((c) => [c.id, c]));
-  for (const id of manquants) { const c = parIdMap.get(id); if (c) factionCards.push(c); }
+  // À PART des viviers de tirage, comme en partie (cf. GameState.linkedCardPool).
+  const linkedCardPool: Card[] = [];
+  for (const id of manquants) { const c = parIdMap.get(id); if (c) linkedCardPool.push(c); }
 
   // Mutation X : même règle que buildMutationPool (match-setup.ts).
   const mutationPool = buildMutationPool(parId, specialSetIds);
 
-  return { factionCardPool: factionCards, allSpellsPool: allSpells, mutationPool };
+  return { factionCardPool: factionCards, allSpellsPool: allSpells, mutationPool, linkedCardPool };
 }

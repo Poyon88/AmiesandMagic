@@ -34,6 +34,7 @@ const VOLATILE_KEYS = new Set([
   "tokenTemplates",
   "machineTemplates",
   "mutationPool",
+  "linkedCardPool",
   "turnStartedAt",
   "choiceStartedAt",
   "fureurStrikes",

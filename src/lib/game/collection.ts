@@ -128,6 +128,9 @@ export function entitlementsFromProfile(
  * faction, sinon une Légendaire remportée aux enchères deviendrait inutilisable.
  */
 export function isCardOwned(card: Card, ctx: OwnershipContext): boolean {
+  // Carte HORS DECK : elle ne se possède pas — pour aucun compte, admin et
+  // testeur compris. Avant tout le reste, pour qu'aucun chemin ne la rende.
+  if (card.deckable === false) return false;
   if (ctx.ownsEverything) return true;
 
   // Acquisition personnelle : enchères, dons admin, futurs boosters. Ce chemin

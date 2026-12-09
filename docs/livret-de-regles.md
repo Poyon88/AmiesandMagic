@@ -1372,6 +1372,9 @@ Réglés par l'équipe du jeu (ils peuvent changer) :
 - Les cartes encore en préparation ne sont pas visibles des joueurs.
 - Une partie déjà commencée va à son terme même si une de ses cartes est retirée entre-temps.
 - Les cartes d'un set spécial ne sortent jamais des tirages au hasard, ni en partie ni à la forge d'essence ; la collection, le deck et la pioche du joueur ne sont pas concernés par cette restriction.
+- Certaines cartes sont hors deck : elles ne peuvent être ajoutées à aucun deck, ne figurent pas dans la collection et ne s'obtiennent nulle part (ni forge d'essence, ni enchères).
+- Une carte hors deck n'arrive en partie que lorsqu'une autre carte la désigne nommément — en l'invoquant, en l'ajoutant à la main, en se transformant en elle ou en la mêlant au deck. Aucun tirage au hasard ne la propose.
+- Un deck qui contient une carte devenue hors deck est invalide et ne peut pas lancer de partie, mais il n'est pas modifié : le joueur doit la remplacer.
 
 ### Disponibilité selon le pays
 - Le jeu gratuit est accessible partout ; quatre fonctions peuvent être ouvertes ou fermées pays par pays : l'achat de pièces d'or, les tickets de tournoi, les enchères et l'affichage des gains en euros des tournois.

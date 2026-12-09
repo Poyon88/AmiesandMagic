@@ -13,7 +13,7 @@ import type { Card, FormatCode, GameState, HeroDefinition, HeroPowerEffect, Race
 import { FACTIONS } from "@/lib/card-engine/constants";
 import { MANA_SPARK_NAMES } from "./mana-spark";
 import { INVENTION_SET_NAME } from "./constants";
-import { excludeSpecialSets, excludeNonDiscoverable, onlyPlayable } from "./deck-rules";
+import { tirables } from "./deck-rules";
 import { designatedCardIds } from "./tuteur";
 import { effetsDuPouvoir } from "./hero-power";
 import { fetchAllRows } from "@/lib/supabase/fetchAllRows";
@@ -31,7 +31,7 @@ export const GAME_CARD_COLUMNS =
   "keywords, keyword_instances, spell_keywords, spell_effects, capabilities, " +
   "image_url, faction, race, race2, clan, rarity, card_alignment, convocation_token_id, " +
   "convocation_tokens, lycanthropie_token_id, entraide_race, set_id, card_year, " +
-  "card_month, sfx_play_url, sfx_death_url, sfx_exile_url, life_cost, discard_cost, sacrifice_cost, exile_cost, topdeck_cost, retreat_cost, eveil_cost, equip_cost, discoverable, status";
+  "card_month, sfx_play_url, sfx_death_url, sfx_exile_url, life_cost, discard_cost, sacrifice_cost, exile_cost, topdeck_cost, retreat_cost, eveil_cost, equip_cost, discoverable, deckable, status";
 
 /** Colonnes des cartes LIÉES : celles de la route /api/cards/by-ids qu'appelle
  *  la page de match (+ status_reason). Les objets doivent être identiques au
@@ -156,14 +156,14 @@ export function missingLinkedCardIds(
 export function fetchMutationPoolRows(db: SupabaseClient): Promise<Card[]> {
   return fetchAllRows<Card>(
     (from, to) => db.from("cards").select(GAME_CARD_COLUMNS)
-      .eq("card_type", "creature").eq("rarity", "Commune").eq("status", "playable").eq("discoverable", true)
+      .eq("card_type", "creature").eq("rarity", "Commune").eq("status", "playable").eq("discoverable", true).eq("deckable", true)
       .order("id").range(from, to).returns<Card[]>(),
     { label: "Vivier de Mutation" },
   );
 }
 
 export function buildMutationPool(rows: Card[], specialSetIds: ReadonlySet<number>): Card[] {
-  return onlyPlayable(excludeNonDiscoverable(excludeSpecialSets(rows, specialSetIds as Set<number>)))
+  return tirables(rows, specialSetIds)
     .filter((c) => c.card_type === "creature" && (c.rarity ?? "Commune") === "Commune")
     .sort((a, b) => a.id - b.id);
 }
@@ -175,9 +175,9 @@ export function buildPools(
   manaSpark: Card | undefined,
   specialSetIds: Set<number>,
 ): { factionCards: Card[]; allSpells: Card[] } {
-  const factionCards = onlyPlayable(excludeNonDiscoverable(excludeSpecialSets(factionCardsData, specialSetIds)));
+  const factionCards = tirables(factionCardsData, specialSetIds);
   if (manaSpark && !factionCards.find((c) => c.id === manaSpark.id)) factionCards.push(manaSpark);
-  const allSpells = onlyPlayable(excludeNonDiscoverable(excludeSpecialSets(allSpellsData, specialSetIds)));
+  const allSpells = tirables(allSpellsData, specialSetIds);
   return { factionCards, allSpells };
 }
 
@@ -205,8 +205,12 @@ export interface MatchSetup {
   p1OwnedLimitedIds: number[];
   p2OwnedLimitedIds: number[];
   formatCode: FormatCode | null;
-  /** Cartes liées ajoutées au pool de faction (colonnes LINKED_CARD_COLUMNS). */
+  /** Ids des cartes liées chargées hors des viviers (colonnes LINKED_CARD_COLUMNS). */
   linkedCardIds: number[];
+  /** Ces mêmes cartes, rangées À PART des viviers de tirage (cf.
+   *  `GameState.linkedCardPool`). Vide pour une capture d'avant le 2026-12-08,
+   *  où elles sont restées dans `factionCards`. */
+  linkedCards: Card[];
 }
 
 /** Charge l'installation d'une partie avec un client SERVICE ROLE (pas de RLS :
@@ -268,11 +272,15 @@ export async function loadMatchSetup(db: SupabaseClient, match: MatchRow): Promi
   const mutationPool = buildMutationPool(mutationRows, specialSetIds);
 
   const missing = missingLinkedCardIds([...p1Cards, ...p2Cards], factionCards, allSpells, [p1Hero, p2Hero]);
+  // Cartes liées hors des viviers : rangées À PART (`linkedCards`), jamais dans
+  // `factionCards` — elles y seraient tirables par Sélection, Faveur ou
+  // Invocation X, alors qu'une carte hors deck ne doit arriver que désignée.
   const linkedCardIds: number[] = [];
+  const linkedCards: Card[] = [];
   if (missing.length > 0) {
     const { data, error } = await db.from("cards").select(LINKED_CARD_COLUMNS).in("id", missing).order("id").returns<Card[]>();
     if (error) throw new Error(`[match-setup] cartes liées : ${error.message}`);
-    factionCards.push(...(data ?? []));
+    linkedCards.push(...(data ?? []));
     linkedCardIds.push(...(data ?? []).map((c) => c.id));
   }
 
@@ -293,6 +301,7 @@ export async function loadMatchSetup(db: SupabaseClient, match: MatchRow): Promi
     p2OwnedLimitedIds: limitedIds(p2Prints.data),
     formatCode,
     linkedCardIds,
+    linkedCards,
   };
 }
 
@@ -317,6 +326,7 @@ export function initialStateFromSetup(setup: MatchSetup, regles: ReglesDecouvert
   state.tokenTemplates = setup.tokenTemplates;
   state.machineTemplates = setup.machineTemplates;
   state.mutationPool = setup.mutationPool;
+  state.linkedCardPool = setup.linkedCards;
   state.players[0].ownedLimitedCardIds = setup.p1OwnedLimitedIds;
   state.players[1].ownedLimitedCardIds = setup.p2OwnedLimitedIds;
   return state;
@@ -387,7 +397,7 @@ export async function setupFromSnapshot(
   db: SupabaseClient,
   snap: MatchSetupSnapshot,
 ): Promise<{ setup: MatchSetup; changedCardIds: number[]; missingCardIds: number[] }> {
-  const ids = Array.from(new Set([...snap.factionCardIds, ...snap.allSpellIds, ...(snap.mutationCardIds ?? []), ...snap.machineTemplateIds]));
+  const ids = Array.from(new Set([...snap.factionCardIds, ...snap.allSpellIds, ...(snap.mutationCardIds ?? []), ...snap.machineTemplateIds, ...(snap.linkedCardIds ?? [])]));
   const byId = new Map<number, Card & { updated_at?: string | null }>();
   for (let i = 0; i < ids.length; i += 300) {
     const lot = ids.slice(i, i + 300);
@@ -415,6 +425,7 @@ export async function setupFromSnapshot(
     return (linked.has(c.id) ? { ...rest, status_reason } : rest) as Card;
   };
   const pick = (list: number[]) => list.map((id) => byId.get(id)).filter(Boolean).map((c) => strip(c!));
+  const dansLesViviers = new Set([...snap.factionCardIds, ...snap.allSpellIds]);
   return {
     setup: {
       match: snap.match,
@@ -431,6 +442,11 @@ export async function setupFromSnapshot(
       p2OwnedLimitedIds: snap.p2OwnedLimitedIds,
       formatCode: snap.formatCode,
       linkedCardIds: snap.linkedCardIds ?? [],
+      // Captures d'avant le 2026-12-08 : les cartes liées y sont DANS
+      // `factionCardIds` (elles étaient ajoutées au vivier de faction) et y
+      // restent, pour rejouer la partie telle qu'elle s'est jouée. Depuis,
+      // elles n'y sont plus : on ne range à part que celles-là.
+      linkedCards: pick((snap.linkedCardIds ?? []).filter((id) => !dansLesViviers.has(id))),
     },
     changedCardIds,
     missingCardIds,
