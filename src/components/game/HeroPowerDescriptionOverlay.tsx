@@ -26,7 +26,7 @@ export default function HeroPowerDescriptionOverlay({
   const powerName =
     heroText.powerName({ id: heroDef.id, power_name: heroDef.powerName }) ?? heroDef.powerName;
   const powerDescription =
-    heroText.powerDesc({ id: heroDef.id, power_description: heroDef.powerDescription, power_effect: heroDef.powerEffect }) ??
+    heroText.powerDesc({ id: heroDef.id, power_description: heroDef.powerDescription, power_effect: heroDef.powerEffect, power_extra_costs: heroDef.powerExtraCosts }) ??
     heroDef.powerDescription;
   // Close on Escape
   useEffect(() => {

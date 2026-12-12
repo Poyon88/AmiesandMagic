@@ -1,7 +1,7 @@
 import type { Keyword, KeywordMode, KeywordInstance, SpellKeywordInstance } from "./types";
 import type { SafeT } from "@/i18n/config";
 import { SPELL_KEYWORDS } from "./spell-keywords";
-import { AUTOMATIC_ABILITY_IDS, DEATH_NATURE_IDS, CURATED_MULTIMODE_IDS, KEYWORD_DEFAULT_X, COUT_OPTIONNEL } from "./abilities";
+import { AUTOMATIC_ABILITY_IDS, DEATH_NATURE_IDS, CURATED_MULTIMODE_IDS, KEYWORD_DEFAULT_X, COUT_OPTIONNEL, xMuet } from "./abilities";
 import { SINGULIER_COLOR } from "./singulier";
 import { badgeAleatoire } from "./random-range";
 
@@ -599,6 +599,8 @@ export function keywordBadgeValue(
   // badge afficherait un « Conférer I » trompeur — la valeur appartient au
   // libellé de la capacité donnée, que la description résout déjà.
   if (kw === "conferer" || kw === "neutralisation") return null;
+  // X = 1 muet (Remontée) : aucun chiffre sur la carte.
+  if (xMuet(kw, x ?? inst?.x)) return null;
   if (NEUTRAL_PAIR_KEYWORDS.has(kw)) {
     // Y (coût) non renseigné : n'importe quel coût, seul le nombre s'affiche.
     if (inst?.y == null && COUT_OPTIONNEL[kw]) return String(x ?? inst?.x ?? 0);
@@ -664,6 +666,7 @@ export function applyKeywordValueToLabel(
   // carte d'avant la conversion affichait littéralement « Commandement X », la
   // lettre comprise — et ce sont les 50 cartes déjà en base qui étaient dans ce
   // cas, pas une exception.
+  if (xMuet(kw, x)) return label.replace(/ X$/, "");
   const valeur = x ?? KEYWORD_DEFAULT_X[kw];
   if (valeur != null) return label.replace(/ X$/, ` ${xNumeral(valeur)}`);
   // COÛT OPTIONNEL non renseigné : n'importe quel coût, le X disparaît du nom.

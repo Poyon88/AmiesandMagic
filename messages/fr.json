@@ -563,7 +563,8 @@
       },
       "remontee": {
         "label": "Remontée X",
-        "desc": "Renvoie X unité(s) ciblée(s) dans la main de leur propriétaire d'origine."
+        "desc": "Renvoie X unité(s) ciblée(s) dans la main de leur propriétaire d'origine.",
+        "desc_any": "Renvoie une unité ciblée dans la main de son propriétaire d'origine."
       },
       "entrainement": {
         "label": "Entrainement X",
@@ -859,7 +860,8 @@
       },
       "remontee": {
         "label": "Remontée X",
-        "desc": "Renvoie X unité(s) ou objet(s) ciblé(s) dans la main de leur propriétaire d'origine."
+        "desc": "Renvoie X unité(s) ou objet(s) ciblé(s) dans la main de leur propriétaire d'origine.",
+        "desc_any": "Renvoie une unité ou un objet ciblé dans la main de son propriétaire d'origine"
       },
       "entrainement": {
         "label": "Entrainement X",
@@ -3313,6 +3315,13 @@
     "hero_power_emblem": "Emblème : {kw}",
     "hero_power_counter": "Ajoute {x} au compteur {compteur}",
     "hero_power_machine": "Ajoute +{x}/+{y} à votre machine",
+    "hero_power_extra_cost": "Coût additionnel : {couts}",
+    "hero_power_cost_life": "{n} PV",
+    "hero_power_cost_discard": "défaussez {n} carte(s)",
+    "hero_power_cost_sacrifice": "sacrifiez {n} unité(s)",
+    "hero_power_cost_exile": "exilez {n} carte(s) du dessus de votre deck",
+    "hero_power_cost_topdeck": "replacez {n} carte(s) de votre main sur votre deck",
+    "hero_power_cost_retreat": "remontez {n} unité(s) en main",
     "error_not_authenticated": "Non authentifié",
     "error_match_not_found": "Partie introuvable",
     "error_load_failed": "Échec du chargement de la partie",

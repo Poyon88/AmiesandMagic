@@ -1711,6 +1711,26 @@ export interface HeroPowerEffect {
   clan?: string;
 }
 
+/** COÛTS ADDITIONNELS d'un pouvoir de héros — payés EN PLUS du mana à chaque
+ *  activation, mêmes six membres que ceux des cartes (`life_cost`,
+ *  `discard_cost`…). Absent ou 0 ⇒ pas de coût. Toujours lire via
+ *  `coutsDuPouvoir` (hero-power.ts), qui normalise. */
+export interface CoutsPouvoir {
+  /** PV du héros, payés d'office (l'armure ne les absorbe pas). */
+  life?: number;
+  /** Cartes de la main défaussées, au choix du joueur. */
+  discard?: number;
+  /** Unités alliées sacrifiées, au choix du joueur. */
+  sacrifice?: number;
+  /** Cartes exilées du dessus du deck, d'office. */
+  exile?: number;
+  /** Cartes de la main replacées sur le dessus du deck (la première désignée
+   *  finit au-dessus). */
+  topdeck?: number;
+  /** Unités alliées remontées en main, au choix du joueur. */
+  retreat?: number;
+}
+
 export interface HeroDefinition {
   id: number;
   name: string;
@@ -1729,6 +1749,8 @@ export interface HeroDefinition {
    *  (3 au plus). Toujours lire via `effetsDuPouvoir` (hero-power.ts). */
   powerEffect: HeroPowerEffect | HeroPowerEffect[];
   powerDescription: string;
+  /** Coûts additionnels du pouvoir (colonne `power_extra_costs`). */
+  powerExtraCosts?: CoutsPouvoir | null;
   // Max number of activations per game; null = unlimited.
   powerUsageLimit?: number | null;
   /** PV de départ — et maximum — du héros (colonne `starting_hp`, 20–40).
@@ -2529,6 +2551,12 @@ export interface HeroPowerAction {
   selectionsEffets?: Record<number, number>;
   /** Index retenu dans la modale de deck (Divination, Présage, Creuser). */
   choixDeckEffets?: Record<number, number>;
+  /** Coûts additionnels du pouvoir désignés par le joueur (cf. CoutsPouvoir) :
+   *  mêmes champs et mêmes règles que ceux d'une carte jouée. */
+  discardInstanceIds?: string[];
+  sacrificeInstanceIds?: string[];
+  topdeckInstanceIds?: string[];
+  retreatInstanceIds?: string[];
 }
 
 /** Activate one of the source creature's tap-mode keywords. The engine

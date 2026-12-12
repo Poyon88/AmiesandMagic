@@ -18,7 +18,7 @@ import {
 } from "@/lib/game/engine";
 import { MAX_HAND_SIZE } from "@/lib/game/constants";
 import { mutationCapacites, mutationOffer, mutationXInstance } from "@/lib/game/mutation";
-import { effetsDuPouvoir } from "@/lib/game/hero-power";
+import { coutsDuPouvoir, effetsDuPouvoir } from "@/lib/game/hero-power";
 import { getEquipCost, objetsDe, peutRecevoirObjet } from "@/lib/game/items";
 import type { GameAction, GameState, PlayerState, SelectionFamilyId, SpellTargetType } from "@/lib/game/types";
 
@@ -179,6 +179,16 @@ export function candidateActions(state: GameState, rand: Rand, variantes = 1): G
     const premiers = iVar >= 0 ? plusieurs(rand, ciblesEffetPouvoir(state, hero, iVar), variantes) : [undefined];
     for (const t0 of premiers) {
       const a: Extract<GameAction, { type: "hero_power" }> = { type: "hero_power" };
+      // Coûts additionnels du pouvoir : désignés au hasard, sans doublon entre
+      // défausse et repli (même main) ni entre sacrifice et retraite (même plateau).
+      const cp = coutsDuPouvoir(hero);
+      const melange = (pool: string[]) => [...pool].sort(() => rand() - 0.5);
+      const enMain = melange(me.hand.map((c) => c.instanceId));
+      if (cp.discard) a.discardInstanceIds = enMain.slice(0, cp.discard);
+      if (cp.topdeck) a.topdeckInstanceIds = enMain.slice(cp.discard, cp.discard + cp.topdeck);
+      const retraites = cp.retreat ? melange(me.board.filter(peutPayerRetraite).map((c) => c.instanceId)).slice(0, cp.retreat) : [];
+      if (cp.retreat) a.retreatInstanceIds = retraites;
+      if (cp.sacrifice) a.sacrificeInstanceIds = melange(me.board.map((c) => c.instanceId).filter((id) => !retraites.includes(id))).slice(0, cp.sacrifice);
       effets.forEach((e, i) => {
         if (e.mode === "spell_trigger" && (SELECTIONS_SORT as readonly string[]).includes(e.keywordId)) {
           const choisie = pick(rand, selectionCardsForKeyword(e.keywordId as SelectionFamilyId, state, e.params?.amount ?? 0, { faction: hero.faction ?? null } as never));

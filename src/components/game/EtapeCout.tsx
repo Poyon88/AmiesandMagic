@@ -13,6 +13,7 @@
 import { useTranslations } from "next-intl";
 import type { GameAction } from "@/lib/game/types";
 import { getExileCost, getLifeCost } from "@/lib/game/engine";
+import { coutsDuPouvoir } from "@/lib/game/hero-power";
 import { useGameStore } from "@/lib/store/gameStore";
 import BandeauJeu, { BoutonBandeau } from "./BandeauJeu";
 
@@ -53,8 +54,10 @@ export default function EtapeCout({ onConfirmedAction }: Props) {
   const carte = joueur?.hand.find(c => c.instanceId === cout.instanceId)
     ?? (joueur?.eveil ?? []).find(e => e.instance.instanceId === cout.instanceId)?.instance
     ?? joueur?.graveyard.find(c => c.instanceId === cout.instanceId);
-  const pv = carte ? getLifeCost(carte.card) : 0;
-  const exil = carte ? getExileCost(carte.card) : 0;
+  // Pouvoir de héros : pas de carte, ses coûts d'office viennent du héros.
+  const duPouvoir = cout.origine === "pouvoir" ? coutsDuPouvoir(joueur?.hero.heroDefinition) : null;
+  const pv = duPouvoir ? duPouvoir.life : carte ? getLifeCost(carte.card) : 0;
+  const exil = duPouvoir ? duPouvoir.exile : carte ? getExileCost(carte.card) : 0;
 
   const detail = [
     etapes.map(e => `${e.fait}/${e.voulu}`).join(" · "),

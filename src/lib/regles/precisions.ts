@@ -26,6 +26,15 @@ export interface Precision {
 export const PRECISIONS: Precision[] = [
   {
     type: "capacite",
+    theme: "Remontée X",
+    regles: [
+      "Remontée X renvoie X unités dans la main de leur propriétaire d'origine, alliées comme adverses : celles que vous désignez partent d'abord, puis les manquantes sont tirées au hasard.",
+      "Remontée ne limite jamais le coût de l'unité visée. Quand elle ne renvoie qu'une unité, la carte n'affiche aucun chiffre ; à partir de deux, le chiffre est le nombre d'unités renvoyées.",
+    ],
+    sources: ["game/remontee-x.test.ts"],
+  },
+  {
+    type: "capacite",
     theme: "Exécution X",
     regles: [
       "Portée par une unité, Exécution X détruit une unité ENNEMIE que vous désignez ; Transcendance ne protège pas la cible, car il s'agit d'une capacité d'unité et non d'une action.",
@@ -265,7 +274,7 @@ export const PRECISIONS: Precision[] = [
       "Une action rejouée par Relancer X n'hérite pas du Chant de l'action qui la rejoue.",
       "Le bonus ne fait pas dépasser les plafonds : une Épargne renforcée reste limitée à 8.",
       "Le bonus élargit aussi les limites de coût de l'action : une Exhumation 2 avec Chant 4 et une chanteuse en jeu peut ranimer une unité de coût 6.",
-      "Dans un deck, la capacité Chant n'est pas soumise à la limite de 12 cartes portant une même capacité.",
+      "Dans un deck, la capacité Chant n'est pas soumise à la limite de 15 cartes portant une même capacité.",
     ],
     sources: ["game/chant.test.ts", "game/constants.ts"],
   },

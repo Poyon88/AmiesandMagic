@@ -1,5 +1,5 @@
 import type { SpellKeywordId, SpellKeywordInstance, SpellTargetType, Card, ConvocationTokenDef, TokenTemplate } from "./types";
-import { SPELL_KEYWORDS as ABILITIES_SPELL_KEYWORDS, ABILITIES, COUT_OPTIONNEL, DESC_COUT_LIBRE, DESC_EMBLEME_TEMPORAIRE, KEYWORD_DEFAULT_X, type DerivedSpellKeywordDef } from "./abilities";
+import { SPELL_KEYWORDS as ABILITIES_SPELL_KEYWORDS, ABILITIES, COUT_OPTIONNEL, DESC_COUT_LIBRE, xMuet, DESC_EMBLEME_TEMPORAIRE, KEYWORD_DEFAULT_X, type DerivedSpellKeywordDef } from "./abilities";
 import type { SafeT } from "@/i18n/config";
 import { plageAleatoire, resolveMarkers, singulierHelp, singulierLabel } from "./desc-markers";
 import { badgeAleatoire } from "./random-range";
@@ -153,7 +153,7 @@ function getSpellKeywordDescBase(
   // Gabarit localisé (vocab.spell_keywords.{id}.desc) ; repli FR = def.desc.
   // La substitution X/Y/amount et les surcharges d'invocation restent en aval.
   // Coût libre : la description SANS la mention du coût.
-  const libre = spellCoutLibre(kw);
+  const libre = spellCoutLibre(kw) || xMuet(kw.id, kw.amount);
   let desc = libre
     ? (t?.(`vocab.spell_keywords.${kw.id}.desc_any`) ?? DESC_COUT_LIBRE[kw.id]?.spell ?? def.desc)
     : (t?.(`vocab.spell_keywords.${kw.id}.desc`) ?? def.desc);
@@ -238,8 +238,8 @@ export function getSpellKeywordLabel(kw: SpellKeywordInstance, t?: SafeT): strin
   const def = SPELL_KEYWORDS[kw.id];
   if (!def) return String(kw.id);
   let label = t?.(`vocab.spell_keywords.${kw.id}.label`) ?? def.label;
-  if (spellCoutLibre(kw)) {
-    // « Rappel », « Sélection » ; Déchainement garde son nombre : « Déchainement 2 ».
+  if (spellCoutLibre(kw) || xMuet(kw.id, kw.amount)) {
+    // « Rappel », « Sélection », « Remontée » à 1 ; Déchainement garde son nombre : « Déchainement 2 ».
     label = kw.id === "dechainement"
       ? label.replace(/X\/Y/, String(kw.amount ?? 1))
       : label.replace(/ X$/, "");
@@ -280,6 +280,7 @@ export function getSpellKeywordBadgeValue(kw: SpellKeywordInstance): string | nu
   if (usesAmount) {
     const v = kw.id === "invocation" ? (kw.amount ?? kw.attack ?? 1) : (kw.amount ?? 1);
     // Sélection au hasard : « 3? » — le plafond, marqué comme tel.
+    if (xMuet(kw.id, v)) return null;
     return kw.randomX === true && v > 1 ? badgeAleatoire(v, kw.minX, String(v)) : String(v);
   }
   return null;

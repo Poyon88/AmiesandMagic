@@ -2430,6 +2430,15 @@ export const CAPACITES_A_COUT_MAX_CIBLE: ReadonlySet<string> = new Set([
   "malediction", "domination", "corruption", "execution", "retour_differe",
 ]);
 
+/** X = 1 MUET — capacités dont le X est un NOMBRE d'unités (et non un coût) :
+ *  à 1, la carte n'affiche aucun chiffre et sa phrase parle d'UNE unité
+ *  (« Remontée », « Renvoie une unité ciblée… »). Le chiffre n'apparaît qu'à
+ *  partir de 2 : un « 1 » isolé se lisait comme une limite de coût. */
+export const CAPACITES_A_UN_MUET: ReadonlySet<string> = new Set(["remontee"]);
+export function xMuet(id: string, x: number | null | undefined): boolean {
+  return CAPACITES_A_UN_MUET.has(id) && (x ?? KEYWORD_DEFAULT_X[id] ?? 1) === 1;
+}
+
 /** X équivalent d'un coût vide, pour le barème de la forge. */
 export function xEquivalentCoutLibre(id: string): number {
   return COUT_OPTIONNEL[id] === "max" ? 10 : 5;
@@ -2452,6 +2461,12 @@ export const DESC_EMBLEME_TEMPORAIRE: Readonly<Record<string, string>> = {
  *  disparaît. Graine de `vocab.keywords.{id}.desc_any` / `vocab.spell_keywords.
  *  {id}.desc_any` (generate-vocab-fr), et repli runtime. */
 export const DESC_COUT_LIBRE: Readonly<Record<string, { creature?: string; spell?: string }>> = {
+  // Remontée à X = 1 (cf. CAPACITES_A_UN_MUET) : même mécanisme de phrase
+  // « sans X », au singulier.
+  remontee: {
+    creature: "Renvoie une unité ciblée dans la main de son propriétaire d'origine.",
+    spell: "Renvoie une unité ou un objet ciblé dans la main de son propriétaire d'origine",
+  },
   malediction: {
     creature: "Ciblez une unité ennemie, elle est exilée à la fin du prochain tour adverse.",
     spell: "Maudit l'unité ennemie ciblée : elle est exilée à la fin du prochain tour adverse",

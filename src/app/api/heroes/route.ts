@@ -1,4 +1,6 @@
 import { NextResponse } from 'next/server';
+import { CLES_COUTS_POUVOIR, MAX_COUT_POUVOIR, coutsPouvoirStockes } from "@/lib/game/hero-power";
+import type { CoutsPouvoir } from "@/lib/game/types";
 import { createServerClient } from '@supabase/ssr';
 import { createClient } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
@@ -117,6 +119,20 @@ function validatePowerEffects(
   return { ok: true, value: out.length === 1 ? out[0] : out };
 }
 
+/** Coûts additionnels du pouvoir : objet de six entiers 0..MAX_COUT_POUVOIR au
+ *  plus, rangé sous sa forme stockée (seuls les coûts > 0, null si aucun). */
+function validateExtraCosts(raw: unknown): { ok: true; value: CoutsPouvoir | null } | { ok: false; error: string } {
+  if (raw === null || raw === undefined) return { ok: true, value: null };
+  if (typeof raw !== 'object' || Array.isArray(raw)) return { ok: false, error: 'power_extra_costs doit être un objet ou null' };
+  for (const [cle, v] of Object.entries(raw as Record<string, unknown>)) {
+    if (!(CLES_COUTS_POUVOIR as readonly string[]).includes(cle)) return { ok: false, error: `Coût additionnel inconnu : ${cle}` };
+    if (typeof v !== 'number' || !Number.isInteger(v) || v < 0 || v > MAX_COUT_POUVOIR) {
+      return { ok: false, error: `Coût additionnel « ${cle} » : entier entre 0 et ${MAX_COUT_POUVOIR}` };
+    }
+  }
+  return { ok: true, value: coutsPouvoirStockes(raw as CoutsPouvoir) };
+}
+
 function validateUsageLimit(raw: unknown): { ok: true; value: number | null } | { ok: false; error: string } {
   if (raw === null || raw === undefined) return { ok: true, value: null };
   if (typeof raw !== 'number' || !Number.isInteger(raw) || raw < 1) {
@@ -220,7 +236,7 @@ export async function POST(request: Request) {
     const {
       name, race, faction, clan,
       power_name, power_cost, power_effect, power_description,
-      power_usage_limit, starting_hp,
+      power_usage_limit, starting_hp, power_extra_costs,
       glbBase64, glbMimeType, glbUrl,
       thumbnailBase64, thumbnailMimeType,
       powerImageBase64, powerImageMimeType,
@@ -306,6 +322,10 @@ export async function POST(request: Request) {
     if (typeof power_cost === 'number') insert.power_cost = power_cost;
     insert.power_effect = peVal.value;
     insert.power_usage_limit = ulVal.value;
+    // Écrit seulement s'il y a un coût : la colonne garde sinon son défaut (null).
+    const ecVal = validateExtraCosts(power_extra_costs);
+    if (!ecVal.ok) return NextResponse.json({ error: ecVal.error }, { status: 400 });
+    if (ecVal.value) insert.power_extra_costs = ecVal.value;
     if (hpVal) insert.starting_hp = hpVal.value;
     if (typeof power_description === 'string') insert.power_description = power_description;
 
@@ -376,7 +396,7 @@ export async function PUT(request: Request) {
     const {
       id, name, faction, clan,
       power_name, power_cost, power_effect, power_description,
-      power_usage_limit, starting_hp,
+      power_usage_limit, starting_hp, power_extra_costs,
       glbBase64, glbMimeType, glbUrl,
       thumbnailBase64, thumbnailMimeType,
       powerImageBase64, powerImageMimeType,
@@ -404,6 +424,11 @@ export async function PUT(request: Request) {
       const peVal = validatePowerEffects(power_effect);
       if (!peVal.ok) return NextResponse.json({ error: peVal.error }, { status: 400 });
       updates.power_effect = peVal.value;
+    }
+    if (power_extra_costs !== undefined) {
+      const ecVal = validateExtraCosts(power_extra_costs);
+      if (!ecVal.ok) return NextResponse.json({ error: ecVal.error }, { status: 400 });
+      updates.power_extra_costs = ecVal.value;
     }
     if (power_usage_limit !== undefined) {
       const ulVal = validateUsageLimit(power_usage_limit);

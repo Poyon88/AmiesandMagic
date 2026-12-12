@@ -10,7 +10,8 @@ import TokenCascadePicker from "@/components/admin/TokenCascadePicker";
 import ComposedEffectsEditor from "@/components/card-forge/ComposedEffectsEditor";
 import { FACTIONS, getFactionDisplayName, getClanNamesForRace, getRarityLabel } from "@/lib/card-engine/constants";
 import { ABILITIES, XY_ABILITY_IDS } from "@/lib/game/abilities";
-import { pouvoirDeclenchable } from "@/lib/game/hero-power";
+import { CLES_COUTS_POUVOIR, MAX_COUT_POUVOIR, coutsDuPouvoir, coutsPouvoirStockes, pouvoirDeclenchable, type CleCoutPouvoir } from "@/lib/game/hero-power";
+import { decrireCoutsPouvoir } from "@/lib/game/hero-power-text";
 import { applyKeywordValueToLabel } from "@/lib/game/keyword-labels";
 import { MAX_EFFETS_POUVOIR } from "@/lib/game/hero-power";
 import { decrirePouvoir } from "@/lib/game/hero-power-text";
@@ -135,6 +136,16 @@ function defaultHeroComposedCap(): Capability {
 // Imports below — ABILITIES is the unified registry shared with creature
 // + spell sides. We pick the picker entries from there.
 
+/** Libellés des coûts additionnels du pouvoir dans le formulaire. */
+const LIBELLES_COUTS_POUVOIR: Record<CleCoutPouvoir, { nom: string; aide: string }> = {
+  life: { nom: "PV", aide: "PV du héros payés à chaque activation (l'armure ne les absorbe pas ; interdit si cela le tuerait)." },
+  discard: { nom: "Défausse", aide: "Cartes de la main à défausser, au choix du joueur." },
+  sacrifice: { nom: "Sacrifice", aide: "Unités alliées à sacrifier, au choix du joueur." },
+  exile: { nom: "Exil", aide: "Cartes exilées du dessus du deck, d'office." },
+  topdeck: { nom: "Repli", aide: "Cartes de la main à replacer sur le dessus du deck, au choix du joueur." },
+  retreat: { nom: "Retraite", aide: "Unités alliées à remonter en main, au choix du joueur." },
+};
+
 interface HeroRow {
   id: number;
   name: string;
@@ -147,6 +158,9 @@ interface HeroRow {
   power_effect: Record<string, unknown> | null;
   power_description: string | null;
   power_usage_limit: number | null;
+  /** Coûts additionnels du pouvoir ; absent tant que la migration
+   *  heroes-power-extra-costs n'est pas passée. */
+  power_extra_costs?: Record<string, number> | null;
   /** PV de départ (et maximum) du héros ; absent tant que la migration
    *  heroes-starting-hp n'est pas passée. */
   starting_hp?: number | null;
@@ -246,6 +260,11 @@ export default function HeroManager() {
   const [powerTokenId, setPowerTokenId] = useState<number | null>(null);
   // null = unlimited
   const [powerUsageLimit, setPowerUsageLimit] = useState<number | null>(null);
+  // Coûts additionnels du pouvoir (PV, défausse, sacrifice, exil, repli,
+  // retraite). `coutsCharges` : leur forme stockée au chargement — le champ
+  // n'est envoyé au serveur que s'il a changé.
+  const [extraCosts, setExtraCosts] = useState<Record<CleCoutPouvoir, number>>(coutsDuPouvoir(null));
+  const [coutsCharges, setCoutsCharges] = useState<string>("null");
   // Pouvoir à PLUSIEURS effets (3 au plus) : `effets` garde la liste, le
   // formulaire ci-dessous édite l'effet n°`effetActif`. Vide = un seul effet,
   // porté par le formulaire.
@@ -425,6 +444,8 @@ export default function HeroManager() {
     setPowerSfxBase64(null); setPowerSfxMime(null); setPowerSfxName(null);
     setPowerName("");
     setPowerCost(2);
+    setExtraCosts(coutsDuPouvoir(null));
+    setCoutsCharges("null");
     setPowerMode("grant_keyword");
     setEffets([]);
     setEffetActif(0);
@@ -496,6 +517,8 @@ export default function HeroManager() {
     setEffetActif(0);
     chargerEffetDansFormulaire(liste[0] ?? {});
     setPowerUsageLimit(typeof hero.power_usage_limit === "number" ? hero.power_usage_limit : null);
+    setExtraCosts(coutsDuPouvoir({ powerExtraCosts: hero.power_extra_costs ?? null }));
+    setCoutsCharges(JSON.stringify(coutsPouvoirStockes(hero.power_extra_costs ?? null)));
     setStartingHp(pvDeDepart({ startingHp: hero.starting_hp }));
 
     setRarity(hero.rarity ?? "Commune");
@@ -939,6 +962,9 @@ export default function HeroManager() {
         power_cost: powerCost,
         power_effect: powerEffect,
         power_usage_limit: powerUsageLimit,
+        // Envoyé seulement s'il a changé : un héros sans coût s'enregistre
+        // sans toucher à la colonne.
+        ...(JSON.stringify(coutsPouvoirStockes(extraCosts)) !== coutsCharges ? { power_extra_costs: coutsPouvoirStockes(extraCosts) } : {}),
         starting_hp: startingHp,
         power_description: descriptionGeneree || null,
         glbUrl: publicGlbUrl,
@@ -1278,6 +1304,27 @@ export default function HeroManager() {
                         ))}
                       </select>
                     </div>
+                  </div>
+
+                  {/* COÛTS ADDITIONNELS : payés en plus du mana à chaque activation. */}
+                  <div style={{ marginTop: 8 }}>
+                    <label style={STYLE.label} title="Payés EN PLUS du mana à chaque activation. Le joueur désigne les cartes et unités ; PV et exil se paient d'office.">
+                      Coûts additionnels du pouvoir
+                    </label>
+                    <div style={{ display: "grid", gridTemplateColumns: "repeat(6, 1fr)", gap: 8 }}>
+                      {CLES_COUTS_POUVOIR.map((cle) => (
+                        <div key={cle}>
+                          <label style={{ ...STYLE.label, fontWeight: 400 }} title={LIBELLES_COUTS_POUVOIR[cle].aide}>{LIBELLES_COUTS_POUVOIR[cle].nom}</label>
+                          <input type="number" min={0} max={MAX_COUT_POUVOIR} value={extraCosts[cle]}
+                            aria-label={`Coût additionnel : ${LIBELLES_COUTS_POUVOIR[cle].nom}`}
+                            onChange={(e) => setExtraCosts(prev => ({ ...prev, [cle]: Math.max(0, Math.min(MAX_COUT_POUVOIR, Math.floor(Number(e.target.value)) || 0)) }))}
+                            style={STYLE.input} />
+                        </div>
+                      ))}
+                    </div>
+                    {decrireCoutsPouvoir(extraCosts) && (
+                      <div style={{ fontSize: 11, color: "#666", marginTop: 4, fontStyle: "italic" }}>{decrireCoutsPouvoir(extraCosts)}</div>
+                    )}
                   </div>
 
                   {/* EFFETS du pouvoir : jusqu'à 3, résolus dans l'ordre des onglets. */}

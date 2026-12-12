@@ -2,7 +2,7 @@ import { create } from "zustand";
 import { cleDuChoix, pileApres } from "@/lib/game/choix-en-cours";
 import { reglesDeCetteBuild, reglesInitiales, type ReglesDecouverte } from "@/lib/game/decouverte";
 import type { Capability, GameState, GameAction, Card, CardInstance, DamageEvent, DeathFxEvent, HeroDefinition, HeroPowerAction, KeywordMode, PlayerState, SpellTargetSlot, TokenTemplate } from "@/lib/game/types";
-import { effetsDuPouvoir } from "@/lib/game/hero-power";
+import { coutsDuPouvoir, effetsDuPouvoir } from "@/lib/game/hero-power";
 import type { DeckPickerKeyword } from "@/lib/game/engine";
 import type { SelectionKwCreature } from "@/lib/game/engine";
 import { useAudioStore } from "./audioStore";
@@ -680,8 +680,12 @@ export interface CoutEnCours {
   topdeckNeeded: number;
   retreatNeeded: number;
   boardPosition: number | null;
-  origine?: "direct" | "main";
+  /** "pouvoir" : le coût est celui du POUVOIR DE HÉROS — `instanceId` vaut
+   *  alors `COUT_POUVOIR_ID`, aucune carte n'est en jeu. */
+  origine?: "direct" | "main" | "pouvoir";
 }
+/** `CoutEnCours.instanceId` quand le coût désigné est celui du pouvoir de héros. */
+export const COUT_POUVOIR_ID = "hero_power";
 interface GameStore {
   // State
   gameState: GameState | null;
@@ -1912,7 +1916,12 @@ export const useGameStore = create<GameStore>((set, get) => {
         // Divination / Présage / Creuser : la même modale de deck que les sorts.
         const kw = effect.keywordId;
         if (kw === "divination" || kw === "presage" || kw === "creuser") {
-          const deck = player.deck.slice(pioches);
+          // Deck tel que les effets le verront : coûts payés (exil du dessus,
+          // cartes repliées par-dessus), puis pioches des effets précédents.
+          const deck = [
+            ...get().selectedTopdeckIds.map(id => player.hand.find(c => c.instanceId === id)).filter((c): c is CardInstance => !!c),
+            ...player.deck.slice(coutsDuPouvoir(heroDef).exile),
+          ].slice(pioches);
           const picker = deckPickerState(kw, deck, kw === "creuser" ? (effect.params?.amount ?? 1) : 0);
           if (picker) {
             set({ ...base, validTargets: [], targetingMode: "divination", ...picker,
@@ -2320,7 +2329,8 @@ export const useGameStore = create<GameStore>((set, get) => {
       }
     }
 
-    if (action.type === "play_card") {
+    // Coûts additionnels désignés : une carte jouée ou le pouvoir de héros.
+    if (action.type === "play_card" || action.type === "hero_power") {
       const { selectedDiscardIds, selectedSacrificeIds, selectedTopdeckIds, selectedRetreatIds } = get();
       if (selectedDiscardIds.length > 0 || selectedSacrificeIds.length > 0 || selectedTopdeckIds.length > 0 || selectedRetreatIds.length > 0) {
         action = {
@@ -6105,6 +6115,13 @@ export const useGameStore = create<GameStore>((set, get) => {
     if (selectedRetreatIds.length !== pendingCostCard.retreatNeeded) return null;
 
     const player = gameState.players[gameState.currentPlayerIndex];
+    // POUVOIR DE HÉROS : coût validé, on enchaîne sur ses effets (cibles,
+    // Sélections, modales de deck) — un seul dispatch à la fin, coûts compris.
+    if (pendingCostCard.origine === "pouvoir") {
+      if (!canUseHeroPower(gameState)) { get().cancelCostPayment(); return null; }
+      set({ targetingMode: "none", pendingCostCard: null, coutConfirme: pendingCostCard });
+      return avancerPouvoir(0, { type: "hero_power" });
+    }
     if (!carteJouable(player, pendingCostCard.instanceId)) {
       get().cancelCostPayment();
       return null;
@@ -6145,12 +6162,17 @@ export const useGameStore = create<GameStore>((set, get) => {
     if (!coutConfirme) return;
     // Seulement depuis un CIBLAGE : une modale de deck ou une Sélection a
     // révélé des cartes, en revenir serait regarder puis changer d'avis.
-    if (targetingMode !== "spell" && targetingMode !== "spell_multi" && targetingMode !== "creature") return;
+    const duPouvoir = coutConfirme.origine === "pouvoir";
+    if (duPouvoir ? targetingMode !== "hero_power"
+      : targetingMode !== "spell" && targetingMode !== "spell_multi" && targetingMode !== "creature") return;
     set({
       targetingMode: "cost_payment",
       pendingCostCard: coutConfirme,
       coutConfirme: null,
-      selectedCardInstanceId: coutConfirme.instanceId,
+      pouvoirEnCours: null,
+      pendingHeroPowerComposed: null,
+      pendingHeroPowerSelection: false,
+      selectedCardInstanceId: duPouvoir ? null : coutConfirme.instanceId,
       selectedAttackerInstanceId: null,
       validTargets: [],
       pendingBoardPosition: null,
@@ -6285,6 +6307,23 @@ export const useGameStore = create<GameStore>((set, get) => {
     if (!canUseHeroPower(gameState)) return null;
     const player = gameState.players[gameState.currentPlayerIndex];
     if (!player.hero.heroDefinition) return null;
+    // Coûts additionnels à DÉSIGNER (défausse, repli, sacrifice, retraite) :
+    // la même étape de coût qu'une carte, avant les cibles. PV et exil se
+    // paient d'office, sans étape.
+    if (!entreeDePoseAdmise(false)) return null;
+    const couts = coutsDuPouvoir(player.hero.heroDefinition);
+    if (couts.discard > 0 || couts.sacrifice > 0 || couts.topdeck > 0 || couts.retreat > 0) {
+      set({
+        targetingMode: "cost_payment",
+        pendingCostCard: {
+          instanceId: COUT_POUVOIR_ID, discardNeeded: couts.discard, sacrificeNeeded: couts.sacrifice,
+          topdeckNeeded: couts.topdeck, retreatNeeded: couts.retreat, boardPosition: null, origine: "pouvoir",
+        },
+        selectedDiscardIds: [], selectedSacrificeIds: [], selectedRetreatIds: [], selectedTopdeckIds: [],
+        selectedCardInstanceId: null, selectedAttackerInstanceId: null, validTargets: [],
+      });
+      return null;
+    }
     // Effet par effet (cibles, Sélections, modales de deck), puis un seul dispatch.
     return avancerPouvoir(0, { type: "hero_power" });
   },
@@ -6547,10 +6586,10 @@ useGameStore.subscribe((s) => {
 // cascade (entrée, créneau suivant, enchaînement de créature…) : on filtre ICI,
 // en un seul point, plutôt qu'à chacun — un site ajouté demain en hérite.
 //
-// Ne touche que le ciblage d'une POSE (créature, action) : les cimetières, les
-// déclencheurs en attente et les pouvoirs de héros ne sont pas concernés.
+// Ne touche que le ciblage d'une POSE (créature, action) ou du pouvoir de
+// héros : les cimetières et les déclencheurs en attente ne sont pas concernés.
 useGameStore.subscribe((s) => {
-  if (s.targetingMode !== "creature" && s.targetingMode !== "spell" && s.targetingMode !== "spell_multi") return;
+  if (s.targetingMode !== "creature" && s.targetingMode !== "spell" && s.targetingMode !== "spell_multi" && s.targetingMode !== "hero_power") return;
   if (s.selectedSacrificeIds.length === 0 && s.selectedRetreatIds.length === 0) return;
   const partent = new Set([...s.selectedSacrificeIds, ...s.selectedRetreatIds]);
   if (!s.validTargets.some((id) => partent.has(id))) return;

@@ -366,7 +366,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
   // longer paints its own border — the SVG frame below provides a consistent
   // rectangular rim across every card back.
   const [cbFrameId, setCbFrameId] = useState<string>(
-    getCardBackFrame("simple_black").id,
+    getCardBackFrame("sans").id,
   );
   // Optional reference image — its subject/palette/mood guides the generation.
   // The text prompt still runs the show; the image just narrows the AI's

@@ -71,7 +71,7 @@ import { ciblesDePortee, creatureScopes, creaturesDePortee, kwInstanceSoi, porte
 import { estNeutralisee, leverNeutralisations, poserNeutralisations } from "./neutralisation";
 import { composedIcon } from "./composed-display";
 import { getFactionForRace, getEffectiveAlignment, FACTIONS } from "@/lib/card-engine/constants";
-import { effetsDuPouvoir, uidEffetPouvoir, cibleEffetPouvoir, selectionEffetPouvoir, choixDeckEffetPouvoir } from "./hero-power";
+import { coutsDuPouvoir, effetsDuPouvoir, uidEffetPouvoir, cibleEffetPouvoir, selectionEffetPouvoir, choixDeckEffetPouvoir } from "./hero-power";
 import { cardRaces, hasRace, sharesRace } from "./races";
 
 // ============================================================
@@ -14411,8 +14411,65 @@ export function useHeroPower(state: GameState, action: HeroPowerAction): GameSta
   const limit = heroDef.powerUsageLimit ?? null;
   if (limit !== null && (player.hero.heroPowerActivationsUsed ?? 0) >= limit) return state;
   if (player.mana < heroDef.powerCost) return state;
+  // Coûts additionnels : tout ou rien, comme pour une carte. Une désignation
+  // qui ne correspond pas exactement aux coûts du pouvoir refuse l'activation.
+  const couts = coutsDuPouvoir(heroDef);
+  if (!coutsPouvoirPayables(player, heroDef)) return state;
+  const defausses = action.discardInstanceIds ?? [];
+  const replis = action.topdeckInstanceIds ?? [];
+  const sacrifices = action.sacrificeInstanceIds ?? [];
+  const retraites = action.retreatInstanceIds ?? [];
+  if (defausses.length !== couts.discard || replis.length !== couts.topdeck) return state;
+  if (sacrifices.length !== couts.sacrifice || retraites.length !== couts.retreat) return state;
+  // Défausse et repli puisent dans la même main, sacrifice et retraite dans le
+  // même plateau : aucune carte ne paie deux fois.
+  const enMain = [...defausses, ...replis];
+  const surPlateau = [...sacrifices, ...retraites];
+  if (new Set(enMain).size !== enMain.length || new Set(surPlateau).size !== surPlateau.length) return state;
+  if (enMain.some(id => !player.hand.some(c => c.instanceId === id))) return state;
+  if (surPlateau.some(id => !player.board.some(c => c.instanceId === id))) return state;
+  const retraitantes = retraites.map(id => player.board.find(c => c.instanceId === id)!);
+  if (retraitantes.some(c => !peutPayerRetraite(c))) return state;
+  const retourEnMain = retraitantes.filter(c => !c.trueOwnerId || c.trueOwnerId === player.id).length;
+  if (player.hand.length - enMain.length + retourEnMain > MAX_HAND_SIZE) return state;
 
   player.mana -= heroDef.powerCost;
+  // Même ordre de paiement qu'une carte : PV, exil, défausse, repli,
+  // sacrifice, retraite.
+  if (couts.life > 0) { player.hero.hp -= couts.life; noterBlessureDeSoi(player); }
+  if (couts.exile > 0) {
+    player.deck.splice(0, couts.exile);
+    exileCostSink.push({ ownerId: player.id, count: couts.exile });
+  }
+  for (const id of defausses) {
+    const idx = player.hand.findIndex(c => c.instanceId === id);
+    if (idx !== -1) discardFromHand(player, idx, [player, opponent]);
+  }
+  // Repli à REBOURS : la première carte désignée finit sur le dessus.
+  let replies = 0;
+  for (let k = replis.length - 1; k >= 0; k--) {
+    const idx = player.hand.findIndex(c => c.instanceId === replis[k]);
+    if (idx === -1) continue;
+    const [carte] = player.hand.splice(idx, 1);
+    player.deck.unshift(carte);
+    replies++;
+  }
+  if (replies > 0) topdeckCostSink.push({ ownerId: player.id, count: replies });
+  if (sacrifices.length > 0) {
+    const sacrifiees: CardInstance[] = [];
+    for (const id of sacrifices) {
+      const idx = player.board.findIndex(c => c.instanceId === id);
+      if (idx === -1) continue;
+      const [creature] = player.board.splice(idx, 1);
+      player.graveyard.push(creature);
+      sacrifiees.push(creature);
+    }
+    if (sacrifiees.length > 0) processDeathTriggers(sacrifiees, player, opponent);
+  }
+  for (const id of retraites) {
+    const creature = player.board.find(c => c.instanceId === id);
+    if (creature) moveBoardUnitToOwnerHand(creature, player, opponent);
+  }
   player.hero.heroPowerUsedThisTurn = true;
   player.hero.heroPowerActivationsUsed = (player.hero.heroPowerActivationsUsed ?? 0) + 1;
 
@@ -14515,6 +14572,23 @@ function ciblesEffetPouvoirBrutes(state: GameState, heroDef: HeroDefinition, i: 
   return []; // aura → no target
 }
 
+/** Le joueur peut-il payer INTÉGRALEMENT les coûts additionnels du pouvoir ?
+ *  Mêmes règles que pour une carte : les PV ne tuent pas le héros, défausse et
+ *  repli puisent dans la même main, sacrifice et retraite dans le même plateau,
+ *  et la main doit pouvoir accueillir les unités qui battent en retraite. */
+export function coutsPouvoirPayables(player: PlayerState, heroDef: HeroDefinition): boolean {
+  const c = coutsDuPouvoir(heroDef);
+  if (c.life > 0 && player.hero.hp - c.life <= 0) return false;
+  if (c.exile > player.deck.length) return false;
+  if (player.hand.length < c.discard + c.topdeck) return false;
+  if (player.board.length < c.sacrifice + c.retreat) return false;
+  // Les unités sacrifiées ne peuvent pas aussi battre en retraite : il faut
+  // assez d'unités non Ancrées une fois les sacrifices mis de côté.
+  const mobiles = player.board.filter(peutPayerRetraite).length;
+  if (mobiles < c.retreat) return false;
+  return retraitePossible(player, c.retreat, player.hand.length - c.discard - c.topdeck);
+}
+
 export function canUseHeroPower(state: GameState): boolean {
   const player = state.players[state.currentPlayerIndex];
   const heroDef = player.hero.heroDefinition;
@@ -14525,6 +14599,7 @@ export function canUseHeroPower(state: GameState): boolean {
   const limit = heroDef.powerUsageLimit ?? null;
   if (limit !== null && (player.hero.heroPowerActivationsUsed ?? 0) >= limit) return false;
   if (player.mana < heroDef.powerCost) return false;
+  if (!coutsPouvoirPayables(player, heroDef)) return false;
   // Arbitrage auteur : un effet ciblé SANS aucune cible bloque le pouvoir —
   // on ne paie jamais pour un effet perdu.
   for (let i = 0; i < effets.length; i++) {

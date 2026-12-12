@@ -6,12 +6,12 @@
 // sort, effets composés), tous traduits via un `SafeT` : le texte suit la langue
 // du joueur sans pipeline de traduction propre aux héros.
 import type { SafeT } from "@/i18n/config";
-import type { Capability, HeroPowerEffect, Keyword, KeywordInstance, SpellKeywordInstance, TokenTemplate } from "./types";
+import type { Capability, CoutsPouvoir, HeroPowerEffect, Keyword, KeywordInstance, SpellKeywordInstance, TokenTemplate } from "./types";
 import { describeKeyword, describeKeywordLabel } from "./keyword-display";
 import { applyKeywordValueToLabel } from "./keyword-labels";
 import { getSpellKeywordDesc, SPELL_KEYWORDS } from "./spell-keywords";
 import { describeComposedCap } from "./composed-display";
-import { effetsDuPouvoir, uidEffetPouvoir } from "./hero-power";
+import { CLES_COUTS_POUVOIR, coutsDuPouvoir, effetsDuPouvoir, uidEffetPouvoir } from "./hero-power";
 
 /** Gabarits propres au pouvoir (repli FR ; traduits sous `game.hero_power_*`). */
 const FR: Record<string, string> = {
@@ -19,6 +19,14 @@ const FR: Record<string, string> = {
   "game.hero_power_emblem": "Emblème : {kw}",
   "game.hero_power_counter": "Ajoute {x} au compteur {compteur}",
   "game.hero_power_machine": "Ajoute +{x}/+{y} à votre machine",
+  // Coûts additionnels du pouvoir : « Coût additionnel : 2 PV, défaussez 1 carte. »
+  "game.hero_power_extra_cost": "Coût additionnel : {couts}",
+  "game.hero_power_cost_life": "{n} PV",
+  "game.hero_power_cost_discard": "défaussez {n} carte(s)",
+  "game.hero_power_cost_sacrifice": "sacrifiez {n} unité(s)",
+  "game.hero_power_cost_exile": "exilez {n} carte(s) du dessus de votre deck",
+  "game.hero_power_cost_topdeck": "replacez {n} carte(s) de votre main sur votre deck",
+  "game.hero_power_cost_retreat": "remontez {n} unité(s) en main",
 };
 const gabarit = (cle: string, t?: SafeT) => t?.(cle) ?? FR[cle];
 
@@ -105,4 +113,14 @@ export function decrirePouvoir(
     .map((e, i) => decrireEffetPouvoir(e, i, tokens, t))
     .filter((s): s is string => !!s);
   return phrases.length ? phrases.join(" ") : null;
+}
+
+/** La phrase des COÛTS ADDITIONNELS du pouvoir (« Coût additionnel : 2 PV,
+ *  défaussez 1 carte. »), ou null s'il n'en a aucun. */
+export function decrireCoutsPouvoir(couts: CoutsPouvoir | null | undefined, t?: SafeT): string | null {
+  const c = coutsDuPouvoir({ powerExtraCosts: couts ?? null });
+  const morceaux = CLES_COUTS_POUVOIR.filter((k) => c[k] > 0)
+    .map((k) => gabarit(`game.hero_power_cost_${k}`, t).replace("{n}", String(c[k])));
+  if (morceaux.length === 0) return null;
+  return phrase(gabarit("game.hero_power_extra_cost", t).replace("{couts}", morceaux.join(", ")));
 }

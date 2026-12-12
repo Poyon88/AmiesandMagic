@@ -5,8 +5,8 @@ import { useLocale } from "next-intl";
 import { normalizeLocale, DEFAULT_LOCALE } from "./config";
 import heroTranslations from "./hero-translations.json";
 import { useSafeT } from "./useVocab";
-import { decrirePouvoir } from "@/lib/game/hero-power-text";
-import type { HeroPowerEffect } from "@/lib/game/types";
+import { decrireCoutsPouvoir, decrirePouvoir } from "@/lib/game/hero-power-text";
+import type { CoutsPouvoir, HeroPowerEffect } from "@/lib/game/types";
 
 // Localisation du CONTENU des héros (nom + nom de pouvoir + description de
 // pouvoir) au rendu, keyée par hero_id. Contenu DB peu nombreux (~25 héros) et
@@ -22,6 +22,9 @@ interface HeroLike {
   /** Effets du pouvoir (ligne `heroes.power_effect` ou `HeroDefinition.powerEffect`) :
    *  quand ils sont fournis, le texte du pouvoir est GÉNÉRÉ depuis eux. */
   power_effect?: unknown;
+  /** Coûts additionnels du pouvoir (`heroes.power_extra_costs`) : annoncés en
+   *  tête du texte. */
+  power_extra_costs?: unknown;
 }
 
 type HeroTr = { name?: string; power_name?: string; power_description?: string };
@@ -45,8 +48,12 @@ export function useHeroText(): HeroText {
       powerName: (h) => tr(h)?.power_name ?? h.power_name ?? null,
       // Texte GÉNÉRÉ depuis les effets, dans la langue du joueur ; le texte libre
       // (et sa traduction) ne sert plus que de repli à un héros sans effet lisible.
-      powerDesc: (h) => decrirePouvoir(h.power_effect as HeroPowerEffect | HeroPowerEffect[] | undefined, undefined, safeT)
-        ?? tr(h)?.power_description ?? h.power_description ?? null,
+      powerDesc: (h) => {
+        const effets = decrirePouvoir(h.power_effect as HeroPowerEffect | HeroPowerEffect[] | undefined, undefined, safeT)
+          ?? tr(h)?.power_description ?? h.power_description ?? null;
+        const couts = decrireCoutsPouvoir(h.power_extra_costs as CoutsPouvoir | null | undefined, safeT);
+        return couts ? [couts, effets].filter(Boolean).join(" ") : effets;
+      },
     };
   }, [locale, safeT]);
 }

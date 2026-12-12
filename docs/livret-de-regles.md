@@ -192,6 +192,8 @@ Une unité morte garde donc ses bonus au cimetière, et les retrouve si elle rev
 
 **Pouvoir de héros.** Chaque héros a un pouvoir utilisable **une fois par tour**, en payant son coût en mana. Selon le héros, il confère une capacité à une unité, déclenche un effet d'action, ou pose un emblème.
 
+**Coûts additionnels du pouvoir.** Certains pouvoirs réclament, en plus du mana, un coût additionnel à chaque utilisation : des PV du héros, une défausse, un sacrifice, un exil, un repli ou une retraite — les mêmes que ceux des cartes. Le coût est annoncé en tête du texte du pouvoir. Défausse, repli, sacrifice et retraite sont désignés par le joueur dans une étape de coût, avant les cibles ; PV et exil sont payés d'office. Un pouvoir dont le coût ne peut pas être payé en entier est indisponible : pas assez de cartes en main ou dans le deck, pas assez d'unités, ou un coût en PV qui tuerait le héros. Une unité sacrifiée ou remontée en main pour payer ne peut pas être la cible du pouvoir.
+
 **L'orbite du héros.** Autour du portrait gravitent ses emblèmes (losanges) et ses compteurs (médaillons). Chaque élément s'explique au survol ; ceux du héros adverse sont visibles aussi.
 
 **Compteurs.** Plusieurs capacités alimentent des compteurs personnels. Un compteur n'apparaît que lorsqu'il dépasse 0, et son halo pulse quand il peut être dépensé. Ils ne coûtent pas de mana.
@@ -227,7 +229,7 @@ Quand un coût demande de désigner des cartes ou des unités, le joueur le fait
 - On ne mélange pas une faction bonne et une faction maléfique.
 - Répartition par rareté : 2 Uniques, 4 Épiques, 6 Rares, 8 Peu Communes, 30 Communes.
 - Copies : 1 exemplaire par carte non commune, 3 exemplaires par Commune.
-- Une même capacité nommée ne peut pas figurer plus de 12 fois dans le deck. Dispensées de ce plafond : Vol, Chant.
+- Une même capacité nommée ne peut pas figurer plus de 15 fois dans le deck. Dispensées de ce plafond : Vol, Chant.
 - Les objets ne se mettent pas dans un deck.
 
 **Format.** Le jeu se joue en **Expert · Standard** : la répartition par rareté ci-dessus, avec les cartes des deux dernières années. C'est le format proposé par défaut à la création d'un deck, et le seul dans lequel on joue hors compétition.
@@ -435,6 +437,10 @@ Nom de la capacité, type de carte qui peut la porter, effet. X et Y sont les va
 
 Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas de doute sur une capacité, ce qui est écrit ici fait foi.
 
+**Remontée X**
+- Remontée X renvoie X unités dans la main de leur propriétaire d'origine, alliées comme adverses : celles que vous désignez partent d'abord, puis les manquantes sont tirées au hasard.
+- Remontée ne limite jamais le coût de l'unité visée. Quand elle ne renvoie qu'une unité, la carte n'affiche aucun chiffre ; à partir de deux, le chiffre est le nombre d'unités renvoyées.
+
 **Exécution X**
 - Portée par une unité, Exécution X détruit une unité ENNEMIE que vous désignez ; Transcendance ne protège pas la cible, car il s'agit d'une capacité d'unité et non d'une action.
 - En version « toutes », Exécution X d'une unité détruit toutes les unités ET tous les objets ennemis, et ne touche rien dans votre camp.
@@ -593,7 +599,7 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Une action rejouée par Relancer X n'hérite pas du Chant de l'action qui la rejoue.
 - Le bonus ne fait pas dépasser les plafonds : une Épargne renforcée reste limitée à 8.
 - Le bonus élargit aussi les limites de coût de l'action : une Exhumation 2 avec Chant 4 et une chanteuse en jeu peut ranimer une unité de coût 6.
-- Dans un deck, la capacité Chant n'est pas soumise à la limite de 12 cartes portant une même capacité.
+- Dans un deck, la capacité Chant n'est pas soumise à la limite de 15 cartes portant une même capacité.
 
 **Commandement X**
 - Commandement X donne +X/+X à vos autres unités de la même faction ; la porteuse ne se renforce pas elle-même et les unités d'une autre faction ne reçoivent rien.

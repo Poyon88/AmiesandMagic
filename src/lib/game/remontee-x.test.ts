@@ -4,8 +4,8 @@
 import { describe, expect, it } from "vitest";
 import { applyAction, getCreatureComposedChoice, getSpellTargetSlots, REMONTEE_CHOIX_UID } from "./engine";
 import { describeKeyword } from "./keyword-display";
-import { getSpellKeywordDesc, getSpellKeywordLabel } from "./spell-keywords";
-import { applyKeywordValueToLabel, KEYWORD_LABELS } from "./keyword-labels";
+import { getSpellKeywordBadgeValue, getSpellKeywordDesc, getSpellKeywordLabel } from "./spell-keywords";
+import { applyKeywordValueToLabel, keywordBadgeValue, KEYWORD_LABELS } from "./keyword-labels";
 import { mkCard, mkInstance, mkState } from "./test-harness";
 import { creatureScopes, spellScopes } from "./target-scope";
 import type { CardInstance, GameAction, GameState, Keyword, KeywordInstance, SpellKeywordInstance } from "./types";
@@ -118,12 +118,35 @@ describe("Remontée X — portée « toutes »", () => {
 });
 
 describe("Remontée X — textes", () => {
-  it("le nombre remplace X ; une carte sans X affiche 1", () => {
+  it("le nombre remplace X ; une carte sans X vaut 1 et n'affiche aucun chiffre", () => {
     expect(describeKeyword("remontee", { x: 2 })).toContain("Renvoie 2 unité(s)");
-    expect(applyKeywordValueToLabel("remontee", KEYWORD_LABELS.remontee, undefined)).toBe("Remontée 1");
+    expect(applyKeywordValueToLabel("remontee", KEYWORD_LABELS.remontee, undefined)).toBe("Remontée");
     expect(getSpellKeywordLabel({ id: "remontee", amount: 3 } as SpellKeywordInstance)).toBe("Remontée 3");
-    expect(getSpellKeywordDesc({ id: "remontee" } as SpellKeywordInstance)).toContain("Renvoie 1 unité(s)");
+    expect(getSpellKeywordDesc({ id: "remontee" } as SpellKeywordInstance)).toContain("Renvoie une unité ou un objet ciblé");
     // Le X de l'action prime sur le X implicite (bug vu sur « Portes qui claquent »).
     expect(getSpellKeywordDesc({ id: "remontee", amount: 2 } as SpellKeywordInstance)).toContain("Renvoie 2 unité(s)");
+  });
+});
+
+// X = 1 MUET — le X de Remontée est un NOMBRE d'unités : à 1, aucun chiffre et
+// une phrase au singulier ; le chiffre revient dès 2.
+describe("Remontée à une unité : sans chiffre", () => {
+  it("unité : libellé nu, pas de pastille, phrase au singulier", () => {
+    expect(applyKeywordValueToLabel("remontee", KEYWORD_LABELS.remontee, 1)).toBe("Remontée");
+    expect(keywordBadgeValue("remontee" as Keyword, 1)).toBeNull();
+    expect(describeKeyword("remontee" as Keyword, { x: 1 })).toBe("Renvoie une unité ciblée dans la main de son propriétaire d'origine.");
+    expect(describeKeyword("remontee" as Keyword, {})).toBe("Renvoie une unité ciblée dans la main de son propriétaire d'origine.");
+  });
+  it("action : idem", () => {
+    const kw = { id: "remontee", amount: 1 } as SpellKeywordInstance;
+    expect(getSpellKeywordLabel(kw)).toBe("Remontée");
+    expect(getSpellKeywordBadgeValue(kw)).toBeNull();
+    expect(getSpellKeywordDesc(kw)).toContain("une unité ou un objet ciblé");
+  });
+  it("à partir de 2, le chiffre est le nombre d'unités", () => {
+    expect(applyKeywordValueToLabel("remontee", KEYWORD_LABELS.remontee, 3)).toBe("Remontée 3");
+    expect(keywordBadgeValue("remontee" as Keyword, 3)).toBe("3");
+    expect(getSpellKeywordLabel({ id: "remontee", amount: 2 } as SpellKeywordInstance)).toBe("Remontée 2");
+    expect(describeKeyword("remontee" as Keyword, { x: 3 })).toContain("3 unité(s)");
   });
 });

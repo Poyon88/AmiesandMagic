@@ -15,6 +15,8 @@ export const herosEtCompteurs: Chapitre = {
   texte: () => `
 **Pouvoir de héros.** Chaque héros a un pouvoir utilisable **une fois par tour**, en payant son coût en mana. Selon le héros, il confère une capacité à une unité, déclenche un effet d'action, ou pose un emblème.
 
+**Coûts additionnels du pouvoir.** Certains pouvoirs réclament, en plus du mana, un coût additionnel à chaque utilisation : des PV du héros, une défausse, un sacrifice, un exil, un repli ou une retraite — les mêmes que ceux des cartes. Le coût est annoncé en tête du texte du pouvoir. Défausse, repli, sacrifice et retraite sont désignés par le joueur dans une étape de coût, avant les cibles ; PV et exil sont payés d'office. Un pouvoir dont le coût ne peut pas être payé en entier est indisponible : pas assez de cartes en main ou dans le deck, pas assez d'unités, ou un coût en PV qui tuerait le héros. Une unité sacrifiée ou remontée en main pour payer ne peut pas être la cible du pouvoir.
+
 **L'orbite du héros.** Autour du portrait gravitent ses emblèmes (losanges) et ses compteurs (médaillons). Chaque élément s'explique au survol ; ceux du héros adverse sont visibles aussi.
 
 **Compteurs.** Plusieurs capacités alimentent des compteurs personnels. Un compteur n'apparaît que lorsqu'il dépasse 0, et son halo pulse quand il peut être dépensé. Ils ne coûtent pas de mana.

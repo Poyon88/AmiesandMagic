@@ -1,6 +1,6 @@
 // Plafond d'occurrences d'une capacité NOMMÉE dans un deck.
 //
-// Il était unique (MAX_SAME_CAPABILITY = 12) ; Chant y déroge à 24. Chant est la
+// Il était unique (MAX_SAME_CAPABILITY, 12 puis 15 depuis le 2026-12-12) ; Chant y déroge à 24. Chant est la
 // mécanique identitaire des Fils du Volcan et exige une créature chanteuse EN
 // JEU pour que les sorts du deck se renforcent : le plafond commun étouffait le
 // clan qu'il était censé équilibrer.
@@ -45,9 +45,10 @@ describe("capabilityLimitFor — point de passage unique", () => {
 });
 
 describe("les violations citent le plafond RÉELLEMENT appliqué", () => {
-  it("une capacité ordinaire reste en faute au-delà de 12", () => {
-    expect(capabilityLimitViolations(new Map([["taunt", 12]]))).toEqual([]);
-    const [v] = capabilityLimitViolations(new Map([["taunt", 13]]));
+  it("une capacité ordinaire reste en faute au-delà de 15", () => {
+    expect(MAX_SAME_CAPABILITY).toBe(15);
+    expect(capabilityLimitViolations(new Map([["taunt", 15]]))).toEqual([]);
+    const [v] = capabilityLimitViolations(new Map([["taunt", 16]]));
     expect(v.max).toBe(MAX_SAME_CAPABILITY);
   });
 });
@@ -69,8 +70,8 @@ describe("périmètre du décompte — unités, objets ET actions", () => {
   });
 
   it("une capacité ordinaire reste comptée et plafonnée", () => {
-    const counts = creatureCapabilityCounts([{ card: garde, quantity: 13 }]);
-    expect(counts.get("taunt")).toBe(13);
+    const counts = creatureCapabilityCounts([{ card: garde, quantity: 16 }]);
+    expect(counts.get("taunt")).toBe(16);
     expect(capabilityLimitViolations(counts)).toHaveLength(1);
   });
 });

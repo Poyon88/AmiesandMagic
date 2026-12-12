@@ -24,7 +24,7 @@ import { useTranslations } from "next-intl";
 import CostListEditor from "@/components/card-forge/CostListEditor";
 import LinkedCardsPicker from "@/components/card-forge/LinkedCardsPicker";
 import TokenCascadePicker from "@/components/admin/TokenCascadePicker";
-import { COUT_OPTIONNEL, RANDOM_X_ABILITY_IDS } from "@/lib/game/abilities";
+import { CAPACITES_A_UN_MUET, COUT_OPTIONNEL, RANDOM_X_ABILITY_IDS } from "@/lib/game/abilities";
 import PlancherAleatoireInput from "@/components/card-forge/PlancherAleatoireInput";
 import BoutonCoutLibre from "@/components/card-forge/BoutonCoutLibre";
 import { invalidateLinkedCardsCatalog } from "@/components/card-forge/LinkedCardsPicker";
@@ -2283,6 +2283,9 @@ export default function CardEditor() {
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                     {activeScalable.map(kw => {
                       const label = KEYWORD_LABELS[kw as Keyword];
+                      // X = NOMBRE d'unités (et non un coût) : on le dit, le champ seul
+                      // se lisait comme une limite de coût.
+                      const nombre = CAPACITES_A_UN_MUET.has(kw);
                       return (
                         <div key={kw} style={{ display: "flex", alignItems: "center", gap: 4 }}>
                           <span style={{ fontSize: 9, fontFamily: "'Cinzel',serif", fontWeight: 600, color: "#333" }}>{label.replace(/ X$/, "")}</span>
@@ -2290,7 +2293,7 @@ export default function CardEditor() {
                             type="number" min={1} max={10}
                             value={keywordXValues[kw] ?? (COUT_OPTIONNEL[kw] ? "" : 1)}
                             placeholder={COUT_OPTIONNEL[kw] ? "∞" : undefined}
-                            title={COUT_OPTIONNEL[kw] ? "Vide = n'importe quel coût" : undefined}
+                            title={COUT_OPTIONNEL[kw] ? "Vide = n'importe quel coût" : nombre ? "Nombre d'unités visées, sans limite de coût. À 1, la carte n'affiche aucun chiffre." : undefined}
                             onChange={e => setKeywordXValues(prev => {
                               // Coût optionnel vidé : n'importe quel coût (X absent).
                               const next = { ...prev };
@@ -2300,6 +2303,7 @@ export default function CardEditor() {
                             })}
                             style={{ width: 40, padding: "2px 4px", borderRadius: 4, border: "1px solid #d0c8ff", fontSize: 11, textAlign: "center" }}
                           />
+                          {nombre && <span style={{ fontSize: 9, color: "#8a7fb8" }}>unité(s), tout coût</span>}
                           {COUT_OPTIONNEL[kw] && (
                             <BoutonCoutLibre compact libre={keywordXValues[kw] == null} label="tout coût" title="N'importe quel coût (re-cliquer pour revenir à X = 1)"
                               onToggle={() => setKeywordXValues(prev => {

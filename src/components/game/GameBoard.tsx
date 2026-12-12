@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { MAX_HAND_SIZE, MAX_BOARD_SIZE, MAX_CONQUETE } from "@/lib/game/constants";
 import { getEquipCost, objetsDe, occupeUnePlace, peutRecevoirObjet, placesOccupees } from "@/lib/game/items";
 import { canPlayFromGraveyard, getOnAttackChoiceSlots, hasSecondeVie } from "@/lib/game/engine";
+import { pouvoirACoutADesigner } from "@/lib/game/hero-power";
 import { ancrageDuBadge } from "@/lib/game/choice-timer";
 import { useSafeT, useVocab } from "@/i18n/useVocab";
 import { effetsDuChoixEnCours } from "@/lib/game/choix-en-cours";
@@ -1046,7 +1047,9 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
   // Étape de CIBLE qui suit une étape de coût : le bandeau y porte « Retour »
   // et « Annuler », les autres boutons d'annulation s'effacent devant lui.
   const cibleApresCout = !!coutConfirme
-    && (targetingMode === "spell" || targetingMode === "spell_multi" || targetingMode === "creature");
+    && (coutConfirme.origine === "pouvoir"
+      ? targetingMode === "hero_power"
+      : targetingMode === "spell" || targetingMode === "spell_multi" || targetingMode === "creature");
   const bandeauPorteAnnuler = targetingMode === "cost_payment" || cibleApresCout;
 
   // Le bandeau d'effet : sur-titre « [Étape n ·] Nom [+ Nom] », la phrase du
@@ -1354,7 +1357,9 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
       )}
     </button>
   );
-  const heroPowerIsTargeted = !!myHeroDef && heroPowerNeedsTarget(myHeroDef);
+  // Un coût à désigner ouvre une étape, comme une cible : simple clic, et non
+  // double-clic réservé aux pouvoirs qui partent aussitôt.
+  const heroPowerIsTargeted = !!myHeroDef && (heroPowerNeedsTarget(myHeroDef) || pouvoirACoutADesigner(myHeroDef));
   const powerHalo: "blue" | "gold" | null =
     heroPowerAvailable
       ? heroPowerIsTargeted ? "blue" : "gold"

@@ -3,7 +3,7 @@ import type { SafeT } from "@/i18n/config";
 import { KEYWORDS, KEYWORD_DESC_BY_ID } from "@/lib/card-engine/constants";
 import { getRaceForm } from "@/lib/card-engine/race-forms";
 import { KEYWORD_LABELS, getKeywordDisplayLabel, keywordModeColor } from "./keyword-labels";
-import { AUTOMATIC_ABILITY_IDS, COUT_OPTIONNEL, CURATED_MULTIMODE_IDS, DEATH_NATURE_IDS, DESC_COUT_LIBRE } from "./abilities";
+import { AUTOMATIC_ABILITY_IDS, COUT_OPTIONNEL, CURATED_MULTIMODE_IDS, DEATH_NATURE_IDS, DESC_COUT_LIBRE, xMuet } from "./abilities";
 import { LOW_HP_TRIGGER_THRESHOLD } from "./constants";
 import { marker, resolveMarkers, singulierHelp, singulierLabel, type MarkerCtx, type Resolver } from "./desc-markers";
 import { SINGULIER_COLOR } from "./singulier";
@@ -193,7 +193,8 @@ export function describeKeyword(
   t?: SafeT,
 ): string | null {
   // Déchainement : le coût est son Y ; ailleurs, le X.
-  const coutLibre = !!COUT_OPTIONNEL[kw]
+  // X = 1 muet (Remontée) : même phrase « sans X », au singulier.
+  const coutLibre = xMuet(kw, ctx.x) || !!COUT_OPTIONNEL[kw]
     && (kw === "dechainement" ? (ctx.instance != null && ctx.instance.y == null) : ctx.x == null);
   // Portée « toutes » : variante de la phrase qui parle de toutes les créatures
   // du camp au lieu d'une cible (cf. target-scope.ts).

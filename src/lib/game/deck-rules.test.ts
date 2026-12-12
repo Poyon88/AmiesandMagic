@@ -36,16 +36,16 @@ describe("namedCreatureCapabilityIds", () => {
 });
 
 describe("creatureCapabilityCounts + capabilityLimitViolations", () => {
-  it("13 créatures « gloire » → violation (count 13)", () => {
-    const counts = creatureCapabilityCounts(creatures("gloire", 13));
-    expect(counts.get("gloire")).toBe(13);
+  it("16 créatures « gloire » → violation (count 16)", () => {
+    const counts = creatureCapabilityCounts(creatures("gloire", 16));
+    expect(counts.get("gloire")).toBe(16);
     const v = capabilityLimitViolations(counts);
     expect(v).toHaveLength(1);
-    expect(v[0]).toMatchObject({ id: "gloire", count: 13 });
+    expect(v[0]).toMatchObject({ id: "gloire", count: 16 });
   });
 
-  it("exactement 12 « gloire » → aucune violation (seuil inclusif)", () => {
-    expect(capabilityLimitViolations(creatureCapabilityCounts(creatures("gloire", 12)))).toEqual([]);
+  it("exactement 15 « gloire » → aucune violation (seuil inclusif)", () => {
+    expect(capabilityLimitViolations(creatureCapabilityCounts(creatures("gloire", 15)))).toEqual([]);
   });
 
   it("le comptage est pondéré par la quantité", () => {
@@ -54,9 +54,9 @@ describe("creatureCapabilityCounts + capabilityLimitViolations", () => {
       { card: mkCard({ keywords: ["gloire"] as unknown as Card["keywords"] }), quantity: 3 },
       { card: mkCard({ keywords: ["gloire"] as unknown as Card["keywords"] }), quantity: 3 },
       { card: mkCard({ keywords: ["gloire"] as unknown as Card["keywords"] }), quantity: 3 },
-      { card: mkCard({ keywords: ["gloire"] as unknown as Card["keywords"] }), quantity: 3 },
+      { card: mkCard({ keywords: ["gloire"] as unknown as Card["keywords"] }), quantity: 4 },
     ];
-    expect(creatureCapabilityCounts(entries).get("gloire")).toBe(15);
+    expect(creatureCapabilityCounts(entries).get("gloire")).toBe(16);
     expect(capabilityLimitViolations(creatureCapabilityCounts(entries))).toHaveLength(1);
   });
 

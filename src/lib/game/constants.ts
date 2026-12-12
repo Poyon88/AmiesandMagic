@@ -1,8 +1,8 @@
 // Game constants from PRD
 export const HERO_MAX_HP = 30;
 export const DECK_SIZE = 50;
-// Une même capacité nommée ne peut apparaître plus de 12 fois dans un deck.
-export const MAX_SAME_CAPABILITY = 12;
+// Une même capacité nommée ne peut apparaître plus de 15 fois dans un deck.
+export const MAX_SAME_CAPABILITY = 15;
 // Capacités exemptées de cette limite : aucun plafond.
 //  - Vol (`ranged` en est le doublon legacy effectivement stocké sur les cartes).
 //  - Chant : mécanique identitaire des Fils du Volcan, qui exige une chanteuse

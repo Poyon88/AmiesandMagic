@@ -9,7 +9,7 @@
 // cartes liées, filtres) sont donc ici, en fonctions pures, et la page de
 // match les appelle aussi — deux copies divergeraient en silence.
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { Card, FormatCode, GameState, HeroDefinition, HeroPowerEffect, Race, TokenTemplate } from "./types";
+import type { Card, CoutsPouvoir, FormatCode, GameState, HeroDefinition, HeroPowerEffect, Race, TokenTemplate } from "./types";
 import { FACTIONS } from "@/lib/card-engine/constants";
 import { MANA_SPARK_NAMES } from "./mana-spark";
 import { INVENTION_SET_NAME } from "./constants";
@@ -49,6 +49,7 @@ export interface HeroRow {
   power_effect: HeroPowerEffect;
   power_description: string;
   power_usage_limit?: number | null;
+  power_extra_costs?: CoutsPouvoir | null;
   starting_hp?: number | null;
   glb_url?: string | null;
   thumbnail_url?: string | null;
@@ -69,6 +70,7 @@ export function mapHeroRow(row: HeroRow | null): HeroDefinition | null {
     powerCost: row.power_cost,
     powerEffect: row.power_effect,
     powerDescription: row.power_description,
+    powerExtraCosts: row.power_extra_costs ?? null,
     powerUsageLimit: row.power_usage_limit ?? null,
     startingHp: row.starting_hp ?? null,
     glbUrl: row.glb_url ?? null,
