@@ -56,6 +56,8 @@ export interface HeroDeClan {
   power_description: string | null;
   /** Effets du pouvoir : son texte en est généré. */
   power_effect?: unknown;
+  /** Coûts additionnels du pouvoir : annoncés en tête de son texte. */
+  power_extra_costs?: unknown;
   /** Illustration du pouvoir — celle que le jeu peint à l'activation. */
   power_image_url: string | null;
   /** Activations autorisées par partie. `null` = illimité. */
