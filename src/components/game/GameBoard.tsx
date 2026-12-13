@@ -17,11 +17,11 @@ import HeroPortrait from "./HeroPortrait";
 import HeroOrbit from "./orbite/HeroOrbit";
 import DelayedSpellStrip from "./DelayedSpellStrip";
 import Hero3DViewer from "./Hero3DViewer";
-import HeroPowerButton from "./HeroPowerButton";
 import useCoarsePointer from "@/hooks/useCoarsePointer";
 import HeroPowerDescriptionOverlay from "./HeroPowerDescriptionOverlay";
 import ManaBar from "./ManaBar";
 import BoardCreature from "./BoardCreature";
+import PlaqueZones from "./PlaqueZones";
 import BoardItem, { OBJET_PILE_ECART, OBJET_ZOOM } from "./BoardItem";
 import HandCard from "./HandCard";
 import GraveyardOverlay from "./GraveyardOverlay";
@@ -81,7 +81,7 @@ const COTE_TELEPHONE = 235;
 /** Téléphone : les colonnes de héros (portrait, écu, mana) sont réduites pour
  *  tenir dans la colonne latérale. */
 const ZOOM_HEROS_TELEPHONE = 0.78;
-/** Téléphone : chrono, fin de tour et pouvoir héroïque — moins agrandis que
+/** Téléphone : chrono et fin de tour — moins agrandis que
  *  les autres commandes, le bouton de fin de tour étant déjà large. */
 const ZOOM_FIN_DE_TOUR_TELEPHONE = 1.6;
 
@@ -383,6 +383,10 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
   // Guards against the second click of a double-click on a targeted hero
   // power instantly cancelling the targeting that the first click opened.
   const justOpenedHeroTargetingRef = useRef<number>(0);
+  // Double appui tactile sur son portrait (cf. handleMyHeroClick).
+  const dernierAppuiHerosRef = useRef(0);
+  const descriptifDiffereRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (descriptifDiffereRef.current) clearTimeout(descriptifDiffereRef.current); }, []);
   const myBoardRef = useRef<HTMLDivElement>(null);
 
   // APERÇU de la créature en cours de pose. Les choix d'une capacité d'entrée en
@@ -775,12 +779,9 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
     broadcast(takeMachine());
   }, [takeMachine, broadcast]);
 
-  // Touch devices: the portrait double-tap (non-targeted powers) is unreliable
-  // and creatures/hand cards can overlap the small portrait disc, so coarse-
-  // pointer players get an explicit, single-tap HeroPowerButton. It lives in the
-  // END TURN column (right edge, mid-height) — a zone the centered hand never
-  // reaches — because under the portrait it got buried by a full 8-card hand on
-  // iPad. Desktop keeps the portrait click/double-click.
+  // Pouvoir héroïque au TACTILE : il passe par le portrait (un appui = le
+  // voir, deux = l'activer, cf. handleMyHeroClick). L'ancien bouton à l'éclair
+  // de la colonne de fin de tour a été retiré le 2026-12-13.
   // TÉLÉPHONE : même sur son canevas propre (échelle ~0,5), un bouton de 46 px
   // de dessin n'en fait que 22 à l'écran. `touchK` agrandit les commandes
   // vitales (annuler, pouvoir héroïque, réglages, repli de la main, « Activer »,
@@ -1308,6 +1309,10 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
           : "cursor-not-allowed saturate-0 brightness-[0.6] opacity-70"
       }`}
       style={{
+        // Téléphone : agrandi de moitié (retour d'auteur 2026-12-13) — dans la
+        // colonne réduite du héros, il était trop petit pour un geste aussi
+        // fréquent.
+        zoom: phone ? 1.5 : undefined,
         background: "linear-gradient(180deg, #e8c44a 0%, #c8a84e 50%, #8a6e2f 100%)",
         boxShadow: canAutoAttack
           ? "0 0 0 1.5px #3a2a10, 0 3px 8px rgba(0,0,0,0.55), 0 0 12px rgba(231,76,60,0.55)"
@@ -1367,8 +1372,34 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
       ? heroPowerIsTargeted ? "blue" : "gold"
       : null;
 
+  // TACTILE (téléphone, tablette) — règle d'auteur du 2026-12-13 : UN appui sur
+  // son portrait MONTRE le pouvoir, DEUX appuis l'ACTIVENT (ou ouvrent son
+  // ciblage). Le bouton à l'éclair de la colonne de fin de tour a disparu.
+  // Les deux appuis sont comptés ICI, sans attendre l'événement `dblclick` du
+  // navigateur : le descriptif ne s'ouvre qu'une fois la fenêtre du second
+  // appui passée, sans quoi son voile avalerait ce second appui.
+  const FENETRE_DOUBLE_APPUI_MS = 320;
+
   const handleMyHeroClick = () => {
     const now = performance.now();
+    if (coarse) {
+      // Le héros désigné comme CIBLE passe avant tout, comme au pointeur.
+      if (validTargets.includes("friendly_hero")) { handleSelectTarget("friendly_hero"); return; }
+      if (targetingMode === "hero_power") { clearSelection(); return; }
+      if (descriptifDiffereRef.current) clearTimeout(descriptifDiffereRef.current);
+      descriptifDiffereRef.current = null;
+      const second = now - dernierAppuiHerosRef.current < FENETRE_DOUBLE_APPUI_MS;
+      dernierAppuiHerosRef.current = second ? 0 : now;
+      if (second && heroPowerAvailable) { handleActivateHeroPower(); return; }
+      // Second appui sur un pouvoir indisponible : le descriptif tout de
+      // suite — il dit le coût et les activations restantes.
+      if (second) { if (myHeroDef) setHeroDescriptionDef(myHeroDef); return; }
+      descriptifDiffereRef.current = setTimeout(() => {
+        descriptifDiffereRef.current = null;
+        if (myHeroDef) setHeroDescriptionDef(myHeroDef);
+      }, FENETRE_DOUBLE_APPUI_MS);
+      return;
+    }
     // 1. Second click of a double-click that just opened hero-power targeting —
     //    swallow it. MUST run before the friendly_hero target check below, or a
     //    power that can legally target the hero (e.g. the elf power) would fire
@@ -1396,24 +1427,13 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
     }
   };
 
-  // Desktop-only shortcut. Touch devices simulate dblclick unreliably, so the
-  // mobile path for non-targeted powers is the HeroPowerButton in the END TURN
-  // column — leave both wired so each platform has a stable affordance.
+  // Pointeur fin seulement : au tactile, les deux appuis sont comptés dans
+  // handleMyHeroClick, et laisser aussi `dblclick` agir activerait deux fois.
   const handleMyHeroDoubleClick = () => {
+    if (coarse) return;
     if (heroPowerAvailable && !heroPowerIsTargeted) {
       handleActivateHeroPower();
     }
-  };
-
-  // Single-tap activation for the touch HeroPowerButton: a targeted power opens
-  // targeting (a second tap on the button cancels it), a non-targeted power
-  // casts immediately. The button itself only fires onClick when usable.
-  const handleHeroPowerButtonTap = () => {
-    if (targetingMode === "hero_power") {
-      clearSelection();
-      return;
-    }
-    handleActivateHeroPower();
   };
 
   const handleMyHeroContextMenu = () => {
@@ -1613,7 +1633,9 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             isMtgo ? "top-[26%] right-[2%]" : phone ? "top-[1%] right-[1%]" : "top-[1%] right-[2%]"
           }`}
           style={{
-            zoom: touchK,
+            // Téléphone : moitié moins grand que les autres commandes tactiles
+            // (retour d'auteur 2026-12-13) — on l'ouvre rarement en partie.
+            zoom: phone ? touchK * 0.5 : touchK,
             background: "linear-gradient(180deg, #e8c44a 0%, #c8a84e 50%, #8a6e2f 100%)",
             boxShadow: "0 0 0 1.5px #3a2a10, 0 3px 8px rgba(0,0,0,0.55)",
           }}
@@ -1789,7 +1811,26 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
         {/* ============= OPPONENT GRAVEYARD + DECK (legacy compact icon) =============
             Hidden in MTGO layout — the large clickable graveyard tile on
             the top-left and the deck stack on the top-right replace it. */}
-        {!isMtgo && (
+        {/* TACTILE (téléphone, tablette) : une PLAQUE dessinée — main, deck,
+            cimetière — à la place des emojis. Au pointeur fin, les icônes
+            d'origine restent (plus bas). */}
+        {!isMtgo && coarse && (
+        <div className={`absolute z-30 ${phone ? "top-[47%] left-[0.5%]" : "top-[2%] left-[2%]"}`} style={phone ? { zoom: touchK } : undefined}>
+          <PlaqueZones
+            camp="opponent"
+            main={opponent.hand.length}
+            deck={opponent.deck.length}
+            cimetiere={opponent.graveyard.length}
+            eveil={opponent.eveil?.length ?? 0}
+            ciblable={incinerationSlotActive}
+            onOuvrir={() => cliquerPileCimetiere("opponent")}
+            onEveil={() => setEveilView("opponent")}
+            titre={t("zone_graveyard_opponent")}
+            titreEveil={t("zone_eveil_opponent")}
+          />
+        </div>
+        )}
+        {!isMtgo && !coarse && (
         <div className={`absolute z-30 flex items-center ${phone ? "top-[47%] left-[0.5%]" : "top-[2%] left-[2%] gap-3"}`} style={phone ? { zoom: touchK } : undefined}>
           {/* Téléphone : la main adverse n'a pas de dos de carte (pas la place),
               son compte rejoint les icônes. */}
@@ -2023,7 +2064,23 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
 
         {/* ============= PLAYER GRAVEYARD + DECK (legacy compact icon) =============
             Hidden in MTGO layout for the same reason as the opponent's. */}
-        {!isMtgo && (
+        {!isMtgo && coarse && (
+        <div className={`absolute z-40 ${phone ? "bottom-[2%] left-[0.5%]" : "bottom-[18%] left-[2%]"}`} style={phone ? { zoom: touchK } : undefined}>
+          <PlaqueZones
+            camp="my"
+            main={myPlayer.hand.length}
+            deck={myPlayer.deck.length}
+            cimetiere={myPlayer.graveyard.length}
+            eveil={myPlayer.eveil?.length ?? 0}
+            ciblable={incinerationSlotActive}
+            onOuvrir={() => cliquerPileCimetiere("my")}
+            onEveil={() => setEveilView("my")}
+            titre={t("zone_graveyard_yours")}
+            titreEveil={t("zone_eveil_yours")}
+          />
+        </div>
+        )}
+        {!isMtgo && !coarse && (
         <div className={`absolute z-40 flex items-center ${phone ? "bottom-[2%] left-[0.5%]" : "bottom-[18%] left-[2%] gap-3"}`} style={phone ? { zoom: touchK } : undefined}>
           <button
             data-graveyard-pile="my"
@@ -2105,9 +2162,6 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             }
           />
           </HeroOrbit>
-          {/* Le pouvoir héroïque tactile est rendu dans la colonne END TURN
-              (bord droit, zone dégagée) pour ne pas être recouvert par une main
-              pleine — cf. ce bloc plus bas. */}
           <DelayedSpellStrip spells={myPlayer.delayedSpells} align="right" />
           {/* Calée à droite et sous l'écu des PV : centrée, elle passait dessous. */}
 
@@ -2142,8 +2196,6 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
                   : undefined
               }
             />
-            {/* Pouvoir héroïque tactile : rendu dans la colonne END TURN (bord
-                droit dégagé) afin de ne pas être recouvert par une main pleine. */}
             </HeroOrbit>
             {/* Mana orbs directly under the 3D hero, next to the HP number
                 rendered inside the canvas. */}
@@ -2154,12 +2206,11 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
           </div>
         )}
 
-        {/* ============= END TURN + TIMER + CANCEL + (touch) HERO POWER =============
+        {/* ============= END TURN + TIMER + CANCEL =============
             z-[42] : au-dessus de la main (z-[41]). Cette colonne vit sur le bord
             droit à mi-hauteur, une zone que la main (centrée, en bas) n'atteint
-            jamais — c'est pourquoi le pouvoir héroïque tactile est rattaché ICI :
-            avec 8 cartes en main, le bouton placé sous le portrait était recouvert
-            par la dernière carte et devenait intappable sur iPad. */}
+            jamais. Le pouvoir héroïque tactile n'y est plus : il passe par le
+            portrait (cf. handleMyHeroClick). */}
         {/* Téléphone : « Annuler » quitte la colonne de droite (pleine) pour le
             bord gauche, entre les icônes adverses et celles du joueur. */}
         {phone && targetingMode !== "none" && !bandeauPorteAnnuler && (
@@ -2215,7 +2266,9 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
           <button
             onClick={handleEndTurn}
             disabled={!myTurn}
-            className={`relative w-[140px] h-[46px] transition-all ${
+            // Téléphone : bouton réduit d'un quart — la colonne est déjà
+            // agrandie (ZOOM_FIN_DE_TOUR_TELEPHONE) et il dominait le bord droit.
+            className={`relative ${phone ? "w-[104px] h-[34px]" : "w-[140px] h-[46px]"} transition-all ${
               myTurn
                 ? "hover:scale-105 hover:brightness-110 cursor-pointer"
                 : "brightness-50 saturate-0 cursor-not-allowed"
@@ -2226,25 +2279,12 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
               alt=""
               className="absolute inset-0 w-full h-full"
             />
-            <span className={`relative z-10 font-bold text-sm tracking-wide ${
+            <span className={`relative z-10 font-bold ${phone ? "text-[11px]" : "text-sm"} tracking-wide ${
               myTurn ? "text-[#2a1a00] drop-shadow-[0_1px_0_rgba(255,255,255,0.3)]" : "text-gray-500"
             }`}>
               END TURN
             </span>
           </button>
-          {/* Pouvoir héroïque tactile, dans la zone toujours dégagée du bord
-              droit (cf. commentaire ci-dessus). Tactile uniquement ; sur desktop
-              le clic/double-clic du portrait pilote le pouvoir. */}
-          {coarse && myHeroDef && (
-            <HeroPowerButton
-              heroDef={myHeroDef}
-              isOpponent={false}
-              canUse={heroPowerAvailable}
-              isUsed={myPlayer.hero.heroPowerUsedThisTurn}
-              mana={myPlayer.mana}
-              onClick={handleHeroPowerButtonTap}
-            />
-          )}
         </div>
 
         {/* ============= REPLI DE LA MAIN (tactile) =============
@@ -2459,6 +2499,12 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
               : t("zone_graveyard_opponent")
           }
           onClose={() => setGraveyardView(null)}
+          // Tactile : la modale est le détail de la plaque de zones, elle en
+          // reprend les trois compteurs.
+          compteurs={coarse ? (() => {
+            const j = graveyardView === "my" ? myPlayer : opponent;
+            return { main: j.hand.length, deck: j.deck.length, cimetiere: j.graveyard.length };
+          })() : undefined}
           // Pendant un créneau d'Incinération, les cartes désignent le CAMP dont
           // on recycle la pile : elles prennent le pas sur la sélection Seconde
           // vie, qui n'a de sens qu'en consultation libre.

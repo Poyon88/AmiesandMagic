@@ -47,6 +47,7 @@ export default function ActionHistoryStrip({ entries, compact = false }: { entri
   // colonne latérale — repliée, la bande se réduit à son bouton.
   const visible = expanded ? ordered : ordered.slice(0, compact ? 0 : 1);
   const hidden = ordered.length - visible.length;
+  const discret = compact && !expanded;
 
   return (
     <div
@@ -88,17 +89,20 @@ export default function ActionHistoryStrip({ entries, compact = false }: { entri
           style={{
             ...LONG_PRESS_RESET_STYLE,
             pointerEvents: "auto",
-            width: TILE_W,
+            // Téléphone, bande repliée : un simple repère, étroit et presque
+            // transparent — le bouton n'a rien à montrer tant qu'on ne l'ouvre
+            // pas, et il pesait trop sur le décor (retour d'auteur 2026-12-13).
+            width: discret ? 36 : TILE_W,
             // Cible tactile confortable sans grossir la bande.
-            minHeight: 26,
+            minHeight: discret ? 22 : 26,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
             gap: 4,
             borderRadius: 5,
-            border: "1px solid rgba(255,255,255,0.18)",
-            background: "rgba(10, 10, 20, 0.85)",
-            color: "#ddd",
+            border: `1px solid rgba(255,255,255,${discret ? 0.1 : 0.18})`,
+            background: `rgba(10, 10, 20, ${discret ? 0.35 : 0.85})`,
+            color: discret ? "rgba(255,255,255,0.75)" : "#ddd",
             fontSize: 11,
             lineHeight: 1,
             cursor: "pointer",

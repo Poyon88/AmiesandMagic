@@ -8,6 +8,7 @@ import MaledictionMarker from "./MaledictionMarker";
 import { getTokenManaCost } from "@/lib/game/abilities";
 import { persistentStats } from "@/lib/game/engine";
 import useCoarsePointer from "@/hooks/useCoarsePointer";
+import { CompteursZones } from "./PlaqueZones";
 
 // Carte à afficher pour une instance du cimetière : pour une créature, on
 // réinjecte les stats EFFECTIVES (base + bonus conservés comme la Loyauté) dans
@@ -52,6 +53,10 @@ interface GraveyardOverlayProps {
    *  Seconde vie éligible, et le double-clic ne faisait rien — un refus
    *  totalement muet, impossible à distinguer d'une panne. */
   notice?: string | null;
+  /** Compteurs du joueur (main, deck, cimetière) repris dans l'en-tête : la
+   *  modale est ouverte depuis sa plaque de zones (tactile), dont elle est le
+   *  détail. Absent ⇒ en-tête inchangé. */
+  compteurs?: { main: number; deck: number; cimetiere: number };
 }
 
 export default function GraveyardOverlay({
@@ -64,6 +69,7 @@ export default function GraveyardOverlay({
   selectOnDoubleClick: exigeDoubleClic = false,
   notice,
   sansConsigneCimetiere = false,
+  compteurs,
 }: GraveyardOverlayProps) {
   const t = useTranslations("game");
   // Mode sélection : il faut des ids sélectionnables qui désignent réellement une
@@ -130,6 +136,7 @@ export default function GraveyardOverlay({
           <h2 className="text-lg font-bold text-foreground">
             {title} ({t('card_count', { count: cards.length })})
           </h2>
+          {compteurs && <CompteursZones {...compteurs} />}
           <button
             onClick={onClose}
             className="px-4 py-1.5 bg-background border border-card-border rounded-lg text-sm text-foreground/60 hover:text-foreground transition-colors"

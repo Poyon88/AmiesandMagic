@@ -800,6 +800,12 @@ function BoardCreature({
         position: "absolute", top: 0, left: 0, right: 0, zIndex: 2,
         padding: "3px 18px 6px",
         background: "linear-gradient(180deg, #0d0d1add 0%, #0d0d1a88 45%, transparent 78%)",
+        // Sans `no-repeat`, un fond se RÉPÈTE : quand le zoom du plateau donne
+        // au bandeau une hauteur fractionnaire, le navigateur recommence le
+        // dégradé sur la fraction de pixel restante et y repeint sa PREMIÈRE
+        // couleur, la plus sombre — d'où un filet foncé sous le nom, vu sur
+        // iPhone le 2026-12-13.
+        backgroundRepeat: "no-repeat",
       }}>
         {/* La boîte tronquée ne porte AUCUN padding : `overflow: hidden`
             découpe au bord de la BOÎTE, pas du contenu — un padding bas
