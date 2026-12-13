@@ -27,6 +27,9 @@ class SfxEngine {
   private chainToken = 0;
   private chainTimer: ReturnType<typeof setTimeout> | null = null;
   private chainEl: HTMLAudioElement | null = null;
+  /** Dernier son demandé : sert à rouvrir la lecture après une panne. */
+  private derniereUrl = "";
+  private reconstructionArmee = false;
 
   private constructor() {
     for (let i = 0; i < INITIAL_POOL_SIZE; i++) {
@@ -74,8 +77,51 @@ class SfxEngine {
     el.defaultPlaybackRate = rate;
     el.playbackRate = rate;
     (el as HTMLAudioElement & { preservesPitch?: boolean }).preservesPitch = false;
-    el.play().catch(() => {});
+    this.derniereUrl = url;
+    el.play().catch((err: { name?: string } | undefined) => {
+      // AbortError : le lecteur a été repris par un autre son, rien d'anormal.
+      // Tout autre refus alors que le son est actif = lecteurs en panne (cf.
+      // AudioEngine.surveiller) : on les remplacera au prochain geste.
+      if (err?.name !== "AbortError") this.armerReconstruction();
+    });
     return el;
+  }
+
+  private armerReconstruction() {
+    if (this.reconstructionArmee || typeof document === "undefined") return;
+    this.reconstructionArmee = true;
+    const refaire = () => {
+      this.reconstructionArmee = false;
+      document.removeEventListener("pointerdown", refaire);
+      document.removeEventListener("keydown", refaire);
+      this.reconstruire();
+    };
+    document.addEventListener("pointerdown", refaire);
+    document.addEventListener("keydown", refaire);
+  }
+
+  /** Remplace tous les lecteurs du pool. Sur iPhone, quand iOS tue le
+   *  processus qui joue le son de la page, les lecteurs existants ne répondent
+   *  plus jamais. À appeler DANS un geste du joueur : un lecteur jetable rejoue
+   *  en silence le dernier son demandé, ce qui rouvre le droit de lecture pour
+   *  les bruitages suivants, déclenchés hors de tout geste. */
+  reconstruire() {
+    this.cancelChain();
+    for (const el of this.pool) {
+      try { el.pause(); el.removeAttribute("src"); } catch { /* lecteur déjà mort */ }
+    }
+    this.pool = [];
+    for (let i = 0; i < INITIAL_POOL_SIZE; i++) this.pool.push(new Audio());
+    if (!this.derniereUrl) return;
+    // Lecteur JETABLE, hors du pool : un bruitage demandé au même instant ne
+    // doit pas hériter d'un lecteur muet, ni être coupé par `rendre`.
+    const el = new Audio();
+    el.muted = true;
+    el.src = this.derniereUrl;
+    const rendre = () => { try { el.pause(); el.removeAttribute("src"); } catch { /* rien */ } };
+    const lecture = el.play();
+    if (lecture && typeof lecture.then === "function") lecture.then(rendre, rendre);
+    else rendre();
   }
 
   /** Joue des sons À LA SUITE, sans chevauchement : chaque maillon démarre

@@ -2,6 +2,12 @@
  * AudioEngine — singleton managing music playback with crossfade support.
  * Uses two HTMLAudioElement instances to enable smooth transitions.
  */
+import SfxEngine from "./SfxEngine";
+
+/** Cadence du veilleur de panne (cf. `surveiller`). */
+const VEILLE_MS = 4000;
+/** Relevés figés consécutifs avant de conclure à une panne (≈ 8 s). */
+const VEILLE_SEUIL = 2;
 
 const CROSSFADE_MS = 1500;
 const FADE_INTERVAL_MS = 50;
@@ -24,6 +30,10 @@ class AudioEngine {
 
   /** Écouteur de geste armé quand la reprise après veille a été refusée. */
   private _gesteArme = false;
+  /** Veilleur de panne : dernière position lue, relevés figés d'affilée. */
+  private _dernierTemps = -1;
+  private _relevesFiges = 0;
+  private _reparationArmee = false;
 
   private constructor() {
     this.activeElement = this.createElement();
@@ -38,6 +48,76 @@ class AudioEngine {
       });
       // Retour depuis le cache avant/arrière de Safari : pas de visibilitychange.
       window.addEventListener?.("pageshow", () => this.reprendreApresVeille());
+      if (typeof window.setInterval === "function") window.setInterval(() => this.surveiller(), VEILLE_MS);
+    }
+  }
+
+  /**
+   * VEILLEUR DE PANNE. Sur iPhone, le son d'une page est joué par un processus
+   * à part (celui du rendu). Quand iOS le tue — mémoire —, Safari en relance un
+   * autre et la page continue, mais ses lecteurs audio restent MORTS : plus de
+   * musique ni de bruitages jusqu'à la fin de la partie, sans erreur visible
+   * (vu le 2026-12-13 sur iPhone 13, au bout de dix minutes de jeu).
+   *
+   * On surveille donc la musique : censée sonner mais arrêtée, en erreur ou
+   * figée sur place deux relevés de suite, c'est une panne. La réparation
+   * attend le prochain geste du joueur, seul moment où Safari accepte de
+   * relancer une lecture.
+   */
+  private surveiller() {
+    const attendue = !!this._currentUrl && !this._paused && !this._muted && this._volume > 0 && !this.fadeTimer;
+    if (!attendue || (typeof document !== "undefined" && document.visibilityState !== "visible")) {
+      this._relevesFiges = 0;
+      this._dernierTemps = -1;
+      return;
+    }
+    const el = this.activeElement;
+    // Morceau fini (victoire, défaite, ou playlist entre deux pistes) : normal.
+    if (el.ended) { this._relevesFiges = 0; return; }
+    const fige = el.error != null || el.paused || el.currentTime === this._dernierTemps;
+    this._dernierTemps = el.currentTime;
+    this._relevesFiges = fige ? this._relevesFiges + 1 : 0;
+    if (this._relevesFiges >= VEILLE_SEUIL) this.armerReparation();
+  }
+
+  private armerReparation() {
+    if (this._reparationArmee || typeof document === "undefined") return;
+    this._reparationArmee = true;
+    const reparer = () => {
+      this._reparationArmee = false;
+      document.removeEventListener("pointerdown", reparer);
+      document.removeEventListener("keydown", reparer);
+      this.reparer();
+    };
+    document.addEventListener("pointerdown", reparer);
+    document.addEventListener("keydown", reparer);
+  }
+
+  /** Remplace les lecteurs (les anciens ne répondent plus) et relance ce qui
+   *  devait sonner. À appeler DANS un geste du joueur. */
+  private reparer() {
+    this._relevesFiges = 0;
+    this._dernierTemps = -1;
+    const url = this._currentUrl;
+    const playlist = [...this._playlist];
+    const loop = this.activeElement.loop;
+    this.stopFade();
+    this.clearPlaylistHandler();
+    for (const el of [this.activeElement, this.nextElement]) {
+      try { el.pause(); el.removeAttribute("src"); } catch { /* lecteur déjà mort */ }
+    }
+    this.activeElement = this.createElement();
+    this.nextElement = this.createElement();
+    this.appliquerSilence();
+    SfxEngine.getInstance().reconstruire();
+    if (!url || this._paused) return;
+    this._currentUrl = "";
+    if (playlist.length > 1) {
+      this._playlist = [];
+      this.playPlaylist(playlist);
+    } else {
+      this.playMusic(url, { loop, fadeIn: false });
+      if (playlist.length === 1) this._playlist = playlist;
     }
   }
 
