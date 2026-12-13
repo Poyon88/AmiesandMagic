@@ -176,7 +176,7 @@ describe("Seconde vie — forme SORT, relancé depuis le cimetière", () => {
     const c = creatureSecondeVie(2);
     s.players[0].graveyard.push(c);
     expect(canPlayFromGraveyard(s, c.instanceId)).toBe(true);
-    for (let i = 0; i < 8; i++) s.players[0].board.push(inst(`Occupant${i}`));
+    for (let i = 0; i < 7; i++) s.players[0].board.push(inst(`Occupant${i}`));
     expect(canPlayFromGraveyard(s, c.instanceId)).toBe(false);
   });
 });

@@ -45,7 +45,13 @@ export function startingHandSizeFor(playerIndex: 0 | 1, firstPlayerIndex: 0 | 1)
   return playerIndex === firstPlayerIndex ? FIRST_PLAYER_HAND_SIZE : STARTING_HAND_SIZE;
 }
 export const MAX_HAND_SIZE = 8;
-export const MAX_BOARD_SIZE = 8;
+/** UNITÉS en jeu par joueur, au plus. Règle d'auteur du 2026-12-13 : 7 (et non
+ *  plus 8 places partagées avec les objets), pour qu'un plateau plein reste
+ *  lisible sur téléphone. Les objets ont leur propre plafond, à part. */
+export const MAX_BOARD_SIZE = 7;
+/** OBJETS en jeu par joueur, au plus — équipés ou non, comptés HORS des places
+ *  d'unité. Tout effet qui en poserait un de plus est sans effet. */
+export const MAX_OBJETS_EN_JEU = 2;
 export const MAX_MANA = 10;
 export const STARTING_MANA = 0;
 /** Plafond du compteur d'Épargne. Le surplus est écrêté en silence : une

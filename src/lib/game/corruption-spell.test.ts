@@ -68,7 +68,7 @@ describe("Corruption — forme sort", () => {
 
   it("plateau du lanceur plein : rien ne bouge", () => {
     const s = mkState();
-    for (let i = 0; i < 8; i++) s.players[0].board.push(mkInstance(mkCard({ name: `Occupant${i}` })));
+    for (let i = 0; i < 7; i++) s.players[0].board.push(mkInstance(mkCard({ name: `Occupant${i}` })));
     const wanted = mkInstance(mkCard({ name: "Veilleur", attack: 3, health: 4 }));
     s.players[1].board.push(wanted);
 

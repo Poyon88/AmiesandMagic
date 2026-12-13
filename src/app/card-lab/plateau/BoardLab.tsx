@@ -17,8 +17,10 @@
 //   ?modale=selection|divination|mulligan|cimetiere|action   ouvre la modale par-dessus le plateau
 //                               (cimetiere : une unité à Exhumation 3 + Rappel 2 en cours de pose, 16 cartes)
 //   ?large=<url>                sa version 21:9 (centre identique à ?image)
-//   ?objets=1 [&illus=<url>]    objets sur les deux rangées : une créature à un objet, une à
-//                               deux objets, un objet libre — pour régler languettes et cartes étroites
+//   ?objets=1|porteur|libres [&illus=<url>]
+//                               les 2 objets de chaque joueur (plafond MAX_OBJETS_EN_JEU) :
+//                               1 = un équipé + un libre ; porteur = les deux sur la même
+//                               créature ; libres = deux libres, empilés en bout de rangée
 //   ?renvoi=1                   l'ADVERSAIRE a la main et tient une unité « renvoie toutes
 //                               les unités en main » ; la jouer depuis la console :
 //                               __banc.jouerRenvoi()
@@ -69,7 +71,7 @@ export default function BoardLab() {
       if (b) { b.isPlagued = true; b.isPoisoned = true; }
       if (c) { c.isPlagued = true; c.isPoisoned = true; c.isParalyzed = true; }
     }
-    // `?objets=1` : les trois cas d'affichage d'un objet, chez les deux joueurs.
+    // `?objets=…` : les cas d'affichage des 2 objets d'un joueur, chez les deux.
     if (q.get("objets")) {
       const objet = (name: string, atk: number, pv: number, image?: string) =>
         mkInstance(mkCard({
@@ -77,15 +79,14 @@ export default function BoardLab() {
           faction: "Mercenaires", rarity: "Commune", image_url: image ?? null,
         } as unknown as Parameters<typeof mkCard>[0]));
       for (const joueur of [moi, adversaire]) {
-        const [a, b] = joueur.board;
+        const [a] = joueur.board;
         const liste = [
           objet("Bouclier de chêne", 0, 2, q.get("illus") ?? undefined),
           objet("Épée du veilleur", 2, 0, q.get("illus") ?? undefined),
-          objet("Heaume des anciens rois", 1, 1, q.get("illus") ?? undefined),
-          objet("Lanterne des brumes", 0, 1, q.get("illus") ?? undefined),
         ];
-        if (a) liste[0].equippedToInstanceId = a.instanceId;
-        if (b) { liste[1].equippedToInstanceId = b.instanceId; liste[2].equippedToInstanceId = b.instanceId; }
+        const cas = q.get("objets");
+        if (cas === "porteur" && a) for (const o of liste) o.equippedToInstanceId = a.instanceId;
+        else if (cas !== "libres" && a) liste[0].equippedToInstanceId = a.instanceId;
         joueur.items = liste;
       }
       moi.mana = moi.maxMana = 10;

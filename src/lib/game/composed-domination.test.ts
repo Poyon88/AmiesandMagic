@@ -105,17 +105,17 @@ describe("places", () => {
 
   it("plateau plein : aucun vol", () => {
     const s = etat([unite("A")]);
-    remplir(s, 8);
+    remplir(s, 7);
     const st = lancer(s, sort(effet()));
     expect(st.players[1].board).toHaveLength(1);
-    expect(st.players[0].board).toHaveLength(8);
+    expect(st.players[0].board).toHaveLength(7);
   });
 
   it("3 vols pour 1 place : un seul passe", () => {
     const s = etat([unite("A"), unite("B"), unite("C")]);
-    remplir(s, 7);
+    remplir(s, 6);
     const st = lancer(s, sort(effet({ count: 3 })));
-    expect(st.players[0].board).toHaveLength(8);
+    expect(st.players[0].board).toHaveLength(7);
     expect(st.players[1].board).toHaveLength(2);
   });
 });

@@ -186,8 +186,8 @@ describe("Invocation composée — carte DÉSIGNÉE", () => {
   it("plateau plein : no-op", () => {
     const s = mkState();
     s.factionCardPool = [poolCard("Élue", 3, { id: 9004 })];
-    for (let i = 0; i < 8; i++) s.players[0].board.push(mkInstance(poolCard(`Occupant${i}`, 1)));
-    expect(cast(s, designatedSpell(9004)).players[0].board).toHaveLength(8);
+    for (let i = 0; i < 7; i++) s.players[0].board.push(mkInstance(poolCard(`Occupant${i}`, 1)));
+    expect(cast(s, designatedSpell(9004)).players[0].board).toHaveLength(7);
   });
 });
 
@@ -226,12 +226,12 @@ describe("Invocation composée — PLUSIEURS cartes désignées", () => {
   it("s'arrête au plateau plein", () => {
     const s = mkState();
     s.factionCardPool = [poolCard("Alpha", 1, { id: 9501 })];
-    for (let i = 0; i < 6; i++) s.players[0].board.push(mkInstance(mkCard({ name: `Occupant ${i}` })));
+    for (let i = 0; i < 5; i++) s.players[0].board.push(mkInstance(mkCard({ name: `Occupant ${i}` })));
 
     const next = cast(s, designatedManySpell([9501, 9501, 9501, 9501]));
 
-    // 6 occupants + 2 places libres sur MAX_BOARD_SIZE (8) : deux Alphas, pas quatre.
-    expect(next.players[0].board.length).toBe(8);
+    // 5 occupants + 2 places libres sur MAX_BOARD_SIZE (7) : deux Alphas, pas quatre.
+    expect(next.players[0].board.length).toBe(7);
     expect(next.players[0].board.filter((c) => c.card.name === "Alpha")).toHaveLength(2);
   });
 });

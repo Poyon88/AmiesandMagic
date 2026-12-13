@@ -63,16 +63,16 @@ describe("Dédoublement — invocation (on_play)", () => {
     expect(clone.currentHealth).toBe(9);
   });
 
-  it("ne crée pas de copie si le plateau est plein (8 max)", () => {
+  it("ne crée pas de copie si le plateau est plein (7 max)", () => {
     const s = mkState();
-    // Remplit le plateau avec 7 créatures ; l'invocation de la 8ᵉ le complète.
-    for (let i = 0; i < 7; i++) s.players[0].board.push(mkInstance(creature(`Filler${i}`, 1, 1)));
+    // Remplit le plateau avec 6 créatures ; l'invocation de la 7ᵉ le complète.
+    for (let i = 0; i < 6; i++) s.players[0].board.push(mkInstance(creature(`Filler${i}`, 1, 1)));
     const src = mkInstance(creature("Dernière", 2, 2, { keywords: ["dedoublement"] }));
     s.players[0].hand.push(src);
 
     const next = playCard(s, { type: "play_card", cardInstanceId: src.instanceId });
-    // 7 fillers + l'original = 8, pas de place pour le clone.
-    expect(next.players[0].board).toHaveLength(8);
+    // 6 fillers + l'original = 7, pas de place pour le clone.
+    expect(next.players[0].board).toHaveLength(7);
     expect(next.players[0].board.filter((c) => c.card.name === "Dernière")).toHaveLength(1);
   });
 });

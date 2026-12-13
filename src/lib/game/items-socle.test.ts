@@ -1,7 +1,8 @@
 // OBJETS, LOT 1 — le socle.
 //
-// Le contrat de ce lot tient en une phrase : un objet se pose, il occupe une
-// des places du plateau, et RIEN D'AUTRE DU JEU NE CHANGE. Ces tests vérifient
+// Le contrat de ce lot tient en une phrase : un objet se pose, dans une des
+// places d'OBJET (à part des places d'unité, règle du 2026-12-13), et RIEN
+// D'AUTRE DU JEU NE CHANGE. Ces tests vérifient
 // donc surtout des absences — un objet qu'aucune aura ne voit, qu'aucun
 // comptage ne compte, qu'aucune attaque ne peut viser.
 //
@@ -14,8 +15,8 @@ import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { applyAction } from "./engine";
-import { estUnObjet, estUneUnite, objetsDe, occupeUnePlace, placesOccupees } from "./items";
-import { MAX_BOARD_SIZE } from "./constants";
+import { estUnObjet, estUneUnite, objetsDe, placeLibreObjet, placeLibrePour, placeLibreUnite } from "./items";
+import { MAX_BOARD_SIZE, MAX_OBJETS_EN_JEU } from "./constants";
 import { mkCard, mkInstance, mkState } from "./test-harness";
 import type { Card, CardInstance, GameAction, GameState } from "./types";
 
@@ -48,40 +49,78 @@ describe("Objets — la pose", () => {
   });
 });
 
-describe("Objets — la place sur la table", () => {
-  it("un objet compte dans les places occupées", () => {
-    const s = mkState();
-    s.players[0].board.push(creature("Soldat"));
-    const next = poser(s, objet("Épée"));
-    expect(placesOccupees(next.players[0])).toBe(2);
+describe("Objets — les places : 7 unités, et 2 objets À PART", () => {
+  it("les plafonds valent 7 unités et 2 objets", () => {
+    expect(MAX_BOARD_SIZE).toBe(7);
+    expect(MAX_OBJETS_EN_JEU).toBe(2);
   });
 
-  it("un plateau plein d'objets refuse une créature", () => {
+  it("un objet ne prend PAS une place d'unité", () => {
     const s = mkState();
-    s.players[0].items = Array.from({ length: MAX_BOARD_SIZE }, (_, i) => objet(`Objet${i}`));
-    const soldat = creature("Soldat");
+    s.players[0].board = Array.from({ length: MAX_BOARD_SIZE - 1 }, (_, i) => creature(`Soldat${i}`));
+    const apres = poser(poser(s, objet("Épée")), objet("Bouclier"));
+    expect(objetsDe(apres.players[0])).toHaveLength(2);
+    // Deux objets en jeu, et la 7e unité se pose quand même.
+    const plein = poser(apres, creature("Septième"));
+    expect(plein.players[0].board).toHaveLength(MAX_BOARD_SIZE);
+  });
+
+  it("la 8e unité est refusée, même sans aucun objet", () => {
+    const s = mkState();
+    s.players[0].board = Array.from({ length: MAX_BOARD_SIZE }, (_, i) => creature(`Soldat${i}`));
+    const soldat = creature("Huitième");
 
     const next = poser(s, soldat);
-    expect(next.players[0].board).toHaveLength(0);
+    expect(next.players[0].board).toHaveLength(MAX_BOARD_SIZE);
     // Action refusée ⇒ l'état d'origine est rendu tel quel, carte encore en main.
     expect(next.players[0].hand.some(c => c.instanceId === soldat.instanceId)).toBe(true);
   });
 
-  it("un plateau plein de créatures refuse un objet", () => {
+  it("un plateau plein d'unités accepte encore un objet", () => {
     const s = mkState();
     s.players[0].board = Array.from({ length: MAX_BOARD_SIZE }, (_, i) => creature(`Soldat${i}`));
-    const epee = objet("Épée");
+    const next = poser(s, objet("Épée"));
+    expect(objetsDe(next.players[0]).map(o => o.card.name)).toEqual(["Épée"]);
+  });
 
-    const next = poser(s, epee);
-    expect(objetsDe(next.players[0])).toHaveLength(0);
-    expect(next.players[0].hand.some(c => c.instanceId === epee.instanceId)).toBe(true);
+  it("le 3e objet est refusé, équipés et libres comptant pareil", () => {
+    const s = mkState();
+    const porteur = creature("Porteur");
+    s.players[0].board.push(porteur);
+    const equipe = objet("Épée");
+    equipe.equippedToInstanceId = porteur.instanceId;
+    s.players[0].items = [equipe, objet("Bouclier")];
+    const troisieme = objet("Heaume");
+
+    const next = poser(s, troisieme);
+    expect(objetsDe(next.players[0])).toHaveLength(MAX_OBJETS_EN_JEU);
+    expect(next.players[0].hand.some(c => c.instanceId === troisieme.instanceId)).toBe(true);
+  });
+
+  it("deux objets en jeu n'empêchent pas de poser une unité", () => {
+    const s = mkState();
+    s.players[0].items = [objet("Épée"), objet("Bouclier")];
+    const next = poser(s, creature("Soldat"));
+    expect(next.players[0].board).toHaveLength(1);
+  });
+
+  it("sacrifice et repli ne libèrent que des places d'unité", () => {
+    const s = mkState();
+    s.players[0].board = Array.from({ length: MAX_BOARD_SIZE }, (_, i) => creature(`Soldat${i}`));
+    s.players[0].items = [objet("Épée"), objet("Bouclier")];
+    const p = s.players[0];
+    expect(placeLibrePour(p, creature("X").card)).toBe(false);
+    expect(placeLibrePour(p, creature("X").card, 1)).toBe(true);
+    expect(placeLibrePour(p, objet("Y").card, 1)).toBe(false);
+    expect(placeLibrePour(p, mkCard({ name: "Sort", card_type: "spell" }))).toBe(true);
   });
 
   it("`items` absent (partie en cours d'avant les objets) ne casse pas le comptage", () => {
     const s = mkState();
     s.players[0].board.push(creature("Soldat"));
     expect(s.players[0].items).toBeUndefined();
-    expect(placesOccupees(s.players[0])).toBe(1);
+    expect(placeLibreObjet(s.players[0])).toBe(true);
+    expect(placeLibreUnite(s.players[0])).toBe(true);
     expect(objetsDe(s.players[0])).toEqual([]);
   });
 });
@@ -139,24 +178,21 @@ describe("Objets — l'inertie", () => {
 
     expect(estUnObjet(epee)).toBe(true);
     expect(estUneUnite(epee)).toBe(false);
-    expect(occupeUnePlace(epee)).toBe(true);
 
     expect(estUneUnite(soldat)).toBe(true);
-    expect(occupeUnePlace(soldat)).toBe(true);
 
     expect(estUneUnite(sort)).toBe(false);
-    expect(occupeUnePlace(sort)).toBe(false);
+    expect(estUnObjet(sort)).toBe(false);
   });
 });
 
 describe("Objets — garde-fou de structure", () => {
-  it("aucun plafond de plateau n'est écrit sur `board.length` seul", () => {
-    // CE test est la raison pour laquelle l'inertie tient sans 135 gardes.
-    //
-    // Tout test de place doit passer par `placesOccupees`, sinon les objets
-    // deviennent gratuits en place — ce qui viderait de son sens le choix de
-    // les poser sur le plateau, et le ferait EN SILENCE : le jeu continue de
-    // fonctionner, on tient juste 9, 10, 12 cartes sur une table de 8.
+  it("aucun plafond n'est comparé à la main hors de items.ts", () => {
+    // Les deux plafonds (unités, objets) ne se testent QUE par
+    // `placeLibreUnite` / `placeLibreObjet` / `placeLibrePour`. Un
+    // `board.length` ou un `items.length` comparé à la main ailleurs finirait
+    // par regarder le mauvais plafond — et le ferait EN SILENCE : un objet
+    // refusé faute de place d'unité, ou une 3e épée sur la table.
     const racine = path.join(__dirname, "..", "..", "..", "src");
     const fautifs: string[] = [];
 
@@ -165,12 +201,13 @@ describe("Objets — garde-fou de structure", () => {
         const p = path.join(dir, e.name);
         if (e.isDirectory()) { visiter(p); continue; }
         if (!/\.tsx?$/.test(e.name) || e.name.includes(".test.")) continue;
+        if (p.endsWith(path.join("game", "items.ts"))) continue;
         fs.readFileSync(p, "utf8").split("\n").forEach((ligne, i) => {
-          if (!ligne.includes("MAX_BOARD_SIZE")) return;
+          if (!/MAX_BOARD_SIZE|MAX_OBJETS_EN_JEU/.test(ligne)) return;
           // `opponent.board.length === 0` (« y a-t-il un ennemi ? ») peut
-          // légitimement cohabiter sur la même ligne : on ne s'alarme que d'un
-          // `board.length` COMPARÉ au plafond.
-          if (/\.board\.length\s*(>=|<=|>|<|-)[^=]/.test(ligne)) {
+          // légitimement cohabiter sur la même ligne : on ne s'alarme que
+          // d'une longueur COMPARÉE au plafond.
+          if (/(\.board|\.items|objetsDe\([^)]*\))\.length\s*(>=|<=|>|<|-)[^=]/.test(ligne)) {
             fautifs.push(`${path.relative(racine, p)}:${i + 1}`);
           }
         });
@@ -178,7 +215,7 @@ describe("Objets — garde-fou de structure", () => {
     };
     visiter(racine);
 
-    // Si ce test tombe : remplacez `X.board.length` par `placesOccupees(X)`.
+    // Si ce test tombe : passez par les prédicats de items.ts.
     expect(fautifs).toEqual([]);
   });
 });

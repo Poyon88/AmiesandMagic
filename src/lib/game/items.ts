@@ -4,12 +4,14 @@
 // forge, l'éditeur et les composants de jeu ont besoin de ces réponses sans
 // tirer `engine.ts` (un demi-mégaoctet) dans le bundle client.
 //
-// RÈGLE DU JEU, en une phrase : un objet occupe une des places du plateau, mais
-// n'est une unité pour rien d'autre. Il n'est ni attaquable, ni détruit par les
-// effets qui visent les unités, et aucune aura ni aucun comptage ne le voit.
+// RÈGLE DU JEU, en une phrase : un joueur a au plus MAX_BOARD_SIZE unités ET,
+// à part, au plus MAX_OBJETS_EN_JEU objets (règle du 2026-12-13 ; avant, huit
+// places partagées). Un objet n'est une unité pour rien : ni attaquable, ni
+// détruit par les effets qui visent les unités, et aucune aura ni aucun
+// comptage ne le voit.
 
 import type { Card, CardInstance, PlayerState } from "./types";
-import { MAX_BOARD_SIZE } from "./constants";
+import { MAX_BOARD_SIZE, MAX_OBJETS_EN_JEU } from "./constants";
 
 /** La carte est-elle un OBJET ? */
 export function estUnObjet(card: Pick<Card, "card_type">): boolean {
@@ -26,16 +28,6 @@ export function estUneUnite(card: Pick<Card, "card_type">): boolean {
   return card.card_type === "creature";
 }
 
-/** La carte réclame-t-elle une place sur la table une fois jouée ?
- *
- *  Vraie pour les unités ET les objets — c'est exactement ce que veut dire
- *  « l'objet occupe une des huit places ». Les portes de légalité testaient
- *  `card_type === "creature"` : sans ce prédicat, un objet se serait posé sur
- *  un plateau déjà plein. */
-export function occupeUnePlace(card: Pick<Card, "card_type">): boolean {
-  return card.card_type === "creature" || card.card_type === "item";
-}
-
 /** Les objets en jeu d'un joueur. `items` est optionnel (parties en cours et
  *  instantanés d'avant les objets) : on rend toujours un tableau.
  *
@@ -47,20 +39,31 @@ export function objetsDe(p: PlayerState): CardInstance[] {
   return p.items ?? [];
 }
 
-/** PLACES OCCUPÉES sur la table : unités + objets.
+/** Reste-t-il une place d'UNITÉ ? Les objets n'y comptent pas.
  *
- *  Point de comptage UNIQUE. Tous les tests de plafond du moteur passent par
- *  ici plutôt que par `board.length`, sans quoi les objets seraient gratuits en
- *  place — ce qui viderait de son sens le choix de les poser sur le plateau.
- *  Un test garde-fou (`items-plafond.test.ts`) échoue si un `board.length`
- *  comparé à MAX_BOARD_SIZE réapparaît dans la source. */
-export function placesOccupees(p: PlayerState): number {
-  return p.board.length + objetsDe(p).length;
+ *  Points de comptage UNIQUES, avec `placeLibreObjet` : tous les tests de
+ *  plafond du moteur passent par ces deux prédicats. Un test garde-fou
+ *  (`items-socle.test.ts`) échoue si `MAX_BOARD_SIZE` ou `MAX_OBJETS_EN_JEU`
+ *  est comparé à la main ailleurs dans la source. */
+export function placeLibreUnite(p: PlayerState): boolean {
+  return p.board.length < MAX_BOARD_SIZE;
 }
 
-/** Reste-t-il une place sur la table ? */
-export function placeLibre(p: PlayerState): boolean {
-  return placesOccupees(p) < MAX_BOARD_SIZE;
+/** Reste-t-il une place d'OBJET ? Équipés et libres comptent pareil. */
+export function placeLibreObjet(p: PlayerState): boolean {
+  return objetsDe(p).length < MAX_OBJETS_EN_JEU;
+}
+
+/** Reste-t-il de quoi mettre CETTE carte en jeu ? Un objet regarde le plafond
+ *  d'objets, une unité celui des unités ; un sort ne réclame aucune place.
+ *
+ *  `unitesLiberees` : unités que le paiement de la carte fait quitter le
+ *  plateau AVANT sa pose (sacrifice, repli). Elles ne libèrent que des places
+ *  d'unité — aucun coût ne retire un objet. */
+export function placeLibrePour(p: PlayerState, card: Pick<Card, "card_type">, unitesLiberees = 0): boolean {
+  if (card.card_type === "item") return placeLibreObjet(p);
+  if (card.card_type === "creature") return p.board.length - unitesLiberees < MAX_BOARD_SIZE;
+  return true;
 }
 
 /** COÛT D'ÉQUIPEMENT, en mana. Null, négatif ou absent ⇒ gratuit. */
@@ -71,7 +74,7 @@ export function getEquipCost(card: Pick<Card, "equip_cost">): number {
 /** L'objet que porte cette créature, s'il y en a un.
  *
  *  Sens DÉRIVÉ du lien : la source de vérité vit sur l'objet
- *  (`equippedToInstanceId`). Balayer au plus huit objets coûte moins cher que
+ *  (`equippedToInstanceId`). Balayer une poignée d'objets coûte moins cher que
  *  d'entretenir un second pointeur sur la créature — lequel se serait
  *  désynchronisé au premier chemin de retrait oublié. */
 export function objetPorteParUnite(

@@ -95,9 +95,9 @@ describe("filtres et désignation", () => {
 
   it("automatique N : les plus chères d'abord, dans la limite des places", () => {
     const s = etat([], [morte("Une", { mana_cost: 1 }), morte("Neuf", { mana_cost: 9 }), morte("Cinq", { mana_cost: 5 })]);
-    for (let i = 0; i < 7; i++) s.players[0].board.push(morte(`O${i}`));
+    for (let i = 0; i < 6; i++) s.players[0].board.push(morte(`O${i}`));
     const st = lancer(s, sort(effet({ count: 2, designation: "automatic" })));
-    expect(noms(st.players[0].board.slice(7))).toEqual(["Neuf"]);
+    expect(noms(st.players[0].board.slice(6))).toEqual(["Neuf"]);
     expect(st.players[1].graveyard).toHaveLength(2);
   });
 

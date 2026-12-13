@@ -1,3 +1,4 @@
+import { MAX_BOARD_SIZE, MAX_OBJETS_EN_JEU } from "@/lib/game/constants";
 import { MAX_OBJETS_PAR_UNITE } from "@/lib/game/items";
 import type { Chapitre } from "../livret";
 
@@ -8,7 +9,7 @@ export const actionsObjetsEmblemes: Chapitre = {
 **Actions.** Une action produit un effet immédiat puis part au cimetière. Certaines demandent une cible (une unité, un héros, une carte d'une main ou d'un cimetière). Une action peut aussi **conférer une capacité d'unité** : à l'unité ciblée, ou à toutes les unités alliées (icône marquée d'un « A »).
 
 **Objets.** Troisième type de carte, hors deck : on les trouve en cours de partie (Trésor, Compagnons, Tuteur, Sélection, Faveur…).
-- Un objet occupe un emplacement du terrain mais reste inerte : il n'est pas attaquable et ne compte pas comme une unité.
+- Un objet se pose sur le terrain mais reste inerte : il n'est pas attaquable et ne compte pas comme une unité. Il ne prend pas la place d'une unité : chaque joueur a au plus ${MAX_OBJETS_EN_JEU} objets en jeu, équipés ou non, en plus de ses ${MAX_BOARD_SIZE} unités.
 - On paie son coût pour le poser, puis son **coût d'équipement** (le cartouche sous le mana) pour le fixer sur une unité alliée. Une unité porte au plus ${MAX_OBJETS_PAR_UNITE} objets ; leurs bonus s'additionnent.
 - L'unité équipée reçoit les bonus « +X/+Y » et les capacités de l'objet tant qu'elle le porte.
 - On peut rééquiper l'objet sur une autre unité autant de fois qu'on veut, en repayant le coût d'équipement.

@@ -36,6 +36,7 @@ import {
 } from "@/lib/game/constants";
 import { HERO_HP_MIN, HERO_HP_MAX } from "@/lib/game/hero-hp";
 import { MAX_OBJETS_PAR_UNITE } from "@/lib/game/items";
+import { MAX_OBJETS_EN_JEU } from "@/lib/game/constants";
 import { regleDecouverteActivee, varianteDecouverte } from "@/lib/game/decouverte";
 import { keywordModeColor } from "@/lib/game/keyword-labels";
 import type { Emblem, KeywordMode } from "@/lib/game/types";
@@ -301,7 +302,8 @@ function BeginnerGuide() {
           <><Hi>Barre du bas</Hi> : une icône par capacité, teintée selon son déclencheur (voir « Les déclencheurs »).</>,
         ]} />
         <P>
-          Les <Hi>objets</Hi> sont le troisième type de carte. Ils occupent une place du terrain mais restent
+          Les <Hi>objets</Hi> sont le troisième type de carte. Ils se posent sur le terrain, hors des places
+          d'unité (<Hi>{MAX_OBJETS_EN_JEU} objets</Hi> en jeu au plus), et restent
           inertes : ni attaquables, ni comptés comme des unités. On paie leur coût pour les poser, puis leur
           <Hi> coût d'équipement</Hi> (le cartouche sous le mana) pour les fixer sur une créature alliée,
           qui reçoit alors leurs bonus « +X/+Y » et leurs capacités. Une créature porte au plus
@@ -615,7 +617,7 @@ function TcgGuide() {
           <>PV de départ <Hi>propres à chaque héros</Hi> ({HERO_HP_MIN}–{HERO_HP_MAX}, {HERO_MAX_HP} par défaut), qui sont aussi son plafond de soin. « Sous 15 PV » reste absolu.</>,
           <>Tout choix revient au <Hi>propriétaire</Hi> de l'effet, même hors de son tour : fenêtre de <Hi>20 s</Hi>, chrono suspendu, hasard à défaut. Les choix « à l'attaque » se règlent avant le combat.</>,
           <>Victoire : héros adverse à <Hi>0 PV</Hi>. Deck vide → <Hi>fatigue</Hi> croissante.</>,
-          <>Terrain et main plafonnés à <Hi>{MAX_BOARD_SIZE}</Hi>.</>,
+          <>Terrain plafonné à <Hi>{MAX_BOARD_SIZE} créatures</Hi> et <Hi>{MAX_OBJETS_EN_JEU} objets</Hi>, main à <Hi>{MAX_HAND_SIZE}</Hi>.</>,
           <>Le joueur en second reçoit une <Hi>Étincelle de mana</Hi> (+1 mana au tour 1).</>,
           <><Hi>Mal d'invocation</Hi> par défaut ; <Hi>Traque</Hi> l'annule, <Hi>Raid</Hi> autorise l'attaque (créatures uniquement, jamais le héros) en étant « malade ».</>,
         ]} />
@@ -652,7 +654,7 @@ function TcgGuide() {
           <><Hi>Singulier</Hi> : condition sur une capacité — active seulement si le deck de départ n'a aucun doublon (figé au lancement). <Hi>Emblème</Hi> : effet permanent posé sur un joueur, survit à sa source.</>,
           <>Réductions de coût : <Hi>Canalisation</Hi> (actions, selon le terrain), <Hi>Entraide</Hi> (selon alliés de même race).</>,
           <>Une action peut <Hi>conférer une capacité de créature</Hi> : à la cible, ou à toutes vos unités (marqueur « A »).</>,
-          <><Hi>Objets</Hi> : 3ᵉ type de carte, hors deck. Occupent une place du terrain, inertes ; coût de pose + <Hi>coût d'équipement</Hi> rejouable, {MAX_OBJETS_PAR_UNITE} au plus par créature alliée, restent en jeu à la mort du porteur.</>,
+          <><Hi>Objets</Hi> : 3ᵉ type de carte, hors deck. Hors des places de créature ({MAX_OBJETS_EN_JEU} en jeu au plus), inertes ; coût de pose + <Hi>coût d'équipement</Hi> rejouable, {MAX_OBJETS_PAR_UNITE} au plus par créature alliée, restent en jeu à la mort du porteur.</>,
           <>Couleur d'icône = déclencheur : blanc permanent, <span style={{ color: keywordModeColor("entry")! }}>jaune</span> entrée/action, <span style={{ color: keywordModeColor("tap")! }}>orange</span> activation, <span style={{ color: keywordModeColor("attack")! }}>magenta</span> attaque, <span style={{ color: keywordModeColor("death")! }}>rouge</span> mort, <span style={{ color: keywordModeColor("wound")! }}>citron</span> blessure, <span style={{ color: keywordModeColor("low_hp")! }}>violet</span> sous 15 PV, <span style={{ color: keywordModeColor("start_of_turn")! }}>argent</span> début de tour, <span style={{ color: keywordModeColor("end_of_turn")! }}>vert</span> fin de tour, <span style={{ color: keywordModeColor("return")! }}>bleu</span> retour en main, <span style={{ color: keywordModeColor("draw")! }}>cyan</span> pioche, <span style={{ color: keywordModeColor("delay")! }}>ambre</span> Retard X. Marqueurs : <Hi>✦</Hi> effet composé, <Hi>A</Hi> toutes les unités, <Hi>S</Hi> sur elle-même, <Hi>/</Hi> choix OU, bicolore Singulier, barré neutralisé.</>,
         ]} />
       </Section>

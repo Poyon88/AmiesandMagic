@@ -153,14 +153,25 @@ describe("appel d'un OBJET (filtre de type « Objets »)", () => {
     expect(s.players[0].items ?? []).toHaveLength(0);
   });
 
-  it("l'objet occupe une place : plateau plein ⇒ rien n'est posé", () => {
+  it("plateau d'unités plein : l'objet est posé quand même (places à part)", () => {
     const s = mkState();
-    s.players[0].board = Array.from({ length: 8 }, (_, i) => unite(`U${i}`, 1));
+    s.players[0].board = Array.from({ length: 7 }, (_, i) => unite(`U${i}`, 1));
     s.players[0].deck = [objet("Épée", 1)];
     const sort = sortAppel(2, { cardType: "item" });
     s.players[0].hand.push(sort);
     const next = applyAction(s, { type: "play_card", cardInstanceId: sort.instanceId });
-    expect(next.players[0].items ?? []).toHaveLength(0);
+    expect((next.players[0].items ?? []).map(o => o.card.name)).toEqual(["Épée"]);
+    expect(next.players[0].deck).toHaveLength(0);
+  });
+
+  it("deux objets déjà en jeu ⇒ rien n'est posé, l'objet reste au deck", () => {
+    const s = mkState();
+    s.players[0].items = [objet("Heaume", 1), objet("Bouclier", 1)];
+    s.players[0].deck = [objet("Épée", 1)];
+    const sort = sortAppel(2, { cardType: "item" });
+    s.players[0].hand.push(sort);
+    const next = applyAction(s, { type: "play_card", cardInstanceId: sort.instanceId });
+    expect(next.players[0].items ?? []).toHaveLength(2);
     expect(next.players[0].deck).toHaveLength(1);
   });
 

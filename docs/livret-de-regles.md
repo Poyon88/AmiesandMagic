@@ -79,7 +79,7 @@ Le texte exact des capacités d'une carte se lit dans sa bulle de détail (survo
 
 ## 3. Les unités et le combat
 
-**Invoquer.** On paie le coût en mana d'une unité pour la poser sur le terrain. Le terrain accueille au plus 8 emplacements par joueur ; les objets en occupent aussi.
+**Invoquer.** On paie le coût en mana d'une unité pour la poser sur le terrain. Le terrain accueille au plus 7 unités par joueur. Les objets ont leurs propres places, à part : 2 au plus par joueur.
 
 **Mal d'invocation.** Une unité ne peut ni attaquer ni utiliser son pouvoir activable le tour où elle arrive. Deux capacités y dérogent : **Traque** (elle attaque et s'active dès son arrivée) et **Raid** (elle peut attaquer une unité ennemie dès son arrivée, jamais le héros).
 
@@ -104,7 +104,7 @@ Le chapitre « Lexique des capacités » donne l'effet de chaque capacité, et �
 **Actions.** Une action produit un effet immédiat puis part au cimetière. Certaines demandent une cible (une unité, un héros, une carte d'une main ou d'un cimetière). Une action peut aussi **conférer une capacité d'unité** : à l'unité ciblée, ou à toutes les unités alliées (icône marquée d'un « A »).
 
 **Objets.** Troisième type de carte, hors deck : on les trouve en cours de partie (Trésor, Compagnons, Tuteur, Sélection, Faveur…).
-- Un objet occupe un emplacement du terrain mais reste inerte : il n'est pas attaquable et ne compte pas comme une unité.
+- Un objet se pose sur le terrain mais reste inerte : il n'est pas attaquable et ne compte pas comme une unité. Il ne prend pas la place d'une unité : chaque joueur a au plus 2 objets en jeu, équipés ou non, en plus de ses 7 unités.
 - On paie son coût pour le poser, puis son **coût d'équipement** (le cartouche sous le mana) pour le fixer sur une unité alliée. Une unité porte au plus 2 objets ; leurs bonus s'additionnent.
 - L'unité équipée reçoit les bonus « +X/+Y » et les capacités de l'objet tant qu'elle le porte.
 - On peut rééquiper l'objet sur une autre unité autant de fois qu'on veut, en repayant le coût d'équipement.
@@ -944,7 +944,7 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 
 **Invocation d'une carte désignée**
 - Quand un effet invoque une carte nommée sur la carte, celle-ci arrive telle quelle, quel que soit son coût.
-- Si plusieurs cartes sont désignées, elles sont invoquées dans l'ordre écrit, une même carte pouvant arriver en plusieurs exemplaires ; l'invocation s'arrête dès que le terrain est plein (8 places).
+- Si plusieurs cartes sont désignées, elles sont invoquées dans l'ordre écrit, une même carte pouvant arriver en plusieurs exemplaires ; une carte qui n'a plus de place (7 unités, 2 objets) n'arrive pas, les suivantes sont tout de même tentées.
 - Terrain plein : l'invocation d'une carte désignée ne fait rien.
 - Une action désignée n'est jamais « invoquée » : rien ne se passe ; il n'y a pas de tirage aléatoire de remplacement.
 - Un objet désigné est posé sur le terrain, non équipé.
@@ -987,7 +987,7 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 
 **Objets**
 - Un objet joué se pose sur le terrain et y reste : il ne part pas au cimetière comme une action.
-- Un objet occupe l'une des 8 places du terrain, partagées avec les unités : terrain plein, on ne peut poser ni unité ni objet.
+- Un joueur a au plus 2 objets en jeu, équipés ou non, comptés à part de ses 7 unités : avec 2 objets en jeu, on ne peut plus en poser, et tout effet qui en mettrait un de plus en jeu reste sans effet pour cet objet. Un terrain plein d'unités n'empêche pas de poser un objet, et inversement.
 - Un objet ne peut pas être attaqué et ne reçoit aucun bonus d'aura.
 - Équiper un objet sur une de vos unités coûte son coût d'équipement en mana ; sans le mana nécessaire, l'équipement est refusé.
 - L'unité équipée gagne l'ATK et les PV de l'objet.

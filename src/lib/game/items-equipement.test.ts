@@ -14,7 +14,7 @@
 //     « sans dégâts ».
 import { describe, expect, it } from "vitest";
 import { applyAction } from "./engine";
-import { bonusDObjet, getEquipCost, objetPorteParUnite, objetsDe, placesOccupees } from "./items";
+import { bonusDObjet, getEquipCost, objetPorteParUnite, objetsDe } from "./items";
 import { mkCard, mkInstance, mkState } from "./test-harness";
 import type { Card, CardInstance, GameAction, GameState } from "./types";
 
@@ -159,12 +159,12 @@ describe("Le lien se répare tout seul", () => {
 describe("Sacrifier un objet", () => {
   it("il part au cimetière et libère sa place", () => {
     const { s, item } = table();
-    expect(placesOccupees(s.players[0])).toBe(2);
+    expect(objetsDe(s.players[0])).toHaveLength(1);
 
     const next = sacrifier(s, item);
     expect(objetsDe(next.players[0])).toHaveLength(0);
     expect(next.players[0].graveyard.map(c => c.card.name)).toEqual(["Épée"]);
-    expect(placesOccupees(next.players[0])).toBe(1);
+    expect(next.players[0].board).toHaveLength(1);
   });
 
   it("c'est gratuit", () => {

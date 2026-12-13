@@ -1,11 +1,11 @@
-import { MAX_BOARD_SIZE } from "@/lib/game/constants";
+import { MAX_BOARD_SIZE, MAX_OBJETS_EN_JEU } from "@/lib/game/constants";
 import type { Chapitre } from "../livret";
 
 export const unitesEtCombat: Chapitre = {
   id: "unites-combat",
   titre: "Les unités et le combat",
   texte: () => `
-**Invoquer.** On paie le coût en mana d'une unité pour la poser sur le terrain. Le terrain accueille au plus ${MAX_BOARD_SIZE} emplacements par joueur ; les objets en occupent aussi.
+**Invoquer.** On paie le coût en mana d'une unité pour la poser sur le terrain. Le terrain accueille au plus ${MAX_BOARD_SIZE} unités par joueur. Les objets ont leurs propres places, à part : ${MAX_OBJETS_EN_JEU} au plus par joueur.
 
 **Mal d'invocation.** Une unité ne peut ni attaquer ni utiliser son pouvoir activable le tour où elle arrive. Deux capacités y dérogent : **Traque** (elle attaque et s'active dès son arrivée) et **Raid** (elle peut attaquer une unité ennemie dès son arrivée, jamais le héros).
 

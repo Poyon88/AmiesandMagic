@@ -3,8 +3,8 @@
 import { useState, useCallback, useEffect, useMemo, useRef, type DragEvent } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { MAX_HAND_SIZE, MAX_BOARD_SIZE, MAX_CONQUETE } from "@/lib/game/constants";
-import { getEquipCost, objetsDe, occupeUnePlace, peutRecevoirObjet, placesOccupees } from "@/lib/game/items";
+import { MAX_HAND_SIZE, MAX_CONQUETE } from "@/lib/game/constants";
+import { estUnObjet, estUneUnite, getEquipCost, objetsDe, peutRecevoirObjet, placeLibreUnite } from "@/lib/game/items";
 import { canPlayFromGraveyard, getOnAttackChoiceSlots, hasSecondeVie } from "@/lib/game/engine";
 import { pouvoirACoutADesigner } from "@/lib/game/hero-power";
 import { ancrageDuBadge } from "@/lib/game/choice-timer";
@@ -22,7 +22,7 @@ import useCoarsePointer from "@/hooks/useCoarsePointer";
 import HeroPowerDescriptionOverlay from "./HeroPowerDescriptionOverlay";
 import ManaBar from "./ManaBar";
 import BoardCreature from "./BoardCreature";
-import BoardItem from "./BoardItem";
+import BoardItem, { OBJET_PILE_ECART, OBJET_ZOOM } from "./BoardItem";
 import HandCard from "./HandCard";
 import GraveyardOverlay from "./GraveyardOverlay";
 import { cimetieresDuChoix } from "@/lib/game/target-scope";
@@ -679,8 +679,10 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
   // latérales rétrécit d'un bloc (jusqu'à 6 unités, taille pleine).
   const zoomRangee = (unites: number, objets: number) =>
     // `objets` = objets LIBRES seulement : un objet équipé est rangé sous son
-    // porteur et ne tient plus de place dans la rangée.
-    phone ? Math.min(1, (boardWidth - 2 * COTE_TELEPHONE) / (unites * 177 + objets * 110 + 16)) : 1;
+    // porteur et ne tient plus de place dans la rangée. Libres, ils s'empilent
+    // dans UNE colonne en bout de rangée (deux au plus) : qu'il y en ait un ou
+    // deux, la rangée ne s'élargit que d'une largeur d'objet.
+    phone ? Math.min(1, (boardWidth - 2 * COTE_TELEPHONE) / (unites * 177 + (objets > 0 ? 110 : 0) + 16)) : 1;
   const handCount = myPlayer?.hand.length ?? 0;
   const handGap =
     handCount > 1
@@ -1218,7 +1220,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
     if (!myTurn) return t("seconde_vie_blocked_turn");
     // Le plateau plein n'explique le blocage que si toutes les candidates y
     // auraient besoin d'une place — un sort, lui, n'en réclame pas.
-    if (placesOccupees(myPlayer) >= MAX_BOARD_SIZE
+    if (!placeLibreUnite(myPlayer)
       && candidates.every((c) => c.card.card_type === "creature")) return t("eveil_blocked_board_plein");
     return t("eveil_blocked_mana");
   })();
@@ -1886,15 +1888,18 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
                 />
               ))}
             </AnimatePresence>
-          {/* OBJETS ADVERSES — au bout de sa ligne, après ses créatures. Ils
-              occupent une de ses places, il faut donc les VOIR : sans eux, un
-              plateau adverse « à trois créatures » paraîtrait avoir cinq places
-              libres alors qu'il n'en a qu'une. Aucun geste possible dessus. */}
-          {objetsLibres(objetsDe(opponent)).map((o) => (
-            <BoardItem key={o.instanceId} item={o} isOwn={false}
-              isTargetable={validTargets.includes(o.instanceId)}
-              onTarget={() => handleSelectTarget(o.instanceId)} />
-          ))}
+          {/* OBJETS ADVERSES libres — une colonne au bout de sa ligne, après
+              ses créatures (deux au plus, empilés). Ils ont leurs propres
+              places, hors de celles des unités. Aucun geste possible dessus. */}
+          {objetsLibres(objetsDe(opponent)).length > 0 && (
+            <div className="flex flex-col shrink-0" style={{ gap: OBJET_PILE_ECART * OBJET_ZOOM }}>
+              {objetsLibres(objetsDe(opponent)).map((o, _i, tous) => (
+                <BoardItem key={o.instanceId} item={o} isOwn={false} demi={tous.length > 1}
+                  isTargetable={validTargets.includes(o.instanceId)}
+                  onTarget={() => handleSelectTarget(o.instanceId)} />
+              ))}
+            </div>
+          )}
           </div>
         </div>
 
@@ -1987,14 +1992,17 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
                 <div className="w-1 h-20 rounded-full bg-success shadow-[0_0_8px_rgba(34,197,94,0.6)] shrink-0" />
               )}
             </>
-          {/* MES OBJETS — après mes créatures, dans la même ligne : ils
-              partagent le même plafond de places, et les montrer ailleurs
-              donnerait à croire le contraire.
+          {/* MES OBJETS libres — une colonne au bout de ma ligne, après mes
+              créatures (deux au plus, empilés) : ils ont leurs propres places,
+              hors de celles des unités.
               Clic = équiper ou déplacer, clic droit = sacrifier. */}
-          {objetsLibres(mesObjets).map((o) => (
+          {objetsLibres(mesObjets).length > 0 && (
+          <div className="flex flex-col shrink-0" style={{ gap: OBJET_PILE_ECART * OBJET_ZOOM }}>
+          {objetsLibres(mesObjets).map((o, _i, tous) => (
             <BoardItem
               key={o.instanceId}
               item={o}
+              demi={tous.length > 1}
               isOwn
               isEquipping={pendingEquipItemId === o.instanceId}
               bearerName={o.equippedToInstanceId
@@ -2008,6 +2016,8 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
               onTarget={() => handleSelectTarget(o.instanceId)}
             />
           ))}
+          </div>
+          )}
           </div>
         </div>
 
@@ -2351,11 +2361,11 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
                     // 2026-12 unités et objets aussi, posés en bout de rangée.
                     // Inutile de re-tester `coarse` ici : deux endroits qui
                     // énoncent la même règle finissent toujours par diverger.
-                    // `occupeUnePlace` et non « est une créature » : un OBJET
+                    // Unité OU objet, et non « est une créature » : un OBJET
                     // se pose lui aussi directement sur la table. L'envoyer dans
                     // le chemin des sorts lui aurait cherché une cible qu'il n'a
                     // pas — et le clic n'aurait rien fait, sans rien dire.
-                    if (occupeUnePlace(cardInstance.card)) {
+                    if (estUneUnite(cardInstance.card) || estUnObjet(cardInstance.card)) {
                       broadcast(playCardDirect(cardInstance.instanceId));
                       return;
                     }

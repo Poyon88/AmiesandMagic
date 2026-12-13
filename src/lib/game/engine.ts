@@ -42,7 +42,7 @@ import { carteMutante, leguerCapacites, mutationXInstance, resoudreChoixMutation
 import { getFormatFilterByCode } from "./format-legality";
 import { SPELL_KEYWORDS } from "./spell-keywords";
 import { ABILITIES, GRANT_COMPOSED_ID, CAPACITES_A_COUT_MAX_CIBLE, CAPACITES_SYNERGISABLES, creatureEngineId, DEATH_NATURE_IDS, getEntraideReduction, getTokenManaCost, isCreatureKwShadowedBySpell, KEYWORD_DEFAULT_X, XY_ABILITY_IDS } from "./abilities";
-import { bonusDesObjetsPortes, estUnObjet, getEquipCost, MAX_OBJETS_PAR_UNITE, objetsDe, objetsPortesPar, occupeUnePlace, peutRecevoirObjet, placesOccupees, uidCapaciteObjet } from "./items";
+import { bonusDesObjetsPortes, estUnObjet, getEquipCost, MAX_OBJETS_PAR_UNITE, objetsDe, objetsPortesPar, peutRecevoirObjet, placeLibreObjet, placeLibrePour, placeLibreUnite, uidCapaciteObjet } from "./items";
 import { isManaSpark, MANA_SPARK_FALLBACK } from "./mana-spark";
 import { pvDeDepart } from "./hero-hp";
 import { coutAutreClan, coutAutreFaction, coutValideLePlusProche, estTourDeDecouverte, identiteDuDeck, rangDeDecouverte, tirerCoutDecouverte } from "./decouverte";
@@ -2619,7 +2619,7 @@ function resolveComposedEffect(
       // N occurrences = les N PREMIÈRES cartes du deck qui satisfont le filtre :
       // chaque passe repart du deck amputé de la précédente.
       for (let i = 0; i < nombreDOccurrences(composed); i++) {
-        if (placesOccupees(owner) >= MAX_BOARD_SIZE) break;
+        if (appelleUnObjet ? !placeLibreObjet(owner) : !placeLibreUnite(owner)) break;
         const idx = owner.deck.findIndex(c =>
           c.card.card_type === (appelleUnObjet ? "item" : "creature")
           && respecteCoutMax(c.card, x)
@@ -2717,7 +2717,7 @@ function resolveComposedEffect(
       return;
     case "summon_token": {
       const count = x > 0 ? x : 1;
-      for (let i = 0; i < count && placesOccupees(owner) < MAX_BOARD_SIZE; i++) {
+      for (let i = 0; i < count && placeLibreUnite(owner); i++) {
         const tmpl = findTokenTemplate(composed.tokenId);
         let base: Card = {
           id: -1, name: tmpl?.name ?? "Token", mana_cost: 0, card_type: "creature",
@@ -2791,7 +2791,9 @@ function resolveComposedEffect(
       const cnt = composed.target?.count;
       const desired = typeof cnt === "number" ? cnt : Infinity;
       const resurrect = (inst: CardInstance): boolean => {
-        if (placesOccupees(owner) >= MAX_BOARD_SIZE) return false;
+        // Chaque carte regarde SON plafond : un objet exhumé n'a que faire
+        // d'un plateau d'unités plein, et inversement.
+        if (!placeLibrePour(owner, inst.card)) return false;
         // Sortie du cimetière adverse : elle reste à son propriétaire, et y
         // retournera à sa mort (cf. rendreAuxCimetieresDOrigine).
         const adverse = opponent.graveyard.includes(inst);
@@ -2830,7 +2832,9 @@ function resolveComposedEffect(
     case "invocation": {
       // Cartes DÉSIGNÉES : invoquées telles quelles, dans l'ordre, sans tirage
       // ni filtre — plusieurs et doublons permis (Invocations multiples
-      // désignées) ; on s'arrête au plateau plein.
+      // désignées). Chaque carte regarde son propre plafond (unités ou
+      // objets) dans resolveDesignatedSummon : celle qui ne tient pas est
+      // sans effet, les suivantes sont tout de même tentées.
       const designees = designatedCardIds(composed);
       const occurrences = nombreDOccurrences(composed);
       if (designees.length > 0) {
@@ -2839,7 +2843,6 @@ function resolveComposedEffect(
           ? Array.from({ length: occurrences }, () => designees).flat()
           : designees;
         for (const id of aInvoquer) {
-          if (placesOccupees(owner) >= MAX_BOARD_SIZE) break;
           resolveDesignatedSummon(owner, id, currentCardPools.factionCardPool, currentCardPools.allSpellsPool,
             source?.card.name ?? opts?.sourceCard?.name ?? "?");
         }
@@ -2853,7 +2856,7 @@ function resolveComposedEffect(
       // OBJET (pool.cardType « item ») : un objet aléatoire posé sur la table.
       if (composed.pool?.cardType === "item") {
         for (let i = 0; i < occurrences; i++) {
-          if (placesOccupees(owner) >= MAX_BOARD_SIZE) break;
+          if (!placeLibreObjet(owner)) break;
           resolveInvocationObjet(owner, invocCard, x, composed.pool,
             composed.magnitude?.randomX === true, composed.magnitude?.minX);
         }
@@ -2862,7 +2865,7 @@ function resolveComposedEffect(
       // Chaque passe tire sa propre créature (resolveInvocationSummon s'arrête
       // de lui-même sur un plateau plein).
       for (let i = 0; i < occurrences; i++) {
-        if (placesOccupees(owner) >= MAX_BOARD_SIZE) break;
+        if (!placeLibreUnite(owner)) break;
         resolveInvocationSummon(
           owner, invocCard, x,
           currentCardPools.factionCardPool, currentFormatCode,
@@ -3299,7 +3302,7 @@ function resolveCreatureKeywordAsHeroPower(
       const target = targetInstanceId
         ? opponent.board.find(c => c.instanceId === targetInstanceId)
         : (opponent.board.length > 0 ? opponent.board[Math.floor(rng() * opponent.board.length)] : null);
-      if (!target || placesOccupees(player) >= MAX_BOARD_SIZE) break;
+      if (!target || !placeLibreUnite(player)) break;
       opponent.board = opponent.board.filter(c => c !== target);
       target.originalOwnerId = opponent.id;
       target.trueOwnerId = proprietaireApresVol(target, player, opponent);
@@ -3310,7 +3313,7 @@ function resolveCreatureKeywordAsHeroPower(
     }
     case "domination": {
       // Take permanent control of a random enemy creature.
-      if (opponent.board.length === 0 || placesOccupees(player) >= MAX_BOARD_SIZE) break;
+      if (opponent.board.length === 0 || !placeLibreUnite(player)) break;
       const idx = Math.floor(rng() * opponent.board.length);
       const stolen = opponent.board.splice(idx, 1)[0];
       stolen.hasSummoningSickness = true;
@@ -3452,7 +3455,7 @@ function retirerTraqueDeCorruption(inst: CardInstance): void {
  *  simplement la sienne au lieu de le désigner comme l'ayant volée. */
 function prendreLeControle(u: CardInstance, owner: PlayerState, opponent: PlayerState): void {
   const idx = opponent.board.indexOf(u);
-  if (idx < 0 || placesOccupees(owner) >= MAX_BOARD_SIZE) return;
+  if (idx < 0 || !placeLibreUnite(owner)) return;
   opponent.board.splice(idx, 1);
   u.hasSummoningSickness = true;
   u.originalOwnerId = null;
@@ -4926,7 +4929,7 @@ export function startTurn(state: GameState): GameState {
       // Fin de la Corruption : sa Traque s'en va, une Traque de naissance reste.
       retirerTraqueDeCorruption(creature);
       creature.hasSummoningSickness = !hasKw(creature, "charge");
-      if (placesOccupees(player) < MAX_BOARD_SIZE) {
+      if (placeLibreUnite(player)) {
         player.board.push(creature);
       } else {
         player.graveyard.push(creature);
@@ -5105,7 +5108,7 @@ function drawCard(player: PlayerState, autoPlayDepth = 0): CardInstance | null {
   }
   const card = player.deck.shift()!;
   // Cycle éternel: auto-play if flagged
-  if (card.cycleEternelAutoPlay && card.card.card_type === "creature" && placesOccupees(player) < MAX_BOARD_SIZE) {
+  if (card.cycleEternelAutoPlay && card.card.card_type === "creature" && placeLibreUnite(player)) {
     card.cycleEternelAutoPlay = false;
     card.hasSummoningSickness = true;
     player.board.push(card);
@@ -5124,7 +5127,7 @@ function drawCard(player: PlayerState, autoPlayDepth = 0): CardInstance | null {
   // éternel. Ni effet d'entrée ni effet de pioche.
   if (card.infestationAutoSummon && card.card.card_type === "creature" && autoPlayDepth < MAX_BOARD_SIZE) {
     card.infestationAutoSummon = false;
-    if (placesOccupees(player) < MAX_BOARD_SIZE) {
+    if (placeLibreUnite(player)) {
       card.hasSummoningSickness = true;
       player.board.push(card);
       // Sans annonce, la copie apparaissait en jeu sans que rien ne dise d'où
@@ -6207,7 +6210,7 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
   }
 
   if (card.card_type === "creature") {
-    if (placesOccupees(player) >= MAX_BOARD_SIZE) return state;
+    if (!placeLibreUnite(player)) return state;
 
     // EXCLUSION — miroir de Contresort pour les unités. L'invocation est
     // annulée APRÈS le paiement (mana, coûts additionnels, carte quittant sa
@@ -6473,7 +6476,7 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
       const stealTarget = targetId
         ? convertibles.find(c => c.instanceId === targetId)
         : convertibles[Math.floor(rng() * convertibles.length)];
-      if (stealTarget && placesOccupees(player) < MAX_BOARD_SIZE) {
+      if (stealTarget && placeLibreUnite(player)) {
         opponent.board = opponent.board.filter(c => c !== stealTarget);
         stealTarget.originalOwnerId = opponent.id;
         stealTarget.trueOwnerId = proprietaireApresVol(stealTarget, player, opponent);
@@ -6487,7 +6490,7 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
     // chaque ennemie, dans la limite des places libres.
     if (hasKwOnPlay(cardInstance, "domination")) for (const tid of ciblesOnPlay(cardInstance, "domination", undefined, player, opponent)) {
       if (opponent.board.length === 0) break;
-      if (placesOccupees(player) < MAX_BOARD_SIZE) {
+      if (placeLibreUnite(player)) {
         // Domination X : seules les créatures de coût ≤ X peuvent être prises.
         const xDom = coutMaxCible(cardInstance.card, "domination", true);
         const prenables = opponent.board.filter(c => respecteCoutMax(c.card, xDom));
@@ -6624,7 +6627,7 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
 
     // Convocation X: crée un token X/X depuis le template choisi.
     // Si X est absent du texte, on tombe sur les stats par défaut du token.
-    if (hasKwOnPlay(cardInstance, "convocation") && placesOccupees(player) < MAX_BOARD_SIZE) {
+    if (hasKwOnPlay(cardInstance, "convocation") && placeLibreUnite(player)) {
       const tmpl = findTokenTemplate(cardInstance.card.convocation_token_id);
       if (!tmpl) {
         // Surface the silent-no-spawn case so the admin can fix the data.
@@ -6710,7 +6713,7 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
     // token configuré (`convocation_token_id`) avec ses stats par défaut, sans
     // formule X/X. Polymorphe : même mot-clé disponible côté sort dans
     // resolveSpellKeywords.
-    if (hasKwOnPlay(cardInstance, "convocation_simple") && placesOccupees(player) < MAX_BOARD_SIZE) {
+    if (hasKwOnPlay(cardInstance, "convocation_simple") && placeLibreUnite(player)) {
       const tmpl = findTokenTemplate(cardInstance.card.convocation_token_id);
       if (!tmpl) {
         console.warn(
@@ -6745,7 +6748,7 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
         );
       }
       for (const tokenDef of card.convocation_tokens ?? []) {
-        if (placesOccupees(player) >= MAX_BOARD_SIZE) break;
+        if (!placeLibreUnite(player)) break;
         const tmpl = findTokenTemplate(tokenDef.token_id);
         if (!tmpl) {
           console.warn(
@@ -6886,7 +6889,7 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
     // créature. Les autres déclencheurs (mort, tap, retour, fin de tour,
     // attaque) passent par resolveCuratedKeywordEffect ; le gate hasKwOnPlay
     // garantit qu'une instance en mode non-invocation ne se dédouble pas ici.
-    if (hasKwOnPlay(cardInstance, "dedoublement") && placesOccupees(player) < MAX_BOARD_SIZE) {
+    if (hasKwOnPlay(cardInstance, "dedoublement") && placeLibreUnite(player)) {
       player.board.push(makeDedoublementClone(cardInstance));
     }
 
@@ -6968,7 +6971,7 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
       // X absent ⇒ n'importe quel coût (convention coutLibre).
       const x = getKwX(cardInstance, "exhumation", undefined, 0);
       const resurrectable = player.graveyard.filter(c => c.card.card_type === "creature" && respecteCoutMax(c.card, x));
-      if (resurrectable.length > 0 && placesOccupees(player) < MAX_BOARD_SIZE) {
+      if (resurrectable.length > 0 && placeLibreUnite(player)) {
         const target = (action.graveyardTargetInstanceId
           ? resurrectable.find(c => c.instanceId === action.graveyardTargetInstanceId)
           : resurrectable[resurrectable.length - 1]) ?? resurrectable[resurrectable.length - 1];
@@ -7114,7 +7117,7 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
     // Appel du clan X: met en jeu la première unité de même clan (coût ≤ X) depuis le deck.
     // Gated sur hasKwOnPlay pour qu'une instance en mode mort/attaque/retour/fin-de-tour/
     // tap ne se déclenche PAS à l'invocation ; elle passe alors par resolveCuratedKeywordEffect.
-    if (hasKwOnPlay(cardInstance, "appel_du_clan") && cardInstance.card.clan && placesOccupees(player) < MAX_BOARD_SIZE) {
+    if (hasKwOnPlay(cardInstance, "appel_du_clan") && cardInstance.card.clan && placeLibreUnite(player)) {
       // X lu dans le modèle unifié (le repli [Appel du clan X] du texte y est
       // intégré) ; absent ⇒ n'importe quel coût.
       const x = getKwX(cardInstance, "appel_du_clan", undefined, 0);
@@ -7425,11 +7428,11 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
     else if (!apprenante) player.graveyard.push(cardInstance);
     recalculateAuras(player, opponent);
   } else if (estUnObjet(card)) {
-    // OBJET — il se pose sur la table et occupe une place.
+    // OBJET — il se pose sur la table, dans une des places d'OBJET.
     //
     // Sans cette branche, un objet tombait entre les deux précédentes : le mana
     // était débité, la carte quittait la main, et RIEN n'arrivait sur la table.
-    if (placesOccupees(player) >= MAX_BOARD_SIZE) return state;
+    if (!placeLibreObjet(player)) return state;
     player.items = [...objetsDe(player), cardInstance];
 
     // EFFETS « À L'ARRIVÉE EN JEU ». Ils partent ICI, à la pose, comme pour
@@ -7570,7 +7573,7 @@ function resolveSpellEffect(
         creature.attacksRemaining = maxAttacksFor(creature);
         creature.instanceId = generateInstanceId();
         if (effect.target === "friendly_graveyard_to_board") {
-          if (placesOccupees(caster) < MAX_BOARD_SIZE) caster.board.push(creature);
+          if (placeLibreUnite(caster)) caster.board.push(creature);
         } else {
           if (caster.hand.length < MAX_HAND_SIZE) {
             caster.hand.push(creature);
@@ -8290,7 +8293,7 @@ function resolveSpellKeywords(
         // son tour (cf. startTurn) — seule différence avec Domination, qui ne
         // pose que `trueOwnerId` et garde l'unité définitivement.
         // Sans cible explicite (sort relancé), tirage — comme le chemin créature.
-        if (placesOccupees(ctx.caster) >= MAX_BOARD_SIZE || ctx.opponent.board.length === 0) break;
+        if (!placeLibreUnite(ctx.caster) || ctx.opponent.board.length === 0) break;
         // Corruption X : coût ≤ X (X vide ⇒ tout coût).
         const convertibles = ctx.opponent.board.filter(c => respecteCoutMax(c.card, kw.amount));
         if (convertibles.length === 0) break;
@@ -8311,7 +8314,7 @@ function resolveSpellKeywords(
         // créature tire au hasard à son invocation, faute d'interlocuteur).
         // Sans cible explicite — sort relancé, cibles tirées au sort — on
         // retombe sur un tirage, comme le reste du chemin « Relancer ».
-        if (placesOccupees(ctx.caster) >= MAX_BOARD_SIZE || ctx.opponent.board.length === 0) break;
+        if (!placeLibreUnite(ctx.caster) || ctx.opponent.board.length === 0) break;
         // Domination X : coût ≤ X (X vide ⇒ tout coût).
         const prenables = ctx.opponent.board.filter(c => respecteCoutMax(c.card, kw.amount));
         if (prenables.length === 0) break;
@@ -8520,7 +8523,7 @@ function resolveSpellKeywords(
       case "convocation_simple": {
         // Sort variante de Convocation X mais sans X : crée le token
         // configuré (`card.convocation_token_id`) avec ses stats par défaut.
-        if (placesOccupees(ctx.caster) >= MAX_BOARD_SIZE) break;
+        if (!placeLibreUnite(ctx.caster)) break;
         const tmpl = findTokenTemplate(ctx.card.convocation_token_id);
         if (!tmpl) {
           console.warn(
@@ -8552,7 +8555,7 @@ function resolveSpellKeywords(
           );
         }
         for (const tokenDef of tokenDefs) {
-          if (placesOccupees(ctx.caster) >= MAX_BOARD_SIZE) break;
+          if (!placeLibreUnite(ctx.caster)) break;
           const tmpl = findTokenTemplate(tokenDef.token_id);
           if (!tmpl) {
             console.warn(
@@ -8731,7 +8734,7 @@ function resolveSpellKeywords(
             const target = ctx.caster.graveyard[gravIdx];
             if (target.card.card_type === "creature"
                 && respecteCoutMax(target.card, maxCost)
-                && placesOccupees(ctx.caster) < MAX_BOARD_SIZE) {
+                && placeLibreUnite(ctx.caster)) {
               ctx.caster.graveyard.splice(gravIdx, 1);
               // Conserve les bonus accumulés (nouvelle identité d'instance).
               returnInstanceToPlay(target);
@@ -8756,7 +8759,7 @@ function resolveSpellKeywords(
         // spell has no clan or the board is full (same fail-safe as creatures).
         const x = kw.amount ?? 0; // absent ⇒ n'importe quel coût
         const clan = ctx.card.clan;
-        if (!clan || placesOccupees(ctx.caster) >= MAX_BOARD_SIZE) break;
+        if (!clan || !placeLibreUnite(ctx.caster)) break;
         const idx = ctx.caster.deck.findIndex(c => c.card.clan === clan && c.card.card_type === "creature" && respecteCoutMax(c.card, x));
         if (idx >= 0) {
           const [called] = ctx.caster.deck.splice(idx, 1);
@@ -9039,7 +9042,7 @@ function resolveAtomicEffect(ctx: SpellResolutionContext, rawEffect: AtomicEffec
       break;
     }
     case "summon_token": {
-      if (placesOccupees(ctx.caster) < MAX_BOARD_SIZE) {
+      if (placeLibreUnite(ctx.caster)) {
         // Prefer id-based lookup; race lookup is legacy fallback.
         const tmpl = findTokenTemplate(effect.tokenId) ?? findTokenTemplateByRace(effect.race);
         const resolvedRace = tmpl?.race ?? effect.race;
@@ -9073,7 +9076,7 @@ function resolveAtomicEffect(ctx: SpellResolutionContext, rawEffect: AtomicEffec
         // sa Traque et peut donc attaquer dès son retour.
         creature.hasSummoningSickness = !hasKw(creature, "charge");
         creature.instanceId = generateInstanceId();
-        if (placesOccupees(ctx.caster) < MAX_BOARD_SIZE) ctx.caster.board.push(creature);
+        if (placeLibreUnite(ctx.caster)) ctx.caster.board.push(creature);
       }
       break;
     }
@@ -9098,7 +9101,7 @@ function resolveAtomicEffect(ctx: SpellResolutionContext, rawEffect: AtomicEffec
     case "steal": {
       if (targetId) {
         const target = findCreatureOnBoard(ctx.opponent, targetId);
-        if (target && placesOccupees(ctx.caster) < MAX_BOARD_SIZE) {
+        if (target && placeLibreUnite(ctx.caster)) {
           const idx = ctx.opponent.board.indexOf(target);
           if (idx !== -1) {
             ctx.opponent.board.splice(idx, 1);
@@ -9821,7 +9824,7 @@ function transformer(source: CardInstance, owner: PlayerState, opponent: PlayerS
   const surPlateau = owner.board.includes(source);
   const auCimetiere = !surPlateau && owner.graveyard.includes(source);
   if (!surPlateau && !auCimetiere) return;
-  if (auCimetiere && placesOccupees(owner) >= MAX_BOARD_SIZE) return;
+  if (auCimetiere && !placeLibreUnite(owner)) return;
 
   const origine = source.formeOrigine ?? source.card;
   const neuve = createCardInstance(cible);
@@ -9885,7 +9888,7 @@ function resolveInvocationObjet(
   plafond: boolean,
   minX?: number,
 ): void {
-  if (placesOccupees(owner) >= MAX_BOARD_SIZE) return;
+  if (!placeLibreObjet(owner)) return;
   const libre = coutLibre(x);
   const aligne = alignementDeLaCarte(sourceCard);
   const tranche = aligne === "bon" || aligne === "maléfique";
@@ -11816,7 +11819,7 @@ function resolveCreatureDeath(c: CardInstance, owner: PlayerState, enemy: Player
     // cimetière — elle n'y est pas.)
     if (hasKw(c, "resurrection") && !c.hasUsedResurrection && !c.devoree) {
       noterDeclenchement("resurrection", cleCreature(c));
-      if (placesOccupees(owner) < MAX_BOARD_SIZE) {
+      if (placeLibreUnite(owner)) {
         const newKeywords = c.card.keywords.filter(kw => kw !== "resurrection");
         // Réutilise l'instance pour CONSERVER ses bonus ; elle perd Résurrection
         // (gravée dans son card). returnInstanceToPlay recompose maxHealth avec
@@ -11849,7 +11852,7 @@ function resolveCreatureDeath(c: CardInstance, owner: PlayerState, enemy: Player
     // Pacte de sang: invoque deux tokens 1/1 de sa race
     if (hasKw(c, "pacte_de_sang")) {
       noterDeclenchement("pacte_de_sang", cleCreature(c));
-      for (let i = 0; i < 2 && placesOccupees(owner) < MAX_BOARD_SIZE; i++) {
+      for (let i = 0; i < 2 && placeLibreUnite(owner); i++) {
         let tokenCard: Card = {
           id: -1, name: `Token ${c.card.race || ""}`.trim(),
           mana_cost: 0, card_type: "creature",
@@ -12537,7 +12540,7 @@ function resolveCuratedKeywordEffect(
       return;
     }
     case "convocation": {
-      if (placesOccupees(owner) >= MAX_BOARD_SIZE) return;
+      if (!placeLibreUnite(owner)) return;
       const tmpl = findTokenTemplate(source.card.convocation_token_id);
       if (!tmpl) return;
       const atk = x > 0 ? x : tmpl.attack;
@@ -12566,7 +12569,7 @@ function resolveCuratedKeywordEffect(
       // Mort / tap / retour / fin de tour / attaque : crée une copie exacte de
       // la source (même logique que l'effet on-play). Le clone entre frais ;
       // pas de récursion (il n'est pas repassé par un flux de déclenchement).
-      if (placesOccupees(owner) >= MAX_BOARD_SIZE) return;
+      if (!placeLibreUnite(owner)) return;
       owner.board.push(makeDedoublementClone(source));
       break;
     }
@@ -12596,7 +12599,7 @@ function resolveCuratedKeywordEffect(
       // Crée tous les tokens configurés (mêmes que l'effet on-play) lors d'un
       // déclenchement mort / tap / retour en main.
       for (const tokenDef of source.card.convocation_tokens ?? []) {
-        if (placesOccupees(owner) >= MAX_BOARD_SIZE) break;
+        if (!placeLibreUnite(owner)) break;
         const tmpl = findTokenTemplate(tokenDef.token_id);
         if (!tmpl) continue;
         const atk = tokenDef.attack ?? tmpl.attack;
@@ -12814,7 +12817,7 @@ function resolveCuratedKeywordEffect(
       // que le chemin on-play (engine.ts:playCard). En mode curé, le X vient
       // de l'instance (inst.x) ; à défaut on retombe sur max(1, coût − 1).
       const clan = source.card.clan;
-      if (!clan || placesOccupees(owner) >= MAX_BOARD_SIZE) break;
+      if (!clan || !placeLibreUnite(owner)) break;
       const cost = inst?.x ?? getCardKwX(source.card, "appel_du_clan", inst?.mode, 0);
       const idx = owner.deck.findIndex(c => c.card.clan === clan && c.card.card_type === "creature" && respecteCoutMax(c.card, cost));
       if (idx >= 0) {
@@ -12947,7 +12950,7 @@ function resolveCuratedKeywordEffect(
       return;
     }
     case "convocation_simple": {
-      if (placesOccupees(owner) >= MAX_BOARD_SIZE) return;
+      if (!placeLibreUnite(owner)) return;
       const tmplS = findTokenTemplate(source.card.convocation_token_id);
       if (!tmplS) return;
       let tokenCardS: Card = {
@@ -12969,7 +12972,7 @@ function resolveCuratedKeywordEffect(
     case "domination": {
       // Prend le contrôle PERMANENT d'une unité ennemie au hasard (comme
       // l'effet d'invocation — déjà aléatoire, aucun picker à différer).
-      if (opponent.board.length === 0 || placesOccupees(owner) >= MAX_BOARD_SIZE) return;
+      if (opponent.board.length === 0 || !placeLibreUnite(owner)) return;
       // Cible explicite : celle de la portée « toutes ».
       // Domination X : coût ≤ X (X vide ⇒ tout coût).
       const xDom = coutMaxDeclenche(source, kw, inst);
@@ -12989,7 +12992,7 @@ function resolveCuratedKeywordEffect(
     case "corruption": {
       // Vole une unité ennemie AU HASARD (le fallback aléatoire existe déjà à
       // l'invocation) ; elle gagne Traque et l'agressivité immédiate.
-      if (opponent.board.length === 0 || placesOccupees(owner) >= MAX_BOARD_SIZE) return;
+      if (opponent.board.length === 0 || !placeLibreUnite(owner)) return;
       // Corruption X : coût ≤ X (X vide ⇒ tout coût).
       const xCorr = coutMaxDeclenche(source, kw, inst);
       const convertibles = opponent.board.filter(c => respecteCoutMax(c.card, xCorr));
@@ -13015,7 +13018,7 @@ function resolveCuratedKeywordEffect(
       // sinon sur la dérivation `coût - 1`, même défaut que le chemin d'entrée.
       const xE = inst?.x ?? getCardKwX(source.card, "exhumation", inst?.mode, 0);
       const resurrectable = owner.graveyard.filter(c => c.instanceId !== source.instanceId && c.card.card_type === "creature" && respecteCoutMax(c.card, xE));
-      if (resurrectable.length === 0 || placesOccupees(owner) >= MAX_BOARD_SIZE) return;
+      if (resurrectable.length === 0 || !placeLibreUnite(owner)) return;
       const targetE = resurrectable[Math.floor(rng() * resurrectable.length)];
       owner.graveyard = owner.graveyard.filter(c => c !== targetE);
       returnInstanceToPlay(targetE);
@@ -14252,7 +14255,7 @@ function resoudreEffetPouvoir(
           console.warn(
             `[engine] Hero power ${effect.keywordId}: tokenId manquant sur le pouvoir de "${heroDef.name}".`,
           );
-        } else if (placesOccupees(player) < MAX_BOARD_SIZE) {
+        } else if (placeLibreUnite(player)) {
           const tmpl = findTokenTemplate(effect.tokenId);
           if (!tmpl) {
             console.warn(
@@ -15034,8 +15037,7 @@ export function canPlayCard(state: GameState, cardInstanceId: string): boolean {
   if (getExileCost(card.card) > player.deck.length) return false;
   // Sacrifices and retreats free up board slots, so the test compares the final
   // board size.
-  if (occupeUnePlace(card.card) &&
-      placesOccupees(player) - sacrificeCost - retreatCost + 1 > MAX_BOARD_SIZE) return false;
+  if (!placeLibrePour(player, card.card, sacrificeCost + retreatCost)) return false;
   // Un SORT qui réclame une cible et n'en trouve AUCUNE ne partirait que dans le
   // vide : il se consumerait sans effet, et le joueur perdrait carte et mana
   // sans rien obtenir. Vu en partie avec « Marque de Faiblesse » (Affaiblissement
@@ -15215,8 +15217,7 @@ export function eveilArrivalBlocker(state: GameState, cardInstanceId: string): E
   const retreatCost = getRetreatCost(card);
   if (!retraitePossible(player, retreatCost, player.hand.length)) return "plateau";
   if (getExileCost(card) > player.deck.length) return "deck";
-  if (occupeUnePlace(card)
-    && placesOccupees(player) - sacrificeCost - retreatCost + 1 > MAX_BOARD_SIZE) return "board_plein";
+  if (!placeLibrePour(player, card, sacrificeCost + retreatCost)) return "board_plein";
   if (card.card_type === "spell") {
     const slots = getSpellTargetSlots(card);
     if (slots.length > 0 && slots.every(sl => getSpellSlotTargets(state, card, sl).length === 0)) {
@@ -15834,8 +15835,7 @@ export function canPlayFromGraveyard(state: GameState, cardInstanceId: string): 
   const retreatCost = getRetreatCost(card);
   if (!retraitePossible(player, retreatCost, player.hand.length)) return false;
   if (getExileCost(card) > player.deck.length) return false;
-  if (occupeUnePlace(card)
-    && placesOccupees(player) - sacrificeCost - retreatCost + 1 > MAX_BOARD_SIZE) return false;
+  if (!placeLibrePour(player, card, sacrificeCost + retreatCost)) return false;
   // Même garde que depuis la main : un sort sans AUCUNE cible se consumerait
   // dans le vide, et ici la carte n'aurait même plus de Seconde vie à retenter.
   if (card.card_type === "spell") {
@@ -16235,7 +16235,7 @@ function resolveMultipleInvocations(
     return;
   }
   for (const cost of costs) {
-    if (placesOccupees(owner) >= MAX_BOARD_SIZE) break;
+    if (!placeLibreUnite(owner)) break;
     resolveInvocationSummon(owner, sourceCard, cost, pool, formatCode, { race, faction });
   }
 }
@@ -16257,7 +16257,7 @@ function resolveInvocationSummon(
   // Plancher A de ce plafond : coût A à X (1 par défaut).
   minX = 1,
 ): void {
-  if (placesOccupees(owner) >= MAX_BOARD_SIZE) return;
+  if (!placeLibreUnite(owner)) return;
   if (!pool || pool.length === 0) return;
   // X absent / ≤ 0 ⇒ n'importe quel coût (chaque carte à chances égales).
   const libre = coutLibre(x);
@@ -16325,7 +16325,6 @@ function resolveDesignatedSummon(
   spellsPool: Card[] | undefined,
   sourceName: string,
 ): void {
-  if (placesOccupees(owner) >= MAX_BOARD_SIZE) return;
   const def = viviersParId(factionPool, spellsPool).get(cardId);
   if (!def) {
     console.warn(`[engine] Invocation désignée : carte id=${cardId} introuvable dans les pools du match pour « ${sourceName} » — no-op.`);
@@ -16334,6 +16333,7 @@ function resolveDesignatedSummon(
   // OBJET désigné : posé sur la table, non équipé, sans ses effets d'arrivée —
   // comme l'objet d'une Invocation aléatoire.
   if (def.card_type === "item") {
+    if (!placeLibreObjet(owner)) return;
     owner.items = [...objetsDe(owner), createCardInstance(def)];
     return;
   }
@@ -16341,6 +16341,7 @@ function resolveDesignatedSummon(
     console.warn(`[engine] Invocation désignée : la carte id=${cardId} n'est ni une créature ni un objet (« ${sourceName} ») — no-op.`);
     return;
   }
+  if (!placeLibreUnite(owner)) return;
   mettreEnJeuInvoquee(owner, def);
 }
 

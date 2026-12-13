@@ -809,7 +809,7 @@ export const PRECISIONS: Precision[] = [
     theme: "Invocation d'une carte désignée",
     regles: [
       "Quand un effet invoque une carte nommée sur la carte, celle-ci arrive telle quelle, quel que soit son coût.",
-      "Si plusieurs cartes sont désignées, elles sont invoquées dans l'ordre écrit, une même carte pouvant arriver en plusieurs exemplaires ; l'invocation s'arrête dès que le terrain est plein (8 places).",
+      "Si plusieurs cartes sont désignées, elles sont invoquées dans l'ordre écrit, une même carte pouvant arriver en plusieurs exemplaires ; une carte qui n'a plus de place (7 unités, 2 objets) n'arrive pas, les suivantes sont tout de même tentées.",
       "Terrain plein : l'invocation d'une carte désignée ne fait rien.",
       "Une action désignée n'est jamais « invoquée » : rien ne se passe ; il n'y a pas de tirage aléatoire de remplacement.",
       "Un objet désigné est posé sur le terrain, non équipé.",
@@ -877,7 +877,7 @@ export const PRECISIONS: Precision[] = [
     theme: "Objets",
     regles: [
       "Un objet joué se pose sur le terrain et y reste : il ne part pas au cimetière comme une action.",
-      "Un objet occupe l'une des 8 places du terrain, partagées avec les unités : terrain plein, on ne peut poser ni unité ni objet.",
+      "Un joueur a au plus 2 objets en jeu, équipés ou non, comptés à part de ses 7 unités : avec 2 objets en jeu, on ne peut plus en poser, et tout effet qui en mettrait un de plus en jeu reste sans effet pour cet objet. Un terrain plein d'unités n'empêche pas de poser un objet, et inversement.",
       "Un objet ne peut pas être attaqué et ne reçoit aucun bonus d'aura.",
       "Équiper un objet sur une de vos unités coûte son coût d'équipement en mana ; sans le mana nécessaire, l'équipement est refusé.",
       "L'unité équipée gagne l'ATK et les PV de l'objet.",

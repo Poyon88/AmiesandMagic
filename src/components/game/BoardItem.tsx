@@ -39,6 +39,9 @@ interface BoardItemProps {
   forme?: "libre" | "languette";
   /** Languette AFFINÉE : la créature porte deux objets, empilés. */
   fine?: boolean;
+  /** Objet libre à DEMI-HAUTEUR : deux objets libres s'empilent dans une seule
+   *  colonne en bout de rangée, pour n'élargir celle-ci que d'un objet. */
+  demi?: boolean;
 }
 
 /** Carte étroite d'un objet LIBRE, en px avant échelle : la hauteur d'une
@@ -46,6 +49,10 @@ interface BoardItemProps {
 export const OBJET_LIBRE_L = 72;
 export const OBJET_LIBRE_H = 168;
 export const OBJET_ZOOM = 1.41;
+/** Écart entre deux objets libres empilés, et hauteur de chacun : les deux
+ *  tiennent exactement dans la hauteur d'un seul. */
+export const OBJET_PILE_ECART = 4;
+export const OBJET_LIBRE_H_DEMI = (OBJET_LIBRE_H - OBJET_PILE_ECART) / 2;
 /** Hauteur d'une languette (objet équipé), seule puis empilée par deux. */
 export const LANGUETTE_H = 19;
 export const LANGUETTE_H_FINE = 15;
@@ -76,7 +83,7 @@ export const LANGUETTE_H_FINE = 15;
  *  « laisser tomber ». Signalé en partie. */
 function BoardItem({
   item, isOwn, isEquipping, bearerName, canEquip, canSacrifice, onEquip, onSacrifice,
-  isTargetable, onTarget, forme = "libre", fine = false,
+  isTargetable, onTarget, forme = "libre", fine = false, demi = false,
 }: BoardItemProps) {
   // Sacrifice EN DEUX TEMPS : la croix demande d'abord « Sûr ? ». L'armement
   // se désarme seul au bout de trois secondes — sans quoi une question oubliée
@@ -245,7 +252,7 @@ function BoardItem({
       className="relative shrink-0 overflow-hidden select-none group"
       style={{
         ...LONG_PRESS_RESET_STYLE,
-        width: OBJET_LIBRE_L, height: OBJET_LIBRE_H, zoom: OBJET_ZOOM, borderRadius: 8,
+        width: OBJET_LIBRE_L, height: demi ? OBJET_LIBRE_H_DEMI : OBJET_LIBRE_H, zoom: OBJET_ZOOM, borderRadius: 8,
         cursor: cliquable ? "pointer" : "default",
         border: `2px solid ${OBJET_TEINTE}`,
         boxShadow: halo,
@@ -278,7 +285,7 @@ function BoardItem({
       <div
         className="absolute inset-x-0 bottom-0 text-center"
         style={{
-          padding: "14px 3px 4px",
+          padding: demi ? "8px 3px 2px" : "14px 3px 4px",
           background: "linear-gradient(0deg, rgba(10,8,5,0.95) 0%, rgba(10,8,5,0.8) 55%, transparent 100%)",
           fontFamily: "'Cinzel',serif",
         }}
