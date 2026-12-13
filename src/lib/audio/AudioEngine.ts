@@ -287,8 +287,20 @@ class AudioEngine {
     }, FADE_INTERVAL_MS);
   }
 
+  /** iOS (iPhone, iPad) IGNORE `HTMLAudioElement.volume` : il y vaut toujours
+   *  1, toute écriture est sans effet. Couper le son n'y passe donc que par
+   *  `muted`, que Safari respecte. Posé sur les DEUX éléments et hors de tout
+   *  fondu : ils s'échangent à chaque enchaînement de piste. Volume à zéro =
+   *  coupé aussi, seul réglage du curseur qu'iOS puisse honorer. */
+  private appliquerSilence() {
+    const silence = this._muted || this._volume === 0;
+    this.activeElement.muted = silence;
+    this.nextElement.muted = silence;
+  }
+
   setVolume(volume: number) {
     this._volume = Math.max(0, Math.min(1, volume));
+    this.appliquerSilence();
     // During a crossfade the tick loop handles volumes itself; outside of it
     // we still want live-applied volume on whichever element is audible.
     if (this.fadeTimer) return;
@@ -298,6 +310,7 @@ class AudioEngine {
 
   setMuted(muted: boolean) {
     this._muted = muted;
+    this.appliquerSilence();
     if (this.fadeTimer) return;
     this.applyVolume(this.activeElement);
     this.applyVolume(this.nextElement);

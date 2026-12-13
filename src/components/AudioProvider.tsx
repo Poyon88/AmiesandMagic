@@ -170,6 +170,16 @@ export default function AudioProvider() {
       return;
     }
 
+    // Musique coupée dans les réglages : on ARRÊTE la lecture, on ne se
+    // contente pas de la rendre muette. Un lecteur muet continue de charger,
+    // de décoder et d'enchaîner les pistes pour rien — et sur iPhone, où le
+    // volume ne se règle pas, c'est le seul silence fiable. Rétablie, l'effet
+    // repasse ici et relance le morceau du contexte.
+    if (settings.musicMuted) {
+      engine.stopMusic(false);
+      return;
+    }
+
     // Resolve the URL for the current context
     let url: string | null = null;
     switch (musicContext) {
@@ -205,6 +215,7 @@ export default function AudioProvider() {
     engine.playMusic(url, { loop: !noLoop });
   }, [
     userHasInteracted,
+    settings.musicMuted,
     musicContext,
     currentTrackUrl,
     currentPlaylistUrls,
