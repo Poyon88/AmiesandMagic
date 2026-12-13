@@ -150,6 +150,10 @@ function useZoneSousLeHeros(): { top: number | string; maxHeight: number | strin
         const r = el.getBoundingClientRect();
         if (r.width > 0 && r.height > 0 && r.bottom < p.top + p.height * 0.6) bas0 = Math.max(bas0, r.bottom);
       }
+      // Téléphone : la plaque des zones adverse loge sous le héros, la bande
+      // passe encore dessous.
+      const plaque = document.querySelector("[data-plaque-adverse]")?.getBoundingClientRect();
+      if (plaque && plaque.height > 0) bas0 = Math.max(bas0, plaque.bottom);
       const top = Math.round(bas0 + MARGE_SOUS_HEROS);
       const bas = p.bottom - p.height * RESERVE_BAS;
       // Jamais moins d'une vignette et son bouton, même sur un écran bas.

@@ -78,6 +78,8 @@ import { lent } from "@/lib/fx/overlayMotion";
 /** Téléphone : largeur de dessin réservée à chaque colonne latérale (héros,
  *  icônes, fin de tour) — rangées et main tiennent entre les deux. */
 const COTE_TELEPHONE = 235;
+/** Téléphone : marge que garde une main pleine au bord gauche de l'écran. */
+const MARGE_GAUCHE_MAIN_TELEPHONE = 16;
 /** Téléphone : les colonnes de héros (portrait, écu, mana) sont réduites pour
  *  tenir dans la colonne latérale. */
 const ZOOM_HEROS_TELEPHONE = 0.78;
@@ -676,9 +678,10 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
   // overflow (~11 cards), then fans negative, floored at -56 (the previous max
   // overlap) so even a very large hand stays on-canvas.
   const HAND_CARD_FOOTPRINT = 169;
-  // Téléphone : la main laisse libres les deux colonnes latérales (icônes à
-  // gauche, héros et repli à droite) au lieu de courir d'un bord à l'autre.
-  const HAND_USABLE_W = boardWidth - (phone ? 2 * COTE_TELEPHONE : 48);
+  // Téléphone : la main laisse libre la colonne de DROITE (héros, plaque des
+  // zones). À gauche, le bas de l'écran est vide : une main pleine peut s'y
+  // étendre jusqu'à la marge (cf. margeGaucheMain plus bas).
+  const HAND_USABLE_W = phone ? boardWidth - COTE_TELEPHONE - MARGE_GAUCHE_MAIN_TELEPHONE : boardWidth - 48;
   // Téléphone : une rangée trop garnie pour tenir entre les deux colonnes
   // latérales rétrécit d'un bloc (jusqu'à 6 unités, taille pleine).
   const zoomRangee = (unites: number, objets: number) =>
@@ -695,6 +698,14 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
           Math.min(4, Math.floor((HAND_USABLE_W - HAND_CARD_FOOTPRINT * handCount) / (handCount - 1)))
         )
       : 4;
+  // Téléphone : tant qu'elle tient entre les deux colonnes, la main reste
+  // centrée sous les rangées ; au-delà elle glisse vers la GAUCHE, sans jamais
+  // passer sous le héros ni la plaque des zones.
+  const largeurMain = handCount * HAND_CARD_FOOTPRINT + Math.max(0, handCount - 1) * handGap;
+  const margeGaucheMain = Math.max(
+    MARGE_GAUCHE_MAIN_TELEPHONE,
+    Math.min(COTE_TELEPHONE, boardWidth - COTE_TELEPHONE - largeurMain),
+  );
 
   // Broadcast helper
   const broadcast = useCallback(
@@ -1815,7 +1826,9 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             cimetière — à la place des emojis. Au pointeur fin, les icônes
             d'origine restent (plus bas). */}
         {!isMtgo && coarse && (
-        <div className={`absolute z-30 ${phone ? "top-[47%] left-[0.5%]" : "top-[2%] left-[2%]"}`} style={phone ? { zoom: touchK } : undefined}>
+        // Téléphone : SOUS le héros adverse ; le repère de l'historique se range
+        // dessous (il mesure `data-plaque-adverse`, cf. ActionHistoryStrip).
+        <div data-plaque-adverse={phone ? "" : undefined} className={`absolute z-30 ${phone ? "top-[27%] left-[0.5%]" : "top-[2%] left-[2%]"}`} style={phone ? { zoom: touchK } : undefined}>
           <PlaqueZones
             camp="opponent"
             main={opponent.hand.length}
@@ -2065,9 +2078,12 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
         {/* ============= PLAYER GRAVEYARD + DECK (legacy compact icon) =============
             Hidden in MTGO layout for the same reason as the opponent's. */}
         {!isMtgo && coarse && (
-        <div className={`absolute z-40 ${phone ? "bottom-[2%] left-[0.5%]" : "bottom-[18%] left-[2%]"}`} style={phone ? { zoom: touchK } : undefined}>
+        // Téléphone : coin bas DROIT, sous le héros ; sans le compteur de main
+        // (le joueur a ses cartes sous les yeux).
+        <div className={`absolute z-40 ${phone ? "bottom-[2%] right-[1%]" : "bottom-[18%] left-[2%]"}`} style={phone ? { zoom: touchK } : undefined}>
           <PlaqueZones
             camp="my"
+            sansMain={phone}
             main={myPlayer.hand.length}
             deck={myPlayer.deck.length}
             cimetiere={myPlayer.graveyard.length}
@@ -2133,7 +2149,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             legacy portrait. Skipped entirely when a 3D skin is set
             (handled in the Hero3DViewer wrapper instead). */}
         {!moiEn3D && (
-        <div className={`absolute right-[1%] z-40 flex flex-col items-center gap-1 ${phone ? "bottom-[19%]" : "bottom-[28%] lg:bottom-[1%]"}`} style={phone ? { zoom: ZOOM_HEROS_TELEPHONE } : undefined}>
+        <div className={`absolute right-[1%] z-40 flex flex-col items-center gap-1 ${phone ? "bottom-[12%]" : "bottom-[28%] lg:bottom-[1%]"}`} style={phone ? { zoom: ZOOM_HEROS_TELEPHONE } : undefined}>
           {allAttackButton}
           {/* On desktop the portrait click/double-click drives the power
               (mirrors the 3D-hero UX). On touch, double-tap is unreliable and
@@ -2173,7 +2189,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             Under lg (< 1024px) the figurine floats above the hand of cards so
             it never collides with them; at lg+ it anchors to the corner. */}
         {moiEn3D && (
-          <div className={`absolute right-[1%] z-40 flex flex-col items-center gap-1 ${phone ? "bottom-[19%]" : "bottom-[28%] lg:bottom-[1%]"}`} style={phone ? { zoom: ZOOM_HEROS_TELEPHONE } : undefined}>
+          <div className={`absolute right-[1%] z-40 flex flex-col items-center gap-1 ${phone ? "bottom-[12%]" : "bottom-[28%] lg:bottom-[1%]"}`} style={phone ? { zoom: ZOOM_HEROS_TELEPHONE } : undefined}>
             {allAttackButton}
             <HeroOrbit {...myOrbit}>
             <Hero3DViewer
@@ -2291,8 +2307,11 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             La main se replie à la MOLETTE, geste qu'un écran tactile n'a pas :
             sans ce bouton, rien ne permettait d'y voir ce qu'une main pleine
             recouvre. Tactile seulement — au pointeur fin, la molette suffit
-            (le bouton y avait été retiré à la demande de l'auteur). */}
-        {coarse && myPlayer.hand.length > 0 && (
+            (le bouton y avait été retiré à la demande de l'auteur).
+            Pas sur TÉLÉPHONE non plus (retour d'auteur 2026-12-13) : la main y
+            tient sous les rangées sans rien recouvrir, le repli n'y montrait
+            rien de plus. Il reste pour la tablette. */}
+        {coarse && !phone && myPlayer.hand.length > 0 && (
           <button
             onClick={(e) => { e.stopPropagation(); setHandHidden((v) => !v); }}
             aria-label={t("hand_show")}
@@ -2332,9 +2351,9 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             // l'écart positif.
             gap: Math.max(0, handGap),
             transform: handHidden ? "translateY(calc(100% - 28px))" : "none",
-            // Téléphone : la main se tasse ENTRE les deux colonnes latérales
-            // (les cartes se chevauchent) au lieu de recouvrir icônes et héros.
-            ...(phone ? { paddingLeft: COTE_TELEPHONE, paddingRight: COTE_TELEPHONE } : {}),
+            // Téléphone : jamais sous la colonne de droite (héros, plaque) ;
+            // la marge de gauche fond quand la main s'allonge.
+            ...(phone ? { paddingLeft: margeGaucheMain, paddingRight: COTE_TELEPHONE } : {}),
           }}
           onClick={handHidden ? () => setHandHidden(false) : undefined}
           // Les cartes (pointer-events auto quand la main est dépliée) laissent

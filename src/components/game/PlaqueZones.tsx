@@ -114,10 +114,12 @@ export interface PlaqueZonesProps {
   onEveil?: () => void;
   titre: string;
   titreEveil?: string;
+  /** Sans le segment de la main (plaque du joueur, qui voit ses cartes). */
+  sansMain?: boolean;
 }
 
 export default function PlaqueZones({
-  camp, main, deck, cimetiere, eveil = 0, ciblable = false, onOuvrir, onEveil, titre, titreEveil,
+  camp, main, deck, cimetiere, eveil = 0, ciblable = false, onOuvrir, onEveil, titre, titreEveil, sansMain = false,
 }: PlaqueZonesProps) {
   const cadre: CSSProperties = {
     borderRadius: 9,
@@ -132,12 +134,16 @@ export default function PlaqueZones({
         type="button"
         onClick={onOuvrir}
         title={titre}
-        aria-label={`${titre} — ${main} / ${deck} / ${cimetiere}`}
+        aria-label={`${titre} — ${sansMain ? "" : `${main} / `}${deck} / ${cimetiere}`}
         className="flex items-center cursor-pointer active:scale-95 transition-transform"
         style={{ ...cadre, padding: "4px 6px", gap: 5 }}
       >
-        <Segment nombre={main}><PictoZone zone="main" /></Segment>
-        <span aria-hidden="true" style={{ width: 1, alignSelf: "stretch", background: "rgba(232,196,74,0.22)" }} />
+        {!sansMain && (
+          <>
+            <Segment nombre={main}><PictoZone zone="main" /></Segment>
+            <span aria-hidden="true" style={{ width: 1, alignSelf: "stretch", background: "rgba(232,196,74,0.22)" }} />
+          </>
+        )}
         <Segment nombre={deck} data-cycle-deck={camp}><PictoZone zone="deck" /></Segment>
         <span aria-hidden="true" style={{ width: 1, alignSelf: "stretch", background: "rgba(232,196,74,0.22)" }} />
         <Segment nombre={cimetiere} data-graveyard-pile={camp}><PictoZone zone="cimetiere" /></Segment>
