@@ -955,7 +955,7 @@ function HandCard({
           <div style={{ display: "flex", alignItems: "center", gap: 3, flexWrap: "wrap" }}>
             {(card.keywords.length > 0 || (card.keyword_instances?.length ?? 0) > 0) && (() => {
               return buildKeywordDisplayEntries(card)
-                .filter((e) => !isCreatureKwShadowedBySpell(e.kw, card.spell_keywords))
+                .filter((e) => !isCreatureKwShadowedBySpell(e.kw, card.spell_keywords, card.keyword_instances))
                 .map((rawEntry, idx) => {
                   const { kw, mode } = rawEntry;
                   // Dons reçus en main ou au deck (Pureté conférée…) : X/Y sur l'unité.

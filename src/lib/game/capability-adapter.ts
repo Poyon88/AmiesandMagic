@@ -227,7 +227,7 @@ function deriveSpellCapabilities(card: Card): Capability[] {
   //    (ex. convocations_multiples ↔ invocation_multiple) : l'effet passe par le
   //    sort, pas par un don.
   (card.keywords ?? []).forEach((kw, k) => {
-    if (isCreatureKwShadowedBySpell(kw, card.spell_keywords)) return;
+    if (isCreatureKwShadowedBySpell(kw, card.spell_keywords, card.keyword_instances)) return;
     const inst = card.keyword_instances?.find((x) => x.id === kw);
     const scope = inst?.grantScope ?? "target";
     const targets: CapabilityTargetSlot[] =
@@ -383,11 +383,25 @@ export function getCapabilities(card: Card): Capability[] {
     // par le spread), DUPLIQUE toutes les capacités de sort → effet joué deux
     // fois (ex. Seconde Tournée invoquait 8 jetons au lieu de 4).
     const extra = ((card.keywords ?? []) as unknown as string[]).filter(
-      (kw) => !present.has(kw) && !isCreatureKwShadowedBySpell(kw, card.spell_keywords),
+      (kw) => !present.has(kw) && !isCreatureKwShadowedBySpell(kw, card.spell_keywords, card.keyword_instances),
     );
     caps = extra.length
       ? [...card.capabilities, ...deriveCapabilities({ ...card, capabilities: null, keywords: extra as unknown as Card["keywords"] })]
       : card.capabilities;
+    // DON DÉLIBÉRÉ d'une capacité que l'action applique AUSSI elle-même
+    // (Renforcement +2/+2, et confère Renforcement +3/+0 à la blessure). Son id
+    // est déjà « présent » par la forme action : sans ce rattrapage, une carte
+    // enregistrée avant l'exception ne conférait rien. Dérivé SANS les
+    // spell_keywords, pour ne pas rejouer les effets de l'action.
+    const dons = card.card_type !== "spell" ? [] : ((card.keywords ?? []) as unknown as string[]).filter(
+      (kw) => present.has(kw) && !extra.includes(kw)
+        && (card.keyword_instances ?? []).some((k) => (k.id as unknown as string) === kw && k.grantMode)
+        && !card.capabilities!.some((c) => c.abilityId === kw && c.effectKind === "grant"),
+    );
+    if (dons.length) {
+      caps = [...caps, ...deriveCapabilities({ ...card, capabilities: null, spell_keywords: null, keywords: dons as unknown as Card["keywords"] })
+        .filter((c) => c.effectKind === "grant")];
+    }
     // Réalignement des triggers périmés. Une capacité backfillée peut porter un
     // `trigger` antérieur au mapping des modes curés (ex. Prêtresse de la Lune :
     // selection / Maîtresse des Ombres : remontee — keyword_instances dit
@@ -409,6 +423,11 @@ export function getCapabilities(card: Card): Capability[] {
         // un mot-clé passif (Force des ancêtres, Gloire, Résistance…) était
         // silencieusement sans effet.
         if (c.effectKind === "grant") return c;
+        // Ni sur les effets PROPRES d'une action : ses instances ne décrivent
+        // que ce qu'elle confère. Une action qui applique Renforcement et le
+        // confère aussi voyait son +X/+Y immédiat réaligné sur le déclencheur
+        // du don, donc jamais résolu.
+        if (card.card_type === "spell") return c;
         const valid = instList.filter((i) => i.id === c.abilityId).map((i) => triggerForCreatureMode(c.abilityId, i.mode));
         if (!valid.length || valid.includes(c.trigger)) return c;
         return { ...c, trigger: valid[0] };

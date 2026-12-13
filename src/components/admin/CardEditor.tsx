@@ -516,7 +516,11 @@ export default function CardEditor() {
     const recipients: Record<string, "self"> = {};
     let neutraliseLoaded = "";
     let dcRandomYLoaded = false;
-    let rfYLoaded = 1, afYLoaded = 1, glYLoaded = 1, dcYLoaded: number | null = 1, fdaYLoaded = 1, ssYLoaded = 1, purYLoaded = 1, foYLoaded = 1, dscYLoaded = 1, usYLoaded = 1;
+    // Sur une ACTION, ces quatre couples sont CONFÉRÉS : sans Y écrit, le moteur
+    // donne +0 PV. Le champ doit montrer cette valeur-là, pas le 1 d'une unité —
+    // sinon rouvrir puis enregistrer une carte ajouterait +1 PV en silence.
+    const yConfere = card.card_type === "spell" ? 0 : 1;
+    let rfYLoaded = yConfere, afYLoaded = yConfere, glYLoaded = 1, dcYLoaded: number | null = 1, fdaYLoaded = 1, ssYLoaded = 1, purYLoaded = 1, foYLoaded = 1, dscYLoaded = yConfere, usYLoaded = yConfere;
     let invYLoaded = 1;
     let inventionLoaded: MachinePartValue = {};
     let invocCostsLoaded: number[] = [];
@@ -538,10 +542,10 @@ export default function CardEditor() {
       if (inst.targetScope) targetScopes[inst.id] = inst.targetScope;
       if (inst.recipient === "self") recipients[inst.id] = "self";
       if (inst.id === "neutralisation") neutraliseLoaded = inst.grantAbilityId ?? "";
-      if (inst.id === "renforcement") rfYLoaded = inst.y ?? 1;
-      if (inst.id === "discipline") dscYLoaded = inst.y ?? 1;
-      if (inst.id === "usurpation") usYLoaded = inst.y ?? 1;
-      if (inst.id === "affaiblissement") afYLoaded = inst.y ?? 1;
+      if (inst.id === "renforcement") rfYLoaded = inst.y ?? yConfere;
+      if (inst.id === "discipline") dscYLoaded = inst.y ?? yConfere;
+      if (inst.id === "usurpation") usYLoaded = inst.y ?? yConfere;
+      if (inst.id === "affaiblissement") afYLoaded = inst.y ?? yConfere;
       if (inst.id === "gloire") glYLoaded = inst.y ?? 1;
       if (inst.id === "dechainement") { dcYLoaded = inst.y ?? null; dcRandomYLoaded = inst.randomY === true; }
       if (inst.id === "force_des_ancetres") fdaYLoaded = inst.y ?? 1;
@@ -781,6 +785,7 @@ export default function CardEditor() {
       // on-death / tap effects. Mirror of the Forge's builder. Without this,
       // saving here would null out keyword_instances and reset every mode.
       const isSpellCard = editFields.card_type === "spell";
+      const Y_CONFERE_PAR_ACTION: Record<string, number> = { renforcement: rfY, discipline: dscY, usurpation: usY, affaiblissement: afY };
       const keywordInstances = activeKeywords
         .map((id): KeywordInstance | null => {
           const mode = keywordModes[id];
@@ -805,6 +810,12 @@ export default function CardEditor() {
           // un enregistrement ici effacerait le choix fait dans la forge).
           if (id === "neutralisation" && !isSpellCard) {
             return { id: id as Keyword, ...(mode ? { mode } : {}), ...(neutraliseAbilityId ? { grantAbilityId: neutraliseAbilityId } : {}) };
+          }
+          // Couple +X/+Y CONFÉRÉ par une action : le Y saisi doit partir avec
+          // le don. Sans cette branche il tombait dans le cas générique, qui
+          // n'émet que X — l'unité recevait +X/+0 quelle que soit la saisie.
+          if (isSpellCard && id in Y_CONFERE_PAR_ACTION) {
+            return { id: id as Keyword, ...(mode ? { mode } : {}), x: x ?? 1, y: Y_CONFERE_PAR_ACTION[id], ...(grantScope ? { grantScope } : {}) };
           }
           // Renforcement +X/+Y (créature, self-buff) : porte +X (ATK) / +Y (PV) ; toujours émis.
           if (id === "renforcement" && !isSpellCard) {
@@ -2277,6 +2288,10 @@ export default function CardEditor() {
                 return label && KEYWORD_DEFS[label]?.scalable;
               });
               if (activeScalable.length === 0) return null;
+              const yConfere: Record<string, { valeur: number; regler: (v: number) => void }> = {
+                renforcement: { valeur: rfY, regler: setRfY }, discipline: { valeur: dscY, regler: setDscY },
+                usurpation: { valeur: usY, regler: setUsY }, affaiblissement: { valeur: afY, regler: setAfY },
+              };
               return (
                 <div style={{ marginBottom: 8, padding: "8px 10px", borderRadius: 6, background: "#f8f5ff", border: "1px solid #e0d8f0" }}>
                   <div style={{ ...S.label, color: "#6c5ce7", marginBottom: 6 }}>Valeurs X</div>
@@ -2304,6 +2319,20 @@ export default function CardEditor() {
                             style={{ width: 40, padding: "2px 4px", borderRadius: 4, border: "1px solid #d0c8ff", fontSize: 11, textAlign: "center" }}
                           />
                           {nombre && <span style={{ fontSize: 9, color: "#8a7fb8" }}>unité(s), tout coût</span>}
+                          {/* Couple +X/+Y conféré par une ACTION : le bloc à deux
+                              champs n'existe que pour les unités, le Y se règle ici. */}
+                          {!porteStats && yConfere[kw] && (
+                            <>
+                              <span style={{ fontSize: 9, color: "#8a7fb8" }}>ATK (X)</span>
+                              <input
+                                type="number" min={0} max={20} value={yConfere[kw].valeur}
+                                title="Second membre du couple : les PV conférés (Y)."
+                                onChange={e => yConfere[kw].regler(Math.max(0, Math.min(20, parseInt(e.target.value) || 0)))}
+                                style={{ width: 40, padding: "2px 4px", borderRadius: 4, border: "1px solid #d0c8ff", fontSize: 11, textAlign: "center" }}
+                              />
+                              <span style={{ fontSize: 9, color: "#8a7fb8" }}>PV (Y)</span>
+                            </>
+                          )}
                           {COUT_OPTIONNEL[kw] && (
                             <BoutonCoutLibre compact libre={keywordXValues[kw] == null} label="tout coût" title="N'importe quel coût (re-cliquer pour revenir à X = 1)"
                               onToggle={() => setKeywordXValues(prev => {

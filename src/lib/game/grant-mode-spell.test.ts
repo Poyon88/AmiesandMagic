@@ -54,4 +54,44 @@ describe("don d'une action avec déclencheur", () => {
     const fin = applyAction(s, { type: "end_turn" });
     expect(stats(eleve(fin))).toEqual([1, 1]);
   });
+
+  it("Renforcement +X/+Y conféré : le Y saisi arrive chez la receveuse avec le X", () => {
+    const sort = mkInstance(mkCard({
+      name: "Rage", card_type: "spell", attack: null, health: null, mana_cost: 0,
+      keywords: ["renforcement"] as never,
+      keyword_instances: [{ id: "renforcement", x: 3, y: 2, grantMode: "wound" }] as never,
+    }));
+    const { s } = jouer(sort);
+    expect(eleve(s).card.keyword_instances).toContainEqual(expect.objectContaining({ id: "renforcement", mode: "wound", x: 3, y: 2 }));
+  });
+
+  // Rage Gobeline : l'action APPLIQUE Renforcement +2/+2 et CONFÈRE
+  // « Renforcement +3/+0, à la blessure ». Le don était avalé par la règle qui
+  // masque les doublons hérités (même capacité des deux côtés de la carte).
+  describe("même capacité appliquée ET conférée", () => {
+    const rage = (capsStockees: boolean) => mkInstance(mkCard({
+      name: "Rage", card_type: "spell", attack: null, health: null, mana_cost: 0,
+      keywords: ["renforcement"] as never,
+      spell_keywords: [{ id: "renforcement", attack: 2, health: 2 }] as never,
+      keyword_instances: [{ id: "renforcement", x: 3, y: 0, grantMode: "wound" }] as never,
+      // Telle qu'enregistrée avant le correctif : la seule forme action.
+      ...(capsStockees ? { capabilities: [{ uid: "sk_0", params: { attack: 2, health: 2 },
+        targets: [{ type: "friendly_creature", label: "Renforcement +X/+Y" }],
+        trigger: "spell_resolution", abilityId: "renforcement", effectKind: "immediate" }] as never } : {}),
+    }));
+    for (const stockees of [false, true]) {
+      it(`+2/+2 tout de suite, et la capacité à la blessure est conférée (capacités ${stockees ? "enregistrées" : "dérivées"})`, () => {
+        const { s } = jouer(rage(stockees));
+        expect(stats(eleve(s))).toEqual([3, 3]);
+        expect(eleve(s).card.keyword_instances).toContainEqual(expect.objectContaining({ id: "renforcement", mode: "wound", x: 3, y: 0 }));
+        expect(getCapabilities(rage(stockees).card).filter((c) => c.abilityId === "renforcement").map((c) => c.effectKind).sort())
+          .toEqual(["grant", "immediate"]);
+      });
+    }
+    it("sans déclencheur choisi, le doublon hérité reste masqué", () => {
+      const carte = mkCard({ card_type: "spell", attack: null, health: null,
+        keywords: ["renforcement"] as never, spell_keywords: [{ id: "renforcement", attack: 2, health: 2 }] as never });
+      expect(getCapabilities(carte).filter((c) => c.effectKind === "grant")).toEqual([]);
+    });
+  });
 });

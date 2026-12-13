@@ -9220,7 +9220,7 @@ export function getSpellTargetSlots(card: Card, state?: GameState): SpellTargetS
       // Un mot-clé "ombre" (ex. convocations_multiples) dont la version sort
       // est présente dans spell_keywords (invocation_multiple) n'est PAS conféré
       // à un allié — son effet passe par le sort. Il ne réclame donc pas de cible.
-      if (isCreatureKwShadowedBySpell(kw, card.spell_keywords)) return false;
+      if (isCreatureKwShadowedBySpell(kw, card.spell_keywords, card.keyword_instances)) return false;
       const inst = card.keyword_instances?.find((k) => k.id === kw);
       return (inst?.grantScope ?? "target") === "target";
     });

@@ -24,7 +24,7 @@ describe("isStatPairKeyword", () => {
 
 describe("keywordBadgeValue", () => {
   it("Gloire : peint la paire complète, pas le seul X", () => {
-    expect(keywordBadgeValue("gloire", 2, { id: "gloire", x: 2, y: 1 })).toBe("+2/+1");
+    expect(keywordBadgeValue("gloire", 2, { id: "gloire", x: 2, y: 1 })).toBe("2/1");
   });
 
   it("Affaiblissement : garde le signe négatif sur les deux membres", () => {
@@ -32,11 +32,11 @@ describe("keywordBadgeValue", () => {
   });
 
   it("paire sans Y explicite → 0, jamais « undefined »", () => {
-    expect(keywordBadgeValue("gloire", 2, { id: "gloire", x: 2 })).toBe("+2/+0");
+    expect(keywordBadgeValue("gloire", 2, { id: "gloire", x: 2 })).toBe("2/0");
   });
 
   it("paire sans instance du tout → repli sur le X connu", () => {
-    expect(keywordBadgeValue("renforcement", 4, undefined)).toBe("+4/+0");
+    expect(keywordBadgeValue("renforcement", 4, undefined)).toBe("4/0");
   });
 
   it("mot-clé à X simple : numéral inchangé", () => {

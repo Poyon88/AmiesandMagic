@@ -593,6 +593,9 @@ export function keywordBadgeValue(
   kw: Keyword,
   x: number | undefined,
   inst?: KeywordInstance,
+  // Le BADGE (à côté de l'icône) n'écrit pas le « + » : « 2/2 », mais « -2/-2 ».
+  // Le NOM de la capacité, lui, le garde (« Gloire +2/+1 »).
+  avecPlus = false,
 ): string | null {
   // « Conférer » n'est pas scalable : les x/y de son instance portent
   // l'amplitude de la capacité CONFÉRÉE, pas la sienne. Les peindre sur son
@@ -609,7 +612,7 @@ export function keywordBadgeValue(
   }
   // Sélection au hasard : « 3? » — le plafond, marqué comme tel.
   if (!isStatPairKeyword(kw)) return x != null ? (inst?.randomX === true && x > 1 ? badgeAleatoire(x, inst?.minX, xNumeral(x)) : xNumeral(x)) : null;
-  const sign = NEGATIVE_STAT_PAIRS.has(kw) ? "-" : "+";
+  const sign = NEGATIVE_STAT_PAIRS.has(kw) ? "-" : avecPlus ? "+" : "";
   return `${sign}${x ?? inst?.x ?? 0}/${sign}${inst?.y ?? 0}`;
 }
 
@@ -655,7 +658,7 @@ export function applyKeywordValueToLabel(
     return /X\/Y/.test(label) ? label.replace(/X\/Y/, value) : `${label} ${value}`;
   }
   if (isStatPairKeyword(kw)) {
-    const value = keywordBadgeValue(kw, x, inst);
+    const value = keywordBadgeValue(kw, x, inst, true);
     if (!value) return label;
     return /[+-]X\/[+-]Y/.test(label)
       ? label.replace(/[+-]X\/[+-]Y/, value)

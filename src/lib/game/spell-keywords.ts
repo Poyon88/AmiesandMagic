@@ -260,7 +260,7 @@ export function getSpellKeywordLabel(kw: SpellKeywordInstance, t?: SafeT): strin
  *  oubliaient le couple amount+health de Déchainement X/Y : seul le X
  *  s'affichait, le coût Y disparaissait du badge.
  *  - attack + health : paire de stats, signée d'après le libellé du registre
- *    (« +X/+Y » → +2/+1, « -X/-Y » → -2/-1, sinon neutre 2/1) ;
+ *    (« -X/-Y » → -2/-1 ; « +X/+Y » → 2/1, le « + » n'est pas écrit) ;
  *  - amount + health : paire neutre « X/Y » (Déchainement : X sorts de coût Y) ;
  *  - amount seul : le X (repli legacy `attack` pour Invocation, ex-token X/Y) ;
  *  - aucun paramètre : null (pas de valeur à afficher). */
@@ -271,7 +271,8 @@ export function getSpellKeywordBadgeValue(kw: SpellKeywordInstance): string | nu
   const usesHealth = def.params.includes("health");
   const usesAmount = def.params.includes("amount");
   if (usesAttack && usesHealth) {
-    const sign = def.label.includes("+X") ? "+" : def.label.includes("-X") ? "-" : "";
+    // Pas de « + » sur le badge : « 2/2 », mais « -2/-2 ».
+    const sign = def.label.includes("-X") ? "-" : "";
     return `${sign}${kw.attack ?? 0}/${sign}${kw.health ?? 0}`;
   }
   // Coût libre : icône seule (Déchainement garde son nombre d'actions).

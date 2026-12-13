@@ -285,16 +285,20 @@ export default function CardVisual({ card, loading, compact = false, imageUrl, o
     // libellé forge : un libellé sans marqueur peut porter une paire, et une
     // regex sur le libellé le manquerait.
     const isPair = isStatPairKeyword(id as never);
-    const badgeText = isPair
-      ? `${kw.includes("-X/-Y") ? "-" : "+"}${xVal ?? 0}/${kw.includes("-X/-Y") ? "-" : "+"}${card?.keywordYValues?.[kw] ?? 0}`
+    const signe = kw.includes("-X/-Y") ? "-" : "+";
+    const paire = isPair ? [xVal ?? 0, card?.keywordYValues?.[kw] ?? 0] : null;
+    // Le badge n'écrit pas le « + » ; le nom de la capacité le garde.
+    const nomPaire = paire ? `${signe}${paire[0]}/${signe}${paire[1]}` : null;
+    const badgeText = paire
+      ? `${signe === "-" ? "-" : ""}${paire[0]}/${signe === "-" ? "-" : ""}${paire[1]}`
       // Sélection au hasard : « 3? », comme keywordBadgeValue en jeu.
       : xVal != null ? (card?.keywordRandomX?.[kw] === true && xVal > 1 ? badgeAleatoire(xVal, card?.keywordMinX?.[kw], xNumeral(xVal)) : xNumeral(xVal)) : null;
     return {
       id,
       xVal,
       badgeText,
-      displayName: isPair && badgeText
-        ? (/[+-]X\/[+-]Y/.test(label) ? label.replace(/[+-]X\/[+-]Y/, badgeText) : `${label} ${badgeText}`)
+      displayName: nomPaire
+        ? (/[+-]X\/[+-]Y/.test(label) ? label.replace(/[+-]X\/[+-]Y/, nomPaire) : `${label} ${nomPaire}`)
         : xVal != null ? label.replace(/ X$/, ` ${xNumeral(xVal)}`)
         // Coût optionnel laissé vide : n'importe quel coût, le X disparaît.
         : COUT_OPTIONNEL[forgeKeywordId(kw)] ? label.replace(/ X$/, "") : label,

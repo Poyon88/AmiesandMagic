@@ -1998,12 +1998,20 @@ export const POLYMORPHIC_PAIRS: {
  *  creature row to avoid a visible duplicate.
  *
  *  `creatureKw` accepts either the snake_case engine id (in-game cards,
- *  card.keywords stores ids) or the FR label (forge author state). */
+ *  card.keywords stores ids) or the FR label (forge author state).
+ *
+ *  EXCEPTION — le don DÉLIBÉRÉ. Une action peut vouloir les deux à la fois :
+ *  appliquer Renforcement +2/+2 ET conférer « Renforcement +3/+0, à la
+ *  blessure ». Le déclencheur choisi pour la receveuse (`grantMode`) est la
+ *  marque de ce don voulu : les doublons hérités n'en portent jamais. Sans
+ *  cette exception, le don était avalé en silence, à l'écran comme en partie. */
 export function isCreatureKwShadowedBySpell(
   creatureKw: string,
   spellKws: { id: string }[] | null | undefined,
+  instances?: { id: string; grantMode?: unknown }[] | null,
 ): boolean {
   if (!spellKws?.length) return false;
+  if (instances?.some((k) => k.id === creatureKw && k.grantMode)) return false;
   const pair = POLYMORPHIC_PAIRS.find(
     (p) => p.creatureId === creatureKw || p.creatureLabel === creatureKw,
   );

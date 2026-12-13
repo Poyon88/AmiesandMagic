@@ -377,7 +377,7 @@ export default function SpellCastOverlay({ event, onComplete }: SpellCastOverlay
                   // pour récupérer l'instance : les descriptions en ont besoin
                   // pour nommer la race/le clan ciblés.
                   const entries = buildKeywordDisplayEntries(card)
-                    .filter((e) => !isCreatureKwShadowedBySpell(e.kw, card.spell_keywords));
+                    .filter((e) => !isCreatureKwShadowedBySpell(e.kw, card.spell_keywords, card.keyword_instances));
                   if (entries.length === 0) return null;
                   return (
                   <div style={{ display: "contents" }}>

@@ -781,6 +781,7 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Une Convocation conférée crée le token désigné par la carte qui la confère ; une unité qui a déjà sa propre Convocation garde son token.
 - Une capacité conférée qui se déclenche depuis la main ou le cimetière et qui demande une cible la choisit au hasard.
 - Une capacité conférée avec un Retard X compte à partir du moment où elle est conférée : elle se déclenche au début de votre X-ième tour suivant, une seule fois.
+- Une action peut appliquer une capacité et conférer cette même capacité avec un déclencheur (par exemple donner +2/+2, et conférer « Renforcement +3/+0, à la blessure ») : les deux effets se résolvent, et le +X/+Y conféré est celui indiqué pour le don.
 - Une action peut conférer une capacité avec un déclencheur précis (à la fin du tour, à l'attaque, à la mort…) : l'unité qui la reçoit la déclenche alors à ce moment-là, et la couleur de l'icône sur l'action l'indique (par exemple Savant conféré « fin du tour » : +1/+1 par action de votre cimetière à la fin de chacun de vos tours).
 - Conférée sans déclencheur, une capacité qui se déclenche à l'arrivée en jeu ne fait rien sur une unité déjà posée.
 

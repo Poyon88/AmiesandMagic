@@ -480,7 +480,7 @@ export default function GameCard({
             // card also carries the spell side — avoids duplicated rows on
             // legacy cards authored before the registry merge.
             const entries = buildKeywordDisplayEntries(card)
-              .filter((e) => !isCreatureKwShadowedBySpell(e.kw, card.spell_keywords));
+              .filter((e) => !isCreatureKwShadowedBySpell(e.kw, card.spell_keywords, card.keyword_instances));
             return entries.map((entry, idx) => {
               const { kw, x, mode, instance } = entry;
               const label = vocab.keywordLabel(kw);
@@ -681,7 +681,7 @@ export default function GameCard({
         {/* Capacités detail */}
         {(card.keywords.length > 0 || (card.keyword_instances?.length ?? 0) > 0) && (() => {
           const entries = buildKeywordDisplayEntries(card)
-            .filter((e) => !isCreatureKwShadowedBySpell(e.kw, card.spell_keywords));
+            .filter((e) => !isCreatureKwShadowedBySpell(e.kw, card.spell_keywords, card.keyword_instances));
           if (entries.length === 0) return null;
           return (
           <div style={{ display: "contents" }}>

@@ -67,7 +67,7 @@ function ThumbIcons({ card, scale: s, accent, isCreature }: { card: Card; scale:
     order, display: "inline-flex", alignItems: "center", height: box, flexShrink: 0,
   });
   const entries = (card.keywords.length > 0 || (card.keyword_instances?.length ?? 0) > 0)
-    ? buildKeywordDisplayEntries(card).filter((e) => !isCreatureKwShadowedBySpell(e.kw, card.spell_keywords))
+    ? buildKeywordDisplayEntries(card).filter((e) => !isCreatureKwShadowedBySpell(e.kw, card.spell_keywords, card.keyword_instances))
     : [];
   return (
     <>
