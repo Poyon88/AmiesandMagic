@@ -306,6 +306,13 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
   const [phone, setPhone] = useState(() =>
     typeof window !== "undefined" && window.innerHeight < SEUIL_TELEPHONE_H && window.matchMedia?.("(pointer: coarse)").matches === true);
   const designH = phone ? DESIGN_H_PHONE : DESIGN_H;
+  // Réduction du plateau par `zoom` sur téléphone (cf. le bloc data-board-scale).
+  // Seulement là où `zoom` suit la norme — getBoundingClientRect y rend alors
+  // les coordonnées PEINTES (vérifié sur iOS 27 et Chrome) ; `currentCSSZoom`
+  // est arrivé avec elle. Les Safari plus anciens rendaient des coordonnées
+  // d'avant zoom : ils gardent `scale`, sinon toutes les animations visant une
+  // carte partiraient de travers.
+  const zoomNatif = phone && typeof Element !== "undefined" && "currentCSSZoom" in Element.prototype;
   const designW = largeurMin(designH);
   // Vrai quand des bandes entourent encore le canevas (fenêtre plus large
   // qu'un écran ultra-large, ou plus haute que 16:9).
@@ -1540,7 +1547,17 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
           top: "50%",
           width: boardWidth,
           height: designH,
-          transform: `translate(-50%, -50%) scale(${boardScale})`,
+          // TÉLÉPHONE : réduction par `zoom` (avant dessin) et non par
+          // `scale` (après dessin). Sous `scale`, Safari garde chaque calque en
+          // mémoire à sa taille de DESSIN × la densité de l'écran : le plateau
+          // seul pesait 50 Mo sur un iPhone, là où 12 suffisent à la taille
+          // affichée. Le processus graphique de Safari dépassait alors sa
+          // limite (300 Mo) et iOS le tuait — son coupé, puis page rechargée
+          // (journal noyau relevé le 2026-12-13 sur iPhone 13). Le `translate`
+          // reste : il garde ce bloc comme repère des descendants `fixed`.
+          ...(zoomNatif
+            ? { zoom: boardScale, transform: "translate(-50%, -50%)", WebkitTextSizeAdjust: "100%" }
+            : { transform: `translate(-50%, -50%) scale(${boardScale})` }),
           transformOrigin: "center center",
           overflow: "visible",
         }}
