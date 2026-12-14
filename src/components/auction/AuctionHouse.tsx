@@ -3,6 +3,10 @@
 import { useState, useEffect, useCallback } from "react";
 import { useTranslations } from "next-intl";
 import { useVocab } from "@/i18n/useVocab";
+import { useTriAlpha } from "@/i18n/useTriAlpha";
+import { KEYWORD_LABELS } from "@/lib/game/keyword-labels";
+import { SPELL_KEYWORD_LABELS } from "@/lib/game/spell-keywords";
+import type { Keyword, SpellKeywordId, SpellKeywordInstance } from "@/lib/game/types";
 import { FACTIONS } from "@/lib/card-engine/constants";
 import type { AuctionWithDetails, AuctionFilters, AuctionSettings } from "@/lib/auction/types";
 import AuctionCard from "./AuctionCard";
@@ -31,6 +35,7 @@ const SELECT_CLASS =
 export default function AuctionHouse({ userId }: AuctionHouseProps) {
   const t = useTranslations("auction");
   const vocab = useVocab();
+  const trier = useTriAlpha();
   const [auctions, setAuctions] = useState<AuctionWithDetails[]>([]);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -203,8 +208,8 @@ export default function AuctionHouse({ userId }: AuctionHouseProps) {
                 aria-label="Filtrer par clan"
               >
                 <option value="">Tous clans</option>
-                {options.clans.map((c) => (
-                  <option key={c} value={c}>{c}</option>
+                {trier(options.clans, vocab.clanName).map((c) => (
+                  <option key={c} value={c}>{vocab.clanName(c)}</option>
                 ))}
               </select>
             )}
@@ -269,7 +274,14 @@ export default function AuctionHouse({ userId }: AuctionHouseProps) {
                 aria-label="Filtrer par capacité"
               >
                 <option value="">Toutes capacités</option>
-                {options.abilities.map((a) => (
+                {trier(options.abilities.map((a) => ({
+                  id: a.id,
+                  // Libellé dans la langue du joueur ; celui du serveur (français)
+                  // ne sert que pour un id que le registre client ne connaît pas.
+                  label: KEYWORD_LABELS[a.id as Keyword] ? vocab.keywordLabel(a.id as Keyword)
+                    : SPELL_KEYWORD_LABELS[a.id as SpellKeywordId] ? vocab.spellKeywordLabel({ id: a.id } as SpellKeywordInstance)
+                    : a.label,
+                })), (a) => a.label).map((a) => (
                   <option key={a.id} value={a.id}>{a.label}</option>
                 ))}
               </select>

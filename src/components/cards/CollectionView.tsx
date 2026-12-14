@@ -11,6 +11,7 @@ import { getFormatFilter } from "@/lib/game/format-legality";
 import { isCardOwned, type Entitlements, type OwnershipContext } from "@/lib/game/collection";
 import { getEffectiveAlignment } from "@/lib/card-engine/constants";
 import { useVocab } from "@/i18n/useVocab";
+import { useTriAlpha } from "@/i18n/useTriAlpha";
 import { VirtuosoGrid } from "react-virtuoso";
 import GameCard from "./GameCard";
 import ExpertCardFrame from "./ExpertCardFrame";
@@ -84,6 +85,7 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
     [isTester, ownedSet, entitlements],
   );
   const vocab = useVocab();
+  const trier = useTriAlpha();
   const t = useTranslations("deck");
   const router = useRouter();
   const [search, setSearch] = useState("");
@@ -104,14 +106,14 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
   const factions = useMemo(() => {
     const set = new Set<string>();
     cards.forEach(c => { if (c.faction) set.add(c.faction); });
-    return Array.from(set).sort();
-  }, [cards]);
+    return trier(Array.from(set), vocab.factionNameWithRaces);
+  }, [cards, trier, vocab]);
 
   const races = useMemo(() => {
     const set = new Set<string>();
     cards.forEach(c => { for (const r of cardRaces(c)) set.add(r); });
-    return Array.from(set).sort();
-  }, [cards]);
+    return trier(Array.from(set), vocab.raceName);
+  }, [cards, trier, vocab]);
 
   // Clans restreints à la faction sélectionnée : seuls les clans réellement
   // portés par des cartes de cette faction sont proposés. Sans faction, on
@@ -123,8 +125,8 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
       if (factionFilter !== null && c.faction !== factionFilter) return;
       set.add(c.clan);
     });
-    return Array.from(set).sort();
-  }, [cards, factionFilter]);
+    return trier(Array.from(set), vocab.clanNameWithRaces);
+  }, [cards, factionFilter, trier, vocab]);
 
   // Changer de faction remet le clan à zéro : le clan précédent appartient
   // rarement à la nouvelle faction, et la grille se viderait sans que le
@@ -447,11 +449,10 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
                 className={SELECT_CLS}
               >
                 <option value="">{t("all_fem")}</option>
-                {[
+                {trier([
                   ...KEYWORDS.map((kw) => ({ id: kw as string, label: vocab.keywordLabel(kw) })),
                   ...SPELL_ONLY_KEYWORDS.map((id) => ({ id: id as string, label: vocab.spellKeywordLabel({ id } as SpellKeywordInstance) })),
-                ]
-                  .sort((a, b) => a.label.localeCompare(b.label, "fr"))
+                ], (o) => o.label)
                   .map((o) => (
                     <option key={o.id} value={o.id}>{o.label}</option>
                   ))}

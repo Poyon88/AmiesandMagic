@@ -17,6 +17,7 @@ import { namedCreatureCapabilityIds, creatureCapabilityCounts, capabilityLimitVi
 import { CardStatusBadge } from "@/components/cards/CardStatusBadge";
 import { FACTIONS, ALIGNMENTS, getFactionForRace } from "@/lib/card-engine/constants";
 import { useVocab } from "@/i18n/useVocab";
+import { useTriAlpha } from "@/i18n/useTriAlpha";
 import { useHeroText } from "@/i18n/useHeroText";
 import type { Alignment } from "@/lib/card-engine/constants";
 import GameCard from "@/components/cards/GameCard";
@@ -216,6 +217,7 @@ export default function DeckBuilder({
     [isTester, ownedSet, entitlements],
   );
   const vocab = useVocab();
+  const trier = useTriAlpha();
   const heroText = useHeroText();
   const t = useTranslations("deck");
   const tJeu = useTranslations("game");
@@ -374,8 +376,8 @@ export default function DeckBuilder({
   const races = useMemo(() => {
     const set = new Set<string>();
     cards.forEach(c => { for (const r of cardRaces(c)) set.add(r); });
-    return Array.from(set).sort();
-  }, [cards]);
+    return trier(Array.from(set), vocab.raceName);
+  }, [cards, trier, vocab]);
 
   // Clans restreints au pool réellement constructible : la faction choisie plus
   // les Mercenaires (et les cartes sans faction), exactement le prédicat du
@@ -388,8 +390,8 @@ export default function DeckBuilder({
       if (selectedFaction && c.faction && c.faction !== selectedFaction && c.faction !== "Mercenaires") return;
       set.add(c.clan);
     });
-    return Array.from(set).sort();
-  }, [cards, selectedFaction]);
+    return trier(Array.from(set), vocab.clanNameWithRaces);
+  }, [cards, selectedFaction, trier, vocab]);
 
   const years = useMemo(() => {
     return [...new Set(cards.filter(c => c.card_year).map(c => String(c.card_year)))].sort();
@@ -968,11 +970,10 @@ export default function DeckBuilder({
             className="am-gild-border px-2 py-1 bg-am-bg-2 rounded-md text-xs text-am-ink-soft focus:outline-none focus:ring-2 focus:ring-am-gold/60 focus:ring-offset-2 focus:ring-offset-am-bg-0"
           >
             <option value="">{t("all_capabilities")}</option>
-            {[
+            {trier([
               ...KEYWORDS.map((kw) => ({ id: kw as string, label: vocab.keywordLabel(kw) })),
               ...SPELL_ONLY_KEYWORDS.map((id) => ({ id: id as string, label: vocab.spellKeywordLabel({ id } as SpellKeywordInstance) })),
-            ]
-              .sort((a, b) => a.label.localeCompare(b.label, "fr"))
+            ], (o) => o.label)
               .map((o) => (
                 <option key={o.id} value={o.id}>{o.label}</option>
               ))}

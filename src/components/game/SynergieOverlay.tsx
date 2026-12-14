@@ -9,6 +9,7 @@ import { composedIcon } from "@/lib/game/composed-display";
 import { KEYWORD_LABELS, KEYWORD_SYMBOLS } from "@/lib/game/keyword-labels";
 import { SPELL_KEYWORD_LABELS, SPELL_KEYWORD_SYMBOLS } from "@/lib/game/spell-keywords";
 import { useVocab } from "@/i18n/useVocab";
+import { useTriAlpha } from "@/i18n/useTriAlpha";
 import KeywordIcon from "@/components/shared/KeywordIcon";
 
 /** Nom affichable d'une capacité, sans son « X » : on choisit la capacité, pas
@@ -42,6 +43,7 @@ export default function SynergieOverlay({ gameState, onChoose }: {
 }) {
   const t = useTranslations("game");
   const vocab = useVocab();
+  const trier = useTriAlpha();
   const [recherche, setRecherche] = useState("");
 
   const toutes = useMemo(() => {
@@ -49,10 +51,8 @@ export default function SynergieOverlay({ gameState, onChoose }: {
       const viaVocab = KEYWORD_LABELS[id as Keyword] ? vocab.keywordLabel(id as Keyword) : null;
       return (viaVocab ?? nomBrut(id)).replace(/\s*[+-]?X(\/[+-]?Y)?$/, "").trim();
     };
-    return [...CAPACITES_SYNERGISABLES]
-      .map((id) => ({ id, nom: libelle(id) }))
-      .sort((a, b) => a.nom.localeCompare(b.nom));
-  }, [vocab]);
+    return trier([...CAPACITES_SYNERGISABLES].map((id) => ({ id, nom: libelle(id) })), (c) => c.nom);
+  }, [vocab, trier]);
   const enJeu = useMemo(() => capacitesEnJeu(gameState), [gameState]);
 
   const filtre = recherche.trim().toLowerCase();

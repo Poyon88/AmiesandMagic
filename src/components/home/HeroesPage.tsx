@@ -8,6 +8,7 @@ import AmHeading from "@/components/ui/AmHeading";
 import { useTranslations } from "next-intl";
 import { RARITIES } from "@/lib/card-engine/constants";
 import { useVocab } from "@/i18n/useVocab";
+import { useTriAlpha } from "@/i18n/useTriAlpha";
 import { useHeroText } from "@/i18n/useHeroText";
 import useLongPress, { LONG_PRESS_RESET_STYLE } from "@/hooks/useLongPress";
 import PremiumAura, { aAuraPremium } from "@/components/heroes/PremiumAura";
@@ -39,6 +40,7 @@ interface HeroRow {
 export default function HeroesPage({ username, goldBalance }: HeroesPageProps) {
   const t = useTranslations("home");
   const vocab = useVocab();
+  const trier = useTriAlpha();
 
   const [heroes, setHeroes] = useState<HeroRow[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -79,8 +81,8 @@ export default function HeroesPage({ username, goldBalance }: HeroesPageProps) {
       const key = h.faction ?? h.race;
       if (key) set.add(key);
     }
-    return Array.from(set).sort();
-  }, [heroes]);
+    return trier(Array.from(set), vocab.factionName);
+  }, [heroes, trier, vocab]);
 
   // Clans restricted to the selected faction: only clans borne by heroes of
   // that faction appear, so the clan row stays relevant. With no faction
@@ -93,8 +95,8 @@ export default function HeroesPage({ username, goldBalance }: HeroesPageProps) {
       if (selectedFaction !== "__all__" && (h.faction ?? h.race) !== selectedFaction) continue;
       set.add(h.clan);
     }
-    return Array.from(set).sort();
-  }, [heroes, selectedFaction]);
+    return trier(Array.from(set), vocab.clanName);
+  }, [heroes, selectedFaction, trier, vocab]);
 
   // Selecting a faction resets the clan: the previous clan may not belong to
   // the new faction, which would silently empty the grid. Event-driven (not an
