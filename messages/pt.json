@@ -908,6 +908,10 @@
       "tuteur": {
         "label": "Tutor",
         "desc": "Adiciona à sua mão as cartas designadas na criação (a mesma carta pode ser designada várias vezes)."
+      },
+      "pietinement": {
+        "label": "Pisoteamento",
+        "desc": "O dano desta ação excedente aos PV de uma unidade inimiga vai para o herói adversário."
       }
     },
     "composed": {

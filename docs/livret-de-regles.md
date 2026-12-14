@@ -305,7 +305,8 @@ Nom de la capacité, type de carte qui peut la porter, effet. X et Y sont les va
 - **Paralysie** (unité) — Les unités qu'elle blesse ne peuvent ni attaquer ni activer de capacité jusqu'à la fin de leur prochain tour.
 - **Permutation** (unité) — Échange les PV actuels de deux unités ciblées (une alliée et une ennemie).
 - **Persécution X** (unité) — Chaque fois que cette unité attaque, inflige X dégâts au héros adverse.
-- **Piétinement** (unité) — En attaque, les dégâts excédant les PV de la créature ciblée vont au héros adverse.
+- **Piétinement** (unité et action) — En attaque, les dégâts excédant les PV de la créature ciblée vont au héros adverse.
+  - sur une action : Les dégâts de cette action excédant les PV d'une unité ennemie vont au héros adverse.
 - **Ombre du passé** (unité) — +1/+1 par unité {race_bare} dans votre cimetière.
 - **Savant** (unité et action) — Gagne +1 ATK et +1 PV par action dans votre cimetière.
   - sur une action : +1/+1 à une unité alliée ciblée par action dans votre cimetière.
@@ -437,6 +438,16 @@ Nom de la capacité, type de carte qui peut la porter, effet. X et Y sont les va
 
 Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas de doute sur une capacité, ce qui est écrit ici fait foi.
 
+**Capacités limitées par un coût**
+- Quand une capacité ne vise que les cartes de coût ≤ X, le coût comparé est celui que la carte affiche là où elle se trouve.
+- Dans votre main, c'est le coût réduit par vos effets (Canalisation, Concentration) ; seule Apprentissage X lit la main.
+- Au cimetière, dans le deck et sur le plateau, aucune réduction ne s'applique : c'est le coût imprimé de la carte qui compte (Exhumation, Rappel, Appel du clan, Domination, Exécution…).
+
+**Piétinement**
+- Portée par une action, Piétinement s'applique à tous les dégâts que cette action inflige aux unités ennemies : pour chaque unité, les dégâts au-delà de ses PV restants vont au héros adverse.
+- Le surplus se calcule après Bouclier et Résistance : un Bouclier qui absorbe le coup ne laisse rien passer.
+- Les unités du lanceur touchées par sa propre action (Cataclysme) ne font jamais déborder de dégâts sur son héros.
+
 **Remontée X**
 - Remontée X renvoie X unités dans la main de leur propriétaire d'origine, alliées comme adverses : celles que vous désignez partent d'abord, puis les manquantes sont tirées au hasard.
 - Remontée ne limite jamais le coût de l'unité visée. Quand elle ne renvoie qu'une unité, la carte n'affiche aucun chiffre ; à partir de deux, le chiffre est le nombre d'unités renvoyées.
@@ -494,7 +505,9 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Un Appel Suprême répété (« 3 fois : ») ramène les cartes les plus chères l'une après l'autre, par coût décroissant.
 
 **Apprentissage X**
-- Apprentissage X retire de votre main une action de coût imprimé ≤ X et l'unité la mémorise ; une action plus chère ne peut pas être apprise.
+- Apprentissage X retire de votre main une action de coût ≤ X et l'unité la mémorise ; une action plus chère ne peut pas être apprise.
+- Le coût comparé à X est celui que l'action affiche dans votre main au moment de l'apprentissage, réductions comprises (Canalisation, Concentration) : une action de coût 3 ramenée à 2 peut être apprise par Apprentissage 2.
+- Ce coût n'est jugé qu'une fois : l'action reste mémorisée même si la réduction disparaît ensuite.
 - Sans X sur la carte, n'importe quelle action peut être apprise, quel que soit son coût.
 - Si vous n'avez en main aucune action apprenable, rien ne se passe.
 - Une unité n'apprend qu'UNE action, définitivement : un nouveau déclenchement d'Apprentissage ne remplace pas l'action déjà mémorisée.

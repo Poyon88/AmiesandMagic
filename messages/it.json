@@ -908,6 +908,10 @@
       "tuteur": {
         "label": "Tutore",
         "desc": "Aggiunge alla tua mano le carte designate alla creazione (la stessa carta può essere designata più volte)."
+      },
+      "pietinement": {
+        "label": "Calpestio",
+        "desc": "I danni di questa azione che eccedono i PV di un'unità nemica vanno all'eroe avversario."
       }
     },
     "composed": {

@@ -908,6 +908,10 @@
       "tuteur": {
         "label": "Mentor",
         "desc": "Dodaje do twojej ręki karty wskazane przy tworzeniu (ta sama karta może być wskazana kilka razy)."
+      },
+      "pietinement": {
+        "label": "Podeptanie",
+        "desc": "Obrażenia tej akcji przekraczające PZ wrogiej jednostki trafiają bohatera przeciwnika."
       }
     },
     "composed": {

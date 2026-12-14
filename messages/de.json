@@ -908,6 +908,10 @@
       "tuteur": {
         "label": "Tutor",
         "desc": "Fügt die bei der Erstellung bestimmten Karten deiner Hand hinzu (dieselbe Karte kann mehrfach bestimmt werden)."
+      },
+      "pietinement": {
+        "label": "Niedertrampeln",
+        "desc": "Schaden dieser Aktion, der die LP einer gegnerischen Einheit übersteigt, geht an den gegnerischen Helden."
       }
     },
     "composed": {

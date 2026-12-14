@@ -670,6 +670,10 @@
         "label": "Soleil X",
         "desc": "Si c'est la première carte jouée dans le tour, toutes les valeurs de cette carte sont augmentées de X."
       },
+      "pietinement": {
+        "label": "Piétinement",
+        "desc": "Les dégâts de cette action excédant les PV d'une unité ennemie vont au héros adverse."
+      },
       "savant": {
         "label": "Savant",
         "desc": "+1/+1 à une unité alliée ciblée par action dans votre cimetière."

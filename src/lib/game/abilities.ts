@@ -619,8 +619,14 @@ export const ABILITIES: Record<string, AbilityDef> = {
   pietinement: {
     id: "pietinement", label: "Piétinement", symbol: "🐾",
     desc: "En attaque, les dégâts excédant les PV de la créature ciblée vont au héros adverse.",
-    applicable_to: ["creature"],
+    applicable_to: ["creature", "spell"],
     creature: { cost: 10, costPerX: 0, se: 2.5, minTier: 2, scalable: false, zone: "Terrain" },
+    // Forme action : modificateur GLOBAL, comme Touché mortel et Précision.
+    // L'action « a » Piétinement — elle ne le confère pas.
+    spell: {
+      desc: "Les dégâts de cette action excédant les PV d'une unité ennemie vont au héros adverse.",
+      params: [], needsTarget: false,
+    },
   },
   ombre_du_passe: {
     id: "ombre_du_passe", label: "Ombre du passé", symbol: "👤",

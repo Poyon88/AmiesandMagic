@@ -93,7 +93,7 @@ export const MODIFICATEURS_DE_SORT: ReadonlySet<string> = new Set(["seuil_colere
 
 /** Côté sort, modifient les DÉGÂTS de l'action : n'ont de sens qu'avec une
  *  capacité qui en inflige. */
-export const MODIFICATEURS_DE_DEGATS: ReadonlySet<string> = new Set(["precision", "touche_mortel", "poison"]);
+export const MODIFICATEURS_DE_DEGATS: ReadonlySet<string> = new Set(["precision", "touche_mortel", "poison", "pietinement"]);
 export const SORTS_DE_DEGATS: ReadonlySet<string> = new Set(["impact", "deferlement", "siphon", "tempete", "cataclysme"]);
 /** Côté sort, agissent sur l'action elle-même (rejouée, mélangée) : jamais seules. */
 export const META_DE_SORT: ReadonlySet<string> = new Set(["boomerang", "seconde_vie"]);

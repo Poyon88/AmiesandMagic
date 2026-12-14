@@ -1,7 +1,8 @@
 // APPRENTISSAGE — la créature retire un sort de la main et le MÉMORISE. Le sort
 // devient un pouvoir activable : elle peut le relancer autant de fois qu'elle
 // peut s'engager, SANS MANA mais en payant ses coûts additionnels. Depuis
-// Apprentissage X (2026-10-20), seul un sort de coût imprimé ≤ X s'apprend.
+// Apprentissage X (2026-10-20), seul un sort de coût ≤ X s'apprend ; depuis le
+// 2026-12-14 ce coût est celui AFFICHÉ en main (réductions comprises).
 //
 // C'est la première capacité qui rend une carte RÉPÉTABLE. Quatre choses à
 // verrouiller, par ordre d'importance :
@@ -441,7 +442,7 @@ describe("lancer le sort appris est une ACTIVATION", () => {
   });
 });
 
-describe("Apprentissage X — X plafonne le coût imprimé du sort apprenable", () => {
+describe("Apprentissage X — X plafonne le coût du sort apprenable", () => {
   const gros = (name = "Gros") => trait(name, { mana_cost: 5 } as Partial<Card>);
 
   it("le picker (handSpellsFor) ne propose que les sorts de coût ≤ X", () => {
@@ -483,6 +484,68 @@ describe("Apprentissage X — X plafonne le coût imprimé du sort apprenable", 
       const st = applyAction(s, { type: "end_turn" });
       expect(memorise(st)?.card.name).toBe("Petit");
     }
+  });
+
+  // RÈGLE DU COÛT AFFICHÉ (2026-12-14) : en main, X se compare au coût réduit.
+  const canaliseuse = () => mkInstance(mkCard({ name: "Canaliseuse", attack: 1, health: 1, keywords: ["canalisation"] as never }));
+
+  it("Canalisation ramène un sort sous X : il devient apprenable", () => {
+    const s = mkState();
+    const moyen = trait("Moyen", { mana_cost: 3 } as Partial<Card>);
+    const src = apprenante({ x: 2 });
+    s.players[0].hand.push(moyen, src);
+    expect(handSpellsFor(s.players[0], 2)).toHaveLength(0);
+    s.players[0].board.push(canaliseuse());
+    expect(handSpellsFor(s.players[0], 2).map(c => c.card.name)).toEqual(["Moyen"]);
+    const st = applyAction(s, { type: "play_card", cardInstanceId: src.instanceId, learnSpellInstanceId: moyen.instanceId });
+    expect(memorise(st)?.card.name).toBe("Moyen");
+  });
+
+  it("jugé une seule fois : le sort reste appris quand la Canalisation disparaît", () => {
+    const s = mkState();
+    const moyen = trait("Moyen", { mana_cost: 3 } as Partial<Card>);
+    const src = apprenante({ x: 2 });
+    s.players[0].hand.push(moyen, src);
+    s.players[0].board.push(canaliseuse());
+    const st = applyAction(s, { type: "play_card", cardInstanceId: src.instanceId, learnSpellInstanceId: moyen.instanceId });
+    st.players[0].board = st.players[0].board.filter(c => c.card.name !== "Canaliseuse");
+    const apres = applyAction(applyAction(st, { type: "end_turn" }), { type: "end_turn" });
+    expect(memorise(apres)?.card.name).toBe("Moyen");
+  });
+
+  it("Canalisation ne descend pas sous 1 : Apprentissage 1 n'apprend pas tout", () => {
+    const s = mkState();
+    s.players[0].board.push(canaliseuse(), canaliseuse(), canaliseuse(), canaliseuse());
+    s.players[0].hand.push(trait("Deux"), gros());
+    // 2 → 1 et 5 → 1 : le plancher de Canalisation est 1, les deux passent.
+    expect(handSpellsFor(s.players[0], 1).map(c => c.card.name)).toEqual(["Deux", "Gros"]);
+    s.players[0].board = s.players[0].board.slice(0, 1);
+    // Une seule : 2 → 1 passe, 5 → 4 non.
+    expect(handSpellsFor(s.players[0], 1).map(c => c.card.name)).toEqual(["Deux"]);
+  });
+
+  it("une réduction gravée sur la carte (Concentration) compte aussi", () => {
+    const s = mkState();
+    const moyen = trait("Moyen", { mana_cost: 3 } as Partial<Card>);
+    moyen.manaCostReduction = 1;
+    s.players[0].hand.push(moyen);
+    expect(handSpellsFor(s.players[0], 2).map(c => c.card.name)).toEqual(["Moyen"]);
+  });
+
+  it("l'apprenante encore en main compte sa propre Canalisation dans l'offre", () => {
+    const s = mkState();
+    const moyen = trait("Moyen", { mana_cost: 3 } as Partial<Card>);
+    const src = mkInstance(mkCard({
+      name: "Élève", mana_cost: 1, attack: 2, health: 3,
+      keywords: ["apprentissage", "canalisation"] as never,
+      keyword_instances: [{ id: "apprentissage", x: 2 }] as KeywordInstance[],
+    } as Partial<Card>));
+    s.players[0].hand.push(moyen, src);
+    expect(handSpellsFor(s.players[0], 2)).toHaveLength(0);
+    expect(handSpellsFor(s.players[0], 2, src).map(c => c.card.name)).toEqual(["Moyen"]);
+    // Le moteur dit la même chose : posée, elle apprend bien ce sort.
+    const st = applyAction(s, { type: "play_card", cardInstanceId: src.instanceId, learnSpellInstanceId: moyen.instanceId });
+    expect(memorise(st)?.card.name).toBe("Moyen");
   });
 
   it("GRATUIT n'est pas « de coût 0 » : Discipline lit la parité du coût du sort", () => {

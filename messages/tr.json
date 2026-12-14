@@ -908,6 +908,10 @@
       "tuteur": {
         "label": "Öğretmen",
         "desc": "Oluşturulurken belirlenen kartları eline ekler (aynı kart birden fazla kez belirlenebilir)."
+      },
+      "pietinement": {
+        "label": "Çiğneme",
+        "desc": "Bu aksiyonun, bir düşman birimin CAN değerini aşan hasarı rakip kahramana gider."
       }
     },
     "composed": {

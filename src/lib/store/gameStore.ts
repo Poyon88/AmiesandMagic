@@ -4975,7 +4975,7 @@ export const useGameStore = create<GameStore>((set, get) => {
     if (creatureNeedsApprentissage(card.card)) {
       // Même plafond X que le moteur (`resolveApprentissage`) : l'offre doit
       // être identique, sinon le joueur désignerait un sort que le moteur refuse.
-      const sorts = handSpellsFor(player, apprentissageMaxCost(card));
+      const sorts = handSpellsFor(player, apprentissageMaxCost(card), card);
       if (sorts.length > 0) {
         set({
           selectedCardInstanceId: instanceId,

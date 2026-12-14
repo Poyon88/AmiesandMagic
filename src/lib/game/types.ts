@@ -295,6 +295,7 @@ export type SpellKeywordId =
   | "precision"
   | "seuil_colere"
   | "touche_mortel"
+  | "pietinement"
   | "domination"
   | "corruption"
   | "malediction"

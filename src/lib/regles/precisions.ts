@@ -25,6 +25,26 @@ export interface Precision {
 
 export const PRECISIONS: Precision[] = [
   {
+    type: "theme",
+    theme: "Capacités limitées par un coût",
+    regles: [
+      "Quand une capacité ne vise que les cartes de coût ≤ X, le coût comparé est celui que la carte affiche là où elle se trouve.",
+      "Dans votre main, c'est le coût réduit par vos effets (Canalisation, Concentration) ; seule Apprentissage X lit la main.",
+      "Au cimetière, dans le deck et sur le plateau, aucune réduction ne s'applique : c'est le coût imprimé de la carte qui compte (Exhumation, Rappel, Appel du clan, Domination, Exécution…).",
+    ],
+    sources: ["game/apprentissage.test.ts", "game/engine.ts"],
+  },
+  {
+    type: "capacite",
+    theme: "Piétinement",
+    regles: [
+      "Portée par une action, Piétinement s'applique à tous les dégâts que cette action inflige aux unités ennemies : pour chaque unité, les dégâts au-delà de ses PV restants vont au héros adverse.",
+      "Le surplus se calcule après Bouclier et Résistance : un Bouclier qui absorbe le coup ne laisse rien passer.",
+      "Les unités du lanceur touchées par sa propre action (Cataclysme) ne font jamais déborder de dégâts sur son héros.",
+    ],
+    sources: ["game/pietinement-action.test.ts"],
+  },
+  {
     type: "capacite",
     theme: "Remontée X",
     regles: [
@@ -119,7 +139,9 @@ export const PRECISIONS: Precision[] = [
     type: "capacite",
     theme: "Apprentissage X",
     regles: [
-      "Apprentissage X retire de votre main une action de coût imprimé ≤ X et l'unité la mémorise ; une action plus chère ne peut pas être apprise.",
+      "Apprentissage X retire de votre main une action de coût ≤ X et l'unité la mémorise ; une action plus chère ne peut pas être apprise.",
+      "Le coût comparé à X est celui que l'action affiche dans votre main au moment de l'apprentissage, réductions comprises (Canalisation, Concentration) : une action de coût 3 ramenée à 2 peut être apprise par Apprentissage 2.",
+      "Ce coût n'est jugé qu'une fois : l'action reste mémorisée même si la réduction disparaît ensuite.",
       "Sans X sur la carte, n'importe quelle action peut être apprise, quel que soit son coût.",
       "Si vous n'avez en main aucune action apprenable, rien ne se passe.",
       "Une unité n'apprend qu'UNE action, définitivement : un nouveau déclenchement d'Apprentissage ne remplace pas l'action déjà mémorisée.",

@@ -436,6 +436,23 @@ function withComposedMode<T>(mode: import("./types").KeywordMode | undefined, fn
 // résolution, comme `spellPierces` pour Précision. Un drapeau module est
 // nécessaire car les résolveurs de dégâts de sort passent le HÉROS lanceur en
 // source — impossible d'y retrouver la carte qui portait le mot-clé.
+// Piétinement porté par une ACTION : modificateur GLOBAL de sa résolution,
+// comme Touché mortel. On retient l'id du LANCEUR (null = inactif) : le surplus
+// des dégâts que l'action inflige à une unité ENNEMIE passe au héros de cette
+// unité (cf. dealDamageToCreature). Ré-entrant : une action imbriquée pose le
+// sien et restaure celui-ci en sortant.
+let trampleSpellCasterId: string | null = null;
+function withTrampleSpell<T>(casterId: string | null, fn: () => T): T {
+  const prev = trampleSpellCasterId;
+  trampleSpellCasterId = casterId;
+  try { return fn(); } finally { trampleSpellCasterId = prev; }
+}
+/** L'action porte-t-elle Piétinement (forme propre, pas un don à une unité) ? */
+function cardHasSpellTrample(card: Card): boolean {
+  return card.card_type === "spell"
+    && getCapabilities(card).some((c) => c.abilityId === "pietinement" && c.effectKind !== "grant");
+}
+
 let lethalSpellActive = false;
 function withLethalSpell<T>(active: boolean, fn: () => T): T {
   const prev = lethalSpellActive;
@@ -541,6 +558,7 @@ function interrompreSurBlessure(): void {
     withTempo(0, () =>
     withWrathThreshold(0, () =>
     withLethalSpell(false, () =>
+    withTrampleSpell(null, () =>
     withComposedMode(undefined, () => {
       checkWoundTriggers(state, 1);
       if ((state.effectStack?.length ?? 0) === 0) return;
@@ -551,7 +569,7 @@ function interrompreSurBlessure(): void {
       // Frontière pour l'ÉCRAN : la réponse se joue AVANT les gouttes restantes
       // (sans elle, réponse et gouttes suivantes partaient dans la même vague).
       markAnimationCheckpoint("effet");
-    }))))));
+    })))))));
   } finally {
     interruptionBlessure--;
     porteeEnCours = porteePrev;
@@ -7914,6 +7932,7 @@ function resolveSpellCardCorps(
   // bonus de celui qui l'a lancé.
   withTempo(tempoAmount, () =>
   withWrathThreshold(wrath, () =>
+  withTrampleSpell(cardHasSpellTrample(card) ? caster.id : null, () =>
   withLethalSpell(cardHasLethalTouch(card), () => {
     // ORDRE D'AUTEUR (composed-position.ts) : un effet composé positionné
     // devant l'élément `p` de la liste d'auteur se résout juste avant lui ;
@@ -7985,7 +8004,7 @@ function resolveSpellCardCorps(
     }
 
     recalculateAuras(caster, opponent);
-  })))));
+  }))))));
   return ctx;
 }
 
@@ -8329,6 +8348,12 @@ function resolveSpellKeywords(
         // que Remontée la renvoie dans la BONNE main (cf. version créature).
         dominated.trueOwnerId = proprietaireApresVol(dominated, ctx.caster, ctx.opponent);
         ctx.caster.board.push(dominated);
+        break;
+      }
+      case "pietinement": {
+        // Marqueur, comme Touché mortel : aucun effet ni cible propres. Sa
+        // présence a été captée en amont (withTrampleSpell) ; le report du
+        // surplus se fait dans dealDamageToCreature.
         break;
       }
       case "touche_mortel": {
@@ -10228,12 +10253,31 @@ function resolveBoomerang(player: PlayerState, spell: CardInstance): void {
  *  picker côté client et du tirage au sort côté moteur : deux listes séparées
  *  finiraient par diverger, et le joueur désignerait alors un sort que le
  *  moteur ne connaît pas. */
-export function handSpellsFor(player: PlayerState, maxCost?: number): CardInstance[] {
-  return player.hand.filter(c => c.card.card_type === "spell" && respecteCoutMax(c.card, maxCost));
+export function handSpellsFor(
+  player: PlayerState,
+  maxCost?: number,
+  // L'apprenante encore EN MAIN (picker ouvert avant de la poser) : le moteur,
+  // lui, jugera une fois qu'elle sera en jeu. Si elle porte elle-même
+  // Canalisation, l'offre doit déjà la compter — sinon le joueur ne se verrait
+  // pas proposer une action que le moteur accepterait.
+  arrivante?: CardInstance,
+): CardInstance[] {
+  // RÈGLE DU COÛT AFFICHÉ (arbitrage de l'auteur, 2026-12-14) : un plafond de
+  // coût se juge sur le coût que la carte affiche LÀ OÙ ELLE SE TROUVE. En
+  // main, c'est le coût réduit (Concentration, Canalisation) — celui que le
+  // joueur lit et paierait. Partout ailleurs (cimetière, deck, plateau,
+  // viviers), aucune réduction ne s'applique : `respecteCoutMax` y lit le coût
+  // imprimé. Jugé UNE fois, à l'apprentissage ; rien n'est revérifié ensuite.
+  const vu = arrivante && !player.board.includes(arrivante)
+    ? { ...player, board: [...player.board, arrivante] }
+    : player;
+  return player.hand.filter(c => c.card.card_type === "spell"
+    && respecteCoutMax({ mana_cost: effectiveManaCost(c, vu) }, maxCost));
 }
 
 /** APPRENTISSAGE X — coût imprimé maximal du sort apprenable ; 0 ⇒ tout coût
- *  (convention `coutLibre`). Lu sur N'IMPORTE QUELLE capacité Apprentissage de
+ *  (convention `coutLibre`), comparé au coût AFFICHÉ en main (cf.
+ *  `handSpellsFor`). Lu sur N'IMPORTE QUELLE capacité Apprentissage de
  *  la carte, quel que soit son déclencheur : une créature n'en porte qu'une, et
  *  le store doit lire le même X que le moteur sans connaître le mode qui a
  *  déclenché l'apprentissage. Repli sur un X conféré (`grantedKeywordX`). */
@@ -10717,6 +10761,7 @@ function dealDamageToCreature(
   }
 
   if (damage <= 0) return;
+  const pvAvantCoup = creature.currentHealth;
   creature.currentHealth -= damage;
   dernierDegatNet = damage;
   damageLedgerSink.push({ targetInstanceId: creature.instanceId, amount: damage });
@@ -10732,6 +10777,21 @@ function dealDamageToCreature(
   // donc sans mort : il faut avoir été RÉELLEMENT blessé.
   if (creature.currentHealth > 0 && isLethalTouch(source, isSpellDamage)) {
     creature.currentHealth = 0;
+  }
+
+  // PIÉTINEMENT porté par une ACTION : le surplus (au-delà des PV restants de
+  // l'unité) passe au héros de celle-ci. Même règle qu'en combat — dégâts NETS
+  // (un Bouclier qui absorbe tout est sorti plus haut : pas de surplus), et
+  // rien sur une unité déjà à terre. Unités ENNEMIES du lanceur seulement : une
+  // action qui frappe les deux camps ne blesse pas son propre héros. Vrais
+  // dégâts d'action uniquement (même garde que Transcendance), donc pas un
+  // râle d'agonie parti pendant la résolution.
+  if (trampleSpellCasterId != null && (fromSpell ?? isSpellDamage) && pvAvantCoup > 0 && creature.currentHealth < 0) {
+    const proprietaire = currentBoardPlayers.find(p => p.board.includes(creature));
+    if (proprietaire && proprietaire.id !== trampleSpellCasterId) {
+      noterDeclenchement("pietinement", `s:${trampleSpellCasterId}`);
+      dealDamageToHero(proprietaire.hero, -creature.currentHealth);
+    }
   }
 
   // PARALYSIE : « les unités qu'elle blesse » — TOUS les dégâts infligés par une
@@ -14705,6 +14765,7 @@ export function applyAction(state: GameState, action: GameAction): GameState {
   enterrementSink = [];
   eclosionSink = [];
   lethalSpellActive = false;
+  trampleSpellCasterId = null;
   woundSink = [];
   reponseBlessureEnCours = 0;
   damageOriginCtx = null;
