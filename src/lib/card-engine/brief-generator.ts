@@ -430,7 +430,6 @@ function garantirEffetPrincipal(c: PlannedCard, exclues: Set<string>, rng: Rng):
   const aDegats = c.abilities.some((id) => SORTS_DE_DEGATS.has(id));
   const veutDegats = c.abilities.some((id) => MODIFICATEURS_DE_DEGATS.has(id)) && !aDegats;
   if (!veutDegats && c.abilities.some(estEffetPrincipal)) return;
-  const fac = FACTIONS[c.faction];
   const dispo = Object.values(ABILITIES)
     .filter((a) => sortGenerable(a.id) && estEffetPrincipal(a.id) && !exclues.has(a.id) && !c.abilities.includes(a.id))
     .filter((a) => !veutDegats || SORTS_DE_DEGATS.has(a.id));
