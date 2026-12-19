@@ -89,6 +89,7 @@ export const RACE_FORMS_FR: Record<string, Inflected> = {
   "Dragons": { def: "le Dragon", bare: "Dragon", de: "du Dragon", one: "un Dragon", all: "tous les Dragons", upto: "jusqu'à {n} Dragons" },
   // Élision devant la voyelle : « l'Éléphant », « de l'Éléphant ».
   "Éléphants": { def: "l'Éléphant", bare: "Éléphant", de: "de l'Éléphant", one: "un Éléphant", all: "tous les Éléphants", upto: "jusqu'à {n} Éléphants" },
+  "Potions": { def: "la Potion", bare: "Potion", de: "de la Potion", one: "une Potion", all: "toutes les Potions", upto: "jusqu'à {n} Potions" },
   "Chiens": { def: "le Chien", bare: "Chien", de: "du Chien", one: "un Chien", all: "tous les Chiens", upto: "jusqu'à {n} Chiens" },
   // Invariable.
   "Phoenix": { def: "le Phoenix", bare: "Phoenix", de: "du Phoenix", one: "un Phoenix", all: "tous les Phoenix", upto: "jusqu'à {n} Phoenix" },

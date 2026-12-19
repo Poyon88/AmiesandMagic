@@ -15,7 +15,7 @@ import { deriveCapabilities } from "@/lib/game/capability-adapter";
 import { buildKeywordInstances, FORGE_TO_GAME_KEYWORD } from "@/lib/card-forge/keyword-instances";
 import {
   CURATED_KEYWORD_MODES, FACTIONS, KEYWORDS, MANA_WEIGHTS, MANA_WEIGHTS_BY_RARITY,
-  deriveRaceForClan, getClanNamesForRace, getRacesForClan,
+  RACES_ACTIONS_SEULEMENT, deriveRaceForClan, getClanNamesForRace, getFactionForRace, getRacesForClan,
 } from "./constants";
 import { getAvailableKeywords, getStatWeights, POIDS_HORS_PROFIL, resserrerProfil } from "./generator";
 import { regleRace } from "./race-abilities";
@@ -225,6 +225,10 @@ export function planBatch(brief: CardBrief, rng: Rng): BatchPlan {
   // Races : celles du brief, sinon celles de la faction (hors Bâtiments, jamais générés).
   const racesPossibles = (brief.races.length ? brief.races : fac.races).filter((r) => r !== "Bâtiments");
   const racesLot = racesPossibles.length ? shuffle(Array.from({ length: n }, (_, i) => racesPossibles[i % racesPossibles.length]), rng) : [];
+  // Races d'actions (Potions) : jamais sur une Unité. L'Unité tombée sur l'une
+  // d'elles reprend une autre race du lot ; s'il n'y en a pas, elle reste sans race.
+  const racesUnites = racesPossibles.filter((r) => !RACES_ACTIONS_SEULEMENT.includes(r));
+  let unitesSansRace = 0;
 
   const cards: PlannedCard[] = [];
   for (let i = 0; i < n; i++) {
@@ -233,6 +237,10 @@ export function planBatch(brief: CardBrief, rng: Rng): BatchPlan {
     let mana = manas?.[i] ?? piocheMana(rarity, brief, rng);
     mana = Math.max(brief.constraints.minMana ?? 1, Math.min(brief.constraints.maxMana ?? 10, mana));
     let race: string | null = racesLot[i] ?? null;
+    if (type === "Unité" && race && RACES_ACTIONS_SEULEMENT.includes(race)) {
+      race = racesUnites.length ? racesUnites[Math.floor(rng() * racesUnites.length)] : null;
+      if (!race) unitesSansRace++;
+    }
     let clan: string | null = null;
     // Clan : parmi ceux du brief compatibles avec la race, sinon au hasard parmi ceux de la race.
     const clansRace = race ? getClanNamesForRace(brief.faction, race) : [];
@@ -246,6 +254,8 @@ export function planBatch(brief: CardBrief, rng: Rng): BatchPlan {
       gender: type === "Unité" ? GENRE[genres[iGenre++] ?? "O"] : "neutre", abilities: [], locked: [], modes: {}, cost: null, composes: [],
     });
   }
+
+  if (unitesSansRace) warnings.push(`${unitesSansRace} Unité(s) sans race : ${RACES_ACTIONS_SEULEMENT.join(", ")} ne se génère(nt) qu'en Action.`);
 
   // Emplacements de capacités, puis obligatoires de race (Unités).
   const exclues = new Set(brief.constraints.excludedAbilities ?? []);
@@ -424,8 +434,23 @@ function garantirEffetPrincipal(c: PlannedCard, exclues: Set<string>, rng: Rng):
   const dispo = Object.values(ABILITIES)
     .filter((a) => sortGenerable(a.id) && estEffetPrincipal(a.id) && !exclues.has(a.id) && !c.abilities.includes(a.id))
     .filter((a) => !veutDegats || SORTS_DE_DEGATS.has(a.id));
-  const id = pickWeighted(dispo, (a) => fac.likelyKeywords[a.creature?.label ?? a.label] ?? 0.12, rng)?.id;
+  const id = pickWeighted(dispo, (a) => poidsAction(c, a.creature?.label ?? a.label) ?? 0.12, rng)?.id;
   if (id) c.abilities.unshift(id);
+}
+
+/** Poids d'une capacité de sort pour une Action : profil d'actions de la race
+ *  (`actionKeywords`, ex. Potions), puis ombrelle de faction — qui ne compte
+ *  qu'à moitié quand la race a son propre profil, comme pour les Unités. Sans
+ *  profil d'actions de race, c'est exactement l'ombrelle d'avant. */
+export function poidsAction(c: Pick<PlannedCard, "faction" | "race">, label: string): number | undefined {
+  const fac = FACTIONS[c.faction];
+  // Le profil d'actions suit la race hors de sa faction (une Potion posée dans
+  // un lot elfe reste une potion) : faction de la carte, sinon faction d'origine.
+  const propre = c.race
+    ? fac?.raceProfiles?.[c.race]?.actionKeywords ?? FACTIONS[getFactionForRace(c.race) ?? ""]?.raceProfiles?.[c.race]?.actionKeywords
+    : undefined;
+  const ombrelle = fac?.likelyKeywords[label];
+  return propre?.[label] ?? (ombrelle !== undefined && propre ? ombrelle * 0.5 : ombrelle);
 }
 
 function tirerComplement(c: PlannedCard, exclues: Set<string>, rng: Rng): string | null {
@@ -443,7 +468,7 @@ function tirerComplement(c: PlannedCard, exclues: Set<string>, rng: Rng): string
     .filter((a) => sortGenerable(a.id) && !exclues.has(a.id) && !c.abilities.includes(a.id))
     .filter((a) => (MODIFICATEURS_DE_DEGATS.has(a.id) ? aDegats : META_DE_SORT.has(a.id) ? c.abilities.length > 0 : true))
     .filter((a) => !fac.forbiddenKeywords.includes(a.creature?.label ?? a.label));
-  const profil = (a: (typeof dispo)[number]) => fac.likelyKeywords[a.creature?.label ?? a.label];
+  const profil = (a: (typeof dispo)[number]) => poidsAction(c, a.creature?.label ?? a.label);
   const ponderes = resserrerProfil(
     dispo.map((a) => ({ a, w: profil(a) ?? POIDS_HORS_PROFIL, profiled: profil(a) !== undefined })),
     (x) => x.w, (x) => x.profiled, (x, w) => ({ ...x, w }),
@@ -506,7 +531,7 @@ export function affinite(c: PlannedCard, id: string): number {
     return !k ? 0 : k.profiled ? k.weight : POIDS_HORS_PROFIL;
   }
   const a = ABILITIES[id];
-  return FACTIONS[c.faction]?.likelyKeywords[a?.creature?.label ?? a?.label ?? ""] ?? POIDS_HORS_PROFIL;
+  return poidsAction(c, a?.creature?.label ?? a?.label ?? "") ?? POIDS_HORS_PROFIL;
 }
 
 // ─── Équilibrage au barème ──────────────────────────────────────────────────

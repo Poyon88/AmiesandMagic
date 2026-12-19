@@ -1,4 +1,5 @@
 import { ABILITIES } from "@/lib/game/abilities";
+import { RACES_HORS_QUOTA_MERCENAIRES } from "@/lib/card-engine/constants";
 import { CAPABILITY_LIMIT_EXEMPT, CAPABILITY_LIMIT_OVERRIDES, DECK_SIZE, MAX_SAME_CAPABILITY } from "@/lib/game/constants";
 import type { Chapitre } from "../livret";
 
@@ -23,7 +24,7 @@ export const decksEtFormats: Chapitre = {
 **Un deck contient exactement ${DECK_SIZE} cartes.**
 - Une seule faction principale par deck.
 - Un seul clan : c'est lui qui définit le style de jeu.
-- Jusqu'à 4 cartes Mercenaires (sans clan ni allégeance, elles s'ajoutent à n'importe quel deck).
+- Jusqu'à 4 cartes Mercenaires (sans clan ni allégeance, elles s'ajoutent à n'importe quel deck). Les cartes de race ${RACES_HORS_QUOTA_MERCENAIRES.join(", ")} sont des Mercenaires mais ne comptent pas dans cette limite.
 - On ne mélange pas une faction bonne et une faction maléfique.
 - Répartition par rareté : 2 Uniques, 4 Épiques, 6 Rares, 8 Peu Communes, 30 Communes.
 - Copies : 1 exemplaire par carte non commune, 3 exemplaires par Commune.

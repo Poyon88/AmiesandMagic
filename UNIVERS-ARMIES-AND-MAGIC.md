@@ -129,7 +129,7 @@ Chaque faction a un **nom de code interne** (utilisé en base et dans le moteur,
 - **Pouvoirs interdits** : Loyauté, Commandement, Bouclier, Pillage X.
 
 ### 3.8 💰 Mercenaires — *Spéciale (jouables partout)*
-- **Races** : Géants · Ogres · Dragons · Chiens · Phoenix · Anges · Ours · Loups · Fauves
+- **Races** : Géants · Ogres · Dragons · Chiens · Phoenix · Anges · Ours · Loups · Fauves · **Potions** *(actions seulement, hors quota Mercenaires — ajoutée le 2026-12-19)*
 - **Clans** : aucun *(reste sans clan — à confirmer)*
 - **Philosophie** : Soldats de fortune sans allégeance, disponibles pour **tous** les decks (dans la limite du quota Mercenaires). Chaque race a un profil marqué (voir §4). Poids stats : équilibré (1.05 / 1.05). L'alignement se choisit carte par carte (`card_alignment`).
 - **Pouvoirs privilégiés (niveau faction)** : Mimique (0.40), Métamorphose (0.40), Traque (0.40), Première Frappe (0.40), Précision (0.35), Bravoure (0.30), Esquive (0.30), Gloire +X/+Y (0.30), Fureur (0.25), Bouclier (0.25), Combustion (0.25), Vol (0.15).
@@ -182,6 +182,7 @@ Certaines factions différencient leurs races par un profil de pouvoirs propre (
 | Mercenaires | **Ours** | 1.20 / 1.25 | Provocation (0.55), Gloire +X/+Y (0.50), Résistance X (0.45), Lycanthropie X (0.45), Fureur (0.40), Régénération (0.35) |
 | Mercenaires | **Loups** | 1.15 / 0.90 | Traque (0.60), Raid (0.55), Instinct de meute X (0.50), Lycanthropie X (0.45), Esquive (0.40), Gloire +X/+Y (0.35) |
 | Mercenaires | **Fauves** | 1.20 / 0.95 | Traque (0.65), Esquive (0.55), Première Frappe (0.50), Précision (0.45), Bravoure (0.40), Gloire +X/+Y (0.35), Raid (0.30), Invisible (0.25) |
+| Mercenaires | **Potions** *(actions seulement)* | — | Guérison X (0.60), Bénédiction (0.55), Renforcement +X/+Y (0.55), Affaiblissement -X/-Y (0.50), Déferlement X (0.50), Tempête X (0.45), Peste (0.40), Poison (0.40), Silence (0.40), Afflux X (0.40), Malédiction X (0.35), Entrave X (0.35) |
 | Légions du Chaos | **Démons** | 1.35 / 0.80 | Fureur (0.65), Sacrifice (0.55), Terreur (0.50), Persécution X (0.45), Ombre (0.45), Carnage X (0.40), Vol (0.30) |
 | Légions du Chaos | **Rejetons du Néant** *(Princes des Abîmes)* | *corps du clan (1.35 / 0.80)* | Éthérée (0.55), Esquive (0.50), Dédoublement (0.45), Profanation X (0.45), Silence (0.40), Nécrophagie (0.35) — ni Vol ni Armure |
 | Légions du Chaos | **Bêtes Abyssales** *(Princes des Abîmes)* | *corps du clan (1.35 / 0.80)* | Piétinement (0.60), Dévoration (0.50), Régénération X (0.45), Résistance X (0.40), Instinct de meute X (0.40), Double Attaque (0.35) — ni Vol ni Esquive |

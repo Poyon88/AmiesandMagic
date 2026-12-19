@@ -232,7 +232,12 @@ export const FACTIONS: Record<string, {
   // Une race logée dans un clan qui déclare les siens ne peut donc pas peser sur
   // les stats — poser un gabarit ici le rendrait mort-né sans le moindre
   // avertissement. L'omettre est la façon de le DIRE (cf. les Nagas).
-  raceProfiles?: Record<string, { statWeights?: { atk: number; def: number }; likelyKeywords?: Record<string, number> }>;
+  //
+  // `actionKeywords` : poids des capacités de SORT pour les Actions de cette
+  // race, par libellé (comme `likelyKeywords`). `likelyKeywords` ne pèse que sur
+  // les Unités ; une Action ne voyait jusqu'ici que l'ombrelle de faction. Seules
+  // les races qui le déclarent changent de tirage (les Potions, 2026-12-19).
+  raceProfiles?: Record<string, { statWeights?: { atk: number; def: number }; likelyKeywords?: Record<string, number>; actionKeywords?: Record<string, number> }>;
   // Per-clan tuning, same shape as raceProfiles. Used by factions whose
   // playstyle differentiation lives on the clan rather than the race (the
   // Élémentaires: one race "Élémentaire", four elemental clans). The
@@ -780,7 +785,7 @@ export const FACTIONS: Record<string, {
   Mercenaires: {
     displayName: "Mercenaires",
     color: "#8B8B00", accent: "#D4D400", emoji: "💰", bg: "#1a1a08", alignment: "spéciale",
-    races: ["Ogres", "Dragons", "Chiens", "Phoenix", "Anges", "Ours", "Loups", "Fauves", "Éléphants"],
+    races: ["Ogres", "Dragons", "Chiens", "Phoenix", "Anges", "Ours", "Loups", "Fauves", "Éléphants", "Potions"],
     statWeights: { atk: 1.05, def: 1.05 },
     guaranteedKeywords: [],
     likelyKeywords: { "Traque": 0.40, "Première Frappe": 0.40, "Précision": 0.35, "Esquive": 0.30, "Gloire +X/+Y": 0.30, "Bouclier": 0.25, "Fureur": 0.25, "Vol": 0.15,
@@ -796,6 +801,23 @@ export const FACTIONS: Record<string, {
       "Ours": { statWeights: { atk: 1.20, def: 1.25 }, likelyKeywords: { "Provocation": 0.55, "Gloire +X/+Y": 0.50, "Résistance X": 0.45, "Fureur": 0.40, "Régénération X": 0.35, "Lycanthropie X": 0.45 } },
       "Loups": { statWeights: { atk: 1.15, def: 0.90 }, likelyKeywords: { "Traque": 0.60, "Raid": 0.55, "Instinct de meute X": 0.50, "Esquive": 0.40, "Gloire +X/+Y": 0.35, "Lycanthropie X": 0.45 } },
       "Fauves": { statWeights: { atk: 1.20, def: 0.95 }, likelyKeywords: { "Traque": 0.65, "Esquive": 0.55, "Première Frappe": 0.50, "Précision": 0.45, "Bravoure": 0.40, "Gloire +X/+Y": 0.35, "Raid": 0.30, "Invisible": 0.25 } },
+      // Potions (2026-12-19) : la seule race d'ACTIONS. Chaque carte est l'effet
+      // d'une potion magique — on ne la génère jamais en Unité (cf.
+      // RACES_ACTIONS_SEULEMENT), d'où ni `statWeights` ni `likelyKeywords`.
+      // Hors quota Mercenaires (cf. RACES_HORS_QUOTA_MERCENAIRES).
+      //
+      // Quatre registres : le soin (Guérison, Bénédiction, Renforcement), le
+      // poison et les maléfices (Affaiblissement, Peste, Poison, Malédiction),
+      // la transformation (Silence qui dissout, Entrave qui pétrifie, Afflux,
+      // la potion de mana) et la fiole qui éclate (Déferlement, Tempête). Aucun
+      // sort de métamorphose n'est tirable par le générateur : Mimique et
+      // Métamorphose restent à poser à la main dans la forge.
+      "Potions": { actionKeywords: {
+        "Guérison X": 0.60, "Bénédiction": 0.55, "Renforcement +X/+Y": 0.55,
+        "Affaiblissement -X/-Y": 0.50, "Peste": 0.40, "Poison": 0.40, "Malédiction X": 0.35,
+        "Silence": 0.40, "Entrave X": 0.35, "Afflux X": 0.40,
+        "Déferlement X": 0.50, "Tempête X": 0.45,
+      } },
     },
   },
   "Morts-Vivants": {
@@ -1056,6 +1078,22 @@ export function getAssignableRaces(factionId: string | null | undefined): string
  *  ne les produit donc jamais : elles ne s'attribuent qu'à la main (forge,
  *  éditeur). Bâtiments (2026-09-27) : portes, murailles, tours… */
 export const RACES_SANS_FACTION: readonly string[] = ["Bâtiments"];
+
+/** Races dont le générateur ne fait QUE des Actions (jamais d'Unité). Potions
+ *  (2026-12-19) : chaque carte symbolise l'effet d'une potion magique. La forge
+ *  reste libre : un auteur peut poser la race à la main sur un autre type. */
+export const RACES_ACTIONS_SEULEMENT: readonly string[] = ["Potions"];
+
+/** Races de Mercenaires qui ne comptent PAS dans la limite de Mercenaires par
+ *  deck. Potions (2026-12-19), sur décision de l'auteur. */
+export const RACES_HORS_QUOTA_MERCENAIRES: readonly string[] = ["Potions"];
+
+/** La carte compte-t-elle dans la limite de Mercenaires du deck ? Une carte
+ *  bi-race est hors quota dès que l'une de ses races l'est. */
+export function compteCommeMercenaire(card: { faction?: string | null; race?: string | null; race2?: string | null }): boolean {
+  if (card.faction !== "Mercenaires") return false;
+  return ![card.race, card.race2].some((r) => !!r && RACES_HORS_QUOTA_MERCENAIRES.includes(r));
+}
 
 /** TOUTES les races connues : celles des factions, plus les races sans faction.
  *  Source unique des listes « toutes les races » (filtres, sélecteurs). */

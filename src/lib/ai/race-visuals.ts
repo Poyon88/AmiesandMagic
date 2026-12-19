@@ -54,6 +54,8 @@ export const RACE_VISUALS: Record<string, string> = {
   "Anges": "celestial angelic being with luminous feathered wings, halo of light, ethereal beauty",
   "Ours": "massive bear, thick fur, powerful claws, intimidating presence",
   "Loups": "fierce dire wolf, larger than normal, piercing eyes, thick fur, pack hunter",
+  // Potions : une race d'ACTIONS — le sujet est la fiole et son effet, pas un personnage.
+  "Potions": "magical potion in a hand-blown glass flask or vial, glowing liquid, swirling alchemical vapour, cork stopper and wax seal, its magical effect visibly unfolding",
   // Orcs
   "Orcs": "green-skinned muscular orc, tusks, scarred face, savage and menacing",
   "Gobelins": "small green goblin, pointy ears, sharp teeth, sneaky and mischievous",

@@ -1441,6 +1441,7 @@
       "Loups": "Loups",
       "Fauves": "Fauves",
       "Éléphants": "Éléphants",
+      "Potions": "Potions",
       "Squelettes": "Squelettes",
       "Zombies": "Zombies",
       "Ghoules": "Ghoules",
@@ -1829,6 +1830,14 @@
         "one": "un Éléphant",
         "all": "tous les Éléphants",
         "upto": "jusqu'à {n} Éléphants"
+      },
+      "Potions": {
+        "def": "la Potion",
+        "bare": "Potion",
+        "de": "de la Potion",
+        "one": "une Potion",
+        "all": "toutes les Potions",
+        "upto": "jusqu'à {n} Potions"
       },
       "Chiens": {
         "def": "le Chien",

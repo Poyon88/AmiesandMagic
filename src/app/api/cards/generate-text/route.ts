@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { FACTIONS } from '@/lib/card-engine/constants';
+import { FACTIONS, RACES_ACTIONS_SEULEMENT } from '@/lib/card-engine/constants';
 import { volParMonture } from '@/lib/card-engine/race-abilities';
 import { requireAdmin } from '@/lib/admin/requireAdmin';
 import { formatStyleGuideForPrompt, loadStyleGuide } from '@/lib/ai/style-guide';
@@ -149,8 +149,15 @@ export async function POST(request: Request) {
   // prompt la contient deux fois.
   const racePrefixee = !!(visualKey && raceVisualDescriptions[visualKey]);
 
+  // Race d'actions (Potions) : la carte n'est pas un personnage mais l'effet
+  // d'un objet magique — les consignes « tout personnage montré est un(e)… »
+  // n'y ont pas de sens.
+  const raceObjet = !!raceId && RACES_ACTIONS_SEULEMENT.includes(raceId);
+
   // Build prompt with race as the PRIMARY subject when specified
-  const creatureSubject = raceId
+  const creatureSubject = raceObjet
+    ? `Cette carte est une ${raceId === 'Potions' ? 'potion magique' : raceId} (apparence : ${raceVisualDesc}). Son nom désigne la potion, son texte et son illustration montrent la fiole et l'effet qu'elle produit. La faction ${factionId} donne le thème/ambiance.`
+    : raceId
     ? `Cette carte appartient à la race ${raceId} (apparence : ${raceVisualDesc}). La faction ${factionId} donne le thème/ambiance mais tout personnage montré est un(e) ${raceId}, PAS un(e) ${fac?.races?.[0] || factionId}.`
     : `Cette carte appartient à la faction ${factionId} (${facDesc}).`;
 
@@ -164,7 +171,7 @@ SUJET PRINCIPAL — ${creatureSubject}
 ${existingName ? `Le nom "${existingName}" est déjà choisi — garde-le tel quel.` : ''}
 ${existingAbility ? `La capacité est déjà définie — garde-la telle quelle.` : ''}
 Pour le champ "illustrationPrompt" :
-${raceId ? `- La race est NON NÉGOCIABLE : tout personnage montré est un(e) ${raceId} (${raceVisualDesc}) ; ne dessine JAMAIS un membre d'une autre race (pas de hobbit si la race est Hommes-Arbres, pas d'elfe si la race est Aigles Géants).
+${raceObjet ? `- Le SUJET est la potion et son effet (${raceVisualDesc}) : la fiole est toujours visible ; un personnage qui la boit, la lance ou en subit l'effet est permis, de n'importe quelle race.` : raceId ? `- La race est NON NÉGOCIABLE : tout personnage montré est un(e) ${raceId} (${raceVisualDesc}) ; ne dessine JAMAIS un membre d'une autre race (pas de hobbit si la race est Hommes-Arbres, pas d'elfe si la race est Aigles Géants).
 - En revanche le RÔLE, la tenue, l'âge, l'attitude et l'équipement sont LIBRES : une race n'est pas « un guerrier en armure ». ${gear ? `Équipement habituel (une piste parmi d'autres, pas une obligation) : ${gear}.` : ''}${racePrefixee && (subjectKind === 'membre' || subjectKind === 'groupe') ? `
 - NE RECOPIE PAS la description d'apparence de la race : elle est ajoutée automatiquement en tête du prompt. Commence directement par ${subjectKind === 'membre' ? 'le sujet précis, la pose, l\'action et la scène' : 'la scène, ses sujets et ce qui s\'y passe'}.` : ''}` : `- Base l'apparence sur la faction ${factionId} : ${facDesc}.`}
 - ${consigneEchelle(echelle)} Écris cette échelle explicitement en tête du prompt, en anglais. Si la charte demande un « sujet principal » ou une « silhouette » nets et lisibles, cela vaut aussi pour un groupe, une foule ou un lieu : l'échelle imposée prime.

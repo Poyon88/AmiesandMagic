@@ -225,7 +225,7 @@ Quand un coût demande de désigner des cartes ou des unités, le joueur le fait
 **Un deck contient exactement 50 cartes.**
 - Une seule faction principale par deck.
 - Un seul clan : c'est lui qui définit le style de jeu.
-- Jusqu'à 4 cartes Mercenaires (sans clan ni allégeance, elles s'ajoutent à n'importe quel deck).
+- Jusqu'à 4 cartes Mercenaires (sans clan ni allégeance, elles s'ajoutent à n'importe quel deck). Les cartes de race Potions sont des Mercenaires mais ne comptent pas dans cette limite.
 - On ne mélange pas une faction bonne et une faction maléfique.
 - Répartition par rareté : 2 Uniques, 4 Épiques, 6 Rares, 8 Peu Communes, 30 Communes.
 - Copies : 1 exemplaire par carte non commune, 3 exemplaires par Commune.
@@ -1271,7 +1271,7 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - **Les Royaumes Libres** (neutre) — races : Humains, Griffons, Faucons, Pégases, Sphinx, Yétis — clans : Le Royaume du Nord, L'Ordre de l'Aube, Les Guerrières du Vent, La Sublime Porte
 - **La Meute** (neutre) — races : Hommes-Loups, Hommes-Ours, Hommes-Félins, Centaures, Mimis, Hommes-Chiens, Hommes-Renards, Hommes-Cerfs, Hommes-Singes, Hommes-Poissons, Hommes-Oiseaux, Insectes — clans : Les Seigneurs Fauves, Les Enfants de la Lune, Le Pacte des Griffes, La Harde Sauvage, La Forêt Enchantée
 - **Les Primordiaux** (neutre) — races : Élémentaire, Ondins, Sirènes, Léviathans, Cristallins, Troglodytes, Bêtes Chtoniennes, Salamandres, Sylphes, Néphélides — clans : La Colère des Flammes, Le Socle du Monde, La Vague Sans Fin, Le Souffle des Cimes
-- **Mercenaires** (spéciale) — races : Ogres, Dragons, Chiens, Phoenix, Anges, Ours, Loups, Fauves, Éléphants
+- **Mercenaires** (spéciale) — races : Ogres, Dragons, Chiens, Phoenix, Anges, Ours, Loups, Fauves, Éléphants, Potions
 - **La Nécropole** (maléfique) — races : Squelettes, Zombies, Ghoules, Spectres, Vampires, Lich, Banshees, Homuncules de Sang, Gargouilles, Dhampirs, Chiroptères, Momies, Chimères nécrotiques, Vermines mortuaires, Poltergeists, Dullahans, Sluaghs — clans : Les Rangs Silencieux, Le Voile Hurlant, La Cour Écarlate, Le Cénacle Nécromant
 - **Les Légions du Chaos** (maléfique) — races : Elfes Corrompus, Araignées Géantes, Démons, Rejetons du Néant, Bêtes Abyssales, Orcs, Gobelins, Trolls, Wargs, Guerriers du Chaos — clans : Les Cohortes Sanglantes, Les Princes des Abîmes, La Forêt Maudite, La Garde Noire
 

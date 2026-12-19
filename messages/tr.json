@@ -1439,6 +1439,7 @@
       "Loups": "Kurtlar",
       "Fauves": "Yırtıcılar",
       "Éléphants": "Filler",
+      "Potions": "İksirler",
       "Squelettes": "İskeletler",
       "Zombies": "Zombiler",
       "Ghoules": "Gulyabaniler",
@@ -1827,6 +1828,14 @@
         "one": "bir Fil",
         "all": "tüm Filler",
         "upto": "en fazla {n} Fil"
+      },
+      "Potions": {
+        "def": "İksir",
+        "bare": "İksir",
+        "de": "İksirin",
+        "one": "bir İksir",
+        "all": "tüm İksirler",
+        "upto": "en fazla {n} İksir"
       },
       "Chiens": {
         "def": "Köpek",

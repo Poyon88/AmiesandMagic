@@ -1439,6 +1439,7 @@
       "Loups": "狼",
       "Fauves": "猛獸",
       "Éléphants": "象",
+      "Potions": "藥水",
       "Squelettes": "骷髏",
       "Zombies": "殭屍",
       "Ghoules": "食屍鬼",
@@ -1827,6 +1828,14 @@
         "one": "一頭大象",
         "all": "所有大象",
         "upto": "最多 {n} 頭大象"
+      },
+      "Potions": {
+        "def": "藥水",
+        "bare": "藥水",
+        "de": "藥水的",
+        "one": "一瓶藥水",
+        "all": "所有藥水",
+        "upto": "最多 {n} 瓶藥水"
       },
       "Chiens": {
         "def": "犬",

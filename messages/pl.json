@@ -1439,6 +1439,7 @@
       "Loups": "Wilki",
       "Fauves": "Drapieżniki",
       "Éléphants": "Słonie",
+      "Potions": "Mikstury",
       "Squelettes": "Szkielety",
       "Zombies": "Zombie",
       "Ghoules": "Ghule",
@@ -1827,6 +1828,14 @@
         "one": "Słoń",
         "all": "wszystkie Słonie",
         "upto": "do {n} Słoni"
+      },
+      "Potions": {
+        "def": "Mikstura",
+        "bare": "Mikstura",
+        "de": "Mikstury",
+        "one": "Mikstura",
+        "all": "wszystkie Mikstury",
+        "upto": "do {n} Mikstur"
       },
       "Chiens": {
         "def": "Pies",

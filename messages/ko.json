@@ -1439,6 +1439,7 @@
       "Loups": "늑대",
       "Fauves": "맹수",
       "Éléphants": "코끼리",
+      "Potions": "물약",
       "Squelettes": "스켈레톤",
       "Zombies": "좀비",
       "Ghoules": "구울",
@@ -1827,6 +1828,14 @@
         "one": "코끼리 하나",
         "all": "모든 코끼리",
         "upto": "코끼리 최대 {n}마리"
+      },
+      "Potions": {
+        "def": "물약",
+        "bare": "물약",
+        "de": "물약의",
+        "one": "물약 하나",
+        "all": "모든 물약",
+        "upto": "물약 최대 {n}개"
       },
       "Chiens": {
         "def": "개",

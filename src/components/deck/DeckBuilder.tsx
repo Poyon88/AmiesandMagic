@@ -15,7 +15,7 @@ import { DECK_SIZE, CAPABILITY_LIMIT_EXEMPT, capabilityLimitFor } from "@/lib/ga
 import { ABILITIES } from "@/lib/game/abilities";
 import { namedCreatureCapabilityIds, creatureCapabilityCounts, capabilityLimitViolations, estAjoutableAuDeck, objetsDansLeDeck, statutPermetLeDeck, cartesIndisponiblesDansLeDeck } from "@/lib/game/deck-rules";
 import { CardStatusBadge } from "@/components/cards/CardStatusBadge";
-import { FACTIONS, ALIGNMENTS, getFactionForRace } from "@/lib/card-engine/constants";
+import { FACTIONS, ALIGNMENTS, compteCommeMercenaire, getFactionForRace } from "@/lib/card-engine/constants";
 import { useVocab } from "@/i18n/useVocab";
 import { useTriAlpha } from "@/i18n/useTriAlpha";
 import { useHeroText } from "@/i18n/useHeroText";
@@ -516,7 +516,8 @@ export default function DeckBuilder({
       if (card.faction) {
         allFactions.add(card.faction);
         if (card.faction === "Mercenaires") {
-          mercenairesCount += quantity;
+          // Les Potions sont hors quota (cf. RACES_HORS_QUOTA_MERCENAIRES).
+          if (compteCommeMercenaire(card)) mercenairesCount += quantity;
           if (card.card_alignment) alignmentSet.add(card.card_alignment as Alignment);
         } else {
           factionSet.add(card.faction);
@@ -662,7 +663,7 @@ export default function DeckBuilder({
     if (card.clan && card.faction !== "Mercenaires" && !deckStats.clans.has(card.clan) && deckStats.clans.size >= MAX_CLANS) return t("one_clan_only");
 
     // Mercenaires limit
-    if (card.faction === "Mercenaires" && deckStats.mercenairesCount >= deckStats.maxMercenaires) return t("max_mercenaires", { max: deckStats.maxMercenaires });
+    if (compteCommeMercenaire(card) && deckStats.mercenairesCount >= deckStats.maxMercenaires) return t("max_mercenaires", { max: deckStats.maxMercenaires });
 
     // Slot availability: check if there's a slot for this card's rarity (or higher)
     const cardRarIdx = rarityIndex(card.rarity || "Commune");

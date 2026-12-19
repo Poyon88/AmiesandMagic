@@ -1439,6 +1439,7 @@
       "Loups": "Lupi",
       "Fauves": "Fiere",
       "Éléphants": "Elefanti",
+      "Potions": "Pozioni",
       "Squelettes": "Scheletri",
       "Zombies": "Zombie",
       "Ghoules": "Ghoul",
@@ -1827,6 +1828,14 @@
         "one": "un Elefante",
         "all": "tutti gli Elefanti",
         "upto": "fino a {n} Elefanti"
+      },
+      "Potions": {
+        "def": "la Pozione",
+        "bare": "Pozione",
+        "de": "della Pozione",
+        "one": "una Pozione",
+        "all": "tutte le Pozioni",
+        "upto": "fino a {n} Pozioni"
       },
       "Chiens": {
         "def": "il Cane",
