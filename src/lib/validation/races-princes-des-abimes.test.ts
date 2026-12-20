@@ -57,7 +57,7 @@ describe("le clan GARDE ses stats", () => {
 describe("tables de pouvoirs", () => {
   it("le Rejeton du Néant est insaisissable, la Bête Abyssale écrase et engloutit", () => {
     expect(pouvoirs("Rejetons du Néant")).toEqual(expect.arrayContaining(["Éthérée", "Esquive", "Dédoublement"]));
-    expect(pouvoirs("Bêtes Abyssales")).toEqual(expect.arrayContaining(["Piétinement", "Dévoration", "Régénération X"]));
+    expect(pouvoirs("Bêtes Abyssales")).toEqual(expect.arrayContaining(["Piétinement", "Dévoration X", "Régénération X"]));
   });
 
   it("les deux tables ne se recoupent pas", () => {

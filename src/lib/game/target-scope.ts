@@ -320,7 +320,8 @@ export const CREATURE_SCOPE_DESC_FR: Record<string, string> = {
   malediction_any: "Maudit {cibles} : elles sont exilées à la fin du prochain tour adverse.",
   tactique: "Donne à {cibles} X capacités tirées au hasard parmi celles des créatures de même coût (un tirage par unité).",
   vampirisme: "Vole jusqu'à X PV à {cibles} et les ajoute aux PV de cette unité.",
-  devoration: "Détruit {cibles} ; cette unité gagne définitivement leur ATK et leurs PV.",
+  devoration: "Détruit {cibles} de coût ≤ X ; cette unité gagne définitivement leur ATK et leurs PV.",
+  devoration_any: "Détruit {cibles} ; cette unité gagne définitivement leur ATK et leurs PV.",
   // La source est exclue : « autres » le dit, {cibles} ne le dirait pas.
   sacrifice: "Détruisez toutes les autres unités alliées pour gagner leurs PV et leur ATK de manière permanente.",
   execution: "Détruit {cibles} de coût ≤ X, objets compris.",

@@ -1429,10 +1429,13 @@ export const ABILITIES: Record<string, AbilityDef> = {
     },
   },
   devoration: {
-    id: "devoration", label: "Dévoration", symbol: "🦷",
-    desc: "Détruit une unité ciblée ; cette créature gagne définitivement son ATK et ses PV.",
+    id: "devoration", label: "Dévoration X", symbol: "🦷",
+    desc: "Détruit une unité ciblée de coût ≤ X ; cette créature gagne définitivement son ATK et ses PV.",
     applicable_to: ["creature"],
-    creature: { cost: 22, costPerX: 0, se: 5.0, minTier: 3, scalable: false, zone: "Terrain" },
+    // X = coût maximum de CHAQUE unité dévorée (2026-12-20) ; vide ⇒ tout coût
+    // (cf. COUT_OPTIONNEL), compté X = 10 au barème : 13 + 9 × 1 = 22, l'ancien
+    // prix fixe. Les cartes d'avant le X restent donc sans plafond, au même prix.
+    creature: { cost: 13, costPerX: 1, se: 5.0, minTier: 3, scalable: true, zone: "Terrain" },
   },
   creuser: {
     id: "creuser", label: "Creuser X", symbol: "⛏️",
@@ -2423,6 +2426,8 @@ export const COUT_OPTIONNEL: Readonly<Record<string, "max" | "exact">> = {
   corruption: "max",
   execution: "max",
   retour_differe: "max",
+  // Dévoration X : plafond du coût de chaque unité dévorée.
+  devoration: "max",
   invocation: "exact",
   dechainement: "exact",
 };
@@ -2456,7 +2461,7 @@ export const CAPACITES_SYNERGISABLES: ReadonlySet<string> = new Set([
  *  créature (ou de l'objet) affectée. Source unique du moteur pour filtrer les
  *  cibles proposées et refuser une cible trop chère. */
 export const CAPACITES_A_COUT_MAX_CIBLE: ReadonlySet<string> = new Set([
-  "malediction", "domination", "corruption", "execution", "retour_differe",
+  "malediction", "domination", "corruption", "execution", "retour_differe", "devoration",
 ]);
 
 /** X = 1 MUET — capacités dont le X est un NOMBRE d'unités (et non un coût) :
@@ -2515,6 +2520,9 @@ export const DESC_COUT_LIBRE: Readonly<Record<string, { creature?: string; spell
   retour_differe: {
     creature: "Place l'unité ciblée sous le deck de son propriétaire.",
     spell: "Place l'unité ou l'objet ciblé sous le deck de son propriétaire",
+  },
+  devoration: {
+    creature: "Détruit une unité ciblée ; cette créature gagne définitivement son ATK et ses PV.",
   },
   rappel: {
     creature: "Remettez une carte ciblée de votre cimetière dans votre main.",

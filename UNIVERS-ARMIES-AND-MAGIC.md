@@ -185,13 +185,13 @@ Certaines factions différencient leurs races par un profil de pouvoirs propre (
 | Mercenaires | **Potions** *(actions seulement)* | — | Guérison X (0.60), Bénédiction (0.55), Renforcement +X/+Y (0.55), Affaiblissement -X/-Y (0.50), Déferlement X (0.50), Tempête X (0.45), Peste (0.40), Poison (0.40), Silence (0.40), Afflux X (0.40), Malédiction X (0.35), Entrave X (0.35) |
 | Légions du Chaos | **Démons** | 1.35 / 0.80 | Fureur (0.65), Sacrifice (0.55), Terreur (0.50), Persécution X (0.45), Ombre (0.45), Carnage X (0.40), Vol (0.30) |
 | Légions du Chaos | **Rejetons du Néant** *(Princes des Abîmes)* | *corps du clan (1.35 / 0.80)* | Éthérée (0.55), Esquive (0.50), Dédoublement (0.45), Profanation X (0.45), Silence (0.40), Nécrophagie (0.35) — ni Vol ni Armure |
-| Légions du Chaos | **Bêtes Abyssales** *(Princes des Abîmes)* | *corps du clan (1.35 / 0.80)* | Piétinement (0.60), Dévoration (0.50), Régénération X (0.45), Résistance X (0.40), Instinct de meute X (0.40), Double Attaque (0.35) — ni Vol ni Esquive |
+| Légions du Chaos | **Bêtes Abyssales** *(Princes des Abîmes)* | *corps du clan (1.35 / 0.80)* | Piétinement (0.60), Dévoration X (0.50), Régénération X (0.45), Résistance X (0.40), Instinct de meute X (0.40), Double Attaque (0.35) — ni Vol ni Esquive |
 | Légions du Chaos | **Araignées Géantes** | 1.10 / 0.90 | Poison (0.75), Esquive (0.50), Invisible (0.45) |
 | Empire du Milieu | **Nagas** | *corps du clan (1.15 / 1.15)* | Contresort (0.55), Régénération (0.55), Esquive (0.50), Divination (0.50), Canalisation (0.45), Augure (0.40), Liaison de vie (0.35), Prescience X (0.30) |
 | Empire du Milieu | **Qilins** *(Empire de Jade)* | *corps du clan (0.90 / 1.20)* | Bénédiction (0.60), Pureté +X/+Y (0.55), Bouclier (0.50), Présage (0.45), Transcendance (0.40), Souffle de feu X (0.35), Afflux X (0.30) |
 | Empire du Milieu | **Tengu** *(Lames de l'Ombre)* | *corps du clan (1.20 / 0.80)* | **Vol garanti**, Tactique X (0.55), Riposte X (0.45), Tempête X (0.40), Permutation (0.40), Mimique (0.35) |
 | Empire du Milieu | **Oni** *(Lames de l'Ombre)* | *corps du clan (1.20 / 0.80)* | Terreur (0.60), Fureur (0.55), Piétinement (0.50), Gloire +X/+Y (0.45), Persécution X (0.40), Régénération X (0.35), Carnage X (0.30) |
-| Nécropole | **Ghoules** *(Rangs Silencieux)* | *corps du clan (1.00 / 0.90)* | Célérité (0.55), Paralysie (0.50), Dévoration (0.45), Fureur (0.45), Traque (0.40), Persécution X (0.35), Carnage X (0.30) |
+| Nécropole | **Ghoules** *(Rangs Silencieux)* | *corps du clan (1.00 / 0.90)* | Célérité (0.55), Paralysie (0.50), Dévoration X (0.45), Fureur (0.45), Traque (0.40), Persécution X (0.35), Carnage X (0.30) |
 | Nécropole | **Vampires** *(Cour Écarlate)* | 1.25 / 0.90 | Célérité (0.45), Régénération (0.45), Terreur (0.35), Vol (0.30) |
 | Nécropole | **Homuncules de Sang** *(Cour Écarlate)* | 1.10 / 0.80 | Sacrifice (0.55), Douleur X (0.50), Catalyse (0.45), Liaison de vie (0.45), Solidarité X (0.40), Corruption (0.35) |
 | Nécropole | **Gargouilles** *(Cour Écarlate)* | 0.95 / 1.35 | Armure (0.65), Ancré (0.55), Provocation (0.55), Résistance X (0.50), Riposte X (0.45), Vol (0.40), Indestructible (0.25) |
@@ -208,7 +208,7 @@ Certaines factions différencient leurs races par un profil de pouvoirs propre (
 | Nécropole | **Sluaghs** *(Voile Hurlant)* | 1.10 / 0.65 | Vol (0.80), Instinct de meute X (0.60), Rappel (0.60), Convocation X (0.55), Esquive (0.45), Ombre (0.35) |
 | Primordiaux | **Ondins** *(Vague Sans Fin)* | *corps du clan (0.90 / 1.10)* | Provocation (0.55), Première Frappe (0.50), Armure (0.45), Riposte X (0.45), Solidarité X (0.40), Précision (0.35) |
 | Primordiaux | **Sirènes** *(Vague Sans Fin)* | *corps du clan (0.90 / 1.10)* | Domination (0.60), Canalisation (0.55), Malédiction (0.50), Contresort (0.45), Augure (0.40), Ombre (0.30) |
-| Primordiaux | **Léviathans** *(Vague Sans Fin)* | *corps du clan (0.90 / 1.10)* | Piétinement (0.60), Terreur (0.55), Dévoration (0.50), Fureur (0.50), Carnage X (0.40), Indestructible (0.35) |
+| Primordiaux | **Léviathans** *(Vague Sans Fin)* | *corps du clan (0.90 / 1.10)* | Piétinement (0.60), Terreur (0.55), Dévoration X (0.50), Fureur (0.50), Carnage X (0.40), Indestructible (0.35) |
 | Primordiaux | **Cristallins** *(Socle du Monde)* | *corps du clan (0.85 / 1.50)* | Canalisation (0.55), Contresort (0.50), Précision (0.45), Permutation (0.40), Première Frappe (0.35), Bénédiction (0.30) |
 | Primordiaux | **Troglodytes** *(Socle du Monde)* | *corps du clan (0.85 / 1.50)* | Creuser X (0.60), Traque (0.55), Ombre (0.50), Invisible (0.45), Instinct de meute X (0.40), Célérité (0.30) |
 | Primordiaux | **Bêtes Chtoniennes** *(Socle du Monde)* | *corps du clan (0.85 / 1.50)* | Piétinement (0.60), Fureur (0.55), Terreur (0.50), Convocation X (0.50), Carnage X (0.45), Persécution X (0.35) |

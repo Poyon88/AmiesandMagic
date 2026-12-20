@@ -514,9 +514,11 @@ export const PRECISIONS: Precision[] = [
   },
   {
     type: "capacite",
-    theme: "Dévoration",
+    theme: "Dévoration X",
     regles: [
       "À l'entrée en jeu, vous choisissez l'unité dévorée ; vous pouvez désigner une unité ennemie ou l'une de vos propres unités.",
+      "X est le coût maximum de l'unité dévorée : seules les unités dont le coût inscrit sur la carte est inférieur ou égal à X peuvent être désignées, ou tirées au hasard. Quand la capacité vise toutes les unités, chacune est jugée séparément : celles de coût supérieur à X sont épargnées.",
+      "Une Dévoration sans X n'a aucune limite de coût.",
       "L'unité dévorée est détruite et l'unité qui dévore gagne définitivement son ATK et ses PV du moment (bonus compris).",
       "L'unité dévorée meurt : ses effets « à la mort » se déclenchent et elle compte comme morte ce tour.",
       "L'unité dévorée ne va pas au cimetière : elle est retirée de la partie. Résurrection, Cycle éternel et les effets qui reprennent une unité au cimetière ne la ramènent pas.",
@@ -528,7 +530,7 @@ export const PRECISIONS: Precision[] = [
       "Une Dévoration qui vise une unité d'un cimetière la retire de la partie ; l'unité qui dévore gagne l'ATK et les PV inscrits sur la carte.",
       "Hors du terrain, Dévoration ne prend que des unités : sans unité dans la zone visée, rien ne se passe.",
     ],
-    sources: ["game/devoration-targeting.test.ts", "game/don-effet-compose.test.ts", "game/engine.ts", "game/nouveaux-pouvoirs.test.ts"],
+    sources: ["game/devoration-targeting.test.ts", "game/devoration-cout-max.test.ts", "game/don-effet-compose.test.ts", "game/engine.ts", "game/nouveaux-pouvoirs.test.ts"],
   },
   {
     type: "capacite",

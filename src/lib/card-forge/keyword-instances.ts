@@ -54,7 +54,7 @@ export const FORGE_TO_GAME_KEYWORD: Record<string, Keyword> = {
   "Déclenchement": "declenchement",
   "Convocation X": "convocation", "Malédiction": "malediction",
   // Anciens libellés sans X (brouillons et JSON exportés d'avant le passage au X).
-  "Exécution": "execution", "Retour différé": "retour_differe", "Remontée": "remontee",
+  "Exécution": "execution", "Retour différé": "retour_differe", "Remontée": "remontee", "Dévoration": "devoration",
   "Nécrophagie": "necrophagie", "Richesse X": "richesse", "Sacrifice démoniaque X": "sacrifice_demoniaque", "Paralysie": "paralysie",
   "Permutation": "permutation", "Persécution X": "persecution",
   "Piétinement": "pietinement",
@@ -105,6 +105,7 @@ const LIBELLE_RETOUR_FORCE: Record<string, string> = {
   corruption: "Corruption X",
   execution: "Exécution X",
   retour_differe: "Retour différé X",
+  devoration: "Dévoration X",
   remontee: "Remontée X",
   // Même duel, même issue : l'alias legacy « Commandement » (brouillons et JSON
   // d'avant le passage au X) est inséré APRÈS la base dérivée et l'emporterait,

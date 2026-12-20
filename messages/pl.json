@@ -549,8 +549,9 @@
         "desc": "Odkłada X losowych kart z wybranego cmentarza pod talię ich właściciela."
       },
       "devoration": {
-        "label": "Pożarcie",
-        "desc": "Niszczy wybraną jednostkę; to stworzenie na stałe zyskuje jej ATK i PZ."
+        "label": "Pożarcie X",
+        "desc": "Niszczy wybraną jednostkę o koszcie ≤ X; to stworzenie na stałe zyskuje jej ATK i PZ.",
+        "desc_any": "Niszczy wybraną jednostkę; to stworzenie na stałe zyskuje jej ATK i PZ."
       },
       "creuser": {
         "label": "Przekopanie X",
@@ -2363,7 +2364,8 @@
         "malediction_any": "Przeklina {cibles}: zostaną wygnane na końcu następnej tury przeciwnika.",
         "tactique": "Daje {cibles} X losowych zdolności spośród zdolności stworzeń o tym samym koszcie (jedno losowanie na jednostkę).",
         "vampirisme": "Kradnie do X PV {cibles} i dodaje je do PV tej jednostki.",
-        "devoration": "Niszczy {cibles}; ta jednostka trwale zyskuje ich ATK i PV.",
+        "devoration": "Niszczy {cibles} o koszcie ≤ X; ta jednostka trwale zyskuje ich ATK i PV.",
+        "devoration_any": "Niszczy {cibles}; ta jednostka trwale zyskuje ich ATK i PV.",
         "sacrifice": "Zniszcz wszystkie inne sojusznicze jednostki, aby trwale zyskać ich PV i ATK.",
         "execution": "Niszczy {cibles} o koszcie ≤ X, wraz z przedmiotami.",
         "execution_any": "Niszczy {cibles}, wraz z przedmiotami.",

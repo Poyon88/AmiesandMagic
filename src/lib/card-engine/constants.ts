@@ -148,7 +148,7 @@ export const CURATED_KEYWORD_MODES: Record<string, ReadonlySet<CuratedMode>> = {
   "Retour différé X": ALL_MODES,
   // Dévoration absorbe les stats de sa victime : la source doit être EN JEU,
   // donc ni mort ni retour en main (cf. CURATED_ONBOARD_ONLY_IDS).
-  "Dévoration": ONBOARD_MODES,
+  "Dévoration X": ONBOARD_MODES,
   "Loyauté": ALL_MODES,
   "Catalyse": ALL_MODES,
   "Solidarité X": ALL_MODES,
@@ -744,7 +744,7 @@ export const FACTIONS: Record<string, {
       "Sirènes": { likelyKeywords: { "Domination X": 0.60, "Canalisation": 0.55, "Malédiction X": 0.50, "Contresort X": 0.45, "Augure": 0.40, "Ombre": 0.30 } },
       // Léviathans : le colosse des abysses. Fureur (0.40) et Carnage X (0.30)
       // doivent eux aussi dépasser l'ombrelle.
-      "Léviathans": { likelyKeywords: { "Piétinement": 0.60, "Terreur X": 0.55, "Dévoration": 0.50, "Fureur": 0.50, "Carnage X": 0.40, "Indestructible": 0.35 } },
+      "Léviathans": { likelyKeywords: { "Piétinement": 0.60, "Terreur X": 0.55, "Dévoration X": 0.50, "Fureur": 0.50, "Carnage X": 0.40, "Indestructible": 0.35 } },
       // Le Socle du Monde suit la MÊME règle que l'Eau, et pour la même raison :
       // il héberge « Élémentaire », donc il ne peut pas céder ses `statWeights`.
       // Les trois races partagent son corps 0.85/1.50 et se séparent aux pouvoirs.
@@ -867,7 +867,7 @@ export const FACTIONS: Record<string, {
       // comble pouvoir par pouvoir — qui porte la différence. Nécrophagie, la
       // signature évidente de la goule, est déjà le premier poids du clan : elle
       // lui vient de là, et la re-déclarer ici en ferait une ligne morte.
-      "Ghoules": { likelyKeywords: { "Célérité": 0.55, "Paralysie": 0.50, "Dévoration": 0.45, "Fureur": 0.45, "Traque": 0.40, "Persécution X": 0.35, "Carnage X": 0.30 } },
+      "Ghoules": { likelyKeywords: { "Célérité": 0.55, "Paralysie": 0.50, "Dévoration X": 0.45, "Fureur": 0.45, "Traque": 0.40, "Persécution X": 0.35, "Carnage X": 0.30 } },
       // Vampires : reprise EXACTE des lignes retirées du clan, pour que la
       // génération d'un Vampire de la Cour Écarlate reste identique au bit près.
       "Vampires": { statWeights: { atk: 1.25, def: 0.90 }, likelyKeywords: { "Célérité": 0.45, "Régénération X": 0.45, "Terreur X": 0.35, "Vol": 0.30 } },
@@ -986,7 +986,7 @@ export const FACTIONS: Record<string, {
       //     (Résistance X), chasse en meute (Instinct de meute X) et frappe
       //     deux fois (Double Attaque).
       "Rejetons du Néant": { likelyKeywords: { "Éthérée": 0.55, "Esquive": 0.50, "Dédoublement": 0.45, "Profanation X": 0.45, "Silence": 0.40, "Nécrophagie": 0.35 } },
-      "Bêtes Abyssales": { likelyKeywords: { "Piétinement": 0.60, "Dévoration": 0.50, "Régénération X": 0.45, "Résistance X": 0.40, "Instinct de meute X": 0.40, "Double Attaque": 0.35 } },
+      "Bêtes Abyssales": { likelyKeywords: { "Piétinement": 0.60, "Dévoration X": 0.50, "Régénération X": 0.45, "Résistance X": 0.40, "Instinct de meute X": 0.40, "Double Attaque": 0.35 } },
     },
     clanProfiles: {
       "Les Cohortes Sanglantes": { statWeights: { atk: 1.25, def: 0.90 }, likelyKeywords: { "Traque": 0.55, "Entrainement X": 0.50, "Gloire +X/+Y": 0.50, "Fureur": 0.45, "Catalyse": 0.45, "Convocation X": 0.40, "Entraide (Race)": 0.40, "Régénération X": 0.35, "Provocation": 0.35, "Célérité": 0.35, "Sacrifice": 0.30 } },

@@ -549,8 +549,9 @@
         "desc": "Devolve X cartas aleatórias do cemitério alvo para debaixo do deck de seu dono."
       },
       "devoration": {
-        "label": "Devoração",
-        "desc": "Destrói uma unidade alvo; esta criatura ganha permanentemente seu ATK e seus PV."
+        "label": "Devoração X",
+        "desc": "Destrói uma unidade alvo de custo ≤ X; esta criatura ganha permanentemente seu ATK e seus PV.",
+        "desc_any": "Destrói uma unidade alvo; esta criatura ganha permanentemente seu ATK e seus PV."
       },
       "creuser": {
         "label": "Escavar X",
@@ -2363,7 +2364,8 @@
         "malediction_any": "Amaldiçoa {cibles}: elas são exiladas ao final do próximo turno adversário.",
         "tactique": "Dá a {cibles} X habilidades aleatórias de criaturas do mesmo custo (um sorteio por unidade).",
         "vampirisme": "Rouba até X PV de {cibles} e os adiciona aos PV desta unidade.",
-        "devoration": "Destrói {cibles}; esta unidade ganha permanentemente seu ATQ e seus PV.",
+        "devoration": "Destrói {cibles} com custo ≤ X; esta unidade ganha permanentemente seu ATQ e seus PV.",
+        "devoration_any": "Destrói {cibles}; esta unidade ganha permanentemente seu ATQ e seus PV.",
         "sacrifice": "Destrua todas as outras unidades aliadas para ganhar permanentemente os PV e o ATQ delas.",
         "execution": "Destrói {cibles} com custo ≤ X, incluindo objetos.",
         "execution_any": "Destrói {cibles}, incluindo objetos.",

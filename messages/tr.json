@@ -549,8 +549,9 @@
         "desc": "Hedeflenen mezarlıktan rastgele X kartı sahibinin destesinin altına koyar."
       },
       "devoration": {
-        "label": "Yutma",
-        "desc": "Hedeflenen bir birimi yok eder; bu yaratık onun ATK ve CAN değerlerini kalıcı olarak kazanır."
+        "label": "Yutma X",
+        "desc": "Maliyeti ≤ X olan hedeflenen bir birimi yok eder; bu yaratık onun ATK ve CAN değerlerini kalıcı olarak kazanır.",
+        "desc_any": "Hedeflenen bir birimi yok eder; bu yaratık onun ATK ve CAN değerlerini kalıcı olarak kazanır."
       },
       "creuser": {
         "label": "Kazı X",
@@ -2363,7 +2364,8 @@
         "malediction_any": "{cibles} lanetler: rakibin bir sonraki turunun sonunda sürgün edilirler.",
         "tactique": "{cibles} aynı maliyetli yaratıkların yetenekleri arasından rastgele X yetenek verir (birim başına bir çekiliş).",
         "vampirisme": "{cibles} en fazla X CP çalar ve bunları bu birimin CP'sine ekler.",
-        "devoration": "{cibles} yok eder; bu birim onların SAL ve CP değerlerini kalıcı olarak kazanır.",
+        "devoration": "Maliyeti ≤ X olan {cibles} yok eder; bu birim onların SAL ve CP değerlerini kalıcı olarak kazanır.",
+        "devoration_any": "{cibles} yok eder; bu birim onların SAL ve CP değerlerini kalıcı olarak kazanır.",
         "sacrifice": "CP ve SAL değerlerini kalıcı olarak kazanmak için diğer tüm müttefik birimleri yok edin.",
         "execution": "Maliyeti ≤ X olan {cibles} yok eder, eşyalar dahil.",
         "execution_any": "{cibles} yok eder, eşyalar dahil.",

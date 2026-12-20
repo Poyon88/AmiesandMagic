@@ -549,8 +549,9 @@
         "desc": "Rimette X carte a caso dal cimitero bersaglio sotto il deck del proprietario."
       },
       "devoration": {
-        "label": "Divorazione",
-        "desc": "Distrugge un'unità bersaglio; questa creatura guadagna definitivamente il suo ATK e i suoi PV."
+        "label": "Divorazione X",
+        "desc": "Distrugge un'unità bersaglio di costo ≤ X; questa creatura guadagna definitivamente il suo ATK e i suoi PV.",
+        "desc_any": "Distrugge un'unità bersaglio; questa creatura guadagna definitivamente il suo ATK e i suoi PV."
       },
       "creuser": {
         "label": "Scavare X",
@@ -2363,7 +2364,8 @@
         "malediction_any": "Maledice {cibles}: vengono esiliate alla fine del prossimo turno avversario.",
         "tactique": "Dà a {cibles} X abilità casuali prese da creature dello stesso costo (un'estrazione per unità).",
         "vampirisme": "Ruba fino a X PV a {cibles} e li aggiunge ai PV di questa unità.",
-        "devoration": "Distrugge {cibles}; questa unità ottiene definitivamente il loro ATT e i loro PV.",
+        "devoration": "Distrugge {cibles} di costo ≤ X; questa unità ottiene definitivamente il loro ATT e i loro PV.",
+        "devoration_any": "Distrugge {cibles}; questa unità ottiene definitivamente il loro ATT e i loro PV.",
         "sacrifice": "Distruggi tutte le altre unità alleate per ottenere in modo permanente i loro PV e il loro ATT.",
         "execution": "Distrugge {cibles} di costo ≤ X, oggetti inclusi.",
         "execution_any": "Distrugge {cibles}, oggetti inclusi.",

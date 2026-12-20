@@ -6414,8 +6414,9 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
 
     // Dévoration : détruit l'unité ciblée et absorbe ses stats.
     if (hasKwOnPlay(cardInstance, "devoration")) {
+      const xDev = coutMaxCible(cardInstance.card, "devoration", true);
       for (const tid of ciblesOnPlay(cardInstance, "devoration", action.targetInstanceId, player, opponent)) {
-        resolveDevoration(cardInstance, tid, player, opponent);
+        resolveDevoration(cardInstance, tid, player, opponent, xDev);
       }
     }
 
@@ -10464,18 +10465,24 @@ function resolveDevoration(
   targetInstanceId: string | undefined,
   controller: PlayerState,
   other: PlayerState,
+  // Dévoration X : coût maximum de la victime ; vide ⇒ tout coût. Sous la
+  // portée « toutes », chaque unité est jugée une à une.
+  coutMax?: number,
 ): void {
   let target: CardInstance | undefined;
   if (targetInstanceId) {
     target = findCreatureOnBoard(controller, targetInstanceId)
       ?? findCreatureOnBoard(other, targetInstanceId);
+    // Cible trop chère : rien ne se passe (ni mort, ni gain).
+    if (target && !respecteCoutMax(target.card, coutMax)) return;
   } else {
     // Repli sans cible désignée (râle d'agonie, attaque, tour adverse) : ENNEMIS
     // uniquement. Le joueur peut CHOISIR de dévorer son propre allié — sacrifier
     // une grosse unité pour en gonfler une autre est une option légitime — mais
     // un tirage au sort qui mange son propre camp n'est jamais voulu, et c'est
     // ce que faisait le pool à deux plateaux.
-    const pool = other.board.filter(c => c !== source && c.currentHealth > 0);
+    const pool = other.board.filter(c => c !== source && c.currentHealth > 0)
+      .filter(c => respecteCoutMax(c.card, coutMax));
     if (pool.length > 0) target = pool[Math.floor(rng() * pool.length)];
   }
   // On ne se dévore pas soi-même : le gain serait absurde et la source mourrait.
@@ -12793,7 +12800,7 @@ function resolveCuratedKeywordEffect(
       break;
     }
     case "devoration": {
-      resolveDevoration(source, targetInstanceId, owner, opponent);
+      resolveDevoration(source, targetInstanceId, owner, opponent, coutMaxDeclenche(source, kw, inst));
       break;
     }
     case "epargne": {
@@ -15773,7 +15780,9 @@ export function getCreatureTargets(state: GameState, card: Card): string[] {
       case "devoration":
         // Toute unité des deux plateaux. La source n'est pas encore en jeu, elle
         // ne peut donc pas figurer dans la liste : rien à exclure.
+        // Dévoration X : coût ≤ X.
         return [...player.board, ...filterEnemyTargetable2(opponent.board)]
+          .filter(c => respecteCoutMax(c.card, coutMaxCible(card, "devoration", true)))
           .map(c => c.instanceId);
       case "incineration":
         // La cible désigne un CAMP, pas une carte. Les deux héros l'expriment,

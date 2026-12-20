@@ -549,8 +549,9 @@
         "desc": "Devuelve X cartas al azar del cementerio objetivo bajo el mazo de su propietario."
       },
       "devoration": {
-        "label": "Devoración",
-        "desc": "Destruye una unidad objetivo; esta criatura gana permanentemente su ATQ y sus PV."
+        "label": "Devoración X",
+        "desc": "Destruye una unidad objetivo de coste ≤ X; esta criatura gana permanentemente su ATQ y sus PV.",
+        "desc_any": "Destruye una unidad objetivo; esta criatura gana permanentemente su ATQ y sus PV."
       },
       "creuser": {
         "label": "Excavar X",
@@ -2363,7 +2364,8 @@
         "malediction_any": "Maldice a {cibles}: son exiliadas al final del próximo turno del adversario.",
         "tactique": "Da a {cibles} X habilidades al azar de criaturas del mismo coste (un sorteo por unidad).",
         "vampirisme": "Roba hasta X PV a {cibles} y se los suma a los PV de esta unidad.",
-        "devoration": "Destruye a {cibles}; esta unidad gana permanentemente su ATQ y su PV.",
+        "devoration": "Destruye a {cibles} de coste ≤ X; esta unidad gana permanentemente su ATQ y su PV.",
+        "devoration_any": "Destruye a {cibles}; esta unidad gana permanentemente su ATQ y su PV.",
         "sacrifice": "Destruye todas las demás unidades aliadas para ganar sus PV y su ATK de forma permanente.",
         "execution": "Destruye a {cibles} de coste ≤ X, objetos incluidos.",
         "execution_any": "Destruye {cibles}, incluidos los objetos.",

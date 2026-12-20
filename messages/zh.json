@@ -549,8 +549,9 @@
         "desc": "将目标墓地中随机X张卡牌放回其拥有者牌库底。"
       },
       "devoration": {
-        "label": "吞噬",
-        "desc": "摧毁一个目标单位；此生物永久获得其攻击力和生命值。"
+        "label": "吞噬 X",
+        "desc": "摧毁一个费用 ≤ X 的目标单位；此生物永久获得其攻击力和生命值。",
+        "desc_any": "摧毁一个目标单位；此生物永久获得其攻击力和生命值。"
       },
       "creuser": {
         "label": "挖掘 X",
@@ -2363,7 +2364,8 @@
         "malediction_any": "诅咒{cibles}：它们将在下一个对方回合结束时被放逐。",
         "tactique": "使{cibles}随机获得 X 项同费用生物的能力（每个单位分别抽取）。",
         "vampirisme": "从{cibles}处吸取至多X点生命值,并将其加到此单位的生命值上。",
-        "devoration": "消灭{cibles};该单位永久获得它们的攻击力和生命值。",
+        "devoration": "消灭{cibles}中费用≤X的单位;该单位永久获得它们的攻击力和生命值。",
+        "devoration_any": "消灭{cibles};该单位永久获得它们的攻击力和生命值。",
         "sacrifice": "消灭所有其他友方单位,永久获得它们的生命值和攻击力。",
         "execution": "消灭{cibles}中费用≤X的单位，包括物品。",
         "execution_any": "消灭{cibles},包括物品。",

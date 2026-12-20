@@ -523,7 +523,7 @@ export const KEYWORD_LABELS: Record<Keyword, string> = {
   silence: "Silence",
   guerison: "Guérison X",
   inspiration: "Inspiration X", afflux: "Afflux X", espionnage: "Espionnage", epargne: "Épargne X", foi: "Foi X", conquete: "Conquête X", exploration: "Exploration X", invention: "Invention +X/+Y",
-  seconde_vie: "Seconde vie X", incineration: "Incinération X", devoration: "Dévoration", creuser: "Creuser X", retour_differe: "Retour différé X",
+  seconde_vie: "Seconde vie X", incineration: "Incinération X", devoration: "Dévoration X", creuser: "Creuser X", retour_differe: "Retour différé X",
   concentration: "Concentration X",
   remontee: "Remontée X",
   entrainement: "Entrainement X",

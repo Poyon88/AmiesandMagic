@@ -549,8 +549,9 @@
         "desc": "Legt X zufällige Karten des anvisierten Friedhofs unter das Deck ihres Besitzers."
       },
       "devoration": {
-        "label": "Verschlingen",
-        "desc": "Zerstört eine anvisierte Einheit; diese Kreatur erhält dauerhaft deren ATK und LP."
+        "label": "Verschlingen X",
+        "desc": "Zerstört eine anvisierte Einheit mit Kosten ≤ X; diese Kreatur erhält dauerhaft deren ATK und LP.",
+        "desc_any": "Zerstört eine anvisierte Einheit; diese Kreatur erhält dauerhaft deren ATK und LP."
       },
       "creuser": {
         "label": "Graben X",
@@ -2363,7 +2364,8 @@
         "malediction_any": "Verflucht {cibles}: Sie werden am Ende des nächsten gegnerischen Zuges verbannt.",
         "tactique": "Gib {cibles} X zufällige Fähigkeiten von Kreaturen mit gleichen Kosten (je Einheit ein Wurf).",
         "vampirisme": "Stiehlt {cibles} bis zu X LP und fügt sie den LP dieser Einheit hinzu.",
-        "devoration": "Zerstört {cibles}; diese Einheit erhält dauerhaft deren ANG und LP.",
+        "devoration": "Zerstört {cibles} mit Kosten ≤ X; diese Einheit erhält dauerhaft deren ANG und LP.",
+        "devoration_any": "Zerstört {cibles}; diese Einheit erhält dauerhaft deren ANG und LP.",
         "sacrifice": "Zerstöre alle anderen verbündeten Einheiten, um dauerhaft ihre LP und ihren ANG zu erhalten.",
         "execution": "Zerstört {cibles} mit Kosten ≤ X, einschließlich Gegenständen.",
         "execution_any": "Zerstört {cibles}, einschließlich Gegenstände.",

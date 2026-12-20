@@ -397,7 +397,7 @@ Nom de la capacité, type de carte qui peut la porter, effet. X et Y sont les va
   - sur une action : Remet X cartes au hasard du cimetière ciblé sous le deck de son propriétaire
 - **Enterrement X** (unité et action) — Place les X premières cartes du deck du joueur ciblé dans son cimetière (fatigue par carte manquante).
   - sur une action : Place les X premières cartes du deck du joueur ciblé dans son cimetière
-- **Dévoration** (unité) — Détruit une unité ciblée ; cette créature gagne définitivement son ATK et ses PV.
+- **Dévoration X** (unité) — Détruit une unité ciblée de coût ≤ X ; cette créature gagne définitivement son ATK et ses PV.
 - **Creuser X** (unité et action) — Regardez les X cartes du dessous de votre deck ; placez-en une sur le dessus.
   - sur une action : Regardez les X cartes du dessous de votre deck ; placez-en une sur le dessus
 - **Présage** (unité et action) — Révèle 3 cartes du dessus dans le désordre ; désignez celle du sommet pour la prendre en main, puis mélangez le deck.
@@ -747,8 +747,10 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Un effet de défausse frappe la main de l'adversaire, sauf si la carte désigne un autre joueur : « défaussez » vise celui qui la joue, « le joueur actif » celui dont c'est le tour quand l'effet se résout, « chaque joueur » les deux — X cartes chacun, le joueur actif d'abord.
 - Quand un effet de défausse précise un type de carte ou un coût minimum (borne incluse), seules les cartes qui y répondent peuvent être défaussées ; s'il n'y en a aucune, rien n'est défaussé.
 
-**Dévoration**
+**Dévoration X**
 - À l'entrée en jeu, vous choisissez l'unité dévorée ; vous pouvez désigner une unité ennemie ou l'une de vos propres unités.
+- X est le coût maximum de l'unité dévorée : seules les unités dont le coût inscrit sur la carte est inférieur ou égal à X peuvent être désignées, ou tirées au hasard. Quand la capacité vise toutes les unités, chacune est jugée séparément : celles de coût supérieur à X sont épargnées.
+- Une Dévoration sans X n'a aucune limite de coût.
 - L'unité dévorée est détruite et l'unité qui dévore gagne définitivement son ATK et ses PV du moment (bonus compris).
 - L'unité dévorée meurt : ses effets « à la mort » se déclenchent et elle compte comme morte ce tour.
 - L'unité dévorée ne va pas au cimetière : elle est retirée de la partie. Résurrection, Cycle éternel et les effets qui reprennent une unité au cimetière ne la ramènent pas.

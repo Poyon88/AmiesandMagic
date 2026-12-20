@@ -549,8 +549,9 @@
         "desc": "Remet X cartes au hasard du cimetière ciblé sous le deck de son propriétaire."
       },
       "devoration": {
-        "label": "Dévoration",
-        "desc": "Détruit une unité ciblée ; cette créature gagne définitivement son ATK et ses PV."
+        "label": "Dévoration X",
+        "desc": "Détruit une unité ciblée de coût ≤ X ; cette créature gagne définitivement son ATK et ses PV.",
+        "desc_any": "Détruit une unité ciblée ; cette créature gagne définitivement son ATK et ses PV."
       },
       "creuser": {
         "label": "Creuser X",
@@ -907,13 +908,13 @@
         "label": "Cataclysme X",
         "desc": "Inflige X dégâts à toutes les créatures (alliées ET ennemies)."
       },
-      "afflux": {
-        "label": "Afflux X",
-        "desc": "Gagnez X mana ce tour"
-      },
       "espionnage": {
         "label": "Espionnage",
         "desc": "Révèle la main adverse ; ces cartes restent visibles tant qu'elles sont en main."
+      },
+      "afflux": {
+        "label": "Afflux X",
+        "desc": "Gagnez X mana ce tour"
       },
       "compagnons": {
         "label": "Compagnons",
@@ -2365,7 +2366,8 @@
         "malediction_any": "Maudit {cibles} : elles sont exilées à la fin du prochain tour adverse.",
         "tactique": "Donne à {cibles} X capacités tirées au hasard parmi celles des créatures de même coût (un tirage par unité).",
         "vampirisme": "Vole jusqu'à X PV à {cibles} et les ajoute aux PV de cette unité.",
-        "devoration": "Détruit {cibles} ; cette unité gagne définitivement leur ATK et leurs PV.",
+        "devoration": "Détruit {cibles} de coût ≤ X ; cette unité gagne définitivement leur ATK et leurs PV.",
+        "devoration_any": "Détruit {cibles} ; cette unité gagne définitivement leur ATK et leurs PV.",
         "sacrifice": "Détruisez toutes les autres unités alliées pour gagner leurs PV et leur ATK de manière permanente.",
         "execution": "Détruit {cibles} de coût ≤ X, objets compris.",
         "execution_any": "Détruit {cibles}, objets compris.",

@@ -549,8 +549,9 @@
         "desc": "Puts X random cards from the targeted graveyard back under their owner's deck."
       },
       "devoration": {
-        "label": "Devouring",
-        "desc": "Destroys a targeted unit; this creature permanently gains its ATK and HP."
+        "label": "Devouring X",
+        "desc": "Destroys a targeted unit with cost ≤ X; this creature permanently gains its ATK and HP.",
+        "desc_any": "Destroys a targeted unit; this creature permanently gains its ATK and HP."
       },
       "creuser": {
         "label": "Dig X",
@@ -2363,7 +2364,8 @@
         "malediction_any": "Curses {cibles}: they are exiled at the end of the next enemy turn.",
         "tactique": "Give {cibles} X random abilities taken from creatures of the same cost (one draw per unit).",
         "vampirisme": "Steals up to X HP from {cibles} and adds them to this unit's HP.",
-        "devoration": "Destroys {cibles}; this unit permanently gains their ATK and HP.",
+        "devoration": "Destroys {cibles} with cost ≤ X; this unit permanently gains their ATK and HP.",
+        "devoration_any": "Destroys {cibles}; this unit permanently gains their ATK and HP.",
         "sacrifice": "Destroy all other allied units to permanently gain their HP and ATK.",
         "execution": "Destroys {cibles} with cost ≤ X, items included.",
         "execution_any": "Destroys {cibles}, items included.",

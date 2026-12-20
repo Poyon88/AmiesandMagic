@@ -89,7 +89,7 @@ describe("table de pouvoirs — c'est elle qui distingue la goule", () => {
     const kws = Object.keys(ghoules().likelyKeywords ?? {});
     expect(kws).toContain("Célérité");
     expect(kws).toContain("Paralysie");
-    expect(kws).toContain("Dévoration");
+    expect(kws).toContain("Dévoration X");
   });
 
   it("ne double AUCUN pouvoir du clan", () => {
@@ -126,7 +126,7 @@ describe("table de pouvoirs — c'est elle qui distingue la goule", () => {
         .flatMap(([, p]) => Object.keys(p.likelyKeywords ?? {})),
     );
     expect(ailleurs.has("Paralysie")).toBe(false);
-    expect(ailleurs.has("Dévoration")).toBe(false);
+    expect(ailleurs.has("Dévoration X")).toBe(false);
   });
 });
 

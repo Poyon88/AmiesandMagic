@@ -549,8 +549,9 @@
         "desc": "対象の墓地からカードをX枚ランダムに選び、所有者のデッキの一番下に戻す。"
       },
       "devoration": {
-        "label": "捕食",
-        "desc": "対象のユニットを1体破壊する。このクリーチャーはそのATKとPVを永久に得る。"
+        "label": "捕食 X",
+        "desc": "対象のコスト X 以下のユニットを1体破壊する。このクリーチャーはそのATKとPVを永久に得る。",
+        "desc_any": "対象のユニットを1体破壊する。このクリーチャーはそのATKとPVを永久に得る。"
       },
       "creuser": {
         "label": "掘削 X",
@@ -2363,7 +2364,8 @@
         "malediction_any": "{cibles}を呪う：それらは次の相手のターン終了時に追放される。",
         "tactique": "{cibles}に、同じコストのクリーチャーの能力からランダムにX個を与える（ユニットごとに抽選）。",
         "vampirisme": "{cibles}から最大X点のHPを奪い、このユニットのHPに加える。",
-        "devoration": "{cibles}を破壊する。このユニットはそれらのATKとHPを永続的に得る。",
+        "devoration": "コスト≤Xの{cibles}を破壊する。このユニットはそれらのATKとHPを永続的に得る。",
+        "devoration_any": "{cibles}を破壊する。このユニットはそれらのATKとHPを永続的に得る。",
         "sacrifice": "自軍の他のユニットをすべて破壊し、そのHPとATKを永続的に獲得する。",
         "execution": "コスト≤Xの{cibles}を、アイテムも含めて破壊する。",
         "execution_any": "アイテムを含む{cibles}を破壊する。",
