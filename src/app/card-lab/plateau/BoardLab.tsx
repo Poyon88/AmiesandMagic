@@ -93,6 +93,11 @@ export default function BoardLab() {
     }
     for (let i = 0; i < main; i++) moi.hand.push(unite(i + 40, 1 + (i % 6)));
     for (let i = 0; i < 5; i++) adversaire.hand.push(unite(i + 60, 2));
+    // ?espion=1 : ESPIONNAGE — 3 cartes adverses révélées, et 2 des nôtres.
+    if (q.get("espion")) {
+      adversaire.hand.slice(0, 3).forEach((c) => { c.revelee = true; });
+      moi.hand.slice(0, 2).forEach((c) => { c.revelee = true; });
+    }
     for (let i = 0; i < 30; i++) {
       moi.deck.push(unite(i + 100, 2));
       adversaire.deck.push(unite(i + 200, 2));

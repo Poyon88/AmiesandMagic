@@ -427,6 +427,7 @@ Nom de la capacité, type de carte qui peut la porter, effet. X et Y sont les va
 - **Canon X** (unité et action) — Inflige X dégâts à une unité ennemie au hasard.
 - **Tempête X** (unité et action) — Inflige X dégâts répartis aléatoirement entre les unités ennemies.
 - **Cataclysme X** (unité et action) — Inflige X dégâts à toutes les créatures (alliées ET ennemies).
+- **Espionnage** (unité et action) — Révèle la main adverse ; ces cartes restent visibles tant qu'elles sont en main.
 - **Afflux X** (unité et action) — Gagnez X mana ce tour.
 - **Neutralisation** (unité) — Tant qu'elle est en jeu, l'unité ennemie ciblée est paralysée et ses capacités sont sans effet.
 - **Conférer** (unité) — Confère {ability} {scope}.
@@ -481,6 +482,13 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Le mana gagné par Afflux X s'ajoute à votre mana du tour sans plafond.
 - Si l'Afflux X d'une unité est lié à un autre moment (fin de tour, activation, mort…), elle ne donne rien à son entrée en jeu.
 - Afflux X à l'activation engage l'unité.
+
+**Espionnage**
+- Espionnage révèle toutes les cartes que l'adversaire a en main à ce moment-là. C'est le joueur qui contrôle l'unité ou qui lance l'action qui les voit, quel que soit le moment où la capacité se déclenche (entrée en jeu, mort, pioche, fin de tour…).
+- Les cartes piochées ensuite par l'adversaire restent cachées : seul un nouvel Espionnage les révèle.
+- Une carte révélée le reste tant qu'elle est en main : on la consulte en cliquant sur la main adverse. Jouée, défaussée ou remise dans le deck, elle perd la révélation, et si elle revient en main elle est de nouveau cachée.
+- Une carte qui se transforme en main (mutation) redevient cachée ; une carte remplacée en main par une autre (Concentration) laisse place à une carte cachée.
+- Le joueur espionné voit un œil sur chacune de ses cartes révélées.
 
 **Lune X et Soleil X**
 - Soleil X ne renforce une carte que si elle est la PREMIÈRE carte que vous jouez dans le tour ; Lune X ne renforce qu'à partir de la DEUXIÈME. La carte en train d'être jouée ne se compte jamais elle-même.

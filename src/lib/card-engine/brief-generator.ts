@@ -97,7 +97,11 @@ export const MODIFICATEURS_DE_DEGATS: ReadonlySet<string> = new Set(["precision"
 export const SORTS_DE_DEGATS: ReadonlySet<string> = new Set(["impact", "deferlement", "siphon", "tempete", "cataclysme"]);
 /** Côté sort, agissent sur l'action elle-même (rejouée, mélangée) : jamais seules. */
 export const META_DE_SORT: ReadonlySet<string> = new Set(["boomerang", "seconde_vie"]);
-const estEffetPrincipal = (id: string) => !MODIFICATEURS_DE_DEGATS.has(id) && !META_DE_SORT.has(id);
+/** Côté sort, n'apportent que de l'INFORMATION (Espionnage) : une action qui
+ *  ne ferait que ça serait une carte morte. Le générateur peut les poser, mais
+ *  jamais comme seul effet — un effet principal est alors ajouté. */
+export const SORTS_D_APPOINT: ReadonlySet<string> = new Set(["espionnage"]);
+const estEffetPrincipal = (id: string) => !MODIFICATEURS_DE_DEGATS.has(id) && !META_DE_SORT.has(id) && !SORTS_D_APPOINT.has(id);
 
 /** Libellé de forge (clé de KEYWORDS) d'une capacité d'Unité, ou null. */
 export function labelUnite(id: string): string | null {

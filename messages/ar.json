@@ -516,6 +516,10 @@
         "label": "تدفّق X",
         "desc": "اكسب X من المانا في هذا الدور."
       },
+      "espionnage": {
+        "label": "التجسس",
+        "desc": "يكشف يد الخصم؛ تبقى هذه البطاقات مكشوفة ما دامت في اليد."
+      },
       "epargne": {
         "label": "ادّخار X",
         "desc": "يضيف X إلى عدّاد الادّخار لديك (الحد الأقصى 8)."
@@ -900,6 +904,10 @@
       "afflux": {
         "label": "تدفّق X",
         "desc": "اكسب X مانا في هذا الدور"
+      },
+      "espionnage": {
+        "label": "التجسس",
+        "desc": "يكشف يد الخصم؛ تبقى هذه البطاقات مكشوفة ما دامت في اليد."
       },
       "compagnons": {
         "label": "رفاق",
@@ -3410,6 +3418,10 @@
     "zone_deck_opponent": "مجموعة الخصم",
     "zone_graveyard_yours": "مقبرتك",
     "zone_graveyard_opponent": "مقبرة الخصم",
+    "espionnage_titre": "يد الخصم — البطاقات المكشوفة",
+    "espionnage_voir": "{count, plural, zero {عرض البطاقات المكشوفة} one {عرض البطاقة المكشوفة} two {عرض البطاقتين المكشوفتين} few {عرض # بطاقات مكشوفة} many {عرض # بطاقة مكشوفة} other {عرض # بطاقة مكشوفة}}",
+    "espionnage_cachees": "{count, plural, zero {لا توجد بطاقات مخفية} one {تبقى بطاقة واحدة مخفية} two {تبقى بطاقتان مخفيتان} few {تبقى # بطاقات مخفية} many {تبقى # بطاقة مخفية} other {تبقى # بطاقة مخفية}}",
+    "espionnage_revelee_title": "خصمك يرى هذه البطاقة (التجسس)",
     "history_title": "آخر الإجراءات",
     "history_hero_friendly": "بطلك",
     "history_hero_enemy": "بطل الخصم",

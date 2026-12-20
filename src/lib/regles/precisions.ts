@@ -104,6 +104,18 @@ export const PRECISIONS: Precision[] = [
     sources: ["game/afflux-creature.test.ts", "game/engine.ts"],
   },
   {
+    type: "capacite",
+    theme: "Espionnage",
+    regles: [
+      "Espionnage révèle toutes les cartes que l'adversaire a en main à ce moment-là. C'est le joueur qui contrôle l'unité ou qui lance l'action qui les voit, quel que soit le moment où la capacité se déclenche (entrée en jeu, mort, pioche, fin de tour…).",
+      "Les cartes piochées ensuite par l'adversaire restent cachées : seul un nouvel Espionnage les révèle.",
+      "Une carte révélée le reste tant qu'elle est en main : on la consulte en cliquant sur la main adverse. Jouée, défaussée ou remise dans le deck, elle perd la révélation, et si elle revient en main elle est de nouveau cachée.",
+      "Une carte qui se transforme en main (mutation) redevient cachée ; une carte remplacée en main par une autre (Concentration) laisse place à une carte cachée.",
+      "Le joueur espionné voit un œil sur chacune de ses cartes révélées.",
+    ],
+    sources: ["game/espionnage.test.ts", "game/engine.ts"],
+  },
+  {
     type: "theme",
     theme: "Lune X et Soleil X",
     regles: [

@@ -516,6 +516,10 @@
         "label": "流入X",
         "desc": "このターン、マナをX獲得する。"
       },
+      "espionnage": {
+        "label": "諜報",
+        "desc": "相手の手札を公開する。それらのカードは手札にある間、公開されたままになる。"
+      },
       "epargne": {
         "label": "貯蓄X",
         "desc": "貯蓄カウンターに X を追加します（最大8）。"
@@ -900,6 +904,10 @@
       "afflux": {
         "label": "魔力流入 X",
         "desc": "このターン、マナをX獲得する"
+      },
+      "espionnage": {
+        "label": "諜報",
+        "desc": "相手の手札を公開する。それらのカードは手札にある間、公開されたままになる。"
       },
       "compagnons": {
         "label": "仲間",
@@ -3410,6 +3418,10 @@
     "zone_deck_opponent": "相手のデッキ",
     "zone_graveyard_yours": "自分の墓地",
     "zone_graveyard_opponent": "相手の墓地",
+    "espionnage_titre": "相手の手札 — 諜報したカード",
+    "espionnage_voir": "{count, plural, other {諜報したカード#枚を見る}}",
+    "espionnage_cachees": "{count, plural, other {#枚のカードは非公開のまま}}",
+    "espionnage_revelee_title": "相手はこのカードを見ています（諜報）",
     "history_title": "最近のアクション",
     "history_hero_friendly": "あなたのヒーロー",
     "history_hero_enemy": "敵のヒーロー",

@@ -98,6 +98,9 @@ export type Keyword =
   // Polymorphe — gagne X mana ce tour (sort : à la résolution ; créature : à
   // l'entrée en jeu ou sur tout déclencheur curé).
   | "afflux"
+  // ESPIONNAGE : révèle toute la main adverse à ce moment-là. Chaque carte
+  // révélée porte `CardInstance.revelee` tant qu'elle reste en main.
+  | "espionnage"
   | "epargne"
   // Alimente le compteur de Foi (plafond MAX_FOI) ; se dépense en découvrant
   // 1 carte parmi 3 du DECK de coût ≤ Foi, seul ce coût étant défalqué.
@@ -274,6 +277,9 @@ export type SpellKeywordId =
   | "presage"
   | "retour_differe"
   | "afflux"
+  // ESPIONNAGE : révèle toute la main adverse à ce moment-là. Chaque carte
+  // révélée porte `CardInstance.revelee` tant qu'elle reste en main.
+  | "espionnage"
   | "invocation_multiple"
   | "convocation_simple"
   | "rappel"
@@ -1329,6 +1335,12 @@ export interface FormatSet {
 export interface CardInstance {
   instanceId: string;
   card: Card;
+  /** ESPIONNAGE : la carte, EN MAIN, a été révélée à l'adversaire. Elle le
+   *  reste tant qu'elle ne quitte pas la main ; le balayage de fin d'action
+   *  (`oublierRevelationsHorsMain`) l'efface partout ailleurs, et une carte qui
+   *  revient en main est donc de nouveau cachée. Une mutation en main l'efface
+   *  aussi (nouvelle carte). Absent ⇒ cachée. */
+  revelee?: true;
   /** ATK / PV IMPRIMÉS de la carte, figés à la création de l'instance.
    *  Indispensables parce que `card.attack` / `card.health` NE SONT PAS la base :
    *  tous les buffs permanents (Renforcement, Gloire, Entrainement, buff composé,

@@ -516,6 +516,10 @@
         "label": "Surge X",
         "desc": "Gain X mana this turn."
       },
+      "espionnage": {
+        "label": "Espionage",
+        "desc": "Reveals the opponent's hand; those cards stay visible while they remain in hand."
+      },
       "epargne": {
         "label": "Thrift X",
         "desc": "Adds X to your Thrift counter (max 8)."
@@ -900,6 +904,10 @@
       "afflux": {
         "label": "Surge X",
         "desc": "Gain X mana this turn."
+      },
+      "espionnage": {
+        "label": "Espionage",
+        "desc": "Reveals the opponent's hand; those cards stay visible while they remain in hand."
       },
       "compagnons": {
         "label": "Companions",
@@ -3410,6 +3418,10 @@
     "zone_deck_opponent": "Opponent's Deck",
     "zone_graveyard_yours": "Your Graveyard",
     "zone_graveyard_opponent": "Opponent's Graveyard",
+    "espionnage_titre": "Opponent's hand — spied cards",
+    "espionnage_voir": "{count, plural, one {See the spied card} other {See the # spied cards}}",
+    "espionnage_cachees": "{count, plural, one {# card stays hidden} other {# cards stay hidden}}",
+    "espionnage_revelee_title": "Your opponent can see this card (Espionage)",
     "history_title": "Recent actions",
     "history_hero_friendly": "your hero",
     "history_hero_enemy": "the enemy hero",

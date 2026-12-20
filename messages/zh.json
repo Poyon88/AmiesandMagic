@@ -516,6 +516,10 @@
         "label": "涌流X",
         "desc": "本回合获得X点法力。"
       },
+      "espionnage": {
+        "label": "侦察",
+        "desc": "揭示对手的手牌；这些牌留在手中期间保持可见。"
+      },
       "epargne": {
         "label": "储蓄 X",
         "desc": "为你的储蓄计数器增加X点（上限8点）。"
@@ -900,6 +904,10 @@
       "afflux": {
         "label": "涌流 X",
         "desc": "本回合获得 X 点法力"
+      },
+      "espionnage": {
+        "label": "侦察",
+        "desc": "揭示对手的手牌；这些牌留在手中期间保持可见。"
       },
       "compagnons": {
         "label": "伙伴",
@@ -3410,6 +3418,10 @@
     "zone_deck_opponent": "对手的牌库",
     "zone_graveyard_yours": "你的墓地",
     "zone_graveyard_opponent": "对手的墓地",
+    "espionnage_titre": "对手手牌 — 已侦察的牌",
+    "espionnage_voir": "{count, plural, other {查看 # 张已侦察的牌}}",
+    "espionnage_cachees": "{count, plural, other {# 张牌仍未揭示}}",
+    "espionnage_revelee_title": "对手能看到这张牌（侦察）",
     "history_title": "最近动作",
     "history_hero_friendly": "你的英雄",
     "history_hero_enemy": "敌方英雄",

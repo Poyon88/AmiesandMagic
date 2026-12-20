@@ -1740,6 +1740,21 @@ export const ABILITIES: Record<string, AbilityDef> = {
     },
     spell: { params: ["amount"], needsTarget: false },
   },
+  // ESPIONNAGE (2026-12-20) : révèle TOUTE la main adverse au déclenchement.
+  // Instantané — les cartes piochées ensuite restent cachées — et chaque carte
+  // révélée le reste tant qu'elle est en main (cf. CardInstance.revelee).
+  // Information pure, d'où un coût bas ; le barème majore déjà les
+  // déclencheurs répétitifs (début / fin de tour).
+  espionnage: {
+    id: "espionnage", label: "Espionnage", symbol: "🕵️",
+    desc: "Révèle la main adverse ; ces cartes restent visibles tant qu'elles sont en main.",
+    applicable_to: ["creature", "spell"],
+    creature: { cost: 4, costPerX: 0, se: 1.0, minTier: 1, scalable: false, zone: "Main" },
+    spell: {
+      desc: "Révèle la main adverse ; ces cartes restent visibles tant qu'elles sont en main.",
+      params: [], needsTarget: false,
+    },
+  },
   afflux: {
     id: "afflux", label: "Afflux X", symbol: "💎",
     desc: "Gagnez X mana ce tour",
@@ -2068,7 +2083,7 @@ export function creatureEngineId(a: AbilityDef): string {
  *  donc load-bearing — l'adaptateur DOIT respecter le mode exact. Liste tirée
  *  des appels `hasKwOnPlay` et du switch `resolveCuratedKeywordEffect`. */
 export const CURATED_MULTIMODE_IDS: ReadonlySet<string> = new Set([
-  "appel_du_clan", "combustion", "convocation", "convocations_multiples", "dedoublement", "entrainement", "inspiration", "afflux",
+  "appel_du_clan", "combustion", "convocation", "convocations_multiples", "dedoublement", "entrainement", "inspiration", "afflux", "espionnage",
   "ombre_du_passe", "pillage", "prescience", "remontee",
   "savant", "suprematie", "tempete", "canon", "vampirisme", "cataclysme", "renforcement", "discipline", "usurpation", "lien_du_sang", "pacte_du_demon", "esprit_de_corps", "impact",
   // Chantier « tous déclencheurs » : effets d'invocation rejoués depuis

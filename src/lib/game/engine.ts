@@ -6327,6 +6327,9 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
       player.mana += getKwX(cardInstance, "afflux", undefined, 1);
     }
 
+    // Espionnage : la main adverse est révélée à l'entrée en jeu.
+    if (hasKwOnPlay(cardInstance, "espionnage")) espionner(opponent);
+
     // Inspiration X: pioche X cartes à l'invocation.
     // ── Effets « DECK » à l'entrée en jeu, dans l'ORDRE DE LA CARTE ──────────
     //
@@ -8611,6 +8614,10 @@ function resolveSpellKeywords(
         for (let j = 0; j < amount; j++) drawCard(ctx.caster);
         break;
       }
+      case "espionnage": {
+        espionner(ctx.opponent);
+        break;
+      }
       case "epargne": {
         addEpargne(ctx.caster, kw.amount ?? 1);
         break;
@@ -9879,6 +9886,26 @@ function transformer(source: CardInstance, owner: PlayerState, opponent: PlayerS
 /** Rend leur forme d'origine aux instances transformées qui ne sont plus sur le
  *  plateau (main, deck, cimetière, éveil). Même identité, stats d'origine
  *  pleines — les bonus de la forme transformée ne la suivent pas. */
+/** ESPIONNAGE : toute la main de `victime` est révélée à son adversaire. Un
+ *  instantané — une carte piochée ensuite reste cachée. Le joueur qui espionne
+ *  n'apparaît pas : avec deux joueurs, c'est toujours l'autre. */
+function espionner(victime: PlayerState): void {
+  for (const c of victime.hand) c.revelee = true;
+}
+
+/** ESPIONNAGE : une carte n'est révélée que TANT QU'ELLE EST EN MAIN. Balayage
+ *  unique en fin d'action (comme `restaurerFormesDOrigine`) plutôt qu'à chacun
+ *  des dizaines de chemins qui font quitter la main : une carte jouée,
+ *  défaussée, suspendue en Éveil ou remélangée perd sa révélation, et revient
+ *  donc cachée si elle repasse en main lors d'une action ULTÉRIEURE. Limite
+ *  assumée : une carte qui sort et rentre dans la MÊME action garde sa marque. */
+function oublierRevelationsHorsMain(state: GameState): void {
+  for (const p of state.players) {
+    const zones = [p.board, p.deck, p.graveyard, p.items ?? [], (p.eveil ?? []).map(e => e.instance)];
+    for (const zone of zones) for (const inst of zone) if (inst.revelee) delete inst.revelee;
+  }
+}
+
 function restaurerFormesDOrigine(state: GameState): void {
   for (const p of state.players) {
     const zones = [p.hand, p.deck, p.graveyard, ...(p.eveil ?? []).map(e => [e.instance])];
@@ -12713,6 +12740,12 @@ function resolveCuratedKeywordEffect(
       for (let i = 0; i < x; i++) drawCard(owner);
       break;
     }
+    case "espionnage": {
+      // Le contrôleur de la source espionne son adversaire, quel que soit le
+      // déclencheur (mort, pioche, fin de tour, capacité conférée…).
+      espionner(opponent);
+      break;
+    }
     case "afflux": {
       // Tap / mort / retour / fin de tour / attaque / pioche : même gain qu'à
       // l'entrée en jeu. En fin de tour du contrôleur, le mana gagné est perdu
@@ -15017,6 +15050,7 @@ export function applyAction(state: GameState, action: GameAction): GameState {
   // retirent une créature du plateau : ses effets « à la mort » sont donc bien
   // ceux de la forme sous laquelle elle est morte.
   if (result !== state) restaurerFormesDOrigine(result);
+  if (result !== state) oublierRevelationsHorsMain(result);
   // Persist the advanced RNG position into the returned state so the next
   // action (here or on the other client) resumes the same stream.
   if (result !== state) result.rngState = rngState;
@@ -15210,6 +15244,8 @@ export function mutateCard(state: GameState, action: import("./types").MutateCar
   if (!inst) return state;
   const card = carteMutante(inst.card, choix.a, choix.capA, choix.b, choix.capB);
   inst.card = card;
+  // Espionnage : la mutante est une autre carte, que l'adversaire n'a pas vue.
+  delete inst.revelee;
   // Mutation CONFÉRÉE : son X vivait sur l'instance — il part avec elle.
   if (inst.grantedKeywordX?.mutation != null) {
     const { mutation: _m, ...reste } = inst.grantedKeywordX;

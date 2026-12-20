@@ -516,6 +516,10 @@
         "label": "Mana Seli X",
         "desc": "Bu tur X mana kazan."
       },
+      "espionnage": {
+        "label": "Casusluk",
+        "desc": "Rakibin elini açığa çıkarır; bu kartlar elde kaldıkça görünür kalır."
+      },
       "epargne": {
         "label": "Tasarruf X",
         "desc": "Tasarruf sayacına X ekler (en fazla 8)."
@@ -900,6 +904,10 @@
       "afflux": {
         "label": "Mana Seli X",
         "desc": "Bu tur X mana kazanın"
+      },
+      "espionnage": {
+        "label": "Casusluk",
+        "desc": "Rakibin elini açığa çıkarır; bu kartlar elde kaldıkça görünür kalır."
       },
       "compagnons": {
         "label": "Yoldaşlar",
@@ -3410,6 +3418,10 @@
     "zone_deck_opponent": "Rakibin destesi",
     "zone_graveyard_yours": "Mezarlığınız",
     "zone_graveyard_opponent": "Rakibin mezarlığı",
+    "espionnage_titre": "Rakibin eli — casuslanan kartlar",
+    "espionnage_voir": "{count, plural, other {Casuslanan # kartı gör}}",
+    "espionnage_cachees": "{count, plural, other {# kart gizli kalıyor}}",
+    "espionnage_revelee_title": "Rakibin bu kartı görüyor (Casusluk)",
     "history_title": "Son aksiyonlar",
     "history_hero_friendly": "kahramanınız",
     "history_hero_enemy": "rakip kahraman",

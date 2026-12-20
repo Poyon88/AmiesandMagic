@@ -516,6 +516,10 @@
         "label": "Afluencia X",
         "desc": "Ganas X maná este turno."
       },
+      "espionnage": {
+        "label": "Espionaje",
+        "desc": "Revela la mano del rival; esas cartas siguen visibles mientras permanezcan en la mano."
+      },
       "epargne": {
         "label": "Ahorro X",
         "desc": "Añade X a tu contador de Ahorro (máximo 8)."
@@ -900,6 +904,10 @@
       "afflux": {
         "label": "Afluencia X",
         "desc": "Gana X de maná este turno"
+      },
+      "espionnage": {
+        "label": "Espionaje",
+        "desc": "Revela la mano del rival; esas cartas siguen visibles mientras permanezcan en la mano."
       },
       "compagnons": {
         "label": "Compañeros",
@@ -3410,6 +3418,10 @@
     "zone_deck_opponent": "Mazo rival",
     "zone_graveyard_yours": "Tu cementerio",
     "zone_graveyard_opponent": "Cementerio rival",
+    "espionnage_titre": "Mano rival — cartas espiadas",
+    "espionnage_voir": "{count, plural, one {Ver la carta espiada} other {Ver las # cartas espiadas}}",
+    "espionnage_cachees": "{count, plural, one {# carta sigue oculta} other {# cartas siguen ocultas}}",
+    "espionnage_revelee_title": "Tu rival ve esta carta (Espionaje)",
     "history_title": "Últimas acciones",
     "history_hero_friendly": "tu héroe",
     "history_hero_enemy": "el héroe enemigo",

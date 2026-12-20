@@ -516,6 +516,10 @@
         "label": "Zustrom X",
         "desc": "Erhaltet X Mana in diesem Zug."
       },
+      "espionnage": {
+        "label": "Spionage",
+        "desc": "Deckt die Hand des Gegners auf; diese Karten bleiben sichtbar, solange sie auf der Hand sind."
+      },
       "epargne": {
         "label": "Sparen X",
         "desc": "Fügt X zu deinem Sparzähler hinzu (maximal 8)."
@@ -900,6 +904,10 @@
       "afflux": {
         "label": "Zufluss X",
         "desc": "Erhalte X Mana in diesem Zug."
+      },
+      "espionnage": {
+        "label": "Spionage",
+        "desc": "Deckt die Hand des Gegners auf; diese Karten bleiben sichtbar, solange sie auf der Hand sind."
       },
       "compagnons": {
         "label": "Begleiter",
@@ -3410,6 +3418,10 @@
     "zone_deck_opponent": "Nachziehstapel des Gegners",
     "zone_graveyard_yours": "Ihr Friedhof",
     "zone_graveyard_opponent": "Friedhof des Gegners",
+    "espionnage_titre": "Gegnerische Hand — ausspionierte Karten",
+    "espionnage_voir": "{count, plural, one {Ausspionierte Karte ansehen} other {Die # ausspionierten Karten ansehen}}",
+    "espionnage_cachees": "{count, plural, one {# Karte bleibt verdeckt} other {# Karten bleiben verdeckt}}",
+    "espionnage_revelee_title": "Dein Gegner sieht diese Karte (Spionage)",
     "history_title": "Letzte Aktionen",
     "history_hero_friendly": "euer Held",
     "history_hero_enemy": "der gegnerische Held",

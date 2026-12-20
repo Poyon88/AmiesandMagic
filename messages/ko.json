@@ -516,6 +516,10 @@
         "label": "마력 유입 X",
         "desc": "이번 턴에 마나를 X 얻습니다."
       },
+      "espionnage": {
+        "label": "첩보",
+        "desc": "상대의 손패를 공개합니다. 그 카드들은 손에 있는 동안 계속 공개됩니다."
+      },
       "epargne": {
         "label": "저축 X",
         "desc": "저축 수치에 X를 더합니다(최대 8)."
@@ -900,6 +904,10 @@
       "afflux": {
         "label": "마력 유입 X",
         "desc": "이번 턴에 마나 X를 얻습니다"
+      },
+      "espionnage": {
+        "label": "첩보",
+        "desc": "상대의 손패를 공개합니다. 그 카드들은 손에 있는 동안 계속 공개됩니다."
       },
       "compagnons": {
         "label": "동료",
@@ -3410,6 +3418,10 @@
     "zone_deck_opponent": "상대 덱",
     "zone_graveyard_yours": "내 묘지",
     "zone_graveyard_opponent": "상대 묘지",
+    "espionnage_titre": "상대 손패 — 첩보한 카드",
+    "espionnage_voir": "{count, plural, other {첩보한 카드 #장 보기}}",
+    "espionnage_cachees": "{count, plural, other {#장은 계속 비공개입니다}}",
+    "espionnage_revelee_title": "상대가 이 카드를 볼 수 있습니다 (첩보)",
     "history_title": "최근 액션",
     "history_hero_friendly": "내 영웅",
     "history_hero_enemy": "상대 영웅",

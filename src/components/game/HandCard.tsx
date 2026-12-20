@@ -904,6 +904,16 @@ function HandCard({
             boxShadow: "0 0 8px #b91c1caa", pointerEvents: "auto",
           }}>⛓️</div>
         )}
+        {/* ESPIONNAGE — l'adversaire voit cette carte (cf. CardInstance.revelee).
+            Coin bas-droit, en miroir du maillon de Pacte. */}
+        {cardInstance.revelee && (
+          <div title={t("espionnage_revelee_title")} style={{
+            position: "absolute", bottom: 34, right: 4, zIndex: 4,
+            background: "#0f172acc", border: "1px solid #38bdf8", color: "#e0f2fe",
+            fontSize: 12, lineHeight: 1, padding: "3px 5px", borderRadius: 999,
+            boxShadow: "0 0 8px #38bdf8aa", pointerEvents: "auto",
+          }}>👁️</div>
+        )}
         {isCostPaymentMode && isPendingCostSource && (
           <div style={{
             position: "absolute", top: sousLesJetons, right: 4, zIndex: 4,

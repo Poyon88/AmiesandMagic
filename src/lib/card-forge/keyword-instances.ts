@@ -85,6 +85,7 @@ export const FORGE_TO_GAME_KEYWORD: Record<string, Keyword> = {
   "Tempête X": "tempete",
   "Cataclysme X": "cataclysme",
   "Inspiration X": "inspiration",
+  "Espionnage": "espionnage",
 };
 
 /** Libellés de RETOUR forcés. La réciproque ci-dessous retient le DERNIER

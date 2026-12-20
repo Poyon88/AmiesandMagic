@@ -516,6 +516,10 @@
         "label": "Afflux X",
         "desc": "Gagnez X mana ce tour."
       },
+      "espionnage": {
+        "label": "Espionnage",
+        "desc": "Révèle la main adverse ; ces cartes restent visibles tant qu'elles sont en main."
+      },
       "epargne": {
         "label": "Épargne X",
         "desc": "Ajoute X à votre compteur d'Épargne (maximum 8)."
@@ -906,6 +910,10 @@
       "afflux": {
         "label": "Afflux X",
         "desc": "Gagnez X mana ce tour"
+      },
+      "espionnage": {
+        "label": "Espionnage",
+        "desc": "Révèle la main adverse ; ces cartes restent visibles tant qu'elles sont en main."
       },
       "compagnons": {
         "label": "Compagnons",
@@ -3416,6 +3424,10 @@
     "zone_deck_opponent": "Pioche adverse",
     "zone_graveyard_yours": "Votre cimetière",
     "zone_graveyard_opponent": "Cimetière adverse",
+    "espionnage_titre": "Main adverse — cartes espionnées",
+    "espionnage_voir": "{count, plural, one {Voir la carte espionnée} other {Voir les # cartes espionnées}}",
+    "espionnage_cachees": "{count, plural, one {# carte reste cachée} other {# cartes restent cachées}}",
+    "espionnage_revelee_title": "Ton adversaire voit cette carte (Espionnage)",
     "history_title": "Dernières actions",
     "history_hero_friendly": "votre héros",
     "history_hero_enemy": "le héros adverse",

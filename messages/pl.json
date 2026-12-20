@@ -516,6 +516,10 @@
         "label": "Napływ X",
         "desc": "Zyskaj X many w tej turze."
       },
+      "espionnage": {
+        "label": "Szpiegostwo",
+        "desc": "Odkrywa rękę przeciwnika; te karty pozostają widoczne, dopóki są w ręce."
+      },
       "epargne": {
         "label": "Oszczędność X",
         "desc": "Dodaje X do twojego licznika Oszczędności (maksymalnie 8)."
@@ -900,6 +904,10 @@
       "afflux": {
         "label": "Napływ X",
         "desc": "Zdobądź X many w tej turze"
+      },
+      "espionnage": {
+        "label": "Szpiegostwo",
+        "desc": "Odkrywa rękę przeciwnika; te karty pozostają widoczne, dopóki są w ręce."
       },
       "compagnons": {
         "label": "Towarzysze",
@@ -3410,6 +3418,10 @@
     "zone_deck_opponent": "Talia przeciwnika",
     "zone_graveyard_yours": "Twój cmentarz",
     "zone_graveyard_opponent": "Cmentarz przeciwnika",
+    "espionnage_titre": "Ręka przeciwnika — podejrzane karty",
+    "espionnage_voir": "{count, plural, one {Zobacz podejrzaną kartę} few {Zobacz # podejrzane karty} many {Zobacz # podejrzanych kart} other {Zobacz # podejrzanej karty}}",
+    "espionnage_cachees": "{count, plural, one {# karta pozostaje ukryta} few {# karty pozostają ukryte} many {# kart pozostaje ukrytych} other {# karty pozostaje ukrytej}}",
+    "espionnage_revelee_title": "Przeciwnik widzi tę kartę (Szpiegostwo)",
     "history_title": "Ostatnie akcje",
     "history_hero_friendly": "twój bohater",
     "history_hero_enemy": "bohater przeciwnika",

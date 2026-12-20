@@ -247,6 +247,8 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
   // ÉVEIL — quel camp est déplié. Même forme que `graveyardView` : la zone est
   // publique, on peut donc consulter celle de l'adversaire (en lecture seule).
   const [eveilView, setEveilView] = useState<"my" | "opponent" | null>(null);
+  // ESPIONNAGE — panneau des cartes révélées de la main adverse.
+  const [mainAdverseVue, setMainAdverseVue] = useState(false);
   // MUTATION X : carte en main dont les modales de mutation sont ouvertes.
   const [mutationEnCours, setMutationEnCours] = useState<string | null>(null);
   const [isDragOver, setIsDragOver] = useState(false);
@@ -1286,6 +1288,21 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
   // adverse). La main adverse est un simple paquet de dos (pas d'élément par
   // carte), donc on flashe le paquet entier — un « tell » que la main a été
   // renforcée, sans révéler quelles cartes ni le montant (info cachée préservée).
+  // ESPIONNAGE : cartes de la main adverse que l'on a vues (cf. CardInstance.revelee).
+  const mainAdverseRevelee = opponent.hand.filter((c) => c.revelee);
+  const boutonEspionnage = mainAdverseRevelee.length > 0 && (
+    <button
+      type="button"
+      data-espionnage=""
+      onClick={(e) => { e.stopPropagation(); setMainAdverseVue(true); }}
+      title={t("espionnage_voir", { count: mainAdverseRevelee.length })}
+      className="flex items-center gap-1 rounded-full border border-sky-400/80 bg-slate-900/85 px-2 py-0.5 text-xs font-bold text-sky-100 shadow-[0_0_8px_rgba(56,189,248,0.6)] hover:bg-slate-800"
+    >
+      <span aria-hidden>👁️</span>
+      <span>{mainAdverseRevelee.length}</span>
+    </button>
+  );
+
   const opponentHandBoosted = damageEvents.some(
     (e: DamageEvent) =>
       (e.type === "buff" || e.type === "empower") &&
@@ -1718,8 +1735,10 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
                 : "top-[1%] right-[2%]"
             }`}
           >
+            {/* ESPIONNAGE : la pile s'ouvre sur les cartes révélées. */}
             <motion.div
-              className="relative w-32 aspect-[5/7] rounded-lg overflow-hidden"
+              className={`relative w-32 aspect-[5/7] rounded-lg overflow-hidden ${mainAdverseRevelee.length > 0 ? "cursor-pointer" : ""}`}
+              onClick={mainAdverseRevelee.length > 0 ? () => setMainAdverseVue(true) : undefined}
               animate={
                 opponentHandBoosted
                   ? {
@@ -1757,6 +1776,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
                 {opponent.hand.length}
               </div>
             </motion.div>
+            {boutonEspionnage}
           </div>
         )}
 
@@ -1858,6 +1878,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             titre={t("zone_graveyard_opponent")}
             titreEveil={t("zone_eveil_opponent")}
           />
+          {boutonEspionnage && <div className="mt-1">{boutonEspionnage}</div>}
         </div>
         )}
         {!isMtgo && !coarse && (
@@ -1868,6 +1889,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             <div className="flex flex-col items-center px-2 py-1 text-foreground/75">
               <span className="text-lg">🃏</span>
               <span className="text-[10px]">{opponent.hand.length}</span>
+              {boutonEspionnage}
             </div>
           )}
           <button
@@ -2520,6 +2542,19 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
           payable={eveilView === "my" && myTurn}
           onClose={() => setEveilView(null)}
           onAction={(action) => { if (action) broadcast(action); }}
+        />
+      )}
+      {/* ESPIONNAGE : consultation des cartes révélées de la main adverse ; les
+          autres restent cachées (seul leur nombre est donné). */}
+      {mainAdverseVue && mainAdverseRevelee.length > 0 && (
+        <GraveyardOverlay
+          cards={mainAdverseRevelee}
+          title={t("espionnage_titre")}
+          onClose={() => setMainAdverseVue(false)}
+          sansConsigneCimetiere
+          notice={opponent.hand.length > mainAdverseRevelee.length
+            ? t("espionnage_cachees", { count: opponent.hand.length - mainAdverseRevelee.length })
+            : null}
         />
       )}
       {graveyardView && targetingMode !== "graveyard" && (

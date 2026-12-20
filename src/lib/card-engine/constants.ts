@@ -69,6 +69,9 @@ export const CURATED_KEYWORD_MODES: Record<string, ReadonlySet<CuratedMode>> = {
   "Appel du clan X": ALL_MODES,
   "Inspiration X": ALL_MODES,
   "Afflux X": ALL_MODES,
+  // Espionnage : effet sur la main ADVERSE, la source n'a pas besoin d'être en
+  // jeu → tous les déclencheurs.
+  "Espionnage": ALL_MODES,
   "Pillage X": ALL_MODES,
   // Vampirisme à l'attaque : draine une créature ennemie au hasard (héros à
   // défaut) — le flux d'attaque ne peut pas ouvrir de picker.

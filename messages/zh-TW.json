@@ -516,6 +516,10 @@
         "label": "湧流 X",
         "desc": "本回合獲得 X 點法力。"
       },
+      "espionnage": {
+        "label": "偵察",
+        "desc": "揭示對手的手牌；這些牌留在手中期間保持可見。"
+      },
       "epargne": {
         "label": "儲蓄 X",
         "desc": "為你的儲蓄計數器增加 X(上限 8)。"
@@ -900,6 +904,10 @@
       "afflux": {
         "label": "湧入 X",
         "desc": "本回合獲得 X 點魔力"
+      },
+      "espionnage": {
+        "label": "偵察",
+        "desc": "揭示對手的手牌；這些牌留在手中期間保持可見。"
       },
       "compagnons": {
         "label": "夥伴",
@@ -3410,6 +3418,10 @@
     "zone_deck_opponent": "對手牌庫",
     "zone_graveyard_yours": "你的墓地",
     "zone_graveyard_opponent": "對手墓地",
+    "espionnage_titre": "對手手牌 — 已偵察的牌",
+    "espionnage_voir": "{count, plural, other {查看 # 張已偵察的牌}}",
+    "espionnage_cachees": "{count, plural, other {# 張牌仍未揭示}}",
+    "espionnage_revelee_title": "對手能看到這張牌（偵察）",
     "history_title": "最近行動",
     "history_hero_friendly": "你的英雄",
     "history_hero_enemy": "對手英雄",
