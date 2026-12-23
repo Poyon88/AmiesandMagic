@@ -568,7 +568,8 @@
       },
       "remontee": {
         "label": "回弹 X",
-        "desc": "将X个被指定的单位送回其原所有者的手牌。"
+        "desc": "将X个被指定的单位送回其原所有者的手牌。",
+        "desc_any": "将一个目标单位返回其原始拥有者的手牌。"
       },
       "entrainement": {
         "label": "训练 X",
@@ -673,6 +674,10 @@
       "soleil": {
         "label": "日 X",
         "desc": "若这是本回合打出的第一张牌，此牌的所有数值提升X点。"
+      },
+      "pietinement": {
+        "label": "践踏",
+        "desc": "此行动造成的伤害中，超出敌方单位生命值的部分将施加给对方英雄。"
       },
       "savant": {
         "label": "学者",
@@ -864,7 +869,8 @@
       },
       "remontee": {
         "label": "归还 X",
-        "desc": "将X个被指定的单位或物品送回其原所有者的手牌。"
+        "desc": "将X个被指定的单位或物品送回其原所有者的手牌。",
+        "desc_any": "将一个目标单位或物品返回其原始拥有者的手牌"
       },
       "entrainement": {
         "label": "训练 X",
@@ -902,13 +908,13 @@
         "label": "浩劫 X",
         "desc": "对所有生物（己方与敌方）造成 X 点伤害。"
       },
-      "afflux": {
-        "label": "涌流 X",
-        "desc": "本回合获得 X 点法力"
-      },
       "espionnage": {
         "label": "侦察",
         "desc": "揭示对手的手牌；这些牌留在手中期间保持可见。"
+      },
+      "afflux": {
+        "label": "涌流 X",
+        "desc": "本回合获得 X 点法力"
       },
       "compagnons": {
         "label": "伙伴",
@@ -917,10 +923,6 @@
       "tuteur": {
         "label": "导师",
         "desc": "将创建时指定的牌加入你的手牌（同一张牌可指定多次）。"
-      },
-      "pietinement": {
-        "label": "践踏",
-        "desc": "此行动造成的伤害中，超出敌方单位生命值的部分将施加给对方英雄。"
       }
     },
     "composed": {
@@ -3405,6 +3407,10 @@
     "cost_step_recall_life": "+ {count} 生命值",
     "cost_step_recall_exile": "{count, plural, one {放逐牌库中的 # 张卡牌} other {放逐牌库中的 # 张卡牌}}",
     "target_step_default": "选择一个目标",
+    "step_rank": "第{n}步",
+    "target_step_count": "目标 {i}/{total}",
+    "choice_also_serves": "此选择同时适用于:{effets}",
+    "equip_step": "选择要装备此物品的单位",
     "action_ok": "确定",
     "action_back": "返回",
     "topdeck_cost_caption": "{count, plural, one {回置} other {回置 ×#}}",
@@ -3540,10 +3546,23 @@
     "turn_banner_theirs": "对手回合",
     "end_victory": "胜利",
     "end_defeat": "失败",
-    "step_rank": "第{n}步",
-    "target_step_count": "目标 {i}/{total}",
-    "choice_also_serves": "此选择同时适用于:{effets}",
-    "equip_step": "选择要装备此物品的单位"
+    "solo_entree": "对战电脑",
+    "solo_eyebrow": "训练",
+    "solo_titre": "对战电脑",
+    "solo_sous_titre": "无需等待对手,即可测试你的牌组。",
+    "solo_choisir_adversaire": "选择对手",
+    "solo_au_hasard": "随机",
+    "solo_lancer": "开始对局",
+    "solo_sans_enjeu": "训练对局:无计时,无奖励。",
+    "solo_aucun_adversaire": "目前没有可用的对手。",
+    "solo_partie_en_cours": "正在对战 {deck}",
+    "solo_reprendre": "继续",
+    "solo_abandonner": "放弃",
+    "solo_retour": "返回在线游戏",
+    "solo_adversaire": "电脑 · {deck}",
+    "solo_rejouer": "再来一局",
+    "solo_changer": "更换对手",
+    "solo_erreur": "无法开始这局游戏。"
   },
   "tutorial": {
     "page_eyebrow": "学习决斗之道",

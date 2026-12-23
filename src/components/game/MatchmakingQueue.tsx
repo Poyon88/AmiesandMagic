@@ -31,10 +31,13 @@ export default function MatchmakingQueue({
   userId,
   validDecks,
   formats,
+  solo = false,
 }: {
   userId: string;
   validDecks: ValidDeck[];
   formats: GameFormat[];
+  /** Le compte a accès au mode « contre l'ordinateur » (cf. src/lib/solo/acces.ts). */
+  solo?: boolean;
 }) {
   const t = useTranslations("game");
   const tStatus = useTranslations("cardStatus");
@@ -377,6 +380,16 @@ export default function MatchmakingQueue({
                     {t('queue_find_match')}
                   </AmButton>
                 </>
+              )}
+
+              {solo && (
+                <button
+                  onClick={() => router.push("/solo")}
+                  data-entree-solo=""
+                  className="am-btn am-btn-ghost w-full mt-3 px-6 py-2.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-am-gold/60 focus-visible:ring-offset-2 focus-visible:ring-offset-am-bg-0"
+                >
+                  {t('solo_entree')}
+                </button>
               )}
 
               <button

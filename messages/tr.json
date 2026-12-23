@@ -568,7 +568,8 @@
       },
       "remontee": {
         "label": "Geri Dönüş X",
-        "desc": "Hedeflenen X birimi asıl sahibinin eline geri gönderir."
+        "desc": "Hedeflenen X birimi asıl sahibinin eline geri gönderir.",
+        "desc_any": "Hedeflenen bir birimi asıl sahibinin eline geri gönderir."
       },
       "entrainement": {
         "label": "Antrenman X",
@@ -673,6 +674,10 @@
       "soleil": {
         "label": "Güneş X",
         "desc": "Tur içinde oynanan ilk kart buysa bu kartın tüm değerleri X artar."
+      },
+      "pietinement": {
+        "label": "Çiğneme",
+        "desc": "Bu aksiyonun, bir düşman birimin CAN değerini aşan hasarı rakip kahramana gider."
       },
       "savant": {
         "label": "Âlim",
@@ -864,7 +869,8 @@
       },
       "remontee": {
         "label": "Geri Dönüş X",
-        "desc": "Hedef alınan X birimi veya eşyayı asıl sahibinin eline geri gönderir."
+        "desc": "Hedef alınan X birimi veya eşyayı asıl sahibinin eline geri gönderir.",
+        "desc_any": "Hedeflenen bir birimi veya eşyayı asıl sahibinin eline geri gönderir"
       },
       "entrainement": {
         "label": "Antrenman X",
@@ -902,13 +908,13 @@
         "label": "Felaket X",
         "desc": "Tüm yaratıklara X hasar verir (müttefik VE düşman)."
       },
-      "afflux": {
-        "label": "Mana Seli X",
-        "desc": "Bu tur X mana kazanın"
-      },
       "espionnage": {
         "label": "Casusluk",
         "desc": "Rakibin elini açığa çıkarır; bu kartlar elde kaldıkça görünür kalır."
+      },
+      "afflux": {
+        "label": "Mana Seli X",
+        "desc": "Bu tur X mana kazanın"
       },
       "compagnons": {
         "label": "Yoldaşlar",
@@ -917,10 +923,6 @@
       "tuteur": {
         "label": "Öğretmen",
         "desc": "Oluşturulurken belirlenen kartları eline ekler (aynı kart birden fazla kez belirlenebilir)."
-      },
-      "pietinement": {
-        "label": "Çiğneme",
-        "desc": "Bu aksiyonun, bir düşman birimin CAN değerini aşan hasarı rakip kahramana gider."
       }
     },
     "composed": {
@@ -3405,6 +3407,10 @@
     "cost_step_recall_life": "+ {count} CP",
     "cost_step_recall_exile": "{count, plural, one {desteden # kartı sürgün et} other {desteden # kartı sürgün et}}",
     "target_step_default": "Bir hedef seçin",
+    "step_rank": "Adım {n}",
+    "target_step_count": "Hedef {i}/{total}",
+    "choice_also_serves": "Bu seçim şunlara da hizmet eder: {effets}",
+    "equip_step": "Bu eşyayı taşıyacak birimi seçin",
     "action_ok": "Tamam",
     "action_back": "Geri",
     "topdeck_cost_caption": "{count, plural, one {Geri Çekilme} other {Geri Çekilme ×#}}",
@@ -3540,10 +3546,23 @@
     "turn_banner_theirs": "Rakibin sırası",
     "end_victory": "Zafer",
     "end_defeat": "Yenilgi",
-    "step_rank": "Adım {n}",
-    "target_step_count": "Hedef {i}/{total}",
-    "choice_also_serves": "Bu seçim şunlara da hizmet eder: {effets}",
-    "equip_step": "Bu eşyayı taşıyacak birimi seçin"
+    "solo_entree": "Bilgisayara karşı oyna",
+    "solo_eyebrow": "Antrenman",
+    "solo_titre": "Bilgisayara karşı",
+    "solo_sous_titre": "Rakip beklemeden bir desteyi test edin.",
+    "solo_choisir_adversaire": "Rakibi seç",
+    "solo_au_hasard": "Rastgele",
+    "solo_lancer": "Oyunu başlat",
+    "solo_sans_enjeu": "Antrenman oyunu: süre sınırı yok, ödül yok.",
+    "solo_aucun_adversaire": "Şu anda uygun rakip yok.",
+    "solo_partie_en_cours": "{deck} destesine karşı devam eden oyun",
+    "solo_reprendre": "Devam et",
+    "solo_abandonner": "Pes et",
+    "solo_retour": "Çevrimiçi oyuna dön",
+    "solo_adversaire": "Bilgisayar · {deck}",
+    "solo_rejouer": "Tekrar oyna",
+    "solo_changer": "Rakibi değiştir",
+    "solo_erreur": "Bu oyun başlatılamadı."
   },
   "tutorial": {
     "page_eyebrow": "Düello sanatını öğren",

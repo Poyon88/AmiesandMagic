@@ -568,7 +568,8 @@
       },
       "remontee": {
         "label": "帰還 X",
-        "desc": "対象のユニットX体を元の持ち主の手札に戻す。"
+        "desc": "対象のユニットX体を元の持ち主の手札に戻す。",
+        "desc_any": "対象のユニット1体を、元の持ち主の手札に戻す。"
       },
       "entrainement": {
         "label": "訓練 X",
@@ -673,6 +674,10 @@
       "soleil": {
         "label": "太陽X",
         "desc": "このターン最初に出したカードなら、このカードのすべての数値がXだけ上昇する。"
+      },
+      "pietinement": {
+        "label": "踏みにじり",
+        "desc": "このアクションのダメージのうち、敵ユニットの残りHPを超える分は相手のヒーローに与えられる。"
       },
       "savant": {
         "label": "賢者",
@@ -864,7 +869,8 @@
       },
       "remontee": {
         "label": "帰還 X",
-        "desc": "対象のユニットまたはアイテムX個を元の持ち主の手札に戻す。"
+        "desc": "対象のユニットまたはアイテムX個を元の持ち主の手札に戻す。",
+        "desc_any": "対象のユニットまたはアイテム1つを、元の持ち主の手札に戻す"
       },
       "entrainement": {
         "label": "鍛錬 X",
@@ -902,13 +908,13 @@
         "label": "大災害 X",
         "desc": "全クリーチャー（味方・敵問わず）にXダメージを与える。"
       },
-      "afflux": {
-        "label": "魔力流入 X",
-        "desc": "このターン、マナをX獲得する"
-      },
       "espionnage": {
         "label": "諜報",
         "desc": "相手の手札を公開する。それらのカードは手札にある間、公開されたままになる。"
+      },
+      "afflux": {
+        "label": "魔力流入 X",
+        "desc": "このターン、マナをX獲得する"
       },
       "compagnons": {
         "label": "仲間",
@@ -917,10 +923,6 @@
       "tuteur": {
         "label": "チューター",
         "desc": "作成時に指定したカードを手札に加える（同じカードを複数回指定できる）。"
-      },
-      "pietinement": {
-        "label": "踏みにじり",
-        "desc": "このアクションのダメージのうち、敵ユニットの残りHPを超える分は相手のヒーローに与えられる。"
       }
     },
     "composed": {
@@ -3405,6 +3407,10 @@
     "cost_step_recall_life": "+ {count} PV",
     "cost_step_recall_exile": "{count, plural, one {デッキのカード#枚を追放} other {デッキのカード#枚を追放}}",
     "target_step_default": "対象を選んでください",
+    "step_rank": "ステップ {n}",
+    "target_step_count": "ターゲット {i}/{total}",
+    "choice_also_serves": "この選択は次にも役立ちます:{effets}",
+    "equip_step": "このアイテムを装備するユニットを選んでください",
     "action_ok": "OK",
     "action_back": "戻る",
     "topdeck_cost_caption": "{count, plural, one {リプレイス} other {リプレイス×#}}",
@@ -3540,10 +3546,23 @@
     "turn_banner_theirs": "相手のターン",
     "end_victory": "勝利",
     "end_defeat": "敗北",
-    "step_rank": "ステップ {n}",
-    "target_step_count": "ターゲット {i}/{total}",
-    "choice_also_serves": "この選択は次にも役立ちます:{effets}",
-    "equip_step": "このアイテムを装備するユニットを選んでください"
+    "solo_entree": "コンピューターと対戦",
+    "solo_eyebrow": "トレーニング",
+    "solo_titre": "コンピューター戦",
+    "solo_sous_titre": "対戦相手を待たずにデッキを試せます。",
+    "solo_choisir_adversaire": "対戦相手を選ぶ",
+    "solo_au_hasard": "ランダム",
+    "solo_lancer": "対戦開始",
+    "solo_sans_enjeu": "トレーニング対戦:制限時間も報酬もありません。",
+    "solo_aucun_adversaire": "現在、対戦可能な相手がいません。",
+    "solo_partie_en_cours": "{deck}との対戦中",
+    "solo_reprendre": "再開",
+    "solo_abandonner": "放棄",
+    "solo_retour": "オンライン対戦に戻る",
+    "solo_adversaire": "コンピューター · {deck}",
+    "solo_rejouer": "もう一度",
+    "solo_changer": "対戦相手を変更",
+    "solo_erreur": "この対戦を開始できません。"
   },
   "tutorial": {
     "page_eyebrow": "決闘の極意を学べ",

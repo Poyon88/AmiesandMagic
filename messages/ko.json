@@ -568,7 +568,8 @@
       },
       "remontee": {
         "label": "회수 X",
-        "desc": "대상 유닛 X개를 원래 소유자의 패로 되돌립니다."
+        "desc": "대상 유닛 X개를 원래 소유자의 패로 되돌립니다.",
+        "desc_any": "대상으로 지정한 유닛 한 개를 원래 소유자의 손으로 되돌립니다."
       },
       "entrainement": {
         "label": "훈련 X",
@@ -673,6 +674,10 @@
       "soleil": {
         "label": "태양 X",
         "desc": "이번 턴에 처음으로 사용하는 카드라면, 이 카드의 모든 수치가 X 증가합니다."
+      },
+      "pietinement": {
+        "label": "짓밟기",
+        "desc": "이 액션의 피해 중 적 유닛의 체력을 초과한 피해는 상대 영웅에게 전달됩니다."
       },
       "savant": {
         "label": "학자",
@@ -864,7 +869,8 @@
       },
       "remontee": {
         "label": "회귀 X",
-        "desc": "대상으로 지정한 유닛 또는 아이템 X개를 원래 주인의 손으로 되돌립니다."
+        "desc": "대상으로 지정한 유닛 또는 아이템 X개를 원래 주인의 손으로 되돌립니다.",
+        "desc_any": "대상으로 지정한 유닛 또는 아이템 한 개를 원래 소유자의 손으로 되돌립니다"
       },
       "entrainement": {
         "label": "훈련 X",
@@ -902,13 +908,13 @@
         "label": "대재앙 X",
         "desc": "모든 크리처(아군 및 적)에게 X의 피해를 줍니다."
       },
-      "afflux": {
-        "label": "마력 유입 X",
-        "desc": "이번 턴에 마나 X를 얻습니다"
-      },
       "espionnage": {
         "label": "첩보",
         "desc": "상대의 손패를 공개합니다. 그 카드들은 손에 있는 동안 계속 공개됩니다."
+      },
+      "afflux": {
+        "label": "마력 유입 X",
+        "desc": "이번 턴에 마나 X를 얻습니다"
       },
       "compagnons": {
         "label": "동료",
@@ -917,10 +923,6 @@
       "tuteur": {
         "label": "튜터",
         "desc": "제작 시 지정된 카드를 손으로 가져옵니다 (같은 카드를 여러 번 지정할 수 있습니다)."
-      },
-      "pietinement": {
-        "label": "짓밟기",
-        "desc": "이 액션의 피해 중 적 유닛의 체력을 초과한 피해는 상대 영웅에게 전달됩니다."
       }
     },
     "composed": {
@@ -3405,6 +3407,10 @@
     "cost_step_recall_life": "+ {count} PV",
     "cost_step_recall_exile": "{count, plural, one {덱에서 카드 # 장 추방} other {덱에서 카드 # 장 추방}}",
     "target_step_default": "대상을 선택하세요",
+    "step_rank": "단계 {n}",
+    "target_step_count": "대상 {i}/{total}",
+    "choice_also_serves": "이 선택은 다음에도 쓰입니다: {effets}",
+    "equip_step": "이 아이템을 장착할 유닛을 선택하세요",
     "action_ok": "확인",
     "action_back": "뒤로",
     "topdeck_cost_caption": "{count, plural, one {후퇴} other {후퇴 ×#}}",
@@ -3540,10 +3546,23 @@
     "turn_banner_theirs": "상대의 차례",
     "end_victory": "승리",
     "end_defeat": "패배",
-    "step_rank": "단계 {n}",
-    "target_step_count": "대상 {i}/{total}",
-    "choice_also_serves": "이 선택은 다음에도 쓰입니다: {effets}",
-    "equip_step": "이 아이템을 장착할 유닛을 선택하세요"
+    "solo_entree": "컴퓨터와 대전",
+    "solo_eyebrow": "연습",
+    "solo_titre": "컴퓨터와 대전",
+    "solo_sous_titre": "상대를 기다리지 않고 덱을 시험해 보세요.",
+    "solo_choisir_adversaire": "상대 선택",
+    "solo_au_hasard": "무작위",
+    "solo_lancer": "게임 시작",
+    "solo_sans_enjeu": "연습 게임: 제한 시간도, 보상도 없습니다.",
+    "solo_aucun_adversaire": "현재 이용 가능한 상대가 없습니다.",
+    "solo_partie_en_cours": "{deck}와(과) 대전 중인 게임",
+    "solo_reprendre": "이어하기",
+    "solo_abandonner": "포기",
+    "solo_retour": "온라인 게임으로 돌아가기",
+    "solo_adversaire": "컴퓨터 · {deck}",
+    "solo_rejouer": "다시 하기",
+    "solo_changer": "상대 변경",
+    "solo_erreur": "이 게임을 시작할 수 없습니다."
   },
   "tutorial": {
     "page_eyebrow": "결투의 기술을 배워 보세요",

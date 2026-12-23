@@ -568,7 +568,8 @@
       },
       "remontee": {
         "label": "回升 X",
-        "desc": "將 X 個目標單位送回其原始擁有者的手牌。"
+        "desc": "將 X 個目標單位送回其原始擁有者的手牌。",
+        "desc_any": "將一個目標單位送回其原持有者的手牌。"
       },
       "entrainement": {
         "label": "訓練 X",
@@ -673,6 +674,10 @@
       "soleil": {
         "label": "日 X",
         "desc": "若這是本回合打出的第一張牌,此牌的所有數值提高 X。"
+      },
+      "pietinement": {
+        "label": "踐踏",
+        "desc": "此行動造成的傷害中，超出敵方單位生命值的部分會打向敵方英雄。"
       },
       "savant": {
         "label": "博學者",
@@ -864,7 +869,8 @@
       },
       "remontee": {
         "label": "回升 X",
-        "desc": "將 X 個被指定的單位或物品送回其原擁有者的手牌。"
+        "desc": "將 X 個被指定的單位或物品送回其原擁有者的手牌。",
+        "desc_any": "將一個目標單位或物品送回其原持有者的手牌"
       },
       "entrainement": {
         "label": "訓練 X",
@@ -902,13 +908,13 @@
         "label": "浩劫 X",
         "desc": "對所有生物(友方與敵方)造成 X 點傷害。"
       },
-      "afflux": {
-        "label": "湧入 X",
-        "desc": "本回合獲得 X 點魔力"
-      },
       "espionnage": {
         "label": "偵察",
         "desc": "揭示對手的手牌；這些牌留在手中期間保持可見。"
+      },
+      "afflux": {
+        "label": "湧入 X",
+        "desc": "本回合獲得 X 點魔力"
       },
       "compagnons": {
         "label": "夥伴",
@@ -917,10 +923,6 @@
       "tuteur": {
         "label": "導師",
         "desc": "將建立時指定的卡牌加入你的手牌(同一張卡牌可被指定多次)。"
-      },
-      "pietinement": {
-        "label": "踐踏",
-        "desc": "此行動造成的傷害中，超出敵方單位生命值的部分會打向敵方英雄。"
       }
     },
     "composed": {
@@ -3405,6 +3407,10 @@
     "cost_step_recall_life": "+ {count} 生命值",
     "cost_step_recall_exile": "{count, plural, one {放逐牌庫中 # 張牌} other {放逐牌庫中 # 張牌}}",
     "target_step_default": "選擇一個目標",
+    "step_rank": "第 {n} 步",
+    "target_step_count": "目標 {i}/{total}",
+    "choice_also_serves": "此選擇同時用於:{effets}",
+    "equip_step": "請選擇要裝備此物品的單位",
     "action_ok": "確定",
     "action_back": "返回",
     "topdeck_cost_caption": "{count, plural, one {回置} other {回置 ×#}}",
@@ -3540,10 +3546,23 @@
     "turn_banner_theirs": "對手回合",
     "end_victory": "勝利",
     "end_defeat": "敗北",
-    "step_rank": "第 {n} 步",
-    "target_step_count": "目標 {i}/{total}",
-    "choice_also_serves": "此選擇同時用於:{effets}",
-    "equip_step": "請選擇要裝備此物品的單位"
+    "solo_entree": "對戰電腦",
+    "solo_eyebrow": "訓練",
+    "solo_titre": "對戰電腦",
+    "solo_sous_titre": "無需等待對手,即可測試你的牌組。",
+    "solo_choisir_adversaire": "選擇對手",
+    "solo_au_hasard": "隨機",
+    "solo_lancer": "開始對戰",
+    "solo_sans_enjeu": "訓練對戰:無計時,無獎勵。",
+    "solo_aucun_adversaire": "目前沒有可用的對手。",
+    "solo_partie_en_cours": "正在對戰 {deck}",
+    "solo_reprendre": "繼續",
+    "solo_abandonner": "放棄",
+    "solo_retour": "返回線上遊戲",
+    "solo_adversaire": "電腦 · {deck}",
+    "solo_rejouer": "再玩一次",
+    "solo_changer": "更換對手",
+    "solo_erreur": "無法開始這場對戰。"
   },
   "tutorial": {
     "page_eyebrow": "學習決鬥的藝術",

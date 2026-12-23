@@ -33,13 +33,48 @@ function Filet({ couleur, sens }: { couleur: string; sens: 1 | -1 }) {
   );
 }
 
+/** Bouton en plaque dorée, dans la matière des bandeaux du plateau. */
+function Plaque({ libelle, onClick, delai = 1.15 }: { libelle: string; onClick: () => void; delai?: number }) {
+  return (
+    <motion.button
+      onClick={onClick}
+      className="cursor-pointer"
+      style={{
+        marginTop: 40, padding: 3, borderRadius: 6, border: "none",
+        background: "linear-gradient(180deg, var(--am-gold-bright) 0%, var(--am-gold) 35%, var(--am-gold-deep) 100%)",
+        boxShadow: "0 10px 30px rgba(0,0,0,0.65), 0 0 22px rgba(216, 178, 90, 0.3)",
+      }}
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      whileHover={{ scale: 1.05, filter: "brightness(1.15)" }}
+      whileTap={{ scale: 0.97 }}
+      transition={{ opacity: { duration: 0.5, delay: delai }, y: { duration: 0.5, delay: delai } }}
+    >
+      <span
+        style={{
+          display: "block", padding: "12px 38px", borderRadius: 4,
+          background: "linear-gradient(180deg, var(--am-bg-3) 0%, var(--am-bg-1) 60%, var(--am-bg-0) 100%)",
+          boxShadow: "inset 0 0 0 1px rgba(244, 224, 154, 0.22)",
+          fontFamily: CINZEL, fontWeight: 700, fontSize: "clamp(0.95rem, 1.4vw, 1.15rem)",
+          letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--am-ink)",
+        }}
+      >
+        {libelle}
+      </span>
+    </motion.button>
+  );
+}
+
 interface Props {
   victoire: boolean;
   /** Essence gagnée par la première victoire du jour, s'il y en a. */
   essenceDuJour: number | null;
+  /** Partie contre l'ordinateur : rejouer ou revenir au choix de l'adversaire,
+   *  à la place du retour à l'accueil. */
+  solo?: { onRejouer: () => void; onQuitter: () => void } | null;
 }
 
-export default function EcranDeFin({ victoire, essenceDuJour }: Props) {
+export default function EcranDeFin({ victoire, essenceDuJour, solo = null }: Props) {
   const t = useTranslations("game");
   const reduced = useReducedMotion();
   const couleur = victoire ? "#f4e09a" : "#c0392b";
@@ -146,33 +181,14 @@ export default function EcranDeFin({ victoire, essenceDuJour }: Props) {
           </motion.p>
         )}
 
-        {/* Bouton en plaque dorée, dans la matière des bandeaux du plateau. */}
-        <motion.button
-          onClick={() => (window.location.href = "/")}
-          className="cursor-pointer"
-          style={{
-            marginTop: 40, padding: 3, borderRadius: 6, border: "none",
-            background: "linear-gradient(180deg, var(--am-gold-bright) 0%, var(--am-gold) 35%, var(--am-gold-deep) 100%)",
-            boxShadow: "0 10px 30px rgba(0,0,0,0.65), 0 0 22px rgba(216, 178, 90, 0.3)",
-          }}
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          whileHover={{ scale: 1.05, filter: "brightness(1.15)" }}
-          whileTap={{ scale: 0.97 }}
-          transition={{ opacity: { duration: 0.5, delay: 1.15 }, y: { duration: 0.5, delay: 1.15 } }}
-        >
-          <span
-            style={{
-              display: "block", padding: "12px 38px", borderRadius: 4,
-              background: "linear-gradient(180deg, var(--am-bg-3) 0%, var(--am-bg-1) 60%, var(--am-bg-0) 100%)",
-              boxShadow: "inset 0 0 0 1px rgba(244, 224, 154, 0.22)",
-              fontFamily: CINZEL, fontWeight: 700, fontSize: "clamp(0.95rem, 1.4vw, 1.15rem)",
-              letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--am-ink)",
-            }}
-          >
-            {t("return_to_menu")}
-          </span>
-        </motion.button>
+        {solo ? (
+          <div className="flex flex-wrap items-center justify-center" style={{ gap: 18 }}>
+            <Plaque libelle={t("solo_rejouer")} onClick={solo.onRejouer} />
+            <Plaque libelle={t("solo_changer")} onClick={solo.onQuitter} delai={1.3} />
+          </div>
+        ) : (
+          <Plaque libelle={t("return_to_menu")} onClick={() => (window.location.href = "/")} />
+        )}
       </div>
     </motion.div>
   );

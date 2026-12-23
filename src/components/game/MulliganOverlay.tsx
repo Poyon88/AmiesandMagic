@@ -38,6 +38,8 @@ interface MulliganOverlayProps {
   onConfirm: (selectedInstanceIds: string[]) => void;
   waitingForOpponent: boolean;
   onRevealComplete?: () => void;
+  /** Partie contre l'ordinateur : pas de compte à rebours ni de confirmation d'office. */
+  sansChrono?: boolean;
 }
 
 const REVEAL_DELAY_MS = 2000; // time the card backs stay visible before flipping
@@ -380,6 +382,7 @@ export default function MulliganOverlay({
   onConfirm,
   waitingForOpponent,
   onRevealComplete,
+  sansChrono = false,
 }: MulliganOverlayProps) {
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [revealedIds, setRevealedIds] = useState<Set<string>>(new Set());
@@ -506,7 +509,7 @@ export default function MulliganOverlay({
   // comme TurnTimer). Ne tourne qu'en phase "selecting" ; à 0, auto-confirme une
   // seule fois (garde anti double-tir avec un clic manuel).
   useEffect(() => {
-    if (phase !== "selecting") return;
+    if (phase !== "selecting" || sansChrono) return;
     if (mulliganDeadlineRef.current == null) {
       mulliganDeadlineRef.current = Date.now() + MULLIGAN_TIMER_SECONDS * 1000;
     }
@@ -530,7 +533,7 @@ export default function MulliganOverlay({
       document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("focus", onVisibility);
     };
-  }, [phase]);
+  }, [phase, sansChrono]);
 
   // Signal the parent as soon as the local animation is finished so it can
   // safely unmount the overlay (the game phase may have already flipped to
@@ -564,7 +567,7 @@ export default function MulliganOverlay({
           Sélectionnez les cartes à remplacer, puis confirmez.
         </p>
 
-        {phase === "selecting" && (
+        {phase === "selecting" && !sansChrono && (
           <div className={`${compact ? "mb-1 text-sm" : "mb-8 text-xl"} font-bold tabular-nums ${timeLeft <= 10 ? "text-red-400 animate-pulse" : "text-foreground/70"}`}>
             ⏱ {timeLeft}s
           </div>

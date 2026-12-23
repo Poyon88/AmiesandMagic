@@ -568,7 +568,8 @@
       },
       "remontee": {
         "label": "Aufschwung X",
-        "desc": "Schickt X Zieleinheit(en) zurück auf die Hand ihres ursprünglichen Besitzers."
+        "desc": "Schickt X Zieleinheit(en) zurück auf die Hand ihres ursprünglichen Besitzers.",
+        "desc_any": "Schickt eine anvisierte Einheit auf die Hand ihres ursprünglichen Besitzers zurück."
       },
       "entrainement": {
         "label": "Training X",
@@ -673,6 +674,10 @@
       "soleil": {
         "label": "Sonne X",
         "desc": "Wenn dies die erste in diesem Zug gespielte Karte ist, werden alle Werte dieser Karte um X erhöht."
+      },
+      "pietinement": {
+        "label": "Niedertrampeln",
+        "desc": "Schaden dieser Aktion, der die LP einer gegnerischen Einheit übersteigt, geht an den gegnerischen Helden."
       },
       "savant": {
         "label": "Gelehrter",
@@ -864,7 +869,8 @@
       },
       "remontee": {
         "label": "Rückzug X",
-        "desc": "Schickt X Zieleinheit(en) oder Ziel-Gegenstand/-Gegenstände zurück auf die Hand ihres ursprünglichen Besitzers."
+        "desc": "Schickt X Zieleinheit(en) oder Ziel-Gegenstand/-Gegenstände zurück auf die Hand ihres ursprünglichen Besitzers.",
+        "desc_any": "Schickt eine anvisierte Einheit oder einen anvisierten Gegenstand auf die Hand des ursprünglichen Besitzers zurück"
       },
       "entrainement": {
         "label": "Training X",
@@ -902,13 +908,13 @@
         "label": "Katastrophe X",
         "desc": "Fügt allen Kreaturen (verbündeten UND feindlichen) X Schaden zu."
       },
-      "afflux": {
-        "label": "Zufluss X",
-        "desc": "Erhalte X Mana in diesem Zug."
-      },
       "espionnage": {
         "label": "Spionage",
         "desc": "Deckt die Hand des Gegners auf; diese Karten bleiben sichtbar, solange sie auf der Hand sind."
+      },
+      "afflux": {
+        "label": "Zufluss X",
+        "desc": "Erhalte X Mana in diesem Zug."
       },
       "compagnons": {
         "label": "Begleiter",
@@ -917,10 +923,6 @@
       "tuteur": {
         "label": "Tutor",
         "desc": "Fügt die bei der Erstellung bestimmten Karten deiner Hand hinzu (dieselbe Karte kann mehrfach bestimmt werden)."
-      },
-      "pietinement": {
-        "label": "Niedertrampeln",
-        "desc": "Schaden dieser Aktion, der die LP einer gegnerischen Einheit übersteigt, geht an den gegnerischen Helden."
       }
     },
     "composed": {
@@ -3405,6 +3407,10 @@
     "cost_step_recall_life": "+ {count} LP",
     "cost_step_recall_exile": "{count, plural, one {# Karte aus dem Deck verbannen} other {# Karten aus dem Deck verbannen}}",
     "target_step_default": "Wähle ein Ziel",
+    "step_rank": "Schritt {n}",
+    "target_step_count": "Ziel {i}/{total}",
+    "choice_also_serves": "Diese Wahl dient auch: {effets}",
+    "equip_step": "Wähle die Einheit, die diesen Gegenstand tragen soll",
     "action_ok": "OK",
     "action_back": "Zurück",
     "topdeck_cost_caption": "{count, plural, one {Rückzug} other {Rückzug ×#}}",
@@ -3540,10 +3546,23 @@
     "turn_banner_theirs": "Gegnerischer Zug",
     "end_victory": "Sieg",
     "end_defeat": "Niederlage",
-    "step_rank": "Schritt {n}",
-    "target_step_count": "Ziel {i}/{total}",
-    "choice_also_serves": "Diese Wahl dient auch: {effets}",
-    "equip_step": "Wähle die Einheit, die diesen Gegenstand tragen soll"
+    "solo_entree": "Gegen den Computer spielen",
+    "solo_eyebrow": "Training",
+    "solo_titre": "Gegen den Computer",
+    "solo_sous_titre": "Teste ein Deck, ohne auf einen Gegner zu warten.",
+    "solo_choisir_adversaire": "Gegner wählen",
+    "solo_au_hasard": "Zufällig",
+    "solo_lancer": "Partie starten",
+    "solo_sans_enjeu": "Trainingspartie: kein Timer, keine Belohnung.",
+    "solo_aucun_adversaire": "Derzeit ist kein Gegner verfügbar.",
+    "solo_partie_en_cours": "Laufende Partie gegen {deck}",
+    "solo_reprendre": "Fortsetzen",
+    "solo_abandonner": "Aufgeben",
+    "solo_retour": "Zurück zum Online-Spiel",
+    "solo_adversaire": "Computer · {deck}",
+    "solo_rejouer": "Nochmal spielen",
+    "solo_changer": "Gegner wechseln",
+    "solo_erreur": "Diese Partie kann nicht gestartet werden."
   },
   "tutorial": {
     "page_eyebrow": "Lerne die Kunst des Duells",

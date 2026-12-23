@@ -133,8 +133,52 @@ export function depenseOpportune(state: GameState, a: GameAction, w: Poids = POI
 }
 
 /** Qui choisit maintenant : le contrôleur d'un déclencheur en attente, sinon le joueur actif. */
-function decideur(state: GameState): string {
+export function decideur(state: GameState): string {
   return state.pendingTriggers?.[0]?.controllerId ?? state.players[state.currentPlayerIndex].id;
+}
+
+/** Note d'UN coup du point de vue de `moi` : la position obtenue en l'appliquant,
+ *  avec les deux regards d'un cran plus loin (objet posé puis équipé, mana
+ *  gagné puis dépensé). `null` si le moteur refuse le coup. Extrait de
+ *  `coupsHeuristiques` pour que le bot ÉQUITABLE (src/lib/solo) note le même
+ *  coup sur plusieurs vues déterminisées ; l'ordre des tirages est inchangé. */
+export function noterCoup(state: GameState, a: GameAction, moi: string, rand: Rand, w: Poids = POIDS_DEFAUT, variantes = 6): number | null {
+  let suivant: GameState;
+  try { suivant = applyAction(state, a); } catch { return null; }
+  if (suivant === state) return null;
+  let v = evaluer(suivant, moi, w);
+  // POSER UN OBJET : on le note avec le meilleur équipement qui peut suivre
+  // dans la foulée — sans ce regard d'un coup plus loin, le bot ne voyait
+  // jamais l'intérêt de poser un objet seul.
+  if (a.type === "play_card" && !a.fromEveil && !a.fromGraveyard) {
+    const pose = state.players[state.currentPlayerIndex].hand.find((c) => c.instanceId === a.cardInstanceId);
+    if (pose?.card.card_type === "item") {
+      for (const e of coupsDeRessources(suivant, rand, variantes)) {
+        if (e.type !== "equip_item" || e.itemInstanceId !== a.cardInstanceId) continue;
+        try {
+          const apres = applyAction(suivant, e);
+          if (apres !== suivant) v = Math.max(v, evaluer(apres, moi, w));
+        } catch { /* équipement refusé : on garde la note de la pose seule */ }
+      }
+    }
+  }
+  // GAIN DE MANA pour ce tour (Étincelle de mana, Afflux…) : ce mana ne vaut
+  // que par ce qu'il permet de jouer ensuite. On note donc le coup avec le
+  // meilleur coup qu'il rend possible — un seul cran, pas de récursion. Sans
+  // ce regard, l'Étincelle restait en main dans 100 % des parties.
+  const actif = state.currentPlayerIndex;
+  if (suivant.phase === "playing" && suivant.currentPlayerIndex === actif && !suivant.pendingTriggers?.length
+      && suivant.players[actif].mana > state.players[actif].mana) {
+    for (const b of candidateActions(suivant, rand, variantes)) {
+      if (b.type === "end_turn" || b.type === "auto_resolve_pending_triggers") continue;
+      if (!depenseOpportune(suivant, b, w)) continue;
+      try {
+        const apres = applyAction(suivant, b);
+        if (apres !== suivant) v = Math.max(v, evaluer(apres, moi, w));
+      } catch { /* coup refusé : sans effet sur la note */ }
+    }
+  }
+  return v;
 }
 
 /** Coups classés du meilleur au moins bon. La fin de tour (ou la résolution
@@ -155,41 +199,8 @@ export function coupsHeuristiques(state: GameState, rand: Rand, w: Poids = POIDS
   for (const a of candidateActions(state, rand, variantes)) {
     if (a.type === "end_turn" || a.type === "auto_resolve_pending_triggers") { repli = a; continue; }
     if (!depenseOpportune(state, a, w)) continue;
-    let suivant: GameState;
-    try { suivant = applyAction(state, a); } catch { continue; }
-    if (suivant === state) continue;
-    let v = evaluer(suivant, moi, w);
-    // POSER UN OBJET : on le note avec le meilleur équipement qui peut suivre
-    // dans la foulée — sans ce regard d'un coup plus loin, le bot ne voyait
-    // jamais l'intérêt de poser un objet seul.
-    if (a.type === "play_card" && !a.fromEveil && !a.fromGraveyard) {
-      const pose = state.players[state.currentPlayerIndex].hand.find((c) => c.instanceId === a.cardInstanceId);
-      if (pose?.card.card_type === "item") {
-        for (const e of coupsDeRessources(suivant, rand, variantes)) {
-          if (e.type !== "equip_item" || e.itemInstanceId !== a.cardInstanceId) continue;
-          try {
-            const apres = applyAction(suivant, e);
-            if (apres !== suivant) v = Math.max(v, evaluer(apres, moi, w));
-          } catch { /* équipement refusé : on garde la note de la pose seule */ }
-        }
-      }
-    }
-    // GAIN DE MANA pour ce tour (Étincelle de mana, Afflux…) : ce mana ne vaut
-    // que par ce qu'il permet de jouer ensuite. On note donc le coup avec le
-    // meilleur coup qu'il rend possible — un seul cran, pas de récursion. Sans
-    // ce regard, l'Étincelle restait en main dans 100 % des parties.
-    const actif = state.currentPlayerIndex;
-    if (suivant.phase === "playing" && suivant.currentPlayerIndex === actif && !suivant.pendingTriggers?.length
-        && suivant.players[actif].mana > state.players[actif].mana) {
-      for (const b of candidateActions(suivant, rand, variantes)) {
-        if (b.type === "end_turn" || b.type === "auto_resolve_pending_triggers") continue;
-        if (!depenseOpportune(suivant, b, w)) continue;
-        try {
-          const apres = applyAction(suivant, b);
-          if (apres !== suivant) v = Math.max(v, evaluer(apres, moi, w));
-        } catch { /* coup refusé : sans effet sur la note */ }
-      }
-    }
+    const v = noterCoup(state, a, moi, rand, w, variantes);
+    if (v === null) continue;
     notes.push({ a, v });
   }
   notes.sort((x, y) => y.v - x.v);

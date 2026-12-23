@@ -568,7 +568,8 @@
       },
       "remontee": {
         "label": "Reviravolta X",
-        "desc": "Devolve X unidade(s) alvo à mão de seu dono original."
+        "desc": "Devolve X unidade(s) alvo à mão de seu dono original.",
+        "desc_any": "Devolve uma unidade alvo à mão do seu proprietário original."
       },
       "entrainement": {
         "label": "Treinamento X",
@@ -673,6 +674,10 @@
       "soleil": {
         "label": "Sol X",
         "desc": "Se for a primeira carta jogada no turno, todos os valores desta carta são aumentados em X."
+      },
+      "pietinement": {
+        "label": "Pisoteamento",
+        "desc": "O dano desta ação excedente aos PV de uma unidade inimiga vai para o herói adversário."
       },
       "savant": {
         "label": "Sábio",
@@ -864,7 +869,8 @@
       },
       "remontee": {
         "label": "Reviravolta X",
-        "desc": "Devolve X unidade(s) ou objeto(s) alvo à mão de seu dono original."
+        "desc": "Devolve X unidade(s) ou objeto(s) alvo à mão de seu dono original.",
+        "desc_any": "Devolve uma unidade ou um objeto alvo à mão do seu proprietário original"
       },
       "entrainement": {
         "label": "Treinamento X",
@@ -902,13 +908,13 @@
         "label": "Cataclismo X",
         "desc": "Causa X de dano a todas as criaturas (aliadas E inimigas)."
       },
-      "afflux": {
-        "label": "Afluxo X",
-        "desc": "Ganhe X de mana neste turno"
-      },
       "espionnage": {
         "label": "Espionagem",
         "desc": "Revela a mão do adversário; essas cartas ficam visíveis enquanto estiverem na mão."
+      },
+      "afflux": {
+        "label": "Afluxo X",
+        "desc": "Ganhe X de mana neste turno"
       },
       "compagnons": {
         "label": "Companheiros",
@@ -917,10 +923,6 @@
       "tuteur": {
         "label": "Tutor",
         "desc": "Adiciona à sua mão as cartas designadas na criação (a mesma carta pode ser designada várias vezes)."
-      },
-      "pietinement": {
-        "label": "Pisoteamento",
-        "desc": "O dano desta ação excedente aos PV de uma unidade inimiga vai para o herói adversário."
       }
     },
     "composed": {
@@ -3405,6 +3407,10 @@
     "cost_step_recall_life": "+ {count} PV",
     "cost_step_recall_exile": "{count, plural, one {exílio de # carta do deck} other {exílio de # cartas do deck}}",
     "target_step_default": "Escolha um alvo",
+    "step_rank": "Etapa {n}",
+    "target_step_count": "Alvo {i}/{total}",
+    "choice_also_serves": "Esta escolha também serve para: {effets}",
+    "equip_step": "Escolha a unidade que portará este objeto",
     "action_ok": "OK",
     "action_back": "Voltar",
     "topdeck_cost_caption": "{count, plural, one {Recolocação} other {Recolocação ×#}}",
@@ -3540,10 +3546,23 @@
     "turn_banner_theirs": "Turno do adversário",
     "end_victory": "Vitória",
     "end_defeat": "Derrota",
-    "step_rank": "Etapa {n}",
-    "target_step_count": "Alvo {i}/{total}",
-    "choice_also_serves": "Esta escolha também serve para: {effets}",
-    "equip_step": "Escolha a unidade que portará este objeto"
+    "solo_entree": "Jogar contra o computador",
+    "solo_eyebrow": "Treino",
+    "solo_titre": "Contra o computador",
+    "solo_sous_titre": "Teste um baralho sem esperar por um adversário.",
+    "solo_choisir_adversaire": "Escolher o adversário",
+    "solo_au_hasard": "Aleatório",
+    "solo_lancer": "Iniciar a partida",
+    "solo_sans_enjeu": "Partida de treino: sem cronómetro nem recompensa.",
+    "solo_aucun_adversaire": "Nenhum adversário disponível no momento.",
+    "solo_partie_en_cours": "Partida em andamento contra {deck}",
+    "solo_reprendre": "Retomar",
+    "solo_abandonner": "Desistir",
+    "solo_retour": "Voltar ao jogo online",
+    "solo_adversaire": "Computador · {deck}",
+    "solo_rejouer": "Jogar novamente",
+    "solo_changer": "Mudar de adversário",
+    "solo_erreur": "Não foi possível iniciar esta partida."
   },
   "tutorial": {
     "page_eyebrow": "Aprenda a arte do duelo",

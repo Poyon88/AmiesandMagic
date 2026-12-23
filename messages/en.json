@@ -568,7 +568,8 @@
       },
       "remontee": {
         "label": "Comeback X",
-        "desc": "Returns X targeted unit(s) to their original owner's hand."
+        "desc": "Returns X targeted unit(s) to their original owner's hand.",
+        "desc_any": "Returns a targeted unit to its original owner's hand."
       },
       "entrainement": {
         "label": "Training X",
@@ -673,6 +674,10 @@
       "soleil": {
         "label": "Sun X",
         "desc": "If this is the first card played this turn, all of this card's values are increased by X."
+      },
+      "pietinement": {
+        "label": "Trample",
+        "desc": "Damage from this action exceeding an enemy unit's HP is dealt to the enemy hero."
       },
       "savant": {
         "label": "Savant",
@@ -864,7 +869,8 @@
       },
       "remontee": {
         "label": "Comeback X",
-        "desc": "Returns X targeted unit(s) or item(s) to their original owner's hand."
+        "desc": "Returns X targeted unit(s) or item(s) to their original owner's hand.",
+        "desc_any": "Returns a targeted unit or item to its original owner's hand"
       },
       "entrainement": {
         "label": "Training X",
@@ -902,13 +908,13 @@
         "label": "Cataclysm X",
         "desc": "Deals X damage to all creatures (allied AND enemy)."
       },
-      "afflux": {
-        "label": "Surge X",
-        "desc": "Gain X mana this turn."
-      },
       "espionnage": {
         "label": "Espionage",
         "desc": "Reveals the opponent's hand; those cards stay visible while they remain in hand."
+      },
+      "afflux": {
+        "label": "Surge X",
+        "desc": "Gain X mana this turn."
       },
       "compagnons": {
         "label": "Companions",
@@ -917,10 +923,6 @@
       "tuteur": {
         "label": "Tutor",
         "desc": "Adds the cards designated at creation to your hand (the same card may be designated several times)."
-      },
-      "pietinement": {
-        "label": "Trample",
-        "desc": "Damage from this action exceeding an enemy unit's HP is dealt to the enemy hero."
       }
     },
     "composed": {
@@ -3405,6 +3407,10 @@
     "cost_step_recall_life": "+ {count} HP",
     "cost_step_recall_exile": "{count, plural, one {exile # card from the deck} other {exile # cards from the deck}}",
     "target_step_default": "Choose a target",
+    "step_rank": "Step {n}",
+    "target_step_count": "Target {i}/{total}",
+    "choice_also_serves": "This choice also serves: {effets}",
+    "equip_step": "Choose the unit that will carry this item",
     "action_ok": "OK",
     "action_back": "Back",
     "topdeck_cost_caption": "{count, plural, one {Retreat} other {Retreat ×#}}",
@@ -3540,10 +3546,23 @@
     "turn_banner_theirs": "Opponent's turn",
     "end_victory": "Victory",
     "end_defeat": "Defeat",
-    "step_rank": "Step {n}",
-    "target_step_count": "Target {i}/{total}",
-    "choice_also_serves": "This choice also serves: {effets}",
-    "equip_step": "Choose the unit that will carry this item"
+    "solo_entree": "Play against the computer",
+    "solo_eyebrow": "Training",
+    "solo_titre": "Against the Computer",
+    "solo_sous_titre": "Test a deck without waiting for an opponent.",
+    "solo_choisir_adversaire": "Choose opponent",
+    "solo_au_hasard": "Random",
+    "solo_lancer": "Start game",
+    "solo_sans_enjeu": "Practice game: no timer, no rewards.",
+    "solo_aucun_adversaire": "No opponent is available at the moment.",
+    "solo_partie_en_cours": "Game in progress against {deck}",
+    "solo_reprendre": "Resume",
+    "solo_abandonner": "Forfeit",
+    "solo_retour": "Back to online play",
+    "solo_adversaire": "Computer · {deck}",
+    "solo_rejouer": "Play again",
+    "solo_changer": "Change opponent",
+    "solo_erreur": "Unable to start this game."
   },
   "tutorial": {
     "page_eyebrow": "Master the Art of the Duel",

@@ -568,7 +568,8 @@
       },
       "remontee": {
         "label": "Powrót na rękę X",
-        "desc": "Zwraca X wybranych jednostek na rękę ich pierwotnego właściciela."
+        "desc": "Zwraca X wybranych jednostek na rękę ich pierwotnego właściciela.",
+        "desc_any": "Zwraca wskazaną jednostkę na rękę jej pierwotnego właściciela."
       },
       "entrainement": {
         "label": "Trening X",
@@ -673,6 +674,10 @@
       "soleil": {
         "label": "Słońce X",
         "desc": "Jeśli to pierwsza karta zagrana w danej turze, wszystkie wartości tej karty są zwiększone o X."
+      },
+      "pietinement": {
+        "label": "Podeptanie",
+        "desc": "Obrażenia tej akcji przekraczające PZ wrogiej jednostki trafiają bohatera przeciwnika."
       },
       "savant": {
         "label": "Uczony",
@@ -864,7 +869,8 @@
       },
       "remontee": {
         "label": "Powrót na rękę X",
-        "desc": "Zwraca X wybranych jednostek lub przedmiotów na rękę ich pierwotnego właściciela."
+        "desc": "Zwraca X wybranych jednostek lub przedmiotów na rękę ich pierwotnego właściciela.",
+        "desc_any": "Zwraca wskazaną jednostkę lub przedmiot na rękę jej pierwotnego właściciela"
       },
       "entrainement": {
         "label": "Trening X",
@@ -902,13 +908,13 @@
         "label": "Kataklizm X",
         "desc": "Zadaje X obrażeń wszystkim stworom (sojuszniczym ORAZ wrogim)."
       },
-      "afflux": {
-        "label": "Napływ X",
-        "desc": "Zdobądź X many w tej turze"
-      },
       "espionnage": {
         "label": "Szpiegostwo",
         "desc": "Odkrywa rękę przeciwnika; te karty pozostają widoczne, dopóki są w ręce."
+      },
+      "afflux": {
+        "label": "Napływ X",
+        "desc": "Zdobądź X many w tej turze"
       },
       "compagnons": {
         "label": "Towarzysze",
@@ -917,10 +923,6 @@
       "tuteur": {
         "label": "Mentor",
         "desc": "Dodaje do twojej ręki karty wskazane przy tworzeniu (ta sama karta może być wskazana kilka razy)."
-      },
-      "pietinement": {
-        "label": "Podeptanie",
-        "desc": "Obrażenia tej akcji przekraczające PZ wrogiej jednostki trafiają bohatera przeciwnika."
       }
     },
     "composed": {
@@ -3405,6 +3407,10 @@
     "cost_step_recall_life": "+ {count} PŻ",
     "cost_step_recall_exile": "{count, plural, one {wygnanie # karty z talii} few {wygnanie # kart z talii} many {wygnanie # kart z talii} other {wygnanie # karty z talii}}",
     "target_step_default": "Wybierz cel",
+    "step_rank": "Etap {n}",
+    "target_step_count": "Cel {i}/{total}",
+    "choice_also_serves": "Ten wybór służy także: {effets}",
+    "equip_step": "Wybierz jednostkę, która będzie nosić ten przedmiot",
     "action_ok": "OK",
     "action_back": "Wstecz",
     "topdeck_cost_caption": "{count, plural, one {Odwrót} other {Odwrót ×#}}",
@@ -3540,10 +3546,23 @@
     "turn_banner_theirs": "Tura przeciwnika",
     "end_victory": "Zwycięstwo",
     "end_defeat": "Porażka",
-    "step_rank": "Etap {n}",
-    "target_step_count": "Cel {i}/{total}",
-    "choice_also_serves": "Ten wybór służy także: {effets}",
-    "equip_step": "Wybierz jednostkę, która będzie nosić ten przedmiot"
+    "solo_entree": "Graj z komputerem",
+    "solo_eyebrow": "Trening",
+    "solo_titre": "Przeciwko komputerowi",
+    "solo_sous_titre": "Przetestuj talię, nie czekając na przeciwnika.",
+    "solo_choisir_adversaire": "Wybierz przeciwnika",
+    "solo_au_hasard": "Losowo",
+    "solo_lancer": "Rozpocznij partię",
+    "solo_sans_enjeu": "Partia treningowa: bez limitu czasu i bez nagrody.",
+    "solo_aucun_adversaire": "Obecnie nie ma dostępnych przeciwników.",
+    "solo_partie_en_cours": "Trwa partia przeciwko talii {deck}",
+    "solo_reprendre": "Wznów",
+    "solo_abandonner": "Poddaj się",
+    "solo_retour": "Powrót do gry online",
+    "solo_adversaire": "Komputer · {deck}",
+    "solo_rejouer": "Zagraj ponownie",
+    "solo_changer": "Zmień przeciwnika",
+    "solo_erreur": "Nie udało się rozpocząć tej partii."
   },
   "tutorial": {
     "page_eyebrow": "Poznaj sztukę pojedynku",

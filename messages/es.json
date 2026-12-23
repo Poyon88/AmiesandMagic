@@ -568,7 +568,8 @@
       },
       "remontee": {
         "label": "Remontada X",
-        "desc": "Devuelve X unidad(es) objetivo a la mano de su propietario original."
+        "desc": "Devuelve X unidad(es) objetivo a la mano de su propietario original.",
+        "desc_any": "Devuelve una unidad objetivo a la mano de su propietario original."
       },
       "entrainement": {
         "label": "Entrenamiento X",
@@ -673,6 +674,10 @@
       "soleil": {
         "label": "Sol X",
         "desc": "Si es la primera carta jugada en el turno, todos los valores de esta carta aumentan en X."
+      },
+      "pietinement": {
+        "label": "Pisoteo",
+        "desc": "El daño de esta acción que exceda los PV de una unidad enemiga pasa al héroe rival."
       },
       "savant": {
         "label": "Sabio",
@@ -864,7 +869,8 @@
       },
       "remontee": {
         "label": "Retorno X",
-        "desc": "Devuelve X unidad(es) u objeto(s) objetivo a la mano de su propietario original."
+        "desc": "Devuelve X unidad(es) u objeto(s) objetivo a la mano de su propietario original.",
+        "desc_any": "Devuelve una unidad o un objeto objetivo a la mano de su propietario original"
       },
       "entrainement": {
         "label": "Entrenamiento X",
@@ -902,13 +908,13 @@
         "label": "Cataclismo X",
         "desc": "Inflige X de daño a todas las criaturas (aliadas Y enemigas)."
       },
-      "afflux": {
-        "label": "Afluencia X",
-        "desc": "Gana X de maná este turno"
-      },
       "espionnage": {
         "label": "Espionaje",
         "desc": "Revela la mano del rival; esas cartas siguen visibles mientras permanezcan en la mano."
+      },
+      "afflux": {
+        "label": "Afluencia X",
+        "desc": "Gana X de maná este turno"
       },
       "compagnons": {
         "label": "Compañeros",
@@ -917,10 +923,6 @@
       "tuteur": {
         "label": "Tutor",
         "desc": "Añade a tu mano las cartas designadas al crearla (una misma carta puede designarse varias veces)."
-      },
-      "pietinement": {
-        "label": "Pisoteo",
-        "desc": "El daño de esta acción que exceda los PV de una unidad enemiga pasa al héroe rival."
       }
     },
     "composed": {
@@ -3405,6 +3407,10 @@
     "cost_step_recall_life": "+ {count} PV",
     "cost_step_recall_exile": "{count, plural, one {exilio de # carta del mazo} other {exilio de # cartas del mazo}}",
     "target_step_default": "Elige un objetivo",
+    "step_rank": "Etapa {n}",
+    "target_step_count": "Objetivo {i}/{total}",
+    "choice_also_serves": "Esta elección también sirve para: {effets}",
+    "equip_step": "Elige la unidad que llevará este objeto",
     "action_ok": "Aceptar",
     "action_back": "Volver",
     "topdeck_cost_caption": "{count, plural, one {Repliegue} other {Repliegue ×#}}",
@@ -3540,10 +3546,23 @@
     "turn_banner_theirs": "Turno del rival",
     "end_victory": "Victoria",
     "end_defeat": "Derrota",
-    "step_rank": "Etapa {n}",
-    "target_step_count": "Objetivo {i}/{total}",
-    "choice_also_serves": "Esta elección también sirve para: {effets}",
-    "equip_step": "Elige la unidad que llevará este objeto"
+    "solo_entree": "Jugar contra el ordenador",
+    "solo_eyebrow": "Entrenamiento",
+    "solo_titre": "Contra el ordenador",
+    "solo_sous_titre": "Prueba un mazo sin esperar a un adversario.",
+    "solo_choisir_adversaire": "Elegir adversario",
+    "solo_au_hasard": "Al azar",
+    "solo_lancer": "Iniciar la partida",
+    "solo_sans_enjeu": "Partida de entrenamiento: sin cronómetro ni recompensa.",
+    "solo_aucun_adversaire": "No hay ningún adversario disponible por el momento.",
+    "solo_partie_en_cours": "Partida en curso contra {deck}",
+    "solo_reprendre": "Reanudar",
+    "solo_abandonner": "Abandonar",
+    "solo_retour": "Volver al juego en línea",
+    "solo_adversaire": "Ordenador · {deck}",
+    "solo_rejouer": "Jugar de nuevo",
+    "solo_changer": "Cambiar de adversario",
+    "solo_erreur": "No se puede iniciar esta partida."
   },
   "tutorial": {
     "page_eyebrow": "Aprende el arte del duelo",

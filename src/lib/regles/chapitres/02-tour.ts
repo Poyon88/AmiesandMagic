@@ -1,3 +1,4 @@
+import { ROLES_SOLO } from "@/lib/solo/acces";
 import {
   CARDS_DRAWN_PER_TURN,
   FIRST_PLAYER_HAND_SIZE,
@@ -29,6 +30,16 @@ function decouverte(ctx: ContexteLivret): string {
 `;
 }
 
+/** Paragraphe du mode « contre l'ordinateur ». Il n'entre dans le livret que
+ *  lorsque le mode est ouvert à TOUS les joueurs (cf. src/lib/solo/acces.ts) :
+ *  tant qu'il est réservé aux admins et testeurs, un joueur ne peut pas le voir. */
+function contreLOrdinateur(): string {
+  if (ROLES_SOLO !== "tous") return "";
+  return `
+**Partie contre l'ordinateur.** Depuis l'écran de jeu, « Jouer contre l'ordinateur » lance une partie d'entraînement : on choisit l'un de ses decks, puis l'adversaire parmi des decks prédéfinis (ou au hasard). Les règles sont celles d'une partie normale, à trois différences près : il n'y a aucun chrono (ni pour le tour, ni pour le mulligan, ni pour les choix), la partie ne rapporte rien (ni essence, ni victoire du jour) et elle n'entre dans aucune statistique. L'ordinateur ne voit ni la main ni le deck du joueur, sauf les cartes révélées par Espionnage. Une partie interrompue reprend au même point sur le même appareil.
+`;
+}
+
 export const tour: Chapitre = {
   id: "tour",
   titre: "Mise en place et déroulement d'un tour",
@@ -51,5 +62,5 @@ ${decouverte(ctx)}
 **Deck vide : la fatigue.** Un joueur qui doit piocher alors que son deck est vide subit des dégâts de fatigue : 1 la première fois, 2 la suivante, puis 3, et ainsi de suite.
 
 **Fin de partie.** Un héros à 0 PV a perdu. Un joueur peut aussi concéder depuis les réglages (⚙).
-`,
+${contreLOrdinateur()}`,
 };

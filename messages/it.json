@@ -568,7 +568,8 @@
       },
       "remontee": {
         "label": "Rimonta X",
-        "desc": "Rimanda X unità bersaglio nella mano del loro proprietario originale."
+        "desc": "Rimanda X unità bersaglio nella mano del loro proprietario originale.",
+        "desc_any": "Rimanda un'unità bersaglio nella mano del suo proprietario originale."
       },
       "entrainement": {
         "label": "Allenamento X",
@@ -673,6 +674,10 @@
       "soleil": {
         "label": "Sole X",
         "desc": "Se è la prima carta giocata nel turno, tutti i valori di questa carta aumentano di X."
+      },
+      "pietinement": {
+        "label": "Calpestio",
+        "desc": "I danni di questa azione che eccedono i PV di un'unità nemica vanno all'eroe avversario."
       },
       "savant": {
         "label": "Sapiente",
@@ -864,7 +869,8 @@
       },
       "remontee": {
         "label": "Ritorno X",
-        "desc": "Rimanda X unità o oggetti bersaglio nella mano del loro proprietario originale."
+        "desc": "Rimanda X unità o oggetti bersaglio nella mano del loro proprietario originale.",
+        "desc_any": "Rimanda un'unità o un oggetto bersaglio nella mano del suo proprietario originale"
       },
       "entrainement": {
         "label": "Addestramento X",
@@ -902,13 +908,13 @@
         "label": "Cataclisma X",
         "desc": "Infligge X danni a tutte le creature (alleate E nemiche)."
       },
-      "afflux": {
-        "label": "Afflusso X",
-        "desc": "Guadagna X mana questo turno"
-      },
       "espionnage": {
         "label": "Spionaggio",
         "desc": "Rivela la mano dell'avversario; quelle carte restano visibili finché restano in mano."
+      },
+      "afflux": {
+        "label": "Afflusso X",
+        "desc": "Guadagna X mana questo turno"
       },
       "compagnons": {
         "label": "Compagni",
@@ -917,10 +923,6 @@
       "tuteur": {
         "label": "Tutore",
         "desc": "Aggiunge alla tua mano le carte designate alla creazione (la stessa carta può essere designata più volte)."
-      },
-      "pietinement": {
-        "label": "Calpestio",
-        "desc": "I danni di questa azione che eccedono i PV di un'unità nemica vanno all'eroe avversario."
       }
     },
     "composed": {
@@ -3405,6 +3407,10 @@
     "cost_step_recall_life": "+ {count} PV",
     "cost_step_recall_exile": "{count, plural, one {esilio di # carta del mazzo} other {esilio di # carte del mazzo}}",
     "target_step_default": "Scegli un bersaglio",
+    "step_rank": "Passo {n}",
+    "target_step_count": "Bersaglio {i}/{total}",
+    "choice_also_serves": "Questa scelta serve anche a: {effets}",
+    "equip_step": "Scegli l'unità che porterà questo oggetto",
     "action_ok": "OK",
     "action_back": "Indietro",
     "topdeck_cost_caption": "{count, plural, one {Ripiego} other {Ripiego ×#}}",
@@ -3540,10 +3546,23 @@
     "turn_banner_theirs": "Turno avversario",
     "end_victory": "Vittoria",
     "end_defeat": "Sconfitta",
-    "step_rank": "Passo {n}",
-    "target_step_count": "Bersaglio {i}/{total}",
-    "choice_also_serves": "Questa scelta serve anche a: {effets}",
-    "equip_step": "Scegli l'unità che porterà questo oggetto"
+    "solo_entree": "Gioca contro il computer",
+    "solo_eyebrow": "Allenamento",
+    "solo_titre": "Contro il computer",
+    "solo_sous_titre": "Prova un mazzo senza aspettare un avversario.",
+    "solo_choisir_adversaire": "Scegli l'avversario",
+    "solo_au_hasard": "Casuale",
+    "solo_lancer": "Avvia la partita",
+    "solo_sans_enjeu": "Partita di allenamento: niente timer, niente ricompense.",
+    "solo_aucun_adversaire": "Al momento non è disponibile alcun avversario.",
+    "solo_partie_en_cours": "Partita in corso contro {deck}",
+    "solo_reprendre": "Riprendi",
+    "solo_abandonner": "Abbandona",
+    "solo_retour": "Torna al gioco online",
+    "solo_adversaire": "Computer · {deck}",
+    "solo_rejouer": "Rigioca",
+    "solo_changer": "Cambia avversario",
+    "solo_erreur": "Impossibile avviare questa partita."
   },
   "tutorial": {
     "page_eyebrow": "Impara l'arte del duello",

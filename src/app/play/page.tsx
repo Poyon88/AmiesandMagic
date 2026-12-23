@@ -5,6 +5,7 @@ import { objetsParDeck } from "@/lib/decks/objetsParDeck";
 import { indisponiblesParDeck } from "@/lib/decks/indisponiblesParDeck";
 import { formatEstFerme, formatsProposes } from "@/lib/game/format-access";
 import type { GameFormat } from "@/lib/game/types";
+import { accesSolo } from "@/lib/solo/acces";
 
 export const dynamic = "force-dynamic";
 
@@ -64,5 +65,8 @@ export default async function PlayPage() {
     }))
     .filter((deck) => deck.cardCount === 50);
 
-  return <MatchmakingQueue userId={user.id} validDecks={validDecks} formats={formats} />;
+  // Mode « contre l'ordinateur » : l'entrée n'apparaît que pour les comptes qui y ont droit.
+  const { data: profil } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();
+
+  return <MatchmakingQueue userId={user.id} validDecks={validDecks} formats={formats} solo={accesSolo(profil?.role as string | null)} />;
 }

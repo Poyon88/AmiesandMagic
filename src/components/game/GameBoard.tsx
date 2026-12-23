@@ -99,6 +99,16 @@ interface GameBoardProps {
   opponentMulliganRevealDone?: boolean;
   /** Essence reçue pour la première victoire du jour ; nul sinon. */
   dailyWinEssence?: number | null;
+  /** Partie CONTRE L'ORDINATEUR : aucun chrono (tour, mulligan, choix), la
+   *  mention de l'adversaire, et un écran de fin sans récompense. */
+  solo?: SoloBoard | null;
+}
+
+export interface SoloBoard {
+  /** Nom du deck que joue l'ordinateur. */
+  adversaire: string;
+  onRejouer: () => void;
+  onQuitter: () => void;
 }
 
 
@@ -119,7 +129,7 @@ function PendingCreaturePreview({ instance }: { instance: CardInstance }) {
   );
 }
 
-export default function GameBoard({ onAction, onMulliganRevealDone, opponentMulliganRevealDone = false, dailyWinEssence = null }: GameBoardProps) {
+export default function GameBoard({ onAction, onMulliganRevealDone, opponentMulliganRevealDone = false, dailyWinEssence = null, solo = null }: GameBoardProps) {
   useGameMusic();
   const t = useTranslations("game");
   const vocab = useVocab();
@@ -2296,7 +2306,8 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
               {t("cancel_targeting")}
             </button>
           )}
-          <TurnTimer
+          {/* Contre l'ordinateur, le joueur prend son temps : pas de chrono. */}
+          {!solo && <TurnTimer
             // `isMyTurn()` BRUT, et non `myTurn` (qui vaut faux pendant toute
             // animation) : c'est ce filtre qui empêchait le repli automatique de
             // partir et laissait la partie plantée sur un choix en attente. Les
@@ -2317,7 +2328,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             choiceStartedAt={choiceAnchor}
             onPendingTimeout={handleAutoResolvePending}
             isChoiceMine={isChoiceMine}
-          />
+          />}
           <button
             onClick={handleEndTurn}
             disabled={!myTurn}
@@ -2527,6 +2538,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
           hand={myPlayer.hand}
           onConfirm={handleMulliganConfirm}
           waitingForOpponent={myMulliganDone}
+          sansChrono={!!solo}
           onRevealComplete={() => {
             setLocalMulliganRevealDone(true);
             onMulliganRevealDone?.();
@@ -2611,7 +2623,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
           délai, le choix est tranché au hasard à sa place. Même règle d'ancrage
           que TurnTimer — chrono de choix dédié s'il y a un déclencheur en
           attente, chrono de tour sinon — et même gel pendant les animations. */}
-      {choiceTimer && (
+      {choiceTimer && !solo && (
         <ChoiceTimerBadge
           startedAt={choiceTimer.startedAt}
           seconds={choiceTimer.seconds}
@@ -2738,8 +2750,18 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
       {!mulliganOverlayRequired && !isFinished && (
         <ActionHistoryStrip entries={actionHistory} compact={phone} />
       )}
+      {/* Contre l'ordinateur : l'adversaire est nommé, sans ambiguïté avec un joueur. */}
+      {solo && !mulliganOverlayRequired && !isFinished && (
+        <div
+          data-mention-ordinateur=""
+          className="pointer-events-none fixed left-1/2 top-1 z-30 -translate-x-1/2 rounded-full border border-am-gold/40 bg-slate-950/75 px-3 py-0.5 text-[11px] font-semibold tracking-wide text-am-ink"
+          style={{ top: "max(0.25rem, env(safe-area-inset-top))" }}
+        >
+          {t("solo_adversaire", { deck: solo.adversaire })}
+        </div>
+      )}
       {isFinished && finale === "finie" && (
-        <EcranDeFin victoire={isWinner} essenceDuJour={dailyWinEssence} />
+        <EcranDeFin victoire={isWinner} essenceDuJour={solo ? null : dailyWinEssence} solo={solo} />
       )}
 
       {/* BANDEAU D'EFFET — pour quel effet le joueur choisit, dans TOUS les

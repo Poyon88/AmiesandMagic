@@ -27,6 +27,7 @@ const menuItems = [
   { label: "Retours joueurs", href: "/admin/feedback", icon: "💬" },
   { label: "Équilibrage", href: "/admin/analytics", icon: "⚖️" },
   { label: "Simulateur", href: "/admin/simulator", icon: "🤖" },
+  { label: "Ordinateur", href: "/admin/ordinateur", icon: "🎮" },
 ];
 
 export default function AdminSidebar() {
