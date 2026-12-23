@@ -19,6 +19,8 @@ import { generateCardStats, buildId } from "@/lib/card-engine/generator";
 import { getAllRaces, alignementAEnregistrer, RARITIES, FACTIONS, TYPES, KEYWORDS, CREATURE_LABEL_TO_ENGINE_ID, RARITY_WEIGHTS_BY_MANA, RARITY_MAP, ALIGNMENTS, CURATED_KEYWORD_MODES, getClanNamesForRace, getAllClanNames, getFactionForRace, getFactionDisplayName, getRarityLabel } from "@/lib/card-engine/constants";
 import CardVisual, { KEYWORD_SYMBOLS } from "./CardVisual";
 import ComposedEffectsEditor, { BONUS_BENEFICIAIRE_FORGE, RecipientButtons, ScopeButtons } from "./ComposedEffectsEditor";
+import PositionButtons from "./PositionButtons";
+import { positionValide, type Position } from "@/lib/game/position";
 import BalanceEditor from "./BalanceEditor";
 import { applyBalanceOverrides, type BalanceOverrides } from "@/lib/card-engine/balance";
 import CostListEditor from "./CostListEditor";
@@ -181,6 +183,7 @@ interface ForgeCard {
   keywordTargetScope?: Record<string, TargetScope>;
   /** Renforcement / Discipline donnés à elle-même (libellé forge → "self"). */
   keywordRecipient?: Record<string, "self">;
+  keywordPosition?: Record<string, Position>;
   keywordNeutralise?: string;
   ability: string;
   flavorText: string;
@@ -1896,6 +1899,8 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
   // Absent = à une autre unité désignée, comme le sort. Persisté dans
   // keyword_instances[i].recipient.
   const [keywordRecipient, setKeywordRecipient] = useState<Record<string, "self">>({});
+  // Positionnement : place exigée (libellé → position). Absent = gauche.
+  const [keywordPosition, setKeywordPosition] = useState<Record<string, Position>>({});
   // Recherche dans la grille des capacités (plus d'une centaine de puces).
   const [rechercheKw, setRechercheKw] = useState("");
   // Conférer (mot-clé créature paramétrique) : ability conférée choisie, et son
@@ -2026,6 +2031,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
       grantModes: keywordGrantMode,
       targetScopes: keywordTargetScope,
       recipients: porteStats ? keywordRecipient : {},
+      positions: keywordPosition,
       isSpellCard,
       singulier: keywordSingulier,
       randomX: keywordRandomX,
@@ -2106,6 +2112,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
     keywordGrantScope: !porteStats ? keywordGrantScope : undefined,
     keywordTargetScope: porteStats ? keywordTargetScope : undefined,
     keywordRecipient: porteStats ? keywordRecipient : undefined,
+    keywordPosition: porteStats ? keywordPosition : undefined,
     keywordNeutralise: neutraliseAbilityId || undefined,
     ability: manualAbility,
     flavorText: manualFlavorText,
@@ -2648,6 +2655,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
     setKeywordGrantMode({});
     setKeywordTargetScope({});
     setKeywordRecipient({});
+    setKeywordPosition({});
     setSpellKeywords([]);
     setSpellEffectsData(null);
     setComposedCaps([]);
@@ -2803,6 +2811,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
         grantModes: keywordGrantMode,
         targetScopes: keywordTargetScope,
         recipients: porteStats ? keywordRecipient : {},
+      positions: keywordPosition,
         isSpellCard,
         singulier: keywordSingulier,
         randomX: keywordRandomX,
@@ -2936,7 +2945,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
     } finally {
       setSaving(false);
     }
-  }, [cardImages, type, spellKeywords, spellEffectsData, convocationTokenId, convocationTokens, cardSetId, cardYear, cardMonth, lycanthropieTokenId, entraideRace, sfxPlayFile, sfxDeathFile, sfxExileFile, keywordModes, keywordSingulier, keywordDelay, keywordRandomX, keywordMinX, keywordGrantScope, keywordGrantMode, keywordTargetScope, keywordRecipient, keywordYValues, afY, rfY, glY, dcY, dcRandomY, fdaY, invocCosts, invocRace, invocFaction, compagnonsCardIds, tuteurCardIds, transformationCardIds, composedCaps, conferAbilityId, conferX, conferY, inventionPart, declenchementTriggers, neutraliseAbilityId, resetCardForm]);
+  }, [cardImages, type, spellKeywords, spellEffectsData, convocationTokenId, convocationTokens, cardSetId, cardYear, cardMonth, lycanthropieTokenId, entraideRace, sfxPlayFile, sfxDeathFile, sfxExileFile, keywordModes, keywordSingulier, keywordDelay, keywordRandomX, keywordMinX, keywordGrantScope, keywordGrantMode, keywordTargetScope, keywordRecipient, keywordPosition, keywordYValues, afY, rfY, glY, dcY, dcRandomY, fdaY, invocCosts, invocRace, invocFaction, compagnonsCardIds, tuteurCardIds, transformationCardIds, composedCaps, conferAbilityId, conferX, conferY, inventionPart, declenchementTriggers, neutraliseAbilityId, resetCardForm]);
 
   const [generatingImage, setGeneratingImage] = useState(false);
   // Modèle d'image IMPOSÉ pour comparer deux rendus sur la même carte. Vide =
@@ -4322,6 +4331,15 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                                     setKeywordRecipient(prev => { const next = { ...prev }; if (v === "self") next[id] = "self"; else delete next[id]; return next; });
                                   }}
                                   tr={tf}
+                                />
+                              </span>
+                            )}
+                            {/* Positionnement : la place exigée. */}
+                            {selected && porteStats && FORGE_TO_GAME_KEYWORD[id] === "positionnement" && (
+                              <span style={{ marginLeft: 4 }}>
+                                <PositionButtons
+                                  value={positionValide(keywordPosition[id])}
+                                  onChange={(v) => setKeywordPosition(prev => ({ ...prev, [id]: v }))}
                                 />
                               </span>
                             )}

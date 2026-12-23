@@ -313,6 +313,7 @@ function deriveCreatureCapabilities(card: Card): Capability[] {
       tokens,
       targets: [],
       ...(porteeValide(inst.targetScope, creatureScopes(id)) ? { targetScope: inst.targetScope } : {}),
+      ...(id === "positionnement" ? { place: inst.position } : {}),
       // Singulier : porté par la capacité dérivée, pour qu'un retrait chez un
       // joueur non singleton touche `capabilities` ET `keyword_instances`.
       ...(inst.singulier === true ? { singulier: true } : {}),

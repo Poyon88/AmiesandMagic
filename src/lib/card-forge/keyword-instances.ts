@@ -14,6 +14,7 @@
 // déclencheur naturel.
 
 import { CREATURE_LABEL_TO_ENGINE_ID, RANDOM_X_ABILITY_IDS, XY_ABILITY_IDS, grantTriggersFor } from "@/lib/game/abilities";
+import { positionValide, type Position } from "@/lib/game/position";
 import { modeForCreatureTrigger } from "@/lib/game/capability-adapter";
 import type { CapabilityTrigger, Keyword, KeywordInstance, KeywordMode } from "@/lib/game/types";
 import { BENEFICIAIRE_REGLABLE, creatureScopes, porteeValide } from "@/lib/game/target-scope";
@@ -192,6 +193,8 @@ export interface BuildKeywordInstancesInput {
    *  "self" ⇒ l'effet va à elle-même (absent ⇒ à une autre unité désignée).
    *  Ignoré sur un sort, et sous la portée « toutes », qui prime. */
   recipients?: Record<string, "self">;
+  /** POSITIONNEMENT, par libellé : la place exigée (absent ⇒ gauche). */
+  positions?: Record<string, Position>;
   /** SINGULIER par libellé : condition ajoutée au déclencheur. Un mot-clé qui
    *  n'aurait sinon rien à stocker (à l'invocation, sans X) produit quand même
    *  une instance `{ id, singulier: true }` — c'est elle qui porte la condition. */
@@ -231,7 +234,7 @@ export const LIBELLE_MODE_DON: Partial<Record<KeywordMode, string>> = {
 /** Construit les `keyword_instances` à persister. Fonction PURE — aucun accès à
  *  l'état React — pour être testable et réutilisable côté tokens. */
 export function buildKeywordInstances(input: BuildKeywordInstancesInput): KeywordInstance[] {
-  const { labels, xValues = {}, yValues = {}, modes = {}, grantScopes = {}, grantModes = {}, isSpellCard = false, singulier = {}, randomX = {}, minX = {}, targetScopes = {}, recipients = {}, delays = {}, extras = {} } = input;
+  const { labels, xValues = {}, yValues = {}, modes = {}, grantScopes = {}, grantModes = {}, isSpellCard = false, singulier = {}, randomX = {}, minX = {}, targetScopes = {}, recipients = {}, positions = {}, delays = {}, extras = {} } = input;
 
   return labels
     .map((label): KeywordInstance | null => {
@@ -243,6 +246,9 @@ export function buildKeywordInstances(input: BuildKeywordInstancesInput): Keywor
       const scope = isSpellCard ? undefined : porteeValide(targetScopes[label], creatureScopes(id));
       if (scope) inst = { ...(inst ?? { id }), targetScope: scope };
       else if (!isSpellCard && BENEFICIAIRE_REGLABLE.has(id) && recipients[label] === "self") inst = { ...(inst ?? { id }), recipient: "self" };
+      // Positionnement : la place exigée est TOUJOURS écrite, gauche comprise —
+      // la carte dit sa règle en clair au lieu de s'en remettre à un défaut.
+      if (!isSpellCard && id === "positionnement") inst = { ...(inst ?? { id }), position: positionValide(positions[label]) };
       // Retard X : le nombre de tours voyage avec le mode "delay".
       if (!isSpellCard && modes[label] === "delay") inst = { ...(inst ?? { id }), mode: "delay", delay: clampRetard(delays[label] ?? 1) };
       // Don d'une action : le déclencheur conféré crée l'instance au besoin,

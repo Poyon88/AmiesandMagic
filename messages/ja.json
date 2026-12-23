@@ -568,7 +568,8 @@
       },
       "remontee": {
         "label": "帰還 X",
-        "desc": "対象のユニットX体を元の持ち主の手札に戻す。"
+        "desc": "対象のユニットX体を元の持ち主の手札に戻す。",
+        "desc_any": "対象のユニット1体を、元の持ち主の手札に戻す。"
       },
       "entrainement": {
         "label": "訓練 X",
@@ -614,6 +615,10 @@
       "tuteur": {
         "label": "チューター",
         "desc": "作成時に指定したカードを手札に加える（同じカードを複数回指定できる）。"
+      },
+      "positionnement": {
+        "label": "配置 +X/+Y",
+        "desc": "このユニットが自分の盤面の{position}にいる間、攻撃力+X、体力+Yを得る。"
       }
     },
     "spell_keywords": {
@@ -673,6 +678,10 @@
       "soleil": {
         "label": "太陽X",
         "desc": "このターン最初に出したカードなら、このカードのすべての数値がXだけ上昇する。"
+      },
+      "pietinement": {
+        "label": "踏みにじり",
+        "desc": "このアクションのダメージのうち、敵ユニットの残りHPを超える分は相手のヒーローに与えられる。"
       },
       "savant": {
         "label": "賢者",
@@ -864,7 +873,8 @@
       },
       "remontee": {
         "label": "帰還 X",
-        "desc": "対象のユニットまたはアイテムX個を元の持ち主の手札に戻す。"
+        "desc": "対象のユニットまたはアイテムX個を元の持ち主の手札に戻す。",
+        "desc_any": "対象のユニットまたはアイテム1つを、元の持ち主の手札に戻す。"
       },
       "entrainement": {
         "label": "鍛錬 X",
@@ -902,13 +912,13 @@
         "label": "大災害 X",
         "desc": "全クリーチャー（味方・敵問わず）にXダメージを与える。"
       },
-      "afflux": {
-        "label": "魔力流入 X",
-        "desc": "このターン、マナをX獲得する"
-      },
       "espionnage": {
         "label": "諜報",
         "desc": "相手の手札を公開する。それらのカードは手札にある間、公開されたままになる。"
+      },
+      "afflux": {
+        "label": "魔力流入 X",
+        "desc": "このターン、マナをX獲得する"
       },
       "compagnons": {
         "label": "仲間",
@@ -917,10 +927,6 @@
       "tuteur": {
         "label": "チューター",
         "desc": "作成時に指定したカードを手札に加える（同じカードを複数回指定できる）。"
-      },
-      "pietinement": {
-        "label": "踏みにじり",
-        "desc": "このアクションのダメージのうち、敵ユニットの残りHPを超える分は相手のヒーローに与えられる。"
       }
     },
     "composed": {
@@ -2275,7 +2281,11 @@
       "forge_cout_libre": "",
       "forge_cout_max": "（コストX以下）",
       "forge_cout_range": "（コスト{n}~X）",
-      "forge_cout_min": "（コスト{n}以上）"
+      "forge_cout_min": "（コスト{n}以上）",
+      "position": "その位置",
+      "position_gauche": "最も左",
+      "position_droite": "最も右",
+      "position_centre": "中央"
     },
     "sets": {
       "1": "基本セット"
@@ -2382,7 +2392,8 @@
         "usurpation_soi": "あなたがプレイした相手のカード1枚につき、永続的に+X ATKと+Y HPを得る。",
         "silence_soi": "すべてのキーワードを失い、ステータスが元の値に戻る。",
         "guerison_soi": "HPをX回復する。",
-        "tactique_soi": "同じコストのクリーチャーの能力からランダムにX個を得る。"
+        "tactique_soi": "同じコストのクリーチャーの能力からランダムにX個を得る。",
+        "positionnement": "このユニットが自分の盤面の{position}にいる間、他のすべての味方ユニットは攻撃力+X、体力+Yを得る。"
       },
       "cibles": {
         "all_enemies": "すべての敵ユニット",
@@ -3405,6 +3416,10 @@
     "cost_step_recall_life": "+ {count} PV",
     "cost_step_recall_exile": "{count, plural, one {デッキのカード#枚を追放} other {デッキのカード#枚を追放}}",
     "target_step_default": "対象を選んでください",
+    "step_rank": "ステップ {n}",
+    "target_step_count": "ターゲット {i}/{total}",
+    "choice_also_serves": "この選択は次にも役立ちます:{effets}",
+    "equip_step": "このアイテムを装備するユニットを選んでください",
     "action_ok": "OK",
     "action_back": "戻る",
     "topdeck_cost_caption": "{count, plural, one {リプレイス} other {リプレイス×#}}",
@@ -3539,11 +3554,7 @@
     "turn_banner_mine": "あなたのターン",
     "turn_banner_theirs": "相手のターン",
     "end_victory": "勝利",
-    "end_defeat": "敗北",
-    "step_rank": "ステップ {n}",
-    "target_step_count": "ターゲット {i}/{total}",
-    "choice_also_serves": "この選択は次にも役立ちます:{effets}",
-    "equip_step": "このアイテムを装備するユニットを選んでください"
+    "end_defeat": "敗北"
   },
   "tutorial": {
     "page_eyebrow": "決闘の極意を学べ",

@@ -568,7 +568,8 @@
       },
       "remontee": {
         "label": "Powrót na rękę X",
-        "desc": "Zwraca X wybranych jednostek na rękę ich pierwotnego właściciela."
+        "desc": "Zwraca X wybranych jednostek na rękę ich pierwotnego właściciela.",
+        "desc_any": "Zawraca wskazaną jednostkę na rękę jej pierwotnego właściciela."
       },
       "entrainement": {
         "label": "Trening X",
@@ -614,6 +615,10 @@
       "tuteur": {
         "label": "Opiekun",
         "desc": "Dodaje do twojej ręki karty wskazane przy tworzeniu (ta sama karta może być wskazana kilka razy)."
+      },
+      "positionnement": {
+        "label": "Pozycjonowanie +X/+Y",
+        "desc": "Dopóki ta jednostka znajduje się {position} na twojej planszy, zyskuje +X ATK i +Y PV."
       }
     },
     "spell_keywords": {
@@ -673,6 +678,10 @@
       "soleil": {
         "label": "Słońce X",
         "desc": "Jeśli to pierwsza karta zagrana w danej turze, wszystkie wartości tej karty są zwiększone o X."
+      },
+      "pietinement": {
+        "label": "Podeptanie",
+        "desc": "Obrażenia tej akcji przekraczające PZ wrogiej jednostki trafiają bohatera przeciwnika."
       },
       "savant": {
         "label": "Uczony",
@@ -864,7 +873,8 @@
       },
       "remontee": {
         "label": "Powrót na rękę X",
-        "desc": "Zwraca X wybranych jednostek lub przedmiotów na rękę ich pierwotnego właściciela."
+        "desc": "Zwraca X wybranych jednostek lub przedmiotów na rękę ich pierwotnego właściciela.",
+        "desc_any": "Zawraca wskazaną jednostkę lub przedmiot na rękę jego pierwotnego właściciela"
       },
       "entrainement": {
         "label": "Trening X",
@@ -902,13 +912,13 @@
         "label": "Kataklizm X",
         "desc": "Zadaje X obrażeń wszystkim stworom (sojuszniczym ORAZ wrogim)."
       },
-      "afflux": {
-        "label": "Napływ X",
-        "desc": "Zdobądź X many w tej turze"
-      },
       "espionnage": {
         "label": "Szpiegostwo",
         "desc": "Odkrywa rękę przeciwnika; te karty pozostają widoczne, dopóki są w ręce."
+      },
+      "afflux": {
+        "label": "Napływ X",
+        "desc": "Zdobądź X many w tej turze"
       },
       "compagnons": {
         "label": "Towarzysze",
@@ -917,10 +927,6 @@
       "tuteur": {
         "label": "Mentor",
         "desc": "Dodaje do twojej ręki karty wskazane przy tworzeniu (ta sama karta może być wskazana kilka razy)."
-      },
-      "pietinement": {
-        "label": "Podeptanie",
-        "desc": "Obrażenia tej akcji przekraczające PZ wrogiej jednostki trafiają bohatera przeciwnika."
       }
     },
     "composed": {
@@ -2275,7 +2281,11 @@
       "forge_cout_libre": "",
       "forge_cout_max": " o koszcie najwyżej X",
       "forge_cout_range": " o koszcie od {n} do X",
-      "forge_cout_min": " o koszcie co najmniej {n}"
+      "forge_cout_min": " o koszcie co najmniej {n}",
+      "position": "na swoim miejscu",
+      "position_gauche": "na skrajnej lewej pozycji",
+      "position_droite": "na skrajnej prawej pozycji",
+      "position_centre": "pośrodku"
     },
     "sets": {
       "1": "Zestaw podstawowy"
@@ -2382,7 +2392,8 @@
         "usurpation_soi": "Zyskuje na stałe +X ATK i +Y PV za każdą zagraną przez ciebie kartę przeciwnika.",
         "silence_soi": "Traci wszystkie swoje słowa kluczowe, a jego statystyki wracają do wartości początkowych.",
         "guerison_soi": "Odzyskuje X PV.",
-        "tactique_soi": "Zyskuje X losowych zdolności spośród zdolności stworów o tym samym koszcie."
+        "tactique_soi": "Zyskuje X losowych zdolności spośród zdolności stworów o tym samym koszcie.",
+        "positionnement": "Dopóki ta jednostka znajduje się {position} na twojej planszy, wszystkie pozostałe sojusznicze jednostki zyskują +X ATK i +Y PV."
       },
       "cibles": {
         "all_enemies": "wszystkie jednostki wroga",
@@ -3405,6 +3416,10 @@
     "cost_step_recall_life": "+ {count} PŻ",
     "cost_step_recall_exile": "{count, plural, one {wygnanie # karty z talii} few {wygnanie # kart z talii} many {wygnanie # kart z talii} other {wygnanie # karty z talii}}",
     "target_step_default": "Wybierz cel",
+    "step_rank": "Etap {n}",
+    "target_step_count": "Cel {i}/{total}",
+    "choice_also_serves": "Ten wybór służy także: {effets}",
+    "equip_step": "Wybierz jednostkę, która będzie nosić ten przedmiot",
     "action_ok": "OK",
     "action_back": "Wstecz",
     "topdeck_cost_caption": "{count, plural, one {Odwrót} other {Odwrót ×#}}",
@@ -3539,11 +3554,7 @@
     "turn_banner_mine": "Twoja tura",
     "turn_banner_theirs": "Tura przeciwnika",
     "end_victory": "Zwycięstwo",
-    "end_defeat": "Porażka",
-    "step_rank": "Etap {n}",
-    "target_step_count": "Cel {i}/{total}",
-    "choice_also_serves": "Ten wybór służy także: {effets}",
-    "equip_step": "Wybierz jednostkę, która będzie nosić ten przedmiot"
+    "end_defeat": "Porażka"
   },
   "tutorial": {
     "page_eyebrow": "Poznaj sztukę pojedynku",

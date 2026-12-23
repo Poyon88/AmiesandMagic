@@ -181,6 +181,8 @@ interface CardData {
   keywordTargetScope?: Record<string, TargetScope>;
   /** Renforcement / Discipline donnés à elle-même (libellé → "self"). */
   keywordRecipient?: Record<string, "self">;
+  /** Positionnement : place exigée, par libellé. */
+  keywordPosition?: Record<string, import("@/lib/game/position").Position>;
   /** Neutralisation : id moteur de la capacité visée (icône barrée). */
   keywordNeutralise?: string;
   ability: string;
@@ -240,6 +242,8 @@ export default function CardVisual({ card, loading, compact = false, imageUrl, o
     instance: forgeKeywordId(kw) === "neutralisation"
       // Neutralisation : capacité visée + portée, pour {ability} et {neutralise_cible}.
       ? ({ grantAbilityId: card?.keywordNeutralise, targetScope: card?.keywordTargetScope?.[kw] } as const)
+      : forgeKeywordId(kw) === "positionnement"
+      ? ({ position: card?.keywordPosition?.[kw], targetScope: card?.keywordTargetScope?.[kw] } as const)
       : card?.keywordGrantScope?.[kw]
       ? ({ grantScope: card.keywordGrantScope[kw] } as const)
       // Unité : portée « toutes » → variante de la description.

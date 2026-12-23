@@ -17,7 +17,7 @@ import { getCapabilities } from "@/lib/game/capability-adapter";
 import { ABILITIES } from "@/lib/game/abilities";
 import { ADDITIONAL_COST_POINTS, STAT_COST } from "./constants";
 import { appliquerLiaisons, RARETE_FIXEE, type Bareme, type CoutLineaire } from "./bareme";
-import { budgetCarte, facteurBudget, RETARD_A_PRIORI, termesCarte, valeurParametre, type CarteNotee } from "./card-points";
+import { budgetCarte, facteurBudget, POSITION_A_PRIORI, RETARD_A_PRIORI, termesCarte, valeurParametre, type CarteNotee } from "./card-points";
 
 export type CarteCalibree = CarteNotee & Pick<Card, "id" | "name"> & Partial<Pick<Card, "race" | "clan" | "faction">>;
 
@@ -73,6 +73,7 @@ export function baremeAPriori(): Bareme {
     cible: { hero: 0.7, both: 1.5, self: 0.8, parCible: 0.7, zoneSupp: 0.5 },
     filtre: { a: 0.4 },
     parts: {},
+    position: { ...POSITION_A_PRIORI },
     hasard: 0.8,
     singulier: 0.6,
     don: 0.8,

@@ -568,7 +568,8 @@
       },
       "remontee": {
         "label": "回弹 X",
-        "desc": "将X个被指定的单位送回其原所有者的手牌。"
+        "desc": "将X个被指定的单位送回其原所有者的手牌。",
+        "desc_any": "将一个目标单位送回其原始所有者的手牌。"
       },
       "entrainement": {
         "label": "训练 X",
@@ -614,6 +615,10 @@
       "tuteur": {
         "label": "导师",
         "desc": "将创建时指定的牌加入你的手牌（同一张牌可指定多次）。"
+      },
+      "positionnement": {
+        "label": "站位 +X/+Y",
+        "desc": "只要该单位位于你的战场{position},便获得+X攻击力和+Y生命值。"
       }
     },
     "spell_keywords": {
@@ -673,6 +678,10 @@
       "soleil": {
         "label": "日 X",
         "desc": "若这是本回合打出的第一张牌，此牌的所有数值提升X点。"
+      },
+      "pietinement": {
+        "label": "践踏",
+        "desc": "此行动造成的伤害中，超出敌方单位生命值的部分将施加给对方英雄。"
       },
       "savant": {
         "label": "学者",
@@ -864,7 +873,8 @@
       },
       "remontee": {
         "label": "归还 X",
-        "desc": "将X个被指定的单位或物品送回其原所有者的手牌。"
+        "desc": "将X个被指定的单位或物品送回其原所有者的手牌。",
+        "desc_any": "将一个目标单位或物品送回其原始所有者的手牌"
       },
       "entrainement": {
         "label": "训练 X",
@@ -902,13 +912,13 @@
         "label": "浩劫 X",
         "desc": "对所有生物（己方与敌方）造成 X 点伤害。"
       },
-      "afflux": {
-        "label": "涌流 X",
-        "desc": "本回合获得 X 点法力"
-      },
       "espionnage": {
         "label": "侦察",
         "desc": "揭示对手的手牌；这些牌留在手中期间保持可见。"
+      },
+      "afflux": {
+        "label": "涌流 X",
+        "desc": "本回合获得 X 点法力"
       },
       "compagnons": {
         "label": "伙伴",
@@ -917,10 +927,6 @@
       "tuteur": {
         "label": "导师",
         "desc": "将创建时指定的牌加入你的手牌（同一张牌可指定多次）。"
-      },
-      "pietinement": {
-        "label": "践踏",
-        "desc": "此行动造成的伤害中，超出敌方单位生命值的部分将施加给对方英雄。"
       }
     },
     "composed": {
@@ -2275,7 +2281,11 @@
       "forge_cout_libre": "",
       "forge_cout_max": "，费用至多为X",
       "forge_cout_range": "，费用为{n}到X",
-      "forge_cout_min": "，费用至少为{n}"
+      "forge_cout_min": "，费用至少为{n}",
+      "position": "在其所在位置",
+      "position_gauche": "最左侧",
+      "position_droite": "最右侧",
+      "position_centre": "中央"
     },
     "sets": {
       "1": "基础系列"
@@ -2382,7 +2392,8 @@
         "usurpation_soi": "你每打出过一张对手的牌，永久获得 +X 攻击力和 +Y 生命值。",
         "silence_soi": "失去所有关键词,属性恢复为原始值。",
         "guerison_soi": "恢复 X 点生命值。",
-        "tactique_soi": "随机获得 X 项同费用生物的能力。"
+        "tactique_soi": "随机获得 X 项同费用生物的能力。",
+        "positionnement": "只要该单位位于你的战场{position},所有其他友方单位便获得+X攻击力和+Y生命值。"
       },
       "cibles": {
         "all_enemies": "所有敌方单位",
@@ -3405,6 +3416,10 @@
     "cost_step_recall_life": "+ {count} 生命值",
     "cost_step_recall_exile": "{count, plural, one {放逐牌库中的 # 张卡牌} other {放逐牌库中的 # 张卡牌}}",
     "target_step_default": "选择一个目标",
+    "step_rank": "第{n}步",
+    "target_step_count": "目标 {i}/{total}",
+    "choice_also_serves": "此选择同时适用于:{effets}",
+    "equip_step": "选择要装备此物品的单位",
     "action_ok": "确定",
     "action_back": "返回",
     "topdeck_cost_caption": "{count, plural, one {回置} other {回置 ×#}}",
@@ -3539,11 +3554,7 @@
     "turn_banner_mine": "轮到你了",
     "turn_banner_theirs": "对手回合",
     "end_victory": "胜利",
-    "end_defeat": "失败",
-    "step_rank": "第{n}步",
-    "target_step_count": "目标 {i}/{total}",
-    "choice_also_serves": "此选择同时适用于:{effets}",
-    "equip_step": "选择要装备此物品的单位"
+    "end_defeat": "失败"
   },
   "tutorial": {
     "page_eyebrow": "学习决斗之道",

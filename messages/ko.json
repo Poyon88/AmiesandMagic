@@ -568,7 +568,8 @@
       },
       "remontee": {
         "label": "회수 X",
-        "desc": "대상 유닛 X개를 원래 소유자의 패로 되돌립니다."
+        "desc": "대상 유닛 X개를 원래 소유자의 패로 되돌립니다.",
+        "desc_any": "대상으로 지정한 유닛 하나를 원래 소유자의 손으로 되돌립니다."
       },
       "entrainement": {
         "label": "훈련 X",
@@ -614,6 +615,10 @@
       "tuteur": {
         "label": "스승",
         "desc": "제작 시 지정된 카드를 손으로 가져옵니다(같은 카드를 여러 번 지정할 수 있습니다)."
+      },
+      "positionnement": {
+        "label": "배치 +X/+Y",
+        "desc": "이 유닛이 내 전장의 {position} 있는 동안 공격력 +X, 체력 +Y를 얻습니다."
       }
     },
     "spell_keywords": {
@@ -673,6 +678,10 @@
       "soleil": {
         "label": "태양 X",
         "desc": "이번 턴에 처음으로 사용하는 카드라면, 이 카드의 모든 수치가 X 증가합니다."
+      },
+      "pietinement": {
+        "label": "짓밟기",
+        "desc": "이 액션의 피해 중 적 유닛의 체력을 초과한 피해는 상대 영웅에게 전달됩니다."
       },
       "savant": {
         "label": "학자",
@@ -864,7 +873,8 @@
       },
       "remontee": {
         "label": "회귀 X",
-        "desc": "대상으로 지정한 유닛 또는 아이템 X개를 원래 주인의 손으로 되돌립니다."
+        "desc": "대상으로 지정한 유닛 또는 아이템 X개를 원래 주인의 손으로 되돌립니다.",
+        "desc_any": "대상으로 지정한 유닛 또는 아이템 하나를 원래 소유자의 손으로 되돌립니다"
       },
       "entrainement": {
         "label": "훈련 X",
@@ -902,13 +912,13 @@
         "label": "대재앙 X",
         "desc": "모든 크리처(아군 및 적)에게 X의 피해를 줍니다."
       },
-      "afflux": {
-        "label": "마력 유입 X",
-        "desc": "이번 턴에 마나 X를 얻습니다"
-      },
       "espionnage": {
         "label": "첩보",
         "desc": "상대의 손패를 공개합니다. 그 카드들은 손에 있는 동안 계속 공개됩니다."
+      },
+      "afflux": {
+        "label": "마력 유입 X",
+        "desc": "이번 턴에 마나 X를 얻습니다"
       },
       "compagnons": {
         "label": "동료",
@@ -917,10 +927,6 @@
       "tuteur": {
         "label": "튜터",
         "desc": "제작 시 지정된 카드를 손으로 가져옵니다 (같은 카드를 여러 번 지정할 수 있습니다)."
-      },
-      "pietinement": {
-        "label": "짓밟기",
-        "desc": "이 액션의 피해 중 적 유닛의 체력을 초과한 피해는 상대 영웅에게 전달됩니다."
       }
     },
     "composed": {
@@ -2275,7 +2281,11 @@
       "forge_cout_libre": "",
       "forge_cout_max": " 코스트 X 이하의",
       "forge_cout_range": " 코스트 {n}에서 X 사이의",
-      "forge_cout_min": " 코스트 {n} 이상의"
+      "forge_cout_min": " 코스트 {n} 이상의",
+      "position": "제자리에",
+      "position_gauche": "가장 왼쪽에",
+      "position_droite": "가장 오른쪽에",
+      "position_centre": "중앙에"
     },
     "sets": {
       "1": "기본 세트"
@@ -2382,7 +2392,8 @@
         "usurpation_soi": "당신이 사용한 상대 카드 한 장당 ATK +X, HP +Y를 영구적으로 얻습니다.",
         "silence_soi": "모든 키워드를 잃고 능력치가 원래 값으로 돌아갑니다.",
         "guerison_soi": "HP를 X 회복합니다.",
-        "tactique_soi": "비용이 같은 크리처들의 능력 중 무작위로 X개를 얻습니다."
+        "tactique_soi": "비용이 같은 크리처들의 능력 중 무작위로 X개를 얻습니다.",
+        "positionnement": "이 유닛이 내 전장의 {position} 있는 동안 다른 모든 아군 유닛이 공격력 +X, 체력 +Y를 얻습니다."
       },
       "cibles": {
         "all_enemies": "모든 적 유닛",
@@ -3405,6 +3416,10 @@
     "cost_step_recall_life": "+ {count} PV",
     "cost_step_recall_exile": "{count, plural, one {덱에서 카드 # 장 추방} other {덱에서 카드 # 장 추방}}",
     "target_step_default": "대상을 선택하세요",
+    "step_rank": "단계 {n}",
+    "target_step_count": "대상 {i}/{total}",
+    "choice_also_serves": "이 선택은 다음에도 쓰입니다: {effets}",
+    "equip_step": "이 아이템을 장착할 유닛을 선택하세요",
     "action_ok": "확인",
     "action_back": "뒤로",
     "topdeck_cost_caption": "{count, plural, one {후퇴} other {후퇴 ×#}}",
@@ -3539,11 +3554,7 @@
     "turn_banner_mine": "당신의 차례",
     "turn_banner_theirs": "상대의 차례",
     "end_victory": "승리",
-    "end_defeat": "패배",
-    "step_rank": "단계 {n}",
-    "target_step_count": "대상 {i}/{total}",
-    "choice_also_serves": "이 선택은 다음에도 쓰입니다: {effets}",
-    "equip_step": "이 아이템을 장착할 유닛을 선택하세요"
+    "end_defeat": "패배"
   },
   "tutorial": {
     "page_eyebrow": "결투의 기술을 배워 보세요",

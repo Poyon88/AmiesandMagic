@@ -568,7 +568,8 @@
       },
       "remontee": {
         "label": "Geri Dönüş X",
-        "desc": "Hedeflenen X birimi asıl sahibinin eline geri gönderir."
+        "desc": "Hedeflenen X birimi asıl sahibinin eline geri gönderir.",
+        "desc_any": "Hedef alınan bir birimi asıl sahibinin eline geri gönderir."
       },
       "entrainement": {
         "label": "Antrenman X",
@@ -614,6 +615,10 @@
       "tuteur": {
         "label": "Öğretmen",
         "desc": "Oluşturma sırasında belirlenen kartları elinize ekler (aynı kart birden fazla kez belirlenebilir)."
+      },
+      "positionnement": {
+        "label": "Konumlanma +X/+Y",
+        "desc": "Bu birim tahtanızda {position} olduğu sürece +X ATK ve +Y CAN kazanır."
       }
     },
     "spell_keywords": {
@@ -673,6 +678,10 @@
       "soleil": {
         "label": "Güneş X",
         "desc": "Tur içinde oynanan ilk kart buysa bu kartın tüm değerleri X artar."
+      },
+      "pietinement": {
+        "label": "Çiğneme",
+        "desc": "Bu aksiyonun, bir düşman birimin CAN değerini aşan hasarı rakip kahramana gider."
       },
       "savant": {
         "label": "Âlim",
@@ -864,7 +873,8 @@
       },
       "remontee": {
         "label": "Geri Dönüş X",
-        "desc": "Hedef alınan X birimi veya eşyayı asıl sahibinin eline geri gönderir."
+        "desc": "Hedef alınan X birimi veya eşyayı asıl sahibinin eline geri gönderir.",
+        "desc_any": "Hedef alınan bir birimi veya eşyayı asıl sahibinin eline geri gönderir"
       },
       "entrainement": {
         "label": "Antrenman X",
@@ -902,13 +912,13 @@
         "label": "Felaket X",
         "desc": "Tüm yaratıklara X hasar verir (müttefik VE düşman)."
       },
-      "afflux": {
-        "label": "Mana Seli X",
-        "desc": "Bu tur X mana kazanın"
-      },
       "espionnage": {
         "label": "Casusluk",
         "desc": "Rakibin elini açığa çıkarır; bu kartlar elde kaldıkça görünür kalır."
+      },
+      "afflux": {
+        "label": "Mana Seli X",
+        "desc": "Bu tur X mana kazanın"
       },
       "compagnons": {
         "label": "Yoldaşlar",
@@ -917,10 +927,6 @@
       "tuteur": {
         "label": "Öğretmen",
         "desc": "Oluşturulurken belirlenen kartları eline ekler (aynı kart birden fazla kez belirlenebilir)."
-      },
-      "pietinement": {
-        "label": "Çiğneme",
-        "desc": "Bu aksiyonun, bir düşman birimin CAN değerini aşan hasarı rakip kahramana gider."
       }
     },
     "composed": {
@@ -2275,7 +2281,11 @@
       "forge_cout_libre": "",
       "forge_cout_max": " maliyeti en fazla X olan",
       "forge_cout_range": " maliyeti {n} ile X arasında olan",
-      "forge_cout_min": " maliyeti en az {n} olan"
+      "forge_cout_min": " maliyeti en az {n} olan",
+      "position": "yerinde",
+      "position_gauche": "en solda",
+      "position_droite": "en sağda",
+      "position_centre": "ortada"
     },
     "sets": {
       "1": "Temel Set"
@@ -2382,7 +2392,8 @@
         "usurpation_soi": "Oynadığınız her rakip kartı başına kalıcı olarak +X ATK ve +Y CAN kazanır.",
         "silence_soi": "Tüm anahtar sözcüklerini kaybeder ve statları orijinal değerlerine döner.",
         "guerison_soi": "X CAN yeniler.",
-        "tactique_soi": "Aynı maliyetli yaratıkların yetenekleri arasından rastgele seçilen X yetenek kazanır."
+        "tactique_soi": "Aynı maliyetli yaratıkların yetenekleri arasından rastgele seçilen X yetenek kazanır.",
+        "positionnement": "Bu birim tahtanızda {position} olduğu sürece diğer tüm müttefik birimler +X ATK ve +Y CAN kazanır."
       },
       "cibles": {
         "all_enemies": "tüm düşman birimleri",
@@ -3405,6 +3416,10 @@
     "cost_step_recall_life": "+ {count} CP",
     "cost_step_recall_exile": "{count, plural, one {desteden # kartı sürgün et} other {desteden # kartı sürgün et}}",
     "target_step_default": "Bir hedef seçin",
+    "step_rank": "Adım {n}",
+    "target_step_count": "Hedef {i}/{total}",
+    "choice_also_serves": "Bu seçim şunlara da hizmet eder: {effets}",
+    "equip_step": "Bu eşyayı taşıyacak birimi seçin",
     "action_ok": "Tamam",
     "action_back": "Geri",
     "topdeck_cost_caption": "{count, plural, one {Geri Çekilme} other {Geri Çekilme ×#}}",
@@ -3539,11 +3554,7 @@
     "turn_banner_mine": "Sıra sizde",
     "turn_banner_theirs": "Rakibin sırası",
     "end_victory": "Zafer",
-    "end_defeat": "Yenilgi",
-    "step_rank": "Adım {n}",
-    "target_step_count": "Hedef {i}/{total}",
-    "choice_also_serves": "Bu seçim şunlara da hizmet eder: {effets}",
-    "equip_step": "Bu eşyayı taşıyacak birimi seçin"
+    "end_defeat": "Yenilgi"
   },
   "tutorial": {
     "page_eyebrow": "Düello sanatını öğren",

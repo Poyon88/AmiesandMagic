@@ -568,7 +568,8 @@
       },
       "remontee": {
         "label": "Reviravolta X",
-        "desc": "Devolve X unidade(s) alvo à mão de seu dono original."
+        "desc": "Devolve X unidade(s) alvo à mão de seu dono original.",
+        "desc_any": "Devolve uma unidade alvo à mão do seu dono original."
       },
       "entrainement": {
         "label": "Treinamento X",
@@ -614,6 +615,10 @@
       "tuteur": {
         "label": "Tutor",
         "desc": "Adiciona à sua mão as cartas designadas na criação (a mesma carta pode ser designada várias vezes)."
+      },
+      "positionnement": {
+        "label": "Posicionamento +X/+Y",
+        "desc": "Enquanto esta unidade estiver {position} do seu tabuleiro, ganha +X ATQ e +Y PV."
       }
     },
     "spell_keywords": {
@@ -673,6 +678,10 @@
       "soleil": {
         "label": "Sol X",
         "desc": "Se for a primeira carta jogada no turno, todos os valores desta carta são aumentados em X."
+      },
+      "pietinement": {
+        "label": "Pisoteamento",
+        "desc": "O dano desta ação excedente aos PV de uma unidade inimiga vai para o herói adversário."
       },
       "savant": {
         "label": "Sábio",
@@ -864,7 +873,8 @@
       },
       "remontee": {
         "label": "Reviravolta X",
-        "desc": "Devolve X unidade(s) ou objeto(s) alvo à mão de seu dono original."
+        "desc": "Devolve X unidade(s) ou objeto(s) alvo à mão de seu dono original.",
+        "desc_any": "Devolve uma unidade ou um objeto alvo à mão do seu dono original"
       },
       "entrainement": {
         "label": "Treinamento X",
@@ -902,13 +912,13 @@
         "label": "Cataclismo X",
         "desc": "Causa X de dano a todas as criaturas (aliadas E inimigas)."
       },
-      "afflux": {
-        "label": "Afluxo X",
-        "desc": "Ganhe X de mana neste turno"
-      },
       "espionnage": {
         "label": "Espionagem",
         "desc": "Revela a mão do adversário; essas cartas ficam visíveis enquanto estiverem na mão."
+      },
+      "afflux": {
+        "label": "Afluxo X",
+        "desc": "Ganhe X de mana neste turno"
       },
       "compagnons": {
         "label": "Companheiros",
@@ -917,10 +927,6 @@
       "tuteur": {
         "label": "Tutor",
         "desc": "Adiciona à sua mão as cartas designadas na criação (a mesma carta pode ser designada várias vezes)."
-      },
-      "pietinement": {
-        "label": "Pisoteamento",
-        "desc": "O dano desta ação excedente aos PV de uma unidade inimiga vai para o herói adversário."
       }
     },
     "composed": {
@@ -2275,7 +2281,11 @@
       "forge_cout_libre": "",
       "forge_cout_max": " de custo até X",
       "forge_cout_range": " de custo {n} a X",
-      "forge_cout_min": " de custo {n} no mínimo"
+      "forge_cout_min": " de custo {n} no mínimo",
+      "position": "no seu lugar",
+      "position_gauche": "mais à esquerda",
+      "position_droite": "mais à direita",
+      "position_centre": "no centro"
     },
     "sets": {
       "1": "Set Básico"
@@ -2382,7 +2392,8 @@
         "usurpation_soi": "Ganha +X ATQ e +Y PV de forma permanente por cada carta do adversário que você jogou.",
         "silence_soi": "Perde todas as suas palavras-chave e seus atributos voltam aos valores originais.",
         "guerison_soi": "Recupera X PV.",
-        "tactique_soi": "Ganha X habilidades aleatórias de criaturas do mesmo custo."
+        "tactique_soi": "Ganha X habilidades aleatórias de criaturas do mesmo custo.",
+        "positionnement": "Enquanto esta unidade estiver {position} do seu tabuleiro, todas as outras unidades aliadas ganham +X ATQ e +Y PV."
       },
       "cibles": {
         "all_enemies": "todas as unidades inimigas",
@@ -3405,6 +3416,10 @@
     "cost_step_recall_life": "+ {count} PV",
     "cost_step_recall_exile": "{count, plural, one {exílio de # carta do deck} other {exílio de # cartas do deck}}",
     "target_step_default": "Escolha um alvo",
+    "step_rank": "Etapa {n}",
+    "target_step_count": "Alvo {i}/{total}",
+    "choice_also_serves": "Esta escolha também serve para: {effets}",
+    "equip_step": "Escolha a unidade que portará este objeto",
     "action_ok": "OK",
     "action_back": "Voltar",
     "topdeck_cost_caption": "{count, plural, one {Recolocação} other {Recolocação ×#}}",
@@ -3539,11 +3554,7 @@
     "turn_banner_mine": "Sua vez de jogar",
     "turn_banner_theirs": "Turno do adversário",
     "end_victory": "Vitória",
-    "end_defeat": "Derrota",
-    "step_rank": "Etapa {n}",
-    "target_step_count": "Alvo {i}/{total}",
-    "choice_also_serves": "Esta escolha também serve para: {effets}",
-    "equip_step": "Escolha a unidade que portará este objeto"
+    "end_defeat": "Derrota"
   },
   "tutorial": {
     "page_eyebrow": "Aprenda a arte do duelo",

@@ -1,4 +1,5 @@
 import type { Card, Keyword, KeywordInstance, KeywordMode, TokenTemplate } from "./types";
+import { positionValide } from "./position";
 import { LOW_HP_TRIGGER_THRESHOLD } from "./constants";
 import type { SafeT } from "@/i18n/config";
 import { getAlignmentLabel, getClanName, getEffectiveAlignment } from "@/lib/card-engine/constants";
@@ -24,7 +25,7 @@ export interface MarkerCtx {
     | "convocation_token_id" | "convocation_tokens" | "lycanthropie_token_id"
   > | null;
   /** Instance : porte la race/clan CIBLÉS et la capacité conférée. */
-  instance?: Pick<KeywordInstance, "race" | "clan" | "grantScope" | "grantAbilityId" | "grantX" | "grantY" | "grantMode" | "targetScope" | "recipient" | "y" | "costs" | "faction" | "mode" | "singulier" | "randomX" | "randomY" | "minX"> | null;
+  instance?: Pick<KeywordInstance, "race" | "clan" | "grantScope" | "grantAbilityId" | "grantX" | "grantY" | "grantMode" | "targetScope" | "recipient" | "y" | "costs" | "faction" | "mode" | "singulier" | "randomX" | "randomY" | "minX" | "position"> | null;
   /** Esprit de corps : combien de points cette carte gagnerait si elle
    *  déclenchait maintenant (cf. `espritDeCorpsPoints`). Le SEUL champ de ce
    *  contexte qui dépende de l'état de la PARTIE et non de la carte — il n'est
@@ -62,6 +63,12 @@ export function plageAleatoire(max: number, t?: SafeT, min?: number | null): str
 // aucune rédaction et la forge garde son comportement d'origine.
 // Source unique + graine du générateur de vocab, comme COMPOSED_FR.
 export const MARKERS_FR: Record<string, string> = {
+  // Place exigée par Positionnement — « Tant que cette unité est {position} de
+  // votre plateau ».
+  "position": "à sa place",
+  "position_gauche": "la plus à gauche",
+  "position_droite": "la plus à droite",
+  "position_centre": "au centre",
   // Phrase nominale entière — « Ajoute en main {race} ».
   "race": "la créature de la race choisie",
   // Qualificatif POST-NOMINAL — « par allié {race_bare} ». Le repli doit se
@@ -192,6 +199,8 @@ function targetClan(ctx: MarkerCtx): string | null | undefined {
 export type Resolver = (kw: string, ctx: MarkerCtx, t?: SafeT) => string | null;
 
 export const BASE_RESOLVERS: Record<string, Resolver> = {
+  // Positionnement : « la plus à gauche », « au centre », « la plus à droite ».
+  position: (_kw, ctx, t) => marker(`position_${positionValide(ctx.instance?.position)}`, t) ?? null,
   race: (kw, ctx, t) => raceForms(kw, ctx, "def", t),
   race_bare: (kw, ctx, t) => raceForms(kw, ctx, "bare", t),
   race_de: (kw, ctx, t) => raceForms(kw, ctx, "de", t),

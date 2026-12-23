@@ -103,6 +103,7 @@ const CREATURE_SCOPES: Record<string, TargetScope[]> = {
   // Auras conditionnelles : elle-même par défaut (« S »), ou toutes les AUTRES
   // unités alliées tant que la condition tient (« A »).
   purete: ["all_allies"],
+  positionnement: ["all_allies"],
   force_des_ancetres: ["all_allies"],
   seuil_sacrificiel: ["all_allies"],
   // Neutralisation : une ennemie ciblée, ou toutes (aura continue).
@@ -240,7 +241,7 @@ export const BENEFICIAIRE_REGLABLE: ReadonlySet<string> = new Set(["renforcement
 /** AURAS conditionnelles (Pureté, Force des ancêtres, Seuil Sacrificiel) :
  *  elles-mêmes par DÉFAUT (« S »), ou toutes les autres unités alliées (« A »).
  *  Pas d'« autre unité désignée » : une aura n'a pas de cible durable. */
-export const AURA_SOI_OU_TOUTES: ReadonlySet<string> = new Set(["purete", "force_des_ancetres", "seuil_sacrificiel"]);
+export const AURA_SOI_OU_TOUTES: ReadonlySet<string> = new Set(["purete", "force_des_ancetres", "seuil_sacrificiel", "positionnement"]);
 
 /** Capacité de créature réglée sur « elle-même » (« S ») : l'effet ne va pas à
  *  une autre unité, comme le voudrait la forme sort. Une aura conditionnelle
@@ -331,6 +332,7 @@ export const CREATURE_SCOPE_DESC_FR: Record<string, string> = {
   guerison: "Restaure X PV à toutes les autres unités alliées et à votre héros.",
   // Auras conditionnelles en portée « toutes » (source exclue : « autres »).
   purete: "Tant que votre cimetière est vide, toutes les autres unités alliées gagnent +X ATK et +Y PV.",
+  positionnement: "Tant que cette unité est {position} de votre plateau, toutes les autres unités alliées gagnent +X ATK et +Y PV.",
   force_des_ancetres: "Tant que votre cimetière compte 7 créatures ou plus, toutes les autres unités alliées gagnent +X ATK et +Y PV.",
   seuil_sacrificiel: "Tant que votre deck compte 25 cartes ou moins, toutes les autres unités alliées gagnent +X ATK et +Y PV.",
   // La source est exclue de la portée : « autres » le dit, {cibles} ne le

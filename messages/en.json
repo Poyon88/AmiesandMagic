@@ -568,7 +568,8 @@
       },
       "remontee": {
         "label": "Comeback X",
-        "desc": "Returns X targeted unit(s) to their original owner's hand."
+        "desc": "Returns X targeted unit(s) to their original owner's hand.",
+        "desc_any": "Returns a targeted unit to its original owner's hand."
       },
       "entrainement": {
         "label": "Training X",
@@ -614,6 +615,10 @@
       "tuteur": {
         "label": "Tutor",
         "desc": "Adds the cards designated at creation to your hand (the same card may be designated several times)."
+      },
+      "positionnement": {
+        "label": "Positioning +X/+Y",
+        "desc": "While this unit is {position} on your board, it gains +X ATK and +Y HP."
       }
     },
     "spell_keywords": {
@@ -673,6 +678,10 @@
       "soleil": {
         "label": "Sun X",
         "desc": "If this is the first card played this turn, all of this card's values are increased by X."
+      },
+      "pietinement": {
+        "label": "Trample",
+        "desc": "Damage from this action exceeding an enemy unit's HP is dealt to the enemy hero."
       },
       "savant": {
         "label": "Savant",
@@ -864,7 +873,8 @@
       },
       "remontee": {
         "label": "Comeback X",
-        "desc": "Returns X targeted unit(s) or item(s) to their original owner's hand."
+        "desc": "Returns X targeted unit(s) or item(s) to their original owner's hand.",
+        "desc_any": "Returns a targeted unit or item to its original owner's hand"
       },
       "entrainement": {
         "label": "Training X",
@@ -902,13 +912,13 @@
         "label": "Cataclysm X",
         "desc": "Deals X damage to all creatures (allied AND enemy)."
       },
-      "afflux": {
-        "label": "Surge X",
-        "desc": "Gain X mana this turn."
-      },
       "espionnage": {
         "label": "Espionage",
         "desc": "Reveals the opponent's hand; those cards stay visible while they remain in hand."
+      },
+      "afflux": {
+        "label": "Surge X",
+        "desc": "Gain X mana this turn."
       },
       "compagnons": {
         "label": "Companions",
@@ -917,10 +927,6 @@
       "tuteur": {
         "label": "Tutor",
         "desc": "Adds the cards designated at creation to your hand (the same card may be designated several times)."
-      },
-      "pietinement": {
-        "label": "Trample",
-        "desc": "Damage from this action exceeding an enemy unit's HP is dealt to the enemy hero."
       }
     },
     "composed": {
@@ -2275,7 +2281,11 @@
       "forge_cout_libre": "",
       "forge_cout_max": " costing X or less",
       "forge_cout_range": " costing {n} to X",
-      "forge_cout_min": " costing {n} or more"
+      "forge_cout_min": " costing {n} or more",
+      "position": "in its spot",
+      "position_gauche": "leftmost",
+      "position_droite": "rightmost",
+      "position_centre": "in the center"
     },
     "sets": {
       "1": "Base Set"
@@ -2382,7 +2392,8 @@
         "usurpation_soi": "Permanently gains +X ATK and +Y HP for each opponent's card you have played.",
         "silence_soi": "Loses all its keywords and its stats revert to their original values.",
         "guerison_soi": "Recovers X HP.",
-        "tactique_soi": "Gains X random abilities taken from creatures of the same cost."
+        "tactique_soi": "Gains X random abilities taken from creatures of the same cost.",
+        "positionnement": "While this unit is {position} on your board, all other allied units gain +X ATK and +Y HP."
       },
       "cibles": {
         "all_enemies": "all enemy units",
@@ -3405,6 +3416,10 @@
     "cost_step_recall_life": "+ {count} HP",
     "cost_step_recall_exile": "{count, plural, one {exile # card from the deck} other {exile # cards from the deck}}",
     "target_step_default": "Choose a target",
+    "step_rank": "Step {n}",
+    "target_step_count": "Target {i}/{total}",
+    "choice_also_serves": "This choice also serves: {effets}",
+    "equip_step": "Choose the unit that will carry this item",
     "action_ok": "OK",
     "action_back": "Back",
     "topdeck_cost_caption": "{count, plural, one {Retreat} other {Retreat ×#}}",
@@ -3539,11 +3554,7 @@
     "turn_banner_mine": "Your turn",
     "turn_banner_theirs": "Opponent's turn",
     "end_victory": "Victory",
-    "end_defeat": "Defeat",
-    "step_rank": "Step {n}",
-    "target_step_count": "Target {i}/{total}",
-    "choice_also_serves": "This choice also serves: {effets}",
-    "equip_step": "Choose the unit that will carry this item"
+    "end_defeat": "Defeat"
   },
   "tutorial": {
     "page_eyebrow": "Master the Art of the Duel",

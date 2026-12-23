@@ -1071,6 +1071,22 @@ export const PRECISIONS: Precision[] = [
     sources: ["game/purete.test.ts", "game/auras-portee.test.ts"],
   },
   {
+    type: "capacite",
+    theme: "Positionnement +X/+Y",
+    regles: [
+      "Positionnement exige une place sur le plateau de son contrôleur : gauche, droite ou centre. La carte l'indique par un pictogramme devant le bonus : ◀ gauche, ◆ centre, ▶ droite.",
+      "Gauche : l'unité doit être la plus à gauche de votre plateau. Droite : la plus à droite. Les plateaux se lisent dans le même sens pour les deux joueurs.",
+      "Centre : l'unité doit occuper la place du milieu. Avec un nombre pair d'unités, les deux places du milieu comptent ; à deux unités, les deux sont donc au centre.",
+      "Une unité seule sur son plateau tient les trois places à la fois : son Positionnement est actif quelle que soit la place exigée.",
+      "La place est vérifiée en permanence : le bonus arrive dès qu'elle est tenue et repart dès qu'elle est perdue. Les PV gagnés repartent avec lui, sans jamais faire tomber l'unité sous 1 PV.",
+      "Une unité posée depuis la main se place où son joueur le décide. Toute autre arrivée (jeton, invocation, retour en jeu, unité prise à l'adversaire) se range à droite. Une unité en jeu ne peut pas être déplacée.",
+      "Une unité passée sous le contrôle de l'adversaire est jugée sur le plateau de son nouveau contrôleur.",
+      "En version « A », le bonus va à toutes les autres unités alliées tant que la porteuse tient sa place, pas à la porteuse ; plusieurs porteuses additionnent leurs bonus.",
+      "Quand Positionnement est conféré à une autre unité, la place exigée est conférée avec lui : c'est la receveuse qui doit la tenir.",
+    ],
+    sources: ["game/positionnement.test.ts"],
+  },
+  {
     type: "theme",
     theme: "Points de vie des héros",
     regles: [

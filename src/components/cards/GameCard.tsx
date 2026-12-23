@@ -90,6 +90,8 @@ export interface CarteEnJeu {
   grantedKeywordX?: Record<string, number>;
   /** Y conféré en jeu (second membre des paires +X/+Y). */
   grantedKeywordY?: Record<string, number>;
+  /** Place exigée d'un Positionnement conféré en jeu. */
+  grantedKeywordPosition?: Record<string, import("@/lib/game/position").Position>;
   /** Capacités neutralisées : icône barrée. */
   neutralises?: Set<string>;
   espritCount?: number;
@@ -687,7 +689,7 @@ export default function GameCard({
           <div style={{ display: "contents" }}>
             {entries.map((entry, idx) => {
               const { kw, mode } = entry;
-              const { x, instance } = valeursAffichees(kw, entry.x, entry.instance, enJeu?.grantedKeywordX, enJeu?.grantedKeywordY);
+              const { x, instance } = valeursAffichees(kw, entry.x, entry.instance, enJeu?.grantedKeywordX, enJeu?.grantedKeywordY, enJeu?.grantedKeywordPosition);
               const ctx = { card, instance, x, tokens: effectiveTokens, espritCount: enJeu?.espritCount };
               const label = vocab.keywordLabelFor(kw, ctx);
               // Plus d'annotation de déclencheur (« · fin du tour »…) dans le label :

@@ -969,7 +969,7 @@ function HandCard({
                 .map((rawEntry, idx) => {
                   const { kw, mode } = rawEntry;
                   // Dons reçus en main ou au deck (Pureté conférée…) : X/Y sur l'unité.
-                  const v = valeursAffichees(kw, rawEntry.x, rawEntry.instance, cardInstance.grantedKeywordX, cardInstance.grantedKeywordY);
+                  const v = valeursAffichees(kw, rawEntry.x, rawEntry.instance, cardInstance.grantedKeywordX, cardInstance.grantedKeywordY, cardInstance.grantedKeywordPosition);
                   const x = v.x;
                   const entry = { ...rawEntry, instance: v.instance };
                   const hasImg = !!iconOverrides[keywordIconFor(kw, entry.instance).keyword];
@@ -1092,6 +1092,7 @@ function HandCard({
             usurpationCount: usurpationN ?? undefined,
             grantedKeywordX: cardInstance.grantedKeywordX,
             grantedKeywordY: cardInstance.grantedKeywordY,
+            grantedKeywordPosition: cardInstance.grantedKeywordPosition,
           }}
         />
         </div>{/* close clip-wrapper */}

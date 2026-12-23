@@ -568,7 +568,8 @@
       },
       "remontee": {
         "label": "Aufschwung X",
-        "desc": "Schickt X Zieleinheit(en) zurück auf die Hand ihres ursprünglichen Besitzers."
+        "desc": "Schickt X Zieleinheit(en) zurück auf die Hand ihres ursprünglichen Besitzers.",
+        "desc_any": "Schickt eine anvisierte Einheit auf die Hand ihres ursprünglichen Besitzers zurück."
       },
       "entrainement": {
         "label": "Training X",
@@ -614,6 +615,10 @@
       "tuteur": {
         "label": "Tutor",
         "desc": "Fügt die bei der Erstellung bestimmten Karten deiner Hand hinzu (dieselbe Karte kann mehrfach bestimmt werden)."
+      },
+      "positionnement": {
+        "label": "Positionierung +X/+Y",
+        "desc": "Solange sich diese Einheit {position} deines Spielfelds befindet, erhält sie +X ANG und +Y LP."
       }
     },
     "spell_keywords": {
@@ -673,6 +678,10 @@
       "soleil": {
         "label": "Sonne X",
         "desc": "Wenn dies die erste in diesem Zug gespielte Karte ist, werden alle Werte dieser Karte um X erhöht."
+      },
+      "pietinement": {
+        "label": "Niedertrampeln",
+        "desc": "Schaden dieser Aktion, der die LP einer gegnerischen Einheit übersteigt, geht an den gegnerischen Helden."
       },
       "savant": {
         "label": "Gelehrter",
@@ -864,7 +873,8 @@
       },
       "remontee": {
         "label": "Rückzug X",
-        "desc": "Schickt X Zieleinheit(en) oder Ziel-Gegenstand/-Gegenstände zurück auf die Hand ihres ursprünglichen Besitzers."
+        "desc": "Schickt X Zieleinheit(en) oder Ziel-Gegenstand/-Gegenstände zurück auf die Hand ihres ursprünglichen Besitzers.",
+        "desc_any": "Schickt eine anvisierte Einheit oder einen anvisierten Gegenstand auf die Hand des ursprünglichen Besitzers zurück"
       },
       "entrainement": {
         "label": "Training X",
@@ -902,13 +912,13 @@
         "label": "Katastrophe X",
         "desc": "Fügt allen Kreaturen (verbündeten UND feindlichen) X Schaden zu."
       },
-      "afflux": {
-        "label": "Zufluss X",
-        "desc": "Erhalte X Mana in diesem Zug."
-      },
       "espionnage": {
         "label": "Spionage",
         "desc": "Deckt die Hand des Gegners auf; diese Karten bleiben sichtbar, solange sie auf der Hand sind."
+      },
+      "afflux": {
+        "label": "Zufluss X",
+        "desc": "Erhalte X Mana in diesem Zug."
       },
       "compagnons": {
         "label": "Begleiter",
@@ -917,10 +927,6 @@
       "tuteur": {
         "label": "Tutor",
         "desc": "Fügt die bei der Erstellung bestimmten Karten deiner Hand hinzu (dieselbe Karte kann mehrfach bestimmt werden)."
-      },
-      "pietinement": {
-        "label": "Niedertrampeln",
-        "desc": "Schaden dieser Aktion, der die LP einer gegnerischen Einheit übersteigt, geht an den gegnerischen Helden."
       }
     },
     "composed": {
@@ -2275,7 +2281,11 @@
       "forge_cout_libre": "",
       "forge_cout_max": " mit Kosten von höchstens X",
       "forge_cout_range": " mit Kosten von {n} bis X",
-      "forge_cout_min": " mit Kosten von mindestens {n}"
+      "forge_cout_min": " mit Kosten von mindestens {n}",
+      "position": "an ihrem Platz",
+      "position_gauche": "ganz links",
+      "position_droite": "ganz rechts",
+      "position_centre": "in der Mitte"
     },
     "sets": {
       "1": "Basis-Set"
@@ -2382,7 +2392,8 @@
         "usurpation_soi": "Erhält dauerhaft +X ANG und +Y LP für jede gegnerische Karte, die Ihr gespielt habt.",
         "silence_soi": "Verliert alle Schlüsselwörter, und ihre Werte kehren auf den Ausgangswert zurück.",
         "guerison_soi": "Stellt X LP wieder her.",
-        "tactique_soi": "Erhält X zufällige Fähigkeiten von Kreaturen mit gleichen Kosten."
+        "tactique_soi": "Erhält X zufällige Fähigkeiten von Kreaturen mit gleichen Kosten.",
+        "positionnement": "Solange sich diese Einheit {position} deines Spielfelds befindet, erhalten alle anderen verbündeten Einheiten +X ANG und +Y LP."
       },
       "cibles": {
         "all_enemies": "alle feindlichen Einheiten",
@@ -3405,6 +3416,10 @@
     "cost_step_recall_life": "+ {count} LP",
     "cost_step_recall_exile": "{count, plural, one {# Karte aus dem Deck verbannen} other {# Karten aus dem Deck verbannen}}",
     "target_step_default": "Wähle ein Ziel",
+    "step_rank": "Schritt {n}",
+    "target_step_count": "Ziel {i}/{total}",
+    "choice_also_serves": "Diese Wahl dient auch: {effets}",
+    "equip_step": "Wähle die Einheit, die diesen Gegenstand tragen soll",
     "action_ok": "OK",
     "action_back": "Zurück",
     "topdeck_cost_caption": "{count, plural, one {Rückzug} other {Rückzug ×#}}",
@@ -3539,11 +3554,7 @@
     "turn_banner_mine": "Du bist am Zug",
     "turn_banner_theirs": "Gegnerischer Zug",
     "end_victory": "Sieg",
-    "end_defeat": "Niederlage",
-    "step_rank": "Schritt {n}",
-    "target_step_count": "Ziel {i}/{total}",
-    "choice_also_serves": "Diese Wahl dient auch: {effets}",
-    "equip_step": "Wähle die Einheit, die diesen Gegenstand tragen soll"
+    "end_defeat": "Niederlage"
   },
   "tutorial": {
     "page_eyebrow": "Lerne die Kunst des Duells",

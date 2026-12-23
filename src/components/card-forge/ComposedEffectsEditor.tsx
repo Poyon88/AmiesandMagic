@@ -6,6 +6,8 @@
 // composed_capabilities et les persiste dans la colonne capabilities.
 
 import { useLocale, useTranslations } from "next-intl";
+import PositionButtons from "./PositionButtons";
+import { positionValide } from "@/lib/game/position";
 import PlancherAleatoireInput from "@/components/card-forge/PlancherAleatoireInput";
 import BoutonCoutLibre from "@/components/card-forge/BoutonCoutLibre";
 import TokenCascadePicker from "@/components/admin/TokenCascadePicker";
@@ -1067,6 +1069,17 @@ export default function ComposedEffectsEditor({
                           >
                             🎯 {tr('grant_targets_button')}
                           </button>
+                        </span>
+                      </>
+                    )}
+                    {grantId === "positionnement" && (
+                      <>
+                        <span style={labelStyle}>Position</span>
+                        <span>
+                          <PositionButtons
+                            value={positionValide(eff.grantPosition)}
+                            onChange={(v) => patchEffect(idx, { grantPosition: v })}
+                          />
                         </span>
                       </>
                     )}

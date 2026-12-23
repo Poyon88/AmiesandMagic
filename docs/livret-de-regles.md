@@ -297,6 +297,7 @@ Nom de la capacité, type de carte qui peut la porter, effet. X et Y sont les va
 - **Nécrophagie** (unité) — Gagne +1 ATK et +1 PV chaque fois qu'une unité (alliée ou ennemie) meurt.
 - **Force des ancêtres +X/+Y** (unité) — Tant que votre cimetière compte 7 créatures ou plus, gagne +X ATK et +Y PV.
 - **Pureté +X/+Y** (unité) — Tant que votre cimetière est vide, gagne +X ATK et +Y PV.
+- **Positionnement +X/+Y** (unité) — Tant que cette unité est {position} de votre plateau, gagne +X ATK et +Y PV.
 - **Seuil Sacrificiel +X/+Y** (unité) — Tant que votre deck compte 25 cartes ou moins, gagne +X ATK et +Y PV.
 - **Seuil de colère X** (action) — Si votre deck compte 25 cartes ou moins, cette action inflige X dégâts supplémentaires.
 - **Chant** (unité et action) — Vos actions avec Chant sont renforcées tant que cette unité est en jeu.
@@ -1109,6 +1110,17 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Perdre le bonus de PV de Pureté ne tue jamais une unité déjà blessée.
 - Pureté, Force des ancêtres et Seuil Sacrificiel profitent par défaut à l'unité qui les porte (marque « S ») ; en version « A », le bonus va à toutes les autres unités alliées, pas à la porteuse, tant que la condition est remplie.
 - Deux unités porteuses d'une de ces auras en version « A » additionnent leurs bonus, et chacune profite de l'autre.
+
+**Positionnement +X/+Y**
+- Positionnement exige une place sur le plateau de son contrôleur : gauche, droite ou centre. La carte l'indique par un pictogramme devant le bonus : ◀ gauche, ◆ centre, ▶ droite.
+- Gauche : l'unité doit être la plus à gauche de votre plateau. Droite : la plus à droite. Les plateaux se lisent dans le même sens pour les deux joueurs.
+- Centre : l'unité doit occuper la place du milieu. Avec un nombre pair d'unités, les deux places du milieu comptent ; à deux unités, les deux sont donc au centre.
+- Une unité seule sur son plateau tient les trois places à la fois : son Positionnement est actif quelle que soit la place exigée.
+- La place est vérifiée en permanence : le bonus arrive dès qu'elle est tenue et repart dès qu'elle est perdue. Les PV gagnés repartent avec lui, sans jamais faire tomber l'unité sous 1 PV.
+- Une unité posée depuis la main se place où son joueur le décide. Toute autre arrivée (jeton, invocation, retour en jeu, unité prise à l'adversaire) se range à droite. Une unité en jeu ne peut pas être déplacée.
+- Une unité passée sous le contrôle de l'adversaire est jugée sur le plateau de son nouveau contrôleur.
+- En version « A », le bonus va à toutes les autres unités alliées tant que la porteuse tient sa place, pas à la porteuse ; plusieurs porteuses additionnent leurs bonus.
+- Quand Positionnement est conféré à une autre unité, la place exigée est conférée avec lui : c'est la receveuse qui doit la tenir.
 
 **Points de vie des héros**
 - Chaque héros commence la partie avec ses propres PV de départ, compris entre 20 et 40 (30 par défaut) ; cette valeur est aussi son maximum.

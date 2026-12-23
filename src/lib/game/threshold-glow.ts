@@ -14,7 +14,8 @@
 import type { Card, GameState, PlayerState } from "./types";
 import { getCapabilities } from "./capability-adapter";
 import { SEUIL_DECK_THRESHOLD } from "./constants";
-import { FORCE_ANCETRES_GRAVEYARD_THRESHOLD, boardHasChanter, boardIsDisciplined, effectiveManaCost, tempoConditionMet } from "./engine";
+import { FORCE_ANCETRES_GRAVEYARD_THRESHOLD, boardHasChanter, boardIsDisciplined, effectiveManaCost, positionExigee, tempoConditionMet } from "./engine";
+import { tientPosition } from "./position";
 
 export interface ThresholdGlow {
   /** Id de l'ability du registre — sert de clé de rendu. */
@@ -48,6 +49,7 @@ const GLOW_PALETTE: ReadonlyArray<{
   { abilityId: "force_des_ancetres", rgb: "168, 85, 247", label: "Force des ancêtres", benefitsOn: "creature" }, // violet spectral (cimetière)
   { abilityId: "seuil_sacrificiel", rgb: "190, 49, 68", label: "Seuil Sacrificiel", benefitsOn: "creature" },     // rouge sombre (deck qui s'épuise)
   { abilityId: "purete", rgb: "236, 240, 245", label: "Pureté", benefitsOn: "creature" },                          // blanc nacré (cimetière intact)
+  { abilityId: "positionnement", rgb: "94, 196, 168", label: "Positionnement", benefitsOn: "creature" },          // vert d'eau (place tenue)
   // Première capacité à luire sur ses DEUX faces, et à bon droit : la créature
   // se renforce elle-même, le sort renforce une alliée — l'une comme l'autre
   // profite de la condition. Le halo reste honnête en main, car une créature
@@ -79,8 +81,15 @@ function conditionMet(
   // annoncerait la parité du coût imprimé, donc parfois la mauvaise.
   card: Card,
   manaCostReduction: number,
+  instanceId: string | undefined,
 ): boolean {
   switch (abilityId) {
+    // Seule condition qui dépende de la PLACE : elle ne vaut que pour une unité
+    // en jeu (en main, rien ne luit). Même prédicat que recalculateAuras.
+    case "positionnement": {
+      const i = instanceId ? owner.board.findIndex(c => c.instanceId === instanceId) : -1;
+      return i >= 0 && tientPosition(owner.board.length, i, positionExigee(owner.board[i]));
+    }
     // Deux capacités adossées au même seuil de deck (cf. recalculateAuras et
     // resolveSpellCard, qui lisent la même constante).
     case "seuil_sacrificiel":
@@ -124,6 +133,9 @@ export function activeThresholdGlows(
   /** Remise de Concentration gravée sur l'INSTANCE, quand l'appelant en a une.
    *  Ne sert qu'à Discipline, dont la condition se lit sur le coût réel. */
   manaCostReduction = 0,
+  /** L'instance EN JEU, quand l'appelant en a une. Ne sert qu'à
+   *  Positionnement, dont la condition se lit sur la place au plateau. */
+  instanceId?: string,
 ): ThresholdGlow[] {
   if (!state || !ownerId) return [];
   const owner = state.players.find(p => p.id === ownerId);
@@ -133,7 +145,7 @@ export function activeThresholdGlows(
   return GLOW_PALETTE.filter(g =>
     carried.has(g.abilityId)
     && (g.benefitsOn === "both" || g.benefitsOn === card.card_type)
-    && conditionMet(g.abilityId, owner, card, manaCostReduction));
+    && conditionMet(g.abilityId, owner, card, manaCostReduction, instanceId));
 }
 
 /** Halo à peindre, ou `null`. L'anneau ne portant qu'une couleur, c'est la
@@ -144,6 +156,7 @@ export function primaryThresholdGlow(
   state: GameState | null | undefined,
   ownerId: string | null | undefined,
   manaCostReduction = 0,
+  instanceId?: string,
 ): ThresholdGlow | null {
-  return activeThresholdGlows(card, state, ownerId, manaCostReduction)[0] ?? null;
+  return activeThresholdGlows(card, state, ownerId, manaCostReduction, instanceId)[0] ?? null;
 }

@@ -20,6 +20,8 @@ import KeywordIcon from "@/components/shared/KeywordIcon";
 import { SEUIL_DECK_THRESHOLD } from "@/lib/game/constants";
 import type { Card, Capability, Keyword, KeywordInstance, KeywordMode, SpellKeywordInstance, SpellComposableEffects, CardSet, TokenTemplate } from "@/lib/game/types";
 import ComposedEffectsEditor, { BONUS_BENEFICIAIRE_FORGE, RecipientButtons, ScopeButtons } from "@/components/card-forge/ComposedEffectsEditor";
+import PositionButtons from "@/components/card-forge/PositionButtons";
+import { positionValide, type Position } from "@/lib/game/position";
 import { useTranslations } from "next-intl";
 import CostListEditor from "@/components/card-forge/CostListEditor";
 import LinkedCardsPicker from "@/components/card-forge/LinkedCardsPicker";
@@ -334,6 +336,9 @@ export default function CardEditor() {
   const [ssY, setSsY] = useState<number>(1);
   // Pureté +X/+Y — miroir de Force des ancêtres (cimetière VIDE).
   const [purY, setPurY] = useState<number>(1);
+  // Positionnement +X/+Y : son Y, et la place exigée (absent = gauche).
+  const [posY, setPosY] = useState<number>(1);
+  const [positionExigee, setPositionExigee] = useState<Position>("gauche");
   // Invention : +PV (Y) de la pièce, et capacité ajoutée à la machine.
   const [invY, setInvY] = useState<number>(1);
   const [inventionPart, setInventionPart] = useState<MachinePartValue>({});
@@ -520,6 +525,8 @@ export default function CardEditor() {
     // donne +0 PV. Le champ doit montrer cette valeur-là, pas le 1 d'une unité —
     // sinon rouvrir puis enregistrer une carte ajouterait +1 PV en silence.
     const yConfere = card.card_type === "spell" ? 0 : 1;
+    let posYLoaded = 1;
+    let positionLoaded: Position = "gauche";
     let rfYLoaded = yConfere, afYLoaded = yConfere, glYLoaded = 1, dcYLoaded: number | null = 1, fdaYLoaded = 1, ssYLoaded = 1, purYLoaded = 1, foYLoaded = 1, dscYLoaded = yConfere, usYLoaded = yConfere;
     let invYLoaded = 1;
     let inventionLoaded: MachinePartValue = {};
@@ -551,6 +558,7 @@ export default function CardEditor() {
       if (inst.id === "force_des_ancetres") fdaYLoaded = inst.y ?? 1;
       if (inst.id === "seuil_sacrificiel") ssYLoaded = inst.y ?? 1;
       if (inst.id === "purete") purYLoaded = inst.y ?? 1;
+      if (inst.id === "positionnement") { posYLoaded = inst.y ?? 1; positionLoaded = positionValide(inst.position); }
       if (inst.id === "invention") {
         invYLoaded = inst.y ?? 1;
         inventionLoaded = { grantAbilityId: inst.grantAbilityId, grantX: inst.grantX, grantY: inst.grantY, grantMode: inst.grantMode };
@@ -565,7 +573,7 @@ export default function CardEditor() {
       if (inst.id === "tuteur") tuteurLoaded = inst.linkedCardIds ?? [];
       if (inst.id === "transformation") transformationLoaded = (inst.linkedCardIds ?? []).slice(0, 1);
     }
-    setRfY(rfYLoaded); setAfY(afYLoaded); setGlY(glYLoaded); setDcY(dcYLoaded); setDcRandomY(dcRandomYLoaded); setFdaY(fdaYLoaded); setSsY(ssYLoaded); setPurY(purYLoaded); setFoY(foYLoaded); setDscY(dscYLoaded); setUsY(usYLoaded); setInvY(invYLoaded); setInventionPart(inventionLoaded);
+    setRfY(rfYLoaded); setAfY(afYLoaded); setGlY(glYLoaded); setDcY(dcYLoaded); setDcRandomY(dcRandomYLoaded); setFdaY(fdaYLoaded); setSsY(ssYLoaded); setPurY(purYLoaded); setPosY(posYLoaded); setPositionExigee(positionLoaded); setFoY(foYLoaded); setDscY(dscYLoaded); setUsY(usYLoaded); setInvY(invYLoaded); setInventionPart(inventionLoaded);
     setInvocCosts(invocCostsLoaded); setInvocRace(invocRaceLoaded); setInvocFaction(invocFactionLoaded);
     setCompagnonsCardIds(compagnonsLoaded);
     setTuteurCardIds(tuteurLoaded);
@@ -891,6 +899,11 @@ export default function CardEditor() {
           if (id === "purete") {
             return { id: id as Keyword, ...(mode ? { mode } : {}), x: x ?? 1, y: purY, ...(grantScope ? { grantScope } : {}) };
           }
+          // Positionnement +X/+Y : la place exigée est toujours écrite (même
+          // contrat que buildKeywordInstances).
+          if (id === "positionnement" && !isSpellCard) {
+            return { id: id as Keyword, x: x ?? 1, y: posY, position: positionExigee };
+          }
           // Fortifier +X/+Y (créature) : porte +X (ATK) / +Y (PV) ; toujours
           // émis. Garde !isSpellCard : côté sort, Fortifier passe par
           // spell_keywords (effet immédiat), pas par un don.
@@ -1029,7 +1042,7 @@ export default function CardEditor() {
       console.warn("[card-save] refresh failed after successful save:", err);
     }
     setSaving(false);
-  }, [selectedCard, editFields, porteStats, newImageFile, sfxPlayFile, clearSfxPlay, keywordXValues, keywordModes, keywordSingulier, keywordDelay, keywordRandomX, keywordMinX, keywordGrantScope, keywordGrantMode, keywordTargetScope, keywordRecipient, neutraliseAbilityId, rfY, dscY, usY, afY, glY, dcY, dcRandomY, fdaY, ssY, purY, foY, invY, inventionPart, invocCosts, invocRace, invocFaction, compagnonsCardIds, tuteurCardIds, transformationCardIds, composedCaps]);
+  }, [selectedCard, editFields, porteStats, newImageFile, sfxPlayFile, clearSfxPlay, keywordXValues, posY, positionExigee, keywordModes, keywordSingulier, keywordDelay, keywordRandomX, keywordMinX, keywordGrantScope, keywordGrantMode, keywordTargetScope, keywordRecipient, neutraliseAbilityId, rfY, dscY, usY, afY, glY, dcY, dcRandomY, fdaY, ssY, purY, foY, invY, inventionPart, invocCosts, invocRace, invocFaction, compagnonsCardIds, tuteurCardIds, transformationCardIds, composedCaps]);
 
   // Delete
   const handleDelete = useCallback(async (id: number) => {
@@ -2918,6 +2931,26 @@ export default function CardEditor() {
             {/* Pureté — jumelle des deux blocs ci-dessus, condition inverse :
                 cimetière VIDE. Même piège, mêmes quatre morceaux (état,
                 chargement, sauvegarde, champ) — cf. xy-editor-coverage.test.ts. */}
+            {((editFields.keywords as string[]) || []).includes("positionnement") && porteStats && (
+              <div data-reglage-positionnement style={{ marginBottom: 8, padding: "8px 10px", borderRadius: 6, border: "1px solid #bfe0d6", background: "#f2faf7" }}>
+                <div style={{ ...S.label, color: "#2f7d6b", marginBottom: 6 }}>📍 POSITIONNEMENT (place sur le plateau)</div>
+                <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                  <PositionButtons value={positionExigee} onChange={setPositionExigee} />
+                  <span style={{ fontSize: 9, color: "#2f7d6b" }}>+ATK (X)</span>
+                  <input
+                    type="number" min={0} max={20} value={keywordXValues["positionnement"] ?? 1}
+                    onChange={e => setKeywordXValues(prev => ({ ...prev, ["positionnement"]: Math.max(0, Math.min(20, parseInt(e.target.value) || 0)) }))}
+                    style={{ width: 48, padding: "2px 6px", borderRadius: 4, border: "1px solid #bfe0d6", fontSize: 11, textAlign: "center" }}
+                  />
+                  <span style={{ fontSize: 9, color: "#2f7d6b" }}>+PV (Y)</span>
+                  <input
+                    type="number" min={0} max={20} value={posY}
+                    onChange={e => setPosY(Math.max(0, parseInt(e.target.value) || 0))}
+                    style={{ width: 48, padding: "2px 6px", borderRadius: 4, border: "1px solid #bfe0d6", fontSize: 11, textAlign: "center" }}
+                  />
+                </div>
+              </div>
+            )}
             {((editFields.keywords as string[]) || []).includes("purete") && (
               <div style={{ marginBottom: 8, padding: "8px 10px", borderRadius: 6, border: "1px solid #d9cfe8", background: "#f8f4ff" }}>
                 <div style={{ ...S.label, color: "#6b4fa0", marginBottom: 6 }}>🕊️ PURETÉ (cimetière vide)</div>

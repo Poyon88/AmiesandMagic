@@ -568,7 +568,8 @@
       },
       "remontee": {
         "label": "Rimonta X",
-        "desc": "Rimanda X unità bersaglio nella mano del loro proprietario originale."
+        "desc": "Rimanda X unità bersaglio nella mano del loro proprietario originale.",
+        "desc_any": "Rimanda un'unità bersaglio nella mano del suo proprietario originale."
       },
       "entrainement": {
         "label": "Allenamento X",
@@ -614,6 +615,10 @@
       "tuteur": {
         "label": "Tutore",
         "desc": "Aggiunge alla tua mano le carte designate alla creazione (la stessa carta può essere designata più volte)."
+      },
+      "positionnement": {
+        "label": "Posizionamento +X/+Y",
+        "desc": "Finché questa unità è {position} del tuo schieramento, ottiene +X ATT e +Y PV."
       }
     },
     "spell_keywords": {
@@ -673,6 +678,10 @@
       "soleil": {
         "label": "Sole X",
         "desc": "Se è la prima carta giocata nel turno, tutti i valori di questa carta aumentano di X."
+      },
+      "pietinement": {
+        "label": "Calpestio",
+        "desc": "I danni di questa azione che eccedono i PV di un'unità nemica vanno all'eroe avversario."
       },
       "savant": {
         "label": "Sapiente",
@@ -864,7 +873,8 @@
       },
       "remontee": {
         "label": "Ritorno X",
-        "desc": "Rimanda X unità o oggetti bersaglio nella mano del loro proprietario originale."
+        "desc": "Rimanda X unità o oggetti bersaglio nella mano del loro proprietario originale.",
+        "desc_any": "Rimanda un'unità o un oggetto bersaglio nella mano del suo proprietario originale"
       },
       "entrainement": {
         "label": "Addestramento X",
@@ -902,13 +912,13 @@
         "label": "Cataclisma X",
         "desc": "Infligge X danni a tutte le creature (alleate E nemiche)."
       },
-      "afflux": {
-        "label": "Afflusso X",
-        "desc": "Guadagna X mana questo turno"
-      },
       "espionnage": {
         "label": "Spionaggio",
         "desc": "Rivela la mano dell'avversario; quelle carte restano visibili finché restano in mano."
+      },
+      "afflux": {
+        "label": "Afflusso X",
+        "desc": "Guadagna X mana questo turno"
       },
       "compagnons": {
         "label": "Compagni",
@@ -917,10 +927,6 @@
       "tuteur": {
         "label": "Tutore",
         "desc": "Aggiunge alla tua mano le carte designate alla creazione (la stessa carta può essere designata più volte)."
-      },
-      "pietinement": {
-        "label": "Calpestio",
-        "desc": "I danni di questa azione che eccedono i PV di un'unità nemica vanno all'eroe avversario."
       }
     },
     "composed": {
@@ -2275,7 +2281,11 @@
       "forge_cout_libre": "",
       "forge_cout_max": " di costo massimo X",
       "forge_cout_range": " di costo da {n} a X",
-      "forge_cout_min": " di costo minimo {n}"
+      "forge_cout_min": " di costo minimo {n}",
+      "position": "al suo posto",
+      "position_gauche": "più a sinistra",
+      "position_droite": "più a destra",
+      "position_centre": "al centro"
     },
     "sets": {
       "1": "Set Base"
@@ -2382,7 +2392,8 @@
         "usurpation_soi": "Ottiene +X ATK e +Y PV in modo permanente per ogni carta dell'avversario che hai giocato.",
         "silence_soi": "Perde tutte le sue parole chiave e le sue statistiche tornano al valore originale.",
         "guerison_soi": "Recupera X PV.",
-        "tactique_soi": "Ottiene X abilità casuali prese da creature dello stesso costo."
+        "tactique_soi": "Ottiene X abilità casuali prese da creature dello stesso costo.",
+        "positionnement": "Finché questa unità è {position} del tuo schieramento, tutte le altre unità alleate ottengono +X ATT e +Y PV."
       },
       "cibles": {
         "all_enemies": "tutte le unità nemiche",
@@ -3405,6 +3416,10 @@
     "cost_step_recall_life": "+ {count} PV",
     "cost_step_recall_exile": "{count, plural, one {esilio di # carta del mazzo} other {esilio di # carte del mazzo}}",
     "target_step_default": "Scegli un bersaglio",
+    "step_rank": "Passo {n}",
+    "target_step_count": "Bersaglio {i}/{total}",
+    "choice_also_serves": "Questa scelta serve anche a: {effets}",
+    "equip_step": "Scegli l'unità che porterà questo oggetto",
     "action_ok": "OK",
     "action_back": "Indietro",
     "topdeck_cost_caption": "{count, plural, one {Ripiego} other {Ripiego ×#}}",
@@ -3539,11 +3554,7 @@
     "turn_banner_mine": "Tocca a te",
     "turn_banner_theirs": "Turno avversario",
     "end_victory": "Vittoria",
-    "end_defeat": "Sconfitta",
-    "step_rank": "Passo {n}",
-    "target_step_count": "Bersaglio {i}/{total}",
-    "choice_also_serves": "Questa scelta serve anche a: {effets}",
-    "equip_step": "Scegli l'unità che porterà questo oggetto"
+    "end_defeat": "Sconfitta"
   },
   "tutorial": {
     "page_eyebrow": "Impara l'arte del duello",

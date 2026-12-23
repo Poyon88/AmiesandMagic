@@ -21,6 +21,7 @@
 //                               les 2 objets de chaque joueur (plafond MAX_OBJETS_EN_JEU) :
 //                               1 = un équipé + un libre ; porteur = les deux sur la même
 //                               créature ; libres = deux libres, empilés en bout de rangée
+//   ?position=1                 Positionnement : trois porteuses (gauche, centre, droite)
 //   ?renvoi=1                   l'ADVERSAIRE a la main et tient une unité « renvoie toutes
 //                               les unités en main » ; la jouer depuis la console :
 //                               __banc.jouerRenvoi()
@@ -29,6 +30,7 @@ import GameBoard from "@/components/game/GameBoard";
 import { useGameStore } from "@/lib/store/gameStore";
 import { mkCard, mkInstance, mkState } from "@/lib/game/test-harness";
 import { MAX_BOARD_SIZE } from "@/lib/game/constants";
+import { recalculateAuras } from "@/lib/game/engine";
 
 const unite = (i: number, cout: number) =>
   mkInstance(mkCard({
@@ -90,6 +92,22 @@ export default function BoardLab() {
         joueur.items = liste;
       }
       moi.mana = moi.maxMana = 10;
+    }
+    // `?position=1` : POSITIONNEMENT — une porteuse à gauche, une au centre,
+    // une à droite (2/2, +2/+1 tant que la place est tenue). Poser une carte
+    // de la main à un bout ou au milieu pour voir bonus et halo basculer.
+    if (q.get("position") && moi.board.length > 0) {
+      const porteuse = (position: "gauche" | "centre" | "droite") => mkInstance(mkCard({
+        name: `Garde ${position}`, mana_cost: 2, attack: 2, health: 2,
+        faction: "Mercenaires", rarity: "Commune", card_type: "creature",
+        keywords: ["positionnement"] as never,
+        keyword_instances: [{ id: "positionnement", x: 2, y: 1, position }] as never,
+      }));
+      const n = moi.board.length;
+      moi.board[0] = porteuse("gauche");
+      if (n > 2) moi.board[Math.floor((n - 1) / 2)] = porteuse("centre");
+      if (n > 1) moi.board[n - 1] = porteuse("droite");
+      recalculateAuras(moi, adversaire);
     }
     for (let i = 0; i < main; i++) moi.hand.push(unite(i + 40, 1 + (i % 6)));
     for (let i = 0; i < 5; i++) adversaire.hand.push(unite(i + 60, 2));

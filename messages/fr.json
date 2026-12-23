@@ -604,6 +604,10 @@
         "label": "Pureté +X/+Y",
         "desc": "Tant que votre cimetière est vide, gagne +X ATK et +Y PV."
       },
+      "positionnement": {
+        "label": "Positionnement +X/+Y",
+        "desc": "Tant que cette unité est {position} de votre plateau, gagne +X ATK et +Y PV."
+      },
       "seuil_sacrificiel": {
         "label": "Seuil Sacrificiel +X/+Y",
         "desc": "Tant que votre deck compte 25 cartes ou moins, gagne +X ATK et +Y PV."
@@ -2237,6 +2241,10 @@
       "Elfes Noirs": "des Légions du Chaos"
     },
     "markers": {
+      "position": "à sa place",
+      "position_gauche": "la plus à gauche",
+      "position_droite": "la plus à droite",
+      "position_centre": "au centre",
       "race": "la créature de la race choisie",
       "race_bare": "de même race",
       "race_de": "de même race",
@@ -2374,6 +2382,7 @@
         "silence": "Retire tous les mots-clés de {cibles}, objets compris, et ramène leurs stats à leur valeur d'origine.",
         "guerison": "Restaure X PV à toutes les autres unités alliées et à votre héros.",
         "purete": "Tant que votre cimetière est vide, toutes les autres unités alliées gagnent +X ATK et +Y PV.",
+        "positionnement": "Tant que cette unité est {position} de votre plateau, toutes les autres unités alliées gagnent +X ATK et +Y PV.",
         "force_des_ancetres": "Tant que votre cimetière compte 7 créatures ou plus, toutes les autres unités alliées gagnent +X ATK et +Y PV.",
         "seuil_sacrificiel": "Tant que votre deck compte 25 cartes ou moins, toutes les autres unités alliées gagnent +X ATK et +Y PV.",
         "renforcement": "Donne +X ATK et +Y PV de façon permanente à toutes les autres unités alliées.",

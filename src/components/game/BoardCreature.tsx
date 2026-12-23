@@ -190,7 +190,7 @@ function BoardCreature({
   const thresholdGlow = useGameStore(s => {
     if (!s.gameState) return null;
     const owner = s.gameState.players.find(p => p.board.some(c => c.instanceId === creature.instanceId));
-    return owner ? primaryThresholdGlow(creature.card, s.gameState, owner.id, creature.manaCostReduction ?? 0) : null;
+    return owner ? primaryThresholdGlow(creature.card, s.gameState, owner.id, creature.manaCostReduction ?? 0, creature.instanceId) : null;
   });
   // Esprit de corps : combien de points cette créature gagnerait à son prochain
   // déclenchement. Comme le halo de seuil, la lecture porte sur le CONTRÔLEUR
@@ -1056,7 +1056,7 @@ function BoardCreature({
           {(card.keywords.length > 0 || (card.keyword_instances?.length ?? 0) > 0) && (() => {
             return buildKeywordDisplayEntries(card).map((rawEntry, idx) => {
               const { kw, mode } = rawEntry;
-              const v = valeursAffichees(kw, rawEntry.x, rawEntry.instance, creature.grantedKeywordX, creature.grantedKeywordY);
+              const v = valeursAffichees(kw, rawEntry.x, rawEntry.instance, creature.grantedKeywordX, creature.grantedKeywordY, creature.grantedKeywordPosition);
               const x = v.x;
               const entry = { ...rawEntry, instance: v.instance };
               const hasImg = !!iconOverrides[keywordIconFor(kw, entry.instance).keyword];
@@ -1133,6 +1133,7 @@ function BoardCreature({
           statuts: statutsEnJeu(),
           grantedKeywordX: creature.grantedKeywordX ?? undefined,
           grantedKeywordY: creature.grantedKeywordY ?? undefined,
+          grantedKeywordPosition: creature.grantedKeywordPosition ?? undefined,
           neutralises: neutralisedIds(creature),
           espritCount: espritCount ?? undefined,
           usurpationCount: usurpationN ?? undefined,
