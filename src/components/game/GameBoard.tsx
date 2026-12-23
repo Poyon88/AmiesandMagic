@@ -1738,7 +1738,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             {/* ESPIONNAGE : la pile s'ouvre sur les cartes révélées. */}
             <motion.div
               className={`relative w-32 aspect-[5/7] rounded-lg overflow-hidden ${mainAdverseRevelee.length > 0 ? "cursor-pointer" : ""}`}
-              onClick={mainAdverseRevelee.length > 0 ? () => setMainAdverseVue(true) : undefined}
+              onClick={mainAdverseRevelee.length > 0 ? (e) => { e.stopPropagation(); setMainAdverseVue(true); } : undefined}
               animate={
                 opponentHandBoosted
                   ? {
@@ -1786,7 +1786,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             figurine or the legacy portrait. Skipped when a 3D skin is
             set (handled in the Hero3DViewer wrapper instead). */}
         {!oppEn3D && (
-        <div data-colonne-heros-adverse className={`absolute left-[1%] z-20 flex flex-col items-center gap-1 ${phone ? "top-[1%]" : "top-[10%] lg:top-[3%]"}`} style={phone ? { zoom: ZOOM_HEROS_TELEPHONE } : undefined}>
+        <div data-colonne-heros-adverse className={`absolute left-[1%] z-20 flex flex-col items-center gap-1 pointer-events-none [&>*]:pointer-events-auto ${phone ? "top-[1%]" : "top-[10%] lg:top-[3%]"}`} style={phone ? { zoom: ZOOM_HEROS_TELEPHONE } : undefined}>
           {/* The visible HeroPowerButton has been removed to mirror the
               3D-hero UX: left-click on the portrait selects the hero
               (or activates power on own hero), right-click opens the
@@ -1826,7 +1826,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             creature row) so it doesn't crush the hand-count / mana UI. At lg+
             it snaps back to the top-left corner. */}
         {oppEn3D && (
-          <div data-colonne-heros-adverse className={`absolute left-[1%] z-20 flex flex-col items-center gap-1 ${phone ? "top-[1%]" : "top-[10%] lg:top-[3%]"}`} style={phone ? { zoom: ZOOM_HEROS_TELEPHONE } : undefined}>
+          <div data-colonne-heros-adverse className={`absolute left-[1%] z-20 flex flex-col items-center gap-1 pointer-events-none [&>*]:pointer-events-auto ${phone ? "top-[1%]" : "top-[10%] lg:top-[3%]"}`} style={phone ? { zoom: ZOOM_HEROS_TELEPHONE } : undefined}>
             <HeroOrbit {...opponentOrbit}>
             <Hero3DViewer
               hero={opponent.hero}
