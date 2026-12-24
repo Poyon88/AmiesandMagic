@@ -69,8 +69,8 @@ interface Props {
   victoire: boolean;
   /** Essence gagnée par la première victoire du jour, s'il y en a. */
   essenceDuJour: number | null;
-  /** Partie contre l'ordinateur : rejouer ou revenir au choix de l'adversaire,
-   *  à la place du retour à l'accueil. */
+  /** Partie contre l'ordinateur : rejouer, revenir au choix de l'adversaire,
+   *  ou retourner au menu principal. */
   solo?: { onRejouer: () => void; onQuitter: () => void } | null;
 }
 
@@ -185,6 +185,9 @@ export default function EcranDeFin({ victoire, essenceDuJour, solo = null }: Pro
           <div className="flex flex-wrap items-center justify-center" style={{ gap: 18 }}>
             <Plaque libelle={t("solo_rejouer")} onClick={solo.onRejouer} />
             <Plaque libelle={t("solo_changer")} onClick={solo.onQuitter} delai={1.3} />
+            {/* La sauvegarde locale est déjà effacée à la fin de la partie :
+                rien à nettoyer avant de partir. */}
+            <Plaque libelle={t("return_to_menu")} onClick={() => (window.location.href = "/")} delai={1.45} />
           </div>
         ) : (
           <Plaque libelle={t("return_to_menu")} onClick={() => (window.location.href = "/")} />
