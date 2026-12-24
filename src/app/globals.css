@@ -720,9 +720,19 @@ body[data-am-detail-carte] .am-colonne-tour {
   z-index: 0;
 }
 
-/* Application installée (iPhone / iPad) : l'en-tête fixe descend sous la barre
-   d'état (cf. HomeHeader) ; le contenu des pages descend d'autant. 0 dans un
-   navigateur. */
-#main-content {
-  margin-top: env(safe-area-inset-top);
+/* Application installée sur iPhone / iPad : la page passe SOUS la barre d'état
+   (statusBarStyle « black-translucent »), et iOS floute le haut de l'écran sur
+   une hauteur qui déborde la barre elle-même. L'en-tête fixe laisse donc cette
+   zone vide (barre d'état + 1,5rem) et le contenu des pages descend d'autant.
+   Limité à iOS (-webkit-touch-callout) et au mode application : rien ne change
+   dans un navigateur, ni sur Android. */
+@supports (-webkit-touch-callout: none) {
+  @media (display-mode: standalone), (display-mode: fullscreen) {
+    .am-entete {
+      padding-top: calc(env(safe-area-inset-top) + 1.5rem) !important;
+    }
+    #main-content {
+      margin-top: calc(env(safe-area-inset-top) + 0.75rem);
+    }
+  }
 }
