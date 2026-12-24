@@ -719,3 +719,10 @@ html:lang(ar) body :not(svg, svg *) {
 body[data-am-detail-carte] .am-colonne-tour {
   z-index: 0;
 }
+
+/* Application installée (iPhone / iPad) : l'en-tête fixe descend sous la barre
+   d'état (cf. HomeHeader) ; le contenu des pages descend d'autant. 0 dans un
+   navigateur. */
+#main-content {
+  margin-top: env(safe-area-inset-top);
+}

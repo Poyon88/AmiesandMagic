@@ -65,7 +65,11 @@ export default function HomeHeader({ username, goldBalance, goldDebt = 0, backHr
       </a>
 
       <header
-        className="fixed top-0 inset-x-0 z-[100] flex items-center justify-between px-4 md:px-8 py-3 md:py-4 transition-all duration-500"
+        // Application installée sur iPhone / iPad : la page passe SOUS la barre
+        // d'état (statusBarStyle « black-translucent »), qu'iOS floute. Le contenu
+        // de l'en-tête descend donc sous cette zone ; dans un navigateur la marge
+        // vaut 0 et rien ne change.
+        className="fixed top-0 inset-x-0 z-[100] flex items-center justify-between px-4 md:px-8 pb-3 md:pb-4 pt-[calc(0.75rem+env(safe-area-inset-top))] md:pt-[calc(1rem+env(safe-area-inset-top))] transition-all duration-500"
         style={{
           background: scrolled
             ? "linear-gradient(180deg, rgba(15,13,26,0.92), rgba(8,7,15,0.86))"
