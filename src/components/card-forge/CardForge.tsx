@@ -16,7 +16,7 @@ import { useTranslations } from "next-intl";
 import Image from "next/image";
 import Link from "next/link";
 import { generateCardStats, buildId } from "@/lib/card-engine/generator";
-import { getAllRaces, alignementAEnregistrer, RARITIES, FACTIONS, TYPES, KEYWORDS, CREATURE_LABEL_TO_ENGINE_ID, RARITY_WEIGHTS_BY_MANA, RARITY_MAP, ALIGNMENTS, CURATED_KEYWORD_MODES, getClanNamesForRace, getAllClanNames, getFactionForRace, getFactionDisplayName, getRarityLabel } from "@/lib/card-engine/constants";
+import { getAllRaces, alignementAEnregistrer, RARITIES, FACTIONS, FACTION_UNIVERSELLE, TYPES, KEYWORDS, CREATURE_LABEL_TO_ENGINE_ID, RARITY_WEIGHTS_BY_MANA, RARITY_MAP, ALIGNMENTS, CURATED_KEYWORD_MODES, getClanNamesForRace, getAllClanNames, getFactionForRace, getFactionDisplayName, getRarityLabel } from "@/lib/card-engine/constants";
 import CardVisual, { KEYWORD_SYMBOLS } from "./CardVisual";
 import ComposedEffectsEditor, { BONUS_BENEFICIAIRE_FORGE, RecipientButtons, ScopeButtons } from "./ComposedEffectsEditor";
 import PositionButtons from "./PositionButtons";
@@ -3135,7 +3135,11 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
             <div style={{ width: 235, flexShrink: 0, minHeight: 0, padding: "16px 13px", borderRight: "1px solid #e8e8e8", background: "#fafafa", display: "flex", flexDirection: "column", gap: 16, overflowY: "auto", WebkitOverflowScrolling: "touch" }}>
               <Sec title={tf('section_faction')}>
                 {Object.entries(FACTIONS).map(([f, fc]) => (
-                  <button key={f} onClick={() => setFaction(f)} style={{
+                  <button key={f} data-faction={f} onClick={() => {
+                    setFaction(f);
+                    // Universel : actions et objets seulement, jamais d'unité.
+                    if (f === FACTION_UNIVERSELLE && type === "Unité") setType("Action");
+                  }} style={{
                     padding: "6px 10px", borderRadius: 6, cursor: "pointer", width: "100%",
                     background: faction === f ? `${fc.color}18` : "#fff",
                     border: `1px solid ${faction === f ? fc.color : "#e0e0e0"}`,
@@ -3230,7 +3234,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
 
               <Sec title={tf('section_type')}>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 4 }}>
-                  {TYPES.map(t => (
+                  {TYPES.filter(t => faction !== FACTION_UNIVERSELLE || t !== "Unité").map(t => (
                     <button key={t} onClick={() => setType(t)} style={{
                       padding: "5px 4px", borderRadius: 6, cursor: "pointer",
                       background: type === t ? "#333" : "#fff",

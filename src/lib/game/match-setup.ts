@@ -10,7 +10,7 @@
 // match les appelle aussi — deux copies divergeraient en silence.
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Card, CoutsPouvoir, FormatCode, GameState, HeroDefinition, HeroPowerEffect, Race, TokenTemplate } from "./types";
-import { FACTIONS } from "@/lib/card-engine/constants";
+import { FACTIONS, FACTION_UNIVERSELLE } from "@/lib/card-engine/constants";
 import { MANA_SPARK_NAMES } from "./mana-spark";
 import { INVENTION_SET_NAME } from "./constants";
 import { tirables } from "./deck-rules";
@@ -100,6 +100,8 @@ export function toDeckEntries(rows: { card_id: number; quantity: number; cards: 
 export function selectionFactionsFor(decks: DeckEntry[]): string[] {
   const deckFactions = new Set(decks.map((c) => c.card.faction).filter(Boolean) as string[]);
   deckFactions.add("Mercenaires");
+  // Universel : chargé pour tous les matchs, ses cartes sont proposées à chacun.
+  deckFactions.add(FACTION_UNIVERSELLE);
   const deckAlignments = new Set<string>();
   for (const f of deckFactions) {
     const al = FACTIONS[f]?.alignment;

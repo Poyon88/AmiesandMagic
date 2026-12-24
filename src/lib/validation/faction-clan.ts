@@ -1,4 +1,13 @@
-import { getAssignableRaces, getAllRaces, FACTIONS, getAllClanNames } from '@/lib/card-engine/constants';
+import { getAssignableRaces, getAllRaces, FACTIONS, FACTION_UNIVERSELLE, getAllClanNames } from '@/lib/card-engine/constants';
+
+/** Universel ne contient que des actions et des objets : une UNITÉ y est
+ *  refusée. Rend le message d'erreur, ou null si la carte est acceptable. */
+export function refusUniteUniverselle(faction: unknown, cardType: unknown): string | null {
+  if (faction === FACTION_UNIVERSELLE && cardType === 'creature') {
+    return 'Universel ne contient que des actions et des objets : une unité doit appartenir à une faction.';
+  }
+  return null;
+}
 
 export type FactionClanResult =
   | { ok: true; faction: string | null; clan: string | null }

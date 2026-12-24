@@ -604,6 +604,10 @@
         "label": "Czystość +X/+Y",
         "desc": "Dopóki twój cmentarz jest pusty, zyskuje +X ATK i +Y PZ."
       },
+      "positionnement": {
+        "label": "Pozycjonowanie +X/+Y",
+        "desc": "Dopóki ta jednostka znajduje się {position} na twojej planszy, zyskuje +X ATK i +Y PV."
+      },
       "seuil_sacrificiel": {
         "label": "Próg ofiarny +X/+Y",
         "desc": "Dopóki w twojej talii jest 25 kart lub mniej, zyskuje +X ATK i +Y PZ."
@@ -615,10 +619,6 @@
       "tuteur": {
         "label": "Opiekun",
         "desc": "Dodaje do twojej ręki karty wskazane przy tworzeniu (ta sama karta może być wskazana kilka razy)."
-      },
-      "positionnement": {
-        "label": "Pozycjonowanie +X/+Y",
-        "desc": "Dopóki ta jednostka znajduje się {position} na twojej planszy, zyskuje +X ATK i +Y PV."
       }
     },
     "spell_keywords": {
@@ -1347,6 +1347,10 @@
       "Elfes Noirs": {
         "displayName": "Legiony Chaosu",
         "description": "Wszystkie siły Chaosu w jedności: zorganizowana horda, demoniczny dwór, skażeni trucizną i upadła elita."
+      },
+      "Universel": {
+        "displayName": "Uniwersalna",
+        "description": "Przedmioty i eliksiry bez przynależności: każda talia może z nich korzystać."
       }
     },
     "rarities": {
@@ -2238,9 +2242,14 @@
       "Élémentaires": "Pierwotnych",
       "Mercenaires": "Najemników",
       "Morts-Vivants": "Nekropolii",
-      "Elfes Noirs": "Legionów Chaosu"
+      "Elfes Noirs": "Legionów Chaosu",
+      "Universel": "z puli uniwersalnej"
     },
     "markers": {
+      "position": "na swoim miejscu",
+      "position_gauche": "na skrajnej lewej pozycji",
+      "position_droite": "na skrajnej prawej pozycji",
+      "position_centre": "pośrodku",
       "race": "stworzenie wybranej rasy",
       "race_bare": "tej samej rasy",
       "race_de": "tej samej rasy",
@@ -2281,11 +2290,7 @@
       "forge_cout_libre": "",
       "forge_cout_max": " o koszcie najwyżej X",
       "forge_cout_range": " o koszcie od {n} do X",
-      "forge_cout_min": " o koszcie co najmniej {n}",
-      "position": "na swoim miejscu",
-      "position_gauche": "na skrajnej lewej pozycji",
-      "position_droite": "na skrajnej prawej pozycji",
-      "position_centre": "pośrodku"
+      "forge_cout_min": " o koszcie co najmniej {n}"
     },
     "sets": {
       "1": "Zestaw podstawowy"
@@ -2382,6 +2387,7 @@
         "silence": "Usuwa wszystkie słowa kluczowe {cibles}, wraz z przedmiotami, i przywraca ich statystyki do wartości początkowych.",
         "guerison": "Przywraca X PV wszystkim pozostałym sojuszniczym jednostkom i twojemu bohaterowi.",
         "purete": "Dopóki twój cmentarz jest pusty, wszystkie pozostałe sojusznicze jednostki zyskują +X ATK i +Y PV.",
+        "positionnement": "Dopóki ta jednostka znajduje się {position} na twojej planszy, wszystkie pozostałe sojusznicze jednostki zyskują +X ATK i +Y PV.",
         "force_des_ancetres": "Dopóki na twoim cmentarzu są co najmniej 7 stwory lub więcej, wszystkie pozostałe sojusznicze jednostki zyskują +X ATK i +Y PV.",
         "seuil_sacrificiel": "Dopóki w twojej talii jest 25 kart lub mniej, wszystkie pozostałe sojusznicze jednostki zyskują +X ATK i +Y PV.",
         "renforcement": "Daje trwale +X ATK i +Y PV wszystkim innym sojuszniczym jednostkom.",
@@ -2392,8 +2398,7 @@
         "usurpation_soi": "Zyskuje na stałe +X ATK i +Y PV za każdą zagraną przez ciebie kartę przeciwnika.",
         "silence_soi": "Traci wszystkie swoje słowa kluczowe, a jego statystyki wracają do wartości początkowych.",
         "guerison_soi": "Odzyskuje X PV.",
-        "tactique_soi": "Zyskuje X losowych zdolności spośród zdolności stworów o tym samym koszcie.",
-        "positionnement": "Dopóki ta jednostka znajduje się {position} na twojej planszy, wszystkie pozostałe sojusznicze jednostki zyskują +X ATK i +Y PV."
+        "tactique_soi": "Zyskuje X losowych zdolności spośród zdolności stworów o tym samym koszcie."
       },
       "cibles": {
         "all_enemies": "wszystkie jednostki wroga",
@@ -3439,6 +3444,23 @@
     "espionnage_voir": "{count, plural, one {Zobacz podejrzaną kartę} few {Zobacz # podejrzane karty} many {Zobacz # podejrzanych kart} other {Zobacz # podejrzanej karty}}",
     "espionnage_cachees": "{count, plural, one {# karta pozostaje ukryta} few {# karty pozostają ukryte} many {# kart pozostaje ukrytych} other {# karty pozostaje ukrytej}}",
     "espionnage_revelee_title": "Przeciwnik widzi tę kartę (Szpiegostwo)",
+    "solo_entree": "Graj z komputerem",
+    "solo_eyebrow": "Trening",
+    "solo_titre": "Przeciwko komputerowi",
+    "solo_sous_titre": "Przetestuj talię, nie czekając na przeciwnika.",
+    "solo_choisir_adversaire": "Wybierz przeciwnika",
+    "solo_au_hasard": "Losowo",
+    "solo_lancer": "Rozpocznij partię",
+    "solo_sans_enjeu": "Partia treningowa: bez limitu czasu i bez nagrody.",
+    "solo_aucun_adversaire": "Obecnie nie ma dostępnych przeciwników.",
+    "solo_partie_en_cours": "Trwa partia przeciwko talii {deck}",
+    "solo_reprendre": "Wznów",
+    "solo_abandonner": "Poddaj się",
+    "solo_retour": "Powrót do gry online",
+    "solo_adversaire": "Komputer · {deck}",
+    "solo_rejouer": "Zagraj ponownie",
+    "solo_changer": "Zmień przeciwnika",
+    "solo_erreur": "Nie udało się rozpocząć tej partii.",
     "history_title": "Ostatnie akcje",
     "history_hero_friendly": "twój bohater",
     "history_hero_enemy": "bohater przeciwnika",
@@ -3554,24 +3576,7 @@
     "turn_banner_mine": "Twoja tura",
     "turn_banner_theirs": "Tura przeciwnika",
     "end_victory": "Zwycięstwo",
-    "end_defeat": "Porażka",
-    "solo_entree": "Graj z komputerem",
-    "solo_eyebrow": "Trening",
-    "solo_titre": "Przeciwko komputerowi",
-    "solo_sous_titre": "Przetestuj talię, nie czekając na przeciwnika.",
-    "solo_choisir_adversaire": "Wybierz przeciwnika",
-    "solo_au_hasard": "Losowo",
-    "solo_lancer": "Rozpocznij partię",
-    "solo_sans_enjeu": "Partia treningowa: bez limitu czasu i bez nagrody.",
-    "solo_aucun_adversaire": "Obecnie nie ma dostępnych przeciwników.",
-    "solo_partie_en_cours": "Trwa partia przeciwko talii {deck}",
-    "solo_reprendre": "Wznów",
-    "solo_abandonner": "Poddaj się",
-    "solo_retour": "Powrót do gry online",
-    "solo_adversaire": "Komputer · {deck}",
-    "solo_rejouer": "Zagraj ponownie",
-    "solo_changer": "Zmień przeciwnika",
-    "solo_erreur": "Nie udało się rozpocząć tej partii."
+    "end_defeat": "Porażka"
   },
   "tutorial": {
     "page_eyebrow": "Poznaj sztukę pojedynku",

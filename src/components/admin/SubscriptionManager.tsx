@@ -6,7 +6,7 @@
 // mois. Les retenir ici les RÉSERVE à l'abonnement. Publier livre l'édition à
 // ceux qui l'attendent ; une édition publiée ne se modifie plus.
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { FACTIONS, getFactionDisplayName } from "@/lib/card-engine/constants";
+import { FACTIONS, estFactionTransverse, getFactionDisplayName } from "@/lib/card-engine/constants";
 import { SUBSCRIPTION, subscriptionGoldFor } from "@/lib/payments/config";
 import { editionMonth, nextEditionMonth } from "@/lib/payments/subscription";
 
@@ -32,7 +32,7 @@ const S = {
   btn: { padding: "6px 14px", fontSize: 12, fontWeight: 700, borderRadius: 4, border: "1px solid #999", background: "#fff", color: "#222", cursor: "pointer" } as React.CSSProperties,
 };
 
-const FACTION_NAMES = Object.keys(FACTIONS).filter((f) => f !== "Mercenaires");
+const FACTION_NAMES = Object.keys(FACTIONS).filter((f) => !estFactionTransverse(f));
 const nomDuMois = (month: string) =>
   new Date(`${month}T12:00:00Z`).toLocaleDateString("fr-FR", { month: "long", year: "numeric", timeZone: "UTC" });
 

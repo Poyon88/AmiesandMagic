@@ -604,6 +604,10 @@
         "label": "Saflık +X/+Y",
         "desc": "Mezarlığınız boş olduğu sürece +X SAL ve +Y CAN kazanır."
       },
+      "positionnement": {
+        "label": "Konumlanma +X/+Y",
+        "desc": "Bu birim tahtanızda {position} olduğu sürece +X ATK ve +Y CAN kazanır."
+      },
       "seuil_sacrificiel": {
         "label": "Kurban Eşiği +X/+Y",
         "desc": "Destenizde 25 veya daha az kart olduğu sürece +X SAL ve +Y CAN kazanır."
@@ -615,10 +619,6 @@
       "tuteur": {
         "label": "Öğretmen",
         "desc": "Oluşturma sırasında belirlenen kartları elinize ekler (aynı kart birden fazla kez belirlenebilir)."
-      },
-      "positionnement": {
-        "label": "Konumlanma +X/+Y",
-        "desc": "Bu birim tahtanızda {position} olduğu sürece +X ATK ve +Y CAN kazanır."
       }
     },
     "spell_keywords": {
@@ -1347,6 +1347,10 @@
       "Elfes Noirs": {
         "displayName": "Kaos Lejyonları",
         "description": "Kaosun tüm güçleri birleşti: örgütlü ordu, iblis sarayı, zehirle yozlaşmışlar ve düşmüş seçkinler."
+      },
+      "Universel": {
+        "displayName": "Evrensel",
+        "description": "Hiçbir yan tutmayan eşyalar ve iksirler: her deste buradan çekebilir."
       }
     },
     "rarities": {
@@ -2238,9 +2242,14 @@
       "Élémentaires": "Kadim Elementlerin",
       "Mercenaires": "Paralı Askerlerin",
       "Morts-Vivants": "Nekropolün",
-      "Elfes Noirs": "Kaos Lejyonlarının"
+      "Elfes Noirs": "Kaos Lejyonlarının",
+      "Universel": "Evrensel havuzun"
     },
     "markers": {
+      "position": "yerinde",
+      "position_gauche": "en solda",
+      "position_droite": "en sağda",
+      "position_centre": "ortada",
       "race": "seçilen ırktan yaratık",
       "race_bare": "aynı ırktan",
       "race_de": "aynı ırktan",
@@ -2281,11 +2290,7 @@
       "forge_cout_libre": "",
       "forge_cout_max": " maliyeti en fazla X olan",
       "forge_cout_range": " maliyeti {n} ile X arasında olan",
-      "forge_cout_min": " maliyeti en az {n} olan",
-      "position": "yerinde",
-      "position_gauche": "en solda",
-      "position_droite": "en sağda",
-      "position_centre": "ortada"
+      "forge_cout_min": " maliyeti en az {n} olan"
     },
     "sets": {
       "1": "Temel Set"
@@ -2382,6 +2387,7 @@
         "silence": "{cibles} üzerindeki tüm anahtar sözcükleri, eşyalar dahil, kaldırır ve statlarını orijinal değerlerine döndürür.",
         "guerison": "Diğer tüm müttefik birimlerin ve kahramanınızın CAN değerini X kadar yeniler.",
         "purete": "Mezarlığınız boş olduğu sürece, diğer tüm müttefik birimler +X ATK ve +Y CAN kazanır.",
+        "positionnement": "Bu birim tahtanızda {position} olduğu sürece diğer tüm müttefik birimler +X ATK ve +Y CAN kazanır.",
         "force_des_ancetres": "Mezarlığınızda 7 veya daha fazla yaratık olduğu sürece, diğer tüm müttefik birimler +X ATK ve +Y CAN kazanır.",
         "seuil_sacrificiel": "Destenizde 25 veya daha az kart olduğu sürece, diğer tüm müttefik birimler +X ATK ve +Y CAN kazanır.",
         "renforcement": "Diğer tüm müttefik birimlere kalıcı olarak +X SAL ve +Y CP verir.",
@@ -2392,8 +2398,7 @@
         "usurpation_soi": "Oynadığınız her rakip kartı başına kalıcı olarak +X ATK ve +Y CAN kazanır.",
         "silence_soi": "Tüm anahtar sözcüklerini kaybeder ve statları orijinal değerlerine döner.",
         "guerison_soi": "X CAN yeniler.",
-        "tactique_soi": "Aynı maliyetli yaratıkların yetenekleri arasından rastgele seçilen X yetenek kazanır.",
-        "positionnement": "Bu birim tahtanızda {position} olduğu sürece diğer tüm müttefik birimler +X ATK ve +Y CAN kazanır."
+        "tactique_soi": "Aynı maliyetli yaratıkların yetenekleri arasından rastgele seçilen X yetenek kazanır."
       },
       "cibles": {
         "all_enemies": "tüm düşman birimleri",
@@ -3439,6 +3444,23 @@
     "espionnage_voir": "{count, plural, other {Casuslanan # kartı gör}}",
     "espionnage_cachees": "{count, plural, other {# kart gizli kalıyor}}",
     "espionnage_revelee_title": "Rakibin bu kartı görüyor (Casusluk)",
+    "solo_entree": "Bilgisayara karşı oyna",
+    "solo_eyebrow": "Antrenman",
+    "solo_titre": "Bilgisayara karşı",
+    "solo_sous_titre": "Rakip beklemeden bir desteyi test edin.",
+    "solo_choisir_adversaire": "Rakibi seç",
+    "solo_au_hasard": "Rastgele",
+    "solo_lancer": "Oyunu başlat",
+    "solo_sans_enjeu": "Antrenman oyunu: süre sınırı yok, ödül yok.",
+    "solo_aucun_adversaire": "Şu anda uygun rakip yok.",
+    "solo_partie_en_cours": "{deck} destesine karşı devam eden oyun",
+    "solo_reprendre": "Devam et",
+    "solo_abandonner": "Pes et",
+    "solo_retour": "Çevrimiçi oyuna dön",
+    "solo_adversaire": "Bilgisayar · {deck}",
+    "solo_rejouer": "Tekrar oyna",
+    "solo_changer": "Rakibi değiştir",
+    "solo_erreur": "Bu oyun başlatılamadı.",
     "history_title": "Son aksiyonlar",
     "history_hero_friendly": "kahramanınız",
     "history_hero_enemy": "rakip kahraman",
@@ -3554,24 +3576,7 @@
     "turn_banner_mine": "Sıra sizde",
     "turn_banner_theirs": "Rakibin sırası",
     "end_victory": "Zafer",
-    "end_defeat": "Yenilgi",
-    "solo_entree": "Bilgisayara karşı oyna",
-    "solo_eyebrow": "Antrenman",
-    "solo_titre": "Bilgisayara karşı",
-    "solo_sous_titre": "Rakip beklemeden bir desteyi test edin.",
-    "solo_choisir_adversaire": "Rakibi seç",
-    "solo_au_hasard": "Rastgele",
-    "solo_lancer": "Oyunu başlat",
-    "solo_sans_enjeu": "Antrenman oyunu: süre sınırı yok, ödül yok.",
-    "solo_aucun_adversaire": "Şu anda uygun rakip yok.",
-    "solo_partie_en_cours": "{deck} destesine karşı devam eden oyun",
-    "solo_reprendre": "Devam et",
-    "solo_abandonner": "Pes et",
-    "solo_retour": "Çevrimiçi oyuna dön",
-    "solo_adversaire": "Bilgisayar · {deck}",
-    "solo_rejouer": "Tekrar oyna",
-    "solo_changer": "Rakibi değiştir",
-    "solo_erreur": "Bu oyun başlatılamadı."
+    "end_defeat": "Yenilgi"
   },
   "tutorial": {
     "page_eyebrow": "Düello sanatını öğren",

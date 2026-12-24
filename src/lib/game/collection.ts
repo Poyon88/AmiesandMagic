@@ -1,4 +1,5 @@
 import type { Card } from "./types";
+import { estFactionTransverse } from "@/lib/card-engine/constants";
 
 /** Faction neutre : ses cartes échappent déjà à la règle mono-faction du deck
  *  builder (`DeckBuilder.tsx`), elles servent de liant à tous les decks. Les
@@ -148,7 +149,8 @@ export function isCardOwned(card: Card, ctx: OwnershipContext): boolean {
   if (ctx.allCommonsUnlocked) return true;
 
   const faction = card.faction ?? null;
-  if (faction === NEUTRAL_FACTION) return true;
+  // Mercenaires et Universel : leurs communes appartiennent à tout le monde.
+  if (estFactionTransverse(faction)) return true;
   if (faction == null) return false;
   // `unlockedFactions` contient la faction offerte ET les factions achetées.
   // Le repli sur `starterFaction` couvre les appelants pas encore branchés sur

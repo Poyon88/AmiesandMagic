@@ -2,6 +2,7 @@ import { SupabaseClient } from '@supabase/supabase-js';
 import { didPlayerStart } from "@/lib/game/first-player";
 import { fetchAllRows } from '@/lib/supabase/fetchAllRows';
 import { cardRaces } from '@/lib/game/races';
+import { FACTION_UNIVERSELLE } from '@/lib/card-engine/constants';
 
 export type Period = '7d' | '30d' | '90d' | 'all';
 
@@ -322,6 +323,8 @@ export function primaryAttributeOf(
   for (const e of snap.cards) {
     const value = cards.get(e.card_id)?.[attribute];
     if (!value) continue;
+    // Universel n'est pas une faction : jamais la faction principale d'un deck.
+    if (attribute === 'faction' && value === FACTION_UNIVERSELLE) continue;
     counts.set(value, (counts.get(value) ?? 0) + e.copies);
   }
   let best: string | null = null;

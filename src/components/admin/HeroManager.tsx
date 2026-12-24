@@ -8,7 +8,7 @@ import { OrbitControls, Stage, useGLTF } from "@react-three/drei";
 import type { TokenTemplate, Capability, ComposedEffect, HeroPowerEffect } from "@/lib/game/types";
 import TokenCascadePicker from "@/components/admin/TokenCascadePicker";
 import ComposedEffectsEditor from "@/components/card-forge/ComposedEffectsEditor";
-import { FACTIONS, getFactionDisplayName, getClanNamesForRace, getRarityLabel } from "@/lib/card-engine/constants";
+import { FACTIONS, FACTION_UNIVERSELLE, getFactionDisplayName, getClanNamesForRace, getRarityLabel } from "@/lib/card-engine/constants";
 import { ABILITIES, XY_ABILITY_IDS } from "@/lib/game/abilities";
 import { CLES_COUTS_POUVOIR, MAX_COUT_POUVOIR, coutsDuPouvoir, coutsPouvoirStockes, pouvoirDeclenchable, type CleCoutPouvoir } from "@/lib/game/hero-power";
 import { decrireCoutsPouvoir } from "@/lib/game/hero-power-text";
@@ -42,7 +42,8 @@ const RACE_LABELS: Record<Race, string> = {
 const INITIAL_FACTION = "Humains";
 const INITIAL_RACE = "Humains";
 
-const FACTION_IDS = Object.keys(FACTIONS);
+// Universel (réservoir sans faction) n'a pas de héros.
+const FACTION_IDS = Object.keys(FACTIONS).filter((f) => f !== FACTION_UNIVERSELLE);
 
 // Map a race string (granular like "Aigles Géants" or legacy simplified like
 // "elves") to the user-facing label. Granular races already are the label.

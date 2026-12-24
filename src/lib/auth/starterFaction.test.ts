@@ -11,7 +11,9 @@ describe("STARTER_FACTION_IDS", () => {
   });
 
   it("propose toutes les AUTRES factions du registre", () => {
-    const attendu = Object.keys(FACTIONS).filter((id) => id !== NEUTRAL_FACTION);
+    // Ni Mercenaires ni Universel : aucune des deux n'est une faction de deck.
+    const attendu = Object.keys(FACTIONS).filter((id) => id !== NEUTRAL_FACTION && id !== "Universel");
+    expect(STARTER_FACTION_IDS).not.toContain("Universel");
     expect([...STARTER_FACTION_IDS].sort()).toEqual(attendu.sort());
   });
 

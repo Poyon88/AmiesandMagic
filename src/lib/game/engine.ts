@@ -71,7 +71,17 @@ import { displayCardOf, isSingletonDeck, syncSingulier, syncSingulierPlayer } fr
 import { ciblesDePortee, creatureScopes, creaturesDePortee, kwInstanceSoi, porteeValide, spellScopes, zonesDeCible } from "./target-scope";
 import { estNeutralisee, leverNeutralisations, poserNeutralisations } from "./neutralisation";
 import { composedIcon } from "./composed-display";
-import { getFactionForRace, getEffectiveAlignment, FACTIONS } from "@/lib/card-engine/constants";
+import { getFactionForRace, getEffectiveAlignment, FACTIONS, FACTION_UNIVERSELLE } from "@/lib/card-engine/constants";
+
+/** Faction d'un JETON : celle de sa race, sinon celle de la carte qui le crée —
+ *  sauf Universel, qui n'est pas une faction : le jeton reste alors sans
+ *  faction (sinon Commandement ou Instinct de meute lieraient entre eux des
+ *  jetons sans rapport, nés de deux potions). */
+function factionDeJeton(race: string | null | undefined, factionSource: string | null | undefined): string | undefined {
+  const deRace = getFactionForRace(race);
+  if (deRace && deRace !== FACTION_UNIVERSELLE) return deRace;
+  return factionSource && factionSource !== FACTION_UNIVERSELLE ? factionSource : undefined;
+}
 import { coutsDuPouvoir, effetsDuPouvoir, uidEffetPouvoir, cibleEffetPouvoir, selectionEffetPouvoir, choixDeckEffetPouvoir } from "./hero-power";
 import { cardRaces, hasRace, sharesRace } from "./races";
 
@@ -6727,7 +6737,7 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
           // Token faction follows its race (each race lives in exactly one
           // faction). Falls back to the caster's faction only when the
           // race isn't known to FACTIONS — keeps custom races working.
-          faction: getFactionForRace(tmpl.race) ?? cardInstance.card.faction,
+          faction: factionDeJeton(tmpl.race, cardInstance.card.faction),
           clan: cardInstance.card.clan,
         };
         tokenCard = applyTokenTemplate(tokenCard, tmpl);
@@ -6798,7 +6808,7 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
           effect_text: "",
           keywords: [], spell_keywords: null, spell_effects: null, image_url: null,
           race: tmpl.race,
-          faction: getFactionForRace(tmpl.race) ?? cardInstance.card.faction,
+          faction: factionDeJeton(tmpl.race, cardInstance.card.faction),
         };
         tokenCard = applyTokenTemplate(tokenCard, tmpl);
         const token = createCardInstance(tokenCard);
@@ -6833,7 +6843,7 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
           effect_text: "",
           keywords: [], spell_keywords: null, spell_effects: null, image_url: null,
           race: tmpl.race,
-          faction: getFactionForRace(tmpl.race) ?? cardInstance.card.faction,
+          faction: factionDeJeton(tmpl.race, cardInstance.card.faction),
         };
         tokenCard = applyTokenTemplate(tokenCard, tmpl);
         const token = createCardInstance(tokenCard);
@@ -8614,7 +8624,7 @@ function resolveSpellKeywords(
           effect_text: "",
           keywords: [], spell_keywords: null, spell_effects: null, image_url: null,
           race: tmpl.race,
-          faction: getFactionForRace(tmpl.race) ?? ctx.card.faction,
+          faction: factionDeJeton(tmpl.race, ctx.card.faction),
         };
         tokenCard = applyTokenTemplate(tokenCard, tmpl);
         const token = createCardInstance(tokenCard);
@@ -8647,7 +8657,7 @@ function resolveSpellKeywords(
             effect_text: "",
             keywords: [], spell_keywords: null, spell_effects: null, image_url: null,
             race: tmpl.race,
-            faction: getFactionForRace(tmpl.race) ?? ctx.card.faction,
+            faction: factionDeJeton(tmpl.race, ctx.card.faction),
           };
           tokenCard = applyTokenTemplate(tokenCard, tmpl);
           const token = createCardInstance(tokenCard);
@@ -12692,7 +12702,7 @@ function resolveCuratedKeywordEffect(
         effect_text: "",
         keywords: [], spell_keywords: null, spell_effects: null, image_url: null,
         race: tmpl.race,
-        faction: getFactionForRace(tmpl.race) ?? source.card.faction,
+        faction: factionDeJeton(tmpl.race, source.card.faction),
         clan: source.card.clan,
       };
       tokenCard = applyTokenTemplate(tokenCard, tmpl);
@@ -12751,7 +12761,7 @@ function resolveCuratedKeywordEffect(
           effect_text: "",
           keywords: [], spell_keywords: null, spell_effects: null, image_url: null,
           race: tmpl.race,
-          faction: getFactionForRace(tmpl.race) ?? source.card.faction,
+          faction: factionDeJeton(tmpl.race, source.card.faction),
         };
         tokenCard = applyTokenTemplate(tokenCard, tmpl);
         const token = createCardInstance(tokenCard);
@@ -13106,7 +13116,7 @@ function resolveCuratedKeywordEffect(
         effect_text: "",
         keywords: [], spell_keywords: null, spell_effects: null, image_url: null,
         race: tmplS.race,
-        faction: getFactionForRace(tmplS.race) ?? source.card.faction,
+        faction: factionDeJeton(tmplS.race, source.card.faction),
         clan: source.card.clan,
       };
       tokenCardS = applyTokenTemplate(tokenCardS, tmplS);
@@ -16158,11 +16168,15 @@ function selectionFactionBuckets(
       // source neutre, ses factions sont déjà dans `propre`.
       else if (def.alignment === "neutre") neutre.add(factionId);
     }
+    // Universel : proposé à TOUS, quel que soit l'alignement — dans le panier
+    // de renfort (poids simple), pour que l'alignement propre reste dominant.
+    neutre.add(FACTION_UNIVERSELLE);
     return { propre, neutre };
   }
   // Fallback : deck factions + Mercenaires
   const propre = new Set<string>();
   propre.add("Mercenaires");
+  propre.add(FACTION_UNIVERSELLE);
   for (const c of [...player.hand, ...player.board, ...player.deck, ...player.graveyard]) {
     if (c.card.faction && c.card.faction !== "Mercenaires") propre.add(c.card.faction);
   }
@@ -16722,7 +16736,8 @@ function viviersDecouverte(state: GameState, player: PlayerState): ViviersDecouv
   for (const c of pool) {
     if (c.rarity !== "Commune" || c.card_type === "item" || !c.faction || c.faction === id.faction) continue;
     const al = FACTIONS[c.faction]?.alignment;
-    if (al === "neutre") neutre.push(c);
+    // Universel : proposé à tous, dans le panier neutre.
+    if (al === "neutre" || c.faction === FACTION_UNIVERSELLE) neutre.push(c);
     else if (al && al !== "spéciale" && al === alignementDeck) memeAlignement.push(c);
   }
   return { duClan, autreClan, autreFaction: { memeAlignement, neutre } };
@@ -17054,6 +17069,9 @@ export function getFaveurCard(
  *  sinon celui de sa faction. Un objet peut être « neutre » tout en appartenant
  *  à une faction tranchée — c'est le cas des objets de la faction Elfes. */
 function alignementDeLaCarte(c: { faction?: string | null; card_alignment?: string | null }): string | null {
+  // Universel : sans alignement, donc compatible avec tous — lu comme neutre
+  // par les viviers d'objets (Trésor, Forge, Invocation d'objet).
+  if (c.faction === FACTION_UNIVERSELLE) return "neutre";
   if (c.card_alignment && c.card_alignment !== "spéciale") return c.card_alignment;
   return getEffectiveAlignment(c);
 }

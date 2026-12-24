@@ -604,6 +604,10 @@
         "label": "Pureza +X/+Y",
         "desc": "Mientras tu cementerio esté vacío, gana +X ATK y +Y PV."
       },
+      "positionnement": {
+        "label": "Posicionamiento +X/+Y",
+        "desc": "Mientras esta unidad esté {position} de tu tablero, gana +X de ATQ y +Y de PV."
+      },
       "seuil_sacrificiel": {
         "label": "Umbral de sacrificio +X/+Y",
         "desc": "Mientras tu mazo tenga 25 cartas o menos, gana +X ATK y +Y PV."
@@ -615,10 +619,6 @@
       "tuteur": {
         "label": "Tutor",
         "desc": "Añade a tu mano las cartas designadas al crearla (una misma carta puede designarse varias veces)."
-      },
-      "positionnement": {
-        "label": "Posicionamiento +X/+Y",
-        "desc": "Mientras esta unidad esté {position} de tu tablero, gana +X de ATQ y +Y de PV."
       }
     },
     "spell_keywords": {
@@ -1347,6 +1347,10 @@
       "Elfes Noirs": {
         "displayName": "Las Legiones del Caos",
         "description": "Todas las fuerzas del Caos unidas: horda organizada, corte demoníaca, corrompidos del veneno y élite caída."
+      },
+      "Universel": {
+        "displayName": "Universal",
+        "description": "Objetos y pociones sin lealtad: cualquier mazo puede recurrir a ellos."
       }
     },
     "rarities": {
@@ -2238,9 +2242,14 @@
       "Élémentaires": "de los Primordiales",
       "Mercenaires": "de los Mercenarios",
       "Morts-Vivants": "de la Necrópolis",
-      "Elfes Noirs": "de las Legiones del Caos"
+      "Elfes Noirs": "de las Legiones del Caos",
+      "Universel": "de la reserva Universal"
     },
     "markers": {
+      "position": "en su lugar",
+      "position_gauche": "en el extremo izquierdo",
+      "position_droite": "en el extremo derecho",
+      "position_centre": "en el centro",
       "race": "la criatura de la raza elegida",
       "race_bare": "de la misma raza",
       "race_de": "de la misma raza",
@@ -2281,11 +2290,7 @@
       "forge_cout_libre": "",
       "forge_cout_max": " de coste X como máximo",
       "forge_cout_range": " de coste {n} a X",
-      "forge_cout_min": " de coste {n} como mínimo",
-      "position": "en su lugar",
-      "position_gauche": "en el extremo izquierdo",
-      "position_droite": "en el extremo derecho",
-      "position_centre": "en el centro"
+      "forge_cout_min": " de coste {n} como mínimo"
     },
     "sets": {
       "1": "Set Base"
@@ -2382,6 +2387,7 @@
         "silence": "Elimina todas las palabras clave de {cibles}, incluidos los objetos, y devuelve sus estadísticas a su valor original.",
         "guerison": "Restaura X PV a todas las demás unidades aliadas y a tu héroe.",
         "purete": "Mientras tu cementerio esté vacío, todas las demás unidades aliadas ganan +X ATQ y +Y PV.",
+        "positionnement": "Mientras esta unidad esté {position} de tu tablero, todas las demás unidades aliadas ganan +X de ATQ y +Y de PV.",
         "force_des_ancetres": "Mientras tu cementerio contenga 7 o más criaturas, todas las demás unidades aliadas ganan +X ATQ y +Y PV.",
         "seuil_sacrificiel": "Mientras tu mazo tenga 25 cartas o menos, todas las demás unidades aliadas ganan +X ATQ y +Y PV.",
         "renforcement": "Otorga +X ATQ y +Y PV de forma permanente a todas las demás unidades aliadas.",
@@ -2392,8 +2398,7 @@
         "usurpation_soi": "Gana +X ATQ y +Y PV de forma permanente por cada carta del adversario que hayas jugado.",
         "silence_soi": "Pierde todas sus palabras clave y sus estadísticas vuelven a su valor original.",
         "guerison_soi": "Recupera X PV.",
-        "tactique_soi": "Gana X habilidades al azar de criaturas del mismo coste.",
-        "positionnement": "Mientras esta unidad esté {position} de tu tablero, todas las demás unidades aliadas ganan +X de ATQ y +Y de PV."
+        "tactique_soi": "Gana X habilidades al azar de criaturas del mismo coste."
       },
       "cibles": {
         "all_enemies": "todas las unidades enemigas",
@@ -3439,6 +3444,23 @@
     "espionnage_voir": "{count, plural, one {Ver la carta espiada} other {Ver las # cartas espiadas}}",
     "espionnage_cachees": "{count, plural, one {# carta sigue oculta} other {# cartas siguen ocultas}}",
     "espionnage_revelee_title": "Tu rival ve esta carta (Espionaje)",
+    "solo_entree": "Jugar contra el ordenador",
+    "solo_eyebrow": "Entrenamiento",
+    "solo_titre": "Contra el ordenador",
+    "solo_sous_titre": "Prueba un mazo sin esperar a un adversario.",
+    "solo_choisir_adversaire": "Elegir adversario",
+    "solo_au_hasard": "Al azar",
+    "solo_lancer": "Iniciar la partida",
+    "solo_sans_enjeu": "Partida de entrenamiento: sin cronómetro ni recompensa.",
+    "solo_aucun_adversaire": "No hay ningún adversario disponible por el momento.",
+    "solo_partie_en_cours": "Partida en curso contra {deck}",
+    "solo_reprendre": "Reanudar",
+    "solo_abandonner": "Abandonar",
+    "solo_retour": "Volver al juego en línea",
+    "solo_adversaire": "Ordenador · {deck}",
+    "solo_rejouer": "Jugar de nuevo",
+    "solo_changer": "Cambiar de adversario",
+    "solo_erreur": "No se puede iniciar esta partida.",
     "history_title": "Últimas acciones",
     "history_hero_friendly": "tu héroe",
     "history_hero_enemy": "el héroe enemigo",
@@ -3554,24 +3576,7 @@
     "turn_banner_mine": "Te toca jugar",
     "turn_banner_theirs": "Turno del rival",
     "end_victory": "Victoria",
-    "end_defeat": "Derrota",
-    "solo_entree": "Jugar contra el ordenador",
-    "solo_eyebrow": "Entrenamiento",
-    "solo_titre": "Contra el ordenador",
-    "solo_sous_titre": "Prueba un mazo sin esperar a un adversario.",
-    "solo_choisir_adversaire": "Elegir adversario",
-    "solo_au_hasard": "Al azar",
-    "solo_lancer": "Iniciar la partida",
-    "solo_sans_enjeu": "Partida de entrenamiento: sin cronómetro ni recompensa.",
-    "solo_aucun_adversaire": "No hay ningún adversario disponible por el momento.",
-    "solo_partie_en_cours": "Partida en curso contra {deck}",
-    "solo_reprendre": "Reanudar",
-    "solo_abandonner": "Abandonar",
-    "solo_retour": "Volver al juego en línea",
-    "solo_adversaire": "Ordenador · {deck}",
-    "solo_rejouer": "Jugar de nuevo",
-    "solo_changer": "Cambiar de adversario",
-    "solo_erreur": "No se puede iniciar esta partida."
+    "end_defeat": "Derrota"
   },
   "tutorial": {
     "page_eyebrow": "Aprende el arte del duelo",

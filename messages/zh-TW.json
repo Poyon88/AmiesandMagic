@@ -604,6 +604,10 @@
         "label": "純淨 +X/+Y",
         "desc": "只要你的墓地是空的，便獲得 +X 攻擊與 +Y 生命。"
       },
+      "positionnement": {
+        "label": "站位 +X/+Y",
+        "desc": "只要此單位位於你的戰場{position},便獲得 +X 攻擊力與 +Y 生命值。"
+      },
       "seuil_sacrificiel": {
         "label": "獻祭門檻 +X/+Y",
         "desc": "只要你的牌組有 25 張或更少的牌，便獲得 +X 攻擊與 +Y 生命。"
@@ -615,10 +619,6 @@
       "tuteur": {
         "label": "導師",
         "desc": "將創建時指定的卡牌加入你的手牌（同一張卡牌可被指定多次）。"
-      },
-      "positionnement": {
-        "label": "站位 +X/+Y",
-        "desc": "只要此單位位於你的戰場{position},便獲得 +X 攻擊力與 +Y 生命值。"
       }
     },
     "spell_keywords": {
@@ -1347,6 +1347,10 @@
       "Elfes Noirs": {
         "displayName": "混沌軍團",
         "description": "混沌勢力齊聚一堂:組織嚴密的獸群、惡魔宮廷、被毒液腐化者與墮落菁英。"
+      },
+      "Universel": {
+        "displayName": "通用",
+        "description": "無陣營歸屬的物品與藥水:任何牌組皆可取用。"
       }
     },
     "rarities": {
@@ -2238,9 +2242,14 @@
       "Élémentaires": "原初者",
       "Mercenaires": "傭兵",
       "Morts-Vivants": "亡靈墓城",
-      "Elfes Noirs": "混沌軍團"
+      "Elfes Noirs": "混沌軍團",
+      "Universel": "通用卡池的"
     },
     "markers": {
+      "position": "原位",
+      "position_gauche": "最左側",
+      "position_droite": "最右側",
+      "position_centre": "中央",
       "race": "所選種族的生物",
       "race_bare": "同種族",
       "race_de": "同種族",
@@ -2281,11 +2290,7 @@
       "forge_cout_libre": "",
       "forge_cout_max": " 費用至多為 X",
       "forge_cout_range": " 費用為 {n} 至 X",
-      "forge_cout_min": " 費用至少為 {n}",
-      "position": "原位",
-      "position_gauche": "最左側",
-      "position_droite": "最右側",
-      "position_centre": "中央"
+      "forge_cout_min": " 費用至少為 {n}"
     },
     "sets": {
       "1": "基礎系列"
@@ -2382,6 +2387,7 @@
         "silence": "移除{cibles}的所有關鍵字(包含物品),並將其數值恢復為原始值。",
         "guerison": "為所有其他友方單位與你的英雄恢復 X 點生命。",
         "purete": "只要你的墓地為空,所有其他友方單位獲得 +X 攻擊與 +Y 生命。",
+        "positionnement": "只要此單位位於你的戰場{position},所有其他友方單位便獲得 +X 攻擊力與 +Y 生命值。",
         "force_des_ancetres": "只要你的墓地有 7 張或以上生物牌,所有其他友方單位獲得 +X 攻擊與 +Y 生命。",
         "seuil_sacrificiel": "只要你的牌組剩 25 張牌或更少,所有其他友方單位獲得 +X 攻擊與 +Y 生命。",
         "renforcement": "使所有其他友方單位永久獲得 +X 攻擊力與 +Y 生命值。",
@@ -2392,8 +2398,7 @@
         "usurpation_soi": "你每打出一張對手的牌,便永久獲得 +X 攻擊與 +Y 生命。",
         "silence_soi": "失去所有關鍵字,數值恢復為原始值。",
         "guerison_soi": "恢復 X 點生命。",
-        "tactique_soi": "從費用相同的生物能力中隨機獲得 X 個能力。",
-        "positionnement": "只要此單位位於你的戰場{position},所有其他友方單位便獲得 +X 攻擊力與 +Y 生命值。"
+        "tactique_soi": "從費用相同的生物能力中隨機獲得 X 個能力。"
       },
       "cibles": {
         "all_enemies": "所有敵方單位",
@@ -3439,6 +3444,23 @@
     "espionnage_voir": "{count, plural, other {查看 # 張已偵察的牌}}",
     "espionnage_cachees": "{count, plural, other {# 張牌仍未揭示}}",
     "espionnage_revelee_title": "對手能看到這張牌（偵察）",
+    "solo_entree": "對戰電腦",
+    "solo_eyebrow": "訓練",
+    "solo_titre": "對戰電腦",
+    "solo_sous_titre": "無需等待對手,即可測試你的牌組。",
+    "solo_choisir_adversaire": "選擇對手",
+    "solo_au_hasard": "隨機",
+    "solo_lancer": "開始對戰",
+    "solo_sans_enjeu": "訓練對戰:無計時,無獎勵。",
+    "solo_aucun_adversaire": "目前沒有可用的對手。",
+    "solo_partie_en_cours": "正在對戰 {deck}",
+    "solo_reprendre": "繼續",
+    "solo_abandonner": "放棄",
+    "solo_retour": "返回線上遊戲",
+    "solo_adversaire": "電腦 · {deck}",
+    "solo_rejouer": "再玩一次",
+    "solo_changer": "更換對手",
+    "solo_erreur": "無法開始這場對戰。",
     "history_title": "最近行動",
     "history_hero_friendly": "你的英雄",
     "history_hero_enemy": "對手英雄",
@@ -3554,24 +3576,7 @@
     "turn_banner_mine": "輪到你了",
     "turn_banner_theirs": "對手回合",
     "end_victory": "勝利",
-    "end_defeat": "敗北",
-    "solo_entree": "對戰電腦",
-    "solo_eyebrow": "訓練",
-    "solo_titre": "對戰電腦",
-    "solo_sous_titre": "無需等待對手,即可測試你的牌組。",
-    "solo_choisir_adversaire": "選擇對手",
-    "solo_au_hasard": "隨機",
-    "solo_lancer": "開始對戰",
-    "solo_sans_enjeu": "訓練對戰:無計時,無獎勵。",
-    "solo_aucun_adversaire": "目前沒有可用的對手。",
-    "solo_partie_en_cours": "正在對戰 {deck}",
-    "solo_reprendre": "繼續",
-    "solo_abandonner": "放棄",
-    "solo_retour": "返回線上遊戲",
-    "solo_adversaire": "電腦 · {deck}",
-    "solo_rejouer": "再玩一次",
-    "solo_changer": "更換對手",
-    "solo_erreur": "無法開始這場對戰。"
+    "end_defeat": "敗北"
   },
   "tutorial": {
     "page_eyebrow": "學習決鬥的藝術",

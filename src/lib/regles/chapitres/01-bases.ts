@@ -24,7 +24,7 @@ export const bases: Chapitre = {
 - barre du bas : une icône par capacité, teintée selon le moment où elle agit.
 Le texte exact des capacités d'une carte se lit dans sa bulle de détail (survol, ou appui long sur tablette).
 
-**Appartenance.** Une carte appartient à une faction, souvent à un clan de cette faction, et une unité a une race. Les Mercenaires n'ont ni clan ni allégeance. Chaque faction a un alignement : bon, neutre ou maléfique.
+**Appartenance.** Une carte appartient à une faction, souvent à un clan de cette faction, et une unité a une race. Les Mercenaires n'ont ni clan ni allégeance. Les cartes Universel (actions et objets seulement) n'appartiennent à aucune faction et n'ont ni clan ni alignement. Chaque faction a un alignement : bon, neutre ou maléfique.
 
 **Rareté.** Commune, Peu Commune, Rare, Épique, Unique (appelée « Légendaire » dans d'anciennes versions).
 `,

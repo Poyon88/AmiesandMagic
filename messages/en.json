@@ -604,6 +604,10 @@
         "label": "Purity +X/+Y",
         "desc": "While your graveyard is empty, gains +X ATK and +Y HP."
       },
+      "positionnement": {
+        "label": "Positioning +X/+Y",
+        "desc": "While this unit is {position} on your board, it gains +X ATK and +Y HP."
+      },
       "seuil_sacrificiel": {
         "label": "Sacrificial Threshold +X/+Y",
         "desc": "While your deck holds 25 cards or fewer, gains +X ATK and +Y HP."
@@ -615,10 +619,6 @@
       "tuteur": {
         "label": "Tutor",
         "desc": "Adds the cards designated at creation to your hand (the same card may be designated several times)."
-      },
-      "positionnement": {
-        "label": "Positioning +X/+Y",
-        "desc": "While this unit is {position} on your board, it gains +X ATK and +Y HP."
       }
     },
     "spell_keywords": {
@@ -1347,6 +1347,10 @@
       "Elfes Noirs": {
         "displayName": "The Chaos Legions",
         "description": "All the forces of Chaos united: organized horde, demonic court, poison-corrupted, and fallen elite."
+      },
+      "Universel": {
+        "displayName": "Universal",
+        "description": "Items and potions with no allegiance: any deck can draw from them."
       }
     },
     "rarities": {
@@ -2238,9 +2242,14 @@
       "Élémentaires": "of the Primordials",
       "Mercenaires": "of the Mercenaries",
       "Morts-Vivants": "of the Necropolis",
-      "Elfes Noirs": "of the Legions of Chaos"
+      "Elfes Noirs": "of the Legions of Chaos",
+      "Universel": "of the Universal pool"
     },
     "markers": {
+      "position": "in its spot",
+      "position_gauche": "leftmost",
+      "position_droite": "rightmost",
+      "position_centre": "in the center",
       "race": "the creature of the chosen race",
       "race_bare": "of the same race",
       "race_de": "of the same race",
@@ -2281,11 +2290,7 @@
       "forge_cout_libre": "",
       "forge_cout_max": " costing X or less",
       "forge_cout_range": " costing {n} to X",
-      "forge_cout_min": " costing {n} or more",
-      "position": "in its spot",
-      "position_gauche": "leftmost",
-      "position_droite": "rightmost",
-      "position_centre": "in the center"
+      "forge_cout_min": " costing {n} or more"
     },
     "sets": {
       "1": "Base Set"
@@ -2382,6 +2387,7 @@
         "silence": "Removes all keywords from {cibles}, items included, and resets their stats to their original values.",
         "guerison": "Restores X HP to all other allied units and to your hero.",
         "purete": "While your graveyard is empty, all other allied units gain +X ATK and +Y HP.",
+        "positionnement": "While this unit is {position} on your board, all other allied units gain +X ATK and +Y HP.",
         "force_des_ancetres": "While your graveyard holds 7 or more creatures, all other allied units gain +X ATK and +Y HP.",
         "seuil_sacrificiel": "While your deck holds 25 cards or fewer, all other allied units gain +X ATK and +Y HP.",
         "renforcement": "Permanently gives +X ATK and +Y HP to all other allied units.",
@@ -2392,8 +2398,7 @@
         "usurpation_soi": "Permanently gains +X ATK and +Y HP for each opponent's card you have played.",
         "silence_soi": "Loses all its keywords and its stats revert to their original values.",
         "guerison_soi": "Recovers X HP.",
-        "tactique_soi": "Gains X random abilities taken from creatures of the same cost.",
-        "positionnement": "While this unit is {position} on your board, all other allied units gain +X ATK and +Y HP."
+        "tactique_soi": "Gains X random abilities taken from creatures of the same cost."
       },
       "cibles": {
         "all_enemies": "all enemy units",
@@ -3439,6 +3444,23 @@
     "espionnage_voir": "{count, plural, one {See the spied card} other {See the # spied cards}}",
     "espionnage_cachees": "{count, plural, one {# card stays hidden} other {# cards stay hidden}}",
     "espionnage_revelee_title": "Your opponent can see this card (Espionage)",
+    "solo_entree": "Play against the computer",
+    "solo_eyebrow": "Training",
+    "solo_titre": "Against the Computer",
+    "solo_sous_titre": "Test a deck without waiting for an opponent.",
+    "solo_choisir_adversaire": "Choose opponent",
+    "solo_au_hasard": "Random",
+    "solo_lancer": "Start game",
+    "solo_sans_enjeu": "Practice game: no timer, no rewards.",
+    "solo_aucun_adversaire": "No opponent is available at the moment.",
+    "solo_partie_en_cours": "Game in progress against {deck}",
+    "solo_reprendre": "Resume",
+    "solo_abandonner": "Forfeit",
+    "solo_retour": "Back to online play",
+    "solo_adversaire": "Computer · {deck}",
+    "solo_rejouer": "Play again",
+    "solo_changer": "Change opponent",
+    "solo_erreur": "Unable to start this game.",
     "history_title": "Recent actions",
     "history_hero_friendly": "your hero",
     "history_hero_enemy": "the enemy hero",
@@ -3554,24 +3576,7 @@
     "turn_banner_mine": "Your turn",
     "turn_banner_theirs": "Opponent's turn",
     "end_victory": "Victory",
-    "end_defeat": "Defeat",
-    "solo_entree": "Play against the computer",
-    "solo_eyebrow": "Training",
-    "solo_titre": "Against the Computer",
-    "solo_sous_titre": "Test a deck without waiting for an opponent.",
-    "solo_choisir_adversaire": "Choose opponent",
-    "solo_au_hasard": "Random",
-    "solo_lancer": "Start game",
-    "solo_sans_enjeu": "Practice game: no timer, no rewards.",
-    "solo_aucun_adversaire": "No opponent is available at the moment.",
-    "solo_partie_en_cours": "Game in progress against {deck}",
-    "solo_reprendre": "Resume",
-    "solo_abandonner": "Forfeit",
-    "solo_retour": "Back to online play",
-    "solo_adversaire": "Computer · {deck}",
-    "solo_rejouer": "Play again",
-    "solo_changer": "Change opponent",
-    "solo_erreur": "Unable to start this game."
+    "end_defeat": "Defeat"
   },
   "tutorial": {
     "page_eyebrow": "Master the Art of the Duel",

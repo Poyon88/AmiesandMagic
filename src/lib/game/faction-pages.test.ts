@@ -24,7 +24,7 @@ describe("Adresses", () => {
     // être un choix, pas un effet de bord d'un renommage d'id.
     expect(Object.keys(FACTIONS).map(factionSlug)).toEqual([
       "elfes", "nains", "empire-du-milieu", "royaumes-du-soleil", "humains",
-      "hommes-betes", "elementaires", "mercenaires", "morts-vivants", "elfes-noirs",
+      "hommes-betes", "elementaires", "mercenaires", "universel", "morts-vivants", "elfes-noirs",
     ]);
   });
 

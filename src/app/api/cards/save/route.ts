@@ -4,7 +4,7 @@ import { createServerClient } from '@supabase/ssr';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
 import { LIMITED_PRINT_COUNTS, alignementAEnregistrer } from '@/lib/card-engine/constants';
-import { validateRace, validateRace2 } from '@/lib/validation/faction-clan';
+import { refusUniteUniverselle, validateRace, validateRace2 } from '@/lib/validation/faction-clan';
 import { deriveCapabilities } from '@/lib/game/capability-adapter';
 import type { Capability, Card, CardStatus } from '@/lib/game/types';
 import { requireAdmin } from '@/lib/admin/requireAdmin';
@@ -216,6 +216,19 @@ export async function POST(request: Request) {
         const refus = await refusTransition(supabaseAdmin, updateId, patch.status);
         if (refus) return NextResponse.json({ error: refus }, { status: 409 });
       }
+      // Universel : jamais d'unité — contrôlé dès que la faction OU le type change.
+      if ('faction' in patch || 'card_type' in patch) {
+        let faction = patch.faction;
+        let type = patch.card_type;
+        if (!('faction' in patch) || !('card_type' in patch)) {
+          const { data: courante } = await supabaseAdmin
+            .from('cards').select('faction, card_type').eq('id', updateId).single();
+          if (!('faction' in patch)) faction = courante?.faction;
+          if (!('card_type' in patch)) type = courante?.card_type;
+        }
+        const refus = refusUniteUniverselle(faction, type);
+        if (refus) return NextResponse.json({ error: refus }, { status: 400 });
+      }
       // Alignement : recalculé dès que la faction OU l'alignement change, pour
       // qu'il reste celui de la faction (choix libre pour les Mercenaires).
       if ('faction' in patch || 'card_alignment' in patch) {
@@ -270,6 +283,9 @@ export async function POST(request: Request) {
     // card's own race.
     const race2 = validateRace2(card?.race2 ?? null, card?.race || null);
     if (!race2.ok) return NextResponse.json({ error: race2.error }, { status: 400 });
+
+    const refusUniversel = refusUniteUniverselle(card?.faction, card?.card_type);
+    if (refusUniversel) return NextResponse.json({ error: refusUniversel }, { status: 400 });
 
     const carriesEntraide = Array.isArray(card?.keywords) && card.keywords.includes('entraide');
     if (carriesEntraide) {

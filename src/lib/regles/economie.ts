@@ -138,6 +138,7 @@ export const ECONOMIE: Precision[] = [
       "La collection se compose de quatre rubriques : les cartes, les héros, les dos de cartes et les plateaux.",
       "À l'inscription, le joueur choisit une faction et en reçoit gratuitement toutes les cartes communes ; ce choix est définitif.",
       "Les cartes communes de la faction neutre, les Mercenaires, appartiennent à tous les joueurs.",
+      "Les cartes communes Universel (sans faction) appartiennent elles aussi à tous les joueurs ; les autres raretés s'obtiennent carte par carte.",
       "Les cartes de rareté supérieure à Commune ne s'obtiennent qu'à l'unité : aux enchères, à la forge d'essence, ou par un don de l'équipe du jeu.",
       "Une carte acquise personnellement reste utilisable quelles que soient sa rareté et sa faction, même si le joueur n'a pas débloqué cette faction.",
       "Une carte en édition limitée existe en un nombre fixe d'exemplaires numérotés, d'autant plus petit que la rareté est élevée ; chaque exemplaire n'a qu'un seul propriétaire.",

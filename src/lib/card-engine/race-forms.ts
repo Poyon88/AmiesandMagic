@@ -188,6 +188,7 @@ export const FACTION_FORMS_FR: Record<string, string> = {
   "Hommes-Bêtes": "de la Meute",
   "Élémentaires": "des Primordiaux",
   "Mercenaires": "des Mercenaires",
+  "Universel": "du réservoir Universel",
   "Morts-Vivants": "de la Nécropole",
   "Elfes Noirs": "des Légions du Chaos",
 };

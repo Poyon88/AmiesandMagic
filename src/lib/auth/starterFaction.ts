@@ -1,5 +1,4 @@
-import { FACTIONS } from "@/lib/card-engine/constants";
-import { NEUTRAL_FACTION } from "@/lib/game/collection";
+import { FACTIONS, estFactionTransverse } from "@/lib/card-engine/constants";
 
 // Factions proposées au choix de départ — partagé par l'écran d'onboarding et
 // la route qui l'enregistre, pour qu'aucun des deux ne puisse dériver.
@@ -9,7 +8,8 @@ import { NEUTRAL_FACTION } from "@/lib/game/collection";
 // reviendrait à vendre du vide et à priver le joueur de son vrai choix.
 
 export const STARTER_FACTION_IDS: readonly string[] = Object.keys(FACTIONS)
-  .filter((id) => id !== NEUTRAL_FACTION)
+  // Idem « Universel », le réservoir sans faction (actions et objets).
+  .filter((id) => !estFactionTransverse(id))
   .sort((a, b) => a.localeCompare(b, "fr"));
 
 export function isValidStarterFaction(id: unknown): id is string {

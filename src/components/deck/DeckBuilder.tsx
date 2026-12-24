@@ -15,7 +15,7 @@ import { DECK_SIZE, CAPABILITY_LIMIT_EXEMPT, capabilityLimitFor } from "@/lib/ga
 import { ABILITIES } from "@/lib/game/abilities";
 import { namedCreatureCapabilityIds, creatureCapabilityCounts, capabilityLimitViolations, estAjoutableAuDeck, objetsDansLeDeck, statutPermetLeDeck, cartesIndisponiblesDansLeDeck } from "@/lib/game/deck-rules";
 import { CardStatusBadge } from "@/components/cards/CardStatusBadge";
-import { FACTIONS, ALIGNMENTS, compteCommeMercenaire, getFactionForRace } from "@/lib/card-engine/constants";
+import { FACTIONS, ALIGNMENTS, FACTION_UNIVERSELLE, compteCommeMercenaire, estFactionTransverse, getFactionForRace } from "@/lib/card-engine/constants";
 import { useVocab } from "@/i18n/useVocab";
 import { useTriAlpha } from "@/i18n/useTriAlpha";
 import { useHeroText } from "@/i18n/useHeroText";
@@ -242,8 +242,9 @@ export default function DeckBuilder({
   );
 
   // Faction du deck (déclarée tôt : pilote héros/plateaux/dos/cartes).
-  // Liste des factions sélectionnables (hors Mercenaires, complément cross-faction).
-  const FACTION_OPTIONS = useMemo(() => Object.keys(FACTIONS).filter((f) => f !== "Mercenaires"), []);
+  // Liste des factions sélectionnables (hors factions transverses — Mercenaires
+  // et Universel —, compléments de tout deck).
+  const FACTION_OPTIONS = useMemo(() => Object.keys(FACTIONS).filter((f) => !estFactionTransverse(f)), []);
   // Dérivée à l'édition de l'héros existant, sinon de la 1ʳᵉ carte non-Mercenaires.
   const [selectedFaction, setSelectedFaction] = useState<string | null>(() => {
     if (existingDeck?.hero_id != null) {
@@ -252,7 +253,7 @@ export default function DeckBuilder({
     }
     for (const dc of existingDeckCards) {
       const c = cards.find((x) => x.id === dc.card_id);
-      if (c?.faction && c.faction !== "Mercenaires") return c.faction;
+      if (c?.faction && !estFactionTransverse(c.faction)) return c.faction;
     }
     return null;
   });
@@ -337,7 +338,7 @@ export default function DeckBuilder({
       const next = new Map<number, DeckEntry>();
       prev.forEach((entry, id) => {
         const f = entry.card.faction;
-        if (!f || f === faction || f === "Mercenaires") next.set(id, entry);
+        if (!f || f === faction || estFactionTransverse(f)) next.set(id, entry);
       });
       return next;
     });
@@ -387,7 +388,7 @@ export default function DeckBuilder({
     const set = new Set<string>();
     cards.forEach(c => {
       if (!c.clan) return;
-      if (selectedFaction && c.faction && c.faction !== selectedFaction && c.faction !== "Mercenaires") return;
+      if (selectedFaction && c.faction && c.faction !== selectedFaction && !estFactionTransverse(c.faction)) return;
       set.add(c.clan);
     });
     return trier(Array.from(set), vocab.clanNameWithRaces);
@@ -439,10 +440,10 @@ export default function DeckBuilder({
         // …et les effets COMPOSÉS qui en affichent l'icône (cf. ability-filter.ts).
         if (!cardHasAbility(card as never, keywordFilter)) return false;
       }
-      // Pool verrouillé sur la faction choisie + Mercenaires.
+      // Pool verrouillé sur la faction choisie + Mercenaires + Universel.
       if (selectedFaction) {
         const f = card.faction;
-        if (f && f !== selectedFaction && f !== "Mercenaires") return false;
+        if (f && f !== selectedFaction && !estFactionTransverse(f)) return false;
       }
       if (rarityFilter !== null && card.rarity !== rarityFilter)
         return false;
@@ -511,12 +512,15 @@ export default function DeckBuilder({
     const clanSet = new Set<string>();
     const alignmentSet = new Set<Alignment>();
     let mercenairesCount = 0;
+    let universelCount = 0;
 
     deckCards.forEach(({ card, quantity }) => {
       if (card.faction) {
         allFactions.add(card.faction);
-        if (card.faction === "Mercenaires") {
-          // Les Potions sont hors quota (cf. RACES_HORS_QUOTA_MERCENAIRES).
+        if (card.faction === FACTION_UNIVERSELLE) {
+          // Universel : ni quota, ni alignement, ni faction/clan du deck.
+          universelCount += quantity;
+        } else if (card.faction === "Mercenaires") {
           if (compteCommeMercenaire(card)) mercenairesCount += quantity;
           if (card.card_alignment) alignmentSet.add(card.card_alignment as Alignment);
         } else {
@@ -551,7 +555,7 @@ export default function DeckBuilder({
       violations.push(t("max_capability_current", { max: v.max, label: v.label, count: v.count }));
     }
 
-    return { factions: factionSet, allFactions, clans: clanSet, alignments: alignmentSet, violations, alignmentConflict, mercenairesCount, maxMercenaires, capabilityCounts };
+    return { factions: factionSet, allFactions, clans: clanSet, alignments: alignmentSet, violations, alignmentConflict, mercenairesCount, universelCount, maxMercenaires, capabilityCounts };
   }, [deckCards, canUseDrafts, tStatus]);
 
   // Plateaux et dos de clan : seuls ceux du clan du deck (héros, à défaut cartes) sont
@@ -656,11 +660,11 @@ export default function DeckBuilder({
       if (a === "maléfique" && deckStats.alignments.has("bon")) return t("alignment_conflict");
     }
 
-    // Faction limit : une seule faction (hors Mercenaires)
-    if (card.faction && card.faction !== "Mercenaires" && !deckStats.factions.has(card.faction) && deckStats.factions.size >= 1) return t("one_faction_only");
+    // Faction limit : une seule faction (hors Mercenaires et Universel)
+    if (card.faction && !estFactionTransverse(card.faction) && !deckStats.factions.has(card.faction) && deckStats.factions.size >= 1) return t("one_faction_only");
 
     // Clan limit : 1 seul clan (cartes sans clan + Mercenaires toujours autorisés)
-    if (card.clan && card.faction !== "Mercenaires" && !deckStats.clans.has(card.clan) && deckStats.clans.size >= MAX_CLANS) return t("one_clan_only");
+    if (card.clan && !estFactionTransverse(card.faction) && !deckStats.clans.has(card.clan) && deckStats.clans.size >= MAX_CLANS) return t("one_clan_only");
 
     // Mercenaires limit
     if (compteCommeMercenaire(card) && deckStats.mercenairesCount >= deckStats.maxMercenaires) return t("max_mercenaires", { max: deckStats.maxMercenaires });
@@ -1317,6 +1321,9 @@ export default function DeckBuilder({
               return <span key={f} style={{ color: fac?.color }}>{fac?.emoji} {vocab.factionName(f)} <span style={{ color: align?.color }}>{align?.emoji}</span></span>;
             })}
             <span className="text-am-ink-faint">| {vocab.factionName("Mercenaires")}: {deckStats.mercenairesCount}/{deckStats.maxMercenaires}</span>
+            {deckStats.universelCount > 0 && (
+              <span className="text-am-ink-faint" data-compteur-universel>| {vocab.factionName(FACTION_UNIVERSELLE)}: {deckStats.universelCount}</span>
+            )}
           </div>
           {deckStats.violations.length > 0 && (
             <div className="mt-1.5">

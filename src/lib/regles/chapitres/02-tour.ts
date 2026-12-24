@@ -25,7 +25,7 @@ function decouverte(ctx: ContexteLivret): string {
 - Sans choix dans le délai, le joueur reçoit une des trois cartes au hasard.
 - Tous les coûts de 1 à 10 sont possibles : rien ne garantit que la carte offerte soit jouable dans le tour. À 10, la carte « un cran plus chère » coûte 10 aussi.
 - Si le clan n'a aucune carte au coût tiré, c'est le coût valide le plus proche qui est retenu (le moins cher en cas d'égalité).
-- La faction et le clan de référence sont ceux du héros ; à défaut, la faction puis le clan les plus représentés dans le deck, Mercenaires exclus.
+- La faction et le clan de référence sont ceux du héros ; à défaut, la faction puis le clan les plus représentés dans le deck, Mercenaires et cartes Universel exclus.
 - Si aucune carte ne peut être offerte, le joueur pioche normalement.
 `;
 }

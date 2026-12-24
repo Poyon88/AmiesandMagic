@@ -45,7 +45,7 @@
 - barre du bas : une icône par capacité, teintée selon le moment où elle agit.
 Le texte exact des capacités d'une carte se lit dans sa bulle de détail (survol, ou appui long sur tablette).
 
-**Appartenance.** Une carte appartient à une faction, souvent à un clan de cette faction, et une unité a une race. Les Mercenaires n'ont ni clan ni allégeance. Chaque faction a un alignement : bon, neutre ou maléfique.
+**Appartenance.** Une carte appartient à une faction, souvent à un clan de cette faction, et une unité a une race. Les Mercenaires n'ont ni clan ni allégeance. Les cartes Universel (actions et objets seulement) n'appartiennent à aucune faction et n'ont ni clan ni alignement. Chaque faction a un alignement : bon, neutre ou maléfique.
 
 **Rareté.** Commune, Peu Commune, Rare, Épique, Unique (appelée « Légendaire » dans d'anciennes versions).
 
@@ -68,7 +68,7 @@ Le texte exact des capacités d'une carte se lit dans sa bulle de détail (survo
 - Sans choix dans le délai, le joueur reçoit une des trois cartes au hasard.
 - Tous les coûts de 1 à 10 sont possibles : rien ne garantit que la carte offerte soit jouable dans le tour. À 10, la carte « un cran plus chère » coûte 10 aussi.
 - Si le clan n'a aucune carte au coût tiré, c'est le coût valide le plus proche qui est retenu (le moins cher en cas d'égalité).
-- La faction et le clan de référence sont ceux du héros ; à défaut, la faction puis le clan les plus représentés dans le deck, Mercenaires exclus.
+- La faction et le clan de référence sont ceux du héros ; à défaut, la faction puis le clan les plus représentés dans le deck, Mercenaires et cartes Universel exclus.
 - Si aucune carte ne peut être offerte, le joueur pioche normalement.
 
 **Main pleine.** La main contient au plus 8 cartes. Une carte piochée au-delà est perdue.
@@ -225,7 +225,8 @@ Quand un coût demande de désigner des cartes ou des unités, le joueur le fait
 **Un deck contient exactement 50 cartes.**
 - Une seule faction principale par deck.
 - Un seul clan : c'est lui qui définit le style de jeu.
-- Jusqu'à 4 cartes Mercenaires (sans clan ni allégeance, elles s'ajoutent à n'importe quel deck). Les cartes de race Potions sont des Mercenaires mais ne comptent pas dans cette limite.
+- Jusqu'à 4 cartes Mercenaires (sans clan ni allégeance, elles s'ajoutent à n'importe quel deck).
+- Les cartes **Universel** n'appartiennent à aucune faction : ce sont des actions (les Potions, par exemple) et des objets, jamais des unités. Elles entrent dans n'importe quel deck, sans limite de nombre et quel que soit l'alignement du deck. Elles n'ont ni clan ni alignement, et suivent pour le reste les règles communes (exemplaires, répartition par rareté, plafond par capacité).
 - On ne mélange pas une faction bonne et une faction maléfique.
 - Répartition par rareté : 2 Uniques, 4 Épiques, 6 Rares, 8 Peu Communes, 30 Communes.
 - Copies : 1 exemplaire par carte non commune, 3 exemplaires par Commune.
@@ -1293,7 +1294,8 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - **Les Royaumes Libres** (neutre) — races : Humains, Griffons, Faucons, Pégases, Sphinx, Yétis — clans : Le Royaume du Nord, L'Ordre de l'Aube, Les Guerrières du Vent, La Sublime Porte
 - **La Meute** (neutre) — races : Hommes-Loups, Hommes-Ours, Hommes-Félins, Centaures, Mimis, Hommes-Chiens, Hommes-Renards, Hommes-Cerfs, Hommes-Singes, Hommes-Poissons, Hommes-Oiseaux, Insectes — clans : Les Seigneurs Fauves, Les Enfants de la Lune, Le Pacte des Griffes, La Harde Sauvage, La Forêt Enchantée
 - **Les Primordiaux** (neutre) — races : Élémentaire, Ondins, Sirènes, Léviathans, Cristallins, Troglodytes, Bêtes Chtoniennes, Salamandres, Sylphes, Néphélides — clans : La Colère des Flammes, Le Socle du Monde, La Vague Sans Fin, Le Souffle des Cimes
-- **Mercenaires** (spéciale) — races : Ogres, Dragons, Chiens, Phoenix, Anges, Ours, Loups, Fauves, Éléphants, Potions
+- **Mercenaires** (spéciale) — races : Ogres, Dragons, Chiens, Phoenix, Anges, Ours, Loups, Fauves, Éléphants
+- **Universel** (sans faction ni alignement ; actions et objets seulement) — familles : Potions
 - **La Nécropole** (maléfique) — races : Squelettes, Zombies, Ghoules, Spectres, Vampires, Lich, Banshees, Homuncules de Sang, Gargouilles, Dhampirs, Chiroptères, Momies, Chimères nécrotiques, Vermines mortuaires, Poltergeists, Dullahans, Sluaghs — clans : Les Rangs Silencieux, Le Voile Hurlant, La Cour Écarlate, Le Cénacle Nécromant
 - **Les Légions du Chaos** (maléfique) — races : Elfes Corrompus, Araignées Géantes, Démons, Rejetons du Néant, Bêtes Abyssales, Orcs, Gobelins, Trolls, Wargs, Guerriers du Chaos — clans : Les Cohortes Sanglantes, Les Princes des Abîmes, La Forêt Maudite, La Garde Noire
 
@@ -1411,6 +1413,7 @@ Réglés par l'équipe du jeu (ils peuvent changer) :
 - La collection se compose de quatre rubriques : les cartes, les héros, les dos de cartes et les plateaux.
 - À l'inscription, le joueur choisit une faction et en reçoit gratuitement toutes les cartes communes ; ce choix est définitif.
 - Les cartes communes de la faction neutre, les Mercenaires, appartiennent à tous les joueurs.
+- Les cartes communes Universel (sans faction) appartiennent elles aussi à tous les joueurs ; les autres raretés s'obtiennent carte par carte.
 - Les cartes de rareté supérieure à Commune ne s'obtiennent qu'à l'unité : aux enchères, à la forge d'essence, ou par un don de l'équipe du jeu.
 - Une carte acquise personnellement reste utilisable quelles que soient sa rareté et sa faction, même si le joueur n'a pas débloqué cette faction.
 - Une carte en édition limitée existe en un nombre fixe d'exemplaires numérotés, d'autant plus petit que la rareté est élevée ; chaque exemplaire n'a qu'un seul propriétaire.

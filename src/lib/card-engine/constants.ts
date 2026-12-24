@@ -788,7 +788,7 @@ export const FACTIONS: Record<string, {
   Mercenaires: {
     displayName: "Mercenaires",
     color: "#8B8B00", accent: "#D4D400", emoji: "💰", bg: "#1a1a08", alignment: "spéciale",
-    races: ["Ogres", "Dragons", "Chiens", "Phoenix", "Anges", "Ours", "Loups", "Fauves", "Éléphants", "Potions"],
+    races: ["Ogres", "Dragons", "Chiens", "Phoenix", "Anges", "Ours", "Loups", "Fauves", "Éléphants"],
     statWeights: { atk: 1.05, def: 1.05 },
     guaranteedKeywords: [],
     likelyKeywords: { "Traque": 0.40, "Première Frappe": 0.40, "Précision": 0.35, "Esquive": 0.30, "Gloire +X/+Y": 0.30, "Bouclier": 0.25, "Fureur": 0.25, "Vol": 0.15,
@@ -804,10 +804,27 @@ export const FACTIONS: Record<string, {
       "Ours": { statWeights: { atk: 1.20, def: 1.25 }, likelyKeywords: { "Provocation": 0.55, "Gloire +X/+Y": 0.50, "Résistance X": 0.45, "Fureur": 0.40, "Régénération X": 0.35, "Lycanthropie X": 0.45 } },
       "Loups": { statWeights: { atk: 1.15, def: 0.90 }, likelyKeywords: { "Traque": 0.60, "Raid": 0.55, "Instinct de meute X": 0.50, "Esquive": 0.40, "Gloire +X/+Y": 0.35, "Lycanthropie X": 0.45 } },
       "Fauves": { statWeights: { atk: 1.20, def: 0.95 }, likelyKeywords: { "Traque": 0.65, "Esquive": 0.55, "Première Frappe": 0.50, "Précision": 0.45, "Bravoure": 0.40, "Gloire +X/+Y": 0.35, "Raid": 0.30, "Invisible": 0.25 } },
+    },
+  },
+  // UNIVERSEL (2026-12-24) : pas une faction mais un RÉSERVOIR sans faction —
+  // actions et objets seulement, jamais d'unité — que tout deck peut utiliser,
+  // sans quota ni alignement (cf. FACTION_UNIVERSELLE, estFactionTransverse).
+  // Entrée de FACTIONS pour hériter de la forge, de la validation, des viviers
+  // et de l'affichage ; alignement « spéciale » pour rester hors des pages de
+  // factions, de l'inscription et de la boutique, comme les Mercenaires.
+  Universel: {
+    displayName: "Universel",
+    color: "#5d6d7e", accent: "#d5dde5", emoji: "⚗️", bg: "#12161b", alignment: "spéciale",
+    races: ["Potions"],
+    statWeights: { atk: 1, def: 1 },
+    guaranteedKeywords: [],
+    likelyKeywords: {},
+    forbiddenKeywords: ["Commandement X", "Loyauté", "Domination X", "Corruption X"],
+    description: "Objets et potions sans allégeance : tout deck peut y puiser.",
+    raceProfiles: {
       // Potions (2026-12-19) : la seule race d'ACTIONS. Chaque carte est l'effet
       // d'une potion magique — on ne la génère jamais en Unité (cf.
       // RACES_ACTIONS_SEULEMENT), d'où ni `statWeights` ni `likelyKeywords`.
-      // Hors quota Mercenaires (cf. RACES_HORS_QUOTA_MERCENAIRES).
       //
       // Quatre registres : le soin (Guérison, Bénédiction, Renforcement), le
       // poison et les maléfices (Affaiblissement, Peste, Poison, Malédiction),
@@ -1070,7 +1087,7 @@ export function getRacesForFaction(factionId: string | null | undefined): string
  *  jamais être créée depuis l'éditeur (« Chiens », déclarée mais portée par
  *  zéro carte, restait invisible). Sans faction, on retombe sur toutes les races. */
 export function getAssignableRaces(factionId: string | null | undefined): string[] {
-  const neutral = FACTIONS["Mercenaires"]?.races ?? [];
+  const neutral = FACTIONS_TRANSVERSES.flatMap((f) => FACTIONS[f]?.races ?? []);
   if (!factionId || !FACTIONS[factionId]) return getAllRaces();
   return [...new Set([...(FACTIONS[factionId]?.races ?? []), ...neutral, ...RACES_TRANSVERSES, ...RACES_SANS_FACTION])];
 }
@@ -1087,15 +1104,22 @@ export const RACES_SANS_FACTION: readonly string[] = ["Bâtiments"];
  *  reste libre : un auteur peut poser la race à la main sur un autre type. */
 export const RACES_ACTIONS_SEULEMENT: readonly string[] = ["Potions"];
 
-/** Races de Mercenaires qui ne comptent PAS dans la limite de Mercenaires par
- *  deck. Potions (2026-12-19), sur décision de l'auteur. */
-export const RACES_HORS_QUOTA_MERCENAIRES: readonly string[] = ["Potions"];
+/** La carte compte-t-elle dans la limite de Mercenaires du deck ? */
+export function compteCommeMercenaire(card: { faction?: string | null }): boolean {
+  return card.faction === "Mercenaires";
+}
 
-/** La carte compte-t-elle dans la limite de Mercenaires du deck ? Une carte
- *  bi-race est hors quota dès que l'une de ses races l'est. */
-export function compteCommeMercenaire(card: { faction?: string | null; race?: string | null; race2?: string | null }): boolean {
-  if (card.faction !== "Mercenaires") return false;
-  return ![card.race, card.race2].some((r) => !!r && RACES_HORS_QUOTA_MERCENAIRES.includes(r));
+/** UNIVERSEL : le réservoir sans faction (actions et objets), jouable par tout
+ *  deck sans quota ni alignement. */
+export const FACTION_UNIVERSELLE = "Universel";
+
+/** Factions TRANSVERSES : elles ne sont la faction d'aucun deck ni d'aucun
+ *  héros, ne s'achètent pas, et leurs cartes s'ajoutent à n'importe quel deck.
+ *  Mercenaires (4 par deck, alignement par carte) et Universel (sans limite ni
+ *  alignement). */
+export const FACTIONS_TRANSVERSES: readonly string[] = ["Mercenaires", FACTION_UNIVERSELLE];
+export function estFactionTransverse(faction: string | null | undefined): boolean {
+  return !!faction && FACTIONS_TRANSVERSES.includes(faction);
 }
 
 /** TOUTES les races connues : celles des factions, plus les races sans faction.
@@ -1274,6 +1298,7 @@ export function getEffectiveAlignment(
   if (!card.faction) return null;
   const fac = FACTIONS[card.faction];
   if (!fac) return null;
+  if (card.faction === FACTION_UNIVERSELLE) return null;
   if (fac.alignment === "spéciale") {
     // Mercenaires : l'alignement effectif est porté par le champ card.
     if (card.card_alignment && card.card_alignment !== "spéciale") {
@@ -1296,6 +1321,8 @@ export function alignementAEnregistrer(
   faction: string | null | undefined,
   choisi: string | null | undefined,
 ): string | null {
+  // Universel : jamais d'alignement — ses cartes entrent dans tout deck.
+  if (faction === FACTION_UNIVERSELLE) return null;
   const fac = faction ? FACTIONS[faction] : undefined;
   if (fac && fac.alignment !== "spéciale") return fac.alignment;
   const valide = choisi === "bon" || choisi === "neutre" || choisi === "maléfique";

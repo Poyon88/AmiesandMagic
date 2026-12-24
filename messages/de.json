@@ -604,6 +604,10 @@
         "label": "Reinheit +X/+Y",
         "desc": "Solange euer Friedhof leer ist, erhält sie +X ATK und +Y LP."
       },
+      "positionnement": {
+        "label": "Positionierung +X/+Y",
+        "desc": "Solange sich diese Einheit {position} deines Spielfelds befindet, erhält sie +X ANG und +Y LP."
+      },
       "seuil_sacrificiel": {
         "label": "Opferschwelle +X/+Y",
         "desc": "Solange dein Deck 25 Karten oder weniger enthält, erhält diese Einheit +X ATK und +Y LP."
@@ -615,10 +619,6 @@
       "tuteur": {
         "label": "Tutor",
         "desc": "Fügt die bei der Erstellung bestimmten Karten deiner Hand hinzu (dieselbe Karte kann mehrfach bestimmt werden)."
-      },
-      "positionnement": {
-        "label": "Positionierung +X/+Y",
-        "desc": "Solange sich diese Einheit {position} deines Spielfelds befindet, erhält sie +X ANG und +Y LP."
       }
     },
     "spell_keywords": {
@@ -1347,6 +1347,10 @@
       "Elfes Noirs": {
         "displayName": "Die Legionen des Chaos",
         "description": "Alle Mächte des Chaos vereint: geordnete Horde, dämonischer Hof, Giftverseuchte und gefallene Elite."
+      },
+      "Universel": {
+        "displayName": "Universell",
+        "description": "Gegenstände und Tränke ohne Zugehörigkeit: Jedes Deck kann sie nutzen."
       }
     },
     "rarities": {
@@ -2238,9 +2242,14 @@
       "Élémentaires": "der Urwesen",
       "Mercenaires": "der Söldner",
       "Morts-Vivants": "der Nekropole",
-      "Elfes Noirs": "der Chaos-Legionen"
+      "Elfes Noirs": "der Chaos-Legionen",
+      "Universel": "des universellen Reservoirs"
     },
     "markers": {
+      "position": "an ihrem Platz",
+      "position_gauche": "ganz links",
+      "position_droite": "ganz rechts",
+      "position_centre": "in der Mitte",
       "race": "die Kreatur der gewählten Rasse",
       "race_bare": "gleicher Rasse",
       "race_de": "gleicher Rasse",
@@ -2281,11 +2290,7 @@
       "forge_cout_libre": "",
       "forge_cout_max": " mit Kosten von höchstens X",
       "forge_cout_range": " mit Kosten von {n} bis X",
-      "forge_cout_min": " mit Kosten von mindestens {n}",
-      "position": "an ihrem Platz",
-      "position_gauche": "ganz links",
-      "position_droite": "ganz rechts",
-      "position_centre": "in der Mitte"
+      "forge_cout_min": " mit Kosten von mindestens {n}"
     },
     "sets": {
       "1": "Basis-Set"
@@ -2382,6 +2387,7 @@
         "silence": "Entfernt alle Schlüsselwörter von {cibles}, einschließlich Gegenstände, und setzt deren Werte auf den Ausgangswert zurück.",
         "guerison": "Stellt allen anderen verbündeten Einheiten und deinem Helden X LP wieder her.",
         "purete": "Solange euer Friedhof leer ist, erhalten alle anderen verbündeten Einheiten +X ATK und +Y LP.",
+        "positionnement": "Solange sich diese Einheit {position} deines Spielfelds befindet, erhalten alle anderen verbündeten Einheiten +X ANG und +Y LP.",
         "force_des_ancetres": "Solange euer Friedhof 7 oder mehr Kreaturen enthält, erhalten alle anderen verbündeten Einheiten +X ATK und +Y LP.",
         "seuil_sacrificiel": "Solange euer Deck 25 Karten oder weniger enthält, erhalten alle anderen verbündeten Einheiten +X ATK und +Y LP.",
         "renforcement": "Gibt allen anderen verbündeten Einheiten dauerhaft +X ATK und +Y LP.",
@@ -2392,8 +2398,7 @@
         "usurpation_soi": "Erhält dauerhaft +X ANG und +Y LP für jede gegnerische Karte, die Ihr gespielt habt.",
         "silence_soi": "Verliert alle Schlüsselwörter, und ihre Werte kehren auf den Ausgangswert zurück.",
         "guerison_soi": "Stellt X LP wieder her.",
-        "tactique_soi": "Erhält X zufällige Fähigkeiten von Kreaturen mit gleichen Kosten.",
-        "positionnement": "Solange sich diese Einheit {position} deines Spielfelds befindet, erhalten alle anderen verbündeten Einheiten +X ANG und +Y LP."
+        "tactique_soi": "Erhält X zufällige Fähigkeiten von Kreaturen mit gleichen Kosten."
       },
       "cibles": {
         "all_enemies": "alle feindlichen Einheiten",
@@ -3439,6 +3444,23 @@
     "espionnage_voir": "{count, plural, one {Ausspionierte Karte ansehen} other {Die # ausspionierten Karten ansehen}}",
     "espionnage_cachees": "{count, plural, one {# Karte bleibt verdeckt} other {# Karten bleiben verdeckt}}",
     "espionnage_revelee_title": "Dein Gegner sieht diese Karte (Spionage)",
+    "solo_entree": "Gegen den Computer spielen",
+    "solo_eyebrow": "Training",
+    "solo_titre": "Gegen den Computer",
+    "solo_sous_titre": "Teste ein Deck, ohne auf einen Gegner zu warten.",
+    "solo_choisir_adversaire": "Gegner wählen",
+    "solo_au_hasard": "Zufällig",
+    "solo_lancer": "Partie starten",
+    "solo_sans_enjeu": "Trainingspartie: kein Timer, keine Belohnung.",
+    "solo_aucun_adversaire": "Derzeit ist kein Gegner verfügbar.",
+    "solo_partie_en_cours": "Laufende Partie gegen {deck}",
+    "solo_reprendre": "Fortsetzen",
+    "solo_abandonner": "Aufgeben",
+    "solo_retour": "Zurück zum Online-Spiel",
+    "solo_adversaire": "Computer · {deck}",
+    "solo_rejouer": "Nochmal spielen",
+    "solo_changer": "Gegner wechseln",
+    "solo_erreur": "Diese Partie kann nicht gestartet werden.",
     "history_title": "Letzte Aktionen",
     "history_hero_friendly": "euer Held",
     "history_hero_enemy": "der gegnerische Held",
@@ -3554,24 +3576,7 @@
     "turn_banner_mine": "Du bist am Zug",
     "turn_banner_theirs": "Gegnerischer Zug",
     "end_victory": "Sieg",
-    "end_defeat": "Niederlage",
-    "solo_entree": "Gegen den Computer spielen",
-    "solo_eyebrow": "Training",
-    "solo_titre": "Gegen den Computer",
-    "solo_sous_titre": "Teste ein Deck, ohne auf einen Gegner zu warten.",
-    "solo_choisir_adversaire": "Gegner wählen",
-    "solo_au_hasard": "Zufällig",
-    "solo_lancer": "Partie starten",
-    "solo_sans_enjeu": "Trainingspartie: kein Timer, keine Belohnung.",
-    "solo_aucun_adversaire": "Derzeit ist kein Gegner verfügbar.",
-    "solo_partie_en_cours": "Laufende Partie gegen {deck}",
-    "solo_reprendre": "Fortsetzen",
-    "solo_abandonner": "Aufgeben",
-    "solo_retour": "Zurück zum Online-Spiel",
-    "solo_adversaire": "Computer · {deck}",
-    "solo_rejouer": "Nochmal spielen",
-    "solo_changer": "Gegner wechseln",
-    "solo_erreur": "Diese Partie kann nicht gestartet werden."
+    "end_defeat": "Niederlage"
   },
   "tutorial": {
     "page_eyebrow": "Lerne die Kunst des Duells",

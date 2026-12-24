@@ -5,7 +5,7 @@
 // la moindre différence d'ordre entre deux clients désynchroniserait les
 // tirages en ligne. Ici tout part d'un catalogue déjà en mémoire. Si la règle de
 // la page change, la reporter ici (test : match-pools.test.ts).
-import { FACTIONS } from "@/lib/card-engine/constants";
+import { FACTIONS, FACTION_UNIVERSELLE } from "@/lib/card-engine/constants";
 import { tirables } from "@/lib/game/deck-rules";
 import { isManaSpark } from "@/lib/game/mana-spark";
 import { designatedCardIds } from "@/lib/game/tuteur";
@@ -21,6 +21,7 @@ export interface Viviers { factionCardPool: Card[]; allSpellsPool: Card[]; mutat
 export function factionsDuMatch(decks: { card: Card }[][]): Set<string> {
   const deckFactions = new Set(decks.flat().map((c) => c.card.faction).filter(Boolean) as string[]);
   deckFactions.add("Mercenaires");
+  deckFactions.add(FACTION_UNIVERSELLE);
   const alignements = new Set<string>();
   for (const f of deckFactions) {
     const al = FACTIONS[f]?.alignment;

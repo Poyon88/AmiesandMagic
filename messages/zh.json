@@ -604,6 +604,10 @@
         "label": "纯净 +X/+Y",
         "desc": "只要你的墓地为空，获得+X攻击力和+Y生命值。"
       },
+      "positionnement": {
+        "label": "站位 +X/+Y",
+        "desc": "只要该单位位于你的战场{position},便获得+X攻击力和+Y生命值。"
+      },
       "seuil_sacrificiel": {
         "label": "牺牲阈值 +X/+Y",
         "desc": "只要你的牌库中有25张或更少的牌，便获得+X攻击力和+Y生命值。"
@@ -615,10 +619,6 @@
       "tuteur": {
         "label": "导师",
         "desc": "将创建时指定的牌加入你的手牌（同一张牌可指定多次）。"
-      },
-      "positionnement": {
-        "label": "站位 +X/+Y",
-        "desc": "只要该单位位于你的战场{position},便获得+X攻击力和+Y生命值。"
       }
     },
     "spell_keywords": {
@@ -1347,6 +1347,10 @@
       "Elfes Noirs": {
         "displayName": "混沌军团",
         "description": "混沌诸力合而为一：组织化的兽群、恶魔宫廷、毒化堕落者与堕落精英。"
+      },
+      "Universel": {
+        "displayName": "通用",
+        "description": "无阵营归属的物品与药水:任何牌组都可使用。"
       }
     },
     "rarities": {
@@ -2238,9 +2242,14 @@
       "Élémentaires": "元初者",
       "Mercenaires": "佣兵团",
       "Morts-Vivants": "死城",
-      "Elfes Noirs": "混沌军团的"
+      "Elfes Noirs": "混沌军团的",
+      "Universel": "通用牌池的"
     },
     "markers": {
+      "position": "在其所在位置",
+      "position_gauche": "最左侧",
+      "position_droite": "最右侧",
+      "position_centre": "中央",
       "race": "所选种族的生物",
       "race_bare": "同种族",
       "race_de": "同种族的",
@@ -2281,11 +2290,7 @@
       "forge_cout_libre": "",
       "forge_cout_max": "，费用至多为X",
       "forge_cout_range": "，费用为{n}到X",
-      "forge_cout_min": "，费用至少为{n}",
-      "position": "在其所在位置",
-      "position_gauche": "最左侧",
-      "position_droite": "最右侧",
-      "position_centre": "中央"
+      "forge_cout_min": "，费用至少为{n}"
     },
     "sets": {
       "1": "基础系列"
@@ -2382,6 +2387,7 @@
         "silence": "移除{cibles}的所有关键词(包括物品),并将其属性恢复为原始值。",
         "guerison": "为所有其他友方单位和你的英雄恢复 X 点生命值。",
         "purete": "只要你的墓地为空，所有其他友方单位获得+X攻击力和+Y生命值。",
+        "positionnement": "只要该单位位于你的战场{position},所有其他友方单位便获得+X攻击力和+Y生命值。",
         "force_des_ancetres": "只要你的墓地中有7个或更多生物，所有其他友方单位获得+X攻击力和+Y生命值。",
         "seuil_sacrificiel": "只要你的牌库中有25张或更少的牌，所有其他友方单位获得+X攻击力和+Y生命值。",
         "renforcement": "永久给予所有其他友方单位 +X 攻击力和 +Y 生命值。",
@@ -2392,8 +2398,7 @@
         "usurpation_soi": "你每打出过一张对手的牌，永久获得 +X 攻击力和 +Y 生命值。",
         "silence_soi": "失去所有关键词,属性恢复为原始值。",
         "guerison_soi": "恢复 X 点生命值。",
-        "tactique_soi": "随机获得 X 项同费用生物的能力。",
-        "positionnement": "只要该单位位于你的战场{position},所有其他友方单位便获得+X攻击力和+Y生命值。"
+        "tactique_soi": "随机获得 X 项同费用生物的能力。"
       },
       "cibles": {
         "all_enemies": "所有敌方单位",
@@ -3439,6 +3444,23 @@
     "espionnage_voir": "{count, plural, other {查看 # 张已侦察的牌}}",
     "espionnage_cachees": "{count, plural, other {# 张牌仍未揭示}}",
     "espionnage_revelee_title": "对手能看到这张牌（侦察）",
+    "solo_entree": "对战电脑",
+    "solo_eyebrow": "训练",
+    "solo_titre": "对战电脑",
+    "solo_sous_titre": "无需等待对手,即可测试你的牌组。",
+    "solo_choisir_adversaire": "选择对手",
+    "solo_au_hasard": "随机",
+    "solo_lancer": "开始对局",
+    "solo_sans_enjeu": "训练对局:无计时,无奖励。",
+    "solo_aucun_adversaire": "目前没有可用的对手。",
+    "solo_partie_en_cours": "正在对战 {deck}",
+    "solo_reprendre": "继续",
+    "solo_abandonner": "放弃",
+    "solo_retour": "返回在线游戏",
+    "solo_adversaire": "电脑 · {deck}",
+    "solo_rejouer": "再来一局",
+    "solo_changer": "更换对手",
+    "solo_erreur": "无法开始这局游戏。",
     "history_title": "最近动作",
     "history_hero_friendly": "你的英雄",
     "history_hero_enemy": "敌方英雄",
@@ -3554,24 +3576,7 @@
     "turn_banner_mine": "轮到你了",
     "turn_banner_theirs": "对手回合",
     "end_victory": "胜利",
-    "end_defeat": "失败",
-    "solo_entree": "对战电脑",
-    "solo_eyebrow": "训练",
-    "solo_titre": "对战电脑",
-    "solo_sous_titre": "无需等待对手,即可测试你的牌组。",
-    "solo_choisir_adversaire": "选择对手",
-    "solo_au_hasard": "随机",
-    "solo_lancer": "开始对局",
-    "solo_sans_enjeu": "训练对局:无计时,无奖励。",
-    "solo_aucun_adversaire": "目前没有可用的对手。",
-    "solo_partie_en_cours": "正在对战 {deck}",
-    "solo_reprendre": "继续",
-    "solo_abandonner": "放弃",
-    "solo_retour": "返回在线游戏",
-    "solo_adversaire": "电脑 · {deck}",
-    "solo_rejouer": "再来一局",
-    "solo_changer": "更换对手",
-    "solo_erreur": "无法开始这局游戏。"
+    "end_defeat": "失败"
   },
   "tutorial": {
     "page_eyebrow": "学习决斗之道",

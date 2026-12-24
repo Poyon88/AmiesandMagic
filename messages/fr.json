@@ -1340,6 +1340,10 @@
         "displayName": "Mercenaires",
         "description": "Soldats de fortune sans allégeance. Polyvalents et disponibles pour tous les decks."
       },
+      "Universel": {
+        "displayName": "Universel",
+        "description": "Objets et potions sans allégeance : tout deck peut y puiser."
+      },
       "Morts-Vivants": {
         "displayName": "La Nécropole",
         "description": "Insatiables et corrompus : résurrection, drain de vie et magie du cimetière."
@@ -2237,6 +2241,7 @@
       "Hommes-Bêtes": "de la Meute",
       "Élémentaires": "des Primordiaux",
       "Mercenaires": "des Mercenaires",
+      "Universel": "du réservoir Universel",
       "Morts-Vivants": "de la Nécropole",
       "Elfes Noirs": "des Légions du Chaos"
     },

@@ -604,6 +604,10 @@
         "label": "純粋 +X/+Y",
         "desc": "自分の墓地が空である限り、+X ATKと+Y HPを得る。"
       },
+      "positionnement": {
+        "label": "配置 +X/+Y",
+        "desc": "このユニットが自分の盤面の{position}にいる間、攻撃力+X、体力+Yを得る。"
+      },
       "seuil_sacrificiel": {
         "label": "犠牲の閾値 +X/+Y",
         "desc": "自分のデッキが25枚以下である限り、+X ATKと+Y PVを得る。"
@@ -615,10 +619,6 @@
       "tuteur": {
         "label": "チューター",
         "desc": "作成時に指定したカードを手札に加える（同じカードを複数回指定できる）。"
-      },
-      "positionnement": {
-        "label": "配置 +X/+Y",
-        "desc": "このユニットが自分の盤面の{position}にいる間、攻撃力+X、体力+Yを得る。"
       }
     },
     "spell_keywords": {
@@ -1347,6 +1347,10 @@
       "Elfes Noirs": {
         "displayName": "混沌軍団",
         "description": "混沌のあらゆる力が結集：組織化された大群、悪魔の宮廷、毒に侵された者、そして堕落したエリート。"
+      },
+      "Universel": {
+        "displayName": "ユニバーサル",
+        "description": "どの陣営にも属さないアイテムとポーション。あらゆるデッキで使用できる。"
       }
     },
     "rarities": {
@@ -2238,9 +2242,14 @@
       "Élémentaires": "原初の者たち",
       "Mercenaires": "傭兵団",
       "Morts-Vivants": "ネクロポリス",
-      "Elfes Noirs": "カオス軍団"
+      "Elfes Noirs": "カオス軍団",
+      "Universel": "ユニバーサルのプール"
     },
     "markers": {
+      "position": "その位置",
+      "position_gauche": "最も左",
+      "position_droite": "最も右",
+      "position_centre": "中央",
       "race": "選ばれた種族のクリーチャー",
       "race_bare": "同じ種族の",
       "race_de": "同じ種族の",
@@ -2281,11 +2290,7 @@
       "forge_cout_libre": "",
       "forge_cout_max": "（コストX以下）",
       "forge_cout_range": "（コスト{n}~X）",
-      "forge_cout_min": "（コスト{n}以上）",
-      "position": "その位置",
-      "position_gauche": "最も左",
-      "position_droite": "最も右",
-      "position_centre": "中央"
+      "forge_cout_min": "（コスト{n}以上）"
     },
     "sets": {
       "1": "基本セット"
@@ -2382,6 +2387,7 @@
         "silence": "アイテムを含む{cibles}からすべてのキーワードを取り除き、ステータスを元の値に戻す。",
         "guerison": "他のすべての味方ユニットと自分のヒーローのHPをX回復する。",
         "purete": "自分の墓地が空である限り、他のすべての味方ユニットは+X ATKと+Y HPを得る。",
+        "positionnement": "このユニットが自分の盤面の{position}にいる間、他のすべての味方ユニットは攻撃力+X、体力+Yを得る。",
         "force_des_ancetres": "自分の墓地にクリーチャーが7体以上ある限り、他のすべての味方ユニットは+X ATKと+Y HPを得る。",
         "seuil_sacrificiel": "自分のデッキが25枚以下である限り、他のすべての味方ユニットは+X ATKと+Y HPを得る。",
         "renforcement": "他のすべての味方ユニットに、ATK+XとHP+Yを永続的に与える。",
@@ -2392,8 +2398,7 @@
         "usurpation_soi": "あなたがプレイした相手のカード1枚につき、永続的に+X ATKと+Y HPを得る。",
         "silence_soi": "すべてのキーワードを失い、ステータスが元の値に戻る。",
         "guerison_soi": "HPをX回復する。",
-        "tactique_soi": "同じコストのクリーチャーの能力からランダムにX個を得る。",
-        "positionnement": "このユニットが自分の盤面の{position}にいる間、他のすべての味方ユニットは攻撃力+X、体力+Yを得る。"
+        "tactique_soi": "同じコストのクリーチャーの能力からランダムにX個を得る。"
       },
       "cibles": {
         "all_enemies": "すべての敵ユニット",
@@ -3439,6 +3444,23 @@
     "espionnage_voir": "{count, plural, other {諜報したカード#枚を見る}}",
     "espionnage_cachees": "{count, plural, other {#枚のカードは非公開のまま}}",
     "espionnage_revelee_title": "相手はこのカードを見ています（諜報）",
+    "solo_entree": "コンピューターと対戦",
+    "solo_eyebrow": "トレーニング",
+    "solo_titre": "コンピューター戦",
+    "solo_sous_titre": "対戦相手を待たずにデッキを試せます。",
+    "solo_choisir_adversaire": "対戦相手を選ぶ",
+    "solo_au_hasard": "ランダム",
+    "solo_lancer": "対戦開始",
+    "solo_sans_enjeu": "トレーニング対戦:制限時間も報酬もありません。",
+    "solo_aucun_adversaire": "現在、対戦可能な相手がいません。",
+    "solo_partie_en_cours": "{deck}との対戦中",
+    "solo_reprendre": "再開",
+    "solo_abandonner": "放棄",
+    "solo_retour": "オンライン対戦に戻る",
+    "solo_adversaire": "コンピューター · {deck}",
+    "solo_rejouer": "もう一度",
+    "solo_changer": "対戦相手を変更",
+    "solo_erreur": "この対戦を開始できません。",
     "history_title": "最近のアクション",
     "history_hero_friendly": "あなたのヒーロー",
     "history_hero_enemy": "敵のヒーロー",
@@ -3554,24 +3576,7 @@
     "turn_banner_mine": "あなたのターン",
     "turn_banner_theirs": "相手のターン",
     "end_victory": "勝利",
-    "end_defeat": "敗北",
-    "solo_entree": "コンピューターと対戦",
-    "solo_eyebrow": "トレーニング",
-    "solo_titre": "コンピューター戦",
-    "solo_sous_titre": "対戦相手を待たずにデッキを試せます。",
-    "solo_choisir_adversaire": "対戦相手を選ぶ",
-    "solo_au_hasard": "ランダム",
-    "solo_lancer": "対戦開始",
-    "solo_sans_enjeu": "トレーニング対戦:制限時間も報酬もありません。",
-    "solo_aucun_adversaire": "現在、対戦可能な相手がいません。",
-    "solo_partie_en_cours": "{deck}との対戦中",
-    "solo_reprendre": "再開",
-    "solo_abandonner": "放棄",
-    "solo_retour": "オンライン対戦に戻る",
-    "solo_adversaire": "コンピューター · {deck}",
-    "solo_rejouer": "もう一度",
-    "solo_changer": "対戦相手を変更",
-    "solo_erreur": "この対戦を開始できません。"
+    "end_defeat": "敗北"
   },
   "tutorial": {
     "page_eyebrow": "決闘の極意を学べ",

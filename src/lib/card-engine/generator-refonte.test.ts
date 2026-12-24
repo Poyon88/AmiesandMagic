@@ -51,8 +51,8 @@ describe("cohérence des données FACTIONS", () => {
     }
   });
 
-  it("compte 10 factions", () => {
-    expect(Object.keys(FACTIONS)).toHaveLength(10);
+  it("compte 10 factions, plus le réservoir Universel", () => {
+    expect(Object.keys(FACTIONS)).toHaveLength(11);
   });
 });
 

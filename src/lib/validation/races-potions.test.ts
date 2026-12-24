@@ -1,6 +1,7 @@
-// Race Potions (2026-12-19) : une race de Mercenaires faite d'ACTIONS — chaque
-// carte symbolise l'effet d'une potion magique. Race libre (Mercenaires n'a pas
-// de clan), générée seulement en Action, et hors quota Mercenaires du deck.
+// Race Potions (2026-12-19) : une race faite d'ACTIONS — chaque carte symbolise
+// l'effet d'une potion magique. D'abord rangée chez les Mercenaires (hors
+// quota), elle appartient depuis le 2026-12-24 au réservoir UNIVERSEL : sans
+// faction, sans clan, générée seulement en Action.
 import { describe, expect, it } from "vitest";
 import {
   FACTIONS,
@@ -20,25 +21,26 @@ import { validateRace } from "./faction-clan";
 import fr from "../../../messages/fr.json";
 import en from "../../../messages/en.json";
 
-const merc = () => FACTIONS["Mercenaires"];
+const merc = () => FACTIONS["Universel"];
 const profil = () => merc().raceProfiles?.["Potions"] ?? {};
 const nom = (id: string) => ABILITIES[id]?.creature?.label ?? ABILITIES[id]?.label ?? "";
 
 const lot = (over: Partial<CardBrief> = {}) => sanitizeBrief({
-  count: 120, faction: "Mercenaires", races: ["Potions"], types: { "Unité": 1, "Action": 1 },
+  count: 120, faction: "Universel", races: ["Potions"], types: { "Unité": 1, "Action": 1 },
   rarities: { Commune: 2, "Peu Commune": 1, Rare: 1, "Épique": 1 }, abilities: [], triggers: [], additionalCosts: [],
   gender: { M: 50, F: 50, O: 0 }, ...over,
 }).brief;
 
 describe("rattachement", () => {
-  it("appartient aux Mercenaires, sans clan", () => {
+  it("appartient à Universel, sans clan, et plus aux Mercenaires", () => {
     expect(merc().races).toContain("Potions");
-    expect(getFactionForRace("Potions")).toBe("Mercenaires");
-    expect(getClanNamesForRace("Mercenaires", "Potions")).toEqual([]);
+    expect(FACTIONS["Mercenaires"].races).not.toContain("Potions");
+    expect(getFactionForRace("Potions")).toBe("Universel");
+    expect(getClanNamesForRace("Universel", "Potions")).toEqual([]);
   });
 
   it("passe la validation serveur, y compris hors de sa faction (pool neutre)", () => {
-    expect(validateRace("Potions", "Mercenaires")).toEqual({ ok: true, race: "Potions" });
+    expect(validateRace("Potions", "Universel")).toEqual({ ok: true, race: "Potions" });
     expect(validateRace("Potions", "Elfes")).toEqual({ ok: true, race: "Potions" });
   });
 
@@ -114,16 +116,16 @@ describe("une race d'actions", () => {
   });
 });
 
-describe("hors quota Mercenaires", () => {
-  it("une Potion ne compte pas, les autres Mercenaires si", () => {
-    expect(compteCommeMercenaire({ faction: "Mercenaires", race: "Potions" })).toBe(false);
-    expect(compteCommeMercenaire({ faction: "Mercenaires", race: "Dragons", race2: "Potions" })).toBe(false);
-    expect(compteCommeMercenaire({ faction: "Mercenaires", race: "Dragons" })).toBe(true);
-    expect(compteCommeMercenaire({ faction: "Mercenaires", race: null })).toBe(true);
-    expect(compteCommeMercenaire({ faction: "Elfes", race: "Elfes" })).toBe(false);
+describe("quota Mercenaires", () => {
+  it("une Potion Universel ne compte pas ; tout Mercenaire compte, sans exception de race", () => {
+    expect(compteCommeMercenaire({ faction: "Universel" })).toBe(false);
+    expect(compteCommeMercenaire({ faction: "Mercenaires" })).toBe(true);
+    expect(compteCommeMercenaire({ faction: "Elfes" })).toBe(false);
   });
 
-  it("le livret le dit", () => {
-    expect(decksEtFormats.texte(contexteCourant())).toMatch(/race Potions sont des Mercenaires mais ne comptent pas dans cette limite/);
+  it("le livret range les Potions dans Universel, sans limite de nombre", () => {
+    const texte = decksEtFormats.texte(contexteCourant());
+    expect(texte).toMatch(/Universel.*Potions.*sans limite de nombre/);
+    expect(texte).not.toMatch(/ne comptent pas dans cette limite/);
   });
 });

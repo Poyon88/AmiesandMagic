@@ -1,5 +1,6 @@
 import { isCardOwned, type OwnershipContext } from "./collection";
 import type { Card } from "./types";
+import { estFactionTransverse } from "@/lib/card-engine/constants";
 
 /**
  * Ce qui manque à un deck pour être jouable.
@@ -39,7 +40,8 @@ export function deckPlayability(
     missingCount++;
     // Une carte sans faction ne se rachète pas en boutique : on la compte comme
     // manquante mais on ne promet pas un rachat qui n'existe pas.
-    if (card.faction) factions.add(card.faction);
+    // Idem Mercenaires et Universel : aucune faction à racheter.
+    if (card.faction && !estFactionTransverse(card.faction)) factions.add(card.faction);
   }
 
   return {

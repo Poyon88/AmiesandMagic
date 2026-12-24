@@ -577,7 +577,8 @@ function BeginnerGuide() {
         <Bullets items={[
           <>Une <Hi>seule faction</Hi> principale par deck.</>,
           <>Un <Hi>seul clan</Hi> : c'est lui qui définit votre style de jeu.</>,
-          <>Jusqu'à <Hi>4 cartes Mercenaires</Hi> (sans clan ni allégeance, elles s'ajoutent à n'importe quel deck). Les <Hi>Potions</Hi> n'entrent pas dans ce compte.</>,
+          <>Jusqu'à <Hi>4 cartes Mercenaires</Hi> (sans clan ni allégeance, elles s'ajoutent à n'importe quel deck).</>,
+          <>Les cartes <Hi>Universel</Hi> (actions et objets sans faction, comme les Potions) entrent dans n'importe quel deck, <Hi>sans limite de nombre</Hi>.</>,
           <>Répartition par rareté : <Hi>2 Légendaires, 4 Épiques, 6 Rares, 8 Peu Communes, 30 Communes</Hi>.</>,
           <>Copies : <Hi>1 exemplaire</Hi> par carte non-commune, <Hi>3 exemplaires</Hi> par commune.</>,
           <>Une même capacité nommée ne peut pas figurer plus de <Hi>{MAX_SAME_CAPABILITY} fois</Hi> dans le deck

@@ -604,6 +604,10 @@
         "label": "Pureza +X/+Y",
         "desc": "Enquanto seu cemitério estiver vazio, ganha +X ATK e +Y PV."
       },
+      "positionnement": {
+        "label": "Posicionamento +X/+Y",
+        "desc": "Enquanto esta unidade estiver {position} do seu tabuleiro, ganha +X ATQ e +Y PV."
+      },
       "seuil_sacrificiel": {
         "label": "Limiar de sacrifício +X/+Y",
         "desc": "Enquanto o teu baralho tiver 25 cartas ou menos, ganha +X ATK e +Y PV."
@@ -615,10 +619,6 @@
       "tuteur": {
         "label": "Tutor",
         "desc": "Adiciona à sua mão as cartas designadas na criação (a mesma carta pode ser designada várias vezes)."
-      },
-      "positionnement": {
-        "label": "Posicionamento +X/+Y",
-        "desc": "Enquanto esta unidade estiver {position} do seu tabuleiro, ganha +X ATQ e +Y PV."
       }
     },
     "spell_keywords": {
@@ -1347,6 +1347,10 @@
       "Elfes Noirs": {
         "displayName": "As Legiões do Caos",
         "description": "Todas as forças do Caos unidas: horda organizada, corte demoníaca, corrompidos pelo veneno e elite decaída."
+      },
+      "Universel": {
+        "displayName": "Universal",
+        "description": "Objetos e poções sem lealdade: qualquer deck pode usá-los."
       }
     },
     "rarities": {
@@ -2238,9 +2242,14 @@
       "Élémentaires": "dos Primordiais",
       "Mercenaires": "dos Mercenários",
       "Morts-Vivants": "da Necrópole",
-      "Elfes Noirs": "das Legiões do Caos"
+      "Elfes Noirs": "das Legiões do Caos",
+      "Universel": "do reservatório Universal"
     },
     "markers": {
+      "position": "no seu lugar",
+      "position_gauche": "mais à esquerda",
+      "position_droite": "mais à direita",
+      "position_centre": "no centro",
       "race": "a criatura da raça escolhida",
       "race_bare": "da mesma raça",
       "race_de": "da mesma raça",
@@ -2281,11 +2290,7 @@
       "forge_cout_libre": "",
       "forge_cout_max": " de custo até X",
       "forge_cout_range": " de custo {n} a X",
-      "forge_cout_min": " de custo {n} no mínimo",
-      "position": "no seu lugar",
-      "position_gauche": "mais à esquerda",
-      "position_droite": "mais à direita",
-      "position_centre": "no centro"
+      "forge_cout_min": " de custo {n} no mínimo"
     },
     "sets": {
       "1": "Set Básico"
@@ -2382,6 +2387,7 @@
         "silence": "Remove todas as palavras-chave de {cibles}, incluindo objetos, e restaura seus atributos aos valores originais.",
         "guerison": "Restaura X PV de todas as outras unidades aliadas e do seu herói.",
         "purete": "Enquanto seu cemitério estiver vazio, todas as outras unidades aliadas ganham +X ATK e +Y PV.",
+        "positionnement": "Enquanto esta unidade estiver {position} do seu tabuleiro, todas as outras unidades aliadas ganham +X ATQ e +Y PV.",
         "force_des_ancetres": "Enquanto seu cemitério contiver 7 ou mais criaturas, todas as outras unidades aliadas ganham +X ATK e +Y PV.",
         "seuil_sacrificiel": "Enquanto seu baralho tiver 25 cartas ou menos, todas as outras unidades aliadas ganham +X ATK e +Y PV.",
         "renforcement": "Concede +X ATK e +Y PV permanentemente a todas as outras unidades aliadas.",
@@ -2392,8 +2398,7 @@
         "usurpation_soi": "Ganha +X ATQ e +Y PV de forma permanente por cada carta do adversário que você jogou.",
         "silence_soi": "Perde todas as suas palavras-chave e seus atributos voltam aos valores originais.",
         "guerison_soi": "Recupera X PV.",
-        "tactique_soi": "Ganha X habilidades aleatórias de criaturas do mesmo custo.",
-        "positionnement": "Enquanto esta unidade estiver {position} do seu tabuleiro, todas as outras unidades aliadas ganham +X ATQ e +Y PV."
+        "tactique_soi": "Ganha X habilidades aleatórias de criaturas do mesmo custo."
       },
       "cibles": {
         "all_enemies": "todas as unidades inimigas",
@@ -3439,6 +3444,23 @@
     "espionnage_voir": "{count, plural, one {Ver a carta espionada} other {Ver as # cartas espionadas}}",
     "espionnage_cachees": "{count, plural, one {# carta continua oculta} other {# cartas continuam ocultas}}",
     "espionnage_revelee_title": "Seu adversário vê esta carta (Espionagem)",
+    "solo_entree": "Jogar contra o computador",
+    "solo_eyebrow": "Treino",
+    "solo_titre": "Contra o computador",
+    "solo_sous_titre": "Teste um baralho sem esperar por um adversário.",
+    "solo_choisir_adversaire": "Escolher o adversário",
+    "solo_au_hasard": "Aleatório",
+    "solo_lancer": "Iniciar a partida",
+    "solo_sans_enjeu": "Partida de treino: sem cronómetro nem recompensa.",
+    "solo_aucun_adversaire": "Nenhum adversário disponível no momento.",
+    "solo_partie_en_cours": "Partida em andamento contra {deck}",
+    "solo_reprendre": "Retomar",
+    "solo_abandonner": "Desistir",
+    "solo_retour": "Voltar ao jogo online",
+    "solo_adversaire": "Computador · {deck}",
+    "solo_rejouer": "Jogar novamente",
+    "solo_changer": "Mudar de adversário",
+    "solo_erreur": "Não foi possível iniciar esta partida.",
     "history_title": "Últimas ações",
     "history_hero_friendly": "seu herói",
     "history_hero_enemy": "o herói adversário",
@@ -3554,24 +3576,7 @@
     "turn_banner_mine": "Sua vez de jogar",
     "turn_banner_theirs": "Turno do adversário",
     "end_victory": "Vitória",
-    "end_defeat": "Derrota",
-    "solo_entree": "Jogar contra o computador",
-    "solo_eyebrow": "Treino",
-    "solo_titre": "Contra o computador",
-    "solo_sous_titre": "Teste um baralho sem esperar por um adversário.",
-    "solo_choisir_adversaire": "Escolher o adversário",
-    "solo_au_hasard": "Aleatório",
-    "solo_lancer": "Iniciar a partida",
-    "solo_sans_enjeu": "Partida de treino: sem cronómetro nem recompensa.",
-    "solo_aucun_adversaire": "Nenhum adversário disponível no momento.",
-    "solo_partie_en_cours": "Partida em andamento contra {deck}",
-    "solo_reprendre": "Retomar",
-    "solo_abandonner": "Desistir",
-    "solo_retour": "Voltar ao jogo online",
-    "solo_adversaire": "Computador · {deck}",
-    "solo_rejouer": "Jogar novamente",
-    "solo_changer": "Mudar de adversário",
-    "solo_erreur": "Não foi possível iniciar esta partida."
+    "end_defeat": "Derrota"
   },
   "tutorial": {
     "page_eyebrow": "Aprenda a arte do duelo",

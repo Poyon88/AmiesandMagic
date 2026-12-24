@@ -39,6 +39,7 @@
 // différentes, le choix de l'un était refusé en silence chez l'autre, et la
 // partie se figeait à la première découverte.
 import type { Card, GameState, HeroDefinition, IdentiteDeck } from "./types";
+import { estFactionTransverse } from "@/lib/card-engine/constants";
 
 /** La variante est-elle activée pour cette build ? Lue par la page de match et
  *  le simulateur au moment d'initialiser la partie, jamais en cours de partie. */
@@ -113,7 +114,7 @@ export function identiteDuDeck(
     for (const [k, v] of [...compte].sort(([a], [b]) => a.localeCompare(b))) if (v > n) { meilleur = k; n = v; }
     return meilleur;
   };
-  const propres = cards.filter(({ card }) => card.faction && card.faction !== "Mercenaires");
+  const propres = cards.filter(({ card }) => card.faction && !estFactionTransverse(card.faction));
   const parFaction = new Map<string, number>();
   for (const { card, quantity } of propres) parFaction.set(card.faction!, (parFaction.get(card.faction!) ?? 0) + quantity);
   const faction = hero?.faction || majoritaire(parFaction);

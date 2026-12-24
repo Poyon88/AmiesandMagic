@@ -13,7 +13,7 @@ import GameCard from "@/components/cards/GameCard";
 import CardThumb from "@/components/cards/CardThumb";
 import { VirtuosoGrid } from "react-virtuoso";
 import { ALL_KEYWORDS, KEYWORD_LABELS, KEYWORD_SYMBOLS } from "@/lib/game/keyword-labels";
-import { getAllRaces, KEYWORDS as KEYWORD_DEFS, FACTIONS, ALIGNMENTS, alignementAEnregistrer, getFactionDisplayName, getAllClanNames, getEffectiveAlignment, CURATED_KEYWORD_MODES, getAssignableRaces, getRarityLabel } from "@/lib/card-engine/constants";
+import { getAllRaces, KEYWORDS as KEYWORD_DEFS, FACTIONS, FACTION_UNIVERSELLE, ALIGNMENTS, alignementAEnregistrer, getFactionDisplayName, getAllClanNames, getEffectiveAlignment, CURATED_KEYWORD_MODES, getAssignableRaces, getRarityLabel } from "@/lib/card-engine/constants";
 import { cardRaces, formatRaces, hasRace } from "@/lib/game/races";
 import { SPELL_KEYWORDS, ALL_SPELL_KEYWORDS, SPELL_KEYWORD_LABELS } from "@/lib/game/spell-keywords";
 import KeywordIcon from "@/components/shared/KeywordIcon";
@@ -1623,7 +1623,7 @@ export default function CardEditor() {
             <div style={{ marginBottom: 8 }}>
               <div style={S.label}>Type</div>
               <div style={{ display: "flex", gap: 4 }}>
-                {(["creature", "spell", "item"] as const).map(t => (
+                {(["creature", "spell", "item"] as const).filter(t => editFields.faction !== FACTION_UNIVERSELLE || t !== "creature").map(t => (
                   <button key={t} onClick={() => updateField("card_type", t)} style={S.filterBtn(editFields.card_type === t)}>
                     {LIBELLE_TYPE[t]}
                   </button>
@@ -1699,7 +1699,9 @@ export default function CardEditor() {
               <div style={S.label}>Faction</div>
               <select value={(editFields.faction as string) || ""} onChange={e => updateField("faction", e.target.value || null)} style={S.select}>
                 <option value="">—</option>
-                {factions.map(f => <option key={f} value={f}>{getFactionDisplayName(f)}</option>)}
+                {/* Universel toujours proposé, même sans carte en base (la liste
+                    vient des factions déjà portées par une carte). */}
+                {[...new Set([...factions, FACTION_UNIVERSELLE])].map(f => <option key={f} value={f}>{getFactionDisplayName(f)}</option>)}
               </select>
             </div>
 
@@ -1751,7 +1753,8 @@ export default function CardEditor() {
                   verrouillé, et la route d'enregistrement l'impose de toute façon. */}
               {(() => {
                 const faction = editFields.faction as string;
-                const libre = FACTIONS[faction]?.alignment === "spéciale";
+                // Universel : jamais d'alignement — champ verrouillé lui aussi.
+                const libre = FACTIONS[faction]?.alignment === "spéciale" && faction !== FACTION_UNIVERSELLE;
                 const valeur = alignementAEnregistrer(faction, editFields.card_alignment as string) ?? "neutre";
                 return (<>
                   <select value={valeur} disabled={!libre} onChange={e => updateField("card_alignment", e.target.value)}

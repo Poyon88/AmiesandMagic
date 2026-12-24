@@ -21,6 +21,7 @@
 import type { Card, CardInstance, GameState, PlayerState } from "@/lib/game/types";
 import { mkInstance } from "@/lib/game/test-harness";
 import type { Rand } from "@/lib/sim/random-bot";
+import { FACTION_UNIVERSELLE } from "@/lib/card-engine/constants";
 
 /** Carte de repli quand aucun vivier n'est chargé (tests, partie sans pool). */
 const CARTE_INCONNUE = {
@@ -41,7 +42,8 @@ export function vivierPublic(state: GameState, adversaire: PlayerState): Card[] 
   const pool = trie(state.factionCardPool ?? []).filter((c) => c.card_type === "creature" || c.card_type === "spell");
   const faction = adversaire.identite?.faction ?? adversaire.hero.heroDefinition?.faction ?? null;
   const clan = adversaire.identite?.clan ?? adversaire.hero.heroDefinition?.clan ?? null;
-  const deFaction = faction ? pool.filter((c) => c.faction === faction && (!clan || !c.clan || c.clan === clan)) : [];
+  // Universel : tout deck peut en contenir, quelle que soit sa faction.
+  const deFaction = faction ? pool.filter((c) => c.faction === FACTION_UNIVERSELLE || (c.faction === faction && (!clan || !c.clan || c.clan === clan))) : [];
   if (deFaction.length) return deFaction;
   return pool.length ? pool : [CARTE_INCONNUE];
 }
