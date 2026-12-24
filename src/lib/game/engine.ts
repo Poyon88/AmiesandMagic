@@ -1727,7 +1727,6 @@ function applyGrantedKeyword(
   const xGrave = propreAvant.x != null && a != null && a > propreAvant.x ? a : undefined;
   const yGrave = propreAvant.y != null && aY != null && aY > propreAvant.y ? aY : undefined;
   graverXY(creature, kwId, modeDuDon, xGrave, yGrave);
-  if (xGrave == null && yGrave == null && X_FIGE_SUR_INSTANCE.has(kwId)) stampKeywordXValues(creature);
 
   const gx = plusHaut(confereAvant.x, a);
   if (gx != null && gx !== creature.grantedKeywordX[kwId] && !(implicite != null && gx === implicite)) {
@@ -1737,6 +1736,10 @@ function applyGrantedKeyword(
   if (gy != null && gy !== creature.grantedKeywordY?.[kwId]) {
     creature.grantedKeywordY = { ...creature.grantedKeywordY, [kwId]: gy };
   }
+  // X figé sur l'instance : à re-graver APRÈS `grantedKeywordX`, que le helper
+  // lit. Gravé avant, une Riposte 4 conférée à une unité qui ne portait pas la
+  // capacité retombait sur la valeur dérivée de son coût en mana (1 à 3 mana).
+  if (xGrave == null && yGrave == null && X_FIGE_SUR_INSTANCE.has(kwId)) stampKeywordXValues(creature);
 }
 
 /** Paramètres à transmettre à `applyGrantedKeyword` pour un don d'amplitude
