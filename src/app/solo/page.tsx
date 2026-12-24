@@ -7,7 +7,7 @@ import { formatEstFerme } from "@/lib/game/format-access";
 import { DECK_SIZE } from "@/lib/game/constants";
 import type { GameFormat } from "@/lib/game/types";
 import { accesSolo } from "@/lib/solo/acces";
-import { decksOrdinateur } from "@/lib/solo/server";
+import { decksDuJoueur, decksOrdinateur } from "@/lib/solo/server";
 import ChoixSolo from "@/components/solo/ChoixSolo";
 
 export const dynamic = "force-dynamic";
@@ -23,10 +23,13 @@ export default async function SoloPage() {
 
   // Mêmes règles de lancement que /play : 50 cartes, un héros, ni objet ni
   // carte retirée, format ouvert.
-  const [{ data: decks }, { data: formats }, adversaires] = await Promise.all([
+  const admin = getAdminClient();
+  const [{ data: decks }, { data: formats }, adversaires, mesAdversaires] = await Promise.all([
     supabase.from("decks").select("id, name, hero_id, format_id, deck_cards (card_id, quantity)").eq("user_id", user.id).order("updated_at", { ascending: false }),
     supabase.from("formats").select("*").order("id"),
-    decksOrdinateur(getAdminClient()),
+    decksOrdinateur(admin),
+    // Ses propres decks, que l'ordinateur peut aussi jouer.
+    decksDuJoueur(admin, user.id),
   ]);
   const lignes = (decks ?? []) as { id: number; name: string; hero_id: number | null; format_id: number | null; deck_cards: { card_id: number; quantity: number }[] }[];
   const [objets, indisponibles] = await Promise.all([objetsParDeck(supabase, lignes), indisponiblesParDeck(supabase, lignes)]);
@@ -36,5 +39,5 @@ export default async function SoloPage() {
     .filter((d) => d.deck_cards.reduce((s, c) => s + c.quantity, 0) === DECK_SIZE)
     .map((d) => ({ id: d.id, name: d.name }));
 
-  return <ChoixSolo userId={user.id} decks={mesDecks} adversaires={adversaires} />;
+  return <ChoixSolo userId={user.id} decks={mesDecks} adversaires={adversaires} mesAdversaires={mesAdversaires} />;
 }

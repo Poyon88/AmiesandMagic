@@ -51,6 +51,29 @@ export async function decksOrdinateur(db: SupabaseClient): Promise<DeckOrdinateu
   }));
 }
 
+const enAdversaire = (d: LigneDeck): DeckOrdinateur => ({
+  id: d.id, name: d.name, hero: d.heroes?.name ?? null, faction: d.heroes?.faction ?? null, clan: d.heroes?.clan ?? null,
+});
+
+/** Les decks JOUABLES de `userId` : il peut aussi les confier à l'ordinateur,
+ *  pour éprouver un de ses decks contre un autre. Récents d'abord. */
+export async function decksDuJoueur(db: SupabaseClient, userId: string): Promise<DeckOrdinateur[]> {
+  const { data, error } = await db.from("decks").select(COLONNES).eq("user_id", userId).order("updated_at", { ascending: false });
+  if (error) throw new Error(`[solo] decks du joueur : ${error.message}`);
+  const lignes = (data ?? []) as unknown as LigneDeck[];
+  const jouables = await decksJouables(db, lignes);
+  return lignes.filter((d) => jouables.has(d.id)).map(enAdversaire);
+}
+
+/** Le deck que l'ordinateur jouera, s'il y a droit : un deck prédéfini, ou un
+ *  deck jouable de `userId` lui-même. Jamais le deck d'un autre joueur. */
+export async function deckAdverse(db: SupabaseClient, userId: string, botDeckId: number): Promise<DeckOrdinateur | null> {
+  const predefini = (await decksOrdinateur(db)).find((d) => d.id === botDeckId);
+  if (predefini) return predefini;
+  const mien = await deckDuJoueur(db, userId, botDeckId);
+  return mien ? enAdversaire(mien) : null;
+}
+
 /** Un deck de `userId`, s'il est jouable. */
 export async function deckDuJoueur(db: SupabaseClient, userId: string, deckId: number): Promise<LigneDeck | null> {
   const { data } = await db.from("decks").select(COLONNES).eq("id", deckId).eq("user_id", userId).maybeSingle();

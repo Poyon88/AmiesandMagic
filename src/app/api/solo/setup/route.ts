@@ -1,6 +1,7 @@
 // POST /api/solo/setup — installation d'une partie CONTRE L'ORDINATEUR.
 //
-// Corps : { deckId, botDeckId, partieId? }. Renvoie tout ce qu'il faut pour
+// Corps : { deckId, botDeckId, partieId? } — `botDeckId` : un deck prédéfini
+// de l'ordinateur, ou un autre deck du joueur. Renvoie tout ce qu'il faut pour
 // `initializeGame` (decks, héros, viviers, jetons, règles) et l'habillage du
 // plateau. La partie se joue ensuite entièrement dans le navigateur : cette
 // route NE FAIT QUE LIRE, elle n'écrit ni partie, ni action, ni statistique.
@@ -10,7 +11,7 @@
 import { NextResponse } from "next/server";
 import { loadMatchSetup } from "@/lib/game/match-setup";
 import { reglesDeCetteBuild } from "@/lib/game/decouverte";
-import { contexteSolo, deckDuJoueur, decksOrdinateur } from "@/lib/solo/server";
+import { contexteSolo, deckAdverse, deckDuJoueur } from "@/lib/solo/server";
 import type { DecorSolo, InstallationSolo } from "@/lib/solo/installation";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
@@ -72,13 +73,14 @@ export async function POST(request: Request) {
   const partieId = typeof corps?.partieId === "string" && UUID.test(corps.partieId) ? corps.partieId : crypto.randomUUID();
 
   try {
-    const [mien, adversaires] = await Promise.all([deckDuJoueur(db, userId, deckId), decksOrdinateur(db)]);
+    // L'ordinateur joue un deck prédéfini, ou un autre deck du joueur lui-même.
+    const [mien, sien] = await Promise.all([deckDuJoueur(db, userId, deckId), deckAdverse(db, userId, botDeckId)]);
     if (!mien) return NextResponse.json({ error: "deck_invalide" }, { status: 400 });
-    const sien = adversaires.find((d) => d.id === botDeckId);
     if (!sien) return NextResponse.json({ error: "adversaire_invalide" }, { status: 400 });
 
     // Les exemplaires limités de l'ordinateur sont ceux du PROPRIÉTAIRE du deck
-    // prédéfini : le deck se comporte comme il a été construit.
+    // (celui du deck prédéfini, ou le joueur lui-même) : le deck se comporte
+    // comme il a été construit.
     const { data: proprio } = await db.from("decks").select("user_id").eq("id", botDeckId).single();
     const { match: _match, ...setup } = await loadMatchSetup(db, {
       id: partieId, player1_id: userId, player2_id: proprio!.user_id as string,

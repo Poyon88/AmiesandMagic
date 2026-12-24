@@ -18,6 +18,8 @@ interface Props {
   userId: string;
   decks: { id: number; name: string }[];
   adversaires: DeckOrdinateur[];
+  /** Les decks jouables du joueur, que l'ordinateur peut aussi jouer. */
+  mesAdversaires: DeckOrdinateur[];
 }
 
 const tuile = (choisie: boolean) =>
@@ -28,8 +30,9 @@ const tuile = (choisie: boolean) =>
   }`;
 const etiquette = "block text-[11px] font-display tracking-[0.22em] uppercase text-am-gold/80 mb-3";
 
-export default function ChoixSolo({ userId, decks, adversaires }: Props) {
+export default function ChoixSolo({ userId, decks, adversaires, mesAdversaires }: Props) {
   const t = useTranslations("game");
+  const tDeck = useTranslations("deck");
   const vocab = useVocab();
   const router = useRouter();
   const [deckId, setDeckId] = useState<number | null>(decks[0]?.id ?? null);
@@ -41,11 +44,22 @@ export default function ChoixSolo({ userId, decks, adversaires }: Props) {
   useEffect(() => { setEnCours(lirePartie(userId)); }, [userId]);
 
   function lancer() {
-    if (deckId == null || adversaires.length === 0) return;
-    const adv = adversaires.find((d) => d.id === botDeckId) ?? adversaires[Math.floor(Math.random() * adversaires.length)];
+    // « Au hasard » tire parmi les decks prédéfinis ; à défaut, parmi les siens.
+    const hasard = adversaires.length ? adversaires : mesAdversaires;
+    if (deckId == null || hasard.length === 0) return;
+    const adv = [...adversaires, ...mesAdversaires].find((d) => d.id === botDeckId) ?? hasard[Math.floor(Math.random() * hasard.length)];
     ecrirePartie(userId, { partieId: crypto.randomUUID(), deckId, botDeckId: adv.id, adversaire: adv.name });
     window.location.href = "/solo/partie";
   }
+
+  const tuileAdversaire = (d: DeckOrdinateur) => (
+    <button key={d.id} data-solo-adversaire={d.id} onClick={() => setBotDeckId(d.id)} className={tuile(botDeckId === d.id)}>
+      <div className="font-display font-semibold text-am-ink tracking-wide">{d.name}</div>
+      <div className="text-xs text-am-jade mt-0.5">
+        {[d.hero, d.faction ? vocab.factionName(d.faction) : null, d.clan ? vocab.clanName(d.clan) : null].filter(Boolean).join(" · ")}
+      </div>
+    </button>
+  );
 
   return (
     <div className="relative min-h-screen bg-am-bg-0 flex items-center justify-center px-4 py-12 overflow-hidden">
@@ -78,7 +92,7 @@ export default function ChoixSolo({ userId, decks, adversaires }: Props) {
               <p className="text-am-ink-soft mb-6 font-[family-name:var(--font-crimson),serif] italic text-lg">{t("queue_no_valid_deck")}</p>
               <AmButton variant="gold" size="md" onClick={() => router.push("/decks/builder")}>{t("queue_create_deck")}</AmButton>
             </div>
-          ) : adversaires.length === 0 ? (
+          ) : adversaires.length + mesAdversaires.length === 0 ? (
             <p className="text-center py-8 text-am-ink-soft font-[family-name:var(--font-crimson),serif] italic text-lg">{t("solo_aucun_adversaire")}</p>
           ) : (
             <>
@@ -98,14 +112,13 @@ export default function ChoixSolo({ userId, decks, adversaires }: Props) {
                 <button onClick={() => setBotDeckId(null)} className={tuile(botDeckId === null)}>
                   <span className="font-display font-semibold text-am-ink tracking-wide">{t("solo_au_hasard")}</span>
                 </button>
-                {adversaires.map((d) => (
-                  <button key={d.id} onClick={() => setBotDeckId(d.id)} className={tuile(botDeckId === d.id)}>
-                    <div className="font-display font-semibold text-am-ink tracking-wide">{d.name}</div>
-                    <div className="text-xs text-am-jade mt-0.5">
-                      {[d.hero, d.faction ? vocab.factionName(d.faction) : null, d.clan ? vocab.clanName(d.clan) : null].filter(Boolean).join(" · ")}
-                    </div>
-                  </button>
-                ))}
+                {adversaires.map(tuileAdversaire)}
+                {mesAdversaires.length > 0 && (
+                  <div className="pt-3 text-[10px] font-display tracking-[0.22em] uppercase text-am-ink-soft" data-solo-mes-decks="">
+                    {tDeck("my_decks")}
+                  </div>
+                )}
+                {mesAdversaires.map(tuileAdversaire)}
               </div>
 
               <AmButton variant="gold" size="lg" onClick={lancer} disabled={deckId == null} className="w-full">
