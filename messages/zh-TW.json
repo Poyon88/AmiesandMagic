@@ -615,6 +615,10 @@
       "tuteur": {
         "label": "導師",
         "desc": "將創建時指定的卡牌加入你的手牌（同一張卡牌可被指定多次）。"
+      },
+      "positionnement": {
+        "label": "站位 +X/+Y",
+        "desc": "只要此單位位於你的戰場{position},便獲得 +X 攻擊力與 +Y 生命值。"
       }
     },
     "spell_keywords": {
@@ -2277,7 +2281,11 @@
       "forge_cout_libre": "",
       "forge_cout_max": " 費用至多為 X",
       "forge_cout_range": " 費用為 {n} 至 X",
-      "forge_cout_min": " 費用至少為 {n}"
+      "forge_cout_min": " 費用至少為 {n}",
+      "position": "原位",
+      "position_gauche": "最左側",
+      "position_droite": "最右側",
+      "position_centre": "中央"
     },
     "sets": {
       "1": "基礎系列"
@@ -2384,7 +2392,8 @@
         "usurpation_soi": "你每打出一張對手的牌,便永久獲得 +X 攻擊與 +Y 生命。",
         "silence_soi": "失去所有關鍵字,數值恢復為原始值。",
         "guerison_soi": "恢復 X 點生命。",
-        "tactique_soi": "從費用相同的生物能力中隨機獲得 X 個能力。"
+        "tactique_soi": "從費用相同的生物能力中隨機獲得 X 個能力。",
+        "positionnement": "只要此單位位於你的戰場{position},所有其他友方單位便獲得 +X 攻擊力與 +Y 生命值。"
       },
       "cibles": {
         "all_enemies": "所有敵方單位",

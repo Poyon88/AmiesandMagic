@@ -17,10 +17,12 @@ import {
   getFoiOffer, getSelectionCards, getTapActivateTargets, maxEveilPayment, peutActiverPouvoir, peutPayerRetraite,
 } from "@/lib/game/engine";
 import { MAX_HAND_SIZE } from "@/lib/game/constants";
+import { positionExigee } from "@/lib/game/engine";
+import { tientPosition } from "@/lib/game/position";
 import { mutationCapacites, mutationOffer, mutationXInstance } from "@/lib/game/mutation";
 import { coutsDuPouvoir, effetsDuPouvoir } from "@/lib/game/hero-power";
 import { getEquipCost, objetsDe, peutRecevoirObjet } from "@/lib/game/items";
-import type { GameAction, GameState, PlayerState, SelectionFamilyId, SpellTargetType } from "@/lib/game/types";
+import type { CardInstance, GameAction, GameState, PlayerState, SelectionFamilyId, SpellTargetType } from "@/lib/game/types";
 
 const SELECTIONS_SORT: SelectionFamilyId[] = ["selection", "selection_magique", "renfort_royal", "tresor"];
 
@@ -64,6 +66,31 @@ function slotCandidates(state: GameState, type: SpellTargetType): string[] | nul
 /** Jusqu'à `n` éléments distincts, dans un ordre tiré au hasard. */
 function plusieurs<T>(rand: Rand, xs: readonly T[], n: number): T[] {
   return [...xs].sort(() => rand() - 0.5).slice(0, Math.max(1, n));
+}
+
+const portePositionnement = (c: CardInstance) => (c.card.keywords as unknown as string[]).includes("positionnement");
+
+/** Où poser une unité quand Positionnement est en jeu. Sans lui : tout à droite,
+ *  comme avant (aucun tirage, donc aucun effet sur les parties qui n'en ont pas).
+ *
+ *  La carte posée porte Positionnement ⇒ à sa place. Sinon, l'emplacement qui
+ *  laisse le plus d'alliées à la leur ; à égalité, le plus à droite. */
+export function placeDePose(board: CardInstance[], posee: CardInstance): number {
+  const n = board.length;
+  if (posee.card.card_type !== "creature") return n;
+  if (portePositionnement(posee)) {
+    const p = positionExigee(posee);
+    return p === "gauche" ? 0 : p === "droite" ? n : Math.floor(n / 2);
+  }
+  if (!board.some(portePositionnement)) return n;
+  let meilleur = n;
+  let meilleurScore = -1;
+  for (let k = n; k >= 0; k--) {
+    const score = board.filter((c, i) =>
+      portePositionnement(c) && tientPosition(n + 1, i >= k ? i + 1 : i, positionExigee(c))).length;
+    if (score > meilleurScore) { meilleurScore = score; meilleur = k; }
+  }
+  return meilleur;
 }
 
 /** Coups candidats du joueur qui doit agir. `end_turn` est toujours dernier.
@@ -119,7 +146,7 @@ export function candidateActions(state: GameState, rand: Rand, variantes = 1): G
     if (card.discard_cost) couts.discardInstanceIds = tirer(autresEnMain, card.discard_cost);
     if (card.topdeck_cost) couts.topdeckInstanceIds = tirer(autresEnMain, card.topdeck_cost);
     if (card.retreat_cost) couts.retreatInstanceIds = tirer(me.board.filter(peutPayerRetraite).map((c) => c.instanceId), card.retreat_cost);
-    const base = { type: "play_card" as const, cardInstanceId: ci.instanceId, boardPosition: me.board.length, ...couts };
+    const base = { type: "play_card" as const, cardInstanceId: ci.instanceId, boardPosition: placeDePose(me.board, ci), ...couts };
     if (card.card_type === "spell") {
       const slots = getSpellTargetSlots(card)
         .map((slot) => ({ slot, c: slotCandidates(state, slot.type) }))

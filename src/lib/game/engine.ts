@@ -40,6 +40,7 @@ import type {
 } from "./types";
 import { carteMutante, leguerCapacites, mutationXInstance, resoudreChoixMutation, tactiqueVivier } from "./mutation";
 import { getFormatFilterByCode } from "./format-legality";
+import { positionValide, tientPosition, type Position } from "./position";
 import { SPELL_KEYWORDS } from "./spell-keywords";
 import { ABILITIES, GRANT_COMPOSED_ID, CAPACITES_A_COUT_MAX_CIBLE, CAPACITES_SYNERGISABLES, creatureEngineId, DEATH_NATURE_IDS, getEntraideReduction, getTokenManaCost, isCreatureKwShadowedBySpell, KEYWORD_DEFAULT_X, XY_ABILITY_IDS } from "./abilities";
 import { bonusDesObjetsPortes, estUnObjet, getEquipCost, MAX_OBJETS_PAR_UNITE, objetsDe, objetsPortesPar, peutRecevoirObjet, placeLibreObjet, placeLibrePour, placeLibreUnite, uidCapaciteObjet } from "./items";
@@ -1559,7 +1560,7 @@ const TOKEN_GRANT_IDS: ReadonlySet<string> = new Set(["convocation", "convocatio
 function applyGrantedKeyword(
   creature: CardInstance,
   kwId: string,
-  params?: { amount?: number; amountY?: number; attack?: number; health?: number; delay?: number },
+  params?: { amount?: number; amountY?: number; attack?: number; health?: number; delay?: number; position?: Position },
   // Don PONCTUEL (sort, effet composé, Conférer, pouvoir de héros) → réarme les
   // capacités à usage. Les auras laissent ce drapeau à faux (cf.
   // rearmGrantedKeyword).
@@ -1581,6 +1582,13 @@ function applyGrantedKeyword(
   const modeDuDon: KwMode = trigger && !DEATH_NATURE_IDS.has(kwId) ? modeForCreatureTrigger(trigger) : undefined;
   const portaitDeja = list.includes(kwId);
   const propreAvant = lireXYPropre(creature.card, kwId, modeDuDon);
+  // POSITIONNEMENT conféré : la place exigée voyage avec le don. Le dernier
+  // don reçu la fixe ; une carte qui écrit sa propre position la garde (cf.
+  // positionExigee).
+  if (kwId === "positionnement" && params?.position
+      && creature.grantedKeywordPosition?.[kwId] !== params.position) {
+    creature.grantedKeywordPosition = { ...creature.grantedKeywordPosition, [kwId]: params.position };
+  }
   if (!list.includes(kwId)) {
     // Cast through unknown — `keywords` is typed as Keyword[] but at runtime
     // we accept any ABILITIES id (hero powers can grant keywords by id).
@@ -1730,10 +1738,12 @@ function grantParamsFor(
   abilityId: string,
   x: number | undefined,
   y: number | undefined,
-): { amount?: number; amountY?: number } | undefined {
-  const out: { amount?: number; amountY?: number } = {};
+  position?: Position,
+): { amount?: number; amountY?: number; position?: Position } | undefined {
+  const out: { amount?: number; amountY?: number; position?: Position } = {};
   if (x != null && x > 0) out.amount = x;
   if (y != null && XY_ABILITY_IDS.has(abilityId)) out.amountY = y;
+  if (position && abilityId === "positionnement") out.position = position;
   return Object.keys(out).length > 0 ? out : undefined;
 }
 
@@ -2237,7 +2247,7 @@ function applyComposedToUnit(
         // (entrée en jeu), déjà passé pour une créature en jeu.
         applyGrantedKeyword(
           u, composed.grantAbilityId,
-          { ...grantParamsFor(composed.grantAbilityId, x, y), delay: composed.grantDelay }, true,
+          { ...grantParamsFor(composed.grantAbilityId, x, y, composed.grantPosition), delay: composed.grantDelay }, true,
           composed.grantTrigger,
         );
         // Convocation conférée : son token voyage avec le don. La Convocation
@@ -3827,6 +3837,7 @@ function stripBoostsToBase(inst: CardInstance): void {
     + inst.sangMeleHealthBonus
     + (inst.forceAncetresHealthBonus ?? 0)
     + (inst.pureteHealthBonus ?? 0)
+    + (inst.positionnementHealthBonus ?? 0)
     + (inst.seuilSacrificielHealthBonus ?? 0);
   inst.currentHealth = Math.min(inst.currentHealth, inst.maxHealth);
 }
@@ -3881,6 +3892,7 @@ function returnInstanceToPlay(inst: CardInstance): void {
   // Remis à zéro, le différentiel repart de zéro et le recalcul les réintègre.
   inst.forceAncetresHealthBonus = 0;
   inst.pureteHealthBonus = 0;
+  inst.positionnementHealthBonus = 0;
   inst.seuilSacrificielHealthBonus = 0;
 
   // ATK = base + bonus ATK permanents conservés (même formule que
@@ -4186,6 +4198,21 @@ function pureteValues(inst: CardInstance): { x: number; y: number } {
   return { x: Math.max(0, x), y: Math.max(0, y) };
 }
 
+/** X/Y de Positionnement : instance de mot-clé → valeurs conférées → 1/1. */
+function positionnementValues(inst: CardInstance): { x: number; y: number } {
+  const kwInst = inst.card.keyword_instances?.find(i => i.id === "positionnement");
+  const x = kwInst?.x ?? inst.grantedKeywordX["positionnement"] ?? 1;
+  const y = kwInst?.y ?? inst.grantedKeywordY?.["positionnement"] ?? 1;
+  return { x: Math.max(0, x), y: Math.max(0, y) };
+}
+
+/** Place exigée par le Positionnement d'une unité : celle que SA carte écrit,
+ *  sinon celle reçue avec le don (objet, Conférer, Totem), sinon gauche. */
+export function positionExigee(inst: Pick<CardInstance, "card" | "grantedKeywordPosition">): Position {
+  const kwInst = inst.card.keyword_instances?.find(i => i.id === "positionnement");
+  return positionValide(kwInst?.position ?? inst.grantedKeywordPosition?.["positionnement"]);
+}
+
 /** X/Y de Seuil Sacrificiel : instance de mot-clé → valeurs conférées → 1/1. */
 function seuilSacrificielValues(inst: CardInstance): { x: number; y: number } {
   const kwInst = inst.card.keyword_instances?.find(i => i.id === "seuil_sacrificiel");
@@ -4195,18 +4222,23 @@ function seuilSacrificielValues(inst: CardInstance): { x: number; y: number } {
 }
 
 /** Une aura conditionnelle +X/+Y (Force des ancêtres, Pureté, Seuil
- *  Sacrificiel) appliquée aux deux plateaux — cf. recalculateAuras. Chaque
+ *  Sacrificiel, Positionnement) appliquée aux deux plateaux — cf. recalculateAuras. Chaque
  *  source active donne son X/Y à elle-même, ou, en portée « toutes », à toutes
  *  les AUTRES unités alliées ; plusieurs sources s'additionnent. */
 function auraConditionnelle(
   player: PlayerState, opponent: PlayerState, kw: Keyword,
-  champ: "forceAncetresHealthBonus" | "pureteHealthBonus" | "seuilSacrificielHealthBonus",
+  champ: "forceAncetresHealthBonus" | "pureteHealthBonus" | "seuilSacrificielHealthBonus" | "positionnementHealthBonus",
   valeurs: (inst: CardInstance) => { x: number; y: number },
   condition: (owner: PlayerState) => boolean,
+  // Condition propre à CHAQUE source (Positionnement : sa place sur le
+  // plateau), en plus de celle du propriétaire.
+  conditionSource?: (source: CardInstance, index: number, board: CardInstance[]) => boolean,
 ): void {
   for (const board of [player.board, opponent.board]) {
     const owner = board === player.board ? player : opponent;
-    const sources = condition(owner) ? board.filter(s => hasKw(s, kw)) : [];
+    const sources = condition(owner)
+      ? board.filter((s, i) => hasKw(s, kw) && (!conditionSource || conditionSource(s, i, board)))
+      : [];
     for (const c of board) {
       let x = 0, y = 0;
       for (const s of sources) {
@@ -4529,7 +4561,7 @@ export function recalculateAuras(player: PlayerState, opponent: PlayerState) {
       if (!porteur) continue;
       for (const slot of orderedKeywordSlots(o.card)) {
         const idPose = idMoteurDuDon(slot.id);
-        const params = grantParamsFor(slot.id, slot.instance?.x, slot.instance?.y);
+        const params = grantParamsFor(slot.id, slot.instance?.x, slot.instance?.y, slot.instance?.position);
         // On ne trace QUE ce qu'on ajoute réellement : un mot-clé que le porteur
         // possédait déjà (natif, ou donné par un sort) ne nous appartient pas et
         // ne doit pas partir avec l'objet.
@@ -4834,6 +4866,11 @@ export function recalculateAuras(player: PlayerState, opponent: PlayerState) {
     (o) => o.graveyard.length === 0);
   auraConditionnelle(player, opponent, "seuil_sacrificiel", "seuilSacrificielHealthBonus", seuilSacrificielValues,
     (o) => o.deck.length <= SEUIL_DECK_THRESHOLD);
+  // POSITIONNEMENT : la condition porte sur la SOURCE — sa place sur le plateau
+  // de son propriétaire, relue à chaque passe (une arrivée, une mort, un vol la
+  // déplacent). Cf. position.ts.
+  auraConditionnelle(player, opponent, "positionnement", "positionnementHealthBonus", positionnementValues,
+    () => true, (s, i, board) => tientPosition(board.length, i, positionExigee(s)));
 
   // Totem: gagne les capacités de toutes les unités de même race alliées
   for (const board of [player.board, opponent.board]) {
@@ -4858,6 +4895,14 @@ export function recalculateAuras(player: PlayerState, opponent: PlayerState) {
           && newKeywords.every(k => c.card.keywords.includes(k));
         if (!inchange) c.card = { ...c.card, keywords: newKeywords };
         c.totemGrantedKeywords = copies;
+        // Positionnement copié : la place exigée suit celle de la source.
+        if (copies.includes("positionnement" as Keyword)) {
+          const src = board.find(a => a !== c && sharesRace(a.card, c.card) && propres(a).includes("positionnement" as Keyword));
+          const pos = src ? positionExigee(src) : undefined;
+          if (pos && c.grantedKeywordPosition?.["positionnement"] !== pos) {
+            c.grantedKeywordPosition = { ...c.grantedKeywordPosition, positionnement: pos };
+          }
+        }
       }
     }
   }
@@ -5059,6 +5104,7 @@ export function startTurn(state: GameState): GameState {
       creature.forceAncetresHealthBonus = 0;
       creature.seuilSacrificielHealthBonus = 0;
       creature.pureteHealthBonus = 0;
+      creature.positionnementHealthBonus = 0;
       creature.hasSummoningSickness = false; // Traque
     }
 
@@ -7297,7 +7343,7 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
         const scope = inst?.grantScope ?? "target";
         // L'instance « conferer » n'a pas de X à elle : ses x/y portent
         // l'amplitude de la capacité CONFÉRÉE (Conférer → Gloire +2/+1).
-        const params = grantParamsFor(abilityId, inst?.x, inst?.y);
+        const params = grantParamsFor(abilityId, inst?.x, inst?.y, inst?.position);
         if (scope === "all_allies") {
           for (const ally of player.board) applyGrantedKeyword(ally, abilityId, params, true);
         } else if (action.targetInstanceId) {

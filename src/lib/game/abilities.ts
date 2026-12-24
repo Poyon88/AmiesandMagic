@@ -500,6 +500,17 @@ export const ABILITIES: Record<string, AbilityDef> = {
     applicable_to: ["creature"],
     creature: { cost: 9, costPerX: 4, se: 2.5, minTier: 1, scalable: true, zone: "Cimetière" },
   },
+  // Aura conditionnelle adossée à la PLACE de l'unité sur le plateau de son
+  // propriétaire (gauche, droite ou centre — KeywordInstance.position, cf.
+  // position.ts). Même prix de base que Pureté ; le barème le module ensuite
+  // selon la position (Bareme.position) : gauche se tient presque seule, droite
+  // saute au moindre jeton. `{position}` est remplacé à l'affichage.
+  positionnement: {
+    id: "positionnement", label: "Positionnement +X/+Y", symbol: "📍",
+    desc: "Tant que cette unité est {position} de votre plateau, gagne +X ATK et +Y PV.",
+    applicable_to: ["creature"],
+    creature: { cost: 9, costPerX: 4, se: 2.5, minTier: 1, scalable: true, zone: "Terrain" },
+  },
   // Jumelle de Force des ancêtres, adossée au DECK plutôt qu'au cimetière. Le
   // libellé doit garder la forme « +X/+Y » : XY_ABILITY_IDS est dérivé d'une
   // regex sur ce marqueur, et c'est lui qui fait apparaître les deux champs
@@ -2252,7 +2263,7 @@ export const DEATH_NATURE_IDS: ReadonlySet<string> = new Set([
 export const AUTOMATIC_ABILITY_IDS: ReadonlySet<string> = new Set([
   // Auras / présence continue
   "terreur", "commandement", "fierte_du_clan", "sang_mele", "totem", "pauvrete",
-  "force_des_ancetres", "seuil_sacrificiel", "purete",
+  "force_des_ancetres", "seuil_sacrificiel", "purete", "positionnement",
   // Chant côté créature : présence continue pure. Aucun effet propre, aucun
   // déclencheur — le moteur la cherche par `hasKw` au moment où un sort Chant
   // se résout. Sa place ici la rend aussi authorable sur un token, ce qui est

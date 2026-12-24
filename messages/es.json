@@ -615,6 +615,10 @@
       "tuteur": {
         "label": "Tutor",
         "desc": "Añade a tu mano las cartas designadas al crearla (una misma carta puede designarse varias veces)."
+      },
+      "positionnement": {
+        "label": "Posicionamiento +X/+Y",
+        "desc": "Mientras esta unidad esté {position} de tu tablero, gana +X de ATQ y +Y de PV."
       }
     },
     "spell_keywords": {
@@ -2277,7 +2281,11 @@
       "forge_cout_libre": "",
       "forge_cout_max": " de coste X como máximo",
       "forge_cout_range": " de coste {n} a X",
-      "forge_cout_min": " de coste {n} como mínimo"
+      "forge_cout_min": " de coste {n} como mínimo",
+      "position": "en su lugar",
+      "position_gauche": "en el extremo izquierdo",
+      "position_droite": "en el extremo derecho",
+      "position_centre": "en el centro"
     },
     "sets": {
       "1": "Set Base"
@@ -2384,7 +2392,8 @@
         "usurpation_soi": "Gana +X ATQ y +Y PV de forma permanente por cada carta del adversario que hayas jugado.",
         "silence_soi": "Pierde todas sus palabras clave y sus estadísticas vuelven a su valor original.",
         "guerison_soi": "Recupera X PV.",
-        "tactique_soi": "Gana X habilidades al azar de criaturas del mismo coste."
+        "tactique_soi": "Gana X habilidades al azar de criaturas del mismo coste.",
+        "positionnement": "Mientras esta unidad esté {position} de tu tablero, todas las demás unidades aliadas ganan +X de ATQ y +Y de PV."
       },
       "cibles": {
         "all_enemies": "todas las unidades enemigas",

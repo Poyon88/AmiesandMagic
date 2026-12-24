@@ -615,6 +615,10 @@
       "tuteur": {
         "label": "스승",
         "desc": "제작 시 지정된 카드를 손으로 가져옵니다(같은 카드를 여러 번 지정할 수 있습니다)."
+      },
+      "positionnement": {
+        "label": "배치 +X/+Y",
+        "desc": "이 유닛이 내 전장의 {position} 있는 동안 공격력 +X, 체력 +Y를 얻습니다."
       }
     },
     "spell_keywords": {
@@ -2277,7 +2281,11 @@
       "forge_cout_libre": "",
       "forge_cout_max": " 코스트 X 이하의",
       "forge_cout_range": " 코스트 {n}에서 X 사이의",
-      "forge_cout_min": " 코스트 {n} 이상의"
+      "forge_cout_min": " 코스트 {n} 이상의",
+      "position": "제자리에",
+      "position_gauche": "가장 왼쪽에",
+      "position_droite": "가장 오른쪽에",
+      "position_centre": "중앙에"
     },
     "sets": {
       "1": "기본 세트"
@@ -2384,7 +2392,8 @@
         "usurpation_soi": "당신이 사용한 상대 카드 한 장당 ATK +X, HP +Y를 영구적으로 얻습니다.",
         "silence_soi": "모든 키워드를 잃고 능력치가 원래 값으로 돌아갑니다.",
         "guerison_soi": "HP를 X 회복합니다.",
-        "tactique_soi": "비용이 같은 크리처들의 능력 중 무작위로 X개를 얻습니다."
+        "tactique_soi": "비용이 같은 크리처들의 능력 중 무작위로 X개를 얻습니다.",
+        "positionnement": "이 유닛이 내 전장의 {position} 있는 동안 다른 모든 아군 유닛이 공격력 +X, 체력 +Y를 얻습니다."
       },
       "cibles": {
         "all_enemies": "모든 적 유닛",

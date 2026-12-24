@@ -493,6 +493,9 @@ function SectionsBareme({ b, champB, filtre, setFiltre, lignesCouts }: {
             {ligne("Par cible supplémentaire", ["cible", "parCible"], "count = n ⇒ 1 + valeur × (n − 1)")}
             {ligne("Par zone en plus", ["cible", "zoneSupp"], "« toutes » sur n zones ⇒ 1 + valeur × (n − 1)")}
             {ligne("Filtre : valeur résiduelle", ["filtre", "a"], "a + (1 − a) × part du catalogue visée (race, clan, faction, mot-clé, coût)")}
+            {ligne("Positionnement : gauche", ["position", "gauche"], "Place exigée par Positionnement — gauche se tient presque seule")}
+            {ligne("Positionnement : centre", ["position", "centre"])}
+            {ligne("Positionnement : droite", ["position", "droite"], "Perdue au moindre jeton ou à la moindre invocation")}
             {ligne("Hasard", ["hasard"], "X « ? » (valorisé à la moyenne), désignation au hasard, répartition")}
             {ligne("Singulier", ["singulier"])}
             {ligne("Don d'une capacité", ["don"], "Part de la capacité conférée qui compte (Conférer composé)")}

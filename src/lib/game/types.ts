@@ -60,6 +60,9 @@ export type Keyword =
   | "force_des_ancetres"
   // Miroir du précédent : +X/+Y tant que le cimetière du contrôleur est VIDE.
   | "purete"
+  // +X/+Y tant que l'unité tient sa PLACE sur le plateau (gauche, droite ou
+  // centre — cf. position.ts et KeywordInstance.position).
+  | "positionnement"
   // Passive aura — +X ATK / +Y PV while the owner's DECK is down to the
   // threshold (SEUIL_DECK_THRESHOLD). Jumelle de force_des_ancetres, mais
   // adossée à la bibliothèque plutôt qu'au cimetière.
@@ -386,6 +389,8 @@ export interface KeywordInstance {
   /** Capacité CIBLÉE d'une créature (Impact, Affaiblissement…) : portée
    *  « toutes » au lieu d'une cible choisie. Cf. TargetScope. */
   targetScope?: TargetScope;
+  /** POSITIONNEMENT : la place exigée. Absent ⇒ gauche. Cf. position.ts. */
+  position?: import("./position").Position;
   /** RENFORCEMENT / DISCIPLINE / SILENCE / GUÉRISON d'une créature : à qui va
    *  l'effet. Absent ⇒
    *  une AUTRE unité alliée désignée, comme la forme sort ; "self" ⇒ la
@@ -650,6 +655,9 @@ export interface Capability {
   /** Capacité ciblée (mot-clé de sort ou de créature) : portée « toutes » au
    *  lieu d'une cible choisie. Cf. TargetScope. */
   targetScope?: TargetScope;
+  /** POSITIONNEMENT : la place exigée, recopiée de `KeywordInstance.position`.
+   *  Nommée `place` ici : `position` est déjà l'ordre d'auteur d'une capacité. */
+  place?: import("./position").Position;
   /** SINGULIER : condition ajoutée au déclencheur (cf. KeywordInstance). Porté
    *  aussi par les capacités dérivées, pour que `capabilities` et
    *  `keyword_instances` se retirent ENSEMBLE chez un joueur non singleton. */
@@ -981,6 +989,8 @@ export interface ComposedEffect {
   /** RETARD X du don (`grantTrigger: "on_delay"`) : tours avant le
    *  déclenchement (1–3). Le décompte démarre AU DON. */
   grantDelay?: number;
+  /** Don de POSITIONNEMENT : la place exigée chez la receveuse. Absent ⇒ gauche. */
+  grantPosition?: import("./position").Position;
   /** content === "summon_token" : token à invoquer.
    *  content === "grant_keyword" + Convocation (X ou simple) : token que la
    *  Convocation CONFÉRÉE créera. Le moteur le lit sur la carte porteuse
@@ -1509,6 +1519,8 @@ export interface CardInstance {
    *  `forceAncetresHealthBonus`. Optionnel : les instances sérialisées avant
    *  l'ajout du champ n'en disposent pas (lire avec ?? 0). */
   pureteHealthBonus?: number;
+  /** Bonus de PV de Positionnement, même comptabilité par différentiel. */
+  positionnementHealthBonus?: number;
   /** @deprecated Ancien compteur d'Esprit de corps (créatures jouées), plus lu
    *  ni écrit : gardé pour les snapshots `match_state` qui le portent encore. */
   espritDeCorpsCounted?: boolean;
@@ -1665,6 +1677,9 @@ export interface CardInstance {
   // n'en produisent jamais, et les instances sérialisées antérieures restent
   // valides (repli sur 1 côté résolveur).
   grantedKeywordY?: Record<string, number>;
+  /** Place exigée d'un Positionnement REÇU (don, objet, Totem) : elle voyage
+   *  avec X et Y. La carte qui écrit sa propre position prime. */
+  grantedKeywordPosition?: Record<string, import("./position").Position>;
   /** DONS TEMPORAIRES (emblème, objet) : ce que valait la capacité AVANT que
    *  la source continue ne la relève. Un don retient le plus élevé des deux X ;
    *  quand il vient d'une source qui peut disparaître, la créature doit

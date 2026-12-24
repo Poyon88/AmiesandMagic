@@ -615,6 +615,10 @@
       "tuteur": {
         "label": "Tutor",
         "desc": "Fügt die bei der Erstellung bestimmten Karten deiner Hand hinzu (dieselbe Karte kann mehrfach bestimmt werden)."
+      },
+      "positionnement": {
+        "label": "Positionierung +X/+Y",
+        "desc": "Solange sich diese Einheit {position} deines Spielfelds befindet, erhält sie +X ANG und +Y LP."
       }
     },
     "spell_keywords": {
@@ -2277,7 +2281,11 @@
       "forge_cout_libre": "",
       "forge_cout_max": " mit Kosten von höchstens X",
       "forge_cout_range": " mit Kosten von {n} bis X",
-      "forge_cout_min": " mit Kosten von mindestens {n}"
+      "forge_cout_min": " mit Kosten von mindestens {n}",
+      "position": "an ihrem Platz",
+      "position_gauche": "ganz links",
+      "position_droite": "ganz rechts",
+      "position_centre": "in der Mitte"
     },
     "sets": {
       "1": "Basis-Set"
@@ -2384,7 +2392,8 @@
         "usurpation_soi": "Erhält dauerhaft +X ANG und +Y LP für jede gegnerische Karte, die Ihr gespielt habt.",
         "silence_soi": "Verliert alle Schlüsselwörter, und ihre Werte kehren auf den Ausgangswert zurück.",
         "guerison_soi": "Stellt X LP wieder her.",
-        "tactique_soi": "Erhält X zufällige Fähigkeiten von Kreaturen mit gleichen Kosten."
+        "tactique_soi": "Erhält X zufällige Fähigkeiten von Kreaturen mit gleichen Kosten.",
+        "positionnement": "Solange sich diese Einheit {position} deines Spielfelds befindet, erhalten alle anderen verbündeten Einheiten +X ANG und +Y LP."
       },
       "cibles": {
         "all_enemies": "alle feindlichen Einheiten",

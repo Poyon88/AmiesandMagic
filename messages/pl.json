@@ -615,6 +615,10 @@
       "tuteur": {
         "label": "Opiekun",
         "desc": "Dodaje do twojej ręki karty wskazane przy tworzeniu (ta sama karta może być wskazana kilka razy)."
+      },
+      "positionnement": {
+        "label": "Pozycjonowanie +X/+Y",
+        "desc": "Dopóki ta jednostka znajduje się {position} na twojej planszy, zyskuje +X ATK i +Y PV."
       }
     },
     "spell_keywords": {
@@ -2277,7 +2281,11 @@
       "forge_cout_libre": "",
       "forge_cout_max": " o koszcie najwyżej X",
       "forge_cout_range": " o koszcie od {n} do X",
-      "forge_cout_min": " o koszcie co najmniej {n}"
+      "forge_cout_min": " o koszcie co najmniej {n}",
+      "position": "na swoim miejscu",
+      "position_gauche": "na skrajnej lewej pozycji",
+      "position_droite": "na skrajnej prawej pozycji",
+      "position_centre": "pośrodku"
     },
     "sets": {
       "1": "Zestaw podstawowy"
@@ -2384,7 +2392,8 @@
         "usurpation_soi": "Zyskuje na stałe +X ATK i +Y PV za każdą zagraną przez ciebie kartę przeciwnika.",
         "silence_soi": "Traci wszystkie swoje słowa kluczowe, a jego statystyki wracają do wartości początkowych.",
         "guerison_soi": "Odzyskuje X PV.",
-        "tactique_soi": "Zyskuje X losowych zdolności spośród zdolności stworów o tym samym koszcie."
+        "tactique_soi": "Zyskuje X losowych zdolności spośród zdolności stworów o tym samym koszcie.",
+        "positionnement": "Dopóki ta jednostka znajduje się {position} na twojej planszy, wszystkie pozostałe sojusznicze jednostki zyskują +X ATK i +Y PV."
       },
       "cibles": {
         "all_enemies": "wszystkie jednostki wroga",

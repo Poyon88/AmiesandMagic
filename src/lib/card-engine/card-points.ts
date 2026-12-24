@@ -8,6 +8,7 @@
 // les multiplicateurs par recherche coordonnée : la jauge ne peut donc pas
 // diverger du modèle qui a produit ses chiffres.
 import type { Capability, Card, CardType, ComposedEffect, TargetSpec } from "@/lib/game/types";
+import { positionValide } from "@/lib/game/position";
 import { getCapabilities } from "@/lib/game/capability-adapter";
 import { ABILITIES, COUT_OPTIONNEL, GRANT_COMPOSED_ID, KEYWORD_DEFAULT_X, xEquivalentCoutLibre } from "@/lib/game/abilities";
 import { zonesDeCible } from "@/lib/game/target-scope";
@@ -54,6 +55,16 @@ export function libelleDeclencheur(t: string): string {
 
 function multDeclencheur(b: Bareme, t: string | undefined): number {
   return (t ? b.declencheur[t as keyof Bareme["declencheur"]] : undefined) ?? 1;
+}
+
+/** POSITIONNEMENT : prix selon la place exigée (arbitrage de l'auteur,
+ *  2026-12-23). Jamais réestimé par le calibrage ; réglable dans l'onglet Budget. */
+export const POSITION_A_PRIORI = { gauche: 1.3, centre: 1, droite: 0.8 } as const;
+
+function multPosition(b: Bareme, id: string, position: string | undefined): number {
+  if (id !== "positionnement") return 1;
+  const p = positionValide(position);
+  return b.position?.[p] ?? POSITION_A_PRIORI[p];
 }
 
 /** RETARD X : un effet différé vaut moins qu'un effet immédiat, d'autant moins
@@ -143,6 +154,7 @@ function termesNommes(b: Bareme, cap: Capability, ligneForcee?: string, multExte
     // sous CE déclencheur, chez l'unité qui la reçoit.
     * (cap.effectKind === "grant" && cap.grantTrigger ? multDeclencheur(b, cap.grantTrigger) : 1)
     * (scope ? b.portee[scope] : 1)
+    * multPosition(b, id, cap.place)
     * multFiltre(b, { race: [cap.race], clan: [cap.clan], faction: [cap.faction] })
     * (cap.singulier ? b.singulier : 1)
     * multRetard(b, cap.delay)

@@ -615,6 +615,10 @@
       "tuteur": {
         "label": "Öğretmen",
         "desc": "Oluşturma sırasında belirlenen kartları elinize ekler (aynı kart birden fazla kez belirlenebilir)."
+      },
+      "positionnement": {
+        "label": "Konumlanma +X/+Y",
+        "desc": "Bu birim tahtanızda {position} olduğu sürece +X ATK ve +Y CAN kazanır."
       }
     },
     "spell_keywords": {
@@ -2277,7 +2281,11 @@
       "forge_cout_libre": "",
       "forge_cout_max": " maliyeti en fazla X olan",
       "forge_cout_range": " maliyeti {n} ile X arasında olan",
-      "forge_cout_min": " maliyeti en az {n} olan"
+      "forge_cout_min": " maliyeti en az {n} olan",
+      "position": "yerinde",
+      "position_gauche": "en solda",
+      "position_droite": "en sağda",
+      "position_centre": "ortada"
     },
     "sets": {
       "1": "Temel Set"
@@ -2384,7 +2392,8 @@
         "usurpation_soi": "Oynadığınız her rakip kartı başına kalıcı olarak +X ATK ve +Y CAN kazanır.",
         "silence_soi": "Tüm anahtar sözcüklerini kaybeder ve statları orijinal değerlerine döner.",
         "guerison_soi": "X CAN yeniler.",
-        "tactique_soi": "Aynı maliyetli yaratıkların yetenekleri arasından rastgele seçilen X yetenek kazanır."
+        "tactique_soi": "Aynı maliyetli yaratıkların yetenekleri arasından rastgele seçilen X yetenek kazanır.",
+        "positionnement": "Bu birim tahtanızda {position} olduğu sürece diğer tüm müttefik birimler +X ATK ve +Y CAN kazanır."
       },
       "cibles": {
         "all_enemies": "tüm düşman birimleri",

@@ -615,6 +615,10 @@
       "tuteur": {
         "label": "チューター",
         "desc": "作成時に指定したカードを手札に加える（同じカードを複数回指定できる）。"
+      },
+      "positionnement": {
+        "label": "配置 +X/+Y",
+        "desc": "このユニットが自分の盤面の{position}にいる間、攻撃力+X、体力+Yを得る。"
       }
     },
     "spell_keywords": {
@@ -2277,7 +2281,11 @@
       "forge_cout_libre": "",
       "forge_cout_max": "（コストX以下）",
       "forge_cout_range": "（コスト{n}~X）",
-      "forge_cout_min": "（コスト{n}以上）"
+      "forge_cout_min": "（コスト{n}以上）",
+      "position": "その位置",
+      "position_gauche": "最も左",
+      "position_droite": "最も右",
+      "position_centre": "中央"
     },
     "sets": {
       "1": "基本セット"
@@ -2384,7 +2392,8 @@
         "usurpation_soi": "あなたがプレイした相手のカード1枚につき、永続的に+X ATKと+Y HPを得る。",
         "silence_soi": "すべてのキーワードを失い、ステータスが元の値に戻る。",
         "guerison_soi": "HPをX回復する。",
-        "tactique_soi": "同じコストのクリーチャーの能力からランダムにX個を得る。"
+        "tactique_soi": "同じコストのクリーチャーの能力からランダムにX個を得る。",
+        "positionnement": "このユニットが自分の盤面の{position}にいる間、他のすべての味方ユニットは攻撃力+X、体力+Yを得る。"
       },
       "cibles": {
         "all_enemies": "すべての敵ユニット",

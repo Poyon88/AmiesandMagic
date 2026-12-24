@@ -63,6 +63,10 @@ export interface Bareme {
   /** Part du catalogue Jouable de chaque groupe (« race:Elfes », « clan:… »,
    *  « faction:… », « kw:vol », « cout<=3 »). Absent ⇒ 1 (aucun rabais). */
   parts: Record<string, number>;
+  /** POSITIONNEMENT : multiplicateur selon la place exigée. Gauche se tient
+   *  presque seule (les arrivées se rangent à droite), droite saute au moindre
+   *  jeton. Posé à la main : absent ⇒ POSITION_A_PRIORI (card-points.ts). */
+  position?: { gauche: number; centre: number; droite: number };
   /** Tirage au hasard (X « ? », désignation au hasard, répartition). */
   hasard: number;
   singulier: number;

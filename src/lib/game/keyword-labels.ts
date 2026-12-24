@@ -1,4 +1,5 @@
 import type { Keyword, KeywordMode, KeywordInstance, SpellKeywordInstance } from "./types";
+import { positionValide, type Position } from "./position";
 import type { SafeT } from "@/i18n/config";
 import { SPELL_KEYWORDS } from "./spell-keywords";
 import { AUTOMATIC_ABILITY_IDS, DEATH_NATURE_IDS, CURATED_MULTIMODE_IDS, KEYWORD_DEFAULT_X, COUT_OPTIONNEL, xMuet } from "./abilities";
@@ -456,6 +457,7 @@ export const ALL_KEYWORDS: Keyword[] = [
   "dechainement",
   "force_des_ancetres",
   "purete",
+  "positionnement",
   "seuil_sacrificiel",
   "compagnons",
   "tuteur",
@@ -533,6 +535,7 @@ export const KEYWORD_LABELS: Record<Keyword, string> = {
   declenchement: "Déclenchement",
   dechainement: "Déchainement X/Y",
   force_des_ancetres: "Force des ancêtres +X/+Y", purete: "Pureté +X/+Y",
+  positionnement: "Positionnement +X/+Y",
   seuil_sacrificiel: "Seuil Sacrificiel +X/+Y",
   compagnons: "Compagnons",
   tuteur: "Tuteur",
@@ -569,7 +572,7 @@ export function getKeywordDisplayLabel(kw: Keyword, t?: SafeT): string {
 // toute locale reformulant le marqueur.
 const STAT_PAIR_KEYWORDS: ReadonlySet<string> = new Set([
   "gloire", "renforcement", "affaiblissement",
-  "force_des_ancetres", "seuil_sacrificiel", "purete", "fortifier",
+  "force_des_ancetres", "seuil_sacrificiel", "purete", "positionnement", "fortifier",
   "discipline", "usurpation",
 ]);
 
@@ -621,14 +624,22 @@ export function keywordBadgeValue(
  *  carte : son X et son Y vivent dans `grantedKeywordX/Y` de l'unité. Sans
  *  eux, « Pureté +5/+5 » conférée s'affichait « +0/+0 » en main et « +5/+0 »
  *  sur le plateau. La valeur écrite sur la carte reste prioritaire. */
+/** Pictogramme d'une place exigée par Positionnement. */
+export const POSITION_GLYPHE: Record<Position, string> = { gauche: "◀", centre: "◆", droite: "▶" };
+
 export function valeursAffichees(
   kw: Keyword,
   x: number | undefined,
   inst: KeywordInstance | undefined,
   grantedX?: Record<string, number>,
   grantedY?: Record<string, number>,
+  grantedPosition?: Record<string, Position>,
 ): { x: number | undefined; instance: KeywordInstance | undefined } {
   const xx = x ?? grantedX?.[kw];
+  // Positionnement reçu : la place exigée voyage avec le don (cf. engine,
+  // positionExigee) — la carte qui écrit la sienne prime.
+  const pos = inst?.position == null ? grantedPosition?.[kw] : undefined;
+  if (pos) inst = { ...(inst ?? { id: kw }), position: pos } as KeywordInstance;
   const y = grantedY?.[kw];
   if (y == null || inst?.y != null) return { x: xx, instance: inst };
   return { x: xx, instance: { ...(inst ?? { id: kw }), y } as KeywordInstance };
@@ -658,8 +669,11 @@ export function applyKeywordValueToLabel(
     return /X\/Y/.test(label) ? label.replace(/X\/Y/, value) : `${label} ${value}`;
   }
   if (isStatPairKeyword(kw)) {
-    const value = keywordBadgeValue(kw, x, inst, true);
+    let value = keywordBadgeValue(kw, x, inst, true);
     if (!value) return label;
+    // Positionnement : la place exigée précède la valeur, en pictogramme (sans
+    // mot, donc sans traduction) — « Positionnement ◀ +2/+1 ».
+    if (kw === "positionnement") value = `${POSITION_GLYPHE[positionValide(inst?.position)]} ${value}`;
     return /[+-]X\/[+-]Y/.test(label)
       ? label.replace(/[+-]X\/[+-]Y/, value)
       : `${label} ${value}`;
@@ -747,6 +761,7 @@ export const KEYWORD_SYMBOLS: Record<Keyword, string> = {
   declenchement: "🔂",
   dechainement: "🌋",
   force_des_ancetres: "🪬", purete: "🕊️",
+  positionnement: "📍",
   seuil_sacrificiel: "📉",
   compagnons: "🐾",
   tuteur: "🎓",

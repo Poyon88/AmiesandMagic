@@ -615,6 +615,10 @@
       "tuteur": {
         "label": "Tutor",
         "desc": "Adds the cards designated at creation to your hand (the same card may be designated several times)."
+      },
+      "positionnement": {
+        "label": "Positioning +X/+Y",
+        "desc": "While this unit is {position} on your board, it gains +X ATK and +Y HP."
       }
     },
     "spell_keywords": {
@@ -2277,7 +2281,11 @@
       "forge_cout_libre": "",
       "forge_cout_max": " costing X or less",
       "forge_cout_range": " costing {n} to X",
-      "forge_cout_min": " costing {n} or more"
+      "forge_cout_min": " costing {n} or more",
+      "position": "in its spot",
+      "position_gauche": "leftmost",
+      "position_droite": "rightmost",
+      "position_centre": "in the center"
     },
     "sets": {
       "1": "Base Set"
@@ -2384,7 +2392,8 @@
         "usurpation_soi": "Permanently gains +X ATK and +Y HP for each opponent's card you have played.",
         "silence_soi": "Loses all its keywords and its stats revert to their original values.",
         "guerison_soi": "Recovers X HP.",
-        "tactique_soi": "Gains X random abilities taken from creatures of the same cost."
+        "tactique_soi": "Gains X random abilities taken from creatures of the same cost.",
+        "positionnement": "While this unit is {position} on your board, all other allied units gain +X ATK and +Y HP."
       },
       "cibles": {
         "all_enemies": "all enemy units",
