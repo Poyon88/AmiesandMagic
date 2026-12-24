@@ -35,7 +35,7 @@ async function decor(db: SupabaseClient, deckId: number, botDeckId: number): Pro
   if (boardId != null) {
     const { data } = await db
       .from("game_boards")
-      .select("image_url, image_url_wide, layout, graveyard_image_url, single_music_track:music_track_id(file_url), tense_track:tense_track_id(file_url), victory_track:victory_track_id(file_url), defeat_track:defeat_track_id(file_url), game_board_music_tracks(track_id, music_tracks(file_url))")
+      .select("image_url, image_url_wide, image_url_tall, layout, graveyard_image_url, single_music_track:music_track_id(file_url), tense_track:tense_track_id(file_url), victory_track:victory_track_id(file_url), defeat_track:defeat_track_id(file_url), game_board_music_tracks(track_id, music_tracks(file_url))")
       .eq("id", boardId)
       .maybeSingle();
     if (data) {
@@ -47,6 +47,7 @@ async function decor(db: SupabaseClient, deckId: number, botDeckId: number): Pro
       board = {
         image_url: (b.image_url as string | null) ?? null,
         image_url_wide: (b.image_url_wide as string | null) ?? null,
+        image_url_tall: (b.image_url_tall as string | null) ?? null,
         layout: (b.layout as string | null) ?? null,
         graveyard_image_url: (b.graveyard_image_url as string | null) ?? null,
         musiques,

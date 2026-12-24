@@ -899,6 +899,8 @@ interface GameStore {
   /** Version 21:9 de l'illustration du plateau (centre identique à
    *  `boardImageUrl`), ou null si le plateau n'en a pas. */
   boardImageWideUrl: string | null;
+  /** Version 4:3 de l'illustration (écrans plus hauts que le 16:9, iPad). */
+  boardImageTallUrl: string | null;
   myCardBackUrl: string | null;
   opponentCardBackUrl: string | null;
   boardMusicUrls: string[];
@@ -934,6 +936,7 @@ interface GameStore {
   setLinkedCardPool: (pool: Card[]) => void;
   setBoardImageUrl: (url: string | null) => void;
   setBoardImageWideUrl: (url: string | null) => void;
+  setBoardImageTallUrl: (url: string | null) => void;
   setBoardLayout: (layout: string) => void;
   setBoardGraveyardImageUrl: (url: string | null) => void;
   setMyCardBackUrl: (url: string | null) => void;
@@ -2143,6 +2146,7 @@ export const useGameStore = create<GameStore>((set, get) => {
   boardLayout: "classic",
   boardGraveyardImageUrl: null,
   boardImageWideUrl: null,
+  boardImageTallUrl: null,
   myCardBackUrl: null,
   opponentCardBackUrl: null,
   boardMusicUrls: [],
@@ -2201,6 +2205,7 @@ export const useGameStore = create<GameStore>((set, get) => {
   setLinkedCardPool: (pool) => set({ linkedCardPool: pool }),
   setBoardImageUrl: (url) => set({ boardImageUrl: url }),
   setBoardImageWideUrl: (url) => set({ boardImageWideUrl: url }),
+  setBoardImageTallUrl: (url) => set({ boardImageTallUrl: url }),
   setBoardLayout: (layout) => set({ boardLayout: layout }),
   setBoardGraveyardImageUrl: (url) => set({ boardGraveyardImageUrl: url }),
   setMyCardBackUrl: (url) => set({ myCardBackUrl: url }),

@@ -259,6 +259,8 @@ export async function PUT(request: Request) {
       // La version large avait pour centre l'ANCIENNE image : elle ne vaut
       // plus. Elle se refait depuis /admin/boards.
       updates.image_url_wide = null;
+      // Même chose pour la version 4:3.
+      updates.image_url_tall = null;
     }
 
     // Élément du mois : sa faction est celle de l'édition, elle ne change plus

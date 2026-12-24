@@ -187,6 +187,7 @@ export default function BoardLab() {
               : {}),
       boardImageUrl: q.get("image"),
       boardImageWideUrl: q.get("large"),
+      boardImageTallUrl: q.get("haute"),
     });
     if (renvoi) {
       const id = renvoi;

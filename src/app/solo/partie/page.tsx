@@ -57,6 +57,7 @@ export default function PartieSoloPage() {
       if (decor.board) {
         store.setBoardImageUrl(decor.board.image_url);
         store.setBoardImageWideUrl(decor.board.image_url_wide);
+        store.setBoardImageTallUrl(decor.board.image_url_tall ?? null);
         store.setBoardLayout(decor.board.layout ?? "classic");
         store.setBoardGraveyardImageUrl(decor.board.graveyard_image_url);
         store.setBoardMusicUrls(decor.board.musiques);

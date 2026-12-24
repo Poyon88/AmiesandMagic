@@ -329,6 +329,9 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
   // Vrai quand des bandes entourent encore le canevas (fenêtre plus large
   // qu'un écran ultra-large, ou plus haute que 16:9).
   const [boardBands, setBoardBands] = useState(false);
+  // Fenêtre plus HAUTE que le 16:9 (iPad) : le canevas laisse une bande en
+  // haut et en bas, que la version 4:3 de l'illustration vient couvrir.
+  const [ecranHaut, setEcranHaut] = useState(false);
 
   // Pulse des emblèmes qui viennent d'agir : l'orbite rejoue l'animation à
   // chaque horodatage, on vide l'événement une fois le pulse terminé.
@@ -354,6 +357,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
       setBoardScale(gabarit.echelle);
       setBoardWidth(gabarit.largeur);
       setBoardBands(gabarit.bandes);
+      setEcranHaut(!telephone && availH - DESIGN_H * gabarit.echelle > 2);
     };
     update();
     const ro =
@@ -620,8 +624,16 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
   const boardImageWideUrl = useGameStore((s) => s.boardImageWideUrl);
   // Illustration affichée : la version 21:9 quand le plateau en a une (elle
   // couvre le terrain élargi), sinon l'illustration 16:9.
-  const boardArtUrl = boardImageWideUrl || boardImageUrl || "/images/battlefield.jpg";
-  const boardArtLarge = !!boardImageWideUrl;
+  // Sur un écran plus haut que le 16:9, c'est la version 4:3 qui sert, quand le
+  // plateau en a une : sa bande centrale est l'illustration 16:9, et elle
+  // déborde du canevas en haut et en bas, là où il restait des bandes.
+  const boardImageTallUrl = useGameStore((s) => s.boardImageTallUrl);
+  const boardArtHaute = ecranHaut && !!boardImageTallUrl;
+  const boardArtUrl = (boardArtHaute ? boardImageTallUrl : boardImageWideUrl) || boardImageUrl || "/images/battlefield.jpg";
+  const boardArtLarge = !boardArtHaute && !!boardImageWideUrl;
+  // Hauteur de dessin de la version 4:3, et son débord de chaque côté du canevas.
+  const hauteurArtHaute = Math.round((designW * 3) / 4);
+  const debordHaut = boardArtHaute ? Math.round((hauteurArtHaute - designH) / 2) : 0;
   // Fond flouté des bords : sur téléphone, une copie réduite par l'optimiseur
   // d'images suffit largement (elle est floutée de 28 px) et évite de
   // télécharger une seconde fois une illustration de plusieurs mégaoctets.
@@ -1628,13 +1640,23 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
           className="pointer-events-none"
           style={{
             position: "absolute",
-            top: 0,
-            bottom: 0,
+            // Version 4:3 : l'image déborde du canevas en haut et en bas, sa
+            // bande centrale tombant exactement sur le canevas.
+            top: -debordHaut,
+            bottom: -debordHaut,
             left: "50%",
             width: boardArtLarge ? boardWidth : designW,
             transform: "translateX(-50%)",
             zIndex: -1,
-            ...(!boardArtLarge && boardWidth > designW
+            // Version 4:3 : ses bords haut et bas se fondent dans le fond flouté,
+            // pour les fenêtres encore plus hautes que le 4:3.
+            ...(boardArtHaute
+              ? {
+                  maskImage: "linear-gradient(to bottom, transparent 0, #000 4%, #000 96%, transparent 100%)",
+                  WebkitMaskImage: "linear-gradient(to bottom, transparent 0, #000 4%, #000 96%, transparent 100%)",
+                }
+              : {}),
+            ...(!boardArtHaute && !boardArtLarge && boardWidth > designW
               ? {
                   maskImage: "linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%)",
                   WebkitMaskImage: "linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%)",

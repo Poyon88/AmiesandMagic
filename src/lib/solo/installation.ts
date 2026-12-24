@@ -5,7 +5,7 @@ import type { ReglesDecouverte } from "@/lib/game/decouverte";
 
 export interface DecorSolo {
   board: {
-    image_url: string | null; image_url_wide: string | null; layout: string | null; graveyard_image_url: string | null;
+    image_url: string | null; image_url_wide: string | null; image_url_tall?: string | null; layout: string | null; graveyard_image_url: string | null;
     musiques: string[]; tendue: string | null; victoire: string | null; defaite: string | null;
   } | null;
   dosJoueur: string | null;
