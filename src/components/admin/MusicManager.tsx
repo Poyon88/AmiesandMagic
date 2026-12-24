@@ -36,7 +36,7 @@ export default function MusicManager() {
   const [error, setError] = useState<string | null>(null);
   const [newName, setNewName] = useState("");
   const [newCategory, setNewCategory] = useState("board");
-  const [newAudio, setNewAudio] = useState<{ base64: string; mimeType: string } | null>(null);
+  const [newAudio, setNewAudio] = useState<File | null>(null);
   const [newFileName, setNewFileName] = useState<string | null>(null);
   const previewRef = useRef<HTMLAudioElement>(null);
 
@@ -63,15 +63,9 @@ export default function MusicManager() {
       return;
     }
 
-    const reader = new FileReader();
-    reader.onload = () => {
-      const result = reader.result as string;
-      const base64 = result.split(",")[1];
-      setNewAudio({ base64, mimeType: file.type });
-      setNewFileName(file.name);
-      setError(null);
-    };
-    reader.readAsDataURL(file);
+    setNewAudio(file);
+    setNewFileName(file.name);
+    setError(null);
   };
 
   const handleAdd = async () => {
@@ -79,22 +73,24 @@ export default function MusicManager() {
     setSaving(true);
     setError(null);
     try {
-      const res = await fetch("/api/music", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: newName.trim(),
-          category: newCategory,
-          audioBase64: newAudio.base64,
-          audioMimeType: newAudio.mimeType,
-        }),
+      // Le fichier part DIRECTEMENT vers le stockage, par une URL signée : passé
+      // par la route, il dépassait la limite de corps du serveur (4,5 Mo).
+      const lire = async (res: Response) => {
+        const data = await res.json().catch(() => null);
+        if (!res.ok) throw new Error(data?.error || `Erreur ${res.status}`);
+        return data;
+      };
+      const poster = (corps: Record<string, string>) =>
+        fetch("/api/music", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps) }).then(lire);
+      const base = { name: newName.trim(), category: newCategory };
+      const cible = await poster({ ...base, audioMimeType: newAudio.type || "audio/mpeg" });
+      const envoi = await fetch(cible.signedUrl, {
+        method: "PUT",
+        headers: { "Content-Type": cible.contentType, "cache-control": "max-age=31536000" },
+        body: newAudio,
       });
-      const data = await res.json();
-      if (!res.ok) {
-        setError(data.error || `Erreur ${res.status}`);
-        setSaving(false);
-        return;
-      }
+      if (!envoi.ok) throw new Error(`Envoi du fichier échoué (${envoi.status})`);
+      await poster({ ...base, path: cible.path });
       setNewName("");
       setNewAudio(null);
       setNewFileName(null);

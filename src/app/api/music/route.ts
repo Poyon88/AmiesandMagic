@@ -29,6 +29,8 @@ async function getAuthUser() {
   return user;
 }
 
+const ALLOWED_CATEGORIES = ["menu", "board", "tense", "victory", "defeat"];
+
 function getAdminClient() {
   return createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -56,6 +58,15 @@ export async function GET(request: Request) {
   return NextResponse.json(data);
 }
 
+const CHEMIN_PISTE = /^track_\d+_[a-z0-9]{1,6}\.[a-z0-9]{2,5}$/;
+
+// Ajout d'une piste, en DEUX appels : le fichier ne passe jamais par cette
+// route. Envoyé ici en base64, il dépassait la limite de corps d'une fonction
+// Vercel (4,5 Mo) dès ~3,3 Mo de MP3 — « Request Entity Too Large ».
+//   1. { name, category, audioMimeType } → { signedUrl, path } : URL d'envoi
+//      signée ; le navigateur y dépose le fichier (PUT) directement.
+//   2. { name, category, path } → la piste est inscrite, une fois le fichier
+//      constaté dans le bucket.
 export async function POST(request: Request) {
   const auth = await requireAdmin();
   if (auth.error) return auth.error;
@@ -63,32 +74,42 @@ export async function POST(request: Request) {
   const supabase = auth.supabase;
 
   try {
-    const { name, category, audioBase64, audioMimeType } = await request.json();
-    if (!name || !category || !audioBase64 || !audioMimeType) {
+    const { name, category, audioMimeType, path } = await request.json();
+    if (!name || !category || (!audioMimeType && !path)) {
       return NextResponse.json({ error: "Nom, catégorie et fichier audio requis" }, { status: 400 });
     }
-
-    const validCategories = ["menu", "board", "tense", "victory", "defeat"];
-    if (!validCategories.includes(category)) {
+    if (!ALLOWED_CATEGORIES.includes(category)) {
       return NextResponse.json({ error: "Catégorie invalide" }, { status: 400 });
     }
 
-    const buffer = Buffer.from(audioBase64, "base64");
-    // M4A (AAC) : macOS l'annonce en `audio/x-m4a`, type non standard — servi
-    // sous le type officiel `audio/mp4`, avec l'extension usuelle `.m4a`.
-    const m4a = audioMimeType === "audio/x-m4a" || audioMimeType === "audio/m4a" || audioMimeType === "audio/mp4";
-    const contentType = m4a ? "audio/mp4" : audioMimeType;
-    const ext = m4a ? "m4a" : audioMimeType.split("/")[1]?.replace("mpeg", "mp3") || "mp3";
-    const filePath = `track_${Date.now()}_${Math.random().toString(36).slice(2, 6)}.${ext}`;
+    const bucket = supabase.storage.from("music-tracks");
 
-    const { error: uploadErr } = await supabase.storage
-      .from("music-tracks")
-      .upload(filePath, buffer, { upsert: true, contentType, cacheControl: "31536000" });
-    if (uploadErr) throw new Error(`Upload: ${uploadErr.message}`);
+    if (!path) {
+      if (typeof audioMimeType !== "string" || !audioMimeType.startsWith("audio/")) {
+        return NextResponse.json({ error: "Fichier audio attendu" }, { status: 400 });
+      }
+      // M4A (AAC) : macOS l'annonce en `audio/x-m4a`, type non standard — servi
+      // sous le type officiel `audio/mp4`, avec l'extension usuelle `.m4a`.
+      const m4a = audioMimeType === "audio/x-m4a" || audioMimeType === "audio/m4a" || audioMimeType === "audio/mp4";
+      const contentType = m4a ? "audio/mp4" : audioMimeType;
+      const brut = m4a ? "m4a" : audioMimeType.split("/")[1]?.replace("mpeg", "mp3") || "mp3";
+      const ext = /^[a-z0-9]{2,5}$/.test(brut) ? brut : "mp3";
+      const filePath = `track_${Date.now()}_${Math.random().toString(36).slice(2, 6)}.${ext}`;
+      const { data, error } = await bucket.createSignedUploadUrl(filePath);
+      if (error || !data) throw new Error(`Upload: ${error?.message ?? "URL signée indisponible"}`);
+      return NextResponse.json({ signedUrl: data.signedUrl, path: filePath, contentType });
+    }
 
-    const { data: urlData } = supabase.storage.from("music-tracks").getPublicUrl(filePath);
-    const file_url = urlData.publicUrl;
+    if (typeof path !== "string" || !CHEMIN_PISTE.test(path)) {
+      return NextResponse.json({ error: "Chemin de fichier refusé" }, { status: 400 });
+    }
+    const { data: trouves, error: listErr } = await bucket.list("", { search: path, limit: 10 });
+    if (listErr) throw new Error(`Upload: ${listErr.message}`);
+    if (!trouves?.some((f) => f.name === path)) {
+      return NextResponse.json({ error: "Fichier introuvable : l'envoi n'a pas abouti" }, { status: 400 });
+    }
 
+    const file_url = bucket.getPublicUrl(path).data.publicUrl;
     const { error } = await supabase.from("music_tracks").insert({ name, category, file_url });
     if (error) throw new Error(error.message);
 
@@ -132,8 +153,6 @@ export async function DELETE(request: Request) {
     );
   }
 }
-
-const ALLOWED_CATEGORIES = ["menu", "board", "tense", "victory", "defeat"];
 
 // Update an existing track's category (recategorize without re-uploading).
 export async function PATCH(request: Request) {
