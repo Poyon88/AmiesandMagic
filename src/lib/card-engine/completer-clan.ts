@@ -1,0 +1,186 @@
+// COMPLÉTER UN CLAN — le brief de création assistée calculé depuis les cartes
+// EXISTANTES du clan, sans passer par le chat. Fonctions PURES.
+//
+// Règles de l'auteur (2026-12-24) :
+//   - cases à combler : Communes du Set de Base, par type et par coût, jusqu'à
+//     la cible du clan (50 Unités, 30 Actions) ; un brouillon occupe sa case ;
+//   - capacités : la moitié reprend celles du clan, dans ses proportions ;
+//     l'autre moitié est tirée par le générateur (profil clan > race > faction) ;
+//   - effets composés : même part des cartes que dans le clan, ses contenus ;
+//   - races, déclencheurs, coûts additionnels : proportions du clan ;
+//   - genre : 70 % masculin / 30 % féminin, sauf race jouée au féminin dans le
+//     clan (≥ 90 % de femmes) ; la part « neutre » d'une race est conservée ;
+//   - clan trop peu doté (moins de 30 cartes à capacités) : pas de modèle de
+//     capacités, le profil de clan de la forge décide seul.
+import { CURATED_KEYWORD_MODES } from "./constants";
+import { capaciteCompatible, labelUnite } from "./brief-generator";
+import { RECETTES } from "./composed-generator";
+import { BRIEF_COSTS, emptyBrief, signatureMecanique, type BriefCost, type BriefModele, type BriefTrigger, type BriefType, type CardBrief } from "./brief";
+
+/** Communes visées par clan et par coût (1 → 10), set de base. */
+export const CIBLE_COMMUNES: Record<BriefType, readonly number[]> = {
+  "Unité": [7, 8, 8, 6, 5, 4, 4, 3, 3, 2],
+  "Action": [4, 4, 4, 3, 3, 3, 3, 2, 2, 2],
+};
+/** Part des capacités nommées reprises du clan. */
+export const PART_EXISTANT = 50;
+/** En deçà, les proportions du clan ne veulent rien dire : profil de la forge. */
+export const SEUIL_CARTES_DOTEES = 30;
+const SEUIL_PAR_TYPE = 8;
+export const GENRE_PAR_DEFAUT = { M: 70, F: 30 };
+
+export interface CarteDuClan {
+  card_type: string;
+  mana_cost: number;
+  rarity: string | null;
+  status: string | null;
+  race: string | null;
+  gender: string | null;
+  /** Type du set de la carte (« base », « special ») ; null = aucun set. */
+  set_type: string | null;
+  capabilities: { abilityId?: string; trigger?: string; composed?: { content?: string } | null }[] | null;
+  life_cost?: number | null; discard_cost?: number | null; sacrifice_cost?: number | null;
+  exile_cost?: number | null; topdeck_cost?: number | null;
+}
+
+const TYPE_DE: Record<string, BriefType> = { creature: "Unité", spell: "Action" };
+const DECLENCHEUR: Record<string, BriefTrigger> = {
+  on_play: "entry", on_death: "death", on_activation: "tap", on_return: "return", on_attack: "attack",
+  on_end_of_turn: "end_of_turn", on_start_of_turn: "start_of_turn", on_draw: "draw", on_low_hp: "low_hp", on_wound: "wound",
+};
+const CHAMP_COUT: Record<BriefCost, keyof CarteDuClan> = {
+  life: "life_cost", discard: "discard_cost", sacrifice: "sacrifice_cost", exile: "exile_cost", topdeck: "topdeck_cost",
+};
+const CONTENUS_TIRABLES = new Set<string>(RECETTES.map((r) => r.content));
+const vivante = (c: CarteDuClan) => c.status === "draft" || c.status === "playable";
+const dotee = (c: CarteDuClan) => (c.capabilities?.length ?? 0) > 0;
+const plus = (o: Record<string, number>, k: string, n = 1) => { o[k] = (o[k] ?? 0) + n; };
+
+/** Cases encore vides, par coût (clé « 1 » … « 10 »), pour un type. */
+export function casesManquantes(cartes: readonly CarteDuClan[], type: BriefType): Record<string, number> {
+  const out: Record<string, number> = {};
+  CIBLE_COMMUNES[type].forEach((cible, i) => {
+    const mana = i + 1;
+    const la = cartes.filter((c) => TYPE_DE[c.card_type] === type && c.mana_cost === mana && c.rarity === "Commune" && c.set_type === "base" && vivante(c)).length;
+    if (cible > la) out[String(mana)] = cible - la;
+  });
+  return out;
+}
+
+export interface ResumeComplement {
+  type: BriefType;
+  aCreer: number;
+  /** Cartes à capacités du clan, tous types / de ce type. */
+  dotees: number;
+  doteesDuType: number;
+  /** false = clan trop peu doté : le profil de la forge décide des capacités. */
+  modeleCapacites: boolean;
+  /** Capacités du clan que le générateur ne sait pas poser (jeton, carte liée…). */
+  nonGenerables: string[];
+}
+
+/** Brief qui comble les cases manquantes d'un type, ou null s'il n'en manque pas. */
+export function briefDeComplement(
+  p: { faction: string; clan: string; setId: number; type: BriefType; cartes: readonly CarteDuClan[] },
+): { brief: CardBrief; resume: ResumeComplement } | null {
+  const { cartes, type } = p;
+  const manaCurve = casesManquantes(cartes, type);
+  const aCreer = Object.values(manaCurve).reduce((s, v) => s + v, 0);
+  if (!aCreer) return null;
+
+  const vivantes = cartes.filter(vivante);
+  const duType = vivantes.filter((c) => TYPE_DE[c.card_type] === type);
+  const doteesDuType = duType.filter(dotee);
+  const dotees = vivantes.filter(dotee).length;
+  const modeleCapacites = dotees >= SEUIL_CARTES_DOTEES && doteesDuType.length >= SEUIL_PAR_TYPE;
+  const modele: BriefModele = {};
+
+  // Races et genre : toutes les Unités du clan comptent, dotées ou non. Une
+  // Action prend la race d'une unité du clan, dans les mêmes proportions.
+  const unites = vivantes.filter((c) => TYPE_DE[c.card_type] === "Unité");
+  {
+    const races: Record<string, Record<string, number>> = {};
+    const genres: Record<string, { M: number; F: number; O: number }> = {};
+    for (const c of unites) {
+      if (!c.race || c.mana_cost < 1 || c.mana_cost > 10) continue;
+      plus((races[c.race] ??= {}), String(c.mana_cost));
+    }
+    for (const race of Object.keys(races)) {
+      const connus = unites.filter((c) => c.race === race && c.gender);
+      const f = connus.filter((c) => c.gender === "femme").length;
+      const h = connus.filter((c) => c.gender === "homme").length;
+      const neutre = connus.length >= 4 ? (connus.length - f - h) / connus.length : 0;
+      const feminin = f + h >= 8 && f / (f + h) >= 0.9;
+      const sexue = 1 - neutre;
+      genres[race] = { M: (feminin ? 0 : GENRE_PAR_DEFAUT.M) * sexue, F: (feminin ? 100 : GENRE_PAR_DEFAUT.F) * sexue, O: 100 * neutre };
+    }
+    if (Object.keys(races).length) { modele.races = races; if (type === "Unité") modele.genres = genres; }
+  }
+
+  // Anti-doublon : ce que le clan joue déjà, à chaque coût.
+  modele.signatures = [...new Set(duType.filter(dotee).map((c) => {
+    const caps = c.capabilities ?? [];
+    return signatureMecanique(type, c.mana_cost,
+      caps.map((k) => k.abilityId).filter((id): id is string => !!id && id !== "_composed"),
+      caps.filter((k) => k.abilityId === "_composed").map((k) => ({ content: k.composed?.content, trigger: k.trigger })));
+  }))];
+
+  const abilities: CardBrief["abilities"] = [];
+  const nonGenerables = new Set<string>();
+  if (modeleCapacites) {
+    // Capacités nommées : part de chacune parmi celles que le générateur sait poser.
+    const nommees: Record<string, number> = {};
+    const triggers: Partial<Record<BriefTrigger, number>> = {};
+    const contenus: Record<string, number> = {};
+    const declencheurs: Record<string, number> = {};
+    let avecCompose = 0;
+    for (const c of doteesDuType) {
+      let compose = false;
+      for (const cap of c.capabilities ?? []) {
+        const id = cap.abilityId;
+        if (!id) continue;
+        if (id === "_composed") {
+          compose = true;
+          const contenu = cap.composed?.content;
+          if (contenu && CONTENUS_TIRABLES.has(contenu)) plus(contenus, contenu);
+          if (cap.trigger) plus(declencheurs, cap.trigger);
+          continue;
+        }
+        if (!capaciteCompatible(id, type)) { nonGenerables.add(id); continue; }
+        plus(nommees, id);
+        const label = type === "Unité" ? labelUnite(id) : null;
+        const t = cap.trigger ? DECLENCHEUR[cap.trigger] : undefined;
+        if (label && t && CURATED_KEYWORD_MODES[label]) plus(triggers as Record<string, number>, t);
+      }
+      if (compose) avecCompose++;
+    }
+    const total = Object.values(nommees).reduce((s, v) => s + v, 0);
+    for (const [id, n] of Object.entries(nommees).sort((a, b) => b[1] - a[1])) abilities.push({ id, pct: (PART_EXISTANT * n) / total });
+    if (Object.keys(triggers).length) modele.triggers = triggers;
+    modele.composed = { part: avecCompose / doteesDuType.length, contenus, declencheurs };
+    // Coûts additionnels : part des cartes dotées qui en portent un.
+    const costs: Partial<Record<BriefCost, number>> = {};
+    for (const k of BRIEF_COSTS) {
+      const n = doteesDuType.filter((c) => Number(c[CHAMP_COUT[k]] ?? 0) > 0).length;
+      if (n) costs[k] = n / doteesDuType.length;
+    }
+    modele.costs = costs;
+  }
+
+  const brief: CardBrief = {
+    ...emptyBrief(),
+    title: `Compléter ${p.clan} — ${type === "Unité" ? "Unités" : "Actions"}`,
+    count: aCreer,
+    faction: p.faction,
+    clans: [p.clan],
+    races: Object.keys(modele.races ?? {}),
+    types: { [type]: 1 },
+    rarities: { Commune: 1 },
+    manaCurve,
+    edition: { kind: "set", setId: p.setId },
+    abilities,
+    gender: { M: GENRE_PAR_DEFAUT.M, F: GENRE_PAR_DEFAUT.F, O: 0 },
+    ...(Object.keys(modele).length ? { modele } : {}),
+  };
+  return { brief, resume: { type, aCreer, dotees, doteesDuType: doteesDuType.length, modeleCapacites, nonGenerables: [...nonGenerables].sort() } };
+}

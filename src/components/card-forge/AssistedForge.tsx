@@ -15,7 +15,8 @@
 //      et les cartes créées par chaque lancement.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ABILITIES } from "@/lib/game/abilities";
-import { getFactionDisplayName, getRarityLabel } from "@/lib/card-engine/constants";
+import { FACTIONS, getAllClanNames, getFactionDisplayName, getRarityLabel } from "@/lib/card-engine/constants";
+import type { ResumeComplement } from "@/lib/card-engine/completer-clan";
 import {
   BRIEF_COST_LABELS, BRIEF_MAX_CARDS, BRIEF_TRIGGER_LABELS, COST_FREQ_SHARE, emptyBrief, type CardBrief,
 } from "@/lib/card-engine/brief";
@@ -227,6 +228,23 @@ export default function AssistedForge() {
     restantsRef.current = null;
   };
 
+  // « Compléter un clan » : briefs calculés depuis les cartes du clan (sans chat).
+  const [clanACompleter, setClanACompleter] = useState("");
+  const [lotsComplement, setLotsComplement] = useState<{ brief: CardBrief; resume: ResumeComplement }[] | null>(null);
+  const calculerComplement = async () => {
+    if (!clanACompleter || enCours) return;
+    setErreur(null); setLotsComplement(null);
+    const res = await fetch(`/api/forge/complement?clan=${encodeURIComponent(clanACompleter)}`);
+    const d = await res.json().catch(() => null);
+    if (!res.ok || !Array.isArray(d?.lots)) { setErreur(d?.error ?? "Calcul du complément impossible"); return; }
+    setLotsComplement(d.lots);
+  };
+  const chargerComplement = (lot: { brief: CardBrief }) => {
+    if (enCours) return;
+    nouveau();
+    setBrief(lot.brief); setDone(true);
+  };
+
   const ouvrir = async (id: number, dupliquer = false) => {
     if (enCours) return;
     const d = await fetch(`/api/forge/briefs?id=${id}`).then((r) => r.json()).catch(() => null);
@@ -421,6 +439,24 @@ export default function AssistedForge() {
       <div style={{ ...S.carte, width: 240, flexShrink: 0, maxHeight: "80vh", overflowY: "auto" }}>
         <div style={S.etiq}>BRIEFS</div>
         <button onClick={nouveau} disabled={enCours} style={{ ...S.secondaire, width: "100%", marginBottom: 10 }}>+ Nouveau brief</button>
+        <div style={{ borderTop: "1px solid #eee", borderBottom: "1px solid #eee", padding: "8px 0", marginBottom: 10 }}>
+          <div style={S.etiq}>COMPLÉTER UN CLAN</div>
+          <select data-complement-clan value={clanACompleter} onChange={(e) => { setClanACompleter(e.target.value); setLotsComplement(null); }} disabled={enCours} style={{ width: "100%", fontSize: 10, marginBottom: 6 }}>
+            <option value="">Choisir un clan…</option>
+            {Object.keys(FACTIONS).map((f) => getAllClanNames(f).length > 0 && (
+              <optgroup key={f} label={getFactionDisplayName(f)}>
+                {getAllClanNames(f).map((c) => <option key={c} value={c}>{c}</option>)}
+              </optgroup>
+            ))}
+          </select>
+          <button data-complement-calculer onClick={calculerComplement} disabled={enCours || !clanACompleter} style={{ ...S.secondaire, width: "100%" }}>Calculer les cartes manquantes</button>
+          {lotsComplement?.length === 0 && <div style={{ fontSize: 10, color: "#2e7d32", marginTop: 6 }}>Clan complet : aucune case vide.</div>}
+          {lotsComplement?.map((lot) => (
+            <button key={lot.resume.type} data-complement-lot={lot.resume.type} onClick={() => chargerComplement(lot)} disabled={enCours} title={lot.resume.modeleCapacites ? "Capacités : moitié reprises du clan" : "Clan peu doté : profil de la forge"} style={{ ...S.secondaire, width: "100%", marginTop: 6 }}>
+              {lot.resume.aCreer} {lot.resume.type === "Unité" ? "Unité(s)" : "Action(s)"} → préparer le lot
+            </button>
+          ))}
+        </div>
         {historique.length === 0 && <div style={{ fontSize: 10, color: "#aaa" }}>Aucun brief enregistré.</div>}
         {historique.map((h) => (
           <div key={h.id} style={{ border: `1px solid ${briefId === h.id ? "#6c5ce7" : "#eee"}`, borderRadius: 6, padding: 8, marginBottom: 6, background: briefId === h.id ? "#f0eeff" : "#fff" }}>

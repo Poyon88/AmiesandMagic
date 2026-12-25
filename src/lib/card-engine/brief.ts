@@ -39,6 +39,32 @@ export type BriefEdition =
   | { kind: "set"; setId: number }
   | { kind: "none" };
 
+/** MODÈLE tiré des cartes existantes d'un clan (« Compléter un clan »,
+ *  completer-clan.ts) : des proportions EXACTES, là où le chat ne donne que
+ *  des fréquences léger/moyen/fort. Absent = comportement du chat, inchangé. */
+export interface BriefModele {
+  /** Unités par race et par coût en mana, dans le clan (race → mana → nombre). */
+  races?: Record<string, Record<string, number>>;
+  /** Genre des Unités, par race (parts M/F/O) : prime sur `gender` pour ces races. */
+  genres?: Record<string, { M: number; F: number; O: number }>;
+  /** Poids des déclencheurs des capacités d'unité qui en acceptent un. */
+  triggers?: Partial<Record<BriefTrigger, number>>;
+  /** Part des cartes (0–1) qui portent chaque coût additionnel. */
+  costs?: Partial<Record<BriefCost, number>>;
+  /** Effets composés : part des cartes (0–1), poids des contenus et des déclencheurs. */
+  composed?: { part: number; contenus: Record<string, number>; declencheurs: Record<string, number> };
+  /** Anti-doublon : signatures (`signatureMecanique`) des cartes déjà dans le
+   *  clan. Présent (même vide) ⇒ deux cartes du lot de même type et de même
+   *  coût ne portent jamais les mêmes capacités, ni celles d'une carte du clan. */
+  signatures?: string[];
+}
+
+/** Signature mécanique d'une carte : type, coût, capacités (sans leurs
+ *  valeurs) et effets composés (contenu + déclencheur). */
+export function signatureMecanique(type: BriefType, mana: number, ids: readonly string[], composes: readonly { content?: string | null; trigger?: string | null }[] = []): string {
+  return [type, mana, [...ids].sort().join("+"), composes.map((c) => `${c.content ?? ""}@${c.trigger ?? ""}`).sort().join("+")].join("|");
+}
+
 export interface CardBrief {
   title: string;
   count: number;
@@ -58,6 +84,7 @@ export interface CardBrief {
   gender: { M: number; F: number; O: number };
   constraints: { minMana?: number; maxMana?: number; excludedAbilities?: string[]; maxAbilitiesPerCard?: number };
   notes: string;
+  modele?: BriefModele;
 }
 
 export interface SanitizeResult { brief: CardBrief; warnings: string[] }
@@ -89,6 +116,47 @@ function parts(v: unknown, valides: readonly string[], quoi: string, warnings: s
     if (n > 0) out[k] = n;
   }
   return out;
+}
+
+/** Poids positifs d'un dictionnaire, clés filtrées. */
+function poids(v: unknown, garde: (k: string) => boolean = () => true): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const [k, p] of Object.entries(obj(v))) {
+    const n = num(p);
+    if (n > 0 && garde(k)) out[k.slice(0, 60)] = n;
+  }
+  return out;
+}
+
+function sanitizeModele(brut: unknown): BriefModele | null {
+  const m = obj(brut);
+  const out: BriefModele = {};
+  const connues = new Set(getAllRaces());
+  const races: Record<string, Record<string, number>> = {};
+  for (const [race, parCout] of Object.entries(obj(m.races))) {
+    if (!connues.has(race)) continue;
+    const p = poids(parCout, (k) => /^(?:[1-9]|10)$/.test(k));
+    if (Object.keys(p).length) races[race] = p;
+  }
+  if (Object.keys(races).length) out.races = races;
+  const genres: Record<string, { M: number; F: number; O: number }> = {};
+  for (const [race, g] of Object.entries(obj(m.genres))) {
+    const o = obj(g);
+    const M = Math.max(0, num(o.M)), F = Math.max(0, num(o.F)), O = Math.max(0, num(o.O));
+    if (connues.has(race) && M + F + O > 0) genres[race] = { M, F, O };
+  }
+  if (Object.keys(genres).length) out.genres = genres;
+  const triggers = poids(m.triggers, (k) => (BRIEF_TRIGGERS as readonly string[]).includes(k));
+  if (Object.keys(triggers).length) out.triggers = triggers;
+  if (m.costs && typeof m.costs === "object") {
+    out.costs = Object.fromEntries(Object.entries(poids(m.costs, (k) => (BRIEF_COSTS as readonly string[]).includes(k))).map(([k, v]) => [k, clamp(v, 0, 1)]));
+  }
+  const c = obj(m.composed);
+  if (m.composed && typeof m.composed === "object") {
+    out.composed = { part: clamp(num(c.part), 0, 1), contenus: poids(c.contenus), declencheurs: poids(c.declencheurs) };
+  }
+  if (Array.isArray(m.signatures)) out.signatures = m.signatures.filter((x): x is string => typeof x === "string").slice(0, 2000).map((x) => x.slice(0, 200));
+  return Object.keys(out).length ? out : null;
 }
 
 export function emptyBrief(): CardBrief {
@@ -178,6 +246,8 @@ export function sanitizeBrief(brut: unknown): SanitizeResult {
   };
   if (minMana && maxMana && minMana > maxMana) { out.constraints.minMana = maxMana; w.push("Mana minimum ramené au maximum."); }
   out.notes = typeof b.notes === "string" ? b.notes.slice(0, 2000) : "";
+  const modele = sanitizeModele(b.modele);
+  if (modele) out.modele = modele;
   return { brief: out, warnings: w };
 }
 

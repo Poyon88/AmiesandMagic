@@ -81,11 +81,21 @@ export interface CarteComposable { type: "Unité" | "Action"; mana: number }
 /** Un effet composé pour cette carte. `donnables` : ids des capacités que
  *  `grant_keyword` peut conférer (profil de la race, hors interdits) ; vide ⇒
  *  ce contenu n'est pas tiré. */
-export function tirerCompose(c: CarteComposable, rng: Rng, donnables: readonly string[] = []): Capability {
+export function tirerCompose(
+  c: CarteComposable, rng: Rng, donnables: readonly string[] = [],
+  /** Poids imposés (modèle d'un clan) : contenus et déclencheurs. Un contenu
+   *  ou un déclencheur absent du modèle n'est pas tiré ; si rien du modèle
+   *  n'est tirable pour cette carte, on retombe sur les poids par défaut. */
+  modele?: { contenus?: Record<string, number>; declencheurs?: Record<string, number> },
+): Capability {
   const unite = c.type === "Unité";
-  const recettes = RECETTES.filter((r) => (r.minMana ?? 0) <= c.mana && (r.content !== "grant_keyword" || donnables.length > 0));
-  const r = tirer(recettes, (x) => x.poids, rng);
-  const trigger: CapabilityTrigger = unite ? tirer(DECLENCHEURS_UNITE, (d) => d.poids, rng).v : "spell_resolution";
+  const possibles = RECETTES.filter((r) => (r.minMana ?? 0) <= c.mana && (r.content !== "grant_keyword" || donnables.length > 0));
+  const duModele = possibles.filter((r) => (modele?.contenus?.[r.content] ?? 0) > 0);
+  const r = duModele.length ? tirer(duModele, (x) => modele!.contenus![x.content], rng) : tirer(possibles, (x) => x.poids, rng);
+  const declDuModele = DECLENCHEURS_UNITE.filter((d) => (modele?.declencheurs?.[d.v] ?? 0) > 0);
+  const trigger: CapabilityTrigger = !unite ? "spell_resolution"
+    : declDuModele.length ? tirer(declDuModele, (d) => modele!.declencheurs![d.v], rng).v
+    : tirer(DECLENCHEURS_UNITE, (d) => d.poids, rng).v;
   const toutes = !!r.touteSiCher && c.mana >= 6;
   // « Soi-même » n'a de sens que si la source est encore en jeu.
   const soiPossible = unite && trigger !== "on_death";

@@ -24,7 +24,7 @@ import { getBareme, type Bareme } from "./bareme";
 import { scoreCarte, type ScoreCarte } from "./card-points";
 import {
   COST_FREQ_SHARE, TRIGGER_FREQ_WEIGHT, TRIGGER_NON_CITE,
-  type BriefCost, type BriefTrigger, type BriefType, type CardBrief,
+  signatureMecanique, type BriefCost, type BriefTrigger, type BriefType, type CardBrief,
 } from "./brief";
 
 // ─── Aléa reproductible ─────────────────────────────────────────────────────
@@ -191,14 +191,18 @@ const TRIGGER_TO_MODE: Record<BriefTrigger, KeywordMode | null> = {
 /** Déclencheur d'une capacité d'unité selon les préférences du brief. */
 export function pickTrigger(label: string, brief: CardBrief, rng: Rng): KeywordMode | null {
   const autorises = CURATED_KEYWORD_MODES[label];
-  if (!autorises || brief.triggers.length === 0) return null;
+  const exact = brief.modele?.triggers;
+  if (!autorises || (brief.triggers.length === 0 && !exact)) return null;
   const options: BriefTrigger[] = ["entry", ...(Object.keys(TRIGGER_TO_MODE) as BriefTrigger[])
     .filter((t) => t !== "entry" && autorises.has(TRIGGER_TO_MODE[t] as never))];
   const poids = (t: BriefTrigger) => {
+    // Modèle d'un clan : ses proportions, telles quelles (absent = jamais).
+    if (exact) return exact[t] ?? 0;
     const cite = brief.triggers.find((x) => x.trigger === t);
     if (cite) return TRIGGER_FREQ_WEIGHT[cite.freq];
     return t === "entry" ? 1 : TRIGGER_NON_CITE;
   };
+  if (exact && !options.some((o) => poids(o) > 0)) return null;
   const t = pickWeighted(options, poids, rng) ?? "entry";
   return TRIGGER_TO_MODE[t];
 }
@@ -233,7 +237,6 @@ export function planBatch(brief: CardBrief, rng: Rng): BatchPlan {
   // d'elles reprend une autre race du lot ; s'il n'y en a pas, elle reste sans race.
   const racesUnites = racesPossibles.filter((r) => !RACES_ACTIONS_SEULEMENT.includes(r));
   let unitesSansRace = 0;
-
   const cards: PlannedCard[] = [];
   for (let i = 0; i < n; i++) {
     const type = types[i] ?? "Unité";
@@ -257,6 +260,35 @@ export function planBatch(brief: CardBrief, rng: Rng): BatchPlan {
       index: i, type, rarity, mana, faction: brief.faction, race, clan,
       gender: type === "Unité" ? GENRE[genres[iGenre++] ?? "O"] : "neutre", abilities: [], locked: [], modes: {}, cost: null, composes: [],
     });
+  }
+
+  // Modèle d'un clan : la répartition de SES races (quota exact, par type),
+  // la race la plus rare servie d'abord, aux coûts où le clan la joue.
+  const racesModele = brief.modele?.races;
+  if (racesModele) {
+    const proche = (r: string, mana: number) => [0, 1, 2].reduce((s, d) =>
+      s + ((racesModele[r][String(mana - d)] ?? 0) + (d ? racesModele[r][String(mana + d)] ?? 0 : 0)) / (1 + 2 * d), 0);
+    for (const type of ["Unité", "Action"] as BriefType[]) {
+      let libres = cards.filter((c) => c.type === type);
+      const quota = largestRemainder<string>(
+        Object.fromEntries(Object.entries(racesModele).map(([r, m]) => [r, Object.values(m).reduce((s, v) => s + v, 0)])), libres.length);
+      for (const [race, nb] of Object.entries(quota).sort((x, y) => x[1] - y[1])) {
+        for (let k = 0; k < nb && libres.length; k++) {
+          const c = pickWeighted(libres, (x) => proche(race, x.mana) + 0.05, rng)!;
+          c.race = race;
+          if (brief.clans.length === 1) c.clan = brief.clans[0];
+          libres = libres.filter((x) => x !== c);
+        }
+      }
+    }
+  }
+
+  // Modèle d'un clan : genre réparti PAR RACE (une race de bêtes reste neutre,
+  // un clan de guerrières reste féminin), quota exact dans chaque race.
+  for (const [race, parts] of Object.entries(brief.modele?.genres ?? {})) {
+    const groupe = cards.filter((c) => c.type === "Unité" && c.race === race);
+    const tires = expand(largestRemainder<"M" | "F" | "O">(parts, groupe.length), rng);
+    groupe.forEach((c, i) => { c.gender = GENRE[tires[i] ?? "O"]; });
   }
 
   if (unitesSansRace) warnings.push(`${unitesSansRace} Unité(s) sans race : ${RACES_ACTIONS_SEULEMENT.join(", ")} ne se génère(nt) qu'en Action.`);
@@ -325,7 +357,9 @@ export function planBatch(brief: CardBrief, rng: Rng): BatchPlan {
   }
 
   // Coûts additionnels : part des cartes par fréquence, un seul par carte.
-  const parts = Object.fromEntries(brief.additionalCosts.map((x) => [x.cost, COST_FREQ_SHARE[x.freq]])) as Record<BriefCost, number>;
+  const parts = (brief.modele?.costs
+    ? { ...brief.modele.costs }
+    : Object.fromEntries(brief.additionalCosts.map((x) => [x.cost, COST_FREQ_SHARE[x.freq]]))) as Record<BriefCost, number>;
   const totalPart = Object.values(parts).reduce((s, v) => s + v, 0);
   const echelle = totalPart > 1 ? 1 / totalPart : 1;
   const nbCouts = largestRemainder<string>(
@@ -345,9 +379,28 @@ export function planBatch(brief: CardBrief, rng: Rng): BatchPlan {
   // Effets composés, tirés EN DERNIER : les tirages précédents (et donc les
   // lots déjà planifiés sous une seed) restent identiques. L'effet prend la
   // place d'une capacité de complément quand il y en a une à céder.
+  // Modèle d'un clan : la part de SES cartes à effet composé (nombre exact),
+  // d'abord sur les cartes qui ont un complément à céder, et ses contenus.
+  const modeleCompose = brief.modele?.composed;
+  const elues = modeleCompose
+    ? (() => {
+      // Tirage sans remise, pondéré par le coût (un effet composé pèse trop
+      // lourd sur une carte bon marché) ; à poids proches, d'abord les cartes
+      // qui ont un complément à lui céder. Jamais à 1 ou 2 mana : même au
+      // plus petit X, l'effet y dépasse le budget de la carte.
+      const out = new Set<number>();
+      let reste = cards.filter((x) => x.mana >= 3);
+      for (let k = Math.round(modeleCompose.part * n); k > 0 && reste.length; k--) {
+        const c = pickWeighted(reste, (x) => (partComposeParCout(x.mana) + 0.02) * (complementCedable(x) ? 2 : 1), rng)!;
+        out.add(c.index);
+        reste = reste.filter((x) => x !== c);
+      }
+      return out;
+    })()
+    : null;
   for (const c of cards) {
-    if (rng() >= partComposeParCout(c.mana)) continue;
-    c.composes = [tirerCompose(c, rng, donnables(c, exclues))];
+    if (elues ? !elues.has(c.index) : rng() >= partComposeParCout(c.mana)) continue;
+    c.composes = [tirerCompose(c, rng, donnables(c, exclues), modeleCompose)];
     const cedee = complementCedable(c);
     if (cedee) {
       c.abilities = c.abilities.filter((id) => id !== cedee);
@@ -387,6 +440,129 @@ export function planBatch(brief: CardBrief, rng: Rng): BatchPlan {
     manque--;
   }
   if (manque > 0) warnings.push(`Cartes à choix : ${manque} manquante(s) sur ${Math.round(n * PART_A_CHOIX)} (pas assez de capacités compatibles).`);
+
+  // Anti-doublon (modèle d'un clan) : jamais deux cartes de même type, de même
+  // coût et de mêmes capacités — ni dans le lot, ni face au clan. On retire
+  // d'abord un complément ; si tout est verrouillé (quota), la carte échange
+  // ses capacités avec une carte d'un autre coût ; en dernier recours elle
+  // reçoit une capacité de plus.
+  if (brief.modele?.signatures) {
+    const vues = new Set(brief.modele.signatures);
+    // Signature et écart au barème se lisent sur la carte ÉQUILIBRÉE : à coût
+    // figé, l'équilibrage retire ou ajoute des capacités, et deux plans
+    // différents peuvent aboutir à la même carte. Une carte qu'il laisserait
+    // sans capacité (elles pèsent plus que son budget) compte hors budget.
+    const bareme = getBareme();
+    const finale = (c: PlannedCard, mana = c.mana) => {
+      const b = equilibrer(mana === c.mana ? c : { ...c, mana }, bareme, { minMana: mana, maxMana: mana });
+      const ids = b.cardType === "spell" ? b.spellKeywords.map((k) => k.id as string) : b.labels.map((l) => idDeLabel(l) ?? l);
+      // Vide, ou Action réduite à un effet d'appoint (Espionnage seul) : carte morte.
+      const vide = ids.length + b.composes.length === 0
+        || (b.cardType === "spell" && !b.composes.length && !ids.some(estEffetPrincipal));
+      return {
+        sig: signatureMecanique(c.type, mana, ids, b.composes.map((k) => ({ content: k.composed?.content, trigger: k.trigger }))),
+        ratio: vide ? Number.POSITIVE_INFINITY : b.score.ratio,
+      };
+    };
+    const sig = (c: PlannedCard, mana = c.mana) => finale(c, mana).sig;
+    const permis = (c: PlannedCard, ids: readonly string[]) => {
+      const interdits = regleRace(c.race, c.clan).interdits;
+      return ids.every((id) => !interdits.includes(labelUnite(id) ?? ""));
+    };
+    const poserModes = (c: PlannedCard) => {
+      if (c.type !== "Unité") return;
+      for (const id of c.abilities) {
+        const label = labelUnite(id);
+        if (!label || c.modes[label]) continue;
+        const mode = pickTrigger(label, brief, rng);
+        if (mode) c.modes[label] = mode;
+      }
+    };
+    // Le coût est figé par la courbe : une carte dont les capacités dépassent
+    // son budget même aux plus petites valeurs (fréquent à 1 mana) en change.
+    const plafond = (c: PlannedCard) => (c.mana <= 1 ? 1.25 : 1.12);
+    const ratio = (c: PlannedCard) => finale(c).ratio;
+    const obligatoires = (c: PlannedCard) => new Set(regleRace(c.race, c.clan).obligatoires.map((l) => idDeLabel(l)));
+    const retirer = (c: PlannedCard, id: string) => {
+      const l = labelUnite(id);
+      if (l) delete c.modes[l];
+      c.abilities = c.abilities.filter((x) => x !== id);
+      c.locked = c.locked.filter((x) => x !== id);
+    };
+    let restants = 0, tropCheres = 0;
+    for (const c of cards) {
+      const essayees = new Set<string>();
+      let meilleur: { r: number; etat: Pick<PlannedCard, "abilities" | "locked" | "modes"> } | null = null;
+      for (let essai = 0; essai < 24; essai++) {
+        const r = ratio(c);
+        const doublon = vues.has(sig(c));
+        if (!doublon && (!meilleur || r < meilleur.r)) meilleur = { r, etat: { abilities: [...c.abilities], locked: [...c.locked], modes: { ...c.modes } } };
+        const cher = r > plafond(c);
+        if (!doublon && !cher) break;
+        const fixes = obligatoires(c);
+        const retirables = [...c.abilities].reverse().filter((id) => !fixes.has(id));
+        // Trop chère avec plusieurs capacités : on en retire une (un complément d'abord).
+        if (cher && c.abilities.length > 1 && retirables.length) {
+          retirer(c, retirables.find((id) => !c.locked.includes(id)) ?? retirables[0]);
+          continue;
+        }
+        // Un complément se remplace ; une capacité à quota aussi, si elle ne tient pas dans le budget.
+        const cible = retirables.find((id) => !c.locked.includes(id)) ?? (cher ? retirables[0] : undefined);
+        if (cible) {
+          essayees.add(cible);
+          const nouvelle = tirerComplement({ ...c, abilities: c.abilities.filter((x) => x !== cible) }, new Set([...exclues, ...essayees, ...brief.abilities.map((a) => a.id)]), rng);
+          if (!nouvelle) break;
+          retirer(c, cible);
+          c.abilities.push(nouvelle);
+          if (c.type === "Action") garantirEffetPrincipal(c, exclues, rng);
+          poserModes(c);
+          continue;
+        }
+        if (!doublon) break;
+        const autre = shuffle(cards, rng).find((o) => o !== c && o.type === c.type && o.mana !== c.mana
+          && permis(o, c.abilities) && permis(c, o.abilities)
+          && (!c.composes.length || o.mana >= 3) && (!o.composes.length || c.mana >= 3)
+          && !vues.has(sig(o, c.mana)) && sig(c, o.mana) !== sig(o) && (!vues.has(sig(c, o.mana)) || cards.indexOf(o) > cards.indexOf(c)));
+        if (autre) {
+          const avait = vues.delete(sig(autre));
+          const copie = { abilities: c.abilities, locked: c.locked, modes: c.modes, composes: c.composes };
+          Object.assign(c, { abilities: autre.abilities, locked: autre.locked, modes: autre.modes, composes: autre.composes });
+          Object.assign(autre, copie);
+          if (avait) vues.add(sig(autre));
+          continue;
+        }
+        const ajout = tirerComplement(c, new Set([...exclues, ...essayees, ...brief.abilities.map((a) => a.id)]), rng);
+        if (!ajout || c.abilities.length >= 2) break;
+        c.abilities.push(ajout); poserModes(c);
+      }
+      // Les tirages n'ont rien donné : recherche EXHAUSTIVE d'une capacité
+      // seule qui tienne dans le budget sans doublonner (à 1 mana, très peu
+      // d'effets passent ; un tirage pondéré peut tous les manquer).
+      if (vues.has(sig(c)) || ratio(c) > plafond(c)) {
+        const nue: PlannedCard = { ...c, abilities: [], locked: [], modes: {}, composes: c.mana >= 3 ? c.composes : [] };
+        const tenables = complementsPossibles(nue, new Set(exclues))
+          .filter((k) => c.type === "Unité" || estEffetPrincipal(k.id))
+          .map((k) => ({ ...k, f: finale({ ...nue, abilities: [k.id] }) }))
+          .filter((k) => k.f.ratio <= plafond(c));
+        // Faute de capacité inédite qui tienne, mieux vaut un doublon jouable
+        // (signalé) qu'une carte hors barème que l'équilibrage viderait.
+        const inedites = tenables.filter((k) => !vues.has(k.f.sig));
+        const elue = pickWeighted(inedites.length ? inedites : tenables, (k) => k.w, rng);
+        if (elue) {
+          Object.assign(c, { abilities: [elue.id], locked: [], modes: {}, composes: nue.composes });
+          poserModes(c);
+          meilleur = null;
+        }
+      }
+      // Rien ne tient : on garde l'essai le moins cher parmi ceux qui ne doublonnent pas.
+      if ((vues.has(sig(c)) || ratio(c) > plafond(c)) && meilleur) Object.assign(c, meilleur.etat);
+      if (vues.has(sig(c))) restants++;
+      else if (ratio(c) > plafond(c)) tropCheres++;
+      vues.add(sig(c));
+    }
+    if (tropCheres) warnings.push(`Cartes au-dessus du barème : ${tropCheres} (aucune capacité assez légère à ce coût).`);
+    if (restants) warnings.push(`Doublons de mécanique restants : ${restants} (pas assez de capacités distinctes à ce coût).`);
+  }
 
   return { cards, quotas, warnings };
 }
@@ -456,14 +632,15 @@ export function poidsAction(c: Pick<PlannedCard, "faction" | "race">, label: str
   return propre?.[label] ?? (ombrelle !== undefined && propre ? ombrelle * 0.5 : ombrelle);
 }
 
-function tirerComplement(c: PlannedCard, exclues: Set<string>, rng: Rng): string | null {
+/** Capacités de complément possibles pour cette carte, avec leur poids de tirage. */
+function complementsPossibles(c: PlannedCard, exclues: Set<string>): { id: string; w: number }[] {
   const interdits = new Set(regleRace(c.race, c.clan).interdits);
   if (c.type === "Unité") {
-    const dispo = getAvailableKeywords(c.faction, c.rarity, c.race ?? undefined, c.clan ?? undefined)
+    return getAvailableKeywords(c.faction, c.rarity, c.race ?? undefined, c.clan ?? undefined)
       .map((k) => ({ id: idDeLabel(k.id), label: k.id, weight: k.weight }))
       .filter((k): k is { id: string; label: string; weight: number } => !!k.id && labelUnite(k.id) === k.label)
-      .filter((k) => !exclues.has(k.id) && !interdits.has(k.label) && !c.abilities.includes(k.id));
-    return pickWeighted(dispo, (k) => k.weight, rng)?.id ?? null;
+      .filter((k) => !exclues.has(k.id) && !interdits.has(k.label) && !c.abilities.includes(k.id))
+      .map((k) => ({ id: k.id, w: k.weight }));
   }
   const fac = FACTIONS[c.faction];
   const aDegats = c.abilities.some((id) => SORTS_DE_DEGATS.has(id));
@@ -472,11 +649,14 @@ function tirerComplement(c: PlannedCard, exclues: Set<string>, rng: Rng): string
     .filter((a) => (MODIFICATEURS_DE_DEGATS.has(a.id) ? aDegats : META_DE_SORT.has(a.id) ? c.abilities.length > 0 : true))
     .filter((a) => !fac.forbiddenKeywords.includes(a.creature?.label ?? a.label));
   const profil = (a: (typeof dispo)[number]) => poidsAction(c, a.creature?.label ?? a.label);
-  const ponderes = resserrerProfil(
+  return resserrerProfil(
     dispo.map((a) => ({ a, w: profil(a) ?? POIDS_HORS_PROFIL, profiled: profil(a) !== undefined })),
     (x) => x.w, (x) => x.profiled, (x, w) => ({ ...x, w }),
-  );
-  return pickWeighted(ponderes, (x) => x.w, rng)?.a.id ?? null;
+  ).map((x) => ({ id: x.a.id, w: x.w }));
+}
+
+function tirerComplement(c: PlannedCard, exclues: Set<string>, rng: Rng): string | null {
+  return pickWeighted(complementsPossibles(c, exclues), (x) => x.w, rng)?.id ?? null;
 }
 
 // ─── Échange de capacité au concept ─────────────────────────────────────────
