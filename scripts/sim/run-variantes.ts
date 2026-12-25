@@ -2,18 +2,21 @@
 // sur des decks mono-clan tirés au hasard. Chaque tirage de decks est joué
 // deux fois, sièges échangés, pour que ni le deck ni le premier joueur ne
 // faussent le résultat.
-// Usage : npx vite-node --config vitest.config.ts scripts/sim/run-variantes.ts <catalogue.json> [paires] [json de poids] [graine]
+// Usage : npx vite-node --config vitest.config.ts scripts/sim/run-variantes.ts <catalogue.json> [paires] [json de poids] [graine] [json de poids de la référence]
 import { POIDS_ANCIENS, POIDS_DEFAUT, coupsHeuristiques, type Poids } from "@/lib/sim/heuristic-bot";
 import { seededRand } from "@/lib/sim/random-bot";
 import { simulerPartie, type Politique } from "@/lib/sim/simulate";
 import { chargerCatalogue, silence } from "./catalogue";
 
-const [, , fichier, nArg, poidsArg, graineArg] = process.argv;
+const [, , fichier, nArg, poidsArg, graineArg, referenceArg] = process.argv;
 const PAIRES = Number(nArg ?? 50);
 const variante: Poids = { ...POIDS_DEFAUT, ...(poidsArg ? JSON.parse(poidsArg) : {}) };
 const { deck, pools } = chargerCatalogue(fichier);
 const nouveau: Politique = (s, r) => coupsHeuristiques(s, r, variante);
-const ancien: Politique = (s, r) => coupsHeuristiques(s, r, POIDS_ANCIENS);
+// Adversaire de référence : l'ancien bot, ou (5e argument) des poids posés sur
+// le réglage par défaut — pour mesurer une variante contre le bot ACTUEL.
+const reference: Poids = referenceArg ? { ...POIDS_DEFAUT, ...JSON.parse(referenceArg) } : POIDS_ANCIENS;
+const ancien: Politique = (s, r) => coupsHeuristiques(s, r, reference);
 const rand = seededRand(Number(graineArg ?? 2026));
 
 const retablir = silence();

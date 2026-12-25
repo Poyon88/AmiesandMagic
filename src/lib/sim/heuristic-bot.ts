@@ -59,6 +59,12 @@ export interface Poids {
   // tue pas est notée avec les attaques alliées qui peuvent l'achever (échange
   // à plusieurs). 0 = aucun regard au-delà du coup.
   suiteAttaques: number;
+  // ESSAYÉ ET ÉCARTÉ (2026-12-25) : un terme « riposte » — estimation statique
+  // de ce que le plateau adverse peut prendre au tour suivant (meilleure cible
+  // par attaquant, Provocations, Bouclier, PV entamés suivis). Quatre dosages,
+  // 600 parties chacun contre ce réglage : 48,2 % à 50,0 % (± 4,0), aucun gain.
+  // Dans ce jeu, attaquer n'expose pas davantage l'unité qui attaque : la
+  // riposte ne départage donc presque aucun coup que `menace` ne départage déjà.
 }
 
 export const POIDS_DEFAUT: Poids = {
