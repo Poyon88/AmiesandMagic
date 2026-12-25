@@ -390,7 +390,10 @@ function markAnimationCheckpoint(label: import("./types").AnimationCheckpointLab
   // (le store sépare avant / depuis la pioche par sa POSITION).
   if (!derniere && label !== "pioche" && empreinteDepart === empreinteVisible(live)) return;
   const fp = live.factionCardPool, ap = live.allSpellsPool, mp = live.mutationPool, wave = live.onAttackWave;
+  // Un instantané ne porte JAMAIS d'autres instantanés (cf. cloneStateForAction).
+  const file = live.animationCheckpoints;
   live.factionCardPool = undefined; live.allSpellsPool = undefined; live.mutationPool = undefined; live.onAttackWave = undefined;
+  live.animationCheckpoints = undefined;
   animationCheckpointSink.push({
     label,
     empreinte: empreinteVisible(live),
@@ -409,6 +412,7 @@ function markAnimationCheckpoint(label: import("./types").AnimationCheckpointLab
     abilitySfxBefore: abilitySfxSink.length,
   });
   live.factionCardPool = fp; live.allSpellsPool = ap; live.mutationPool = mp; live.onAttackWave = wave;
+  live.animationCheckpoints = file;
 }
 // Pools de cartes de l'action en cours (set dans applyAction). Permet aux
 // résolveurs curés SANS accès au GameState (mort / retour en main) de générer
@@ -10128,7 +10132,13 @@ function appliquerComposeAObjet(
 }
 
 function cloneStateForAction(state: GameState): GameState {
-  const next = deepClone({ ...state, factionCardPool: undefined, allSpellsPool: undefined, mutationPool: undefined, linkedCardPool: undefined } as GameState);
+  // `animationCheckpoints` : la file de l'action PRÉCÉDENTE, écartée elle aussi.
+  // Chaque frontière porte un état entier ; la recopier ici la glissait dans
+  // les instantanés de l'action en cours (cf. markAnimationCheckpoint), qui
+  // emboîtaient alors ceux d'avant, eux-mêmes porteurs des leurs… L'état
+  // doublait à chaque action à deux frontières, jusqu'à ne plus pouvoir être
+  // cloné (« Invalid string length » en fin de tour, vu en simulation).
+  const next = deepClone({ ...state, factionCardPool: undefined, allSpellsPool: undefined, mutationPool: undefined, linkedCardPool: undefined, animationCheckpoints: undefined } as GameState);
   // Les VIVIERS sont écartés du clonage — ils pèsent des milliers de cartes et
   // ne changent jamais — puis RÉ-ATTACHÉS ICI, par référence.
   //

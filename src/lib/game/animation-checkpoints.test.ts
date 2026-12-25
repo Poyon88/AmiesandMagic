@@ -152,4 +152,21 @@ describe("frontière de pioche — c'est un indice, pas une vérité de jeu", ()
     // …et l'état RÉEL garde bien son pool.
     expect(st.factionCardPool).toBeDefined();
   });
+
+  it("un instantané n'embarque JAMAIS les instantanés de l'action précédente", () => {
+    // Chaque frontière porte un état entier. Tant que la file de l'action
+    // d'avant suivait l'état dans le clone, chaque instantané emboîtait les
+    // précédents : l'état doublait à chaque action à deux frontières, jusqu'à
+    // ne plus pouvoir être cloné (« Invalid string length » en fin de tour, vu
+    // en simulation au tour 11).
+    const deck = () => Array.from({ length: 6 }, () => mkInstance(mkCard({ name: "Carte muette" })));
+    let st = mkState();
+    st.players[0].deck = deck();
+    st.players[1].deck = deck();
+    for (let i = 0; i < 6; i++) {
+      st = applyAction(st, { type: "end_turn" });
+      for (const c of st.animationCheckpoints ?? []) expect(c.state.animationCheckpoints).toBeUndefined();
+    }
+    expect((st.animationCheckpoints ?? []).length).toBeGreaterThan(0);
+  });
 });
