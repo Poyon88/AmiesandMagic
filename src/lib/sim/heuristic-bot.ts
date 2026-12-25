@@ -10,7 +10,7 @@
 // l'état), y compris une pioche. Le bot « voit » donc l'effet immédiat d'un coup
 // aléatoire — biais mineur pour un usage de simulation, à corriger avant d'en
 // faire un adversaire humain (déterminisation).
-import { applyAction } from "@/lib/game/engine";
+import { applyAction, canAttack, getValidTargets } from "@/lib/game/engine";
 import { getConqueteOffer, getFoiOffer } from "@/lib/game/engine";
 import { MAX_CONQUETE, MAX_EPARGNE, MAX_FOI, MAX_INVENTIONS_MACHINE } from "@/lib/game/constants";
 import { bonusDObjet, objetsDe } from "@/lib/game/items";
@@ -38,12 +38,44 @@ export interface Poids {
   // plein pot puisque ses stats passent dans celles du porteur — d'où l'intérêt
   // de l'équiper. Sans cette valeur, poser un objet paraissait une perte.
   objetLibre: number;
+  // ── ÉCHANGES ET COURSE (2026-12-25) ──────────────────────────────────────
+  // Un PV du héros adverse ne vaut pas la même chose à 30 PV et à 5 : loin de
+  // la mort il pèse peu (mieux vaut tenir le plateau), près de la mort il pèse
+  // lourd (on finit). Trois pentes, multipliées par `heroAdverse`.
+  pvPres: number;        // en dessous : pente `visagePres`
+  pvLoin: number;        // au-dessus : pente `visageLoin` ; entre les deux : `visageMilieu`
+  visagePres: number;
+  visageMilieu: number;
+  visageLoin: number;
+  // L'ATTAQUE d'une unité est ce qu'elle refera à chaque tour : elle compte en
+  // plus de ses stats. Côté adverse, c'est ce qui rend un nettoyage rentable.
+  menace: number;        // par point d'ATK d'une unité adverse en état d'agir
+  menaceAllie: number;   // par point d'ATK d'une unité alliée en état d'agir
+  // Coup fatal SUR LE PLATEAU : le mien ce tour-ci (ne pas le gâcher dans un
+  // échange), celui de l'adversaire au tour suivant (le désamorcer).
+  letal: number;
+  letalSubi: number;
+  // Profondeur de la SUITE D'ATTAQUES sur une même cible : une attaque qui ne
+  // tue pas est notée avec les attaques alliées qui peuvent l'achever (échange
+  // à plusieurs). 0 = aucun regard au-delà du coup.
+  suiteAttaques: number;
 }
 
 export const POIDS_DEFAUT: Poids = {
   heroAdverse: 1, heroAllie: 0.7, heroAllieDanger: 1.5, seuilDanger: 10,
   creatureAllie: 1, creatureAdverse: 1.15, main: 1.2, mainParMana: 0.15, manaGaspille: 0,
   epargne: 0.3, foi: 0.2, conquete: 0.8, invention: 0.6, eveil: 0.5, objetLibre: 0.5,
+  pvPres: 8, pvLoin: 15, visagePres: 1.4, visageMilieu: 0.8, visageLoin: 0.45,
+  menace: 0.6, menaceAllie: 0.3, letal: 40, letalSubi: 30, suiteAttaques: 2,
+};
+
+/** Le bot d'AVANT le 2026-12-25 : un PV de héros vaut toujours 1, aucune notion
+ *  de menace, de coup fatal ni de suite d'attaques. Gardé comme adversaire de
+ *  référence pour mesurer une variante (scripts/sim/run-variantes.ts). */
+export const POIDS_ANCIENS: Poids = {
+  ...POIDS_DEFAUT,
+  visagePres: 1, visageMilieu: 1, visageLoin: 1,
+  menace: 0, menaceAllie: 0, letal: 0, letalSubi: 0, suiteAttaques: 0,
 };
 
 const VICTOIRE = 1e6;
@@ -71,6 +103,24 @@ function potentielObjet(o: CardInstance, w: Poids): number {
 
 function pvHeros(p: PlayerState): number { return p.hero.hp + (p.hero.armor ?? 0); }
 
+/** Ce que pèsent les PV restants du héros adverse : chaque PV compte d'autant
+ *  plus qu'il est proche du dernier. */
+function poidsPvAdverse(pv: number, w: Poids): number {
+  const p = Math.max(0, pv);
+  return w.visagePres * Math.min(p, w.pvPres)
+    + w.visageMilieu * Math.min(Math.max(p - w.pvPres, 0), Math.max(w.pvLoin - w.pvPres, 0))
+    + w.visageLoin * Math.max(p - w.pvLoin, 0);
+}
+
+const aProvocation = (c: CardInstance) => !!c.card.keywords?.includes("taunt");
+/** ATK qu'une unité pourra porter à son prochain tour d'attaque. */
+const atkDurable = (c: CardInstance) => (c.isParalyzed ? 0 : Math.max(0, c.currentAttack ?? 0));
+/** ATK encore disponible CE tour-ci contre un héros. */
+function atkCeTour(c: CardInstance): number {
+  if (c.isParalyzed || c.tapped || c.hasSummoningSickness) return 0;
+  return Math.max(0, c.currentAttack ?? 0) * Math.max(0, c.attacksRemaining ?? 0);
+}
+
 /** Valeur de la position du point de vue de `moi` (id joueur). */
 export function evaluer(state: GameState, moi: string, w: Poids = POIDS_DEFAUT): number {
   if (state.winner) return state.winner === moi ? VICTOIRE : -VICTOIRE;
@@ -78,7 +128,18 @@ export function evaluer(state: GameState, moi: string, w: Poids = POIDS_DEFAUT):
   const opp = state.players.find((p) => p.id !== moi)!;
   const pvMoi = pvHeros(me);
   let v = 0;
-  v -= w.heroAdverse * pvHeros(opp);
+  const pvAdv = pvHeros(opp);
+  v -= w.heroAdverse * poidsPvAdverse(pvAdv, w);
+  // MENACE : l'ATK qui reste sur la table frappera encore.
+  const atkAdverse = opp.board.reduce((s, c) => s + atkDurable(c), 0);
+  v -= w.menace * atkAdverse;
+  v += w.menaceAllie * me.board.reduce((s, c) => s + atkDurable(c), 0);
+  // COUP FATAL en vue. Le mien : c'est mon tour, rien n'est en attente, aucune
+  // Provocation en face, et ce qui peut encore attaquer suffit. Celui d'en
+  // face : son ATK dépasse mes PV et ceux de mes Provocations.
+  if (w.letal && state.players[state.currentPlayerIndex].id === moi && !state.pendingTriggers?.length
+      && !opp.board.some(aProvocation) && me.board.reduce((s, c) => s + atkCeTour(c), 0) >= pvAdv) v += w.letal;
+  if (w.letalSubi && atkAdverse >= pvMoi + me.board.reduce((s, c) => s + (aProvocation(c) ? Math.max(0, c.currentHealth ?? 0) : 0), 0)) v -= w.letalSubi;
   v += w.heroAllie * pvMoi + w.heroAllieDanger * Math.min(pvMoi - w.seuilDanger, 0);
   v += w.creatureAllie * me.board.reduce((s, c) => s + valeurCreature(c), 0);
   v -= w.creatureAdverse * opp.board.reduce((s, c) => s + valeurCreature(c), 0);
@@ -137,6 +198,25 @@ export function decideur(state: GameState): string {
   return state.pendingTriggers?.[0]?.controllerId ?? state.players[state.currentPlayerIndex].id;
 }
 
+/** Meilleure position atteignable en continuant d'attaquer `cibleId` avec les
+ *  unités du joueur actif, sur `profondeur` attaques au plus. `-Infinity` si la
+ *  cible n'est plus là, si la main a changé ou si un choix est en attente. */
+function suiteSurCible(state: GameState, cibleId: string, moi: string, w: Poids, profondeur: number): number {
+  if (profondeur <= 0 || state.phase !== "playing" || state.pendingTriggers?.length || state.attaqueSuspendue) return -Infinity;
+  const actif = state.players[state.currentPlayerIndex];
+  if (actif.id !== moi) return -Infinity;
+  if (!state.players[1 - state.currentPlayerIndex].board.some((c) => c.instanceId === cibleId)) return -Infinity;
+  let meilleur = -Infinity;
+  for (const c of actif.board) {
+    if (!canAttack(state, c.instanceId) || !getValidTargets(state, c.instanceId).includes(cibleId)) continue;
+    let apres: GameState;
+    try { apres = applyAction(state, { type: "attack", attackerInstanceId: c.instanceId, targetInstanceId: cibleId }); } catch { continue; }
+    if (apres === state) continue;
+    meilleur = Math.max(meilleur, evaluer(apres, moi, w), suiteSurCible(apres, cibleId, moi, w, profondeur - 1));
+  }
+  return meilleur;
+}
+
 /** Note d'UN coup du point de vue de `moi` : la position obtenue en l'appliquant,
  *  avec les deux regards d'un cran plus loin (objet posé puis équipé, mana
  *  gagné puis dépensé). `null` si le moteur refuse le coup. Extrait de
@@ -147,6 +227,11 @@ export function noterCoup(state: GameState, a: GameAction, moi: string, rand: Ra
   try { suivant = applyAction(state, a); } catch { return null; }
   if (suivant === state) return null;
   let v = evaluer(suivant, moi, w);
+  // ATTAQUE QUI NE TUE PAS : on la note avec les attaques alliées qui peuvent
+  // achever la même cible. Sans ce regard, un échange à plusieurs (deux petites
+  // unités pour une grosse) paraissait mauvais dès son premier coup, et le bot
+  // préférait frapper le héros.
+  if (a.type === "attack" && w.suiteAttaques > 0) v = Math.max(v, suiteSurCible(suivant, a.targetInstanceId, moi, w, w.suiteAttaques));
   // POSER UN OBJET : on le note avec le meilleur équipement qui peut suivre
   // dans la foulée — sans ce regard d'un coup plus loin, le bot ne voyait
   // jamais l'intérêt de poser un objet seul.
