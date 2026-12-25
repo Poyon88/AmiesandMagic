@@ -632,7 +632,7 @@
       },
       "poison": {
         "label": "Zehir",
-        "desc": "Yaralı birimler her tur 1 CAN kaybeder."
+        "desc": "Hedef alınan bir düşman birimini zehirler: birim, sahibinin her turunun başında 1 CP kaybeder."
       },
       "peste": {
         "label": "Veba",
@@ -1340,6 +1340,10 @@
         "displayName": "Paralı Askerler",
         "description": "Bağlılığı olmayan ücretli askerler. Çok yönlüdürler ve tüm desteler için uygundurlar."
       },
+      "Universel": {
+        "displayName": "Evrensel",
+        "description": "Hiçbir yan tutmayan eşyalar ve iksirler: her deste buradan çekebilir."
+      },
       "Morts-Vivants": {
         "displayName": "Nekropol",
         "description": "Doymak bilmez ve yozlaşmış: diriliş, yaşam emme ve mezarlık büyüsü."
@@ -1347,10 +1351,6 @@
       "Elfes Noirs": {
         "displayName": "Kaos Lejyonları",
         "description": "Kaosun tüm güçleri birleşti: örgütlü ordu, iblis sarayı, zehirle yozlaşmışlar ve düşmüş seçkinler."
-      },
-      "Universel": {
-        "displayName": "Evrensel",
-        "description": "Hiçbir yan tutmayan eşyalar ve iksirler: her deste buradan çekebilir."
       }
     },
     "rarities": {
@@ -2241,9 +2241,9 @@
       "Hommes-Bêtes": "Sürünün",
       "Élémentaires": "Kadim Elementlerin",
       "Mercenaires": "Paralı Askerlerin",
+      "Universel": "Evrensel havuzun",
       "Morts-Vivants": "Nekropolün",
-      "Elfes Noirs": "Kaos Lejyonlarının",
-      "Universel": "Evrensel havuzun"
+      "Elfes Noirs": "Kaos Lejyonlarının"
     },
     "markers": {
       "position": "yerinde",
@@ -2349,7 +2349,6 @@
         "domination_any": "{cibles} boş yer sınırları dahilinde kontrol altına alır.",
         "benediction": "{cibles} tamamen iyileştirir.",
         "enterrement": "Her oyuncu destesindeki ilk X kartı kendi mezarlığına koyar (eksik her kart için yorgunluk).",
-        "poison": "{cibles} zehirler: her tur sonunda 1 CP kaybederler.",
         "peste": "{cibles} vebalı yapar: her biri turunun sonunda 1 Can kaybeder ve öldüğünde Vebası başka bir birime geçer.",
         "siphon": "{cibles} X hasar verir ve isabet alan her birim için kahramanınızı X iyileştirir.",
         "entrave": "{cibles} X tur boyunca felç eder.",
@@ -2360,7 +2359,8 @@
         "discipline": "Oyundaki tüm yaratıklarınızın maliyeti bu aksiyonun maliyetiyle aynı paritedeyse {cibles} +X/+Y verir.",
         "usurpation": "Oynadığınız her rakip kartı için {cibles} +X/+Y verir.",
         "savant": "Mezarlığınızdaki her aksiyon için {cibles} +1/+1 verir.",
-        "guerison": "{cibles} ve kahramanınıza X CP yeniler."
+        "guerison": "{cibles} ve kahramanınıza X CP yeniler.",
+        "poison": "{cibles} zehirler: hedefler, sahibinin her turunun başında 1 CP kaybeder."
       },
       "creature": {
         "impact": "{cibles} X hasar verir.",

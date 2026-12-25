@@ -632,7 +632,7 @@
       },
       "poison": {
         "label": "Poison",
-        "desc": "Wounded units lose 1 HP per turn."
+        "desc": "Poisons a targeted enemy unit: it loses 1 HP at the start of each of its owner's turns."
       },
       "peste": {
         "label": "Plague",
@@ -1340,6 +1340,10 @@
         "displayName": "Mercenaries",
         "description": "Soldiers of fortune with no allegiance. Versatile and available for any deck."
       },
+      "Universel": {
+        "displayName": "Universal",
+        "description": "Items and potions with no allegiance: any deck can draw from them."
+      },
       "Morts-Vivants": {
         "displayName": "The Necropolis",
         "description": "Insatiable and corrupted: resurrection, life drain, and graveyard magic."
@@ -1347,10 +1351,6 @@
       "Elfes Noirs": {
         "displayName": "The Chaos Legions",
         "description": "All the forces of Chaos united: organized horde, demonic court, poison-corrupted, and fallen elite."
-      },
-      "Universel": {
-        "displayName": "Universal",
-        "description": "Items and potions with no allegiance: any deck can draw from them."
       }
     },
     "rarities": {
@@ -2241,9 +2241,9 @@
       "Hommes-Bêtes": "of the Pack",
       "Élémentaires": "of the Primordials",
       "Mercenaires": "of the Mercenaries",
+      "Universel": "of the Universal pool",
       "Morts-Vivants": "of the Necropolis",
-      "Elfes Noirs": "of the Legions of Chaos",
-      "Universel": "of the Universal pool"
+      "Elfes Noirs": "of the Legions of Chaos"
     },
     "markers": {
       "position": "in its spot",
@@ -2349,7 +2349,6 @@
         "domination_any": "Takes control of {cibles}, up to the available slots.",
         "benediction": "Fully heals {cibles}.",
         "enterrement": "Each player puts the top X cards of their deck into their graveyard (fatigue for each missing card).",
-        "poison": "Poisons {cibles}: they lose 1 HP at the end of each turn.",
         "peste": "Plagues {cibles}: each loses 1 HP at the end of its turn, and its Plague spreads to another unit when it dies.",
         "siphon": "Deals X damage to {cibles} and heals your hero for X per unit hit.",
         "entrave": "Paralyzes {cibles} for X turn(s).",
@@ -2360,7 +2359,8 @@
         "discipline": "If all your creatures in play have a cost of the same parity as this action's cost, +X/+Y to {cibles}.",
         "usurpation": "+X/+Y to {cibles} for each opponent's card you have played.",
         "savant": "+1/+1 to {cibles} for each action in your graveyard.",
-        "guerison": "Restores X HP to {cibles} and to your hero."
+        "guerison": "Restores X HP to {cibles} and to your hero.",
+        "poison": "Poisons {cibles}: they lose 1 HP at the start of each of their owner's turns."
       },
       "creature": {
         "impact": "Deals X damage to {cibles}.",

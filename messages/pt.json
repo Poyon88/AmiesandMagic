@@ -632,7 +632,7 @@
       },
       "poison": {
         "label": "Veneno",
-        "desc": "As unidades feridas perdem 1 PV por turno."
+        "desc": "Envenena uma unidade inimiga alvo: ela perde 1 PV no início de cada turno do seu controlador."
       },
       "peste": {
         "label": "Peste",
@@ -1340,6 +1340,10 @@
         "displayName": "Mercenários",
         "description": "Soldados de fortuna sem lealdade. Versáteis e disponíveis para todos os decks."
       },
+      "Universel": {
+        "displayName": "Universal",
+        "description": "Objetos e poções sem lealdade: qualquer deck pode usá-los."
+      },
       "Morts-Vivants": {
         "displayName": "A Necrópole",
         "description": "Insaciáveis e corrompidos: ressurreição, dreno de vida e magia do cemitério."
@@ -1347,10 +1351,6 @@
       "Elfes Noirs": {
         "displayName": "As Legiões do Caos",
         "description": "Todas as forças do Caos unidas: horda organizada, corte demoníaca, corrompidos pelo veneno e elite decaída."
-      },
-      "Universel": {
-        "displayName": "Universal",
-        "description": "Objetos e poções sem lealdade: qualquer deck pode usá-los."
       }
     },
     "rarities": {
@@ -2241,9 +2241,9 @@
       "Hommes-Bêtes": "da Alcateia",
       "Élémentaires": "dos Primordiais",
       "Mercenaires": "dos Mercenários",
+      "Universel": "do reservatório Universal",
       "Morts-Vivants": "da Necrópole",
-      "Elfes Noirs": "das Legiões do Caos",
-      "Universel": "do reservatório Universal"
+      "Elfes Noirs": "das Legiões do Caos"
     },
     "markers": {
       "position": "no seu lugar",
@@ -2349,7 +2349,6 @@
         "domination_any": "Assume o controle de {cibles}, dentro do limite de espaços.",
         "benediction": "Cura completamente {cibles}.",
         "enterrement": "Cada jogador coloca as X primeiras cartas do seu baralho no seu cemitério (fadiga por carta em falta).",
-        "poison": "Envenena {cibles}: elas perdem 1 PV a cada final de turno.",
         "peste": "Empesta {cibles}: cada uma perde 1 PV no fim do seu turno, e sua Peste passa para outra unidade quando morre.",
         "siphon": "Causa X de dano a {cibles} e cura seu herói em X por unidade atingida.",
         "entrave": "Paralisa {cibles} por X turno(s).",
@@ -2360,7 +2359,8 @@
         "discipline": "Se todas as suas criaturas em jogo tiverem um custo de mesma paridade que o desta ação, +X/+Y a {cibles}.",
         "usurpation": "+X/+Y para {cibles} por cada carta do adversário que você jogou.",
         "savant": "+1/+1 para {cibles} por ação no seu cemitério.",
-        "guerison": "Restaura X PV de {cibles} e do seu herói."
+        "guerison": "Restaura X PV de {cibles} e do seu herói.",
+        "poison": "Envenena {cibles}: perdem 1 PV no início de cada turno do seu controlador."
       },
       "creature": {
         "impact": "Inflige X de dano a {cibles}.",

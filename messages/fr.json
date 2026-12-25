@@ -632,7 +632,7 @@
       },
       "poison": {
         "label": "Poison",
-        "desc": "Les unités blessées perdent 1 PV par tour."
+        "desc": "Empoisonne une unité ennemie ciblée : elle perd 1 PV au début de chacun des tours de son propriétaire."
       },
       "peste": {
         "label": "Peste",
@@ -2349,7 +2349,7 @@
         "domination_any": "Prend le contrôle de {cibles}, dans la limite des places.",
         "benediction": "Soigne complètement {cibles}.",
         "enterrement": "Chaque joueur place les X premières cartes de son deck dans son cimetière (fatigue par carte manquante).",
-        "poison": "Empoisonne {cibles} : elles perdent 1 PV à chaque fin de tour.",
+        "poison": "Empoisonne {cibles} : elles perdent 1 PV au début de chacun des tours de leur propriétaire.",
         "peste": "Rend {cibles} pestiférées : chacune perd 1 PV à la fin de son tour, et sa Peste passe à une autre unité à sa mort.",
         "siphon": "Inflige X dégâts à {cibles} et soigne votre héros de X par unité touchée.",
         "entrave": "Paralyse {cibles} pendant X tour(s).",

@@ -632,7 +632,7 @@
       },
       "poison": {
         "label": "Trucizna",
-        "desc": "Zranione jednostki tracą 1 PZ na turę."
+        "desc": "Zatruwa wybraną jednostkę wroga: traci ona 1 PV na początku każdej tury swojego właściciela."
       },
       "peste": {
         "label": "Zaraza",
@@ -1340,6 +1340,10 @@
         "displayName": "Najemnicy",
         "description": "Żołnierze fortuny bez lojalności. Wszechstronni i dostępni dla każdej talii."
       },
+      "Universel": {
+        "displayName": "Uniwersalna",
+        "description": "Przedmioty i eliksiry bez przynależności: każda talia może z nich korzystać."
+      },
       "Morts-Vivants": {
         "displayName": "Nekropolia",
         "description": "Nienasyceni i skażeni: wskrzeszanie, wysysanie życia i magia cmentarza."
@@ -1347,10 +1351,6 @@
       "Elfes Noirs": {
         "displayName": "Legiony Chaosu",
         "description": "Wszystkie siły Chaosu w jedności: zorganizowana horda, demoniczny dwór, skażeni trucizną i upadła elita."
-      },
-      "Universel": {
-        "displayName": "Uniwersalna",
-        "description": "Przedmioty i eliksiry bez przynależności: każda talia może z nich korzystać."
       }
     },
     "rarities": {
@@ -2241,9 +2241,9 @@
       "Hommes-Bêtes": "Sfory",
       "Élémentaires": "Pierwotnych",
       "Mercenaires": "Najemników",
+      "Universel": "z puli uniwersalnej",
       "Morts-Vivants": "Nekropolii",
-      "Elfes Noirs": "Legionów Chaosu",
-      "Universel": "z puli uniwersalnej"
+      "Elfes Noirs": "Legionów Chaosu"
     },
     "markers": {
       "position": "na swoim miejscu",
@@ -2349,7 +2349,6 @@
         "domination_any": "Przejmuje kontrolę nad {cibles}, w granicach wolnych miejsc.",
         "benediction": "Całkowicie leczy {cibles}.",
         "enterrement": "Każdy gracz umieszcza X górnych kart swojej talii na swoim cmentarzu (zmęczenie za każdą brakującą kartę).",
-        "poison": "Zatruwa {cibles}: tracą 1 PV na końcu każdej tury.",
         "peste": "Zaraża {cibles}: każda traci 1 PV na koniec swojej tury, a po jej śmierci Zaraza przechodzi na inną jednostkę.",
         "siphon": "Zadaje X obrażeń {cibles} i leczy twojego bohatera o X za każdą trafioną jednostkę.",
         "entrave": "Paraliżuje {cibles} na X tur.",
@@ -2360,7 +2359,8 @@
         "discipline": "Jeśli wszystkie twoje stworzenia w grze mają koszt o takiej samej parzystości jak koszt tej akcji, +X/+Y dla {cibles}.",
         "usurpation": "+X/+Y dla {cibles} za każdą kartę przeciwnika, którą zagrałeś.",
         "savant": "+1/+1 dla {cibles} za każdą akcję na twoim cmentarzu.",
-        "guerison": "Przywraca X PV {cibles} i twojemu bohaterowi."
+        "guerison": "Przywraca X PV {cibles} i twojemu bohaterowi.",
+        "poison": "Zatruwa {cibles}: tracą one 1 PV na początku każdej tury swojego właściciela."
       },
       "creature": {
         "impact": "Zadaje X obrażeń {cibles}.",

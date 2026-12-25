@@ -632,7 +632,7 @@
       },
       "poison": {
         "label": "Gift",
-        "desc": "Verwundete Einheiten verlieren 1 LP pro Runde."
+        "desc": "Vergiftet eine anvisierte feindliche Einheit: Sie verliert zu Beginn jedes Zuges ihres Besitzers 1 LP."
       },
       "peste": {
         "label": "Pest",
@@ -1340,6 +1340,10 @@
         "displayName": "Söldner",
         "description": "Glückssoldaten ohne Bündnistreue. Vielseitig und für alle Decks verfügbar."
       },
+      "Universel": {
+        "displayName": "Universell",
+        "description": "Gegenstände und Tränke ohne Zugehörigkeit: Jedes Deck kann sie nutzen."
+      },
       "Morts-Vivants": {
         "displayName": "Die Nekropole",
         "description": "Unersättlich und verdorben: Auferstehung, Lebensraub und Friedhofsmagie."
@@ -1347,10 +1351,6 @@
       "Elfes Noirs": {
         "displayName": "Die Legionen des Chaos",
         "description": "Alle Mächte des Chaos vereint: geordnete Horde, dämonischer Hof, Giftverseuchte und gefallene Elite."
-      },
-      "Universel": {
-        "displayName": "Universell",
-        "description": "Gegenstände und Tränke ohne Zugehörigkeit: Jedes Deck kann sie nutzen."
       }
     },
     "rarities": {
@@ -2241,9 +2241,9 @@
       "Hommes-Bêtes": "des Rudels",
       "Élémentaires": "der Urwesen",
       "Mercenaires": "der Söldner",
+      "Universel": "des universellen Reservoirs",
       "Morts-Vivants": "der Nekropole",
-      "Elfes Noirs": "der Chaos-Legionen",
-      "Universel": "des universellen Reservoirs"
+      "Elfes Noirs": "der Chaos-Legionen"
     },
     "markers": {
       "position": "an ihrem Platz",
@@ -2349,7 +2349,6 @@
         "domination_any": "Übernimmt die Kontrolle über {cibles}, im Rahmen der verfügbaren Plätze.",
         "benediction": "Heilt {cibles} vollständig.",
         "enterrement": "Jeder Spieler legt die obersten X Karten seines Decks auf seinen Friedhof (Erschöpfung pro fehlende Karte).",
-        "poison": "Vergiftet {cibles}: Sie verlieren an jedem Zugende 1 LP.",
         "peste": "Verseucht {cibles}: Jede verliert am Ende ihres Zuges 1 LP, und ihre Pest geht bei ihrem Tod auf eine andere Einheit über.",
         "siphon": "Fügt {cibles} X Schaden zu und heilt deinen Helden um X pro getroffene Einheit.",
         "entrave": "Fesselt {cibles} für X Runde(n).",
@@ -2360,7 +2359,8 @@
         "discipline": "Wenn alle Ihre Kreaturen im Spiel Kosten mit derselben Parität wie diese Aktion haben, +X/+Y auf {cibles}.",
         "usurpation": "{cibles} erhalten +X/+Y für jede gegnerische Karte, die Ihr gespielt habt.",
         "savant": "+1/+1 für {cibles} pro Aktion in deinem Friedhof.",
-        "guerison": "Stellt {cibles} und deinem Helden X LP wieder her."
+        "guerison": "Stellt {cibles} und deinem Helden X LP wieder her.",
+        "poison": "Vergiftet {cibles}: Sie verlieren zu Beginn jedes Zuges ihres Besitzers 1 LP."
       },
       "creature": {
         "impact": "Fügt {cibles} X Schaden zu.",

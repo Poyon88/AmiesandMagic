@@ -1018,6 +1018,8 @@ export const PRECISIONS: Precision[] = [
     regles: [
       "Tous les dégâts infligés par une unité qui a Poison empoisonnent les unités blessées qui survivent, y compris hors combat.",
       "En combat, le Poison s'applique dans les deux sens : l'unité empoisonne en attaquant comme en se défendant.",
+      "Sur une action, Poison empoisonne une seule unité ennemie, que vous choisissez : les autres dégâts de l'action n'empoisonnent pas.",
+      "Une unité empoisonnée perd 1 PV au début de chacun des tours de son propriétaire.",
     ],
     sources: ["game/paralysie-degats.test.ts"],
   },

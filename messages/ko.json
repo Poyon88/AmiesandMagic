@@ -632,7 +632,7 @@
       },
       "poison": {
         "label": "독",
-        "desc": "피해를 입은 유닛은 매 턴 체력을 1 잃습니다."
+        "desc": "대상으로 지정한 적 유닛을 중독시킵니다. 해당 유닛은 소유자의 매 턴 시작 시 체력을 1 잃습니다."
       },
       "peste": {
         "label": "역병",
@@ -1340,6 +1340,10 @@
         "displayName": "용병",
         "description": "충성심 없는 떠돌이 병사. 다재다능하여 모든 덱에 넣을 수 있습니다."
       },
+      "Universel": {
+        "displayName": "범용",
+        "description": "소속 없는 아이템과 물약: 어떤 덱이든 자유롭게 가져다 쓸 수 있습니다."
+      },
       "Morts-Vivants": {
         "displayName": "네크로폴리스",
         "description": "끝없는 갈망과 타락: 부활, 생명력 흡수, 묘지의 마법."
@@ -1347,10 +1351,6 @@
       "Elfes Noirs": {
         "displayName": "혼돈의 군단",
         "description": "혼돈의 모든 세력이 하나로: 조직된 무리, 악마의 궁정, 독에 타락한 자들, 몰락한 정예."
-      },
-      "Universel": {
-        "displayName": "범용",
-        "description": "소속 없는 아이템과 물약: 어떤 덱이든 자유롭게 가져다 쓸 수 있습니다."
       }
     },
     "rarities": {
@@ -2241,9 +2241,9 @@
       "Hommes-Bêtes": "무리",
       "Élémentaires": "원초의 존재",
       "Mercenaires": "용병",
+      "Universel": "범용 풀의",
       "Morts-Vivants": "네크로폴리스",
-      "Elfes Noirs": "혼돈의 군단",
-      "Universel": "범용 풀의"
+      "Elfes Noirs": "혼돈의 군단"
     },
     "markers": {
       "position": "제자리에",
@@ -2349,7 +2349,6 @@
         "domination_any": "{cibles}을(를) 자리가 허용하는 한도 내에서 지배합니다.",
         "benediction": "{cibles}을(를) 완전히 치유합니다.",
         "enterrement": "각 플레이어는 자신의 덱 맨 위 카드 X장을 자신의 묘지로 보냅니다(부족한 카드마다 피로 피해).",
-        "poison": "{cibles}에게 독을 겁니다: 매 턴 종료 시 체력을 1 잃습니다.",
         "peste": "{cibles}을(를) 역병에 감염시킵니다. 감염된 대상은 각자 자신의 턴 종료 시 HP 1을 잃으며, 사망하면 역병이 다른 유닛에게 옮겨갑니다.",
         "siphon": "{cibles}에게 피해를 X 주고, 피해를 입은 유닛마다 아군 영웅의 체력을 X 회복합니다.",
         "entrave": "{cibles}을(를) X턴 동안 마비시킵니다.",
@@ -2360,7 +2359,8 @@
         "discipline": "필드에 있는 아군 크리처의 비용이 모두 이 액션의 비용과 홀짝이 같다면, {cibles}에게 +X/+Y.",
         "usurpation": "내가 사용한 상대 카드 1장당 {cibles}에게 +X/+Y.",
         "savant": "묘지에 있는 액션 하나당 {cibles}에게 +1/+1.",
-        "guerison": "{cibles}와(과) 아군 영웅의 체력을 X 회복합니다."
+        "guerison": "{cibles}와(과) 아군 영웅의 체력을 X 회복합니다.",
+        "poison": "{cibles}을(를) 중독시킵니다. 해당 대상은 소유자의 매 턴 시작 시 체력을 1 잃습니다."
       },
       "creature": {
         "impact": "{cibles}에게 피해를 X 줍니다.",

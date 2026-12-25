@@ -265,6 +265,7 @@ Nom de la capacité, type de carte qui peut la porter, effet. X et Y sont les va
 - **Drain de vie** (unité) — Soigne votre héros des dégâts infligés.
 - **Esquive** (unité) — Évite automatiquement la première attaque reçue chaque tour.
 - **Poison** (unité et action) — Les unités blessées perdent 1 PV par tour.
+  - sur une action : Empoisonne une unité ennemie ciblée : elle perd 1 PV au début de chacun des tours de son propriétaire.
 - **Peste** (unité et action) — Pestiférée : perd 1 PV à la fin de son tour. À sa mort, la Peste passe à une autre unité au hasard.
   - sur une action : Rend une unité pestiférée : elle perd 1 PV à la fin de son tour. À sa mort, la Peste passe à une autre unité au hasard.
 - **Célérité** (unité) — Peut attaquer deux fois par tour.
@@ -1082,6 +1083,8 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 **Poison**
 - Tous les dégâts infligés par une unité qui a Poison empoisonnent les unités blessées qui survivent, y compris hors combat.
 - En combat, le Poison s'applique dans les deux sens : l'unité empoisonne en attaquant comme en se défendant.
+- Sur une action, Poison empoisonne une seule unité ennemie, que vous choisissez : les autres dégâts de l'action n'empoisonnent pas.
+- Une unité empoisonnée perd 1 PV au début de chacun des tours de son propriétaire.
 
 **Portée « toutes les unités »**
 - Une capacité à portée « toutes » ne demande aucune cible et s'applique à chaque unité du camp visé.

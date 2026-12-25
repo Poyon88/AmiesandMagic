@@ -632,7 +632,7 @@
       },
       "poison": {
         "label": "毒",
-        "desc": "傷ついたユニットはターンごとにHP-1。"
+        "desc": "対象の敵ユニット1体を毒状態にする。そのユニットは、持ち主のターン開始時ごとに体力を1失う。"
       },
       "peste": {
         "label": "疫病",
@@ -1340,6 +1340,10 @@
         "displayName": "傭兵",
         "description": "忠誠なき雇われ兵。汎用性が高く、あらゆるデッキで使用可能。"
       },
+      "Universel": {
+        "displayName": "ユニバーサル",
+        "description": "どの陣営にも属さないアイテムとポーション。あらゆるデッキで使用できる。"
+      },
       "Morts-Vivants": {
         "displayName": "死都",
         "description": "飽くなき腐敗：復活、生命吸収、そして墓場の魔法。"
@@ -1347,10 +1351,6 @@
       "Elfes Noirs": {
         "displayName": "混沌軍団",
         "description": "混沌のあらゆる力が結集：組織化された大群、悪魔の宮廷、毒に侵された者、そして堕落したエリート。"
-      },
-      "Universel": {
-        "displayName": "ユニバーサル",
-        "description": "どの陣営にも属さないアイテムとポーション。あらゆるデッキで使用できる。"
       }
     },
     "rarities": {
@@ -2241,9 +2241,9 @@
       "Hommes-Bêtes": "群れ",
       "Élémentaires": "原初の者たち",
       "Mercenaires": "傭兵団",
+      "Universel": "ユニバーサルのプール",
       "Morts-Vivants": "ネクロポリス",
-      "Elfes Noirs": "カオス軍団",
-      "Universel": "ユニバーサルのプール"
+      "Elfes Noirs": "カオス軍団"
     },
     "markers": {
       "position": "その位置",
@@ -2349,7 +2349,6 @@
         "domination_any": "場の空きがある限り、{cibles}を支配下に置く。",
         "benediction": "{cibles}を完全に回復する。",
         "enterrement": "各プレイヤーは自分のデッキの上からX枚を自分の墓地に置く（足りない1枚ごとに疲労）。",
-        "poison": "{cibles}を毒状態にする：それらはターン終了時ごとにHPを1失う。",
         "peste": "{cibles}を疫病状態にする:それぞれターン終了時にHPを1失い、死亡時に疫病が別のユニットに移る。",
         "siphon": "{cibles}にXダメージを与え、ダメージを受けたユニット1体につきあなたのヒーローをX回復する。",
         "entrave": "{cibles}をXターンの間束縛する。",
@@ -2360,7 +2359,8 @@
         "discipline": "自分の場のクリーチャーがすべてこのアクションと同じ偶奇のコストを持つ場合、{cibles}に+X/+Y。",
         "usurpation": "あなたがプレイした相手のカード1枚につき、{cibles}に+X/+Yを与える。",
         "savant": "墓地にあるアクション1枚につき、{cibles}に+1/+1。",
-        "guerison": "{cibles}と自分のヒーローのHPをX回復する。"
+        "guerison": "{cibles}と自分のヒーローのHPをX回復する。",
+        "poison": "{cibles}を毒状態にする。対象は、持ち主のターン開始時ごとに体力を1失う。"
       },
       "creature": {
         "impact": "{cibles}にXダメージを与える。",

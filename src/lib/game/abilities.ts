@@ -227,7 +227,10 @@ export const ABILITIES: Record<string, AbilityDef> = {
     desc: "Les unités blessées perdent 1 PV par tour.",
     applicable_to: ["creature", "spell"],
     creature: { cost: 9, costPerX: 0, se: 2.0, minTier: 1, scalable: false, zone: "Terrain" },
-    spell: { params: [], needsTarget: true, targetType: "enemy_creature" },
+    // Forme ACTION : une seule unité ennemie, choisie — pas « les unités
+    // blessées » par l'action. La perte tombe au début du tour du propriétaire
+    // de l'unité empoisonnée (cf. startTurn).
+    spell: { desc: "Empoisonne une unité ennemie ciblée : elle perd 1 PV au début de chacun des tours de son propriétaire.", params: [], needsTarget: true, targetType: "enemy_creature" },
   },
   peste: {
     id: "peste", label: "Peste", symbol: "🦠",

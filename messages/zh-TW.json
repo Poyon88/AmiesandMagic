@@ -632,7 +632,7 @@
       },
       "poison": {
         "label": "毒素",
-        "desc": "受傷的單位每回合失去 1 點生命。"
+        "desc": "使一個目標敵方單位中毒:在其擁有者的每個回合開始時,該單位失去 1 點生命值。"
       },
       "peste": {
         "label": "瘟疫",
@@ -1340,6 +1340,10 @@
         "displayName": "傭兵",
         "description": "不效忠任何陣營的僱傭兵。用途廣泛，適用於所有牌組。"
       },
+      "Universel": {
+        "displayName": "通用",
+        "description": "無陣營歸屬的物品與藥水:任何牌組皆可取用。"
+      },
       "Morts-Vivants": {
         "displayName": "亡靈死域",
         "description": "貪得無厭,墮落腐化:復活、汲取生命與墓地魔法。"
@@ -1347,10 +1351,6 @@
       "Elfes Noirs": {
         "displayName": "混沌軍團",
         "description": "混沌勢力齊聚一堂:組織嚴密的獸群、惡魔宮廷、被毒液腐化者與墮落菁英。"
-      },
-      "Universel": {
-        "displayName": "通用",
-        "description": "無陣營歸屬的物品與藥水:任何牌組皆可取用。"
       }
     },
     "rarities": {
@@ -2241,9 +2241,9 @@
       "Hommes-Bêtes": "獸群",
       "Élémentaires": "原初者",
       "Mercenaires": "傭兵",
+      "Universel": "通用卡池的",
       "Morts-Vivants": "亡靈墓城",
-      "Elfes Noirs": "混沌軍團",
-      "Universel": "通用卡池的"
+      "Elfes Noirs": "混沌軍團"
     },
     "markers": {
       "position": "原位",
@@ -2349,7 +2349,6 @@
         "domination_any": "在空位限度內,控制{cibles}。",
         "benediction": "完全治癒{cibles}。",
         "enterrement": "每位玩家將各自牌組頂端的 X 張牌放入各自的墓地（每缺少一張牌就受到疲勞傷害）。",
-        "poison": "使{cibles}中毒:它們在每個回合結束時失去 1 點生命值。",
         "peste": "使{cibles}染疫:每個單位在回合結束時失去 1 點生命,死亡時其瘟疫會傳給另一個單位。",
         "siphon": "對{cibles}造成 X 點傷害,每有一個單位受創,你的英雄便恢復 X 點生命值。",
         "entrave": "使{cibles}麻痺 X 個回合。",
@@ -2360,7 +2359,8 @@
         "discipline": "若你場上所有生物的費用與此行動的費用奇偶性相同,{cibles}獲得 +X/+Y。",
         "usurpation": "你每打出一張對手的牌,{cibles}便獲得 +X/+Y。",
         "savant": "你的墓地中每有一張行動,{cibles}便獲得+1/+1。",
-        "guerison": "為{cibles}和你的英雄恢復 X 點生命值。"
+        "guerison": "為{cibles}和你的英雄恢復 X 點生命值。",
+        "poison": "使{cibles}中毒:在其擁有者的每個回合開始時,失去 1 點生命值。"
       },
       "creature": {
         "impact": "對{cibles}造成 X 點傷害。",
