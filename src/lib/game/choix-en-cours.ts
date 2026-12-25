@@ -22,7 +22,7 @@ import type {
 } from "./types";
 import { getCapabilities } from "./capability-adapter";
 import { composedKeywordName, describeComposedCap } from "./composed-display";
-import { effetDuCreneau, effetsDeLaCibleDUnite, effetsDuChoixCimetiere } from "./engine";
+import { carteAvecPrimeDeTempo, effetDuCreneau, effetsDeLaCibleDUnite, effetsDuChoixCimetiere } from "./engine";
 import { effetsDuPouvoir } from "./hero-power";
 import { decrireEffetPouvoir } from "./hero-power-text";
 import { describeKeyword } from "./keyword-display";
@@ -116,7 +116,11 @@ export function effetsDuChoixEnCours(etat: EtatDuChoix, t?: SafeT): EffetDuChoix
   const joueur = gs.players[gs.currentPlayerIndex];
   const tokens = gs.tokenTemplates;
   const mode = etat.targetingMode;
-  const carte = carteDuChoix(joueur, etat.selectedCardInstanceId)?.card;
+  const brute = carteDuChoix(joueur, etat.selectedCardInstanceId)?.card;
+  // Une unité encore en main se décrit avec les valeurs qu'elle aura à sa pose
+  // (prime de Lune / Soleil) : ce sont elles que le ciblage et la résolution
+  // appliquent.
+  const carte = brute && joueur.hand.some(c => c.card === brute) ? carteAvecPrimeDeTempo(gs, brute) : brute;
   const pouvoir = () => effetDePouvoir(effetsDuPouvoir(joueur.hero.heroDefinition)[etat.pouvoirEnCours?.i ?? -1], etat.pouvoirEnCours?.i ?? 0, tokens, t);
   // Capacité ACTIVÉE d'une unité en jeu : son instance, ou son effet composé.
   const activee = (): EffetDuChoix[] => {

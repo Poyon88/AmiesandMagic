@@ -131,8 +131,9 @@ export const PRECISIONS: Precision[] = [
       "Lune, Soleil et Chant ne s'augmentent jamais entre eux : le X de l'un n'est pas majoré par un autre.",
       "Une carte qui porte à la fois Soleil X et Lune X reçoit l'un OU l'autre selon le moment où elle est jouée, jamais les deux.",
       "Les bonus de Lune ou de Soleil et celui de Chant s'additionnent sur une même action.",
+      "Le bonus relève aussi le coût maximum de la cible d'une capacité : une unité Dévoration 2 avec Lune 1, jouée en deuxième carte du tour, peut dévorer une unité de coût 3. Il en va de même pour Corruption, Malédiction, Retour différé et Exécution.",
     ],
-    sources: ["game/engine.ts", "game/lune.test.ts", "game/soleil.test.ts"],
+    sources: ["game/engine.ts", "game/lune.test.ts", "game/soleil.test.ts", "game/lune-plafond-cible.test.ts"],
   },
   {
     type: "capacite",

@@ -3629,15 +3629,36 @@ function shiftEffectTextX(effectText: string | null | undefined, delta: number):
 function stampTempoBonus(inst: CardInstance, bonus: number): void {
   const delta = bonus - (inst.tempoApplied ?? 0);
   if (delta === 0) return;
-  const carte = inst.card;
+  inst.card = carteDecaleeDeTempo(inst.card, delta);
+  inst.tempoApplied = bonus;
+  // Les X figés à la naissance (Riposte, Carnage, Persécution, Sacrifice
+  // démoniaque, Héritage) sont recalculés depuis la carte fraîchement gravée :
+  // ils héritent du bonus sans une ligne de plus.
+  stampKeywordXValues(inst);
+}
+
+/** L'unité telle qu'elle sera GRAVÉE à sa pose, prime de tempo comprise (Lune,
+ *  Soleil) — pour ce qui la DÉCRIT pendant qu'elle est encore en main : le
+ *  bandeau du choix en cours annonçait « coût ≤ 2 » pour une Dévoration 2 que
+ *  la Lune portait à 3. Sans effet sur une action (son bonus passe par un
+ *  drapeau de résolution, pas par la carte) ni hors condition de tempo. */
+export function carteAvecPrimeDeTempo(state: GameState, card: Card): Card {
+  if (card.card_type !== "creature") return card;
+  const prime = tempoBonusForCard(state, card);
+  return prime ? carteDecaleeDeTempo(card, prime) : card;
+}
+
+/** La carte dont toutes les valeurs X/Y sont décalées de `delta` (les quatre
+ *  porteurs d'amplitude). Pure : ne touche à aucune instance. */
+function carteDecaleeDeTempo(carte: Card, delta: number): Card {
   const decale = (v: number | undefined): number | undefined => (v == null ? v : v + delta);
   const decaleCouts = (c: number[] | undefined): number[] | undefined =>
     c == null ? c : c.map((v) => v + delta);
 
-  inst.card = {
+  return {
     ...carte,
     // 1. Sidecar : lu tel quel par une douzaine de résolveurs, et source des X
-    //    figés ci-dessous.
+    //    figés (cf. stampKeywordXValues).
     keyword_instances: carte.keyword_instances?.map((k) =>
       AMPLIFIER_IDS.has(k.id) ? k : { ...k, x: decale(k.x), y: decale(k.y), costs: decaleCouts(k.costs) },
     ),
@@ -3677,11 +3698,6 @@ function stampTempoBonus(inst: CardInstance, bonus: number): void {
     //    (Douleur, Inspiration, Résistance, Impact…).
     effect_text: shiftEffectTextX(carte.effect_text, delta) ?? carte.effect_text,
   };
-  inst.tempoApplied = bonus;
-  // Les X figés à la naissance (Riposte, Carnage, Persécution, Sacrifice
-  // démoniaque, Héritage) sont recalculés depuis la carte fraîchement gravée :
-  // ils héritent du bonus sans une ligne de plus.
-  stampKeywordXValues(inst);
 }
 
 function createCardInstance(card: Card): CardInstance {
@@ -15781,6 +15797,18 @@ export function getCreatureTargets(state: GameState, card: Card): string[] {
   const player = state.players[state.currentPlayerIndex];
   const opponent = state.players[state.currentPlayerIndex === 0 ? 1 : 0];
 
+  // PLAFOND DE COÛT tel qu'il vaudra À L'ENTRÉE EN JEU. La carte est encore en
+  // main : son X n'a pas reçu la prime de tempo (Lune, Soleil), que
+  // `stampTempoBonus` ne grave qu'à la pose — et c'est la carte gravée que lit
+  // la résolution. Sans cette prime, une Dévoration 2 jouée sous Lune 1
+  // dévorait bien jusqu'au coût 3, mais ne PROPOSAIT que les coûts ≤ 2. Même
+  // règle que la gravure : un X absent reste absent (aucun plafond).
+  const prime = tempoBonusForCard(state, card);
+  const plafond = (kw: Keyword): number | undefined => {
+    const x = coutMaxCible(card, kw, true);
+    return x == null ? x : x + prime;
+  };
+
   // Capacités de créature (Corruption, Malédiction, Permutation, Vampirisme,
   // Mimique, Métamorphose…) : Transcendance n'immunise que les sorts, donc elle
   // n'exclut PAS la cible ici (à la différence d'Invisible / Ombre non révélée).
@@ -15801,7 +15829,7 @@ export function getCreatureTargets(state: GameState, card: Card): string[] {
       case "guerison":
         // Sur elle-même : aucune cible, on passe au mot-clé suivant.
         if (kwInstanceSoi(instanceOnPlay(card, kw))) continue;
-        return actionCibleeTargetIds(kw, player, opponent, null, kw === "execution" ? coutMaxCible(card, kw, true) : undefined);
+        return actionCibleeTargetIds(kw, player, opponent, null, kw === "execution" ? plafond(kw) : undefined);
       case "neutralisation":
         // Toute unité ennemie désignable : la neutralisation paralyse et rend
         // muettes TOUTES ses capacités, elle n'a plus à en porter une précise.
@@ -15818,12 +15846,12 @@ export function getCreatureTargets(state: GameState, card: Card): string[] {
         return player.board.map(c => c.instanceId);
       case "malediction": {
         // Malédiction X : seules les créatures de coût ≤ X sont désignables.
-        const xMax = maledictionCoutMax(card, true);
+        const xMax = plafond("malediction");
         return filterEnemyTargetable2(opponent.board).filter(c => respecteCoutMax(c.card, xMax)).map(c => c.instanceId);
       }
       case "corruption": {
         // Corruption X : seules les créatures de coût ≤ X sont désignables.
-        const xMax = coutMaxCible(card, "corruption", true);
+        const xMax = plafond("corruption");
         return filterEnemyTargetable2(opponent.board).filter(c => respecteCoutMax(c.card, xMax)).map(c => c.instanceId);
       }
       case "affaiblissement":
@@ -15848,7 +15876,7 @@ export function getCreatureTargets(state: GameState, card: Card): string[] {
       case "retour_differe": {
         // Mêmes règles de ciblage que Remontée : seule la destination diffère
         // (dessous du deck plutôt que la main). Retour différé X : coût ≤ X.
-        const xMax = coutMaxCible(card, "retour_differe", true);
+        const xMax = plafond("retour_differe");
         return [...player.board, ...opponent.board]
           .filter(c => canBeRemonteed(c, null))
           .filter(c => respecteCoutMax(c.card, xMax))
@@ -15859,7 +15887,7 @@ export function getCreatureTargets(state: GameState, card: Card): string[] {
         // ne peut donc pas figurer dans la liste : rien à exclure.
         // Dévoration X : coût ≤ X.
         return [...player.board, ...filterEnemyTargetable2(opponent.board)]
-          .filter(c => respecteCoutMax(c.card, coutMaxCible(card, "devoration", true)))
+          .filter(c => respecteCoutMax(c.card, plafond("devoration")))
           .map(c => c.instanceId);
       case "incineration":
         // La cible désigne un CAMP, pas une carte. Les deux héros l'expriment,
