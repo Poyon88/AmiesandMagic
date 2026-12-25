@@ -660,6 +660,10 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
   const [bdSelectedIdxs, setBdSelectedIdxs] = useState<number[]>([]);
   const [bdGenerating, setBdGenerating] = useState(false);
   const [bdSaving, setBdSaving] = useState(false);
+  // Version iPad (4:3) générée d'office à l'enregistrement d'un plateau — pour
+  // les seules variantes gardées, jamais pour celles qu'on écarte.
+  const [bdTallAuto, setBdTallAuto] = useState(true);
+  const [bdTallEnCours, setBdTallEnCours] = useState(0);
   const [bdMessage, setBdMessage] = useState<{ ok: boolean; msg: string } | null>(null);
   // MTGO graveyard image — only consumed when the chosen composition
   // style is "mtgo" (the in-game `layout` field is derived from the
@@ -1611,6 +1615,33 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
     setBdGenerating(false);
   }
 
+  /** Génère et enregistre la version 4:3 de plateaux tout juste créés. Un échec
+   *  ne touche pas au plateau : il garde ses bandes floutées sur iPad, et la
+   *  version se refait depuis /admin/boards. */
+  async function genererVersionsHautes(plateaux: { id: number; name: string }[]) {
+    setBdTallEnCours((n) => n + plateaux.length);
+    const echecs: string[] = [];
+    await Promise.all(plateaux.map(async ({ id, name }) => {
+      try {
+        const res = await fetch(`/api/boards/${id}/tall`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ valider: true }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.error) throw new Error(data.error ?? `Erreur ${res.status}`);
+      } catch (err) {
+        echecs.push(`${name} (${err instanceof Error ? err.message : "erreur"})`);
+      } finally {
+        setBdTallEnCours((n) => Math.max(0, n - 1));
+      }
+    }));
+    const reussis = plateaux.length - echecs.length;
+    setBdMessage(echecs.length === 0
+      ? { ok: true, msg: reussis > 1 ? `Version iPad (4:3) enregistrée pour les ${reussis} plateaux.` : `Version iPad (4:3) enregistrée pour « ${plateaux[0].name} ».` }
+      : { ok: false, msg: `Version iPad (4:3) non générée pour : ${echecs.join(" ; ")}. Les plateaux sont enregistrés ; la version iPad se refait depuis /admin/boards.` });
+  }
+
   async function saveBoard() {
     if (!bdName.trim() || bdSelectedIdxs.length === 0) return;
     const picks = bdSelectedIdxs
@@ -1633,6 +1664,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
     const effectiveMax = bdRarity === "Commune" ? null : (bdMaxPrints ?? BD_DEFAULT_MAX_PRINTS[bdRarity] ?? null);
     let ok = 0;
     let firstError: string | null = null;
+    const crees: { id: number; name: string }[] = [];
     for (let idx = 0; idx < picks.length; idx++) {
       const variant = picks[idx];
       const name = multi ? `${baseName} #${idx + 1}` : baseName;
@@ -1698,11 +1730,16 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
           if (!firstError) firstError = data.error ?? `Erreur ${res.status}`;
         } else {
           ok++;
+          if (typeof data.id === "number") crees.push({ id: data.id, name });
         }
       } catch (err) {
         if (!firstError) firstError = err instanceof Error ? err.message : tf('network_error');
       }
     }
+    // Version iPad (4:3) des plateaux qui viennent d'être créés. Lancée sans
+    // attendre : le plateau est déjà enregistré et utilisable, la forge reste
+    // libre pendant la génération (une à deux minutes par plateau).
+    if (bdTallAuto && crees.length > 0) void genererVersionsHautes(crees);
     if (ok > 0 && !firstError) {
       setBdMessage({ ok: true, msg: multi ? tf('boards_saved', { n: ok }) : tf('board_saved_named', { name: baseName }) });
       if (bdMois) { setBdMois(null); rechargerEditionsAbo(); }
@@ -6283,6 +6320,18 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                       </button>
                     );
                   })()}
+
+                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                    <input type="checkbox" id="bdTallAuto" checked={bdTallAuto} onChange={e => setBdTallAuto(e.target.checked)} />
+                    <label htmlFor="bdTallAuto" style={{ fontSize: 10, color: "#555", fontFamily: "'Cinzel',serif", cursor: "pointer" }}>
+                      Générer aussi la version iPad (4:3) à l&apos;enregistrement — une génération par plateau gardé
+                    </label>
+                  </div>
+                  {bdTallEnCours > 0 && (
+                    <div role="status" style={{ fontSize: 10, color: "#b7950b", lineHeight: 1.4 }}>
+                      Version iPad (4:3) en cours pour {bdTallEnCours} plateau{bdTallEnCours > 1 ? "x" : ""} — une à deux minutes. Gardez cette page ouverte.
+                    </div>
+                  )}
 
                   <div style={{ fontSize: 9, color: "#888", fontStyle: "italic", lineHeight: 1.4 }}>
                     Musique, activation (is_active), génération des exemplaires et suppression se configurent dans <span style={{ fontFamily: "monospace" }}>/admin/boards</span>.

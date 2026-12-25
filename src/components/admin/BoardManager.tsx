@@ -20,6 +20,8 @@ interface GameBoard {
   image_url: string;
   /** Version 21:9 validée (centre identique à `image_url`), ou null. */
   image_url_wide?: string | null;
+  /** Version 4:3 validée (bande centrale identique à `image_url`), ou null. */
+  image_url_tall?: string | null;
   is_active: boolean;
   music_track_id: number | null;
   tense_track_id: number | null;
@@ -102,6 +104,11 @@ export default function BoardManager() {
   const [wideBusy, setWideBusy] = useState<number | null>(null);
   const [wideMessage, setWideMessage] = useState<{ id: number; text: string } | null>(null);
   const [onlyWithoutWide, setOnlyWithoutWide] = useState(false);
+  // Version iPad (4:3) : même circuit brouillon → validation que la version large.
+  const [tallDrafts, setTallDrafts] = useState<Record<number, string>>({});
+  const [tallBusy, setTallBusy] = useState<number | null>(null);
+  const [tallMessage, setTallMessage] = useState<{ id: number; text: string } | null>(null);
+  const [onlyWithoutTall, setOnlyWithoutTall] = useState(false);
 
   const loadBoards = useCallback(async () => {
     setLoading(true);
@@ -139,7 +146,7 @@ export default function BoardManager() {
    *  l'ancienne image, est retirée par le serveur : elle est à refaire. */
   const handleReplaceImage = async (board: GameBoard, file: File | undefined) => {
     if (!file) return;
-    if (board.image_url_wide && !confirm("Ce plateau a une version large, tirée de l'image actuelle : elle sera retirée et devra être refaite. Continuer ?")) return;
+    if ((board.image_url_wide || board.image_url_tall) && !confirm("Ce plateau a une version large ou iPad, tirée de l'image actuelle : elle sera retirée et devra être refaite. Continuer ?")) return;
     setReplacingId(board.id);
     try {
       const image = await preparerImage(file);
@@ -286,6 +293,47 @@ export default function BoardManager() {
   const handleRemoveWide = async (board: GameBoard) => {
     const data = await wideCall(board, "DELETE");
     if (data) setBoards((list) => list.map((b) => (b.id === board.id ? { ...b, image_url_wide: null } : b)));
+  };
+
+  // ─── Version iPad (4:3) ──────────────────────────────────────────────────
+  // Le serveur invente le haut et le bas et recolle l'original au milieu, puis
+  // rend un BROUILLON. Rien n'est utilisé en partie avant « Valider ».
+  const tallCall = async (board: GameBoard, method: "POST" | "PUT" | "DELETE", body?: unknown) => {
+    setTallBusy(board.id);
+    setTallMessage(null);
+    try {
+      const res = await fetch(`/api/boards/${board.id}/tall`, {
+        method,
+        ...(body ? { headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {}),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error ?? `Erreur ${res.status}`);
+      return data as { url?: string };
+    } catch (err) {
+      setTallMessage({ id: board.id, text: err instanceof Error ? err.message : "Erreur" });
+      return null;
+    } finally {
+      setTallBusy(null);
+    }
+  };
+
+  const handleGenerateTall = async (board: GameBoard) => {
+    const data = await tallCall(board, "POST");
+    if (data?.url) setTallDrafts((d) => ({ ...d, [board.id]: data.url! }));
+  };
+
+  const handleValidateTall = async (board: GameBoard) => {
+    const url = tallDrafts[board.id];
+    if (!url) return;
+    const data = await tallCall(board, "PUT", { url });
+    if (!data) return;
+    setTallDrafts((d) => { const { [board.id]: _valide, ...reste } = d; void _valide; return reste; });
+    setBoards((list) => list.map((b) => (b.id === board.id ? { ...b, image_url_tall: url } : b)));
+  };
+
+  const handleRemoveTall = async (board: GameBoard) => {
+    const data = await tallCall(board, "DELETE");
+    if (data) setBoards((list) => list.map((b) => (b.id === board.id ? { ...b, image_url_tall: null } : b)));
   };
 
   const handleToggleActive = async (board: GameBoard) => {
@@ -484,7 +532,11 @@ export default function BoardManager() {
         <input type="checkbox" checked={onlyWithoutWide} onChange={(e) => setOnlyWithoutWide(e.target.checked)} />
         Seulement les plateaux sans version large ({boards.filter((b) => !b.image_url_wide).length} sur {boards.length})
       </label>
-      {boards.filter((b) => !onlyWithoutWide || !b.image_url_wide).map((board) => (
+      <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12, color: "#333", margin: "0 0 12px" }}>
+        <input type="checkbox" checked={onlyWithoutTall} onChange={(e) => setOnlyWithoutTall(e.target.checked)} />
+        Seulement les plateaux sans version iPad ({boards.filter((b) => !b.image_url_tall).length} sur {boards.length})
+      </label>
+      {boards.filter((b) => (!onlyWithoutWide || !b.image_url_wide) && (!onlyWithoutTall || !b.image_url_tall)).map((board) => (
         <div key={board.id} style={STYLE.card}>
           <div style={{ display: "flex", gap: 14, alignItems: "flex-start" }}>
             <div style={{ flexShrink: 0, width: 180 }}>
@@ -834,6 +886,81 @@ export default function BoardManager() {
                     <figcaption style={{ fontSize: 11, color: "#2e7d32", marginBottom: 4 }}>Version validée, utilisée en partie.</figcaption>
                     <a href={board.image_url_wide} target="_blank" rel="noreferrer" title="Ouvrir en grand">
                       <img src={board.image_url_wide} alt={`Version large de ${board.name}`} style={{ width: "100%", maxWidth: 900, aspectRatio: "21 / 9", objectFit: "cover", borderRadius: 6, border: "1px solid #a5d6a7" }} />
+                    </a>
+                  </figure>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* Version iPad (4:3) : couvre les bandes du haut et du bas sur un
+              écran plus haut que le 16:9. La bande centrale est l'illustration
+              d'origine, intacte ; seuls le haut et le bas sont générés. Les
+              plateaux créés par la forge la reçoivent d'office. */}
+          <div style={{ marginTop: 14, paddingTop: 12, borderTop: "1px solid #eee" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: 8 }}>
+              <span style={STYLE.title as React.CSSProperties}>Version iPad (4:3)</span>
+              <span style={{
+                ...STYLE.badge,
+                background: board.image_url_tall ? "#e8f5e9" : "#f3f3f3",
+                color: board.image_url_tall ? "#2e7d32" : "#777",
+                border: `1px solid ${board.image_url_tall ? "#a5d6a7" : "#ddd"}`,
+              }}>
+                {board.image_url_tall ? "Validée" : "Aucune"}
+              </span>
+              <button
+                onClick={() => handleGenerateTall(board)}
+                disabled={tallBusy !== null}
+                style={{ ...STYLE.button, opacity: tallBusy !== null ? 0.5 : 1 }}
+              >
+                {tallBusy === board.id ? "Génération… (jusqu'à deux minutes)" : tallDrafts[board.id] ? "Refaire" : board.image_url_tall ? "Régénérer" : "Générer"}
+              </button>
+              {tallDrafts[board.id] && (
+                <button onClick={() => handleValidateTall(board)} disabled={tallBusy !== null} style={{ ...STYLE.button, background: "#2e7d32" }}>
+                  Valider ce brouillon
+                </button>
+              )}
+              {tallDrafts[board.id] && (
+                <button
+                  onClick={() => setTallDrafts((d) => { const { [board.id]: _jete, ...reste } = d; void _jete; return reste; })}
+                  disabled={tallBusy !== null}
+                  style={{ ...STYLE.button, background: "#888" }}
+                >
+                  Jeter le brouillon
+                </button>
+              )}
+              {board.image_url_tall && (
+                <button onClick={() => handleRemoveTall(board)} disabled={tallBusy !== null} style={{ ...STYLE.button, background: "#e74c3c" }}>
+                  Retirer
+                </button>
+              )}
+            </div>
+            {tallMessage?.id === board.id && (
+              <p role="alert" style={{ fontSize: 12, color: "#c0392b", margin: "0 0 8px" }}>{tallMessage.text}</p>
+            )}
+            {(tallDrafts[board.id] || board.image_url_tall) && (
+              <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "flex-start" }}>
+                {tallDrafts[board.id] && (
+                  <figure style={{ margin: 0 }}>
+                    <figcaption style={{ fontSize: 11, color: "#b7950b", marginBottom: 4 }}>
+                      Brouillon — non utilisé en partie. Regardez les deux raccords, au-dessus et au-dessous du centre.
+                    </figcaption>
+                    <a href={tallDrafts[board.id]} target="_blank" rel="noreferrer" title="Ouvrir en grand">
+                      <img src={tallDrafts[board.id]} alt={`Brouillon iPad de ${board.name}`} style={{ width: "100%", maxWidth: 440, aspectRatio: "4 / 3", objectFit: "cover", borderRadius: 6, border: "2px dashed #d4ac0d" }} />
+                    </a>
+                    <a
+                      href={`/card-lab/plateau?image=${encodeURIComponent(board.image_url)}&haute=${encodeURIComponent(tallDrafts[board.id])}`}
+                      target="_blank" rel="noreferrer" style={{ fontSize: 11, color: "#2471a3", display: "block" }}
+                    >
+                      Voir sur le plateau (banc d&apos;essai, en local)
+                    </a>
+                  </figure>
+                )}
+                {board.image_url_tall && (
+                  <figure style={{ margin: 0 }}>
+                    <figcaption style={{ fontSize: 11, color: "#2e7d32", marginBottom: 4 }}>Version validée, utilisée en partie.</figcaption>
+                    <a href={board.image_url_tall} target="_blank" rel="noreferrer" title="Ouvrir en grand">
+                      <img src={board.image_url_tall} alt={`Version iPad de ${board.name}`} style={{ width: "100%", maxWidth: 440, aspectRatio: "4 / 3", objectFit: "cover", borderRadius: 6, border: "1px solid #a5d6a7" }} />
                     </a>
                   </figure>
                 )}

@@ -187,7 +187,8 @@ export async function POST(request: Request) {
       }
     }
 
-    return NextResponse.json({ success: true });
+    // L'id sert à la forge pour enchaîner la version 4:3 du plateau créé.
+    return NextResponse.json({ success: true, id: inserted?.id ?? null });
   } catch (err) {
     return NextResponse.json(
       { error: err instanceof Error ? err.message : 'Erreur inconnue' },

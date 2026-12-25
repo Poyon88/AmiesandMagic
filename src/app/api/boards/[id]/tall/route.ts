@@ -3,7 +3,10 @@
 //
 //   POST    génère un BROUILLON : le haut et le bas sont inventés, la bande
 //           centrale est recollée depuis l'original (cf. src/lib/boards/tall.ts).
-//           Rien n'est écrit en base.
+//           Rien n'est écrit en base — sauf avec le corps `{ valider: true }`,
+//           où la version générée est enregistrée aussitôt : c'est ce que fait
+//           la forge à la création d'un plateau, pour qu'il ait sa version
+//           iPad sans passage par /admin/boards.
 //   PUT     { url } : valide un brouillon — il devient l'illustration haute du
 //           plateau, utilisée en partie.
 //   DELETE  retire l'illustration haute : le plateau revient à ses bandes floutées.
@@ -42,6 +45,9 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   const id = identifiant((await params).id);
   if (!id) return NextResponse.json({ error: "identifiant invalide" }, { status: 400 });
 
+  const corps = (await request.json().catch(() => ({}))) as { valider?: unknown };
+  const valider = corps.valider === true;
+
   const { data: board, error } = await auth.supabase.from("game_boards").select("id, image_url").eq("id", id).maybeSingle();
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
   if (!board?.image_url) return NextResponse.json({ error: "plateau introuvable" }, { status: 404 });
@@ -69,7 +75,11 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     if (envoi) throw new Error(`stockage : ${envoi.message}`);
 
     const url = auth.supabase.storage.from(BUCKET).getPublicUrl(chemin).data.publicUrl;
-    return NextResponse.json({ url, largeur: gabarit.largeur, hauteur: gabarit.hauteur, poids: image.length, modele: genere.model });
+    if (valider) {
+      const { error: maj } = await auth.supabase.from("game_boards").update({ image_url_tall: url }).eq("id", id);
+      if (maj) throw new Error(`enregistrement : ${maj.message}`);
+    }
+    return NextResponse.json({ url, valide: valider, largeur: gabarit.largeur, hauteur: gabarit.hauteur, poids: image.length, modele: genere.model });
   } catch (e) {
     const statut = e instanceof GenerateImageError ? e.status : 500;
     const message = e instanceof Error ? e.message : String(e);
