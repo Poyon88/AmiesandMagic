@@ -15,7 +15,9 @@ import { contexteCourant, useFeedbackStore } from "@/lib/feedback/client";
 import { FEEDBACK_KINDS, type FeedbackKindDeclared } from "@/lib/feedback/types";
 
 const SANS_BOUTON = [
-  "/game", "/admin", "/card-lab", "/figurine-test",
+  // « /solo/partie » : la partie contre l'ordinateur est une partie comme une
+  // autre — le bouton y recouvrait les points de mana.
+  "/game", "/solo/partie", "/admin", "/card-lab", "/figurine-test",
   "/login", "/auth", "/landing", "/legal", "/news", "/factions",
   // La page des retours a son propre bouton « Nouveau retour ».
   "/compte/retours",
