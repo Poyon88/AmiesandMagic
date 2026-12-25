@@ -809,6 +809,7 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Une action peut appliquer une capacité et conférer cette même capacité avec un déclencheur (par exemple donner +2/+2, et conférer « Renforcement +3/+0, à la blessure ») : les deux effets se résolvent, et le +X/+Y conféré est celui indiqué pour le don.
 - Une action peut conférer une capacité avec un déclencheur précis (à la fin du tour, à l'attaque, à la mort…) : l'unité qui la reçoit la déclenche alors à ce moment-là, et la couleur de l'icône sur l'action l'indique (par exemple Savant conféré « fin du tour » : +1/+1 par action de votre cimetière à la fin de chacun de vos tours).
 - Conférée sans déclencheur, une capacité qui se déclenche à l'arrivée en jeu ne fait rien sur une unité déjà posée.
+- Une capacité à X conférée à une unité de la main ou du deck pour se déclencher à son entrée en jeu utilise le X indiqué par le don, quel que soit le coût de l'unité (Tempête 2 conférée ⇒ 2 points de dégâts).
 
 **Pioche et effets « à la pioche »**
 - Piocher dans un deck vide inflige la fatigue à votre héros : 1 dégât la première fois, puis 1 de plus à chaque nouvelle pioche à vide.

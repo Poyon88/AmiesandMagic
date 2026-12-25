@@ -1255,7 +1255,15 @@ function getCardKwX(card: Card, kw: Keyword, mode: import("./types").KeywordMode
  *  sans la variante carte, un site de ciblage retombe sur une dérivation
  *  maison et se désaligne du résolveur. */
 function getKwX(ci: CardInstance, kw: Keyword, mode: import("./types").KeywordMode | undefined, defaultX: number): number {
-  return getCardKwX(ci.card, kw, mode, defaultX);
+  // DON « À L'ENTRÉE EN JEU » (ou sans déclencheur) : il n'a pas de mode, donc
+  // `applyGrantedKeyword` ne pose aucune instance et son X ne vit que dans
+  // `grantedKeywordX`. Sans ce repli, une Tempête 2 conférée à une unité de la
+  // main ou du deck se résolvait à la valeur par défaut de l'appelant (souvent
+  // dérivée du coût : 1 point pour une unité à 1 mana). La carte reste lue en
+  // premier — une valeur relevée par un don y est déjà gravée (cf. graverXY).
+  // Les dons à déclencheur nommé portent leur X sur leur instance : pas de repli.
+  const repli = mode === undefined ? ci.grantedKeywordX?.[kw as unknown as string] ?? defaultX : defaultX;
+  return getCardKwX(ci.card, kw, mode, repli);
 }
 
 /** X de Souffle de feu : la valeur de la capacité (forge), sinon l'ancien
