@@ -2350,7 +2350,7 @@ export interface GameState {
     ownerId: string;
     cards: Card[];
     /** Habillage de l'overlay : absent = Compagnons. */
-    variant?: "infestation";
+    variant?: "infestation" | "forge";
   }>;
   // Transient: chaque dégât infligé par un effet composé DÉCLENCHÉ (mort/retour/
   // attaque/fin de tour — PAS tap/on-play) est poussé ici {source, cible, mode}

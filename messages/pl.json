@@ -2349,6 +2349,7 @@
         "domination_any": "Przejmuje kontrolę nad {cibles}, w granicach wolnych miejsc.",
         "benediction": "Całkowicie leczy {cibles}.",
         "enterrement": "Każdy gracz umieszcza X górnych kart swojej talii na swoim cmentarzu (zmęczenie za każdą brakującą kartę).",
+        "poison": "Zatruwa {cibles}: tracą one 1 PV na początku każdej tury swojego właściciela.",
         "peste": "Zaraża {cibles}: każda traci 1 PV na koniec swojej tury, a po jej śmierci Zaraza przechodzi na inną jednostkę.",
         "siphon": "Zadaje X obrażeń {cibles} i leczy twojego bohatera o X za każdą trafioną jednostkę.",
         "entrave": "Paraliżuje {cibles} na X tur.",
@@ -2359,8 +2360,7 @@
         "discipline": "Jeśli wszystkie twoje stworzenia w grze mają koszt o takiej samej parzystości jak koszt tej akcji, +X/+Y dla {cibles}.",
         "usurpation": "+X/+Y dla {cibles} za każdą kartę przeciwnika, którą zagrałeś.",
         "savant": "+1/+1 dla {cibles} za każdą akcję na twoim cmentarzu.",
-        "guerison": "Przywraca X PV {cibles} i twojemu bohaterowi.",
-        "poison": "Zatruwa {cibles}: tracą one 1 PV na początku każdej tury swojego właściciela."
+        "guerison": "Przywraca X PV {cibles} i twojemu bohaterowi."
       },
       "creature": {
         "impact": "Zadaje X obrażeń {cibles}.",
@@ -2792,7 +2792,6 @@
     "exile_cost_title": "Wygnaj {count, plural, one {# kartę} few {# karty} many {# kart} other {# karty}} z wierzchu swojej talii",
     "topdeck_cost_title": "Odłóż {count, plural, one {# kartę} few {# karty} many {# kart} other {# karty}} z ręki na wierzch swojej talii",
     "detail_note_all_allies": " (wszyscy sojusznicy)",
-    "detail_note_target": " (wskazane stworzenie)",
     "trigger_on_play": "Po wejściu do gry",
     "trigger_on_death": "Po śmierci",
     "trigger_on_return": "Po powrocie na rękę",
@@ -3052,7 +3051,6 @@
     "mode_title_draw": "Gdy ta karta zostanie dobrana",
     "mode_title_low_hp": "Gdy twój bohater spadnie poniżej 15 PZ (tylko raz)",
     "mode_title_wound": "Rana: gdy otrzyma obrażenia i nie zginie (przy każdej ranie)",
-    "grant_scope_target": "Nadawana wybranemu stworzeniu",
     "grant_mode_title": "Kiedy zdolność aktywuje się u jednostki, która ją otrzymuje",
     "grant_mode_none": "Wyzwalacz: brak",
     "grant_scope_all_allies": "Nadawana wszystkim sojuszniczym jednostkom",
@@ -3345,7 +3343,9 @@
     "retard_spell_title": "Opóźnienie: efekt wyzwala się na początku X-tej następnej tury zagrywającego, cel wybierany w tym momencie",
     "label_retard": "Opóźnienie",
     "trigger_on_end_of_turn_in_graveyard": "Na koniec tury, dopóki jest na cmentarzu",
-    "content_enterrement": "Pochówek (talia → cmentarz, z filtrem)"
+    "content_enterrement": "Pochówek (talia → cmentarz, z filtrem)",
+    "detail_note_target": " (dla wskazanego sojuszniczego stworzenia)",
+    "grant_scope_target": "Przyznawane wskazanemu sojuszniczemu stworzeniu"
   },
   "game": {
     "hero_power_grant": "Nadaje {kw} stworzeniu",
@@ -3432,6 +3432,7 @@
     "convocation_subtitle": "Wybierz rasę żetonu do przyzwania",
     "cycle_eternel_caption": "♻ Wieczny Cykl",
     "compagnons_caption": "🐾 Towarzysze",
+    "forge_caption": "⚒️ Kuźnia",
     "discard_label": "🔥 {count, plural, one {Odrzucona — # karta} few {Odrzucone — # karty} many {Odrzuconych — # kart} other {Odrzucone — # karty}}",
     "graveyard_affect_label": "🪦 {count, plural, one {Cmentarz — # karta} few {Cmentarz — # karty} many {Cmentarz — # kart} other {Cmentarz — # karty}}",
     "zone_deck": "Talia",
@@ -3499,7 +3500,6 @@
     "devoured_graveyard_self": "🦷 Pożarta z twojego cmentarza",
     "devoured_graveyard_opponent": "🦷 Pożarta z cmentarza przeciwnika",
     "spell_grant_all_allies": " · wszystkim sojusznikom",
-    "spell_grant_target": " · wskazanej istocie",
     "fire_breath_label": "Ognisty Oddech",
     "queue_eyebrow": "Udowodnij swoją wartość",
     "queue_subtitle": "Znajdź przeciwnika i walcz",
@@ -3576,7 +3576,8 @@
     "turn_banner_mine": "Twoja tura",
     "turn_banner_theirs": "Tura przeciwnika",
     "end_victory": "Zwycięstwo",
-    "end_defeat": "Porażka"
+    "end_defeat": "Porażka",
+    "spell_grant_target": " · dla wskazanego sojuszniczego stworzenia"
   },
   "tutorial": {
     "page_eyebrow": "Poznaj sztukę pojedynku",

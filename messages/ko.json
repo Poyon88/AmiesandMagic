@@ -2349,6 +2349,7 @@
         "domination_any": "{cibles}을(를) 자리가 허용하는 한도 내에서 지배합니다.",
         "benediction": "{cibles}을(를) 완전히 치유합니다.",
         "enterrement": "각 플레이어는 자신의 덱 맨 위 카드 X장을 자신의 묘지로 보냅니다(부족한 카드마다 피로 피해).",
+        "poison": "{cibles}을(를) 중독시킵니다. 해당 대상은 소유자의 매 턴 시작 시 체력을 1 잃습니다.",
         "peste": "{cibles}을(를) 역병에 감염시킵니다. 감염된 대상은 각자 자신의 턴 종료 시 HP 1을 잃으며, 사망하면 역병이 다른 유닛에게 옮겨갑니다.",
         "siphon": "{cibles}에게 피해를 X 주고, 피해를 입은 유닛마다 아군 영웅의 체력을 X 회복합니다.",
         "entrave": "{cibles}을(를) X턴 동안 마비시킵니다.",
@@ -2359,8 +2360,7 @@
         "discipline": "필드에 있는 아군 크리처의 비용이 모두 이 액션의 비용과 홀짝이 같다면, {cibles}에게 +X/+Y.",
         "usurpation": "내가 사용한 상대 카드 1장당 {cibles}에게 +X/+Y.",
         "savant": "묘지에 있는 액션 하나당 {cibles}에게 +1/+1.",
-        "guerison": "{cibles}와(과) 아군 영웅의 체력을 X 회복합니다.",
-        "poison": "{cibles}을(를) 중독시킵니다. 해당 대상은 소유자의 매 턴 시작 시 체력을 1 잃습니다."
+        "guerison": "{cibles}와(과) 아군 영웅의 체력을 X 회복합니다."
       },
       "creature": {
         "impact": "{cibles}에게 피해를 X 줍니다.",
@@ -2792,7 +2792,6 @@
     "exile_cost_title": "덱 맨 위의 카드 {count, plural, one {#장} other {#장}} 추방",
     "topdeck_cost_title": "손에서 카드 {count, plural, one {#장} other {#장}}을 덱 맨 위로 되돌리기",
     "detail_note_all_allies": " (모든 아군 대상)",
-    "detail_note_target": " (지정한 크리처 대상)",
     "trigger_on_play": "등장 시",
     "trigger_on_death": "죽을 때",
     "trigger_on_return": "손으로 돌아올 때",
@@ -3052,7 +3051,6 @@
     "mode_title_draw": "이 카드를 뽑았을 때",
     "mode_title_low_hp": "영웅의 체력이 15 이하가 될 때 (한 번만)",
     "mode_title_wound": "부상: 죽지 않고 피해를 받았을 때 (부상할 때마다)",
-    "grant_scope_target": "대상 크리처에게 부여",
     "grant_mode_title": "능력을 받은 유닛에서 해당 능력이 발동되는 시점",
     "grant_mode_none": "발동 조건: 없음",
     "grant_scope_all_allies": "모든 아군 유닛에게 부여",
@@ -3345,7 +3343,9 @@
     "retard_spell_title": "지연: 시전자의 이후 X번째 턴 시작 시 효과가 발동하며, 대상은 그때 선택됩니다",
     "label_retard": "지연",
     "trigger_on_end_of_turn_in_graveyard": "턴 종료 시, 묘지에 있는 동안",
-    "content_enterrement": "매장 (덱 → 묘지, 필터 가능)"
+    "content_enterrement": "매장 (덱 → 묘지, 필터 가능)",
+    "detail_note_target": " (대상으로 지정한 아군 크리처에게)",
+    "grant_scope_target": "대상으로 지정한 아군 크리처에게 부여됨"
   },
   "game": {
     "hero_power_grant": "크리처 하나에게 {kw} 부여",
@@ -3432,6 +3432,7 @@
     "convocation_subtitle": "소환할 토큰의 종족을 선택하세요",
     "cycle_eternel_caption": "♻ 영원의 순환",
     "compagnons_caption": "🐾 동료",
+    "forge_caption": "⚒️ 대장간",
     "discard_label": "🔥 {count, plural, other {버린 카드 — #장}}",
     "graveyard_affect_label": "🪦 {count, plural, other {묘지 — 카드 #장}}",
     "zone_deck": "덱",
@@ -3499,7 +3500,6 @@
     "devoured_graveyard_self": "🦷 내 묘지에서 포식당함",
     "devoured_graveyard_opponent": "🦷 상대 묘지에서 포식당함",
     "spell_grant_all_allies": " · 모든 아군에게",
-    "spell_grant_target": " · 대상 크리처에게",
     "fire_breath_label": "불꽃 숨결",
     "queue_eyebrow": "그대의 가치를 증명하라",
     "queue_subtitle": "상대를 찾아 싸우세요",
@@ -3576,7 +3576,8 @@
     "turn_banner_mine": "당신의 차례",
     "turn_banner_theirs": "상대의 차례",
     "end_victory": "승리",
-    "end_defeat": "패배"
+    "end_defeat": "패배",
+    "spell_grant_target": " · 대상으로 지정한 아군 크리처에게"
   },
   "tutorial": {
     "page_eyebrow": "결투의 기술을 배워 보세요",

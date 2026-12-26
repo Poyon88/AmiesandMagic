@@ -165,7 +165,7 @@ export function keywordScopeNote(
     return t?.("game.spell_grant_all_allies") ?? " · à tous les alliés";
   }
   if (grantScope === "target") {
-    return t?.("game.spell_grant_target") ?? " · à la créature ciblée";
+    return t?.("game.spell_grant_target") ?? " · à la créature alliée ciblée";
   }
   return null;
 }

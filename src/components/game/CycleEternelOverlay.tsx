@@ -22,7 +22,7 @@ interface CycleEternelOverlayProps {
  *
  *  `cycle` : vert recyclage (Cycle éternel, la dépouille qui repart dans le deck).
  *  `compagnons` : ambre fauve (les cartes liées qu'on mélange au deck). */
-export type DeckReturnVariant = "cycle" | "compagnons" | "infestation" | "enterrement" | "eclosion" | "destruction";
+export type DeckReturnVariant = "cycle" | "compagnons" | "infestation" | "forge" | "enterrement" | "eclosion" | "destruction";
 
 const PALETTES: Record<DeckReturnVariant, {
   vif: string; profond: string; clair: string; fond: string;
@@ -52,6 +52,15 @@ const PALETTES: Record<DeckReturnVariant, {
     fond: "linear-gradient(135deg, #1c2412 0%, #33401c 60%, #141a0c 100%)",
     teinteParticule: 80,
     captionKey: "infestation_caption",
+  },
+  // Forge : braise et acier (l'objet forgé qu'on mélange au deck).
+  forge: {
+    vif: "245, 140, 60",
+    profond: "190, 90, 40",
+    clair: "255, 200, 140",
+    fond: "linear-gradient(135deg, #261610 0%, #45261a 60%, #180e0a 100%)",
+    teinteParticule: 22,
+    captionKey: "forge_caption",
   },
   // Enterrement : gris cendre (cartes qui partent au cimetière). Seule
   // variante qui vise le CIMETIÈRE et non le deck.
@@ -92,6 +101,7 @@ const ENTRY_STAGGER_MS = lent(350);
 type Resolved = {
   card: CycleEternelEvent["entries"][number]["card"];
   ownerIsLocal: boolean;
+  faceCachee?: true;
   deckPos: { x: number; y: number };
   index: number;
 };
@@ -118,7 +128,7 @@ export default function CycleEternelOverlay({ event, onComplete, variant = "cycl
         const rect = (el as HTMLElement).getBoundingClientRect();
         pos = { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
       }
-      out.push({ card: entry.card, ownerIsLocal: entry.ownerIsLocal, deckPos: pos, index: i });
+      out.push({ card: entry.card, ownerIsLocal: entry.ownerIsLocal, faceCachee: entry.faceCachee, deckPos: pos, index: i });
     }
     return out;
   }, [event, variant]);
@@ -228,7 +238,8 @@ function CycleEntry({ entry, variant }: { entry: Resolved; variant: DeckReturnVa
           boxShadow:
             `0 0 24px rgba(${pal.vif}, 0.8), 0 0 48px rgba(${pal.profond}, 0.4), 0 8px 24px rgba(0,0,0,0.6)`,
           border: `2px solid rgba(${pal.clair}, 0.9)`,
-          background: entry.card.image_url
+          // De dos : ni illustration ni nom (cf. `faceCachee`).
+          background: entry.card.image_url && !entry.faceCachee
             ? `url(${entry.card.image_url}) center/cover`
             : pal.fond,
         }}
@@ -286,7 +297,7 @@ function CycleEntry({ entry, variant }: { entry: Resolved; variant: DeckReturnVa
             delay,
           }}
         >
-          {sortDuDeck ? "🪳" : "♻️"} {localizeName(entry.card)}
+          {entry.faceCachee ? "?" : <>{sortDuDeck ? "🪳" : variant === "forge" ? "⚒️" : "♻️"} {localizeName(entry.card)}</>}
         </motion.div>
       </motion.div>
 

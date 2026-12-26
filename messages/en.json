@@ -2349,6 +2349,7 @@
         "domination_any": "Takes control of {cibles}, up to the available slots.",
         "benediction": "Fully heals {cibles}.",
         "enterrement": "Each player puts the top X cards of their deck into their graveyard (fatigue for each missing card).",
+        "poison": "Poisons {cibles}: they lose 1 HP at the start of each of their owner's turns.",
         "peste": "Plagues {cibles}: each loses 1 HP at the end of its turn, and its Plague spreads to another unit when it dies.",
         "siphon": "Deals X damage to {cibles} and heals your hero for X per unit hit.",
         "entrave": "Paralyzes {cibles} for X turn(s).",
@@ -2359,8 +2360,7 @@
         "discipline": "If all your creatures in play have a cost of the same parity as this action's cost, +X/+Y to {cibles}.",
         "usurpation": "+X/+Y to {cibles} for each opponent's card you have played.",
         "savant": "+1/+1 to {cibles} for each action in your graveyard.",
-        "guerison": "Restores X HP to {cibles} and to your hero.",
-        "poison": "Poisons {cibles}: they lose 1 HP at the start of each of their owner's turns."
+        "guerison": "Restores X HP to {cibles} and to your hero."
       },
       "creature": {
         "impact": "Deals X damage to {cibles}.",
@@ -2792,7 +2792,6 @@
     "exile_cost_title": "Exile {count, plural, one {# card} other {# cards}} from the top of your deck",
     "topdeck_cost_title": "Place {count, plural, one {# card} other {# cards}} from your hand back on top of your deck",
     "detail_note_all_allies": " (to all allies)",
-    "detail_note_target": " (to the targeted creature)",
     "trigger_on_play": "On Enter",
     "trigger_on_death": "On Death",
     "trigger_on_return": "On Return to Hand",
@@ -3052,7 +3051,6 @@
     "mode_title_draw": "When this card is drawn",
     "mode_title_low_hp": "When your hero drops below 15 HP (once only)",
     "mode_title_wound": "Wound: when it takes damage without dying (on each wound)",
-    "grant_scope_target": "Granted to the targeted creature",
     "grant_mode_title": "When the ability will trigger on the unit that receives it",
     "grant_mode_none": "Trigger: none",
     "grant_scope_all_allies": "Granted to all allied units",
@@ -3345,7 +3343,9 @@
     "retard_spell_title": "Delay: the effect triggers at the start of the caster's Xth following turn, with the target chosen at that time",
     "label_retard": "Delay",
     "trigger_on_end_of_turn_in_graveyard": "At end of turn, while in the graveyard",
-    "content_enterrement": "Burial (deck → graveyard, filterable)"
+    "content_enterrement": "Burial (deck → graveyard, filterable)",
+    "detail_note_target": " (to the targeted allied creature)",
+    "grant_scope_target": "Granted to the targeted allied creature"
   },
   "game": {
     "hero_power_grant": "Grants {kw} to a creature",
@@ -3432,6 +3432,7 @@
     "convocation_subtitle": "Choose the race of the token to summon",
     "cycle_eternel_caption": "♻ Eternal Cycle",
     "compagnons_caption": "🐾 Companions",
+    "forge_caption": "⚒️ Forge",
     "discard_label": "🔥 {count, plural, one {Discarded — # card} other {Discarded — # cards}}",
     "graveyard_affect_label": "🪦 {count, plural, one {Graveyard — # card} other {Graveyard — # cards}}",
     "zone_deck": "Deck",
@@ -3499,7 +3500,6 @@
     "devoured_graveyard_self": "🦷 Devoured from your graveyard",
     "devoured_graveyard_opponent": "🦷 Devoured from the opponent's graveyard",
     "spell_grant_all_allies": " · to all allies",
-    "spell_grant_target": " · to the targeted creature",
     "fire_breath_label": "Fire Breath",
     "queue_eyebrow": "Prove Your Worth",
     "queue_subtitle": "Find an opponent and fight",
@@ -3576,7 +3576,8 @@
     "turn_banner_mine": "Your turn",
     "turn_banner_theirs": "Opponent's turn",
     "end_victory": "Victory",
-    "end_defeat": "Defeat"
+    "end_defeat": "Defeat",
+    "spell_grant_target": " · to the targeted allied creature"
   },
   "tutorial": {
     "page_eyebrow": "Master the Art of the Duel",

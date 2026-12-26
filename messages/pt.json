@@ -2349,6 +2349,7 @@
         "domination_any": "Assume o controle de {cibles}, dentro do limite de espaços.",
         "benediction": "Cura completamente {cibles}.",
         "enterrement": "Cada jogador coloca as X primeiras cartas do seu baralho no seu cemitério (fadiga por carta em falta).",
+        "poison": "Envenena {cibles}: perdem 1 PV no início de cada turno do seu controlador.",
         "peste": "Empesta {cibles}: cada uma perde 1 PV no fim do seu turno, e sua Peste passa para outra unidade quando morre.",
         "siphon": "Causa X de dano a {cibles} e cura seu herói em X por unidade atingida.",
         "entrave": "Paralisa {cibles} por X turno(s).",
@@ -2359,8 +2360,7 @@
         "discipline": "Se todas as suas criaturas em jogo tiverem um custo de mesma paridade que o desta ação, +X/+Y a {cibles}.",
         "usurpation": "+X/+Y para {cibles} por cada carta do adversário que você jogou.",
         "savant": "+1/+1 para {cibles} por ação no seu cemitério.",
-        "guerison": "Restaura X PV de {cibles} e do seu herói.",
-        "poison": "Envenena {cibles}: perdem 1 PV no início de cada turno do seu controlador."
+        "guerison": "Restaura X PV de {cibles} e do seu herói."
       },
       "creature": {
         "impact": "Inflige X de dano a {cibles}.",
@@ -2792,7 +2792,6 @@
     "exile_cost_title": "Exila {count, plural, one {# carta} other {# cartas}} do topo do teu baralho",
     "topdeck_cost_title": "Recoloque {count, plural, one {# carta} other {# cartas}} de sua mão no topo do seu deck",
     "detail_note_all_allies": " (a todos os aliados)",
-    "detail_note_target": " (à criatura alvo)",
     "trigger_on_play": "Ao entrar",
     "trigger_on_death": "Ao morrer",
     "trigger_on_return": "Ao retornar à mão",
@@ -3052,7 +3051,6 @@
     "mode_title_draw": "Quando esta carta é comprada",
     "mode_title_low_hp": "Quando seu herói cai abaixo de 15 PV (apenas uma vez)",
     "mode_title_wound": "Ferimento: quando sofre dano sem morrer (a cada ferimento)",
-    "grant_scope_target": "Concedida à criatura-alvo",
     "grant_mode_title": "Quando a habilidade será ativada na unidade que a recebe",
     "grant_mode_none": "Gatilho: nenhum",
     "grant_scope_all_allies": "Concedida a todas as unidades aliadas",
@@ -3345,7 +3343,9 @@
     "retard_spell_title": "Atraso: o efeito é acionado no início do X-ésimo turno seguinte do conjurador, com o alvo escolhido nesse momento",
     "label_retard": "Atraso",
     "trigger_on_end_of_turn_in_graveyard": "No fim do turno, enquanto estiver no cemitério",
-    "content_enterrement": "Enterro (baralho → cemitério, filtrável)"
+    "content_enterrement": "Enterro (baralho → cemitério, filtrável)",
+    "detail_note_target": " (à criatura aliada alvo)",
+    "grant_scope_target": "Concedida à criatura aliada alvo"
   },
   "game": {
     "hero_power_grant": "Concede {kw} a uma criatura",
@@ -3432,6 +3432,7 @@
     "convocation_subtitle": "Escolha a raça do token a invocar",
     "cycle_eternel_caption": "♻ Ciclo Eterno",
     "compagnons_caption": "🐾 Companheiros",
+    "forge_caption": "⚒️ Forja",
     "discard_label": "🔥 {count, plural, one {Descartada — # carta} other {Descartada — # cartas}}",
     "graveyard_affect_label": "🪦 {count, plural, one {Cemitério — # carta} other {Cemitério — # cartas}}",
     "zone_deck": "Baralho",
@@ -3499,7 +3500,6 @@
     "devoured_graveyard_self": "🦷 Devorada do seu cemitério",
     "devoured_graveyard_opponent": "🦷 Devorada do cemitério adversário",
     "spell_grant_all_allies": " · a todos os aliados",
-    "spell_grant_target": " · à criatura alvo",
     "fire_breath_label": "Sopro de Fogo",
     "queue_eyebrow": "Prove seu valor",
     "queue_subtitle": "Encontre um adversário e lute",
@@ -3576,7 +3576,8 @@
     "turn_banner_mine": "Sua vez de jogar",
     "turn_banner_theirs": "Turno do adversário",
     "end_victory": "Vitória",
-    "end_defeat": "Derrota"
+    "end_defeat": "Derrota",
+    "spell_grant_target": " · à criatura aliada alvo"
   },
   "tutorial": {
     "page_eyebrow": "Aprenda a arte do duelo",

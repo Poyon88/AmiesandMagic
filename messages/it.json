@@ -2349,6 +2349,7 @@
         "domination_any": "Prende il controllo di {cibles}, nei limiti dei posti disponibili.",
         "benediction": "Cura completamente {cibles}.",
         "enterrement": "Ogni giocatore mette le prime X carte del proprio mazzo nel proprio cimitero (fatica per ogni carta mancante).",
+        "poison": "Avvelena {cibles}: perdono 1 PV all'inizio di ogni turno del loro proprietario.",
         "peste": "Rende {cibles} appestate: ognuna perde 1 PV alla fine del proprio turno e, alla sua morte, la sua Peste passa a un'altra unità.",
         "siphon": "Infligge X danni a {cibles} e cura il tuo eroe di X per ogni unità colpita.",
         "entrave": "Paralizza {cibles} per X turno/i.",
@@ -2359,8 +2360,7 @@
         "discipline": "Se tutte le tue creature in gioco hanno un costo della stessa parità di quello di questa azione, +X/+Y a {cibles}.",
         "usurpation": "+X/+Y a {cibles} per ogni carta dell'avversario che hai giocato.",
         "savant": "+1/+1 a {cibles} per ogni azione nel tuo cimitero.",
-        "guerison": "Ripristina X PV a {cibles} e al tuo eroe.",
-        "poison": "Avvelena {cibles}: perdono 1 PV all'inizio di ogni turno del loro proprietario."
+        "guerison": "Ripristina X PV a {cibles} e al tuo eroe."
       },
       "creature": {
         "impact": "Infligge X danni a {cibles}.",
@@ -2792,7 +2792,6 @@
     "exile_cost_title": "Esilia {count, plural, one {# carta} other {# carte}} dalla cima del tuo mazzo",
     "topdeck_cost_title": "Rimetti {count, plural, one {# carta} other {# carte}} della tua mano sopra il tuo mazzo",
     "detail_note_all_allies": " (a tutti gli alleati)",
-    "detail_note_target": " (alla creatura bersaglio)",
     "trigger_on_play": "All'entrata",
     "trigger_on_death": "Alla morte",
     "trigger_on_return": "Al ritorno in mano",
@@ -3052,7 +3051,6 @@
     "mode_title_draw": "Quando questa carta viene pescata",
     "mode_title_low_hp": "Quando il tuo eroe scende sotto i 15 PV (solo una volta)",
     "mode_title_wound": "Ferita: quando subisce danni senza morire (a ogni ferita)",
-    "grant_scope_target": "Conferita alla creatura bersaglio",
     "grant_mode_title": "Quando si attiverà l'abilità nell'unità che la riceve",
     "grant_mode_none": "Innesco: nessuno",
     "grant_scope_all_allies": "Conferita a tutte le unità alleate",
@@ -3345,7 +3343,9 @@
     "retard_spell_title": "Ritardo: l'effetto si attiva all'inizio dell'X-esimo turno successivo di chi lo lancia, con bersaglio scelto in quel momento",
     "label_retard": "Ritardo",
     "trigger_on_end_of_turn_in_graveyard": "A fine turno, finché è nel cimitero",
-    "content_enterrement": "Sepoltura (mazzo → cimitero, filtrabile)"
+    "content_enterrement": "Sepoltura (mazzo → cimitero, filtrabile)",
+    "detail_note_target": " (alla creatura alleata bersaglio)",
+    "grant_scope_target": "Conferita alla creatura alleata bersaglio"
   },
   "game": {
     "hero_power_grant": "Conferisce {kw} a una creatura",
@@ -3432,6 +3432,7 @@
     "convocation_subtitle": "Scegli la razza del token da evocare",
     "cycle_eternel_caption": "♻ Ciclo Eterno",
     "compagnons_caption": "🐾 Compagni",
+    "forge_caption": "⚒️ Forgia",
     "discard_label": "🔥 {count, plural, one {Scartata — # carta} other {Scartate — # carte}}",
     "graveyard_affect_label": "🪦 {count, plural, one {Cimitero — # carta} other {Cimitero — # carte}}",
     "zone_deck": "Mazzo",
@@ -3499,7 +3500,6 @@
     "devoured_graveyard_self": "🦷 Divorata dal tuo cimitero",
     "devoured_graveyard_opponent": "🦷 Divorata dal cimitero avversario",
     "spell_grant_all_allies": " · a tutti gli alleati",
-    "spell_grant_target": " · alla creatura bersaglio",
     "fire_breath_label": "Soffio di Fuoco",
     "queue_eyebrow": "Dimostra il tuo valore",
     "queue_subtitle": "Trova un avversario e combatti",
@@ -3576,7 +3576,8 @@
     "turn_banner_mine": "Tocca a te",
     "turn_banner_theirs": "Turno avversario",
     "end_victory": "Vittoria",
-    "end_defeat": "Sconfitta"
+    "end_defeat": "Sconfitta",
+    "spell_grant_target": " · alla creatura alleata bersaglio"
   },
   "tutorial": {
     "page_eyebrow": "Impara l'arte del duello",

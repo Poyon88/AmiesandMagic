@@ -2349,6 +2349,7 @@
         "domination_any": "場の空きがある限り、{cibles}を支配下に置く。",
         "benediction": "{cibles}を完全に回復する。",
         "enterrement": "各プレイヤーは自分のデッキの上からX枚を自分の墓地に置く（足りない1枚ごとに疲労）。",
+        "poison": "{cibles}を毒状態にする。対象は、持ち主のターン開始時ごとに体力を1失う。",
         "peste": "{cibles}を疫病状態にする:それぞれターン終了時にHPを1失い、死亡時に疫病が別のユニットに移る。",
         "siphon": "{cibles}にXダメージを与え、ダメージを受けたユニット1体につきあなたのヒーローをX回復する。",
         "entrave": "{cibles}をXターンの間束縛する。",
@@ -2359,8 +2360,7 @@
         "discipline": "自分の場のクリーチャーがすべてこのアクションと同じ偶奇のコストを持つ場合、{cibles}に+X/+Y。",
         "usurpation": "あなたがプレイした相手のカード1枚につき、{cibles}に+X/+Yを与える。",
         "savant": "墓地にあるアクション1枚につき、{cibles}に+1/+1。",
-        "guerison": "{cibles}と自分のヒーローのHPをX回復する。",
-        "poison": "{cibles}を毒状態にする。対象は、持ち主のターン開始時ごとに体力を1失う。"
+        "guerison": "{cibles}と自分のヒーローのHPをX回復する。"
       },
       "creature": {
         "impact": "{cibles}にXダメージを与える。",
@@ -2792,7 +2792,6 @@
     "exile_cost_title": "デッキの上から{count}枚のカードを追放する",
     "topdeck_cost_title": "手札から{count, plural, other {#枚}}をデッキの一番上に戻す",
     "detail_note_all_allies": "（全ての味方に）",
-    "detail_note_target": "（対象のクリーチャーに）",
     "trigger_on_play": "場に出たとき",
     "trigger_on_death": "死亡時",
     "trigger_on_return": "手札に戻ったとき",
@@ -3052,7 +3051,6 @@
     "mode_title_draw": "このカードが引かれたとき",
     "mode_title_low_hp": "自分のヒーローのHPが15未満になったとき（1回のみ）",
     "mode_title_wound": "負傷:死亡せずにダメージを受けたとき(負傷するたび)",
-    "grant_scope_target": "対象クリーチャーに付与",
     "grant_mode_title": "能力を受け取ったユニットで、その能力が発動するタイミング",
     "grant_mode_none": "発動条件：なし",
     "grant_scope_all_allies": "全味方ユニットに付与",
@@ -3345,7 +3343,9 @@
     "retard_spell_title": "遅延：効果は使用者のX回後のターン開始時に発動し、対象はその時点で選ばれる",
     "label_retard": "遅延",
     "trigger_on_end_of_turn_in_graveyard": "ターン終了時、墓地にある間",
-    "content_enterrement": "埋葬（デッキ→墓地、絞り込み可）"
+    "content_enterrement": "埋葬（デッキ→墓地、絞り込み可）",
+    "detail_note_target": "（対象の味方クリーチャーに）",
+    "grant_scope_target": "対象の味方クリーチャーに付与"
   },
   "game": {
     "hero_power_grant": "クリーチャー1体に{kw}を付与する",
@@ -3432,6 +3432,7 @@
     "convocation_subtitle": "召喚するトークンの種族を選んでください",
     "cycle_eternel_caption": "♻ 永遠のサイクル",
     "compagnons_caption": "🐾 仲間",
+    "forge_caption": "⚒️ 鍛冶場",
     "discard_label": "🔥 {count, plural, one {捨て札 — # 枚} other {捨て札 — # 枚}}",
     "graveyard_affect_label": "🪦 {count, plural, one {墓地 — # 枚} other {墓地 — # 枚}}",
     "zone_deck": "デッキ",
@@ -3499,7 +3500,6 @@
     "devoured_graveyard_self": "🦷 あなたの墓地から捕食された",
     "devoured_graveyard_opponent": "🦷 相手の墓地から捕食された",
     "spell_grant_all_allies": " · 全味方クリーチャーに",
-    "spell_grant_target": " · 対象クリーチャーに",
     "fire_breath_label": "炎のブレス",
     "queue_eyebrow": "実力を証明せよ",
     "queue_subtitle": "対戦相手を見つけて戦え",
@@ -3576,7 +3576,8 @@
     "turn_banner_mine": "あなたのターン",
     "turn_banner_theirs": "相手のターン",
     "end_victory": "勝利",
-    "end_defeat": "敗北"
+    "end_defeat": "敗北",
+    "spell_grant_target": " · 対象の味方クリーチャーに"
   },
   "tutorial": {
     "page_eyebrow": "決闘の極意を学べ",

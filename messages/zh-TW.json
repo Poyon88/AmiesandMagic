@@ -2349,6 +2349,7 @@
         "domination_any": "在空位限度內,控制{cibles}。",
         "benediction": "完全治癒{cibles}。",
         "enterrement": "每位玩家將各自牌組頂端的 X 張牌放入各自的墓地（每缺少一張牌就受到疲勞傷害）。",
+        "poison": "使{cibles}中毒:在其擁有者的每個回合開始時,失去 1 點生命值。",
         "peste": "使{cibles}染疫:每個單位在回合結束時失去 1 點生命,死亡時其瘟疫會傳給另一個單位。",
         "siphon": "對{cibles}造成 X 點傷害,每有一個單位受創,你的英雄便恢復 X 點生命值。",
         "entrave": "使{cibles}麻痺 X 個回合。",
@@ -2359,8 +2360,7 @@
         "discipline": "若你場上所有生物的費用與此行動的費用奇偶性相同,{cibles}獲得 +X/+Y。",
         "usurpation": "你每打出一張對手的牌,{cibles}便獲得 +X/+Y。",
         "savant": "你的墓地中每有一張行動,{cibles}便獲得+1/+1。",
-        "guerison": "為{cibles}和你的英雄恢復 X 點生命值。",
-        "poison": "使{cibles}中毒:在其擁有者的每個回合開始時,失去 1 點生命值。"
+        "guerison": "為{cibles}和你的英雄恢復 X 點生命值。"
       },
       "creature": {
         "impact": "對{cibles}造成 X 點傷害。",
@@ -2792,7 +2792,6 @@
     "exile_cost_title": "放逐牌組頂端的 {count, plural, one {# 張牌} other {# 張牌}}",
     "topdeck_cost_title": "將手牌中的 {count, plural, one {# 張牌} other {# 張牌}}回置到牌組頂端",
     "detail_note_all_allies": "（對所有友軍）",
-    "detail_note_target": "（對被指定的生物）",
     "trigger_on_play": "進場時",
     "trigger_on_death": "死亡時",
     "trigger_on_return": "返回手牌時",
@@ -3052,7 +3051,6 @@
     "mode_title_draw": "當此牌被抽到時",
     "mode_title_low_hp": "當你的英雄生命值降到 15 以下時（僅限一次）",
     "mode_title_wound": "受傷:受到傷害但未死亡時(每次受傷)",
-    "grant_scope_target": "賦予指定的生物",
     "grant_mode_title": "當獲得此能力的單位觸發該能力時",
     "grant_mode_none": "觸發條件:無",
     "grant_scope_all_allies": "賦予所有友方單位",
@@ -3345,7 +3343,9 @@
     "retard_spell_title": "延遲：效果於施放者後續第 X 個回合開始時觸發,屆時才選擇目標",
     "label_retard": "延遲",
     "trigger_on_end_of_turn_in_graveyard": "回合結束時,若其在墓地中",
-    "content_enterrement": "埋葬（牌組 → 墓地,可篩選）"
+    "content_enterrement": "埋葬（牌組 → 墓地,可篩選）",
+    "detail_note_target": "（對目標友方生物）",
+    "grant_scope_target": "賦予目標友方生物"
   },
   "game": {
     "hero_power_grant": "賦予一隻生物{kw}",
@@ -3432,6 +3432,7 @@
     "convocation_subtitle": "選擇要召喚的衍生物種族",
     "cycle_eternel_caption": "♻ 永恆循環",
     "compagnons_caption": "🐾 夥伴",
+    "forge_caption": "⚒️ 鍛造",
     "discard_label": "🔥 {count, plural, other {棄牌 — # 張卡牌}}",
     "graveyard_affect_label": "🪦 {count, plural, other {墓地 — # 張卡牌}}",
     "zone_deck": "牌庫",
@@ -3499,7 +3500,6 @@
     "devoured_graveyard_self": "🦷 從你的墓地中被吞噬",
     "devoured_graveyard_opponent": "🦷 從對手的墓地中被吞噬",
     "spell_grant_all_allies": " · 給予所有友軍",
-    "spell_grant_target": " · 給予目標生物",
     "fire_breath_label": "火焰吐息",
     "queue_eyebrow": "證明你的實力",
     "queue_subtitle": "尋找對手並展開對戰",
@@ -3576,7 +3576,8 @@
     "turn_banner_mine": "輪到你了",
     "turn_banner_theirs": "對手回合",
     "end_victory": "勝利",
-    "end_defeat": "敗北"
+    "end_defeat": "敗北",
+    "spell_grant_target": " · 對目標友方生物"
   },
   "tutorial": {
     "page_eyebrow": "學習決鬥的藝術",

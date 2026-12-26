@@ -2349,6 +2349,7 @@
         "domination_any": "تتحكم في {cibles}، ضمن حدود الأماكن المتاحة.",
         "benediction": "تشفي {cibles} بالكامل.",
         "enterrement": "يضع كل لاعب أول X بطاقات من مجموعة أوراقه في مقبرته (إنهاك لكل بطاقة ناقصة).",
+        "poison": "تسمّم {cibles}: تفقد 1 من نقاط الحياة في بداية كل دور من أدوار مالكها.",
         "peste": "يصيب {cibles} بالطاعون: تفقد كل واحدة نقطة حياة واحدة (1) في نهاية دورها، وينتقل طاعونها إلى وحدة أخرى عند موتها.",
         "siphon": "تُلحق X ضرراً بـ{cibles} وتشفي بطلك بمقدار X عن كل وحدة أُصيبت.",
         "entrave": "تشلّ {cibles} لمدة X دور.",
@@ -2359,8 +2360,7 @@
         "discipline": "إذا كانت تكلفة جميع مخلوقاتك في اللعب من نفس زوجية تكلفة هذا الإجراء، +X/+Y لـ{cibles}.",
         "usurpation": "+X/+Y لـ{cibles} عن كل بطاقة للخصم لعبتها.",
         "savant": "+1/+1 لـ{cibles} مقابل كل إجراء في مقبرتك.",
-        "guerison": "تستعيد X نقطة حياة لـ{cibles} ولبطلك.",
-        "poison": "تسمّم {cibles}: تفقد 1 من نقاط الحياة في بداية كل دور من أدوار مالكها."
+        "guerison": "تستعيد X نقطة حياة لـ{cibles} ولبطلك."
       },
       "creature": {
         "impact": "تُلحق X ضرراً بـ{cibles}.",
@@ -2792,7 +2792,6 @@
     "exile_cost_title": "انفِ {count, plural, one {بطاقة واحدة} two {بطاقتين} few {# بطاقات} many {# بطاقة} other {# بطاقة}} من أعلى مجموعة بطاقاتك",
     "topdeck_cost_title": "أعِد {count, plural, one {بطاقة واحدة} two {بطاقتين} few {# بطاقات} many {# بطاقة} other {# بطاقة}} من يدك إلى أعلى مجموعة بطاقاتك",
     "detail_note_all_allies": " (لجميع الحلفاء)",
-    "detail_note_target": " (للمخلوق المستهدف)",
     "trigger_on_play": "عند الدخول",
     "trigger_on_death": "عند الموت",
     "trigger_on_return": "عند العودة إلى اليد",
@@ -3052,7 +3051,6 @@
     "mode_title_draw": "عند سحب هذه البطاقة",
     "mode_title_low_hp": "عندما تنخفض نقاط حياة بطلك إلى أقل من 15 (مرة واحدة فقط)",
     "mode_title_wound": "جرح: عندما تتلقى ضررًا دون أن تموت (عند كل جرح)",
-    "grant_scope_target": "تُمنح للمخلوق المستهدف",
     "grant_mode_title": "متى سيتم تفعيل القدرة لدى الوحدة التي تتلقاها",
     "grant_mode_none": "المحفّز: لا شيء",
     "grant_scope_all_allies": "تُمنح لجميع الوحدات الحليفة",
@@ -3345,7 +3343,9 @@
     "retard_spell_title": "تأخير: يُفعَّل التأثير عند بداية الدور رقم X التالي للاعب، ويُختار الهدف في تلك اللحظة",
     "label_retard": "تأخير",
     "trigger_on_end_of_turn_in_graveyard": "في نهاية الدور، ما دامت في المقبرة",
-    "content_enterrement": "الدفن (المجموعة ← المقبرة، قابل للتصفية)"
+    "content_enterrement": "الدفن (المجموعة ← المقبرة، قابل للتصفية)",
+    "detail_note_target": " (للمخلوق الحليف المستهدف)",
+    "grant_scope_target": "تُمنح للمخلوق الحليف المستهدف"
   },
   "game": {
     "hero_power_grant": "تمنح {kw} لمخلوق",
@@ -3432,6 +3432,7 @@
     "convocation_subtitle": "اختر سلالة الرمز المراد استدعاؤه",
     "cycle_eternel_caption": "♻ الدورة الأبدية",
     "compagnons_caption": "🐾 الرفاق",
+    "forge_caption": "⚒️ المصهر",
     "discard_label": "🔥 {count, plural, one {المتجاهلة — # بطاقة} two {المتجاهلة — # بطاقتان} few {المتجاهلة — # بطاقات} many {المتجاهلة — # بطاقة} other {المتجاهلة — # بطاقة}}",
     "graveyard_affect_label": "🪦 {count, plural, one {المقبرة — # بطاقة} two {المقبرة — # بطاقتان} few {المقبرة — # بطاقات} many {المقبرة — # بطاقة} other {المقبرة — # بطاقة}}",
     "zone_deck": "المجموعة",
@@ -3499,7 +3500,6 @@
     "devoured_graveyard_self": "🦷 اِلتُهمت من مقبرتك",
     "devoured_graveyard_opponent": "🦷 اِلتُهمت من مقبرة الخصم",
     "spell_grant_all_allies": " · لجميع الحلفاء",
-    "spell_grant_target": " · للمخلوق المستهدف",
     "fire_breath_label": "نفَس النار",
     "queue_eyebrow": "أثبت جدارتك",
     "queue_subtitle": "جد خصمًا وقاتل",
@@ -3576,7 +3576,8 @@
     "turn_banner_mine": "دورك الآن",
     "turn_banner_theirs": "دور الخصم",
     "end_victory": "النصر",
-    "end_defeat": "الهزيمة"
+    "end_defeat": "الهزيمة",
+    "spell_grant_target": " · للمخلوق الحليف المستهدف"
   },
   "tutorial": {
     "page_eyebrow": "تعلّم فنون المبارزة",

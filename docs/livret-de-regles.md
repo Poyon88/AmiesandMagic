@@ -813,6 +813,9 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Conférée sans déclencheur, une capacité qui se déclenche à l'arrivée en jeu ne fait rien sur une unité déjà posée.
 - Une capacité à X conférée à une unité de la main ou du deck pour se déclencher à son entrée en jeu utilise le X indiqué par le don, quel que soit le coût de l'unité (Tempête 2 conférée ⇒ 2 points de dégâts).
 
+**Forge X**
+- L'objet forgé est mélangé dans votre deck à une place au hasard. Vous voyez quel objet vous avez forgé ; votre adversaire voit seulement qu'une carte rejoint votre deck, pas laquelle.
+
 **Pioche et effets « à la pioche »**
 - Piocher dans un deck vide inflige la fatigue à votre héros : 1 dégât la première fois, puis 1 de plus à chaque nouvelle pioche à vide.
 - Si votre main est pleine (8 cartes), la carte piochée va directement au cimetière et son éventuel effet « à la pioche » ne se déclenche pas.

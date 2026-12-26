@@ -451,12 +451,15 @@ export interface FireBreathEvent {
 export interface CycleEternelEntry {
   card: Card;
   ownerIsLocal: boolean;
+  /** Carte montrée DE DOS : l'objet forgé par l'adversaire. La Forge mélange
+   *  sans révéler — on voit qu'une carte rejoint sa pioche, pas laquelle. */
+  faceCachee?: true;
 }
 export interface CycleEternelEvent {
   entries: CycleEternelEntry[];
   timestamp: number;
   /** Habillage de l'overlay (canal Compagnons) : absent = celui du canal. */
-  variant?: "infestation" | "enterrement" | "eclosion" | "destruction";
+  variant?: "infestation" | "forge" | "enterrement" | "eclosion" | "destruction";
 }
 
 /** Coût d'EXIL payé : X cartes retirées du dessus d'un deck. Elles ne rejoignent
@@ -2807,7 +2810,10 @@ export const useGameStore = create<GameStore>((set, get) => {
     const rawCompagnons = newState.compagnonsEvents ?? [];
     if (newState.compagnonsEvents) newState.compagnonsEvents = undefined;
     const compagnonsEntries: CycleEternelEntry[] = rawCompagnons.flatMap((e) =>
-      e.cards.map((card) => ({ card, ownerIsLocal: e.ownerId === localPlayerId })));
+      e.cards.map((card) => ({
+        card, ownerIsLocal: e.ownerId === localPlayerId,
+        ...(e.variant === "forge" && e.ownerId !== localPlayerId ? { faceCachee: true as const } : {}),
+      })));
     const compagnonsEvent: CycleEternelEvent | null = compagnonsEntries.length > 0
       ? { entries: compagnonsEntries, timestamp: Date.now(), ...(rawCompagnons[0]?.variant ? { variant: rawCompagnons[0].variant } : {}) }
       : null;

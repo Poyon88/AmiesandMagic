@@ -53,6 +53,12 @@ describe("Forge X — vivier", () => {
     expect(n.players[0].hand.some(c => c.card.card_type === "item")).toBe(false);
   });
 
+  it("signale l'objet forgé pour l'animation (la carte file vers la pioche), une fois par objet", () => {
+    const s = lancer(table(), sort({ amount: 3 }));
+    expect(s.compagnonsEvents).toEqual([{ ownerId: s.players[0].id, cards: [expect.objectContaining({ card_type: "item" })], variant: "forge" }]);
+    expect(s.compagnonsEvents![0].cards[0].name).toBe(forges(s)[0]);
+  });
+
   it("coût ≤ X, neutre ou de l'alignement de la carte (bon) — ni maléfique ni créature", () => {
     expect([...possibles({ amount: 3 })].sort()).toEqual(["Bon3", "Neutre2"]);
   });

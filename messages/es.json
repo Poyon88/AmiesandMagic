@@ -2349,6 +2349,7 @@
         "domination_any": "Toma el control de {cibles}, dentro del límite de espacios.",
         "benediction": "Cura por completo a {cibles}.",
         "enterrement": "Cada jugador pone las X primeras cartas de su mazo en su cementerio (fatiga por carta que falte).",
+        "poison": "Envenena a {cibles}: pierden 1 PV al comienzo de cada turno de su propietario.",
         "peste": "Apesta a {cibles}: cada una pierde 1 PV al final de su turno, y su Peste pasa a otra unidad al morir.",
         "siphon": "Inflige X de daño a {cibles} y cura a tu héroe X por cada unidad alcanzada.",
         "entrave": "Paraliza a {cibles} durante X turno(s).",
@@ -2359,8 +2360,7 @@
         "discipline": "Si todas tus criaturas en juego tienen un coste de la misma paridad que esta acción, +X/+Y a {cibles}.",
         "usurpation": "+X/+Y a {cibles} por cada carta del adversario que hayas jugado.",
         "savant": "+1/+1 a {cibles} por cada acción en tu cementerio.",
-        "guerison": "Restaura X PV a {cibles} y a tu héroe.",
-        "poison": "Envenena a {cibles}: pierden 1 PV al comienzo de cada turno de su propietario."
+        "guerison": "Restaura X PV a {cibles} y a tu héroe."
       },
       "creature": {
         "impact": "Inflige X de daño a {cibles}.",
@@ -2792,7 +2792,6 @@
     "exile_cost_title": "Exilia {count, plural, one {# carta} other {# cartas}} de la parte superior de tu mazo",
     "topdeck_cost_title": "Coloca de nuevo {count, plural, one {# carta} other {# cartas}} de tu mano encima de tu mazo",
     "detail_note_all_allies": " (a todos los aliados)",
-    "detail_note_target": " (a la criatura objetivo)",
     "trigger_on_play": "Al entrar",
     "trigger_on_death": "Al morir",
     "trigger_on_return": "Al volver a la mano",
@@ -3052,7 +3051,6 @@
     "mode_title_draw": "Cuando se roba esta carta",
     "mode_title_low_hp": "Cuando tu héroe cae por debajo de 15 PV (solo una vez)",
     "mode_title_wound": "Herida: cuando recibe daño sin morir (con cada herida)",
-    "grant_scope_target": "Otorgada a la criatura objetivo",
     "grant_mode_title": "Cuándo se activará la capacidad en la unidad que la recibe",
     "grant_mode_none": "Activador: ninguno",
     "grant_scope_all_allies": "Otorgada a todas las unidades aliadas",
@@ -3345,7 +3343,9 @@
     "retard_spell_title": "Retraso: el efecto se activa al comienzo del X-ésimo turno siguiente del lanzador, con el objetivo elegido en ese momento",
     "label_retard": "Retraso",
     "trigger_on_end_of_turn_in_graveyard": "Al final del turno, mientras esté en el cementerio",
-    "content_enterrement": "Entierro (mazo → cementerio, filtrable)"
+    "content_enterrement": "Entierro (mazo → cementerio, filtrable)",
+    "detail_note_target": " (a la criatura aliada objetivo)",
+    "grant_scope_target": "Concedida a la criatura aliada objetivo"
   },
   "game": {
     "hero_power_grant": "Otorga {kw} a una criatura",
@@ -3432,6 +3432,7 @@
     "convocation_subtitle": "Elige la raza del token a invocar",
     "cycle_eternel_caption": "♻ Ciclo Eterno",
     "compagnons_caption": "🐾 Compañeros",
+    "forge_caption": "⚒️ Forja",
     "discard_label": "🔥 {count, plural, one {Descartada — # carta} other {Descartada — # cartas}}",
     "graveyard_affect_label": "🪦 {count, plural, one {Cementerio — # carta} other {Cementerio — # cartas}}",
     "zone_deck": "Mazo",
@@ -3499,7 +3500,6 @@
     "devoured_graveyard_self": "🦷 Devorada de tu cementerio",
     "devoured_graveyard_opponent": "🦷 Devorada del cementerio rival",
     "spell_grant_all_allies": " · a todos los aliados",
-    "spell_grant_target": " · a la criatura objetivo",
     "fire_breath_label": "Aliento de Fuego",
     "queue_eyebrow": "Demuestra tu valía",
     "queue_subtitle": "Encuentra un rival y combate",
@@ -3576,7 +3576,8 @@
     "turn_banner_mine": "Te toca jugar",
     "turn_banner_theirs": "Turno del rival",
     "end_victory": "Victoria",
-    "end_defeat": "Derrota"
+    "end_defeat": "Derrota",
+    "spell_grant_target": " · a la criatura aliada objetivo"
   },
   "tutorial": {
     "page_eyebrow": "Aprende el arte del duelo",

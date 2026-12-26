@@ -2349,6 +2349,7 @@
         "domination_any": "Übernimmt die Kontrolle über {cibles}, im Rahmen der verfügbaren Plätze.",
         "benediction": "Heilt {cibles} vollständig.",
         "enterrement": "Jeder Spieler legt die obersten X Karten seines Decks auf seinen Friedhof (Erschöpfung pro fehlende Karte).",
+        "poison": "Vergiftet {cibles}: Sie verlieren zu Beginn jedes Zuges ihres Besitzers 1 LP.",
         "peste": "Verseucht {cibles}: Jede verliert am Ende ihres Zuges 1 LP, und ihre Pest geht bei ihrem Tod auf eine andere Einheit über.",
         "siphon": "Fügt {cibles} X Schaden zu und heilt deinen Helden um X pro getroffene Einheit.",
         "entrave": "Fesselt {cibles} für X Runde(n).",
@@ -2359,8 +2360,7 @@
         "discipline": "Wenn alle Ihre Kreaturen im Spiel Kosten mit derselben Parität wie diese Aktion haben, +X/+Y auf {cibles}.",
         "usurpation": "{cibles} erhalten +X/+Y für jede gegnerische Karte, die Ihr gespielt habt.",
         "savant": "+1/+1 für {cibles} pro Aktion in deinem Friedhof.",
-        "guerison": "Stellt {cibles} und deinem Helden X LP wieder her.",
-        "poison": "Vergiftet {cibles}: Sie verlieren zu Beginn jedes Zuges ihres Besitzers 1 LP."
+        "guerison": "Stellt {cibles} und deinem Helden X LP wieder her."
       },
       "creature": {
         "impact": "Fügt {cibles} X Schaden zu.",
@@ -2792,7 +2792,6 @@
     "exile_cost_title": "Verbanne {count, plural, one {# Karte} other {# Karten}} von der Oberseite deines Decks",
     "topdeck_cost_title": "Legt {count, plural, one {# Karte} other {# Karten}} von eurer Hand oben auf euer Deck zurück",
     "detail_note_all_allies": " (an alle Verbündeten)",
-    "detail_note_target": " (an die Zielkreatur)",
     "trigger_on_play": "Beim Ausspielen",
     "trigger_on_death": "Beim Tod",
     "trigger_on_return": "Bei Rückkehr auf die Hand",
@@ -3052,7 +3051,6 @@
     "mode_title_draw": "Wenn diese Karte gezogen wird",
     "mode_title_low_hp": "Wenn Ihr Held unter 15 LP fällt (nur einmal)",
     "mode_title_wound": "Verwundung: wenn sie Schaden erleidet, ohne zu sterben (bei jeder Verwundung)",
-    "grant_scope_target": "Dem Zielgeschöpf verliehen",
     "grant_mode_title": "Wann die Fähigkeit bei der Einheit ausgelöst wird, die sie erhält",
     "grant_mode_none": "Auslöser: keiner",
     "grant_scope_all_allies": "Allen verbündeten Einheiten verliehen",
@@ -3345,7 +3343,9 @@
     "retard_spell_title": "Verzögerung: Der Effekt wird zu Beginn des X-ten folgenden Zuges des Wirkenden ausgelöst, das Ziel wird erst dann gewählt",
     "label_retard": "Verzögerung",
     "trigger_on_end_of_turn_in_graveyard": "Am Zugende, solange sie im Friedhof ist",
-    "content_enterrement": "Begräbnis (Deck → Friedhof, filterbar)"
+    "content_enterrement": "Begräbnis (Deck → Friedhof, filterbar)",
+    "detail_note_target": " (auf die anvisierte verbündete Kreatur)",
+    "grant_scope_target": "Verliehen an die anvisierte verbündete Kreatur"
   },
   "game": {
     "hero_power_grant": "Verleiht einer Kreatur {kw}",
@@ -3432,6 +3432,7 @@
     "convocation_subtitle": "Wähle die Rasse des zu beschworenen Tokens",
     "cycle_eternel_caption": "♻ Ewiger Kreislauf",
     "compagnons_caption": "🐾 Begleiter",
+    "forge_caption": "⚒️ Schmiede",
     "discard_label": "🔥 {count, plural, one {Abgeworfen — # Karte} other {Abgeworfen — # Karten}}",
     "graveyard_affect_label": "🪦 {count, plural, one {Friedhof — # Karte} other {Friedhof — # Karten}}",
     "zone_deck": "Nachziehstapel",
@@ -3499,7 +3500,6 @@
     "devoured_graveyard_self": "🦷 Aus deinem Friedhof verschlungen",
     "devoured_graveyard_opponent": "🦷 Aus dem gegnerischen Friedhof verschlungen",
     "spell_grant_all_allies": " · an alle Verbündeten",
-    "spell_grant_target": " · an die Zielkreatur",
     "fire_breath_label": "Feueratem",
     "queue_eyebrow": "Beweise deinen Wert",
     "queue_subtitle": "Finde einen Gegner und kämpfe",
@@ -3576,7 +3576,8 @@
     "turn_banner_mine": "Du bist am Zug",
     "turn_banner_theirs": "Gegnerischer Zug",
     "end_victory": "Sieg",
-    "end_defeat": "Niederlage"
+    "end_defeat": "Niederlage",
+    "spell_grant_target": " · auf die anvisierte verbündete Kreatur"
   },
   "tutorial": {
     "page_eyebrow": "Lerne die Kunst des Duells",

@@ -2349,6 +2349,7 @@
         "domination_any": "{cibles} boş yer sınırları dahilinde kontrol altına alır.",
         "benediction": "{cibles} tamamen iyileştirir.",
         "enterrement": "Her oyuncu destesindeki ilk X kartı kendi mezarlığına koyar (eksik her kart için yorgunluk).",
+        "poison": "{cibles} zehirler: hedefler, sahibinin her turunun başında 1 CP kaybeder.",
         "peste": "{cibles} vebalı yapar: her biri turunun sonunda 1 Can kaybeder ve öldüğünde Vebası başka bir birime geçer.",
         "siphon": "{cibles} X hasar verir ve isabet alan her birim için kahramanınızı X iyileştirir.",
         "entrave": "{cibles} X tur boyunca felç eder.",
@@ -2359,8 +2360,7 @@
         "discipline": "Oyundaki tüm yaratıklarınızın maliyeti bu aksiyonun maliyetiyle aynı paritedeyse {cibles} +X/+Y verir.",
         "usurpation": "Oynadığınız her rakip kartı için {cibles} +X/+Y verir.",
         "savant": "Mezarlığınızdaki her aksiyon için {cibles} +1/+1 verir.",
-        "guerison": "{cibles} ve kahramanınıza X CP yeniler.",
-        "poison": "{cibles} zehirler: hedefler, sahibinin her turunun başında 1 CP kaybeder."
+        "guerison": "{cibles} ve kahramanınıza X CP yeniler."
       },
       "creature": {
         "impact": "{cibles} X hasar verir.",
@@ -2792,7 +2792,6 @@
     "exile_cost_title": "Destenin en üstünden {count, plural, one {# kartı} other {# kartı}} sürgün et",
     "topdeck_cost_title": "Elinizden {count, plural, one {# kartı} other {# kartı}} destenin en üstüne geri koyun",
     "detail_note_all_allies": " (tüm müttefiklere)",
-    "detail_note_target": " (hedeflenen yaratığa)",
     "trigger_on_play": "Oyuna girince",
     "trigger_on_death": "Ölünce",
     "trigger_on_return": "Ele dönünce",
@@ -3052,7 +3051,6 @@
     "mode_title_draw": "Bu kart çekildiğinde",
     "mode_title_low_hp": "Kahramanınız 15 CP'nin altına düştüğünde (yalnızca bir kez)",
     "mode_title_wound": "Yaralanma: hasar alıp ölmediğinde (her yaralanmada)",
-    "grant_scope_target": "Hedeflenen yaratığa verilir",
     "grant_mode_title": "Yeteneğin, onu alan birimde ne zaman tetikleneceği",
     "grant_mode_none": "Tetikleyici: yok",
     "grant_scope_all_allies": "Tüm müttefik birimlere verilir",
@@ -3345,7 +3343,9 @@
     "retard_spell_title": "Gecikme: etki, oynayanın X. sonraki turunun başında tetiklenir; hedef o anda seçilir",
     "label_retard": "Gecikme",
     "trigger_on_end_of_turn_in_graveyard": "Turun sonunda, mezarlıkta olduğu sürece",
-    "content_enterrement": "Gömme (deste → mezarlık, filtrelenebilir)"
+    "content_enterrement": "Gömme (deste → mezarlık, filtrelenebilir)",
+    "detail_note_target": " (hedef alınan müttefik yaratığa)",
+    "grant_scope_target": "Hedef alınan müttefik yaratığa verilir"
   },
   "game": {
     "hero_power_grant": "Bir yaratığa {kw} verir",
@@ -3432,6 +3432,7 @@
     "convocation_subtitle": "Çağrılacak jetonun ırkını seçin",
     "cycle_eternel_caption": "♻ Ebedi Döngü",
     "compagnons_caption": "🐾 Yoldaşlar",
+    "forge_caption": "⚒️ Demirhane",
     "discard_label": "🔥 {count, plural, one {Atılan — # kart} other {Atılan — # kart}}",
     "graveyard_affect_label": "🪦 {count, plural, one {Mezarlık — # kart} other {Mezarlık — # kart}}",
     "zone_deck": "Deste",
@@ -3499,7 +3500,6 @@
     "devoured_graveyard_self": "🦷 Mezarlığınızdan yutuldu",
     "devoured_graveyard_opponent": "🦷 Rakibin mezarlığından yutuldu",
     "spell_grant_all_allies": " · tüm müttefiklere",
-    "spell_grant_target": " · hedeflenen yaratığa",
     "fire_breath_label": "Ateş Nefesi",
     "queue_eyebrow": "Değerini kanıtla",
     "queue_subtitle": "Bir rakip bul ve savaş",
@@ -3576,7 +3576,8 @@
     "turn_banner_mine": "Sıra sizde",
     "turn_banner_theirs": "Rakibin sırası",
     "end_victory": "Zafer",
-    "end_defeat": "Yenilgi"
+    "end_defeat": "Yenilgi",
+    "spell_grant_target": " · hedef alınan müttefik yaratığa"
   },
   "tutorial": {
     "page_eyebrow": "Düello sanatını öğren",

@@ -602,6 +602,14 @@ export const PRECISIONS: Precision[] = [
   },
   {
     type: "theme",
+    theme: "Forge X",
+    regles: [
+      "L'objet forgé est mélangé dans votre deck à une place au hasard. Vous voyez quel objet vous avez forgé ; votre adversaire voit seulement qu'une carte rejoint votre deck, pas laquelle.",
+    ],
+    sources: ["game/forge.test.ts", "game/engine.ts", "store/gameStore.ts"],
+  },
+  {
+    type: "theme",
     theme: "Pioche et effets « à la pioche »",
     regles: [
       "Piocher dans un deck vide inflige la fatigue à votre héros : 1 dégât la première fois, puis 1 de plus à chaque nouvelle pioche à vide.",

@@ -223,7 +223,7 @@ let deckEffectSink: Array<{ ownerId: string; abilityId: "preincanter" | "fortifi
 // ICI les cartes : elles sont choisies par l'auteur de la carte, pas tirées du
 // deck du joueur — les révéler ne divulgue donc rien de sa pioche.
 // Vidé au début d'applyAction, rattaché à state.compagnonsEvents ; hors hash.
-let compagnonsSink: Array<{ ownerId: string; cards: Card[]; variant?: "infestation" }> = [];
+let compagnonsSink: Array<{ ownerId: string; cards: Card[]; variant?: "infestation" | "forge" }> = [];
 // ENTERREMENT : cartes enterrées pendant l'action (animation). Même cycle de vie
 // que compagnonsSink ; rattaché à state.enterrementEvents, hors hash.
 // `variant: "destruction"` : cartes DÉTRUITES dans un deck (Exécution visant le
@@ -8150,6 +8150,11 @@ function resolveForge(
   if (vivier.length === 0) return;
   const choisi = vivier[Math.floor(rng() * vivier.length)];
   owner.deck.splice(Math.floor(rng() * (owner.deck.length + 1)), 0, createCardInstance(choisi));
+  // Indice d'animation : sans lui, seul le compteur de la pioche bougeait et
+  // rien ne montrait QUEL objet venait d'être forgé. Même canal que les
+  // Compagnons (la carte file vers la pile), dans son propre habillage. Posé
+  // APRÈS les tirages : il ne consomme aucun hasard.
+  compagnonsSink.push({ ownerId: owner.id, cards: [choisi], variant: "forge" });
 }
 
 /** FAVEUR X — POINT DE RÉSOLUTION UNIQUE des quatre chemins (entrée en jeu,
