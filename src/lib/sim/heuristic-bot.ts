@@ -55,6 +55,19 @@ export interface Poids {
   // échange), celui de l'adversaire au tour suivant (le désamorcer).
   letal: number;
   letalSubi: number;
+  // PRESSION (2026-12-26) : le coup fatal adverse n'est pas tout ou rien. Dès
+  // que l'ATK d'en face atteint la part `pressionDebut` de mes PV (et de ceux
+  // de mes Provocations), une fraction de `letalSubi` s'applique, qui croît
+  // jusqu'à `pression` × `letalSubi` juste avant le coup fatal. Sans elle, à
+  // 13 PV devant 12 d'ATK le bot ne voyait aucun danger — l'adversaire n'avait
+  // plus qu'une carte à poser — et frappait le héros au lieu de défendre.
+  // 0 = l'ancien tout ou rien.
+  // MESURE (600 parties par dosage contre le réglage sans pression) : 0,3 →
+  // 49,7 % ; 0,6 → 49,3 % ; 1 → 49,2 % ; 0,6 dès 30 % des PV → 49,7 % (± 4,0).
+  // Aucun écart de force entre bots : le terme est gardé pour ce qu'il change
+  // face à un humain (il défend quand il perd la course), pas pour un gain mesuré.
+  pression: number;
+  pressionDebut: number;
   // Profondeur de la SUITE D'ATTAQUES sur une même cible : une attaque qui ne
   // tue pas est notée avec les attaques alliées qui peuvent l'achever (échange
   // à plusieurs). 0 = aucun regard au-delà du coup.
@@ -73,6 +86,7 @@ export const POIDS_DEFAUT: Poids = {
   epargne: 0.3, foi: 0.2, conquete: 0.8, invention: 0.6, eveil: 0.5, objetLibre: 0.5,
   pvPres: 8, pvLoin: 15, visagePres: 1.4, visageMilieu: 0.8, visageLoin: 0.45,
   menace: 0.6, menaceAllie: 0.3, letal: 40, letalSubi: 30, suiteAttaques: 2,
+  pression: 0.6, pressionDebut: 0.5,
 };
 
 /** Le bot d'AVANT le 2026-12-25 : un PV de héros vaut toujours 1, aucune notion
@@ -81,7 +95,7 @@ export const POIDS_DEFAUT: Poids = {
 export const POIDS_ANCIENS: Poids = {
   ...POIDS_DEFAUT,
   visagePres: 1, visageMilieu: 1, visageLoin: 1,
-  menace: 0, menaceAllie: 0, letal: 0, letalSubi: 0, suiteAttaques: 0,
+  menace: 0, menaceAllie: 0, letal: 0, letalSubi: 0, suiteAttaques: 0, pression: 0,
 };
 
 const VICTOIRE = 1e6;
@@ -145,7 +159,13 @@ export function evaluer(state: GameState, moi: string, w: Poids = POIDS_DEFAUT):
   // face : son ATK dépasse mes PV et ceux de mes Provocations.
   if (w.letal && state.players[state.currentPlayerIndex].id === moi && !state.pendingTriggers?.length
       && !opp.board.some(aProvocation) && me.board.reduce((s, c) => s + atkCeTour(c), 0) >= pvAdv) v += w.letal;
-  if (w.letalSubi && atkAdverse >= pvMoi + me.board.reduce((s, c) => s + (aProvocation(c) ? Math.max(0, c.currentHealth ?? 0) : 0), 0)) v -= w.letalSubi;
+  if (w.letalSubi) {
+    const rempart = pvMoi + me.board.reduce((s, c) => s + (aProvocation(c) ? Math.max(0, c.currentHealth ?? 0) : 0), 0);
+    if (atkAdverse >= rempart) v -= w.letalSubi;
+    else if (w.pression > 0 && rempart > 0 && w.pressionDebut < 1) {
+      v -= w.letalSubi * w.pression * Math.max(0, (atkAdverse / rempart - w.pressionDebut) / (1 - w.pressionDebut));
+    }
+  }
   v += w.heroAllie * pvMoi + w.heroAllieDanger * Math.min(pvMoi - w.seuilDanger, 0);
   v += w.creatureAllie * me.board.reduce((s, c) => s + valeurCreature(c), 0);
   v -= w.creatureAdverse * opp.board.reduce((s, c) => s + valeurCreature(c), 0);

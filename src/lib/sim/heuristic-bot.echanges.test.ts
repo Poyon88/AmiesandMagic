@@ -55,3 +55,25 @@ describe("le bot finit la partie quand il le peut", () => {
     expect(cibleDe(premier(s))).toBe("enemy_hero");
   });
 });
+
+describe("le bot défend quand il perd la course", () => {
+  // Partie réelle du 2026-12-26 : l'ordinateur à 13 PV, deux unités (5/2 et
+  // 4/3), face à quatre 3/3 et un héros à 22 PV. Douze dégâts l'attendent au
+  // tour suivant : il lui en faudrait trois pour tuer, il lui en reste deux.
+  function course(pvBot: number, pvAdverse = 22) {
+    const adverses = [1, 2, 3, 4].map((i) => unite(`Démon ${i}`, 3, 3));
+    const s = partie([unite("Viking A", 5, 2), unite("Viking B", 4, 3)], adverses, pvAdverse);
+    s.players[0].hero.hp = pvBot;
+    return { s, adverses: new Set(adverses.map((c) => c.instanceId)) };
+  }
+
+  it("échange ses unités contre celles qui le menacent plutôt que de frapper le héros", () => {
+    const { s, adverses } = course(13);
+    expect(adverses.has(cibleDe(premier(s)))).toBe(true);
+  });
+
+  it("loin du danger, le même plateau ne le fait pas renoncer au héros", () => {
+    const { s } = course(30);
+    expect(cibleDe(premier(s))).toBe("enemy_hero");
+  });
+});
