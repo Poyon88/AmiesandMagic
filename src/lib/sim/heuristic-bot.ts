@@ -15,7 +15,7 @@ import { getConqueteOffer, getFoiOffer } from "@/lib/game/engine";
 import { MAX_CONQUETE, MAX_EPARGNE, MAX_FOI, MAX_INVENTIONS_MACHINE } from "@/lib/game/constants";
 import { bonusDObjet, objetsDe } from "@/lib/game/items";
 import type { CardInstance, GameAction, GameState, PlayerState } from "@/lib/game/types";
-import { candidateActions, coupsDeRessources, type Rand } from "./random-bot";
+import { candidateActions, coupsDeRessources, seededRand, type Rand } from "./random-bot";
 
 export interface Poids {
   heroAdverse: number;   // par PV retiré au héros adverse
@@ -68,6 +68,16 @@ export interface Poids {
   // face à un humain (il défend quand il perd la course), pas pour un gain mesuré.
   pression: number;
   pressionDebut: number;
+  // ANTICIPATION (2026-12-26) : nombre de coups, parmi les mieux classés à un
+  // coup d'avance, que le bot rejoue JUSQU'AU BOUT — il finit son tour, joue le
+  // tour adverse à sa place, et note la position au début de son tour suivant.
+  // 0 = un seul coup d'avance (le bot d'avant). Cf. `coupsHeuristiques`.
+  anticipation: number;
+  // PRUDENCE : part (0 à 1) du jugement donnée au PIRE des deux adversaires
+  // simulés — celui qui joue comme le bot, et un adversaire AGRESSIF qui
+  // frappe le héros plutôt que d'échanger. Sans elle, le bot compte sur un
+  // adversaire qui échange à sa place et se permet de frapper le héros d'abord.
+  prudence: number;
   // Profondeur de la SUITE D'ATTAQUES sur une même cible : une attaque qui ne
   // tue pas est notée avec les attaques alliées qui peuvent l'achever (échange
   // à plusieurs). 0 = aucun regard au-delà du coup.
@@ -86,7 +96,7 @@ export const POIDS_DEFAUT: Poids = {
   epargne: 0.3, foi: 0.2, conquete: 0.8, invention: 0.6, eveil: 0.5, objetLibre: 0.5,
   pvPres: 8, pvLoin: 15, visagePres: 1.4, visageMilieu: 0.8, visageLoin: 0.45,
   menace: 0.6, menaceAllie: 0.3, letal: 40, letalSubi: 30, suiteAttaques: 2,
-  pression: 0.6, pressionDebut: 0.5,
+  pression: 0.6, pressionDebut: 0.5, anticipation: 0, prudence: 0,
 };
 
 /** Le bot d'AVANT le 2026-12-25 : un PV de héros vaut toujours 1, aucune notion
@@ -292,6 +302,97 @@ export function noterCoup(state: GameState, a: GameAction, moi: string, rand: Ra
   return v;
 }
 
+/** Garde-fou d'une suite simulée : un tour et demi ne demande jamais autant de coups. */
+const MAX_COUPS_SUITE = 60;
+
+/** Position au DÉBUT DU PROCHAIN TOUR de `moi` si `a` est joué maintenant : les
+ *  deux joueurs continuent à un coup d'avance (le bot finit son tour, puis joue
+ *  celui d'en face comme il jouerait le sien). `null` si le moteur refuse `a`.
+ *  Les tirages de la suite viennent d'une graine FIXE, la même pour tous les
+ *  coups comparés : leurs notes ne diffèrent que par le coup lui-même. */
+export function noterAvecSuite(
+  state: GameState, a: GameAction, moi: string, w: Poids = POIDS_DEFAUT, variantes = 6,
+  // Poids prêtés à l'ADVERSAIRE pendant la suite (défaut : les miens).
+  wAdverse: Poids = w,
+): number | null {
+  let s: GameState;
+  try { s = applyAction(state, a); } catch { return null; }
+  if (s === state) return null;
+  const w1: Poids = { ...w, anticipation: 0 };
+  const w2: Poids = { ...wAdverse, anticipation: 0 };
+  const rand = seededRand(977);
+  const moiActif = (x: GameState) => x.players[x.currentPlayerIndex].id === moi;
+  // On s'arrête quand la main me revient APRÈS un tour adverse.
+  let adverseVu = !moiActif(state);
+  for (let n = 0; n < MAX_COUPS_SUITE && s.phase === "playing"; n++) {
+    if (!moiActif(s)) adverseVu = true;
+    else if (adverseVu && !s.pendingTriggers?.length) break;
+    let avance = false;
+    for (const act of coupsHeuristiques(s, rand, decideur(s) === moi ? w1 : w2, variantes)) {
+      let suivant: GameState;
+      try { suivant = applyAction(s, act); } catch { continue; }
+      if (suivant === s) continue;
+      // La photo intermédiaire d'une attaque ne sert qu'à l'animation (cf. simulate.ts).
+      if (suivant.onAttackWave) suivant.onAttackWave = undefined;
+      s = suivant; avance = true;
+      break;
+    }
+    if (!avance) break;
+  }
+  return evaluer(s, moi, w);
+}
+
+/** L'adversaire AGRESSIF : il fait la course au héros et n'échange presque pas. */
+export function poidsAgressifs(w: Poids): Poids {
+  return { ...w, visagePres: 3 * w.visagePres, visageMilieu: 3 * w.visageMilieu, visageLoin: 3 * w.visageLoin, menace: 0, creatureAdverse: 0.5 * w.creatureAdverse };
+}
+
+/** Note d'un coup avec sa suite, selon `w.prudence` : la suite face au bot
+ *  lui-même, tirée vers la pire des deux quand l'adversaire agressif fait mieux. */
+export function noterPrudemment(state: GameState, a: GameAction, moi: string, w: Poids = POIDS_DEFAUT, variantes = 6): number | null {
+  const calme = noterAvecSuite(state, a, moi, w, variantes);
+  if (calme === null || !(w.prudence > 0)) return calme;
+  const agressif = noterAvecSuite(state, a, moi, w, variantes, poidsAgressifs(w));
+  return agressif === null ? calme : (1 - w.prudence) * calme + w.prudence * Math.min(calme, agressif);
+}
+
+/** Reclasse les coups notés à un coup d'avance en rejouant les mieux placés
+ *  jusqu'au début du tour suivant (`noterAvecSuite`), par paquets de
+ *  `w.anticipation`. Un coup n'est gardé devant la fin de tour que s'il laisse
+ *  une meilleure position qu'elle APRÈS la réponse adverse — c'est ce qui fait
+ *  préférer un échange à un coup au héros que l'adversaire punirait. */
+export function classerAvecSuite(
+  state: GameState, moi: string, notes: readonly { a: GameAction; v: number }[], repli: GameAction | null,
+  w: Poids = POIDS_DEFAUT, variantes = 6, noter: (a: GameAction) => number | null = (a) => noterPrudemment(state, a, moi, w, variantes),
+  // Note de la position actuelle à un coup d'avance : départage un coup dont la
+  // suite vaut exactement celle de la fin de tour.
+  ici = -Infinity,
+): GameAction[] {
+  const doitChoisir = !!state.pendingTriggers?.length;
+  const base = !doitChoisir && repli ? noter(repli) : null;
+  const seuil = base === null ? -Infinity : base + 0.01;
+  const creuses: { a: GameAction; v: number; suite: number }[] = [];
+  const paquet = Math.max(1, Math.floor(w.anticipation));
+  // Meilleur que finir le tour — ou ÉGAL après la réponse adverse mais utile
+  // tout de suite : à suite égale, le coup ne coûte rien, autant le jouer.
+  const bon = (c: { v: number; suite: number }) => c.suite > seuil || (base !== null && Math.abs(c.suite - base) <= 0.01 && c.v > ici + 0.01);
+  // Deux paquets au plus : si rien ne bat la fin de tour dans le premier, on
+  // regarde le suivant avant de renoncer.
+  for (let debut = 0; debut < Math.min(notes.length, 2 * paquet); debut += paquet) {
+    for (const n of notes.slice(debut, debut + paquet)) {
+      const suite = noter(n.a);
+      if (suite !== null) creuses.push({ ...n, suite });
+    }
+    if (creuses.some(bon)) break;
+  }
+  creuses.sort((x, y) => y.suite - x.suite || y.v - x.v);
+  const vus = new Set(creuses.map((c) => c.a));
+  const bons = creuses.filter(bon).map((c) => c.a);
+  const autres = [...creuses.filter((c) => !bon(c)).map((c) => c.a), ...notes.filter((n) => !vus.has(n.a)).map((n) => n.a)];
+  if (doitChoisir) return [...bons, ...autres, ...(repli ? [repli] : [])];
+  return [...bons, ...(repli ? [repli] : []), ...autres];
+}
+
 /** Coups classés du meilleur au moins bon. La fin de tour (ou la résolution
  *  automatique) est placée là où elle se range : juste après les coups qui
  *  améliorent la position. */
@@ -315,6 +416,7 @@ export function coupsHeuristiques(state: GameState, rand: Rand, w: Poids = POIDS
     notes.push({ a, v });
   }
   notes.sort((x, y) => y.v - x.v);
+  if (w.anticipation > 0 && state.phase === "playing" && notes.length) return classerAvecSuite(state, moi, notes, repli, w, variantes, undefined, ici);
   const utiles = notes.filter((n) => n.v > ici + 0.01).map((n) => n.a);
   const reste = notes.filter((n) => n.v <= ici + 0.01).map((n) => n.a);
   // Un déclencheur en attente DOIT être résolu : on y prend le meilleur choix,

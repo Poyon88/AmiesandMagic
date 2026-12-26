@@ -2,7 +2,7 @@
 // (`init`) ; chaque demande ne porte ensuite que l'état allégé de la partie. Il
 // répond par la liste ordonnée des coups du bot équitable (cf. politique-solo).
 import type { Card, GameAction, GameState, TokenTemplate } from "@/lib/game/types";
-import { coupsSolo } from "./politique-solo";
+import { BUDGET_REFLEXION_MS, coupsSolo } from "./politique-solo";
 
 export interface ViviersBot {
   factionCardPool: Card[]; allSpellsPool: Card[]; mutationPool: Card[]; linkedCardPool: Card[];
@@ -27,7 +27,7 @@ self.onmessage = (ev: MessageEvent<DemandeBot>) => {
   if (m.type === "init") { viviers = m.viviers; return; }
   try {
     const etat: GameState = { ...m.etat, ...(viviers ?? {}) };
-    const coups = coupsSolo(etat, m.botId, m.graine);
+    const coups = coupsSolo(etat, m.botId, m.graine, { budgetMs: BUDGET_REFLEXION_MS });
     postMessage({ type: "coups", id: m.id, coups } satisfies ReponseBot);
   } catch (e) {
     postMessage({ type: "erreur", id: m.id, message: e instanceof Error ? e.message : String(e) } satisfies ReponseBot);

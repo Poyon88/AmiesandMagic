@@ -2,10 +2,10 @@ import { describe, expect, it } from "vitest";
 import type { Card, CardInstance, GameState } from "@/lib/game/types";
 import { applyAction, initializeGame } from "@/lib/game/engine";
 import { mkInstance } from "@/lib/game/test-harness";
-import { coupsHeuristiques } from "@/lib/sim/heuristic-bot";
+import { POIDS_DEFAUT, coupsHeuristiques } from "@/lib/sim/heuristic-bot";
 import { seededRand } from "@/lib/sim/random-bot";
 import { simulerPartie, type DeckSim, type Politique } from "@/lib/sim/simulate";
-import { auBotDeJouer, coupsSolo } from "./politique-solo";
+import { POIDS_SOLO, auBotDeJouer, coupsSolo } from "./politique-solo";
 import { vueDuBot } from "./vue-du-bot";
 
 let id = 1;
@@ -24,6 +24,14 @@ const solo: Politique = (s, r) => {
     ? s.players[s.mulliganReady[0] ? 1 : 0].id
     : s.pendingTriggers?.[0]?.controllerId ?? s.players[s.currentPlayerIndex].id;
   return coupsSolo(s, qui, Math.floor(r() * 2 ** 31));
+};
+/** Le même bot équitable SANS anticipation (un coup d'avance) : sert de témoin
+ *  et garde rapides les tests qui ne portent pas sur l'anticipation. */
+const soloUnCoup: Politique = (s, r) => {
+  const qui = s.phase === "mulligan"
+    ? s.players[s.mulliganReady[0] ? 1 : 0].id
+    : s.pendingTriggers?.[0]?.controllerId ?? s.players[s.currentPlayerIndex].id;
+  return coupsSolo(s, qui, Math.floor(r() * 2 ** 31), { poids: POIDS_DEFAUT });
 };
 const heur: Politique = (s, r) => coupsHeuristiques(s, r);
 
@@ -87,7 +95,9 @@ describe("bot équitable (solo)", () => {
 
   it("deux bots équitables vont au bout de la partie, sans blocage ni exception", () => {
     for (let seed = 1; seed <= 4; seed++) {
-      const r = simulerPartie(deck("a"), deck("b"), seed, pools, [solo, solo]);
+      // Une partie avec anticipation des deux côtés, les autres à un coup d'avance.
+      const pol = seed === 1 ? solo : soloUnCoup;
+      const r = simulerPartie(deck("a"), deck("b"), seed, pools, [pol, pol]);
       expect(r.fin).toBe("victoire");
       expect(r.incidents.filter((i) => i.kind !== "refus")).toEqual([]);
     }
@@ -98,10 +108,52 @@ describe("bot équitable (solo)", () => {
     const parties = 12;
     for (let seed = 1; seed <= parties; seed++) {
       const soloEn = seed % 2;
-      const r = simulerPartie(deck("a"), deck("b"), 300 + seed, pools, soloEn === 0 ? [solo, heur] : [heur, solo]);
+      const r = simulerPartie(deck("a"), deck("b"), 300 + seed, pools, soloEn === 0 ? [soloUnCoup, heur] : [heur, soloUnCoup]);
       if (r.winner === soloEn) gains++;
     }
     // Decks miroirs : un bot qui jouerait au hasard tomberait sous 2 sur 12.
     expect(gains).toBeGreaterThanOrEqual(3);
+  });
+
+  it("l'ordinateur anticipe par défaut, sans blocage ni exception face au même bot à un coup d'avance", () => {
+    // La FORCE de l'anticipation ne se juge pas sur deux parties : elle est
+    // mesurée par scripts/sim/run-solo.ts (cf. POIDS_SOLO).
+    expect([POIDS_SOLO.anticipation, POIDS_SOLO.prudence]).toEqual([2, 1]);
+    for (const siege of [0, 1]) {
+      const r = simulerPartie(deck("a"), deck("b"), 700 + siege, pools, siege === 0 ? [solo, soloUnCoup] : [soloUnCoup, solo]);
+      expect(r.fin).toBe("victoire");
+      expect(r.incidents.filter((i) => i.kind !== "refus")).toEqual([]);
+    }
+  });
+
+  it("temps de réflexion écoulé : il joue quand même, sur son classement à un coup d'avance", () => {
+    // Milieu de partie, puis une horloge qui a déjà dépassé le budget : aucune
+    // suite n'est rejouée (hors fin de tour), et le coup retenu est celui du
+    // bot à un coup d'avance — jamais une fin de tour par défaut.
+    let s = initializeGame("humain", "bot", deck("a").cards, deck("b").cards, 1, 33, null, null, lib, [], null);
+    const rand = seededRand(5);
+    let compare = 0;
+    for (let n = 0; n < 200 && s.phase !== "finished" && compare < 8; n++) {
+      let ordre: ReturnType<typeof coupsSolo>;
+      if (auBotDeJouer(s, "bot") && s.phase === "playing" && !s.pendingTriggers?.length) {
+        let t = 0;
+        const presse = coupsSolo(s, "bot", 40 + n, { budgetMs: 1, horloge: () => (t += 10) });
+        ordre = coupsSolo(s, "bot", 40 + n, { poids: POIDS_DEFAUT });
+        // Mêmes coups ; et ce que le bot à un coup d'avance jouerait avant de
+        // finir son tour, le bot pressé le joue aussi avant de le finir.
+        expect(presse.length).toBe(ordre.length);
+        const avantFin = (xs: typeof ordre) => xs.slice(0, Math.max(0, xs.findIndex((a) => a.type === "end_turn")));
+        for (const a of avantFin(ordre)) expect(avantFin(presse)).toContainEqual(a);
+        compare++;
+      } else {
+        ordre = auBotDeJouer(s, "bot") ? coupsSolo(s, "bot", 40 + n, { poids: POIDS_DEFAUT })
+          : coupsHeuristiques(s, rand).filter((x) => x.type !== "mulligan" || x.playerId === "humain");
+      }
+      const suivant = ordre.map((a) => { try { return applyAction(s, a); } catch { return s; } }).find((x) => x !== s);
+      if (!suivant) break;
+      s = suivant;
+      if (s.onAttackWave) s.onAttackWave = undefined;
+    }
+    expect(compare).toBeGreaterThan(3);
   });
 });
