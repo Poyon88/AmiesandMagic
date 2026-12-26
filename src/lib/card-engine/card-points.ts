@@ -228,9 +228,10 @@ function valeurTermes(b: Bareme, termes: Terme[]): number {
 
 /** Termes des capacités d'une carte. Les branches « OU » d'un même
  *  déclencheur ne comptent que pour la plus chère (une seule se résout). */
-export function termesCapacites(b: Bareme, card: CarteNotee): Terme[] {
+export function termesCapacites(b: Bareme, card: CarteNotee, garder?: (cap: Capability) => boolean): Terme[] {
   let caps: Capability[] = [];
   try { caps = getCapabilities(card as Card); } catch { caps = []; }
+  if (garder) caps = caps.filter(garder);
   const ordinaires: Terme[] = [];
   const branches = new Map<string, Terme[][]>();
   for (const cap of caps) {
@@ -248,6 +249,20 @@ export function termesCapacites(b: Bareme, card: CarteNotee): Terme[] {
     ordinaires.push(...best);
   }
   return ordinaires;
+}
+
+/** Déclencheurs qui ne servent plus une fois l'unité POSÉE : l'effet a déjà eu
+ *  lieu (entrée en jeu) ou ne vit que hors du plateau. */
+const DECLENCHEURS_HORS_PLATEAU = new Set([
+  "on_play", "spell_resolution", "on_draw", "on_delay",
+  "on_end_of_turn_in_hand", "on_end_of_turn_in_graveyard", "on_start_of_turn_in_hand",
+]);
+
+/** Points de barème des capacités qu'une unité garde SUR LE PLATEAU : ce
+ *  qu'elle fera encore (passifs, mort, attaque, fin de tour…), sans ses effets
+ *  d'entrée en jeu. Sert au bot pour juger quelle unité est dangereuse. */
+export function valeurCapacitesEnJeu(b: Bareme, card: CarteNotee): number {
+  return valeurTermes(b, termesCapacites(b, card, (cap) => !DECLENCHEURS_HORS_PLATEAU.has(cap.trigger)));
 }
 
 function typeDe(card: CarteNotee): "creature" | "spell" | "item" {

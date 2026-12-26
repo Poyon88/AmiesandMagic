@@ -15,6 +15,8 @@ import { getConqueteOffer, getFoiOffer } from "@/lib/game/engine";
 import { MAX_CONQUETE, MAX_EPARGNE, MAX_FOI, MAX_INVENTIONS_MACHINE } from "@/lib/game/constants";
 import { bonusDObjet, objetsDe } from "@/lib/game/items";
 import type { CardInstance, GameAction, GameState, PlayerState } from "@/lib/game/types";
+import { BAREME_CALIBRE } from "@/lib/card-engine/bareme";
+import { valeurCapacitesEnJeu } from "@/lib/card-engine/card-points";
 import { candidateActions, coupsDeRessources, seededRand, type Rand } from "./random-bot";
 
 export interface Poids {
@@ -82,6 +84,19 @@ export interface Poids {
   // tue pas est notée avec les attaques alliées qui peuvent l'achever (échange
   // à plusieurs). 0 = aucun regard au-delà du coup.
   suiteAttaques: number;
+  // BARÈME (2026-12-26) : part (0 à 1) de la valeur des capacités d'une unité
+  // lue dans le barème calibré de la forge, à la place du forfait de 0,5 par
+  // capacité. Les points de barème sont ramenés en points de stats (un point
+  // d'ATK ou de PV ≈ 4,6 points). 0 = l'ancien forfait.
+  bareme: number;
+  // BALAYAGE EN ATTENTE (2026-12-26) : une unité adverse qui, en mourant,
+  // blesse toutes les unités (Maléfice, Carnage, dégâts de zone à la mort)
+  // condamne mes unités dont les PV ne dépassent pas ces dégâts — son
+  // contrôleur choisit le moment (sacrifice, attaque suicide, carte en main).
+  // Part (0 à 1) de la valeur retirée aux unités condamnées, des deux côtés.
+  // 0 = le bot ignore la menace tant qu'elle n'est pas déclenchable à vue :
+  // il vidait sa main en petites unités devant un Maléfice.
+  balayage: number;
   // ESSAYÉ ET ÉCARTÉ (2026-12-25) : un terme « riposte » — estimation statique
   // de ce que le plateau adverse peut prendre au tour suivant (meilleure cible
   // par attaquant, Provocations, Bouclier, PV entamés suivis). Quatre dosages,
@@ -96,7 +111,7 @@ export const POIDS_DEFAUT: Poids = {
   epargne: 0.3, foi: 0.2, conquete: 0.8, invention: 0.6, eveil: 0.5, objetLibre: 0.5,
   pvPres: 8, pvLoin: 15, visagePres: 1.4, visageMilieu: 0.8, visageLoin: 0.45,
   menace: 0.6, menaceAllie: 0.3, letal: 40, letalSubi: 30, suiteAttaques: 2,
-  pression: 0.6, pressionDebut: 0.5, anticipation: 0, prudence: 0,
+  pression: 0.6, pressionDebut: 0.5, anticipation: 0, prudence: 0, bareme: 0, balayage: 0,
 };
 
 /** Le bot d'AVANT le 2026-12-25 : un PV de héros vaut toujours 1, aucune notion
@@ -110,16 +125,70 @@ export const POIDS_ANCIENS: Poids = {
 
 const VICTOIRE = 1e6;
 
-function valeurCreature(c: CardInstance): number {
+/** Valeur des capacités EN JEU d'une carte, en points de stats. Mémorisée par
+ *  objet carte : les copies d'état partagent les mêmes cartes. */
+const capacitesEnStats = new WeakMap<object, number>();
+const POINTS_PAR_STAT = (BAREME_CALIBRE.stat.atk + BAREME_CALIBRE.stat.def) / 2;
+function valeurCapacites(c: CardInstance): number {
+  let v = capacitesEnStats.get(c.card);
+  if (v === undefined) {
+    try { v = valeurCapacitesEnJeu(BAREME_CALIBRE, c.card) / POINTS_PAR_STAT; } catch { v = 0; }
+    if (!Number.isFinite(v)) v = 0;
+    capacitesEnStats.set(c.card, v);
+  }
+  return v;
+}
+
+/** Dégâts qu'une unité inflige à TOUTES les unités d'en face en mourant
+ *  (0 = aucun). `aussiLesSiennes` : le balayage touche aussi son propre camp. */
+const balayages = new WeakMap<object, { x: number; aussiLesSiennes: boolean }>();
+function balayageALaMort(c: CardInstance): { x: number; aussiLesSiennes: boolean } {
+  let b = balayages.get(c.card);
+  if (!b) {
+    b = { x: 0, aussiLesSiennes: false };
+    const kw = c.card.keywords ?? [];
+    if (kw.includes("malefice" as never)) b = { x: Math.max(0, c.card.attack ?? 0), aussiLesSiennes: true };
+    for (const cap of c.card.capabilities ?? []) {
+      const t = cap.composed?.target;
+      if (cap.trigger !== "on_death" || cap.composed?.content !== "deal_damage" || !t || t.count !== "all") continue;
+      if (t.entity !== "unit" && t.entity !== "both") continue;
+      if (t.side === "ally") continue;
+      const x = cap.composed.magnitude?.x ?? 0;
+      if (x > b.x) b = { x, aussiLesSiennes: b.aussiLesSiennes || t.side !== "enemy" };
+    }
+    balayages.set(c.card, b);
+  }
+  // Carnage : son X vit sur l'instance.
+  const carnage = (c.card.keywords ?? []).includes("carnage" as never) ? Math.max(0, c.carnageX ?? 0) : 0;
+  return carnage > b.x ? { x: carnage, aussiLesSiennes: true } : b;
+}
+
+/** Valeur des unités de `camp`, celles que condamne un balayage à la mort
+ *  posé chez `enFace` (ou dans leur propre camp, s'il frappe les siens) ne
+ *  comptant que pour `1 − w.balayage`. */
+function valeurPlateau(camp: PlayerState, enFace: PlayerState, w: Poids): number {
+  let seuil = 0;
+  if (w.balayage > 0) {
+    for (const e of enFace.board) seuil = Math.max(seuil, balayageALaMort(e).x);
+    for (const a of camp.board) { const b = balayageALaMort(a); if (b.aussiLesSiennes) seuil = Math.max(seuil, b.x); }
+  }
+  return camp.board.reduce((s, c) => {
+    const v = valeurCreature(c, w);
+    const condamnee = seuil > 0 && !c.hasDivineShield && (c.currentHealth ?? 0) <= seuil && balayageALaMort(c).x === 0;
+    return s + (condamnee ? (1 - w.balayage) * v : v);
+  }, 0);
+}
+
+function valeurCreature(c: CardInstance, w: Poids): number {
   const atk = Math.max(0, c.currentAttack ?? 0);
   const pv = Math.max(0, c.currentHealth ?? 0);
   // Une créature qui ne peut plus agir vaut un peu moins ; une Provocation un peu plus.
   let v = atk + pv;
   if (c.isParalyzed) v *= 0.6;
-  if (c.card.keywords?.includes("taunt")) v += 1;
-  // Une capacité vaut quelque chose, même sans modèle fin de chacune : sans ce
-  // terme, l'Armure ou la Première frappe qu'apporte un objet ne comptaient pas.
-  v += 0.5 * (c.card.keywords?.length ?? 0);
+  // Une capacité vaut quelque chose : au forfait (0,5 l'une, +1 la Provocation)
+  // ou, selon `w.bareme`, à sa valeur du barème calibré.
+  const forfait = (c.card.keywords?.includes("taunt") ? 1 : 0) + 0.5 * (c.card.keywords?.length ?? 0);
+  v += w.bareme > 0 ? (1 - w.bareme) * forfait + w.bareme * valeurCapacites(c) : forfait;
   if (c.hasDivineShield) v += Math.min(atk, 3);
   return v;
 }
@@ -177,8 +246,8 @@ export function evaluer(state: GameState, moi: string, w: Poids = POIDS_DEFAUT):
     }
   }
   v += w.heroAllie * pvMoi + w.heroAllieDanger * Math.min(pvMoi - w.seuilDanger, 0);
-  v += w.creatureAllie * me.board.reduce((s, c) => s + valeurCreature(c), 0);
-  v -= w.creatureAdverse * opp.board.reduce((s, c) => s + valeurCreature(c), 0);
+  v += w.creatureAllie * valeurPlateau(me, opp, w);
+  v -= w.creatureAdverse * valeurPlateau(opp, me, w);
   v += me.hand.reduce((s, c) => s + (c.card.card_type === "item"
     ? potentielObjet(c, w)
     : w.main + w.mainParMana * Math.min(c.card.mana_cost ?? 0, 8)), 0);

@@ -27,7 +27,7 @@ export const capacites: Chapitre = {
 - **« / »** : deux effets séparés par une barre forment un choix — à la résolution, le joueur n'en joue qu'un.
 - **icône bicolore** (turquoise + couleur du déclencheur) : condition **Singulier**, voir le chapitre sur les decks.
 - **icône barrée d'un trait rouge** : capacité rendue muette par une Neutralisation adverse.
-- **chiffre accolé** : la valeur X (ou X/Y) de la capacité sur cette carte. Un **« ? »** annonce une valeur tirée au hasard.
+- **chiffre accolé** : la valeur X (ou X/Y) de la capacité sur cette carte. Un **« ? »** annonce une valeur tirée au hasard. Un effet qui n'a pas de valeur (Remontée, Destruction, Silence, Poison, Malédiction) n'affiche un chiffre que s'il vise plusieurs unités précises : c'est alors leur nombre.
 
 **Valeurs X et Y.** Beaucoup de capacités portent une valeur propre à chaque carte : « Résistance 2 », « Renforcement +1/+2 ». Le lexique écrit X et Y ; la carte donne les nombres.
 

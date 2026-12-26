@@ -24,4 +24,19 @@ describe("Dévoration composée — valeur affichée", () => {
   it("les autres effets gardent leur chiffre", () => {
     expect(composedValueText(cap("damage", { x: 2 }))).not.toBeNull();
   });
+
+  // Signalé sur « Ambassadeur des Frontières » : Remontée de toutes les unités,
+  // un « I » resté de la saisie à côté de l'icône.
+  it("Remontée, Destruction, Silence… : pas de X, seulement le nombre d'unités s'il dépasse un", () => {
+    const sur = (content: string, count: number | "all") => {
+      const c = cap(content, { x: 1 });
+      (c.composed!.target as { count: number | "all" }).count = count;
+      return composedValueText(c);
+    };
+    for (const contenu of ["bounce", "destroy", "silence", "poison", "malediction"]) {
+      expect(sur(contenu, "all")).toBeNull();
+      expect(sur(contenu, 1)).toBeNull();
+      expect(sur(contenu, 3)).not.toBeNull();
+    }
+  });
 });

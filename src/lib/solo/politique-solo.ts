@@ -40,8 +40,10 @@ export const VUES_PAR_DEFAUT = 3;
  *  un adversaire qui joue comme lui puis face à un adversaire agressif, et le
  *  pire des deux fait foi. Le bot de simulation (équilibrage) garde, lui, un
  *  seul coup d'avance : il doit rester rapide.
- *  Mesuré contre le bot à un coup d'avance : cf. heuristic-bot.ts. */
-export const POIDS_SOLO: Poids = { ...POIDS_DEFAUT, anticipation: 2, prudence: 1 };
+ *  Mesuré contre le bot à un coup d'avance : cf. heuristic-bot.ts.
+ *  BALAYAGE : face à un humain, une unité à Maléfice (ou tout balayage à la
+ *  mort) condamne les petites unités — le bot ne vide plus sa main devant elle. */
+export const POIDS_SOLO: Poids = { ...POIDS_DEFAUT, anticipation: 2, prudence: 1, balayage: 0.7 };
 
 /** Vues sur lesquelles la suite d'un coup est rejouée. Une seule : chaque suite
  *  coûte un tour et demi de partie simulée, et le temps de réflexion doit

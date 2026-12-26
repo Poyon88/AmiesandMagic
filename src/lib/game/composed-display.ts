@@ -438,6 +438,8 @@ function frag(t: SafeT | undefined, key: string, params?: Record<string, string 
 
 /** Valeur affichée à côté de l'icône composée (comme « II » pour Impact 2) :
  *  X/Y pour buff/debuff, chiffre romain de X sinon. null si pas de valeur. */
+const SANS_VALEUR = new Set<string>(["bounce", "destroy", "silence", "poison", "malediction"]);
+
 export function composedValueText(cap: Capability): string | null {
   const m = cap.composed?.magnitude;
   if (!m) return null;
@@ -450,6 +452,14 @@ export function composedValueText(cap: Capability): string | null {
   // Dévoration : le moteur n'a pas de X (la victime est absorbée en entier) —
   // un chiffre resté de la saisie s'affichait à côté de l'icône sans rien dire.
   if (cap.composed!.content === "devoration") return null;
+  // Contenus SANS valeur (Remontée, Destruction, Silence, Poison, Malédiction) :
+  // le moteur n'y lit aucun X — celui resté de la saisie s'affichait à côté de
+  // l'icône sans rien dire. Le chiffre annonce le NOMBRE d'unités visées, et
+  // seulement s'il y en a plus d'une (une seule ou toutes se lisent déjà).
+  if (SANS_VALEUR.has(cap.composed!.content)) {
+    const n = cap.composed!.target?.count;
+    return typeof n === "number" && n > 1 ? xNumeral(n) : null;
+  }
   // Appel Suprême composé : X est un PLAFOND optionnel — 0 = sans, rien à peindre.
   if (cap.composed!.content === "appel_supreme" && !(m.x && m.x > 0)) return null;
   // Couple X/Y : buff/debuff, ou don d'une capacité à couple (Gloire +X/+Y).
@@ -712,7 +722,9 @@ function grantedAbilityLabelBase(eff: ComposedEffect, x: number, y: number, t?: 
     ?? a?.label ?? id ?? frag(t, "content.ability_generic");
   const engineId = grantedEngineId(eff);
   if (!engineId || (x <= 0 && y <= 0)) return label;
-  return applyKeywordValueToLabel(engineId, label, x, { id: engineId, y });
+  // La place exigée (Positionnement conféré) voyage avec le don : sans elle, un
+  // don « à gauche » et un don « à droite » s'écrivaient de la même façon.
+  return applyKeywordValueToLabel(engineId, label, x, { id: engineId, y, position: eff.grantPosition });
 }
 
 /** « , qui se déclenchera à sa mort » — le moment où la capacité conférée
