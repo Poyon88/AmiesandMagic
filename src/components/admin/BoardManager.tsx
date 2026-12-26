@@ -6,6 +6,8 @@ import { FACTIONS, getAllClanNames, getFactionDisplayName, getRarityLabel } from
 import { AIDE_DU_MOIS, DU_MOIS, OptionsMois, nomDuMois, useEditions } from "@/components/admin/editionDuMois";
 
 const FACTION_IDS = Object.keys(FACTIONS);
+/** Valeur de filtre « plateaux sans faction / sans clan ». */
+const SANS = "__sans";
 
 interface MusicTrack {
   id: number;
@@ -109,6 +111,13 @@ export default function BoardManager() {
   const [tallBusy, setTallBusy] = useState<number | null>(null);
   const [tallMessage, setTallMessage] = useState<{ id: number; text: string } | null>(null);
   const [onlyWithoutTall, setOnlyWithoutTall] = useState(false);
+  // Filtres de la liste : "" = tout, SANS = plateaux sans faction / sans clan.
+  const [filterFaction, setFilterFaction] = useState<string>("");
+  const [filterClan, setFilterClan] = useState<string>("");
+  const visible = (b: GameBoard) =>
+    (!onlyWithoutWide || !b.image_url_wide) && (!onlyWithoutTall || !b.image_url_tall)
+    && (!filterFaction || (filterFaction === SANS ? !b.faction : b.faction === filterFaction))
+    && (!filterClan || (filterClan === SANS ? !b.clan : b.clan === filterClan));
 
   const loadBoards = useCallback(async () => {
     setLoading(true);
@@ -528,6 +537,37 @@ export default function BoardManager() {
       )}
 
       {/* Board list */}
+      {(() => {
+        // Clans proposés : ceux de la faction choisie, sinon ceux que portent
+        // les plateaux (un clan en base reste proposé même sorti de la liste).
+        const portes = boards.filter((x) => !filterFaction || filterFaction === SANS || x.faction === filterFaction).map((x) => x.clan).filter((c): c is string => !!c);
+        const clans = [...new Set([...(filterFaction && filterFaction !== SANS ? getAllClanNames(filterFaction) : []), ...portes])].sort((x, y) => x.localeCompare(y, "fr"));
+        const champ = { padding: "6px 10px", borderRadius: 5, border: "1px solid #e0e0e0", fontSize: 12 } as const;
+        return (
+          <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", margin: "0 0 12px" }}>
+            <label style={{ display: "flex", alignItems: "center", gap: 6 }}>
+              <span style={STYLE.label}>Faction</span>
+              <select value={filterFaction} onChange={(e) => { setFilterFaction(e.target.value); setFilterClan(""); }} style={champ}>
+                <option value="">Toutes</option>
+                <option value={SANS}>— Sans faction —</option>
+                {FACTION_IDS.map((f) => <option key={f} value={f} title={f}>{getFactionDisplayName(f)}</option>)}
+              </select>
+            </label>
+            <label style={{ display: "flex", alignItems: "center", gap: 6 }}>
+              <span style={STYLE.label}>Clan</span>
+              <select value={filterClan} onChange={(e) => setFilterClan(e.target.value)} disabled={filterFaction === SANS} style={champ}>
+                <option value="">Tous</option>
+                <option value={SANS}>— Sans clan (toute la faction) —</option>
+                {clans.map((c) => <option key={c} value={c}>{c}</option>)}
+              </select>
+            </label>
+            <span style={{ fontSize: 12, color: "#666" }}>{boards.filter(visible).length} plateau(x) sur {boards.length}</span>
+            {(filterFaction || filterClan) && (
+              <button type="button" onClick={() => { setFilterFaction(""); setFilterClan(""); }} style={{ ...champ, background: "#fff", cursor: "pointer" }}>Effacer</button>
+            )}
+          </div>
+        );
+      })()}
       <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12, color: "#333", margin: "0 0 12px" }}>
         <input type="checkbox" checked={onlyWithoutWide} onChange={(e) => setOnlyWithoutWide(e.target.checked)} />
         Seulement les plateaux sans version large ({boards.filter((b) => !b.image_url_wide).length} sur {boards.length})
@@ -536,7 +576,7 @@ export default function BoardManager() {
         <input type="checkbox" checked={onlyWithoutTall} onChange={(e) => setOnlyWithoutTall(e.target.checked)} />
         Seulement les plateaux sans version iPad ({boards.filter((b) => !b.image_url_tall).length} sur {boards.length})
       </label>
-      {boards.filter((b) => (!onlyWithoutWide || !b.image_url_wide) && (!onlyWithoutTall || !b.image_url_tall)).map((board) => (
+      {boards.filter(visible).map((board) => (
         <div key={board.id} style={STYLE.card}>
           <div style={{ display: "flex", gap: 14, alignItems: "flex-start" }}>
             <div style={{ flexShrink: 0, width: 180 }}>
