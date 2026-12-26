@@ -171,13 +171,22 @@ export const PRECISIONS: Precision[] = [
   },
   {
     type: "theme",
+    theme: "Capacités copiées à l'entrée en jeu (Mimique, Héritage du cimetière)",
+    regles: [
+      "Une unité qui copie des capacités en arrivant en jeu (Mimique sur une unité du plateau, Héritage du cimetière sur une unité de votre cimetière) déclenche aussitôt les capacités d'entrée en jeu qu'elle vient de recevoir : un Dédoublement hérité crée sa copie, qui porte elle aussi les capacités reçues.",
+    ],
+    sources: ["game/heritage-cimetiere-entree.test.ts", "game/engine.ts"],
+  },
+  {
+    type: "theme",
     theme: "Un seul choix pour plusieurs effets d'une unité",
     regles: [
       "Quand une unité arrive en jeu avec plusieurs capacités qui demandent de choisir une carte de votre cimetière, vous ne choisissez qu'une fois. La carte choisie va à l'Exhumation d'abord, puis à l'Héritage du cimetière, puis au Rappel ; une capacité dont la carte a déjà été prise en choisit une autre seule.",
       "De même, quand une unité arrive en jeu avec plusieurs capacités qui visent une unité, la cible que vous désignez les sert toutes.",
+      "Quand une unité arrive en jeu avec une capacité qui choisit une carte de votre cimetière (Héritage du cimetière, Rappel, Exhumation) et une autre capacité qui demande sa propre cible (par exemple une Dévoration au choix), vous faites deux choix à la suite : d'abord la carte du cimetière, puis la cible de l'autre capacité.",
       "Pendant le choix, le haut de l'écran nomme la capacité qui recevra votre choix et indique les autres capacités qu'il sert aussi.",
     ],
-    sources: ["game/choix-en-cours.test.ts", "game/engine.ts"],
+    sources: ["game/choix-en-cours.test.ts", "store/heritage-puis-devoration.test.ts", "game/engine.ts"],
   },
   {
     type: "capacite",

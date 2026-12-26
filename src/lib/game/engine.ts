@@ -6981,6 +6981,34 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
       }
     }
 
+    // Héritage du cimetière : copie les capacités d'une unité du cimetière.
+    // Résolu ICI, avec Mimique et avant les capacités d'entrée en jeu : celles
+    // qu'il vient de donner (Dédoublement, Infestation…) se déclenchent donc
+    // aussitôt, comme pour Mimique. Plus bas dans la chaîne, il n'offrait que
+    // les capacités codées après lui.
+    if (hasKwOnPlay(cardInstance, "heritage_du_cimetiere")) {
+      let graveCreatures = player.graveyard.filter(c => c.card.card_type === "creature");
+      // La carte choisie va d'abord à l'Exhumation de l'unité (cf.
+      // effetsDuChoixCimetiere) : l'Héritage en prend alors une autre.
+      if (hasKwOnPlay(cardInstance, "exhumation") && placeLibreUnite(player)) {
+        const x = getKwX(cardInstance, "exhumation", undefined, 0);
+        const ranimables = graveCreatures.filter(c => respecteCoutMax(c.card, x));
+        const prise = (action.graveyardTargetInstanceId
+          ? ranimables.find(c => c.instanceId === action.graveyardTargetInstanceId)
+          : undefined) ?? ranimables[ranimables.length - 1];
+        if (prise) graveCreatures = graveCreatures.filter(c => c !== prise);
+      }
+      if (graveCreatures.length > 0) {
+        const graveTarget = (action.graveyardTargetInstanceId
+          ? graveCreatures.find(c => c.instanceId === action.graveyardTargetInstanceId)
+          : graveCreatures[graveCreatures.length - 1]) ?? graveCreatures[graveCreatures.length - 1];
+        const newKeywords = [...new Set([...cardInstance.card.keywords, ...graveTarget.card.keywords])];
+        const newInstances = mergeKeywordInstances(cardInstance.card.keyword_instances, graveTarget.card.keyword_instances);
+        const newCapabilities = mergeComposedCapabilities(cardInstance.card.capabilities, graveTarget.card.capabilities);
+        cardInstance.card = { ...cardInstance.card, keywords: newKeywords, keyword_instances: newInstances, capabilities: newCapabilities };
+      }
+    }
+
     // Métamorphose: devient une copie exacte d'une unité ciblée
     if (hasKwOnPlay(cardInstance, "metamorphose") && action.targetInstanceId) {
       const morphTarget = findCreatureOnBoard(player, action.targetInstanceId) ?? findCreatureOnBoard(opponent, action.targetInstanceId);
@@ -7091,20 +7119,6 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
         // Traque (charge) → pas de mal d'invocation, même ressuscitée.
         target.hasSummoningSickness = !target.card.keywords.includes("charge");
         player.board.push(target);
-      }
-    }
-
-    // Héritage du cimetière: copie les capacités d'une unité du cimetière
-    if (hasKwOnPlay(cardInstance, "heritage_du_cimetiere")) {
-      const graveCreatures = player.graveyard.filter(c => c.card.card_type === "creature");
-      if (graveCreatures.length > 0) {
-        const graveTarget = (action.graveyardTargetInstanceId
-          ? graveCreatures.find(c => c.instanceId === action.graveyardTargetInstanceId)
-          : graveCreatures[graveCreatures.length - 1]) ?? graveCreatures[graveCreatures.length - 1];
-        const newKeywords = [...new Set([...cardInstance.card.keywords, ...graveTarget.card.keywords])];
-        const newInstances = mergeKeywordInstances(cardInstance.card.keyword_instances, graveTarget.card.keyword_instances);
-        const newCapabilities = mergeComposedCapabilities(cardInstance.card.capabilities, graveTarget.card.capabilities);
-        cardInstance.card = { ...cardInstance.card, keywords: newKeywords, keyword_instances: newInstances, capabilities: newCapabilities };
       }
     }
 
