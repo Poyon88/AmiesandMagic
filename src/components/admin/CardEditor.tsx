@@ -901,8 +901,9 @@ export default function CardEditor() {
           }
           // Positionnement +X/+Y : la place exigée est toujours écrite (même
           // contrat que buildKeywordInstances).
-          if (id === "positionnement" && !isSpellCard) {
-            return { id: id as Keyword, x: x ?? 1, y: posY, position: positionExigee };
+          // Sur une action, c'est un DON : la place et le Y voyagent avec lui.
+          if (id === "positionnement") {
+            return { id: id as Keyword, x: x ?? 1, y: posY, position: positionExigee, ...(grantScope ? { grantScope } : {}) };
           }
           // Fortifier +X/+Y (créature) : porte +X (ATK) / +Y (PV) ; toujours
           // émis. Garde !isSpellCard : côté sort, Fortifier passe par
@@ -2934,9 +2935,9 @@ export default function CardEditor() {
             {/* Pureté — jumelle des deux blocs ci-dessus, condition inverse :
                 cimetière VIDE. Même piège, mêmes quatre morceaux (état,
                 chargement, sauvegarde, champ) — cf. xy-editor-coverage.test.ts. */}
-            {((editFields.keywords as string[]) || []).includes("positionnement") && porteStats && (
+            {((editFields.keywords as string[]) || []).includes("positionnement") && (porteStats || editFields.card_type === "spell") && (
               <div data-reglage-positionnement style={{ marginBottom: 8, padding: "8px 10px", borderRadius: 6, border: "1px solid #bfe0d6", background: "#f2faf7" }}>
-                <div style={{ ...S.label, color: "#2f7d6b", marginBottom: 6 }}>📍 POSITIONNEMENT (place sur le plateau)</div>
+                <div style={{ ...S.label, color: "#2f7d6b", marginBottom: 6 }}>📍 POSITIONNEMENT ({editFields.card_type === "spell" ? "place exigée de l'unité qui le reçoit" : "place sur le plateau"})</div>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                   <PositionButtons value={positionExigee} onChange={setPositionExigee} />
                   <span style={{ fontSize: 9, color: "#2f7d6b" }}>+ATK (X)</span>

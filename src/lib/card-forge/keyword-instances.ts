@@ -249,7 +249,8 @@ export function buildKeywordInstances(input: BuildKeywordInstancesInput): Keywor
       else if (!isSpellCard && BENEFICIAIRE_REGLABLE.has(id) && recipients[label] === "self") inst = { ...(inst ?? { id }), recipient: "self" };
       // Positionnement : la place exigée est TOUJOURS écrite, gauche comprise —
       // la carte dit sa règle en clair au lieu de s'en remettre à un défaut.
-      if (!isSpellCard && id === "positionnement") inst = { ...(inst ?? { id }), position: positionValide(positions[label]) };
+      // Sur une action aussi : c'est la place que le don fera exiger à la receveuse.
+      if (id === "positionnement") inst = { ...(inst ?? { id }), position: positionValide(positions[label]) };
       // Retard X : le nombre de tours voyage avec le mode "delay".
       if (!isSpellCard && modes[label] === "delay") inst = { ...(inst ?? { id }), mode: "delay", delay: clampRetard(delays[label] ?? 1) };
       // Don d'une action : le déclencheur conféré crée l'instance au besoin,

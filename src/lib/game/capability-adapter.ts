@@ -245,6 +245,8 @@ function deriveSpellCapabilities(card: Card): Capability[] {
       // don retombait sur le +Y=1 de repli, quelle que soit la saisie du forge.
       params: pruneParams({ x: inst?.x, y: inst?.y }),
       targets,
+      // Positionnement conféré par une action : la place exigée voyage avec le don.
+      ...(kw === "positionnement" && inst?.position ? { place: inst.position } : {}),
       ...(inst?.singulier === true ? { singulier: true } : {}),
     });
   });

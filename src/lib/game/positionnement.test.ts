@@ -258,3 +258,44 @@ describe("l'ordinateur pose en tenant compte des places", () => {
     expect(placeDePose([garde("gauche"), pion()], pion())).toBe(2);
   });
 });
+
+describe("Positionnement conféré par une ACTION", () => {
+  const action = (position?: Position) => mkInstance(mkCard({
+    name: "Ordre de marche", card_type: "spell", attack: null, health: null, mana_cost: 0,
+    keywords: ["positionnement"] as never,
+    keyword_instances: [{ id: "positionnement", x: 2, y: 3, ...(position ? { position } : {}) }] as never,
+  }));
+  function jouer(position: Position | undefined, cible: "gauche" | "droite") {
+    const s = mkState();
+    const g = pion("Gauche"), d = pion("Droite");
+    s.players[0].board.push(g, d);
+    const a = action(position);
+    s.players[0].hand.push(a);
+    const visee = cible === "gauche" ? g : d;
+    const apres = applyAction(s, { type: "play_card", cardInstanceId: a.instanceId, targetInstanceId: visee.instanceId, targetMap: { grant_target: visee.instanceId } } as never);
+    const u = apres.players[0].board.find((b) => b.instanceId === visee.instanceId)!;
+    return { pos: positionExigee(u), stats: [u.currentAttack, u.currentHealth], kw: u.card.keywords };
+  }
+
+  it("la capacité dérivée porte la place saisie", () => {
+    const don = getCapabilities(action("droite").card).find((c) => c.effectKind === "grant")!;
+    expect([don.abilityId, don.place, don.params]).toEqual(["positionnement", "droite", { x: 2, y: 3 }]);
+  });
+
+  it("la receveuse exige la place conférée et en tire +X/+Y quand elle la tient", () => {
+    const r = jouer("droite", "droite");
+    expect(r.kw).toContain("positionnement");
+    expect(r.pos).toBe("droite");
+    expect(r.stats).toEqual([3, 4]); // 1/1 + 2/3
+  });
+
+  it("conférée « droite » à l'unité de gauche : la capacité est là, le bonus non", () => {
+    const r = jouer("droite", "gauche");
+    expect(r.pos).toBe("droite");
+    expect(r.stats).toEqual([1, 1]);
+  });
+
+  it("sans place saisie : gauche, comme une carte qui ne dit rien", () => {
+    expect(jouer(undefined, "gauche").pos).toBe("gauche");
+  });
+});

@@ -4376,7 +4376,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                               </span>
                             )}
                             {/* Positionnement : la place exigée. */}
-                            {selected && porteStats && FORGE_TO_GAME_KEYWORD[id] === "positionnement" && (
+                            {selected && (porteStats || type === "Action") && FORGE_TO_GAME_KEYWORD[id] === "positionnement" && (
                               <span style={{ marginLeft: 4 }}>
                                 <PositionButtons
                                   value={positionValide(keywordPosition[id])}

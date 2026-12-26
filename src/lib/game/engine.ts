@@ -1787,7 +1787,7 @@ function applyGrantCapability(
   // Chant majore l'amplitude de la capacité CONFÉRÉE (Conférer → Gloire +2/+1).
   // Ce résolveur n'est appelé que depuis la phase 3 d'un sort : le drapeau ne
   // peut donc pas fuir vers un don de créature.
-  const params = grantParamsFor(cap.abilityId, boosted(cap.abilityId, cap.params?.x), boosted(cap.abilityId, cap.params?.y));
+  const params = grantParamsFor(cap.abilityId, boosted(cap.abilityId, cap.params?.x), boosted(cap.abilityId, cap.params?.y), cap.place);
   // `grantTrigger` : le déclencheur que la capacité prendra chez la receveuse
   // (« confère Savant, à la fin du tour »). Absent ⇒ le mot-clé seul.
   if (scope === "all_allies") {
