@@ -44,7 +44,7 @@ export type Keyword =
   | "faveur"
   // Tier 2 — Collection (spells of every faction)
   | "selection_magique"
-  // Tier 3 — Collection (limited prints, ≥30 owned)
+  // Tier 3 — Collection : Communes de la faction + éditions limitées possédées (×3)
   | "renfort_royal"
   // Trésor X : Sélection limitée aux OBJETS
   | "tresor"
@@ -1945,8 +1945,8 @@ export interface PlayerState {
   maledictions?: string[];
   fatigueDamage: number;
   /** IDs of the cards this player owns through `card_prints` (limited
-   *  series). Drives the Renfort Royal pool: ≥30 owned → pick from these,
-   *  otherwise fall back to common-rarity selection. */
+   *  series). Entrent dans l'offre de la Sélection Royale (3 fois plus de
+   *  chances qu'une Commune), dans Déchainement et dans Invocation. */
   ownedLimitedCardIds: number[];
   /** Compteur d'Épargne, plafonné à MAX_EPARGNE.
    *

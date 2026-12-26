@@ -368,8 +368,8 @@ Nom de la capacité, type de carte qui peut la porter, effet. X et Y sont les va
   - sur une action : Révèle 3 actions communes {alignment} de coût X ; ajoutez-en une en main
 - **Trésor X** (unité et action) — Révèle 3 objets communs {alignment} ou neutres de coût X ; ajoutez-en un en main.
   - sur une action : Révèle 3 objets communs {alignment} ou neutres de coût X ; ajoutez-en un en main
-- **Sélection Royale X** (unité et action) — Révèle 3 de vos éditions limitées de coût X (≥30 requises ; sinon 3 communes {alignment}) ; gardez-en une.
-  - sur une action : Révèle 3 de vos éditions limitées de coût X (≥30 requises ; sinon 3 communes {alignment}) ; gardez-en une
+- **Sélection Royale X** (unité et action) — Révèle 3 cartes de coût X de sa faction : communes, ou vos éditions limitées (3 fois plus probables) ; gardez-en une.
+  - sur une action : Révèle 3 cartes de coût X de sa faction : communes, ou vos éditions limitées (3 fois plus probables) ; gardez-en une
 - **Relancer X** (unité et action) — Rejoue les X dernières actions jouées avec des cibles aléatoires.
   - sur une action : Rejoue les X dernières actions jouées avec des cibles aléatoires
 - **Déchainement X/Y** (unité et action) — Joue X actions aléatoires de coût Y de votre collection ({alignment}), avec des cibles aléatoires.
@@ -665,7 +665,9 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Certaines cartes restreignent la Sélection (race, clan, faction, capacité portée, type de carte) ; plusieurs restrictions se cumulent.
 - Si aucune carte ne correspond, la Sélection ne propose rien et ne donne rien : la restriction n'est jamais élargie.
 - Une action qui contient deux Sélections ouvre deux fenêtres l'une après l'autre, avec des propositions différentes, et vous gardez une carte par fenêtre.
-- Sélection Royale X propose des cartes communes à la place de vos éditions limitées si vous n'en possédez pas au moins 30.
+- Sélection Royale X ne propose que des cartes de la faction de la carte qui la porte (ou de la faction imposée par la carte, si elle en précise une) : ni les autres factions du même alignement, ni les neutres.
+- Elle puise parmi les cartes que vous possédez dans cette faction : toutes les communes, plus vos éditions limitées, Uniques comprises.
+- Chaque carte non commune a 3 fois plus de chances d'être proposée qu'une commune ; sans édition limitée de ce coût dans votre collection, elle ne propose que des communes.
 
 **Déchainement X/Y**
 - Déchainement X/Y joue X actions de coût EXACTEMENT Y, tirées au hasard, avec des cibles aléatoires ; il n'y a aucun repli sur un coût inférieur.

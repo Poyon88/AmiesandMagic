@@ -410,8 +410,8 @@
       },
       "renfort_royal": {
         "label": "Królewski wybór X",
-        "desc": "Odsłania 3 twoje edycje limitowane o koszcie X (wymagane ≥30; w przeciwnym razie 3 zwykłe karty {alignment}); zachowaj jedną.",
-        "desc_any": "Odsłania 3 twoje edycje limitowane (wymagane ≥30; w przeciwnym razie 3 zwykłe karty {alignment}); zachowaj jedną."
+        "desc": "Odsłania 3 karty o koszcie X z jej frakcji, spośród zwykłych kart i twoich edycji limitowanych (te mają 3 razy większą szansę); zachowaj jedną.",
+        "desc_any": "Odsłania 3 karty z jej frakcji, spośród zwykłych kart i twoich edycji limitowanych (te mają 3 razy większą szansę); zachowaj jedną."
       },
       "tresor": {
         "label": "Skarb X",
@@ -760,8 +760,8 @@
       },
       "renfort_royal": {
         "label": "Królewski wybór X",
-        "desc": "Ujawnia 3 twoje limitowane edycje o koszcie X (wymaga ≥30; w przeciwnym razie 3 pospolite {alignment}); zachowaj jedną",
-        "desc_any": "Ujawnia 3 twoje limitowane edycje (wymaga ≥30; w przeciwnym razie 3 pospolite {alignment}); zachowaj jedną"
+        "desc": "Odsłania 3 karty o koszcie X z jej frakcji, spośród zwykłych kart i twoich edycji limitowanych (te mają 3 razy większą szansę); zachowaj jedną",
+        "desc_any": "Odsłania 3 karty z jej frakcji, spośród zwykłych kart i twoich edycji limitowanych (te mają 3 razy większą szansę); zachowaj jedną"
       },
       "relancer": {
         "label": "Powtórka X",

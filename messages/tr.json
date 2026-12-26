@@ -410,8 +410,8 @@
       },
       "renfort_royal": {
         "label": "Kraliyet Seçimi X",
-        "desc": "Maliyeti X olan 3 sınırlı sürüm kartınızı gösterir (en az 30 gerekir; yoksa 3 {alignment} sıradan kart); birini saklayın.",
-        "desc_any": "3 sınırlı sürüm kartınızı gösterir (en az 30 gerekir; yoksa 3 {alignment} sıradan kart); birini saklayın."
+        "desc": "Kendi fraksiyonundan, sıradan kartlar ve sahip olduğunuz sınırlı sürüm kartlar arasından maliyeti X olan 3 kart gösterir (sınırlı sürümlerin çıkma şansı 3 kat fazladır); birini saklayın.",
+        "desc_any": "Kendi fraksiyonundan, sıradan kartlar ve sahip olduğunuz sınırlı sürüm kartlar arasından 3 kart gösterir (sınırlı sürümlerin çıkma şansı 3 kat fazladır); birini saklayın."
       },
       "tresor": {
         "label": "Hazine X",
@@ -760,8 +760,8 @@
       },
       "renfort_royal": {
         "label": "Kraliyet Seçimi X",
-        "desc": "Bedeli X olan 3 sınırlı sürüm kartını açığa çıkarır (en az 30 gerekir; yoksa 3 sıradan {alignment} kartı); birini sakla",
-        "desc_any": "3 sınırlı sürüm kartını açığa çıkarır (en az 30 gerekir; yoksa 3 sıradan {alignment} kartı); birini sakla"
+        "desc": "Kendi fraksiyonundan, sıradan kartlar ve sahip olduğunuz sınırlı sürüm kartlar arasından maliyeti X olan 3 kart gösterir (sınırlı sürümlerin çıkma şansı 3 kat fazladır); birini saklayın",
+        "desc_any": "Kendi fraksiyonundan, sıradan kartlar ve sahip olduğunuz sınırlı sürüm kartlar arasından 3 kart gösterir (sınırlı sürümlerin çıkma şansı 3 kat fazladır); birini saklayın"
       },
       "relancer": {
         "label": "Yeniden At X",

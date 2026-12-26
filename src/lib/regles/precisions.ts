@@ -380,9 +380,11 @@ export const PRECISIONS: Precision[] = [
       "Certaines cartes restreignent la Sélection (race, clan, faction, capacité portée, type de carte) ; plusieurs restrictions se cumulent.",
       "Si aucune carte ne correspond, la Sélection ne propose rien et ne donne rien : la restriction n'est jamais élargie.",
       "Une action qui contient deux Sélections ouvre deux fenêtres l'une après l'autre, avec des propositions différentes, et vous gardez une carte par fenêtre.",
-      "Sélection Royale X propose des cartes communes à la place de vos éditions limitées si vous n'en possédez pas au moins 30.",
+      "Sélection Royale X ne propose que des cartes de la faction de la carte qui la porte (ou de la faction imposée par la carte, si elle en précise une) : ni les autres factions du même alignement, ni les neutres.",
+      "Elle puise parmi les cartes que vous possédez dans cette faction : toutes les communes, plus vos éditions limitées, Uniques comprises.",
+      "Chaque carte non commune a 3 fois plus de chances d'être proposée qu'une commune ; sans édition limitée de ce coût dans votre collection, elle ne propose que des communes.",
     ],
-    sources: ["game/composed-selection.test.ts", "game/composed-selection-spell.test.ts"],
+    sources: ["game/composed-selection.test.ts", "game/composed-selection-spell.test.ts", "game/selection-royale.test.ts"],
   },
   {
     type: "capacite",

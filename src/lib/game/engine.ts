@@ -16169,7 +16169,6 @@ export function creatureNeedsMagicalSelection(card: Card): boolean {
   return card.card_type === "creature" && cardHasKwOnPlay(card, "selection_magique" as Keyword);
 }
 
-const RENFORT_ROYAL_OWNERSHIP_THRESHOLD = 30;
 /** Contribution de la SOURCE au germe d'un tirage de Sélection.
  *
  *  Sans elle, deux exemplaires de la même carte résolus au même instant tirent
@@ -16699,13 +16698,6 @@ function matchesPoolFilter(card: Card, filter?: ComposedPoolFilter): boolean {
   return true;
 }
 
-/** Renfort Royal : propose jusqu'à 3 cartes parmi les éditions limitées
- *  que le joueur possède réellement (au moins 30 requises). X agit comme
- *  un plafond sur le coût en mana (mana_cost ≤ X) ; si X ≤ 0, aucun
- *  filtre n'est appliqué. Si le seuil de 30 n'est pas atteint, on retombe
- *  sur la liste des communes (mêmes règles que Sélection X). Les deux
- *  clients doivent générer la même proposition, d'où le seed déterministe
- *  basé sur l'état de jeu visible. */
 /** PLANCHER A d'un coût « au hasard » (A à X). Borné à [1, X] : un A absent,
  *  nul ou supérieur au plafond ne doit jamais vider le tirage en silence — au
  *  pire il vaut X, et le coût redevient exact. */
@@ -16951,6 +16943,20 @@ function poserDecouverte(state: GameState, player: PlayerState): boolean {
   return true;
 }
 
+/** Poids d'une carte NON commune dans le tirage de la Sélection Royale. */
+export const POIDS_ROYAL_NON_COMMUNE = 3;
+
+/** Sélection Royale : jusqu'à 3 cartes de la FACTION de la source, parmi
+ *  celles que le joueur possède — toutes les Communes, plus ses éditions
+ *  limitées (même définition que Déchainement et Invocation). Chaque carte non
+ *  commune a 3 fois plus de chances de sortir qu'une Commune (arbitrage de
+ *  l'auteur, 2026-12-26 ; auparavant : limitées possédées seules, à partir de
+ *  30, sinon une Sélection ordinaire).
+ *
+ *  Faction : celle du filtre de pool s'il en impose une, sinon celle de la
+ *  source. Source sans faction (rien à quoi rattacher l'offre) : Sélection
+ *  ordinaire. Coût : exactement X, ou tiré entre A et X avec « ? », comme les
+ *  autres Sélections. */
 export function getRenfortRoyalCards(
   state: GameState,
   maxManaCost: number,
@@ -16965,42 +16971,40 @@ export function getRenfortRoyalCards(
 ): Card[] {
   const pool = state.factionCardPool;
   if (!pool || pool.length === 0) return [];
+  const faction = filter?.faction ?? source?.faction ?? null;
+  if (!faction) return getSelectionCards(state, maxManaCost, source, filter, randomX, seedSalt, minX);
   const player = state.players[state.currentPlayerIndex];
-  const ownedSet = new Set(player.ownedLimitedCardIds ?? []);
-  const ownedLimited = pool.filter(c =>
-    c.card_year != null
-    && c.set_id == null
-    && ownedSet.has(c.id),
-  );
-  // Seuil évalué AVANT le filtre de pool : c'est une condition de collection
-  // (« possède au moins N limitées »), pas une condition sur les candidats.
-  if (ownedLimited.length < RENFORT_ROYAL_OWNERSHIP_THRESHOLD) {
-    return getSelectionCards(state, maxManaCost, source, filter, randomX, undefined, minX);
-  }
-  const filtered = ownedLimited.filter(c => matchesPoolFilter(c, filter));
-  if (filtered.length === 0) return [];
-  // Same deterministic shuffle pattern as getSelectionCards so both
-  // clients agree without burning the seeded RNG.
+  const possedees = new Set(player.ownedLimitedCardIds ?? []);
+  const commune = (c: Card) => (c.rarity ?? "Commune") === "Commune";
+  const libre = coutLibre(maxManaCost);
+  const plafond = Math.max(1, maxManaCost);
+  const plancher = plancherAleatoire(minX, plafond);
+  const candidats = pool
+    .filter(c => c.faction === faction
+      && (commune(c) || (c.card_year != null && c.set_id == null && possedees.has(c.id)))
+      && (libre || (randomX ? c.mana_cost >= plancher && c.mana_cost <= plafond : c.mana_cost === maxManaCost))
+      && matchesPoolFilter(c, filter))
+    // Ordre stable : le tirage pondéré ne doit pas dépendre de l'ordre du vivier.
+    .sort((a, b) => a.id - b.id);
+  if (candidats.length === 0) return [];
+  // Tirage semé sur l'état visible, comme getSelectionCards : les deux clients
+  // voient la même offre sans consommer la RNG partagée.
   const entropy = player.hand.length * 7 + player.board.length * 13 + player.deck.length * 3 + player.graveyard.length * 17 + player.mana * 11;
-  const seed = state.turnNumber * 1000 + state.currentPlayerIndex * 100 + entropy + 999 + saltDeSource(seedSalt) + graineDePartie(state);
-  let hash = seed;
+  let hash = state.turnNumber * 1000 + state.currentPlayerIndex * 100 + entropy + 999 + saltDeSource(seedSalt) + graineDePartie(state);
   const pseudoRng = () => {
     hash = (hash * 16807 + 12345) & 0x7fffffff;
     return (hash & 0xfffffff) / 0x10000000;
   };
-  const melanger = (arr: Card[]): Card[] => {
-    const out = [...arr];
-    for (let i = out.length - 1; i > 0; i--) {
-      const j = Math.floor(pseudoRng() * (i + 1));
-      [out[i], out[j]] = [out[j], out[i]];
-    }
-    return out;
-  };
-  // Paniers VIDES : la Sélection Royale puise dans la collection limitée du
-  // joueur, où la règle d'alignement 2:1 n'a pas cours. `offreSelection` s'y
-  // réduit alors au mélange + découpe d'avant — seul le régime de coût change.
-  return offreSelection(filtered, maxManaCost, randomX,
-    { propre: new Set<string>(), neutre: new Set<string>() }, melanger, minX);
+  const poids = (c: Card) => (commune(c) ? 1 : POIDS_ROYAL_NON_COMMUNE);
+  const offre: Card[] = [];
+  let restants = candidats;
+  while (offre.length < SELECTION_OFFER_COUNT && restants.length > 0) {
+    let tire = pseudoRng() * restants.reduce((t, c) => t + poids(c), 0);
+    const choisie = restants.find(c => (tire -= poids(c)) < 0) ?? restants[restants.length - 1];
+    offre.push(choisie);
+    restants = restants.filter(c => c !== choisie);
+  }
+  return offre;
 }
 
 /** Sélection : propose jusqu'à 3 cartes communes partageant l'alignement de

@@ -410,8 +410,8 @@
       },
       "renfort_royal": {
         "label": "Königliche Auswahl X",
-        "desc": "Deckt 3 deiner limitierten Editionen mit Kosten X auf (≥30 erforderlich; andernfalls 3 gewöhnliche Karten {alignment}); behalte eine davon.",
-        "desc_any": "Deckt 3 deiner limitierten Editionen auf (≥30 erforderlich; andernfalls 3 gewöhnliche Karten {alignment}); behalte eine davon."
+        "desc": "Deckt 3 Karten mit Kosten X aus ihrer Fraktion auf, aus den gewöhnlichen Karten und deinen limitierten Editionen (letztere sind 3-mal wahrscheinlicher); behalte eine davon.",
+        "desc_any": "Deckt 3 Karten aus ihrer Fraktion auf, aus den gewöhnlichen Karten und deinen limitierten Editionen (letztere sind 3-mal wahrscheinlicher); behalte eine davon."
       },
       "tresor": {
         "label": "Schatz X",
@@ -760,8 +760,8 @@
       },
       "renfort_royal": {
         "label": "Königliche Auswahl X",
-        "desc": "Deckt 3 eurer limitierten Editionen mit Kosten X auf (≥30 erforderlich; sonst 3 gewöhnliche Karten {alignment}); behaltet eine davon",
-        "desc_any": "Deckt 3 deiner limitierten Editionen auf (≥30 erforderlich; andernfalls 3 gewöhnliche Karten {alignment}); behalte eine davon"
+        "desc": "Deckt 3 Karten mit Kosten X aus ihrer Fraktion auf, aus den gewöhnlichen Karten und deinen limitierten Editionen (letztere sind 3-mal wahrscheinlicher); behalte eine davon",
+        "desc_any": "Deckt 3 Karten aus ihrer Fraktion auf, aus den gewöhnlichen Karten und deinen limitierten Editionen (letztere sind 3-mal wahrscheinlicher); behalte eine davon"
       },
       "relancer": {
         "label": "Wiederholen X",

@@ -410,8 +410,8 @@
       },
       "renfort_royal": {
         "label": "Sélection Royale X",
-        "desc": "Révèle 3 de vos éditions limitées de coût X (≥30 requises ; sinon 3 communes {alignment}) ; gardez-en une.",
-        "desc_any": "Révèle 3 de vos éditions limitées (≥30 requises ; sinon 3 communes {alignment}) ; gardez-en une."
+        "desc": "Révèle 3 cartes de coût X de sa faction : communes, ou vos éditions limitées (3 fois plus probables) ; gardez-en une.",
+        "desc_any": "Révèle 3 cartes de sa faction : communes, ou vos éditions limitées (3 fois plus probables) ; gardez-en une."
       },
       "tresor": {
         "label": "Trésor X",
@@ -760,8 +760,8 @@
       },
       "renfort_royal": {
         "label": "Sélection Royale X",
-        "desc": "Révèle 3 de vos éditions limitées de coût X (≥30 requises ; sinon 3 communes {alignment}) ; gardez-en une",
-        "desc_any": "Révèle 3 de vos éditions limitées (≥30 requises ; sinon 3 communes {alignment}) ; gardez-en une"
+        "desc": "Révèle 3 cartes de coût X de sa faction : communes, ou vos éditions limitées (3 fois plus probables) ; gardez-en une",
+        "desc_any": "Révèle 3 cartes de sa faction : communes, ou vos éditions limitées (3 fois plus probables) ; gardez-en une"
       },
       "relancer": {
         "label": "Relancer X",

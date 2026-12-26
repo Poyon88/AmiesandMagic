@@ -410,8 +410,8 @@
       },
       "renfort_royal": {
         "label": "Royal Selection X",
-        "desc": "Reveal 3 of your limited editions with cost X (≥30 required; otherwise 3 {alignment} commons); keep one.",
-        "desc_any": "Reveals 3 of your limited editions (≥30 required; otherwise 3 {alignment} commons); keep one."
+        "desc": "Reveal 3 cards with cost X from its faction, among the commons and your limited editions (the latter are 3 times more likely); keep one.",
+        "desc_any": "Reveal 3 cards from its faction, among the commons and your limited editions (the latter are 3 times more likely); keep one."
       },
       "tresor": {
         "label": "Treasure X",
@@ -760,8 +760,8 @@
       },
       "renfort_royal": {
         "label": "Royal Selection X",
-        "desc": "Reveals 3 of your limited editions of cost X (≥30 required; otherwise 3 {alignment} commons); keep one",
-        "desc_any": "Reveals 3 of your limited editions (≥30 required; otherwise 3 {alignment} commons); keep one"
+        "desc": "Reveal 3 cards with cost X from its faction, among the commons and your limited editions (the latter are 3 times more likely); keep one",
+        "desc_any": "Reveal 3 cards from its faction, among the commons and your limited editions (the latter are 3 times more likely); keep one"
       },
       "relancer": {
         "label": "Recast X",

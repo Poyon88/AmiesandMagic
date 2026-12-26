@@ -1078,14 +1078,14 @@ export const ABILITIES: Record<string, AbilityDef> = {
   },
   renfort_royal: {
     id: "renfort_royal", label: "Sélection Royale X", symbol: "👑",
-    desc: "Révèle 3 de vos éditions limitées de coût X (≥30 requises ; sinon 3 communes {alignment}) ; gardez-en une.",
+    desc: "Révèle 3 cartes de coût X de sa faction : communes, ou vos éditions limitées (3 fois plus probables) ; gardez-en une.",
     applicable_to: ["creature", "spell"],
     creature: {
       cost: 14, costPerX: 5, se: 3.5, minTier: 3, scalable: true, zone: "Mixte",
-      desc: "Révèle 3 de vos éditions limitées de coût X (≥30 requises ; sinon 3 communes {alignment}) ; gardez-en une.",
+      desc: "Révèle 3 cartes de coût X de sa faction : communes, ou vos éditions limitées (3 fois plus probables) ; gardez-en une.",
     },
     spell: {
-      desc: "Révèle 3 de vos éditions limitées de coût X (≥30 requises ; sinon 3 communes {alignment}) ; gardez-en une",
+      desc: "Révèle 3 cartes de coût X de sa faction : communes, ou vos éditions limitées (3 fois plus probables) ; gardez-en une",
       params: ["amount"], needsTarget: false,
     },
   },
@@ -2565,8 +2565,8 @@ export const DESC_COUT_LIBRE: Readonly<Record<string, { creature?: string; spell
     spell: "Révèle 3 actions communes {alignment} ; ajoutez-en une en main",
   },
   renfort_royal: {
-    creature: "Révèle 3 de vos éditions limitées (≥30 requises ; sinon 3 communes {alignment}) ; gardez-en une.",
-    spell: "Révèle 3 de vos éditions limitées (≥30 requises ; sinon 3 communes {alignment}) ; gardez-en une",
+    creature: "Révèle 3 cartes de sa faction : communes, ou vos éditions limitées (3 fois plus probables) ; gardez-en une.",
+    spell: "Révèle 3 cartes de sa faction : communes, ou vos éditions limitées (3 fois plus probables) ; gardez-en une",
   },
   tresor: {
     creature: "Révèle 3 objets communs {alignment} ou neutres ; ajoutez-en un en main.",

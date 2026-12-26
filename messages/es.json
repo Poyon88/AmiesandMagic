@@ -410,8 +410,8 @@
       },
       "renfort_royal": {
         "label": "Selección Real X",
-        "desc": "Revela 3 de tus ediciones limitadas de coste X (se requieren ≥30; si no, 3 comunes {alignment}); conserva una.",
-        "desc_any": "Revela 3 de tus ediciones limitadas (≥30 requeridas; si no, 3 comunes {alignment}); conserva una."
+        "desc": "Revela 3 cartas de coste X de su facción, entre las comunes y tus ediciones limitadas (estas tienen 3 veces más probabilidades); conserva una.",
+        "desc_any": "Revela 3 cartas de su facción, entre las comunes y tus ediciones limitadas (estas tienen 3 veces más probabilidades); conserva una."
       },
       "tresor": {
         "label": "Tesoro X",
@@ -760,8 +760,8 @@
       },
       "renfort_royal": {
         "label": "Selección Real X",
-        "desc": "Revela 3 de tus ediciones limitadas de coste X (≥30 requeridas; si no, 3 comunes {alignment}); quédate con una",
-        "desc_any": "Revela 3 de tus ediciones limitadas (≥30 requeridas; si no, 3 comunes {alignment}); conserva una"
+        "desc": "Revela 3 cartas de coste X de su facción, entre las comunes y tus ediciones limitadas (estas tienen 3 veces más probabilidades); conserva una",
+        "desc_any": "Revela 3 cartas de su facción, entre las comunes y tus ediciones limitadas (estas tienen 3 veces más probabilidades); conserva una"
       },
       "relancer": {
         "label": "Relanzar X",

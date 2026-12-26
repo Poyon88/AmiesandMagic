@@ -410,8 +410,8 @@
       },
       "renfort_royal": {
         "label": "Selezione Reale X",
-        "desc": "Rivela 3 delle tue edizioni limitate di costo X (richieste ≥30; altrimenti 3 comuni {alignment}); tienine una.",
-        "desc_any": "Rivela 3 delle tue edizioni limitate (≥30 richieste; altrimenti 3 comuni {alignment}); tienine una."
+        "desc": "Rivela 3 carte di costo X della sua fazione, tra le comuni e le tue edizioni limitate (queste hanno 3 volte più probabilità); tienine una.",
+        "desc_any": "Rivela 3 carte della sua fazione, tra le comuni e le tue edizioni limitate (queste hanno 3 volte più probabilità); tienine una."
       },
       "tresor": {
         "label": "Tesoro X",
@@ -760,8 +760,8 @@
       },
       "renfort_royal": {
         "label": "Selezione Reale X",
-        "desc": "Rivela 3 delle vostre edizioni limitate di costo X (richieste ≥30; altrimenti 3 comuni {alignment}); tenetene una",
-        "desc_any": "Rivela 3 delle tue edizioni limitate (≥30 richieste; altrimenti 3 comuni {alignment}); tienine una"
+        "desc": "Rivela 3 carte di costo X della sua fazione, tra le comuni e le tue edizioni limitate (queste hanno 3 volte più probabilità); tienine una",
+        "desc_any": "Rivela 3 carte della sua fazione, tra le comuni e le tue edizioni limitate (queste hanno 3 volte più probabilità); tienine una"
       },
       "relancer": {
         "label": "Rilanciare X",
