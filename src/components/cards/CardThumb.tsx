@@ -111,7 +111,7 @@ function ThumbIcons({ card, scale: s, accent, isCreature }: { card: Card; scale:
           <span key={`cx-${i}`} style={cell(composedDisplayOrder(cap))}>
             <span style={{ position: "relative", display: "inline-flex", width: box, height: box, lineHeight: 0 }}>
               <KeywordIcon symbol={ic.symbol} size={box * 0.6} keyword={ic.keyword} fill mode={cmode} singulier={cap.singulier} light />
-              <ComposedMarker mode={cmode} size={box * 0.3} />
+              <ComposedMarker cap={cap} mode={cmode} size={box * 0.3} />
               {composedScope(cap) && <AllAlliesMarker size={box * 0.4} color={keywordModeColor(cmode)} label={scopeAriaLabel(composedScope(cap)!)} />}
               {composedSoi(cap) && <AllAlliesMarker letter="S" size={box * 0.4} color={keywordModeColor(cmode)} label={SOI_ARIA_FR} />}
             </span>

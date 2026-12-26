@@ -557,7 +557,7 @@ export default function CardVisual({ card, loading, compact = false, imageUrl, o
                 }}>
                   <span style={{ position: "relative", display: "inline-flex", lineHeight: 0 }}>
                     <span style={{ display: "inline-flex", lineHeight: 0 }}><KeywordIcon symbol={ic.symbol} keyword={ic.keyword} mode={cmode} singulier={cap.singulier} /></span>
-                    <ComposedMarker mode={cmode} size={8 * s} />
+                    <ComposedMarker cap={cap} mode={cmode} size={8 * s} />
                     {composedScope(cap) && <AllAlliesMarker size={7 * s} color="#fff" label={scopeAriaLabel(composedScope(cap)!)} />}
                     {composedSoi(cap) && <AllAlliesMarker letter="S" size={7 * s} color={"#fff"} label={SOI_ARIA_FR} />}
                   </span>
@@ -746,7 +746,7 @@ export default function CardVisual({ card, loading, compact = false, imageUrl, o
               const nm = composedKeywordName(cap);
               return (
                 <div key={`cxd_${i}`} style={{ order: composedDisplayOrder(cap), display: "flex", alignItems: "flex-start", gap: 7 * s }}>
-                  <span style={{ position: "relative", flexShrink: 0, display: "inline-flex" }}><span style={{ display: "inline-flex", lineHeight: 0 }}><KeywordIcon symbol={ic.symbol} size={18 * s} keyword={ic.keyword} mode={cmode} singulier={cap.singulier} /></span><ComposedMarker mode={cmode} size={9 * s} /></span>
+                  <span style={{ position: "relative", flexShrink: 0, display: "inline-flex" }}><span style={{ display: "inline-flex", lineHeight: 0 }}><KeywordIcon symbol={ic.symbol} size={18 * s} keyword={ic.keyword} mode={cmode} singulier={cap.singulier} /></span><ComposedMarker cap={cap} mode={cmode} size={9 * s} /></span>
                   <div>
                     {nm && <div style={{ fontSize: 14 * s, color: keywordModeColor(cmode) ?? "#fff", fontWeight: 700 }}>{nm}</div>}
                     <div style={{ fontSize: 12 * s, color: "#ddd", lineHeight: 1.4, fontFamily: "'Crimson Text',serif" }}>{describeComposedCap(cap, tokens)}</div>

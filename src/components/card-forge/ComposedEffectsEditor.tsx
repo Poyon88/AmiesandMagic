@@ -411,6 +411,15 @@ export default function ComposedEffectsEditor({
     effectKind: "immediate", abilityId: "_composed",
     composed: { content: "deal_damage", magnitude: { x: 1 }, target: { ...DEFAULT_TARGET } },
   }]);
+  // RACCOURCI « conférer une capacité à une alliée » : le don le plus courant,
+  // prérempli pour se lire sur l'icône seule (cf. donLisible — pas d'étincelle).
+  const addDon = () => onChange([...value, {
+    ...positionNouveau,
+    uid: `c_${Math.random().toString(36).slice(2, 9)}`,
+    trigger: pourToken ? triggers[0]?.v ?? "on_death" : "on_play",
+    effectKind: "immediate", abilityId: "_composed",
+    composed: { content: "grant_keyword", grantAbilityId: GRANTABLE[0]?.id, target: { entity: "unit", count: 1, side: "ally", location: "board", designation: "choice" } },
+  }]);
   const removeComposed = (idx: number) => onChange(value.filter((_, i) => i !== idx));
   const patchCap = (idx: number, p: Partial<Capability>) => onChange(value.map((c, i) => i === idx ? { ...c, ...p } : c));
   const patchEffect = (idx: number, p: Partial<ComposedEffect>) => onChange(value.map((c, i) => i === idx ? { ...c, composed: { ...(c.composed as ComposedEffect), ...p } } : c));
@@ -1360,6 +1369,12 @@ export default function ComposedEffectsEditor({
         </div>
       ) : !singleEffect && (
         <button onClick={addComposed} style={{ order: POWER_ORDER_LAST, marginTop: 4, padding: "5px 12px", borderRadius: 6, border: "1px dashed #b8a36a", background: "#fffdf6", color: "#8a6d3b", fontSize: 11, fontFamily: "'Cinzel',serif", cursor: "pointer" }}>{tr('add_composed_effect')}</button>
+      )}
+      {isUnit && !singleEffect && !unified && (
+        <button onClick={addDon} title="Ajoute un don à une unité alliée désignée : choisissez ensuite la capacité, ses valeurs, le déclencheur, ou « toutes les alliées »."
+          style={{ order: POWER_ORDER_LAST, marginTop: 4, marginLeft: 6, padding: "5px 12px", borderRadius: 6, border: "1px dashed #6a9bb8", background: "#f6fbff", color: "#3b6d8a", fontSize: 11, fontFamily: "'Cinzel',serif", cursor: "pointer" }}>
+          + Conférer une capacité à une alliée
+        </button>
       )}
     </div>
   );

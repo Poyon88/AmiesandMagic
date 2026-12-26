@@ -1060,7 +1060,7 @@ function HandCard({
                       <KeywordIcon symbol={ic.symbol} size={20} keyword={ic.keyword} mode={cmode} singulier={cap.singulier} />
                     )}
                     </span>
-                    <ComposedMarker mode={cmode} size={10} />
+                    <ComposedMarker cap={cap} mode={cmode} size={10} />
                     {composedScope(cap) && <AllAlliesMarker size={8} color={keywordModeColor(cmode)} label={scopeAriaLabel(composedScope(cap)!)} />}
                     {composedSoi(cap) && <AllAlliesMarker letter="S" size={8} color={keywordModeColor(cmode)} label={SOI_ARIA_FR} />}
                   </span>

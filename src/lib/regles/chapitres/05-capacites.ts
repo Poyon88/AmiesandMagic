@@ -23,6 +23,7 @@ export const capacites: Chapitre = {
 - **✦ effet composé** (étincelle en haut à droite) : l'effet est assemblé à partir d'un déclencheur, d'un contenu et d'une cible — par exemple « À la mort : inflige 2 dégâts à toutes les unités ennemies ». Son texte exact est dans la bulle de détail.
 - **« A »** (en bas à gauche) : au lieu d'une cible choisie, la capacité touche toutes les unités d'un camp (ou des deux). Sur une action, il signale une capacité conférée à toutes les unités alliées.
 - **« S »** : la capacité s'applique à l'unité qui la porte, et non à une autre unité.
+- **« C »** (en bas à gauche) : l'unité ne possède pas cette capacité, elle la **confère** à une unité alliée que vous désignez, au moment indiqué par la couleur de l'icône. Avec un « A », elle la confère à toutes vos unités. Ces dons simples n'ont pas d'étincelle.
 - **« / »** : deux effets séparés par une barre forment un choix — à la résolution, le joueur n'en joue qu'un.
 - **icône bicolore** (turquoise + couleur du déclencheur) : condition **Singulier**, voir le chapitre sur les decks.
 - **icône barrée d'un trait rouge** : capacité rendue muette par une Neutralisation adverse.

@@ -464,6 +464,18 @@ export function composedValueText(cap: Capability): string | null {
   if (cap.composed!.content === "buff" || cap.composed!.content === "usurpation" || cap.composed!.content === "debuff" || grantedXY) {
     return (m.x != null || m.y != null) ? `${m.x ?? 0}/${m.y ?? 0}` : null;
   }
+  // DON d'une capacité SANS valeur (Transcendance, Vol, Provocation…) : le X
+  // resté de la saisie ne veut rien dire. Le chiffre annonce alors le NOMBRE
+  // d'unités qui la reçoivent, et seulement s'il y en a plus d'une — une seule
+  // cible, toutes, ou la porteuse se lisent déjà sur la lettre.
+  if (cap.composed!.content === "grant_keyword" && cap.composed!.grantAbilityId !== GRANT_COMPOSED_ID) {
+    const id = cap.composed!.grantAbilityId;
+    const def = id ? ABILITIES[id] ?? Object.values(ABILITIES).find((a) => creatureEngineId(a) === id) : undefined;
+    if (def && !(def.creature?.scalable ?? false)) {
+      const n = cap.composed!.target?.count;
+      return typeof n === "number" && n > 1 ? xNumeral(n) : null;
+    }
+  }
   return (m.x != null && m.x > 0) ? xNumeral(m.x) : null;
 }
 

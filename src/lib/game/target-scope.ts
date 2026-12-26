@@ -256,6 +256,37 @@ export function composedSoi(cap: Pick<Capability, "composed"> | null | undefined
   return cap?.composed?.target?.entity === "self";
 }
 
+// ─── affichage : le DON qui se lit sur l'icône ─────────────────────────────
+
+/** Libellé lu par les lecteurs d'écran sur le « C ». */
+export const DON_CIBLE_ARIA_FR = "Conférée à une unité alliée";
+
+/** DON LISIBLE : effet composé « conférer une capacité » assez simple pour se
+ *  déduire de l'icône (la capacité donnée), de sa couleur (le déclencheur), de
+ *  sa valeur et d'une lettre — « C » une unité alliée désignée, « A » toutes
+ *  les unités alliées, « S » la porteuse. Il perd alors l'étincelle ✦ des
+ *  effets composés, qui dit « lisez le texte » (demande de l'auteur,
+ *  2026-12-26). Tout réglage que l'icône ne montre pas (don d'un effet composé,
+ *  déclencheur ou retard propres au don, filtre de cible, autre zone que le
+ *  plateau, tirage au hasard, plusieurs cibles, « OU », emblème, répétition)
+ *  garde l'étincelle. */
+export function donLisible(
+  cap: Pick<Capability, "composed" | "effectKind" | "alternative"> | null | undefined,
+): "cible" | "toutes" | "soi" | null {
+  const eff = cap?.composed;
+  if (!eff || eff.content !== "grant_keyword" || cap!.effectKind === "emblem" || cap!.alternative) return null;
+  if (!eff.grantAbilityId || eff.grantAbilityId === "_composed" || eff.grantCapability) return null;
+  if (eff.grantTrigger || eff.grantDelay || (eff.occurrences ?? 1) > 1) return null;
+  const t = eff.target;
+  if (!t) return null;
+  if (t.entity === "self") return "soi";
+  if (t.entity !== "unit" || t.side !== "ally" || t.location !== "board" || zonesDeCible(t).length > 1) return null;
+  if (t.maxCost != null || t.cardKind || t.keywordId) return null;
+  if (t.membership && Object.values(t.membership).some((l) => (l?.length ?? 0) > 0)) return null;
+  if (t.count === "all") return "toutes";
+  return t.count === 1 && t.designation === "choice" ? "cible" : null;
+}
+
 /** Libellé lu par les lecteurs d'écran sur le « A ». */
 export function scopeAriaLabel(scope: TargetScope, id?: string): string {
   const l = id && PORTEE_JOUEURS.has(id) ? "les deux joueurs" : TARGET_SCOPE_FR[scope];

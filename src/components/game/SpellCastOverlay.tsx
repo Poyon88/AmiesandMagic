@@ -454,7 +454,7 @@ export default function SpellCastOverlay({ event, onComplete }: SpellCastOverlay
                         <div key={`cx_${i}`} style={{ order: composedDisplayOrder(cap), display: "flex", alignItems: "flex-start", gap: 6 }}>
                           <span style={{ position: "relative", flexShrink: 0, display: "inline-flex", lineHeight: 0 }}>
                             <KeywordIcon symbol={ic.symbol} size={16} keyword={ic.keyword} mode={cmode} singulier={cap.singulier} />
-                            <ComposedMarker mode={cmode} size={8} />
+                            <ComposedMarker cap={cap} mode={cmode} size={8} />
                           </span>
                           <div>
                             {nm && <div style={{ fontSize: "0.8rem", color: keywordModeColor(cmode) ?? accentColor, fontWeight: 700, textShadow: "0 1px 2px rgba(0,0,0,0.9)" }}>{nm}{badge ? <span style={{ color: badge.color }}> ({badge.label})</span> : null}</div>}

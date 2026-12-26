@@ -586,7 +586,7 @@ export default function GameCard({
                     <KeywordIcon symbol={ic.symbol} size={22 * icoS} keyword={ic.keyword} mode={cmode} singulier={cap.singulier} />
                   )}
                   </span>
-                  <ComposedMarker mode={cmode} size={11 * icoS} />
+                  <ComposedMarker cap={cap} mode={cmode} size={11 * icoS} />
                   {composedScope(cap) && <AllAlliesMarker size={13 * icoS} color={keywordModeColor(cmode)} label={scopeAriaLabel(composedScope(cap)!)} />}
                   {composedSoi(cap) && <AllAlliesMarker letter="S" size={13 * icoS} color={keywordModeColor(cmode)} label={SOI_ARIA_FR} />}
                 </span>
@@ -760,7 +760,7 @@ export default function GameCard({
               const nm = vocab.composedName(cap);
               return (
                 <div key={`cxd-${i}`} style={{ order: composedDisplayOrder(cap), display: "flex", alignItems: "flex-start", gap: 7 * s }}>
-                  <span style={{ position: "relative", flexShrink: 0, display: "inline-flex", lineHeight: 0 }}><span style={{ display: "inline-flex", lineHeight: 0 }}><KeywordIcon symbol={ic.symbol} size={18 * s} keyword={ic.keyword} mode={cmode} singulier={cap.singulier} /></span><ComposedMarker mode={cmode} size={9 * s} /></span>
+                  <span style={{ position: "relative", flexShrink: 0, display: "inline-flex", lineHeight: 0 }}><span style={{ display: "inline-flex", lineHeight: 0 }}><KeywordIcon symbol={ic.symbol} size={18 * s} keyword={ic.keyword} mode={cmode} singulier={cap.singulier} /></span><ComposedMarker cap={cap} mode={cmode} size={9 * s} /></span>
                   <div>
                     {nm && <div style={{ fontSize: 14 * so, color: keywordModeColor(cmode) ?? "#fff", fontWeight: 700 }}>{nm}{(() => { const d = vocab.composedBadge(cap); return d ? <span style={{ color: d.color }}> ({d.label})</span> : null; })()}</div>}
                     <div style={{ fontSize: 12 * so, color: "#ddd", lineHeight: 1.4, fontFamily: "'Crimson Text',serif" }}>{vocab.composedDesc(cap, effectiveTokens)}</div>
