@@ -327,6 +327,8 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
   // défaut dérivé du coût en mana, qui vaut 0 pour un jeton.
   const [tokenXValues, setTokenXValues] = useState<Record<string, number>>({});
   const [tokenYValues, setTokenYValues] = useState<Record<string, number>>({});
+  // Positionnement d'un jeton : la place exigée, par libellé (absent = gauche).
+  const [tokenPositions, setTokenPositions] = useState<Record<string, Position>>({});
   /** Déclencheur par LIBELLÉ forge. Obligatoire pour les capacités curées :
    *  sans lui elles resteraient « à l'invocation », le seul mode qui ne parte
    *  jamais sur un jeton. */
@@ -2457,6 +2459,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
         // quelle, et les six libellés à champ dédié sont recopiés dans `extras`
         // juste en dessous (le constructeur les y lit encore).
         yValues: tokenYValues,
+        positions: tokenPositions,
         modes: tokenModes,
         extras: {
           afY: tokenYValues["Affaiblissement -X/-Y"],
@@ -2496,7 +2499,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
       });
       await readApiResponse(res, tf('server_error'));
       setTokenRace(""); setTokenFaction(""); setTokenClan(""); setTokenName(""); setTokenKeywords([]);
-      setTokenXValues({}); setTokenYValues({}); setTokenModes({}); setTokenComposed([]);
+      setTokenXValues({}); setTokenYValues({}); setTokenPositions({}); setTokenModes({}); setTokenComposed([]);
       setTokenAttack(1); setTokenHealth(1);
       setTokenImageBase64(null); setTokenImageMime(null);
       setTokenImagePreview(null); setTokenEditId(null); setTokenPrompt("");
@@ -2507,7 +2510,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
     } finally {
       setTokenSaving(false);
     }
-  }, [tokenRace, tokenFaction, tokenClan, tokenName, tokenAttack, tokenHealth, tokenKeywords, tokenXValues, tokenYValues, tokenModes, tokenComposed, tokenImageBase64, tokenImageMime, tokenEditId, loadTokenTemplates]);
+  }, [tokenRace, tokenFaction, tokenClan, tokenName, tokenAttack, tokenHealth, tokenKeywords, tokenXValues, tokenYValues, tokenPositions, tokenModes, tokenComposed, tokenImageBase64, tokenImageMime, tokenEditId, loadTokenTemplates]);
 
   const deleteTokenTemplate = useCallback(async (id: number) => {
     try {
@@ -5437,6 +5440,15 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                             }}
                           />
                         )}
+                        {/* Positionnement : la place exigée, comme sur une carte. */}
+                        {active && FORGE_TO_GAME_KEYWORD[kwName] === "positionnement" && (
+                          <span style={{ marginLeft: 4 }}>
+                            <PositionButtons
+                              value={positionValide(tokenPositions[kwName])}
+                              onChange={(v) => setTokenPositions(prev => ({ ...prev, [kwName]: v }))}
+                            />
+                          </span>
+                        )}
                         {/* Déclencheur — mêmes symboles et mêmes couleurs que le
                             picker des cartes, moins ⚡ « à l'invocation » qui ne
                             part pas sur un jeton. L'ensemble autorisé vient de
@@ -5646,13 +5658,15 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                             {
                               const xs: Record<string, number> = {}; const ys: Record<string, number> = {};
                               const ms: Record<string, KeywordMode> = {};
+                              const ps: Record<string, Position> = {};
                               for (const inst of t.keyword_instances ?? []) {
                                 const label = GAME_TO_FORGE_KEYWORD[inst.id] ?? inst.id;
                                 if (inst.x != null) xs[label] = inst.x;
                                 if (inst.y != null) ys[label] = inst.y;
                                 if (inst.mode) ms[label] = inst.mode;
+                                if (inst.position) ps[label] = positionValide(inst.position);
                               }
-                              setTokenXValues(xs); setTokenYValues(ys); setTokenModes(ms);
+                              setTokenXValues(xs); setTokenYValues(ys); setTokenModes(ms); setTokenPositions(ps);
                             }
                             // Effets composés : seuls ceux qui en portent un.
                             // Les capacités dérivées des mots-clés ont déjà leur
