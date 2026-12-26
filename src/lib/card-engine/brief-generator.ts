@@ -262,9 +262,21 @@ export function planBatch(brief: CardBrief, rng: Rng): BatchPlan {
     });
   }
 
+  // Remplissage de brouillons vides : la carte i EST le brouillon i — son
+  // type, son coût et sa race ne se tirent pas.
+  const emplacements = brief.modele?.emplacements;
+  if (emplacements) {
+    cards.forEach((c, i) => {
+      const e = emplacements[i];
+      if (!e) return;
+      Object.assign(c, { type: e.type, mana: e.mana, race: e.race, clan: brief.clans[0] ?? c.clan });
+      if (e.type !== "Unité") c.gender = "neutre";
+    });
+  }
+
   // Modèle d'un clan : la répartition de SES races (quota exact, par type),
   // la race la plus rare servie d'abord, aux coûts où le clan la joue.
-  const racesModele = brief.modele?.races;
+  const racesModele = emplacements ? undefined : brief.modele?.races;
   if (racesModele) {
     const proche = (r: string, mana: number) => [0, 1, 2].reduce((s, d) =>
       s + ((racesModele[r][String(mana - d)] ?? 0) + (d ? racesModele[r][String(mana + d)] ?? 0 : 0)) / (1 + 2 * d), 0);

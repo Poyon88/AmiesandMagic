@@ -12,6 +12,10 @@
 //     clan (≥ 90 % de femmes) ; la part « neutre » d'une race est conservée ;
 //   - clan trop peu doté (moins de 30 cartes à capacités) : pas de modèle de
 //     capacités, le profil de clan de la forge décide seul.
+//
+// REMPLIR LES BROUILLONS VIDES (`briefDeRemplissage`) : mêmes règles de
+// capacités, mais une carte du lot par brouillon existant — type, coût et race
+// sont ceux du brouillon ; nom, image et ambiance ne passent pas par ici.
 import { CURATED_KEYWORD_MODES } from "./constants";
 import { capaciteCompatible, labelUnite } from "./brief-generator";
 import { RECETTES } from "./composed-generator";
@@ -30,6 +34,7 @@ const SEUIL_PAR_TYPE = 8;
 export const GENRE_PAR_DEFAUT = { M: 70, F: 30 };
 
 export interface CarteDuClan {
+  id?: number;
   card_type: string;
   mana_cost: number;
   rarity: string | null;
@@ -79,15 +84,8 @@ export interface ResumeComplement {
   nonGenerables: string[];
 }
 
-/** Brief qui comble les cases manquantes d'un type, ou null s'il n'en manque pas. */
-export function briefDeComplement(
-  p: { faction: string; clan: string; setId: number; type: BriefType; cartes: readonly CarteDuClan[] },
-): { brief: CardBrief; resume: ResumeComplement } | null {
-  const { cartes, type } = p;
-  const manaCurve = casesManquantes(cartes, type);
-  const aCreer = Object.values(manaCurve).reduce((s, v) => s + v, 0);
-  if (!aCreer) return null;
-
+/** Ce que le clan joue déjà pour un type : proportions à reprendre et signatures à éviter. */
+function modeleDuClan(cartes: readonly CarteDuClan[], type: BriefType) {
   const vivantes = cartes.filter(vivante);
   const duType = vivantes.filter((c) => TYPE_DE[c.card_type] === type);
   const doteesDuType = duType.filter(dotee);
@@ -167,6 +165,19 @@ export function briefDeComplement(
     modele.costs = costs;
   }
 
+  return { modele, abilities, dotees, doteesDuType: doteesDuType.length, modeleCapacites, nonGenerables: [...nonGenerables].sort() };
+}
+
+/** Brief qui comble les cases manquantes d'un type, ou null s'il n'en manque pas. */
+export function briefDeComplement(
+  p: { faction: string; clan: string; setId: number; type: BriefType; cartes: readonly CarteDuClan[] },
+): { brief: CardBrief; resume: ResumeComplement } | null {
+  const { cartes, type } = p;
+  const manaCurve = casesManquantes(cartes, type);
+  const aCreer = Object.values(manaCurve).reduce((s, v) => s + v, 0);
+  if (!aCreer) return null;
+  const { modele, abilities, ...compte } = modeleDuClan(cartes, type);
+
   const brief: CardBrief = {
     ...emptyBrief(),
     title: `Compléter ${p.clan} — ${type === "Unité" ? "Unités" : "Actions"}`,
@@ -182,5 +193,39 @@ export function briefDeComplement(
     gender: { M: GENRE_PAR_DEFAUT.M, F: GENRE_PAR_DEFAUT.F, O: 0 },
     ...(Object.keys(modele).length ? { modele } : {}),
   };
-  return { brief, resume: { type, aCreer, dotees, doteesDuType: doteesDuType.length, modeleCapacites, nonGenerables: [...nonGenerables].sort() } };
+  return { brief, resume: { type, aCreer, ...compte } };
+}
+
+/** Brouillon VIDE : en Brouillon, sans aucune capacité, Commune d'un coût de 1 à 10. */
+export const estBrouillonVide = (c: CarteDuClan) =>
+  c.status === "draft" && !dotee(c) && c.rarity === "Commune" && !!TYPE_DE[c.card_type] && c.mana_cost >= 1 && c.mana_cost <= 10;
+
+/** Brief qui donne des capacités aux brouillons vides d'un type : la carte i
+ *  du lot est le brouillon `vides[i]`. Null s'il n'y en a aucun. */
+export function briefDeRemplissage(
+  p: { faction: string; clan: string; type: BriefType; cartes: readonly CarteDuClan[] },
+): { brief: CardBrief; resume: ResumeComplement; vides: CarteDuClan[] } | null {
+  const { cartes, type } = p;
+  const vides = cartes.filter((c) => estBrouillonVide(c) && TYPE_DE[c.card_type] === type)
+    .sort((a, b) => a.mana_cost - b.mana_cost || (a.id ?? 0) - (b.id ?? 0));
+  if (!vides.length) return null;
+  const { modele, abilities, ...compte } = modeleDuClan(cartes, type);
+  // Race et genre sont ceux des brouillons : les proportions du clan n'y jouent pas.
+  delete modele.races; delete modele.genres;
+  modele.emplacements = vides.map((c) => ({ type, mana: c.mana_cost, race: c.race }));
+  const manaCurve: Record<string, number> = {};
+  for (const c of vides) plus(manaCurve, String(c.mana_cost));
+  const brief: CardBrief = {
+    ...emptyBrief(),
+    title: `Remplir ${p.clan} — ${type === "Unité" ? "Unités" : "Actions"}`,
+    count: vides.length,
+    faction: p.faction,
+    clans: [p.clan],
+    types: { [type]: 1 },
+    rarities: { Commune: 1 },
+    manaCurve,
+    abilities,
+    modele,
+  };
+  return { brief, resume: { type, aCreer: vides.length, ...compte }, vides };
 }

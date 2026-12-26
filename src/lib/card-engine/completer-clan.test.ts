@@ -1,7 +1,8 @@
 // Compléter un clan : le brief calculé depuis les cartes existantes, et le
 // tirage qui en respecte les proportions.
 import { describe, expect, it } from "vitest";
-import { briefDeComplement, casesManquantes, CIBLE_COMMUNES, type CarteDuClan } from "./completer-clan";
+import { briefDeComplement, briefDeRemplissage, casesManquantes, CIBLE_COMMUNES, type CarteDuClan } from "./completer-clan";
+import { echanger, estMorte, reaffecter, signatureDe, tirerRemplissage, tiragesPermis } from "@/lib/card-forge/remplir-brouillons";
 import { planBatch, seededRng } from "./brief-generator";
 import { sanitizeBrief, signatureMecanique } from "./brief";
 
@@ -118,5 +119,65 @@ describe("brief de complément", () => {
     expect(b.brief.abilities).toEqual([]);
     expect(b.brief.modele?.composed).toBeUndefined();
     expect(b.brief.modele?.races).toBeDefined(); // les races, elles, se lisent sur les brouillons
+  });
+});
+
+describe("remplir les brouillons vides", () => {
+  const dotees: CarteDuClan[] = [
+    ...Array.from({ length: 30 }, (_, i) => carte({ id: 100 + i, mana_cost: 1 + (i % 3) })),
+    ...Array.from({ length: 10 }, (_, i) => carte({ id: 200 + i, mana_cost: 3, capabilities: [{ abilityId: "impact", trigger: "on_death" }] })),
+  ];
+  // 12 brouillons vides, deux races, donnés dans le désordre ; une Rare vide et un brouillon doté n'en sont pas.
+  const vides = Array.from({ length: 12 }, (_, i) => carte({ id: 500 - i, status: "draft", capabilities: [], mana_cost: 2 + (i % 4), race: i % 3 ? "Humains" : "Esprits", gender: null }));
+  const cartes = [...dotees, ...vides, carte({ id: 900, status: "draft", capabilities: [], rarity: "Rare" }), carte({ id: 901, status: "draft" })];
+  const r = briefDeRemplissage({ ...base, type: "Unité", cartes })!;
+
+  it("une carte du lot par brouillon vide, à son coût et à sa race", () => {
+    expect(r.vides.map((v) => v.id).sort()).toEqual(vides.map((v) => v.id).sort());
+    expect(r.brief.count).toBe(12);
+    for (const seed of [1, 2, 3]) {
+      const { plan, cartes: lot } = tirerRemplissage(r.brief, seed);
+      expect(plan.cards).toHaveLength(12);
+      lot.forEach((b, i) => {
+        expect([b.plan.type, b.plan.mana, b.plan.race]).toEqual(["Unité", r.vides[i].mana_cost, r.vides[i].race]);
+        expect(estMorte(b)).toBe(false);
+      });
+      const sigs = lot.map(signatureDe);
+      expect(new Set(sigs).size).toBe(sigs.length);
+      expect(sigs.filter((x) => r.brief.modele!.signatures!.includes(x))).toEqual([]);
+    }
+  });
+
+  it("le modèle survit à l'assainissement du brief", () => {
+    expect(sanitizeBrief(r.brief).brief.modele?.emplacements).toEqual(r.brief.modele!.emplacements);
+  });
+
+  it("aucun brouillon vide : pas de brief", () => {
+    expect(briefDeRemplissage({ ...base, type: "Action", cartes })).toBeNull();
+  });
+
+  it("réaffectation : une permutation à coût égal passe, coût et race restent ceux du brouillon", () => {
+    const { cartes: lot } = tirerRemplissage(r.brief, 1);
+    const i = lot.findIndex((_, k) => tiragesPermis(lot, k).length > 1);
+    const j = tiragesPermis(lot, i).find((k) => k !== i)!;
+    expect(lot[j].plan.mana).toBe(lot[i].plan.mana);
+    const res = reaffecter(lot, { [i]: j, [j]: i }, r.brief.modele!.signatures!);
+    res.cartes.forEach((b, k) => expect([b.plan.mana, b.plan.race]).toEqual([lot[k].plan.mana, lot[k].plan.race]));
+    if (!res.refuses.length) expect(res.cartes[i].plan.abilities).toEqual(lot[j].plan.abilities);
+    const sigs = res.cartes.map(signatureDe);
+    expect(new Set(sigs).size).toBe(sigs.length);
+  });
+
+  it("réaffectation invalide (coûts différents, tirage pris deux fois) : rien ne bouge", () => {
+    const { cartes: lot } = tirerRemplissage(r.brief, 1);
+    const autre = lot.findIndex((b) => b.plan.mana !== lot[0].plan.mana);
+    expect(reaffecter(lot, { 0: autre }, []).cartes).toEqual(lot);
+  });
+
+  it("échange inconnu : ignoré", () => {
+    const { cartes: lot } = tirerRemplissage(r.brief, 1);
+    const res = echanger(lot, { 0: { de: "inconnue", vers: "vol" } }, []);
+    expect(res.faits).toEqual([]);
+    expect(res.cartes).toEqual(lot);
   });
 });

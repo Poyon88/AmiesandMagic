@@ -57,6 +57,9 @@ export interface BriefModele {
    *  clan. Présent (même vide) ⇒ deux cartes du lot de même type et de même
    *  coût ne portent jamais les mêmes capacités, ni celles d'une carte du clan. */
   signatures?: string[];
+  /** REMPLISSAGE de brouillons vides : une carte du lot par brouillon, dans cet
+   *  ordre, au type, au coût et à la race DU brouillon (rien n'est retiré). */
+  emplacements?: { type: BriefType; mana: number; race: string | null }[];
 }
 
 /** Signature mécanique d'une carte : type, coût, capacités (sans leurs
@@ -154,6 +157,11 @@ function sanitizeModele(brut: unknown): BriefModele | null {
   const c = obj(m.composed);
   if (m.composed && typeof m.composed === "object") {
     out.composed = { part: clamp(num(c.part), 0, 1), contenus: poids(c.contenus), declencheurs: poids(c.declencheurs) };
+  }
+  if (Array.isArray(m.emplacements)) {
+    out.emplacements = m.emplacements.slice(0, BRIEF_MAX_CARDS).map(obj)
+      .filter((e) => (e.type === "Unité" || e.type === "Action") && /^(?:[1-9]|10)$/.test(String(e.mana)))
+      .map((e) => ({ type: e.type as BriefType, mana: Number(e.mana), race: typeof e.race === "string" && connues.has(e.race) ? e.race : null }));
   }
   if (Array.isArray(m.signatures)) out.signatures = m.signatures.filter((x): x is string => typeof x === "string").slice(0, 2000).map((x) => x.slice(0, 200));
   return Object.keys(out).length ? out : null;
