@@ -10,7 +10,7 @@
 // La décision est une fonction de (information publique, graine) : c'est ce que
 // vérifie le test de non-ingérence.
 import { candidateActions, seededRand } from "@/lib/sim/random-bot";
-import { POIDS_DEFAUT, classerAvecSuite, decideur, depenseOpportune, evaluer, noterCoup, noterPrudemment, type Poids } from "@/lib/sim/heuristic-bot";
+import { POIDS_DEFAUT, classerAvecSuite, decideur, depenseOpportune, evaluer, noterCoup, noterEnDeux, noterPrudemment, type Poids } from "@/lib/sim/heuristic-bot";
 import type { GameAction, GameState } from "@/lib/game/types";
 import { vueDuBot } from "./vue-du-bot";
 
@@ -113,7 +113,9 @@ export function coupsSolo(state: GameState, botId: string, graine: number, optio
       }
       return n > 0 ? somme / n : null;
     };
-    const ordre = classerAvecSuite(state, botId, notes.map((x) => ({ a: x.a, v: x.gain })), repli, w, variantes, noter, 0);
+    const ordre = classerAvecSuite(state, botId, notes.map((x) => ({ a: x.a, v: x.gain })), repli, w, variantes, noter, 0,
+      // En deux coups, sur la première vue, ramené en GAIN comme les notes.
+      (a) => { const v = noterEnDeux(vues[0], a, botId, rand, w, variantes); return v === null ? null : v - ici[0]; });
     // Temps écoulé : un coup utile à un coup d'avance qui n'a pas pu être rejoué
     // n'est pas sacrifié — il passe devant la fin de tour, comme sans anticipation.
     const laisses = coupe ? notes.filter((x) => !rejoues.has(x.a) && x.gain > 0.01).map((x) => x.a) : [];

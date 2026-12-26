@@ -371,6 +371,27 @@ export function noterCoup(state: GameState, a: GameAction, moi: string, rand: Ra
   return v;
 }
 
+/** Meilleure position atteignable en DEUX coups commençant par `a` : `a`, puis
+ *  le meilleur coup qu'il laisse. `null` si `a` est refusé ou rend la main
+ *  (tour fini, choix en attente). Sert à repérer un coup de PRÉPARATION, sans
+ *  valeur seul : le pouvoir qui met en main l'unité qu'un Entrainement va
+ *  renforcer, l'attaque perdue d'avance qui arme un Instinct de meute. */
+export function noterEnDeux(state: GameState, a: GameAction, moi: string, rand: Rand, w: Poids = POIDS_DEFAUT, variantes = 6): number | null {
+  let s: GameState;
+  try { s = applyAction(state, a); } catch { return null; }
+  if (s === state || s.winner) return null;
+  if (s.onAttackWave) s.onAttackWave = undefined;
+  if (s.phase !== "playing" || s.pendingTriggers?.length || s.players[s.currentPlayerIndex].id !== moi) return null;
+  let meilleur: number | null = null;
+  for (const b of candidateActions(s, rand, variantes)) {
+    if (b.type === "end_turn" || b.type === "auto_resolve_pending_triggers") continue;
+    if (!depenseOpportune(s, b, w)) continue;
+    const v = noterCoup(s, b, moi, rand, w, variantes);
+    if (v !== null && (meilleur === null || v > meilleur)) meilleur = v;
+  }
+  return meilleur;
+}
+
 /** Garde-fou d'une suite simulée : un tour et demi ne demande jamais autant de coups. */
 const MAX_COUPS_SUITE = 60;
 
@@ -436,6 +457,9 @@ export function classerAvecSuite(
   // Note de la position actuelle à un coup d'avance : départage un coup dont la
   // suite vaut exactement celle de la fin de tour.
   ici = -Infinity,
+  // Note en deux coups (`noterEnDeux`), dans la même unité que `notes[].v` :
+  // elle décide QUELS coups sont rejoués jusqu'au bout, pas lequel est joué.
+  enDeux?: (a: GameAction) => number | null,
 ): GameAction[] {
   const doitChoisir = !!state.pendingTriggers?.length;
   const base = !doitChoisir && repli ? noter(repli) : null;
@@ -447,8 +471,20 @@ export function classerAvecSuite(
   const bon = (c: { v: number; suite: number }) => c.suite > seuil || (base !== null && Math.abs(c.suite - base) <= 0.01 && c.v > ici + 0.01);
   // Deux paquets au plus : si rien ne bat la fin de tour dans le premier, on
   // regarde le suivant avant de renoncer.
-  for (let debut = 0; debut < Math.min(notes.length, 2 * paquet); debut += paquet) {
-    for (const n of notes.slice(debut, debut + paquet)) {
+  // Le premier paquet reçoit aussi le meilleur coup de chaque GENRE absent
+  // (pouvoir de héros, pose, attaque…) : un coup de préparation — le pouvoir
+  // qui met en main l'unité que l'Entrainement va renforcer — est mal classé à
+  // un coup d'avance, et n'était donc jamais rejoué jusqu'au bout.
+  if (enDeux) {
+    const cle = new Map(notes.map((n) => [n, Math.max(n.v, enDeux(n.a) ?? -Infinity)]));
+    notes = [...notes].sort((x, y) => cle.get(y)! - cle.get(x)!);
+  }
+  const tete = notes.slice(0, paquet);
+  const genres = new Set(tete.map((n) => n.a.type));
+  const invites = notes.slice(paquet).filter((n) => !genres.has(n.a.type) && !!genres.add(n.a.type));
+  const reste = notes.slice(paquet).filter((n) => !invites.includes(n));
+  for (const lot of [[...tete, ...invites], reste.slice(0, paquet)]) {
+    for (const n of lot) {
       const suite = noter(n.a);
       if (suite !== null) creuses.push({ ...n, suite });
     }
@@ -485,7 +521,7 @@ export function coupsHeuristiques(state: GameState, rand: Rand, w: Poids = POIDS
     notes.push({ a, v });
   }
   notes.sort((x, y) => y.v - x.v);
-  if (w.anticipation > 0 && state.phase === "playing" && notes.length) return classerAvecSuite(state, moi, notes, repli, w, variantes, undefined, ici);
+  if (w.anticipation > 0 && state.phase === "playing" && notes.length) return classerAvecSuite(state, moi, notes, repli, w, variantes, undefined, ici, (a) => noterEnDeux(state, a, moi, rand, w, variantes));
   const utiles = notes.filter((n) => n.v > ici + 0.01).map((n) => n.a);
   const reste = notes.filter((n) => n.v <= ici + 0.01).map((n) => n.a);
   // Un déclencheur en attente DOIT être résolu : on y prend le meilleur choix,
