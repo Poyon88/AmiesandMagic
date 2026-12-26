@@ -552,7 +552,7 @@ export const PRECISIONS: Precision[] = [
       "Le bonus n'est accordé que si toutes les unités de votre terrain ont un coût de même parité (pair ou impair) que la carte qui déclenche Discipline ; une seule unité de l'autre parité suffit à l'empêcher.",
       "Le terrain adverse n'entre jamais dans le calcul.",
       "Un coût de 0 est pair.",
-      "C'est le coût réel qui compte, réductions comprises, et non le coût imprimé : la parité d'une unité déjà en jeu peut donc changer sans qu'elle bouge.",
+      "C'est le coût affiché qui compte : pour une unité en jeu, celui que montre sa carte sur le terrain, même si elle a été jouée moins cher grâce à une réduction ; pour une action, celui qu'elle affichait en main au moment où vous l'avez jouée.",
       "L'unité qui porte Discipline compte dans son propre terrain : arrivée seule en jeu, elle est disciplinée.",
       "Le bonus obtenu est définitif : il reste acquis même si votre terrain se dépareille ensuite.",
       "Sur une action, c'est la parité du coût de l'action qui compte, pas celle de la cible ; la cible doit être une de vos unités, une unité ennemie n'est jamais renforcée.",

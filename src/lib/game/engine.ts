@@ -6658,13 +6658,12 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
     // son propre coût entre donc dans le test — une Discipline qui arrive seule
     // en jeu est disciplinée.
     //
-    // On réutilise `manaCost`, le coût que playCard vient de calculer et de
-    // faire payer, plutôt que de le recalculer : c'est LE coût réel de ce
-    // déclenchement, et il couvre au passage l'entrée depuis le cimetière
-    // (Seconde vie), où les réductions de main ne s'appliquent pas.
+    // Sa parité se lit sur le coût qu'elle AFFICHE maintenant qu'elle est en
+    // jeu (celui de sa carte), pas sur ce qui vient d'être payé : jouée avec
+    // une remise, elle montre son coût plein comme ses voisines.
     if (hasKwOnPlay(cardInstance, "discipline")) bonusOuReport("discipline", () => {
       const { x, y } = disciplineValues(cardInstance, undefined);
-      if (boardIsDisciplined(player, manaCost)) bonusOnPlay(cardInstance, "discipline", x, y, action.targetInstanceId, player, opponent);
+      if (boardIsDisciplined(player, coutVisibleSurPlateau(cardInstance))) bonusOnPlay(cardInstance, "discipline", x, y, action.targetInstanceId, player, opponent);
     });
 
     // Usurpation (invocation) : +X/+Y par carte adverse déjà jouée, au
@@ -8544,7 +8543,8 @@ function resolveSpellKeywords(
         break;
       }
       // Discipline (sort) : Renforcement de la cible SOUS CONDITION. La parité
-      // se lit sur le coût réellement payé (ctx.realManaCost) et sur le plateau
+      // se lit sur le coût que l'action affichait en main, celui qui vient
+      // d'être payé (ctx.realManaCost), et sur le plateau
       // du LANCEUR — jamais celui de l'adversaire.
       //
       // Ordre load-bearing : la condition est évaluée AVANT d'appliquer quoi que
@@ -12317,14 +12317,16 @@ function reporterAuPacte(creature: CardInstance, montant: number, controleur: Pl
 // vit ici, auprès de Renforcement, et non dans recalculateAuras.
 
 /** Le plateau de `owner` est-il « discipliné » vis-à-vis de `triggerCost` :
- *  tous les coûts RÉELS du moment y ont-ils la même parité que lui ?
+ *  tous les coûts qu'on y LIT ont-ils la même parité que lui ?
  *
- *  **Coût RÉEL et non imprimé** (arbitré avec l'auteur) : on passe par
- *  `effectiveManaCost`, la source unique du moteur, donc Concentration,
- *  Canalisation et Entraide comptent. Conséquence assumée : Entraide se
- *  recalcule sur le plateau COURANT, la parité d'une créature déjà en jeu peut
- *  donc basculer sans qu'elle bouge. C'est le sens de « au moment du
- *  déclenchement » — la condition ne se lit jamais à l'avance.
+ *  **Coût VISIBLE** (arbitrage de l'auteur, 2026-12-26, qui remplace le « coût
+ *  réel » d'août) : une unité en jeu compte pour le coût que le plateau
+ *  affiche, celui de sa carte. Une remise obtenue en main (Concentration…)
+ *  reste gravée sur l'instance sans plus rien montrer : la lire ici rendait la
+ *  condition invisible — un 6 affiché comptait pour 5, et un plateau tout pair
+ *  à l'écran passait pour dépareillé. Le déclencheur suit la même règle : une
+ *  unité se lit à son coût de plateau (`coutVisibleSurPlateau`), une action au
+ *  coût qu'elle affichait en main quand elle a été jouée.
  *
  *  Le porteur n'est pas exclu du plateau. C'est sans effet dans la quasi-
  *  totalité des cas (il partage sa propre parité par construction), mais ça
@@ -12336,7 +12338,13 @@ function reporterAuPacte(creature: CardInstance, montant: number, controleur: Pl
  *  à renforcer, la valeur de vérité ne décide de rien. */
 export function boardIsDisciplined(owner: PlayerState, triggerCost: number): boolean {
   const parite = triggerCost % 2;
-  return owner.board.every(c => effectiveManaCost(c, owner) % 2 === parite);
+  return owner.board.every(c => coutVisibleSurPlateau(c) % 2 === parite);
+}
+
+/** Coût qu'une unité AFFICHE une fois en jeu : celui de sa carte, sans les
+ *  remises de main. */
+export function coutVisibleSurPlateau(c: { card: Card }): number {
+  return c.card.mana_cost ?? 0;
 }
 
 /** +X/+Y de l'instance de Discipline portée par `source`, repli sur les valeurs
@@ -12616,7 +12624,7 @@ function resolveCuratedKeywordEffect(
     case "discipline": {
       // Mort / attaque / tap / retour / fin de tour / pioche / PV bas : même
       // buff que Renforcement, mais seulement si le plateau du contrôleur est
-      // discipliné au coût RÉEL de la source, lu à cet instant précis.
+      // discipliné au coût VISIBLE de la source, lu à cet instant précis.
       //
       // En mode « mort » la source a déjà quitté le plateau : son coût ne
       // participe donc plus au test, et le gain part avec elle. Ce n'est pas un
@@ -12627,7 +12635,7 @@ function resolveCuratedKeywordEffect(
       // X/Y voyagent dans le déclencheur (instance synthétique), et la parité
       // est relue au moment du choix.
       const v = disciplineValues(source, inst?.mode);
-      if (boardIsDisciplined(owner, effectiveManaCost(source, owner))) {
+      if (boardIsDisciplined(owner, coutVisibleSurPlateau(source))) {
         bonusHorsEntree(kw, source, owner, opponent, targetInstanceId, inst, inst?.x ?? v.x, inst?.y ?? v.y);
       }
       return;

@@ -14,7 +14,7 @@
 import type { Card, GameState, PlayerState } from "./types";
 import { getCapabilities } from "./capability-adapter";
 import { SEUIL_DECK_THRESHOLD } from "./constants";
-import { FORCE_ANCETRES_GRAVEYARD_THRESHOLD, boardHasChanter, boardIsDisciplined, effectiveManaCost, positionExigee, tempoConditionMet } from "./engine";
+import { FORCE_ANCETRES_GRAVEYARD_THRESHOLD, boardHasChanter, boardIsDisciplined, coutVisibleSurPlateau, effectiveManaCost, positionExigee, tempoConditionMet } from "./engine";
 import { tientPosition } from "./position";
 
 export interface ThresholdGlow {
@@ -107,10 +107,11 @@ function conditionMet(
     // même chose que le moteur (cf. recalculateAuras).
     case "purete":
       return owner.graveyard.length === 0;
-    // Prédicat du moteur, réutilisé tel quel — coût RÉEL des deux côtés de la
-    // comparaison, exactement comme au déclenchement (cf. boardIsDisciplined).
+    // Prédicat du moteur, réutilisé tel quel — coûts VISIBLES, comme au
+    // déclenchement (cf. boardIsDisciplined) : une unité se lira à son coût de
+    // plateau, une action au coût qu'elle affiche en main.
     case "discipline":
-      return boardIsDisciplined(owner, effectiveManaCost({ card, manaCostReduction }, owner));
+      return boardIsDisciplined(owner, card.card_type === "spell" ? effectiveManaCost({ card, manaCostReduction }, owner) : coutVisibleSurPlateau({ card }));
     // Prédicats du moteur, réutilisés tels quels : le compteur du tour, lu avant
     // que la carte considérée soit jouée — exactement ce que fera `playCard`.
     case "lune":

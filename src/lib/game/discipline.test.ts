@@ -91,37 +91,40 @@ describe("le prédicat de parité", () => {
   });
 });
 
-describe("le coût lu est le coût RÉEL, pas le coût imprimé", () => {
-  it("Concentration déplace la parité d'une créature du plateau", () => {
-    // Coût imprimé 3 (impair), remise de 1 gravée sur l'instance ⇒ coût réel 2
-    // (pair). Avec le coût imprimé, un plateau pair serait rompu ; avec le coût
-    // réel, il tient. C'est LE test qui distingue les deux lectures.
+describe("le coût lu est celui que le plateau AFFICHE", () => {
+  it("une remise obtenue en main ne déplace pas la parité d'une unité en jeu", () => {
+    // Coût affiché 6 (pair), jouée pour 5 grâce à une remise de 1 gravée sur
+    // l'instance. Le plateau montre 6 : c'est 6 qui compte. Partie du
+    // 2026-12-26 — la lecture « coût payé » cassait une Discipline que tout
+    // l'écran disait remplie.
     const p = mkPlayer("P1");
-    const remisee = figurant(3);
+    const remisee = figurant(6);
     remisee.manaCostReduction = 1;
-    p.board.push(figurant(2), remisee);
-    expect(boardIsDisciplined(p, 4)).toBe(true);
-    // Et la lecture « coût imprimé » donnerait exactement l'inverse :
-    expect(p.board.map(c => c.card.mana_cost % 2)).toEqual([0, 1]);
+    p.board.push(figurant(8), remisee);
+    expect(boardIsDisciplined(p, 2)).toBe(true);
+    expect(boardIsDisciplined(p, 3)).toBe(false);
   });
 
-  it("Entraide déplace la parité, et donc la discipline, sans qu'aucune carte ne bouge", () => {
-    // Entraide réduit le coût d'une créature d'autant d'alliés de la race
-    // visée. La réduction se recalcule sur le plateau COURANT : la parité d'une
-    // créature déjà en jeu peut basculer parce qu'une AUTRE est arrivée.
+  it("Entraide ne déplace pas la parité d'une unité déjà en jeu", () => {
+    // Entraide baisse le coût À PAYER d'une unité en main ; en jeu, sa carte
+    // affiche toujours son coût.
     const p = mkPlayer("P1");
     const solidaire = mkInstance(mkCard({
       name: "Solidaire", mana_cost: 5, attack: 1, health: 1,
       keywords: ["entraide"] as never, entraide_race: "elves" as never,
     }));
-    p.board.push(solidaire);
-    // Seule en jeu : aucun elfe, coût réel 5 (impair).
+    p.board.push(solidaire, mkInstance(mkCard({ name: "Elfe", mana_cost: 3, attack: 1, health: 1, race: "elves" as never })));
     expect(boardIsDisciplined(p, 3)).toBe(true);
+  });
 
-    p.board.push(mkInstance(mkCard({ name: "Elfe", mana_cost: 3, attack: 1, health: 1, race: "elves" as never })));
-    // Un elfe ⇒ coût réel 4 (pair), l'elfe lui-même est à 3 (impair) : rompu.
-    expect(boardIsDisciplined(p, 3)).toBe(false);
-    expect(boardIsDisciplined(p, 4)).toBe(false);
+  it("une Discipline jouée avec une remise se lit à son coût affiché en jeu", () => {
+    const s = mkState();
+    s.players[0].board.push(figurant(8), figurant(6));
+    const sergent = disciplinee({ mana_cost: 2, x: 1, y: 1 });
+    sergent.manaCostReduction = 1; // payée 1, affichée 2 une fois posée
+    const st = applyAction(s, play(s, sergent));
+    const c = st.players[0].board.find(u => u.card.name === "Sergent")!;
+    expect(c.currentAttack).toBe(sergent.card.attack! + 1);
   });
 });
 
