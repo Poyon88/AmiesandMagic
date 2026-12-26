@@ -375,7 +375,7 @@ Nom de la capacité, type de carte qui peut la porter, effet. X et Y sont les va
 - **Déchainement X/Y** (unité et action) — Joue X actions aléatoires de coût Y de votre collection ({alignment}), avec des cibles aléatoires.
 - **Invocation X** (unité et action) — Invoque une créature aléatoire de coût X de votre collection ({alignment}, format en cours).
 - **Impact X** (unité et action) — Inflige X dégâts à une cible ennemie (unité ou héros).
-- **Déferlement X** (action) — Inflige X dégâts à toutes les créatures ennemies
+- **Déferlement X** (unité et action) — Inflige X dégâts à toutes les unités ennemies.
 - **Boomerang** (action) — Après sa résolution, cette action est mélangée dans votre deck au lieu d'aller au cimetière.
 - **Siphon X** (action) — Inflige X dégâts à une cible et soigne votre héros du même montant
 - **Entrave X** (action) — Paralyse une créature ennemie ciblée pendant X tour(s)
@@ -565,6 +565,11 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Les dégâts d'une action ou d'une capacité (par exemple Souffle de feu) ne déclenchent pas la Gloire : seuls les dégâts de combat comptent.
 - Dans un échange de coups simultané, l'unité frappe avec son attaque d'AVANT le gain de Gloire : le bonus ne compte qu'à partir du combat suivant.
 - Une Gloire conférée par une autre carte ou par un pouvoir de héros utilise le +X/+Y indiqué par cet effet.
+
+**Déferlement X**
+- Portée par une unité, Déferlement X inflige X dégâts à chaque unité ennemie quand elle se déclenche (à l'entrée en jeu par défaut, ou sur le déclencheur indiqué par la carte).
+- Elle ne touche ni vos unités, ni l'unité qui la porte, ni les héros.
+- C'est alors une capacité d'unité : une unité ennemie qui a Transcendance est blessée comme les autres.
 
 **Canon X**
 - Canon X inflige X dégâts, d'un seul bloc, à UNE unité ennemie tirée au hasard.

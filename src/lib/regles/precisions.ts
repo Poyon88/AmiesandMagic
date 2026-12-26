@@ -225,6 +225,16 @@ export const PRECISIONS: Precision[] = [
   },
   {
     type: "capacite",
+    theme: "Déferlement X",
+    regles: [
+      "Portée par une unité, Déferlement X inflige X dégâts à chaque unité ennemie quand elle se déclenche (à l'entrée en jeu par défaut, ou sur le déclencheur indiqué par la carte).",
+      "Elle ne touche ni vos unités, ni l'unité qui la porte, ni les héros.",
+      "C'est alors une capacité d'unité : une unité ennemie qui a Transcendance est blessée comme les autres.",
+    ],
+    sources: ["game/deferlement-creature.test.ts"],
+  },
+  {
+    type: "capacite",
     theme: "Canon X",
     regles: [
       "Canon X inflige X dégâts, d'un seul bloc, à UNE unité ennemie tirée au hasard.",

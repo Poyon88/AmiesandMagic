@@ -438,6 +438,10 @@
         "label": "Kataklizm X",
         "desc": "Zadaje X obrażeń wszystkim stworzeniom (sojuszniczym ORAZ wrogim)."
       },
+      "deferlement": {
+        "label": "Nawałnica X",
+        "desc": "Zadaje X obrażeń wszystkim wrogim istotom"
+      },
       "affaiblissement": {
         "label": "Osłabienie -X/-Y",
         "desc": "Daje -X ATK i -Y PZ wybranemu wrogiemu stworzeniu."

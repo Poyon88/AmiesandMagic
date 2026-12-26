@@ -438,6 +438,10 @@
         "label": "灾变 X",
         "desc": "对所有生物（包括友方和敌方）造成X点伤害。"
       },
+      "deferlement": {
+        "label": "横扫 X",
+        "desc": "对所有敌方生物造成X点伤害。"
+      },
       "affaiblissement": {
         "label": "削弱 -X/-Y",
         "desc": "使目标敌方生物-X攻击力和-Y生命值。"

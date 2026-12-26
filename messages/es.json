@@ -438,6 +438,10 @@
         "label": "Cataclismo X",
         "desc": "Inflige X de daño a todas las criaturas (aliadas Y enemigas)."
       },
+      "deferlement": {
+        "label": "Oleada X",
+        "desc": "Inflige X de daño a todas las criaturas enemigas."
+      },
       "affaiblissement": {
         "label": "Debilitamiento -X/-Y",
         "desc": "Otorga -X ATQ y -Y PV a una criatura enemiga objetivo."

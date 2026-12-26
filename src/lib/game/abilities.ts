@@ -1144,7 +1144,13 @@ export const ABILITIES: Record<string, AbilityDef> = {
   deferlement: {
     id: "deferlement", label: "Déferlement X", symbol: "🌊",
     desc: "Inflige X dégâts à toutes les créatures ennemies",
-    applicable_to: ["spell"],
+    applicable_to: ["creature", "spell"],
+    // Forme unité (2026-12-26) : même effet que l'action, sur les 7 déclencheurs,
+    // calquée sur Cataclysme. Plus chère par X : elle épargne le camp du porteur.
+    creature: {
+      cost: 9, costPerX: 9, se: 3.5, minTier: 2, scalable: true, zone: "Terrain",
+      desc: "Inflige X dégâts à toutes les unités ennemies.",
+    },
     spell: { params: ["amount"], needsTarget: false },
   },
   // Modificateur GLOBAL du sort, sans cible ni valeur propre — même famille que
@@ -2102,7 +2108,7 @@ export function creatureEngineId(a: AbilityDef): string {
 export const CURATED_MULTIMODE_IDS: ReadonlySet<string> = new Set([
   "appel_du_clan", "combustion", "convocation", "convocations_multiples", "dedoublement", "entrainement", "inspiration", "afflux", "espionnage",
   "ombre_du_passe", "pillage", "prescience", "remontee",
-  "savant", "suprematie", "tempete", "canon", "vampirisme", "cataclysme", "renforcement", "discipline", "usurpation", "lien_du_sang", "pacte_du_demon", "esprit_de_corps", "impact",
+  "savant", "suprematie", "tempete", "canon", "vampirisme", "cataclysme", "deferlement", "renforcement", "discipline", "usurpation", "lien_du_sang", "pacte_du_demon", "esprit_de_corps", "impact",
   // Chantier « tous déclencheurs » : effets d'invocation rejoués depuis
   // mort / attaque / retour / fin de tour / activation.
   "concentration", "loyaute", "catalyse", "solidarite", "appel_supreme", "rassemblement",

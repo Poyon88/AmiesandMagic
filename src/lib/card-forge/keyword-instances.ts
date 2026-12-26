@@ -85,6 +85,7 @@ export const FORGE_TO_GAME_KEYWORD: Record<string, Keyword> = {
   "Lycanthropie X": "lycanthropie",
   "Tempête X": "tempete",
   "Cataclysme X": "cataclysme",
+  "Déferlement X": "deferlement",
   "Inspiration X": "inspiration",
   "Espionnage": "espionnage",
 };

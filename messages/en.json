@@ -438,6 +438,10 @@
         "label": "Cataclysm X",
         "desc": "Deals X damage to all creatures (allied AND enemy)."
       },
+      "deferlement": {
+        "label": "Onslaught X",
+        "desc": "Deal X damage to all enemy creatures."
+      },
       "affaiblissement": {
         "label": "Weaken -X/-Y",
         "desc": "Gives -X ATK and -Y HP to a targeted enemy creature."

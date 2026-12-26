@@ -438,6 +438,10 @@
         "label": "Cataclisma X",
         "desc": "Infligge X danni a tutte le creature (alleate E nemiche)."
       },
+      "deferlement": {
+        "label": "Ondata X",
+        "desc": "Infligge X danni a tutte le creature nemiche"
+      },
       "affaiblissement": {
         "label": "Indebolimento -X/-Y",
         "desc": "Dà -X ATT e -Y PV a una creatura nemica bersaglio."

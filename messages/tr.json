@@ -438,6 +438,10 @@
         "label": "Kıyamet X",
         "desc": "Tüm yaratıklara (müttefik VE düşman) X hasar verir."
       },
+      "deferlement": {
+        "label": "Hücum Dalgası X",
+        "desc": "Tüm düşman yaratıklara X hasar verir"
+      },
       "affaiblissement": {
         "label": "Zayıflatma -X/-Y",
         "desc": "Hedeflenen bir düşman yaratığa -X SLD ve -Y CAN verir."

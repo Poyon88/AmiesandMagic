@@ -75,6 +75,8 @@ export type Keyword =
   | "canon"
   // Tier 2 — AoE full damage to BOTH boards (allies + enemies)
   | "cataclysme"
+  // Tier 2 — dégâts pleins à toutes les unités ENNEMIES (forme unité de l'action Déferlement)
+  | "deferlement"
   // Tier 2 — targeted enemy debuff -X/-Y
   | "affaiblissement"
   // Conditionnel de plateau — marqueur côté CRÉATURE (aucun effet propre), et

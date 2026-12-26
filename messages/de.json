@@ -438,6 +438,10 @@
         "label": "Katastrophe X",
         "desc": "Fügt allen Kreaturen (verbündeten UND gegnerischen) X Schaden zu."
       },
+      "deferlement": {
+        "label": "Ansturm X",
+        "desc": "Fügt allen feindlichen Kreaturen X Schaden zu."
+      },
       "affaiblissement": {
         "label": "Schwächung -X/-Y",
         "desc": "Gibt einer anvisierten gegnerischen Kreatur -X ANG und -Y LP."

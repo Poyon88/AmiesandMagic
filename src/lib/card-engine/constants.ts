@@ -81,6 +81,7 @@ export const CURATED_KEYWORD_MODES: Record<string, ReadonlySet<CuratedMode>> = {
   "Infestation X": ALL_MODES,
   "Enterrement X": ALL_MODES,
   "Cataclysme X": ALL_MODES,
+  "Déferlement X": ALL_MODES,
   "Renforcement +X/+Y": ALL_MODES,
   // Discipline et Esprit de corps sont des Renforcements conditionnés : le
   // moteur les résout sur les 7 modes (CURATED_MULTIMODE_IDS), et c'est cette

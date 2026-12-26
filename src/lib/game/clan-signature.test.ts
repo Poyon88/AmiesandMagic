@@ -50,9 +50,9 @@ describe("Classement", () => {
 describe("Les deux registres", () => {
   it("comptent les capacités de SORT aussi", () => {
     // Un quart des cartes d'un clan sont des sorts. Les ignorer amputerait le
-    // classement d'autant. `deferlement` n'existe que côté sort.
-    const s = signatureFromCards([sort("deferlement"), sort("deferlement"), creature("taunt")]);
-    expect(s[0]).toMatchObject({ id: "deferlement", spell: true, count: 2 });
+    // classement d'autant. `boomerang` n'existe que côté sort.
+    const s = signatureFromCards([sort("boomerang"), sort("boomerang"), creature("taunt")]);
+    expect(s[0]).toMatchObject({ id: "boomerang", spell: true, count: 2 });
   });
 
   it("RÉUNIT une capacité offerte des deux côtés sous le même nom", () => {

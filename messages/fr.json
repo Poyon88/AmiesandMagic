@@ -438,6 +438,10 @@
         "label": "Cataclysme X",
         "desc": "Inflige X dégâts à toutes les créatures (alliées ET ennemies)."
       },
+      "deferlement": {
+        "label": "Déferlement X",
+        "desc": "Inflige X dégâts à toutes les unités ennemies."
+      },
       "affaiblissement": {
         "label": "Affaiblissement -X/-Y",
         "desc": "Donne -X ATK et -Y PV à une créature ennemie ciblée."

@@ -438,6 +438,10 @@
         "label": "浩劫 X",
         "desc": "對所有生物(包含友方與敵方)造成 X 點傷害。"
       },
+      "deferlement": {
+        "label": "洶湧 X",
+        "desc": "對所有敵方生物造成 X 點傷害"
+      },
       "affaiblissement": {
         "label": "弱化 -X/-Y",
         "desc": "使一個被選為目標的敵方生物獲得 -X 攻擊與 -Y 生命。"

@@ -7325,6 +7325,16 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
       }
     }
 
+    // Déferlement X — invocation : X dégâts (plein) à toutes les unités
+    // ENNEMIES. Capacité de créature, comme Cataclysme : la source est l'unité.
+    if (hasKwOnPlay(cardInstance, "deferlement")) {
+      const x = getKwX(cardInstance, "deferlement", undefined, Math.max(1, Math.floor(cardInstance.card.mana_cost / 3)));
+      for (const c of [...opponent.board]) {
+        dealDamageToCreature(c, x, false, true, cardInstance, false);
+        sequentialHitsSink.push({ targetInstanceId: c.instanceId, type: "damage" });
+      }
+    }
+
     // Instinct de meute X — on-play, fires once if any same-faction ally
     // (owned by this player) joined the graveyard during the CURRENT
     // turn. Single +X/+X grant; does not stack with the number of dead
@@ -13003,6 +13013,14 @@ function resolveCuratedKeywordEffect(
       // Rejoué depuis le râle d'agonie (death) / l'activation (tap) / le retour.
       // Capacité de créature → non bloquée par Transcendance (fromSpell=false).
       for (const c of [...opponent.board, ...owner.board]) {
+        dealDamageToCreature(c, x, false, true, source, false);
+      }
+      break;
+    }
+    case "deferlement": {
+      // X dégâts (plein) à toutes les unités ENNEMIES, depuis n'importe quel
+      // déclencheur. Capacité de créature → non bloquée par Transcendance.
+      for (const c of [...opponent.board]) {
         dealDamageToCreature(c, x, false, true, source, false);
       }
       break;
