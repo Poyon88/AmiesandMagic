@@ -38,6 +38,9 @@ export default function MusicManager() {
   const [newCategory, setNewCategory] = useState("board");
   const [newAudio, setNewAudio] = useState<File | null>(null);
   const [newFileName, setNewFileName] = useState<string | null>(null);
+  // Filtre de la liste : texte cherché dans le nom, et catégorie ("" = toutes).
+  const [recherche, setRecherche] = useState("");
+  const [filtreCategorie, setFiltreCategorie] = useState("");
   const previewRef = useRef<HTMLAudioElement>(null);
 
   const loadTracks = useCallback(async () => {
@@ -141,6 +144,12 @@ export default function MusicManager() {
     );
   }
 
+  // Recherche insensible à la casse et aux accents (« foret » trouve « Forêt »).
+  const sansAccent = (v: string) => v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const cherche = sansAccent(recherche.trim());
+  const visibles = tracks.filter((t) =>
+    (!filtreCategorie || t.category === filtreCategorie) && (!cherche || sansAccent(t.name).includes(cherche)));
+
   return (
     <div style={{ maxWidth: 700, margin: "0 auto", padding: "30px 20px" }}>
       <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 24 }}>
@@ -209,8 +218,45 @@ export default function MusicManager() {
         )}
       </div>
 
+      {/* Filtre de la liste */}
+      <div style={{ ...STYLE.card, display: "flex", gap: 12, alignItems: "flex-end", flexWrap: "wrap" }}>
+        <div style={{ flex: 1, minWidth: 180 }}>
+          <label htmlFor="musique-recherche" style={STYLE.label}>Rechercher par nom</label>
+          <input
+            id="musique-recherche"
+            type="search"
+            value={recherche}
+            onChange={(e) => setRecherche(e.target.value)}
+            placeholder="Ex: forêt"
+            style={{ width: "100%", padding: "6px 10px", borderRadius: 5, border: "1px solid #e0e0e0", fontSize: 12, marginTop: 4 }}
+          />
+        </div>
+        <div style={{ minWidth: 160 }}>
+          <label htmlFor="musique-categorie" style={STYLE.label}>Catégorie</label>
+          <select
+            id="musique-categorie"
+            value={filtreCategorie}
+            onChange={(e) => setFiltreCategorie(e.target.value)}
+            style={{ width: "100%", padding: "6px 10px", borderRadius: 5, border: "1px solid #e0e0e0", fontSize: 12, marginTop: 4 }}
+          >
+            <option value="">Toutes ({tracks.length})</option>
+            {CATEGORIES.map((c) => (
+              <option key={c.value} value={c.value}>{c.label} ({tracks.filter((t) => t.category === c.value).length})</option>
+            ))}
+          </select>
+        </div>
+        {(recherche || filtreCategorie) && (
+          <button onClick={() => { setRecherche(""); setFiltreCategorie(""); }} style={{ ...STYLE.button, background: "#888" }}>
+            Effacer
+          </button>
+        )}
+        <div style={{ fontSize: 11, color: "#666", marginLeft: "auto", paddingBottom: 6 }}>
+          {visibles.length} piste{visibles.length > 1 ? "s" : ""} sur {tracks.length}
+        </div>
+      </div>
+
       {/* Track list */}
-      {tracks.map((track) => {
+      {visibles.map((track) => {
         return (
           <div key={track.id} style={STYLE.card}>
             <div style={{ display: "flex", gap: 14, alignItems: "center" }}>
@@ -255,6 +301,14 @@ export default function MusicManager() {
           </div>
         );
       })}
+
+      {tracks.length > 0 && visibles.length === 0 && (
+        <div style={STYLE.card}>
+          <p style={{ fontSize: 11, color: "#aaa", textAlign: "center" }}>
+            Aucune piste ne correspond à ce filtre.
+          </p>
+        </div>
+      )}
 
       {tracks.length === 0 && (
         <div style={STYLE.card}>
