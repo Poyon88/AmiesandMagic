@@ -83,7 +83,7 @@
     "44": {
       "name": "Sigurd",
       "power_name": "Berserk",
-      "power_description": "Grant Berserk to a target unit"
+      "power_description": "Grants Strengthen +3/+0, which triggers when it is wounded without dying, to a chosen allied unit."
     },
     "45": {
       "name": "Amaya",
@@ -204,6 +204,36 @@
       "name": "Morvhaël, Lord of the Veil",
       "power_name": "Call of the Veil",
       "power_description": "Create the configured token."
+    },
+    "71": {
+      "name": "Azhkar, the Bone King",
+      "power_name": "Raise Skeletons",
+      "power_description": "Grants Summon (Skeletons), which triggers on its death, to a chosen allied unit."
+    },
+    "72": {
+      "name": "Elarion, General of the Stars",
+      "power_name": "Premonition",
+      "power_description": "Reveals the top 3 cards in random order; designate the one on top to take it into your hand, then shuffle the deck."
+    },
+    "73": {
+      "name": "Varkhan, Line Breaker",
+      "power_name": "Warmaster",
+      "power_description": "Emblem: Reinforcement +1/+0 — Permanently gives +1 ATK and +0 HP to another targeted allied unit."
+    },
+    "74": {
+      "name": "Lioraë, Crown of Sap",
+      "power_name": "Renewal",
+      "power_description": "Draw cards until you have 4 cards in hand."
+    },
+    "76": {
+      "name": "Varkhûn, the Bloodbearer",
+      "power_name": "Blood Summons",
+      "power_description": "Creates the configured token."
+    },
+    "77": {
+      "name": "Kharzûl, the Fallen Believer",
+      "power_name": "Demonic Prayer",
+      "power_description": "Adds 1 to the Faith counter."
     }
   },
   "es": {
@@ -290,7 +320,7 @@
     "44": {
       "name": "Sigurd",
       "power_name": "Berserk",
-      "power_description": "Otorga Berserk a una unidad objetivo"
+      "power_description": "Otorga Refuerzo +3/+0 a una unidad aliada a tu elección; se activará cuando sea herida sin morir."
     },
     "45": {
       "name": "Amaya",
@@ -411,6 +441,36 @@
       "name": "Morvhaël, el Señor del Velo",
       "power_name": "Llamado del Velo",
       "power_description": "Crea el token configurado."
+    },
+    "71": {
+      "name": "Azhkar, el Rey de Huesos",
+      "power_name": "Levantamiento de esqueletos",
+      "power_description": "Otorga Convocación (Esqueletos) a una unidad aliada a tu elección; se activará cuando muera."
+    },
+    "72": {
+      "name": "Elarion, General de las Estrellas",
+      "power_name": "Premonición",
+      "power_description": "Revela las 3 cartas superiores en orden aleatorio; designa la que quede en la cima para tomarla en la mano y luego baraja el mazo."
+    },
+    "73": {
+      "name": "Varkhan, Rompelíneas",
+      "power_name": "Maestro de guerra",
+      "power_description": "Emblema: Refuerzo +1/+0 — Otorga +1 ATQ y +0 PV de forma permanente a otra unidad aliada objetivo."
+    },
+    "74": {
+      "name": "Lioraë, Corona de Savia",
+      "power_name": "Renacer",
+      "power_description": "Roba cartas hasta tener 4 cartas en la mano."
+    },
+    "76": {
+      "name": "Varkhûn, el Portasangre",
+      "power_name": "Convocación sangrienta",
+      "power_description": "Crea el token configurado."
+    },
+    "77": {
+      "name": "Kharzûl, el Creyente Caído",
+      "power_name": "Plegaria demoníaca",
+      "power_description": "Añade 1 al contador de Fe."
     }
   },
   "de": {
@@ -497,7 +557,7 @@
     "44": {
       "name": "Sigurd",
       "power_name": "Berserk",
-      "power_description": "Verleihe einer Zieleinheit Berserker"
+      "power_description": "Verleiht einer beliebigen verbündeten Einheit Stärkung +3/+0, die ausgelöst wird, wenn sie verwundet wird, ohne zu sterben."
     },
     "45": {
       "name": "Amaya",
@@ -618,6 +678,36 @@
       "name": "Morvhaël, Herr des Schleiers",
       "power_name": "Ruf des Schleiers",
       "power_description": "Erschafft den konfigurierten Token."
+    },
+    "71": {
+      "name": "Azhkar, der Knochenkönig",
+      "power_name": "Skelette erwecken",
+      "power_description": "Verleiht einer beliebigen verbündeten Einheit Beschwörung (Skelette), die bei ihrem Tod ausgelöst wird."
+    },
+    "72": {
+      "name": "Elarion, General der Sterne",
+      "power_name": "Vorahnung",
+      "power_description": "Deckt die obersten 3 Karten in zufälliger Reihenfolge auf; bestimme die oberste, um sie auf die Hand zu nehmen, und mische dann das Deck."
+    },
+    "73": {
+      "name": "Varkhan, Linienbrecher",
+      "power_name": "Kriegsherr",
+      "power_description": "Emblem: Verstärkung +1/+0 – Verleiht einer anderen verbündeten Zieleinheit dauerhaft +1 ATK und +0 LP."
+    },
+    "74": {
+      "name": "Lioraë, Krone des Saftes",
+      "power_name": "Erneuerung",
+      "power_description": "Ziehe Karten, bis du 4 Karten auf der Hand hast."
+    },
+    "76": {
+      "name": "Varkhûn, der Blutträger",
+      "power_name": "Blutige Beschwörung",
+      "power_description": "Erschafft den konfigurierten Token."
+    },
+    "77": {
+      "name": "Kharzûl, der gefallene Gläubige",
+      "power_name": "Dämonisches Gebet",
+      "power_description": "Erhöht den Glaubenszähler um 1."
     }
   },
   "it": {
@@ -704,7 +794,7 @@
     "44": {
       "name": "Sigurd",
       "power_name": "Berserk",
-      "power_description": "Conferisce Berserk a un'unità bersaglio"
+      "power_description": "Conferisce Potenziamento +3/+0 a un'unità alleata a scelta; si attiverà quando subisce danni senza morire."
     },
     "45": {
       "name": "Amaya",
@@ -825,6 +915,36 @@
       "name": "Morvhaël, il Signore del Velo",
       "power_name": "Richiamo del Velo",
       "power_description": "Crea il token configurato."
+    },
+    "71": {
+      "name": "Azhkar, il Re d’Ossa",
+      "power_name": "Orda di scheletri",
+      "power_description": "Conferisce Evocazione (Scheletri) a un'unità alleata a scelta; si attiverà alla sua morte."
+    },
+    "72": {
+      "name": "Elarion, Generale delle Stelle",
+      "power_name": "Premonizione",
+      "power_description": "Rivela le prime 3 carte del mazzo in ordine casuale; indica quella in cima per prenderla in mano, poi rimescola il mazzo."
+    },
+    "73": {
+      "name": "Varkhan, Spezzalinee",
+      "power_name": "Signore della guerra",
+      "power_description": "Emblema: Rinforzo +1/+0 — Conferisce in modo permanente +1 ATK e +0 PV a un'altra unità alleata bersaglio."
+    },
+    "74": {
+      "name": "Lioraë, Corona di Linfa",
+      "power_name": "Rinnovamento",
+      "power_description": "Pesca carte finché non hai 4 carte in mano."
+    },
+    "76": {
+      "name": "Varkhûn, il Portatore di Sangue",
+      "power_name": "Convocazione sanguinaria",
+      "power_description": "Crea il token configurato."
+    },
+    "77": {
+      "name": "Kharzûl, il Credente Caduto",
+      "power_name": "Preghiera demoniaca",
+      "power_description": "Aggiungi 1 al contatore Fede."
     }
   },
   "pt": {
@@ -911,7 +1031,7 @@
     "44": {
       "name": "Sigurd",
       "power_name": "Berserk",
-      "power_description": "Concede Berserk a uma unidade-alvo"
+      "power_description": "Confere Reforço +3/+0 a uma unidade aliada à escolha, que será ativado quando ela for ferida sem morrer."
     },
     "45": {
       "name": "Amaya",
@@ -1032,6 +1152,36 @@
       "name": "Morvhaël, o Senhor do Véu",
       "power_name": "Chamado do Véu",
       "power_description": "Cria o token configurado."
+    },
+    "71": {
+      "name": "Azhkar, o Rei de Ossos",
+      "power_name": "Levante de Esqueletos",
+      "power_description": "Confere Convocação (Esqueletos) a uma unidade aliada à escolha, que será ativada quando ela morrer."
+    },
+    "72": {
+      "name": "Elarion, General das Estrelas",
+      "power_name": "Premonição",
+      "power_description": "Revela as 3 cartas do topo em ordem aleatória; indique a que estava no topo para pegá-la na mão e depois embaralhe o baralho."
+    },
+    "73": {
+      "name": "Varkhan, Quebrador de Linhas",
+      "power_name": "Mestre de Guerra",
+      "power_description": "Emblema: Reforço +1/+0 — Concede +1 de ATQ e +0 de PV de forma permanente a outra unidade aliada alvo."
+    },
+    "74": {
+      "name": "Lioraë, Coroa de Seiva",
+      "power_name": "Renovação",
+      "power_description": "Compre cartas até ter 4 cartas na mão."
+    },
+    "76": {
+      "name": "Varkhûn, o Porta-Sangue",
+      "power_name": "Convocação Sangrenta",
+      "power_description": "Cria o token configurado."
+    },
+    "77": {
+      "name": "Kharzûl, o Crente Caído",
+      "power_name": "Prece Demoníaca",
+      "power_description": "Adiciona 1 ao contador de Fé."
     }
   },
   "ja": {
@@ -1118,7 +1268,7 @@
     "44": {
       "name": "シグルド",
       "power_name": "バーサーク",
-      "power_description": "対象のユニットに「バーサーク」を付与する"
+      "power_description": "任意の味方ユニット1体に、ダメージを受けて生き残った時に発動する強化+3/+0を付与する。"
     },
     "45": {
       "name": "アマヤ",
@@ -1239,6 +1389,36 @@
       "name": "モルヴァエル、帳の主",
       "power_name": "帳の呼び声",
       "power_description": "設定済みのトークンを生成する。"
+    },
+    "71": {
+      "name": "骸骨王アズカール",
+      "power_name": "スケルトン召集",
+      "power_description": "任意の味方ユニット1体に、死亡時に発動する召喚(スケルトン)を付与する。"
+    },
+    "72": {
+      "name": "星々の将軍エラリオン",
+      "power_name": "予兆",
+      "power_description": "デッキの上から3枚をランダムな順序で公開し、一番上のカードを指定して手札に加え、その後デッキをシャッフルする。"
+    },
+    "73": {
+      "name": "戦列を砕く者ヴァルカン",
+      "power_name": "戦争の支配者",
+      "power_description": "エンブレム:強化+1/+0 — 対象に選んだ他の味方ユニット1体に、攻撃力+1、体力+0を永続的に付与する。"
+    },
+    "74": {
+      "name": "樹液の冠リオラエ",
+      "power_name": "再生の刻",
+      "power_description": "手札が4枚になるまでカードを引く。"
+    },
+    "76": {
+      "name": "血を運ぶ者ヴァルクーン",
+      "power_name": "血の召喚",
+      "power_description": "設定されたトークンを生成する。"
+    },
+    "77": {
+      "name": "堕ちた信徒カルズール",
+      "power_name": "悪魔の祈り",
+      "power_description": "信仰カウンターを1増やす。"
     }
   },
   "zh": {
@@ -1325,7 +1505,7 @@
     "44": {
       "name": "西格德",
       "power_name": "狂暴",
-      "power_description": "赋予目标单位狂暴"
+      "power_description": "赋予一个由你选择的友方单位“强化 +3/+0”，当其受伤但未死亡时触发。"
     },
     "45": {
       "name": "天彩",
@@ -1446,6 +1626,36 @@
       "name": "莫尔瓦埃尔,帷幕之主",
       "power_name": "帷幕的呼唤",
       "power_description": "创建已配置的衍生物。"
+    },
+    "71": {
+      "name": "阿兹卡尔,白骨之王",
+      "power_name": "骷髅召集",
+      "power_description": "赋予一个由你选择的友方单位“召唤（骷髅）”，当其死亡时触发。"
+    },
+    "72": {
+      "name": "埃拉里昂,星辰将军",
+      "power_name": "预感",
+      "power_description": "随机顺序揭示牌库顶的3张牌；指定位于最上方的那张加入手牌，然后洗混牌库。"
+    },
+    "73": {
+      "name": "瓦尔坎,破阵者",
+      "power_name": "战争之主",
+      "power_description": "徽记：强化 +1/+0 —— 永久使一个被选为目标的其他友方单位获得+1攻击力和+0生命值。"
+    },
+    "74": {
+      "name": "利奥拉埃,树液之冠",
+      "power_name": "复苏",
+      "power_description": "抽牌，直到手牌达到4张。"
+    },
+    "76": {
+      "name": "瓦尔昆,负血者",
+      "power_name": "血之召唤",
+      "power_description": "创建已配置的衍生物。"
+    },
+    "77": {
+      "name": "卡尔祖尔,堕落的信徒",
+      "power_name": "恶魔祷言",
+      "power_description": "使信仰计数器加1。"
     }
   },
   "ru": {
@@ -1532,7 +1742,7 @@
     "44": {
       "name": "Сигурд",
       "power_name": "Берсерк",
-      "power_description": "Даёт «Слава +3/+0» указанному существу."
+      "power_description": "Даёт выбранному союзному существу Усиление +3/+0, которое срабатывает, когда оно получает урон и не погибает."
     },
     "45": {
       "name": "Амайя",
@@ -1653,6 +1863,36 @@
       "name": "Морваэль, Властелин Покрова",
       "power_name": "Зов Завесы",
       "power_description": "Создаёт настроенный токен."
+    },
+    "71": {
+      "name": "Ажкар, Костяной Король",
+      "power_name": "Восстание скелетов",
+      "power_description": "Даёт выбранному союзному существу Призыв (Скелеты), который срабатывает при его смерти."
+    },
+    "72": {
+      "name": "Эларион, Звёздный Генерал",
+      "power_name": "Предчувствие",
+      "power_description": "Показывает 3 верхние карты колоды в случайном порядке; укажите ту, что лежит сверху, и возьмите её в руку, затем перетасуйте колоду."
+    },
+    "73": {
+      "name": "Варкхан, Ломатель Строёв",
+      "power_name": "Повелитель войны",
+      "power_description": "Эмблема: Усиление +1/+0 — навсегда даёт другому выбранному союзному существу +1 АТК и +0 ЗДР."
+    },
+    "74": {
+      "name": "Лиорэ, Корона из Древесного Сока",
+      "power_name": "Возрождение",
+      "power_description": "Берите карты, пока в руке не окажется 4 карты."
+    },
+    "76": {
+      "name": "Варкхун, Несущий Кровь",
+      "power_name": "Кровавый призыв",
+      "power_description": "Создаёт настроенный токен."
+    },
+    "77": {
+      "name": "Харзул, Падший Верующий",
+      "power_name": "Демоническая молитва",
+      "power_description": "Добавляет 1 к счётчику Веры."
     }
   },
   "ar": {
@@ -1739,7 +1979,7 @@
     "44": {
       "name": "سيغورد",
       "power_name": "هياج",
-      "power_description": "يمنح «المجد +3/+0» لمخلوق مستهدف."
+      "power_description": "يمنح وحدة حليفة من اختيارك التعزيز +3/+0، والذي يتفعّل عندما تُصاب دون أن تموت."
     },
     "45": {
       "name": "أمايا",
@@ -1860,6 +2100,36 @@
       "name": "مورفهايل، سيد الحجاب",
       "power_name": "نداء الحجاب",
       "power_description": "ينشئ الرمز المُعدّ."
+    },
+    "71": {
+      "name": "أزكار، ملك العظام",
+      "power_name": "استدعاء الهياكل العظمية",
+      "power_description": "يمنح وحدة حليفة من اختيارك الاستدعاء (الهياكل العظمية)، والذي يتفعّل عند موتها."
+    },
+    "72": {
+      "name": "إيلاريون، جنرال النجوم",
+      "power_name": "نذير",
+      "power_description": "يكشف 3 بطاقات من أعلى المكتبة بترتيب عشوائي؛ حدّد البطاقة التي في الأعلى لتأخذها إلى يدك، ثم اخلط المكتبة."
+    },
+    "73": {
+      "name": "فاركان، كاسر الصفوف",
+      "power_name": "سيد الحرب",
+      "power_description": "الشعار: التعزيز +1/+0 — يمنح وحدة حليفة أخرى مستهدفة +1 هجوم و+0 نقاط حياة بشكل دائم."
+    },
+    "74": {
+      "name": "ليوراي، تاج النسغ",
+      "power_name": "التجدد",
+      "power_description": "اسحب بطاقات حتى يصبح في يدك 4 بطاقات."
+    },
+    "76": {
+      "name": "فاركون، حامل الدم",
+      "power_name": "استدعاء دموي",
+      "power_description": "ينشئ الرمز المُهيّأ."
+    },
+    "77": {
+      "name": "خارزول المؤمن الساقط",
+      "power_name": "صلاة شيطانية",
+      "power_description": "يضيف 1 إلى عدّاد الإيمان."
     }
   },
   "ko": {
@@ -1946,7 +2216,7 @@
     "44": {
       "name": "지그루드",
       "power_name": "광폭화",
-      "power_description": "대상 크리처에게 «영광 +3/+0»을 부여합니다."
+      "power_description": "선택한 아군 유닛에게 피해를 입고도 죽지 않았을 때 발동하는 강화 +3/+0을 부여합니다."
     },
     "45": {
       "name": "아마야",
@@ -2067,6 +2337,36 @@
       "name": "모르바엘, 장막의 군주",
       "power_name": "장막의 부름",
       "power_description": "설정된 토큰을 생성합니다."
+    },
+    "71": {
+      "name": "아즈카르, 뼈의 왕",
+      "power_name": "해골 소집",
+      "power_description": "선택한 아군 유닛에게 죽었을 때 발동하는 소환(해골)을 부여합니다."
+    },
+    "72": {
+      "name": "엘라리온, 별의 장군",
+      "power_name": "불길한 예감",
+      "power_description": "덱 맨 위의 카드 3장을 무작위 순서로 공개한 뒤, 그중 맨 위에 있던 카드를 지목하여 손으로 가져오고 덱을 섞습니다."
+    },
+    "73": {
+      "name": "바르칸, 전열의 파괴자",
+      "power_name": "전쟁군주",
+      "power_description": "휘장: 강화 +1/+0 — 대상으로 지정한 다른 아군 유닛에게 공격력 +1과 체력 +0을 영구적으로 부여합니다."
+    },
+    "74": {
+      "name": "리오라에, 수액의 왕관",
+      "power_name": "재생",
+      "power_description": "손에 카드가 4장이 될 때까지 카드를 뽑습니다."
+    },
+    "76": {
+      "name": "바르쿤, 피를 나르는 자",
+      "power_name": "피의 소환",
+      "power_description": "설정된 토큰을 생성합니다."
+    },
+    "77": {
+      "name": "카르줄, 타락한 신자",
+      "power_name": "악마의 기도",
+      "power_description": "신앙 카운터를 1 증가시킵니다."
     }
   },
   "zh-TW": {
@@ -2153,7 +2453,7 @@
     "44": {
       "name": "西格德",
       "power_name": "狂暴",
-      "power_description": "賦予目標生物「榮耀 +3/+0」。"
+      "power_description": "賦予一個由你選擇的友方單位「強化 +3/+0」，當該單位受傷但未死亡時觸發。"
     },
     "45": {
       "name": "阿馬雅",
@@ -2274,6 +2574,36 @@
       "name": "莫爾瓦埃爾，帷幕之主",
       "power_name": "迷霧呼喚",
       "power_description": "建立已設定的衍生物。"
+    },
+    "71": {
+      "name": "阿茲卡爾,白骨之王",
+      "power_name": "召喚骷髏大軍",
+      "power_description": "賦予一個由你選擇的友方單位「召喚（骷髏兵）」，當該單位死亡時觸發。"
+    },
+    "72": {
+      "name": "埃拉里昂,星辰將軍",
+      "power_name": "不祥預感",
+      "power_description": "以隨機順序揭示牌庫頂的 3 張牌；指定其中位於最上方的那張加入手牌，然後洗混牌庫。"
+    },
+    "73": {
+      "name": "瓦爾坎,破陣者",
+      "power_name": "戰爭領主",
+      "power_description": "徽記：增幅 +1/+0 — 使一個被指定的其他友方單位永久獲得 +1 攻擊力與 +0 生命值。"
+    },
+    "74": {
+      "name": "利奧拉埃,樹液之冠",
+      "power_name": "重生",
+      "power_description": "抽牌直到手牌達到 4 張。"
+    },
+    "76": {
+      "name": "瓦爾昆,承血者",
+      "power_name": "血之召喚",
+      "power_description": "建立已設定的衍生物。"
+    },
+    "77": {
+      "name": "卡爾祖爾,墮落的信徒",
+      "power_name": "惡魔祈禱",
+      "power_description": "使信仰計數器增加 1。"
     }
   },
   "tr": {
@@ -2360,7 +2690,7 @@
     "44": {
       "name": "Sigurd",
       "power_name": "Çılgınlık",
-      "power_description": "Hedeflenen bir yaratığa \"Zafer +3/+0\" verir."
+      "power_description": "Seçtiğiniz bir müttefik birime, hasar alıp ölmediğinde tetiklenecek Güçlendirme +3/+0 verir."
     },
     "45": {
       "name": "Amaya",
@@ -2481,6 +2811,36 @@
       "name": "Morvhaël, Peçenin Efendisi",
       "power_name": "Perde Çağrısı",
       "power_description": "Yapılandırılmış jetonu oluşturur."
+    },
+    "71": {
+      "name": "Azhkar, Kemik Kral",
+      "power_name": "İskelet Seferberliği",
+      "power_description": "Seçtiğiniz bir müttefik birime, öldüğünde tetiklenecek Çağrı (İskeletler) verir."
+    },
+    "72": {
+      "name": "Elarion, Yıldızların Generali",
+      "power_name": "Önsezi",
+      "power_description": "Destenin en üstündeki 3 kartı karışık sırayla açar; en üstteki kartı belirleyip eline alın, ardından desteyi karıştırın."
+    },
+    "73": {
+      "name": "Varkhan, Saf Kırıcı",
+      "power_name": "Savaş Ustası",
+      "power_description": "Amblem: Güçlendirme +1/+0 — Hedeflenen başka bir müttefik birime kalıcı olarak +1 SLD ve +0 CAN verir."
+    },
+    "74": {
+      "name": "Lioraë, Özsu Tacı",
+      "power_name": "Yeniden Doğuş",
+      "power_description": "Elinizde 4 kart olana kadar kart çekin."
+    },
+    "76": {
+      "name": "Varkhûn, Kan Taşıyıcı",
+      "power_name": "Kanlı Çağrı",
+      "power_description": "Yapılandırılmış jetonu oluşturur."
+    },
+    "77": {
+      "name": "Kharzûl, Düşmüş Mümin",
+      "power_name": "Şeytani Dua",
+      "power_description": "Iman sayacına 1 ekler."
     }
   },
   "pl": {
@@ -2567,7 +2927,7 @@
     "44": {
       "name": "Sigurd",
       "power_name": "Berserk",
-      "power_description": "Nadaje „Chwała +3/+0” wybranej istocie."
+      "power_description": "Nadaje wybranej sojuszniczej jednostce Wzmocnienie +3/+0, które aktywuje się, gdy jednostka zostanie ranna i nie zginie."
     },
     "45": {
       "name": "Amaya",
@@ -2688,6 +3048,36 @@
       "name": "Morvhaël, Władca Zasłony",
       "power_name": "Zew Zasłony",
       "power_description": "Tworzy skonfigurowany token."
+    },
+    "71": {
+      "name": "Azhkar, Król Kości",
+      "power_name": "Powstanie szkieletów",
+      "power_description": "Nadaje wybranej sojuszniczej jednostce Przyzwanie (Szkielety), które aktywuje się po jej śmierci."
+    },
+    "72": {
+      "name": "Elarion, Generał Gwiazd",
+      "power_name": "Przeczucie",
+      "power_description": "Odkrywa 3 wierzchnie karty w losowej kolejności; wskaż tę z wierzchu, aby wziąć ją na rękę, a następnie przetasuj talię."
+    },
+    "73": {
+      "name": "Varkhan, Łamacz Szyków",
+      "power_name": "Mistrz wojny",
+      "power_description": "Emblemat: Wzmocnienie +1/+0 — Na stałe daje +1 ATK i +0 PV innej wskazanej sojuszniczej jednostce."
+    },
+    "74": {
+      "name": "Lioraë, Korona z Soków",
+      "power_name": "Odrodzenie",
+      "power_description": "Dobieraj karty, aż będziesz mieć 4 karty na ręce."
+    },
+    "76": {
+      "name": "Varkhûn, Nosiciel Krwi",
+      "power_name": "Krwawe przywołanie",
+      "power_description": "Tworzy skonfigurowany token."
+    },
+    "77": {
+      "name": "Kharzûl, Upadły Wierzący",
+      "power_name": "Demoniczna modlitwa",
+      "power_description": "Dodaje 1 do licznika Wiary."
     }
   }
 }
