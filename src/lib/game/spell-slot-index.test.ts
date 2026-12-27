@@ -82,12 +82,12 @@ describe("Alignement des slots de cible d'un sort", () => {
   it("carte backfillée portant AUSSI un don : le don n'occupe pas d'index", () => {
     const caps: Capability[] = [
       { uid: "sk_0", trigger: "spell_resolution", effectKind: "immediate", abilityId: "impact", params: { x: 2 }, targets: [] },
-      { uid: "grant_0", trigger: "spell_resolution", effectKind: "grant", abilityId: "gloire", grantScope: "target", targets: [] },
+      { uid: "grant_0", trigger: "spell_resolution", effectKind: "grant", abilityId: "force_des_ancetres", grantScope: "target", targets: [] },
       { uid: "sk_1", trigger: "spell_resolution", effectKind: "immediate", abilityId: "entrave", targets: [] },
     ];
     const card = mkCard({
       card_type: "spell", attack: null, health: null,
-      keywords: ["gloire"] as never,
+      keywords: ["force_des_ancetres"] as never,
       spell_keywords: [{ id: "impact", amount: 2 }, { id: "entrave" }] as never,
       capabilities: caps as never,
     });

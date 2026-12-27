@@ -41,14 +41,6 @@ describe("buildKeywordInstances — cas générique", () => {
 });
 
 describe("buildKeywordInstances — couples X/Y", () => {
-  it("Gloire porte X et Y, et est émise même sans saisie", () => {
-    expect(buildKeywordInstances({ labels: ["Gloire +X/+Y"], xValues: { "Gloire +X/+Y": 2 }, extras: { glY: 3 } }))
-      .toEqual([{ id: "gloire", x: 2, y: 3 }]);
-    // Sans extras : émise quand même (sinon le moteur retomberait sur son repli
-    // sans que la forge puisse jamais exprimer un 0).
-    expect(buildKeywordInstances({ labels: ["Gloire +X/+Y"] })).toEqual([{ id: "gloire", x: 0, y: 0 }]);
-  });
-
   it("Force des ancêtres retombe sur 1/1 quand rien n'est saisi", () => {
     expect(buildKeywordInstances({ labels: ["Force des ancêtres +X/+Y"] }))
       .toEqual([{ id: "force_des_ancetres", x: 1, y: 1 }]);
@@ -64,8 +56,8 @@ describe("buildKeywordInstances — couples X/Y", () => {
 
 describe("buildKeywordInstances — données annexes", () => {
   it("Conférer porte la capacité donnée, et son Y seulement si elle est à couple", () => {
-    expect(buildKeywordInstances({ labels: ["Conférer"], extras: { conferAbilityId: "gloire", conferX: 2, conferY: 3 } }))
-      .toEqual([{ id: "conferer", grantAbilityId: "gloire", x: 2, y: 3 }]);
+    expect(buildKeywordInstances({ labels: ["Conférer"], extras: { conferAbilityId: "force_des_ancetres", conferX: 2, conferY: 3 } }))
+      .toEqual([{ id: "conferer", grantAbilityId: "force_des_ancetres", x: 2, y: 3 }]);
     // Capacité à simple X → pas de Y stocké (une valeur sans signification).
     expect(buildKeywordInstances({ labels: ["Conférer"], extras: { conferAbilityId: "taunt", conferX: 1, conferY: 3 } }))
       .toEqual([{ id: "conferer", grantAbilityId: "taunt", x: 1 }]);
@@ -88,7 +80,6 @@ describe("table libellé ↔ id", () => {
     // les cartes déjà en base.
     expect(FORGE_TO_GAME_KEYWORD["Vol"]).toBe("ranged");
     expect(FORGE_TO_GAME_KEYWORD["Traque"]).toBe("charge");
-    expect(FORGE_TO_GAME_KEYWORD["Berserk"]).toBe("gloire");
   });
 
   it("la réciproque ramène un libellé pour tout id du registre, sauf le doublon `vol`", () => {

@@ -77,20 +77,20 @@ Chaque faction a un **nom de code interne** (utilisé en base et dans le moteur,
 - **Clans** : Les Sylvains, Les Hauts-Elfes (Elfes) · La Forêt d'Émeraude (Fées + Farfadets + Korrigans + Faunes + Dryades) · La Combe Verte (Hobbits + Hommes-Arbres) — profils distincts en §5.3
 - **Philosophie** : L'alliance du bon peuple des bois — elfes agiles et furtifs, fées mages, et désormais les hobbits rusés et leurs colosses Hommes-Arbres. Poids stats faction (ombrelle) : 1.05 / 0.85.
 - **Pouvoirs privilégiés (ombrelle)** : Traque (0.50), Esquive (0.50), Précision (0.45), Divination (0.45), Augure (0.40), Canalisation (0.40), Invisible (0.40), Contresort (0.35), Première Frappe (0.35), Loyauté (0.35), Bénédiction (0.30), Vol (0.20).
-- **Pouvoirs interdits** : Armure, Gloire +X/+Y, Nécrophagie, Pillage X, Carnage X. *(Ancré et Provocation, autrefois interdits, sont désormais autorisés pour accueillir les Hommes-Arbres.)*
+- **Pouvoirs interdits** : Armure, Nécrophagie, Pillage X, Carnage X. *(Ancré et Provocation, autrefois interdits, sont désormais autorisés pour accueillir les Hommes-Arbres.)*
 
 ### 3.2 ⚒️ Nains — « La Confrérie de la Forge » — *Bon*
 - **Races** : Nains · Golems · **Gnomes**
 - **Clans** : Les Gardiens de la Montagne, La Forge Ardente (Nains) · Les Sentinelles d'Airain (Golems) · **La Guilde des Ingénieurs** (Gnomes) — profils distincts en §5.4. *Les Marteaux des Collines sont dissous (limite de 2 clans nains).*
 - **Philosophie** : Solides et résistants. Défense et ténacité avant tout. Poids stats faction (ombrelle) : ATK faible, défense très élevée (0.85 / 1.40).
-- **Pouvoirs privilégiés (ombrelle)** : Armure (0.70), Résistance X (0.65), Bouclier (0.50), Riposte X (0.50), Ancré (0.45), Provocation (0.40), Bravoure (0.40), Catalyse (0.40), Gloire +X/+Y (0.35), Tactique X (0.25).
+- **Pouvoirs privilégiés (ombrelle)** : Armure (0.70), Résistance X (0.65), Bouclier (0.50), Riposte X (0.50), Ancré (0.45), Provocation (0.40), Bravoure (0.40), Catalyse (0.40), Tactique X (0.25).
 - **Pouvoirs interdits** : Vol, Invisible, Esquive, Ombre, Traque, Pillage X.
 
 ### 3.3 ⚔️ Royaumes Libres — code interne `Humains` — *Neutre*
 - **Races** : Humains · **Griffons** · **Faucons** *(races ailées)* · **Pégases** · **Sphinx** *(bestiaire du mythe grec, 2026-09-20 — profils en §4)* · **Yétis** *(géants des neiges, 2026-10-31)*
 - **Clans** : **Le Royaume du Nord** (ex-Nordiques), **L'Ordre de l'Aube** (ex-Templiers), **Les Guerrières du Vent** (ex-Amazones), **La Sublime Porte** (Empire ottoman — élite à poudre) — profils distincts en §5.2. Humains, Griffons et Faucons sont jouables dans les quatre ; les **Pégases** et les **Sphinx** n'ouvrent que **Les Guerrières du Vent**, les **Yétis** que **Le Royaume du Nord**. Le groupe transversal (`appliesTo: "all"`) a été **scindé** à leur arrivée — une entrée par race — sans quoi les deux nouvelles races se seraient ouvertes aux quatre clans en silence. Conséquence : sans race choisie, le sélecteur de clan de cette faction reste vide.
 - **Philosophie** : Le vieux continent. Honneur, acier et champions héroïques, épaulés par leurs alliés ailés : le griffon héraldique, monture noble des chevaliers, et le faucon de chasse, éclaireur des armées libres. Équilibrés et polyvalents, synergies de groupe. Poids stats faction (ombrelle) : équilibré (1.00 / 1.00).
-- **Pouvoirs privilégiés (ombrelle)** : Loyauté (0.55), Commandement (0.55), Bravoure (0.50), Bénédiction (0.45), Bouclier (0.45), Première Frappe (0.45), Tactique X (0.35), Héritage X (0.30), Provocation (0.30), Convocation X (0.30).
+- **Pouvoirs privilégiés (ombrelle)** : Loyauté (0.55), Commandement (0.55), Bravoure (0.50), Bénédiction (0.45), Bouclier (0.45), Première Frappe (0.45), Tactique X (0.35), Provocation (0.30), Convocation X (0.30).
 - **Pouvoirs interdits** : Poison, Corruption, Maléfice, Pacte de sang, Nécrophagie.
 
 ### 3.4 🏯 Empire du Milieu — code interne `EmpireDuMilieu` — *Neutre* *(nouvelle)*
@@ -111,14 +111,14 @@ Chaque faction a un **nom de code interne** (utilisé en base et dans le moteur,
 - **Races** : Humains
 - **Clans** : **Les Enfants du Soleil** (Incas — rituel/sacrifice), **Les Seigneurs des Dunes** (Touaregs — razzia/mobilité), **Le Royaume des Masques** (Yoruba/Bénin — esprits/soutien), **Les Fils du Volcan** (Polynésie — feu tribal) — profils distincts en §5.2
 - **Philosophie** : Soleil, désert et esprits. Trois voies marquées : le brasier rituel qui sacrifie ses unités, le nomade qui harcèle et pille, l'invocateur qui appelle les esprits. Poids stats faction (ombrelle) : équilibré (1.02 / 1.03).
-- **Pouvoirs privilégiés (ombrelle)** : Bénédiction (0.45), Convocation X (0.45), Bravoure (0.40), Sacrifice (0.35), Héritage X (0.35), Résistance X (0.35), Divination (0.30), Pillage X (0.30).
+- **Pouvoirs privilégiés (ombrelle)** : Bénédiction (0.45), Convocation X (0.45), Bravoure (0.40), Sacrifice (0.35), Résistance X (0.35), Divination (0.30), Pillage X (0.30).
 - **Pouvoirs interdits** : Poison, Corruption, Maléfice, Pacte de sang, Nécrophagie.
 
 ### 3.6 🐺 Hommes-Bêtes — « La Meute » — *Neutre*
 - **Races** : Hommes-Loups · Hommes-Ours · Hommes-Félins · Centaures · Mimis · Hommes-Chiens · Hommes-Renards · Hommes-Cerfs
 - **Clans** : Les Seigneurs Fauves (Félins), Les Enfants de la Lune (Ours + Loups), Le Pacte des Griffes (Chiens + Renards, ouvert à toutes races), La Harde Sauvage (Centaures + Cerfs), **La Forêt Enchantée** (Mimis) — profils distincts en §5.5
 - **Philosophie** : Sauvages et féroces. Attaquent vite, régénèrent, entrent en rage. Poids stats faction (ombrelle) : ATK élevée (1.20 / 1.00).
-- **Pouvoirs privilégiés (ombrelle)** : Traque (0.65), Gloire +X/+Y (0.55), Fureur (0.55), Première Frappe (0.45), Régénération (0.40), Bravoure (0.40), Combustion (0.35), Esquive (0.35), Persécution X (0.30), Augure (0.30), Vol (0.20).
+- **Pouvoirs privilégiés (ombrelle)** : Traque (0.65), Fureur (0.55), Première Frappe (0.45), Régénération (0.40), Bravoure (0.40), Combustion (0.35), Esquive (0.35), Persécution X (0.30), Augure (0.30), Vol (0.20).
 - **Pouvoirs interdits** : Armure, Commandement, Invisible, Ancré, Canalisation, Contresort.
 
 ### 3.7 🌀 Élémentaires — « Les Primordiaux » — *Neutre*
@@ -132,7 +132,7 @@ Chaque faction a un **nom de code interne** (utilisé en base et dans le moteur,
 - **Races** : Géants · Ogres · Dragons · Chiens · Phoenix · Anges · Ours · Loups · Fauves · **Potions** *(actions seulement, hors quota Mercenaires — ajoutée le 2026-12-19)*
 - **Clans** : aucun *(reste sans clan — à confirmer)*
 - **Philosophie** : Soldats de fortune sans allégeance, disponibles pour **tous** les decks (dans la limite du quota Mercenaires). Chaque race a un profil marqué (voir §4). Poids stats : équilibré (1.05 / 1.05). L'alignement se choisit carte par carte (`card_alignment`).
-- **Pouvoirs privilégiés (niveau faction)** : Mimique (0.40), Métamorphose (0.40), Traque (0.40), Première Frappe (0.40), Précision (0.35), Bravoure (0.30), Esquive (0.30), Gloire +X/+Y (0.30), Fureur (0.25), Bouclier (0.25), Combustion (0.25), Vol (0.15).
+- **Pouvoirs privilégiés (niveau faction)** : Mimique (0.40), Métamorphose (0.40), Traque (0.40), Première Frappe (0.40), Précision (0.35), Bravoure (0.30), Esquive (0.30), Fureur (0.25), Bouclier (0.25), Combustion (0.25), Vol (0.15).
 - **Pouvoirs interdits** : Commandement, Loyauté, Domination, Corruption.
 
 ### 3.9 💀 Morts-Vivants — « La Nécropole » — *Maléfique*
@@ -146,7 +146,7 @@ Chaque faction a un **nom de code interne** (utilisé en base et dans le moteur,
 - **Races** : Orcs · Gobelins · Trolls · Wargs · Démons · **Rejetons du Néant** · **Bêtes Abyssales** *(Princes des Abîmes, 2026-12-01 — profils en §4)* · Elfes Corrompus · Araignées Géantes · **Guerriers du Chaos** (nouvelle race)
 - **Clans** : **Les Cohortes Sanglantes** (Orcs + Gobelins + Trolls + Wargs), **Les Princes des Abîmes** (Démons + Rejetons du Néant + Bêtes Abyssales), **La Forêt Maudite** (Elfes Corrompus + Araignées Géantes), **La Garde Noire** (Guerriers du Chaos) — profils distincts en §5.7
 - **Philosophie** : Toutes les forces du Chaos rassemblées sous une même bannière : la horde organisée qui déferle par vagues, la cour démoniaque du sacrifice et de la terreur, les corrompus du poison et de l'ombre, et l'élite lourde des champions déchus. Poids stats faction (ombrelle) : offensif (1.15 / 0.90).
-- **Pouvoirs privilégiés (ombrelle)** : Fureur (0.50), Traque (0.50), Gloire +X/+Y (0.45), Poison (0.45), Sacrifice (0.45), Terreur (0.45), Invisible (0.40), Ombre (0.40), Malédiction (0.40), Pillage X (0.40), Persécution X (0.40), Carnage X (0.35), Maléfice (0.35), Pacte de sang (0.35), Drain de vie (0.35), Corruption (0.30), Convocation X (0.30), Domination (0.30), Vol (0.20).
+- **Pouvoirs privilégiés (ombrelle)** : Fureur (0.50), Traque (0.50), Poison (0.45), Sacrifice (0.45), Terreur (0.45), Invisible (0.40), Ombre (0.40), Malédiction (0.40), Pillage X (0.40), Persécution X (0.40), Carnage X (0.35), Maléfice (0.35), Pacte de sang (0.35), Drain de vie (0.35), Corruption (0.30), Convocation X (0.30), Domination (0.30), Vol (0.20).
 - **Pouvoirs interdits** : Loyauté, Commandement, Bouclier, Bénédiction, Bravoure. *(Provocation et Régénération, autrefois interdites côté Elfes Noirs/Orcs, sont désormais **autorisées** — notamment pour les Trolls et la Garde Noire.)*
 - **Migration** : les anciennes cartes de la faction **Orcs** basculent vers **Les Cohortes Sanglantes** ; les anciens clans transversaux (Abysses souterrains, Cités de cendres) sont dissous ; la Forêt maudite est recyclée comme clan des Elfes Corrompus.
 
@@ -159,7 +159,7 @@ Certaines factions différencient leurs races par un profil de pouvoirs propre (
 | Faction | Race | Style (ATK/DEF) | Pouvoirs signature |
 |---|---|---|---|
 | Elfes | **Aigles Géants** *(race libre)* | 1.20 / 0.70 | Vol (0.90), Traque (0.60), Première Frappe (0.50), Augure (0.40) |
-| Elfes | **Fées** | 0.75 / 0.65 | Vol (0.85), Invisible (0.70), Esquive (0.65), Canalisation (0.60), Augure (0.55), Divination (0.50), Drain de vie (0.45), Contresort (0.40), Héritage X (0.35) |
+| Elfes | **Fées** | 0.75 / 0.65 | Vol (0.85), Invisible (0.70), Esquive (0.65), Canalisation (0.60), Augure (0.55), Divination (0.50), Drain de vie (0.45), Contresort (0.40) |
 | Elfes | **Farfadets** *(Forêt d'Émeraude)* | 0.80 / 0.85 | Esquive (0.60), Mimique (0.55), Traque (0.55), Richesse X (0.50), Permutation (0.45), Métamorphose (0.35) |
 | Elfes | **Korrigans** *(Forêt d'Émeraude)* | 0.80 / 0.95 | Malédiction (0.55), Paralysie (0.50), Riposte X (0.45), Provocation (0.45), Résistance X (0.40), Ancré (0.35) |
 | Elfes | **Faunes** *(Forêt d'Émeraude)* | 1.20 / 0.80 | Célérité (0.55), Inspiration X (0.50), Piétinement (0.50), Fureur (0.50), Bravoure (0.45), Solidarité X (0.35) |
@@ -174,32 +174,32 @@ Certaines factions différencient leurs races par un profil de pouvoirs propre (
 | Royaumes Libres | **Sphinx** *(Guerrières du Vent)* | *corps du clan (1.15 / 0.85)* | Présage (0.55), Divination (0.50), Malédiction (0.50), Contresort (0.45), Provocation (0.40), Terreur (0.40), Ancré (0.35) |
 | Royaumes Libres | **Faucons** | 1.15 / 0.65 | Vol (0.90 — garanti par le générateur), Célérité (0.60), Traque (0.55), Esquive (0.50), Précision (0.45), Augure (0.35) |
 | Mercenaires | **Géants** | 1.15 / 1.30 | Provocation (0.65), Résistance X (0.60), Armure (0.55), Indestructible (0.45), Terreur (0.40), Carnage X (0.30) |
-| Mercenaires | **Ogres** | 1.25 / 1.10 | Gloire +X/+Y (0.55), Fureur (0.50), Provocation (0.40), Résistance X (0.35), Pillage X (0.30) |
+| Mercenaires | **Ogres** | 1.25 / 1.10 | Fureur (0.50), Provocation (0.40), Résistance X (0.35), Pillage X (0.30) |
 | Mercenaires | **Dragons** | 1.40 / 0.90 | Vol (0.90), Souffle de feu X (0.70), Terreur (0.60), Fureur (0.50), Indestructible (0.40), Transcendance (0.35), Vampirisme X (0.25) |
-| Mercenaires | **Chiens** | 1.10 / 0.80 | Raid (0.70), Instinct de meute X (0.60), Traque (0.55), Loyauté (0.50), Esquive (0.40), Gloire +X/+Y (0.35), Première Frappe (0.30) |
-| Mercenaires | **Phoenix** | 1.20 / 0.95 | Vol (0.80), Résurrection (0.70), Souffle de feu X (0.55), Régénération (0.50), Cycle éternel (0.45), Bouclier (0.40), Gloire +X/+Y (0.35), Fureur (0.30) |
+| Mercenaires | **Chiens** | 1.10 / 0.80 | Raid (0.70), Instinct de meute X (0.60), Traque (0.55), Loyauté (0.50), Esquive (0.40), Première Frappe (0.30) |
+| Mercenaires | **Phoenix** | 1.20 / 0.95 | Vol (0.80), Résurrection (0.70), Souffle de feu X (0.55), Régénération (0.50), Cycle éternel (0.45), Bouclier (0.40), Fureur (0.30) |
 | Mercenaires | **Anges** | 1.10 / 1.15 | Vol (0.85), Bouclier (0.60), Bénédiction (0.55), Commandement (0.50), Première Frappe (0.45), Drain de vie (0.40), Provocation (0.35), Résistance X (0.30) |
-| Mercenaires | **Ours** | 1.20 / 1.25 | Provocation (0.55), Gloire +X/+Y (0.50), Résistance X (0.45), Lycanthropie X (0.45), Fureur (0.40), Régénération (0.35) |
-| Mercenaires | **Loups** | 1.15 / 0.90 | Traque (0.60), Raid (0.55), Instinct de meute X (0.50), Lycanthropie X (0.45), Esquive (0.40), Gloire +X/+Y (0.35) |
-| Mercenaires | **Fauves** | 1.20 / 0.95 | Traque (0.65), Esquive (0.55), Première Frappe (0.50), Précision (0.45), Bravoure (0.40), Gloire +X/+Y (0.35), Raid (0.30), Invisible (0.25) |
+| Mercenaires | **Ours** | 1.20 / 1.25 | Provocation (0.55), Résistance X (0.45), Lycanthropie X (0.45), Fureur (0.40), Régénération (0.35) |
+| Mercenaires | **Loups** | 1.15 / 0.90 | Traque (0.60), Raid (0.55), Instinct de meute X (0.50), Lycanthropie X (0.45), Esquive (0.40) |
+| Mercenaires | **Fauves** | 1.20 / 0.95 | Traque (0.65), Esquive (0.55), Première Frappe (0.50), Précision (0.45), Bravoure (0.40), Raid (0.30), Invisible (0.25) |
 | Mercenaires | **Potions** *(actions seulement)* | — | Guérison X (0.60), Bénédiction (0.55), Renforcement +X/+Y (0.55), Affaiblissement -X/-Y (0.50), Déferlement X (0.50), Tempête X (0.45), Peste (0.40), Poison (0.40), Silence (0.40), Afflux X (0.40), Malédiction X (0.35), Entrave X (0.35) |
 | Légions du Chaos | **Démons** | 1.35 / 0.80 | Fureur (0.65), Sacrifice (0.55), Terreur (0.50), Persécution X (0.45), Ombre (0.45), Carnage X (0.40), Vol (0.30) |
 | Légions du Chaos | **Rejetons du Néant** *(Princes des Abîmes)* | *corps du clan (1.35 / 0.80)* | Éthérée (0.55), Esquive (0.50), Dédoublement (0.45), Profanation X (0.45), Silence (0.40), Nécrophagie (0.35) — ni Vol ni Armure |
-| Légions du Chaos | **Bêtes Abyssales** *(Princes des Abîmes)* | *corps du clan (1.35 / 0.80)* | Piétinement (0.60), Dévoration X (0.50), Régénération X (0.45), Résistance X (0.40), Instinct de meute X (0.40), Double Attaque (0.35) — ni Vol ni Esquive |
+| Légions du Chaos | **Bêtes Abyssales** *(Princes des Abîmes)* | *corps du clan (1.35 / 0.80)* | Piétinement (0.60), Dévoration X (0.50), Régénération X (0.45), Résistance X (0.40), Instinct de meute X (0.40), Dégâts doublés (0.35) — ni Vol ni Esquive |
 | Légions du Chaos | **Araignées Géantes** | 1.10 / 0.90 | Poison (0.75), Esquive (0.50), Invisible (0.45) |
 | Empire du Milieu | **Nagas** | *corps du clan (1.15 / 1.15)* | Contresort (0.55), Régénération (0.55), Esquive (0.50), Divination (0.50), Canalisation (0.45), Augure (0.40), Liaison de vie (0.35), Prescience X (0.30) |
 | Empire du Milieu | **Qilins** *(Empire de Jade)* | *corps du clan (0.90 / 1.20)* | Bénédiction (0.60), Pureté +X/+Y (0.55), Bouclier (0.50), Présage (0.45), Transcendance (0.40), Souffle de feu X (0.35), Afflux X (0.30) |
 | Empire du Milieu | **Tengu** *(Lames de l'Ombre)* | *corps du clan (1.20 / 0.80)* | **Vol garanti**, Tactique X (0.55), Riposte X (0.45), Tempête X (0.40), Permutation (0.40), Mimique (0.35) |
-| Empire du Milieu | **Oni** *(Lames de l'Ombre)* | *corps du clan (1.20 / 0.80)* | Terreur (0.60), Fureur (0.55), Piétinement (0.50), Gloire +X/+Y (0.45), Persécution X (0.40), Régénération X (0.35), Carnage X (0.30) |
+| Empire du Milieu | **Oni** *(Lames de l'Ombre)* | *corps du clan (1.20 / 0.80)* | Terreur (0.60), Fureur (0.55), Piétinement (0.50), Persécution X (0.40), Régénération X (0.35), Carnage X (0.30) |
 | Nécropole | **Ghoules** *(Rangs Silencieux)* | *corps du clan (1.00 / 0.90)* | Célérité (0.55), Paralysie (0.50), Dévoration X (0.45), Fureur (0.45), Traque (0.40), Persécution X (0.35), Carnage X (0.30) |
 | Nécropole | **Vampires** *(Cour Écarlate)* | 1.25 / 0.90 | Célérité (0.45), Régénération (0.45), Terreur (0.35), Vol (0.30) |
 | Nécropole | **Homuncules de Sang** *(Cour Écarlate)* | 1.10 / 0.80 | Sacrifice (0.55), Douleur X (0.50), Catalyse (0.45), Liaison de vie (0.45), Solidarité X (0.40), Corruption (0.35) |
 | Nécropole | **Gargouilles** *(Cour Écarlate)* | 0.95 / 1.35 | Armure (0.65), Ancré (0.55), Provocation (0.55), Résistance X (0.50), Riposte X (0.45), Vol (0.40), Indestructible (0.25) |
-| Nécropole | **Dhampirs** *(Cour Écarlate)* | 1.20 / 1.00 | Traque (0.60), Première Frappe (0.55), Précision (0.50), Sang mêlé (0.50), Esquive (0.45), Double Attaque (0.35) |
+| Nécropole | **Dhampirs** *(Cour Écarlate)* | 1.20 / 1.00 | Traque (0.60), Première Frappe (0.55), Précision (0.50), Sang mêlé (0.50), Esquive (0.45), Dégâts doublés (0.35) |
 | Nécropole | **Chiroptères** *(Cour Écarlate)* | 1.15 / 0.70 | **Vol garanti** (0.90), Esquive (0.55), Traque (0.50), Convocation X (0.50), Instinct de meute X (0.45), Célérité (0.40) |
 | Nécropole | **Lich** *(Cénacle Nécromant)* | 0.85 / 1.00 | Savant (0.45), Canalisation (0.45), Divination (0.35) |
 | Nécropole | **Momies** *(Cénacle Nécromant)* | 0.90 / 1.25 | Armure (0.60), Malédiction (0.55), Résistance X (0.50), Provocation (0.45), Ancré (0.45), Indestructible (0.30) |
-| Nécropole | **Chimères nécrotiques** *(Cénacle Nécromant)* | 1.30 / 1.05 | Fureur (0.60), Régénération (0.55), Double Attaque (0.50), Carnage X (0.45), Persécution X (0.40), Sang mêlé (0.35) |
+| Nécropole | **Chimères nécrotiques** *(Cénacle Nécromant)* | 1.30 / 1.05 | Fureur (0.60), Régénération (0.55), Dégâts doublés (0.50), Carnage X (0.45), Persécution X (0.40), Sang mêlé (0.35) |
 | Nécropole | **Vermines mortuaires** *(Cénacle Nécromant)* | 0.95 / 0.70 | Poison (0.70), Instinct de meute X (0.65), Nécrophagie (0.60), Convocation X (0.55), Célérité (0.45), Esquive (0.45), Traque (0.35) |
 | Nécropole | **Spectres** *(Voile Hurlant)* | 1.05 / 0.75 | Ombre (0.55), Invisible (0.50), Esquive (0.50) |
 | Nécropole | **Banshees** *(Voile Hurlant)* | 1.05 / 0.75 | Ombre (0.55), Invisible (0.50), Esquive (0.50) |
@@ -246,7 +246,7 @@ Certaines factions différencient leurs races par un profil de pouvoirs propre (
 
 | Clan | Style (ATK/DEF) | Pouvoirs signature |
 |---|---|---|
-| 🔥 **La Colère des Flammes** *(Feu)* | 1.40 / 0.75 | Fureur (0.70), Souffle de feu X (0.60), Gloire +X/+Y (0.50), Combustion (0.50), Carnage X (0.40), Sacrifice (0.35) |
+| 🔥 **La Colère des Flammes** *(Feu)* | 1.40 / 0.75 | Fureur (0.70), Souffle de feu X (0.60), Combustion (0.50), Carnage X (0.40), Sacrifice (0.35) |
 | 🪨 **Le Socle du Monde** *(Terre)* | 0.85 / 1.50 | Provocation (0.70), Armure (0.65), Ancré (0.60), Résistance X (0.55), Riposte X (0.45), Indestructible (0.30) |
 | 💧 **La Vague Sans Fin** *(Eau)* | 0.90 / 1.10 | Régénération (0.65), Drain de vie (0.55), Paralysie (0.50), Esquive (0.50), Résistance X (0.40), Bénédiction (0.35) |
 
@@ -259,7 +259,7 @@ Certaines factions différencient leurs races par un profil de pouvoirs propre (
 
 | Clan | Inspiration | Style | Identité | Pouvoirs signature |
 |---|---|---|---|---|
-| ❄️ **Le Royaume du Nord** | Nordiques/vikings | 1.15/0.90 | Bélier agressif, raids | Gloire +X/+Y (0.55), Bravoure (0.50), Raid (0.50), Première Frappe (0.45), Célérité (0.40), Pillage X (0.35), Combustion (0.30), Commandement (0.30) |
+| ❄️ **Le Royaume du Nord** | Nordiques/vikings | 1.15/0.90 | Bélier agressif, raids | Bravoure (0.50), Raid (0.50), Première Frappe (0.45), Célérité (0.40), Pillage X (0.35), Combustion (0.30), Commandement (0.30) |
 | ✝️ **L'Ordre de l'Aube** | Templiers | 0.90/1.20 | Pilier défensif, foi | Bouclier (0.60), Bénédiction (0.55), Provocation (0.50), Résistance X (0.50), Première Frappe (0.40), Commandement (0.40), Bravoure (0.35) |
 | 🌬️ **Les Guerrières du Vent** | Amazones (+ pégases, sphinx) | 1.15/0.85 | Aile mobile, précision | Précision (0.55), Esquive (0.55), Traque (0.50), Première Frappe (0.45), Célérité (0.45), Bravoure (0.40) |
 | 🕌 **La Sublime Porte** | Empire ottoman | 1.10/1.05 | Élite à poudre, ordre | Commandement (0.60), Première Frappe (0.50), Combustion (0.50), Précision (0.45), Bravoure (0.45), Tactique X (0.40), Bouclier (0.35) |
@@ -277,10 +277,10 @@ Certaines factions différencient leurs races par un profil de pouvoirs propre (
 
 | Clan | Inspiration | Style | Identité | Pouvoirs signature |
 |---|---|---|---|---|
-| 🌞 **Les Enfants du Soleil** | Incas | 1.10/0.95 | Moteur à sacrifice | Sacrifice (0.55), Héritage X (0.50), Bravoure (0.45), Bénédiction (0.40), Convocation X (0.40) |
+| 🌞 **Les Enfants du Soleil** | Incas | 1.10/0.95 | Moteur à sacrifice | Sacrifice (0.55), Bravoure (0.45), Bénédiction (0.40), Convocation X (0.40) |
 | 🏜️ **Les Seigneurs des Dunes** | Touaregs | 1.05/1.00 | Harceleur-pilleur | Pillage X (0.55), Traque (0.50), Esquive (0.50), Célérité (0.45), Résistance X (0.45), Persécution X (0.40) |
 | 🎭 **Le Royaume des Masques** | Yoruba/Bénin | 0.90/1.15 | Invocateur-soutien | Convocation X (0.60), Divination (0.50), Prescience X (0.45), Augure (0.45), Bénédiction (0.40), Totem (0.40), Régénération (0.35) |
-| 🌋 **Les Fils du Volcan** | Polynésie | 1.25/0.85 | Feu tribal agressif | Combustion (0.60), Fureur (0.55), Gloire +X/+Y (0.50), Souffle de feu X (0.45), Bravoure (0.45), Raid (0.40), Sacrifice (0.40), Célérité (0.35) |
+| 🌋 **Les Fils du Volcan** | Polynésie | 1.25/0.85 | Feu tribal agressif | Combustion (0.60), Fureur (0.55), Souffle de feu X (0.45), Bravoure (0.45), Raid (0.40), Sacrifice (0.40), Célérité (0.35) |
 
 ### 5.3 Elfes — L'Alliance Céleste (profils distincts)
 
@@ -298,7 +298,7 @@ Certaines factions différencient leurs races par un profil de pouvoirs propre (
 | Clan | Race(s) | Style | Identité | Pouvoirs signature |
 |---|---|---|---|---|
 | ⛰️ **Les Gardiens de la Montagne** | Nains | 0.85/1.45 | Forteresse, contre-attaque | Armure (0.65), Résistance X (0.60), Provocation (0.55), Bouclier (0.50), Ancré (0.45), Riposte X (0.45) |
-| 🌋 **La Forge Ardente** | Nains | 1.15/1.05 | Forgerons du magma, agression | Combustion (0.50), Gloire +X/+Y (0.50), Fureur (0.45), Riposte X (0.40), Catalyse (0.40), Bravoure (0.35) |
+| 🌋 **La Forge Ardente** | Nains | 1.15/1.05 | Forgerons du magma, agression | Combustion (0.50), Fureur (0.45), Riposte X (0.40), Catalyse (0.40), Bravoure (0.35) |
 | 🗿 **Les Sentinelles d'Airain** | Golems | 0.90/1.60 | Colosses inébranlables | Ancré (0.80), Armure (0.75), Provocation (0.60), Résistance X (0.50), Riposte X (0.45), Indestructible (0.35) |
 | ⚙️ **La Guilde des Ingénieurs** | Gnomes | 0.80/1.00 | Ingénieurs, machines et astuce | Convocation X (0.55 — tokens mécaniques), Catalyse (0.50), Divination (0.45), Tactique X (0.40), Inspiration X (0.40), Contresort (0.35), Riposte X (0.30) |
 
@@ -308,8 +308,8 @@ Certaines factions différencient leurs races par un profil de pouvoirs propre (
 
 | Clan | Race(s) | Style | Identité / mécanique | Pouvoirs signature |
 |---|---|---|---|---|
-| 🐯 **Les Seigneurs Fauves** | Hommes-Félins | 1.30/0.85 | Splendeur maharadjah — *bonus à l'attaque* | Persécution X (0.55), Célérité (0.50), Traque (0.50), Bravoure (0.45), Première Frappe (0.45), Double Attaque (0.40) |
-| 🌙 **Les Enfants de la Lune** | Hommes-Ours + Hommes-Loups | 1.25/1.00 | Lycanthropes — *transformation* | Lycanthropie X (0.55), Gloire +X/+Y (0.50), Fureur (0.50), Traque (0.45), Régénération (0.40), Résistance X (0.40) |
+| 🐯 **Les Seigneurs Fauves** | Hommes-Félins | 1.30/0.85 | Splendeur maharadjah — *bonus à l'attaque* | Persécution X (0.55), Célérité (0.50), Traque (0.50), Bravoure (0.45), Première Frappe (0.45), Dégâts doublés (0.40) |
+| 🌙 **Les Enfants de la Lune** | Hommes-Ours + Hommes-Loups | 1.25/1.00 | Lycanthropes — *transformation* | Lycanthropie X (0.55), Fureur (0.50), Traque (0.45), Régénération (0.40), Résistance X (0.40) |
 | 🐾 **Le Pacte des Griffes** | Hommes-Chiens + Hommes-Renards (ouvert à toutes races) | 1.15/0.95 | Alliance — *bonus si plusieurs races sur le board* | Sang mêlé (0.60), Solidarité X (0.50), Loyauté (0.45), Instinct de meute X (0.45), Bravoure (0.40), Traque (0.40) |
 | 🐴 **La Harde Sauvage** | Centaures + Hommes-Cerfs | 1.20/0.95 | Charge & tir des plaines | Célérité (0.50), Raid (0.50), Piétinement (0.45), Précision (0.45), Traque (0.45), Bravoure (0.40) |
 | 🧸 **La Forêt Enchantée** | Mimis | 0.85/0.90 | Nuée fidèle et increvable | Loyauté (0.55), Combustion (0.40), Régénération (0.40), Solidarité X (0.40), Bénédiction (0.35) |
@@ -329,7 +329,7 @@ Certaines factions différencient leurs races par un profil de pouvoirs propre (
 
 | Clan | Race(s) | Style | Identité / mécanique | Pouvoirs signature |
 |---|---|---|---|---|
-| ⚔️ **Les Cohortes Sanglantes** | Orcs + Gobelins + Trolls + Wargs | 1.25/0.90 | Armée organisée — *vagues préparées en main* | Traque (0.55), Entrainement X (0.50), Gloire +X/+Y (0.50), Fureur (0.45), Catalyse (0.45), Convocation X (0.40), Entraide (Race) (0.40), Régénération (0.35 — Trolls), Provocation (0.35 — Trolls), Célérité (0.35 — Wargs), Sacrifice (0.30) |
+| ⚔️ **Les Cohortes Sanglantes** | Orcs + Gobelins + Trolls + Wargs | 1.25/0.90 | Armée organisée — *vagues préparées en main* | Traque (0.55), Entrainement X (0.50), Fureur (0.45), Catalyse (0.45), Convocation X (0.40), Entraide (Race) (0.40), Régénération (0.35 — Trolls), Provocation (0.35 — Trolls), Célérité (0.35 — Wargs), Sacrifice (0.30) |
 | 👹 **Les Princes des Abîmes** | Démons + Rejetons du Néant + Bêtes Abyssales | 1.35/0.80 | Sacrifice et terreur | Fureur (0.65), Sacrifice (0.55), Terreur (0.50), Persécution X (0.45), Pacte de sang (0.40), Carnage X (0.40), Vol (0.30) |
 | 🕸️ **La Forêt Maudite** | Elfes Corrompus + Araignées Géantes | 1.10/0.90 | Poison et ombre | Poison (0.65), Invisible (0.55), Ombre (0.50), Malédiction (0.50), Esquive (0.45), Drain de vie (0.40) |
 | 🛡️ **La Garde Noire** | Guerriers du Chaos | 1.10/1.15 | Élite lourde corrompue | Armure (0.60), Résistance X (0.55), Fureur (0.45), Provocation (0.45), Maléfice (0.40), Riposte X (0.40) |
@@ -391,7 +391,6 @@ Les cartes **datées** (séries limitées / éditions forgées) existent en nomb
 | ⚔️ Raid | 0 | Peut attaquer une **créature** ennemie dès l'invocation (pas le héros). |
 | ⚡ Traque | 0 | Peut attaquer et utiliser son pouvoir dès l'invocation. |
 | 🗡️ Première Frappe | 0 | Inflige ses dégâts en premier ; la cible ne riposte que si elle survit. |
-| 🏅 Gloire +X/+Y | 0 | Chaque fois qu’elle survit à des dégâts de combat, gagne +X/+Y de façon permanente. |
 | 🔰 Bouclier | 0 | Absorbe une première attaque sans dégâts. |
 | 🦅 Vol | 1 | Ignore les Provocations adverses. |
 | 🏹 Précision | 1 | Ignore Résistance, Armure et Bouclier. |
@@ -406,7 +405,7 @@ Les cartes **datées** (séries limitées / éditions forgées) existent en nomb
 | 🛡️ Armure | 2 | Réduit de moitié les dégâts de combat (pas les sorts). |
 | 👑 Commandement | 2 | Les alliés de même **faction** gagnent +1/+1. |
 | 💢 Fureur | 2 | Après avoir subi des dégâts, attaque immédiatement une unité adverse (1×/tour). |
-| ⚔️ Double Attaque | 2 | En phase offensive : inflige deux fois son ATK. |
+| ⚔️ Dégâts doublés | 2 | En phase offensive : inflige deux fois son ATK. |
 | 👻 Invisible | 2 | Ne peut être ciblée par sorts ni capacités adverses. |
 | 🔮 Canalisation | 2 | Vos sorts coûtent 1 mana de moins (min. 1). |
 | 🩻 Persécution X | 2 | À chaque attaque, inflige X dégâts au héros adverse. |
@@ -454,7 +453,6 @@ Les cartes **datées** (séries limitées / éditions forgées) existent en nomb
 |---|---|---|
 | 🕯️ Maléfice | 3 | Inflige X dégâts à toutes les unités, X = son ATK. |
 | 💥 Carnage X | 3 | Inflige X dégâts à toutes les unités en jeu. |
-| 📜 Héritage X | 3 | Chaque allié gagne +X/+X définitivement. |
 | 🩸 Pacte de sang | 4 | Invoque deux tokens 1/1 de sa race. |
 | 👹 Sacrifice démoniaque X | 3 | Répartit X réductions de coût (−1) parmi vos Démons en main. |
 | ♻️ Cycle éternel | — | Ajoute une copie d'elle-même au deck ; si piochée, entre directement en jeu. |
@@ -524,7 +522,7 @@ Chaque capacité « à effet » peut, selon la configuration de la carte, se dé
 ## 9. Héros et pouvoirs héroïques
 
 Chaque héros appartient à une faction et possède un **pouvoir activable** qui suit la même taxonomie que les capacités de carte :
-- **conférer une capacité** (grant) — ex. donner Gloire à un allié ;
+- **conférer une capacité** (grant) — ex. donner Fureur à un allié ;
 - **effet immédiat** (spell trigger) — ex. infliger des dégâts ;
 - **aura** (automatique/passif).
 

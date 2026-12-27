@@ -69,14 +69,14 @@ describe("Sort conférant un mot-clé", () => {
     expect([a.currentAttack, a.currentHealth]).toEqual([4, 4]);
   });
 
-  it("Gloire conférée transporte aussi son couple X/Y", () => {
+  it("Force des ancêtres conférée transporte aussi son couple X/Y", () => {
     const s = mkState();
     s.players[0].board.push(mkInstance(mkCard({ name: "Aigles", attack: 1, health: 1 })));
 
-    const next = cast(s, grantSpell("gloire", 2, 1));
+    const next = cast(s, grantSpell("force_des_ancetres", 2, 1));
     const a = next.players[0].board[0];
-    expect(a.card.keywords as unknown as string[]).toContain("gloire");
-    expect(a.grantedKeywordX["gloire"]).toBe(2);
-    expect(a.grantedKeywordY?.["gloire"]).toBe(1);
+    expect(a.card.keywords as unknown as string[]).toContain("force_des_ancetres");
+    expect(a.grantedKeywordX["force_des_ancetres"]).toBe(2);
+    expect(a.grantedKeywordY?.["force_des_ancetres"]).toBe(1);
   });
 });

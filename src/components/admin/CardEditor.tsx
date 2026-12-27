@@ -314,9 +314,6 @@ export default function CardEditor() {
   // Usurpation +X/+Y (créature) : même couple que Discipline, PAR carte adverse
   // jouée. Le +ATK (X) réutilise keywordXValues, le +PV (Y) vit ici.
   const [usY, setUsY] = useState<number>(1);
-  // Gloire +X/+Y (créature) : le +PV (Y) dédié. Le +ATK (X) réutilise
-  // keywordXValues ; sérialisé dans keyword_instances comme la Forge.
-  const [glY, setGlY] = useState<number>(1);
   // Affaiblissement -X/-Y (créature) : le -PV (Y) dédié. Le -ATK (X) réutilise
   // keywordXValues ; sérialisé dans keyword_instances comme la Forge.
   const [afY, setAfY] = useState<number>(1);
@@ -527,7 +524,7 @@ export default function CardEditor() {
     const yConfere = card.card_type === "spell" ? 0 : 1;
     let posYLoaded = 1;
     let positionLoaded: Position = "gauche";
-    let rfYLoaded = yConfere, afYLoaded = yConfere, glYLoaded = 1, dcYLoaded: number | null = 1, fdaYLoaded = 1, ssYLoaded = 1, purYLoaded = 1, foYLoaded = 1, dscYLoaded = yConfere, usYLoaded = yConfere;
+    let rfYLoaded = yConfere, afYLoaded = yConfere, dcYLoaded: number | null = 1, fdaYLoaded = 1, ssYLoaded = 1, purYLoaded = 1, foYLoaded = 1, dscYLoaded = yConfere, usYLoaded = yConfere;
     let invYLoaded = 1;
     let inventionLoaded: MachinePartValue = {};
     let invocCostsLoaded: number[] = [];
@@ -553,7 +550,6 @@ export default function CardEditor() {
       if (inst.id === "discipline") dscYLoaded = inst.y ?? yConfere;
       if (inst.id === "usurpation") usYLoaded = inst.y ?? yConfere;
       if (inst.id === "affaiblissement") afYLoaded = inst.y ?? yConfere;
-      if (inst.id === "gloire") glYLoaded = inst.y ?? 1;
       if (inst.id === "dechainement") { dcYLoaded = inst.y ?? null; dcRandomYLoaded = inst.randomY === true; }
       if (inst.id === "force_des_ancetres") fdaYLoaded = inst.y ?? 1;
       if (inst.id === "seuil_sacrificiel") ssYLoaded = inst.y ?? 1;
@@ -573,7 +569,7 @@ export default function CardEditor() {
       if (inst.id === "tuteur") tuteurLoaded = inst.linkedCardIds ?? [];
       if (inst.id === "transformation") transformationLoaded = (inst.linkedCardIds ?? []).slice(0, 1);
     }
-    setRfY(rfYLoaded); setAfY(afYLoaded); setGlY(glYLoaded); setDcY(dcYLoaded); setDcRandomY(dcRandomYLoaded); setFdaY(fdaYLoaded); setSsY(ssYLoaded); setPurY(purYLoaded); setPosY(posYLoaded); setPositionExigee(positionLoaded); setFoY(foYLoaded); setDscY(dscYLoaded); setUsY(usYLoaded); setInvY(invYLoaded); setInventionPart(inventionLoaded);
+    setRfY(rfYLoaded); setAfY(afYLoaded); setDcY(dcYLoaded); setDcRandomY(dcRandomYLoaded); setFdaY(fdaYLoaded); setSsY(ssYLoaded); setPurY(purYLoaded); setPosY(posYLoaded); setPositionExigee(positionLoaded); setFoY(foYLoaded); setDscY(dscYLoaded); setUsY(usYLoaded); setInvY(invYLoaded); setInventionPart(inventionLoaded);
     setInvocCosts(invocCostsLoaded); setInvocRace(invocRaceLoaded); setInvocFaction(invocFactionLoaded);
     setCompagnonsCardIds(compagnonsLoaded);
     setTuteurCardIds(tuteurLoaded);
@@ -838,13 +834,6 @@ export default function CardEditor() {
           if (id === "usurpation" && !isSpellCard) {
             return { id: id as Keyword, ...(mode ? { mode } : {}), x: x ?? 0, y: usY };
           }
-          // Gloire +X/+Y : porte +X (ATK) / +Y (PV) ; toujours émise. Émise aussi
-          // sur un SORT qui la confère — la forge le fait déjà, et sans ça une
-          // ré-édition ici retombait sur la branche générique {id, x} : le +Y
-          // saisi dans la forge disparaissait en silence à la sauvegarde.
-          if (id === "gloire") {
-            return { id: id as Keyword, ...(mode ? { mode } : {}), x: x ?? 0, y: glY, ...(grantScope ? { grantScope } : {}) };
-          }
           // Affaiblissement -X/-Y (créature) : porte -X (ATK) / -Y (PV) ; toujours émis.
           if (id === "affaiblissement" && !isSpellCard) {
             return { id: id as Keyword, ...(mode ? { mode } : {}), x: x ?? 0, y: afY };
@@ -1043,7 +1032,7 @@ export default function CardEditor() {
       console.warn("[card-save] refresh failed after successful save:", err);
     }
     setSaving(false);
-  }, [selectedCard, editFields, porteStats, newImageFile, sfxPlayFile, clearSfxPlay, keywordXValues, posY, positionExigee, keywordModes, keywordSingulier, keywordDelay, keywordRandomX, keywordMinX, keywordGrantScope, keywordGrantMode, keywordTargetScope, keywordRecipient, neutraliseAbilityId, rfY, dscY, usY, afY, glY, dcY, dcRandomY, fdaY, ssY, purY, foY, invY, inventionPart, invocCosts, invocRace, invocFaction, compagnonsCardIds, tuteurCardIds, transformationCardIds, composedCaps]);
+  }, [selectedCard, editFields, porteStats, newImageFile, sfxPlayFile, clearSfxPlay, keywordXValues, posY, positionExigee, keywordModes, keywordSingulier, keywordDelay, keywordRandomX, keywordMinX, keywordGrantScope, keywordGrantMode, keywordTargetScope, keywordRecipient, neutraliseAbilityId, rfY, dscY, usY, afY, dcY, dcRandomY, fdaY, ssY, purY, foY, invY, inventionPart, invocCosts, invocRace, invocFaction, compagnonsCardIds, tuteurCardIds, transformationCardIds, composedCaps]);
 
   // Delete
   const handleDelete = useCallback(async (id: number) => {
@@ -2301,7 +2290,7 @@ export default function CardEditor() {
                 // Ces mots-clés portent un +X/+Y (ou -X/-Y) : leur X vit dans un
                 // bloc dédié à deux champs plus bas, pas dans ce panneau à un
                 // seul champ — qui laisserait croire qu'ils n'ont qu'une valeur.
-                if ((kw === "renforcement" || kw === "discipline" || kw === "usurpation" || kw === "affaiblissement" || kw === "gloire" || kw === "dechainement" || kw === "force_des_ancetres") && porteStats) return false;
+                if ((kw === "renforcement" || kw === "discipline" || kw === "usurpation" || kw === "affaiblissement" || kw === "dechainement" || kw === "force_des_ancetres") && porteStats) return false;
                 return label && KEYWORD_DEFS[label]?.scalable;
               });
               if (activeScalable.length === 0) return null;
@@ -2833,29 +2822,6 @@ export default function CardEditor() {
                   race={invocRace} faction={invocFaction}
                   onRestrictChange={(r) => { setInvocRace(r.race ?? ""); setInvocFaction(r.faction ?? ""); }}
                 />
-              </div>
-            )}
-
-            {/* Gloire — bloc unifié +ATK (X) / +PV (Y), identique à la Forge.
-                Gain accordé à chaque survie au combat. Affiché aussi sur un SORT
-                qui la confère (son `y` est persisté, cf. plus haut). */}
-            {((editFields.keywords as string[]) || []).includes("gloire") && (
-              <div style={{ marginBottom: 8, padding: "8px 10px", borderRadius: 6, border: "1px solid #f0d9a8", background: "#fffaf0" }}>
-                <div style={{ ...S.label, color: "#a67c11", marginBottom: 6 }}>🏅 GLOIRE (SURVIE AU COMBAT)</div>
-                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                  <span style={{ fontSize: 9, color: "#b8860b" }}>+ATK (X)</span>
-                  <input
-                    type="number" min={0} max={20} value={keywordXValues["gloire"] ?? 1}
-                    onChange={e => setKeywordXValues(prev => ({ ...prev, ["gloire"]: Math.max(0, Math.min(20, parseInt(e.target.value) || 0)) }))}
-                    style={{ width: 48, padding: "2px 6px", borderRadius: 4, border: "1px solid #f0d9a8", fontSize: 11, textAlign: "center" }}
-                  />
-                  <span style={{ fontSize: 9, color: "#b8860b" }}>+PV (Y)</span>
-                  <input
-                    type="number" min={0} max={20} value={glY}
-                    onChange={e => setGlY(Math.max(0, parseInt(e.target.value) || 0))}
-                    style={{ width: 48, padding: "2px 6px", borderRadius: 4, border: "1px solid #f0d9a8", fontSize: 11, textAlign: "center" }}
-                  />
-                </div>
               </div>
             )}
 

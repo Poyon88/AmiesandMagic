@@ -15,6 +15,10 @@
 // capacités ; le comportement de Gloire lui-même est verrouillé par gloire.test.ts.
 // Hors changement de règle assumé, ce golden doit rester figé.
 //
+// RE-BASELINE 2026-12-27 — retrait de Gloire +X/+Y et de Héritage X : les deux
+// créatures qui les portaient restent dans les decks, sans capacité, et la
+// partie scriptée diverge à partir de leur premier combat.
+//
 // RE-BASELINE 2026-07-31 — Drain de vie centralisé. Le mot-clé ne soignait que
 // dans le flux d'attaque alors que son texte ne l'a jamais restreint ; il est
 // désormais déclenché par TOUTE source de dégât de la créature (cf.
@@ -106,9 +110,9 @@ function buildLibrary() {
     charge: creature("Chargeur", 3, 3, 2, { keywords: ["charge"], race: "humains" }),
     taunt: creature("Mur", 2, 1, 5, { keywords: ["taunt"], race: "nains" }),
     firstStrike: creature("Lancier", 3, 3, 3, { keywords: ["premiere_frappe"], race: "humains" }),
+    // Ex-Gloire +X/+Y (capacité retirée le 2026-12-27) : la carte reste pour
+    // garder la composition des decks de la partie scriptée.
     gloire: creature("Glorieux", 4, 4, 5, {
-      keywords: ["gloire"],
-      keyword_instances: [{ id: "gloire", x: 1, y: 1 }],
       race: "orcs",
     }),
     command: creature("Capitaine", 4, 2, 4, { keywords: ["commandement"], race: "humains", faction: "ordre" }),
@@ -131,12 +135,9 @@ function buildLibrary() {
       effect_text: "[Carnage 2]",
       race: "orcs",
     }),
-    heritage: creature("Patriarche", 5, 3, 4, {
-      keywords: ["heritage"],
-      keyword_instances: [{ id: "heritage", x: 1 }],
-      effect_text: "[Héritage 1]",
-      race: "humains",
-    }),
+    // Ex-Héritage X (capacité retirée le 2026-12-27) : la carte reste pour
+    // garder la composition des decks de la partie scriptée.
+    heritage: creature("Patriarche", 5, 3, 4, { race: "humains" }),
     // Ex-Martyr (capacité retirée le 2026-10-25) : la carte reste pour garder
     // la composition des decks, donc la partie scriptée, identique.
     martyr: creature("Martyr", 3, 2, 2, { race: "humains" }),
@@ -164,7 +165,7 @@ function buildLibrary() {
     guerison: spell("Soin", 1, {
       spell_keywords: [{ id: "guerison", amount: 3 }] as SpellKeywordInstance[],
     }),
-    grantGloire: spell("Rage", 2, { keywords: ["gloire"] }),
+    grantGloire: spell("Rage", 2, {}),
   };
 }
 
@@ -292,7 +293,6 @@ function compactInstance(ci: GameState["players"][0]["board"][0]) {
     tapped: ci.tapped,
     fureurActive: ci.fureurActive,
     fureurATKBonus: ci.fureurATKBonus,
-    gloireStacks: ci.gloireStacks ?? 0,
     esquiveUsedThisTurn: ci.esquiveUsedThisTurn,
     ombreRevealed: ci.ombreRevealed,
     contresortActive: ci.contresortActive,
@@ -306,7 +306,6 @@ function compactInstance(ci: GameState["players"][0]["board"][0]) {
     persecutionX: ci.persecutionX,
     riposteX: ci.riposteX,
     carnageX: ci.carnageX,
-    heritageX: ci.heritageX,
     instinctDeMeuteX: ci.instinctDeMeuteX,
     instinctDeMeuteATKBonus: ci.instinctDeMeuteATKBonus,
     diedOnTurn: ci.diedOnTurn,

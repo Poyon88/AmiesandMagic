@@ -26,12 +26,12 @@ function mkInstance(card: Card): CardInstance {
     currentAttack: card.attack ?? 0, currentHealth: card.health ?? 1, maxHealth: card.health ?? 1,
     hasAttacked: false, hasSummoningSickness: false, hasDivineShield: false, attacksRemaining: 1,
     isPoisoned: false, hasUsedResurrection: false, tapped: false,
-    fureurActive: false, fureurATKBonus: 0, gloireStacks: 0,
+    fureurActive: false, fureurATKBonus: 0,
     targetsAttackedThisTurn: [], esquiveUsedThisTurn: false, ombreRevealed: false,
     corruptionStolenIds: [], contresortActive: false, maledictionTargetId: null, isParalyzed: false,
     loyauteATKBonus: 0, loyautePVBonus: 0, summonBonusATK: 0, auraHealthBonus: 0, sangMeleHealthBonus: 0,
     necrophagieATKBonus: 0, necrophagiePVBonus: 0, richesseATKBonus: 0, richessePVBonus: 0, devorationATKBonus: 0, devorationPVBonus: 0,
-    persecutionX: 0, riposteX: 0, carnageX: 0, sacrificeDemoniaqueX: 0, heritageX: 0,
+    persecutionX: 0, riposteX: 0, carnageX: 0, sacrificeDemoniaqueX: 0,
     instinctDeMeuteX: 0, instinctDeMeuteATKBonus: 0, diedOnTurn: null,
     cycleEternelAutoPlay: false, originalOwnerId: null, trueOwnerId: null,
     hasTransformedLycanthropie: false, grantedKeywordX: {}, manaCostReduction: 0,
@@ -127,23 +127,23 @@ describe("interpréteur composé — contenus d'effet", () => {
     const s0 = mkState();
     const ally = mkInstance(mkCard({ attack: 1, health: 3 }));
     s0.players[0].board = [ally];
-    const creature = mkCard({ capabilities: [composedCap("on_play", { content: "grant_keyword", grantAbilityId: "gloire", target: { entity: "unit", count: "all", side: "ally", location: "board", designation: "random" } })] });
+    const creature = mkCard({ capabilities: [composedCap("on_play", { content: "grant_keyword", grantAbilityId: "force_des_ancetres", target: { entity: "unit", count: "all", side: "ally", location: "board", designation: "random" } })] });
     const s = play(s0, mkInstance(creature));
     const a = s.players[0].board.find((c) => c.instanceId === ally.instanceId)!;
-    expect((a.card.keywords as string[]).includes("gloire")).toBe(true);
+    expect((a.card.keywords as string[]).includes("force_des_ancetres")).toBe(true);
   });
 
-  it("grant_keyword d'une capacité à couple transporte X ET Y (Gloire +X/+Y)", () => {
-    // Régression : l'amplitude du forge ne transportait que X, donc une Gloire
+  it("grant_keyword d'une capacité à couple transporte X ET Y (Force des ancêtres +X/+Y)", () => {
+    // Régression : l'amplitude du forge ne transportait que X, donc une Force des ancêtres
     // conférée retombait sur le +Y=1 par défaut quelle que soit la saisie.
     const s0 = mkState();
     const ally = mkInstance(mkCard({ attack: 1, health: 3 }));
     s0.players[0].board = [ally];
-    const creature = mkCard({ capabilities: [composedCap("on_play", { content: "grant_keyword", grantAbilityId: "gloire", magnitude: { x: 3, y: 2 }, target: { entity: "unit", count: "all", side: "ally", location: "board", designation: "random" } })] });
+    const creature = mkCard({ capabilities: [composedCap("on_play", { content: "grant_keyword", grantAbilityId: "force_des_ancetres", magnitude: { x: 3, y: 2 }, target: { entity: "unit", count: "all", side: "ally", location: "board", designation: "random" } })] });
     const s = play(s0, mkInstance(creature));
     const a = s.players[0].board.find((c) => c.instanceId === ally.instanceId)!;
-    expect(a.grantedKeywordX["gloire"]).toBe(3);
-    expect(a.grantedKeywordY?.["gloire"]).toBe(2);
+    expect(a.grantedKeywordX["force_des_ancetres"]).toBe(3);
+    expect(a.grantedKeywordY?.["force_des_ancetres"]).toBe(2);
   });
 
   it("désignation hasard : exactement une cible touchée, déterministe (RNG semée)", () => {
@@ -188,11 +188,11 @@ describe("interpréteur composé — contenus d'effet", () => {
     s0.players[0].board = [ally];
     const creature = mkInstance(mkCard({
       attack: 1, health: 1, keywords: ["conferer"],
-      keyword_instances: [{ id: "conferer", grantAbilityId: "gloire", grantScope: "all_allies" }],
+      keyword_instances: [{ id: "conferer", grantAbilityId: "force_des_ancetres", grantScope: "all_allies" }],
     }));
     const s = play(s0, creature);
     const a = s.players[0].board.find((c) => c.card.id === ally.card.id)!;
-    expect((a.card.keywords as string[]).includes("gloire")).toBe(true);
+    expect((a.card.keywords as string[]).includes("force_des_ancetres")).toBe(true);
   });
 
   it("Conférer (créature) : ses x/y sont l'amplitude de la capacité donnée", () => {
@@ -201,26 +201,26 @@ describe("interpréteur composé — contenus d'effet", () => {
     s0.players[0].board = [ally];
     const creature = mkInstance(mkCard({
       attack: 1, health: 1, keywords: ["conferer"],
-      keyword_instances: [{ id: "conferer", grantAbilityId: "gloire", grantScope: "all_allies", x: 3, y: 2 }],
+      keyword_instances: [{ id: "conferer", grantAbilityId: "force_des_ancetres", grantScope: "all_allies", x: 3, y: 2 }],
     }));
     const s = play(s0, creature);
     const a = s.players[0].board.find((c) => c.card.id === ally.card.id)!;
-    expect(a.grantedKeywordX["gloire"]).toBe(3);
-    expect(a.grantedKeywordY?.["gloire"]).toBe(2);
+    expect(a.grantedKeywordX["force_des_ancetres"]).toBe(3);
+    expect(a.grantedKeywordY?.["force_des_ancetres"]).toBe(2);
   });
 
-  it("Gloire portée par un SORT : le don transporte X ET Y", () => {
+  it("Force des ancêtres portée par un SORT : le don transporte X ET Y", () => {
     const s0 = mkState();
     const ally = mkInstance(mkCard({ attack: 1, health: 1 }));
     s0.players[0].board = [ally];
     const spell = mkCard({
       card_type: "spell", attack: null, health: null,
-      keywords: ["gloire"], keyword_instances: [{ id: "gloire", x: 3, y: 2, grantScope: "all_allies" }],
+      keywords: ["force_des_ancetres"], keyword_instances: [{ id: "force_des_ancetres", x: 3, y: 2, grantScope: "all_allies" }],
     });
     const s = play(s0, mkInstance(spell));
     const a = s.players[0].board.find((c) => c.card.id === ally.card.id)!;
-    expect(a.grantedKeywordX["gloire"]).toBe(3);
-    expect(a.grantedKeywordY?.["gloire"]).toBe(2);
+    expect(a.grantedKeywordX["force_des_ancetres"]).toBe(3);
+    expect(a.grantedKeywordY?.["force_des_ancetres"]).toBe(2);
   });
 
   it("ciblage au choix multi (count 2) : 2 slots, 2 cibles touchées", () => {

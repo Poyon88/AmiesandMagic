@@ -153,6 +153,8 @@ Le chapitre « Lexique des capacités » donne l'effet de chaque capacité, et �
 
 **Délai.** Le joueur dispose de 30 secondes par choix. Pendant ce temps le chrono du tour est suspendu. Sans réponse, le jeu tranche au hasard.
 
+**Pas de choix quand il n'y a rien à choisir.** Un effet qui ne vise qu'un héros précis — le héros adverse, ou le sien — se résout seul, sans demander de cible.
+
 **Tant qu'un choix est en attente**, aucune autre action n'est possible, pour les deux joueurs : il faut d'abord le régler.
 
 **Choix « à l'attaque ».** Un choix déclenché par une attaque se règle avant le combat ; le combat reprend ensuite.
@@ -166,7 +168,7 @@ Le chapitre « Lexique des capacités » donne l'effet de chaque capacité, et �
 Une unité qui change de zone reste la **même carte** : elle n'est pas recréée à neuf. Cela vaut pour un retour en main (Remontée), une sortie du cimetière vers le terrain ou la main (Exhumation, Rappel, Résurrection, Cycle éternel) et un renvoi dans le deck (Retour différé).
 
 **Ce qu'elle garde.**
-- Ses bonus et malus d'ATK et de PV permanents : Renforcement, Gloire, Entrainement, Affaiblissement, tout « +X/+Y » ou « -X/-Y » donné par une action ou une capacité, et les gains de Loyauté, Nécrophagie, Richesse, Instinct de meute et Dévoration.
+- Ses bonus et malus d'ATK et de PV permanents : Renforcement, Entrainement, Affaiblissement, tout « +X/+Y » ou « -X/-Y » donné par une action ou une capacité, et les gains de Loyauté, Nécrophagie, Richesse, Instinct de meute et Dévoration.
 - Les capacités qu'on lui a conférées.
 Une unité morte garde donc ses bonus au cimetière, et les retrouve si elle revient.
 
@@ -256,7 +258,6 @@ Nom de la capacité, type de carte qui peut la porter, effet. X et Y sont les va
 - **Raid** (unité) — Peut attaquer une créature ennemie dès son invocation (mais pas le héros).
 - **Traque** (unité) — Peut attaquer et utiliser son pouvoir activable dès son invocation.
 - **Première Frappe** (unité) — Lorsque cette unité attaque, inflige ses dégâts en premier ; l'unité adverse ne riposte que si elle survit.
-- **Gloire +X/+Y** (unité) — Chaque fois que cette unité survit à des dégâts de combat, elle gagne +X/+Y de façon permanente.
 - **Bouclier** (unité) — Absorbe une première attaque sans dégâts.
 - **Vol** (unité) — Ignore les provocations adverses.
 - **Touché mortel** (unité et action) — Toute créature blessée par cette unité meurt, quels que soient ses PV.
@@ -283,7 +284,7 @@ Nom de la capacité, type de carte qui peut la porter, effet. X et Y sont les va
 - **Armure** (unité) — Réduit de moitié les dégâts de combat reçus (arrondi au supérieur) ; les dégâts des actions ne sont pas réduits.
 - **Commandement X** (unité) — +X/+X à vos alliés {faction_de}.
 - **Fureur** (unité) — Après avoir subi des dégâts, attaque une unité adverse au hasard (le héros à défaut). 1 fois par tour.
-- **Double Attaque** (unité) — En phase offensive uniquement : inflige deux fois son ATK lors de l'attaque. L'unité ciblée riposte normalement.
+- **Dégâts doublés** (unité) — En phase offensive uniquement : inflige deux fois son ATK lors de l'attaque. L'unité ciblée riposte normalement.
 - **Invisible** (unité) — Ne peut pas être ciblé par des actions ni par des capacités d'unités adverses.
 - **Canalisation** (unité) — Tant que cette unité est en jeu, vos actions coûtent 1 mana de moins (minimum 1).
 - **Catalyse** (unité) — Vos {race_pl} en main coûtent 1 mana de moins.
@@ -329,7 +330,6 @@ Nom de la capacité, type de carte qui peut la porter, effet. X et Y sont les va
 - **Corruption X** (unité et action) — Convertit une unité ennemie de coût ≤ X à votre camp jusqu'à la fin du tour ; elle gagne Traque.
   - sur une action : Convertit l'unité ennemie ciblée de coût ≤ X à votre camp jusqu'à la fin du tour ; elle gagne Traque.
 - **Carnage X** (unité) — Inflige X dégâts à toutes les unités en jeu (alliées et ennemies).
-- **Héritage X** (unité) — Chaque unité alliée en jeu gagne +X ATK et +X PV de manière permanente.
 - **Mimique** (unité) — Copie toutes les capacités d'une unité ciblée et les attribue à cette unité de manière permanente.
 - **Métamorphose** (unité) — Cette unité devient une copie exacte (ATK / PV / capacités) d'une unité ciblée.
 - **Dédoublement** (unité) — Crée en jeu une copie exacte de cette créature.
@@ -470,7 +470,6 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - En version « toutes », le Silence d'une unité frappe toutes les AUTRES unités et tous les objets des deux camps ; la porteuse garde ses capacités.
 - Une unité réduite au silence perd toutes ses capacités, son Bouclier, sa paralysie, ses bonus de Fureur, et son attaque et ses PV maximum reviennent aux valeurs imprimées sur la carte.
 - Le Silence ne soigne pas et ne tue pas : les PV actuels sont seulement ramenés au nouveau maximum s'ils le dépassent.
-- Le Silence remet à zéro les gains de Gloire déjà accumulés.
 - Une unité réduite au silence conserve le bonus que lui donne le Commandement d'un allié encore en jeu.
 - Selon la carte, un Silence peut viser tout un camp, y compris le vôtre (toutes les unités ennemies, toutes vos unités).
 - Le Silence fait oublier à une unité l'action qu'elle avait mémorisée par Apprentissage, et désarme ses charges de Contresort et d'Exclusion.
@@ -560,16 +559,6 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Seules les unités en jeu au moment de la blessure gagnent le bonus : une unité en main ne compte rien, et les blessures subies avant son arrivée sont perdues pour elle.
 - Le bonus reste acquis : soigner votre héros ne le retire pas.
 - Un Serment du sang sans valeur indiquée vaut Serment du sang 1.
-
-**Gloire +X/+Y**
-- Chaque fois qu'une unité avec Gloire +X/+Y survit à des dégâts de combat, elle gagne +X/+Y de façon permanente (ses PV maximum augmentent aussi).
-- La Gloire se déclenche aussi quand l'unité ATTAQUE et survit à la riposte.
-- Les gains se cumulent : deux combats survécus donnent deux fois le bonus.
-- Une unité qui meurt au combat ne gagne rien.
-- Si un Bouclier absorbe entièrement le coup, la Gloire ne se déclenche pas (aucune blessure subie).
-- Les dégâts d'une action ou d'une capacité (par exemple Souffle de feu) ne déclenchent pas la Gloire : seuls les dégâts de combat comptent.
-- Dans un échange de coups simultané, l'unité frappe avec son attaque d'AVANT le gain de Gloire : le bonus ne compte qu'à partir du combat suivant.
-- Une Gloire conférée par une autre carte ou par un pouvoir de héros utilise le +X/+Y indiqué par cet effet.
 
 **Déferlement X**
 - Portée par une unité, Déferlement X inflige X dégâts à chaque unité ennemie quand elle se déclenche (à l'entrée en jeu par défaut, ou sur le déclencheur indiqué par la carte).
@@ -742,7 +731,7 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Des dégâts entièrement absorbés (par exemple par Bouclier) ne sont pas une blessure.
 - L'effet se déclenche à chaque blessure, sans limite par source ni par tour : une même unité ennemie qui la blesse deux fois dans le tour le déclenche deux fois.
 - Une action qui frappe l'unité en plusieurs points (Tempête X, dégâts répartis au hasard) déclenche l'effet à chaque point qui la blesse.
-- Le coup d'une Double attaque est un seul paquet de dégâts : il ne déclenche l'effet qu'une fois.
+- Le coup d'une unité à Dégâts doublés est un seul paquet de dégâts : il ne déclenche l'effet qu'une fois.
 - Une action à plusieurs effets : l'unité blessée par un effet, et encore en vie, répond avant que l'effet suivant de l'action ne commence. Blessée par le premier effet puis tuée par le second, elle a donc déjà répondu.
 - Les dégâts infligés par une réponse « Blessure » ne déclenchent aucun effet « Blessure », ni chez l'adversaire ni chez vous.
 - En combat, l'attaquant blessé par la riposte de sa cible déclenche lui aussi son effet « Blessure ».
@@ -811,7 +800,7 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 **Conférer : capacités données à une autre carte**
 - Conférer une capacité à X à une unité qui la porte déjà (même déclencheur) ne cumule pas : l'unité garde le plus élevé des deux X (Régénération 2 + Régénération 3 ⇒ Régénération 3).
 - Un don de valeur inférieure ne fait jamais baisser la valeur déjà portée.
-- Pour une capacité +X/+Y, le maximum est pris sur chaque valeur séparément (Gloire +1/+3 et Gloire +2/+1 ⇒ Gloire +2/+3).
+- Pour une capacité +X/+Y, le maximum est pris sur chaque valeur séparément (Force des ancêtres +1/+3 et Force des ancêtres +2/+1 ⇒ Force des ancêtres +2/+3).
 - Si la capacité conférée a un déclencheur différent de celle déjà portée, les deux coexistent, chacune avec son X.
 - Une capacité donnée par un emblème ou un objet équipé est temporaire : quand l'emblème disparaît ou que l'objet quitte l'unité, celle-ci retrouve sa valeur propre (ou perd la capacité si elle ne l'avait pas).
 - Une capacité conférée par une action reste acquise : reçue pendant qu'un emblème donnait une valeur plus haute, elle subsiste après la disparition de l'emblème (2 de base, emblème 5, action 3 ⇒ 3).
@@ -1283,7 +1272,7 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Les dégâts d'un emblème ne sont pas doublés, même si l'emblème a été posé par une action ; ils ne sont pas non plus plafonnés à 1, ce plafond étant réservé au combat.
 - Les dégâts d'une capacité d'unité ne sont ni doublés ni plafonnés.
 - Un Bouclier absorbe le coup entier, doublé ou non ; Résistance X se retranche après le doublement.
-- Double attaque porte deux coups : une unité Éthérée perd alors jusqu'à 2 PV en combat.
+- Dégâts doublés porte deux coups : une unité Éthérée perd alors jusqu'à 2 PV en combat.
 
 **Peste**
 - Une unité pestiférée perd 1 PV à la fin du tour de son contrôleur, après ses effets de fin de tour ; elle ne perd rien à la fin du tour adverse.

@@ -158,8 +158,8 @@ describe("râles d'agonie conférés", () => {
   });
 });
 
-describe("les cinq X figés sur l'instance honorent la valeur conférée", () => {
-  // Ces cinq-là sont gravés à la naissance et leurs résolveurs exigent `> 0`.
+describe("les quatre X figés sur l'instance honorent la valeur conférée", () => {
+  // Ces quatre-là sont gravés à la naissance et leurs résolveurs exigent `> 0`.
   // Persécution et Riposte étaient conférables DE LONGUE DATE et pourtant
   // inertes : rien ne gravait leur X sur une créature qui ne les portait pas.
   const cas: [string, keyof CardInstance][] = [
@@ -167,7 +167,6 @@ describe("les cinq X figés sur l'instance honorent la valeur conférée", () =>
     ["riposte", "riposteX"],
     ["carnage", "carnageX"],
     ["sacrifice_demoniaque", "sacrificeDemoniaqueX"],
-    ["heritage", "heritageX"],
   ];
 
   for (const [abilityId, champ] of cas) {

@@ -41,10 +41,6 @@
         "label": "Pierwsze uderzenie",
         "desc": "Gdy ta jednostka atakuje, zadaje obrażenia jako pierwsza; jednostka przeciwnika kontratakuje tylko, jeśli przeżyje."
       },
-      "gloire": {
-        "label": "Chwała +X/+Y",
-        "desc": "Za każdym razem, gdy ta jednostka przeżyje obrażenia od walki, zyskuje trwale +X/+Y."
-      },
       "vol": {
         "label": "Lot",
         "desc": "Ignoruje prowokacje przeciwnika."
@@ -280,10 +276,6 @@
       "carnage": {
         "label": "Rzeź X",
         "desc": "Zadaje X obrażeń wszystkim jednostkom w grze (sojuszniczym i wrogim)."
-      },
-      "heritage": {
-        "label": "Dziedzictwo X",
-        "desc": "Każda sojusznicza jednostka w grze na stałe zyskuje +X ATK i +X PZ."
       },
       "mimique": {
         "label": "Mimikra",

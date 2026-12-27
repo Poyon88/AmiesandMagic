@@ -66,6 +66,6 @@ describe("chiffre affiché à côté d'une capacité conférée", () => {
 
   it("capacité à valeur : son X, quel que soit le nombre d'unités", () => {
     expect(composedValueText(don({ grantAbilityId: "resistance", magnitude: { x: 3 } }))).not.toBeNull();
-    expect(composedValueText(don({ grantAbilityId: "gloire", magnitude: { x: 1, y: 2 } }))).toBe("1/2");
+    expect(composedValueText(don({ grantAbilityId: "force_des_ancetres", magnitude: { x: 1, y: 2 } }))).toBe("1/2");
   });
 });

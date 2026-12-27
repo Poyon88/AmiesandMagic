@@ -1,6 +1,6 @@
 # Capacités — Créatures & Sorts
 
-> Généré depuis `src/lib/game/abilities.ts` (source unique de vérité). Total : 98 capacités — 72 créature, 9 sort, 17 mixtes.
+> Généré depuis `src/lib/game/abilities.ts` (source unique de vérité). Total : 96 capacités — 70 créature, 9 sort, 17 mixtes.
 > Le suffixe **X** (ou X/Y) indique une capacité paramétrable.
 
 ## Créature uniquement (71)
@@ -12,7 +12,6 @@
 - ⚔️ **Raid** — Peut attaquer une créature ennemie dès son invocation (mais pas le héros).
 - ⚡ **Traque** — Peut attaquer et utiliser son pouvoir activable dès son invocation.
 - 🗡️ **Première Frappe** — Lorsque cette unité attaque, inflige ses dégâts en premier ; l'unité adverse ne riposte que si elle survit.
-- 🏅 **Gloire +X/+Y** — Chaque fois que cette unité survit à des dégâts de combat, elle gagne +X/+Y de façon permanente.
 - 🔰 **Bouclier** — Absorbe une première attaque sans dégâts.
 - 🦅 **Vol** — Ignore les provocations adverses.
 - 🩸 **Drain de vie** — Soigne votre héros des dégâts infligés.
@@ -29,7 +28,7 @@
 - /icons/armure.png **Armure** — Réduit de moitié les dégâts de combat reçus (arrondi au supérieur) ; les dégâts de sorts ne sont pas réduits.
 - 👑 **Commandement** — Les alliés de même faction gagnent +1/+1.
 - 💢 **Fureur** — Après avoir subi des dégâts, attaque immédiatement une unité adverse aléatoire (héros si plus aucune unité). Se déclenche au plus une fois par tour.
-- ⚔️ **Double Attaque** — En phase offensive uniquement : inflige deux fois son ATK lors de l'attaque. L'unité ciblée riposte normalement.
+- ⚔️ **Dégâts doublés** — En phase offensive uniquement : inflige deux fois son ATK lors de l'attaque. L'unité ciblée riposte normalement.
 - 👻 **Invisible** — Ne peut pas être ciblé par des sorts ni par des capacités d'unités adverses.
 - 🔮 **Canalisation** — Tant que cette unité est en jeu, vos sorts coûtent 1 mana de moins (minimum 1).
 - ⚗️ **Catalyse** — Invocation : réduit de 1 le coût en mana de toutes les unités de même race dans votre main.
@@ -59,7 +58,6 @@
 - 💚 **Régénération** — Récupère 2 PV au début de votre tour.
 - 🖤 **Corruption** — Convertit l'unité ennemie sélectionnée à votre camp jusqu'à la fin du tour ; elle gagne Traque jusqu'à la fin du tour.
 - 💥 **Carnage X** — Mort : inflige X dégâts à toutes les unités en jeu (alliées et ennemies).
-- 📜 **Héritage X** — Mort : chaque unité alliée en jeu gagne +X ATK et +X PV de manière permanente.
 - 🪞 **Mimique** — Invocation : copie toutes les capacités d'une unité ciblée et les attribue à cette unité de manière permanente.
 - 🦎 **Métamorphose** — Invocation : cette unité devient une copie exacte (ATK / PV / capacités) d'une unité ciblée.
 - 📋 **Tactique X** — Donne X capacités tirées au hasard parmi celles des créatures communes de même coût que l'unité qui les reçoit (copiées en entier : X, déclencheur, cibles, effets composés ; hors capacités inutiles sur le plateau). Bénéficiaire réglable : une autre unité ciblée (défaut), elle-même (« S ») ou toutes les unités alliées (« A », un tirage par unité).

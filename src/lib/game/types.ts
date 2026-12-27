@@ -9,7 +9,7 @@ export type Keyword =
   // Legacy (backward compat with existing DB)
   | "charge" | "taunt" | "divine_shield" | "ranged"
   // Tier 0
-  | "raid" | "loyaute" | "ancre" | "resistance" | "premiere_frappe" | "gloire"
+  | "raid" | "loyaute" | "ancre" | "resistance" | "premiere_frappe"
   | "convocations_multiples"
   // Tier 1 — Terrain
   | "vol" | "precision" | "drain_de_vie" | "esquive" | "poison" | "peste" | "celerite"
@@ -28,7 +28,7 @@ export type Keyword =
   // Tier 3 — Terrain
   | "liaison_de_vie" | "ombre" | "sacrifice" | "malefice"
   | "indestructible" | "etheree" | "synergie" | "regeneration" | "corruption"
-  | "carnage" | "heritage" | "mimique" | "metamorphose" | "dedoublement" | "tactique"
+  | "carnage" | "mimique" | "metamorphose" | "dedoublement" | "tactique"
   // Tier 3 — Cimetière
   | "exhumation" | "heritage_du_cimetiere"
   // Tier 2 — Deck / Race / Clan
@@ -1417,12 +1417,6 @@ export interface CardInstance {
   tapped: boolean;
   fureurActive: boolean;
   fureurATKBonus: number;
-  /** Gloire +X/+Y : nombre de fois où l'unité a survécu à des dégâts de combat.
-   *  Purement informatif (indicateur de plateau) — le bonus lui-même est déjà
-   *  fondu dans les stats permanentes de l'instance (cf. applyRenforcementSelf).
-   *  Optionnel : les snapshots `match_state` d'avant la refonte ne le portent
-   *  pas, tout lecteur doit donc faire `?? 0`. */
-  gloireStacks?: number;
   /** TEMPO (Lune, Soleil) : bonus DÉJÀ gravé dans la copie de carte que porte
    *  cette instance.
    *
@@ -1572,8 +1566,6 @@ export interface CardInstance {
   carnageX: number;
   // Sacrifice démoniaque X: # of -1 cost reductions distributed to hand Démons on death
   sacrificeDemoniaqueX: number;
-  // Héritage X: death buff to allies
-  heritageX: number;
   // Instinct de meute X: X value resolved at summon (how much the on-play
   // trigger grants if a same-faction ally has died this turn).
   instinctDeMeuteX: number;

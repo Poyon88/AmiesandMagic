@@ -271,13 +271,7 @@ function deriveCreatureCapabilities(card: Card): Capability[] {
       if (fromText != null) x = fromText;
     }
 
-    let params: Capability["params"];
-    if (id === "gloire") {
-      // x = bonus ATK (+X), y = bonus PV (+Y).
-      params = pruneParams({ attack: x, health: inst.y });
-    } else {
-      params = pruneParams({ x, randomX: inst.randomX, randomY: inst.randomY, minX: inst.minX });
-    }
+    const params: Capability["params"] = pruneParams({ x, randomX: inst.randomX, randomY: inst.randomY, minX: inst.minX });
 
     let race = inst.race;
     const clan = inst.clan;

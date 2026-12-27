@@ -31,7 +31,6 @@ function libellesOfficiels(): Set<string> {
 const LIBELLES_PERIMES: Record<string, string> = {
   "Charge": "Traque",
   "Bouclier divin": "Bouclier",
-  "Berserk": "Gloire +X/+Y",
 };
 
 describe("tutoriel — noms de capacités", () => {

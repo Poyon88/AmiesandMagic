@@ -134,7 +134,7 @@ describe("tables de pouvoirs — ce qui distingue les trois", () => {
   it("chacune joue son propre registre", () => {
     expect(Object.keys(prof("Momies").likelyKeywords ?? {})).toContain("Armure");
     expect(Object.keys(prof("Momies").likelyKeywords ?? {})).toContain("Malédiction X");
-    expect(Object.keys(prof("Chimères nécrotiques").likelyKeywords ?? {})).toContain("Double Attaque");
+    expect(Object.keys(prof("Chimères nécrotiques").likelyKeywords ?? {})).toContain("Dégâts doublés");
     expect(Object.keys(prof("Vermines mortuaires").likelyKeywords ?? {})).toContain("Instinct de meute X");
   });
 

@@ -9,6 +9,8 @@ export const choixEtResolution: Chapitre = {
 
 **Délai.** Le joueur dispose de ${CHOICE_TIMER_SECONDS} secondes par choix. Pendant ce temps le chrono du tour est suspendu. Sans réponse, le jeu tranche au hasard.
 
+**Pas de choix quand il n'y a rien à choisir.** Un effet qui ne vise qu'un héros précis — le héros adverse, ou le sien — se résout seul, sans demander de cible.
+
 **Tant qu'un choix est en attente**, aucune autre action n'est possible, pour les deux joueurs : il faut d'abord le régler.
 
 **Choix « à l'attaque ».** Un choix déclenché par une attaque se règle avant le combat ; le combat reprend ensuite.

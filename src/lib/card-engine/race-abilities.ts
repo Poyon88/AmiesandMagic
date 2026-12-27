@@ -79,7 +79,7 @@ export const RACE_ABILITY_RULES: Readonly<Record<string, RaceAbilityRule>> = {
   // simplement absent de son profil — rare au tirage, « hors profil » à l'audit.
   "Machines": { interdits: INERTES.interdits.filter((l) => l !== "Vol") },
   "Cristallins": INERTES,
-  "Bâtiments": { interdits: ["Vol", "Traque", "Raid", "Célérité", "Esquive", "Double Attaque", "Poison", "Drain de vie"] },
+  "Bâtiments": { interdits: ["Vol", "Traque", "Raid", "Célérité", "Esquive", "Dégâts doublés", "Poison", "Drain de vie"] },
 
   // ─── Morts-vivants ────────────────────────────────────────────────────
   "Squelettes": { interdits: ["Vol", "Régénération X", "Poison", "Drain de vie"] },

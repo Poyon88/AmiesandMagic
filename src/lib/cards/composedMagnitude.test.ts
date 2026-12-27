@@ -22,9 +22,9 @@ describe("fillXYMagnitude", () => {
   });
 
   it("laisse `grant_keyword` intact : un `y` absent y garde le repli du moteur", () => {
-    // Gloire conférée sans `y` ⇒ le moteur accorde 1 PV. Matérialiser un 0 ici
+    // Force des ancêtres conférée sans `y` ⇒ le moteur accorde 1 PV. Matérialiser un 0 ici
     // transformerait ce repli en « aucun PV », en silence.
-    const out = fillXYMagnitude(cap({ content: "grant_keyword", grantAbilityId: "gloire", magnitude: { x: 1 } }));
+    const out = fillXYMagnitude(cap({ content: "grant_keyword", grantAbilityId: "force_des_ancetres", magnitude: { x: 1 } }));
     expect(out.composed!.magnitude).toEqual({ x: 1 });
   });
 

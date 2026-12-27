@@ -41,10 +41,6 @@
         "label": "Première Frappe",
         "desc": "Lorsque cette unité attaque, inflige ses dégâts en premier ; l'unité adverse ne riposte que si elle survit."
       },
-      "gloire": {
-        "label": "Gloire +X/+Y",
-        "desc": "Chaque fois que cette unité survit à des dégâts de combat, elle gagne +X/+Y de façon permanente."
-      },
       "vol": {
         "label": "Vol",
         "desc": "Ignore les provocations adverses."
@@ -135,7 +131,7 @@
         "desc": "Après avoir subi des dégâts, attaque une unité adverse au hasard (le héros à défaut). 1 fois par tour."
       },
       "double_attaque": {
-        "label": "Double Attaque",
+        "label": "Dégâts doublés",
         "desc": "En phase offensive uniquement : inflige deux fois son ATK lors de l'attaque. L'unité ciblée riposte normalement."
       },
       "invisible": {
@@ -280,10 +276,6 @@
       "carnage": {
         "label": "Carnage X",
         "desc": "Inflige X dégâts à toutes les unités en jeu (alliées et ennemies)."
-      },
-      "heritage": {
-        "label": "Héritage X",
-        "desc": "Chaque unité alliée en jeu gagne +X ATK et +X PV de manière permanente."
       },
       "mimique": {
         "label": "Mimique",

@@ -1675,7 +1675,7 @@ function applyGrantedKeyword(
       ];
     }
   }
-  // Re-graver les X FIGÉS sur l'instance. Ces cinq-là sont posés à la NAISSANCE
+  // Re-graver les X FIGÉS sur l'instance. Ces quatre-là sont posés à la NAISSANCE
   // de l'instance et leurs résolveurs exigent `> 0` : un Carnage conféré gardait
   // donc `carnageX = 0` et son râle ne partait jamais, en silence. Le helper est
   // conçu idempotent (il lit `tempoApplied` au lieu d'incrémenter), donc le
@@ -2003,6 +2003,9 @@ function designationCiblee(composed: import("./types").ComposedEffect): boolean 
  *  un emblème « toutes les cartes du cimetière, au choix » attendait des clics
  *  qui ne servaient à rien. */
 function attendUnChoix(target: import("./types").TargetSpec | undefined): boolean {
+  // Un héros d'un bord PRÉCIS n'a qu'un candidat : rien à désigner, l'effet
+  // part seul (« 3 dégâts au héros adverse » ouvrait un sélecteur à une cible).
+  if (target?.entity === "hero" && target.side !== "any") return false;
   return target?.designation === "choice" && target.entity !== "self" && target.count !== "all";
 }
 
@@ -2377,7 +2380,9 @@ function selectComposedTargets(
   // — sinon le lanceur se retourne contre lui-même (bug : Jeune Archère se
   // suicidant quand l'adversaire jouait une carte). On restreint aux cibles
   // ENNEMIES ; aucune → l'effet fizzle proprement (slice sur liste vide).
-  if (spec.designation === "choice" && harmful) {
+  // Exception : « son propre héros » écrit tel quel par l'auteur n'a qu'un
+  // candidat et n'attend aucune désignation (cf. attendUnChoix).
+  if (spec.designation === "choice" && harmful && !(spec.entity === "hero" && spec.side === "ally")) {
     return pool
       .filter((ref) =>
         (ref.kind === "hero" && ref.hero === opponent.hero) ||
@@ -3533,10 +3538,10 @@ function prendreLeControle(u: CardInstance, owner: PlayerState, opponent: Player
  *  la valeur saisie dans la forge. La formule de repli n'aurait de toute façon
  *  rien donné : elle dérive du coût en mana, nul sur un jeton. */
 /** Les capacités dont `stampKeywordXValues` grave la valeur sur l'instance.
- *  Miroir exact des cinq lignes du helper — tenir les deux d'accord, sans quoi
+ *  Miroir exact des quatre lignes du helper — tenir les deux d'accord, sans quoi
  *  une capacité conférée retrouverait son X à zéro. */
 const X_FIGE_SUR_INSTANCE: ReadonlySet<string> = new Set([
-  "persecution", "riposte", "carnage", "sacrifice_demoniaque", "heritage",
+  "persecution", "riposte", "carnage", "sacrifice_demoniaque",
 ]);
 
 function stampKeywordXValues(inst: CardInstance): void {
@@ -3574,7 +3579,6 @@ function stampKeywordXValues(inst: CardInstance): void {
   if (hasKw(inst, "riposte")) inst.riposteX = xOf("riposte", Math.max(1, Math.floor(mana / 3)));
   if (hasKw(inst, "carnage")) inst.carnageX = xOf("carnage", Math.max(1, Math.floor(mana / 2)));
   if (hasKw(inst, "sacrifice_demoniaque")) inst.sacrificeDemoniaqueX = xOf("sacrifice_demoniaque", Math.max(1, Math.floor(mana / 3)));
-  if (hasKw(inst, "heritage")) inst.heritageX = xOf("heritage", Math.max(1, Math.floor(mana / 3)));
 }
 
 // ── Amplificateurs de tempo, face CRÉATURE ──────────────────────────────────
@@ -3720,7 +3724,6 @@ function createCardInstance(card: Card): CardInstance {
     tapped: false,
     fureurActive: false,
     fureurATKBonus: 0,
-    gloireStacks: 0,
     targetsAttackedThisTurn: [],
     esquiveUsedThisTurn: false,
     summonBonusATK: 0,
@@ -3744,7 +3747,6 @@ function createCardInstance(card: Card): CardInstance {
     riposteX: 0,
     carnageX: 0,
     sacrificeDemoniaqueX: 0,
-    heritageX: 0,
     instinctDeMeuteX: 0,
     instinctDeMeuteATKBonus: 0,
     diedOnTurn: null,
@@ -3860,9 +3862,6 @@ function stripBoostsToBase(inst: CardInstance): void {
   // sans ce bonus ; le Démon lié n'encaissera plus rien.
   delete inst.pacteDemonId;
   delete inst.pacteBonus;
-  // Compteur de Gloire remis à zéro : son gain +X/+Y vient d'être effacé avec
-  // le reste, l'indicateur de plateau ne doit plus l'annoncer.
-  inst.gloireStacks = 0;
 
   // ATK : base seule ; recalculateAuras (systématique en fin de résolution de
   // sort) y rajoute les auras encore en vigueur.
@@ -3961,10 +3960,6 @@ function returnInstanceToPlay(inst: CardInstance): void {
   desarmerGardes(inst);
   inst.fureurActive = false;
   inst.fureurATKBonus = 0;
-  // gloireStacks N'EST PAS remis à zéro : le bonus +X/+Y correspondant est fondu
-  // dans les stats permanentes de l'instance, qui survivent au passage
-  // main/cimetière (règle de persistance des buffs). Remettre le compteur à 0
-  // afficherait « pas de Gloire » sur une unité qui en porte pourtant le gain.
   inst.diedOnTurn = null;
   inst.hasUsedResurrection = false;
   inst.hasTransformedLycanthropie = false;
@@ -10964,17 +10959,6 @@ function dealDamageToCreature(
     if (hasKw(source, "poison")) { creature.isPoisoned = true; noterDeclenchement("poison", cleCreature(source)); }
   }
 
-  // Gloire +X/+Y : l'unité qui encaisse des dégâts de COMBAT et y survit gagne
-  // +X/+Y de façon permanente, cumulable à chaque survie. On se place après
-  // toutes les réductions (Bouclier / Résistance / Armure) et après la
-  // soustraction des PV : « survivre » se juge sur les dégâts réellement subis.
-  // Un Bouclier qui absorbe tout ne déclenche donc rien — il n'y a pas eu de
-  // blessure à surmonter.
-  if (isCombatDamage && creature.currentHealth > 0 && hasKw(creature, "gloire")) {
-    applyGloire(creature);
-    noterDeclenchement("gloire", cleCreature(creature));
-  }
-
   // Riposte X : dès que cette unité subit RÉELLEMENT des dégâts (on est passé
   // après Bouclier / Résistance / Armure / immunités), elle renvoie X dégâts à
   // la source de l'attaque — unité ou héros — quelle que soit son origine
@@ -12014,15 +11998,6 @@ function resolveCreatureDeath(c: CardInstance, owner: PlayerState, enemy: Player
       distributeDemonCostReductions(owner, sdX);
     }
 
-    // Héritage X: chaque allié gagne +X ATK et +X PV
-    if (hasKw(c, "heritage") && c.heritageX > 0) {
-      noterDeclenchement("heritage", cleCreature(c));
-      // Bonus GRAVÉ dans la carte, comme Renforcement : posé sur currentAttack
-      // seul, le recalcul des auras qui suit toute mort le ramenait à la base
-      // et l'allié ne gardait que les PV.
-      for (const ally of owner.board) applyRenforcementSelf(ally, c.heritageX, c.heritageX);
-    }
-
     // Résurrection: revient avec 1 PV, perd Résurrection. La créature
     // doit transiter par le cimetière (pour les triggers Mort) puis en
     // sortir aussitôt — donc on retire l'instance d'origine du
@@ -12420,26 +12395,6 @@ function usurpationValues(source: CardInstance, mode: import("./types").KeywordM
     x: inst?.x ?? source.grantedKeywordX["usurpation"] ?? 0,
     y: inst?.y ?? source.grantedKeywordY?.["usurpation"] ?? 0,
   };
-}
-
-// Gloire +X/+Y : récompense permanente d'une survie à des dégâts de combat.
-// Réutilise exactement le buff de Renforcement (stats cuites dans `card`), donc
-// le gain survit à recalculateAuras et au passage en main/cimetière. En
-// revanche il NE survit PAS au Silence, qui rend l'unité à ses stats imprimées
-// (cf. stripBoostsToBase).
-//
-// Résolution de X/Y, dans l'ordre :
-//   1. l'instance de mot-clé de la carte (forge : +X = ATK, +Y = PV) ;
-//   2. `grantedKeywordX` / `grantedKeywordY` quand la Gloire a été CONFÉRÉE à
-//      l'exécution (sort « Rage Gobeline », aura de héros Sigurd…) ;
-//   3. 1/1 par défaut, valeur de repli des mots-clés scalables du moteur.
-function applyGloire(inst: CardInstance): void {
-  const kwInst = inst.card.keyword_instances?.find(i => i.id === "gloire");
-  const x = kwInst?.x ?? inst.grantedKeywordX["gloire"] ?? 1;
-  const y = kwInst?.y ?? inst.grantedKeywordY?.["gloire"] ?? 1;
-  if (x <= 0 && y <= 0) return;
-  applyRenforcementSelf(inst, Math.max(0, x), Math.max(0, y));
-  inst.gloireStacks = (inst.gloireStacks ?? 0) + 1;
 }
 
 // ─── Esprit de corps : le compteur d'historique et le tirage ────────────────

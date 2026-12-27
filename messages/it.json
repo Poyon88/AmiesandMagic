@@ -41,10 +41,6 @@
         "label": "Primo Colpo",
         "desc": "Quando questa unità attacca, infligge i suoi danni per prima; l'unità avversaria risponde solo se sopravvive."
       },
-      "gloire": {
-        "label": "Gloria +X/+Y",
-        "desc": "Ogni volta che questa unità sopravvive a danni da combattimento, guadagna +X/+Y in modo permanente."
-      },
       "vol": {
         "label": "Volo",
         "desc": "Ignora le provocazioni avversarie."
@@ -280,10 +276,6 @@
       "carnage": {
         "label": "Carneficina X",
         "desc": "Infligge X danni a tutte le unità in gioco (alleate e nemiche)."
-      },
-      "heritage": {
-        "label": "Eredità X",
-        "desc": "Ogni unità alleata in gioco guadagna permanentemente +X ATK e +X PV."
       },
       "mimique": {
         "label": "Mimica",

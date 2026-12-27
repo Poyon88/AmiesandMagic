@@ -41,10 +41,6 @@
         "label": "Golpe Certero",
         "desc": "Cuando esta unidad ataca, inflige su daño primero; la unidad enemiga solo contraataca si sobrevive."
       },
-      "gloire": {
-        "label": "Gloria +X/+Y",
-        "desc": "Cada vez que esta unidad sobrevive a daño de combate, gana +X/+Y de forma permanente."
-      },
       "vol": {
         "label": "Vuelo",
         "desc": "Ignora las provocaciones enemigas."
@@ -280,10 +276,6 @@
       "carnage": {
         "label": "Carnicería X",
         "desc": "Inflige X de daño a todas las unidades en juego (aliadas y enemigas)."
-      },
-      "heritage": {
-        "label": "Herencia X",
-        "desc": "Cada unidad aliada en juego gana +X ATQ y +X PV de forma permanente."
       },
       "mimique": {
         "label": "Mímica",

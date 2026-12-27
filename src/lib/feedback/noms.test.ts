@@ -2,12 +2,12 @@ import { describe, expect, it } from "vitest";
 import { harmoniserNoms, sansValeur, type NomsCapacites } from "./noms";
 
 const fr: NomsCapacites = new Map([
-  ["gloire", "Gloire"], ["commandement", "Commandement"], ["ombre", "Ombre"], ["charge", "Traque"],
+  ["fureur", "Fureur"], ["commandement", "Commandement"], ["ombre", "Ombre"], ["charge", "Traque"],
   ["divine_shield", "Bouclier"], ["force_des_ancetres", "Force des ancêtres"], ["silence", "Silence"],
   ["renforcement", "Renforcement"], ["esquive", "Esquive"],
 ]);
 const en: NomsCapacites = new Map([
-  ["gloire", "Glory"], ["commandement", "Command"], ["ombre", "Shadow"], ["charge", "Charge"],
+  ["fureur", "Fury"], ["commandement", "Command"], ["ombre", "Shadow"], ["charge", "Charge"],
   ["divine_shield", "Divine Shield"], ["force_des_ancetres", "Ancestral Strength"], ["silence", "Silence"],
   ["renforcement", "Strengthen"], ["esquive", "Dodge"],
 ]);
@@ -25,9 +25,9 @@ describe("sansValeur", () => {
 describe("harmoniserNoms", () => {
   // Le cas signalé : réponse en français, noms pris dans l'interface anglaise.
   it("remet en français les noms anglais d'une réponse française", () => {
-    const reponse = "Elle garde ses bonus (Glory, etc.) et perd les auras comme Command et Ancestral Strength. Bouclier, Dodge et Shadow se réarment.";
+    const reponse = "Elle garde ses bonus (Fury, etc.) et perd les auras comme Command et Ancestral Strength. Bouclier, Dodge et Shadow se réarment.";
     expect(harmoniserNoms(reponse, fr, [en])).toBe(
-      "Elle garde ses bonus (Gloire, etc.) et perd les auras comme Commandement et Force des ancêtres. Bouclier, Esquive et Ombre se réarment.",
+      "Elle garde ses bonus (Fureur, etc.) et perd les auras comme Commandement et Force des ancêtres. Bouclier, Esquive et Ombre se réarment.",
     );
   });
 
@@ -39,12 +39,12 @@ describe("harmoniserNoms", () => {
   it("ne touche qu'aux mots entiers, majuscule comprise", () => {
     // « commander » n'est pas « Command », et « ombre » sans majuscule est un mot ordinaire.
     expect(harmoniserNoms("Le Commander avance dans l'ombre.", fr, [en])).toBe("Le Commander avance dans l'ombre.");
-    expect(harmoniserNoms("Glory 2, puis Glory.", fr, [en])).toBe("Gloire 2, puis Gloire.");
+    expect(harmoniserNoms("Fury 2, puis Fury.", fr, [en])).toBe("Fureur 2, puis Fureur.");
   });
 
   it("laisse un nom identique dans les deux langues, et un texte déjà juste", () => {
     expect(harmoniserNoms("Seul Silence efface les gains.", fr, [en])).toBe("Seul Silence efface les gains.");
-    expect(harmoniserNoms("Gloire et Ombre.", fr, [en])).toBe("Gloire et Ombre.");
+    expect(harmoniserNoms("Fureur et Ombre.", fr, [en])).toBe("Fureur et Ombre.");
   });
 
   it("ne remplace pas en chaîne", () => {
@@ -53,6 +53,6 @@ describe("harmoniserNoms", () => {
   });
 
   it("sans noms pour la langue cible, rend le texte tel quel", () => {
-    expect(harmoniserNoms("Glory.", new Map(), [en])).toBe("Glory.");
+    expect(harmoniserNoms("Fury.", new Map(), [en])).toBe("Fury.");
   });
 });

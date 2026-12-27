@@ -155,12 +155,6 @@ export const ABILITIES: Record<string, AbilityDef> = {
     applicable_to: ["creature"],
     creature: { cost: 7, costPerX: 0, se: 1.5, minTier: 0, scalable: false, zone: "Terrain" },
   },
-  gloire: {
-    id: "gloire", label: "Gloire +X/+Y", symbol: "🏅",
-    desc: "Chaque fois que cette unité survit à des dégâts de combat, elle gagne +X/+Y de façon permanente.",
-    applicable_to: ["creature"],
-    creature: { cost: 11, costPerX: 4, se: 2.5, minTier: 0, scalable: true, zone: "Terrain" },
-  },
   divine_shield: {
     id: "divine_shield", label: "Bouclier", symbol: "🔰",
     desc: "Absorbe une première attaque sans dégâts.",
@@ -354,7 +348,7 @@ export const ABILITIES: Record<string, AbilityDef> = {
     creature: { cost: 13, costPerX: 0, se: 3.0, minTier: 2, scalable: false, zone: "Terrain" },
   },
   double_attaque: {
-    id: "double_attaque", label: "Double Attaque", symbol: "⚔️",
+    id: "double_attaque", label: "Dégâts doublés", symbol: "⚔️",
     desc: "En phase offensive uniquement : inflige deux fois son ATK lors de l'attaque. L'unité ciblée riposte normalement.",
     applicable_to: ["creature"],
     creature: { cost: 16, costPerX: 0, se: 3.5, minTier: 2, scalable: false, zone: "Terrain" },
@@ -768,12 +762,6 @@ export const ABILITIES: Record<string, AbilityDef> = {
     desc: "Inflige X dégâts à toutes les unités en jeu (alliées et ennemies).",
     applicable_to: ["creature"],
     creature: { cost: 12, costPerX: 5, se: 4.0, minTier: 3, scalable: true, zone: "Terrain" },
-  },
-  heritage: {
-    id: "heritage", label: "Héritage X", symbol: "📜",
-    desc: "Chaque unité alliée en jeu gagne +X ATK et +X PV de manière permanente.",
-    applicable_to: ["creature"],
-    creature: { cost: 14, costPerX: 6, se: 4.5, minTier: 3, scalable: true, zone: "Terrain" },
   },
   mimique: {
     id: "mimique", label: "Mimique", symbol: "🪞",
@@ -2261,7 +2249,7 @@ export function itemRequiresMode(engineId: string): boolean {
  *  on_death ; le label de déclencheur est cosmétique (le moteur les trouve par
  *  id quel que soit le trigger). */
 export const DEATH_NATURE_IDS: ReadonlySet<string> = new Set([
-  "carnage", "heritage", "malefice", "pacte_de_sang",
+  "carnage", "malefice", "pacte_de_sang",
   "resurrection", "cycle_eternel", "sacrifice_demoniaque",
 ]);
 
@@ -2289,7 +2277,7 @@ export const AUTOMATIC_ABILITY_IDS: ReadonlySet<string> = new Set([
   "ombre", "taunt", "vol", "ranged", "ancre", "divine_shield", "celerite",
   "charge", "raid", "drain_de_vie", "bravoure",
   // Réactifs (déclenchés au combat / à la mort d'autrui / à la défausse)
-  "augure", "fureur", "gloire", "serment_du_sang", "riposte", "persecution", "souffle_de_feu", "pietinement",
+  "augure", "fureur", "serment_du_sang", "riposte", "persecution", "souffle_de_feu", "pietinement",
   "liaison_de_vie", "paralysie", "poison", "peste", "necrophagie", "richesse",
   // Touché mortel : réactif de COMBAT pur, lu par simple présence
   // (`isLethalTouch` → `hasKw`), exactement comme Précision, Poison ou
@@ -2457,9 +2445,9 @@ export const COUT_OPTIONNEL: Readonly<Record<string, "max" | "exact">> = {
  *  `noterDeclenchement`. Chaque id listé ici DOIT avoir son appel dans
  *  engine.ts : `synergie.test.ts` le vérifie. */
 export const REACTIVES_SYNERGISABLES: readonly string[] = [
-  "divine_shield", "paralysie", "poison", "gloire", "serment_du_sang", "riposte", "liaison_de_vie", "drain_de_vie",
+  "divine_shield", "paralysie", "poison", "serment_du_sang", "riposte", "liaison_de_vie", "drain_de_vie",
   "esquive", "souffle_de_feu", "augure", "persecution", "pietinement", "fureur", "regeneration",
-  "lycanthropie", "malefice", "carnage", "sacrifice_demoniaque", "heritage", "resurrection",
+  "lycanthropie", "malefice", "carnage", "sacrifice_demoniaque", "resurrection",
   "pacte_de_sang", "cycle_eternel", "necrophagie", "richesse",
 ];
 

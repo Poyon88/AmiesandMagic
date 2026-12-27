@@ -24,7 +24,7 @@ import type { TargetScope } from "@/lib/game/types";
 /** Libellé FR de la forge → id moteur. Base dérivée du registre (exhaustive par
  *  construction), complétée par les alias legacy qui l'emportent : brouillons
  *  stockés en localStorage, JSON exportés, et libellés d'affichage divergents
- *  (« Traque » → charge, « Vol » → ranged, « Berserk » → gloire). */
+ *  (« Traque » → charge, « Vol » → ranged). */
 export const FORGE_TO_GAME_KEYWORD: Record<string, Keyword> = {
   ...(CREATURE_LABEL_TO_ENGINE_ID as Record<string, Keyword>),
   // Legacy aliases
@@ -32,9 +32,6 @@ export const FORGE_TO_GAME_KEYWORD: Record<string, Keyword> = {
   // Tier 0
   "Loyauté": "loyaute", "Ancré": "ancre", "Résistance X": "resistance",
   "Première Frappe": "premiere_frappe",
-  // Alias legacy : brouillons de forge (localStorage / JSON exportés) créés
-  // avant le renommage Berserk → Gloire +X/+Y.
-  "Berserk": "gloire",
   // Idem avant le passage de Régénération (forfait 2 PV) à Régénération X.
   "Régénération": "regeneration",
   // Idem avant le passage d'Apprentissage (sort payé) à Apprentissage X.
@@ -48,7 +45,7 @@ export const FORGE_TO_GAME_KEYWORD: Record<string, Keyword> = {
   "Rappel X": "rappel", "Combustion": "combustion",
   // Tier 2 — Terrain
   "Terreur": "terreur", "Pauvreté X": "pauvrete", "Armure": "armure", "Commandement": "commandement",
-  "Fureur": "fureur", "Double Attaque": "double_attaque", "Invisible": "invisible",
+  "Fureur": "fureur", "Dégâts doublés": "double_attaque", "Double Attaque": "double_attaque", "Invisible": "invisible",
   "Canalisation": "canalisation", "Contresort X": "contresort", "Exclusion X": "exclusion", "Maître d'arme": "maitre_darme", "Transformation": "transformation",
   "Conférer": "conferer",
   "Neutralisation": "neutralisation",
@@ -67,7 +64,7 @@ export const FORGE_TO_GAME_KEYWORD: Record<string, Keyword> = {
   "Liaison de vie": "liaison_de_vie", "Ombre": "ombre",
   "Sacrifice": "sacrifice", "Maléfice": "malefice",
   "Indestructible": "indestructible", "Régénération X": "regeneration", "Corruption": "corruption",
-  "Carnage X": "carnage", "Héritage X": "heritage", "Mimique": "mimique",
+  "Carnage X": "carnage", "Mimique": "mimique",
   "Métamorphose": "metamorphose", "Tactique X": "tactique",
   "Exhumation X": "exhumation", "Héritage du cimetière": "heritage_du_cimetiere",
   // Tier 4
@@ -99,6 +96,9 @@ export const FORGE_TO_GAME_KEYWORD: Record<string, Keyword> = {
  *  doivent gagner (« Vol » → `ranged`) restent gérés par l'ordre d'insertion. */
 const LIBELLE_RETOUR_FORCE: Record<string, string> = {
   regeneration: "Régénération X",
+  // « Double Attaque » est l'ancien nom de Dégâts doublés (renommée le
+  // 2026-12-27), gardé en alias d'entrée pour les brouillons et JSON exportés.
+  double_attaque: "Dégâts doublés",
   // Passage au « X = coût maximum de la cible » : les anciens libellés sans X
   // restent des alias d'ENTRÉE (brouillons, JSON exportés) mais ne doivent plus
   // gagner la réciproque.
@@ -134,7 +134,7 @@ export const GAME_TO_FORGE_KEYWORD: Record<string, string> = {
  *  donnée manque est écarté en amont (cf. TOKEN_UNSUPPORTED_IDS). */
 export interface ForgeKeywordExtras {
   /** Seconds membres des capacités à couple X/Y. */
-  afY?: number; rfY?: number; dcY?: number | null; glY?: number; fdaY?: number;
+  afY?: number; rfY?: number; dcY?: number | null; fdaY?: number;
   /** Déchainement : « ? » sur Y (coût plafond, 1 à Y). */
   dcRandomY?: boolean;
   /** Invocations multiples : coûts à invoquer + restriction de pool. */
@@ -167,7 +167,7 @@ export interface ForgeKeywordExtras {
  *  Sacrificiel ont vécu ainsi). */
 const XY_IDS_A_BRANCHE_DEDIEE: ReadonlySet<string> = new Set([
   "affaiblissement", "renforcement",
-  "dechainement", "gloire", "force_des_ancetres", "invention",
+  "dechainement", "force_des_ancetres", "invention",
 ]);
 
 export interface BuildKeywordInstancesInput {
@@ -287,15 +287,9 @@ export function buildKeywordInstances(input: BuildKeywordInstancesInput): Keywor
           ...(extras.dcY === null ? {} : { y: extras.dcY ?? 1 }),
           ...(extras.dcRandomY && extras.dcY != null ? { randomY: true } : {}) };
       }
-      // Gloire : porte +X (ATK générique) / +Y (PV dédié). Émise aussi sur
-      // un SORT, qui la CONFÈRE — sans le Y persisté, le don retombait sur
-      // le +Y=1 de repli quelle que soit la saisie (la portée doit alors
-      // suivre, ce que la branche générique faisait seule jusqu'ici).
-      if (id === "gloire") {
-        return { id, ...(mode ? { mode } : {}), x: x ?? 0, y: extras.glY ?? 0, ...(grantScope ? { grantScope } : {}) };
-      }
       // Force des ancêtres : porte +X (ATK générique) / +Y (PV dédié).
-      // Émise aussi sur un SORT (capacité conférée, mêmes raisons que Gloire).
+      // Émise aussi sur un SORT, qui la CONFÈRE : sans le Y persisté, le don
+      // retombait sur le +Y de repli quelle que soit la saisie.
       if (id === "force_des_ancetres") {
         return { id, ...(mode ? { mode } : {}), x: x ?? 1, y: extras.fdaY ?? 1, ...(grantScope ? { grantScope } : {}) };
       }

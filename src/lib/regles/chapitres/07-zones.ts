@@ -7,7 +7,7 @@ export const zones: Chapitre = {
 Une unité qui change de zone reste la **même carte** : elle n'est pas recréée à neuf. Cela vaut pour un retour en main (Remontée), une sortie du cimetière vers le terrain ou la main (Exhumation, Rappel, Résurrection, Cycle éternel) et un renvoi dans le deck (Retour différé).
 
 **Ce qu'elle garde.**
-- Ses bonus et malus d'ATK et de PV permanents : Renforcement, Gloire, Entrainement, Affaiblissement, tout « +X/+Y » ou « -X/-Y » donné par une action ou une capacité, et les gains de Loyauté, Nécrophagie, Richesse, Instinct de meute et Dévoration.
+- Ses bonus et malus d'ATK et de PV permanents : Renforcement, Entrainement, Affaiblissement, tout « +X/+Y » ou « -X/-Y » donné par une action ou une capacité, et les gains de Loyauté, Nécrophagie, Richesse, Instinct de meute et Dévoration.
 - Les capacités qu'on lui a conférées.
 Une unité morte garde donc ses bonus au cimetière, et les retrouve si elle revient.
 

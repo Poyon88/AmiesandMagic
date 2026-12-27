@@ -759,7 +759,7 @@ export function champsCarte(b: Omit<BalancedCard, "score" | "retirees">) {
   const keyword_instances = isSpell ? [] : buildKeywordInstances({
     labels: b.labels, xValues: b.xValues, yValues: b.yValues, modes: b.plan.modes, isSpellCard: false,
     extras: {
-      rfY: b.yValues["Renforcement +X/+Y"], afY: b.yValues["Affaiblissement -X/-Y"], glY: b.yValues["Gloire +X/+Y"],
+      rfY: b.yValues["Renforcement +X/+Y"], afY: b.yValues["Affaiblissement -X/-Y"],
       fdaY: b.yValues["Force des ancêtres +X/+Y"], dcY: b.yValues["Déchainement X/Y"],
     },
   });

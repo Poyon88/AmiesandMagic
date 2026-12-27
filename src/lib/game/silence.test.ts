@@ -3,7 +3,7 @@
 //
 // Le volet mots-clés existait déjà ; le volet STATS est la règle ajoutée. Ce
 // qu'il faut verrouiller :
-//   1. les buffs CUITS dans `card` (Renforcement, Gloire, buff composé) sont
+//   1. les buffs CUITS dans `card` (Renforcement, buff composé) sont
 //      repris — c'est le cas qui exige la mémoire des stats imprimées, `card`
 //      ayant été écrasée par le buff ;
 //   2. les bonus permanents SUIVIS (loyauté, invocation, dévoration…) aussi ;
@@ -91,29 +91,6 @@ describe("Silence — retour aux stats d'origine", () => {
     expect(t.maxHealth).toBe(1);
     expect(t.currentHealth).toBe(1); // écrêté, pas 7 — et > 0 : la cible survit
     expect(next.players[1].graveyard.some(c => c.card.name === "Colosse")).toBe(false);
-  });
-
-  it("remet le compteur de Gloire à zéro puisque son gain est repris", () => {
-    const s = mkState();
-    const t0 = mkInstance(mkCard({
-      name: "Glorieux", attack: 5, health: 5,
-      keywords: ["gloire"] as never,
-      keyword_instances: [{ id: "gloire", x: 1, y: 1 }] as never,
-    }));
-    t0.baseAttack = 3;
-    t0.baseHealth = 3; // 3/3 imprimé, +2/+2 accumulés par deux Gloires
-    t0.gloireStacks = 2;
-    t0.maxHealth = 5;
-    t0.currentHealth = 5;
-    t0.currentAttack = 5;
-    s.players[1].board.push(t0);
-
-    const next = applyAction(s, play(s, silenceSpell(), t0.instanceId));
-    const t = next.players[1].board.find(c => c.card.name === "Glorieux")!;
-    expect(t.gloireStacks).toBe(0);
-    expect(t.currentAttack).toBe(3);
-    expect(t.maxHealth).toBe(3);
-    expect(t.card.keywords).toEqual([]);
   });
 
   it("conserve l'aura EXTERNE d'un allié (Commandement) mais fait retomber Sang mêlé", () => {

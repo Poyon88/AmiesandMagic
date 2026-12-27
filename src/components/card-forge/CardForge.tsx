@@ -247,7 +247,7 @@ function Btn({ onClick, label, color }: { onClick: () => void; label: string; co
   );
 }
 
-// Couples +X/+Y dont le second membre a un état React DÉDIÉ (afY, rfY, glY,
+// Couples +X/+Y dont le second membre a un état React DÉDIÉ (afY, rfY,
 // dcY, fdaY) et un panneau écrit à la main. Tous les AUTRES couples du registre
 // sont pilotés génériquement par `keywordYValues` + le panneau dérivé.
 //
@@ -257,14 +257,14 @@ function Btn({ onClick, label, color }: { onClick: () => void; label: string; co
 // AUCUN champ +PV dans la forge et repartaient avec le défaut moteur y = 1.
 const XY_LABELS_Y_DEDIE: ReadonlySet<string> = new Set([
   "Affaiblissement -X/-Y", "Renforcement +X/+Y",
-  "Gloire +X/+Y", "Déchainement X/Y", "Force des ancêtres +X/+Y",
+  "Déchainement X/Y", "Force des ancêtres +X/+Y",
 ]);
 
 /** Couples dont le panneau dédié porte DÉJÀ le X : le laisser aussi sur la puce
  *  donnerait deux champs pour la même valeur. Les autres (Affaiblissement,
  *  Déchainement) gardent leur X sur la puce. */
 const XY_LABELS_X_DANS_PANNEAU: ReadonlySet<string> = new Set([
-  "Renforcement +X/+Y", "Gloire +X/+Y", "Force des ancêtres +X/+Y",
+  "Renforcement +X/+Y", "Force des ancêtres +X/+Y",
 ]);
 
 /** Ce libellé est-il un couple +X/+Y traité GÉNÉRIQUEMENT (X et Y saisis dans le
@@ -1979,8 +1979,6 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
   const [afY, setAfY] = useState<number>(1);
   // Renforcement +X/+Y (créature, self-buff) : le +PV (Y) dédié (le +ATK = la valeur X).
   const [rfY, setRfY] = useState<number>(1);
-  // Gloire +X/+Y (créature) : le +PV (Y) dédié (le +ATK = la valeur X).
-  const [glY, setGlY] = useState<number>(1);
   // Déchainement X/Y (créature) : le coût Y des sorts lancés (le nombre de
   // sorts = la valeur X générique).
   // Y de Déchainement ; null = vidé exprès ⇒ actions de n'importe quel coût.
@@ -2077,7 +2075,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
       minX: keywordMinX,
       delays: keywordDelay,
       extras: {
-        afY, rfY, dcY, dcRandomY, glY, fdaY,
+        afY, rfY, dcY, dcRandomY, fdaY,
         invocCosts, invocRace, invocFaction,
         conferAbilityId, conferX, conferY, declenchementTriggers, neutraliseAbilityId,
         compagnonsCardIds, tuteurCardIds, transformationCardIds, inventionPart,
@@ -2141,7 +2139,6 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
     // pour leurs libellés).
     keywordYValues: {
       ...keywordYValues,
-      "Gloire +X/+Y": glY,
       "Renforcement +X/+Y": rfY,
       "Affaiblissement -X/-Y": afY,
       // Y vidé (null) : pas de Y — l'aperçu affiche alors le seul nombre.
@@ -2188,11 +2185,10 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
   const allRaces = getAllRaces().sort();
 
   // Capacités à couple +X/+Y dont le Y est réellement persisté quand un SORT les
-  // confère (cf. les branches `gloire` / `force_des_ancetres` de saveToGame, les
-  // seules sans garde `!isSpellCard`). Sert à n'afficher le champ +PV que là où
+  // confère (cf. la branche `force_des_ancetres` de saveToGame, la
+  // seule sans garde `!isSpellCard`). Sert à n'afficher le champ +PV que là où
   // il est enregistré.
   const SPELL_CONFER_Y_STATE: Record<string, [number, (n: number) => void]> = {
-    "Gloire +X/+Y": [glY, setGlY],
     "Force des ancêtres +X/+Y": [fdaY, setFdaY],
     // Couples sans état dédié : leur Y est désormais persisté lui aussi (branche
     // générique de buildKeywordInstances), le champ a donc sa place ici.
@@ -2465,7 +2461,6 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
           afY: tokenYValues["Affaiblissement -X/-Y"],
           rfY: tokenYValues["Renforcement +X/+Y"],
           dcY: tokenYValues["Déchainement X/Y"],
-          glY: tokenYValues["Gloire +X/+Y"],
           fdaY: tokenYValues["Force des ancêtres +X/+Y"],
         },
       });
@@ -2528,7 +2523,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
     setManualPower(2); setManualAbility(""); setManualFlavorText("");
     setManualIllustrationPrompt(""); setManualStyleGuideId(null); setManualExtraContext(""); setManualKeywords([]); setKeywordXValues({}); setKeywordModes({}); setKeywordSingulier({}); setKeywordDelay({}); setKeywordRandomX({}); setKeywordMinX({}); setCard(null);
     setEditedPrompt(null); setSaveResult(null);
-    setSpellKeywords([]); setSpellEffectsData(null); setConvocationTokenId(null); setConvocationTokens([]); setLycanthropieTokenId(null); setEntraideRace(""); setAfY(1); setRfY(1); setGlY(1); setDcY(1); setDcRandomY(false); setFdaY(1); setConferAbilityId(""); setNeutraliseAbilityId(""); setConferX(1); setConferY(1); setInventionPart({}); setDeclenchementTriggers([]); setComposedCaps([]);
+    setSpellKeywords([]); setSpellEffectsData(null); setConvocationTokenId(null); setConvocationTokens([]); setLycanthropieTokenId(null); setEntraideRace(""); setAfY(1); setRfY(1); setDcY(1); setDcRandomY(false); setFdaY(1); setConferAbilityId(""); setNeutraliseAbilityId(""); setConferX(1); setConferY(1); setInventionPart({}); setDeclenchementTriggers([]); setComposedCaps([]);
     setManualLifeCostBrut(0); setManualDiscardCostBrut(0); setManualSacrificeCostBrut(0); setManualExileCostBrut(0); setManualTopdeckCostBrut(0); setManualRetreatCostBrut(0); setManualEveilCost(0); setManualEquipCost(0);
     setCardImages(prev => Object.fromEntries(Object.entries(prev).filter(([k]) => k !== "manual_preview")));
   }, []);
@@ -2701,7 +2696,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
     setComposedCaps([]);
     setDeclenchementTriggers([]);
     // Paramètres Y / race / faction portés par des états dédiés
-    setAfY(1); setRfY(1); setGlY(1); setDcY(1); setDcRandomY(false); setFdaY(1);
+    setAfY(1); setRfY(1); setDcY(1); setDcRandomY(false); setFdaY(1);
     setKeywordYValues({});
     setCardDiscoverable(true);
     setCardHorsDeck(false);
@@ -2858,7 +2853,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
         minX: keywordMinX,
         delays: keywordDelay,
         extras: {
-          afY, rfY, dcY, dcRandomY, glY, fdaY,
+          afY, rfY, dcY, dcRandomY, fdaY,
           invocCosts, invocRace, invocFaction,
           conferAbilityId, conferX, conferY, declenchementTriggers, neutraliseAbilityId,
           compagnonsCardIds, tuteurCardIds, transformationCardIds, inventionPart,
@@ -2985,7 +2980,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
     } finally {
       setSaving(false);
     }
-  }, [cardImages, type, spellKeywords, spellEffectsData, convocationTokenId, convocationTokens, cardSetId, cardYear, cardMonth, lycanthropieTokenId, entraideRace, sfxPlayFile, sfxDeathFile, sfxExileFile, keywordModes, keywordSingulier, keywordDelay, keywordRandomX, keywordMinX, keywordGrantScope, keywordGrantMode, keywordTargetScope, keywordRecipient, keywordPosition, keywordYValues, afY, rfY, glY, dcY, dcRandomY, fdaY, invocCosts, invocRace, invocFaction, compagnonsCardIds, tuteurCardIds, transformationCardIds, composedCaps, conferAbilityId, conferX, conferY, inventionPart, declenchementTriggers, neutraliseAbilityId, resetCardForm]);
+  }, [cardImages, type, spellKeywords, spellEffectsData, convocationTokenId, convocationTokens, cardSetId, cardYear, cardMonth, lycanthropieTokenId, entraideRace, sfxPlayFile, sfxDeathFile, sfxExileFile, keywordModes, keywordSingulier, keywordDelay, keywordRandomX, keywordMinX, keywordGrantScope, keywordGrantMode, keywordTargetScope, keywordRecipient, keywordPosition, keywordYValues, afY, rfY, dcY, dcRandomY, fdaY, invocCosts, invocRace, invocFaction, compagnonsCardIds, tuteurCardIds, transformationCardIds, composedCaps, conferAbilityId, conferX, conferY, inventionPart, declenchementTriggers, neutraliseAbilityId, resetCardForm]);
 
   const [generatingImage, setGeneratingImage] = useState(false);
   // Modèle d'image IMPOSÉ pour comparer deux rendus sur la même carte. Vide =
@@ -4499,24 +4494,6 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                         </div>
                       </div>
                     )}
-                    {/* Gloire — +ATK (X) et +PV (Y) gagnés à chaque survie en combat */}
-                    {manualKeywords.includes("Gloire +X/+Y") && (
-                      <div style={{ marginTop: 6, padding: 6, borderRadius: 6, border: "1px solid #f0d9a8", background: "#fffaf0" }}>
-                        <div style={{ fontSize: 8, color: "#a67c11", letterSpacing: 1, fontWeight: 700, marginBottom: 4 }}>🏅 GLOIRE (SURVIE AU COMBAT)</div>
-                        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                          <span style={{ fontSize: 9, color: "#b8860b" }}>+ATK (X)</span>
-                          <input type="number" min={0} max={20} value={keywordXValues["Gloire +X/+Y"] ?? 1}
-                            onChange={e => setKeywordXValues(prev => ({ ...prev, ["Gloire +X/+Y"]: Math.max(0, Math.min(20, parseInt(e.target.value) || 0)) }))}
-                            style={{ width: 44, padding: "2px 6px", borderRadius: 4, border: "1px solid #f0d9a8", fontSize: 10, textAlign: "center", fontFamily: "'Cinzel',serif" }}
-                          />
-                          <span style={{ fontSize: 9, color: "#b8860b" }}>+PV (Y)</span>
-                          <input type="number" min={0} max={20} value={glY}
-                            onChange={e => setGlY(Math.max(0, parseInt(e.target.value) || 0))}
-                            style={{ width: 44, padding: "2px 6px", borderRadius: 4, border: "1px solid #f0d9a8", fontSize: 10, textAlign: "center", fontFamily: "'Cinzel',serif" }}
-                          />
-                        </div>
-                      </div>
-                    )}
                     {/* Force des ancêtres — +ATK (X) / +PV (Y) tant que le cimetière compte ≥7 créatures */}
                     {manualKeywords.includes("Force des ancêtres +X/+Y") && (
                       <div style={{ marginTop: 6, padding: 6, borderRadius: 6, border: "1px solid #d9cfe8", background: "#f8f4ff" }}>
@@ -5064,17 +5041,6 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                                 <input type="number" min={0} max={20} value={keywordXValues[label] ?? 1} onChange={e => setKeywordXValues(prev => ({ ...prev, [label]: Math.max(0, Math.min(20, parseInt(e.target.value) || 0)) }))} style={{ width: 44, padding: "2px 6px", borderRadius: 4, border: cardBorder, fontSize: 10, textAlign: "center", fontFamily: "'Cinzel',serif" }} />
                                 <span style={{ fontSize: 9, color: "#27ae60" }}>+PV</span>
                                 <input type="number" min={0} max={20} value={rfY} onChange={e => setRfY(Math.max(0, parseInt(e.target.value) || 0))} style={{ width: 44, padding: "2px 6px", borderRadius: 4, border: cardBorder, fontSize: 10, textAlign: "center", fontFamily: "'Cinzel',serif" }} />
-                              </div>
-                            </div>
-                          )}
-                          {label === "Gloire +X/+Y" && (
-                            <div style={{ marginTop: 8 }}>
-                              <div style={{ ...labelStyle, color: "#a67c11", marginBottom: 3 }}>🏅 +ATK (X) / +PV (Y) <span style={{ color: "#888", fontWeight: 400 }}>{tf('on_self')}</span></div>
-                              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                                <span style={{ fontSize: 9, color: "#b8860b" }}>+ATK</span>
-                                <input type="number" min={0} max={20} value={keywordXValues[label] ?? 1} onChange={e => setKeywordXValues(prev => ({ ...prev, [label]: Math.max(0, Math.min(20, parseInt(e.target.value) || 0)) }))} style={{ width: 44, padding: "2px 6px", borderRadius: 4, border: cardBorder, fontSize: 10, textAlign: "center", fontFamily: "'Cinzel',serif" }} />
-                                <span style={{ fontSize: 9, color: "#b8860b" }}>+PV</span>
-                                <input type="number" min={0} max={20} value={glY} onChange={e => setGlY(Math.max(0, parseInt(e.target.value) || 0))} style={{ width: 44, padding: "2px 6px", borderRadius: 4, border: cardBorder, fontSize: 10, textAlign: "center", fontFamily: "'Cinzel',serif" }} />
                               </div>
                             </div>
                           )}

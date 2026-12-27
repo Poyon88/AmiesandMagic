@@ -103,7 +103,6 @@
     "faction:Hommes-Bêtes": 0.104,
     "kw:invisible": 0.0068,
     "race:Orcs": 0.0101,
-    "kw:gloire": 0.0054,
     "race:Spectres": 0.0014,
     "clan:Le Voile Hurlant": 0.0014,
     "race:Zombies": 0.0027,
@@ -360,12 +359,6 @@
       "perX": 0,
       "perY": 0,
       "n": 13
-    },
-    "gloire": {
-      "base": 2.99,
-      "perX": 0.03,
-      "perY": 4,
-      "n": 9
     },
     "divine_shield": {
       "base": 7.12,
@@ -737,12 +730,6 @@
       "base": 12,
       "perX": 5,
       "perY": 5,
-      "n": 0
-    },
-    "heritage": {
-      "base": 14,
-      "perX": 6,
-      "perY": 6,
       "n": 0
     },
     "mimique": {

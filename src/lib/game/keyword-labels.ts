@@ -390,7 +390,7 @@ export function parseXValuesFromEffectText(effectText: string | null | undefined
 
 export const ALL_KEYWORDS: Keyword[] = [
   "charge", "taunt", "divine_shield", "ranged",
-  "raid", "loyaute", "ancre", "resistance", "premiere_frappe", "gloire",
+  "raid", "loyaute", "ancre", "resistance", "premiere_frappe",
   "convocations_multiples",
   // NOTE: "vol" is a legacy duplicate of "ranged" (both = "Vol" 🦅, treated
   // identically in combat). The forge emits "ranged" and every card uses it
@@ -407,7 +407,7 @@ export const ALL_KEYWORDS: Keyword[] = [
   "catalyse", "ombre_du_passe", "profanation", "prescience", "suprematie", "divination", "savant",
   "liaison_de_vie", "ombre", "sacrifice", "malefice",
   "indestructible", "etheree", "synergie", "regeneration", "corruption",
-  "carnage", "heritage", "mimique", "metamorphose", "tactique",
+  "carnage", "mimique", "metamorphose", "tactique",
   // Dédoublement : la FORGE le proposait depuis toujours, l'ÉDITION non. Écart
   // sans justification — la capacité ne porte aucune donnée annexe que
   // l'éditeur ne saurait saisir, contrairement à Conférer qui exige de choisir
@@ -467,13 +467,13 @@ export const ALL_KEYWORDS: Keyword[] = [
 export const KEYWORD_LABELS: Record<Keyword, string> = {
   charge: "Traque", taunt: "Provocation", divine_shield: "Bouclier", ranged: "Vol",
   raid: "Raid", convocations_multiples: "Convocations multiples", loyaute: "Loyauté", ancre: "Ancré", resistance: "Résistance X", premiere_frappe: "Première Frappe",
-  gloire: "Gloire +X/+Y", vol: "Vol", precision: "Précision", drain_de_vie: "Drain de vie", esquive: "Esquive",
+  vol: "Vol", precision: "Précision", drain_de_vie: "Drain de vie", esquive: "Esquive",
   poison: "Poison", peste: "Peste", celerite: "Célérité",
   augure: "Augure", benediction: "Bénédiction", bravoure: "Bravoure",
   pillage: "Pillage X", riposte: "Riposte X", chant: "Chant", lune: "Lune X", soleil: "Soleil X",
   rappel: "Rappel X", combustion: "Combustion",
   terreur: "Terreur X", pauvrete: "Pauvreté X", armure: "Armure",
-  commandement: "Commandement X", fureur: "Fureur", double_attaque: "Double Attaque", invisible: "Invisible",
+  commandement: "Commandement X", fureur: "Fureur", double_attaque: "Dégâts doublés", invisible: "Invisible",
   canalisation: "Canalisation", contresort: "Contresort X", exclusion: "Exclusion X", maitre_darme: "Maître d'arme", neutralisation: "Neutralisation", transformation: "Transformation", convocation: "Convocation X",
   convocation_simple: "Convocation", invocation: "Invocation X",
   malediction: "Malédiction X", necrophagie: "Nécrophagie", richesse: "Richesse X", sacrifice_demoniaque: "Sacrifice démoniaque X",
@@ -484,7 +484,7 @@ export const KEYWORD_LABELS: Record<Keyword, string> = {
   savant: "Savant",
   liaison_de_vie: "Liaison de vie", ombre: "Ombre", sacrifice: "Sacrifice", malefice: "Maléfice",
   indestructible: "Indestructible", etheree: "Éthérée", synergie: "Synergie X", regeneration: "Régénération X", corruption: "Corruption X",
-  carnage: "Carnage X", heritage: "Héritage X", mimique: "Mimique",
+  carnage: "Carnage X", mimique: "Mimique",
   metamorphose: "Métamorphose", dedoublement: "Dédoublement", tactique: "Tactique X",
   exhumation: "Exhumation X", heritage_du_cimetiere: "Héritage du cimetière",
   pacte_de_sang: "Pacte de sang", souffle_de_feu: "Souffle de feu X", domination: "Domination X",
@@ -573,7 +573,7 @@ export function getKeywordDisplayLabel(kw: Keyword, t?: SafeT): string {
 // +X/+Y peut porter une paire, et une détection par libellé casserait sur
 // toute locale reformulant le marqueur.
 const STAT_PAIR_KEYWORDS: ReadonlySet<string> = new Set([
-  "gloire", "renforcement", "affaiblissement",
+  "renforcement", "affaiblissement",
   "force_des_ancetres", "seuil_sacrificiel", "purete", "positionnement", "fortifier",
   "discipline", "usurpation",
 ]);
@@ -695,7 +695,7 @@ export function applyKeywordValueToLabel(
 export const KEYWORD_SYMBOLS: Record<Keyword, string> = {
   charge: "⚡", taunt: "🎯", divine_shield: "🔰", ranged: "🦅",
   raid: "⚔️", convocations_multiples: "📣📣", loyaute: "🤝", ancre: "⚓", resistance: "🛡️", premiere_frappe: "🗡️",
-  gloire: "🏅", vol: "🦅", precision: "🏹", drain_de_vie: "🩸", esquive: "💨",
+  vol: "🦅", precision: "🏹", drain_de_vie: "🩸", esquive: "💨",
   poison: "☠️", peste: "🦠", celerite: "💫",
   augure: "/icons/augure.png", benediction: "✝️", bravoure: "🦁",
   pillage: "💰", riposte: "↩️", chant: "🎵", lune: "🌙", soleil: "☀️",
@@ -711,7 +711,7 @@ export const KEYWORD_SYMBOLS: Record<Keyword, string> = {
   savant: "📚",
   liaison_de_vie: "🔗", ombre: "🌑", sacrifice: "💔", malefice: "🕯️",
   indestructible: "♾️", etheree: "🌫️", synergie: "🧬", regeneration: "💚", corruption: "🖤",
-  carnage: "💥", heritage: "📜", mimique: "🪞",
+  carnage: "💥", mimique: "🪞",
   metamorphose: "🦎", dedoublement: "👯", tactique: "📋",
   exhumation: "🪦", heritage_du_cimetiere: "🏚️",
   pacte_de_sang: "🩸", souffle_de_feu: "🐲", domination: "👁️‍🗨️",

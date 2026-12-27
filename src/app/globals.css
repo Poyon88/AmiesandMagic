@@ -524,12 +524,6 @@ body {
   .danger-anim { animation: none !important; opacity: 0.6; }
 }
 
-/* Gloire — liseré doré pulsé des unités qui ont survécu au combat */
-@keyframes gloire-pulse {
-  0%, 100% { border-color: rgba(212, 168, 0, 0.3); box-shadow: 0 0 4px rgba(212, 168, 0, 0.2); }
-  50% { border-color: rgba(212, 168, 0, 0.7); box-shadow: 0 0 10px rgba(212, 168, 0, 0.4); }
-}
-
 /* Capacités à SEUIL (Seuil Sacrificiel, Force des ancêtres, Seuil de colère,
    Chant) — halo qui respire tant que la condition est remplie.
    La couleur vient d'une variable, une seule animation servant les quatre

@@ -80,8 +80,8 @@ describe("Les capacités à encodage UNIQUE gardent leurs champs", () => {
   });
 
   it("une capacité à couple SANS attack/health garde amount/amountY", () => {
-    // Gloire +X/+Y : couple, mais pas d'encodage attack/health côté sort.
-    const g = encodageDuCouple("gloire", "spell_trigger");
+    // Force des ancêtres +X/+Y : couple, mais pas d'encodage attack/health côté sort.
+    const g = encodageDuCouple("force_des_ancetres", "spell_trigger");
     expect(g.doublon).toBe(false);
     expect(g.champs).toEqual(["amount", "amountY"]);
   });

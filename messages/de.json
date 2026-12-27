@@ -41,10 +41,6 @@
         "label": "Erster Angriff",
         "desc": "Wenn diese Einheit angreift, fügt sie zuerst Schaden zu; die gegnerische Einheit schlägt nur zurück, wenn sie überlebt."
       },
-      "gloire": {
-        "label": "Ruhm +X/+Y",
-        "desc": "Immer wenn diese Einheit Kampfschaden überlebt, erhält sie dauerhaft +X/+Y."
-      },
       "vol": {
         "label": "Flug",
         "desc": "Ignoriert feindliche Provokationen."
@@ -280,10 +276,6 @@
       "carnage": {
         "label": "Gemetzel X",
         "desc": "Fügt allen Einheiten im Spiel X Schaden zu (verbündet und gegnerisch)."
-      },
-      "heritage": {
-        "label": "Erbe X",
-        "desc": "Jede verbündete Einheit im Spiel erhält dauerhaft +X ATK und +X LP."
       },
       "mimique": {
         "label": "Mimikry",

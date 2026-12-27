@@ -41,10 +41,6 @@
         "label": "İlk Vuruş",
         "desc": "Bu birim saldırdığında hasarını önce verir; rakip birim yalnızca hayatta kalırsa karşılık verir."
       },
-      "gloire": {
-        "label": "Şan +X/+Y",
-        "desc": "Bu birim her savaş hasarından sağ çıktığında kalıcı olarak +X/+Y kazanır."
-      },
       "vol": {
         "label": "Uçuş",
         "desc": "Rakibin kışkırtmalarını yok sayar."
@@ -280,10 +276,6 @@
       "carnage": {
         "label": "Kıyım X",
         "desc": "Oyundaki tüm birimlere (müttefik ve düşman) X hasar verir."
-      },
-      "heritage": {
-        "label": "Miras X",
-        "desc": "Oyundaki her müttefik birim kalıcı olarak +X SAL ve +X can kazanır."
       },
       "mimique": {
         "label": "Taklit",

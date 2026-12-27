@@ -72,25 +72,6 @@ describe("Fureur — une fois par tour, pour chaque tour", () => {
   });
 });
 
-describe("Héritage X", () => {
-  it("donne +X/+X DURABLE aux alliés à la mort du porteur", () => {
-    const s = mkState();
-    const tueur = unite("Tueur", 5, 30);
-    const aieul = unite("Aïeul", 0, 1, ["heritage"]);
-    aieul.heritageX = 2;
-    const heritier = unite("Héritier", 1, 1);
-    s.players[0].board.push(tueur);
-    s.players[1].board.push(aieul, heritier);
-
-    const apres = attaquer(s, tueur, aieul);
-    expect(trouver(apres, aieul)).toBeUndefined();
-    const h = trouver(apres, heritier)!;
-    expect(h.currentAttack).toBe(3);
-    expect(h.currentHealth).toBe(3);
-    expect(h.maxHealth).toBe(3);
-  });
-});
-
 describe("Lycanthropie sous une aura de PV", () => {
   it("la forme transformée reçoit les PV de Commandement", () => {
     const s = mkState();

@@ -108,7 +108,7 @@ describe("deriveCapabilities — sorts", () => {
   it("un sort qui confère un keyword créature → effectKind grant + slot de don (scope target)", () => {
     const c = card({
       card_type: "spell",
-      keywords: ["gloire"] as Card["keywords"],
+      keywords: ["force_des_ancetres"] as Card["keywords"],
     });
     const caps = deriveCapabilities(c);
     expect(caps).toHaveLength(1);
@@ -116,7 +116,7 @@ describe("deriveCapabilities — sorts", () => {
       uid: "grant_0",
       trigger: "spell_resolution",
       effectKind: "grant",
-      abilityId: "gloire",
+      abilityId: "force_des_ancetres",
       grantScope: "target",
     });
     expect(caps[0].targets).toEqual([{ type: "friendly_creature", label: "Cible du don" }]);
@@ -125,8 +125,8 @@ describe("deriveCapabilities — sorts", () => {
   it("grant scope all_allies → pas de slot de cible", () => {
     const c = card({
       card_type: "spell",
-      keywords: ["gloire"] as Card["keywords"],
-      keyword_instances: [{ id: "gloire", grantScope: "all_allies" }] as KeywordInstance[],
+      keywords: ["force_des_ancetres"] as Card["keywords"],
+      keyword_instances: [{ id: "force_des_ancetres", grantScope: "all_allies" }] as KeywordInstance[],
     });
     const [cap] = deriveCapabilities(c);
     expect(cap.grantScope).toBe("all_allies");

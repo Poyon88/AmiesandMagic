@@ -41,10 +41,6 @@
         "label": "Primeiro Ataque",
         "desc": "Quando esta unidade ataca, causa seu dano primeiro; a unidade adversária só reage se sobreviver."
       },
-      "gloire": {
-        "label": "Glória +X/+Y",
-        "desc": "Sempre que esta unidade sobrevive a dano de combate, ela ganha +X/+Y permanentemente."
-      },
       "vol": {
         "label": "Voo",
         "desc": "Ignora as provocações adversárias."
@@ -280,10 +276,6 @@
       "carnage": {
         "label": "Carnificina X",
         "desc": "Inflige X de dano a todas as unidades em jogo (aliadas e inimigas)."
-      },
-      "heritage": {
-        "label": "Herança X",
-        "desc": "Cada unidade aliada em jogo ganha +X ATK e +X PV permanentemente."
       },
       "mimique": {
         "label": "Mímica",

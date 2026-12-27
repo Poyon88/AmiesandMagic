@@ -39,7 +39,7 @@ function cibleDotee(): CardInstance {
   c.isParalyzed = true;
   c.fureurActive = true;
   c.fureurATKBonus = 2;
-  // Gains cuits dans la carte (Gloire, Renforcement) : le Silence les reprend.
+  // Gains cuits dans la carte (Force des ancêtres, Renforcement) : le Silence les reprend.
   c.card = { ...c.card, attack: 6, health: 9 };
   c.currentAttack = 8;
   c.currentHealth = 9;

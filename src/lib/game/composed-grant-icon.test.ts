@@ -23,9 +23,9 @@ describe("composedIcon — capacité conférée", () => {
   });
 
   it("fonctionne aussi pour une capacité à symbole emoji", () => {
-    const { symbol, keyword } = composedIcon(grantCap("gloire"));
-    expect(keyword).toBe("gloire");
-    expect(symbol).toBe(KEYWORD_SYMBOLS.gloire);
+    const { symbol, keyword } = composedIcon(grantCap("force_des_ancetres"));
+    expect(keyword).toBe("force_des_ancetres");
+    expect(symbol).toBe(KEYWORD_SYMBOLS.force_des_ancetres);
   });
 
   it("le nom affiché suit l'icône (dérivé de la même source)", () => {

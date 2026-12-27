@@ -545,7 +545,7 @@ function BeginnerGuide() {
           histoire.
         </P>
         <Bullets items={[
-          <><Hi>Elle garde</Hi> ses bonus et malus d'ATK et de PV permanents (Renforcement, Gloire, Entrainement, Affaiblissement, gains de Loyauté, Nécrophagie, Richesse, Instinct de meute, Dévoration…) et les <Hi>capacités qu'on lui a conférées</Hi>. Une créature morte les conserve au cimetière.</>,
+          <><Hi>Elle garde</Hi> ses bonus et malus d'ATK et de PV permanents (Renforcement, Entrainement, Affaiblissement, gains de Loyauté, Nécrophagie, Richesse, Instinct de meute, Dévoration…) et les <Hi>capacités qu'on lui a conférées</Hi>. Une créature morte les conserve au cimetière.</>,
           <><Hi>Elle perd</Hi> ce qui dépendait du terrain : les bonus d'aura (Commandement, Sang mêlé, Force des ancêtres, Pureté, Seuil Sacrificiel), recalculés à son retour ; le bonus de son objet, qui se détache et reste en jeu ; ses blessures et ses états (Poison, Paralysie, neutralisation subie) ; l'action mémorisée par Apprentissage.</>,
           <><Hi>Elle revient soignée</Hi>, à ses PV maximum bonus compris — sauf par Résurrection, qui la ramène à 1 PV.</>,
           <>Bouclier, Esquive, Ombre et Résurrection sont <Hi>de nouveau disponibles</Hi>, et elle subit de nouveau le mal d'invocation (sauf Traque).</>,
@@ -642,7 +642,7 @@ function TcgGuide() {
           <>Échange <Hi>simultané</Hi> par défaut ; <Hi>Première Frappe</Hi> frappe avant.</>,
           <>Défense : <Hi>Bouclier</Hi> (absorbe 1 coup), <Hi>Résistance X</Hi> (−X, min 1), <Hi>Armure</Hi> (½ dégâts de combat), <Hi>Indestructible</Hi> (immunise le combat), <Hi>Transcendance</Hi> (immunise les actions), <Hi>Esquive</Hi>.</>,
           <>Contournement : <Hi>Vol</Hi> ignore Provocation ; <Hi>Ombre</Hi> = furtif tant qu'il n'a pas agi.</>,
-          <>Offensif : <Hi>Double Attaque</Hi> / <Hi>Célérité</Hi>, <Hi>Piétinement</Hi>, <Hi>Souffle de feu X</Hi>, <Hi>Persécution X</Hi>, <Hi>Drain de vie</Hi>, <Hi>Poison</Hi>, <Hi>Paralysie</Hi>, <Hi>Riposte X</Hi>, <Hi>Fureur</Hi>.</>,
+          <>Offensif : <Hi>Dégâts doublés</Hi> / <Hi>Célérité</Hi>, <Hi>Piétinement</Hi>, <Hi>Souffle de feu X</Hi>, <Hi>Persécution X</Hi>, <Hi>Drain de vie</Hi>, <Hi>Poison</Hi>, <Hi>Paralysie</Hi>, <Hi>Riposte X</Hi>, <Hi>Fureur</Hi>.</>,
           <><Hi>Précision</Hi> ignore <Hi>Résistance</Hi>, <Hi>Armure</Hi> et <Hi>Bouclier</Hi>.</>,
         ]} />
       </Section>
@@ -696,7 +696,7 @@ const CLAN_BLURBS: Record<string, string> = {
   "Le Royaume des Masques": "Invocateurs et esprits : convocation, divination et prescience.",
   "Les Fils du Volcan": "La rage de la lave : combustion, fureur et souffle de feu, tout en attaque.",
   // Les Royaumes Libres
-  "Le Royaume du Nord": "Champions héroïques : gloire cumulative, bravoure et raids.",
+  "Le Royaume du Nord": "Champions héroïques : conquête, bravoure et raids.",
   "L'Ordre de l'Aube": "La lumière protectrice : boucliers, bénédictions et provocation.",
   "Les Guerrières du Vent": "Archères montées, pégases et sphinx : précision, esquive et frappe initiale.",
   "La Sublime Porte": "L'armée d'apparat : commandement, première frappe et discipline de rang.",
@@ -716,7 +716,7 @@ const CLAN_BLURBS: Record<string, string> = {
   "La Cour Écarlate": "La cour du sang : vampires, dhampirs, gargouilles, chiroptères et homuncules — drain de vie et vampirisme.",
   "Le Cénacle Nécromant": "Les maîtres de la mort — liches, momies, chimères nécrotiques et vermines : résurrection, héritage du cimetière et savoir interdit.",
   // Les Légions du Chaos
-  "Les Cohortes Sanglantes": "La horde organisée : traque, entrainement et gloire au fil des combats.",
+  "Les Cohortes Sanglantes": "La horde organisée : traque, entrainement et fureur au fil des combats.",
   "Les Princes des Abîmes": "La cour démoniaque : fureur, sacrifice et terreur, à tout prix.",
   "La Forêt Maudite": "Les corrompus : poison, malédiction et embuscade.",
   "La Garde Noire": "L'élite déchue : armure, résistance et maléfices — solide et rancunière.",

@@ -189,6 +189,6 @@ describe("Synergie — couverture du signal", () => {
 
   it("les capacités passives ne sont pas proposées, les déclenchables le sont", () => {
     for (const id of ["armure", "taunt", "ranged", "etheree", "synergie", "conferer"]) expect(CAPACITES_SYNERGISABLES.has(id), id).toBe(false);
-    for (const id of ["impact", "guerison", "riposte", "inspiration", "malediction", "gloire"]) expect(CAPACITES_SYNERGISABLES.has(id), id).toBe(true);
+    for (const id of ["impact", "guerison", "riposte", "inspiration", "malediction"]) expect(CAPACITES_SYNERGISABLES.has(id), id).toBe(true);
   });
 });

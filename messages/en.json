@@ -41,10 +41,6 @@
         "label": "First Strike",
         "desc": "When this unit attacks, it deals its damage first; the opposing unit only strikes back if it survives."
       },
-      "gloire": {
-        "label": "Glory +X/+Y",
-        "desc": "Whenever this unit survives combat damage, it permanently gains +X/+Y."
-      },
       "vol": {
         "label": "Flight",
         "desc": "Ignores enemy Taunt."
@@ -135,7 +131,7 @@
         "desc": "After taking damage, attacks a random enemy unit (the hero if none). Once per turn."
       },
       "double_attaque": {
-        "label": "Double Strike",
+        "label": "Doubled Damage",
         "desc": "Offensive phase only: deals its ATK twice when attacking. The targeted unit strikes back normally."
       },
       "invisible": {
@@ -280,10 +276,6 @@
       "carnage": {
         "label": "Carnage X",
         "desc": "Deals X damage to all units in play (allied and enemy)."
-      },
-      "heritage": {
-        "label": "Legacy X",
-        "desc": "Each allied unit in play permanently gains +X ATK and +X HP."
       },
       "mimique": {
         "label": "Mimic",

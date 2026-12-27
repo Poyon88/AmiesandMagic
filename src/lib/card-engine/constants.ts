@@ -278,11 +278,11 @@ export const FACTIONS: Record<string, {
     statWeights: { atk: 1.05, def: 0.85 },
     guaranteedKeywords: [],
     likelyKeywords: { "Traque": 0.50, "Esquive": 0.50, "Précision": 0.45, "Divination": 0.45, "Augure": 0.40, "Canalisation": 0.40, "Invisible": 0.40, "Contresort X": 0.35, "Première Frappe": 0.35, "Loyauté": 0.35, "Bénédiction": 0.30, "Vol": 0.20 },
-    forbiddenKeywords: ["Armure", "Gloire +X/+Y", "Nécrophagie", "Pillage X", "Carnage X"],
+    forbiddenKeywords: ["Armure", "Nécrophagie", "Pillage X", "Carnage X"],
     description: "L'alliance du bon peuple des bois : elfes furtifs, fées mages, hobbits rusés et leurs colosses Hommes-Arbres.",
     raceProfiles: {
       "Aigles Géants": { statWeights: { atk: 1.20, def: 0.70 }, likelyKeywords: { "Vol": 0.90, "Traque": 0.60, "Première Frappe": 0.50, "Augure": 0.40 } },
-      "Fées": { statWeights: { atk: 0.75, def: 0.65 }, likelyKeywords: { "Vol": 0.85, "Invisible": 0.70, "Esquive": 0.65, "Augure": 0.55, "Divination": 0.50, "Canalisation": 0.60, "Drain de vie": 0.45, "Contresort X": 0.40, "Héritage X": 0.35 } },
+      "Fées": { statWeights: { atk: 0.75, def: 0.65 }, likelyKeywords: { "Vol": 0.85, "Invisible": 0.70, "Esquive": 0.65, "Augure": 0.55, "Divination": 0.50, "Canalisation": 0.60, "Drain de vie": 0.45, "Contresort X": 0.40 } },
       "Hommes-Arbres": { statWeights: { atk: 0.90, def: 1.50 }, likelyKeywords: { "Provocation": 0.60, "Ancré": 0.55, "Régénération X": 0.40, "Riposte X": 0.35 } },
       // Farfadets : la chance et le tour joué — il se dérobe plus qu'il ne
       // frappe, d'où une part d'attaque sous les 50 %.
@@ -356,7 +356,7 @@ export const FACTIONS: Record<string, {
     freeRaces: ["Golems", "Machines"],
     statWeights: { atk: 0.85, def: 1.40 },
     guaranteedKeywords: [],
-    likelyKeywords: { "Armure": 0.70, "Résistance X": 0.65, "Bouclier": 0.50, "Riposte X": 0.50, "Ancré": 0.45, "Provocation": 0.40, "Bravoure": 0.40, "Catalyse": 0.40, "Gloire +X/+Y": 0.35, "Tactique X": 0.25 },
+    likelyKeywords: { "Armure": 0.70, "Résistance X": 0.65, "Bouclier": 0.50, "Riposte X": 0.50, "Ancré": 0.45, "Provocation": 0.40, "Bravoure": 0.40, "Catalyse": 0.40, "Tactique X": 0.25 },
     forbiddenKeywords: ["Vol", "Invisible", "Esquive", "Ombre", "Traque", "Pillage X"],
     description: "Solides et résistants : défense, ténacité, forge, ingénierie gnome et colosses des cimes.",
     raceProfiles: {
@@ -385,7 +385,7 @@ export const FACTIONS: Record<string, {
       "Mammouths": { statWeights: { atk: 1.35, def: 1.10 }, likelyKeywords: { "Piétinement": 0.70, "Bravoure": 0.55, "Carnage X": 0.50, "Fureur": 0.45, "Terreur X": 0.35, "Armure": 0.30 } },
     },
     clanProfiles: {
-      "La Forge Ardente": { statWeights: { atk: 1.15, def: 1.05 }, likelyKeywords: { "Combustion": 0.50, "Gloire +X/+Y": 0.50, "Fureur": 0.45, "Riposte X": 0.40, "Catalyse": 0.40, "Bravoure": 0.35 } },
+      "La Forge Ardente": { statWeights: { atk: 1.15, def: 1.05 }, likelyKeywords: { "Combustion": 0.50, "Fureur": 0.45, "Riposte X": 0.40, "Catalyse": 0.40, "Bravoure": 0.35 } },
       "Clan des Mille Tunnels": { statWeights: { atk: 0.95, def: 0.90 }, likelyKeywords: { "Rassemblement X": 0.60, "Solidarité X": 0.55, "Instinct de meute X": 0.50, "Convocation X": 0.45, "Bravoure": 0.35, "Combustion": 0.30 } },
       // SANS statWeights, et c'est délibéré : ce clan héberge DEUX races aux
       // corps opposés — les Géants qui tiennent le terrain, les Mammouths qui
@@ -499,7 +499,7 @@ export const FACTIONS: Record<string, {
       // méchants (Souffle de feu X) et apporte la prospérité (Afflux X).
       "Qilins": { likelyKeywords: { "Bénédiction": 0.60, "Pureté +X/+Y": 0.55, "Bouclier": 0.50, "Présage": 0.45, "Transcendance": 0.40, "Souffle de feu X": 0.35, "Afflux X": 0.30 } },
       "Tengu": { likelyKeywords: { "Vol": 0.85, "Tactique X": 0.55, "Riposte X": 0.45, "Tempête X": 0.40, "Permutation": 0.40, "Mimique": 0.35 } },
-      "Oni": { likelyKeywords: { "Terreur X": 0.60, "Fureur": 0.55, "Piétinement": 0.50, "Gloire +X/+Y": 0.45, "Persécution X": 0.40, "Régénération X": 0.35, "Carnage X": 0.30 } },
+      "Oni": { likelyKeywords: { "Terreur X": 0.60, "Fureur": 0.55, "Piétinement": 0.50, "Persécution X": 0.40, "Régénération X": 0.35, "Carnage X": 0.30 } },
       "Nagas": { likelyKeywords: { "Contresort X": 0.55, "Régénération X": 0.55, "Esquive": 0.50, "Divination": 0.50, "Canalisation": 0.45, "Augure": 0.40, "Liaison de vie": 0.35, "Prescience X": 0.30 } },
     },
     clanProfiles: {
@@ -534,7 +534,7 @@ export const FACTIONS: Record<string, {
     ],
     statWeights: { atk: 1.02, def: 1.03 },
     guaranteedKeywords: [],
-    likelyKeywords: { "Bénédiction": 0.45, "Convocation X": 0.45, "Bravoure": 0.40, "Sacrifice": 0.35, "Héritage X": 0.35, "Résistance X": 0.35, "Divination": 0.30, "Pillage X": 0.30 },
+    likelyKeywords: { "Bénédiction": 0.45, "Convocation X": 0.45, "Bravoure": 0.40, "Sacrifice": 0.35, "Résistance X": 0.35, "Divination": 0.30, "Pillage X": 0.30 },
     forbiddenKeywords: ["Poison", "Corruption X", "Maléfice", "Pacte de sang", "Nécrophagie"],
     description: "Soleil, désert et esprits : brasier rituel, nomades pilleurs et invocateurs.",
     // Les Esprits COMPLÈTENT le profil du clan, ils ne le remplacent pas : la
@@ -554,10 +554,10 @@ export const FACTIONS: Record<string, {
       },
     },
     clanProfiles: {
-      "Les Enfants du Soleil": { statWeights: { atk: 1.10, def: 0.95 }, likelyKeywords: { "Sacrifice": 0.55, "Héritage X": 0.50, "Bravoure": 0.45, "Bénédiction": 0.40, "Convocation X": 0.40 } },
+      "Les Enfants du Soleil": { statWeights: { atk: 1.10, def: 0.95 }, likelyKeywords: { "Sacrifice": 0.55, "Bravoure": 0.45, "Bénédiction": 0.40, "Convocation X": 0.40 } },
       "Les Seigneurs des Dunes": { statWeights: { atk: 1.05, def: 1.00 }, likelyKeywords: { "Pillage X": 0.55, "Traque": 0.50, "Esquive": 0.50, "Célérité": 0.45, "Résistance X": 0.45, "Persécution X": 0.40 } },
       "Le Royaume des Masques": { statWeights: { atk: 0.90, def: 1.15 }, likelyKeywords: { "Convocation X": 0.60, "Divination": 0.50, "Prescience X": 0.45, "Augure": 0.45, "Bénédiction": 0.40, "Totem": 0.40, "Régénération X": 0.35 } },
-      "Les Fils du Volcan": { statWeights: { atk: 1.25, def: 0.85 }, likelyKeywords: { "Combustion": 0.60, "Fureur": 0.55, "Gloire +X/+Y": 0.50, "Souffle de feu X": 0.45, "Bravoure": 0.45, "Raid": 0.40, "Sacrifice": 0.40, "Célérité": 0.35 } },
+      "Les Fils du Volcan": { statWeights: { atk: 1.25, def: 0.85 }, likelyKeywords: { "Combustion": 0.60, "Fureur": 0.55, "Souffle de feu X": 0.45, "Bravoure": 0.45, "Raid": 0.40, "Sacrifice": 0.40, "Célérité": 0.35 } },
     },
   },
   Humains: {
@@ -586,7 +586,7 @@ export const FACTIONS: Record<string, {
     ],
     statWeights: { atk: 1.00, def: 1.00 },
     guaranteedKeywords: [],
-    likelyKeywords: { "Loyauté": 0.55, "Commandement X": 0.55, "Bravoure": 0.50, "Bénédiction": 0.45, "Bouclier": 0.45, "Première Frappe": 0.45, "Tactique X": 0.35, "Héritage X": 0.30, "Provocation": 0.30, "Convocation X": 0.30 },
+    likelyKeywords: { "Loyauté": 0.55, "Commandement X": 0.55, "Bravoure": 0.50, "Bénédiction": 0.45, "Bouclier": 0.45, "Première Frappe": 0.45, "Tactique X": 0.35, "Provocation": 0.30, "Convocation X": 0.30 },
     forbiddenKeywords: ["Poison", "Corruption X", "Maléfice", "Pacte de sang", "Nécrophagie"],
     description: "Le vieux continent : honneur, acier, champions héroïques et leurs fiers alliés ailés — griffons, faucons, et les pégases et sphinx des Guerrières du Vent.",
     // Bestiaire ailé des Royaumes Libres : le griffon, monture noble et
@@ -635,7 +635,7 @@ export const FACTIONS: Record<string, {
     clanProfiles: {
       // Conquête X en tête : signature du clan (compteur dépensé en découvertes
       // dans le deck ADVERSE).
-      "Le Royaume du Nord": { statWeights: { atk: 1.15, def: 0.90 }, likelyKeywords: { "Conquête X": 0.65, "Gloire +X/+Y": 0.55, "Bravoure": 0.50, "Raid": 0.50, "Première Frappe": 0.45, "Célérité": 0.40, "Pillage X": 0.35, "Combustion": 0.30, "Commandement X": 0.30 } },
+      "Le Royaume du Nord": { statWeights: { atk: 1.15, def: 0.90 }, likelyKeywords: { "Conquête X": 0.65, "Bravoure": 0.50, "Raid": 0.50, "Première Frappe": 0.45, "Célérité": 0.40, "Pillage X": 0.35, "Combustion": 0.30, "Commandement X": 0.30 } },
       // Foi X en tête : c'est la signature du clan (compteur dépensé en
       // découvertes dans le deck).
       "L'Ordre de l'Aube": { statWeights: { atk: 0.90, def: 1.20 }, likelyKeywords: { "Foi X": 0.65, "Bouclier": 0.60, "Bénédiction": 0.55, "Provocation": 0.50, "Résistance X": 0.50, "Première Frappe": 0.40, "Commandement X": 0.40, "Bravoure": 0.35 } },
@@ -665,7 +665,7 @@ export const FACTIONS: Record<string, {
     ],
     statWeights: { atk: 1.20, def: 1.00 },
     guaranteedKeywords: [],
-    likelyKeywords: { "Traque": 0.65, "Gloire +X/+Y": 0.55, "Fureur": 0.55, "Première Frappe": 0.45, "Régénération X": 0.40, "Bravoure": 0.40, "Combustion": 0.35, "Esquive": 0.35, "Persécution X": 0.30, "Augure": 0.30, "Vol": 0.20 },
+    likelyKeywords: { "Traque": 0.65, "Fureur": 0.55, "Première Frappe": 0.45, "Régénération X": 0.40, "Bravoure": 0.40, "Combustion": 0.35, "Esquive": 0.35, "Persécution X": 0.30, "Augure": 0.30, "Vol": 0.20 },
     forbiddenKeywords: ["Armure", "Commandement X", "Invisible", "Ancré", "Canalisation", "Contresort X"],
     description: "Sauvages et féroces : attaquent vite, régénèrent, entrent en rage.",
     // Première (et seule) race de la Meute à porter un profil : la faction et
@@ -680,8 +680,8 @@ export const FACTIONS: Record<string, {
       "Insectes": { likelyKeywords: { "Poison": 0.55, "Convocations multiples": 0.50, "Célérité": 0.45, "Vol": 0.45, "Esquive": 0.40, "Paralysie": 0.35 } },
     },
     clanProfiles: {
-      "Les Seigneurs Fauves": { statWeights: { atk: 1.30, def: 0.85 }, likelyKeywords: { "Persécution X": 0.55, "Célérité": 0.50, "Traque": 0.50, "Bravoure": 0.45, "Première Frappe": 0.45, "Double Attaque": 0.40 } },
-      "Les Enfants de la Lune": { statWeights: { atk: 1.25, def: 1.00 }, likelyKeywords: { "Lycanthropie X": 0.55, "Gloire +X/+Y": 0.50, "Fureur": 0.50, "Traque": 0.45, "Régénération X": 0.40, "Résistance X": 0.40 } },
+      "Les Seigneurs Fauves": { statWeights: { atk: 1.30, def: 0.85 }, likelyKeywords: { "Persécution X": 0.55, "Célérité": 0.50, "Traque": 0.50, "Bravoure": 0.45, "Première Frappe": 0.45, "Dégâts doublés": 0.40 } },
+      "Les Enfants de la Lune": { statWeights: { atk: 1.25, def: 1.00 }, likelyKeywords: { "Lycanthropie X": 0.55, "Fureur": 0.50, "Traque": 0.45, "Régénération X": 0.40, "Résistance X": 0.40 } },
       "Le Pacte des Griffes": { statWeights: { atk: 1.15, def: 0.95 }, likelyKeywords: { "Sang mêlé": 0.60, "Solidarité X": 0.50, "Loyauté": 0.45, "Instinct de meute X": 0.45, "Bravoure": 0.40, "Traque": 0.40 } },
       "La Harde Sauvage": { statWeights: { atk: 1.20, def: 0.95 }, likelyKeywords: { "Célérité": 0.50, "Raid": 0.50, "Piétinement": 0.45, "Précision": 0.45, "Traque": 0.45, "Bravoure": 0.40 } },
       "La Forêt Enchantée": { statWeights: { atk: 0.85, def: 0.90 }, likelyKeywords: { "Loyauté": 0.55, "Combustion": 0.40, "Régénération X": 0.40, "Solidarité X": 0.40, "Bénédiction": 0.35 } },
@@ -780,7 +780,7 @@ export const FACTIONS: Record<string, {
       "Néphélides": { likelyKeywords: { "Paralysie": 0.55, "Canalisation": 0.55, "Régénération X": 0.40, "Malédiction X": 0.40, "Bénédiction": 0.35 } },
     },
     clanProfiles: {
-      "La Colère des Flammes": { statWeights: { atk: 1.40, def: 0.75 }, likelyKeywords: { "Fureur": 0.70, "Souffle de feu X": 0.60, "Gloire +X/+Y": 0.50, "Sacrifice": 0.35, "Combustion": 0.50, "Carnage X": 0.40 } },
+      "La Colère des Flammes": { statWeights: { atk: 1.40, def: 0.75 }, likelyKeywords: { "Fureur": 0.70, "Souffle de feu X": 0.60, "Sacrifice": 0.35, "Combustion": 0.50, "Carnage X": 0.40 } },
       "Le Socle du Monde": { statWeights: { atk: 0.85, def: 1.50 }, likelyKeywords: { "Provocation": 0.70, "Armure": 0.65, "Ancré": 0.60, "Résistance X": 0.55, "Indestructible": 0.30, "Riposte X": 0.45 } },
       "La Vague Sans Fin": { statWeights: { atk: 0.90, def: 1.10 }, likelyKeywords: { "Régénération X": 0.65, "Drain de vie": 0.55, "Esquive": 0.50, "Résistance X": 0.40, "Paralysie": 0.50, "Bénédiction": 0.35 } },
       "Le Souffle des Cimes": { statWeights: { atk: 1.15, def: 0.85 }, likelyKeywords: { "Vol": 0.80, "Traque": 0.65, "Célérité": 0.50, "Esquive": 0.45, "Première Frappe": 0.40, "Augure": 0.35 } },
@@ -792,19 +792,19 @@ export const FACTIONS: Record<string, {
     races: ["Ogres", "Dragons", "Chiens", "Phoenix", "Anges", "Ours", "Loups", "Fauves", "Éléphants"],
     statWeights: { atk: 1.05, def: 1.05 },
     guaranteedKeywords: [],
-    likelyKeywords: { "Traque": 0.40, "Première Frappe": 0.40, "Précision": 0.35, "Esquive": 0.30, "Gloire +X/+Y": 0.30, "Bouclier": 0.25, "Fureur": 0.25, "Vol": 0.15,
+    likelyKeywords: { "Traque": 0.40, "Première Frappe": 0.40, "Précision": 0.35, "Esquive": 0.30, "Bouclier": 0.25, "Fureur": 0.25, "Vol": 0.15,
       "Mimique": 0.40, "Métamorphose": 0.40, "Bravoure": 0.30, "Combustion": 0.25 },
     forbiddenKeywords: ["Commandement X", "Loyauté", "Domination X", "Corruption X"],
     description: "Soldats de fortune sans allégeance. Polyvalents et disponibles pour tous les decks.",
     raceProfiles: {
-      "Ogres": { statWeights: { atk: 1.25, def: 1.10 }, likelyKeywords: { "Gloire +X/+Y": 0.55, "Fureur": 0.50, "Provocation": 0.40, "Résistance X": 0.35, "Pillage X": 0.30 } },
+      "Ogres": { statWeights: { atk: 1.25, def: 1.10 }, likelyKeywords: { "Fureur": 0.50, "Provocation": 0.40, "Résistance X": 0.35, "Pillage X": 0.30 } },
       "Dragons": { statWeights: { atk: 1.40, def: 0.90 }, likelyKeywords: { "Vol": 0.90, "Souffle de feu X": 0.70, "Terreur X": 0.60, "Fureur": 0.50, "Indestructible": 0.40, "Transcendance": 0.35, "Vampirisme X": 0.25 } },
-      "Chiens": { statWeights: { atk: 1.10, def: 0.80 }, likelyKeywords: { "Raid": 0.70, "Traque": 0.55, "Instinct de meute X": 0.60, "Loyauté": 0.50, "Esquive": 0.40, "Gloire +X/+Y": 0.35, "Première Frappe": 0.30 } },
-      "Phoenix": { statWeights: { atk: 1.20, def: 0.95 }, likelyKeywords: { "Vol": 0.80, "Résurrection": 0.70, "Souffle de feu X": 0.55, "Régénération X": 0.50, "Bouclier": 0.40, "Gloire +X/+Y": 0.35, "Fureur": 0.30, "Cycle éternel": 0.45 } },
+      "Chiens": { statWeights: { atk: 1.10, def: 0.80 }, likelyKeywords: { "Raid": 0.70, "Traque": 0.55, "Instinct de meute X": 0.60, "Loyauté": 0.50, "Esquive": 0.40, "Première Frappe": 0.30 } },
+      "Phoenix": { statWeights: { atk: 1.20, def: 0.95 }, likelyKeywords: { "Vol": 0.80, "Résurrection": 0.70, "Souffle de feu X": 0.55, "Régénération X": 0.50, "Bouclier": 0.40, "Fureur": 0.30, "Cycle éternel": 0.45 } },
       "Anges": { statWeights: { atk: 1.10, def: 1.15 }, likelyKeywords: { "Vol": 0.85, "Bouclier": 0.60, "Bénédiction": 0.55, "Commandement X": 0.50, "Première Frappe": 0.45, "Drain de vie": 0.40, "Provocation": 0.35, "Résistance X": 0.30 } },
-      "Ours": { statWeights: { atk: 1.20, def: 1.25 }, likelyKeywords: { "Provocation": 0.55, "Gloire +X/+Y": 0.50, "Résistance X": 0.45, "Fureur": 0.40, "Régénération X": 0.35, "Lycanthropie X": 0.45 } },
-      "Loups": { statWeights: { atk: 1.15, def: 0.90 }, likelyKeywords: { "Traque": 0.60, "Raid": 0.55, "Instinct de meute X": 0.50, "Esquive": 0.40, "Gloire +X/+Y": 0.35, "Lycanthropie X": 0.45 } },
-      "Fauves": { statWeights: { atk: 1.20, def: 0.95 }, likelyKeywords: { "Traque": 0.65, "Esquive": 0.55, "Première Frappe": 0.50, "Précision": 0.45, "Bravoure": 0.40, "Gloire +X/+Y": 0.35, "Raid": 0.30, "Invisible": 0.25 } },
+      "Ours": { statWeights: { atk: 1.20, def: 1.25 }, likelyKeywords: { "Provocation": 0.55, "Résistance X": 0.45, "Fureur": 0.40, "Régénération X": 0.35, "Lycanthropie X": 0.45 } },
+      "Loups": { statWeights: { atk: 1.15, def: 0.90 }, likelyKeywords: { "Traque": 0.60, "Raid": 0.55, "Instinct de meute X": 0.50, "Esquive": 0.40, "Lycanthropie X": 0.45 } },
+      "Fauves": { statWeights: { atk: 1.20, def: 0.95 }, likelyKeywords: { "Traque": 0.65, "Esquive": 0.55, "Première Frappe": 0.50, "Précision": 0.45, "Bravoure": 0.40, "Raid": 0.30, "Invisible": 0.25 } },
     },
   },
   // UNIVERSEL (2026-12-24) : pas une faction mais un RÉSERVOIR sans faction —
@@ -891,7 +891,7 @@ export const FACTIONS: Record<string, {
       "Vampires": { statWeights: { atk: 1.25, def: 0.90 }, likelyKeywords: { "Célérité": 0.45, "Régénération X": 0.45, "Terreur X": 0.35, "Vol": 0.30 } },
       "Homuncules de Sang": { statWeights: { atk: 1.10, def: 0.80 }, likelyKeywords: { "Sacrifice": 0.55, "Catalyse": 0.45, "Liaison de vie": 0.45, "Solidarité X": 0.40, "Corruption X": 0.35 } },
       "Gargouilles": { statWeights: { atk: 0.95, def: 1.35 }, likelyKeywords: { "Armure": 0.65, "Ancré": 0.55, "Provocation": 0.55, "Résistance X": 0.50, "Riposte X": 0.45, "Vol": 0.40, "Indestructible": 0.25 } },
-      "Dhampirs": { statWeights: { atk: 1.20, def: 1.00 }, likelyKeywords: { "Traque": 0.60, "Première Frappe": 0.55, "Précision": 0.50, "Sang mêlé": 0.50, "Esquive": 0.45, "Double Attaque": 0.35 } },
+      "Dhampirs": { statWeights: { atk: 1.20, def: 1.00 }, likelyKeywords: { "Traque": 0.60, "Première Frappe": 0.55, "Précision": 0.50, "Sang mêlé": 0.50, "Esquive": 0.45, "Dégâts doublés": 0.35 } },
       "Chiroptères": { statWeights: { atk: 1.15, def: 0.70 }, likelyKeywords: { "Vol": 0.90, "Esquive": 0.55, "Traque": 0.50, "Convocation X": 0.50, "Instinct de meute X": 0.45, "Célérité": 0.40 } },
       // Lich : reprise EXACTE de ce que le Cénacle a cédé, pour qu'une liche du
       // clan se génère à l'identique. Seule dérive assumée, la même que pour les
@@ -909,7 +909,7 @@ export const FACTIONS: Record<string, {
       // frappeur du clan. Régénération monte à 0.55 pour DÉPASSER l'ombrelle
       // (0.45), sans quoi la ligne ne dirait rien. Sang mêlé est le seul clin
       // d'œil littéral du lot : elle gagne à ce que la table soit dépareillée.
-      "Chimères nécrotiques": { statWeights: { atk: 1.30, def: 1.05 }, likelyKeywords: { "Fureur": 0.60, "Régénération X": 0.55, "Double Attaque": 0.50, "Carnage X": 0.45, "Persécution X": 0.40, "Sang mêlé": 0.35 } },
+      "Chimères nécrotiques": { statWeights: { atk: 1.30, def: 1.05 }, likelyKeywords: { "Fureur": 0.60, "Régénération X": 0.55, "Dégâts doublés": 0.50, "Carnage X": 0.45, "Persécution X": 0.40, "Sang mêlé": 0.35 } },
       // Vermines mortuaires : la nuée. Corps le plus fragile du clan, et trois
       // poids qui doivent DÉPASSER l'ombrelle pour exister — Poison (0.65),
       // Nécrophagie (0.55) et Convocation X (0.40) y figurent déjà.
@@ -985,7 +985,7 @@ export const FACTIONS: Record<string, {
     ],
     statWeights: { atk: 1.15, def: 0.90 },
     guaranteedKeywords: [],
-    likelyKeywords: { "Fureur": 0.50, "Traque": 0.50, "Gloire +X/+Y": 0.45, "Poison": 0.45, "Sacrifice": 0.45, "Terreur X": 0.45, "Invisible": 0.40, "Ombre": 0.40, "Malédiction X": 0.40, "Pillage X": 0.40, "Persécution X": 0.40, "Carnage X": 0.35, "Maléfice": 0.35, "Pacte de sang": 0.35, "Drain de vie": 0.35, "Corruption X": 0.30, "Convocation X": 0.30, "Domination X": 0.30, "Vol": 0.20 },
+    likelyKeywords: { "Fureur": 0.50, "Traque": 0.50, "Poison": 0.45, "Sacrifice": 0.45, "Terreur X": 0.45, "Invisible": 0.40, "Ombre": 0.40, "Malédiction X": 0.40, "Pillage X": 0.40, "Persécution X": 0.40, "Carnage X": 0.35, "Maléfice": 0.35, "Pacte de sang": 0.35, "Drain de vie": 0.35, "Corruption X": 0.30, "Convocation X": 0.30, "Domination X": 0.30, "Vol": 0.20 },
     forbiddenKeywords: ["Loyauté", "Commandement X", "Bouclier", "Bénédiction", "Bravoure"],
     description: "Toutes les forces du Chaos unies : horde organisée, cour démoniaque, corrompus du poison et élite déchue.",
     raceProfiles: {
@@ -1002,12 +1002,12 @@ export const FACTIONS: Record<string, {
       //   · Bête Abyssale — la masse de la fosse : elle écrase (Piétinement),
       //     engloutit (Dévoration), se referme (Régénération X), encaisse
       //     (Résistance X), chasse en meute (Instinct de meute X) et frappe
-      //     deux fois (Double Attaque).
+      //     deux fois (Dégâts doublés).
       "Rejetons du Néant": { likelyKeywords: { "Éthérée": 0.55, "Esquive": 0.50, "Dédoublement": 0.45, "Profanation X": 0.45, "Silence": 0.40, "Nécrophagie": 0.35 } },
-      "Bêtes Abyssales": { likelyKeywords: { "Piétinement": 0.60, "Dévoration X": 0.50, "Régénération X": 0.45, "Résistance X": 0.40, "Instinct de meute X": 0.40, "Double Attaque": 0.35 } },
+      "Bêtes Abyssales": { likelyKeywords: { "Piétinement": 0.60, "Dévoration X": 0.50, "Régénération X": 0.45, "Résistance X": 0.40, "Instinct de meute X": 0.40, "Dégâts doublés": 0.35 } },
     },
     clanProfiles: {
-      "Les Cohortes Sanglantes": { statWeights: { atk: 1.25, def: 0.90 }, likelyKeywords: { "Traque": 0.55, "Entrainement X": 0.50, "Gloire +X/+Y": 0.50, "Fureur": 0.45, "Catalyse": 0.45, "Convocation X": 0.40, "Entraide (Race)": 0.40, "Régénération X": 0.35, "Provocation": 0.35, "Célérité": 0.35, "Sacrifice": 0.30 } },
+      "Les Cohortes Sanglantes": { statWeights: { atk: 1.25, def: 0.90 }, likelyKeywords: { "Traque": 0.55, "Entrainement X": 0.50, "Fureur": 0.45, "Catalyse": 0.45, "Convocation X": 0.40, "Entraide (Race)": 0.40, "Régénération X": 0.35, "Provocation": 0.35, "Célérité": 0.35, "Sacrifice": 0.30 } },
       "Les Princes des Abîmes": { statWeights: { atk: 1.35, def: 0.80 }, likelyKeywords: { "Fureur": 0.65, "Sacrifice": 0.55, "Terreur X": 0.50, "Persécution X": 0.45, "Pacte de sang": 0.40, "Carnage X": 0.40, "Vol": 0.30 } },
       "La Forêt Maudite": { statWeights: { atk: 1.10, def: 0.90 }, likelyKeywords: { "Poison": 0.65, "Invisible": 0.55, "Ombre": 0.50, "Malédiction X": 0.50, "Esquive": 0.45, "Drain de vie": 0.40 } },
       "La Garde Noire": { statWeights: { atk: 1.10, def: 1.15 }, likelyKeywords: { "Armure": 0.60, "Résistance X": 0.55, "Fureur": 0.45, "Provocation": 0.45, "Maléfice": 0.40, "Riposte X": 0.40 } },

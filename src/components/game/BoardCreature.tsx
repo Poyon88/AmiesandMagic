@@ -408,9 +408,6 @@ function BoardCreature({
             statuses.push({ kw: "exclusion" as Keyword, label: n > 1 ? `Exclusion ×${n}` : "Exclusion prête", color: "#dc2626" });
           }
           if (creature.fureurActive) statuses.push({ kw: "fureur" as Keyword, label: "Fureur", color: "#f97316" });
-          if ((creature.gloireStacks ?? 0) > 0) {
-            statuses.push({ kw: "gloire" as Keyword, label: `Gloire ×${creature.gloireStacks}`, color: "#d4a800" });
-          }
           // Conquête : information qui vaut toute la partie — l'adversaire
           // sait que cette carte lui a été prise.
           if (creature.conqueredFromId) {
@@ -994,16 +991,6 @@ function BoardCreature({
             animation: "threshold-glow-pulse 2.4s ease-in-out infinite",
           }}
         />
-      )}
-
-      {/* Gloire : liseré doré dès que l'unité a survécu à un combat au moins une fois */}
-      {(creature.gloireStacks ?? 0) > 0 && (
-        <div style={{
-          position: "absolute", inset: -1, borderRadius: 11,
-          border: "2px solid #d4a80088",
-          pointerEvents: "none", zIndex: 1,
-          animation: "gloire-pulse 1s ease-in-out infinite",
-        }} />
       )}
 
       {/* Conquête : liseré rouge sang, la créature a été prise au deck adverse */}

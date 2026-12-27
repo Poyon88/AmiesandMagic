@@ -125,10 +125,10 @@ describe("X figé porté par le seul effect_text", () => {
 });
 
 describe("couples +X/+Y — le maximum de CHAQUE composante", () => {
-  it("Gloire +1/+3 + don de Gloire +2/+1 ⇒ Gloire +2/+3", () => {
-    const heros = mkInstance(mkCard({ name: "Héros", attack: 2, health: 5, keywords: ["gloire"] as never, keyword_instances: [{ id: "gloire", x: 1, y: 3 }] as never }));
-    const s = lancer(avec(heros), don("gloire", 2, 1), heros);
-    expect(instancesDe(porteuse(s)).find((k) => (k.id as unknown as string) === "gloire")).toMatchObject({ x: 2, y: 3 });
+  it("Force des ancêtres +1/+3 + don de Force des ancêtres +2/+1 ⇒ Force des ancêtres +2/+3", () => {
+    const heros = mkInstance(mkCard({ name: "Héros", attack: 2, health: 5, keywords: ["force_des_ancetres"] as never, keyword_instances: [{ id: "force_des_ancetres", x: 1, y: 3 }] as never }));
+    const s = lancer(avec(heros), don("force_des_ancetres", 2, 1), heros);
+    expect(instancesDe(porteuse(s)).find((k) => (k.id as unknown as string) === "force_des_ancetres")).toMatchObject({ x: 2, y: 3 });
   });
 });
 
