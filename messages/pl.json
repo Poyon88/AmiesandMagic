@@ -66,7 +66,7 @@
         "desc": "Zarażona: traci 1 PV na koniec swojej tury. Po jej śmierci Zaraza przechodzi na losową inną jednostkę."
       },
       "celerite": {
-        "label": "Szybkość",
+        "label": "Podwójny atak",
         "desc": "Może atakować dwa razy na turę."
       },
       "augure": {
@@ -131,7 +131,7 @@
         "desc": "Po otrzymaniu obrażeń atakuje losową jednostkę przeciwnika (w razie braku — bohatera). Raz na turę."
       },
       "double_attaque": {
-        "label": "Podwójny atak",
+        "label": "Podwójne obrażenia",
         "desc": "Tylko w fazie ataku: zadaje podwójne ATK podczas ataku. Atakowana jednostka normalnie ripostuje."
       },
       "invisible": {
@@ -2344,7 +2344,7 @@
         "domination": "Przejmuje kontrolę nad {cibles} o koszcie ≤ X, w granicach wolnych miejsc.",
         "domination_any": "Przejmuje kontrolę nad {cibles}, w granicach wolnych miejsc.",
         "benediction": "Całkowicie leczy {cibles}.",
-        "enterrement": "Każdy gracz umieszcza X górnych kart swojej talii na swoim cmentarzu (zmęczenie za każdą brakującą kartę).",
+        "enterrement": "Każdy gracz umieszcza X górnych kart swojej talii na cmentarzu (za każdą brakującą kartę otrzymuje obrażenia z wyczerpania).",
         "poison": "Zatruwa {cibles}: tracą one 1 PV na początku każdej tury swojego właściciela.",
         "peste": "Zaraża {cibles}: każda traci 1 PV na koniec swojej tury, a po jej śmierci Zaraza przechodzi na inną jednostkę.",
         "siphon": "Zadaje X obrażeń {cibles} i leczy twojego bohatera o X za każdą trafioną jednostkę.",
@@ -2369,7 +2369,7 @@
         "domination": "Przejmuje kontrolę nad {cibles} o koszcie ≤ X, w granicach wolnych miejsc.",
         "domination_any": "Przejmuje kontrolę nad {cibles}, w granicach wolnych miejsc.",
         "benediction": "Całkowicie leczy {cibles}.",
-        "enterrement": "Każdy gracz umieszcza X górnych kart swojej talii na swoim cmentarzu (zmęczenie za każdą brakującą kartę).",
+        "enterrement": "Każdy gracz umieszcza X górnych kart swojej talii na cmentarzu (za każdą brakującą kartę otrzymuje obrażenia z wyczerpania).",
         "neutralisation": "Dopóki jest w grze, {cibles} są sparaliżowane, a ich zdolności nie działają.",
         "malediction": "Przeklina {cibles} o koszcie ≤ X: zostaną wygnane na końcu następnej tury przeciwnika.",
         "malediction_any": "Przeklina {cibles}: zostaną wygnane na końcu następnej tury przeciwnika.",
@@ -2596,7 +2596,7 @@
     "status_sold": "Sprzedana",
     "status_unsold": "Niesprzedana",
     "status_cancelled": "Anulowana",
-    "won_by_on": "Wygrana przez {name} — {date}",
+    "won_by_on": "Wygrana przez: {name}, {date}",
     "ended_on": "Zakończona: {date}",
     "bid_button": "Licytuj",
     "already_owned": "Masz już tę kartę – nie możesz na nią licytować.",
@@ -2788,6 +2788,7 @@
     "exile_cost_title": "Wygnaj {count, plural, one {# kartę} few {# karty} many {# kart} other {# karty}} z wierzchu swojej talii",
     "topdeck_cost_title": "Odłóż {count, plural, one {# kartę} few {# karty} many {# kart} other {# karty}} z ręki na wierzch swojej talii",
     "detail_note_all_allies": " (wszyscy sojusznicy)",
+    "detail_note_target": " (dla wskazanego sojuszniczego stworzenia)",
     "trigger_on_play": "Po wejściu do gry",
     "trigger_on_death": "Po śmierci",
     "trigger_on_return": "Po powrocie na rękę",
@@ -2853,7 +2854,7 @@
     "invocation_pool_hint": "Za każdy wymieniony koszt przywoływana jest losowa istota. Bez rasy i frakcji pula zależy od charakteru karty.",
     "content_grant_keyword": "Nadaj zdolność",
     "content_draw_cards": "Dobierz",
-    "content_discard": "Odrzuć (przeciwnik)",
+    "content_discard": "Odrzuć (Grabież)",
     "content_summon_token": "Przywołaj token",
     "content_gain_mana": "Zdobądź manę",
     "content_exhumation": "Wskrześ (cmentarz)",
@@ -2894,7 +2895,7 @@
     "draw_items_only": "Tylko przedmioty z talii",
     "pool_any": "Bez znaczenia",
     "pool_hint": "Filtry się kumulują, oprócz podstawowych zasad (Pospolita, koszt ≤ X, charakter karty).",
-    "pool_hint_discard": "Filtry się kumulują. Przeciwnik odrzuca losowo spośród kart z ręki, które je spełniają (0 = koszt obojętny); jeśli jest ich mniej niż X, odrzuca tylko te.",
+    "pool_hint_discard": "Filtry się sumują. Wskazany gracz odrzuca losowe karty z ręki spełniające warunki (0 = dowolny koszt); jeśli jest ich mniej niż X, odrzuca tylko te.",
     "pool_hint_draw": "Filtry się kumulują. Dobiera X pierwszych kart z talii, które je spełniają, w kolejności talii; pozostałe zostają na miejscu.",
     "label_magnitude": "SKALA",
     "random_hint": "Losowana wartość od 1 do {max}, tylko raz przy rozstrzyganiu.",
@@ -3047,6 +3048,7 @@
     "mode_title_draw": "Gdy ta karta zostanie dobrana",
     "mode_title_low_hp": "Gdy twój bohater spadnie poniżej 15 PZ (tylko raz)",
     "mode_title_wound": "Rana: gdy otrzyma obrażenia i nie zginie (przy każdej ranie)",
+    "grant_scope_target": "Przyznawane wskazanemu sojuszniczemu stworzeniu",
     "grant_mode_title": "Kiedy zdolność aktywuje się u jednostki, która ją otrzymuje",
     "grant_mode_none": "Wyzwalacz: brak",
     "grant_scope_all_allies": "Nadawana wszystkim sojuszniczym jednostkom",
@@ -3339,22 +3341,20 @@
     "retard_spell_title": "Opóźnienie: efekt wyzwala się na początku X-tej następnej tury zagrywającego, cel wybierany w tym momencie",
     "label_retard": "Opóźnienie",
     "trigger_on_end_of_turn_in_graveyard": "Na koniec tury, dopóki jest na cmentarzu",
-    "content_enterrement": "Pochówek (talia → cmentarz, z filtrem)",
-    "detail_note_target": " (dla wskazanego sojuszniczego stworzenia)",
-    "grant_scope_target": "Przyznawane wskazanemu sojuszniczemu stworzeniu"
+    "content_enterrement": "Pochówek (talia → cmentarz, z filtrem)"
   },
   "game": {
     "hero_power_grant": "Nadaje {kw} stworzeniu",
     "hero_power_emblem": "Godło: {kw}",
     "hero_power_counter": "Dodaje {x} do licznika {compteur}",
     "hero_power_machine": "Dodaje +{x}/+{y} do twojej maszyny",
-    "hero_power_extra_cost": "Koszt dodatkowy: {couts}",
-    "hero_power_cost_life": "{n} PŻ",
-    "hero_power_cost_discard": "odrzuć {n} kart(y)",
-    "hero_power_cost_sacrifice": "poświęć {n} jednostk(i)",
-    "hero_power_cost_exile": "wygnaj {n} kart(y) z wierzchu talii",
-    "hero_power_cost_topdeck": "połóż {n} kart(y) z ręki na wierzch talii",
-    "hero_power_cost_retreat": "cofnij {n} jednostk(i) na rękę",
+    "hero_power_extra_cost": "Dodatkowy koszt: {couts}",
+    "hero_power_cost_life": "{n} PZ",
+    "hero_power_cost_discard": "odrzuć karty: {n}",
+    "hero_power_cost_sacrifice": "poświęć jednostki: {n}",
+    "hero_power_cost_exile": "wygnaj {n} górnych kart swojej talii",
+    "hero_power_cost_topdeck": "połóż karty z ręki na wierzchu talii: {n}",
+    "hero_power_cost_retreat": "cofnij jednostki na rękę: {n}",
     "error_not_authenticated": "Brak uwierzytelnienia",
     "error_match_not_found": "Nie znaleziono partii",
     "error_load_failed": "Nie udało się wczytać partii",
@@ -3496,6 +3496,7 @@
     "devoured_graveyard_self": "🦷 Pożarta z twojego cmentarza",
     "devoured_graveyard_opponent": "🦷 Pożarta z cmentarza przeciwnika",
     "spell_grant_all_allies": " · wszystkim sojusznikom",
+    "spell_grant_target": " · dla wskazanego sojuszniczego stworzenia",
     "fire_breath_label": "Ognisty Oddech",
     "queue_eyebrow": "Udowodnij swoją wartość",
     "queue_subtitle": "Znajdź przeciwnika i walcz",
@@ -3572,8 +3573,7 @@
     "turn_banner_mine": "Twoja tura",
     "turn_banner_theirs": "Tura przeciwnika",
     "end_victory": "Zwycięstwo",
-    "end_defeat": "Porażka",
-    "spell_grant_target": " · dla wskazanego sojuszniczego stworzenia"
+    "end_defeat": "Porażka"
   },
   "tutorial": {
     "page_eyebrow": "Poznaj sztukę pojedynku",
@@ -4025,15 +4025,15 @@
     "notif_shipped_body": "Zmiana związana z jednym z Twoich zgłoszeń jest już dostępna."
   },
   "retractation": {
-    "title": "Natychmiastowe dostarczenie i prawo odstąpienia",
-    "intro": "Przy zakupie online masz co do zasady 14 dni na odstąpienie od umowy. Zakup trafia na Twoje konto od razu po potwierdzeniu płatności: wtedy to prawo wygasa, jeśli zażądasz tego poniżej.",
-    "checkbox": "Żądam natychmiastowego dostarczenia mojego zakupu i przyjmuję do wiadomości, że z chwilą jego dostarczenia tracę prawo odstąpienia od umowy.",
+    "title": "Natychmiastowe zasilenie konta i prawo odstąpienia od umowy",
+    "intro": "W przypadku zakupu online zasadniczo masz 14 dni na odstąpienie od umowy. Zakup zostaje zaksięgowany na Twoim koncie od razu po potwierdzeniu płatności – to prawo wygasa wtedy, jeśli zażądasz tego poniżej.",
+    "checkbox": "Żądam natychmiastowego zaksięgowania mojego zakupu i przyjmuję do wiadomości, że z chwilą zaksięgowania tracę prawo odstąpienia od umowy.",
     "terms": "Ogólne warunki sprzedaży",
     "confirm": "Przejdź do płatności",
     "cancel": "Anuluj",
     "email_subject": "Potwierdzenie zakupu — {service}",
     "email_intro": "Potwierdzamy Twój zakup z dnia {date}: {produit}, za {montant}.",
-    "email_waiver": "Przed zapłatą zażądałeś(-aś) natychmiastowego dostarczenia tego zakupu na swoje konto i przyjąłeś(-aś) do wiadomości, że z chwilą jego dostarczenia tracisz 14-dniowe prawo odstąpienia od umowy. Zakup został dostarczony.",
+    "email_waiver": "Przed zapłatą zażądałeś(-aś) natychmiastowego zaksięgowania tego zakupu na swoim koncie i przyjąłeś(-łaś) do wiadomości, że z chwilą zaksięgowania tracisz 14-dniowe prawo odstąpienia od umowy. Zakup został zaksięgowany.",
     "email_contact": "Masz pytanie dotyczące tego zakupu? Napisz do nas: {email}.",
     "email_product_gold": "złote monety: {count}",
     "email_product_tickets": "bilety turniejowe: {count}",

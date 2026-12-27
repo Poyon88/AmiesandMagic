@@ -66,7 +66,7 @@
         "desc": "Apestada: pierde 1 PV al final de su turno. Al morir, la Peste pasa a otra unidad al azar."
       },
       "celerite": {
-        "label": "Celeridad",
+        "label": "Doble ataque",
         "desc": "Puede atacar dos veces por turno."
       },
       "augure": {
@@ -131,7 +131,7 @@
         "desc": "Tras recibir daño, ataca a una unidad rival al azar (o al héroe si no hay otra). 1 vez por turno."
       },
       "double_attaque": {
-        "label": "Doble Ataque",
+        "label": "Daño doblado",
         "desc": "Solo en fase ofensiva: inflige el doble de su ATK al atacar. La unidad objetivo contraataca normalmente."
       },
       "invisible": {
@@ -2344,7 +2344,7 @@
         "domination": "Toma el control de {cibles} de coste ≤ X, dentro del límite de espacios.",
         "domination_any": "Toma el control de {cibles}, dentro del límite de espacios.",
         "benediction": "Cura por completo a {cibles}.",
-        "enterrement": "Cada jugador pone las X primeras cartas de su mazo en su cementerio (fatiga por carta que falte).",
+        "enterrement": "Cada jugador coloca las X primeras cartas de su mazo en su cementerio (fatiga por cada carta que falte).",
         "poison": "Envenena a {cibles}: pierden 1 PV al comienzo de cada turno de su propietario.",
         "peste": "Apesta a {cibles}: cada una pierde 1 PV al final de su turno, y su Peste pasa a otra unidad al morir.",
         "siphon": "Inflige X de daño a {cibles} y cura a tu héroe X por cada unidad alcanzada.",
@@ -2369,7 +2369,7 @@
         "domination": "Toma el control de {cibles} de coste ≤ X, dentro del límite de espacios.",
         "domination_any": "Toma el control de {cibles}, dentro del límite de espacios.",
         "benediction": "Cura completamente a {cibles}.",
-        "enterrement": "Cada jugador pone las X primeras cartas de su mazo en su cementerio (fatiga por carta que falte).",
+        "enterrement": "Cada jugador coloca las X primeras cartas de su mazo en su cementerio (fatiga por cada carta que falte).",
         "neutralisation": "Mientras esté en juego, {cibles} quedan paralizadas y sus habilidades no tienen efecto.",
         "malediction": "Maldice a {cibles} de coste ≤ X: son exiliadas al final del próximo turno del adversario.",
         "malediction_any": "Maldice a {cibles}: son exiliadas al final del próximo turno del adversario.",
@@ -2788,6 +2788,7 @@
     "exile_cost_title": "Exilia {count, plural, one {# carta} other {# cartas}} de la parte superior de tu mazo",
     "topdeck_cost_title": "Coloca de nuevo {count, plural, one {# carta} other {# cartas}} de tu mano encima de tu mazo",
     "detail_note_all_allies": " (a todos los aliados)",
+    "detail_note_target": " (a la criatura aliada objetivo)",
     "trigger_on_play": "Al entrar",
     "trigger_on_death": "Al morir",
     "trigger_on_return": "Al volver a la mano",
@@ -2853,7 +2854,7 @@
     "invocation_pool_hint": "Se invoca una criatura aleatoria por cada coste indicado. Sin raza ni facción, el pool sigue la alineación de la carta.",
     "content_grant_keyword": "Otorgar una habilidad",
     "content_draw_cards": "Robar cartas",
-    "content_discard": "Descartar (rival)",
+    "content_discard": "Descartar (Pillaje)",
     "content_summon_token": "Invocar un token",
     "content_gain_mana": "Ganar maná",
     "content_exhumation": "Resucitar (cementerio)",
@@ -2894,7 +2895,7 @@
     "draw_items_only": "Solo objetos del mazo",
     "pool_any": "Indiferente",
     "pool_hint": "Filtros acumulativos, además de las reglas básicas (Común, coste ≤ X, alineación de la carta).",
-    "pool_hint_discard": "Filtros acumulativos. El rival descarta al azar entre las cartas de su mano que los cumplan (0 = cualquier coste); si hay menos de X, descarta solo esas.",
+    "pool_hint_discard": "Filtros acumulativos. El jugador objetivo descarta al azar entre las cartas de su mano que los cumplan (0 = coste indiferente); si hay menos de X, descarta solo esas.",
     "pool_hint_draw": "Filtros acumulativos. Roba las X primeras cartas del mazo que los cumplan, en el orden del mazo; las demás se quedan en su sitio.",
     "label_magnitude": "MAGNITUD",
     "random_hint": "Sorteado al azar entre 1 y {max}, una sola vez al resolverse.",
@@ -3047,6 +3048,7 @@
     "mode_title_draw": "Cuando se roba esta carta",
     "mode_title_low_hp": "Cuando tu héroe cae por debajo de 15 PV (solo una vez)",
     "mode_title_wound": "Herida: cuando recibe daño sin morir (con cada herida)",
+    "grant_scope_target": "Concedida a la criatura aliada objetivo",
     "grant_mode_title": "Cuándo se activará la capacidad en la unidad que la recibe",
     "grant_mode_none": "Activador: ninguno",
     "grant_scope_all_allies": "Otorgada a todas las unidades aliadas",
@@ -3339,9 +3341,7 @@
     "retard_spell_title": "Retraso: el efecto se activa al comienzo del X-ésimo turno siguiente del lanzador, con el objetivo elegido en ese momento",
     "label_retard": "Retraso",
     "trigger_on_end_of_turn_in_graveyard": "Al final del turno, mientras esté en el cementerio",
-    "content_enterrement": "Entierro (mazo → cementerio, filtrable)",
-    "detail_note_target": " (a la criatura aliada objetivo)",
-    "grant_scope_target": "Concedida a la criatura aliada objetivo"
+    "content_enterrement": "Entierro (mazo → cementerio, filtrable)"
   },
   "game": {
     "hero_power_grant": "Otorga {kw} a una criatura",
@@ -3496,6 +3496,7 @@
     "devoured_graveyard_self": "🦷 Devorada de tu cementerio",
     "devoured_graveyard_opponent": "🦷 Devorada del cementerio rival",
     "spell_grant_all_allies": " · a todos los aliados",
+    "spell_grant_target": " · a la criatura aliada objetivo",
     "fire_breath_label": "Aliento de Fuego",
     "queue_eyebrow": "Demuestra tu valía",
     "queue_subtitle": "Encuentra un rival y combate",
@@ -3572,8 +3573,7 @@
     "turn_banner_mine": "Te toca jugar",
     "turn_banner_theirs": "Turno del rival",
     "end_victory": "Victoria",
-    "end_defeat": "Derrota",
-    "spell_grant_target": " · a la criatura aliada objetivo"
+    "end_defeat": "Derrota"
   },
   "tutorial": {
     "page_eyebrow": "Aprende el arte del duelo",
@@ -4025,18 +4025,18 @@
     "notif_shipped_body": "Ya está disponible un cambio relacionado con uno de tus comentarios."
   },
   "retractation": {
-    "title": "Entrega inmediata y derecho de desistimiento",
-    "intro": "En una compra en línea dispones, en principio, de 14 días para desistir. Tu compra se abona en tu cuenta en cuanto se confirma el pago: ese derecho termina entonces, si lo solicitas a continuación.",
-    "checkbox": "Solicito que mi compra se abone de inmediato y reconozco que pierdo mi derecho de desistimiento en cuanto se abone.",
+    "title": "Abono inmediato y derecho de desistimiento",
+    "intro": "En una compra en línea, normalmente dispones de 14 días para desistir. Tu compra se abona en tu cuenta en cuanto se confirma el pago: este derecho se extingue entonces, si lo solicitas a continuación.",
+    "checkbox": "Solicito que mi compra se abone inmediatamente y reconozco que pierdo mi derecho de desistimiento en cuanto se abone.",
     "terms": "Condiciones generales de venta",
-    "confirm": "Continuar al pago",
+    "confirm": "Continuar con el pago",
     "cancel": "Cancelar",
     "email_subject": "Confirmación de tu compra — {service}",
     "email_intro": "Confirmamos tu compra del {date}: {produit}, por {montant}.",
-    "email_waiver": "Antes de pagar, solicitaste que esta compra se abonara de inmediato en tu cuenta y reconociste que pierdes tu derecho de desistimiento de 14 días en cuanto se abone. La compra ha sido abonada.",
-    "email_contact": "¿Alguna pregunta sobre esta compra? Escríbenos a {email}.",
+    "email_waiver": "Antes de pagar, solicitaste que esta compra se abonara inmediatamente en tu cuenta y reconociste perder tu derecho de desistimiento de 14 días en cuanto se abonara. La compra ha sido abonada.",
+    "email_contact": "¿Tienes alguna pregunta sobre esta compra? Escríbenos a {email}.",
     "email_product_gold": "monedas de oro: {count}",
-    "email_product_tickets": "tickets de torneo: {count}",
+    "email_product_tickets": "entradas de torneo: {count}",
     "email_product_subscription": "su suscripción mensual ({gold} monedas de oro, {tickets} tickets de torneo y la edición del mes)"
   },
   "shop": {

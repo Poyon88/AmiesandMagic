@@ -66,7 +66,7 @@
         "desc": "Verseucht: verliert am Ende ihres Zuges 1 LP. Stirbt sie, geht die Pest auf eine zufällige andere Einheit über."
       },
       "celerite": {
-        "label": "Eile",
+        "label": "Doppelangriff",
         "desc": "Kann zweimal pro Runde angreifen."
       },
       "augure": {
@@ -131,7 +131,7 @@
         "desc": "Nachdem sie Schaden erlitten hat, greift sie eine zufällige gegnerische Einheit an (ersatzweise den Helden). 1 Mal pro Runde."
       },
       "double_attaque": {
-        "label": "Doppelangriff",
+        "label": "Doppelter Schaden",
         "desc": "Nur in der Angriffsphase: Fügt beim Angriff den doppelten ATK-Schaden zu. Die Zieleinheit schlägt normal zurück."
       },
       "invisible": {
@@ -2344,7 +2344,7 @@
         "domination": "Übernimmt die Kontrolle über {cibles} mit Kosten ≤ X, im Rahmen der freien Plätze.",
         "domination_any": "Übernimmt die Kontrolle über {cibles}, im Rahmen der verfügbaren Plätze.",
         "benediction": "Heilt {cibles} vollständig.",
-        "enterrement": "Jeder Spieler legt die obersten X Karten seines Decks auf seinen Friedhof (Erschöpfung pro fehlende Karte).",
+        "enterrement": "Jeder Spieler legt die obersten X Karten seines Decks auf den Friedhof (Erschöpfung für jede fehlende Karte).",
         "poison": "Vergiftet {cibles}: Sie verlieren zu Beginn jedes Zuges ihres Besitzers 1 LP.",
         "peste": "Verseucht {cibles}: Jede verliert am Ende ihres Zuges 1 LP, und ihre Pest geht bei ihrem Tod auf eine andere Einheit über.",
         "siphon": "Fügt {cibles} X Schaden zu und heilt deinen Helden um X pro getroffene Einheit.",
@@ -2369,7 +2369,7 @@
         "domination": "Übernimmt die Kontrolle über {cibles} mit Kosten ≤ X, soweit Plätze vorhanden sind.",
         "domination_any": "Übernimmt die Kontrolle über {cibles}, im Rahmen der verfügbaren Plätze.",
         "benediction": "Heilt {cibles} vollständig.",
-        "enterrement": "Jeder Spieler legt die obersten X Karten seines Decks auf seinen Friedhof (Erschöpfung pro fehlende Karte).",
+        "enterrement": "Jeder Spieler legt die obersten X Karten seines Decks auf den Friedhof (Erschöpfung für jede fehlende Karte).",
         "neutralisation": "Solange sie im Spiel ist, sind {cibles} gelähmt und ihre Fähigkeiten wirkungslos.",
         "malediction": "Verflucht {cibles} mit Kosten ≤ X: Sie werden am Ende des nächsten gegnerischen Zuges verbannt.",
         "malediction_any": "Verflucht {cibles}: Sie werden am Ende des nächsten gegnerischen Zuges verbannt.",
@@ -2788,6 +2788,7 @@
     "exile_cost_title": "Verbanne {count, plural, one {# Karte} other {# Karten}} von der Oberseite deines Decks",
     "topdeck_cost_title": "Legt {count, plural, one {# Karte} other {# Karten}} von eurer Hand oben auf euer Deck zurück",
     "detail_note_all_allies": " (an alle Verbündeten)",
+    "detail_note_target": " (auf die anvisierte verbündete Kreatur)",
     "trigger_on_play": "Beim Ausspielen",
     "trigger_on_death": "Beim Tod",
     "trigger_on_return": "Bei Rückkehr auf die Hand",
@@ -2853,7 +2854,7 @@
     "invocation_pool_hint": "Für jede aufgeführte Kosten wird eine zufällige Kreatur beschworen. Ohne Rasse oder Fraktion richtet sich der Pool nach der Gesinnung der Karte.",
     "content_grant_keyword": "Fähigkeit verleihen",
     "content_draw_cards": "Karten ziehen",
-    "content_discard": "Abwerfen (Gegner)",
+    "content_discard": "Abwerfen (Plünderung)",
     "content_summon_token": "Token beschwören",
     "content_gain_mana": "Mana erhalten",
     "content_exhumation": "Wiederbeleben (Friedhof)",
@@ -2894,7 +2895,7 @@
     "draw_items_only": "Nur Gegenstände aus dem Deck",
     "pool_any": "Beliebig",
     "pool_hint": "Kumulative Filter, zusätzlich zu den Grundregeln (Gewöhnlich, Kosten ≤ X, Gesinnung der Karte).",
-    "pool_hint_discard": "Kumulative Filter. Der Gegner wirft zufällig passende Handkarten ab (0 = beliebige Kosten); passen weniger als X, werden nur diese abgeworfen.",
+    "pool_hint_discard": "Filter werden kombiniert. Der anvisierte Spieler wirft zufällig Karten aus seiner Hand ab, die dazu passen (0 = Kosten egal); gibt es weniger als X, wirft er nur diese ab.",
     "pool_hint_draw": "Kumulative Filter. Zieht die ersten X passenden Karten des Decks in Deck-Reihenfolge; die übrigen bleiben liegen.",
     "label_magnitude": "STÄRKE",
     "random_hint": "Zufällig gewählt zwischen 1 und {max}, nur einmal bei der Auflösung.",
@@ -3047,6 +3048,7 @@
     "mode_title_draw": "Wenn diese Karte gezogen wird",
     "mode_title_low_hp": "Wenn Ihr Held unter 15 LP fällt (nur einmal)",
     "mode_title_wound": "Verwundung: wenn sie Schaden erleidet, ohne zu sterben (bei jeder Verwundung)",
+    "grant_scope_target": "Verliehen an die anvisierte verbündete Kreatur",
     "grant_mode_title": "Wann die Fähigkeit bei der Einheit ausgelöst wird, die sie erhält",
     "grant_mode_none": "Auslöser: keiner",
     "grant_scope_all_allies": "Allen verbündeten Einheiten verliehen",
@@ -3339,22 +3341,20 @@
     "retard_spell_title": "Verzögerung: Der Effekt wird zu Beginn des X-ten folgenden Zuges des Wirkenden ausgelöst, das Ziel wird erst dann gewählt",
     "label_retard": "Verzögerung",
     "trigger_on_end_of_turn_in_graveyard": "Am Zugende, solange sie im Friedhof ist",
-    "content_enterrement": "Begräbnis (Deck → Friedhof, filterbar)",
-    "detail_note_target": " (auf die anvisierte verbündete Kreatur)",
-    "grant_scope_target": "Verliehen an die anvisierte verbündete Kreatur"
+    "content_enterrement": "Begräbnis (Deck → Friedhof, filterbar)"
   },
   "game": {
     "hero_power_grant": "Verleiht einer Kreatur {kw}",
     "hero_power_emblem": "Emblem: {kw}",
     "hero_power_counter": "Fügt {x} zum Zähler {compteur} hinzu",
     "hero_power_machine": "Fügt deiner Maschine +{x}/+{y} hinzu",
-    "hero_power_extra_cost": "Zusatzkosten: {couts}",
+    "hero_power_extra_cost": "Zusätzliche Kosten: {couts}",
     "hero_power_cost_life": "{n} LP",
     "hero_power_cost_discard": "wirf {n} Karte(n) ab",
     "hero_power_cost_sacrifice": "opfere {n} Einheit(en)",
-    "hero_power_cost_exile": "verbanne {n} Karte(n) von oben von deinem Deck",
-    "hero_power_cost_topdeck": "lege {n} Karte(n) aus deiner Hand auf dein Deck",
-    "hero_power_cost_retreat": "nimm {n} Einheit(en) auf die Hand zurück",
+    "hero_power_cost_exile": "verbanne die obersten {n} Karte(n) deines Decks",
+    "hero_power_cost_topdeck": "lege {n} Karte(n) aus deiner Hand zurück auf dein Deck",
+    "hero_power_cost_retreat": "nimm {n} Einheit(en) zurück auf die Hand",
     "error_not_authenticated": "Nicht authentifiziert",
     "error_match_not_found": "Partie nicht gefunden",
     "error_load_failed": "Partie konnte nicht geladen werden",
@@ -3496,6 +3496,7 @@
     "devoured_graveyard_self": "🦷 Aus deinem Friedhof verschlungen",
     "devoured_graveyard_opponent": "🦷 Aus dem gegnerischen Friedhof verschlungen",
     "spell_grant_all_allies": " · an alle Verbündeten",
+    "spell_grant_target": " · auf die anvisierte verbündete Kreatur",
     "fire_breath_label": "Feueratem",
     "queue_eyebrow": "Beweise deinen Wert",
     "queue_subtitle": "Finde einen Gegner und kämpfe",
@@ -3572,8 +3573,7 @@
     "turn_banner_mine": "Du bist am Zug",
     "turn_banner_theirs": "Gegnerischer Zug",
     "end_victory": "Sieg",
-    "end_defeat": "Niederlage",
-    "spell_grant_target": " · auf die anvisierte verbündete Kreatur"
+    "end_defeat": "Niederlage"
   },
   "tutorial": {
     "page_eyebrow": "Lerne die Kunst des Duells",
@@ -4026,15 +4026,15 @@
   },
   "retractation": {
     "title": "Sofortige Gutschrift und Widerrufsrecht",
-    "intro": "Bei einem Online-Kauf haben Sie grundsätzlich 14 Tage Zeit, um zu widerrufen. Ihr Kauf wird Ihrem Konto gutgeschrieben, sobald die Zahlung bestätigt ist: Dieses Recht erlischt dann, wenn Sie es unten verlangen.",
-    "checkbox": "Ich verlange, dass mein Kauf sofort gutgeschrieben wird, und erkenne an, dass ich mein Widerrufsrecht verliere, sobald dies geschehen ist.",
-    "terms": "Allgemeine Verkaufsbedingungen",
+    "intro": "Bei einem Online-Kauf haben Sie grundsätzlich 14 Tage Zeit, um zu widerrufen. Ihr Kauf wird Ihrem Konto sofort nach Zahlungsbestätigung gutgeschrieben: Dieses Recht erlischt dann, wenn Sie dies unten beantragen.",
+    "checkbox": "Ich beantrage, dass mein Kauf sofort gutgeschrieben wird, und erkenne an, dass mein Widerrufsrecht erlischt, sobald dies geschehen ist.",
+    "terms": "Allgemeine Geschäftsbedingungen",
     "confirm": "Weiter zur Zahlung",
     "cancel": "Abbrechen",
     "email_subject": "Bestätigung Ihres Kaufs — {service}",
     "email_intro": "Wir bestätigen Ihren Kauf vom {date}: {produit}, für {montant}.",
-    "email_waiver": "Vor der Zahlung haben Sie verlangt, dass dieser Kauf Ihrem Konto sofort gutgeschrieben wird, und anerkannt, dass Sie Ihr 14-tägiges Widerrufsrecht verlieren, sobald dies geschehen ist. Der Kauf wurde gutgeschrieben.",
-    "email_contact": "Eine Frage zu diesem Kauf? Schreiben Sie uns an {email}.",
+    "email_waiver": "Vor der Zahlung haben Sie beantragt, dass dieser Kauf sofort Ihrem Konto gutgeschrieben wird, und anerkannt, dass Ihr 14-tägiges Widerrufsrecht erlischt, sobald dies geschehen ist. Der Kauf wurde gutgeschrieben.",
+    "email_contact": "Fragen zu diesem Kauf? Schreiben Sie uns an {email}.",
     "email_product_gold": "Goldmünzen: {count}",
     "email_product_tickets": "Turniertickets: {count}",
     "email_product_subscription": "Ihr Monatsabonnement ({gold} Goldmünzen, {tickets} Turniertickets und die Edition des Monats)"

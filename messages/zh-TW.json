@@ -66,7 +66,7 @@
         "desc": "染疫:回合結束時失去 1 點生命。死亡時,瘟疫會隨機傳給另一個單位。"
       },
       "celerite": {
-        "label": "迅捷",
+        "label": "雙重攻擊",
         "desc": "每回合可攻擊兩次。"
       },
       "augure": {
@@ -131,7 +131,7 @@
         "desc": "受到傷害後,隨機攻擊一個敵方單位(若無則攻擊英雄)。每回合 1 次。"
       },
       "double_attaque": {
-        "label": "雙重攻擊",
+        "label": "雙倍傷害",
         "desc": "僅限攻擊階段:攻擊時造成兩倍攻擊力的傷害。被攻擊的單位正常反擊。"
       },
       "invisible": {
@@ -2344,7 +2344,7 @@
         "domination": "在空位限度內,控制{cibles}中費用 ≤ X 的單位。",
         "domination_any": "在空位限度內,控制{cibles}。",
         "benediction": "完全治癒{cibles}。",
-        "enterrement": "每位玩家將各自牌組頂端的 X 張牌放入各自的墓地（每缺少一張牌就受到疲勞傷害）。",
+        "enterrement": "每位玩家將牌組頂端的 X 張牌放入墓地（每缺少一張牌便受到一次疲勞傷害）。",
         "poison": "使{cibles}中毒:在其擁有者的每個回合開始時,失去 1 點生命值。",
         "peste": "使{cibles}染疫:每個單位在回合結束時失去 1 點生命,死亡時其瘟疫會傳給另一個單位。",
         "siphon": "對{cibles}造成 X 點傷害,每有一個單位受創,你的英雄便恢復 X 點生命值。",
@@ -2369,7 +2369,7 @@
         "domination": "在空位限度內,控制{cibles}中費用 ≤ X 的單位。",
         "domination_any": "在空位限度內,控制{cibles}。",
         "benediction": "完全治癒{cibles}。",
-        "enterrement": "每位玩家將各自牌組頂端的 X 張牌放入各自的墓地（每缺少一張牌就受到疲勞傷害）。",
+        "enterrement": "每位玩家將牌組頂端的 X 張牌放入墓地（每缺少一張牌便受到一次疲勞傷害）。",
         "neutralisation": "此單位在場時,{cibles}會被麻痺,且其能力無效。",
         "malediction": "詛咒{cibles}中費用 ≤ X 的單位:它們將在對手下個回合結束時被放逐。",
         "malediction_any": "詛咒{cibles}:它們將在對手下個回合結束時被放逐。",
@@ -2597,7 +2597,7 @@
     "status_unsold": "流標",
     "status_cancelled": "已取消",
     "won_by_on": "由 {name} 於 {date} 得標",
-    "ended_on": "結束於 {date}",
+    "ended_on": "於 {date} 結束",
     "bid_button": "出價",
     "already_owned": "你已擁有這張卡牌，無法對其出價。",
     "already_bidding": "你已經是這張卡牌另一場拍賣的最高出價者，無法同時對兩場拍賣出價。",
@@ -2788,6 +2788,7 @@
     "exile_cost_title": "放逐牌組頂端的 {count, plural, one {# 張牌} other {# 張牌}}",
     "topdeck_cost_title": "將手牌中的 {count, plural, one {# 張牌} other {# 張牌}}回置到牌組頂端",
     "detail_note_all_allies": "（對所有友軍）",
+    "detail_note_target": "（對目標友方生物）",
     "trigger_on_play": "進場時",
     "trigger_on_death": "死亡時",
     "trigger_on_return": "返回手牌時",
@@ -2853,7 +2854,7 @@
     "invocation_pool_hint": "每列出一項費用,便會隨機召喚一個生物。若未指定種族或陣營,召喚池將依卡牌的屬性傾向而定。",
     "content_grant_keyword": "賦予能力",
     "content_draw_cards": "抽牌",
-    "content_discard": "棄牌(對手)",
+    "content_discard": "棄牌（掠奪）",
     "content_summon_token": "召喚衍生物",
     "content_gain_mana": "獲得法力",
     "content_exhumation": "復活(墓地)",
@@ -2894,7 +2895,7 @@
     "draw_items_only": "僅限牌組中的物品",
     "pool_any": "不限",
     "pool_hint": "篩選條件會疊加,並適用於基本規則之外(普通、費用 ≤ X、卡牌的陣營傾向)。",
-    "pool_hint_discard": "篩選條件會疊加。對手會從手牌中符合條件的卡牌隨機棄置(0 = 不限費用);若符合的卡牌少於 X 張,則只棄置這些卡牌。",
+    "pool_hint_discard": "篩選條件可疊加。目標玩家會從手牌中符合條件的牌裡隨機棄牌（0 = 不限費用）；若符合的牌少於 X 張，則只棄置這些牌。",
     "pool_hint_draw": "篩選條件會疊加。依牌組順序抽取符合條件的前 X 張卡牌;其餘卡牌留在原位。",
     "label_magnitude": "幅度",
     "random_hint": "在 1 到 {max} 之間隨機抽取,結算時僅抽取一次。",
@@ -3047,6 +3048,7 @@
     "mode_title_draw": "當此牌被抽到時",
     "mode_title_low_hp": "當你的英雄生命值降到 15 以下時（僅限一次）",
     "mode_title_wound": "受傷:受到傷害但未死亡時(每次受傷)",
+    "grant_scope_target": "賦予目標友方生物",
     "grant_mode_title": "當獲得此能力的單位觸發該能力時",
     "grant_mode_none": "觸發條件:無",
     "grant_scope_all_allies": "賦予所有友方單位",
@@ -3339,9 +3341,7 @@
     "retard_spell_title": "延遲：效果於施放者後續第 X 個回合開始時觸發,屆時才選擇目標",
     "label_retard": "延遲",
     "trigger_on_end_of_turn_in_graveyard": "回合結束時,若其在墓地中",
-    "content_enterrement": "埋葬（牌組 → 墓地,可篩選）",
-    "detail_note_target": "（對目標友方生物）",
-    "grant_scope_target": "賦予目標友方生物"
+    "content_enterrement": "埋葬（牌組 → 墓地,可篩選）"
   },
   "game": {
     "hero_power_grant": "賦予一隻生物{kw}",
@@ -3349,11 +3349,11 @@
     "hero_power_counter": "為{compteur}計數器增加 {x}",
     "hero_power_machine": "為你的機械增加 +{x}/+{y}",
     "hero_power_extra_cost": "額外費用：{couts}",
-    "hero_power_cost_life": "{n} 點生命",
+    "hero_power_cost_life": "{n} 點生命值",
     "hero_power_cost_discard": "棄置 {n} 張牌",
     "hero_power_cost_sacrifice": "犧牲 {n} 個單位",
-    "hero_power_cost_exile": "放逐牌庫頂的 {n} 張牌",
-    "hero_power_cost_topdeck": "將 {n} 張手牌放回牌庫頂",
+    "hero_power_cost_exile": "放逐牌組頂端的 {n} 張牌",
+    "hero_power_cost_topdeck": "將手牌中的 {n} 張牌放回牌組頂端",
     "hero_power_cost_retreat": "將 {n} 個單位收回手牌",
     "error_not_authenticated": "未通過驗證",
     "error_match_not_found": "找不到對戰",
@@ -3496,6 +3496,7 @@
     "devoured_graveyard_self": "🦷 從你的墓地中被吞噬",
     "devoured_graveyard_opponent": "🦷 從對手的墓地中被吞噬",
     "spell_grant_all_allies": " · 給予所有友軍",
+    "spell_grant_target": " · 對目標友方生物",
     "fire_breath_label": "火焰吐息",
     "queue_eyebrow": "證明你的實力",
     "queue_subtitle": "尋找對手並展開對戰",
@@ -3572,8 +3573,7 @@
     "turn_banner_mine": "輪到你了",
     "turn_banner_theirs": "對手回合",
     "end_victory": "勝利",
-    "end_defeat": "敗北",
-    "spell_grant_target": " · 對目標友方生物"
+    "end_defeat": "敗北"
   },
   "tutorial": {
     "page_eyebrow": "學習決鬥的藝術",
@@ -4026,15 +4026,15 @@
   },
   "retractation": {
     "title": "即時入帳與撤回權",
-    "intro": "對於線上購買，您原則上有14天的撤回期。付款確認後，所購內容會立即計入您的帳戶：如您在下方提出要求，該權利即告終止。",
-    "checkbox": "我要求立即將所購內容計入帳戶，並確認一旦入帳即喪失撤回權。",
+    "intro": "線上購買原則上享有 14 天的撤回期。付款確認後，您的購買內容會立即存入帳號：若您於下方提出要求，此權利即告終止。",
+    "checkbox": "我要求立即將我的購買內容存入帳號，並確認一旦入帳即喪失撤回權。",
     "terms": "銷售條款",
-    "confirm": "繼續付款",
+    "confirm": "繼續前往付款",
     "cancel": "取消",
     "email_subject": "購買確認 — {service}",
-    "email_intro": "我們確認您於{date}的購買：{produit}，金額{montant}。",
-    "email_waiver": "付款前，您已要求將本次購買立即計入您的帳戶，並確認一旦入帳即喪失14天的撤回權。所購內容已入帳。",
-    "email_contact": "對本次購買有疑問？請來信至 {email}。",
+    "email_intro": "我們確認您於 {date} 的購買：{produit}，金額 {montant}。",
+    "email_waiver": "付款前，您已要求將此次購買內容立即存入您的帳號，並確認一旦入帳即喪失 14 天的撤回權。此次購買內容已入帳。",
+    "email_contact": "對此次購買有疑問嗎？請來信至 {email}。",
     "email_product_gold": "金幣：{count}",
     "email_product_tickets": "錦標賽門票：{count}",
     "email_product_subscription": "您的月度訂閱（{gold} 枚金幣、{tickets} 張錦標賽票券及本月版本）"

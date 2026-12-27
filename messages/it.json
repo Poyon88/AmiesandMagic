@@ -66,7 +66,7 @@
         "desc": "Appestata: perde 1 PV alla fine del proprio turno. Alla sua morte, la Peste passa a un'altra unità a caso."
       },
       "celerite": {
-        "label": "Celerità",
+        "label": "Doppio Attacco",
         "desc": "Può attaccare due volte per turno."
       },
       "augure": {
@@ -131,7 +131,7 @@
         "desc": "Dopo aver subito danni, attacca un'unità avversaria a caso (l'eroe in mancanza d'altro). 1 volta per turno."
       },
       "double_attaque": {
-        "label": "Doppio Attacco",
+        "label": "Danni doppi",
         "desc": "Solo in fase offensiva: infligge il doppio del suo ATK durante l'attacco. L'unità bersaglio risponde normalmente."
       },
       "invisible": {
@@ -2344,7 +2344,7 @@
         "domination": "Prende il controllo di {cibles} di costo ≤ X, nei limiti dei posti disponibili.",
         "domination_any": "Prende il controllo di {cibles}, nei limiti dei posti disponibili.",
         "benediction": "Cura completamente {cibles}.",
-        "enterrement": "Ogni giocatore mette le prime X carte del proprio mazzo nel proprio cimitero (fatica per ogni carta mancante).",
+        "enterrement": "Ogni giocatore mette le prime X carte del proprio mazzo nel cimitero (affaticamento per ogni carta mancante).",
         "poison": "Avvelena {cibles}: perdono 1 PV all'inizio di ogni turno del loro proprietario.",
         "peste": "Rende {cibles} appestate: ognuna perde 1 PV alla fine del proprio turno e, alla sua morte, la sua Peste passa a un'altra unità.",
         "siphon": "Infligge X danni a {cibles} e cura il tuo eroe di X per ogni unità colpita.",
@@ -2369,7 +2369,7 @@
         "domination": "Prende il controllo di {cibles} di costo ≤ X, entro il limite dei posti disponibili.",
         "domination_any": "Prende il controllo di {cibles}, nei limiti dei posti disponibili.",
         "benediction": "Cura completamente {cibles}.",
-        "enterrement": "Ogni giocatore mette le prime X carte del proprio mazzo nel proprio cimitero (fatica per ogni carta mancante).",
+        "enterrement": "Ogni giocatore mette le prime X carte del proprio mazzo nel cimitero (affaticamento per ogni carta mancante).",
         "neutralisation": "Finché è in gioco, {cibles} sono paralizzate e le loro abilità sono senza effetto.",
         "malediction": "Maledice {cibles} con costo ≤ X: vengono esiliate alla fine del prossimo turno avversario.",
         "malediction_any": "Maledice {cibles}: vengono esiliate alla fine del prossimo turno avversario.",
@@ -2596,7 +2596,7 @@
     "status_sold": "Venduta",
     "status_unsold": "Invenduta",
     "status_cancelled": "Annullata",
-    "won_by_on": "Vinta da {name} il {date}",
+    "won_by_on": "Aggiudicata da {name} il {date}",
     "ended_on": "Terminata il {date}",
     "bid_button": "Fai un'offerta",
     "already_owned": "Possiedi già questa carta: non puoi fare offerte su di essa.",
@@ -2788,6 +2788,7 @@
     "exile_cost_title": "Esilia {count, plural, one {# carta} other {# carte}} dalla cima del tuo mazzo",
     "topdeck_cost_title": "Rimetti {count, plural, one {# carta} other {# carte}} della tua mano sopra il tuo mazzo",
     "detail_note_all_allies": " (a tutti gli alleati)",
+    "detail_note_target": " (alla creatura alleata bersaglio)",
     "trigger_on_play": "All'entrata",
     "trigger_on_death": "Alla morte",
     "trigger_on_return": "Al ritorno in mano",
@@ -2853,7 +2854,7 @@
     "invocation_pool_hint": "Una creatura casuale viene evocata per ogni costo elencato. Senza razza né fazione, il pool segue l'allineamento della carta.",
     "content_grant_keyword": "Conferire un'abilità",
     "content_draw_cards": "Pescare",
-    "content_discard": "Scartare (avversario)",
+    "content_discard": "Scartare (Saccheggio)",
     "content_summon_token": "Evocare un token",
     "content_gain_mana": "Guadagnare mana",
     "content_exhumation": "Resuscitare (cimitero)",
@@ -2894,7 +2895,7 @@
     "draw_items_only": "Solo oggetti dal mazzo",
     "pool_any": "Indifferente",
     "pool_hint": "Filtri cumulativi, in aggiunta alle regole base (Comune, costo ≤ X, allineamento della carta).",
-    "pool_hint_discard": "Filtri cumulativi. L'avversario scarta a caso tra le carte in mano che li rispettano (0 = qualsiasi costo); se sono meno di X, scarta solo quelle.",
+    "pool_hint_discard": "Filtri cumulativi. Il giocatore bersaglio scarta a caso tra le carte della sua mano che li soddisfano (0 = costo indifferente); se ce ne sono meno di X, scarta solo quelle.",
     "pool_hint_draw": "Filtri cumulativi. Pesca le prime X carte del mazzo che li rispettano, nell'ordine del mazzo; le altre restano al loro posto.",
     "label_magnitude": "AMPIEZZA",
     "random_hint": "Estratto a caso tra 1 e {max}, una sola volta alla risoluzione.",
@@ -3047,6 +3048,7 @@
     "mode_title_draw": "Quando questa carta viene pescata",
     "mode_title_low_hp": "Quando il tuo eroe scende sotto i 15 PV (solo una volta)",
     "mode_title_wound": "Ferita: quando subisce danni senza morire (a ogni ferita)",
+    "grant_scope_target": "Conferita alla creatura alleata bersaglio",
     "grant_mode_title": "Quando si attiverà l'abilità nell'unità che la riceve",
     "grant_mode_none": "Innesco: nessuno",
     "grant_scope_all_allies": "Conferita a tutte le unità alleate",
@@ -3339,9 +3341,7 @@
     "retard_spell_title": "Ritardo: l'effetto si attiva all'inizio dell'X-esimo turno successivo di chi lo lancia, con bersaglio scelto in quel momento",
     "label_retard": "Ritardo",
     "trigger_on_end_of_turn_in_graveyard": "A fine turno, finché è nel cimitero",
-    "content_enterrement": "Sepoltura (mazzo → cimitero, filtrabile)",
-    "detail_note_target": " (alla creatura alleata bersaglio)",
-    "grant_scope_target": "Conferita alla creatura alleata bersaglio"
+    "content_enterrement": "Sepoltura (mazzo → cimitero, filtrabile)"
   },
   "game": {
     "hero_power_grant": "Conferisce {kw} a una creatura",
@@ -3352,9 +3352,9 @@
     "hero_power_cost_life": "{n} PV",
     "hero_power_cost_discard": "scarta {n} carta/e",
     "hero_power_cost_sacrifice": "sacrifica {n} unità",
-    "hero_power_cost_exile": "esilia {n} carta/e dalla cima del tuo mazzo",
+    "hero_power_cost_exile": "esilia le prime {n} carte del tuo mazzo",
     "hero_power_cost_topdeck": "rimetti {n} carta/e dalla tua mano in cima al mazzo",
-    "hero_power_cost_retreat": "riprendi in mano {n} unità",
+    "hero_power_cost_retreat": "riporta {n} unità in mano",
     "error_not_authenticated": "Non autenticato",
     "error_match_not_found": "Partita non trovata",
     "error_load_failed": "Caricamento della partita fallito",
@@ -3496,6 +3496,7 @@
     "devoured_graveyard_self": "🦷 Divorata dal tuo cimitero",
     "devoured_graveyard_opponent": "🦷 Divorata dal cimitero avversario",
     "spell_grant_all_allies": " · a tutti gli alleati",
+    "spell_grant_target": " · alla creatura alleata bersaglio",
     "fire_breath_label": "Soffio di Fuoco",
     "queue_eyebrow": "Dimostra il tuo valore",
     "queue_subtitle": "Trova un avversario e combatti",
@@ -3572,8 +3573,7 @@
     "turn_banner_mine": "Tocca a te",
     "turn_banner_theirs": "Turno avversario",
     "end_victory": "Vittoria",
-    "end_defeat": "Sconfitta",
-    "spell_grant_target": " · alla creatura alleata bersaglio"
+    "end_defeat": "Sconfitta"
   },
   "tutorial": {
     "page_eyebrow": "Impara l'arte del duello",
@@ -4026,17 +4026,17 @@
   },
   "retractation": {
     "title": "Accredito immediato e diritto di recesso",
-    "intro": "Per un acquisto online hai, in linea di principio, 14 giorni per recedere. Il tuo acquisto viene accreditato sul tuo account non appena il pagamento è confermato: quel diritto allora si estingue, se lo richiedi qui sotto.",
-    "checkbox": "Chiedo che il mio acquisto sia accreditato immediatamente e riconosco di perdere il diritto di recesso non appena lo è.",
+    "intro": "Per un acquisto online hai in linea di principio 14 giorni per recedere. Il tuo acquisto viene accreditato sul tuo account non appena il pagamento è confermato: questo diritto cessa quindi, se lo richiedi qui sotto.",
+    "checkbox": "Chiedo che il mio acquisto venga accreditato immediatamente e riconosco di perdere il mio diritto di recesso non appena sarà accreditato.",
     "terms": "Condizioni generali di vendita",
-    "confirm": "Continua al pagamento",
+    "confirm": "Continua verso il pagamento",
     "cancel": "Annulla",
     "email_subject": "Conferma del tuo acquisto — {service}",
     "email_intro": "Confermiamo il tuo acquisto del {date}: {produit}, per {montant}.",
-    "email_waiver": "Prima di pagare hai chiesto che questo acquisto fosse accreditato immediatamente sul tuo account e hai riconosciuto di perdere il diritto di recesso di 14 giorni non appena lo fosse. L'acquisto è stato accreditato.",
+    "email_waiver": "Prima di pagare, hai chiesto che questo acquisto fosse accreditato immediatamente sul tuo account e hai riconosciuto di perdere il tuo diritto di recesso di 14 giorni non appena fosse accreditato. L'acquisto è stato accreditato.",
     "email_contact": "Una domanda su questo acquisto? Scrivici a {email}.",
     "email_product_gold": "monete d'oro: {count}",
-    "email_product_tickets": "biglietti torneo: {count}",
+    "email_product_tickets": "biglietti del torneo: {count}",
     "email_product_subscription": "il vostro abbonamento mensile ({gold} monete d'oro, {tickets} ticket torneo e l'edizione del mese)"
   },
   "shop": {

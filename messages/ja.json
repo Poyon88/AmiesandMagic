@@ -66,7 +66,7 @@
         "desc": "疫病に侵される:ターン終了時にHPを1失う。死亡時、疫病はランダムな別のユニットに移る。"
       },
       "celerite": {
-        "label": "速攻",
+        "label": "ダブルアタック",
         "desc": "1ターンに2回攻撃できる。"
       },
       "augure": {
@@ -131,7 +131,7 @@
         "desc": "ダメージを受けた後、ランダムな敵ユニットを攻撃する（いなければヒーロー）。ターンに1回。"
       },
       "double_attaque": {
-        "label": "二段攻撃",
+        "label": "ダメージ2倍",
         "desc": "攻撃フェイズ時のみ：攻撃時にATKを2回分与える。対象ユニットは通常通り反撃できる。"
       },
       "invisible": {
@@ -2344,7 +2344,7 @@
         "domination": "コストX以下の{cibles}のコントロールを得る(空きの範囲内)。",
         "domination_any": "場の空きがある限り、{cibles}を支配下に置く。",
         "benediction": "{cibles}を完全に回復する。",
-        "enterrement": "各プレイヤーは自分のデッキの上からX枚を自分の墓地に置く（足りない1枚ごとに疲労）。",
+        "enterrement": "各プレイヤーは自分のデッキの上からX枚をグラveyardに置く(足りないカード1枚につき疲労ダメージ)。",
         "poison": "{cibles}を毒状態にする。対象は、持ち主のターン開始時ごとに体力を1失う。",
         "peste": "{cibles}を疫病状態にする:それぞれターン終了時にHPを1失い、死亡時に疫病が別のユニットに移る。",
         "siphon": "{cibles}にXダメージを与え、ダメージを受けたユニット1体につきあなたのヒーローをX回復する。",
@@ -2369,7 +2369,7 @@
         "domination": "コスト≤Xの{cibles}を、空きの範囲でコントロールする。",
         "domination_any": "場の空きがある限り、{cibles}を支配下に置く。",
         "benediction": "{cibles}を完全に回復する。",
-        "enterrement": "各プレイヤーは自分のデッキの上からX枚を自分の墓地に置く（足りない1枚ごとに疲労）。",
+        "enterrement": "各プレイヤーは自分のデッキの上からX枚を墓地に置く(足りないカード1枚につき疲労ダメージ)。",
         "neutralisation": "場にいる間、{cibles}は麻痺し、その能力は無効になる。",
         "malediction": "コストX以下の{cibles}を呪う。次の相手ターン終了時に追放される。",
         "malediction_any": "{cibles}を呪う：それらは次の相手のターン終了時に追放される。",
@@ -2569,7 +2569,7 @@
     "card_back": "カード裏面",
     "extra_items": "+{count, plural, =1 {# 個} other {# 個}}",
     "current_bid": "現在の入札額",
-    "last_bid": "最終入札額",
+    "last_bid": "最新の入札",
     "starting_bid": "開始価格",
     "buyout_short": "即決:",
     "bid_count": "{count, plural, =1 {# 件の入札} other {# 件の入札}}",
@@ -2596,8 +2596,8 @@
     "status_sold": "落札済み",
     "status_unsold": "不落札",
     "status_cancelled": "キャンセル済み",
-    "won_by_on": "{name} が落札 — {date}",
-    "ended_on": "終了日時：{date}",
+    "won_by_on": "{name}が{date}に落札",
+    "ended_on": "{date}に終了",
     "bid_button": "入札する",
     "already_owned": "すでにこのカードを所持しているため、入札できません。",
     "already_bidding": "このカードの別のオークションで、すでにあなたが最高入札者です。両方に入札することはできません。",
@@ -2788,6 +2788,7 @@
     "exile_cost_title": "デッキの上から{count}枚のカードを追放する",
     "topdeck_cost_title": "手札から{count, plural, other {#枚}}をデッキの一番上に戻す",
     "detail_note_all_allies": "（全ての味方に）",
+    "detail_note_target": "（対象の味方クリーチャーに）",
     "trigger_on_play": "場に出たとき",
     "trigger_on_death": "死亡時",
     "trigger_on_return": "手札に戻ったとき",
@@ -2853,7 +2854,7 @@
     "invocation_pool_hint": "記載された各コストにつき、ランダムなクリーチャーが1体召喚されます。種族も陣営も指定されていない場合、プールはカードの属性に従います。",
     "content_grant_keyword": "能力を付与する",
     "content_draw_cards": "ドローする",
-    "content_discard": "捨てさせる（相手）",
+    "content_discard": "捨てる(略奪)",
     "content_summon_token": "トークンを召喚する",
     "content_gain_mana": "マナを得る",
     "content_exhumation": "蘇生する（墓地）",
@@ -2894,7 +2895,7 @@
     "draw_items_only": "デッキのアイテムのみ",
     "pool_any": "指定なし",
     "pool_hint": "基本ルール（コモン、コスト≤X、カードの属性）に加え、フィルターは累積して適用されます。",
-    "pool_hint_discard": "フィルターは累積。相手は条件に合う手札からランダムに捨てる（0 = コスト不問）。X枚未満なら該当するカードのみ捨てる。",
+    "pool_hint_discard": "フィルターは累積します。対象プレイヤーは、手札の中から条件に合うカードをランダムに捨てます(0 = コスト不問)。該当カードがX枚未満の場合は、そのカードのみを捨てます。",
     "pool_hint_draw": "フィルターは累積。条件に合うカードをデッキの上から順にX枚引く。その他のカードはそのまま残る。",
     "label_magnitude": "強度",
     "random_hint": "1から{max}の間でランダムに選ばれ、解決時に一度だけ適用される。",
@@ -3047,6 +3048,7 @@
     "mode_title_draw": "このカードが引かれたとき",
     "mode_title_low_hp": "自分のヒーローのHPが15未満になったとき（1回のみ）",
     "mode_title_wound": "負傷:死亡せずにダメージを受けたとき(負傷するたび)",
+    "grant_scope_target": "対象の味方クリーチャーに付与",
     "grant_mode_title": "能力を受け取ったユニットで、その能力が発動するタイミング",
     "grant_mode_none": "発動条件：なし",
     "grant_scope_all_allies": "全味方ユニットに付与",
@@ -3339,21 +3341,19 @@
     "retard_spell_title": "遅延：効果は使用者のX回後のターン開始時に発動し、対象はその時点で選ばれる",
     "label_retard": "遅延",
     "trigger_on_end_of_turn_in_graveyard": "ターン終了時、墓地にある間",
-    "content_enterrement": "埋葬（デッキ→墓地、絞り込み可）",
-    "detail_note_target": "（対象の味方クリーチャーに）",
-    "grant_scope_target": "対象の味方クリーチャーに付与"
+    "content_enterrement": "埋葬（デッキ→墓地、絞り込み可）"
   },
   "game": {
     "hero_power_grant": "クリーチャー1体に{kw}を付与する",
     "hero_power_emblem": "エンブレム：{kw}",
     "hero_power_counter": "{compteur}カウンターに{x}を加える",
     "hero_power_machine": "マシンに+{x}/+{y}を加える",
-    "hero_power_extra_cost": "追加コスト：{couts}",
-    "hero_power_cost_life": "HP {n}",
+    "hero_power_extra_cost": "追加コスト:{couts}",
+    "hero_power_cost_life": "HP{n}",
     "hero_power_cost_discard": "カードを{n}枚捨てる",
-    "hero_power_cost_sacrifice": "ユニットを{n}体生け贄にする",
+    "hero_power_cost_sacrifice": "ユニットを{n}体生け贄に捧げる",
     "hero_power_cost_exile": "デッキの上からカードを{n}枚追放する",
-    "hero_power_cost_topdeck": "手札のカードを{n}枚デッキの上に戻す",
+    "hero_power_cost_topdeck": "手札からカードを{n}枚デッキの上に戻す",
     "hero_power_cost_retreat": "ユニットを{n}体手札に戻す",
     "error_not_authenticated": "未認証",
     "error_match_not_found": "対戦が見つかりません",
@@ -3496,6 +3496,7 @@
     "devoured_graveyard_self": "🦷 あなたの墓地から捕食された",
     "devoured_graveyard_opponent": "🦷 相手の墓地から捕食された",
     "spell_grant_all_allies": " · 全味方クリーチャーに",
+    "spell_grant_target": " · 対象の味方クリーチャーに",
     "fire_breath_label": "炎のブレス",
     "queue_eyebrow": "実力を証明せよ",
     "queue_subtitle": "対戦相手を見つけて戦え",
@@ -3572,8 +3573,7 @@
     "turn_banner_mine": "あなたのターン",
     "turn_banner_theirs": "相手のターン",
     "end_victory": "勝利",
-    "end_defeat": "敗北",
-    "spell_grant_target": " · 対象の味方クリーチャーに"
+    "end_defeat": "敗北"
   },
   "tutorial": {
     "page_eyebrow": "決闘の極意を学べ",
@@ -4025,18 +4025,18 @@
     "notif_shipped_body": "あなたのフィードバックに関連する変更が公開されました。"
   },
   "retractation": {
-    "title": "即時付与とクーリングオフ（撤回権）",
-    "intro": "オンラインでの購入は、原則として14日以内に撤回できます。ご購入分はお支払いの確認後すぐにアカウントへ付与されます。以下で同意された場合、その時点で撤回権は消滅します。",
-    "checkbox": "購入分をただちに付与するよう求め、付与された時点で撤回権を失うことを承諾します。",
-    "terms": "販売条件",
-    "confirm": "お支払いへ進む",
+    "title": "即時付与と撤回権",
+    "intro": "オンライン購入では、原則として14日間の撤回権があります。購入分は支払い確認後すぐにアカウントへ付与され、下記で希望された場合、この権利は終了します。",
+    "checkbox": "購入分を即時に付与することを希望し、付与された時点で撤回権を失うことを承諾します。",
+    "terms": "利用規約(販売条件)",
+    "confirm": "支払いに進む",
     "cancel": "キャンセル",
     "email_subject": "ご購入の確認 — {service}",
-    "email_intro": "{date}のご購入を確認しました：{produit}、{montant}。",
-    "email_waiver": "お支払いの前に、この購入分をただちにアカウントへ付与するよう求め、付与された時点で14日間の撤回権を失うことを承諾されました。購入分は付与済みです。",
-    "email_contact": "このご購入についてのお問い合わせは {email} までご連絡ください。",
-    "email_product_gold": "ゴールドコイン：{count}",
-    "email_product_tickets": "トーナメントチケット：{count}",
+    "email_intro": "{date}のご購入を確認しました:{produit}、金額は{montant}です。",
+    "email_waiver": "お支払い前に、この購入分をアカウントへ即時付与すること、および付与された時点で14日間の撤回権を失うことを希望し、承諾されました。購入分は付与済みです。",
+    "email_contact": "この購入についてご質問は {email} までご連絡ください。",
+    "email_product_gold": "ゴールド:{count}",
+    "email_product_tickets": "トーナメントチケット:{count}",
     "email_product_subscription": "月額サブスクリプション({gold}ゴールド、トーナメントチケット{tickets}枚、今月のエディション)"
   },
   "shop": {

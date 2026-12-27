@@ -66,7 +66,7 @@
         "desc": "역병 감염: 자신의 턴 종료 시 HP 1을 잃습니다. 사망하면 역병이 무작위 다른 유닛에게 옮겨갑니다."
       },
       "celerite": {
-        "label": "신속",
+        "label": "더블 어택",
         "desc": "턴당 두 번 공격할 수 있습니다."
       },
       "augure": {
@@ -131,7 +131,7 @@
         "desc": "피해를 받은 후 무작위 상대 유닛을 공격합니다(없으면 영웅). 턴당 1회."
       },
       "double_attaque": {
-        "label": "이중 공격",
+        "label": "두 배 피해",
         "desc": "공격 단계에서만 공격 시 ATK의 두 배만큼 피해를 줍니다. 대상 유닛은 정상적으로 반격합니다."
       },
       "invisible": {
@@ -2344,7 +2344,7 @@
         "domination": "비용이 X 이하인 {cibles}을(를) 자리가 허용하는 한도 내에서 지배합니다.",
         "domination_any": "{cibles}을(를) 자리가 허용하는 한도 내에서 지배합니다.",
         "benediction": "{cibles}을(를) 완전히 치유합니다.",
-        "enterrement": "각 플레이어는 자신의 덱 맨 위 카드 X장을 자신의 묘지로 보냅니다(부족한 카드마다 피로 피해).",
+        "enterrement": "각 플레이어는 자신의 덱 맨 위 카드 X장을 묘지에 놓습니다 (부족한 카드 1장마다 피로 피해).",
         "poison": "{cibles}을(를) 중독시킵니다. 해당 대상은 소유자의 매 턴 시작 시 체력을 1 잃습니다.",
         "peste": "{cibles}을(를) 역병에 감염시킵니다. 감염된 대상은 각자 자신의 턴 종료 시 HP 1을 잃으며, 사망하면 역병이 다른 유닛에게 옮겨갑니다.",
         "siphon": "{cibles}에게 피해를 X 주고, 피해를 입은 유닛마다 아군 영웅의 체력을 X 회복합니다.",
@@ -2369,7 +2369,7 @@
         "domination": "비용이 X 이하인 {cibles}을(를) 자리가 허용하는 한도 내에서 지배합니다.",
         "domination_any": "{cibles}을(를) 자리가 허용하는 한도 내에서 지배합니다.",
         "benediction": "{cibles}을(를) 완전히 치유합니다.",
-        "enterrement": "각 플레이어는 자신의 덱 맨 위 카드 X장을 자신의 묘지로 보냅니다(부족한 카드마다 피로 피해).",
+        "enterrement": "각 플레이어는 자신의 덱 맨 위 카드 X장을 묘지에 놓습니다 (부족한 카드 1장마다 피로 피해).",
         "neutralisation": "이 유닛이 필드에 있는 동안, {cibles}은(는) 마비되고 능력이 효과를 잃습니다.",
         "malediction": "비용이 X 이하인 {cibles}에게 저주를 겁니다: 다음 상대 턴 종료 시 추방됩니다.",
         "malediction_any": "{cibles}에게 저주를 겁니다: 다음 상대 턴 종료 시 추방됩니다.",
@@ -2569,7 +2569,7 @@
     "card_back": "카드 뒷면",
     "extra_items": "+{count, plural, =1 {#개 아이템} other {#개 아이템}}",
     "current_bid": "현재 입찰가",
-    "last_bid": "최종 입찰가",
+    "last_bid": "최근 입찰",
     "starting_bid": "시작가",
     "buyout_short": "즉시 구매:",
     "bid_count": "{count, plural, =1 {입찰 #건} other {입찰 #건}}",
@@ -2596,8 +2596,8 @@
     "status_sold": "판매됨",
     "status_unsold": "유찰됨",
     "status_cancelled": "취소됨",
-    "won_by_on": "{name} 님이 낙찰 — {date}",
-    "ended_on": "종료: {date}",
+    "won_by_on": "{date}에 {name} 낙찰",
+    "ended_on": "{date}에 종료됨",
     "bid_button": "입찰",
     "already_owned": "이미 보유한 카드입니다. 이 카드에는 입찰할 수 없습니다.",
     "already_bidding": "이 카드의 다른 경매에서 이미 최고 입찰자입니다. 두 경매에 동시에 입찰할 수는 없습니다.",
@@ -2788,6 +2788,7 @@
     "exile_cost_title": "덱 맨 위의 카드 {count, plural, one {#장} other {#장}} 추방",
     "topdeck_cost_title": "손에서 카드 {count, plural, one {#장} other {#장}}을 덱 맨 위로 되돌리기",
     "detail_note_all_allies": " (모든 아군 대상)",
+    "detail_note_target": " (대상으로 지정한 아군 크리처에게)",
     "trigger_on_play": "등장 시",
     "trigger_on_death": "죽을 때",
     "trigger_on_return": "손으로 돌아올 때",
@@ -2853,7 +2854,7 @@
     "invocation_pool_hint": "나열된 비용마다 무작위 크리처가 소환됩니다. 종족과 진영이 없으면 카드의 성향에 따라 풀이 정해집니다.",
     "content_grant_keyword": "능력 부여",
     "content_draw_cards": "카드 뽑기",
-    "content_discard": "버리기 (상대)",
+    "content_discard": "버리기 (약탈)",
     "content_summon_token": "토큰 소환",
     "content_gain_mana": "마나 얻기",
     "content_exhumation": "부활 (묘지)",
@@ -2894,7 +2895,7 @@
     "draw_items_only": "덱의 아이템만",
     "pool_any": "무관",
     "pool_hint": "기본 규칙(일반 등급, 비용 ≤ X, 카드의 성향)에 더해 필터가 중첩 적용됩니다.",
-    "pool_hint_discard": "필터는 중첩 적용됩니다. 상대는 조건에 맞는 손의 카드 중에서 무작위로 버립니다 (0 = 비용 무관). X장보다 적으면 해당 카드만 버립니다.",
+    "pool_hint_discard": "필터가 누적 적용됩니다. 대상 플레이어는 조건에 맞는 손의 카드 중 무작위로 버립니다 (0 = 비용 무관). 조건에 맞는 카드가 X장보다 적으면 해당 카드만 버립니다.",
     "pool_hint_draw": "필터는 중첩 적용됩니다. 조건에 맞는 덱의 첫 X장을 덱 순서대로 뽑으며, 나머지는 그대로 남습니다.",
     "label_magnitude": "규모",
     "random_hint": "1에서 {max} 사이에서 무작위로 정해지며, 발동 시 한 번만 결정됩니다.",
@@ -3047,6 +3048,7 @@
     "mode_title_draw": "이 카드를 뽑았을 때",
     "mode_title_low_hp": "영웅의 체력이 15 이하가 될 때 (한 번만)",
     "mode_title_wound": "부상: 죽지 않고 피해를 받았을 때 (부상할 때마다)",
+    "grant_scope_target": "대상으로 지정한 아군 크리처에게 부여됨",
     "grant_mode_title": "능력을 받은 유닛에서 해당 능력이 발동되는 시점",
     "grant_mode_none": "발동 조건: 없음",
     "grant_scope_all_allies": "모든 아군 유닛에게 부여",
@@ -3339,9 +3341,7 @@
     "retard_spell_title": "지연: 시전자의 이후 X번째 턴 시작 시 효과가 발동하며, 대상은 그때 선택됩니다",
     "label_retard": "지연",
     "trigger_on_end_of_turn_in_graveyard": "턴 종료 시, 묘지에 있는 동안",
-    "content_enterrement": "매장 (덱 → 묘지, 필터 가능)",
-    "detail_note_target": " (대상으로 지정한 아군 크리처에게)",
-    "grant_scope_target": "대상으로 지정한 아군 크리처에게 부여됨"
+    "content_enterrement": "매장 (덱 → 묘지, 필터 가능)"
   },
   "game": {
     "hero_power_grant": "크리처 하나에게 {kw} 부여",
@@ -3351,10 +3351,10 @@
     "hero_power_extra_cost": "추가 비용: {couts}",
     "hero_power_cost_life": "체력 {n}",
     "hero_power_cost_discard": "카드 {n}장 버리기",
-    "hero_power_cost_sacrifice": "유닛 {n}기 희생",
+    "hero_power_cost_sacrifice": "유닛 {n}개 희생",
     "hero_power_cost_exile": "덱 맨 위 카드 {n}장 추방",
-    "hero_power_cost_topdeck": "손패 {n}장을 덱 맨 위에 놓기",
-    "hero_power_cost_retreat": "유닛 {n}기를 손으로 되돌리기",
+    "hero_power_cost_topdeck": "손의 카드 {n}장을 덱 위에 되돌리기",
+    "hero_power_cost_retreat": "유닛 {n}개를 손으로 되돌리기",
     "error_not_authenticated": "인증되지 않음",
     "error_match_not_found": "게임을 찾을 수 없음",
     "error_load_failed": "게임을 불러오지 못했습니다",
@@ -3496,6 +3496,7 @@
     "devoured_graveyard_self": "🦷 내 묘지에서 포식당함",
     "devoured_graveyard_opponent": "🦷 상대 묘지에서 포식당함",
     "spell_grant_all_allies": " · 모든 아군에게",
+    "spell_grant_target": " · 대상으로 지정한 아군 크리처에게",
     "fire_breath_label": "불꽃 숨결",
     "queue_eyebrow": "그대의 가치를 증명하라",
     "queue_subtitle": "상대를 찾아 싸우세요",
@@ -3572,8 +3573,7 @@
     "turn_banner_mine": "당신의 차례",
     "turn_banner_theirs": "상대의 차례",
     "end_victory": "승리",
-    "end_defeat": "패배",
-    "spell_grant_target": " · 대상으로 지정한 아군 크리처에게"
+    "end_defeat": "패배"
   },
   "tutorial": {
     "page_eyebrow": "결투의 기술을 배워 보세요",
@@ -4026,16 +4026,16 @@
   },
   "retractation": {
     "title": "즉시 지급 및 청약철회권",
-    "intro": "온라인 구매는 원칙적으로 14일 이내에 철회할 수 있습니다. 구매하신 상품은 결제가 확인되는 즉시 계정에 지급됩니다. 아래에서 요청하시면 그 시점에 철회권이 소멸합니다.",
-    "checkbox": "구매 상품을 즉시 지급해 줄 것을 요청하며, 지급되는 즉시 청약철회권을 잃는다는 점을 확인합니다.",
+    "intro": "온라인 구매 시 원칙적으로 14일 이내에 청약을 철회할 수 있습니다. 구매 상품은 결제 확인 즉시 계정에 지급되며, 아래에서 요청하시면 이 권리는 소멸됩니다.",
+    "checkbox": "구매 상품을 즉시 지급해 주시기를 요청하며, 지급되는 즉시 청약철회권을 상실함을 인정합니다.",
     "terms": "판매 약관",
-    "confirm": "결제 계속하기",
+    "confirm": "결제 진행",
     "cancel": "취소",
     "email_subject": "구매 확인 — {service}",
-    "email_intro": "{date} 구매를 확인합니다: {produit}, {montant}.",
-    "email_waiver": "결제 전에 이 구매 상품을 즉시 계정에 지급해 줄 것을 요청하셨고, 지급되는 즉시 14일의 청약철회권을 잃는다는 점을 확인하셨습니다. 구매 상품은 지급되었습니다.",
-    "email_contact": "이 구매에 대해 문의가 있으신가요? {email}로 연락해 주세요.",
-    "email_product_gold": "골드 코인: {count}",
+    "email_intro": "{date}에 이루어진 구매를 확인해 드립니다: {produit}, 금액 {montant}.",
+    "email_waiver": "결제 전에 귀하는 이 구매 상품을 계정에 즉시 지급해 달라고 요청하셨으며, 지급 즉시 14일의 청약철회권을 상실함을 인정하셨습니다. 구매 상품이 지급되었습니다.",
+    "email_contact": "이 구매에 대해 궁금한 점이 있으신가요? {email}로 문의해 주세요.",
+    "email_product_gold": "골드: {count}",
     "email_product_tickets": "토너먼트 티켓: {count}",
     "email_product_subscription": "월간 구독({gold}골드, 토너먼트 티켓 {tickets}장, 이달의 에디션)"
   },

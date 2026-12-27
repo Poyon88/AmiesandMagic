@@ -66,7 +66,7 @@
         "desc": "Vebalı: Turunun sonunda 1 Can kaybeder. Öldüğünde Veba rastgele başka bir birime geçer."
       },
       "celerite": {
-        "label": "Çeviklik",
+        "label": "Çifte Saldırı",
         "desc": "Tur başına iki kez saldırabilir."
       },
       "augure": {
@@ -131,7 +131,7 @@
         "desc": "Hasar aldıktan sonra rastgele bir rakip birime saldırır (yoksa kahramana). Turda 1 kez."
       },
       "double_attaque": {
-        "label": "Çift Saldırı",
+        "label": "İki Kat Hasar",
         "desc": "Yalnızca saldırı aşamasında: saldırırken ATK değerinin iki katı hasar verir. Hedeflenen birim normal şekilde karşılık verir."
       },
       "invisible": {
@@ -2344,7 +2344,7 @@
         "domination": "Maliyeti ≤ X olan {cibles} boş yer sınırları dahilinde kontrol altına alır.",
         "domination_any": "{cibles} boş yer sınırları dahilinde kontrol altına alır.",
         "benediction": "{cibles} tamamen iyileştirir.",
-        "enterrement": "Her oyuncu destesindeki ilk X kartı kendi mezarlığına koyar (eksik her kart için yorgunluk).",
+        "enterrement": "Her oyuncu destesinin en üstteki X kartını mezarlığına koyar (eksik her kart için yorgunluk).",
         "poison": "{cibles} zehirler: hedefler, sahibinin her turunun başında 1 CP kaybeder.",
         "peste": "{cibles} vebalı yapar: her biri turunun sonunda 1 Can kaybeder ve öldüğünde Vebası başka bir birime geçer.",
         "siphon": "{cibles} X hasar verir ve isabet alan her birim için kahramanınızı X iyileştirir.",
@@ -2369,7 +2369,7 @@
         "domination": "Maliyeti ≤ X olan {cibles} boş yer sınırları dahilinde kontrol altına alır.",
         "domination_any": "{cibles} boş yer sınırları dahilinde kontrol altına alır.",
         "benediction": "{cibles} tamamen iyileştirir.",
-        "enterrement": "Her oyuncu destesindeki ilk X kartı kendi mezarlığına koyar (eksik her kart için yorgunluk).",
+        "enterrement": "Her oyuncu destesinin en üstteki X kartını mezarlığına koyar (eksik her kart için yorgunluk).",
         "neutralisation": "Oyunda olduğu sürece {cibles} felç olur ve yetenekleri etkisiz kalır.",
         "malediction": "Maliyeti ≤ X olan {cibles} lanetler: rakibin bir sonraki turunun sonunda sürgün edilirler.",
         "malediction_any": "{cibles} lanetler: rakibin bir sonraki turunun sonunda sürgün edilirler.",
@@ -2596,8 +2596,8 @@
     "status_sold": "Satıldı",
     "status_unsold": "Satılmadı",
     "status_cancelled": "İptal edildi",
-    "won_by_on": "{name} kazandı — {date}",
-    "ended_on": "Bitiş: {date}",
+    "won_by_on": "{date} tarihinde {name} kazandı",
+    "ended_on": "{date} tarihinde sona erdi",
     "bid_button": "Teklif Ver",
     "already_owned": "Bu karta zaten sahipsiniz: üzerine teklif veremezsiniz.",
     "already_bidding": "Bu kart için başka bir müzayedede zaten en yüksek teklifi veren sizsiniz: ikisine birden teklif veremezsiniz.",
@@ -2788,6 +2788,7 @@
     "exile_cost_title": "Destenin en üstünden {count, plural, one {# kartı} other {# kartı}} sürgün et",
     "topdeck_cost_title": "Elinizden {count, plural, one {# kartı} other {# kartı}} destenin en üstüne geri koyun",
     "detail_note_all_allies": " (tüm müttefiklere)",
+    "detail_note_target": " (hedef alınan müttefik yaratığa)",
     "trigger_on_play": "Oyuna girince",
     "trigger_on_death": "Ölünce",
     "trigger_on_return": "Ele dönünce",
@@ -2853,7 +2854,7 @@
     "invocation_pool_hint": "Listelenen her maliyet için rastgele bir yaratık çağrılır. Irk veya hizip yoksa havuz kartın yönelimini izler.",
     "content_grant_keyword": "Yetenek ver",
     "content_draw_cards": "Kart çek",
-    "content_discard": "Kart attır (rakip)",
+    "content_discard": "Elden At (Yağma)",
     "content_summon_token": "Token çağır",
     "content_gain_mana": "Mana kazan",
     "content_exhumation": "Diriltme (mezarlık)",
@@ -2894,7 +2895,7 @@
     "draw_items_only": "Yalnızca desteden eşyalar",
     "pool_any": "Fark etmez",
     "pool_hint": "Filtreler birikimlidir; temel kurallara (Yaygın, maliyet ≤ X, kartın yönelimi) ek olarak uygulanır.",
-    "pool_hint_discard": "Filtreler birikimlidir. Rakip, elindeki bunlara uyan kartlar arasından rastgele atar (0 = maliyet fark etmez); X'ten az varsa yalnızca onları atar.",
+    "pool_hint_discard": "Filtreler birikimlidir. Hedeflenen oyuncu, elindeki bu filtrelere uyan kartlardan rastgele birini atar (0 = maliyet fark etmez); X'ten az kart varsa yalnızca onları atar.",
     "pool_hint_draw": "Filtreler birikimlidir. Desteden bunlara uyan ilk X kartı, deste sırasına göre çeker; diğerleri yerinde kalır.",
     "label_magnitude": "ŞİDDET",
     "random_hint": "1 ile {max} arasında rastgele seçilir, çözülürken yalnızca bir kez.",
@@ -3047,6 +3048,7 @@
     "mode_title_draw": "Bu kart çekildiğinde",
     "mode_title_low_hp": "Kahramanınız 15 CP'nin altına düştüğünde (yalnızca bir kez)",
     "mode_title_wound": "Yaralanma: hasar alıp ölmediğinde (her yaralanmada)",
+    "grant_scope_target": "Hedef alınan müttefik yaratığa verilir",
     "grant_mode_title": "Yeteneğin, onu alan birimde ne zaman tetikleneceği",
     "grant_mode_none": "Tetikleyici: yok",
     "grant_scope_all_allies": "Tüm müttefik birimlere verilir",
@@ -3339,9 +3341,7 @@
     "retard_spell_title": "Gecikme: etki, oynayanın X. sonraki turunun başında tetiklenir; hedef o anda seçilir",
     "label_retard": "Gecikme",
     "trigger_on_end_of_turn_in_graveyard": "Turun sonunda, mezarlıkta olduğu sürece",
-    "content_enterrement": "Gömme (deste → mezarlık, filtrelenebilir)",
-    "detail_note_target": " (hedef alınan müttefik yaratığa)",
-    "grant_scope_target": "Hedef alınan müttefik yaratığa verilir"
+    "content_enterrement": "Gömme (deste → mezarlık, filtrelenebilir)"
   },
   "game": {
     "hero_power_grant": "Bir yaratığa {kw} verir",
@@ -3352,9 +3352,9 @@
     "hero_power_cost_life": "{n} CP",
     "hero_power_cost_discard": "{n} kart at",
     "hero_power_cost_sacrifice": "{n} birim feda et",
-    "hero_power_cost_exile": "destenin üstünden {n} kartı sürgün et",
-    "hero_power_cost_topdeck": "elinden {n} kartı destenin üstüne koy",
-    "hero_power_cost_retreat": "{n} birimi eline geri al",
+    "hero_power_cost_exile": "destenin en üstteki {n} kartını sürgün et",
+    "hero_power_cost_topdeck": "elinden {n} kartı destenin üstüne geri koy",
+    "hero_power_cost_retreat": "{n} birimi ele geri çek",
     "error_not_authenticated": "Kimlik doğrulanmadı",
     "error_match_not_found": "Maç bulunamadı",
     "error_load_failed": "Maç yüklenemedi",
@@ -3496,6 +3496,7 @@
     "devoured_graveyard_self": "🦷 Mezarlığınızdan yutuldu",
     "devoured_graveyard_opponent": "🦷 Rakibin mezarlığından yutuldu",
     "spell_grant_all_allies": " · tüm müttefiklere",
+    "spell_grant_target": " · hedef alınan müttefik yaratığa",
     "fire_breath_label": "Ateş Nefesi",
     "queue_eyebrow": "Değerini kanıtla",
     "queue_subtitle": "Bir rakip bul ve savaş",
@@ -3572,8 +3573,7 @@
     "turn_banner_mine": "Sıra sizde",
     "turn_banner_theirs": "Rakibin sırası",
     "end_victory": "Zafer",
-    "end_defeat": "Yenilgi",
-    "spell_grant_target": " · hedef alınan müttefik yaratığa"
+    "end_defeat": "Yenilgi"
   },
   "tutorial": {
     "page_eyebrow": "Düello sanatını öğren",
@@ -4025,15 +4025,15 @@
     "notif_shipped_body": "Geri bildirimlerinizden biriyle ilgili bir değişiklik yayında."
   },
   "retractation": {
-    "title": "Anında teslim ve cayma hakkı",
-    "intro": "Çevrimiçi bir satın alımda kural olarak 14 gün içinde cayma hakkınız vardır. Satın aldığınız ürün, ödeme onaylanır onaylanmaz hesabınıza yüklenir: aşağıda talep ederseniz bu hak o anda sona erer.",
-    "checkbox": "Satın aldığım ürünün hemen yüklenmesini talep ediyor ve yüklendiği anda cayma hakkımı kaybettiğimi kabul ediyorum.",
-    "terms": "Satış koşulları",
+    "title": "Anında yükleme ve cayma hakkı",
+    "intro": "Çevrimiçi bir satın alımda, prensip olarak cayma için 14 gününüz vardır. Satın aldığınız ürün, ödemenin onaylanmasının hemen ardından hesabınıza yüklenir; aşağıda talep etmeniz hâlinde bu hak sona erer.",
+    "checkbox": "Satın alımımın hemen hesabıma yüklenmesini talep ediyorum ve yüklendiği anda cayma hakkımı kaybettiğimi kabul ediyorum.",
+    "terms": "Genel Satış Koşulları",
     "confirm": "Ödemeye devam et",
     "cancel": "İptal",
-    "email_subject": "Satın alma onayınız — {service}",
-    "email_intro": "{date} tarihli satın alımınızı onaylıyoruz: {produit}, {montant}.",
-    "email_waiver": "Ödemeden önce bu satın alımın hesabınıza hemen yüklenmesini talep ettiniz ve yüklendiği anda 14 günlük cayma hakkınızı kaybettiğinizi kabul ettiniz. Satın alım yüklendi.",
+    "email_subject": "Satın alımınızın onayı — {service}",
+    "email_intro": "{date} tarihli satın alımınızı onaylıyoruz: {produit}, tutar: {montant}.",
+    "email_waiver": "Ödeme yapmadan önce, bu satın alımın hemen hesabınıza yüklenmesini talep ettiniz ve yüklendiği anda 14 günlük cayma hakkınızı kaybettiğinizi kabul ettiniz. Satın alım hesabınıza yüklendi.",
     "email_contact": "Bu satın alımla ilgili bir sorunuz mu var? Bize {email} adresinden yazın.",
     "email_product_gold": "altın: {count}",
     "email_product_tickets": "turnuva bileti: {count}",
