@@ -10,7 +10,7 @@
 // l'état), y compris une pioche. Le bot « voit » donc l'effet immédiat d'un coup
 // aléatoire — biais mineur pour un usage de simulation, à corriger avant d'en
 // faire un adversaire humain (déterminisation).
-import { applyAction, canAttack, getValidTargets } from "@/lib/game/engine";
+import { applyAction, canAttack, chargesDeGarde, getValidTargets } from "@/lib/game/engine";
 import { getConqueteOffer, getFoiOffer } from "@/lib/game/engine";
 import { MAX_CONQUETE, MAX_EPARGNE, MAX_FOI, MAX_INVENTIONS_MACHINE } from "@/lib/game/constants";
 import { bonusDObjet, objetsDe } from "@/lib/game/items";
@@ -97,6 +97,16 @@ export interface Poids {
   // 0 = le bot ignore la menace tant qu'elle n'est pas déclenchable à vue :
   // il vidait sa main en petites unités devant un Maléfice.
   balayage: number;
+  // CONTRES EN ATTENTE (2026-12-27) : valeur d'une charge de Contresort ou
+  // d'Exclusion — celles de l'adversaire comptent contre moi, les miennes pour
+  // moi. Sans elle, une carte jouée DANS un contre n'était qu'une carte perdue
+  // (main − 1, rien en échange) : le bot préférait finir son tour, tour après
+  // tour, et perdait sans rien jouer (signalé par l'auteur en partie). Avec
+  // elle, faire tomber une charge est un gain, et la carte la moins chère est
+  // celle qu'il y sacrifie. Doit dépasser la valeur en main de la carte la plus
+  // chère (`main` + 8 × `mainParMana` = 2,4), sinon une main de grosses cartes
+  // resterait bloquée. 0 = le bot ignore les contres.
+  contre: number;
   // ESSAYÉ ET ÉCARTÉ (2026-12-25) : un terme « riposte » — estimation statique
   // de ce que le plateau adverse peut prendre au tour suivant (meilleure cible
   // par attaquant, Provocations, Bouclier, PV entamés suivis). Quatre dosages,
@@ -111,7 +121,7 @@ export const POIDS_DEFAUT: Poids = {
   epargne: 0.3, foi: 0.2, conquete: 0.8, invention: 0.6, eveil: 0.5, objetLibre: 0.5,
   pvPres: 8, pvLoin: 15, visagePres: 1.4, visageMilieu: 0.8, visageLoin: 0.45,
   menace: 0.6, menaceAllie: 0.3, letal: 40, letalSubi: 30, suiteAttaques: 2,
-  pression: 0.6, pressionDebut: 0.5, anticipation: 0, prudence: 0, bareme: 0, balayage: 0,
+  pression: 0.6, pressionDebut: 0.5, anticipation: 0, prudence: 0, bareme: 0, balayage: 0, contre: 3,
 };
 
 /** Le bot d'AVANT le 2026-12-25 : un PV de héros vaut toujours 1, aucune notion
@@ -202,6 +212,14 @@ function potentielObjet(o: CardInstance, w: Poids): number {
 
 function pvHeros(p: PlayerState): number { return p.hero.hp + (p.hero.armor ?? 0); }
 
+/** Charges de Contresort et d'Exclusion qu'un joueur tient armées : sa réserve
+ *  (armée par une action) et les gardes de ses unités. Chacune annulera une
+ *  carte adverse. */
+function contresArmes(p: PlayerState): number {
+  return (p.contresort ?? 0) + (p.exclusion ?? 0)
+    + p.board.reduce((s, c) => s + chargesDeGarde(c, "contresort") + chargesDeGarde(c, "exclusion"), 0);
+}
+
 /** Ce que pèsent les PV restants du héros adverse : chaque PV compte d'autant
  *  plus qu'il est proche du dernier. */
 function poidsPvAdverse(pv: number, w: Poids): number {
@@ -252,6 +270,7 @@ export function evaluer(state: GameState, moi: string, w: Poids = POIDS_DEFAUT):
     ? potentielObjet(c, w)
     : w.main + w.mainParMana * Math.min(c.card.mana_cost ?? 0, 8)), 0);
   v += w.epargne * (me.epargne ?? 0) + w.foi * (me.foi ?? 0) + w.conquete * (me.conquete ?? 0);
+  if (w.contre) v += w.contre * (contresArmes(me) - contresArmes(opp));
   v += w.invention * (me.machine?.inventions ?? 0);
   // OBJETS : en main, ils valent leur potentiel ; posés sans porteur, un peu
   // plus (ils sont en jeu) ; équipés, leur bonus passe dans le porteur et vaut
