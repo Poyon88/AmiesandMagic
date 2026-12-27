@@ -233,7 +233,7 @@ export default function TurnTimer({
     const audio = useAudioStore.getState();
     const url = audio.standardSfxUrls["timer_warning"];
     if (url && audio.userHasInteracted && !audio.settings.sfxMuted) {
-      warningAudioRef.current = SfxEngine.getInstance().play(url);
+      warningAudioRef.current = SfxEngine.getInstance().play(url, { baisseMusique: true });
       warningSrcRef.current = warningAudioRef.current?.src;
     }
     AudioEngine.getInstance().pause();

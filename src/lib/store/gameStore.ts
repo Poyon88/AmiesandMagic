@@ -3528,16 +3528,24 @@ export const useGameStore = create<GameStore>((set, get) => {
         .filter((evt) => !evt.delayMs)
         .map((evt) => evt.cardSfxUrl || audioState.standardSfxUrls[evt.type])
         .filter(Boolean) as string[];
+      // La musique s'efface sous les sons DÉDIÉS seulement : la voix d'entrée
+      // en jeu d'une carte, le son propre au pouvoir d'un héros et les
+      // bruitages de capacité (`chained`). Les bruitages génériques la
+      // laissent à son niveau.
+      const dedies = new Set<string>([
+        ...events.filter((evt) => (evt.type === "play_card" || evt.type === "hero_power") && evt.cardSfxUrl).map((evt) => evt.cardSfxUrl as string),
+        ...chained,
+      ]);
       if (chained.length === 0) {
-        for (const url of resolved) engine.play(url);
+        for (const url of resolved) engine.play(url, { baisseMusique: dedies.has(url) });
         return;
       }
       // Ancre = premier son de la phase, puis les bruitages de capacité. Les
       // sons restants gardent leur lecture simultanée : seule la relation
       // « carte → capacité » demandait un enchaînement.
       const [anchor, ...rest] = resolved;
-      for (const url of rest) engine.play(url);
-      engine.playChain(anchor ? [anchor, ...chained] : chained);
+      for (const url of rest) engine.play(url, { baisseMusique: dedies.has(url) });
+      engine.playChain(anchor ? [anchor, ...chained] : chained, dedies);
     };
 
     // Identify what kind of visible events this action produces.

@@ -553,7 +553,10 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
       audio.standardSfxUrls["play_card"],
     );
     if (chain.length === 0) return;
-    SfxEngine.getInstance().playChain(chain);
+    // La musique s'efface sous les sons DÉDIÉS (voix de la carte, bruitages de
+    // capacité), pas sous le son générique de pose.
+    const generique = pendingPreview.inst.card.sfx_play_url ? undefined : audio.standardSfxUrls["play_card"];
+    SfxEngine.getInstance().playChain(chain, new Set(chain.filter((u) => u !== generique)));
     // Le dispatch qui suivra ne doit pas les rejouer.
     markOnPlaySfxAnnounced(key);
   }, [pendingPreview, markOnPlaySfxAnnounced]);

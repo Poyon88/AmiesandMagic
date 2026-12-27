@@ -12,6 +12,19 @@ const VEILLE_SEUIL = 2;
 const CROSSFADE_MS = 1500;
 const FADE_INTERVAL_MS = 50;
 
+/** EFFACEMENT de la musique sous les bruitages (voix d'une unité qui arrive,
+ *  bruitage de capacité…) : part du volume réglé qu'elle garde pendant qu'un
+ *  son joue. */
+const EFFACEMENT_NIVEAU = 0.35;
+/** Descente rapide — la voix ne doit pas démarrer sous la musique. */
+const EFFACEMENT_DESCENTE_MS = 150;
+/** Attente après le dernier son avant de remonter : deux sons qui se suivent
+ *  ne doivent pas faire « pomper » la musique entre eux. */
+const EFFACEMENT_ATTENTE_MS = 400;
+/** Remontée douce. */
+const EFFACEMENT_REMONTEE_MS = 800;
+const EFFACEMENT_PAS_MS = 30;
+
 class AudioEngine {
   private static instance: AudioEngine;
 
@@ -35,9 +48,17 @@ class AudioEngine {
   private _relevesFiges = 0;
   private _reparationArmee = false;
 
+  /** Effacement sous les bruitages : facteur appliqué au volume (1 = plein),
+   *  sa cible, et les minuteurs de la rampe et de l'attente avant remontée. */
+  private _effacement = 1;
+  private _effacementCible = 1;
+  private _effacementRampe: ReturnType<typeof setInterval> | null = null;
+  private _effacementAttente: ReturnType<typeof setTimeout> | null = null;
+
   private constructor() {
     this.activeElement = this.createElement();
     this.nextElement = this.createElement();
+    SfxEngine.getInstance().surActivite((actif) => this.effacer(actif));
     // Veille de l'écran (iPhone/iPad) : le système met les éléments audio en
     // pause et ne les relance PAS au réveil. Rien dans le pilote audio ne le
     // voit — pour lui le bon morceau est « déjà en place » — donc la musique
@@ -173,7 +194,45 @@ class AudioEngine {
   }
 
   private applyVolume(el: HTMLAudioElement, volume?: number) {
-    el.volume = Math.max(0, Math.min(1, this._muted ? 0 : (volume ?? this._volume)));
+    el.volume = Math.max(0, Math.min(1, this._muted ? 0 : (volume ?? this._volume) * this._effacement));
+  }
+
+  /**
+   * Baisse la musique tant que des bruitages sonnent, puis la remonte. Appelé
+   * par SfxEngine (cf. `surActivite`). La baisse est immédiate ; la remontée
+   * attend un court silence, pour ne pas osciller entre deux sons rapprochés.
+   *
+   * Sans effet sur iPhone/iPad, qui ignorent `HTMLAudioElement.volume` (cf.
+   * `appliquerSilence`).
+   */
+  effacer(actif: boolean) {
+    if (this._effacementAttente) { clearTimeout(this._effacementAttente); this._effacementAttente = null; }
+    if (actif) { this.viserEffacement(EFFACEMENT_NIVEAU, EFFACEMENT_DESCENTE_MS); return; }
+    this._effacementAttente = setTimeout(() => {
+      this._effacementAttente = null;
+      this.viserEffacement(1, EFFACEMENT_REMONTEE_MS);
+    }, EFFACEMENT_ATTENTE_MS);
+  }
+
+  /** Amène le facteur d'effacement à `cible` en `dureeMs` (pour la course
+   *  complète entre le niveau bas et 1). */
+  private viserEffacement(cible: number, dureeMs: number) {
+    this._effacementCible = cible;
+    if (this._effacementRampe) clearInterval(this._effacementRampe);
+    const pas = (1 - EFFACEMENT_NIVEAU) / Math.max(1, dureeMs / EFFACEMENT_PAS_MS);
+    this._effacementRampe = setInterval(() => {
+      const ecart = this._effacementCible - this._effacement;
+      if (Math.abs(ecart) <= pas) {
+        this._effacement = this._effacementCible;
+        if (this._effacementRampe) clearInterval(this._effacementRampe);
+        this._effacementRampe = null;
+      } else {
+        this._effacement += Math.sign(ecart) * pas;
+      }
+      // Pendant un fondu enchaîné, c'est sa boucle qui écrit les volumes (elle
+      // lit le facteur à chaque pas).
+      if (!this.fadeTimer) this.applyVolume(this.activeElement);
+    }, EFFACEMENT_PAS_MS);
   }
 
   /**
@@ -314,7 +373,7 @@ class AudioEngine {
     this.fadeTimer = setInterval(() => {
       step++;
       const progress = Math.min(1, step / steps);
-      const target = this._muted ? 0 : this._volume;
+      const target = this._muted ? 0 : this._volume * this._effacement;
       this.activeElement.volume = Math.max(0, outStartVolume * (1 - progress));
       this.nextElement.volume = target * progress;
 

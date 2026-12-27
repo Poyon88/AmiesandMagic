@@ -13,6 +13,10 @@ const CHAIN_GAP_MS = 60;
 const CHAIN_FALLBACK_MS = 1200;
 /** Plafond par maillon : un fichier très long ne doit pas bloquer la chaîne. */
 const CHAIN_MAX_STEP_MS = 4000;
+/** Durée au bout de laquelle un bruitage est tenu pour terminé même si aucun
+ *  signal de fin n'est parti (lecture refusée, onglet en arrière-plan) : sans
+ *  ce plafond, la musique resterait baissée indéfiniment. */
+const ACTIVITE_MAX_MS = 8000;
 
 class SfxEngine {
   private static instance: SfxEngine;
@@ -30,6 +34,36 @@ class SfxEngine {
   /** Dernier son demandé : sert à rouvrir la lecture après une panne. */
   private derniereUrl = "";
   private reconstructionArmee = false;
+  /** Bruitages EN COURS qui font baisser la musique : élément → fin de suivi. */
+  private actifs = new Map<HTMLAudioElement, () => void>();
+  private ecouteurActivite: ((actif: boolean) => void) | null = null;
+
+  /** Prévient `ecouteur` quand des bruitages commencent à sonner (true) et
+   *  quand le dernier s'est tu (false). La musique s'en sert pour s'effacer. */
+  surActivite(ecouteur: ((actif: boolean) => void) | null): void {
+    this.ecouteurActivite = ecouteur;
+  }
+
+  /** Suit un bruitage jusqu'à sa fin. Les éléments viennent du pool : un
+   *  élément repris par un autre son abandonne d'abord son suivi précédent. */
+  private suivre(el: HTMLAudioElement): void {
+    this.actifs.get(el)?.();
+    const etaitSilencieux = this.actifs.size === 0;
+    const fin = () => {
+      if (this.actifs.get(el) !== fin) return;
+      this.actifs.delete(el);
+      clearTimeout(secours);
+      for (const t of ["ended", "error"]) el.removeEventListener?.(t, fin);
+      if (this.actifs.size === 0) this.ecouteurActivite?.(false);
+    };
+    const secours = setTimeout(fin, ACTIVITE_MAX_MS);
+    // Pas d'écoute de « pause » : un élément du pool recyclé en pleine lecture
+    // émet la sienne APRÈS avoir été repris, et clorait le suivi du nouveau son.
+    // Un arrêt volontaire passe par `stop`, qui clôt le suivi lui-même.
+    for (const t of ["ended", "error"]) el.addEventListener?.(t, fin);
+    this.actifs.set(el, fin);
+    if (etaitSilencieux) this.ecouteurActivite?.(true);
+  }
 
   private constructor() {
     for (let i = 0; i < INITIAL_POOL_SIZE; i++) {
@@ -46,8 +80,12 @@ class SfxEngine {
 
   /** `rate` : vitesse de lecture, hauteur comprise (1 = normal). Sert à monter
    *  d'un ton un même son d'une étape à l'autre. Toujours réécrite : l'élément
-   *  vient du pool et garderait sinon la vitesse du son précédent. */
-  play(url: string, opts?: { rate?: number }): HTMLAudioElement | null {
+   *  vient du pool et garderait sinon la vitesse du son précédent.
+   *  `baisseMusique: true` : la musique s'efface tant que ce son joue. Réservé
+   *  aux sons DÉDIÉS (voix d'entrée en jeu d'une carte, bruitage d'une
+   *  capacité) et à l'alarme du chrono — choix de l'auteur, 2026-12-27 : les
+   *  bruitages génériques (attaque, dégâts, pioche, clic) ne la touchent pas. */
+  play(url: string, opts?: { rate?: number; baisseMusique?: boolean }): HTMLAudioElement | null {
     if (this._muted || this._volume <= 0 || !url) return null;
 
     // Toujours un élément du POOL, jamais un clone. Cloner l'élément préchargé
@@ -69,6 +107,8 @@ class SfxEngine {
         el.pause();
       }
     }
+    // Élément repris : son suivi précédent n'a plus lieu d'être.
+    this.actifs.get(el)?.();
 
     el.src = url;
     el.volume = this._volume;
@@ -78,6 +118,7 @@ class SfxEngine {
     el.playbackRate = rate;
     (el as HTMLAudioElement & { preservesPitch?: boolean }).preservesPitch = false;
     this.derniereUrl = url;
+    if (opts?.baisseMusique) this.suivre(el);
     el.play().catch((err: { name?: string } | undefined) => {
       // AbortError : le lecteur a été repris par un autre son, rien d'anormal.
       // Tout autre refus alors que le son est actif = lecteurs en panne (cf.
@@ -107,6 +148,7 @@ class SfxEngine {
    *  les bruitages suivants, déclenchés hors de tout geste. */
   reconstruire() {
     this.cancelChain();
+    for (const fin of [...this.actifs.values()]) fin();
     for (const el of this.pool) {
       try { el.pause(); el.removeAttribute("src"); } catch { /* lecteur déjà mort */ }
     }
@@ -139,8 +181,11 @@ class SfxEngine {
    *     s'empilent d'une action sur l'autre ;
    *   • une longueur BORNÉE — une fin de tour à huit capacités ne doit pas jouer
    *     une minute de bruitages.
+   *
+   *  `baissentMusique` : les URL de la chaîne qui font s'effacer la musique
+   *  (cf. `play`).
    */
-  playChain(urls: string[]): void {
+  playChain(urls: string[], baissentMusique?: ReadonlySet<string>): void {
     this.cancelChain();
     const list = urls.filter(Boolean).slice(0, MAX_CHAIN_LENGTH);
     if (list.length === 0 || this._muted || this._volume <= 0) return;
@@ -148,7 +193,7 @@ class SfxEngine {
     const token = ++this.chainToken;
     const step = (i: number) => {
       if (i >= list.length || token !== this.chainToken) return;
-      const el = this.play(list[i]);
+      const el = this.play(list[i], { baisseMusique: baissentMusique?.has(list[i]) });
       if (!el) return step(i + 1); // son injouable : on n'interrompt pas la chaîne
       this.chainEl = el;
 
@@ -188,6 +233,7 @@ class SfxEngine {
   stop(el: HTMLAudioElement | null | undefined, src?: string) {
     if (!el) return;
     if (src !== undefined && el.src !== src) return;
+    this.actifs.get(el)?.();
     try {
       el.pause();
       el.currentTime = 0;
