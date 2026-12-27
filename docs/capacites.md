@@ -16,7 +16,7 @@
 - 🦅 **Vol** — Ignore les provocations adverses.
 - 🩸 **Drain de vie** — Soigne votre héros des dégâts infligés.
 - 💨 **Esquive** — Évite automatiquement la première attaque reçue chaque tour.
-- 💫 **Célérité** — Peut attaquer deux fois par tour.
+- 💫 **Double Attaque** — Peut attaquer deux fois par tour.
 - /icons/augure.png **Augure** — Quand cette unité inflige des dégâts au héros adverse, vous piochez une carte.
 - ✝️ **Bénédiction** — Soigne complètement l'unité ciblée.
 - 🦁 **Bravoure** — Double ses dégâts (arrondi au supérieur) contre les unités ayant une ATK supérieure à la sienne.

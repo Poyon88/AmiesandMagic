@@ -69,7 +69,7 @@ export const KEYWORD_SYMBOLS: Record<string, string> = {
   "Esquive":          "💨",
   "Poison":           "☠️",
   "Peste":            "🦠",
-  "Célérité":         "💫",
+  "Double Attaque":         "💫",
   "Augure":           "📖",
   "Bénédiction":      "✝️",
   "Bravoure":         "🦁",

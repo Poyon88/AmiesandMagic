@@ -87,7 +87,7 @@ describe("le clan GARDE ses stats — la race n'en déclare aucune", () => {
 describe("table de pouvoirs — c'est elle qui distingue la goule", () => {
   it("court, fige et dévore", () => {
     const kws = Object.keys(ghoules().likelyKeywords ?? {});
-    expect(kws).toContain("Célérité");
+    expect(kws).toContain("Double Attaque");
     expect(kws).toContain("Paralysie");
     expect(kws).toContain("Dévoration X");
   });
@@ -117,7 +117,7 @@ describe("table de pouvoirs — c'est elle qui distingue la goule", () => {
   });
 
   it("joue un registre que ni les Rangs Silencieux ni la Cour Écarlate ne jouent", () => {
-    // Célérité appartient aussi aux Vampires et aux Chiroptères : c'est le seul
+    // Double Attaque appartient aussi aux Vampires et aux Chiroptères : c'est le seul
     // recoupement, et il est voulu (trois corps rapides). Paralysie et Dévoration
     // n'appartiennent qu'à elle dans toute la Nécropole.
     const ailleurs = new Set(

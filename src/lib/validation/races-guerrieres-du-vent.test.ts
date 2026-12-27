@@ -108,9 +108,9 @@ describe("tables de pouvoirs", () => {
 
   it.each(NOUVELLES)("%s ne double AUCUN pouvoir du clan", (race) => {
     // Le poids de clan gagne pouvoir par pouvoir : un doublon serait une ligne
-    // morte. Célérité, évidente pour un coursier, lui vient donc du clan.
+    // morte. Double Attaque, évidente pour un coursier, lui vient donc du clan.
     const duClan = new Set(Object.keys(clan().likelyKeywords ?? {}));
-    expect(duClan.has("Célérité")).toBe(true);
+    expect(duClan.has("Double Attaque")).toBe(true);
     expect(pouvoirs(race).filter((k) => duClan.has(k))).toEqual([]);
   });
 

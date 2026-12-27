@@ -66,7 +66,7 @@
         "desc": "Pestiférée : perd 1 PV à la fin de son tour. À sa mort, la Peste passe à une autre unité au hasard."
       },
       "celerite": {
-        "label": "Célérité",
+        "label": "Double Attaque",
         "desc": "Peut attaquer deux fois par tour."
       },
       "augure": {

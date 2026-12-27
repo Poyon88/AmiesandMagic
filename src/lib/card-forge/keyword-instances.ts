@@ -38,14 +38,14 @@ export const FORGE_TO_GAME_KEYWORD: Record<string, Keyword> = {
   "Apprentissage": "apprentissage",
   // Tier 1 — Terrain
   "Précision": "precision", "Drain de vie": "drain_de_vie", "Esquive": "esquive",
-  "Poison": "poison", "Célérité": "celerite",
+  "Poison": "poison", "Double Attaque": "celerite", "Célérité": "celerite",
   "Augure": "augure", "Bénédiction": "benediction", "Bravoure": "bravoure",
   "Pillage X": "pillage", "Riposte X": "riposte",
   // Tier 1 — Cimetière / Main
   "Rappel X": "rappel", "Combustion": "combustion",
   // Tier 2 — Terrain
   "Terreur": "terreur", "Pauvreté X": "pauvrete", "Armure": "armure", "Commandement": "commandement",
-  "Fureur": "fureur", "Dégâts doublés": "double_attaque", "Double Attaque": "double_attaque", "Invisible": "invisible",
+  "Fureur": "fureur", "Dégâts doublés": "double_attaque", "Invisible": "invisible",
   "Canalisation": "canalisation", "Contresort X": "contresort", "Exclusion X": "exclusion", "Maître d'arme": "maitre_darme", "Transformation": "transformation",
   "Conférer": "conferer",
   "Neutralisation": "neutralisation",
@@ -96,9 +96,13 @@ export const FORGE_TO_GAME_KEYWORD: Record<string, Keyword> = {
  *  doivent gagner (« Vol » → `ranged`) restent gérés par l'ordre d'insertion. */
 const LIBELLE_RETOUR_FORCE: Record<string, string> = {
   regeneration: "Régénération X",
-  // « Double Attaque » est l'ancien nom de Dégâts doublés (renommée le
-  // 2026-12-27), gardé en alias d'entrée pour les brouillons et JSON exportés.
-  double_attaque: "Dégâts doublés",
+  // Renommages du 2026-12-27 : l'ancienne « Double Attaque » (deux fois les
+  // dégâts) s'appelle « Dégâts doublés », et « Célérité » (deux attaques par
+  // tour) a repris le nom « Double Attaque ». « Célérité » reste un alias
+  // d'ENTRÉE (brouillons, JSON exportés) mais ne doit pas gagner la réciproque.
+  // L'ancien sens de « Double Attaque » n'est PAS gardé en alias : le libellé
+  // désigne désormais l'autre capacité.
+  celerite: "Double Attaque",
   // Passage au « X = coût maximum de la cible » : les anciens libellés sans X
   // restent des alias d'ENTRÉE (brouillons, JSON exportés) mais ne doivent plus
   // gagner la réciproque.

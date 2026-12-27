@@ -1,7 +1,7 @@
 // COMBAT — croisements de mots-clés qui n'avaient aucun test de comportement.
 //
 // Chaque cas a d'abord été un bug constaté : Première frappe qui annulait
-// Double attaque, Fureur muette pendant le tour de son porteur, Héritage qui ne
+// Dégâts doublés, Fureur muette pendant le tour de son porteur, Héritage qui ne
 // donnait que les PV, Lycanthropie qui perdait ses PV d'aura.
 import { describe, expect, it } from "vitest";
 import { applyAction, recalculateAuras } from "./engine";
@@ -20,8 +20,8 @@ const trouver = (s: GameState, c: CardInstance) =>
 const attaquer = (s: GameState, a: CardInstance, cible: CardInstance) =>
   applyAction(s, { type: "attack", attackerInstanceId: a.instanceId, targetInstanceId: cible.instanceId } as GameAction);
 
-describe("Première frappe × Double attaque", () => {
-  it("Double attaque seule double les dégâts", () => {
+describe("Première frappe × Dégâts doublés", () => {
+  it("Dégâts doublés seule double les dégâts", () => {
     const s = mkState();
     const a = unite("A", 3, 10, ["double_attaque"]);
     const cible = unite("Cible", 0, 10);

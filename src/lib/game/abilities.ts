@@ -241,7 +241,7 @@ export const ABILITIES: Record<string, AbilityDef> = {
     },
   },
   celerite: {
-    id: "celerite", label: "Célérité", symbol: "💫",
+    id: "celerite", label: "Double Attaque", symbol: "💫",
     desc: "Peut attaquer deux fois par tour.",
     applicable_to: ["creature"],
     creature: { cost: 11, costPerX: 0, se: 2.5, minTier: 1, scalable: false, zone: "Terrain" },

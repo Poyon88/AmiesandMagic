@@ -107,7 +107,7 @@ describe("table de pouvoirs — ce qui SURVIT au feu", () => {
   it("elle repousse, elle file, elle brûle qui la saisit", () => {
     const kws = Object.keys(prof().likelyKeywords ?? {});
     expect(kws).toContain("Régénération X");
-    expect(kws).toContain("Célérité");
+    expect(kws).toContain("Double Attaque");
     expect(kws).toContain("Riposte X");
   });
 

@@ -360,7 +360,7 @@ describe("pouvoir composé à l'attaque (on_attack)", () => {
     expect(a.currentHealth).toBe(2);
   });
 
-  it("Double Attaque déclenche le pouvoir 'à l'attaque' DEUX fois (ex. Commandant des Griffes : +1/+1 → +2/+2)", () => {
+  it("Dégâts doublés déclenche le pouvoir 'à l'attaque' DEUX fois (ex. Commandant des Griffes : +1/+1 → +2/+2)", () => {
     initRNG(42);
     const state = mkState();
     // Buff +1/+1 sur soi quand il attaque.
@@ -369,7 +369,7 @@ describe("pouvoir composé à l'attaque (on_attack)", () => {
       target: { entity: "self", count: 1, side: "ally", location: "board", designation: "choice" },
     });
     // `card.capabilities` court-circuite la dérivation depuis `keywords`, donc
-    // on exprime Double Attaque comme une capability explicite (hasKw lit l'abilityId).
+    // on exprime Dégâts doublés comme une capability explicite (hasKw lit l'abilityId).
     const doubleAttaque: Capability = {
       uid: `c_${seq++}`, trigger: "on_attack", effectKind: "immediate", abilityId: "double_attaque",
     };
@@ -394,7 +394,7 @@ describe("pouvoir composé à l'attaque (on_attack)", () => {
     expect(a.card.attack).toBe(5);
   });
 
-  it("sans Double Attaque, le pouvoir 'à l'attaque' ne se déclenche qu'une fois", () => {
+  it("sans Dégâts doublés, le pouvoir 'à l'attaque' ne se déclenche qu'une fois", () => {
     initRNG(42);
     const state = mkState();
     const cap = composedCap("on_attack", {

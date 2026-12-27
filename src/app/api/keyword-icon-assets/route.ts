@@ -97,16 +97,16 @@ export async function POST(request: Request) {
       .single();
     if (error) throw new Error(error.message);
 
-    // First icon ever for this keyword? Auto-activate it so the game picks
-    // up something immediately.
-    const { data: existing } = await supabase
+    // Une icône nouvellement créée devient TOUJOURS l'icône active de sa
+    // capacité. Elle ne l'était que pour la toute première : remplacer une
+    // icône existante enregistrait la nouvelle dans la bibliothèque et laissait
+    // l'ancienne sur les cartes, sans rien signaler. `scale` n'est pas fourni :
+    // l'upsert garde donc l'échelle déjà réglée. Pour revenir à une ancienne
+    // icône, l'activer depuis la galerie (PATCH).
+    const { error: activErr } = await supabase
       .from("keyword_icons")
-      .select("icon_url")
-      .eq("keyword", keyword)
-      .maybeSingle();
-    if (!existing) {
-      await supabase.from("keyword_icons").upsert({ keyword, icon_url });
-    }
+      .upsert({ keyword, icon_url, updated_at: new Date().toISOString() }, { onConflict: "keyword" });
+    if (activErr) throw new Error(activErr.message);
 
     return NextResponse.json({ success: true, id: inserted?.id });
   } catch (err) {

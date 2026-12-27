@@ -50,6 +50,7 @@ import { correspondRecherche } from "@/lib/card-forge/recherche-capacites";
 import RetardSelect from "./RetardSelect";
 import DureeEmblemeInput from "./DureeEmblemeInput";
 import { AIDE_DU_MOIS, DU_MOIS, OptionsMois, useEditions } from "@/components/admin/editionDuMois";
+import { useKeywordIconStore } from "@/lib/store/keywordIconStore";
 
 // ─── API CALL ────────────────────────────────────────────────────────────────
 
@@ -1069,9 +1070,13 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
       setKwPrompt("");
       clearKwRefImage();
       await loadKwAssets();
+      // La nouvelle icône est désormais active d'office : on rafraîchit le
+      // magasin partagé pour que l'aperçu et les cartes la montrent aussitôt.
+      useKeywordIconStore.getState().reload();
     } else if (ok > 0) {
       setKwMessage({ ok: false, msg: tf('icons_saved_partial', { ok, error: firstError ?? "" }) });
       await loadKwAssets();
+      useKeywordIconStore.getState().reload();
     } else {
       setKwMessage({ ok: false, msg: firstError ?? "Erreur inconnue" });
     }

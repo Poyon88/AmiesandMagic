@@ -9,7 +9,7 @@ export const unitesEtCombat: Chapitre = {
 
 **Mal d'invocation.** Une unité ne peut ni attaquer ni utiliser son pouvoir activable le tour où elle arrive. Deux capacités y dérogent : **Traque** (elle attaque et s'active dès son arrivée) et **Raid** (elle peut attaquer une unité ennemie dès son arrivée, jamais le héros).
 
-**Attaquer.** Une unité attaque une fois par tour (deux fois avec Célérité). Elle vise une unité ennemie ou le héros adverse.
+**Attaquer.** Une unité attaque une fois par tour (deux fois avec Double Attaque). Elle vise une unité ennemie ou le héros adverse.
 - Contre une unité : les deux s'infligent leur ATK en même temps.
 - Contre le héros : elle lui inflige son ATK.
 Une unité dont les PV tombent à 0 meurt et part au cimetière.

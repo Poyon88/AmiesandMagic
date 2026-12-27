@@ -1,6 +1,6 @@
 // ÉTHÉRÉE — passif de créature.
 //   • En COMBAT (attaque reçue, riposte encaissée, Fureur) : jamais plus de
-//     1 dégât par coup — 2 face à Double attaque, qui porte deux coups.
+//     1 dégât par coup — 2 face à Dégâts doublés, qui porte deux coups.
 //     Précision perce ce plafond ; Touché mortel tue quand même.
 //   • Les dégâts des ACTIONS qu'elle subit sont doublés, point par point
 //     compris. Les capacités de créature ne sont ni plafonnées ni doublées.
@@ -65,7 +65,7 @@ describe("Éthérée — combat : 1 dégât par coup", () => {
     expect(trouver(st, mur)!.currentHealth).toBe(8); // elle frappe normalement
   });
 
-  it("Double attaque porte deux coups : 2 PV — avec ou sans Première frappe", () => {
+  it("Dégâts doublés porte deux coups : 2 PV — avec ou sans Première frappe", () => {
     expect(pvApresAttaque(unite("Duelliste", 4, 5, ["double_attaque"]))).toBe(8);
     expect(pvApresAttaque(unite("Bretteur", 4, 5, ["double_attaque", "premiere_frappe"]))).toBe(8);
   });

@@ -25,11 +25,11 @@ const AU_SOL = { interdits: ["Vol"] } satisfies RaceAbilityRule;
  *  (l'illustration les montre alors montés, cf. `volParMonture`). */
 const CAVALIER = {} satisfies RaceAbilityRule;
 /** Masses lentes : ni Vol, ni vivacité. */
-const LOURDS = { interdits: ["Vol", "Célérité", "Esquive", "Traque"] } satisfies RaceAbilityRule;
+const LOURDS = { interdits: ["Vol", "Double Attaque", "Esquive", "Traque"] } satisfies RaceAbilityRule;
 /** Constructions sans chair : ni Vol, ni Poison, ni Drain de vie. */
 const INERTES = { interdits: ["Vol", "Poison", "Drain de vie", "Régénération X"] } satisfies RaceAbilityRule;
 /** Morts-vivants de chair : ni Vol ni Régénération. */
-const CADAVRES = { interdits: ["Vol", "Régénération X", "Célérité"] } satisfies RaceAbilityRule;
+const CADAVRES = { interdits: ["Vol", "Régénération X", "Double Attaque"] } satisfies RaceAbilityRule;
 
 /** Races dont seuls CERTAINS membres ont des ailes : Vol ni obligatoire ni
  *  interdit (il reste dans leur profil). Exemptées du test « races ailées ». */
@@ -62,9 +62,9 @@ export const RACE_ABILITY_RULES: Readonly<Record<string, RaceAbilityRule>> = {
   "Mammouths": LOURDS,
   "Éléphants": LOURDS,
   "Hommes-Arbres": LOURDS,
-  "Trolls": { interdits: ["Vol", "Célérité", "Esquive"] },
+  "Trolls": { interdits: ["Vol", "Double Attaque", "Esquive"] },
   "Ogres": { interdits: ["Vol", "Esquive"] },
-  // Masse des cimes, mais pas lente : la Célérité du Royaume du Nord lui reste.
+  // Masse des cimes, mais pas lente : la Double Attaque du Royaume du Nord lui reste.
   "Yétis": { interdits: ["Vol", "Esquive"] },
   "Léviathans": LOURDS,
   "Bêtes Chtoniennes": { interdits: ["Vol", "Esquive"] },
@@ -74,12 +74,12 @@ export const RACE_ABILITY_RULES: Readonly<Record<string, RaceAbilityRule>> = {
   "Rejetons du Néant": { interdits: ["Vol", "Armure"] },
 
   // ─── Constructions ────────────────────────────────────────────────────
-  "Golems": { interdits: [...INERTES.interdits, "Célérité", "Esquive"] },
+  "Golems": { interdits: [...INERTES.interdits, "Double Attaque", "Esquive"] },
   // Une machine peut voler (luciole mécanique, ornithoptère) : Vol permis,
   // simplement absent de son profil — rare au tirage, « hors profil » à l'audit.
   "Machines": { interdits: INERTES.interdits.filter((l) => l !== "Vol") },
   "Cristallins": INERTES,
-  "Bâtiments": { interdits: ["Vol", "Traque", "Raid", "Célérité", "Esquive", "Dégâts doublés", "Poison", "Drain de vie"] },
+  "Bâtiments": { interdits: ["Vol", "Traque", "Raid", "Double Attaque", "Esquive", "Dégâts doublés", "Poison", "Drain de vie"] },
 
   // ─── Morts-vivants ────────────────────────────────────────────────────
   "Squelettes": { interdits: ["Vol", "Régénération X", "Poison", "Drain de vie"] },

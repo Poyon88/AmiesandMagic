@@ -83,7 +83,7 @@ Le texte exact des capacités d'une carte se lit dans sa bulle de détail (survo
 
 **Mal d'invocation.** Une unité ne peut ni attaquer ni utiliser son pouvoir activable le tour où elle arrive. Deux capacités y dérogent : **Traque** (elle attaque et s'active dès son arrivée) et **Raid** (elle peut attaquer une unité ennemie dès son arrivée, jamais le héros).
 
-**Attaquer.** Une unité attaque une fois par tour (deux fois avec Célérité). Elle vise une unité ennemie ou le héros adverse.
+**Attaquer.** Une unité attaque une fois par tour (deux fois avec Double Attaque). Elle vise une unité ennemie ou le héros adverse.
 - Contre une unité : les deux s'infligent leur ATK en même temps.
 - Contre le héros : elle lui inflige son ATK.
 Une unité dont les PV tombent à 0 meurt et part au cimetière.
@@ -270,7 +270,7 @@ Nom de la capacité, type de carte qui peut la porter, effet. X et Y sont les va
   - sur une action : Empoisonne une unité ennemie ciblée : elle perd 1 PV au début de chacun des tours de son propriétaire.
 - **Peste** (unité et action) — Pestiférée : perd 1 PV à la fin de son tour. À sa mort, la Peste passe à une autre unité au hasard.
   - sur une action : Rend une unité pestiférée : elle perd 1 PV à la fin de son tour. À sa mort, la Peste passe à une autre unité au hasard.
-- **Célérité** (unité) — Peut attaquer deux fois par tour.
+- **Double Attaque** (unité) — Peut attaquer deux fois par tour.
 - **Augure** (unité) — Quand cette unité inflige des dégâts au héros adverse, vous piochez une carte.
 - **Bénédiction** (unité et action) — Soigne complètement l'unité ciblée.
   - sur une action : Soigne complètement une unité alliée ciblée.

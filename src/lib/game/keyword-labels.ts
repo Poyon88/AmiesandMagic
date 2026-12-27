@@ -468,7 +468,7 @@ export const KEYWORD_LABELS: Record<Keyword, string> = {
   charge: "Traque", taunt: "Provocation", divine_shield: "Bouclier", ranged: "Vol",
   raid: "Raid", convocations_multiples: "Convocations multiples", loyaute: "Loyauté", ancre: "Ancré", resistance: "Résistance X", premiere_frappe: "Première Frappe",
   vol: "Vol", precision: "Précision", drain_de_vie: "Drain de vie", esquive: "Esquive",
-  poison: "Poison", peste: "Peste", celerite: "Célérité",
+  poison: "Poison", peste: "Peste", celerite: "Double Attaque",
   augure: "Augure", benediction: "Bénédiction", bravoure: "Bravoure",
   pillage: "Pillage X", riposte: "Riposte X", chant: "Chant", lune: "Lune X", soleil: "Soleil X",
   rappel: "Rappel X", combustion: "Combustion",

@@ -3433,9 +3433,9 @@ function resolveCreatureKeywordAsHeroPower(
 
 
 function maxAttacksFor(ci: CardInstance): number {
-  // Double Attaque inflicts damage twice WITHIN a single combat
+  // Dégâts doublés inflicts damage twice WITHIN a single combat
   // (first-strike + regular step). It does NOT grant an extra attack
-  // per turn — only Célérité does.
+  // per turn — only Double Attaque does.
   if (hasKw(ci, "celerite")) return 2;
   return 1;
 }
@@ -3944,9 +3944,9 @@ function returnInstanceToPlay(inst: CardInstance): void {
   inst.tapped = false;
   inst.hasAttacked = false;
   inst.hasSummoningSickness = !inst.card.keywords.includes("charge");
-  // maxAttacksFor (pas 1 en dur) : une créature Célérité qui revient du cimetière
+  // maxAttacksFor (pas 1 en dur) : une créature Double Attaque qui revient du cimetière
   // conserve ses 2 attaques/tour (utile avec Raid, qui la laisse attaquer malgré
-  // le mal d'invocation). Non-Célérité → 1, inchangé.
+  // le mal d'invocation). Non-Double Attaque → 1, inchangé.
   inst.attacksRemaining = maxAttacksFor(inst);
   inst.targetsAttackedThisTurn = [];
   inst.esquiveUsedThisTurn = false;
@@ -9532,9 +9532,9 @@ export function attack(state: GameState, action: AttackAction): GameState {
   const hasCuratedAttack = (attacker.card.keyword_instances ?? []).some(i => i.mode === "attack");
   if (!action.reprise && (hasOnAttackComposed(attacker.card) || hasCuratedAttack)) {
     // Pouvoirs composés "à l'attaque". Les cibles choisies voyagent dans
-    // action.targetMap. Double Attaque frappe deux fois "dans" la même attaque :
+    // action.targetMap. Dégâts doublés frappe deux fois "dans" la même attaque :
     // l'effet composé se déclenche une fois par frappe (ex. Commandant des
-    // Griffes : +1/+1 → +2/+2 avec Double Attaque) ; on snapshot une seule fois.
+    // Griffes : +1/+1 → +2/+2 avec Dégâts doublés) ; on snapshot une seule fois.
     if (hasOnAttackComposed(attacker.card)) {
       const onAttackTriggers = hasKw(attacker, "double_attaque") ? 2 : 1;
       for (let t = 0; t < onAttackTriggers; t++) {
@@ -9625,13 +9625,13 @@ export function attack(state: GameState, action: AttackAction): GameState {
     }
 
     dealDamageToHero(opponent.hero, attackPower, attacker);
-    // Double Attaque: second hit (mirrors the creature combat path).
+    // Dégâts doublés: second hit (mirrors the creature combat path).
     if (hasKw(attacker, "double_attaque")) {
       dealDamageToHero(opponent.hero, attackPower, attacker);
     }
 
     // Drain de vie : plus de bloc dédié ici — centralisé dans dealDamageToHero
-    // via la source passée ci-dessus. Double Attaque le double naturellement
+    // via la source passée ci-dessus. Dégâts doublés le double naturellement
     // (deux frappes = deux soins), sans multiplication explicite.
 
     // Augure: piochez une carte quand dégâts au héros adverse
@@ -9649,7 +9649,7 @@ export function attack(state: GameState, action: AttackAction): GameState {
     attacker.attacksRemaining--;
     attacker.targetsAttackedThisTurn.push(effectiveTarget);
     attacker.hasAttacked = attacker.attacksRemaining <= 0;
-    // Tap only when no attack left this turn — Célérité needs to remain
+    // Tap only when no attack left this turn — Double Attaque needs to remain
     // untapped between its two attacks.
     attacker.tapped = attacker.attacksRemaining <= 0;
 
@@ -9696,7 +9696,7 @@ export function attack(state: GameState, action: AttackAction): GameState {
     const attackerHasPrecision = hasKw(attacker, "precision");
 
     // Première Frappe: attacker deals damage first; target only
-    // retaliates if it survives. Double Attaque is NOT first-strike
+    // retaliates if it survives. Dégâts doublés is NOT first-strike
     // anymore — it just doubles the attacker's damage in normal
     // simultaneous-exchange timing (the target still gets to riposte).
     const hasFirstStrike = hasKw(attacker, "premiere_frappe");
@@ -9713,7 +9713,7 @@ export function attack(state: GameState, action: AttackAction): GameState {
       // Rien à échanger.
     } else if (hasFirstStrike) {
       const targetHpBefore = target.currentHealth;
-      // Double Attaque double aussi ce coup-ci : Première Frappe ne change que
+      // Dégâts doublés double aussi ce coup-ci : Première Frappe ne change que
       // l'ORDRE de l'échange, pas sa force (elle annulait le doublement).
       const firstStrikePower = hasDoubleAttack ? attackPower * 2 : attackPower;
       dealDamageToCreature(target, firstStrikePower, attackerHasPrecision, false, attacker, undefined, true, hasDoubleAttack ? 2 : 1);
@@ -9733,7 +9733,7 @@ export function attack(state: GameState, action: AttackAction): GameState {
         dealDamageToCreature(attacker, target.currentAttack, false, false, target, undefined, true);
       }
     } else {
-      // Simultaneous damage. Double Attaque doubles the attacker's
+      // Simultaneous damage. Dégâts doublés doubles the attacker's
       // damage; the retaliation is unchanged.
       const finalAttackPower = hasDoubleAttack ? attackPower * 2 : attackPower;
       const targetHpBefore = target.currentHealth;
@@ -10833,7 +10833,7 @@ function dealDamageToCreature(
   // Seuls les sites d'appel du flux d'attaque passent `true`.
   isCombatDamage = false,
   // Nombre de COUPS que représente `damage` : 2 pour le coup d'une attaquante
-  // à Double attaque (un seul paquet doublé). Seule Éthérée le lit — son
+  // à Dégâts doublés (un seul paquet doublé). Seule Éthérée le lit — son
   // plafond vaut 1 dégât PAR COUP.
   coups = 1,
 ) {

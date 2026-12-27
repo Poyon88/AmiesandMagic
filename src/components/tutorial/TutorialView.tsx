@@ -642,7 +642,7 @@ function TcgGuide() {
           <>Échange <Hi>simultané</Hi> par défaut ; <Hi>Première Frappe</Hi> frappe avant.</>,
           <>Défense : <Hi>Bouclier</Hi> (absorbe 1 coup), <Hi>Résistance X</Hi> (−X, min 1), <Hi>Armure</Hi> (½ dégâts de combat), <Hi>Indestructible</Hi> (immunise le combat), <Hi>Transcendance</Hi> (immunise les actions), <Hi>Esquive</Hi>.</>,
           <>Contournement : <Hi>Vol</Hi> ignore Provocation ; <Hi>Ombre</Hi> = furtif tant qu'il n'a pas agi.</>,
-          <>Offensif : <Hi>Dégâts doublés</Hi> / <Hi>Célérité</Hi>, <Hi>Piétinement</Hi>, <Hi>Souffle de feu X</Hi>, <Hi>Persécution X</Hi>, <Hi>Drain de vie</Hi>, <Hi>Poison</Hi>, <Hi>Paralysie</Hi>, <Hi>Riposte X</Hi>, <Hi>Fureur</Hi>.</>,
+          <>Offensif : <Hi>Dégâts doublés</Hi> / <Hi>Double Attaque</Hi>, <Hi>Piétinement</Hi>, <Hi>Souffle de feu X</Hi>, <Hi>Persécution X</Hi>, <Hi>Drain de vie</Hi>, <Hi>Poison</Hi>, <Hi>Paralysie</Hi>, <Hi>Riposte X</Hi>, <Hi>Fureur</Hi>.</>,
           <><Hi>Précision</Hi> ignore <Hi>Résistance</Hi>, <Hi>Armure</Hi> et <Hi>Bouclier</Hi>.</>,
         ]} />
       </Section>
@@ -686,7 +686,7 @@ const CLAN_BLURBS: Record<string, string> = {
   "Clan des Mille Tunnels": "Les kobolds en nombre : rassemblement, solidarité, la force du groupe.",
   "Clan des Premiers Géants": "Le mur des cimes : provocation, armure et résistance — presque rien ne passe.",
   // L'Empire du Milieu
-  "Les Hordes des Steppes": "Cavalerie rapide : célérité, traque et raids qui frappent avant l'installation.",
+  "Les Hordes des Steppes": "Cavalerie rapide : double attaque, traque et raids qui frappent avant l'installation.",
   "L'Empire de Jade": "Discipline et contrôle : tactique, divination, contresorts et commandement — sous le présage du qilin.",
   "Les Lames de l'Ombre": "Assassins — ninjas, tengu et oni : ombre et invisibilité jusqu'au premier coup, mortel.",
   "Les Défenseurs d'Ivoire": "Éléphants de guerre : piétinement, armure et provocation, l'avance inarrêtable.",
@@ -701,15 +701,15 @@ const CLAN_BLURBS: Record<string, string> = {
   "Les Guerrières du Vent": "Archères montées, pégases et sphinx : précision, esquive et frappe initiale.",
   "La Sublime Porte": "L'armée d'apparat : commandement, première frappe et discipline de rang.",
   // La Meute
-  "Les Seigneurs Fauves": "Les félins : persécution et célérité, la pression permanente.",
+  "Les Seigneurs Fauves": "Les félins : persécution et double attaque, la pression permanente.",
   "Les Enfants de la Lune": "Loups-garous : lycanthropie, fureur et régénération, ils grandissent en combattant.",
   "Le Pacte des Griffes": "L'alliance des races : sang mêlé, solidarité et loyauté.",
-  "La Harde Sauvage": "La charge des sabots : célérité, raid et piétinement.",
+  "La Harde Sauvage": "La charge des sabots : double attaque, raid et piétinement.",
   // Les Primordiaux
   "La Colère des Flammes": "Le feu pur — élémentaires et salamandres : la plus forte attaque du jeu, la plus faible défense.",
   "Le Socle du Monde": "La terre — élémentaires, cristallins, troglodytes et bêtes chtoniennes : provocation, armure et immobilité, le mur qui ne cède pas.",
   "La Vague Sans Fin": "L'eau — élémentaires, ondins, sirènes et léviathans : régénération, drain de vie et paralysie, la victoire par l'usure.",
-  "Le Souffle des Cimes": "L'air — élémentaires, sylphes et néphélides : vol, célérité et esquive, insaisissable.",
+  "Le Souffle des Cimes": "L'air — élémentaires, sylphes et néphélides : vol, double attaque et esquive, insaisissable.",
   // La Nécropole
   "Les Rangs Silencieux": "La piétaille sans fin — squelettes, zombies et ghoules : nécrophagie, exhumation et rappel du cimetière.",
   "Le Voile Hurlant": "Le présage de mort — spectres, banshees, poltergeists, dullahans et sluaghs : terreur, ombre et maléfices.",
