@@ -1069,7 +1069,10 @@ export default function HeroManager() {
     && (!filtreFaction || h.faction === filtreFaction)
     && (!filtreClan || h.clan === filtreClan)
     && (!filtreRace || h.race === filtreRace)
-    && (!filtreRarete || (h.rarity ?? "Commune") === filtreRarete));
+    // Un héros du mois ne répond qu'à « du mois », comme dans son sélecteur.
+    && (!filtreRarete || (filtreRarete === DU_MOIS
+      ? !!editionDuHeros(h.id)
+      : !editionDuHeros(h.id) && (h.rarity ?? "Commune") === filtreRarete)));
 
   return (
     <div style={{ maxWidth: 1000, margin: "0 auto", padding: "30px 20px" }}>
@@ -1922,7 +1925,11 @@ export default function HeroManager() {
         const factions = uniques(heroes.map((h) => h.faction));
         const clans = uniques(heroes.filter((h) => !filtreFaction || h.faction === filtreFaction).map((h) => h.clan));
         const races = uniques(heroes.map((h) => h.race));
-        const raretes = RARITIES.filter((r) => heroes.some((h) => (h.rarity ?? "Commune") === r));
+        const raretes = RARITIES.filter((r) => heroes.some((h) => !editionDuHeros(h.id) && (h.rarity ?? "Commune") === r));
+        const optionsRarete = [
+          ...raretes.map((r) => ({ v: r, l: getRarityLabel(r) })),
+          ...(heroes.some((h) => editionDuHeros(h.id)) ? [{ v: DU_MOIS, l: "Héros du mois (abonnement)" }] : []),
+        ];
         const actif = filtreNom || filtreFaction || filtreClan || filtreRace || filtreRarete;
         const champ = (label: string, valeur: string, set: (v: string) => void, options: { v: string; l: string }[]) => (
           <div style={{ flex: "1 1 150px", minWidth: 0 }}>
@@ -1945,7 +1952,7 @@ export default function HeroManager() {
                 factions.map((f) => ({ v: f, l: getFactionDisplayName(f) })))}
               {champ("Clan", filtreClan, setFiltreClan, clans.map((c) => ({ v: c, l: c })))}
               {champ("Race", filtreRace, setFiltreRace, races.map((r) => ({ v: r, l: r })))}
-              {champ("Rareté", filtreRarete, setFiltreRarete, raretes.map((r) => ({ v: r, l: r })))}
+              {champ("Rareté", filtreRarete, setFiltreRarete, optionsRarete)}
               <div style={{ display: "flex", alignItems: "center", gap: 10, paddingBottom: 6 }}>
                 <span style={{ fontSize: 11, color: "#777", whiteSpace: "nowrap" }}>{herosFiltres.length} / {heroes.length}</span>
                 {actif && (

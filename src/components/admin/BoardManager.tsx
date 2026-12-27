@@ -114,10 +114,15 @@ export default function BoardManager() {
   // Filtres de la liste : "" = tout, SANS = plateaux sans faction / sans clan.
   const [filterFaction, setFilterFaction] = useState<string>("");
   const [filterClan, setFilterClan] = useState<string>("");
+  const [filterRarity, setFilterRarity] = useState<string>("");
   const visible = (b: GameBoard) =>
     (!onlyWithoutWide || !b.image_url_wide) && (!onlyWithoutTall || !b.image_url_tall)
     && (!filterFaction || (filterFaction === SANS ? !b.faction : b.faction === filterFaction))
-    && (!filterClan || (filterClan === SANS ? !b.clan : b.clan === filterClan));
+    && (!filterClan || (filterClan === SANS ? !b.clan : b.clan === filterClan))
+    // Un plateau du mois ne répond qu'à « du mois », comme dans son sélecteur.
+    && (!filterRarity || (filterRarity === DU_MOIS
+      ? !!editionDe(b.id)
+      : !editionDe(b.id) && (b.rarity ?? "Commune") === filterRarity));
 
   const loadBoards = useCallback(async () => {
     setLoading(true);
@@ -561,9 +566,17 @@ export default function BoardManager() {
                 {clans.map((c) => <option key={c} value={c}>{c}</option>)}
               </select>
             </label>
+            <label style={{ display: "flex", alignItems: "center", gap: 6 }}>
+              <span style={STYLE.label}>Rareté</span>
+              <select value={filterRarity} onChange={(e) => setFilterRarity(e.target.value)} style={champ}>
+                <option value="">Toutes</option>
+                {RARITIES.map((r) => <option key={r} value={r}>{getRarityLabel(r)}</option>)}
+                <option value={DU_MOIS}>Plateau du mois (abonnement)</option>
+              </select>
+            </label>
             <span style={{ fontSize: 12, color: "#666" }}>{boards.filter(visible).length} plateau(x) sur {boards.length}</span>
-            {(filterFaction || filterClan) && (
-              <button type="button" onClick={() => { setFilterFaction(""); setFilterClan(""); }} style={{ ...champ, background: "#fff", cursor: "pointer" }}>Effacer</button>
+            {(filterFaction || filterClan || filterRarity) && (
+              <button type="button" onClick={() => { setFilterFaction(""); setFilterClan(""); setFilterRarity(""); }} style={{ ...champ, background: "#fff", cursor: "pointer" }}>Effacer</button>
             )}
           </div>
         );

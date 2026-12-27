@@ -21,6 +21,8 @@ interface CardBack {
 
 const RARITIES = ["Commune", "Peu Commune", "Rare", "Épique", "Légendaire"];
 const FACTION_IDS = Object.keys(FACTIONS);
+/** Valeur de filtre « sans faction » / « sans clan » (dos ouverts à tous). */
+const SANS = "__sans__";
 const DEFAULT_MAX_PRINTS: Record<string, number> = {
   "Légendaire": 1,
   "Épique": 10,
@@ -83,6 +85,10 @@ export default function CardBackManager() {
   const [error, setError] = useState<string | null>(null);
   const [generatingId, setGeneratingId] = useState<number | null>(null);
   const [genMessage, setGenMessage] = useState<string | null>(null);
+  // Filtres de la liste ("" = tout).
+  const [filtreFaction, setFiltreFaction] = useState<string>("");
+  const [filtreClan, setFiltreClan] = useState<string>("");
+  const [filtreRarete, setFiltreRarete] = useState<string>("");
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -237,6 +243,26 @@ export default function CardBackManager() {
     );
   }
 
+  // Clans proposés au filtre : ceux de la faction filtrée, sinon tous, plus
+  // ceux portés par un dos mais sortis des listes.
+  const factionsDuFiltre = filtreFaction && filtreFaction !== SANS ? [filtreFaction] : FACTION_IDS;
+  const clansDuFiltre = filtreFaction === SANS ? [] : [...new Set([
+    ...factionsDuFiltre.flatMap((f) => getAllClanNames(f)),
+    ...cardBacks.filter((cb) => cb.clan && (!filtreFaction || cb.faction === filtreFaction)).map((cb) => cb.clan!),
+  ])].sort((a, b) => a.localeCompare(b, "fr"));
+
+  const dosFiltres = cardBacks.filter((cb) => {
+    if (filtreFaction && (filtreFaction === SANS ? !!cb.faction : cb.faction !== filtreFaction)) return false;
+    if (filtreClan && (filtreClan === SANS ? !!cb.clan : cb.clan !== filtreClan)) return false;
+    if (filtreRarete) {
+      const duMois = !!editionDe(cb.id);
+      if (filtreRarete === DU_MOIS ? !duMois : (duMois || (cb.rarity ?? "Commune") !== filtreRarete)) return false;
+    }
+    return true;
+  });
+  const filtreActif = !!(filtreFaction || filtreClan || filtreRarete);
+  const styleFiltre: React.CSSProperties = { width: "100%", padding: "6px 10px", borderRadius: 5, border: "1px solid #e0e0e0", fontSize: 12, marginTop: 4 };
+
   return (
     <div style={{ maxWidth: 700, margin: "0 auto", padding: "30px 20px" }}>
       <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 24 }}>
@@ -379,8 +405,66 @@ export default function CardBackManager() {
         </div>
       )}
 
+      {/* Filtres de la liste */}
+      {cardBacks.length > 0 && (
+        <div style={STYLE.card}>
+          <div style={{ display: "flex", gap: 12, alignItems: "flex-end", flexWrap: "wrap" }}>
+            <div style={{ flex: 1, minWidth: 150 }}>
+              <label style={STYLE.label}>Filtrer par faction</label>
+              <select
+                value={filtreFaction}
+                onChange={(e) => { setFiltreFaction(e.target.value); setFiltreClan(""); }}
+                style={styleFiltre}
+              >
+                <option value="">Toutes</option>
+                <option value={SANS}>— Sans faction —</option>
+                {FACTION_IDS.map((f) => <option key={f} value={f} title={f}>{getFactionDisplayName(f)}</option>)}
+              </select>
+            </div>
+            <div style={{ flex: 1, minWidth: 150 }}>
+              <label style={STYLE.label}>Clan</label>
+              <select
+                value={filtreClan}
+                onChange={(e) => setFiltreClan(e.target.value)}
+                disabled={filtreFaction === SANS}
+                style={styleFiltre}
+              >
+                <option value="">Tous</option>
+                <option value={SANS}>— Sans clan —</option>
+                {clansDuFiltre.map((c) => <option key={c} value={c}>{c}</option>)}
+              </select>
+            </div>
+            <div style={{ flex: 1, minWidth: 150 }}>
+              <label style={STYLE.label}>Rareté</label>
+              <select
+                value={filtreRarete}
+                onChange={(e) => setFiltreRarete(e.target.value)}
+                style={styleFiltre}
+              >
+                <option value="">Toutes</option>
+                {RARITIES.map((r) => <option key={r} value={r}>{getRarityLabel(r)}</option>)}
+                <option value={DU_MOIS}>Dos du mois (abonnement)</option>
+              </select>
+            </div>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, paddingBottom: 4 }}>
+              <span style={{ fontSize: 11, color: "#666" }}>
+                {filtreActif ? `${dosFiltres.length} / ${cardBacks.length} dos` : `${cardBacks.length} dos`}
+              </span>
+              {filtreActif && (
+                <button
+                  onClick={() => { setFiltreFaction(""); setFiltreClan(""); setFiltreRarete(""); }}
+                  style={{ ...STYLE.button, background: "transparent", color: "#555", border: "1px solid #ccc", padding: "5px 12px" }}
+                >
+                  Réinitialiser
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Card back list */}
-      {cardBacks.map((cb) => (
+      {dosFiltres.map((cb) => (
         <div key={cb.id} style={STYLE.card}>
           <div style={{ display: "flex", gap: 14, alignItems: "flex-start" }}>
             <div style={{ flexShrink: 0, width: 90 }}>
@@ -567,6 +651,14 @@ export default function CardBackManager() {
           </div>
         </div>
       ))}
+
+      {cardBacks.length > 0 && dosFiltres.length === 0 && (
+        <div style={STYLE.card}>
+          <p style={{ fontSize: 11, color: "#aaa", textAlign: "center" }}>
+            Aucun dos ne correspond à ces filtres.
+          </p>
+        </div>
+      )}
 
       {cardBacks.length === 0 && (
         <div style={STYLE.card}>
