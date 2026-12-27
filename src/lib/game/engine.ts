@@ -12356,9 +12356,12 @@ export function boardIsDisciplined(owner: PlayerState, triggerCost: number): boo
 }
 
 /** Coût qu'une unité AFFICHE une fois en jeu : celui de sa carte, sans les
- *  remises de main. */
+ *  remises de main. Un JETON a un `mana_cost` de 0 mais le plateau lui montre
+ *  son coût de rejeu (`getTokenManaCost`, cf. BoardCreature) : c'est ce chiffre
+ *  qui compte — sinon un jeton affiché 1 passait pour pair et cassait une
+ *  Discipline sur un plateau tout impair à l'écran. */
 export function coutVisibleSurPlateau(c: { card: Card }): number {
-  return c.card.mana_cost ?? 0;
+  return getTokenManaCost(c.card) ?? 0;
 }
 
 /** +X/+Y de l'instance de Discipline portée par `source`, repli sur les valeurs

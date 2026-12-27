@@ -285,3 +285,26 @@ describe("face SORT — une alliée ciblée", () => {
     expect([e.currentAttack, e.maxHealth]).toEqual([2, 3]);
   });
 });
+
+describe("un JETON compte pour le coût qu'il AFFICHE", () => {
+  // Un jeton porte `mana_cost: 0` mais le plateau lui montre son coût de rejeu,
+  // ⌊(ATQ + PV) / 2⌋. Constaté en partie le 2026-12-27 : un jeton 1/1 affiché 1
+  // entre deux unités de coût 3 empêchait la Discipline, alors que l'écran ne
+  // montrait que des coûts impairs.
+  const jeton = (attack: number, health: number) =>
+    mkInstance(mkCard({ name: "Jeton", mana_cost: 0, attack, health, token_id: 1 }));
+
+  it("jeton 1/1 (affiché 1) : discipliné avec des coûts impairs", () => {
+    const owner = mkPlayer("p");
+    owner.board.push(jeton(1, 1), figurant(3));
+    expect(boardIsDisciplined(owner, 3)).toBe(true);
+    expect(boardIsDisciplined(owner, 2)).toBe(false);
+  });
+
+  it("jeton 2/2 (affiché 2) : discipliné avec des coûts pairs", () => {
+    const owner = mkPlayer("p");
+    owner.board.push(jeton(2, 2), figurant(4));
+    expect(boardIsDisciplined(owner, 4)).toBe(true);
+    expect(boardIsDisciplined(owner, 3)).toBe(false);
+  });
+});

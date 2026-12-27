@@ -562,6 +562,7 @@ export const PRECISIONS: Precision[] = [
       "Le terrain adverse n'entre jamais dans le calcul.",
       "Un coût de 0 est pair.",
       "C'est le coût affiché qui compte : pour une unité en jeu, celui que montre sa carte sur le terrain, même si elle a été jouée moins cher grâce à une réduction ; pour une action, celui qu'elle affichait en main au moment où vous l'avez jouée.",
+      "Un jeton compte lui aussi pour le coût qu'il affiche sur le terrain.",
       "L'unité qui porte Discipline compte dans son propre terrain : arrivée seule en jeu, elle est disciplinée.",
       "Le bonus obtenu est définitif : il reste acquis même si votre terrain se dépareille ensuite.",
       "Sur une action, c'est la parité du coût de l'action qui compte, pas celle de la cible ; la cible doit être une de vos unités, une unité ennemie n'est jamais renforcée.",
@@ -1109,7 +1110,7 @@ export const PRECISIONS: Precision[] = [
     regles: [
       "Positionnement exige une place sur le plateau de son contrôleur : gauche, droite ou centre. La carte l'indique par un pictogramme devant le bonus : ◀ gauche, ◆ centre, ▶ droite.",
       "Gauche : l'unité doit être la plus à gauche de votre plateau. Droite : la plus à droite. Les plateaux se lisent dans le même sens pour les deux joueurs.",
-      "Centre : l'unité doit occuper la place du milieu. Avec un nombre pair d'unités, les deux places du milieu comptent ; à deux unités, les deux sont donc au centre.",
+      "Centre : l'unité doit occuper la place du milieu. Avec un nombre pair d'unités, il n'y a pas de place du milieu : aucune unité n'est au centre.",
       "Une unité seule sur son plateau tient les trois places à la fois : son Positionnement est actif quelle que soit la place exigée.",
       "La place est vérifiée en permanence : le bonus arrive dès qu'elle est tenue et repart dès qu'elle est perdue. Les PV gagnés repartent avec lui, sans jamais faire tomber l'unité sous 1 PV.",
       "Une unité posée depuis la main se place où son joueur le décide. Toute autre arrivée (jeton, invocation, retour en jeu, unité prise à l'adversaire) se range à droite. Une unité en jeu ne peut pas être déplacée.",

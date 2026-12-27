@@ -21,13 +21,14 @@ export function positionValide(v: unknown): Position {
  *  `position` ?
  *
  *  - gauche : la première ; droite : la dernière ;
- *  - centre : la place du milieu ; en nombre PAIR, les deux du milieu comptent
- *    (à 2 unités, les deux).
+ *  - centre : la place du milieu ; en nombre PAIR il n'y a pas de milieu,
+ *    donc personne au centre (arbitrage de l'auteur, 2026-12-27 — auparavant
+ *    les deux du milieu comptaient).
  *
  *  Une unité seule tient donc les trois positions à la fois. */
 export function tientPosition(taille: number, index: number, position: Position): boolean {
   if (index < 0 || index >= taille) return false;
   if (position === "gauche") return index === 0;
   if (position === "droite") return index === taille - 1;
-  return index === Math.floor((taille - 1) / 2) || index === Math.ceil((taille - 1) / 2);
+  return taille % 2 === 1 && index === (taille - 1) / 2;
 }

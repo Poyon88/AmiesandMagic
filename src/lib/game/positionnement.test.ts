@@ -40,14 +40,14 @@ describe("la définition des places", () => {
     }
   });
 
-  it("centre : la place du milieu ; en nombre pair, les DEUX du milieu", () => {
+  it("centre : la place du milieu ; en nombre pair, PERSONNE au centre", () => {
     const centres = (n: number) => Array.from({ length: n }, (_, i) => i).filter((i) => tientPosition(n, i, "centre"));
     expect(centres(1)).toEqual([0]);
-    expect(centres(2)).toEqual([0, 1]);
+    expect(centres(2)).toEqual([]);
     expect(centres(3)).toEqual([1]);
-    expect(centres(4)).toEqual([1, 2]);
+    expect(centres(4)).toEqual([]);
     expect(centres(5)).toEqual([2]);
-    expect(centres(6)).toEqual([2, 3]);
+    expect(centres(6)).toEqual([]);
     expect(centres(7)).toEqual([3]);
   });
 
@@ -92,15 +92,21 @@ describe("le bonus suit la place", () => {
     expect(stats(s, g)).toEqual([2, 2, 2]);
   });
 
-  it("centre : tenue à 3, perdue quand le plateau se décale", () => {
+  it("centre : tenue à 3, perdue dès que le plateau devient pair", () => {
     const s = mkState();
     const g = garde("centre");
     s.players[0].board.push(pion(), g, pion());
     expect(stats(s, g)).toEqual([4, 5, 5]);
-    s.players[0].board.push(pion()); // 4 unités : indices 1 et 2 au centre
-    expect(stats(s, g)).toEqual([4, 5, 5]);
-    s.players[0].board.push(pion()); // 5 unités : seul l'indice 2
+    s.players[0].board.push(pion()); // 4 unités : plus de centre
     expect(stats(s, g)).toEqual([2, 2, 2]);
+    s.players[0].board.push(pion()); // 5 unités : seul l'indice 2, elle est en 1
+    expect(stats(s, g)).toEqual([2, 2, 2]);
+    s.players[0].board.splice(3, 2); // retour à 3 unités : de nouveau au milieu
+    expect(stats(s, g)).toEqual([4, 5, 5]);
+    s.players[0].board.splice(0, 1); // 2 unités : pair, pas de centre
+    expect(stats(s, g)).toEqual([2, 2, 2]);
+    s.players[0].board.splice(1, 1); // seule : elle tient toutes les places
+    expect(stats(s, g)).toEqual([4, 5, 5]);
   });
 
   it("poser une carte depuis la main à gauche déloge la porteuse de gauche", () => {
@@ -247,7 +253,8 @@ describe("l'ordinateur pose en tenant compte des places", () => {
     const plateau = [pion(), pion(), pion()];
     expect(placeDePose(plateau, garde("gauche"))).toBe(0);
     expect(placeDePose(plateau, garde("droite"))).toBe(3);
-    expect(tientPosition(4, placeDePose(plateau, garde("centre")), "centre")).toBe(true);
+    // Le centre n'existe qu'en nombre impair : sur 2 unités, elle se glisse au milieu.
+    expect(tientPosition(3, placeDePose(plateau.slice(0, 2), garde("centre")), "centre")).toBe(true);
   });
   it("une autre unité se pose sans déloger la porteuse de droite", () => {
     const d = garde("droite");
