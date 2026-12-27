@@ -55,7 +55,7 @@ const GLOW_PALETTE: ReadonlyArray<{
   // profite de la condition. Le halo reste honnête en main, car une créature
   // qui arrive sur un plateau discipliné y ajoute sa PROPRE parité : la
   // condition vraie avant la pose l'est encore après.
-  { abilityId: "discipline", rgb: "70, 118, 190", label: "Discipline", benefitsOn: "both" },                       // bleu acier (rang tenu)
+  { abilityId: "discipline", rgb: "96, 165, 250", label: "Discipline", benefitsOn: "both" },                      // bleu vif (rang tenu) — éclairci le 2026-12-27, le bleu acier se perdait sur le fond sombre
   { abilityId: "seuil_colere", rgb: "232, 122, 24", label: "Seuil de colère", benefitsOn: "spell" },              // orange braise
   { abilityId: "chant", rgb: "23, 182, 196", label: "Chant", benefitsOn: "spell" },                               // cyan — teinte déjà associée à Chant
   // Les deux amplificateurs de TEMPO : premières capacités dont la condition ne
