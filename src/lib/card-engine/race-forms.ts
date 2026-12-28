@@ -132,7 +132,6 @@ export const RACE_FORMS_FR: Record<string, Inflected> = {
   "Gobelins": { def: "le Gobelin", bare: "Gobelin", de: "du Gobelin", one: "un Gobelin", all: "tous les Gobelins", upto: "jusqu'à {n} Gobelins" },
   "Trolls": { def: "le Troll", bare: "Troll", de: "du Troll", one: "un Troll", all: "tous les Trolls", upto: "jusqu'à {n} Trolls" },
   "Wargs": { def: "le Warg", bare: "Warg", de: "du Warg", one: "un Warg", all: "tous les Wargs", upto: "jusqu'à {n} Wargs" },
-  "Guerriers du Chaos": { def: "le Guerrier du Chaos", bare: "Guerrier du Chaos", de: "du Guerrier du Chaos", one: "un Guerrier du Chaos", all: "tous les Guerriers du Chaos", upto: "jusqu'à {n} Guerriers du Chaos" },
 };
 
 // Factions : l'id embarque DÉJÀ l'article (« Les Sylvains », « La Dynastie du Lotus »),
@@ -192,7 +191,7 @@ export const ALLIANCE_FORMS_FR: Record<string, string> = {
   "Mercenaires": "des Mercenaires",
   "Universel": "du réservoir Universel",
   "Morts-Vivants": "de la Nécropole",
-  "Elfes Noirs": "des Légions du Chaos",
+  "Elfes Noirs": "des Légions Déchues",
 };
 
 export type RaceForm = keyof Inflected | "pl";

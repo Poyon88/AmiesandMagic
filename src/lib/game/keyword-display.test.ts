@@ -140,7 +140,7 @@ describe("contrat des descriptions", () => {
 
   it("aucune description ne dépasse 120 caractères une fois substituée", () => {
     const ctx = {
-      card: card({ race: "Guerriers du Chaos", faction: "Les Gardiens de la Montagne", alliance: "Humains" }),
+      card: card({ race: "Homuncules de Sang", faction: "Les Gardiens de la Montagne", alliance: "Humains" }),
       x: 3,
     };
     const long = Object.keys(KEYWORD_DESC_BY_ID)

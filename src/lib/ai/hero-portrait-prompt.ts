@@ -170,8 +170,6 @@ export const GRANULAR_RACE_DESCRIPTORS: Record<string, string> = {
     'A humanoid clockwork automaton — bipedal riveted brass and iron frame, exposed gears turning at the joints, steam venting from shoulder pipes, an engraved faceplate with glowing forge-lit eyes, engineered rather than born.',
   'Kobolds':
     'A humanoid kobold chieftain — small wiry bipedal figure, scaled skin, short snout with sharp teeth, stubby horns swept back, large lantern-bright eyes adapted to the dark, scavenged mismatched armour and a crude forged blade.',
-  'Guerriers du Chaos':
-    'A towering chaos warrior — hulking silhouette in blackened spiked plate armor, corrupted glowing runes, grim helm with burning eyes, aura of dread.',
   'Nagas':
     'A humanoid naga temple guardian — human torso and arms rising from a long coiling serpent body, fanned cobra hood behind the head, jewelled iridescent scales, calm ophidian eyes, Khmer temple gold ornaments.',
   'Tengu':

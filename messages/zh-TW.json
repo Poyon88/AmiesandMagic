@@ -1345,7 +1345,7 @@
         "description": "貪得無厭,墮落腐化:復活、汲取生命與墓地魔法。"
       },
       "Elfes Noirs": {
-        "displayName": "混沌軍團",
+        "displayName": "墮落軍團",
         "description": "混沌勢力齊聚一堂:組織嚴密的獸群、惡魔宮廷、被毒液腐化者與墮落菁英。"
       }
     },
@@ -1481,7 +1481,6 @@
       "Gobelins": "哥布林",
       "Trolls": "巨魔",
       "Wargs": "座狼",
-      "Guerriers du Chaos": "混沌戰士",
       "Bâtiments": "建築"
     },
     "alignments": {
@@ -2179,14 +2178,6 @@
         "one": "一隻座狼",
         "all": "所有座狼",
         "upto": "最多 {n} 隻座狼"
-      },
-      "Guerriers du Chaos": {
-        "def": "混沌戰士",
-        "bare": "混沌戰士",
-        "de": "混沌戰士的",
-        "one": "一名混沌戰士",
-        "all": "所有混沌戰士",
-        "upto": "最多 {n} 名混沌戰士"
       }
     },
     "factions_forms": {
@@ -2241,7 +2232,7 @@
       "Mercenaires": "傭兵",
       "Universel": "通用卡池的",
       "Morts-Vivants": "亡靈墓城",
-      "Elfes Noirs": "混沌軍團"
+      "Elfes Noirs": "墮落軍團"
     },
     "markers": {
       "position": "原位",

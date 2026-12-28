@@ -1345,7 +1345,7 @@
         "description": "飽くなき腐敗：復活、生命吸収、そして墓場の魔法。"
       },
       "Elfes Noirs": {
-        "displayName": "混沌軍団",
+        "displayName": "堕ちた軍団",
         "description": "混沌のあらゆる力が結集：組織化された大群、悪魔の宮廷、毒に侵された者、そして堕落したエリート。"
       }
     },
@@ -1481,7 +1481,6 @@
       "Gobelins": "ゴブリン",
       "Trolls": "トロル",
       "Wargs": "ワーグ",
-      "Guerriers du Chaos": "カオスの戦士",
       "Bâtiments": "建造物"
     },
     "alignments": {
@@ -2179,14 +2178,6 @@
         "one": "ワーグ1体",
         "all": "すべてのワーグ",
         "upto": "ワーグ{n}体まで"
-      },
-      "Guerriers du Chaos": {
-        "def": "カオス戦士",
-        "bare": "カオス戦士",
-        "de": "カオス戦士の",
-        "one": "カオス戦士1体",
-        "all": "すべてのカオス戦士",
-        "upto": "カオス戦士{n}体まで"
       }
     },
     "factions_forms": {
@@ -2241,7 +2232,7 @@
       "Mercenaires": "傭兵団",
       "Universel": "ユニバーサルのプール",
       "Morts-Vivants": "ネクロポリス",
-      "Elfes Noirs": "カオス軍団"
+      "Elfes Noirs": "堕ちた軍団の"
     },
     "markers": {
       "position": "その位置",

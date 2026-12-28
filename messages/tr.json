@@ -1345,7 +1345,7 @@
         "description": "Doymak bilmez ve yozlaşmış: diriliş, yaşam emme ve mezarlık büyüsü."
       },
       "Elfes Noirs": {
-        "displayName": "Kaos Lejyonları",
+        "displayName": "Düşmüş Lejyonlar",
         "description": "Kaosun tüm güçleri birleşti: örgütlü ordu, iblis sarayı, zehirle yozlaşmışlar ve düşmüş seçkinler."
       }
     },
@@ -1481,7 +1481,6 @@
       "Gobelins": "Goblinler",
       "Trolls": "Troller",
       "Wargs": "Warglar",
-      "Guerriers du Chaos": "Kaos Savaşçıları",
       "Bâtiments": "Yapılar"
     },
     "alignments": {
@@ -2179,14 +2178,6 @@
         "one": "bir Warg",
         "all": "tüm Wargler",
         "upto": "en fazla {n} Warg"
-      },
-      "Guerriers du Chaos": {
-        "def": "Kaos Savaşçısı",
-        "bare": "Kaos Savaşçısı",
-        "de": "Kaos Savaşçısı'nın",
-        "one": "bir Kaos Savaşçısı",
-        "all": "tüm Kaos Savaşçıları",
-        "upto": "en fazla {n} Kaos Savaşçısı"
       }
     },
     "factions_forms": {
@@ -2241,7 +2232,7 @@
       "Mercenaires": "Paralı Askerlerin",
       "Universel": "Evrensel havuzun",
       "Morts-Vivants": "Nekropolün",
-      "Elfes Noirs": "Kaos Lejyonlarının"
+      "Elfes Noirs": "Düşmüş Lejyonların"
     },
     "markers": {
       "position": "yerinde",

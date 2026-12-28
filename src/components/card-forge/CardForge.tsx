@@ -2356,7 +2356,6 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
       "Rejetons du Néant": "a spawn of the void, a shifting mass of living darkness and starless black vapor, body half-dissolved into drifting tatters, hollow pale eyes and a lipless maw opening onto nothing",
       "Bêtes Abyssales": "an abyssal beast risen from the pit, hulking quadruped predator with obsidian hide cracked by veins of ember light, a crown of crooked horns, too many teeth in an oversized jaw, heavy clawed forelimbs",
       "Gnomes": "a small tinker gnome with goggles, a bushy beard, leather apron, mechanical gadgets and clockwork contraptions",
-      "Guerriers du Chaos": "a towering chaos warrior in blackened spiked plate armor, corrupted heavy weapon, malevolent glowing runes, imposing and grim",
       "Nagas": "a serpent temple guardian, human torso rising from a long coiling snake body, fanned cobra hood, jewelled iridescent scales, Khmer gold ornaments",
       "Tengu": "a crow-spirit swordmaster of the Japanese mountains, large black feathered wings, crimson long-nosed face or corvid beak, yamabushi ascetic robes and small black tokin cap, feather fan and katana",
       "Oni": "a hulking Japanese ogre-demon, red or deep blue skin, two short horns, wild black mane, tusked jaw, tiger-skin loincloth, iron bracelets, huge studded iron kanabo club",

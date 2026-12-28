@@ -1307,7 +1307,7 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - **Mercenaires** (spéciale) — races : Ogres, Dragons, Chiens, Phoenix, Anges, Ours, Loups, Fauves, Éléphants
 - **Universel** (sans alliance ni alignement ; actions et objets seulement) — familles : Potions
 - **La Nécropole** (maléfique) — races : Squelettes, Zombies, Ghoules, Spectres, Vampires, Lich, Banshees, Homuncules de Sang, Gargouilles, Dhampirs, Chiroptères, Momies, Chimères nécrotiques, Vermines mortuaires, Poltergeists, Dullahans, Sluaghs — factions : Les Rangs Silencieux, Le Voile Hurlant, La Cour Écarlate, Le Cénacle Nécromant
-- **Les Légions du Chaos** (maléfique) — races : Elfes Corrompus, Araignées Géantes, Démons, Rejetons du Néant, Bêtes Abyssales, Orcs, Gobelins, Trolls, Wargs, Guerriers du Chaos — factions : Les Cohortes Sanglantes, Les Princes des Abîmes, La Forêt Maudite, La Garde Damnée
+- **Les Légions Déchues** (maléfique) — races : Elfes Corrompus, Araignées Géantes, Démons, Rejetons du Néant, Bêtes Abyssales, Orcs, Gobelins, Trolls, Wargs, Humains — factions : Les Cohortes Sanglantes, Les Princes des Abîmes, La Forêt Maudite, La Garde Damnée
 
 ## 14. Le site et l'économie
 

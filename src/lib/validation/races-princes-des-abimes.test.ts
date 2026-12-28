@@ -1,5 +1,5 @@
 // Races « Rejetons du Néant » et « Bêtes Abyssales », ajoutées aux **Princes
-// des Abîmes** (alliance d'id `Elfes Noirs`, « Les Légions du Chaos ») le
+// des Abîmes** (alliance d'id `Elfes Noirs`, « Les Légions Déchues ») le
 // 2026-12-01. La faction passe de 1 à 3 races.
 //
 // Même arbitrage que les Yétis : la faction GARDE son corps 1.35/0.80 et les deux
@@ -30,7 +30,7 @@ describe("rattachement", () => {
     expect(getRacesForFaction(FACTION).sort()).toEqual(["Bêtes Abyssales", "Démons", "Rejetons du Néant"]);
   });
 
-  it.each(RACES)("%s appartient aux Légions du Chaos et n'ouvre QUE Les Princes des Abîmes", (race) => {
+  it.each(RACES)("%s appartient aux Légions Déchues et n'ouvre QUE Les Princes des Abîmes", (race) => {
     expect(def().races).toContain(race);
     expect(getAllianceForRace(race)).toBe(ALLIANCE);
     expect(getFactionNamesForRace(ALLIANCE, race)).toEqual([FACTION]);

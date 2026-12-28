@@ -76,8 +76,7 @@ export const RACE_VISUALS: Record<string, string> = {
   "Bêtes Abyssales": "abyssal beast risen from the pit, hulking quadruped predator with obsidian hide cracked by veins of ember light, a crown of crooked horns, too many teeth in an oversized jaw, heavy clawed forelimbs, sulphur smoke curling from its nostrils",
   // Nains (Inventeurs du Sous-Monde)
   "Gnomes": "small gnome, bushy beard, large nose, bright inquisitive eyes",
-  // Légions du Chaos (Garde Damnée)
-  "Guerriers du Chaos": "towering chaos warrior in blackened spiked plate armor, corrupted heavy weapon, malevolent glowing runes, imposing and grim",
+  // Légions Déchues (Garde Damnée)
   // Empire du Milieu (Défenseurs d'Ivoire)
   "Nagas": "serpent temple guardian, human torso rising from a long coiling snake body, fanned cobra hood, jewelled iridescent scales, Khmer gold ornaments, serene and watchful",
   // Empire du Milieu (Lames de l'Ombre)

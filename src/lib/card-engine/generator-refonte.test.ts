@@ -105,7 +105,7 @@ describe("interdits assouplis", () => {
     expect(ALLIANCES["Elfes"].forbiddenKeywords).not.toContain("Provocation");
   });
 
-  it("Légions du Chaos autorise désormais Provocation et Régénération", () => {
+  it("Légions Déchues autorise désormais Provocation et Régénération", () => {
     expect(ALLIANCES["Elfes Noirs"].forbiddenKeywords).not.toContain("Provocation");
     expect(ALLIANCES["Elfes Noirs"].forbiddenKeywords).not.toContain("Régénération X");
     // Interdits finaux inchangés.

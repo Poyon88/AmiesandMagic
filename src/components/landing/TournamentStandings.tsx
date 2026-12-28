@@ -89,7 +89,7 @@ export default function TournamentStandings({
       reward: recompensePourPlace(rows, i + 1),
       couleur: def?.color ?? "#c8a84e",
       // Teinte d'ACCENT pour le texte : la couleur de base de certaines
-      // alliances (Légions du Chaos) est illisible sur ce fond sombre.
+      // alliances (Légions Déchues) est illisible sur ce fond sombre.
       teinte: def?.accent ?? def?.color ?? "#c8a84e",
       nomAlliance: allianceNames?.[j.alliance]?.displayName ?? def?.displayName ?? j.alliance,
       avatar: allianceHeroUrls?.[j.alliance],

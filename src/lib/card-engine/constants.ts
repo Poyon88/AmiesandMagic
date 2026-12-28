@@ -967,9 +967,9 @@ export const ALLIANCES: Record<string, {
     },
   },
   "Elfes Noirs": {
-    displayName: "Les Légions du Chaos",
+    displayName: "Les Légions Déchues",
     color: "#4A0E4E", accent: "#9B59B6", emoji: "🔮", bg: "#150520", alignment: "maléfique",
-    races: ["Elfes Corrompus", "Araignées Géantes", "Démons", "Rejetons du Néant", "Bêtes Abyssales", "Orcs", "Gobelins", "Trolls", "Wargs", "Guerriers du Chaos"],
+    races: ["Elfes Corrompus", "Araignées Géantes", "Démons", "Rejetons du Néant", "Bêtes Abyssales", "Orcs", "Gobelins", "Trolls", "Wargs", "Humains"],
     factions: [
       { names: ["Les Cohortes Sanglantes"], appliesTo: "Orcs" },
       { names: ["Les Cohortes Sanglantes"], appliesTo: "Gobelins" },
@@ -981,7 +981,9 @@ export const ALLIANCES: Record<string, {
       { names: ["Les Princes des Abîmes"], appliesTo: "Bêtes Abyssales" },
       { names: ["La Forêt Maudite"], appliesTo: "Elfes Corrompus" },
       { names: ["La Forêt Maudite"], appliesTo: "Araignées Géantes" },
-      { names: ["La Garde Damnée"], appliesTo: "Guerriers du Chaos" },
+      // Les humains passés aux Légions : l'ancienne race « Guerriers du Chaos »,
+      // fondue dans « Humains » le 2026-12-28.
+      { names: ["La Garde Damnée"], appliesTo: "Humains" },
     ],
     statWeights: { atk: 1.15, def: 0.90 },
     guaranteedKeywords: [],
@@ -1031,6 +1033,11 @@ const RACE_TO_ALLIANCE: Record<string, string> = (() => {
   for (const [allianceId, def] of Object.entries(ALLIANCES)) {
     for (const race of def.races) out[race] = allianceId;
   }
+  // Une race déclarée par plusieurs alliances revient à celle qui porte son
+  // nom : « Humains » est partagée par quatre alliances, son alliance
+  // d'origine reste les Royaumes Libres (id `Humains`), quel que soit l'ordre
+  // de déclaration.
+  for (const race of Object.keys(out)) if (ALLIANCES[race]?.races.includes(race)) out[race] = race;
   return out;
 })();
 

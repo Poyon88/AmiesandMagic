@@ -1345,7 +1345,7 @@
         "description": "끝없는 갈망과 타락: 부활, 생명력 흡수, 묘지의 마법."
       },
       "Elfes Noirs": {
-        "displayName": "혼돈의 군단",
+        "displayName": "타락한 군단",
         "description": "혼돈의 모든 세력이 하나로: 조직된 무리, 악마의 궁정, 독에 타락한 자들, 몰락한 정예."
       }
     },
@@ -1481,7 +1481,6 @@
       "Gobelins": "고블린",
       "Trolls": "트롤",
       "Wargs": "와르그",
-      "Guerriers du Chaos": "혼돈의 전사",
       "Bâtiments": "건물"
     },
     "alignments": {
@@ -2179,14 +2178,6 @@
         "one": "워그 1마리",
         "all": "모든 워그",
         "upto": "워그 최대 {n}마리"
-      },
-      "Guerriers du Chaos": {
-        "def": "혼돈의 전사",
-        "bare": "혼돈의 전사",
-        "de": "혼돈의 전사의",
-        "one": "혼돈의 전사 1명",
-        "all": "모든 혼돈의 전사",
-        "upto": "혼돈의 전사 최대 {n}명"
       }
     },
     "factions_forms": {
@@ -2241,7 +2232,7 @@
       "Mercenaires": "용병",
       "Universel": "범용 풀의",
       "Morts-Vivants": "네크로폴리스",
-      "Elfes Noirs": "혼돈의 군단"
+      "Elfes Noirs": "타락한 군단의"
     },
     "markers": {
       "position": "제자리에",

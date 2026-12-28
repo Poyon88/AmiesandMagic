@@ -1345,7 +1345,7 @@
         "description": "Insatiable and corrupted: resurrection, life drain, and graveyard magic."
       },
       "Elfes Noirs": {
-        "displayName": "The Chaos Legions",
+        "displayName": "The Fallen Legions",
         "description": "All the forces of Chaos united: organized horde, demonic court, poison-corrupted, and fallen elite."
       }
     },
@@ -1481,7 +1481,6 @@
       "Gobelins": "Goblins",
       "Trolls": "Trolls",
       "Wargs": "Wargs",
-      "Guerriers du Chaos": "Chaos Warriors",
       "Bâtiments": "Buildings"
     },
     "alignments": {
@@ -2179,14 +2178,6 @@
         "one": "a Warg",
         "all": "all Wargs",
         "upto": "up to {n} Wargs"
-      },
-      "Guerriers du Chaos": {
-        "def": "the Chaos Warrior",
-        "bare": "Chaos Warrior",
-        "de": "of the Chaos Warrior",
-        "one": "a Chaos Warrior",
-        "all": "all Chaos Warriors",
-        "upto": "up to {n} Chaos Warriors"
       }
     },
     "factions_forms": {
@@ -2241,7 +2232,7 @@
       "Mercenaires": "of the Mercenaries",
       "Universel": "of the Universal pool",
       "Morts-Vivants": "of the Necropolis",
-      "Elfes Noirs": "of the Legions of Chaos"
+      "Elfes Noirs": "of the Fallen Legions"
     },
     "markers": {
       "position": "in its spot",

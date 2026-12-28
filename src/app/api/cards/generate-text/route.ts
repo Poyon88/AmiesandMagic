@@ -312,7 +312,6 @@ Réponds UNIQUEMENT en JSON valide sans backticks :
           "Rejetons du Néant": ["void spawn", "voidspawn", "spawn of the void", "rejeton du néant"],
           "Bêtes Abyssales": ["abyssal beast", "pit beast", "bête abyssale"],
           "Gnomes": ["gnome", "tinker", "tinkerer"],
-          "Guerriers du Chaos": ["chaos warrior", "chaos knight", "guerrier du chaos"],
           "Nagas": ["naga", "serpent guardian", "snake-bodied"],
           "Tengu": ["tengu", "crow-spirit", "karasu"],
           "Oni": ["oni", "ogre-demon", "kanabo"],

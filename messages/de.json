@@ -1345,7 +1345,7 @@
         "description": "Unersättlich und verdorben: Auferstehung, Lebensraub und Friedhofsmagie."
       },
       "Elfes Noirs": {
-        "displayName": "Die Legionen des Chaos",
+        "displayName": "Die Gefallenen Legionen",
         "description": "Alle Mächte des Chaos vereint: geordnete Horde, dämonischer Hof, Giftverseuchte und gefallene Elite."
       }
     },
@@ -1481,7 +1481,6 @@
       "Gobelins": "Goblins",
       "Trolls": "Trolle",
       "Wargs": "Wargs",
-      "Guerriers du Chaos": "Chaoskämpfer",
       "Bâtiments": "Gebäude"
     },
     "alignments": {
@@ -2179,14 +2178,6 @@
         "one": "einen Warg",
         "all": "alle Wargs",
         "upto": "bis zu {n} Wargs"
-      },
-      "Guerriers du Chaos": {
-        "def": "der Chaoskrieger",
-        "bare": "Chaoskrieger",
-        "de": "des Chaoskriegers",
-        "one": "einen Chaoskrieger",
-        "all": "alle Chaoskämpfer",
-        "upto": "bis zu {n} Chaoskämpfer"
       }
     },
     "factions_forms": {
@@ -2241,7 +2232,7 @@
       "Mercenaires": "der Söldner",
       "Universel": "des universellen Reservoirs",
       "Morts-Vivants": "der Nekropole",
-      "Elfes Noirs": "der Chaos-Legionen"
+      "Elfes Noirs": "der Gefallenen Legionen"
     },
     "markers": {
       "position": "an ihrem Platz",

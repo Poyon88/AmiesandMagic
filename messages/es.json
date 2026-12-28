@@ -1345,7 +1345,7 @@
         "description": "Insaciables y corrompidos: resurrección, drenaje de vida y magia del cementerio."
       },
       "Elfes Noirs": {
-        "displayName": "Las Legiones del Caos",
+        "displayName": "Las Legiones Caídas",
         "description": "Todas las fuerzas del Caos unidas: horda organizada, corte demoníaca, corrompidos del veneno y élite caída."
       }
     },
@@ -1481,7 +1481,6 @@
       "Gobelins": "Goblins",
       "Trolls": "Trols",
       "Wargs": "Wargs",
-      "Guerriers du Chaos": "Guerreros del Caos",
       "Bâtiments": "Edificios"
     },
     "alignments": {
@@ -2179,14 +2178,6 @@
         "one": "un Warg",
         "all": "todos los Wargs",
         "upto": "hasta {n} Wargs"
-      },
-      "Guerriers du Chaos": {
-        "def": "el Guerrero del Caos",
-        "bare": "Guerrero del Caos",
-        "de": "del Guerrero del Caos",
-        "one": "un Guerrero del Caos",
-        "all": "todos los Guerreros del Caos",
-        "upto": "hasta {n} Guerreros del Caos"
       }
     },
     "factions_forms": {
@@ -2241,7 +2232,7 @@
       "Mercenaires": "de los Mercenarios",
       "Universel": "de la reserva Universal",
       "Morts-Vivants": "de la Necrópolis",
-      "Elfes Noirs": "de las Legiones del Caos"
+      "Elfes Noirs": "de las Legiones Caídas"
     },
     "markers": {
       "position": "en su lugar",

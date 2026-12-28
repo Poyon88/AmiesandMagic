@@ -30,7 +30,7 @@ const ALLIANCES_HERITEES: Record<string, string> = {
   Elementaires: "Élémentaires",
   "Elémentaires": "Élémentaires",
   // Absorbées par la refonte : les Hobbits ont rejoint L'Alliance Céleste, les
-  // Orcs Les Légions du Chaos.
+  // Orcs Les Légions Déchues.
   Hobbits: "Elfes",
   halflings: "Elfes",
   Orcs: "Elfes Noirs",
@@ -112,7 +112,7 @@ export default async function Landing() {
       .select("race, alliance, thumbnail_url, is_default, is_default_alliance")
       .not("thumbnail_url", "is", null)
       // Ordre EXPLICITE : deux alliances ont plusieurs héros par défaut (Les
-      // Légions du Chaos en ont deux). Sans tri, laquelle s'affiche dépend de
+      // Légions Déchues en ont deux). Sans tri, laquelle s'affiche dépend de
       // l'ordre que rend la base — la page de garde changerait de visage sans
       // qu'on y touche.
       .order("race"),

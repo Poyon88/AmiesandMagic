@@ -1345,7 +1345,7 @@
         "description": "Insatiables et corrompus : résurrection, drain de vie et magie du cimetière."
       },
       "Elfes Noirs": {
-        "displayName": "Les Légions du Chaos",
+        "displayName": "Les Légions Déchues",
         "description": "Toutes les forces du Chaos unies : horde organisée, cour démoniaque, corrompus du poison et élite déchue."
       }
     },
@@ -1481,7 +1481,6 @@
       "Gobelins": "Gobelins",
       "Trolls": "Trolls",
       "Wargs": "Wargs",
-      "Guerriers du Chaos": "Guerriers du Chaos",
       "Bâtiments": "Bâtiments"
     },
     "alignments": {
@@ -2179,14 +2178,6 @@
         "one": "un Warg",
         "all": "tous les Wargs",
         "upto": "jusqu'à {n} Wargs"
-      },
-      "Guerriers du Chaos": {
-        "def": "le Guerrier du Chaos",
-        "bare": "Guerrier du Chaos",
-        "de": "du Guerrier du Chaos",
-        "one": "un Guerrier du Chaos",
-        "all": "tous les Guerriers du Chaos",
-        "upto": "jusqu'à {n} Guerriers du Chaos"
       }
     },
     "factions_forms": {
@@ -2241,7 +2232,7 @@
       "Mercenaires": "des Mercenaires",
       "Universel": "du réservoir Universel",
       "Morts-Vivants": "de la Nécropole",
-      "Elfes Noirs": "des Légions du Chaos"
+      "Elfes Noirs": "des Légions Déchues"
     },
     "markers": {
       "position": "à sa place",

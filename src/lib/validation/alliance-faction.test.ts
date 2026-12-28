@@ -92,7 +92,7 @@ describe("refonte alliances & factions", () => {
     expect(validateRace("Orcs", "Elfes Noirs")).toEqual({ ok: true, race: "Orcs" });
     expect(validateRace("Hobbits", "Elfes")).toEqual({ ok: true, race: "Hobbits" });
     expect(validateRace("Gnomes", "Nains")).toEqual({ ok: true, race: "Gnomes" });
-    expect(validateRace("Guerriers du Chaos", "Elfes Noirs")).toEqual({ ok: true, race: "Guerriers du Chaos" });
+    expect(validateRace("Humains", "Elfes Noirs")).toEqual({ ok: true, race: "Humains" });
   });
 
   it("rattache les races ailées Griffons et Faucons aux Royaumes Libres", () => {

@@ -125,7 +125,6 @@ export const RACE_ABILITY_RULES: Readonly<Record<string, RaceAbilityRule>> = {
   "Wargs": AU_SOL,
   "Orcs": CAVALIER,
   "Gobelins": CAVALIER,
-  "Guerriers du Chaos": AU_SOL,
   "Araignées Géantes": AU_SOL,
   "Dhampirs": CAVALIER,
   "Homuncules de Sang": AU_SOL,

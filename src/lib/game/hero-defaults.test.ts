@@ -2,7 +2,7 @@
 // ALLIANCE — les trois indépendamment.
 //
 // Un seul drapeau existait, `is_default`, unique par race. Il ne permettait pas
-// de dire « c'est LUI qui représente Les Légions du Chaos » : l'alliance en
+// de dire « c'est LUI qui représente Les Légions Déchues » : l'alliance en
 // comptait deux marqués par défaut (Démons et Elfes Corrompus), et la vitrine
 // devait trancher par un tri alphabétique — un arbitrage arbitraire qui n'était
 // écrit nulle part.

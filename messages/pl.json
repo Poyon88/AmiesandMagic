@@ -1345,7 +1345,7 @@
         "description": "Nienasyceni i skażeni: wskrzeszanie, wysysanie życia i magia cmentarza."
       },
       "Elfes Noirs": {
-        "displayName": "Legiony Chaosu",
+        "displayName": "Upadłe Legiony",
         "description": "Wszystkie siły Chaosu w jedności: zorganizowana horda, demoniczny dwór, skażeni trucizną i upadła elita."
       }
     },
@@ -1481,7 +1481,6 @@
       "Gobelins": "Gobliny",
       "Trolls": "Trolle",
       "Wargs": "Wargi",
-      "Guerriers du Chaos": "Wojownicy Chaosu",
       "Bâtiments": "Budynki"
     },
     "alignments": {
@@ -2179,14 +2178,6 @@
         "one": "jeden Warg",
         "all": "wszystkie Wargi",
         "upto": "do {n} Wargów"
-      },
-      "Guerriers du Chaos": {
-        "def": "Wojownik Chaosu",
-        "bare": "Wojownik Chaosu",
-        "de": "Wojownika Chaosu",
-        "one": "jeden Wojownik Chaosu",
-        "all": "wszyscy Wojownicy Chaosu",
-        "upto": "do {n} Wojowników Chaosu"
       }
     },
     "factions_forms": {
@@ -2241,7 +2232,7 @@
       "Mercenaires": "Najemników",
       "Universel": "z puli uniwersalnej",
       "Morts-Vivants": "Nekropolii",
-      "Elfes Noirs": "Legionów Chaosu"
+      "Elfes Noirs": "Upadłych Legionów"
     },
     "markers": {
       "position": "na swoim miejscu",
