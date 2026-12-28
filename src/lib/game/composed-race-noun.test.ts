@@ -24,7 +24,7 @@ describe("Complément nommé par la race", () => {
   });
   it("parenthèse gardée : deux races, race + faction, objets, actions", () => {
     expect(describeComposedCap(cap("exhumation", { membership: { race: ["Machines", "Golems"] } }))).toContain("une créature (Machines/Golems)");
-    expect(describeComposedCap(cap("exhumation", { membership: { race: ["Machines"], faction: ["La Guilde des Ingénieurs"] } }))).toContain("une créature (Machines + La Guilde des Ingénieurs)");
+    expect(describeComposedCap(cap("exhumation", { membership: { race: ["Machines"], faction: ["Les Inventeurs du Sous-Monde"] } }))).toContain("une créature (Machines + Les Inventeurs du Sous-Monde)");
     expect(describeComposedCap(cap("exhumation", { ...machines, entity: "unit_or_item" }))).toContain("(Machines)");
     expect(describeComposedCap(cap("rappel", { ...machines, cardKind: "spell" }))).toContain("une action (Machines)");
   });

@@ -223,7 +223,7 @@ describe("race Nagas — rattachement aux seuls Défenseurs d'Ivoire", () => {
     // retirer à la race historique de l'alliance.
     expect(getFactionNamesForRace("EmpireDuMilieu", "Humains")).toEqual([
       "Les Hordes des Steppes",
-      "L'Empire de Jade",
+      "La Dynastie du Lotus",
       "Les Lames de l'Ombre",
       "Les Défenseurs d'Ivoire",
     ]);
@@ -233,9 +233,9 @@ describe("race Nagas — rattachement aux seuls Défenseurs d'Ivoire", () => {
     expect(getRacesForFaction("Les Défenseurs d'Ivoire").sort()).toEqual(["Humains", "Nagas"]);
     // La contrepartie du rattachement : ouvrir la race ne l'ouvre pas partout.
     expect(getRacesForFaction("Les Hordes des Steppes")).toEqual(["Humains"]);
-    // L'Empire de Jade a reçu depuis ses Qilins (2026-09-20) — même remarque
+    // La Dynastie du Lotus a reçu depuis ses Qilins (2026-09-20) — même remarque
     // que pour les Lames de l'Ombre juste en dessous.
-    expect(getRacesForFaction("L'Empire de Jade")).toEqual(["Humains", "Qilins"]);
+    expect(getRacesForFaction("La Dynastie du Lotus")).toEqual(["Humains", "Qilins"]);
     // Les Lames de l'Ombre ont reçu depuis leurs deux yōkai (2026-09-20) — ce
     // que ce test protège, c'est qu'aucun Naga ne s'y glisse.
     expect(getRacesForFaction("Les Lames de l'Ombre")).toEqual(["Humains", "Tengu", "Oni"]);

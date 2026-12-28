@@ -46,7 +46,7 @@ describe("rattachement", () => {
 
   it("ne touche à rien d'autre dans l'alliance", () => {
     expect(getFactionNamesForRace("EmpireDuMilieu", "Humains")).toEqual([
-      "Les Hordes des Steppes", "L'Empire de Jade", FACTION, "Les Défenseurs d'Ivoire",
+      "Les Hordes des Steppes", "La Dynastie du Lotus", FACTION, "Les Défenseurs d'Ivoire",
     ]);
     expect(getFactionNamesForRace("EmpireDuMilieu", "Nagas")).toEqual(["Les Défenseurs d'Ivoire"]);
     expect((def().factions ?? []).some((g) => g.appliesTo === "all")).toBe(false);

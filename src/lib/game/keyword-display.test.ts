@@ -32,8 +32,8 @@ describe("describeKeyword — valeurs concrètes", () => {
 
 
   it("nomme la faction avec son article contracté", () => {
-    const d = describeKeyword("appel_de_la_faction", { card: card({ faction: "L'Empire de Jade" }), x: 3 });
-    expect(d).toContain("de l'Empire de Jade");
+    const d = describeKeyword("appel_de_la_faction", { card: card({ faction: "La Dynastie du Lotus" }), x: 3 });
+    expect(d).toContain("de la Dynastie du Lotus");
     expect(d).toContain("≤ 3");
   });
 

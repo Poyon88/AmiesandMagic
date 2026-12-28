@@ -74,7 +74,7 @@ export const RACE_VISUALS: Record<string, string> = {
   "Démons": "demonic creature with horns, cloven hooves, infernal flames, corrupted and terrifying; only some demons bear bat-like wings",
   "Rejetons du Néant": "spawn of the void, a shifting mass of living darkness and starless black vapor, body half-dissolved into drifting tatters, hollow pale eyes and a lipless maw opening onto nothing, edges unravelling into the air, no solid flesh",
   "Bêtes Abyssales": "abyssal beast risen from the pit, hulking quadruped predator with obsidian hide cracked by veins of ember light, a crown of crooked horns, too many teeth in an oversized jaw, heavy clawed forelimbs, sulphur smoke curling from its nostrils",
-  // Nains (Guilde des Ingénieurs)
+  // Nains (Inventeurs du Sous-Monde)
   "Gnomes": "small gnome, bushy beard, large nose, bright inquisitive eyes",
   // Légions du Chaos (Garde Damnée)
   "Guerriers du Chaos": "towering chaos warrior in blackened spiked plate armor, corrupted heavy weapon, malevolent glowing runes, imposing and grim",
@@ -83,7 +83,7 @@ export const RACE_VISUALS: Record<string, string> = {
   // Empire du Milieu (Lames de l'Ombre)
   "Tengu": "crow-spirit swordmaster of the Japanese mountains, large black feathered wings, crimson long-nosed face or corvid beak, yamabushi ascetic robes and small black tokin cap, feather fan and katana",
   "Oni": "hulking Japanese ogre-demon, red or deep blue skin, two short horns, wild black mane, tusked jaw, tiger-skin loincloth, iron bracelets, huge studded iron kanabo club, brutal and menacing",
-  // Empire du Milieu (Empire de Jade)
+  // Empire du Milieu (Dynastie du Lotus)
   "Qilins": "Chinese qilin, auspicious celestial chimera with a dragon-like head and a single branching antler, deer body covered in shimmering jade-green and gold scales, ox tail, cloven hooves wreathed in soft flame and mist, stepping without bending the grass, serene and benevolent",
   // Nécropole (Rangs Silencieux)
   "Ghoules": "hunched flesh-eating ghoul, grey mottled skin stretched over a gaunt frame, long clawed fingers, jaw distended too wide, sunken eyes",

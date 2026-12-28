@@ -135,7 +135,7 @@ export const RACE_FORMS_FR: Record<string, Inflected> = {
   "Guerriers du Chaos": { def: "le Guerrier du Chaos", bare: "Guerrier du Chaos", de: "du Guerrier du Chaos", one: "un Guerrier du Chaos", all: "tous les Guerriers du Chaos", upto: "jusqu'à {n} Guerriers du Chaos" },
 };
 
-// Factions : l'id embarque DÉJÀ l'article (« Les Sylvains », « L'Empire de Jade »),
+// Factions : l'id embarque DÉJÀ l'article (« Les Sylvains », « La Dynastie du Lotus »),
 // donc `def` serait une redite de getFactionName — seul le complément manque.
 export const FACTION_FORMS_FR: Record<string, string> = {
   "Les Mille Tunnels": "des Mille Tunnels",
@@ -147,9 +147,9 @@ export const FACTION_FORMS_FR: Record<string, string> = {
   "Les Gardiens de la Montagne": "des Gardiens de la Montagne",
   "La Forge Ardente": "de la Forge Ardente",
   "Les Sentinelles d'Airain": "des Sentinelles d'Airain",
-  "La Guilde des Ingénieurs": "de la Guilde des Ingénieurs",
+  "Les Inventeurs du Sous-Monde": "des Inventeurs du Sous-Monde",
   "Les Hordes des Steppes": "des Hordes des Steppes",
-  "L'Empire de Jade": "de l'Empire de Jade",
+  "La Dynastie du Lotus": "de la Dynastie du Lotus",
   "Les Lames de l'Ombre": "des Lames de l'Ombre",
   "Les Défenseurs d'Ivoire": "des Défenseurs d'Ivoire",
   "Les Enfants du Soleil": "des Enfants du Soleil",

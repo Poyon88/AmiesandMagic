@@ -137,7 +137,7 @@ describe("structure des factions — une faction par race « peuple »", () => {
   it("expose exactement les quatre factions voulues", () => {
     expect(getAllFactionNames("Nains").sort()).toEqual([
       "La Forge Ardente",
-      "La Guilde des Ingénieurs",
+      "Les Inventeurs du Sous-Monde",
       "Les Mille Tunnels",
       "Les Premiers Géants",
     ]);
@@ -151,7 +151,7 @@ describe("structure des factions — une faction par race « peuple »", () => {
 
   it("donne à chaque race « peuple » sa faction unique", () => {
     expect(getFactionNamesForRace("Nains", "Nains")).toEqual(["La Forge Ardente"]);
-    expect(getFactionNamesForRace("Nains", "Gnomes")).toEqual(["La Guilde des Ingénieurs"]);
+    expect(getFactionNamesForRace("Nains", "Gnomes")).toEqual(["Les Inventeurs du Sous-Monde"]);
     expect(getFactionNamesForRace("Nains", "Kobolds")).toEqual(["Les Mille Tunnels"]);
     expect(getFactionNamesForRace("Nains", "Géants")).toEqual(["Les Premiers Géants"]);
   });

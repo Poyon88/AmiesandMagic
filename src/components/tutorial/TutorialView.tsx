@@ -682,12 +682,12 @@ const FACTION_BLURBS: Record<string, string> = {
   "La Combe Verte": "Hobbits et Hommes-Arbres : loyauté, bénédictions et une ténacité qui use l'adversaire.",
   // Les Armées des Montagnes
   "La Forge Ardente": "Le feu du métal : combustion, fureur et ripostes qui punissent chaque coup reçu.",
-  "La Guilde des Ingénieurs": "Machines et gnomes : convocations, catalyse et pioche pour bâtir sa position.",
+  "Les Inventeurs du Sous-Monde": "Machines et gnomes : convocations, catalyse et pioche pour bâtir sa position.",
   "Les Mille Tunnels": "Les kobolds en nombre : rassemblement, solidarité, la force du groupe.",
   "Les Premiers Géants": "Le mur des cimes : provocation, armure et résistance — presque rien ne passe.",
   // L'Empire du Milieu
   "Les Hordes des Steppes": "Cavalerie rapide : double attaque, traque et raids qui frappent avant l'installation.",
-  "L'Empire de Jade": "Discipline et contrôle : tactique, divination, contresorts et commandement — sous le présage du qilin.",
+  "La Dynastie du Lotus": "Discipline et contrôle : tactique, divination, contresorts et commandement — sous le présage du qilin.",
   "Les Lames de l'Ombre": "Assassins — ninjas, tengu et oni : ombre et invisibilité jusqu'au premier coup, mortel.",
   "Les Défenseurs d'Ivoire": "Éléphants de guerre : piétinement, armure et provocation, l'avance inarrêtable.",
   // Les Royaumes du Soleil

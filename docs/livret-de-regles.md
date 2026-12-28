@@ -1298,8 +1298,8 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 ## 13. Alliances, factions et races
 
 - **L'Alliance Céleste** (bon) — races : Elfes, Fées, Aigles Géants, Hobbits, Hommes-Arbres, Farfadets, Korrigans, Faunes, Dryades — factions : Les Sylvains, Les Elfes de Lumière, La Forêt d'Émeraude, La Combe Verte
-- **Les Armées des Montagnes** (bon) — races : Nains, Golems, Gnomes, Machines, Kobolds, Géants, Mammouths — factions : La Forge Ardente, La Guilde des Ingénieurs, Les Mille Tunnels, Les Premiers Géants
-- **L'Empire du Milieu** (neutre) — races : Humains, Nagas, Tengu, Oni, Qilins — factions : Les Hordes des Steppes, L'Empire de Jade, Les Lames de l'Ombre, Les Défenseurs d'Ivoire
+- **Les Armées des Montagnes** (bon) — races : Nains, Golems, Gnomes, Machines, Kobolds, Géants, Mammouths — factions : La Forge Ardente, Les Inventeurs du Sous-Monde, Les Mille Tunnels, Les Premiers Géants
+- **L'Empire du Milieu** (neutre) — races : Humains, Nagas, Tengu, Oni, Qilins — factions : Les Hordes des Steppes, La Dynastie du Lotus, Les Lames de l'Ombre, Les Défenseurs d'Ivoire
 - **Les Royaumes du Soleil** (neutre) — races : Humains, Esprits — factions : Les Enfants du Soleil, Les Seigneurs des Dunes, Le Royaume des Masques, Les Fils du Volcan
 - **Les Royaumes Libres** (neutre) — races : Humains, Griffons, Faucons, Pégases, Sphinx, Yétis — factions : Le Royaume du Nord, L'Ordre de l'Aube, Les Guerrières du Vent, La Sublime Porte
 - **La Meute** (neutre) — races : Hommes-Loups, Hommes-Ours, Hommes-Félins, Centaures, Mimis, Hommes-Chiens, Hommes-Renards, Hommes-Cerfs, Hommes-Singes, Hommes-Poissons, Hommes-Oiseaux, Insectes — factions : Les Seigneurs Fauves, Les Enfants de la Lune, Le Pacte des Griffes, La Harde Sauvage, La Forêt Enchantée

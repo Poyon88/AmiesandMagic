@@ -80,7 +80,7 @@ describe("refonte alliances & factions", () => {
   it("accepte les nouvelles factions des alliances refondues", () => {
     expect(validateAllianceFaction("Elfes", "La Combe Verte").ok).toBe(true);
     expect(validateAllianceFaction("Elfes Noirs", "Les Cohortes Sanglantes").ok).toBe(true);
-    expect(validateAllianceFaction("Nains", "La Guilde des Ingénieurs").ok).toBe(true);
+    expect(validateAllianceFaction("Nains", "Les Inventeurs du Sous-Monde").ok).toBe(true);
   });
 
   it("La Forêt Enchantée (faction des Mimis) est valide, son ancien nom ne l'est plus", () => {

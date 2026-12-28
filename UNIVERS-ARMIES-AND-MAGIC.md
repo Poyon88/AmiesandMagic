@@ -10,10 +10,10 @@
 >
 > **✅ Toutes les alliances sont finalisées :**
 > - **Royaumes Libres** (code `Humains`) → Le Royaume du Nord, L'Ordre de l'Aube, Les Guerrières du Vent, La Sublime Porte
-> - **Empire du Milieu** (code `EmpireDuMilieu`) → Les Hordes des Steppes, L'Empire de Jade, Les Lames de l'Ombre, Les Défenseurs d'Ivoire
+> - **Empire du Milieu** (code `EmpireDuMilieu`) → Les Hordes des Steppes, La Dynastie du Lotus, Les Lames de l'Ombre, Les Défenseurs d'Ivoire
 > - **Royaumes du Soleil** (code `RoyaumesDuSoleil`) → Les Enfants du Soleil, Les Seigneurs des Dunes, Le Royaume des Masques, Les Fils du Volcan
 > - **Elfes / L'Alliance Céleste** → Les Sylvains, Les Elfes de Lumière, La Forêt d'Émeraude, **La Combe Verte** (l'alliance Hobbits est absorbée ici) ; Aigles Géants = race libre
-> - **Nains / La Confrérie de la Forge** → Les Gardiens de la Montagne, La Forge Ardente, Les Sentinelles d'Airain (Golems), **La Guilde des Ingénieurs** (Gnomes — nouvelle race). *Les Marteaux des Collines sont dissous (2 factions nains max).*
+> - **Nains / La Confrérie de la Forge** → Les Gardiens de la Montagne, La Forge Ardente, Les Sentinelles d'Airain (Golems), **Les Inventeurs du Sous-Monde** (Gnomes — nouvelle race). *Les Marteaux des Collines sont dissous (2 factions nains max).*
 > - **Hommes-Bêtes / La Meute** → Les Seigneurs Fauves, Les Enfants de la Lune, Le Pacte des Griffes, La Harde Sauvage, **La Forêt Enchantée** (Mimis)
 > - **Les Légions du Chaos** (ex-Elfes Noirs, **absorbe l'alliance Orcs**) → Les Cohortes Sanglantes (Orcs/Gobelins/Trolls/Wargs), Les Princes des Abîmes (Démons), La Forêt Maudite (Elfes Corrompus + Araignées), La Garde Damnée (Guerriers du Chaos — nouvelle race)
 > - **Morts-Vivants / La Nécropole** → Les Rangs Silencieux, Le Voile Hurlant, La Cour Écarlate, Le Cénacle Nécromant
@@ -81,7 +81,7 @@ Chaque alliance a un **nom de code interne** (utilisé en base et dans le moteur
 
 ### 3.2 ⚒️ Nains — « La Confrérie de la Forge » — *Bon*
 - **Races** : Nains · Golems · **Gnomes**
-- **Factions** : Les Gardiens de la Montagne, La Forge Ardente (Nains) · Les Sentinelles d'Airain (Golems) · **La Guilde des Ingénieurs** (Gnomes) — profils distincts en §5.4. *Les Marteaux des Collines sont dissous (limite de 2 factions nains).*
+- **Factions** : Les Gardiens de la Montagne, La Forge Ardente (Nains) · Les Sentinelles d'Airain (Golems) · **Les Inventeurs du Sous-Monde** (Gnomes) — profils distincts en §5.4. *Les Marteaux des Collines sont dissous (limite de 2 factions nains).*
 - **Philosophie** : Solides et résistants. Défense et ténacité avant tout. Poids stats alliance (ombrelle) : ATK faible, défense très élevée (0.85 / 1.40).
 - **Pouvoirs privilégiés (ombrelle)** : Armure (0.70), Résistance X (0.65), Bouclier (0.50), Riposte X (0.50), Ancré (0.45), Provocation (0.40), Bravoure (0.40), Catalyse (0.40), Tactique X (0.25).
 - **Pouvoirs interdits** : Vol, Invisible, Esquive, Ombre, Traque, Pillage X.
@@ -95,7 +95,7 @@ Chaque alliance a un **nom de code interne** (utilisé en base et dans le moteur
 
 ### 3.4 🏯 Empire du Milieu — code interne `EmpireDuMilieu` — *Neutre* *(nouvelle)*
 - **Races** : Humains · **Nagas** · **Tengu** · **Oni** · **Qilins** *(nouvelles races — profils en §4)*
-- **Factions** : **Les Hordes des Steppes** (Mongols), **L'Empire de Jade** (Chine antique), **Les Lames de l'Ombre** (Japon féodal — samouraïs & ninjas), **Les Défenseurs d'Ivoire** (Khmer/Angkor — éléphants de guerre) — profils distincts en §5.2. Les quatre factions restent ouverts aux **Humains** ; les **Nagas** n'ouvrent que **Les Défenseurs d'Ivoire**, qui devient le second faction du jeu à héberger deux races ; les **Tengu** et les **Oni** (yōkai du Japon féodal) n'ouvrent que **Les Lames de l'Ombre**, qui passe à trois races ; les **Qilins** (la licorne céleste de la Chine antique) n'ouvrent que **L'Empire de Jade**. L'alliance n'a donc plus de faction transversal (`appliesTo: "all"`) : sans race choisie, le sélecteur de faction reste vide.
+- **Factions** : **Les Hordes des Steppes** (Mongols), **La Dynastie du Lotus** (Chine antique), **Les Lames de l'Ombre** (Japon féodal — samouraïs & ninjas), **Les Défenseurs d'Ivoire** (Khmer/Angkor — éléphants de guerre) — profils distincts en §5.2. Les quatre factions restent ouverts aux **Humains** ; les **Nagas** n'ouvrent que **Les Défenseurs d'Ivoire**, qui devient le second faction du jeu à héberger deux races ; les **Tengu** et les **Oni** (yōkai du Japon féodal) n'ouvrent que **Les Lames de l'Ombre**, qui passe à trois races ; les **Qilins** (la licorne céleste de la Chine antique) n'ouvrent que **La Dynastie du Lotus**. L'alliance n'a donc plus de faction transversal (`appliesTo: "all"`) : sans race choisie, le sélecteur de faction reste vide.
 
 > **Le Socle du Monde** (2026-08-28) : trois races de terre — **Cristallins**, **Troglodytes**, **Bêtes Chtoniennes** — sur exactement le même arbitrage que l'Eau, et pour la même raison : la faction héberge « Élémentaire », donc il ne peut pas céder ses `statWeights`. Les trois partagent son corps **0.85/1.50** — le plus défensif du jeu — et se séparent aux pouvoirs. Le **Troglodyte** est la seule race du jeu à jouer **Creuser X**, qui lit le *dessous* du deck. Le groupe transversal ayant déjà été scindé pour l'Eau, ce lot n'a eu qu'à ajouter trois rattachements.
 
@@ -188,7 +188,7 @@ Certaines alliances différencient leurs races par un profil de pouvoirs propre 
 | Légions du Chaos | **Bêtes Abyssales** *(Princes des Abîmes)* | *corps de la faction (1.35 / 0.80)* | Piétinement (0.60), Dévoration X (0.50), Régénération X (0.45), Résistance X (0.40), Instinct de meute X (0.40), Dégâts doublés (0.35) — ni Vol ni Esquive |
 | Légions du Chaos | **Araignées Géantes** | 1.10 / 0.90 | Poison (0.75), Esquive (0.50), Invisible (0.45) |
 | Empire du Milieu | **Nagas** | *corps de la faction (1.15 / 1.15)* | Contresort (0.55), Régénération (0.55), Esquive (0.50), Divination (0.50), Canalisation (0.45), Augure (0.40), Liaison de vie (0.35), Prescience X (0.30) |
-| Empire du Milieu | **Qilins** *(Empire de Jade)* | *corps de la faction (0.90 / 1.20)* | Bénédiction (0.60), Pureté +X/+Y (0.55), Bouclier (0.50), Présage (0.45), Transcendance (0.40), Souffle de feu X (0.35), Afflux X (0.30) |
+| Empire du Milieu | **Qilins** *(Dynastie du Lotus)* | *corps de la faction (0.90 / 1.20)* | Bénédiction (0.60), Pureté +X/+Y (0.55), Bouclier (0.50), Présage (0.45), Transcendance (0.40), Souffle de feu X (0.35), Afflux X (0.30) |
 | Empire du Milieu | **Tengu** *(Lames de l'Ombre)* | *corps de la faction (1.20 / 0.80)* | **Vol garanti**, Tactique X (0.55), Riposte X (0.45), Tempête X (0.40), Permutation (0.40), Mimique (0.35) |
 | Empire du Milieu | **Oni** *(Lames de l'Ombre)* | *corps de la faction (1.20 / 0.80)* | Terreur (0.60), Fureur (0.55), Piétinement (0.50), Persécution X (0.40), Régénération X (0.35), Carnage X (0.30) |
 | Nécropole | **Ghoules** *(Rangs Silencieux)* | *corps de la faction (1.00 / 0.90)* | Double Attaque (0.55), Paralysie (0.50), Dévoration X (0.45), Fureur (0.45), Traque (0.40), Persécution X (0.35), Carnage X (0.30) |
@@ -269,7 +269,7 @@ Certaines alliances différencient leurs races par un profil de pouvoirs propre 
 | Faction | Inspiration | Style | Identité | Pouvoirs signature |
 |---|---|---|---|---|
 | 🐎 **Les Hordes des Steppes** | Mongols | 1.15/0.90 | Harcèlement mobile | Double Attaque (0.55), Traque (0.55), Raid (0.50), Première Frappe (0.45), Persécution X (0.40), Pillage X (0.35) |
-| 🐉 **L'Empire de Jade** | Chine antique (+ qilins) | 0.90/1.20 | Contrôle et stratégie | Tactique X (0.55), Divination (0.50), Contresort (0.45), Provocation (0.45), Commandement (0.40), Convocation X (0.40), Augure (0.35) |
+| 🐉 **La Dynastie du Lotus** | Chine antique (+ qilins) | 0.90/1.20 | Contrôle et stratégie | Tactique X (0.55), Divination (0.50), Contresort (0.45), Provocation (0.45), Commandement (0.40), Convocation X (0.40), Augure (0.35) |
 | 🥷 **Les Lames de l'Ombre** | Japon (samouraïs/ninjas, tengu, oni) | 1.20/0.80 | Tempo furtif, remontée | Ombre (0.60), Invisible (0.55), Traque (0.55), Esquive (0.50), Double Attaque (0.45), Première Frappe (0.45), Précision (0.40), Remontée (0.35) |
 | 🐘 **Les Défenseurs d'Ivoire** *(Humains + Nagas)* | Khmer / Angkor | 1.15/1.15 | Colosses tank-trample | Piétinement (0.60), Provocation (0.55), Armure (0.50), Résistance X (0.50), Bravoure (0.40), Riposte X (0.40), Commandement (0.35), Indestructible (0.25) |
 
@@ -300,7 +300,7 @@ Certaines alliances différencient leurs races par un profil de pouvoirs propre 
 | ⛰️ **Les Gardiens de la Montagne** | Nains | 0.85/1.45 | Forteresse, contre-attaque | Armure (0.65), Résistance X (0.60), Provocation (0.55), Bouclier (0.50), Ancré (0.45), Riposte X (0.45) |
 | 🌋 **La Forge Ardente** | Nains | 1.15/1.05 | Forgerons du magma, agression | Combustion (0.50), Fureur (0.45), Riposte X (0.40), Catalyse (0.40), Bravoure (0.35) |
 | 🗿 **Les Sentinelles d'Airain** | Golems | 0.90/1.60 | Colosses inébranlables | Ancré (0.80), Armure (0.75), Provocation (0.60), Résistance X (0.50), Riposte X (0.45), Indestructible (0.35) |
-| ⚙️ **La Guilde des Ingénieurs** | Gnomes | 0.80/1.00 | Ingénieurs, machines et astuce | Convocation X (0.55 — tokens mécaniques), Catalyse (0.50), Divination (0.45), Tactique X (0.40), Inspiration X (0.40), Contresort (0.35), Riposte X (0.30) |
+| ⚙️ **Les Inventeurs du Sous-Monde** | Gnomes | 0.80/1.00 | Ingénieurs, machines et astuce | Convocation X (0.55 — tokens mécaniques), Catalyse (0.50), Divination (0.45), Tactique X (0.40), Inspiration X (0.40), Contresort (0.35), Riposte X (0.30) |
 
 > **Les Marteaux des Collines** sont dissous (limite de 2 factions nains) : leurs cartes migrent vers les Gardiens de la Montagne ou la Forge Ardente selon leur profil. Les Gnomes gagnent par les machines (tokens) et l'avantage de cartes, pas par le combat direct.
 
@@ -535,9 +535,9 @@ Les pouvoirs héroïques réutilisent le registre de capacités unifié (`abilit
 | Alliance | Alignement | Identité en une phrase | Factions |
 |---|---|---|---|
 | 🌿 Elfes (Alliance Céleste) | Bon | Bon peuple des bois : elfes, fées, hobbits | Sylvains, Elfes de Lumière, Forêt d'Émeraude, Hobbits |
-| ⚒️ Nains | Bon | Mur défensif, forge et ingénierie | Gardiens de la Montagne, Forge Ardente, Sentinelles d'Airain, Guilde des Ingénieurs |
+| ⚒️ Nains | Bon | Mur défensif, forge et ingénierie | Gardiens de la Montagne, Forge Ardente, Sentinelles d'Airain, Inventeurs du Sous-Monde |
 | ⚔️ Royaumes Libres | Neutre | Le vieux continent, honneur et champions | Royaume du Nord, Ordre de l'Aube, Guerrières du Vent, Sublime Porte |
-| 🏯 Empire du Milieu | Neutre | Stratégie, contrôle et furtivité | Hordes des Steppes, Empire de Jade, Lames de l'Ombre, Défenseurs d'Ivoire |
+| 🏯 Empire du Milieu | Neutre | Stratégie, contrôle et furtivité | Hordes des Steppes, Dynastie du Lotus, Lames de l'Ombre, Défenseurs d'Ivoire |
 | ☀️ Royaumes du Soleil | Neutre | Soleil, désert et esprits | Enfants du Soleil, Seigneurs des Dunes, Royaume des Masques, Fils du Volcan |
 | 🐺 Hommes-Bêtes | Neutre | Agression sauvage et bestiaire | Seigneurs Fauves, Enfants de la Lune, Pacte des Griffes, Harde Sauvage, La Forêt Enchantée |
 | 🌀 Élémentaires | Neutre | 4 styles selon l'élément | La Colère des Flammes, Le Socle du Monde, La Vague Sans Fin, Le Souffle des Cimes |
@@ -556,7 +556,7 @@ Les pouvoirs héroïques réutilisent le registre de capacités unifié (`abilit
 5. **Pouvoirs interdits** : assouplir `Elfes` (autoriser Ancré/Provocation) et **Légions du Chaos** (autoriser Provocation et Régénération ; liste finale des interdits : Loyauté, Commandement, Bouclier, Bénédiction, Bravoure).
 6. **Alignements** : Elfes/Nains = Bon ; 3 alliances humaines + Hommes-Bêtes + Élémentaires = Neutre ; Morts-Vivants + Légions du Chaos = Maléfique.
 7. **Mode Amical & déblocage** : gérer les **factions bonus cachés** — déblocables par tournois/défis, autorisés en amical, interdits en tournoi. *(Chantier jamais entamé ; son unique candidat, ex-« Les Mignons », est devenu la faction normal La Forêt Enchantée le 2026-07-24.)*
-8. **Migration de données** : réattribuer les cartes des ex-factions (Nordiques→Le Royaume du Nord, Templiers→L'Ordre de l'Aube, Amazones→Les Guerrières du Vent, **Orientaux→Les Lames de l'Ombre**, Incas→Les Enfants du Soleil, Touaregs→Les Seigneurs des Dunes ; Elfes des Mers→Les Sylvains ; **Marteaux des Collines→Gardiens de la Montagne ou Forge Ardente selon profil** ; **toutes les cartes de l'ex-alliance Orcs→Les Cohortes Sanglantes** ; anciennes cartes Elfes Noirs→La Forêt Maudite ou nouvelle faction selon race ; anciennes factions hommes-bêtes vers leurs nouvelles factions) et créer les cartes des nouvelles factions (Guilde des Ingénieurs, Garde Damnée, les 4 factions de la Nécropole).
+8. **Migration de données** : réattribuer les cartes des ex-factions (Nordiques→Le Royaume du Nord, Templiers→L'Ordre de l'Aube, Amazones→Les Guerrières du Vent, **Orientaux→Les Lames de l'Ombre**, Incas→Les Enfants du Soleil, Touaregs→Les Seigneurs des Dunes ; Elfes des Mers→Les Sylvains ; **Marteaux des Collines→Gardiens de la Montagne ou Forge Ardente selon profil** ; **toutes les cartes de l'ex-alliance Orcs→Les Cohortes Sanglantes** ; anciennes cartes Elfes Noirs→La Forêt Maudite ou nouvelle faction selon race ; anciennes factions hommes-bêtes vers leurs nouvelles factions) et créer les cartes des nouvelles factions (Inventeurs du Sous-Monde, Garde Damnée, les 4 factions de la Nécropole).
 
 ---
 

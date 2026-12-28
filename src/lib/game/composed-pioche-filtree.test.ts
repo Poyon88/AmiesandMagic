@@ -41,7 +41,7 @@ describe("Piocher filtré", () => {
     const s = mkState();
     s.players[0].deck = [carte("A")];
     const pv = s.players[0].hero.hp;
-    const r = piocher(s, 2, { faction: "La Guilde des Ingénieurs" });
+    const r = piocher(s, 2, { faction: "Les Inventeurs du Sous-Monde" });
     expect(main(r)).toEqual([]);
     expect(r.players[0].hero.hp).toBe(pv);
     expect(deck(r)).toEqual(["A"]);

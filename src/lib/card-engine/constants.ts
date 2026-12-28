@@ -338,7 +338,7 @@ export const ALLIANCES: Record<string, {
     // factions de l'alliance — même mécanisme que les Aigles Géants chez les Elfes.
     factions: [
       { names: ["La Forge Ardente"], appliesTo: "Nains" },
-      { names: ["La Guilde des Ingénieurs"], appliesTo: "Gnomes" },
+      { names: ["Les Inventeurs du Sous-Monde"], appliesTo: "Gnomes" },
       { names: ["Les Mille Tunnels"], appliesTo: "Kobolds" },
       { names: ["Les Premiers Géants"], appliesTo: "Géants" },
       // Mammouths : SECONDE race de la faction des Géants, et non une race libre.
@@ -394,7 +394,7 @@ export const ALLIANCES: Record<string, {
       // donc ses propres poids ; les mots-clés de la faction, eux, s'appliquent aux
       // deux (c'est là que vit l'identité commune de la faction).
       "Les Premiers Géants": { likelyKeywords: { "Provocation": 0.65, "Résistance X": 0.60, "Armure": 0.55, "Ancré": 0.45, "Indestructible": 0.40, "Terreur X": 0.35 } },
-      "La Guilde des Ingénieurs": { statWeights: { atk: 0.80, def: 1.00 }, likelyKeywords: { "Convocation X": 0.55, "Catalyse": 0.50, "Divination": 0.45, "Tactique X": 0.40, "Inspiration X": 0.40, "Contresort X": 0.35, "Riposte X": 0.30 } },
+      "Les Inventeurs du Sous-Monde": { statWeights: { atk: 0.80, def: 1.00 }, likelyKeywords: { "Convocation X": 0.55, "Catalyse": 0.50, "Divination": 0.45, "Tactique X": 0.40, "Inspiration X": 0.40, "Contresort X": 0.35, "Riposte X": 0.30 } },
     },
   },
   EmpireDuMilieu: {
@@ -412,15 +412,15 @@ export const ALLIANCES: Record<string, {
     // dans les Royaumes du Soleil : sans race choisie, le sélecteur de faction de
     // cette alliance reste vide jusqu'à ce qu'on en désigne une.
     factions: [
-      { names: ["Les Hordes des Steppes", "L'Empire de Jade", "Les Lames de l'Ombre", "Les Défenseurs d'Ivoire"], appliesTo: "Humains" },
+      { names: ["Les Hordes des Steppes", "La Dynastie du Lotus", "Les Lames de l'Ombre", "Les Défenseurs d'Ivoire"], appliesTo: "Humains" },
       { names: ["Les Défenseurs d'Ivoire"], appliesTo: "Nagas" },
       // Yōkai du Japon féodal : chacun n'ouvre que Les Lames de l'Ombre. Un
       // groupe PAR race, comme pour les Nagas — c'est ce qui tient fermés les
       // trois autres factions.
       { names: ["Les Lames de l'Ombre"], appliesTo: "Tengu" },
       { names: ["Les Lames de l'Ombre"], appliesTo: "Oni" },
-      // La licorne céleste de la Chine antique : n'ouvre que L'Empire de Jade.
-      { names: ["L'Empire de Jade"], appliesTo: "Qilins" },
+      // La licorne céleste de la Chine antique : n'ouvre que La Dynastie du Lotus.
+      { names: ["La Dynastie du Lotus"], appliesTo: "Qilins" },
     ],
     statWeights: { atk: 0.95, def: 1.10 },
     guaranteedKeywords: [],
@@ -480,7 +480,7 @@ export const ALLIANCES: Record<string, {
       //    (Piétinement), grandit de chaque combat auquel il survit (Gloire),
       //    s'acharne (Persécution X), se referme (Régénération X) et ravage en
       //    tombant (Carnage X). Rien de furtif : c'est le contrepoint de la faction.
-      // QILINS — la bête de bon augure de L'Empire de Jade, qui passe de une à
+      // QILINS — la bête de bon augure de La Dynastie du Lotus, qui passe de une à
       // deux races. Même arbitrage, même raison : la faction GARDE son corps
       // (0.90/1.20, le plus défensif de l'alliance — il sied à une créature qui
       // ne foule ni l'herbe ni l'insecte) et la race n'en déclare aucun.
@@ -506,7 +506,7 @@ export const ALLIANCES: Record<string, {
       "Les Hordes des Steppes": { statWeights: { atk: 1.15, def: 0.90 }, likelyKeywords: { "Double Attaque": 0.55, "Traque": 0.55, "Raid": 0.50, "Première Frappe": 0.45, "Persécution X": 0.40, "Pillage X": 0.35 } },
       // GARDE ses statWeights alors qu'il héberge deux races (Humains, Qilins)
       // — voir le profil des Qilins plus haut.
-      "L'Empire de Jade": { statWeights: { atk: 0.90, def: 1.20 }, likelyKeywords: { "Tactique X": 0.55, "Divination": 0.50, "Contresort X": 0.45, "Provocation": 0.45, "Commandement X": 0.40, "Convocation X": 0.40, "Augure": 0.35 } },
+      "La Dynastie du Lotus": { statWeights: { atk: 0.90, def: 1.20 }, likelyKeywords: { "Tactique X": 0.55, "Divination": 0.50, "Contresort X": 0.45, "Provocation": 0.45, "Commandement X": 0.40, "Convocation X": 0.40, "Augure": 0.35 } },
       // GARDE ses statWeights alors qu'il héberge trois races (Humains, Tengu,
       // Oni) — voir le profil des deux yōkai plus haut.
       "Les Lames de l'Ombre": { statWeights: { atk: 1.20, def: 0.80 }, likelyKeywords: { "Ombre": 0.60, "Invisible": 0.55, "Traque": 0.55, "Esquive": 0.50, "Double Attaque": 0.45, "Première Frappe": 0.45, "Précision": 0.40, "Remontée X": 0.35 } },

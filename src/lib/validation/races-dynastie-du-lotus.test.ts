@@ -1,4 +1,4 @@
-// Race « Qilins », ajoutée à **L'Empire de Jade** (alliance `EmpireDuMilieu`) le
+// Race « Qilins », ajoutée à **La Dynastie du Lotus** (alliance `EmpireDuMilieu`) le
 // 2026-09-20 — la faction passe de une à deux races.
 //
 // Quatrième application, le même jour, de l'arbitrage des Nagas : « Humains »
@@ -17,7 +17,7 @@ import { generateCardStats } from "@/lib/card-engine/generator";
 import { RACE_FORMS_FR } from "@/lib/card-engine/race-forms";
 import { validateRace } from "./alliance-faction";
 
-const FACTION = "L'Empire de Jade";
+const FACTION = "La Dynastie du Lotus";
 
 const def = () => ALLIANCES["EmpireDuMilieu"];
 const faction = () => def().factionProfiles?.[FACTION] ?? {};
@@ -30,7 +30,7 @@ describe("rattachement", () => {
     expect(getAllianceForRace("Qilins")).toBe("EmpireDuMilieu");
   });
 
-  it("n'ouvre QUE L'Empire de Jade", () => {
+  it("n'ouvre QUE La Dynastie du Lotus", () => {
     expect(getFactionNamesForRace("EmpireDuMilieu", "Qilins")).toEqual([FACTION]);
   });
 

@@ -37,7 +37,7 @@ describe("alliances", () => {
   it("factions déclarés de la race, toutes alliances", () => {
     const h = factionsPourRace("Humains");
     expect(h).toContain("L'Ordre de l'Aube");
-    expect(h).toContain("L'Empire de Jade");
+    expect(h).toContain("La Dynastie du Lotus");
     expect(factionsPourRace("Nains")).toEqual(["La Forge Ardente"]);
     expect(tousLesFactions()).toContain("La Cour Écarlate");
   });

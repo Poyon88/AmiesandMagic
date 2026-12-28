@@ -41,6 +41,8 @@ const IDS: Record<string, string> = {
   // Factions rebaptisées le 2026-12-28, après le temps B.
   ["Les Hauts-" + "Elfes"]: "Les Elfes de Lumière",
   ["La Garde " + "Noire"]: "La Garde Damnée",
+  ["L'Empire de " + "Jade"]: "La Dynastie du Lotus",
+  ["La Guilde des " + "Ingénieurs"]: "Les Inventeurs du Sous-Monde",
 };
 
 function casse(modele: string, mot: string): string {
