@@ -43,7 +43,7 @@
     "35": {
       "name": "Balinor",
       "power_name": "Allegiance",
-      "power_description": "Friendly units of the same faction get +1/+1"
+      "power_description": "Units of the same alliance get +1/+1"
     },
     "36": {
       "name": "Primordis",
@@ -93,7 +93,7 @@
     "46": {
       "name": "Ragnar Moonhowler",
       "power_name": "Command",
-      "power_description": "Friendly units of the \"The Pack\" faction in play get +1/+1"
+      "power_description": "Units in play from the \"The Pack\" alliance get +1/+1"
     },
     "47": {
       "name": "Arjun Fireclaw",
@@ -113,7 +113,7 @@
     "50": {
       "name": "Noham the Negotiator",
       "power_name": "Favorable Deal",
-      "power_description": "Choose a card from 3 random commons with cost ≤ 4 from factions of the same alignment as this card to add to your hand."
+      "power_description": "Choose a card from 3 random commons with cost ≤ 4 from alliances of the same alignment as this card, to add to your hand."
     },
     "51": {
       "name": "Vaelkor, Master of the Abyss",
@@ -163,7 +163,7 @@
     "61": {
       "name": "Asteria, First of the Horsewomen",
       "power_name": "Sisters in Arms",
-      "power_description": "Reveal 3 cards from the Free Kingdoms faction of the Wind Maidens clan and keep one in your hand."
+      "power_description": "Reveals 3 cards from the Free Kingdoms alliance of the Wind Warriors faction and keeps one in hand."
     },
     "62": {
       "name": "Godfrey, Champion of the Unconquered Sun",
@@ -280,7 +280,7 @@
     "35": {
       "name": "Balinor",
       "power_name": "Lealtad",
-      "power_description": "Las unidades de la misma facción obtienen +1/+1"
+      "power_description": "Las unidades de la misma alianza obtienen +1/+1"
     },
     "36": {
       "name": "Primordis",
@@ -330,7 +330,7 @@
     "46": {
       "name": "Ragnar Aullaluna",
       "power_name": "Mando",
-      "power_description": "Las unidades de la facción «La Jauría» en juego obtienen +1/+1"
+      "power_description": "Las unidades de la alianza \"La Manada\" en juego obtienen +1/+1"
     },
     "47": {
       "name": "Arjun Garra de Fuego",
@@ -350,7 +350,7 @@
     "50": {
       "name": "Noham el Negociador",
       "power_name": "Trato Favorable",
-      "power_description": "Elige una carta entre 3 cartas comunes aleatorias de coste ≤ 4 pertenecientes a facciones del mismo alineamiento que esta carta, para añadir a tu mano."
+      "power_description": "Elige una carta entre 3 comunes aleatorias de coste ≤ 4 de las alianzas del mismo alineamiento que esta carta, para añadirla a tu mano."
     },
     "51": {
       "name": "Vaelkor, Señor de los Abismos",
@@ -400,7 +400,7 @@
     "61": {
       "name": "Asteria, Primera de las Jinetes",
       "power_name": "Hermanas de batalla",
-      "power_description": "Revela 3 cartas de la facción Los Reinos Libres del clan Las Guerreras del Viento y conserva una en la mano."
+      "power_description": "Revela 3 cartas de la alianza Los Reinos Libres de la facción Las Guerreras del Viento y conserva una en tu mano."
     },
     "62": {
       "name": "Godofredo, Campeón del Sol Invicto",
@@ -517,7 +517,7 @@
     "35": {
       "name": "Balinor",
       "power_name": "Gefolgschaft",
-      "power_description": "Einheiten derselben Fraktion erhalten +1/+1"
+      "power_description": "Einheiten desselben Bündnisses erhalten +1/+1"
     },
     "36": {
       "name": "Primordis",
@@ -567,7 +567,7 @@
     "46": {
       "name": "Ragnar Mondheulер",
       "power_name": "Befehlsgewalt",
-      "power_description": "Einheiten der Fraktion „Das Rudel\" im Spiel erhalten +1/+1"
+      "power_description": "Einheiten des Bündnisses „Das Rudel“ im Spiel erhalten +1/+1"
     },
     "47": {
       "name": "Arjun Feuerklaue",
@@ -587,7 +587,7 @@
     "50": {
       "name": "Noham der Unterhändler",
       "power_name": "Günstiger Handel",
-      "power_description": "Wähle eine Karte aus 3 zufälligen gewöhnlichen Karten mit Kosten ≤ 4 aus Fraktionen derselben Gesinnung wie diese Karte, um sie auf die Hand zu nehmen."
+      "power_description": "Wähle eine Karte aus 3 zufälligen gewöhnlichen Karten mit Kosten ≤ 4 aus den Bündnissen derselben Gesinnung wie diese Karte und füge sie deiner Hand hinzu."
     },
     "51": {
       "name": "Vaelkor, Herr der Abgründe",
@@ -637,7 +637,7 @@
     "61": {
       "name": "Asteria, Erste der Reiterinnen",
       "power_name": "Schlachtschwestern",
-      "power_description": "Deckt 3 Karten der Fraktion Die Freien Königreiche aus dem Clan Die Kriegerinnen des Windes auf und behält eine davon auf der Hand."
+      "power_description": "Deckt 3 Karten des Bündnisses Die Freien Königreiche der Fraktion Die Windkriegerinnen auf und behält eine davon auf der Hand."
     },
     "62": {
       "name": "Gottfried, Champion der unbesiegten Sonne",
@@ -754,7 +754,7 @@
     "35": {
       "name": "Balinor",
       "power_name": "Alleanza",
-      "power_description": "Le unità della stessa fazione ottengono +1/+1"
+      "power_description": "Le unità della stessa alleanza ottengono +1/+1"
     },
     "36": {
       "name": "Primordis",
@@ -804,7 +804,7 @@
     "46": {
       "name": "Ragnar Urla-Luna",
       "power_name": "Comando",
-      "power_description": "Le unità della fazione \"Il Branco\" in gioco ottengono +1/+1"
+      "power_description": "Le unità dell'alleanza \"Il Branco\" in gioco ottengono +1/+1"
     },
     "47": {
       "name": "Arjun Artiglio-di-Fuoco",
@@ -824,7 +824,7 @@
     "50": {
       "name": "Noham il Negoziatore",
       "power_name": "Affare Vantaggioso",
-      "power_description": "Scegli una carta tra 3 comuni casuali di costo ≤ 4 provenienti dalle fazioni dello stesso allineamento di questa carta, da aggiungere in mano."
+      "power_description": "Scegli una carta tra 3 carte comuni casuali di costo ≤ 4 provenienti dalle alleanze dello stesso allineamento di questa carta, da aggiungere alla tua mano."
     },
     "51": {
       "name": "Vaelkor, Signore degli Abissi",
@@ -874,7 +874,7 @@
     "61": {
       "name": "Asteria, Prima tra le Cavallerizze",
       "power_name": "Sorelle di battaglia",
-      "power_description": "Rivela 3 carte della fazione I Liberi Regni del clan Le Guerriere del Vento e ne tiene una in mano."
+      "power_description": "Rivela 3 carte dell'alleanza I Regni Liberi della fazione Le Guerriere del Vento e ne tiene una in mano."
     },
     "62": {
       "name": "Goffredo, Campione del Sole Invitto",
@@ -991,7 +991,7 @@
     "35": {
       "name": "Balinor",
       "power_name": "Lealdade",
-      "power_description": "As unidades da mesma facção ganham +1/+1"
+      "power_description": "As unidades da mesma aliança recebem +1/+1"
     },
     "36": {
       "name": "Primordis",
@@ -1041,7 +1041,7 @@
     "46": {
       "name": "Ragnar Uiva-Lua",
       "power_name": "Comando",
-      "power_description": "As unidades da facção \"A Alcateia\" em jogo ganham +1/+1"
+      "power_description": "As unidades da aliança \"A Matilha\" em jogo recebem +1/+1"
     },
     "47": {
       "name": "Arjun Garra-de-Fogo",
@@ -1061,7 +1061,7 @@
     "50": {
       "name": "Noham, o Negociador",
       "power_name": "Negócio Favorável",
-      "power_description": "Escolha uma carta entre 3 comuns aleatórias de custo ≤ 4 pertencentes às facções do mesmo alinhamento que esta carta, para adicionar à sua mão."
+      "power_description": "Escolha uma carta entre 3 comuns aleatórias de custo ≤ 4, provenientes das alianças do mesmo alinhamento que esta carta, para adicionar à sua mão."
     },
     "51": {
       "name": "Vaelkor, Senhor dos Abismos",
@@ -1111,7 +1111,7 @@
     "61": {
       "name": "Asteria, Primeira das Cavaleiras",
       "power_name": "Irmãs de batalha",
-      "power_description": "Revela 3 cartas da facção Os Reinos Livres do clã As Guerreiras do Vento e mantém uma na mão."
+      "power_description": "Revela 3 cartas da aliança Os Reinos Livres da facção As Guerreiras do Vento e fica com uma na mão."
     },
     "62": {
       "name": "Godofredo, Campeão do Sol Invicto",
@@ -1228,7 +1228,7 @@
     "35": {
       "name": "バリノア",
       "power_name": "忠誠の誓い",
-      "power_description": "同じ派閥のユニットは+1/+1を得る"
+      "power_description": "同じ同盟のユニットは+1/+1を得る"
     },
     "36": {
       "name": "プリモルディス",
@@ -1278,7 +1278,7 @@
     "46": {
       "name": "ラグナル・月吠え",
       "power_name": "指揮",
-      "power_description": "場にいる「群れ」派閥のユニットは+1/+1を得る"
+      "power_description": "場にいる「群れ」同盟のユニットは+1/+1を得る"
     },
     "47": {
       "name": "アルジュン・炎爪",
@@ -1298,7 +1298,7 @@
     "50": {
       "name": "ノアム、交渉人",
       "power_name": "有利な取引",
-      "power_description": "このカードと同じ属性の派閥から、コスト≤4のランダムなコモンカード3枚の中から1枚選び、手札に加える。"
+      "power_description": "このカードと同じ属性の同盟から、コスト≤4のランダムなコモンカードを3枚の中から1枚選び、手札に加える。"
     },
     "51": {
       "name": "ヴァエルコア、深淵の覇者",
@@ -1348,7 +1348,7 @@
     "61": {
       "name": "アステリア、騎兵の長姉",
       "power_name": "戦場の姉妹",
-      "power_description": "クラン「風の戦姫たち」の派閥「自由王国」のカードを3枚公開し、1枚を手札に加える。"
+      "power_description": "風の戦乙女の陣営「自由王国」同盟のカードを3枚公開し、1枚を手札に加える。"
     },
     "62": {
       "name": "ゴドフロワ、不敗の太陽の勇者",
@@ -1465,7 +1465,7 @@
     "35": {
       "name": "巴利诺尔",
       "power_name": "效忠",
-      "power_description": "相同阵营的单位获得+1/+1"
+      "power_description": "联盟相同的单位获得+1/+1"
     },
     "36": {
       "name": "原初者",
@@ -1515,7 +1515,7 @@
     "46": {
       "name": "拉格纳·嚎月者",
       "power_name": "号令",
-      "power_description": "场上「狼群」阵营的单位获得+1/+1"
+      "power_description": "场上“狼群”联盟的单位获得+1/+1"
     },
     "47": {
       "name": "阿尔君·火爪",
@@ -1535,7 +1535,7 @@
     "50": {
       "name": "诺汉·斡旋者",
       "power_name": "有利交易",
-      "power_description": "从费用≤4的随机3张普通牌中选择一张加入手牌，这些牌来自与本卡同阵营阵营的派系。"
+      "power_description": "从3张随机的、费用≤4的普通牌中选择一张加入手牌,这些牌来自与本牌阵营倾向相同的联盟。"
     },
     "51": {
       "name": "瓦尔科尔·深渊主宰",
@@ -1585,7 +1585,7 @@
     "61": {
       "name": "阿斯忒里亚,骑士之首",
       "power_name": "战斗姐妹",
-      "power_description": "展示3张属于“自由王国”阵营、“风之女武神”氏族的卡牌,并将其中一张留在手牌中。"
+      "power_description": "从“风之女武士”阵营的“自由王国”联盟中展示3张牌,并将其中一张留在手牌中。"
     },
     "62": {
       "name": "戈德弗鲁瓦,不败太阳的勇士",
@@ -1702,7 +1702,7 @@
     "35": {
       "name": "Балинор",
       "power_name": "Верность",
-      "power_description": "Существа той же фракции получают +1/+1"
+      "power_description": "Юниты того же альянса получают +1/+1"
     },
     "36": {
       "name": "Примордис",
@@ -1752,7 +1752,7 @@
     "46": {
       "name": "Рагнар Лунный Вой",
       "power_name": "Командование",
-      "power_description": "Существа фракции «Стая» в игре получают +1/+1"
+      "power_description": "Юниты альянса «Стая», находящиеся в игре, получают +1/+1"
     },
     "47": {
       "name": "Арджун Огненный Гриф",
@@ -1772,7 +1772,7 @@
     "50": {
       "name": "Ноам-переговорщик",
       "power_name": "Выгодная сделка",
-      "power_description": "Выберите одну из 3 случайных обычных карт со стоимостью ≤ 4 из фракций того же мировоззрения, что и эта карта, чтобы добавить её в руку."
+      "power_description": "Выберите одну карту из 3 случайных обычных карт стоимостью ≤ 4 из альянсов того же мировоззрения, что и эта карта, и добавьте её в руку."
     },
     "51": {
       "name": "Ваелкор, Повелитель Бездн",
@@ -1822,7 +1822,7 @@
     "61": {
       "name": "Астерия, Первая из Всадниц",
       "power_name": "Сёстры по оружию",
-      "power_description": "Открывает 3 карты фракции «Свободные королевства» клана «Воительницы ветра» и оставляет одну в руке."
+      "power_description": "Открывает 3 карты альянса «Свободные королевства» фракции «Воительницы ветра» и оставляет одну из них в руке."
     },
     "62": {
       "name": "Годфруа, Защитник Непобеждённого Солнца",
@@ -1939,7 +1939,7 @@
     "35": {
       "name": "بالينور",
       "power_name": "الولاء",
-      "power_description": "تحصل الوحدات من الفصيل نفسه على +1/+1"
+      "power_description": "الوحدات التي تنتمي إلى التحالف نفسه تحصل على +1/+1"
     },
     "36": {
       "name": "بريموردس",
@@ -1989,7 +1989,7 @@
     "46": {
       "name": "راغنار عاوي القمر",
       "power_name": "قيادة",
-      "power_description": "تحصل الوحدات من فصيل «القطيع» الموجودة في اللعب على +1/+1"
+      "power_description": "الوحدات التابعة إلى تحالف \"القطيع\" الموجودة في اللعب تحصل على +1/+1"
     },
     "47": {
       "name": "أرجون مخلب النار",
@@ -2009,7 +2009,7 @@
     "50": {
       "name": "نوهام المفاوض",
       "power_name": "سوق مواتية",
-      "power_description": "اختر بطاقة واحدة من بين 3 بطاقات شائعة عشوائية تكلفتها ≤ 4 من فصائل ذات الميل نفسه لهذه البطاقة، لإضافتها إلى يدك."
+      "power_description": "اختر بطاقة واحدة من بين 3 بطاقات عادية عشوائية تكلفتها ≤ 4، من تحالفات تنتمي إلى التوجّه نفسه الذي تنتمي إليه هذه البطاقة، لإضافتها إلى يدك."
     },
     "51": {
       "name": "فاelkور، سيد الأعماق",
@@ -2059,7 +2059,7 @@
     "61": {
       "name": "أستيريا، أولى الفارسات",
       "power_name": "أخوات المعركة",
-      "power_description": "يكشف 3 بطاقات من فصيل الممالك الحرة التابع لعشيرة محاربات الريح ويُبقي واحدة منها في يدك."
+      "power_description": "اكشف 3 بطاقات من تحالف الممالك الحرة التابع لفصيل محاربات الريح، واحتفظ بواحدة منها في يدك."
     },
     "62": {
       "name": "غودفروا، بطل الشمس التي لا تُقهر",
@@ -2176,7 +2176,7 @@
     "35": {
       "name": "발리노르",
       "power_name": "충성 서약",
-      "power_description": "같은 진영의 유닛이 +1/+1을 받습니다"
+      "power_description": "같은 동맹의 유닛은 +1/+1을 얻습니다."
     },
     "36": {
       "name": "프리모르디스",
@@ -2226,7 +2226,7 @@
     "46": {
       "name": "라그나르 달울음",
       "power_name": "지휘",
-      "power_description": "전장에 있는 \"무리\" 진영의 유닛이 +1/+1을 받습니다"
+      "power_description": "필드에 있는 \"라 믜트(La Meute)\" 동맹 유닛은 +1/+1을 얻습니다."
     },
     "47": {
       "name": "아르준 불꽃그리폰",
@@ -2246,7 +2246,7 @@
     "50": {
       "name": "협상가 노암",
       "power_name": "유리한 거래",
-      "power_description": "이 카드와 같은 성향의 진영들에서 나온 무작위 일반 카드 3장(비용 4 이하) 중 하나를 선택하여 손에 추가합니다."
+      "power_description": "이 카드와 같은 성향의 동맹에서 무작위로 선정된 비용 ≤ 4인 일반 카드 3장 중 1장을 선택하여 손으로 가져옵니다."
     },
     "51": {
       "name": "바엘코르, 심연의 주인",
@@ -2296,7 +2296,7 @@
     "61": {
       "name": "아스테리아, 기병대의 으뜸",
       "power_name": "전투의 자매들",
-      "power_description": "바람의 여전사 클랜의 자유 왕국 진영 카드 3장을 공개하고 그중 한 장을 손에 넣습니다."
+      "power_description": "바람의 여전사단 진영의 자유 왕국 동맹 카드 3장을 공개하고, 그중 1장을 손에 넣습니다."
     },
     "62": {
       "name": "고드프루아, 불패의 태양의 용사",
@@ -2413,7 +2413,7 @@
     "35": {
       "name": "巴里諾",
       "power_name": "效忠",
-      "power_description": "同陣營的單位獲得 +1/+1"
+      "power_description": "同聯盟的單位獲得+1/+1"
     },
     "36": {
       "name": "普里莫迪斯",
@@ -2463,7 +2463,7 @@
     "46": {
       "name": "拉格納·嚎月",
       "power_name": "號令",
-      "power_description": "場上「狼群」陣營的單位獲得 +1/+1"
+      "power_description": "場上「獵群」聯盟的單位獲得+1/+1"
     },
     "47": {
       "name": "阿朱恩·火爪鷲",
@@ -2483,7 +2483,7 @@
     "50": {
       "name": "談判者諾姆",
       "power_name": "有利交易",
-      "power_description": "從 3 張隨機的普通卡中選擇一張加入手牌,其費用 ≤ 4,且來自與此卡相同陣營屬性的各陣營。"
+      "power_description": "從3張隨機的費用≤4的普通卡中選擇一張加入手牌,這些卡來自與此卡相同陣營傾向的聯盟。"
     },
     "51": {
       "name": "瓦爾科，深淵之主",
@@ -2533,7 +2533,7 @@
     "61": {
       "name": "阿斯特里亞，騎士之首",
       "power_name": "戰場姊妹",
-      "power_description": "展示 3 張屬於風之女戰士氏族的自由王國陣營卡牌,並選擇一張留在手牌。"
+      "power_description": "從「御風女戰士」陣營的「自由王國」聯盟中展示3張卡牌,並將其中一張留在手牌中。"
     },
     "62": {
       "name": "戈德弗魯瓦，不敗之日的勇士",
@@ -2650,7 +2650,7 @@
     "35": {
       "name": "Balinor",
       "power_name": "Bağlılık",
-      "power_description": "Aynı fraksiyondaki birimler +1/+1 kazanır"
+      "power_description": "Aynı ittifaktaki birlikler +1/+1 kazanır"
     },
     "36": {
       "name": "Primordis",
@@ -2700,7 +2700,7 @@
     "46": {
       "name": "Ragnar Ay-Uluyan",
       "power_name": "Komuta",
-      "power_description": "Oyundaki \"Sürü\" fraksiyonunun birimleri +1/+1 kazanır"
+      "power_description": "Oyundaki \"Sürü\" ittifakının birlikleri +1/+1 kazanır"
     },
     "47": {
       "name": "Arjun Ateşpençe",
@@ -2720,7 +2720,7 @@
     "50": {
       "name": "Arabulucu Noham",
       "power_name": "Elverişli Pazar",
-      "power_description": "Elinize eklemek için, bu kartla aynı yönelimdeki fraksiyonlardan gelen maliyeti ≤ 4 olan 3 rastgele sıradan karttan birini seçin."
+      "power_description": "Bu kartla aynı yönelimdeki ittifaklardan rastgele seçilen, bedeli ≤ 4 olan 3 sıradan karttan birini seç ve ele ekle."
     },
     "51": {
       "name": "Vaelkor, Uçurumların Efendisi",
@@ -2770,7 +2770,7 @@
     "61": {
       "name": "Asteria, Süvarilerin Birincisi",
       "power_name": "Savaş Kızkardeşleri",
-      "power_description": "Özgür Krallıklar fraksiyonunun Rüzgâr Savaşçıları klanından 3 kart gösterir ve birini elinde tutar."
+      "power_description": "Rüzgâr Savaşçıları hizbinin Özgür Krallıklar ittifakından 3 kart göster ve birini elinde tut."
     },
     "62": {
       "name": "Godefroy, Yenilmez Güneşin Şampiyonu",
@@ -2887,7 +2887,7 @@
     "35": {
       "name": "Balinor",
       "power_name": "Przysięga wierności",
-      "power_description": "Jednostki tej samej frakcji dostają +1/+1"
+      "power_description": "Jednostki z tego samego przymierza otrzymują +1/+1"
     },
     "36": {
       "name": "Primordis",
@@ -2937,7 +2937,7 @@
     "46": {
       "name": "Ragnar Wyjący do Księżyca",
       "power_name": "Dowodzenie",
-      "power_description": "Jednostki frakcji „Wataha” będące w grze dostają +1/+1"
+      "power_description": "Jednostki z przymierza „Wataha\" będące w grze otrzymują +1/+1"
     },
     "47": {
       "name": "Arjun Ognisty Szpon",
@@ -2957,7 +2957,7 @@
     "50": {
       "name": "Noham Negocjator",
       "power_name": "Korzystny targ",
-      "power_description": "Wybierz jedną kartę spośród 3 losowych pospolitych kart o koszcie ≤ 4 z frakcji o tym samym charakterze co ta karta, aby dodać ją do ręki."
+      "power_description": "Wybierz jedną z 3 losowych kart zwykłych o koszcie ≤ 4 z przymierzy o tym samym nastawieniu co ta karta i dodaj ją do ręki."
     },
     "51": {
       "name": "Vaelkor, Mistrz Otchłani",
@@ -3007,7 +3007,7 @@
     "61": {
       "name": "Asteria, Pierwsza z Jazdy",
       "power_name": "Siostry broni",
-      "power_description": "Odkrywa 3 karty z frakcji Wolne Królestwa z klanu Wojowniczki Wiatru i zachowuje jedną na ręce."
+      "power_description": "Odkryj 3 karty z przymierza Wolne Królestwa we frakcji Wojowniczki Wiatru i jedną z nich zachowaj na ręce."
     },
     "62": {
       "name": "Godfryd, Czempion Niezwyciężonego Słońca",
