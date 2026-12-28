@@ -1480,7 +1480,7 @@
       "Orcs": "Orcos",
       "Gobelins": "Goblins",
       "Trolls": "Trols",
-      "Wargs": "Wargs",
+      "Vargs": "Vargos",
       "Bâtiments": "Edificios"
     },
     "alignments": {
@@ -2171,13 +2171,13 @@
         "all": "todos los Trols",
         "upto": "hasta {n} Trols"
       },
-      "Wargs": {
-        "def": "el Warg",
-        "bare": "Warg",
-        "de": "del Warg",
-        "one": "un Warg",
-        "all": "todos los Wargs",
-        "upto": "hasta {n} Wargs"
+      "Vargs": {
+        "def": "el Vargo",
+        "bare": "Vargo",
+        "de": "del Vargo",
+        "one": "un Vargo",
+        "all": "todos los Vargos",
+        "upto": "hasta {n} Vargos"
       }
     },
     "factions_forms": {

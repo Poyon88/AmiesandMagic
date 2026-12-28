@@ -60,7 +60,7 @@ export const RACE_VISUALS: Record<string, string> = {
   "Orcs": "green-skinned muscular orc, tusks, scarred face, savage and menacing",
   "Gobelins": "small green goblin, pointy ears, sharp teeth, sneaky and mischievous",
   "Trolls": "huge troll with regenerating flesh, long arms, hunched posture, warty skin, dim-witted but dangerous",
-  "Wargs": "giant wolf-like warg beast, dark matted fur, red eyes, razor fangs, used as mount by orcs",
+  "Vargs": "giant wolf-like warg beast, dark matted fur, red eyes, razor fangs, used as mount by orcs",
   // Morts-Vivants
   "Squelettes": "animated skeleton, hollow eye sockets with ghostly glow, bones and decay",
   "Zombies": "shambling undead corpse, rotting flesh, torn clothing, mindless hunger, decayed and horrifying",

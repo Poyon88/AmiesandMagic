@@ -1480,7 +1480,7 @@
       "Orcs": "兽人",
       "Gobelins": "哥布林",
       "Trolls": "巨魔",
-      "Wargs": "座狼",
+      "Vargs": "瓦尔格",
       "Bâtiments": "建筑"
     },
     "alignments": {
@@ -2171,13 +2171,13 @@
         "all": "所有巨魔",
         "upto": "至多{n}个巨魔"
       },
-      "Wargs": {
-        "def": "座狼",
-        "bare": "座狼",
-        "de": "座狼",
-        "one": "一只座狼",
-        "all": "所有座狼",
-        "upto": "至多{n}只座狼"
+      "Vargs": {
+        "def": "瓦尔格",
+        "bare": "瓦尔格",
+        "de": "瓦尔格的",
+        "one": "一名瓦尔格",
+        "all": "所有瓦尔格",
+        "upto": "至多{n}名瓦尔格"
       }
     },
     "factions_forms": {

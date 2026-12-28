@@ -299,7 +299,7 @@ Réponds UNIQUEMENT en JSON valide sans backticks :
           "Orcs": ["orc"],
           "Gobelins": ["goblin", "gobelin"],
           "Trolls": ["troll"],
-          "Wargs": ["warg"],
+          "Vargs": ["warg", "varg"],
           "Squelettes": ["skeleton", "squelette"],
           "Zombies": ["zombie"],
           "Spectres": ["specter", "spectre", "ghost"],

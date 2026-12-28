@@ -2343,7 +2343,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
       "Orcs": "a green-skinned muscular orc, tusks, brutal heavy armor, scarred face, savage and menacing",
       "Gobelins": "a green goblin, pointy ears, sharp teeth, ragged clothing, sneaky and mischievous",
       "Trolls": "a huge troll with regenerating flesh, long arms, hunched posture, warty skin",
-      "Wargs": "a giant wolf-like warg beast, dark matted fur, red eyes, razor fangs",
+      "Vargs": "a giant wolf-like warg beast, dark matted fur, red eyes, razor fangs",
       "Squelettes": "an animated skeleton warrior, hollow eye sockets with ghostly glow, rusted ancient armor",
       "Zombies": "a shambling undead corpse, rotting flesh, torn clothing, decayed and horrifying",
       "Spectres": "a ghostly translucent specter, floating ethereal form, glowing eyes, trailing wisps of ectoplasm",

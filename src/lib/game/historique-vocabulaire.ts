@@ -47,6 +47,8 @@ const IDS: Record<string, string> = {
   ["Guerriers du " + "Chaos"]: "Humains",
   // Identifiant d'alliance renommé le 2026-12-28.
   ["Elfes " + "Noirs"]: "LegionsDechues",
+  // Race renommée le 2026-12-28.
+  ["War" + "gs"]: "Vargs",
 };
 
 function casse(modele: string, mot: string): string {

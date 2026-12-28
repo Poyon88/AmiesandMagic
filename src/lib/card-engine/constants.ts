@@ -203,7 +203,7 @@ export interface AllianceFaction {
 }
 
 // Répartition de la race RÉELLEMENT stockée d'une carte selon son coût en mana,
-// pour les factions « à sous-races » (ex. Cohortes Sanglantes : Gobelins/Orcs·Wargs/
+// pour les factions « à sous-races » (ex. Cohortes Sanglantes : Gobelins/Orcs·Vargs/
 // Trolls, faction Hobbits : Hobbits/Hommes-Arbres). Les bandes sont évaluées par
 // mana croissant ; dans la bande retenue, la race est tirée au sort de façon
 // pondérée. `maxMana: null` = bande fourre-tout (mana au-delà des seuils).
@@ -969,12 +969,12 @@ export const ALLIANCES: Record<string, {
   "LegionsDechues": {
     displayName: "Les Légions Déchues",
     color: "#4A0E4E", accent: "#9B59B6", emoji: "🔮", bg: "#150520", alignment: "maléfique",
-    races: ["Elfes Corrompus", "Araignées Géantes", "Démons", "Rejetons du Néant", "Bêtes Abyssales", "Orcs", "Gobelins", "Trolls", "Wargs", "Humains"],
+    races: ["Elfes Corrompus", "Araignées Géantes", "Démons", "Rejetons du Néant", "Bêtes Abyssales", "Orcs", "Gobelins", "Trolls", "Vargs", "Humains"],
     factions: [
       { names: ["Les Cohortes Sanglantes"], appliesTo: "Orcs" },
       { names: ["Les Cohortes Sanglantes"], appliesTo: "Gobelins" },
       { names: ["Les Cohortes Sanglantes"], appliesTo: "Trolls" },
-      { names: ["Les Cohortes Sanglantes"], appliesTo: "Wargs" },
+      { names: ["Les Cohortes Sanglantes"], appliesTo: "Vargs" },
       { names: ["Les Princes des Abîmes"], appliesTo: "Démons" },
       // Ce qui suit la cour démoniaque : rattachés aux SEULS Princes des Abîmes.
       { names: ["Les Princes des Abîmes"], appliesTo: "Rejetons du Néant" },
@@ -1017,7 +1017,7 @@ export const ALLIANCES: Record<string, {
     factionRaceBands: {
       "Les Cohortes Sanglantes": [
         { maxMana: 2, races: [{ race: "Gobelins", weight: 1 }] },
-        { maxMana: 5, races: [{ race: "Orcs", weight: 0.7 }, { race: "Wargs", weight: 0.3 }] },
+        { maxMana: 5, races: [{ race: "Orcs", weight: 0.7 }, { race: "Vargs", weight: 0.3 }] },
         { maxMana: null, races: [{ race: "Trolls", weight: 1 }] },
       ],
     },

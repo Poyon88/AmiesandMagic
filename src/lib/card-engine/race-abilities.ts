@@ -122,7 +122,7 @@ export const RACE_ABILITY_RULES: Readonly<Record<string, RaceAbilityRule>> = {
   "Ours": AU_SOL,
   "Loups": AU_SOL,
   "Fauves": AU_SOL,
-  "Wargs": AU_SOL,
+  "Vargs": AU_SOL,
   "Orcs": CAVALIER,
   "Gobelins": CAVALIER,
   "Araignées Géantes": AU_SOL,

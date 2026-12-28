@@ -15,7 +15,7 @@
 > - **Elfes / L'Alliance Céleste** → Les Sylvains, Les Elfes de Lumière, La Forêt d'Émeraude, **La Combe Verte** (l'alliance Hobbits est absorbée ici) ; Aigles Géants = race libre
 > - **Nains / La Confrérie de la Forge** → Les Gardiens de la Montagne, La Forge Ardente, Les Sentinelles d'Airain (Golems), **Les Inventeurs du Sous-Monde** (Gnomes — nouvelle race). *Les Marteaux des Collines sont dissous (2 factions nains max).*
 > - **Hommes-Bêtes / La Meute** → Les Seigneurs Fauves, Les Enfants de la Lune, Le Pacte des Griffes, La Harde Sauvage, **La Forêt Enchantée** (Mimis)
-> - **Les Légions Déchues** (ex-Elfes Noirs, **absorbe l'alliance Orcs**) → Les Cohortes Sanglantes (Orcs/Gobelins/Trolls/Wargs), Les Princes des Abîmes (Démons), La Forêt Maudite (Elfes Corrompus + Araignées), La Garde Damnée (Humains — nouvelle race)
+> - **Les Légions Déchues** (ex-Elfes Noirs, **absorbe l'alliance Orcs**) → Les Cohortes Sanglantes (Orcs/Gobelins/Trolls/Vargs), Les Princes des Abîmes (Démons), La Forêt Maudite (Elfes Corrompus + Araignées), La Garde Damnée (Humains — nouvelle race)
 > - **Morts-Vivants / La Nécropole** → Les Rangs Silencieux, Le Voile Hurlant, La Cour Écarlate, Le Cénacle Nécromant
 > - **Élémentaires** → La Colère des Flammes (Feu), Le Socle du Monde (Terre), La Vague Sans Fin (Eau), Le Souffle des Cimes (Air)
 > - **Mercenaires** → sans faction (confirmé)
@@ -143,8 +143,8 @@ Chaque alliance a un **nom de code interne** (utilisé en base et dans le moteur
 - **Pouvoirs interdits** : Loyauté, Commandement, Bouclier, Bénédiction, Bravoure.
 
 ### 3.10 🔮 Les Légions Déchues — *Maléfique* *(ex-Elfes Noirs « L'Engeance du Chaos », absorbe l'alliance Orcs)*
-- **Races** : Orcs · Gobelins · Trolls · Wargs · Démons · **Rejetons du Néant** · **Bêtes Abyssales** *(Princes des Abîmes, 2026-12-01 — profils en §4)* · Elfes Corrompus · Araignées Géantes · **Humains** (La Garde Damnée ; ont remplacé la race « Guerriers du Chaos » le 2026-12-28)
-- **Factions** : **Les Cohortes Sanglantes** (Orcs + Gobelins + Trolls + Wargs), **Les Princes des Abîmes** (Démons + Rejetons du Néant + Bêtes Abyssales), **La Forêt Maudite** (Elfes Corrompus + Araignées Géantes), **La Garde Damnée** (Humains) — profils distincts en §5.7
+- **Races** : Orcs · Gobelins · Trolls · Vargs · Démons · **Rejetons du Néant** · **Bêtes Abyssales** *(Princes des Abîmes, 2026-12-01 — profils en §4)* · Elfes Corrompus · Araignées Géantes · **Humains** (La Garde Damnée ; ont remplacé la race « Guerriers du Chaos » le 2026-12-28)
+- **Factions** : **Les Cohortes Sanglantes** (Orcs + Gobelins + Trolls + Vargs), **Les Princes des Abîmes** (Démons + Rejetons du Néant + Bêtes Abyssales), **La Forêt Maudite** (Elfes Corrompus + Araignées Géantes), **La Garde Damnée** (Humains) — profils distincts en §5.7
 - **Philosophie** : Toutes les forces du Chaos rassemblées sous une même bannière : la horde organisée qui déferle par vagues, la cour démoniaque du sacrifice et de la terreur, les corrompus du poison et de l'ombre, et l'élite lourde des champions déchus. Poids stats alliance (ombrelle) : offensif (1.15 / 0.90).
 - **Pouvoirs privilégiés (ombrelle)** : Fureur (0.50), Traque (0.50), Poison (0.45), Sacrifice (0.45), Terreur (0.45), Invisible (0.40), Ombre (0.40), Malédiction (0.40), Pillage X (0.40), Persécution X (0.40), Carnage X (0.35), Maléfice (0.35), Pacte de sang (0.35), Drain de vie (0.35), Corruption (0.30), Convocation X (0.30), Domination (0.30), Vol (0.20).
 - **Pouvoirs interdits** : Loyauté, Commandement, Bouclier, Bénédiction, Bravoure. *(Provocation et Régénération, autrefois interdites côté Elfes Noirs/Orcs, sont désormais **autorisées** — notamment pour les Trolls et la Garde Damnée.)*
@@ -234,7 +234,7 @@ Certaines alliances différencient leurs races par un profil de pouvoirs propre 
 >
 > **Qilins** (2026-09-20) : même arbitrage — la faction garde son corps **0.90/1.20**, le plus défensif de l'alliance, qui sied à une créature qui ne foule ni l'herbe ni l'insecte. La faction commande et calcule ; le qilin **bénit** : registre entièrement neuf dans l'alliance (aucun recoupement avec la faction, l'ombrelle ni les autres races). **Pureté +X/+Y** — « tant que votre cimetière est vide » — est la règle du jeu qui *dit* le qilin.
 
-> Les races non listées (Elfes « de base », Nains « de base », Gnomes, Hobbits, **Humains** — commun aux 3 alliances humaines, les 8 races Hommes-Bêtes, Squelettes/Zombies (et les **Ghoules**, cf. la note du §4), Orcs/Gobelins/Trolls/Wargs, Elfes Corrompus, Humains) **héritent du profil de leur faction** (§5) ou, à défaut, de leur alliance (§3).
+> Les races non listées (Elfes « de base », Nains « de base », Gnomes, Hobbits, **Humains** — commun aux 3 alliances humaines, les 8 races Hommes-Bêtes, Squelettes/Zombies (et les **Ghoules**, cf. la note du §4), Orcs/Gobelins/Trolls/Vargs, Elfes Corrompus, Humains) **héritent du profil de leur faction** (§5) ou, à défaut, de leur alliance (§3).
 
 ---
 
@@ -329,12 +329,12 @@ Certaines alliances différencient leurs races par un profil de pouvoirs propre 
 
 | Faction | Race(s) | Style | Identité / mécanique | Pouvoirs signature |
 |---|---|---|---|---|
-| ⚔️ **Les Cohortes Sanglantes** | Orcs + Gobelins + Trolls + Wargs | 1.25/0.90 | Armée organisée — *vagues préparées en main* | Traque (0.55), Entrainement X (0.50), Fureur (0.45), Catalyse (0.45), Convocation X (0.40), Entraide (Race) (0.40), Régénération (0.35 — Trolls), Provocation (0.35 — Trolls), Double Attaque (0.35 — Wargs), Sacrifice (0.30) |
+| ⚔️ **Les Cohortes Sanglantes** | Orcs + Gobelins + Trolls + Vargs | 1.25/0.90 | Armée organisée — *vagues préparées en main* | Traque (0.55), Entrainement X (0.50), Fureur (0.45), Catalyse (0.45), Convocation X (0.40), Entraide (Race) (0.40), Régénération (0.35 — Trolls), Provocation (0.35 — Trolls), Double Attaque (0.35 — Vargs), Sacrifice (0.30) |
 | 👹 **Les Princes des Abîmes** | Démons + Rejetons du Néant + Bêtes Abyssales | 1.35/0.80 | Sacrifice et terreur | Fureur (0.65), Sacrifice (0.55), Terreur (0.50), Persécution X (0.45), Pacte de sang (0.40), Carnage X (0.40), Vol (0.30) |
 | 🕸️ **La Forêt Maudite** | Elfes Corrompus + Araignées Géantes | 1.10/0.90 | Poison et ombre | Poison (0.65), Invisible (0.55), Ombre (0.50), Malédiction (0.50), Esquive (0.45), Drain de vie (0.40) |
 | 🛡️ **La Garde Damnée** | Humains | 1.10/1.15 | Élite lourde corrompue | Armure (0.60), Résistance X (0.55), Fureur (0.45), Provocation (0.45), Maléfice (0.40), Riposte X (0.40) |
 
-> **Répartition par coût de mana dans les Cohortes Sanglantes** : <3 mana → **Gobelins**, 3–5 mana → **Orcs** ou **Wargs**, ≥6 mana → **Trolls** (même mécanique que les Hommes-Arbres chez les Hobbits). L'identité « armée bien organisée » repose sur les capacités qui boostent la **main** (Entrainement X, Catalyse, Entraide) : la horde prépare ses vagues avant de déferler.
+> **Répartition par coût de mana dans les Cohortes Sanglantes** : <3 mana → **Gobelins**, 3–5 mana → **Orcs** ou **Vargs**, ≥6 mana → **Trolls** (même mécanique que les Hommes-Arbres chez les Hobbits). L'identité « armée bien organisée » repose sur les capacités qui boostent la **main** (Entrainement X, Catalyse, Entraide) : la horde prépare ses vagues avant de déferler.
 
 ---
 
@@ -552,7 +552,7 @@ Les pouvoirs héroïques réutilisent le registre de capacités unifié (`abilit
 1. **Alliances** : ajouter `EmpireDuMilieu` et `RoyaumesDuSoleil` (Neutres, race `Humains`). `Humains` garde son code mais s'affiche « Les Royaumes Libres ». **Supprimer l'alliance Hobbits** (absorbée dans `Elfes`) et **l'alliance Orcs** (absorbée dans l'ex-`ElfesNoirs`, renommée « Les Légions Déchues »).
 2. **Factions** : redéfinir les listes de factions de chaque alliance refondue (cf. §5). Retirer les anciennes factions dissous (Orientaux, Incas, Touaregs de `Humains` ; Cimes Éternelles / Elfes des Mers des `Elfes` ; **Les Marteaux des Collines** des `Nains` ; Abysses souterrains / Cités de cendres des ex-`ElfesNoirs` ; Brise-Crânes / Peaux-de-Pierre / Chevaucheurs — jamais implémentés).
 3. **Profils de faction** : étendre le mécanisme des factions élémentaires (table de pouvoirs + poids de stats par faction) à **tous** les factions (cf. §5). Générateur : lire la table de faction en priorité, repli sur l'ombrelle d'alliance.
-4. **Races** : intégrer Hobbits + Hommes-Arbres à `Elfes` ; faire des **Aigles Géants** une race libre de toutes les factions elfes. Créer les nouvelles races **Gnomes** (`Nains`) et **Humains** (Légions Déchues). Rattacher Orcs/Gobelins/Trolls/Wargs aux Légions Déchues avec répartition par mana dans les Cohortes Sanglantes (<3 → Gobelins, 3–5 → Orcs/Wargs, ≥6 → Trolls).
+4. **Races** : intégrer Hobbits + Hommes-Arbres à `Elfes` ; faire des **Aigles Géants** une race libre de toutes les factions elfes. Créer les nouvelles races **Gnomes** (`Nains`) et **Humains** (Légions Déchues). Rattacher Orcs/Gobelins/Trolls/Vargs aux Légions Déchues avec répartition par mana dans les Cohortes Sanglantes (<3 → Gobelins, 3–5 → Orcs/Vargs, ≥6 → Trolls).
 5. **Pouvoirs interdits** : assouplir `Elfes` (autoriser Ancré/Provocation) et **Légions Déchues** (autoriser Provocation et Régénération ; liste finale des interdits : Loyauté, Commandement, Bouclier, Bénédiction, Bravoure).
 6. **Alignements** : Elfes/Nains = Bon ; 3 alliances humaines + Hommes-Bêtes + Élémentaires = Neutre ; Morts-Vivants + Légions Déchues = Maléfique.
 7. **Mode Amical & déblocage** : gérer les **factions bonus cachés** — déblocables par tournois/défis, autorisés en amical, interdits en tournoi. *(Chantier jamais entamé ; son unique candidat, ex-« Les Mignons », est devenu la faction normal La Forêt Enchantée le 2026-07-24.)*

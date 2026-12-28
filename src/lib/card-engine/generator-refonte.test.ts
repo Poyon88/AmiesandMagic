@@ -64,17 +64,17 @@ describe("deriveRaceForFaction — race persistée par le mana", () => {
     expect(deriveRaceForFaction("LegionsDechues", "Les Cohortes Sanglantes", 9)).toBe("Trolls");
   });
 
-  it("Cohortes 3–5 mana : Orcs OU Wargs, pondéré (~70/30 sur un échantillon)", () => {
-    const counts: Record<string, number> = { Orcs: 0, Wargs: 0 };
+  it("Cohortes 3–5 mana : Orcs OU Vargs, pondéré (~70/30 sur un échantillon)", () => {
+    const counts: Record<string, number> = { Orcs: 0, Vargs: 0 };
     for (let i = 0; i < 400; i++) {
       const r = deriveRaceForFaction("LegionsDechues", "Les Cohortes Sanglantes", 4)!;
-      expect(["Orcs", "Wargs"]).toContain(r);
+      expect(["Orcs", "Vargs"]).toContain(r);
       counts[r]++;
     }
     // Les deux races apparaissent ; Orcs est majoritaire.
     expect(counts.Orcs).toBeGreaterThan(0);
-    expect(counts.Wargs).toBeGreaterThan(0);
-    expect(counts.Orcs).toBeGreaterThan(counts.Wargs);
+    expect(counts.Vargs).toBeGreaterThan(0);
+    expect(counts.Orcs).toBeGreaterThan(counts.Vargs);
   });
 
   it("alliance Hobbits : Hobbits <= 5, Hommes-Arbres >= 6", () => {

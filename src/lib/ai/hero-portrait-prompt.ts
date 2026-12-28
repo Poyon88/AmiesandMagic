@@ -138,7 +138,7 @@ export const GRANULAR_RACE_DESCRIPTORS: Record<string, string> = {
     'A humanoid goblin warrior — small bipedal humanoid silhouette, green-skinned, large pointed ears, sharp fangs in a wicked grin, mischievous yellow eyes.',
   'Trolls':
     'A humanoid troll warrior — towering bipedal silhouette, mossy stone-grey skin, hunched broad shoulders, prominent jaw with tusks, deep-set yellow eyes.',
-  'Wargs':
+  'Vargs':
     'A humanoid warg warrior — bipedal humanoid silhouette, wolf-like predatory head with fangs, dark fur over the shoulders, intelligent malevolent eyes.',
   // Morts-Vivants alliance
   'Squelettes':

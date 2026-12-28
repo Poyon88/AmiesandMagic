@@ -1480,7 +1480,7 @@
       "Orcs": "Orklar",
       "Gobelins": "Goblinler",
       "Trolls": "Troller",
-      "Wargs": "Warglar",
+      "Vargs": "Vargs",
       "Bâtiments": "Yapılar"
     },
     "alignments": {
@@ -2171,13 +2171,13 @@
         "all": "tüm Troller",
         "upto": "en fazla {n} Trol"
       },
-      "Wargs": {
-        "def": "Warg",
-        "bare": "Warg",
-        "de": "Warg'ın",
-        "one": "bir Warg",
-        "all": "tüm Wargler",
-        "upto": "en fazla {n} Warg"
+      "Vargs": {
+        "def": "Varg",
+        "bare": "Varg",
+        "de": "Varg",
+        "one": "bir Varg",
+        "all": "tüm Vargler",
+        "upto": "en fazla {n} Varg"
       }
     },
     "factions_forms": {
