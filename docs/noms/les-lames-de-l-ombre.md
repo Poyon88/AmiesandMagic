@@ -1,6 +1,6 @@
 # Noms de cartes : Les Lames de l'Ombre
 
-Alliance : EmpireDuMilieu. Propositions pour les cartes Communes, selon la méthode décrite dans `CLAUDE.md`. Non appliqué.
+Alliance : EmpireDuMilieu. Propositions pour les cartes Communes, selon la méthode décrite dans `CLAUDE.md`. **Appliqué en base le 2026-12-28.**
 
 ## Les dix clans
 
