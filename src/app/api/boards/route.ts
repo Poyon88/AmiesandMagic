@@ -268,14 +268,14 @@ export async function PUT(request: Request) {
     // tant qu'il y est rattaché.
     if (faction !== undefined && subscription_month === undefined && await dansUneEdition(supabase, 'board_id', id)) {
       return NextResponse.json(
-        { error: "Ce plateau appartient à une édition d'abonnement : retirez-le de l'édition avant de changer sa faction." },
+        { error: "Ce plateau appartient à une édition d'abonnement : retirez-le de l'édition avant de changer son alliance." },
         { status: 409 },
       );
     }
     // Idem pour son clan : le plateau du mois est celui d'un clan.
     if (clan !== undefined && faction === undefined && subscription_month === undefined && await dansUneEdition(supabase, 'board_id', id)) {
       return NextResponse.json(
-        { error: "Ce plateau appartient à une édition d'abonnement : retirez-le de l'édition avant de changer son clan." },
+        { error: "Ce plateau appartient à une édition d'abonnement : retirez-le de l'édition avant de changer sa faction." },
         { status: 409 },
       );
     }

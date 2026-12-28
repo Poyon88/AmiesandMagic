@@ -29,7 +29,7 @@ const stats = (s: GameState, name = "Recrue") => {
   return [c.currentAttack, c.currentHealth, c.maxHealth];
 };
 
-describe("Fierté du clan X", () => {
+describe("Fierté de la faction X", () => {
   it("carte existante sans X : +1/+1", () => {
     expect(stats(poser(poser(mkState(), porteur()), recrue()))).toEqual([3, 3, 3]);
   });
@@ -62,9 +62,9 @@ describe("Fierté du clan X", () => {
     expect(stats(apres)).toEqual([4, 4, 4]);
   });
 
-  it("une carte sans X affiche Fierté du clan 1, jamais la lettre", () => {
-    expect(applyKeywordValueToLabel("fierte_du_clan", "Fierté du clan X", undefined)).toBe("Fierté du clan 1");
-    expect(applyKeywordValueToLabel("fierte_du_clan", "Fierté du clan X", 3)).toBe("Fierté du clan 3");
+  it("une carte sans X affiche Fierté de la faction 1, jamais la lettre", () => {
+    expect(applyKeywordValueToLabel("fierte_du_clan", "Fierté de la faction X", undefined)).toBe("Fierté de la faction 1");
+    expect(applyKeywordValueToLabel("fierte_du_clan", "Fierté de la faction X", 3)).toBe("Fierté de la faction 3");
     const carte = mkCard({ keywords: ["fierte_du_clan"] as never, clan: CLAN });
     expect(describeKeyword("fierte_du_clan", { card: carte })).toContain("+1/+1");
     expect(describeKeyword("fierte_du_clan", { card: carte, x: 3 })).toContain("+3/+3");
@@ -80,7 +80,7 @@ const action = (x: number, over: Partial<Card> = {}, duration?: number) => mkIns
 }));
 const finDeTour = (s: GameState) => applyAction(s, { type: "end_turn" } as GameAction);
 
-describe("Fierté du clan X — forme action", () => {
+describe("Fierté de la faction X — forme action", () => {
   it("pose un emblème : les unités du clan posées ensuite arrivent avec +X/+X", () => {
     const st = poser(mkState(), action(2));
     expect(st.players[0].emblems).toMatchObject([{ abilityId: "fierte_du_clan", params: { amount: 2 }, stacks: 1, sourceClan: CLAN }]);
@@ -135,7 +135,7 @@ describe("Fierté du clan X — forme action", () => {
 
   it("libellé et description annoncent X et la durée", () => {
     const carte = mkCard({ card_type: "spell", clan: CLAN });
-    expect(getSpellKeywordLabel({ id: "fierte_du_clan", amount: 3 } as never)).toBe("Fierté du clan 3");
+    expect(getSpellKeywordLabel({ id: "fierte_du_clan", amount: 3 } as never)).toBe("Fierté de la faction 3");
     const permanent = getSpellKeywordDesc({ id: "fierte_du_clan", amount: 3 } as never, carte);
     expect(permanent).toContain("+3/+3");
     expect(permanent).toContain("permanent");

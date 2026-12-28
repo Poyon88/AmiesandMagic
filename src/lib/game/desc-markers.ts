@@ -78,10 +78,10 @@ export const MARKERS_FR: Record<string, string> = {
   "race_de": "de même race",
   // Après déterminant — « vos {race_pl} ».
   "race_pl": "unités de même race",
-  "clan": "votre clan",
-  "clan_de": "de même clan",
-  "faction": "votre faction",
-  "faction_de": "de même faction",
+  "clan": "votre faction",
+  "clan_de": "de même faction",
+  "faction": "votre alliance",
+  "faction_de": "de même alliance",
   "alignment": "du même alignement",
   // Gabarit de l'alignement concret : localisable, contrairement à une
   // préposition recollée dans le résolveur.
@@ -102,7 +102,7 @@ export const MARKERS_FR: Record<string, string> = {
   "invocations_join": " et ",
   "race_or": " ou ",
   "invocations_of_race": " (parmi les {v})",
-  "invocations_of_faction": " (parmi la faction {v})",
+  "invocations_of_faction": " (parmi l'alliance {v})",
   "lycanthrope": "un token X/X",
   "ability": "une capacité",
   "scope": "à une unité alliée (ou à toutes)",

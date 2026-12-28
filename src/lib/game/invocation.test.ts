@@ -150,7 +150,7 @@ describe("Invocation X — créature (à l'invocation)", () => {
 
   it("la créature invoquée ne déclenche pas ses propres effets d'arrivée", () => {
     // La cible porte Inspiration 2 : si ses effets d'arrivée se déclenchaient,
-    // le joueur piocherait — le deck doit rester intact (précédent Appel du Clan).
+    // le joueur piocherait — le deck doit rester intact (précédent Appel de la faction).
     const cible = poolCreature({
       name: "Piocheuse", mana_cost: 2,
       keywords: ["inspiration"], effect_text: "[Inspiration 2]",

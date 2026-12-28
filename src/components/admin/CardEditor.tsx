@@ -1333,7 +1333,7 @@ export default function CardEditor() {
 
         {/* Faction */}
         <select value={factionFilter || ""} onChange={e => { setFactionFilter(e.target.value || null); setClanFilter(null); }} style={{ ...S.select, width: 110 }}>
-          <option value="">Faction...</option>
+          <option value="">Alliance...</option>
           {factions.map(f => <option key={f} value={f}>{getFactionDisplayName(f)}</option>)}
         </select>
 
@@ -1345,8 +1345,8 @@ export default function CardEditor() {
 
         {/* Clan */}
         <select value={clanFilter || ""} onChange={e => setClanFilter(e.target.value || null)} style={{ ...S.select, width: 110 }}>
-          <option value="">Clan...</option>
-          <option value={NO_CLAN_KEY}>Sans clan</option>
+          <option value="">Faction...</option>
+          <option value={NO_CLAN_KEY}>Sans faction</option>
           {clans.map(c => <option key={c} value={c}>{c}</option>)}
         </select>
 
@@ -1473,7 +1473,7 @@ export default function CardEditor() {
                   <th style={{ padding: "6px 8px", fontFamily: "'Cinzel',serif", fontSize: 9, color: "#888", width: 40 }}>Mana</th>
                   <th style={{ padding: "6px 8px", fontFamily: "'Cinzel',serif", fontSize: 9, color: "#888", width: 50 }}>Type</th>
                   <th style={{ padding: "6px 8px", fontFamily: "'Cinzel',serif", fontSize: 9, color: "#888", width: 50 }}>ATK/DEF</th>
-                  <th style={{ padding: "6px 8px", fontFamily: "'Cinzel',serif", fontSize: 9, color: "#888" }}>Faction</th>
+                  <th style={{ padding: "6px 8px", fontFamily: "'Cinzel',serif", fontSize: 9, color: "#888" }}>Alliance</th>
                   <th style={{ padding: "6px 8px", fontFamily: "'Cinzel',serif", fontSize: 9, color: "#888" }}>Race</th>
                   <th style={{ padding: "6px 8px", fontFamily: "'Cinzel',serif", fontSize: 9, color: "#888" }}>Rareté</th>
                   <th style={{ padding: "6px 8px", fontFamily: "'Cinzel',serif", fontSize: 9, color: "#888", width: 60 }} title="Points utilisés / budget, selon le barème calibré">Budget</th>
@@ -1686,7 +1686,7 @@ export default function CardEditor() {
 
             {/* Faction */}
             <div style={{ marginBottom: 8 }}>
-              <div style={S.label}>Faction</div>
+              <div style={S.label}>Alliance</div>
               <select value={(editFields.faction as string) || ""} onChange={e => updateField("faction", e.target.value || null)} style={S.select}>
                 <option value="">—</option>
                 {/* Universel toujours proposé, même sans carte en base (la liste
@@ -1716,7 +1716,7 @@ export default function CardEditor() {
                 </select>
               </div>
               <div style={{ flex: 1 }}>
-                <div style={S.label}>Clan</div>
+                <div style={S.label}>Faction</div>
                 <select value={(editFields.clan as string) || ""} onChange={e => updateField("clan", e.target.value || null)} style={S.select}>
                   <option value="">—</option>
                   {editClans.map(c => <option key={c} value={c}>{c}</option>)}
@@ -1753,7 +1753,7 @@ export default function CardEditor() {
                       <option key={a.id} value={a.id}>{a.emoji} {a.label}</option>
                     ))}
                   </select>
-                  {!libre && FACTIONS[faction] && <div style={{ fontSize: 9, color: "#888", marginTop: 2, fontStyle: "italic" }}>Fixé par la faction</div>}
+                  {!libre && FACTIONS[faction] && <div style={{ fontSize: 9, color: "#888", marginTop: 2, fontStyle: "italic" }}>Fixé par l'alliance</div>}
                 </>);
               })()}
             </div>
@@ -1796,7 +1796,7 @@ export default function CardEditor() {
               return (
                 <div style={{ marginBottom: 10, padding: 8, border: `1px solid ${a.niveau === "ok" ? "#2e7d32" : COULEUR_AUDIT[a.niveau]}`, borderRadius: 6, background: "#fff", fontSize: 11, lineHeight: 1.6 }}>
                   <div style={{ ...S.label, marginBottom: 3 }}>Cohérence avec la race — {a.note}/100</div>
-                  {a.niveau === "ok" && <div style={{ color: "#2e7d32" }}>Capacités cohérentes avec {selectedCard.race ?? "la faction"}.</div>}
+                  {a.niveau === "ok" && <div style={{ color: "#2e7d32" }}>Capacités cohérentes avec {selectedCard.race ?? "l'alliance"}.</div>}
                   {ligne("Interdites", a.interdits, COULEUR_AUDIT.rouge)}
                   {ligne("Obligatoires manquantes", a.manquants, COULEUR_AUDIT.rouge)}
                   {ligne("Hors profil", a.horsProfil, COULEUR_AUDIT.orange)}

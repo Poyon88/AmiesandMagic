@@ -305,7 +305,7 @@ export default function GamePage() {
         const [factionCardsData, manaSparkRes, allSpellsData, specialSetsRes, machineTemplates, mutationRows] = await Promise.all([
           fetchAllRows<Card>(
             (from, to) => supabase.from("cards").select(GAME_CARD_COLUMNS).in("faction", Array.from(selectionFactions)).order("id").range(from, to).returns<Card[]>(),
-            { label: "Pool des factions du match" },
+            { label: "Pool des alliances du match" },
           ),
           // `.in(...)` et non `.eq(...)` : le nom exact de la ligne dépend de la
           // saisie admin dans la forge (cf. MANA_SPARK_NAMES).

@@ -102,10 +102,10 @@ export const CGU: LegalDocument = {
     {
       title: "Le jeu gratuit",
       body: [
-        `À l'inscription, vous choisissez une faction de départ et recevez gratuitement ` +
+        `À l'inscription, vous choisissez une alliance de départ et recevez gratuitement ` +
           `l'ensemble de ses cartes communes, ainsi que les cartes communes ouvertes à ` +
-          `toutes les factions. Ce choix est définitif : il ne peut pas être modifié par ` +
-          `la suite. Les autres factions peuvent être débloquées en pièces d'or dans la ` +
+          `toutes les alliances. Ce choix est définitif : il ne peut pas être modifié par ` +
+          `la suite. Les autres alliances peuvent être débloquées en pièces d'or dans la ` +
           `boutique.`,
         `Jouer des parties, construire des decks et consulter votre collection ne ` +
           `demandent aucun achat.`,
@@ -137,8 +137,8 @@ export const CGU: LegalDocument = {
     {
       title: "Boutique, hôtel des ventes et forge d'essence",
       body: [
-        `La boutique permet de débloquer en pièces d'or les cartes communes d'une faction ` +
-          `ou de toutes les factions. Le prix en or est affiché avant la confirmation et ` +
+        `La boutique permet de débloquer en pièces d'or les cartes communes d'une alliance ` +
+          `ou de toutes les alliances. Le prix en or est affiché avant la confirmation et ` +
           `peut évoluer ; celui qui s'applique est celui affiché au moment où vous ` +
           `confirmez.`,
         `L'hôtel des ventes propose des cartes mises en vente par l'Éditeur, aux enchères ` +

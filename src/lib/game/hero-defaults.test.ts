@@ -65,7 +65,7 @@ describe("Le serveur tient l'unicité", () => {
     expect(ROUTE).toContain(`['${champ}', '${colonne}'`);
   });
 
-  it("relit le clan et la faction en base plutôt que de croire la requête", () => {
+  it("relit la faction et l'alliance en base plutôt que de croire la requête", () => {
     // Le corps d'un PATCH ne porte pas forcément le clan du héros : s'y fier
     // laisserait l'ancien titulaire en place et ferait échouer l'écriture.
     expect(ROUTE).toContain("select('race, clan, faction')");
@@ -80,11 +80,11 @@ describe("Le serveur tient l'unicité", () => {
 describe("L'écran d'administration", () => {
   it("propose les trois cases", () => {
     expect(ADMIN).toContain("Défaut pour la race");
-    expect(ADMIN).toContain("Défaut pour le clan");
     expect(ADMIN).toContain("Défaut pour la faction");
+    expect(ADMIN).toContain("Défaut pour l'alliance");
   });
 
-  it("n'offre le clan et la faction que si le héros en a un", () => {
+  it("n'offre la faction et l'alliance que si le héros en a un", () => {
     // Cocher « défaut de clan » sur un héros sans clan ne voudrait rien dire,
     // et l'index d'unicité l'ignorerait — la case mentirait.
     expect(ADMIN).toContain("{hero.clan && (");
@@ -92,16 +92,16 @@ describe("L'écran d'administration", () => {
   });
 
   it("distingue les trois pastilles du bandeau", () => {
-    for (const l of ["Défaut race", "Défaut clan", "Défaut faction"]) {
+    for (const l of ["Défaut race", "Défaut faction", "Défaut alliance"]) {
       expect(ADMIN, l).toContain(l);
     }
   });
 });
 
-describe("Le menu des clans ne détruit plus rien", () => {
+describe("Le menu des factions ne détruit plus rien", () => {
   const ADMIN_ = lire("src/components/admin/HeroManager.tsx");
 
-  it("n'efface le clan que si la faction en DÉCLARE", () => {
+  it("n'efface la faction que si l'alliance en DÉCLARE", () => {
     // Sans cette condition, ouvrir la fiche d'un héros à la race héritée
     // vidait son clan en silence : la liste était vide, donc tout clan en
     // était « absent ». Elendil a perdu « Hauts-Elfes » ainsi.
@@ -113,7 +113,7 @@ describe("Le menu des clans ne détruit plus rien", () => {
     expect(ADMIN_).toContain("(valeur actuelle)");
   });
 
-  it("explique pourquoi aucun clan n'est proposé", () => {
+  it("explique pourquoi aucune faction n'est proposé", () => {
     // Le champ Race est verrouillé en édition : sans message, l'écran n'offre
     // aucune issue et le diagnostic prend une enquête.
     expect(ADMIN_).toContain("const raceInconnue");
@@ -124,7 +124,7 @@ describe("Le menu des clans ne détruit plus rien", () => {
 });
 
 describe("La vitrine s'en sert", () => {
-  it("préfère le défaut de FACTION au défaut de race", () => {
+  it("préfère le défaut d'alliance au défaut de race", () => {
     // Sans ça, le nouveau drapeau serait inerte : on pourrait le cocher sans
     // que rien ne change à l'écran.
     expect(VITRINE).toContain("is_default_faction");

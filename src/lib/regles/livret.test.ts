@@ -60,19 +60,19 @@ describe("livret de règles", () => {
 
   it("la variante de découverte en vigueur est celle du contexte", () => {
     expect(livret({ decouverte: "off" })).not.toContain("Découverte un tour sur deux");
-    expect(livret({ decouverte: 1 })).toContain("2 Communes de son clan");
-    expect(livret({ decouverte: 2 })).toContain("d'une autre faction");
-    expect(livret({ decouverte: 2 })).not.toContain("2 Communes de son clan");
+    expect(livret({ decouverte: 1 })).toContain("2 Communes de sa faction");
+    expect(livret({ decouverte: 2 })).toContain("d'une autre alliance");
+    expect(livret({ decouverte: 2 })).not.toContain("2 Communes de sa faction");
   });
 
   // Un montant réglé depuis l'admin ne s'écrit pas dans le document : il y
   // serait faux au premier réglage. L'agent, lui, reçoit la valeur lue en base.
   it("les montants réglables viennent du contexte, jamais du texte", () => {
     const sans = livret({ decouverte: "doc" });
-    expect(sans).toContain("Prix d'une faction : affiché dans la boutique");
+    expect(sans).toContain("Prix d'une alliance : affiché dans la boutique");
     const avec = livret({ decouverte: "doc", economie: { prixFaction: 777, prixForfait: 1555, surenchereMin: 3, prolongationSecondes: 45, marcheOuvert: true } });
-    expect(avec).toContain("Prix d'une faction : 777 pièces d'or");
-    expect(avec).toContain("« Toutes les factions » : 1555 pièces d'or");
+    expect(avec).toContain("Prix d'une alliance : 777 pièces d'or");
+    expect(avec).toContain("« Toutes les alliances » : 1555 pièces d'or");
     expect(avec).toContain("Surenchère minimale : 3 ");
     expect(avec).toContain("45 secondes");
     expect(avec).not.toContain("actuellement fermé");

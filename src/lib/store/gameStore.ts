@@ -3677,7 +3677,7 @@ export const useGameStore = create<GameStore>((set, get) => {
     // peinte à t=0 (cf. la boucle de réinjection plus bas). Son portail + son
     // son d'invocation doivent jouer AVEC elle, à cette vague, et non à la
     // phase d'invocation finale — sinon la carte apparaît avant son propre
-    // effet d'apparition (bug spécifique on_attack, ex. Appel du clan). On
+    // effet d'apparition (bug spécifique on_attack, ex. Appel de la faction). On
     // reprend exactement la condition de la réinjection : présente dans
     // l'intermédiaire, absente de l'ancien plateau.
     const powerWaveSummonIds = new Set<string>();

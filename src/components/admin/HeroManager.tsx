@@ -1099,7 +1099,7 @@ export default function HeroManager() {
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
               <div>
-                <label style={STYLE.label}>Faction</label>
+                <label style={STYLE.label}>Alliance</label>
                 <select value={faction} onChange={(e) => setFaction(e.target.value)}
                   style={STYLE.input}>
                   <option value="">— Aucune —</option>
@@ -1130,7 +1130,7 @@ export default function HeroManager() {
                 <select value={race} onChange={(e) => setRace(e.target.value)}
                   disabled={isEditing || availableRaces.length === 0}
                   style={{ ...STYLE.input, opacity: (isEditing || availableRaces.length === 0) ? 0.5 : 1 }}>
-                  <option value="">{availableRaces.length === 0 ? "(choisis d'abord une faction)" : "— Aucune —"}</option>
+                  <option value="">{availableRaces.length === 0 ? "(choisis d'abord une alliance)" : "— Aucune —"}</option>
                   {availableRaces.map(r => <option key={r} value={r}>{r}</option>)}
                   {isEditing && race && !availableRaces.includes(race) && (
                     <option value={race}>{race}</option>
@@ -1143,11 +1143,11 @@ export default function HeroManager() {
                 )}
               </div>
               <div>
-                <label style={STYLE.label}>Clan</label>
+                <label style={STYLE.label}>Faction</label>
                 <select value={clan} onChange={(e) => setClan(e.target.value)}
                   disabled={availableClans.length === 0}
                   style={{ ...STYLE.input, opacity: availableClans.length === 0 ? 0.5 : 1 }}>
-                  <option value="">{availableClans.length === 0 ? "(aucun clan)" : "— Aucun —"}</option>
+                  <option value="">{availableClans.length === 0 ? "(aucune faction)" : "— Aucune —"}</option>
                   {availableClans.map(c => <option key={c} value={c}>{c}</option>)}
                   {/* Le clan enregistré n'est plus proposé : on le garde tout de
                       même dans la liste, sinon le <select> l'afficherait vide et
@@ -1159,8 +1159,8 @@ export default function HeroManager() {
                 {(factionInconnue || raceInconnue) && (
                   <div style={{ fontSize: 10, color: "#a05000", marginTop: 4, fontFamily: "'Crimson Text',serif" }}>
                     {factionInconnue
-                      ? `Faction « ${faction} » inconnue du moteur — absorbée par la refonte. Aucun clan ne peut être proposé.`
-                      : `Race « ${race} » inconnue de ${getFactionDisplayName(faction)} — valeur héritée. Aucun clan ne peut être proposé.`}
+                      ? `Alliance « ${faction} » inconnue du moteur — absorbée par la refonte. Aucune faction ne peut être proposée.`
+                      : `Race « ${race} » inconnue de ${getFactionDisplayName(faction)} — valeur héritée. Aucune faction ne peut être proposée.`}
                   </div>
                 )}
               </div>
@@ -1539,7 +1539,7 @@ export default function HeroManager() {
                 PORTRAIT IA
               </div>
               <div style={{ fontSize: 10, color: "#777", fontFamily: "'Crimson Text',serif", marginBottom: 8, fontStyle: "italic" }}>
-                Compose un prompt à partir de la race + faction + clan + ton contexte, puis génère l&apos;image (cadre rond, emblème, fond transparent).
+                Compose un prompt à partir de la race + alliance + faction + ton contexte, puis génère l&apos;image (cadre rond, emblème, fond transparent).
               </div>
 
               {/* Extra context */}
@@ -1948,9 +1948,9 @@ export default function HeroManager() {
                 <input style={STYLE.input} type="search" placeholder="Rechercher un héros…" value={filtreNom}
                   onChange={(e) => setFiltreNom(e.target.value)} />
               </div>
-              {champ("Faction", filtreFaction, (v) => { setFiltreFaction(v); setFiltreClan(""); },
+              {champ("Alliance", filtreFaction, (v) => { setFiltreFaction(v); setFiltreClan(""); },
                 factions.map((f) => ({ v: f, l: getFactionDisplayName(f) })))}
-              {champ("Clan", filtreClan, setFiltreClan, clans.map((c) => ({ v: c, l: c })))}
+              {champ("Faction", filtreClan, setFiltreClan, clans.map((c) => ({ v: c, l: c })))}
               {champ("Race", filtreRace, setFiltreRace, races.map((r) => ({ v: r, l: r })))}
               {champ("Rareté", filtreRarete, setFiltreRarete, optionsRarete)}
               <div style={{ display: "flex", alignItems: "center", gap: 10, paddingBottom: 6 }}>
@@ -2005,12 +2005,12 @@ export default function HeroManager() {
                 )}
                 {hero.is_default_clan && (
                   <span style={{ ...STYLE.badge, background: "#eaf6ec", color: "#2b6b39", border: "1px solid #b6ddc0" }}>
-                    Défaut clan
+                    Défaut faction
                   </span>
                 )}
                 {hero.is_default_faction && (
                   <span style={{ ...STYLE.badge, background: "#f2ecfa", color: "#5b3a8e", border: "1px solid #cfbde8" }}>
-                    Défaut faction
+                    Défaut alliance
                   </span>
                 )}
               </div>
@@ -2053,10 +2053,10 @@ export default function HeroManager() {
                   </div>
                 )}
                 {/* Trois niveaux indépendants. Un héros peut représenter sa
-                    race, son clan et sa faction à la fois — c'est le cas quand
-                    une faction n'a qu'un clan pourvu. Les cases n'apparaissent
+                    race, sa faction et son alliance à la fois — c'est le cas quand
+                    une alliance n'a qu'une faction pourvue. Les cases n'apparaissent
                     que là où le héros a la valeur correspondante : cocher
-                    « défaut de clan » sur un héros sans clan ne voudrait rien
+                    « défaut de faction » sur un héros sans faction ne voudrait rien
                     dire, et l'index d'unicité l'ignorerait. */}
                 {(hero.rarity ?? "Commune") === "Commune" && (
                   <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
@@ -2068,14 +2068,14 @@ export default function HeroManager() {
                     {hero.clan && (
                       <CaseDefaut
                         cochee={hero.is_default_clan}
-                        libelle={`Défaut pour le clan ${hero.clan}`}
+                        libelle={`Défaut pour la faction ${hero.clan}`}
                         onChange={(v) => handleUpdateField(hero, { is_default_clan: v })}
                       />
                     )}
                     {hero.faction && (
                       <CaseDefaut
                         cochee={hero.is_default_faction}
-                        libelle={`Défaut pour la faction ${getFactionDisplayName(hero.faction)}`}
+                        libelle={`Défaut pour l'alliance ${getFactionDisplayName(hero.faction)}`}
                         onChange={(v) => handleUpdateField(hero, { is_default_faction: v })}
                       />
                     )}

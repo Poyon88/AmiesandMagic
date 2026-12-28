@@ -377,15 +377,15 @@ export default function SimulatorPanel() {
               <span style={{ fontSize: 12, color: C.doux }}>Adversaires ({adversaires.size}) :</span>
               <button style={S.secondaire} onClick={() => choisirAdv(candidats.map((d) => d.id))}>Tous</button>
               <button style={S.secondaire} onClick={() => choisirAdv([])}>Aucun</button>
-              {deckTeste && <button style={S.secondaire} onClick={() => choisirAdv(candidats.filter((d) => d.faction === deckTeste.faction).map((d) => d.id))}>Même faction</button>}
-              {deckTeste && <button style={S.secondaire} onClick={() => choisirAdv(candidats.filter((d) => d.faction !== deckTeste.faction).map((d) => d.id))}>Autres factions</button>}
-              <input value={filtre} onChange={(e) => setFiltre(e.target.value)} placeholder="Filtrer (nom, clan, propriétaire)" style={{ ...S.select, minWidth: 220 }} />
+              {deckTeste && <button style={S.secondaire} onClick={() => choisirAdv(candidats.filter((d) => d.faction === deckTeste.faction).map((d) => d.id))}>Même alliance</button>}
+              {deckTeste && <button style={S.secondaire} onClick={() => choisirAdv(candidats.filter((d) => d.faction !== deckTeste.faction).map((d) => d.id))}>Autres alliances</button>}
+              <input value={filtre} onChange={(e) => setFiltre(e.target.value)} placeholder="Filtrer (nom, faction, propriétaire)" style={{ ...S.select, minWidth: 220 }} />
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 4, maxHeight: 260, overflow: "auto" }}>
               {candidats.map((d) => (
                 <label key={d.id} style={{ fontSize: 12, display: "flex", gap: 6, alignItems: "center", cursor: "pointer", color: adversaires.has(d.id) ? "#fff" : C.doux }}>
                   <input type="checkbox" checked={adversaires.has(d.id)} onChange={() => basculer(d.id)} />
-                  <span><b>{d.name}</b> · {d.faction} · {d.clans.join(" / ") || "sans clan"} <span style={{ color: "#666" }}>({d.owner})</span></span>
+                  <span><b>{d.name}</b> · {d.faction} · {d.clans.join(" / ") || "sans faction"} <span style={{ color: "#666" }}>({d.owner})</span></span>
                 </label>
               ))}
             </div>

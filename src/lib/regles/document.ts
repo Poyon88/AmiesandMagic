@@ -12,7 +12,7 @@ export function documentLivret(): string {
 > **Fichier généré — ne pas le modifier à la main.** Source : \`src/lib/regles/\`
 > (prose dans \`chapitres/\`, cas particuliers dans \`precisions.ts\`). Après toute
 > modification : \`npm run livret\`. Les chiffres viennent des constantes du jeu,
-> le lexique et les factions du registre.
+> le lexique et les alliances du registre.
 >
 > Ce livret est la référence des agents : l'agent de tri des retours joueurs
 > répond aux questions de règles à partir de lui, et rien que de lui.

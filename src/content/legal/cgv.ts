@@ -45,7 +45,7 @@ export const CGV: LegalDocument = {
         `des tickets de tournoi, vendus à l'unité ou par carnets.`,
       ],
       after: [
-        `Les pièces d'or servent à débloquer des factions dans la boutique et à enchérir ` +
+        `Les pièces d'or servent à débloquer des alliances dans la boutique et à enchérir ` +
           `à l'hôtel des ventes. Un ticket donne droit à une inscription à un tournoi à ` +
           `ticket ; il est valable ${TICKET_VALIDITY_DAYS} jours à compter de l'achat et ` +
           `chaque ticket porte sa propre date d'expiration, affichée dans la boutique.`,
@@ -169,7 +169,7 @@ export const CGV: LegalDocument = {
         `pour une bourse d'or, les pièces sont retirées de votre solde. Si vous en avez ` +
           `déjà dépensé une partie, la partie manquante devient une dette d'or : tant ` +
           `qu'elle n'est pas résorbée, vous ne pouvez plus dépenser d'or, tout or reçu ` +
-          `ensuite la résorbe en priorité, et une faction débloquée avec cet or peut ` +
+          `ensuite la résorbe en priorité, et une alliance débloquée avec cet or peut ` +
           `être retirée de votre collection ;`,
         `pour un carnet de tickets, les tickets encore détenus sont annulés, puis, s'il ` +
           `en manque, vos inscriptions aux tournois qui n'ont pas commencé ; un ticket ` +

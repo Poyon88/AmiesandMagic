@@ -33,7 +33,7 @@ export async function refusElement(
   // Un élément Commun est accessible à tous : il ne peut pas être réservé.
   if (!row.rarity || row.rarity === "Commune") return `le ${item.nom} doit être au-dessus de Commune`;
   if (item.key === "hero_id" && row.rarity !== "Peu Commune") return "le héros doit être Peu Commun";
-  if (row.faction !== faction) return `le ${item.nom} n'est pas de la faction ${faction}`;
+  if (row.faction !== faction) return `le ${item.nom} n'est pas de l'alliance ${faction}`;
 
   const { data: ailleurs } = await supabase
     .from("subscription_editions").select("month").eq(item.key, id).neq("month", month).limit(1);
@@ -80,7 +80,7 @@ export async function affecterEdition(
   const item = itemDe(key);
 
   const { data: row } = await supabase.from(item.table).select("faction").eq("id", id).maybeSingle();
-  if (!row?.faction) return `le ${item.nom} doit avoir une faction`;
+  if (!row?.faction) return `le ${item.nom} doit avoir une alliance`;
 
   const { data: cible } = await supabase.from("subscription_editions").select("*").eq("month", month).maybeSingle();
   if (cible?.published_at) return "cette édition est publiée : elle ne se modifie plus";
@@ -89,7 +89,7 @@ export async function affecterEdition(
   // Une édition est thématique : ses trois éléments sont de la même faction.
   const autres = EDITION_ITEMS.filter((i) => i.key !== key && cible?.[i.key] != null);
   if (cible && autres.length > 0 && cible.faction !== row.faction) {
-    return `l'édition de ${month.slice(0, 7)} est à la faction ${cible.faction}`;
+    return `l'édition de ${month.slice(0, 7)} est à l'alliance ${cible.faction}`;
   }
 
   // Le plateau et le dos du mois sont ceux d'un clan, et le héros du mois doit
@@ -135,14 +135,14 @@ export async function refusClanEdition(
     if (id == null) continue;
     const clan = await clanDe(supabase, item, id);
     if (!clan) {
-      if (item.key !== "hero_id") return `le ${item.nom} du mois doit avoir un clan`;
+      if (item.key !== "hero_id") return `le ${item.nom} du mois doit avoir une faction`;
       continue;
     }
     clans.push({ item, clan });
   }
   const autre = clans.find((c) => c.clan !== clans[0].clan);
   return autre
-    ? `le ${clans[0].item.nom} est du clan ${clans[0].clan}, le ${autre.item.nom} du clan ${autre.clan}`
+    ? `le ${clans[0].item.nom} est de la faction ${clans[0].clan}, le ${autre.item.nom} de la faction ${autre.clan}`
     : null;
 }
 

@@ -3,7 +3,7 @@
 > **Fichier généré — ne pas le modifier à la main.** Source : `src/lib/regles/`
 > (prose dans `chapitres/`, cas particuliers dans `precisions.ts`). Après toute
 > modification : `npm run livret`. Les chiffres viennent des constantes du jeu,
-> le lexique et les factions du registre.
+> le lexique et les alliances du registre.
 >
 > Ce livret est la référence des agents : l'agent de tri des retours joueurs
 > répond aux questions de règles à partir de lui, et rien que de lui.
@@ -22,7 +22,7 @@
 10. [Construire un deck, formats et Singulier](#10-construire-un-deck-formats-et-singulier)
 11. [Lexique des capacités](#11-lexique-des-capacites)
 12. [Précisions par capacité](#12-precisions-par-capacite)
-13. [Factions, clans et races](#13-factions-clans-et-races)
+13. [Alliances, factions et races](#13-alliances-factions-et-races)
 14. [Le site et l'économie](#14-le-site-et-leconomie)
 
 ## 1. Le but du jeu et les cartes
@@ -45,7 +45,7 @@
 - barre du bas : une icône par capacité, teintée selon le moment où elle agit.
 Le texte exact des capacités d'une carte se lit dans sa bulle de détail (survol, ou appui long sur tablette).
 
-**Appartenance.** Une carte appartient à une faction, souvent à un clan de cette faction, et une unité a une race. Les Mercenaires n'ont ni clan ni allégeance. Les cartes Universel (actions et objets seulement) n'appartiennent à aucune faction et n'ont ni clan ni alignement. Chaque faction a un alignement : bon, neutre ou maléfique.
+**Appartenance.** Une carte appartient à une alliance, souvent à une faction de cette alliance, et une unité a une race. Les Mercenaires n'ont ni faction ni allégeance. Les cartes Universel (actions et objets seulement) n'appartiennent à aucune alliance et n'ont ni faction ni alignement. Chaque alliance a un alignement : bon, neutre ou maléfique.
 
 **Rareté.** Commune, Peu Commune, Rare, Épique, Unique (appelée « Légendaire » dans d'anciennes versions).
 
@@ -64,11 +64,11 @@ Le texte exact des capacités d'une carte se lit dans sa bulle de détail (survo
 
 **Chrono.** Un tour dure au plus 90 secondes ; à 0, le tour se termine.
 
-**Découverte un tour sur deux.** À ses tours pairs (son 2e, son 4e, son 6e…), le joueur ne pioche pas : il fait une découverte, c'est-à-dire qu'il choisit 1 carte parmi 3. Selon le réglage en vigueur sur le site, l'offre est : soit 2 Communes de son clan et 1 Commune d'un autre clan de sa faction (celle-ci un cran plus chère) ; soit 1 Commune de son clan, 1 Commune d'un autre clan de sa faction, et 1 Commune d'une autre faction de même alignement ou neutre (celle-ci un cran plus chère ; jamais de Mercenaires). La carte choisie est créée pour lui : son deck n'est pas entamé. Le coût des cartes proposées est tiré au hasard à chaque rang de découverte, et il est le même pour les deux joueurs à la même découverte (la 2e découverte de l'un et la 2e de l'autre). Si une faction n'a qu'un seul clan, la case « autre clan » est remplacée par une 2e carte du clan.
+**Découverte un tour sur deux.** À ses tours pairs (son 2e, son 4e, son 6e…), le joueur ne pioche pas : il fait une découverte, c'est-à-dire qu'il choisit 1 carte parmi 3. Selon le réglage en vigueur sur le site, l'offre est : soit 2 Communes de sa faction et 1 Commune d'une autre faction de son alliance (celle-ci un cran plus chère) ; soit 1 Commune de sa faction, 1 Commune d'une autre faction de son alliance, et 1 Commune d'une autre alliance de même alignement ou neutre (celle-ci un cran plus chère ; jamais de Mercenaires). La carte choisie est créée pour lui : son deck n'est pas entamé. Le coût des cartes proposées est tiré au hasard à chaque rang de découverte, et il est le même pour les deux joueurs à la même découverte (la 2e découverte de l'un et la 2e de l'autre). Si une alliance n'a qu'une seule faction, la case « autre faction » est remplacée par une 2e carte de la faction.
 - Sans choix dans le délai, le joueur reçoit une des trois cartes au hasard.
 - Tous les coûts de 1 à 10 sont possibles : rien ne garantit que la carte offerte soit jouable dans le tour. À 10, la carte « un cran plus chère » coûte 10 aussi.
-- Si le clan n'a aucune carte au coût tiré, c'est le coût valide le plus proche qui est retenu (le moins cher en cas d'égalité).
-- La faction et le clan de référence sont ceux du héros ; à défaut, la faction puis le clan les plus représentés dans le deck, Mercenaires et cartes Universel exclus.
+- Si la faction n'a aucune carte au coût tiré, c'est le coût valide le plus proche qui est retenu (le moins cher en cas d'égalité).
+- L'alliance et la faction de référence sont celles du héros ; à défaut, l'alliance puis la faction les plus représentées dans le deck, Mercenaires et cartes Universel exclus.
 - Si aucune carte ne peut être offerte, le joueur pioche normalement.
 
 **Main pleine.** La main contient au plus 8 cartes. Une carte piochée au-delà est perdue.
@@ -202,7 +202,7 @@ Une unité morte garde donc ses bonus au cimetière, et les retrouve si elle rev
 **Compteurs.** Plusieurs capacités alimentent des compteurs personnels. Un compteur n'apparaît que lorsqu'il dépasse 0, et son halo pulse quand il peut être dépensé. Ils ne coûtent pas de mana.
 - **Épargne** (maximum 8) : un clic dépense tout le compteur pour choisir 1 carte parmi 3 tirées au hasard dans le jeu, de coût inférieur ou égal à l'Épargne. Le compteur repart à 0.
 - **Foi** (maximum 10) : un clic propose 1 carte parmi 3 tirées du propre deck du joueur, de coût inférieur ou égal à la Foi. Seul le coût de la carte prise est retiré ; le reste est conservé.
-- **Conquête** (palier 3) : quand le compteur atteint 3, le joueur choisit 1 carte parmi 3 tirées du deck adverse. Elle est à lui pour le reste de la partie, jouable sans contrainte de faction, et l'adversaire ne la piochera jamais. Le compteur repart à 0.
+- **Conquête** (palier 3) : quand le compteur atteint 3, le joueur choisit 1 carte parmi 3 tirées du deck adverse. Elle est à lui pour le reste de la partie, jouable sans contrainte d'alliance, et l'adversaire ne la piochera jamais. Le compteur repart à 0.
 - **Invention +X/+Y** : chaque Invention ajoute +X/+Y à la machine du joueur (0/1 au départ), et parfois une capacité avec son déclencheur — deux fois la même capacité au même déclencheur additionnent leurs valeurs. La machine coûte 1 mana par Invention, 6 au plus. Un clic sur le compteur la met en main ; la suivante repart de zéro.
 - **Exploration** (palier 3) : le seul compteur qui ne se clique pas. Chaque fois qu'il atteint 3, le joueur pioche une carte aussitôt et 3 points sont retirés ; le reste est conservé, si bien qu'un gros gain peut faire piocher deux cartes.
 
@@ -226,11 +226,11 @@ Quand un coût demande de désigner des cartes ou des unités, le joueur le fait
 ## 10. Construire un deck, formats et Singulier
 
 **Un deck contient exactement 50 cartes.**
-- Une seule faction principale par deck.
-- Un seul clan : c'est lui qui définit le style de jeu.
-- Jusqu'à 4 cartes Mercenaires (sans clan ni allégeance, elles s'ajoutent à n'importe quel deck).
-- Les cartes **Universel** n'appartiennent à aucune faction : ce sont des actions (les Potions, par exemple) et des objets, jamais des unités. Elles entrent dans n'importe quel deck, sans limite de nombre et quel que soit l'alignement du deck. Elles n'ont ni clan ni alignement, et suivent pour le reste les règles communes (exemplaires, répartition par rareté, plafond par capacité).
-- On ne mélange pas une faction bonne et une faction maléfique.
+- Une seule alliance principale par deck.
+- Une seule faction : c'est elle qui définit le style de jeu.
+- Jusqu'à 4 cartes Mercenaires (sans faction ni allégeance, elles s'ajoutent à n'importe quel deck).
+- Les cartes **Universel** n'appartiennent à aucune alliance : ce sont des actions (les Potions, par exemple) et des objets, jamais des unités. Elles entrent dans n'importe quel deck, sans limite de nombre et quel que soit l'alignement du deck. Elles n'ont ni faction ni alignement, et suivent pour le reste les règles communes (exemplaires, répartition par rareté, plafond par capacité).
+- On ne mélange pas une alliance bonne et une alliance maléfique.
 - Répartition par rareté : 2 Uniques, 4 Épiques, 6 Rares, 8 Peu Communes, 30 Communes.
 - Copies : 1 exemplaire par carte non commune, 3 exemplaires par Commune.
 - Une même capacité nommée ne peut pas figurer plus de 15 fois dans le deck. Dispensées de ce plafond : Vol, Chant.
@@ -348,9 +348,9 @@ Nom de la capacité, type de carte qui peut la porter, effet. X et Y sont les va
 - **Sang mêlé** (unité) — Gagne +1 ATK et +1 PV pour chaque type de race différent parmi vos alliés en jeu.
 - **Instinct de meute X** (unité) — +X/+X si un allié {faction_de} est mort ce tour.
 - **Totem** (unité) — Gagne les capacités de vos {race_pl} en jeu.
-- **Fierté du clan X** (unité et action) — Tant qu'elle est en jeu, vos unités {clan_de} invoquées arrivent avec +X/+X.
+- **Fierté de la faction X** (unité et action) — Tant qu'elle est en jeu, vos unités {clan_de} invoquées arrivent avec +X/+X.
   - sur une action : Pose un emblème permanent : vos unités {clan_de} invoquées arrivent avec +X/+X.
-- **Appel du clan X** (unité et action) — Met en jeu gratuitement la 1re unité {clan_de} de coût ≤ X du dessus de votre deck.
+- **Appel de la faction X** (unité et action) — Met en jeu gratuitement la 1re unité {clan_de} de coût ≤ X du dessus de votre deck.
   - sur une action : Met en jeu gratuitement la 1re unité {clan_de} de coût ≤ X de votre deck.
 - **Appel Suprême** (unité et action) — Ajoute en main la carte au coût le plus élevé de votre deck (au hasard si égalité).
 - **Solidarité X** (unité) — Piochez X cartes si vous contrôlez 2 autres unités {race_bare}.
@@ -369,8 +369,8 @@ Nom de la capacité, type de carte qui peut la porter, effet. X et Y sont les va
   - sur une action : Révèle 3 actions communes {alignment} de coût X ; ajoutez-en une en main
 - **Trésor X** (unité et action) — Révèle 3 objets communs {alignment} ou neutres de coût X ; ajoutez-en un en main.
   - sur une action : Révèle 3 objets communs {alignment} ou neutres de coût X ; ajoutez-en un en main
-- **Sélection Royale X** (unité et action) — Révèle 3 cartes de coût X de sa faction : communes, ou vos éditions limitées (3 fois plus probables) ; gardez-en une.
-  - sur une action : Révèle 3 cartes de coût X de sa faction : communes, ou vos éditions limitées (3 fois plus probables) ; gardez-en une
+- **Sélection Royale X** (unité et action) — Révèle 3 cartes de coût X de son alliance : communes, ou vos éditions limitées (3 fois plus probables) ; gardez-en une.
+  - sur une action : Révèle 3 cartes de coût X de son alliance : communes, ou vos éditions limitées (3 fois plus probables) ; gardez-en une
 - **Relancer X** (unité et action) — Rejoue les X dernières actions jouées avec des cibles aléatoires.
   - sur une action : Rejoue les X dernières actions jouées avec des cibles aléatoires
 - **Déchainement X/Y** (unité et action) — Joue X actions aléatoires de coût Y de votre collection ({alignment}), avec des cibles aléatoires.
@@ -425,7 +425,7 @@ Nom de la capacité, type de carte qui peut la porter, effet. X et Y sont les va
 - **Entrainement X** (unité et action) — +X/+X à vos créatures {faction_de} en main.
 - **Fortifier +X/+Y** (unité et action) — La première créature de votre deck en partant du dessus gagne +X ATK et +Y PV de façon permanente.
 - **Préincanter X** (unité et action) — La première action de votre deck en partant du dessus coûte X mana de moins (minimum 1), de façon permanente.
-- **Concentration X** (unité et action) — Chaque action en main devient une action au hasard de coût +X, réduite de X (toutes factions).
+- **Concentration X** (unité et action) — Chaque action en main devient une action au hasard de coût +X, réduite de X (toutes alliances).
 - **Invocations multiples** (unité et action) — Invoque {invocations}.
 - **Convocations multiples** (unité et action) — Crée {tokens}.
 - **Canon X** (unité et action) — Inflige X dégâts à une unité ennemie au hasard.
@@ -446,7 +446,7 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 **Capacités limitées par un coût**
 - Quand une capacité ne vise que les cartes de coût ≤ X, le coût comparé est celui que la carte affiche là où elle se trouve.
 - Dans votre main, c'est le coût réduit par vos effets (Canalisation, Concentration) ; seule Apprentissage X lit la main.
-- Au cimetière, dans le deck et sur le plateau, aucune réduction ne s'applique : c'est le coût imprimé de la carte qui compte (Exhumation, Rappel, Appel du clan, Domination, Exécution…).
+- Au cimetière, dans le deck et sur le plateau, aucune réduction ne s'applique : c'est le coût imprimé de la carte qui compte (Exhumation, Rappel, Appel de la faction, Domination, Exécution…).
 
 **Piétinement**
 - Portée par une action, Piétinement s'applique à tous les dégâts que cette action inflige aux unités ennemies : pour chaque unité, les dégâts au-delà de ses PV restants vont au héros adverse.
@@ -512,7 +512,7 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Appel Suprême met en main la carte au coût le plus élevé de votre deck, quels que soient son type (unité ou action) et sa race.
 - En cas d'égalité de coût, la carte est tirée au hasard parmi les plus chères.
 - Deck vide : Appel Suprême ne fait rien.
-- Certaines cartes restreignent Appel Suprême (race, clan, faction, capacité portée, coût maximum) : vous recevez alors la plus chère des cartes de votre deck qui respectent la restriction, même si une autre carte coûte plus.
+- Certaines cartes restreignent Appel Suprême (race, faction, alliance, capacité portée, coût maximum) : vous recevez alors la plus chère des cartes de votre deck qui respectent la restriction, même si une autre carte coûte plus.
 - Si aucune carte de votre deck ne respecte la restriction, rien ne se passe.
 - Un Appel Suprême répété (« 3 fois : ») ramène les cartes les plus chères l'une après l'autre, par coût décroissant.
 
@@ -596,7 +596,7 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Quand le compteur atteint 3, vous pouvez, à votre tour, révéler 3 cartes du deck ADVERSE (sans condition de coût) et en prendre une en main ; sous 3, rien n'est possible.
 - Si le deck adverse contient moins de 3 cartes, vous choisissez parmi celles qui restent ; s'il est vide, rien n'est proposé.
 - Après la prise, le compteur revient à 0 et peut être rechargé jusqu'à 3 pour une nouvelle prise.
-- La carte conquise vous appartient pour le reste de la partie et vous pouvez la jouer quelle que soit sa faction.
+- La carte conquise vous appartient pour le reste de la partie et vous pouvez la jouer quelle que soit son alliance.
 - Les deux cartes non retenues restent à leur place : le deck adverse n'est pas mélangé.
 - Main pleine : la prise est refusée et le compteur reste à 3.
 
@@ -626,7 +626,7 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Dans un deck, la capacité Chant n'est pas soumise à la limite de 15 cartes portant une même capacité.
 
 **Commandement X**
-- Commandement X donne +X/+X à vos autres unités de la même faction ; la porteuse ne se renforce pas elle-même et les unités d'une autre faction ne reçoivent rien.
+- Commandement X donne +X/+X à vos autres unités de la même alliance ; la porteuse ne se renforce pas elle-même et les unités d'une autre alliance ne reçoivent rien.
 - Plusieurs Commandements s'additionnent, chacun avec son propre X (Commandement 1 + Commandement 3 = +4/+4).
 - Le bonus disparaît dès que la porteuse quitte le terrain.
 - Un Commandement sans valeur indiquée vaut Commandement 1 (+1/+1).
@@ -656,11 +656,11 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 
 **Sélection X et Sélection Royale X**
 - Une Sélection ne propose que des cartes de coût EXACTEMENT X.
-- Certaines cartes restreignent la Sélection (race, clan, faction, capacité portée, type de carte) ; plusieurs restrictions se cumulent.
+- Certaines cartes restreignent la Sélection (race, faction, alliance, capacité portée, type de carte) ; plusieurs restrictions se cumulent.
 - Si aucune carte ne correspond, la Sélection ne propose rien et ne donne rien : la restriction n'est jamais élargie.
 - Une action qui contient deux Sélections ouvre deux fenêtres l'une après l'autre, avec des propositions différentes, et vous gardez une carte par fenêtre.
-- Sélection Royale X ne propose que des cartes de la faction de la carte qui la porte (ou de la faction imposée par la carte, si elle en précise une) : ni les autres factions du même alignement, ni les neutres.
-- Elle puise parmi les cartes que vous possédez dans cette faction : toutes les communes, plus vos éditions limitées, Uniques comprises.
+- Sélection Royale X ne propose que des cartes de l'alliance de la carte qui la porte (ou de l'alliance imposée par la carte, si elle en précise une) : ni les autres alliances du même alignement, ni les neutres.
+- Elle puise parmi les cartes que vous possédez dans cette alliance : toutes les communes, plus vos éditions limitées, Uniques comprises.
 - Chaque carte non commune a 3 fois plus de chances d'être proposée qu'une commune ; sans édition limitée de ce coût dans votre collection, elle ne propose que des communes.
 
 **Déchainement X/Y**
@@ -671,7 +671,7 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Une unité peut porter Déchainement X/Y : elle joue alors ces actions au moment prévu par sa carte (par exemple à son entrée en jeu).
 - Déchainement X/Y joue X actions tirées au hasard, de coût exactement Y : s'il n'existe aucune action de ce coût, rien n'est joué (aucun repli sur un coût inférieur).
 - Quand Y est marqué « ? », Y devient un plafond : chaque action est tirée parmi celles de coût 1 à Y, et le coût peut donc varier d'une action à l'autre.
-- Les actions sont tirées parmi les communes (et les éditions limitées que vous possédez) des factions du même alignement que la carte ou neutres.
+- Les actions sont tirées parmi les communes (et les éditions limitées que vous possédez) des alliances du même alignement que la carte ou neutres.
 - Chaque tirage est indépendant : la même action peut sortir plusieurs fois.
 - Une action qui porte elle-même Déchainement X/Y ou Relancer X ne peut jamais être tirée.
 - Chaque action tirée se résout en entier (tous ses effets), avec des cibles choisies au hasard.
@@ -895,9 +895,9 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - L'adversaire ne voit pas quel Démon est lié ; vous le voyez marqué d'une chaîne dans votre main.
 
 **Entrainement X**
-- Entrainement X donne +X/+X à vos unités en main qui sont de la même faction que la carte qui le déclenche ; les unités d'une autre faction et les actions ne reçoivent rien.
+- Entrainement X donne +X/+X à vos unités en main qui sont de la même alliance que la carte qui le déclenche ; les unités d'une autre alliance et les actions ne reçoivent rien.
 - Le bonus est définitif : il est conservé quand l'unité est jouée.
-- Sur une action, c'est la faction de l'action qui désigne les unités renforcées.
+- Sur une action, c'est l'alliance de l'action qui désigne les unités renforcées.
 - Seules les unités en main au moment du déclenchement en profitent ; avec un déclencheur répété (fin de tour, attaque), le bonus est redonné à chaque fois.
 - Déclenché à la mort d'une unité, il renforce la main du joueur qui contrôlait cette unité.
 
@@ -910,7 +910,7 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 **Esprit de corps**
 - À chaque déclenchement, l'unité gagne autant de points que le nombre d'Esprit de corps que vous avez déjà déclenchés depuis le début de la partie ; chaque point est tiré au hasard entre +1 ATK et +1 PV.
 - Votre tout premier déclenchement ne rapporte rien, le deuxième rapporte 1 point, le troisième 2, et ainsi de suite.
-- Chaque déclenchement compte pour les suivants, même s'il n'a rien rapporté, quelle que soit l'unité et quel que soit son clan.
+- Chaque déclenchement compte pour les suivants, même s'il n'a rien rapporté, quelle que soit l'unité et quelle que soit sa faction.
 - Une unité Esprit de corps posée sans que sa capacité se déclenche (par exemple si elle ne se déclenche qu'à sa mort) ne compte pas tant qu'elle ne s'est pas déclenchée.
 - Le compteur ne redescend jamais, même quand les unités concernées meurent, et chaque joueur a le sien : les déclenchements adverses ne vous profitent pas.
 - Les gains sont définitifs.
@@ -961,7 +961,7 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Vous pouvez prendre la machine en main : vous recevez une unité avec les statistiques, le coût et les capacités accumulés, et la construction repart d'une machine vierge.
 - Prendre la machine est impossible si aucune Invention ne l'a encore alimentée, ou si votre main est pleine (dans ce cas la machine n'est pas perdue).
 - Le nom, la race et l'illustration de la machine dépendent de son coût (un modèle par coût de 1 à 6) ; ses statistiques et ses capacités viennent uniquement des Inventions.
-- La machine appartient à la faction de votre héros.
+- La machine appartient à l'alliance de votre héros.
 
 **Invocation X**
 - Invocation X met en jeu une unité tirée au hasard dont le coût est exactement X ; s'il n'existe aucune unité à ce coût, rien n'est invoqué (jamais de repli sur un coût inférieur).
@@ -970,7 +970,7 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - L'unité invoquée doit être légale dans le format de la partie (une commune hors rotation est exclue en Standard ; en Classique, seules les communes sont invocables).
 - L'unité invoquée ne déclenche pas ses propres effets d'entrée en jeu.
 - L'unité invoquée arrive avec le mal d'invocation, sauf si elle possède Traque : elle peut alors attaquer le tour même de son arrivée.
-- La même règle vaut pour une unité amenée par Appel du clan X ou ramenée du cimetière par un effet de résurrection : elle garde sa Traque, sinon elle subit le mal d'invocation.
+- La même règle vaut pour une unité amenée par Appel de la faction X ou ramenée du cimetière par un effet de résurrection : elle garde sa Traque, sinon elle subit le mal d'invocation.
 - Quand une Invocation est restreinte à une race ou à une capacité portée, cette restriction remplace l'alignement : l'unité peut venir d'un autre alignement que la carte.
 - « Invocation 1 à X » (X au hasard) : X devient un plafond ; l'unité est tirée au hasard parmi toutes celles dont le coût va de 1 à X, jamais au-dessus.
 - Invocations multiples invoque une unité par coût listé, au coût exact ; un coût sans candidat est sauté sans empêcher les suivants, et un même coût listé deux fois invoque deux unités.
@@ -995,10 +995,10 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 **Mutation X**
 - Mutation X s'utilise depuis la main, pendant votre tour, sur une unité qui la porte ; elle est refusée pendant le tour adverse ou sur une carte qui n'est pas en main.
 - Muter ne coûte pas de mana.
-- La mutation propose deux fois de suite 3 unités communes de coût exactement X, toutes factions confondues ; le joueur choisit une unité dans chaque offre, puis une capacité sur chacune.
+- La mutation propose deux fois de suite 3 unités communes de coût exactement X, toutes alliances confondues ; le joueur choisit une unité dans chaque offre, puis une capacité sur chacune.
 - La seconde offre ne contient jamais l'unité choisie à la première : on ne peut pas prendre deux fois la même.
 - Les offres d'une carte donnée sont fixes : annuler puis recommencer ne change pas les unités proposées.
-- La carte mutée garde son nom, son coût, son clan, sa race et ses capacités d'origine ; elle gagne les deux capacités choisies.
+- La carte mutée garde son nom, son coût, sa faction, sa race et ses capacités d'origine ; elle gagne les deux capacités choisies.
 - L'ATK de la carte mutée devient la plus haute ATK des deux unités choisies, et ses PV les plus hauts PV des deux ; ces valeurs remplacent ses caractéristiques (bonus reçus en main compris).
 - Une capacité léguée garde sa valeur X et son moment de déclenchement d'origine.
 - Mutation ne sert qu'une fois : la capacité disparaît de la carte après usage.
@@ -1203,7 +1203,7 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 **Sélection X, Sélection magique X, Sélection Royale X**
 - Une Sélection X ne propose que des cartes dont le coût est exactement X ; s'il n'en existe aucune, l'offre est vide (aucun repli sur des cartes moins chères).
 - « Sélection 1 à X » : chaque carte proposée a un coût tiré séparément entre 1 et X ; l'offre peut donc mêler plusieurs coûts, sans jamais dépasser X.
-- Une Sélection ne propose que des cartes communes, d'une faction du même alignement que la carte source (jamais de l'alignement opposé).
+- Une Sélection ne propose que des cartes communes, d'une alliance du même alignement que la carte source (jamais de l'alignement opposé).
 
 **Sets spéciaux**
 - Les cartes d'un set spécial n'apparaissent jamais dans les offres et tirages aléatoires (Sélection, Invocation, etc.) ; si toutes les cartes éligibles sont d'un set spécial, l'offre est vide.
@@ -1235,14 +1235,14 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Par défaut le bénéficiaire est une autre unité alliée que vous ciblez (la porteuse ne reçoit rien) ; avec « S » la porteuse se les donne à elle-même ; avec « A » chaque autre unité alliée reçoit son propre tirage, selon son propre coût.
 - Lancée par une action, Tactique donne à chaque unité visée X capacités correspondant à son coût.
 
-**Fierté du clan X**
-- Fierté du clan X donne +X ATK et +X PV à chaque unité du même clan que vous posez tant que l'unité qui la porte est en jeu ; l'unité qui la porte n'en profite pas elle-même.
-- Une Fierté du clan sans valeur indiquée vaut Fierté du clan 1.
-- Les Fiertés du clan de plusieurs unités s'additionnent.
-- Le bonus est reçu à l'arrivée et reste acquis : l'unité le garde quand celle qui porte Fierté du clan quitte le terrain.
-- Sur une action, Fierté du clan X pose un emblème auprès de votre héros : tant qu'il est là, chaque unité du clan de cette action que vous posez arrive avec +X ATK et +X PV. Les unités déjà en jeu n'en profitent pas.
+**Fierté de la faction X**
+- Fierté de la faction X donne +X ATK et +X PV à chaque unité de la même faction que vous posez tant que l'unité qui la porte est en jeu ; l'unité qui la porte n'en profite pas elle-même.
+- Une Fierté de la faction sans valeur indiquée vaut Fierté de la faction 1.
+- Les Fiertés de la faction de plusieurs unités s'additionnent.
+- Le bonus est reçu à l'arrivée et reste acquis : l'unité le garde quand celle qui porte Fierté de la faction quitte le terrain.
+- Sur une action, Fierté de la faction X pose un emblème auprès de votre héros : tant qu'il est là, chaque unité de la faction de cette action que vous posez arrive avec +X ATK et +X PV. Les unités déjà en jeu n'en profitent pas.
 - L'emblème est permanent, sauf si l'action indique un nombre de tours : il disparaît alors après ce nombre de fins de vos tours, et les bonus déjà reçus restent acquis.
-- Deux actions identiques s'empilent sur le même emblème ; leurs bonus s'ajoutent entre eux et à ceux des unités qui portent Fierté du clan.
+- Deux actions identiques s'empilent sur le même emblème ; leurs bonus s'ajoutent entre eux et à ceux des unités qui portent Fierté de la faction.
 
 **Terreur X**
 - Terreur X réduit de X l'ATK des unités ennemies, sans jamais la faire descendre sous 0 ; elle n'affecte pas les unités de son propre camp.
@@ -1295,19 +1295,19 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Déclenchée à sa mort, elle exile de même les autres cartes de votre cimetière, sans s'exiler elle-même.
 - Portée par une action, Profanation ne fait rien et aucune carte n'est exilée : il faut une unité pour recevoir le gain.
 
-## 13. Factions, clans et races
+## 13. Alliances, factions et races
 
-- **L'Alliance Céleste** (bon) — races : Elfes, Fées, Aigles Géants, Hobbits, Hommes-Arbres, Farfadets, Korrigans, Faunes, Dryades — clans : Les Sylvains, Les Hauts-Elfes, La Forêt d'Émeraude, La Combe Verte
-- **Les Armées des Montagnes** (bon) — races : Nains, Golems, Gnomes, Machines, Kobolds, Géants, Mammouths — clans : La Forge Ardente, La Guilde des Ingénieurs, Clan des Mille Tunnels, Clan des Premiers Géants
-- **L'Empire du Milieu** (neutre) — races : Humains, Nagas, Tengu, Oni, Qilins — clans : Les Hordes des Steppes, L'Empire de Jade, Les Lames de l'Ombre, Les Défenseurs d'Ivoire
-- **Les Royaumes du Soleil** (neutre) — races : Humains, Esprits — clans : Les Enfants du Soleil, Les Seigneurs des Dunes, Le Royaume des Masques, Les Fils du Volcan
-- **Les Royaumes Libres** (neutre) — races : Humains, Griffons, Faucons, Pégases, Sphinx, Yétis — clans : Le Royaume du Nord, L'Ordre de l'Aube, Les Guerrières du Vent, La Sublime Porte
-- **La Meute** (neutre) — races : Hommes-Loups, Hommes-Ours, Hommes-Félins, Centaures, Mimis, Hommes-Chiens, Hommes-Renards, Hommes-Cerfs, Hommes-Singes, Hommes-Poissons, Hommes-Oiseaux, Insectes — clans : Les Seigneurs Fauves, Les Enfants de la Lune, Le Pacte des Griffes, La Harde Sauvage, La Forêt Enchantée
-- **Les Primordiaux** (neutre) — races : Élémentaire, Ondins, Sirènes, Léviathans, Cristallins, Troglodytes, Bêtes Chtoniennes, Salamandres, Sylphes, Néphélides — clans : La Colère des Flammes, Le Socle du Monde, La Vague Sans Fin, Le Souffle des Cimes
+- **L'Alliance Céleste** (bon) — races : Elfes, Fées, Aigles Géants, Hobbits, Hommes-Arbres, Farfadets, Korrigans, Faunes, Dryades — factions : Les Sylvains, Les Hauts-Elfes, La Forêt d'Émeraude, La Combe Verte
+- **Les Armées des Montagnes** (bon) — races : Nains, Golems, Gnomes, Machines, Kobolds, Géants, Mammouths — factions : La Forge Ardente, La Guilde des Ingénieurs, Les Mille Tunnels, Les Premiers Géants
+- **L'Empire du Milieu** (neutre) — races : Humains, Nagas, Tengu, Oni, Qilins — factions : Les Hordes des Steppes, L'Empire de Jade, Les Lames de l'Ombre, Les Défenseurs d'Ivoire
+- **Les Royaumes du Soleil** (neutre) — races : Humains, Esprits — factions : Les Enfants du Soleil, Les Seigneurs des Dunes, Le Royaume des Masques, Les Fils du Volcan
+- **Les Royaumes Libres** (neutre) — races : Humains, Griffons, Faucons, Pégases, Sphinx, Yétis — factions : Le Royaume du Nord, L'Ordre de l'Aube, Les Guerrières du Vent, La Sublime Porte
+- **La Meute** (neutre) — races : Hommes-Loups, Hommes-Ours, Hommes-Félins, Centaures, Mimis, Hommes-Chiens, Hommes-Renards, Hommes-Cerfs, Hommes-Singes, Hommes-Poissons, Hommes-Oiseaux, Insectes — factions : Les Seigneurs Fauves, Les Enfants de la Lune, Le Pacte des Griffes, La Harde Sauvage, La Forêt Enchantée
+- **Les Primordiaux** (neutre) — races : Élémentaire, Ondins, Sirènes, Léviathans, Cristallins, Troglodytes, Bêtes Chtoniennes, Salamandres, Sylphes, Néphélides — factions : La Colère des Flammes, Le Socle du Monde, La Vague Sans Fin, Le Souffle des Cimes
 - **Mercenaires** (spéciale) — races : Ogres, Dragons, Chiens, Phoenix, Anges, Ours, Loups, Fauves, Éléphants
-- **Universel** (sans faction ni alignement ; actions et objets seulement) — familles : Potions
-- **La Nécropole** (maléfique) — races : Squelettes, Zombies, Ghoules, Spectres, Vampires, Lich, Banshees, Homuncules de Sang, Gargouilles, Dhampirs, Chiroptères, Momies, Chimères nécrotiques, Vermines mortuaires, Poltergeists, Dullahans, Sluaghs — clans : Les Rangs Silencieux, Le Voile Hurlant, La Cour Écarlate, Le Cénacle Nécromant
-- **Les Légions du Chaos** (maléfique) — races : Elfes Corrompus, Araignées Géantes, Démons, Rejetons du Néant, Bêtes Abyssales, Orcs, Gobelins, Trolls, Wargs, Guerriers du Chaos — clans : Les Cohortes Sanglantes, Les Princes des Abîmes, La Forêt Maudite, La Garde Noire
+- **Universel** (sans alliance ni alignement ; actions et objets seulement) — familles : Potions
+- **La Nécropole** (maléfique) — races : Squelettes, Zombies, Ghoules, Spectres, Vampires, Lich, Banshees, Homuncules de Sang, Gargouilles, Dhampirs, Chiroptères, Momies, Chimères nécrotiques, Vermines mortuaires, Poltergeists, Dullahans, Sluaghs — factions : Les Rangs Silencieux, Le Voile Hurlant, La Cour Écarlate, Le Cénacle Nécromant
+- **Les Légions du Chaos** (maléfique) — races : Elfes Corrompus, Araignées Géantes, Démons, Rejetons du Néant, Bêtes Abyssales, Orcs, Gobelins, Trolls, Wargs, Guerriers du Chaos — factions : Les Cohortes Sanglantes, Les Princes des Abîmes, La Forêt Maudite, La Garde Noire
 
 ## 14. Le site et l'économie
 
@@ -1335,8 +1335,8 @@ Fixés dans le jeu :
 - Une partie sans aucune activité pendant 60 minutes est fermée par un passage automatique quotidien.
 
 Réglés par l'équipe du jeu (ils peuvent changer) :
-- Prix d'une faction : affiché dans la boutique (réglé par l'équipe du jeu).
-- Prix du forfait « Toutes les factions » : affiché dans la boutique (réglé par l'équipe du jeu).
+- Prix d'une alliance : affiché dans la boutique (réglé par l'équipe du jeu).
+- Prix du forfait « Toutes les alliances » : affiché dans la boutique (réglé par l'équipe du jeu).
 - Surenchère minimale : indiquée sur la page de la vente (réglée par l'équipe du jeu).
 - Prolongation d'une vente quand une mise arrive dans les dernières secondes : durée réglée par l'équipe du jeu.
 - Âge minimum pour acheter, et fonctions ouvertes (achat de pièces d'or, tickets, enchères, gains en euros) : ils dépendent du pays de connexion du joueur, que ce livret ne connaît pas.
@@ -1352,29 +1352,29 @@ Réglés par l'équipe du jeu (ils peuvent changer) :
 
 ### Gagner et dépenser de l'or
 - On obtient de l'or en achetant une bourse de pièces d'or en euros dans la boutique.
-- L'or sert à débloquer des factions dans la boutique.
+- L'or sert à débloquer des alliances dans la boutique.
 - L'or sert à enchérir à l'hôtel des ventes ; la mise est prélevée au moment où on la place.
 - Un enchérisseur dépassé récupère exactement ce qu'il avait misé.
 - L'historique des crédits se consulte dans le compte, page « crédits ».
 
 ### La dette d'or
 - Une dette d'or apparaît quand un achat de pièces d'or est remboursé alors que tout ou partie de cet or a déjà été dépensé : le jeu reprend l'or encore disponible, et ce qui manque devient une dette.
-- Tant qu'il a une dette d'or, un joueur ne peut acheter ni faction ni forfait dans la boutique.
+- Tant qu'il a une dette d'or, un joueur ne peut acheter ni alliance ni forfait dans la boutique.
 - Tout nouvel achat de pièces d'or rembourse d'abord la dette ; seul le surplus arrive sur le solde.
 - La dette est affichée en rouge à côté du solde dans l'en-tête, et rappelée dans la boutique.
 
 ### La boutique
-- La boutique est réservée aux joueurs connectés et présente, dans l'ordre : les bourses et le coffre de pièces d'or, puis les factions.
+- La boutique est réservée aux joueurs connectés et présente, dans l'ordre : les bourses et le coffre de pièces d'or, puis les alliances.
 - Les tickets de tournoi s'achètent sur leur propre page, distincte de la boutique : on y arrive depuis la page des tournois ou en cliquant sur son compteur de tickets, en haut de l'écran.
-- Les factions se paient en pièces d'or ; les tickets et les bourses d'or se paient en euros.
-- Débloquer une faction donne toutes ses cartes communes ; cela ne donne aucune carte de rareté supérieure.
-- Toutes les factions sont au même prix, et la boutique affiche pour chacune le nombre de cartes communes jouables qu'elle contient.
-- Le forfait « Toutes les factions » débloque d'un coup les communes de toutes les factions manquantes, ainsi que celles des factions qui sortiront plus tard.
-- Le forfait n'est proposé que s'il manque au moins deux factions au joueur.
-- Une faction déjà possédée ne peut pas être rachetée, et le détenteur du forfait ne peut plus acheter de faction à l'unité.
+- Les alliances se paient en pièces d'or ; les tickets et les bourses d'or se paient en euros.
+- Débloquer une alliance donne toutes ses cartes communes ; cela ne donne aucune carte de rareté supérieure.
+- Toutes les alliances sont au même prix, et la boutique affiche pour chacune le nombre de cartes communes jouables qu'elle contient.
+- Le forfait « Toutes les alliances » débloque d'un coup les communes de toutes les alliances manquantes, ainsi que celles des alliances qui sortiront plus tard.
+- Le forfait n'est proposé que s'il manque au moins deux alliances au joueur.
+- Une alliance déjà possédée ne peut pas être rachetée, et le détenteur du forfait ne peut plus acheter d'alliance à l'unité.
 - Si l'or manque, l'achat est refusé et rien n'est débité.
-- Une faction peut aussi être débloquée depuis sa page de présentation, où l'on voit ses cartes.
-- Le déblocage d'une faction est définitif et rattaché au compte, sauf reprise à la suite d'un remboursement (voir « Remboursements »).
+- Une alliance peut aussi être débloquée depuis sa page de présentation, où l'on voit ses cartes.
+- Le déblocage d'une alliance est définitif et rattaché au compte, sauf reprise à la suite d'un remboursement (voir « Remboursements »).
 - La boutique vend trois bourses et un coffre de pièces d'or.
 - La page des tickets vend trois carnets de tickets de tournoi, le prix au ticket baissant avec la taille du carnet.
 - Chaque ticket a sa propre date d'expiration, comptée à partir de l'achat ; la page des tickets indique le nombre de tickets détenus et la date du premier à expirer.
@@ -1394,10 +1394,10 @@ Réglés par l'équipe du jeu (ils peuvent changer) :
 ### Remboursements
 - Il n'existe pas de bouton de remboursement : toute demande passe par le support, et seul le paiement d'origine peut être remboursé.
 - Quand un achat de pièces d'or est remboursé, l'or correspondant est repris sur le solde du joueur.
-- Si l'or remboursé a servi à débloquer des factions, celles-ci sont reprises en commençant par la plus récente, jusqu'à couvrir la dette ; chaque faction reprise efface de la dette le prix réellement payé pour elle.
-- Le forfait « Toutes les factions » peut être repris de la même manière.
-- La faction offerte à l'inscription n'est jamais reprise.
-- Un deck qui contient des cartes d'une faction reprise est conservé tel quel mais ne peut plus être joué ; il redevient jouable dès que la faction est de nouveau débloquée.
+- Si l'or remboursé a servi à débloquer des alliances, celles-ci sont reprises en commençant par la plus récente, jusqu'à couvrir la dette ; chaque alliance reprise efface de la dette le prix réellement payé pour elle.
+- Le forfait « Toutes les alliances » peut être repris de la même manière.
+- L'alliance offerte à l'inscription n'est jamais reprise.
+- Un deck qui contient des cartes d'une alliance reprise est conservé tel quel mais ne peut plus être joué ; il redevient jouable dès que l'alliance est de nouveau débloquée.
 - Quand un achat de tickets est remboursé, les tickets encore détenus sont annulés, puis les inscriptions aux tournois qui n'ont pas commencé ; un ticket réellement joué devient une dette de tickets.
 - Une dette de tickets bloque l'inscription aux tournois à ticket, même si le joueur détient d'autres tickets valides ; le prochain achat de tickets la solde en premier.
 - Un ticket offert par l'administration n'est jamais repris par un remboursement.
@@ -1406,10 +1406,10 @@ Réglés par l'équipe du jeu (ils peuvent changer) :
 - La forge d'essence a sa propre page, distincte de la boutique : on y arrive en cliquant sur son solde d'essence, en haut de l'écran.
 - La forge d'essence échange un montant fixe d'essence contre une carte en édition limitée tirée au hasard parmi les exemplaires qui n'appartiennent encore à personne.
 - Le bouton de forge reste inactif tant que le joueur n'a pas assez d'essence, et une jauge montre sa progression vers la prochaine forge.
-- Le tirage se fait en cascade : d'abord la rareté, puis la faction, puis le clan, puis la carte.
+- Le tirage se fait en cascade : d'abord la rareté, puis l'alliance, puis la faction, puis la carte.
 - Les chances de rareté sont affichées dans la boutique : héros Unique, carte Unique, Épique, Rare, et Peu Commune pour tout le reste.
 - La forge ne donne jamais de carte Commune.
-- La faction puis le clan sont tirés à chances égales parmi ceux qui ont encore au moins un exemplaire libre dans la rareté tirée.
+- L'alliance puis la faction sont tirées à chances égales parmi celles qui ont encore au moins un exemplaire libre dans la rareté tirée.
 - Si la rareté tirée n'a plus aucun exemplaire libre, la forge descend d'un cran de rareté.
 - Le joueur reçoit toujours le plus petit numéro d'exemplaire encore libre de la carte tirée.
 - S'il ne reste plus aucun exemplaire à forger, la forge est refusée et aucune essence n'est dépensée.
@@ -1421,17 +1421,17 @@ Réglés par l'équipe du jeu (ils peuvent changer) :
 
 ### La collection
 - La collection se compose de quatre rubriques : les cartes, les héros, les dos de cartes et les plateaux.
-- À l'inscription, le joueur choisit une faction et en reçoit gratuitement toutes les cartes communes ; ce choix est définitif.
-- Les cartes communes de la faction neutre, les Mercenaires, appartiennent à tous les joueurs.
-- Les cartes communes Universel (sans faction) appartiennent elles aussi à tous les joueurs ; les autres raretés s'obtiennent carte par carte.
+- À l'inscription, le joueur choisit une alliance et en reçoit gratuitement toutes les cartes communes ; ce choix est définitif.
+- Les cartes communes de l'alliance neutre, les Mercenaires, appartiennent à tous les joueurs.
+- Les cartes communes Universel (sans alliance) appartiennent elles aussi à tous les joueurs ; les autres raretés s'obtiennent carte par carte.
 - Les cartes de rareté supérieure à Commune ne s'obtiennent qu'à l'unité : aux enchères, à la forge d'essence, ou par un don de l'équipe du jeu.
-- Une carte acquise personnellement reste utilisable quelles que soient sa rareté et sa faction, même si le joueur n'a pas débloqué cette faction.
+- Une carte acquise personnellement reste utilisable quelles que soient sa rareté et son alliance, même si le joueur n'a pas débloqué cette alliance.
 - Une carte en édition limitée existe en un nombre fixe d'exemplaires numérotés, d'autant plus petit que la rareté est élevée ; chaque exemplaire n'a qu'un seul propriétaire.
 - Dans la collection, chaque exemplaire numéroté détenu apparaît séparément avec son numéro sur le tirage total.
 - Les cartes que le joueur ne possède pas peuvent être affichées dans la collection, grisées et marquées « Verrouillée » ; elles ne sont pas utilisables en deck.
 - Les joueurs ne peuvent pas mettre leurs cartes en vente : seules les enchères proposées par la plateforme sont ouvertes, et les joueurs peuvent y enchérir.
 - Les dos de cartes et les plateaux communs sont disponibles pour tous ; ceux de rareté supérieure existent en exemplaires numérotés et il faut en posséder un pour l'utiliser.
-- Un plateau ou un dos de carte appartient à une faction et ne se choisit que pour un deck de cette faction. Certains sont en plus rattachés à un clan : ils ne se choisissent que pour un deck de ce clan, c'est-à-dire celui de son héros ou, si le héros n'a pas de clan, celui de ses cartes.
+- Un plateau ou un dos de carte appartient à une alliance et ne se choisit que pour un deck de cette alliance. Certains sont en plus rattachés à une faction : ils ne se choisissent que pour un deck de cette faction, c'est-à-dire celui de son héros ou, si le héros n'a pas de faction, celui de ses cartes.
 - Les héros communs sont disponibles pour tous ; les autres héros se possèdent à l'exemplaire.
 - Les rubriques des héros, des dos de cartes et des plateaux ne montrent que les éditions limitées : les communs, disponibles pour tous, n'y figurent pas et se choisissent directement dans le constructeur de deck.
 
@@ -1457,7 +1457,7 @@ Réglés par l'équipe du jeu (ils peuvent changer) :
 - Aucun gain en euros n'est proposé au lancement du jeu : aucun montant en euros n'est affiché pour les tournois, quel que soit le pays. Les gains en euros sont prévus pour la suite et ne concerneront alors que les joueurs des pays qui les autorisent.
 - L'âge minimum pour acheter dépend du pays de connexion.
 - Quand le pays du joueur ne peut pas être déterminé, ou n'a pas de réglage propre, c'est le réglage général « tous les autres pays » qui s'applique.
-- La forge d'essence et l'achat de factions en pièces d'or ne dépendent pas du pays.
+- La forge d'essence et l'achat d'alliances en pièces d'or ne dépendent pas du pays.
 
 ### Le compte
 - On crée un compte avec une adresse e-mail et un mot de passe, ou en se connectant avec Google ou Discord.
@@ -1469,7 +1469,7 @@ Réglés par l'équipe du jeu (ils peuvent changer) :
 - Après l'inscription, un e-mail de confirmation peut être demandé ; il peut être renvoyé après un court délai d'attente.
 - Un mot de passe oublié se réinitialise par un lien envoyé à l'adresse e-mail du compte.
 - Un joueur inscrit avec Google ou Discord choisit son pseudo à sa première arrivée dans le jeu.
-- Avant d'accéder au menu principal, le nouveau joueur choisit sa faction de départ.
+- Avant d'accéder au menu principal, le nouveau joueur choisit son alliance de départ.
 - Aucun âge n'est demandé à l'inscription ; l'âge n'est certifié qu'au moment du premier achat en euros.
 - Le jeu est disponible en quatorze langues, que l'on change à tout moment avec le sélecteur de langue.
 - À la première visite, la langue proposée est celle du pays de connexion quand le jeu la parle, l'anglais sinon ; le choix fait ensuite par le joueur est conservé et passe toujours devant.
@@ -1482,7 +1482,7 @@ Réglés par l'équipe du jeu (ils peuvent changer) :
 - La mise de départ d'une carte ne peut pas être inférieure à un plancher fixé par sa rareté.
 - Une vente peut regrouper plusieurs objets en un lot, dans la limite d'un nombre maximum d'objets ; le lot se remporte en entier, pour un seul prix.
 - Un exemplaire numéroté affiche son numéro et la taille de la série ; une carte vendue directement par la plateforme sans exemplaire attribué n'en affiche pas.
-- L'hôtel des ventes se filtre par nom, faction, clan, rareté, type, coût, capacité et numéro d'exemplaire, et se trie par fin proche, prix ou nouveauté.
+- L'hôtel des ventes se filtre par nom, alliance, faction, rareté, type, coût, capacité et numéro d'exemplaire, et se trie par fin proche, prix ou nouveauté.
 
 ### Enchères — miser
 - La première mise doit être au moins égale à la mise de départ.
@@ -1545,8 +1545,8 @@ Réglés par l'équipe du jeu (ils peuvent changer) :
 - Il est réservé aux joueurs ayant déclaré avoir l'âge minimum de leur pays, et n'est vendu que dans les pays où l'achat de pièces d'or et les tickets de tournoi sont tous deux ouverts.
 - Un joueur ne peut avoir qu'un seul abonnement en cours.
 - Chaque paiement réussi livre un lot : des pièces d'or, des tickets de tournoi et l'édition du mois. Le lot arrive quand le paiement est confirmé, à la souscription puis à chaque échéance mensuelle.
-- L'édition du mois réunit un héros peu commun, un plateau et un dos de carte de la même faction. Elle est la même pour tous les abonnés.
-- Le plateau et le dos de carte du mois sont ceux d'un même clan de cette faction : ils ne se choisissent que pour un deck de ce clan. Le héros du mois, s'il appartient à un clan, est de ce clan aussi.
+- L'édition du mois réunit un héros peu commun, un plateau et un dos de carte de la même alliance. Elle est la même pour tous les abonnés.
+- Le plateau et le dos de carte du mois sont ceux d'une même faction de cette alliance : ils ne se choisissent que pour un deck de cette faction. Le héros du mois, s'il appartient à une faction, est de cette faction aussi.
 - L'édition reçue est celle du mois calendaire du paiement, à l'heure de Paris.
 - Une édition n'est donnée qu'aux abonnés qui paient ce mois-là : elle ne s'obtient ni à la forge d'essence, ni aux enchères, ni plus tard.
 - Les exemplaires d'une édition sont numérotés dans l'ordre d'arrivée, sans limite de nombre, et ne se vendent pas aux enchères.

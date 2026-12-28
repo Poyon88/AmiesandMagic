@@ -26,7 +26,7 @@
 - 👁️ **Terreur** — Les unités adverses perdent 1 ATK en présence de cette carte.
 - 📉 **Pauvreté X** — Cette unité perd autant de Force que le nombre de cartes en main de l'adversaire (X dynamique = taille de la main adverse).
 - /icons/armure.png **Armure** — Réduit de moitié les dégâts de combat reçus (arrondi au supérieur) ; les dégâts de sorts ne sont pas réduits.
-- 👑 **Commandement** — Les alliés de même faction gagnent +1/+1.
+- 👑 **Commandement** — Les alliés de même alliance gagnent +1/+1.
 - 💢 **Fureur** — Après avoir subi des dégâts, attaque immédiatement une unité adverse aléatoire (héros si plus aucune unité). Se déclenche au plus une fois par tour.
 - ⚔️ **Dégâts doublés** — En phase offensive uniquement : inflige deux fois son ATK lors de l'attaque. L'unité ciblée riposte normalement.
 - 👻 **Invisible** — Ne peut pas être ciblé par des sorts ni par des capacités d'unités adverses.
@@ -73,14 +73,14 @@
 - ♻️ **Cycle éternel** — Mort : ajoutez une copie de cette carte dans votre deck ; si elle est piochée, mettez-la directement en jeu.
 - 🧬 **Sang mêlé** — Gagne +1 ATK et +1 PV pour chaque type de race différent parmi vos alliés en jeu.
 - ⚱️ **Martyr** — Mort : toutes vos unités de même race en jeu gagnent +1/+1 permanent.
-- 🐺 **Instinct de meute X** — Invocation : gagne +X ATK et +X PV si une unité alliée de même faction a rejoint le cimetière depuis le jeu ce tour.
+- 🐺 **Instinct de meute X** — Invocation : gagne +X ATK et +X PV si une unité alliée de même alliance a rejoint le cimetière depuis le jeu ce tour.
 - 🗿 **Totem** — Cette unité gagne les capacités de toutes les unités de même race alliées en jeu.
-- 🏰 **Fierté du clan X** — Tant que cette unité est en jeu, les unités de même clan invoquées arrivent avec +X/+X. Sur une action : pose un emblème (permanent ou pour un nombre de tours) qui donne ce bonus aux unités du clan de l'action.
-- 📯 **Appel du clan X** — Invocation : mettez en jeu gratuitement la première unité de même clan avec un coût inférieur ou égal à X depuis le dessus de votre deck.
+- 🏰 **Fierté de la faction X** — Tant que cette unité est en jeu, les unités de même faction invoquées arrivent avec +X/+X. Sur une action : pose un emblème (permanent ou pour un nombre de tours) qui donne ce bonus aux unités de la faction de l'action.
+- 📯 **Appel de la faction X** — Invocation : mettez en jeu gratuitement la première unité de même faction avec un coût inférieur ou égal à X depuis le dessus de votre deck.
 - 🤜 **Solidarité X** — Invocation : piochez X cartes si vous contrôlez 2 autres unités de même race.
 - 📖 **Apprentissage X** — Retire un sort de coût ≤ X de votre main et le mémorise : la créature peut le lancer, autant de fois qu'elle peut s'activer, sans payer de mana (les coûts additionnels restent dus). X vide : n'importe quel coût
 - 🫂 **Esprit de corps** — Gagne +1 ATK ou +1 PV au hasard par Esprit de corps que vous avez déjà déclenché.
-- 🧬 **Mutation X** — En main, à votre tour, gratuitement et une seule fois : découvrez 2 créatures communes de coût X (toutes factions) et choisissez une capacité sur chacune. Cette carte garde son identité et ses capacités, prend la meilleure ATK et les meilleurs PV des deux, et gagne les 2 capacités choisies.
+- 🧬 **Mutation X** — En main, à votre tour, gratuitement et une seule fois : découvrez 2 créatures communes de coût X (toutes alliances) et choisissez une capacité sur chacune. Cette carte garde son identité et ses capacités, prend la meilleure ATK et les meilleurs PV des deux, et gagne les 2 capacités choisies.
 - 🪳 **Infestation X** — Mélange X copies de cette unité (état actuel) dans votre deck. Une copie piochée est invoquée d'office (détruite si le plateau est plein) et vous piochez une autre carte. Les copies gardent Infestation ; deck plafonné à 60 cartes.
 - ⚰️ **Enterrement X** — Place les X premières cartes du deck du joueur ciblé (héros cliqué ; adversaire sans choix possible) dans son cimetière. Chaque carte manquante inflige la fatigue. Aucun effet à l'arrivée (pas de râle). Créature et action.
 
@@ -120,11 +120,11 @@
   - Créature : Invocation : ressuscite une unité de votre cimetière dont le coût en mana est égal ou inférieur à X.
   - Sort : Ressuscite une créature (coût ≤ X) de votre cimetière sur le terrain
 - 🎴 **Sélection X**
-  - Créature : Invocation : révèle 3 cartes communes aléatoires de coût ≤ X parmi les factions du même alignement (bon/neutre/maléfique) que cette carte ; ajoutez-en une à votre main. Sans limite de coût si X non défini.
-  - Sort : Choisissez une carte parmi 3 communes aléatoires de coût ≤ X (sans limite si X non défini), issues des factions du même alignement que ce sort, à ajouter en main
+  - Créature : Invocation : révèle 3 cartes communes aléatoires de coût ≤ X parmi les alliances du même alignement (bon/neutre/maléfique) que cette carte ; ajoutez-en une à votre main. Sans limite de coût si X non défini.
+  - Sort : Choisissez une carte parmi 3 communes aléatoires de coût ≤ X (sans limite si X non défini), issues des alliances du même alignement que ce sort, à ajouter en main
 - 🪄 **Sélection magique X**
-  - Créature : Invocation : révèle 3 sorts communs aléatoires de coût ≤ X parmi les factions du même alignement (bon/neutre/maléfique) que cette carte ; ajoutez-en un à votre main. Sans limite de coût si X non défini.
-  - Sort : Choisissez un sort parmi 3 sorts communs aléatoires de coût ≤ X (sans limite si X non défini), issus des factions du même alignement que ce sort, à ajouter en main
+  - Créature : Invocation : révèle 3 sorts communs aléatoires de coût ≤ X parmi les alliances du même alignement (bon/neutre/maléfique) que cette carte ; ajoutez-en un à votre main. Sans limite de coût si X non défini.
+  - Sort : Choisissez un sort parmi 3 sorts communs aléatoires de coût ≤ X (sans limite si X non défini), issus des alliances du même alignement que ce sort, à ajouter en main
 - 👑 **Sélection Royale X**
   - Créature : Invocation : révèle 3 cartes aléatoires parmi vos éditions limitées (≥30 requises ; sinon parmi des communes du même alignement) de coût ≤ X ; ajoutez-en une à votre main. Sans limite de coût si X non défini.
   - Sort : Choisissez une carte parmi 3 cartes aléatoires de vos éditions limitées (≥30 requises ; sinon parmi des communes du même alignement) de coût ≤ X (sans limite si X non défini) à ajouter en main
@@ -141,14 +141,14 @@
   - Créature : Cible une unité (selon le déclenchement) : elle remonte dans la main de son propriétaire d'origine.
   - Sort : Renvoie une unité ciblée dans la main de son propriétaire d'origine.
 - ⏫ **Renforcement multiple**
-  - Créature : Selon le déclenchement : octroie +X/+Y à toutes vos créatures de la race/clan choisi.
-  - Sort : Octroie +X/+Y à toutes vos créatures de la race ou du clan sélectionné.
+  - Créature : Selon le déclenchement : octroie +X/+Y à toutes vos créatures de la race/faction choisie.
+  - Sort : Octroie +X/+Y à toutes vos créatures de la race ou de la faction sélectionné.
 - 🏋️ **Entrainement X**
-  - Créature : Octroie +X/+X à vos créatures en main de la même faction.
-  - Sort : Octroie +X/+X à vos créatures en main de la même faction.
+  - Créature : Octroie +X/+X à vos créatures en main de la même alliance.
+  - Sort : Octroie +X/+X à vos créatures en main de la même alliance.
 - 🎯 **Concentration X**
-  - Créature : Invocation : remplace chaque sort en main par un sort aléatoire (toutes factions) de coût supérieur de X ; le coût du nouveau sort est réduit de X.
-  - Sort : Remplace chaque sort en main par un sort aléatoire (toutes factions) de coût supérieur de X ; le coût du nouveau sort est réduit de X.
+  - Créature : Invocation : remplace chaque sort en main par un sort aléatoire (toutes alliances) de coût supérieur de X ; le coût du nouveau sort est réduit de X.
+  - Sort : Remplace chaque sort en main par un sort aléatoire (toutes alliances) de coût supérieur de X ; le coût du nouveau sort est réduit de X.
 - 📣📣 **Convocations multiples**
   - Créature : Invocation : crée plusieurs tokens selon la configuration.
   - Sort : Crée plusieurs tokens selon la configuration de la carte.

@@ -1,4 +1,4 @@
-// NOMBRE D'OCCURRENCES d'un effet composé — « Appel du clan 5, 3 occurrences »
+// NOMBRE D'OCCURRENCES d'un effet composé — « Appel de la faction 5, 3 occurrences »
 // appelle les TROIS premières unités du deck qui tiennent dans le filtre.
 //
 // Sept contenus sont concernés : ceux qui ne visent aucune unité en jeu et

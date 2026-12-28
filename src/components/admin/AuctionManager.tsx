@@ -474,7 +474,7 @@ export default function AuctionManager({ cards, firstAvailablePrint }: AuctionMa
                   ))}
                 </select>
                 <select
-                  aria-label="Filtrer par faction"
+                  aria-label="Filtrer par alliance"
                   value={factionFilter}
                   onChange={(e) => {
                     // Un clan appartient à une faction : changer celle-ci
@@ -484,22 +484,22 @@ export default function AuctionManager({ cards, firstAvailablePrint }: AuctionMa
                   }}
                   style={adminInputStyle}
                 >
-                  <option value="">Toutes les factions</option>
+                  <option value="">Toutes les alliances</option>
                   {factionOptions.map((f) => (
                     <option key={f} value={f}>{getFactionDisplayName(f)}</option>
                   ))}
                 </select>
                 <select
-                  aria-label="Filtrer par clan"
+                  aria-label="Filtrer par faction"
                   value={clanFilter}
                   onChange={(e) => setClanFilter(e.target.value)}
                   style={adminInputStyle}
                 >
-                  <option value="">Tous les clans</option>
+                  <option value="">Toutes les factions</option>
                   {clanOptions.map((c) => (
                     <option key={c} value={c}>{c}</option>
                   ))}
-                  {aDesSansClan && <option value={SANS_CLAN}>Sans clan</option>}
+                  {aDesSansClan && <option value={SANS_CLAN}>Sans faction</option>}
                 </select>
               </div>
               <div style={{ maxHeight: 250, overflow: "auto", border: "1px solid #eee", borderRadius: 6 }}>

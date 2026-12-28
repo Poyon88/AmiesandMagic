@@ -1,7 +1,7 @@
 // APPEL composé : met en jeu, depuis le DECK, la 1re unité de coût ≤ X qui
 // satisfait un filtre de pool.
 //
-// Généralise le mot-clé « Appel du clan », dont le résolveur curé ne sait viser
+// Généralise le mot-clé « Appel de la faction », dont le résolveur curé ne sait viser
 // que le clan de sa PROPRE carte (`ctx.card.clan`) — impossible d'écrire « un
 // sort qui appelle une unité Elfe » sur une carte qui n'est pas elfe. Ici la
 // cible se déclare, et le même contenu marche sur un sort comme sur une
@@ -121,11 +121,11 @@ describe("icône sur la carte", () => {
     composed: { content: "appel", magnitude: { x: 2 }, pool: { race: "Elfes" } },
   } as unknown as Capability;
 
-  it("emprunte l'icône et le nom d'« Appel du clan »", () => {
+  it("emprunte l'icône et le nom d'« Appel de la faction »", () => {
     // Sans entrée dédiée, le contenu tombait sur le repli générique « ✦ », qui
     // ne dit rien de ce que l'effet fait — la carte n'affichait qu'une étoile.
     expect(composedIcon(cap)).toEqual({ symbol: "📯", keyword: "appel_du_clan" });
-    expect(composedKeywordName(cap)).toBe("Appel du clan");
+    expect(composedKeywordName(cap)).toBe("Appel de la faction");
   });
 
   it("n'est PAS le repli générique", () => {

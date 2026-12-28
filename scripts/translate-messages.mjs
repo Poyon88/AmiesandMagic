@@ -35,6 +35,11 @@ const targets = only ? only.split(",").filter((l) => TARGET_LOCALES.includes(l))
 const BATCH = Number((args.find((a) => a.startsWith("--batch=")) || "").split("=")[1]) || 40;
 const FORCE = args.includes("--force");
 const MISSING_ONLY = args.includes("--missing-only");
+// --keys=chemin.json : tableau JSON de clés pointées à retraduire, et elles
+// seules (empreinte ignorée). Pour un changement de vocabulaire ciblé, sans
+// réécrire les termes établis des autres clés.
+const KEYS_FILE = (args.find((a) => a.startsWith("--keys=")) || "").split("=")[1];
+const KEYS = KEYS_FILE ? new Set(JSON.parse(fs.readFileSync(KEYS_FILE, "utf8"))) : null;
 
 // ─── env ──────────────────────────────────────────────────────────────────
 function loadEnv() {
@@ -99,6 +104,7 @@ You receive one entry per line: a key, a TAB, then the French value. Rules:
 - Keep it concise; this is UI chrome (buttons, labels, menus).
 - Keys under vocab.races_forms.* / vocab.clans_forms.* / vocab.factions_forms.* are GRAMMATICAL SURFACE FORMS of one same noun: "def" = singular with definite article, "bare" = singular with no article, "de" = genitive/"of the" form, "pl" = plural. Keep them mutually consistent and correctly inflected for the target language. If the language has no articles or no case marking, the forms may legitimately be identical.
 - CRITICAL: the {race}, {clan}, {faction} and {alignment} placeholders ALREADY CONTAIN their own article/determiner (French "le Démon", English "the Demon"). NEVER write an article directly before such a placeholder — write "Adds {race} to your hand", never "Adds the {race} to your hand".
+- GLOSSARY (hierarchy, since 2026-12-28) — the game groups cards on two levels. The TOP level is called « alliance » in French (ten of them, e.g. « Les Royaumes Libres »); the level BELOW it is called « faction » (e.g. « Le Royaume du Nord »). Translate these two words EXACTLY and consistently, never swapping them: « alliance » → English "Alliance", Spanish "Alianza", German "Bündnis", Italian "Alleanza", Portuguese "Aliança", Japanese "同盟", Simplified Chinese "联盟", Russian "Альянс", Arabic "التحالف", Korean "동맹", Traditional Chinese "聯盟", Turkish "İttifak", Polish "Przymierze" ; « faction » → English "Faction", Spanish "Facción", German "Fraktion", Italian "Fazione", Portuguese "Facção", Japanese "陣営", Simplified Chinese "阵营", Russian "Фракция", Arabic "الفصيل", Korean "진영", Traditional Chinese "陣營", Turkish "Hizip", Polish "Frakcja". Inflect them as the sentence requires. Do NOT use the word for "clan" for either level. The abilities « Fierté de la faction X » and « Appel de la faction X » are named after the faction level (English "Faction Pride X", "Faction Call X").
 - GLOSSARY — the card type called « action » in French (formerly « sort ») is translated EXACTLY as: English "Action", Spanish "Acción", German "Aktion", Italian "Azione", Portuguese "Ação", Japanese "アクション", Simplified Chinese "行动" (with the plural/inflection the language requires). Never render this card type as "spell", "hechizo", "Zauber", "incantesimo", "feitiço", "呪文" or "法术". Playing one is "to play an action" (never "cast"). Inside running text use the language's normal capitalisation (lower case in English, Spanish, Italian, Portuguese; German capitalises nouns); capitalise only at the start of a sentence or a standalone label.
 - GLOSSARY — the card type called « objet » in French (an equippable card) is translated EXACTLY as: English "Item", Spanish "Objeto", German "Gegenstand", Italian "Oggetto", Portuguese "Objeto", Japanese "アイテム", Simplified Chinese "物品". Never "object"/"Objekt"/"オブジェクト" for it. Same capitalisation rule as for « action »: lower case in running text (except German nouns).
 - GLOSSARY — the action ability called « Entrave » (label « Entrave X ») keeps its established name EXACTLY: English "Shackle", Spanish "Entorpecimiento", German "Fesselung", Italian "Intralcio", Portuguese "Entrave", Japanese "束縛", Simplified Chinese "束缚" (followed by " X", no space before X in Japanese and Chinese). Never rename it.
@@ -196,6 +202,7 @@ async function main() {
     const todo = srcKeys.filter((k) => {
       if (overrides[k] !== undefined) return false; // surcharge manuelle → jamais
       if (typeof flatSource[k] !== "string") return false;
+      if (KEYS) return KEYS.has(k);
       if (flatExisting[k] === undefined) return true;
       if (MISSING_ONLY) return false;
       return hashes[hkey(k)] !== hash(String(flatSource[k]));

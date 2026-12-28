@@ -12,7 +12,7 @@ export interface ComplementDeClan { faction: string; clan: string; lots: { brief
 /** Briefs (Unités, Actions) qui comblent les cases vides du clan dans le Set de Base. */
 export async function complementDuClan(admin: SupabaseClient, clan: string): Promise<ComplementDeClan | { error: string }> {
   const faction = factionDuClan(clan);
-  if (!faction) return { error: `Clan inconnu : ${clan}` };
+  if (!faction) return { error: `Faction inconnue : ${clan}` };
   const { data: sets, error: eSets } = await admin.from("sets").select("id, type");
   if (eSets) return { error: eSets.message };
   const base = (sets ?? []).find((s) => s.type === "base");
@@ -40,7 +40,7 @@ export interface RemplissageDeClan { faction: string; clan: string; lots: { brie
 /** Briefs (Unités, Actions) qui donnent des capacités aux brouillons vides du clan. */
 export async function remplissageDuClan(admin: SupabaseClient, clan: string): Promise<RemplissageDeClan | { error: string }> {
   const faction = factionDuClan(clan);
-  if (!faction) return { error: `Clan inconnu : ${clan}` };
+  if (!faction) return { error: `Faction inconnue : ${clan}` };
   const { data: sets, error: eSets } = await admin.from("sets").select("id, type");
   if (eSets) return { error: eSets.message };
   const typeDuSet = new Map((sets ?? []).map((s) => [s.id as number, s.type as string]));

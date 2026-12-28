@@ -1370,7 +1370,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
       return;
     }
     if (cbMois && (!cbFaction || !cbClan)) {
-      setCbMessage({ ok: false, msg: "Un dos du mois doit avoir une faction et un clan : il est réservé aux decks de ce clan." });
+      setCbMessage({ ok: false, msg: "Un dos du mois doit avoir une alliance et une faction : il est réservé aux decks de cette faction." });
       return;
     }
 
@@ -1661,7 +1661,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
       return;
     }
     if (bdMois && (!bdFaction || !bdClan)) {
-      setBdMessage({ ok: false, msg: "Un plateau du mois doit avoir une faction et un clan : il est réservé aux decks de ce clan." });
+      setBdMessage({ ok: false, msg: "Un plateau du mois doit avoir une alliance et une faction : il est réservé aux decks de cette faction." });
       return;
     }
     setBdSaving(true);
@@ -3932,7 +3932,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                               )}
                               {/* Sans clan, l'action ne désigne aucune unité : l'emblème n'est pas posé. */}
                               {kw.id === "fierte_du_clan" && !clan && (
-                                <div style={{ fontSize: 8, color: "#c0392b", marginTop: 2 }}>Sans clan sur la carte, cet effet ne fait rien.</div>
+                                <div style={{ fontSize: 8, color: "#c0392b", marginTop: 2 }}>Sans faction sur la carte, cet effet ne fait rien.</div>
                               )}
                               {def.params.includes("attack") && (
                                 <div>

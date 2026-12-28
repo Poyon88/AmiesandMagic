@@ -1279,7 +1279,7 @@ function souffleDeFeuX(attacker: CardInstance): number {
 }
 
 /** COÛT OPTIONNEL — convention UNIQUE du moteur pour les capacités dont le X
- *  désigne un coût (Rappel, Exhumation, Appel du clan, Sélections, Faveur,
+ *  désigne un coût (Rappel, Exhumation, Appel de la faction, Sélections, Faveur,
  *  Trésor, Invocation, le Y de Déchainement) : X absent ou ≤ 0 ⇒ N'IMPORTE
  *  QUEL COÛT. Les lectures de X de ces capacités retombent donc sur 0, jamais
  *  sur un défaut hérité (1, ou « coût de la carte − 1 »). */
@@ -2660,7 +2660,7 @@ function resolveComposedEffect(
     // APPEL — met en jeu gratuitement la 1re unité du DECK de coût ≤ X qui
     // satisfait le filtre de pool.
     //
-    // Généralise le mot-clé « Appel du clan », dont le résolveur curé ne sait
+    // Généralise le mot-clé « Appel de la faction », dont le résolveur curé ne sait
     // viser que le clan de sa propre carte (`ctx.card.clan`) : ici la cible se
     // DÉCLARE, ce qui autorise enfin « appelle une unité Elfe » sur une carte
     // qui n'est pas elfe.
@@ -4321,7 +4321,7 @@ function placeEmblem(target: PlayerState, emblem: import("./types").Emblem): voi
     // La durée RESTANTE fait partie de l'identité : fusionner un emblème à 1
     // tour avec un autre à 3 en ferait expirer un trop tôt et l'autre trop tard.
     && e.duration === emblem.duration
-    // Fierté du clan : deux clans différents sont deux emblèmes distincts.
+    // Fierté de la faction : deux clans différents sont deux emblèmes distincts.
     && (e.sourceClan ?? null) === (emblem.sourceClan ?? null)
     && e.poseAuTour === emblem.poseAuTour
     // Un emblème « sous 15 PV » qui a déjà parlé n'absorbe pas une nouvelle
@@ -4822,7 +4822,7 @@ export function recalculateAuras(player: PlayerState, opponent: PlayerState) {
       // en fin ou en début de tour (buildTurnPhaseQueue), pas ici.
       if (!aura.abilityId) continue;
       if (aura.abilityId === "commandement" || aura.abilityId === "terreur") continue;
-      // Fierté du clan : l'emblème agit LUI-MÊME à la pose d'une unité (cf.
+      // Fierté de la faction : l'emblème agit LUI-MÊME à la pose d'une unité (cf.
       // playCard). Le conférer ici ferait de chaque alliée un porteur de plus,
       // et le bonus se multiplierait par la taille du plateau.
       if (aura.abilityId === "fierte_du_clan") continue;
@@ -7209,7 +7209,7 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
           cardInstance.maxHealth += x;
         }
       }
-      // Emblèmes de Fierté du clan (forme action) : même bonus, X par pile,
+      // Emblèmes de Fierté de la faction (forme action) : même bonus, X par pile,
       // pour les unités du clan de l'action qui l'a posé.
       for (const e of player.emblems ?? []) {
         if (e.abilityId !== "fierte_du_clan" || e.sourceClan !== cardInstance.card.clan) continue;
@@ -7231,11 +7231,11 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
       }
     }
 
-    // Appel du clan X: met en jeu la première unité de même clan (coût ≤ X) depuis le deck.
+    // Appel de la faction X: met en jeu la première unité de même clan (coût ≤ X) depuis le deck.
     // Gated sur hasKwOnPlay pour qu'une instance en mode mort/attaque/retour/fin-de-tour/
     // tap ne se déclenche PAS à l'invocation ; elle passe alors par resolveCuratedKeywordEffect.
     if (hasKwOnPlay(cardInstance, "appel_du_clan") && cardInstance.card.clan && placeLibreUnite(player)) {
-      // X lu dans le modèle unifié (le repli [Appel du clan X] du texte y est
+      // X lu dans le modèle unifié (le repli [Appel de la faction X] du texte y est
       // intégré) ; absent ⇒ n'importe quel coût.
       const x = getKwX(cardInstance, "appel_du_clan", undefined, 0);
       const idx = player.deck.findIndex(c => c.card.clan === cardInstance.card.clan && c.card.card_type === "creature" && respecteCoutMax(c.card, x));
@@ -7950,7 +7950,7 @@ function spellResolutionInstances(card: Card): SpellKeywordInstance[] {
       ...(c.params?.minX != null ? { minX: c.params.minX } : {}),
       // Portée « toutes » (déjà validée par l'adaptateur).
       ...(c.targetScope ? { targetScope: c.targetScope } : {}),
-      // Durée de l'emblème posé (Fierté du clan X) ; absente = permanent.
+      // Durée de l'emblème posé (Fierté de la faction X) ; absente = permanent.
       ...(c.duration != null ? { duration: c.duration } : {}),
       // Invention : la capacité ajoutée à la machine.
       ...(c.machinePart ?? {}),
@@ -8490,7 +8490,7 @@ function resolveSpellKeywords(
         break;
       }
       case "fierte_du_clan": {
-        // Forme action : pose chez le lanceur un emblème de Fierté du clan X,
+        // Forme action : pose chez le lanceur un emblème de Fierté de la faction X,
         // au clan de l'ACTION — lu à chaque pose d'unité (cf. playCard). Une
         // action sans clan ne désigne personne : rien n'est posé. Durée de
         // l'instance, absente = permanent ; plusieurs poses s'additionnent.
@@ -16339,7 +16339,7 @@ function tirageUniquePondere<T extends { faction?: string | null }>(
  *  Sélection) et aux cartes légales dans le format du match. Tirage via le RNG
  *  seedé partagé : la résolution a lieu dans applyAction, donc les deux clients
  *  tirent la même carte. La créature arrive avec le mal d'invocation et SANS
- *  déclencher ses effets d'arrivée (précédent Appel du Clan). No-op si le
+ *  déclencher ses effets d'arrivée (précédent Appel de la faction). No-op si le
  *  plateau est plein ou si aucun candidat au coût exact — pas de repli ≤ X. */
 /** Invocations multiples : liste des coûts portée par la carte (keyword_instances
  *  côté créature, spell_keywords côté sort) — lue via le modèle unifié pour ne
@@ -16518,7 +16518,7 @@ function resolveInvocationSummon(
 }
 
 /** Met en jeu une créature INVOQUÉE (Invocation aléatoire ou désignée).
- *  Mal d'invocation par défaut (précédent Appel du Clan), MAIS la créature
+ *  Mal d'invocation par défaut (précédent Appel de la faction), MAIS la créature
  *  invoquée garde ses propres mots-clés : une Traque (id moteur `charge`) doit
  *  pouvoir attaquer le tour de son arrivée, comme quand elle est jouée depuis
  *  la main ou ressuscitée par Exhumation. `hasKw` plutôt que

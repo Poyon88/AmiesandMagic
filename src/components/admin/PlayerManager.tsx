@@ -262,7 +262,7 @@ export default function PlayerManager() {
                     <label style={labelStyle}>Collection</label>
                     {selectedPlayer.legacy_full_access ? (
                       <p style={{ fontSize: 12, color: "#888", margin: 0 }}>
-                        Compte antérieur au modèle « une faction » : accès complet conservé.
+                        Compte antérieur au modèle « une alliance » : accès complet conservé.
                       </p>
                     ) : (
                       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
@@ -273,7 +273,7 @@ export default function PlayerManager() {
                             disabled={actionLoading}
                             style={{ ...inputStyle, flex: 1, marginBottom: 0 }}
                           >
-                            <option value="" disabled>— Faction offerte —</option>
+                            <option value="" disabled>— Alliance offerte —</option>
                             {STARTER_FACTION_IDS.map((id) => (
                               <option key={id} value={id}>{id}</option>
                             ))}

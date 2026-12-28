@@ -110,7 +110,7 @@ export function calculerActivite(entree: {
     },
     {
       cle: "faction",
-      libelle: "Faction choisie",
+      libelle: "Alliance choisie",
       garde: (c) => !!profilParId.get(c.id)?.starter_faction,
     },
     { cle: "deck", libelle: "Deck créé", garde: (c) => avecDeck.has(c.id) },

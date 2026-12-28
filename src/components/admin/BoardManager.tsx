@@ -179,7 +179,7 @@ export default function BoardManager() {
   const handleAdd = async () => {
     if (!newName.trim() || !newImage) return;
     if (newMois && !newClan) {
-      setError("Un plateau du mois doit avoir un clan : il est réservé aux decks de ce clan.");
+      setError("Un plateau du mois doit avoir une faction : il est réservé aux decks de cette faction.");
       return;
     }
     setSaving(true);
@@ -455,7 +455,7 @@ export default function BoardManager() {
             </select>
           </div>
           <div style={{ minWidth: 140 }}>
-            <label style={STYLE.label}>Faction</label>
+            <label style={STYLE.label}>Alliance</label>
             <select
               value={newFaction}
               onChange={(e) => { setNewFaction(e.target.value); setNewClan(""); }}
@@ -466,15 +466,15 @@ export default function BoardManager() {
             </select>
           </div>
           <div style={{ minWidth: 140 }}>
-            <label style={STYLE.label}>Clan</label>
+            <label style={STYLE.label}>Faction</label>
             <select
               value={newClan}
               onChange={(e) => setNewClan(e.target.value)}
               disabled={!newFaction}
-              title="Un plateau de clan n'est utilisable que dans un deck de ce clan."
+              title="Un plateau de faction n'est utilisable que dans un deck de cette faction."
               style={{ width: "100%", padding: "6px 10px", borderRadius: 5, border: "1px solid #e0e0e0", fontSize: 12, marginTop: 4 }}
             >
-              <option value="">— Toute la faction —</option>
+              <option value="">— Toute l'alliance —</option>
               {getAllClanNames(newFaction).map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </div>
@@ -551,18 +551,18 @@ export default function BoardManager() {
         return (
           <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", margin: "0 0 12px" }}>
             <label style={{ display: "flex", alignItems: "center", gap: 6 }}>
-              <span style={STYLE.label}>Faction</span>
+              <span style={STYLE.label}>Alliance</span>
               <select value={filterFaction} onChange={(e) => { setFilterFaction(e.target.value); setFilterClan(""); }} style={champ}>
                 <option value="">Toutes</option>
-                <option value={SANS}>— Sans faction —</option>
+                <option value={SANS}>— Sans alliance —</option>
                 {FACTION_IDS.map((f) => <option key={f} value={f} title={f}>{getFactionDisplayName(f)}</option>)}
               </select>
             </label>
             <label style={{ display: "flex", alignItems: "center", gap: 6 }}>
-              <span style={STYLE.label}>Clan</span>
+              <span style={STYLE.label}>Faction</span>
               <select value={filterClan} onChange={(e) => setFilterClan(e.target.value)} disabled={filterFaction === SANS} style={champ}>
                 <option value="">Tous</option>
-                <option value={SANS}>— Sans clan (toute la faction) —</option>
+                <option value={SANS}>— Sans faction (toute l'alliance) —</option>
                 {clans.map((c) => <option key={c} value={c}>{c}</option>)}
               </select>
             </label>
@@ -691,7 +691,7 @@ export default function BoardManager() {
                   </div>
                 )}
                 <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                  <span style={STYLE.label}>Faction :</span>
+                  <span style={STYLE.label}>Alliance :</span>
                   <select
                     value={board.faction ?? ""}
                     onChange={(e) => handleUpdateField(board, { faction: e.target.value || null, clan: null })}
@@ -706,14 +706,14 @@ export default function BoardManager() {
                 </div>
                 {board.faction && (
                   <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                    <span style={STYLE.label}>Clan :</span>
+                    <span style={STYLE.label}>Faction :</span>
                     <select
                       value={board.clan ?? ""}
                       onChange={(e) => handleUpdateField(board, { clan: e.target.value || null })}
-                      title="Un plateau de clan n'est utilisable que dans un deck de ce clan."
+                      title="Un plateau de faction n'est utilisable que dans un deck de cette faction."
                       style={{ padding: "3px 8px", borderRadius: 4, border: "1px solid #e0e0e0", fontSize: 11 }}
                     >
-                      <option value="">— Toute la faction —</option>
+                      <option value="">— Toute l'alliance —</option>
                       {/* Le clan en base reste proposé même s'il a quitté la liste. */}
                       {[...new Set([...getAllClanNames(board.faction), ...(board.clan ? [board.clan] : [])])].map((c) => (
                         <option key={c} value={c}>{c}</option>

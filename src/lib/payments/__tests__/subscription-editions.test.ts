@@ -69,7 +69,7 @@ beforeEach(() => {
 });
 
 describe("affecter un héros au mois", () => {
-  it("crée l'édition à la faction du héros et le réserve à l'abonnement", async () => {
+  it("crée l'édition à l'alliance du héros et le réserve à l'abonnement", async () => {
     expect(await affecterEdition(db, "hero_id", 1, "2027-01-01")).toBeNull();
     expect(edition("2027-01-01")).toMatchObject({ hero_id: 1, faction: "Elfes" });
     expect(heros(1).subscription_only).toBe(true);
@@ -90,9 +90,9 @@ describe("affecter un héros au mois", () => {
     expect(edition("2027-02-01")?.hero_id).toBe(1);
   });
 
-  it("refuse un héros d'une autre faction que les éléments déjà retenus", async () => {
+  it("refuse un héros d'une autre alliance que les éléments déjà retenus", async () => {
     await affecterEdition(db, "board_id", 10, "2027-01-01"); // plateau Elfes
-    expect(await affecterEdition(db, "hero_id", 3, "2027-01-01")).toMatch(/faction Elfes/);
+    expect(await affecterEdition(db, "hero_id", 3, "2027-01-01")).toMatch(/alliance Elfes/);
     expect(heros(3).subscription_only).toBe(false);
   });
 
@@ -135,35 +135,35 @@ describe("plateaux et dos du mois", () => {
     expect(tables.user_board_prints).toEqual([]);
   });
 
-  it("héros puis plateau de la même faction : une seule édition, complète à deux tiers", async () => {
+  it("héros puis plateau de la même alliance : une seule édition, complète à deux tiers", async () => {
     await affecterEdition(db, "hero_id", 1, "2027-01-01");
     expect(await affecterEdition(db, "board_id", 10, "2027-01-01")).toBeNull();
     expect(edition("2027-01-01")).toMatchObject({ hero_id: 1, board_id: 10, faction: "Elfes" });
   });
 
-  it("un plateau sans faction n'entre pas dans une édition", async () => {
+  it("un plateau sans alliance n'entre pas dans une édition", async () => {
     tables.game_boards[0].faction = null;
-    expect(await affecterEdition(db, "board_id", 10, "2027-01-01")).toMatch(/doit avoir une faction/);
+    expect(await affecterEdition(db, "board_id", 10, "2027-01-01")).toMatch(/doit avoir une alliance/);
   });
 });
 
 describe("clan du plateau du mois", () => {
-  it("un plateau sans clan n'entre pas dans une édition", async () => {
-    expect(await affecterEdition(db, "board_id", 11, "2027-01-01")).toMatch(/doit avoir un clan/);
+  it("un plateau sans faction n'entre pas dans une édition", async () => {
+    expect(await affecterEdition(db, "board_id", 11, "2027-01-01")).toMatch(/doit avoir une faction/);
     expect(edition("2027-01-01")).toBeUndefined();
   });
 
-  it("refuse un plateau d'un autre clan que le héros déjà retenu, et l'inverse", async () => {
+  it("refuse un plateau d'une autre faction que le héros déjà retenu, et l'inverse", async () => {
     heros(1).clan = "Les Hauts-Elfes";
     expect(await affecterEdition(db, "hero_id", 1, "2027-01-01")).toBeNull();
-    expect(await affecterEdition(db, "board_id", 10, "2027-01-01")).toMatch(/clan Les Hauts-Elfes/);
+    expect(await affecterEdition(db, "board_id", 10, "2027-01-01")).toMatch(/faction Les Hauts-Elfes/);
 
     heros(2).clan = "Les Hauts-Elfes";
     expect(await affecterEdition(db, "board_id", 10, "2027-02-01")).toBeNull();
-    expect(await affecterEdition(db, "hero_id", 2, "2027-02-01")).toMatch(/clan Sylvains/);
+    expect(await affecterEdition(db, "hero_id", 2, "2027-02-01")).toMatch(/faction Sylvains/);
   });
 
-  it("accepte un héros du même clan, ou sans clan", async () => {
+  it("accepte un héros de la même faction, ou sans faction", async () => {
     heros(1).clan = "Sylvains";
     expect(await affecterEdition(db, "board_id", 10, "2027-01-01")).toBeNull();
     expect(await affecterEdition(db, "hero_id", 1, "2027-01-01")).toBeNull();
@@ -172,13 +172,13 @@ describe("clan du plateau du mois", () => {
 });
 
 describe("clan du dos du mois", () => {
-  it("un dos sans clan n'entre pas dans une édition", async () => {
-    expect(await affecterEdition(db, "card_back_id", 21, "2027-01-01")).toMatch(/doit avoir un clan/);
+  it("un dos sans faction n'entre pas dans une édition", async () => {
+    expect(await affecterEdition(db, "card_back_id", 21, "2027-01-01")).toMatch(/doit avoir une faction/);
   });
 
-  it("plateau et dos d'une même édition sont du même clan", async () => {
+  it("plateau et dos d'une même édition sont de la même faction", async () => {
     expect(await affecterEdition(db, "board_id", 10, "2027-01-01")).toBeNull();
-    expect(await affecterEdition(db, "card_back_id", 22, "2027-01-01")).toMatch(/plateau est du clan Sylvains, le dos de carte du clan Les Hauts-Elfes/);
+    expect(await affecterEdition(db, "card_back_id", 22, "2027-01-01")).toMatch(/plateau est de la faction Sylvains, le dos de carte de la faction Les Hauts-Elfes/);
     expect(await affecterEdition(db, "card_back_id", 20, "2027-01-01")).toBeNull();
     expect(edition("2027-01-01")).toMatchObject({ board_id: 10, card_back_id: 20 });
   });

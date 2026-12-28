@@ -66,7 +66,7 @@ const ONBOARD_MODES = new Set<CuratedMode>(["tap", "end_of_turn", "start_of_turn
 export const CURATED_KEYWORD_MODES: Record<string, ReadonlySet<CuratedMode>> = {
   "Convocation X": ALL_MODES,
   "Convocations multiples": ALL_MODES,
-  "Appel du clan X": ALL_MODES,
+  "Appel de la faction X": ALL_MODES,
   "Inspiration X": ALL_MODES,
   "Afflux X": ALL_MODES,
   // Espionnage : effet sur la main ADVERSE, la source n'a pas besoin d'être en
@@ -1226,6 +1226,16 @@ export function getRarityLabel(
   return t?.(`vocab.rarities.${rarity}`) ?? RARITY_MAP[rarity]?.label ?? rarity;
 }
 
+/** Noms AFFICHÉS qui diffèrent de l'id stocké. Depuis le 2026-12-28 ce niveau
+ *  s'affiche « faction » (et « clan » désignera un niveau en dessous) : un nom
+ *  commençant par « Clan » y serait trompeur. L'id en base et dans le code
+ *  reste l'ancien ; seul l'affichage change. Source du repli FR ci-dessous et
+ *  de `vocab.clans.*` (scripts/generate-vocab-fr.mjs). */
+export const CLAN_DISPLAY_FR: Record<string, string> = {
+  "Clan des Mille Tunnels": "Les Mille Tunnels",
+  "Clan des Premiers Géants": "Les Premiers Géants",
+};
+
 // Nom de clan localisé. Les ids de clan restent les chaînes FR (ex. "Montagnes"),
 // stables en DB ; seul l'affichage est traduit.
 export function getClanName(
@@ -1233,7 +1243,7 @@ export function getClanName(
   t?: SafeT,
 ): string {
   if (!clan) return "";
-  return t?.(`vocab.clans.${clan}`) ?? clan;
+  return t?.(`vocab.clans.${clan}`) ?? CLAN_DISPLAY_FR[clan] ?? clan;
 }
 
 // Nom de race localisé (identité FR = valeur data). Fallback : la valeur brute.

@@ -176,14 +176,14 @@ export async function POST(request: Request) {
     // erreurs de manipulation et le support.
     case 'change_starter_faction': {
       if (!value || !isValidStarterFaction(value)) {
-        return NextResponse.json({ error: 'Faction invalide' }, { status: 400 });
+        return NextResponse.json({ error: 'Alliance invalide' }, { status: 400 });
       }
       const { error } = await supabase
         .from('profiles')
         .update({ starter_faction: value })
         .eq('id', userId);
       if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-      return NextResponse.json({ success: true, message: `Faction changée en ${value}` });
+      return NextResponse.json({ success: true, message: `Alliance changée en ${value}` });
     }
 
     case 'suspend': {

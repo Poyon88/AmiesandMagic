@@ -51,7 +51,7 @@ export async function POST(request: Request) {
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
   const clan = typeof body?.clan === 'string' ? body.clan : '';
   const name = typeof body?.name === 'string' ? body.name.trim() : '';
-  if (!clansConnus().has(clan)) return NextResponse.json({ error: `Clan inconnu : ${clan}` }, { status: 400 });
+  if (!clansConnus().has(clan)) return NextResponse.json({ error: `Faction inconnue : ${clan}` }, { status: 400 });
   if (!name) return NextResponse.json({ error: 'Nom requis' }, { status: 400 });
   try {
     const { count } = await auth.supabase.from('style_guides').select('id', { count: 'exact', head: true }).eq('clan', clan);

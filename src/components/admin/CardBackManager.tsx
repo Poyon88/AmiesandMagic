@@ -133,7 +133,7 @@ export default function CardBackManager() {
   const handleAdd = async () => {
     if (!newName.trim() || !newImage) return;
     if (newMois && !newClan) {
-      setError("Un dos du mois doit avoir un clan : il est réservé aux decks de ce clan.");
+      setError("Un dos du mois doit avoir une faction : il est réservé aux decks de cette faction.");
       return;
     }
     setSaving(true);
@@ -319,7 +319,7 @@ export default function CardBackManager() {
             </select>
           </div>
           <div style={{ minWidth: 140 }}>
-            <label style={STYLE.label}>Faction</label>
+            <label style={STYLE.label}>Alliance</label>
             <select
               value={newFaction}
               onChange={(e) => { setNewFaction(e.target.value); setNewClan(""); }}
@@ -330,15 +330,15 @@ export default function CardBackManager() {
             </select>
           </div>
           <div style={{ minWidth: 140 }}>
-            <label style={STYLE.label}>Clan</label>
+            <label style={STYLE.label}>Faction</label>
             <select
               value={newClan}
               onChange={(e) => setNewClan(e.target.value)}
               disabled={!newFaction}
-              title="Un dos de clan n'est utilisable que dans un deck de ce clan."
+              title="Un dos de faction n'est utilisable que dans un deck de cette faction."
               style={{ width: "100%", padding: "6px 10px", borderRadius: 5, border: "1px solid #e0e0e0", fontSize: 12, marginTop: 4 }}
             >
-              <option value="">— Toute la faction —</option>
+              <option value="">— Toute l'alliance —</option>
               {getAllClanNames(newFaction).map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </div>
@@ -410,19 +410,19 @@ export default function CardBackManager() {
         <div style={STYLE.card}>
           <div style={{ display: "flex", gap: 12, alignItems: "flex-end", flexWrap: "wrap" }}>
             <div style={{ flex: 1, minWidth: 150 }}>
-              <label style={STYLE.label}>Filtrer par faction</label>
+              <label style={STYLE.label}>Filtrer par alliance</label>
               <select
                 value={filtreFaction}
                 onChange={(e) => { setFiltreFaction(e.target.value); setFiltreClan(""); }}
                 style={styleFiltre}
               >
                 <option value="">Toutes</option>
-                <option value={SANS}>— Sans faction —</option>
+                <option value={SANS}>— Sans alliance —</option>
                 {FACTION_IDS.map((f) => <option key={f} value={f} title={f}>{getFactionDisplayName(f)}</option>)}
               </select>
             </div>
             <div style={{ flex: 1, minWidth: 150 }}>
-              <label style={STYLE.label}>Clan</label>
+              <label style={STYLE.label}>Faction</label>
               <select
                 value={filtreClan}
                 onChange={(e) => setFiltreClan(e.target.value)}
@@ -430,7 +430,7 @@ export default function CardBackManager() {
                 style={styleFiltre}
               >
                 <option value="">Tous</option>
-                <option value={SANS}>— Sans clan —</option>
+                <option value={SANS}>— Sans faction —</option>
                 {clansDuFiltre.map((c) => <option key={c} value={c}>{c}</option>)}
               </select>
             </div>
@@ -566,7 +566,7 @@ export default function CardBackManager() {
                   </div>
                 )}
                 <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                  <span style={STYLE.label}>Faction :</span>
+                  <span style={STYLE.label}>Alliance :</span>
                   <select
                     value={cb.faction ?? ""}
                     onChange={(e) => handleUpdateField(cb, { faction: e.target.value || null, clan: null })}
@@ -583,14 +583,14 @@ export default function CardBackManager() {
                 </div>
                 {cb.faction && (
                   <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                    <span style={STYLE.label}>Clan :</span>
+                    <span style={STYLE.label}>Faction :</span>
                     <select
                       value={cb.clan ?? ""}
                       onChange={(e) => handleUpdateField(cb, { clan: e.target.value || null })}
-                      title="Un dos de clan n'est utilisable que dans un deck de ce clan."
+                      title="Un dos de faction n'est utilisable que dans un deck de cette faction."
                       style={{ padding: "3px 8px", borderRadius: 4, border: "1px solid #e0e0e0", fontSize: 11 }}
                     >
-                      <option value="">— Toute la faction —</option>
+                      <option value="">— Toute l'alliance —</option>
                       {/* Le clan en base reste proposé même s'il a quitté la liste. */}
                       {[...new Set([...getAllClanNames(cb.faction), ...(cb.clan ? [cb.clan] : [])])].map((c) => (
                         <option key={c} value={c}>{c}</option>

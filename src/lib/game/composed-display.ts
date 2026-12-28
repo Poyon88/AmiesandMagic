@@ -299,8 +299,8 @@ export const COMPOSED_FR: Record<string, string> = {
   "content.dechainement_any": "joue {x} actions aléatoires",
   "content.dechainement_one_any": "joue une action aléatoire",
   "pool.race": " de race {v}",
-  "pool.faction": " de la faction {v}",
-  "pool.clan": " du clan {v}",
+  "pool.faction": " de l'alliance {v}",
+  "pool.clan": " de la faction {v}",
   "pool.keyword": " avec la capacité {v}",
   "pool.type_creature": " de type unité",
   "pool.type_spell": " de type action",
@@ -579,7 +579,7 @@ export function composedIcon(cap: Capability): { symbol: string; keyword: string
     case "renfort_royal": return { symbol: KEYWORD_SYMBOLS.renfort_royal, keyword: "renfort_royal" };
     case "tresor": return { symbol: KEYWORD_SYMBOLS.tresor, keyword: "tresor" };
     case "forge": return { symbol: KEYWORD_SYMBOLS.forge, keyword: "forge" };
-    // L'APPEL emprunte l'icône et le nom d'« Appel du clan », le mot-clé le plus
+    // L'APPEL emprunte l'icône et le nom d'« Appel de la faction », le mot-clé le plus
     // proche : c'est le même geste de jeu — sortir une unité du deck et la poser
     // en jeu — à ceci près que la cible se déclare au lieu d'être héritée.
     // Sans cette entrée, la carte tombait sur le repli « ✦ » générique, qui ne

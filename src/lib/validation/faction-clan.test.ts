@@ -14,16 +14,16 @@ describe("validateFactionClan", () => {
     expect(validateFactionClan("Hommes-Bêtes", "Le Pacte des Griffes")).toEqual({ ok: true, faction: "Hommes-Bêtes", clan: "Le Pacte des Griffes" });
   });
 
-  it("rejette une faction inconnue", () => {
-    expect(validateFactionClan("Atlantes", null)).toEqual({ ok: false, error: "Faction invalide" });
+  it("rejette une alliance inconnue", () => {
+    expect(validateFactionClan("Atlantes", null)).toEqual({ ok: false, error: "Alliance invalide" });
   });
 
-  it("rejette un clan sans faction", () => {
-    expect(validateFactionClan(null, "Forêt")).toEqual({ ok: false, error: "Clan sans faction" });
+  it("rejette une faction sans alliance", () => {
+    expect(validateFactionClan(null, "Forêt")).toEqual({ ok: false, error: "Faction sans alliance" });
   });
 
-  it("rejette un clan invalide pour la faction", () => {
-    expect(validateFactionClan("Hommes-Bêtes", "ClanBidon")).toEqual({ ok: false, error: "Clan invalide pour cette faction" });
+  it("rejette une faction invalide pour l'alliance", () => {
+    expect(validateFactionClan("Hommes-Bêtes", "ClanBidon")).toEqual({ ok: false, error: "Faction invalide pour cette alliance" });
   });
 
   it("traite faction/clan null comme absence", () => {
@@ -37,20 +37,20 @@ describe("validateFactionClan", () => {
 });
 
 describe("validateRace", () => {
-  it("accepte une race de la faction (dont la race ajoutée « Mimis »)", () => {
+  it("accepte une race de l'alliance (dont la race ajoutée « Mimis »)", () => {
     expect(validateRace("Centaures", "Hommes-Bêtes")).toEqual({ ok: true, race: "Centaures" });
     expect(validateRace("Mimis", "Hommes-Bêtes")).toEqual({ ok: true, race: "Mimis" });
   });
 
-  it("rejette une race n'appartenant pas à la faction donnée", () => {
-    expect(validateRace("Centaures", "Élémentaires")).toEqual({ ok: false, error: "Race invalide pour cette faction" });
+  it("rejette une race n'appartenant pas à l'alliance donnée", () => {
+    expect(validateRace("Centaures", "Élémentaires")).toEqual({ ok: false, error: "Race invalide pour cette alliance" });
   });
 
-  it("sans faction : accepte une race existant dans une faction quelconque", () => {
+  it("sans alliance : accepte une race existant dans une alliance quelconque", () => {
     expect(validateRace("Centaures", null)).toEqual({ ok: true, race: "Centaures" });
   });
 
-  it("sans faction : rejette une race inconnue partout", () => {
+  it("sans alliance : rejette une race inconnue partout", () => {
     expect(validateRace("Atlante", null)).toEqual({ ok: false, error: "Race inconnue" });
   });
 
@@ -67,28 +67,28 @@ describe("validateRace", () => {
 // Refonte factions & clans (Phase A) : nouvelles factions, factions absorbées,
 // nouvelles races et race libre.
 describe("refonte factions & clans", () => {
-  it("les factions absorbées ne sont plus valides", () => {
-    expect(validateFactionClan("Orcs", null)).toEqual({ ok: false, error: "Faction invalide" });
-    expect(validateFactionClan("Hobbits", null)).toEqual({ ok: false, error: "Faction invalide" });
+  it("les alliances absorbées ne sont plus valides", () => {
+    expect(validateFactionClan("Orcs", null)).toEqual({ ok: false, error: "Alliance invalide" });
+    expect(validateFactionClan("Hobbits", null)).toEqual({ ok: false, error: "Alliance invalide" });
   });
 
-  it("accepte les nouvelles factions humaines et leurs clans", () => {
+  it("accepte les nouvelles alliances humaines et leurs factions", () => {
     expect(validateFactionClan("EmpireDuMilieu", "Les Lames de l'Ombre")).toEqual({ ok: true, faction: "EmpireDuMilieu", clan: "Les Lames de l'Ombre" });
     expect(validateFactionClan("RoyaumesDuSoleil", "Les Enfants du Soleil")).toEqual({ ok: true, faction: "RoyaumesDuSoleil", clan: "Les Enfants du Soleil" });
   });
 
-  it("accepte les nouveaux clans des factions refondues", () => {
+  it("accepte les nouvelles factions des alliances refondues", () => {
     expect(validateFactionClan("Elfes", "La Combe Verte").ok).toBe(true);
     expect(validateFactionClan("Elfes Noirs", "Les Cohortes Sanglantes").ok).toBe(true);
     expect(validateFactionClan("Nains", "La Guilde des Ingénieurs").ok).toBe(true);
   });
 
-  it("La Forêt Enchantée (clan des Mimis) est valide, son ancien nom ne l'est plus", () => {
+  it("La Forêt Enchantée (faction des Mimis) est valide, son ancien nom ne l'est plus", () => {
     expect(validateFactionClan("Hommes-Bêtes", "La Forêt Enchantée")).toEqual({ ok: true, faction: "Hommes-Bêtes", clan: "La Forêt Enchantée" });
-    expect(validateFactionClan("Hommes-Bêtes", "Les Mignons")).toEqual({ ok: false, error: "Clan invalide pour cette faction" });
+    expect(validateFactionClan("Hommes-Bêtes", "Les Mignons")).toEqual({ ok: false, error: "Faction invalide pour cette alliance" });
   });
 
-  it("rattache les races absorbées et les nouvelles races à leur faction", () => {
+  it("rattache les races absorbées et les nouvelles races à leur alliance", () => {
     expect(validateRace("Orcs", "Elfes Noirs")).toEqual({ ok: true, race: "Orcs" });
     expect(validateRace("Hobbits", "Elfes")).toEqual({ ok: true, race: "Hobbits" });
     expect(validateRace("Gnomes", "Nains")).toEqual({ ok: true, race: "Gnomes" });
@@ -98,6 +98,6 @@ describe("refonte factions & clans", () => {
   it("rattache les races ailées Griffons et Faucons aux Royaumes Libres", () => {
     expect(validateRace("Griffons", "Humains")).toEqual({ ok: true, race: "Griffons" });
     expect(validateRace("Faucons", "Humains")).toEqual({ ok: true, race: "Faucons" });
-    expect(validateRace("Griffons", "Elfes")).toEqual({ ok: false, error: "Race invalide pour cette faction" });
+    expect(validateRace("Griffons", "Elfes")).toEqual({ ok: false, error: "Race invalide pour cette alliance" });
   });
 });

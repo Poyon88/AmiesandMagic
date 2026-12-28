@@ -1,4 +1,4 @@
-// Appel du clan X — déclencheurs multi-mode. L'effet (mettre en jeu gratuitement
+// Appel de la faction X — déclencheurs multi-mode. L'effet (mettre en jeu gratuitement
 // la 1re unité de même clan de coût ≤ X du deck) est désormais authorable en
 // mort / attaque / retour / fin de tour / activation, en plus de l'invocation.
 // Miroir du câblage Dédoublement/Entrainement : la version on-play reste gatée
@@ -19,10 +19,10 @@ function seedReinforcement(name = "Renfort") {
   return mkInstance(creature(name, { mana_cost: 2, attack: 2, health: 2, keywords: [], clan: CLAN }));
 }
 
-describe("Appel du clan X — invocation (on_play, régression)", () => {
+describe("Appel de la faction X — invocation (on_play, régression)", () => {
   it("met en jeu le 1er allié de même clan (coût ≤ X) à l'invocation", () => {
     const s = mkState();
-    const src = mkInstance(creature("Héraut", { mana_cost: 5, keywords: ["appel_du_clan"], effect_text: "Appel du clan 3" }));
+    const src = mkInstance(creature("Héraut", { mana_cost: 5, keywords: ["appel_du_clan"], effect_text: "Appel de la faction 3" }));
     s.players[0].hand.push(src);
     s.players[0].deck.push(seedReinforcement());
 
@@ -32,7 +32,7 @@ describe("Appel du clan X — invocation (on_play, régression)", () => {
   });
 });
 
-describe("Appel du clan X — modes non-play (multi-mode curé)", () => {
+describe("Appel de la faction X — modes non-play (multi-mode curé)", () => {
   it("se déclenche À L'ATTAQUE (mode attack) et NON à l'invocation", () => {
     const s = mkState();
     const src = mkInstance(creature("Cornemuseur", {
@@ -52,7 +52,7 @@ describe("Appel du clan X — modes non-play (multi-mode curé)", () => {
     const attacker = mkInstance(creature("Bourreau", { faction: "Humains", clan: "Autre Clan", attack: 5, health: 5 }));
     s.players[0].board.push(attacker);
 
-    // Défenseur de P1 qui meurt au combat → Appel du clan à la mort.
+    // Défenseur de P1 qui meurt au combat → Appel de la faction à la mort.
     const defender = mkInstance(creature("Sentinelle", {
       attack: 1, health: 2,
       keywords: ["appel_du_clan"],

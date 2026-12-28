@@ -1639,7 +1639,7 @@ export default function DeckBuilder({
                       <div className="text-xs font-bold text-am-ink">{b.name}</div>
                       <div className="text-[10px] text-am-ink-soft flex items-center gap-2">
                         <span>{vocab.rarityLabel(b.rarity ?? "Commune")}</span>
-                        {b.clan && <span>{b.clan}</span>}
+                        {b.clan && <span>{vocab.clanName(b.clan)}</span>}
                         {!isCommon && prints.length > 0 && (
                           <span className="text-am-gold">
                             {prints.map((p) => `${p.print_number}/${p.max_prints}`).join(", ")}
@@ -1707,7 +1707,7 @@ export default function DeckBuilder({
                       <div className="text-xs font-bold text-am-ink">{cb.name}</div>
                       <div className="text-[10px] text-am-ink-soft flex items-center gap-2">
                         <span>{vocab.rarityLabel(cb.rarity ?? "Commune")}</span>
-                        {cb.clan && <span>{cb.clan}</span>}
+                        {cb.clan && <span>{vocab.clanName(cb.clan)}</span>}
                         {!isCommon && prints.length > 0 && (
                           <span className="text-am-gold">
                             {prints.map((p) => `${p.print_number}/${p.max_prints}`).join(", ")}

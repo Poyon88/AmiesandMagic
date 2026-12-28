@@ -54,7 +54,7 @@ export default function TokenCascadePicker({
     for (const t of tokens) {
       if (t.race !== currentRace) continue;
       const key = t.clan ?? NO_CLAN_KEY;
-      const label = t.clan ?? "Sans clan";
+      const label = t.clan ?? "Sans faction";
       if (!out.has(key)) out.set(key, label);
     }
     return Array.from(out.entries()).map(([key, label]) => ({ key, label }));
@@ -144,14 +144,14 @@ export default function TokenCascadePicker({
         </select>
       </div>
       <div>
-        <label style={labelStyle}>CLAN</label>
+        <label style={labelStyle}>FACTION</label>
         <select
           value={currentClanKey}
           onChange={(e) => handleClan(e.target.value)}
           style={fieldStyle}
           disabled={disabled || !currentRace || clans.length === 0}
         >
-          <option value="">{!currentRace ? "—" : clans.length === 0 ? "Aucun clan" : "-- Choisir --"}</option>
+          <option value="">{!currentRace ? "—" : clans.length === 0 ? "Aucune faction" : "-- Choisir --"}</option>
           {clans.map((c) => (
             <option key={c.key} value={c.key}>{c.label}</option>
           ))}
@@ -180,14 +180,14 @@ export default function TokenCascadePicker({
         color: factionDef ? factionDef.accent : "#999",
         display: "flex", alignItems: "center", gap: 4,
       }}>
-        <span style={{ ...labelStyle }}>FACTION :</span>
+        <span style={{ ...labelStyle }}>ALLIANCE :</span>
         {factionDef ? (
           <>
             <span>{factionDef.emoji}</span>
             <strong style={{ fontFamily: "'Cinzel', serif", letterSpacing: 0.5 }}>{factionDef.displayName}</strong>
           </>
         ) : (
-          <em>aucune (race hors registre — héritera de la faction du lanceur)</em>
+          <em>aucune (race hors registre — héritera de l'alliance du lanceur)</em>
         )}
       </div>
     )}

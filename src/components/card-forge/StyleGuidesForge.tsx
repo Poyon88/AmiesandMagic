@@ -105,7 +105,7 @@ export default function StyleGuidesForge() {
   const parDefaut = async () => {
     if (typeof selection !== "number") return;
     const d = await envoyer("PUT", { id: selection, is_default: true });
-    if (d) setMessage({ ok: true, texte: "Charte par défaut du clan" });
+    if (d) setMessage({ ok: true, texte: "Charte par défaut de la faction" });
   };
 
   const supprimer = async () => {
@@ -127,7 +127,7 @@ export default function StyleGuidesForge() {
     <div style={{ display: "flex", gap: 18, alignItems: "flex-start", flexWrap: "wrap" }}>
       {/* Clans */}
       <div style={{ ...S.carte, width: 260, flexShrink: 0, maxHeight: "80vh", overflowY: "auto" }}>
-        <div style={{ ...S.etiq, marginBottom: 10 }}>CHARTES GRAPHIQUES PAR CLAN</div>
+        <div style={{ ...S.etiq, marginBottom: 10 }}>CHARTES GRAPHIQUES PAR FACTION</div>
         {clansParFaction.map(({ faction, clans }) => (
           <div key={faction} style={{ marginBottom: 10 }}>
             <div style={{ fontSize: 9, color: "#aaa", textTransform: "uppercase", marginBottom: 3 }}>{getFactionDisplayName(faction)}</div>
@@ -153,7 +153,7 @@ export default function StyleGuidesForge() {
       <div style={{ flex: 1, minWidth: 320, display: "flex", flexDirection: "column", gap: 14 }}>
         {!clan ? (
           <div style={{ ...S.carte, color: "#888", fontSize: 12 }}>
-            Choisissez un clan. Sa charte par défaut (★) sert à toutes les générations de prompt du clan — cartes, jetons,
+            Choisissez une faction. Sa charte par défaut (★) sert à toutes les générations de prompt de la faction — cartes, jetons,
             plateaux, héros ; les autres se choisissent au moment de générer.
           </div>
         ) : (

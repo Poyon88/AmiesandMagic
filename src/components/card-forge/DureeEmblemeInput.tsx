@@ -1,6 +1,6 @@
 "use client";
 
-/** Durée, en tours, de l'emblème que pose un effet d'action (Fierté du clan X).
+/** Durée, en tours, de l'emblème que pose un effet d'action (Fierté de la faction X).
  *  Champ VIDABLE : vide = permanent, le défaut — même contrat que la durée des
  *  emblèmes composés. Partagé par la forge, l'éditeur de carte et l'éditeur
  *  d'effets, pour que les trois écrivent la même valeur. */

@@ -366,6 +366,14 @@ export function cleanEffectText(
   return result;
 }
 
+/** Libellés d'avant un renommage, encore présents dans le `effect_text` stocké
+ *  des cartes (« [Appel du clan 5] »). Le texte en base n'est pas réécrit : on
+ *  continue de le lire. Renommage du 2026-12-28 (clan → faction à l'affichage). */
+const ANCIENS_LIBELLES_TEXTE: Record<string, Keyword> = {
+  "Appel du clan X": "appel_du_clan",
+  "Fierté du clan X": "fierte_du_clan",
+};
+
 export function parseXValuesFromEffectText(effectText: string | null | undefined): Record<Keyword, number> {
   const result: Record<string, number> = {};
   if (!effectText) return result as Record<Keyword, number>;
@@ -381,7 +389,8 @@ export function parseXValuesFromEffectText(effectText: string | null | undefined
         // Find game keyword id from forge label
         const forgeKey = `${forgeName} X`;
         const entry = Object.entries(KEYWORD_LABELS).find(([, label]) => label === forgeKey);
-        if (entry) result[entry[0]] = val;
+        const id = entry?.[0] ?? ANCIENS_LIBELLES_TEXTE[forgeKey];
+        if (id) result[id] = val;
       }
     }
   }
@@ -491,10 +500,10 @@ export const KEYWORD_LABELS: Record<Keyword, string> = {
   resurrection: "Résurrection", transcendance: "Transcendance",
   vampirisme: "Vampirisme X",
   traque_du_destin: "Traque du destin X", sang_mele: "Sang mêlé",
-  fierte_du_clan: "Fierté du clan X", solidarite: "Solidarité X", entraide: "Entraide",
+  fierte_du_clan: "Fierté de la faction X", solidarite: "Solidarité X", entraide: "Entraide",
   cycle_eternel: "Cycle éternel",
   instinct_de_meute: "Instinct de meute X", totem: "Totem",
-  appel_du_clan: "Appel du clan X", appel_supreme: "Appel Suprême", rassemblement: "Rassemblement X",
+  appel_du_clan: "Appel de la faction X", appel_supreme: "Appel Suprême", rassemblement: "Rassemblement X",
   invocations_multiples: "Invocations multiples",
   touche_mortel: "Touché mortel",
   selection: "Sélection X",

@@ -99,5 +99,5 @@ export function OptionsMois({
 /** Rappel affiché sous le sélecteur de mois. */
 export const AIDE_DU_MOIS =
   "Peu Commun, réservé aux abonnés de ce mois : ni forge, ni enchères, tirage illimité numéroté dans l'ordre d'arrivée. " +
-  "L'édition prend la faction du premier élément retenu ; elle se publie dans Abonnement. " +
-  "Le plateau et le dos du mois sont ceux d'un même clan, et le héros du mois, s'il a un clan, est du même.";
+  "L'édition prend l'alliance du premier élément retenu ; elle se publie dans Abonnement. " +
+  "Le plateau et le dos du mois sont ceux d'une même faction, et le héros du mois, s'il a une faction, est de la même.";

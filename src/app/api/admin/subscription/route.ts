@@ -54,7 +54,7 @@ export async function PUT(request: Request) {
   const month = typeof body?.month === "string" ? body.month : "";
   const faction = typeof body?.faction === "string" ? body.faction : "";
   if (!MOIS.test(month)) return NextResponse.json({ error: "Mois invalide (AAAA-MM-01)" }, { status: 400 });
-  if (!FACTIONS[faction]) return NextResponse.json({ error: "Faction inconnue" }, { status: 400 });
+  if (!FACTIONS[faction]) return NextResponse.json({ error: "Alliance inconnue" }, { status: 400 });
 
   const { data: actuelle, error: lecture } = await db
     .from("subscription_editions").select("*").eq("month", month).maybeSingle();

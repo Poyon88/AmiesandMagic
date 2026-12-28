@@ -40,9 +40,9 @@ const REFUS: Readonly<Record<string, { message: string; status: number }>> = {
     message: "Votre dette d'or doit être réglée avant tout nouvel achat.",
     status: 409,
   },
-  already_unlocked: { message: "Vous possédez déjà cette faction.", status: 409 },
+  already_unlocked: { message: "Vous possédez déjà cette alliance.", status: 409 },
   already_owns_bundle: {
-    message: "Le forfait vous donne déjà toutes les factions.",
+    message: "Le forfait vous donne déjà toutes les alliances.",
     status: 409,
   },
   insufficient_gold: { message: "Or insuffisant.", status: 402 },

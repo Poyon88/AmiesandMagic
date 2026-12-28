@@ -287,7 +287,7 @@ export default function FactionClansPage({
 
       <footer className="vt-clan flex flex-wrap items-center gap-3 md:gap-4">
         <BoutonPied href="/landing">{t("back")}</BoutonPied>
-        {/* On sort d'une faction : la suite naturelle est d'en voir une autre,
+        {/* On sort d'une alliance : la suite naturelle est d'en voir une autre,
             pas de remonter à l'accueil. */}
         <BoutonPied href="/landing#factions">{t("other_factions")}</BoutonPied>
       </footer>

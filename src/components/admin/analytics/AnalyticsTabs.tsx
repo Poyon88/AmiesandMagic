@@ -11,9 +11,9 @@ import TurnOrderPanel, { type TurnOrderReport } from "./TurnOrderPanel";
 type EntityKind = "factions" | "races" | "clans" | "cards" | "heroes" | "abilities" | "matchups" | "matchupsClan" | "turnOrder";
 
 const TABS: Array<{ id: EntityKind; label: string; icon: string }> = [
-  { id: "factions", label: "Factions", icon: "🏛️" },
+  { id: "factions", label: "Alliances", icon: "🏛️" },
   { id: "races", label: "Races", icon: "🧬" },
-  { id: "clans", label: "Clans", icon: "🛡️" },
+  { id: "clans", label: "Factions", icon: "🛡️" },
   { id: "cards", label: "Cartes", icon: "🃏" },
   { id: "heroes", label: "Héros", icon: "🤴" },
   { id: "abilities", label: "Capacités", icon: "✨" },
@@ -211,7 +211,7 @@ export default function AnalyticsTabs() {
             labelFor={tab === "matchupsClan" ? (k) => k : undefined}
             legend={
               tab === "matchupsClan"
-                ? "Lecture : la ligne = clan du gagnant potentiel, la colonne = clan adverse. Cellule colorée = winrate de la ligne contre la colonne."
+                ? "Lecture : la ligne = faction du gagnant potentiel, la colonne = faction adverse. Cellule colorée = winrate de la ligne contre la colonne."
                 : undefined
             }
           />

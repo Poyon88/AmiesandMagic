@@ -205,9 +205,9 @@ export default function AuctionHouse({ userId }: AuctionHouseProps) {
                   setFilters((f) => ({ ...f, page: 1 }));
                 }}
                 className={SELECT_CLASS}
-                aria-label="Filtrer par clan"
+                aria-label="Filtrer par faction"
               >
-                <option value="">Tous clans</option>
+                <option value="">Toutes factions</option>
                 {trier(options.clans, vocab.clanName).map((c) => (
                   <option key={c} value={c}>{vocab.clanName(c)}</option>
                 ))}

@@ -58,7 +58,7 @@ export default function DecksOrdinateur() {
               <th style={{ padding: 8, width: 90 }}>Ordinateur</th>
               <th style={{ padding: 8 }}>Deck</th>
               <th style={{ padding: 8 }}>Héros</th>
-              <th style={{ padding: 8 }}>Faction · clan</th>
+              <th style={{ padding: 8 }}>Alliance · faction</th>
               <th style={{ padding: 8 }}>Compte</th>
               <th style={{ padding: 8 }}>État</th>
             </tr>

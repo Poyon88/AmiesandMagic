@@ -15,7 +15,7 @@ import AmPanel from "@/components/ui/AmPanel";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { ABILITIES, CREATURE_ABILITIES, SPELL_ABILITIES } from "@/lib/game/abilities";
-import { FACTIONS, getAllClanNames } from "@/lib/card-engine/constants";
+import { FACTIONS, getAllClanNames, getClanName } from "@/lib/card-engine/constants";
 import {
   HERO_MAX_HP,
   DECK_SIZE,
@@ -320,9 +320,9 @@ function BeginnerGuide() {
             ? <>Vous <Hi>piochez 1 carte</Hi> — sauf <Hi>un tour sur deux</Hi> (vos 2ᵉ, 4ᵉ, 6ᵉ tours…) : la pioche
               est alors remplacée par une <Hi>découverte</Hi>. Vous choisissez 1 carte parmi 3 Communes de coûts
               variés, {varianteDecouverte() === 2
-                ? <>1 de votre clan, 1 d'un autre clan de votre faction et 1 d'une autre faction de même alignement
+                ? <>1 de votre faction, 1 d'une autre faction de votre alliance et 1 d'une autre alliance de même alignement
                   ou neutre (un cran plus chère)</>
-                : <>2 de votre clan et 1 d'un autre clan de votre faction</>}. La carte est créée pour vous : votre
+                : <>2 de votre faction et 1 d'une autre faction de votre alliance</>}. La carte est créée pour vous : votre
               deck n'est pas entamé.</>
             : <>Vous <Hi>piochez 1 carte</Hi>.</>,
           <>Vos créatures se « réveillent » : elles peuvent de nouveau attaquer ce tour-ci.</>,
@@ -518,7 +518,7 @@ function BeginnerGuide() {
         <Bullets items={[
           <><Hi>Épargne</Hi> (maximum {MAX_EPARGNE}) : dépensez tout le compteur pour choisir 1 carte parmi 3 tirées au hasard dans le jeu, de coût inférieur ou égal à votre Épargne. Le compteur repart à 0.</>,
           <><Hi>Foi</Hi> (maximum {MAX_FOI}) : choisissez 1 carte parmi 3 tirées de <Hi>votre propre deck</Hi>, de coût inférieur ou égal à votre Foi. Seul le coût de la carte prise est retiré, le reste est conservé pour une prochaine découverte.</>,
-          <><Hi>Conquête</Hi> (palier {MAX_CONQUETE}) : quand le compteur atteint {MAX_CONQUETE}, choisissez 1 carte parmi 3 tirées du <Hi>deck adverse</Hi>. Elle est à vous pour le reste de la partie, jouable sans contrainte de faction, et l'adversaire ne la piochera jamais. Le compteur repart à 0 et disparaît tant qu'il est vide.</>,
+          <><Hi>Conquête</Hi> (palier {MAX_CONQUETE}) : quand le compteur atteint {MAX_CONQUETE}, choisissez 1 carte parmi 3 tirées du <Hi>deck adverse</Hi>. Elle est à vous pour le reste de la partie, jouable sans contrainte d'alliance, et l'adversaire ne la piochera jamais. Le compteur repart à 0 et disparaît tant qu'il est vide.</>,
           <><Hi>Invention +X/+Y</Hi> : chaque Invention ajoute +X/+Y à <Hi>votre machine</Hi> (0/1 au départ), et parfois une capacité avec son déclencheur — deux fois la même capacité au même déclencheur additionnent leurs valeurs. La machine coûte 1 mana par Invention, {MAX_INVENTIONS_MACHINE} au plus. Survolez le compteur ⚙️ pour la voir, cliquez-le pour la prendre en main : la suivante repart de zéro.</>,
           <><Hi>Exploration</Hi> (palier {EXPLORATION_PALIER}) : le seul compteur qui ne se clique pas. Chaque fois qu'il atteint {EXPLORATION_PALIER}, vous <Hi>piochez une carte</Hi> aussitôt et {EXPLORATION_PALIER} points sont retirés — le reste est conservé, si bien qu'un gros gain peut faire piocher deux cartes. Il disparaît tant qu'il est vide.</>,
         ]} />
@@ -575,16 +575,16 @@ function BeginnerGuide() {
       <Section title={tt('deck_title')}>
         <P>Un deck contient exactement <Hi>{DECK_SIZE} cartes</Hi> et suit ces règles :</P>
         <Bullets items={[
-          <>Une <Hi>seule faction</Hi> principale par deck.</>,
-          <>Un <Hi>seul clan</Hi> : c'est lui qui définit votre style de jeu.</>,
-          <>Jusqu'à <Hi>4 cartes Mercenaires</Hi> (sans clan ni allégeance, elles s'ajoutent à n'importe quel deck).</>,
-          <>Les cartes <Hi>Universel</Hi> (actions et objets sans faction, comme les Potions) entrent dans n'importe quel deck, <Hi>sans limite de nombre</Hi>.</>,
+          <>Une <Hi>seule alliance</Hi> principale par deck.</>,
+          <>Une <Hi>seule faction</Hi> : c'est elle qui définit votre style de jeu.</>,
+          <>Jusqu'à <Hi>4 cartes Mercenaires</Hi> (sans faction ni allégeance, elles s'ajoutent à n'importe quel deck).</>,
+          <>Les cartes <Hi>Universel</Hi> (actions et objets sans alliance, comme les Potions) entrent dans n'importe quel deck, <Hi>sans limite de nombre</Hi>.</>,
           <>Répartition par rareté : <Hi>2 Légendaires, 4 Épiques, 6 Rares, 8 Peu Communes, 30 Communes</Hi>.</>,
           <>Copies : <Hi>1 exemplaire</Hi> par carte non-commune, <Hi>3 exemplaires</Hi> par commune.</>,
           <>Une même capacité nommée ne peut pas figurer plus de <Hi>{MAX_SAME_CAPABILITY} fois</Hi> dans le deck
             (Vol et Chant exceptés{DEROGATIONS_PLAFOND && <> ; <Hi>{DEROGATIONS_PLAFOND}</Hi></>}) : impossible d'empiler
             cinquante fois le même effet.</>,
-          <>On ne mélange pas une faction <Hi>Bonne</Hi> et une faction <Hi>Maléfique</Hi> dans le même deck.</>,
+          <>On ne mélange pas une alliance <Hi>Bonne</Hi> et une alliance <Hi>Maléfique</Hi> dans le même deck.</>,
           <>Un deck <Hi>sans aucun doublon</Hi> est dit <Hi>singulier</Hi> : il active les capacités Singulier. Facultatif, mais récompensé.</>,
           <>Les <Hi>objets</Hi> ne se mettent pas dans un deck : on les trouve <Hi>en jeu</Hi> (Trésor, Compagnons, Tuteur,
             Sélection, Faveur…).</>,
@@ -614,7 +614,7 @@ function TcgGuide() {
 
       <Section title={tt('tcg_gameloop_title')}>
         <Bullets items={[
-          <>Début de tour : <Hi>+1 mana max</Hi> (cap {MAX_MANA}), recharge complète, <Hi>pioche 1</Hi>{regleDecouverteActivee() && <> — un tour sur deux (vos tours pairs), <Hi>découverte</Hi> à la place : 1 Commune parmi 3 ({varianteDecouverte() === 2 ? "1 de votre clan, 1 d'un autre clan de la faction, 1 d'une autre faction" : "2 de votre clan, 1 d'un autre clan de la faction"}), créée hors deck</>}.</>,
+          <>Début de tour : <Hi>+1 mana max</Hi> (cap {MAX_MANA}), recharge complète, <Hi>pioche 1</Hi>{regleDecouverteActivee() && <> — un tour sur deux (vos tours pairs), <Hi>découverte</Hi> à la place : 1 Commune parmi 3 ({varianteDecouverte() === 2 ? "1 de votre faction, 1 d'une autre faction de l'alliance, 1 d'une autre alliance" : "2 de votre faction, 1 d'une autre faction de l'alliance"}), créée hors deck</>}.</>,
           <>PV de départ <Hi>propres à chaque héros</Hi> ({HERO_HP_MIN}–{HERO_HP_MAX}, {HERO_MAX_HP} par défaut), qui sont aussi son plafond de soin. « Sous 15 PV » reste absolu.</>,
           <>Tout choix revient au <Hi>propriétaire</Hi> de l'effet, même hors de son tour : fenêtre de <Hi>20 s</Hi>, chrono suspendu, hasard à défaut. Les choix « à l'attaque » se règlent avant le combat.</>,
           <>Victoire : héros adverse à <Hi>0 PV</Hi>. Deck vide → <Hi>fatigue</Hi> croissante.</>,
@@ -626,14 +626,14 @@ function TcgGuide() {
 
       <Section title={tt('tcg_deckbuilding_title')}>
         <Bullets items={[
-          <><Hi>Mono-faction</Hi>, <Hi>mono-clan</Hi>, <Hi>≤ 4 Mercenaires</Hi>.</>,
+          <><Hi>Mono-alliance</Hi>, <Hi>mono-faction</Hi>, <Hi>≤ 4 Mercenaires</Hi>.</>,
           <>Slots de rareté : <Hi>2 / 4 / 6 / 8 / 30</Hi> (Lég / Épique / Rare / Peu Commune / Commune).</>,
           <>Copies : non-communes <Hi>×1</Hi>, communes <Hi>×3</Hi>.</>,
           <>Une même capacité nommée : <Hi>{MAX_SAME_CAPABILITY} occurrences</Hi> maximum (Vol et Chant exemptés{DEROGATIONS_PLAFOND && <> ; <Hi>{DEROGATIONS_PLAFOND}</Hi></>}).</>,
           <>Interdit de mélanger <Hi>Bon</Hi> et <Hi>Maléfique</Hi>.</>,
           <>Formats : mode <Hi>Classique</Hi> (communes seules) ou <Hi>Expert</Hi> (slots de rareté) × étendue
             <Hi> Standard</Hi> (rotation ~2 ans) ou <Hi>Étendu</Hi>.</>,
-          <>Faction = race(s) + clan(s). Ex. Les Primordiaux : race « Élémentaire », un clan par élément.</>,
+          <>Alliance = race(s) + faction(s). Ex. Les Primordiaux : race « Élémentaire », une faction par élément.</>,
         ]} />
       </Section>
 
@@ -740,12 +740,12 @@ function FactionsGuide({
     <>
       <Section title="Choisir son camp">
         <P>
-          Chaque carte appartient à une <Hi>faction</Hi>, elle-même divisée en <Hi>clans</Hi>. La faction donne
-          l'univers et l'<Hi>alignement</Hi> — Bon, Neutre ou Maléfique ; le clan donne le style de jeu.
+          Chaque carte appartient à une <Hi>alliance</Hi>, elle-même divisée en <Hi>factions</Hi>. L'alliance donne
+          l'univers et l'<Hi>alignement</Hi> — Bon, Neutre ou Maléfique ; la faction donne le style de jeu.
         </P>
         <P>
-          Un deck se construit sur <Hi>une seule faction</Hi> et <Hi>un seul clan</Hi>, plus jusqu'à
-          <Hi> 4 cartes Mercenaires</Hi>, qui n'ont ni clan ni allégeance et s'invitent partout. Le choix du clan est
+          Un deck se construit sur <Hi>une seule alliance</Hi> et <Hi>une seule faction</Hi>, plus jusqu'à
+          <Hi> 4 cartes Mercenaires</Hi>, qui n'ont ni faction ni allégeance et s'invitent partout. Le choix de la faction est
           donc la vraie décision : c'est lui qui décide de votre plan de jeu.
         </P>
       </Section>
@@ -796,7 +796,7 @@ function ClanCard({ clan, blurb, visual }: { clan: string; blurb?: string; visua
         {visual ? <Vignette visual={visual} /> : <VignetteVide />}
       </div>
       <div className="min-w-0">
-        <div className={`${cinzel} am-foil-text font-bold mb-1`} style={{ fontSize: 15 }}>{clan}</div>
+        <div className={`${cinzel} am-foil-text font-bold mb-1`} style={{ fontSize: 15 }}>{getClanName(clan)}</div>
         <p className={`${crimson} text-am-ink/85 leading-[1.6]`} style={{ fontSize: 14 }}>
           {blurb ?? "Style de jeu à préciser."}
         </p>

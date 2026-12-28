@@ -8,7 +8,7 @@
 //
 // La hausse n'est jamais rétroactive : chaque déblocage garde le `price_paid`
 // du jour de l'achat, et c'est lui, pas le tarif courant, qui sert de référence
-// si un remboursement oblige à reprendre la faction.
+// si un remboursement oblige à reprendre l'alliance.
 import { useCallback, useEffect, useState } from "react";
 
 const S = {
@@ -91,11 +91,11 @@ export default function FactionShopSettings() {
 
   return (
     <div style={S.card}>
-      <div style={S.title}>BOUTIQUE DE FACTIONS — TARIFS</div>
+      <div style={S.title}>BOUTIQUE D'ALLIANCES — TARIFS</div>
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginTop: 12 }}>
         <div>
-          <label style={S.label}>UNE FACTION (OR)</label>
+          <label style={S.label}>UNE ALLIANCE (OR)</label>
           <input style={S.input} type="number" min={0} value={faction}
                  onChange={(e) => setFaction(e.target.value)} />
         </div>
@@ -110,7 +110,7 @@ export default function FactionShopSettings() {
         // Pas un blocage : ce sera peut-être voulu une fois la promotion close.
         // Mais c'est le genre de bascule qu'on ne veut pas franchir sans le voir.
         <p style={{ ...S.note, color: "#b8860b" }}>
-          ⚠ Le forfait coûte désormais autant ou plus que deux factions achetées séparément.
+          ⚠ Le forfait coûte désormais autant ou plus que deux alliances achetées séparément.
           Il n&apos;est plus une affaire pour qui n&apos;en veut que deux.
         </p>
       )}
@@ -124,7 +124,7 @@ export default function FactionShopSettings() {
 
       {stats && (
         <p style={S.note}>
-          Vendu à ce jour : <strong>{stats.factionsVendues}</strong> faction
+          Vendu à ce jour : <strong>{stats.factionsVendues}</strong> alliance
           {stats.factionsVendues > 1 ? "s" : ""} et <strong>{stats.forfaitsVendus}</strong> forfait
           {stats.forfaitsVendus > 1 ? "s" : ""}, pour <strong>{stats.orDepense}</strong> or dépensé.
         </p>
@@ -133,7 +133,7 @@ export default function FactionShopSettings() {
       <p style={S.note}>
         Une hausse ne touche PAS les achats déjà faits : chaque déblocage conserve le prix payé
         le jour de l&apos;achat, et c&apos;est ce montant qui sert de référence si un remboursement
-        oblige à reprendre la faction.
+        oblige à reprendre l'alliance.
       </p>
     </div>
   );

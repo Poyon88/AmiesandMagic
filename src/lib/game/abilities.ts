@@ -28,7 +28,7 @@ import type {
 } from "./types";
 import { hasRace } from "./races";
 
-export type KeywordZone = "Terrain" | "Cimetière" | "Main" | "Mixte" | "Deck" | "Race" | "Clan";
+export type KeywordZone = "Terrain" | "Cimetière" | "Main" | "Mixte" | "Deck" | "Race" | "Faction";
 
 export type AbilityHost = "creature" | "spell";
 
@@ -886,10 +886,10 @@ export const ABILITIES: Record<string, AbilityDef> = {
   // (+1/+1). Même escompte faible que Commandement X : le bonus se multiplie par
   // le nombre d'unités du clan posées ensuite. `costPerX` est à revoir après essai.
   fierte_du_clan: {
-    id: "fierte_du_clan", label: "Fierté du clan X", symbol: "🏰",
+    id: "fierte_du_clan", label: "Fierté de la faction X", symbol: "🏰",
     desc: "Tant qu'elle est en jeu, vos unités {clan_de} invoquées arrivent avec +X/+X.",
     applicable_to: ["creature", "spell"],
-    creature: { cost: 13, costPerX: 11, se: 3.0, minTier: 2, scalable: true, zone: "Clan" },
+    creature: { cost: 13, costPerX: 11, se: 3.0, minTier: 2, scalable: true, zone: "Faction" },
     // Forme action : une action ne reste pas en jeu, elle POSE donc un emblème
     // chez son lanceur (PlayerState.emblems, abilityId + sourceClan). Le clan est
     // celui de l'ACTION ; la durée se règle sur l'instance (`duration`, vide =
@@ -900,10 +900,10 @@ export const ABILITIES: Record<string, AbilityDef> = {
     },
   },
   appel_du_clan: {
-    id: "appel_du_clan", label: "Appel du clan X", symbol: "📯",
+    id: "appel_du_clan", label: "Appel de la faction X", symbol: "📯",
     desc: "Met en jeu gratuitement la 1re unité {clan_de} de coût ≤ X du dessus de votre deck.",
     applicable_to: ["creature", "spell"],
-    creature: { cost: 16, costPerX: 5, se: 4.5, minTier: 3, scalable: true, zone: "Clan" },
+    creature: { cost: 16, costPerX: 5, se: 4.5, minTier: 3, scalable: true, zone: "Faction" },
     spell: {
       desc: "Met en jeu gratuitement la 1re unité {clan_de} de coût ≤ X de votre deck.",
       params: ["amount"], needsTarget: false,
@@ -1066,14 +1066,14 @@ export const ABILITIES: Record<string, AbilityDef> = {
   },
   renfort_royal: {
     id: "renfort_royal", label: "Sélection Royale X", symbol: "👑",
-    desc: "Révèle 3 cartes de coût X de sa faction : communes, ou vos éditions limitées (3 fois plus probables) ; gardez-en une.",
+    desc: "Révèle 3 cartes de coût X de son alliance : communes, ou vos éditions limitées (3 fois plus probables) ; gardez-en une.",
     applicable_to: ["creature", "spell"],
     creature: {
       cost: 14, costPerX: 5, se: 3.5, minTier: 3, scalable: true, zone: "Mixte",
-      desc: "Révèle 3 cartes de coût X de sa faction : communes, ou vos éditions limitées (3 fois plus probables) ; gardez-en une.",
+      desc: "Révèle 3 cartes de coût X de son alliance : communes, ou vos éditions limitées (3 fois plus probables) ; gardez-en une.",
     },
     spell: {
-      desc: "Révèle 3 cartes de coût X de sa faction : communes, ou vos éditions limitées (3 fois plus probables) ; gardez-en une",
+      desc: "Révèle 3 cartes de coût X de son alliance : communes, ou vos éditions limitées (3 fois plus probables) ; gardez-en une",
       params: ["amount"], needsTarget: false,
     },
   },
@@ -1304,7 +1304,7 @@ export const ABILITIES: Record<string, AbilityDef> = {
   // déclenché pendant la partie (toutes porteuses, tous déclencheurs) — chaque
   // point tiré au hasard entre +1 ATK et +1 PV.
   //
-  // Loyauté, Fierté du clan, Commandement lisent le PLATEAU COURANT. Esprit de
+  // Loyauté, Fierté de la faction, Commandement lisent le PLATEAU COURANT. Esprit de
   // corps lit un HISTORIQUE de partie (PlayerState.espritDeCorpsDeclenchements) :
   // le compteur ne redescend jamais, et tuer les porteurs ne le réduit pas.
   //
@@ -1680,14 +1680,14 @@ export const ABILITIES: Record<string, AbilityDef> = {
   },
   concentration: {
     id: "concentration", label: "Concentration X", symbol: "🎯",
-    desc: "Chaque action en main devient une action au hasard de coût +X, réduite de X (toutes factions).",
+    desc: "Chaque action en main devient une action au hasard de coût +X, réduite de X (toutes alliances).",
     applicable_to: ["creature", "spell"],
     creature: {
       cost: 12, costPerX: 6, se: 3.5, minTier: 3, scalable: true, zone: "Main",
-      desc: "Chaque action en main devient une action au hasard de coût +X, réduite de X (toutes factions).",
+      desc: "Chaque action en main devient une action au hasard de coût +X, réduite de X (toutes alliances).",
     },
     spell: {
-      desc: "Chaque action en main devient une action au hasard de coût +X, réduite de X (toutes factions).",
+      desc: "Chaque action en main devient une action au hasard de coût +X, réduite de X (toutes alliances).",
       params: ["amount"], needsTarget: false,
     },
   },
@@ -2553,8 +2553,8 @@ export const DESC_COUT_LIBRE: Readonly<Record<string, { creature?: string; spell
     spell: "Révèle 3 actions communes {alignment} ; ajoutez-en une en main",
   },
   renfort_royal: {
-    creature: "Révèle 3 cartes de sa faction : communes, ou vos éditions limitées (3 fois plus probables) ; gardez-en une.",
-    spell: "Révèle 3 cartes de sa faction : communes, ou vos éditions limitées (3 fois plus probables) ; gardez-en une",
+    creature: "Révèle 3 cartes de son alliance : communes, ou vos éditions limitées (3 fois plus probables) ; gardez-en une.",
+    spell: "Révèle 3 cartes de son alliance : communes, ou vos éditions limitées (3 fois plus probables) ; gardez-en une",
   },
   tresor: {
     creature: "Révèle 3 objets communs {alignment} ou neutres ; ajoutez-en un en main.",

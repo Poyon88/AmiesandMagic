@@ -15,16 +15,16 @@ const cap = (composed: Record<string, unknown>): Capability => ({
 } as unknown as Capability);
 
 describe("filtre de pool", () => {
-  it("affiche le NOM de la faction, pas son id", () => {
+  it("affiche le NOM de l'alliance, pas son id", () => {
     const txt = describeComposedCap(cap({
       content: "invocation", magnitude: { x: 2 },
       pool: { race: "Elfes", faction: "Elfes", clan: "Les Sylvains" },
     }));
-    expect(txt).toContain("de la faction L'Alliance Céleste");
-    expect(txt).not.toContain("de la faction Elfes");
+    expect(txt).toContain("de l'alliance L'Alliance Céleste");
+    expect(txt).not.toContain("de l'alliance Elfes");
   });
 
-  it("laisse race et clan intacts en français", () => {
+  it("laisse race et faction intacts en français", () => {
     // Leur id EST leur libellé FR : le passage par les helpers ne change rien
     // ici, il ouvre seulement la localisation des autres langues.
     const txt = describeComposedCap(cap({
@@ -32,12 +32,12 @@ describe("filtre de pool", () => {
       pool: { race: "Elfes", clan: "Les Sylvains" },
     }));
     expect(txt).toContain("de race Elfes");
-    expect(txt).toContain("du clan Les Sylvains");
+    expect(txt).toContain("de la faction Les Sylvains");
   });
 });
 
 describe("appartenance d'une cible", () => {
-  it("affiche le NOM de la faction là aussi", () => {
+  it("affiche le NOM de l'alliance là aussi", () => {
     const txt = describeComposedCap(cap({
       content: "deal_damage", magnitude: { x: 2 },
       target: {

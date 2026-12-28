@@ -28,8 +28,8 @@ function OptionsClan({ race, vide }: { race: string; vide: string }) {
   return (
     <>
       <option value="">{vide}</option>
-      {siens.length > 0 && <optgroup label="Clans de la race">{siens.map((c) => <option key={c} value={c}>{c}</option>)}</optgroup>}
-      <optgroup label="Autres clans">{autres.map((c) => <option key={c} value={c}>{c}</option>)}</optgroup>
+      {siens.length > 0 && <optgroup label="Factions de la race">{siens.map((c) => <option key={c} value={c}>{c}</option>)}</optgroup>}
+      <optgroup label="Autres factions">{autres.map((c) => <option key={c} value={c}>{c}</option>)}</optgroup>
     </>
   );
 }
@@ -231,10 +231,10 @@ export default function VoiceSfxManager() {
       <div style={S.card}>
         <div style={S.title}>VOIX D&apos;ENTRÉE EN JEU</div>
         <div style={S.hint}>
-          Réserve de répliques rangées par race, clan (facultatif, pour distinguer les accents) et genre. Le nom est dérivé du
-          fichier : clan + nom du fichier + genre (ex. « Forge_Ardente_Let_them_come_3_M ») ; le clan n&apos;est pas ajouté si le
-          fichier commence déjà par lui. Un nom déjà présent dans la race est ignoré. Les unités de la Création assistée reçoivent
-          automatiquement la réplique la plus proche de leur carte (même race, clan, genre) ; le bouton ci-dessous fait de même pour
+          Réserve de répliques rangées par race, faction (facultative, pour distinguer les accents) et genre. Le nom est dérivé du
+          fichier : faction + nom du fichier + genre (ex. « Forge_Ardente_Let_them_come_3_M ») ; la faction n&apos;est pas ajoutée si le
+          fichier commence déjà par elle. Un nom déjà présent dans la race est ignoré. Les unités de la Création assistée reçoivent
+          automatiquement la réplique la plus proche de leur carte (même race, faction, genre) ; le bouton ci-dessous fait de même pour
           les unités existantes SANS son (aucun son déjà choisi n&apos;est remplacé).
         </div>
 
@@ -337,7 +337,7 @@ export default function VoiceSfxManager() {
             {ALL_RACES.map((r) => <option key={r} value={r}>{r}</option>)}
           </select>
           <select value={filtreClan} onChange={(e) => setFiltreClan(e.target.value)} style={S.select}>
-            <option value="">Tous les clans</option>
+            <option value="">Toutes les factions</option>
             <option value={SANS_CLAN}>— Communes à la race —</option>
             {(filtreRace ? clansPourRace(filtreRace) : ALL_CLANS).map((c) => <option key={c} value={c}>{c}</option>)}
           </select>

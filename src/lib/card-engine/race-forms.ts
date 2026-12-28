@@ -138,6 +138,8 @@ export const RACE_FORMS_FR: Record<string, Inflected> = {
 // Clans : l'id embarque DÉJÀ l'article (« Les Sylvains », « L'Empire de Jade »),
 // donc `def` serait une redite de getClanName — seul le complément manque.
 export const CLAN_FORMS_FR: Record<string, string> = {
+  "Clan des Mille Tunnels": "des Mille Tunnels",
+  "Clan des Premiers Géants": "des Premiers Géants",
   "Les Sylvains": "des Sylvains",
   "Les Hauts-Elfes": "des Hauts-Elfes",
   "La Forêt d'Émeraude": "de la Forêt d'Émeraude",

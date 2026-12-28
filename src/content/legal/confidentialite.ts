@@ -73,7 +73,7 @@ export const CONFIDENTIALITE: LegalDocument = {
         `Preuves de consentement : la date et l'heure de votre acceptation des conditions ` +
           `générales ; votre déclaration de majorité avant le premier achat, avec sa date, ` +
           `l'âge demandé et votre pays de connexion à ce moment.`,
-        `Données de jeu : votre faction de départ et les factions débloquées, votre ` +
+        `Données de jeu : votre alliance de départ et les alliances débloquées, votre ` +
           `collection, vos decks, vos soldes et l'historique de vos mouvements d'or, ` +
           `d'essence, de crédits marché et de tickets, vos enchères, vos inscriptions aux ` +
           `tournois, vos parties (adversaire, decks joués, actions, résultat) et vos ` +

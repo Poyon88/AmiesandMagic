@@ -254,7 +254,7 @@ export async function loadMatchSetup(db: SupabaseClient, match: MatchRow): Promi
   const [factionCardsData, manaSparkRes, allSpellsData, specialSetsRes, machineTemplates, mutationRows] = await Promise.all([
     fetchAllRows<Card>(
       (from, to) => db.from("cards").select(GAME_CARD_COLUMNS).in("faction", factions).order("id").range(from, to).returns<Card[]>(),
-      { label: "Pool des factions du match (serveur)" },
+      { label: "Pool des alliances du match (serveur)" },
     ),
     db.from("cards").select(GAME_CARD_COLUMNS).in("name", MANA_SPARK_NAMES as unknown as string[]).eq("card_type", "spell").limit(1).returns<Card[]>(),
     fetchAllRows<Card>(

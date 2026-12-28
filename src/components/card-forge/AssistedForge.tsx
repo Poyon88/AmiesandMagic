@@ -111,7 +111,7 @@ const resumeMecanique = (m: string) => {
   return m.split(" : ")[0];
 };
 
-const ACCUEIL = "Bonjour ! Décrivons le lot à créer. Pour commencer : **combien de cartes**, de quelle **faction**, quelle(s) **race(s)** (et clans éventuels), quels **types** (Unités / Actions), quelle **répartition des raretés**, et s'agit-il d'une **édition limitée** (année) ou d'un **set** (Communes uniquement) ?";
+const ACCUEIL = "Bonjour ! Décrivons le lot à créer. Pour commencer : **combien de cartes**, de quelle **alliance**, quelle(s) **race(s)** (et factions éventuelles), quels **types** (Unités / Actions), quelle **répartition des raretés**, et s'agit-il d'une **édition limitée** (année) ou d'un **set** (Communes uniquement) ?";
 
 const FREQ_LABEL = { leger: "léger", moyen: "moyen", fort: "fort" } as const;
 
@@ -154,9 +154,9 @@ function Recap({ b }: { b: CardBrief }) {
   return (
     <div>
       {ligne("Lot", `${b.count} carte${b.count > 1 ? "s" : ""}${b.title ? ` — ${b.title}` : ""}`)}
-      {ligne("Faction", b.faction ? getFactionDisplayName(b.faction) : "—")}
-      {ligne("Races", b.races.join(", ") || "toutes celles de la faction")}
-      {ligne("Clans", b.clans.join(", ") || "au hasard")}
+      {ligne("Alliance", b.faction ? getFactionDisplayName(b.faction) : "—")}
+      {ligne("Races", b.races.join(", ") || "toutes celles de l'alliance")}
+      {ligne("Factions", b.clans.join(", ") || "au hasard")}
       {ligne("Types", parts(b.types))}
       {ligne("Raretés", parts(b.rarities))}
       {ligne("Courbe de mana", parts(b.manaCurve))}
@@ -440,9 +440,9 @@ export default function AssistedForge() {
         <div style={S.etiq}>BRIEFS</div>
         <button onClick={nouveau} disabled={enCours} style={{ ...S.secondaire, width: "100%", marginBottom: 10 }}>+ Nouveau brief</button>
         <div style={{ borderTop: "1px solid #eee", borderBottom: "1px solid #eee", padding: "8px 0", marginBottom: 10 }}>
-          <div style={S.etiq}>COMPLÉTER UN CLAN</div>
+          <div style={S.etiq}>COMPLÉTER UNE FACTION</div>
           <select data-complement-clan value={clanACompleter} onChange={(e) => { setClanACompleter(e.target.value); setLotsComplement(null); }} disabled={enCours} style={{ width: "100%", fontSize: 10, marginBottom: 6 }}>
-            <option value="">Choisir un clan…</option>
+            <option value="">Choisir une faction…</option>
             {Object.keys(FACTIONS).map((f) => getAllClanNames(f).length > 0 && (
               <optgroup key={f} label={getFactionDisplayName(f)}>
                 {getAllClanNames(f).map((c) => <option key={c} value={c}>{c}</option>)}
@@ -450,9 +450,9 @@ export default function AssistedForge() {
             ))}
           </select>
           <button data-complement-calculer onClick={calculerComplement} disabled={enCours || !clanACompleter} style={{ ...S.secondaire, width: "100%" }}>Calculer les cartes manquantes</button>
-          {lotsComplement?.length === 0 && <div style={{ fontSize: 10, color: "#2e7d32", marginTop: 6 }}>Clan complet : aucune case vide.</div>}
+          {lotsComplement?.length === 0 && <div style={{ fontSize: 10, color: "#2e7d32", marginTop: 6 }}>Faction complète : aucune case vide.</div>}
           {lotsComplement?.map((lot) => (
-            <button key={lot.resume.type} data-complement-lot={lot.resume.type} onClick={() => chargerComplement(lot)} disabled={enCours} title={lot.resume.modeleCapacites ? "Capacités : moitié reprises du clan" : "Clan peu doté : profil de la forge"} style={{ ...S.secondaire, width: "100%", marginTop: 6 }}>
+            <button key={lot.resume.type} data-complement-lot={lot.resume.type} onClick={() => chargerComplement(lot)} disabled={enCours} title={lot.resume.modeleCapacites ? "Capacités : moitié reprises de la faction" : "Faction peu dotée : profil de la forge"} style={{ ...S.secondaire, width: "100%", marginTop: 6 }}>
               {lot.resume.aCreer} {lot.resume.type === "Unité" ? "Unité(s)" : "Action(s)"} → préparer le lot
             </button>
           ))}

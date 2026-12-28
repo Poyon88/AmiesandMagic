@@ -4,7 +4,7 @@ import { getAssignableRaces, getAllRaces, FACTIONS, FACTION_UNIVERSELLE, getAllC
  *  refusée. Rend le message d'erreur, ou null si la carte est acceptable. */
 export function refusUniteUniverselle(faction: unknown, cardType: unknown): string | null {
   if (faction === FACTION_UNIVERSELLE && cardType === 'creature') {
-    return 'Universel ne contient que des actions et des objets : une unité doit appartenir à une faction.';
+    return 'Universel ne contient que des actions et des objets : une unité doit appartenir à une alliance.';
   }
   return null;
 }
@@ -19,17 +19,17 @@ export function validateFactionClan(
 ): FactionClanResult {
   let f: string | null = null;
   if (typeof faction === 'string' && faction.trim()) {
-    if (!(faction in FACTIONS)) return { ok: false, error: 'Faction invalide' };
+    if (!(faction in FACTIONS)) return { ok: false, error: 'Alliance invalide' };
     f = faction;
   } else if (faction === null) {
     f = null;
   }
   let c: string | null = null;
   if (typeof clan === 'string' && clan.trim()) {
-    if (!f) return { ok: false, error: 'Clan sans faction' };
+    if (!f) return { ok: false, error: 'Faction sans alliance' };
     const validClans = getAllClanNames(f);
     if (validClans.length > 0 && !validClans.includes(clan)) {
-      return { ok: false, error: 'Clan invalide pour cette faction' };
+      return { ok: false, error: 'Faction invalide pour cette alliance' };
     }
     c = clan;
   } else if (clan === null) {
@@ -57,7 +57,7 @@ export function validateRace(race: unknown, faction: string | null): RaceResult 
     // neutre des Mercenaires et races TRANSVERSES (Insectes). Sans cet accord,
     // l'éditeur proposait une race que le serveur refusait.
     if (!def || !getAssignableRaces(faction).includes(race)) {
-      return { ok: false, error: 'Race invalide pour cette faction' };
+      return { ok: false, error: 'Race invalide pour cette alliance' };
     }
     return { ok: true, race };
   }

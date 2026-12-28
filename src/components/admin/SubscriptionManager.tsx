@@ -158,7 +158,7 @@ export default function SubscriptionManager() {
 
             <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 10 }}>
               <div>
-                <label style={S.label}>FACTION</label>
+                <label style={S.label}>ALLIANCE</label>
                 <select
                   style={S.select} disabled={publiee} value={e.faction ?? ""}
                   onChange={(ev) => modifier(month, { faction: ev.target.value || null, hero_id: null, board_id: null, card_back_id: null })}

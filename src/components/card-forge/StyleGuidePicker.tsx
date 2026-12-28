@@ -45,7 +45,7 @@ export default function StyleGuidePicker({ clan, value, onChange }: {
   const list = useStyleGuides(clan);
   if (!clan) return null;
   if (list.length === 0) {
-    return <div style={{ fontSize: 8, color: "#aaa", margin: "2px 0" }}>Aucune charte graphique pour ce clan (onglet Chartes).</div>;
+    return <div style={{ fontSize: 8, color: "#aaa", margin: "2px 0" }}>Aucune charte graphique pour cette faction (onglet Chartes).</div>;
   }
   // Une charte d'un autre clan (carte dont on a changé le clan) vaut « défaut ».
   const courant = list.some((g) => g.id === value) ? value : null;

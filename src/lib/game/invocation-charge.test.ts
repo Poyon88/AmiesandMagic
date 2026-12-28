@@ -1,5 +1,5 @@
 // Invocation X : la créature invoquée arrive avec le mal d'invocation (précédent
-// Appel du Clan) — sauf si elle porte Traque (id moteur `charge`), auquel cas
+// Appel de la faction) — sauf si elle porte Traque (id moteur `charge`), auquel cas
 // elle doit pouvoir attaquer immédiatement, comme jouée depuis la main.
 // Régression : « Renfort bienvenu » (invocation) invoquait un « Chaton du
 // Bengale » (poison + charge) qui restait bloqué, resolveInvocationSummon
@@ -37,7 +37,7 @@ describe("Invocation X — la créature invoquée garde sa Traque", () => {
     expect(summoned!.hasSummoningSickness).toBe(false);
   });
 
-  it("Appel du clan : l'unité appelée depuis le deck garde sa Traque", () => {
+  it("Appel de la faction : l'unité appelée depuis le deck garde sa Traque", () => {
     const s = mkState();
     const summoner = mkInstance(mkCard({
       name: "Chef de meute", mana_cost: 3, attack: 1, health: 1,

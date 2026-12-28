@@ -21,7 +21,7 @@ const COLONNES = 'id, name, race, clan, gender, source_filename, file_path, file
 /** Clan saisi : vide/null = commune à la race ; sinon un clan connu. */
 function lireClan(v: unknown): { clan: string | null } | { error: string } {
   if (v === undefined || v === null || v === '') return { clan: null };
-  if (typeof v !== 'string' || !tousLesClans().includes(v)) return { error: `Clan inconnu : ${String(v)}` };
+  if (typeof v !== 'string' || !tousLesClans().includes(v)) return { error: `Faction inconnue : ${String(v)}` };
   return { clan: v };
 }
 

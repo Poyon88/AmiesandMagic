@@ -92,7 +92,7 @@ export async function associer(sb: SupabaseClient, cartes: CarteLue[], remplacer
     if (c.card_type !== 'creature') return { c, ignoree: 'pas une unité' };
     if (c.sfx_play_url && !remplacer) return { c, ignoree: 'a déjà un son' };
     const groupes = repliquesVoix(candidatesVoix(c, voix));
-    if (!groupes.length) return { c, ignoree: 'aucune voix pour sa race / son clan / son genre' };
+    if (!groupes.length) return { c, ignoree: 'aucune voix pour sa race / sa faction / son genre' };
     return { c, groupes };
   });
   // Claude en parallèle ; les prises se répartissent ensuite DANS L'ORDRE pour que

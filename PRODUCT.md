@@ -22,15 +22,15 @@ La vitrine publique (`/landing`, `/login`, `/news`, `/factions`) réussit quand 
 
 Deux arguments qu'un concurrent ne peut pas reprendre (confirmés le 2026-11-16) :
 
-1. **La générosité** : l'ensemble des cartes classiques d'une faction est offert à l'inscription (plus de 300 cartes) ; toutes les factions s'obtiennent pour une fraction du coût d'un TCG classique.
+1. **La générosité** : l'ensemble des cartes classiques d'une alliance est offert à l'inscription (plus de 300 cartes) ; toutes les alliances s'obtiennent pour une fraction du coût d'un TCG classique.
 2. **Les cartes en édition limitée** : les tirages limités rendent chaque deck Expert différent ; aucun duel n'est le même. Le quota commun garantit que la stratégie décide, pas le portefeuille.
 
 ## Operating Context
 
-- Neuf factions jouables (plus les Mercenaires, vivier partagé), chacune avec ses clans et ses races ; référence : `UNIVERS-ARMIES-AND-MAGIC.md`.
+- Neuf alliances jouables (plus les Mercenaires, vivier partagé), chacune avec ses factions et ses races ; référence : `UNIVERS-ARMIES-AND-MAGIC.md`.
 - Raretés : Commune, Rare, …, **Unique** (id interne `Légendaire`, jamais affiché tel quel).
-- Parcours : inscription → pseudo → choix de la faction offerte → collection → deck → partie.
-- Autour du jeu : collection, decks, héros, boutique de factions, hôtel des ventes, tournois, actualités.
+- Parcours : inscription → pseudo → choix de l'alliance offerte → collection → deck → partie.
+- Autour du jeu : collection, decks, héros, boutique d'alliances, hôtel des ventes, tournois, actualités.
 
 ## Capabilities and Constraints
 

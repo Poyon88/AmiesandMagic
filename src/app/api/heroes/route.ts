@@ -503,7 +503,7 @@ export async function PUT(request: Request) {
     // Sa faction est celle de l'édition : elle ne change plus tant qu'il y est.
     if (updates.faction !== undefined && moisEdition === undefined && await dansUneEdition(supabase, 'hero_id', id)) {
       return NextResponse.json(
-        { error: "Ce héros appartient à une édition d'abonnement : retirez-le de l'édition avant de changer sa faction." },
+        { error: "Ce héros appartient à une édition d'abonnement : retirez-le de l'édition avant de changer son alliance." },
         { status: 409 },
       );
     }

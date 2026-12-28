@@ -30,7 +30,7 @@ const REPIT_MS = 600;
 
 type EtatSauvegarde = "repos" | "encours" | "ok" | "erreur";
 
-const ZONES = ["Terrain", "Mixte", "Cimetière", "Main", "Deck", "Race", "Clan"] as const;
+const ZONES = ["Terrain", "Mixte", "Cimetière", "Main", "Deck", "Race", "Faction"] as const;
 const RARETES = ["Commune", "Peu Commune", "Rare", "Épique", "Légendaire"];
 const COUTS_ADD: { k: keyof typeof ADDITIONAL_COST_POINTS; nom: string; unite: string; note: string }[] = [
   { k: "life", nom: "Vie", unite: "par PV", note: "1 PV payé par le héros" },
@@ -492,7 +492,7 @@ function SectionsBareme({ b, champB, filtre, setFiltre, lignesCouts }: {
             {ligne("Cible : la source elle-même", ["cible", "self"])}
             {ligne("Par cible supplémentaire", ["cible", "parCible"], "count = n ⇒ 1 + valeur × (n − 1)")}
             {ligne("Par zone en plus", ["cible", "zoneSupp"], "« toutes » sur n zones ⇒ 1 + valeur × (n − 1)")}
-            {ligne("Filtre : valeur résiduelle", ["filtre", "a"], "a + (1 − a) × part du catalogue visée (race, clan, faction, mot-clé, coût)")}
+            {ligne("Filtre : valeur résiduelle", ["filtre", "a"], "a + (1 − a) × part du catalogue visée (race, faction, alliance, mot-clé, coût)")}
             {ligne("Positionnement : gauche", ["position", "gauche"], "Place exigée par Positionnement — gauche se tient presque seule")}
             {ligne("Positionnement : centre", ["position", "centre"])}
             {ligne("Positionnement : droite", ["position", "droite"], "Perdue au moindre jeton ou à la moindre invocation")}

@@ -21,11 +21,11 @@ export const decksEtFormats: Chapitre = {
   titre: "Construire un deck, formats et Singulier",
   texte: () => `
 **Un deck contient exactement ${DECK_SIZE} cartes.**
-- Une seule faction principale par deck.
-- Un seul clan : c'est lui qui définit le style de jeu.
-- Jusqu'à 4 cartes Mercenaires (sans clan ni allégeance, elles s'ajoutent à n'importe quel deck).
-- Les cartes **Universel** n'appartiennent à aucune faction : ce sont des actions (les Potions, par exemple) et des objets, jamais des unités. Elles entrent dans n'importe quel deck, sans limite de nombre et quel que soit l'alignement du deck. Elles n'ont ni clan ni alignement, et suivent pour le reste les règles communes (exemplaires, répartition par rareté, plafond par capacité).
-- On ne mélange pas une faction bonne et une faction maléfique.
+- Une seule alliance principale par deck.
+- Une seule faction : c'est elle qui définit le style de jeu.
+- Jusqu'à 4 cartes Mercenaires (sans faction ni allégeance, elles s'ajoutent à n'importe quel deck).
+- Les cartes **Universel** n'appartiennent à aucune alliance : ce sont des actions (les Potions, par exemple) et des objets, jamais des unités. Elles entrent dans n'importe quel deck, sans limite de nombre et quel que soit l'alignement du deck. Elles n'ont ni faction ni alignement, et suivent pour le reste les règles communes (exemplaires, répartition par rareté, plafond par capacité).
+- On ne mélange pas une alliance bonne et une alliance maléfique.
 - Répartition par rareté : 2 Uniques, 4 Épiques, 6 Rares, 8 Peu Communes, 30 Communes.
 - Copies : 1 exemplaire par carte non commune, 3 exemplaires par Commune.
 - Une même capacité nommée ne peut pas figurer plus de ${MAX_SAME_CAPABILITY} fois dans le deck. Dispensées de ce plafond : ${exemptees()}.${derogations()}

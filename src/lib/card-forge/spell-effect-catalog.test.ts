@@ -95,7 +95,7 @@ describe("entrée « Appel depuis le deck »", () => {
     expect(instantiatePreset(appel!)).toEqual({ content: "appel", magnitude: { x: 1 } });
   });
 
-  it("ne remplace PAS le mot-clé « Appel du clan », qui reste proposé", () => {
+  it("ne remplace PAS le mot-clé « Appel de la faction », qui reste proposé", () => {
     // Les deux coexistent parce qu'ils ne font pas la même chose : le mot-clé
     // hérite du clan de sa carte, l'entrée composée déclare sa cible.
     expect(cat.some((e) => e.id === "appel_du_clan")).toBe(true);

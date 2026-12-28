@@ -106,7 +106,7 @@ export default function FactionPicker() {
 
       {/* Le choix est définitif, et cette grille ne montre que des noms. Le
           joueur doit pouvoir aller VOIR les cartes avant de trancher — la page
-          d'une faction lui permet d'ailleurs de choisir directement depuis
+          d'une alliance lui permet d'ailleurs de choisir directement depuis
           là, sans revenir ici. */}
       <p className="mb-4 text-center text-xs font-[family-name:var(--font-crimson),serif]">
         {selected ? (

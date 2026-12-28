@@ -11,8 +11,8 @@ import {
 } from "@/lib/game/constants";
 import type { Chapitre, ContexteLivret } from "../livret";
 
-const V1 = "2 Communes de son clan et 1 Commune d'un autre clan de sa faction (celle-ci un cran plus chère)";
-const V2 = "1 Commune de son clan, 1 Commune d'un autre clan de sa faction, et 1 Commune d'une autre faction de même alignement ou neutre (celle-ci un cran plus chère ; jamais de Mercenaires)";
+const V1 = "2 Communes de sa faction et 1 Commune d'une autre faction de son alliance (celle-ci un cran plus chère)";
+const V2 = "1 Commune de sa faction, 1 Commune d'une autre faction de son alliance, et 1 Commune d'une autre alliance de même alignement ou neutre (celle-ci un cran plus chère ; jamais de Mercenaires)";
 
 function decouverte(ctx: ContexteLivret): string {
   if (ctx.decouverte === "off") return "";
@@ -21,11 +21,11 @@ function decouverte(ctx: ContexteLivret): string {
       ? `Selon le réglage en vigueur sur le site, l'offre est : soit ${V1} ; soit ${V2}.`
       : `L'offre : ${ctx.decouverte === 2 ? V2 : V1}.`;
   return `
-**Découverte un tour sur deux.** À ses tours pairs (son 2e, son 4e, son 6e…), le joueur ne pioche pas : il fait une découverte, c'est-à-dire qu'il choisit 1 carte parmi 3. ${offre} La carte choisie est créée pour lui : son deck n'est pas entamé. Le coût des cartes proposées est tiré au hasard à chaque rang de découverte, et il est le même pour les deux joueurs à la même découverte (la 2e découverte de l'un et la 2e de l'autre). Si une faction n'a qu'un seul clan, la case « autre clan » est remplacée par une 2e carte du clan.
+**Découverte un tour sur deux.** À ses tours pairs (son 2e, son 4e, son 6e…), le joueur ne pioche pas : il fait une découverte, c'est-à-dire qu'il choisit 1 carte parmi 3. ${offre} La carte choisie est créée pour lui : son deck n'est pas entamé. Le coût des cartes proposées est tiré au hasard à chaque rang de découverte, et il est le même pour les deux joueurs à la même découverte (la 2e découverte de l'un et la 2e de l'autre). Si une alliance n'a qu'une seule faction, la case « autre faction » est remplacée par une 2e carte de la faction.
 - Sans choix dans le délai, le joueur reçoit une des trois cartes au hasard.
 - Tous les coûts de 1 à 10 sont possibles : rien ne garantit que la carte offerte soit jouable dans le tour. À 10, la carte « un cran plus chère » coûte 10 aussi.
-- Si le clan n'a aucune carte au coût tiré, c'est le coût valide le plus proche qui est retenu (le moins cher en cas d'égalité).
-- La faction et le clan de référence sont ceux du héros ; à défaut, la faction puis le clan les plus représentés dans le deck, Mercenaires et cartes Universel exclus.
+- Si la faction n'a aucune carte au coût tiré, c'est le coût valide le plus proche qui est retenu (le moins cher en cas d'égalité).
+- L'alliance et la faction de référence sont celles du héros ; à défaut, l'alliance puis la faction les plus représentées dans le deck, Mercenaires et cartes Universel exclus.
 - Si aucune carte ne peut être offerte, le joueur pioche normalement.
 `;
 }

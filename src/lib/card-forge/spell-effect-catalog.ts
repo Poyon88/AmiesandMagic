@@ -103,7 +103,7 @@ export const GRANT_ENTRY: SpellEffectCatalogEntry = {
 /** Entrée « Appel » générique. Autonome comme « Conférer », et pour la même
  *  raison : elle ne correspond à AUCUN mot-clé de sort existant.
  *
- *  Le mot-clé « Appel du clan X » reste dans la liste, mais il vise le clan de
+ *  Le mot-clé « Appel de la faction X » reste dans la liste, mais il vise le clan de
  *  SA PROPRE carte (`ctx.card.clan`) — un sort sans clan n'appelle donc rien, et
  *  un sort elfe ne peut pas appeler un nain. Cette entrée-ci déclare sa cible :
  *  race, faction, clan ou mot-clé porté, cumulables, réglés dans la ligne.

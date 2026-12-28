@@ -91,7 +91,7 @@ describe("critères", () => {
     const s = sel({ conditions: [cond({ critere: "derniere_connexion", periode: { type: "derniers_jours", jours: 30 }, inverse: true })] });
     expect(await pseudos(s)).toEqual(["boris", "cleo"]);
   });
-  it("euros dépensés, solde, collection, faction de départ", async () => {
+  it("euros dépensés, solde, collection, alliance de départ", async () => {
     expect(await pseudos(sel({ conditions: [cond({ critere: "depense_euros", min: 20 })] }))).toEqual(["alba"]);
     expect(await pseudos(sel({ conditions: [cond({ critere: "solde_essence", min: 2000 })] }))).toEqual(["boris"]);
     expect(await pseudos(sel({ conditions: [cond({ critere: "taille_collection", min: 2 })] }))).toEqual(["alba"]);
@@ -130,7 +130,7 @@ describe("assainissement", () => {
     expect(assainirCondition({ critere: "abonne_en_cours", min: 5, periode: { type: "mois_en_cours" }, inverse: true }))
       .toEqual({ critere: "abonne_en_cours", min: null, max: null, periode: { type: "toujours" }, valeur: null, inverse: true });
   });
-  it("une période illisible retombe sur « depuis toujours », une faction inconnue annule la condition", () => {
+  it("une période illisible retombe sur « depuis toujours », une alliance inconnue annule la condition", () => {
     expect(assainirCondition({ critere: "achat_or", periode: { type: "absolue", debut: "hier", fin: "2026-12-01" } })?.periode)
       .toEqual({ type: "toujours" });
     expect(assainirCondition({ critere: "faction_depart", valeur: "Atlantes" })).toBeNull();
@@ -148,7 +148,7 @@ describe("lecture en clair", () => {
     [cond({ critere: "matchs_joues", periode: { type: "semaine_en_cours" }, min: 3 }), "a joué au moins 3 match(s) cette semaine (depuis lundi)"],
     [cond({ critere: "derniere_connexion", periode: { type: "derniers_jours", jours: 30 }, inverse: true }), "ne s'est pas connecté sur les 30 derniers jours"],
     [cond({ critere: "depense_euros", min: 10, max: 50, periode: { type: "absolue", debut: "2026-11-01", fin: "2026-11-30" } }), "a dépensé entre 10 et 50 € du 01/11/2026 au 30/11/2026"],
-    [cond({ critere: "faction_depart", valeur: "Elfes" }), "a pour faction de départ L'Alliance Céleste"],
+    [cond({ critere: "faction_depart", valeur: "Elfes" }), "a pour alliance de départ L'Alliance Céleste"],
   ])("%#", (c, attendu) => {
     expect(libelleCondition(c)).toBe(attendu);
   });

@@ -26,7 +26,7 @@ export async function readFactionUnlocks(
     .eq("user_id", userId);
 
   if (error) {
-    console.warn("[factionUnlocks] lecture impossible, repli sur la faction de départ :", error.message);
+    console.warn("[factionUnlocks] lecture impossible, repli sur l'alliance de départ :", error.message);
     return [];
   }
 

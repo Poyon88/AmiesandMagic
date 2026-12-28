@@ -157,7 +157,7 @@ export const DEFINITIONS: Record<CritereId, Definition> = {
     mesure: async (_c, src) => compter(await src.collection()),
   },
   faction_depart: {
-    quantite: "faction de départ", periode: false, bornes: false,
+    quantite: "alliance de départ", periode: false, bornes: false,
     mesure: async (c, _s, joueurs) => oui(joueurs.filter((j) => j.starter_faction === c.valeur).map((j) => j.id)),
   },
 };
@@ -321,7 +321,7 @@ export function libelleCondition(c: Condition): string {
       case "a_encheri": return `${non ? "n'a pas placé" : "a placé"} ${fourchette(c.min, c.max, "enchère(s)")}${quand}`;
       case "inscrit_tournoi": return `${non ? "ne s'est pas inscrit à" : "s'est inscrit à"} ${fourchette(c.min, c.max, "tournoi(s)")}${quand}`;
       case "taille_collection": return `${non ? "n'a pas" : "a"} ${fourchette(c.min, c.max, "carte(s)")} en collection`;
-      case "faction_depart": return `${non ? "n'a pas" : "a"} pour faction de départ ${FACTIONS[c.valeur ?? ""]?.displayName ?? c.valeur}`;
+      case "faction_depart": return `${non ? "n'a pas" : "a"} pour alliance de départ ${FACTIONS[c.valeur ?? ""]?.displayName ?? c.valeur}`;
     }
   })();
   return phrase.replace(/\s+,/g, ",").replace(/\s+/g, " ").trim();

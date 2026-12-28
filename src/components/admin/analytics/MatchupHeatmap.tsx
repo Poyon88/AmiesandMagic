@@ -23,7 +23,7 @@ export default function MatchupHeatmap({
   factions,
   cells,
   labelFor = getFactionDisplayName,
-  legend = "Lecture : la ligne = faction du gagnant potentiel, la colonne = faction adverse. Cellule colorée = winrate de la ligne contre la colonne.",
+  legend = "Lecture : la ligne = alliance du gagnant potentiel, la colonne = alliance adverse. Cellule colorée = winrate de la ligne contre la colonne.",
 }: Props) {
   if (factions.length === 0) {
     return <div style={{ color: "#888", padding: 20, textAlign: "center" }}>Aucun matchup enregistré.</div>;

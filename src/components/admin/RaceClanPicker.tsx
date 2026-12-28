@@ -51,9 +51,9 @@ export default function RaceClanPicker({
         onChange={(e) => onChange(race, e.target.value)}
         disabled={!!race && clansForRace.length === 0}
         style={sel}
-        title="Clan optionnel — prioritaire sur la race s'il est défini"
+        title="Faction optionnelle — prioritaire sur la race si elle est définie"
       >
-        <option value="">{race ? (clansForRace.length === 0 ? "aucun clan" : "(clan optionnel)") : "— Clan ciblé —"}</option>
+        <option value="">{race ? (clansForRace.length === 0 ? "aucune faction" : "(faction optionnelle)") : "— Faction ciblée —"}</option>
         {race
           ? clansForRace.map((c) => <option key={c} value={c}>{c}</option>)
           : CLANS_BY_FACTION.map((g) => (

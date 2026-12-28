@@ -11,7 +11,7 @@
 // désormais tous alignés sur `!hasKw(token, "charge")`.
 //
 // Même famille que le correctif « Traque à l'entrée en jeu » (Invocation X,
-// Appel du clan, Résurrection) : là aussi, l'invocation écrasait la Traque de la
+// Appel de la faction, Résurrection) : là aussi, l'invocation écrasait la Traque de la
 // créature mise en jeu.
 import { describe, expect, it } from "vitest";
 import fs from "node:fs";

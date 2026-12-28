@@ -333,7 +333,7 @@ export type SpellKeywordId =
   // Exclusion X côté SORT : même principe, contre les INVOCATIONS d'unités
   // adverses (PlayerState.exclusion).
   | "exclusion"
-  // Fierté du clan X côté SORT : pose chez le lanceur un EMBLÈME de registre
+  // Fierté de la faction X côté SORT : pose chez le lanceur un EMBLÈME de registre
   // (durée réglable, clan de l'action) lu à chaque pose d'unité.
   | "fierte_du_clan"
   // Divination côté SORT : même modale de deck que Creuser/Présage
@@ -470,7 +470,7 @@ export interface SpellKeywordInstance {
    *  tour suivant du lanceur (1–3), cibles choisies à ce moment-là. */
   delay?: number;
   /** DURÉE D'EMBLÈME, en tours du lanceur, pour les effets qui en posent un
-   *  (Fierté du clan X). Absente ou ≤ 0 ⇒ permanent — même contrat que
+   *  (Fierté de la faction X). Absente ou ≤ 0 ⇒ permanent — même contrat que
    *  `Capability.duration`. */
   duration?: number;
   /** SÉLECTION au hasard : même contrat que `KeywordInstance.randomX`. */
@@ -743,7 +743,7 @@ export type ComposedEffectContent =
   | "transformation"
   // APPEL : met en jeu gratuitement, depuis le DECK du contrôleur, la première
   // unité de coût ≤ X qui satisfait le filtre de pool (race / faction / clan /
-  // mot-clé porté). Généralise « Appel du clan », dont le résolveur curé ne sait
+  // mot-clé porté). Généralise « Appel de la faction », dont le résolveur curé ne sait
   // viser que le clan de sa PROPRE carte : ici la cible se déclare, ce qui rend
   // possible « un sort qui appelle une unité d'une autre race ».
   | "appel"
@@ -1820,7 +1820,7 @@ export interface Emblem {
   sourceFaction?: string | null;
   sourceAlignment?: string | null;
   /** Clan de la carte qui a posé l'emblème, pour les emblèmes qui en dépendent
-   *  (Fierté du clan X : seules les unités de CE clan arrivent renforcées).
+   *  (Fierté de la faction X : seules les unités de CE clan arrivent renforcées).
    *  Fait partie de l'identité de cumul : deux Fiertés de clans différents ne
    *  fusionnent pas. Absent pour tous les autres emblèmes. */
   sourceClan?: string | null;
@@ -2029,7 +2029,7 @@ export interface PlayerState {
    *  coût : depuis la main, depuis le cimetière (Seconde vie), l'arrivée d'une
    *  carte en Éveil, un sort lancé par Apprentissage. En sont exclus, comme
    *  pour Esprit de corps, tout ce qu'un effet met en jeu gratuitement (jetons,
-   *  Invocation X, Appel du clan, Résurrection, Exhumation, Dédoublement) et
+   *  Invocation X, Appel de la faction, Résurrection, Exhumation, Dédoublement) et
    *  les sorts RELANCÉS (Relancer X, Déchainement) — aucun de ces chemins ne
    *  passe par `playCard`.
    *

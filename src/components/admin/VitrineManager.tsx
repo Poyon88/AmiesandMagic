@@ -40,12 +40,12 @@ const ONGLETS: { id: Onglet; nom: string; aide: string }[] = [
   {
     id: "mur",
     nom: "1. Mur d'affiches",
-    aide: `Le premier visuel : trois rangées, une par alignement. Chaque carte va dans la rangée de l'alignement de sa faction. Une rangée a besoin d'au moins ${MIN_AFFICHES_PAR_RANGEE} cartes ; en dessous, elle reste en sélection automatique.`,
+    aide: `Le premier visuel : trois rangées, une par alignement. Chaque carte va dans la rangée de l'alignement de son alliance. Une rangée a besoin d'au moins ${MIN_AFFICHES_PAR_RANGEE} cartes ; en dessous, elle reste en sélection automatique.`,
   },
   {
     id: "faction",
-    nom: "2. Affiches de faction",
-    aide: "La carte qui illustre chaque faction. Une carte par faction : si tu en mets plusieurs de la même faction, la première de la liste l'emporte. Une faction sans carte garde son illustration automatique.",
+    nom: "2. Affiches d'alliance",
+    aide: "La carte qui illustre chaque alliance. Une carte par alliance : si tu en mets plusieurs de la même alliance, la première de la liste l'emporte. Une alliance sans carte garde son illustration automatique.",
   },
   {
     id: "tirages",
@@ -296,7 +296,7 @@ function SectionCartes({
                         rangée {ALIGNEMENTS.find((a) => a.id === alignementDe(c))?.nom ?? "?"}
                       </span>
                     )}
-                    {doublon && <span style={{ marginLeft: 8, fontSize: 11, color: "#a15c00" }}>non affichée : faction déjà illustrée plus haut</span>}
+                    {doublon && <span style={{ marginLeft: 8, fontSize: 11, color: "#a15c00" }}>non affichée : alliance déjà illustrée plus haut</span>}
                   </div>
                   <div style={{ display: "flex", gap: 4 }}>
                     <button onClick={() => deplacer(idx, -1)} disabled={occupe || idx === 0} style={boutonOrdre(occupe || idx === 0)} aria-label={`Monter ${c.name}`}>↑</button>
@@ -331,8 +331,8 @@ function SectionCartes({
             onChange={(e) => setRecherche(e.target.value)}
             style={{ ...champ, flex: "1 1 260px" }}
           />
-          <select value={faction} onChange={(e) => setFaction(e.target.value)} aria-label="Filtrer par faction" style={{ ...champ, flex: "0 1 260px" }}>
-            <option value="">Toutes les factions</option>
+          <select value={faction} onChange={(e) => setFaction(e.target.value)} aria-label="Filtrer par alliance" style={{ ...champ, flex: "0 1 260px" }}>
+            <option value="">Toutes les alliances</option>
             {(section === "tirages" ? Object.keys(FACTIONS) : FACTIONS_VITRINE).map((f) => (
               <option key={f} value={f}>{getFactionDisplayName(f)}</option>
             ))}
@@ -354,7 +354,7 @@ function SectionCartes({
           ))}
           {candidates.length > 60 && (
             <div style={{ padding: 8, textAlign: "center", color: "#666", fontSize: 12 }}>
-              {candidates.length - 60} autres cartes : précise le nom ou choisis une faction.
+              {candidates.length - 60} autres cartes : précise le nom ou choisis une alliance.
             </div>
           )}
         </div>

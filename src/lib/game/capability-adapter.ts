@@ -217,7 +217,7 @@ function deriveSpellCapabilities(card: Card): Capability[] {
       ...(sk.singulier === true ? { singulier: true } : {}),
       // Retard X : l'effet est différé (cf. lib/game/retard.ts).
       ...(sk.delay ? { delay: sk.delay } : {}),
-      // Durée de l'emblème posé (Fierté du clan X) ; absente = permanent.
+      // Durée de l'emblème posé (Fierté de la faction X) ; absente = permanent.
       ...(sk.duration != null && sk.duration > 0 ? { duration: sk.duration } : {}),
     });
   });
