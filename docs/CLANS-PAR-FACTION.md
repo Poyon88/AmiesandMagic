@@ -58,16 +58,16 @@
 
 ### Les Hordes des Steppes
 
-- Khar Bürged
-- Galt Num
 - Salkhit
-- Altan Tamga
-- Tsagaan Shonkhor
-- Khurdan Mori
-- Tömör Dörö
-- Mönkh Tenger
 - Ayanga
-- Khökh Chono
+- Chono
+- Temür
+- Bürged
+- Altaï
+- Orkhon
+- Irves
+- Tenger
+- Arslan
 
 ### La Dynastie du Lotus
 
@@ -97,31 +97,31 @@
 
 ### Les Défenseurs d'Ivoire
 
-- Damrei Sar
-- Prasat Chey
-- Boeung Chhouk
 - Airavarman
-- Phluk Meas
-- Neak Tuk
 - Gajendra
-- Kampheng Thma
-- Phnom Dek
 - Vajrapura
+- Damrei
+- Neakta
+- Mahendra
+- Dantapura
+- Lohapura
+- Prasat
+- Kampheng
 
 ## Les Royaumes du Soleil
 
 ### Les Enfants du Soleil
 
-- Inti Churin
-- Puka Puma
-- Qullqi Killa
-- Urqu Sunqu
-- Quri Kuntur
-- Hatun Rumi
-- Ch'aska Ñawi
-- Nina Wayra
-- Illapa Wasi
-- Yana Amaru
+- Kuntur
+- Amaru
+- Quilla
+- Chaska
+- Wayra
+- Inti
+- Uturunku
+- Sinchi
+- Illapa
+- Pukara
 
 ### Les Seigneurs des Dunes
 
@@ -138,29 +138,29 @@
 
 ### Le Royaume des Masques
 
-- Ilé Ekun
-- Ilé Erin
-- Ilé Ide
-- Ilé Asa
-- Ilé Irawo
-- Ilé Iroko
-- Ilé Afefe
-- Ilé Osupa
-- Ilé Ilu
-- Ilé Odo
+- Ekun
+- Kiniun
+- Imole
+- Okuta
+- Osupa
+- Irawo
+- Iroko
+- Afefe
+- Ogbon
+- Akoni
 
 ### Les Fils du Volcan
 
-- Ahi Nui
-- Koa Lani
-- Honu Kahiko
-- Uila Nui
-- Mauna Ahi
-- Pōhaku Ola
-- Hōkū Ahi
-- Manō Ula
-- Nalu Ula
-- Iwa Lani
+- Manō
+- Hōkū
+- Uila
+- Nalu
+- Makani
+- Mahina
+- Lehua
+- Hekili
+- Kaimana
+- Pōhaku
 
 ## L'Alliance Céleste
 
@@ -184,11 +184,11 @@
 - Skysonnet
 - Astermere
 - Dawnglass
-- Everbright
 - Truegleam
 - Prismward
 - Goldenspire
 - Moonscribe
+- Dawncrest
 
 ### La Forêt d'Émeraude
 
@@ -209,12 +209,12 @@
 - Oldstump
 - Hopsworth
 - Crumbleton
-- Nutbrown
 - Honeycroft
 - Berrydown
 - Cloverdell
 - Meadowby
 - Ryecombe
+- Kettleby
 
 ## Les Armées des Montagnes
 
@@ -257,6 +257,19 @@
 - Lenswright
 - Leverly
 
+### Les Premiers Géants
+
+- Skybearer
+- Thundertread
+- Cloudbrow
+- Elderstone
+- Hillsleeper
+- Hillrise
+- Longshadow
+- Valleymaker
+- Stonecradle
+- Skyhearth
+
 ## La Meute
 
 ### Les Seigneurs Fauves
@@ -275,7 +288,6 @@
 ### Les Enfants de la Lune
 
 - Firsthowl
-- Fireless
 - Skyhowl
 - Frostpelt
 - Moonwane
@@ -284,6 +296,7 @@
 - Moonmark
 - Starhowl
 - Silvermaw
+- Howlridge
 
 ### Le Pacte des Griffes
 
@@ -377,21 +390,6 @@
 - Cloudharbor
 - Galecrest
 - Frostbreeze
-
-## Mercenaires
-
-### Les Premiers Géants
-
-- Skybearer
-- Thundertread
-- Cloudbrow
-- Elderstone
-- Hillsleeper
-- Hillrise
-- Longshadow
-- Ageless
-- Valleymaker
-- Stonecradle
 
 ## La Nécropole
 
@@ -493,10 +491,10 @@
 - Brokenoath
 - Cursediron
 - Blackvow
-- Faithless
 - Blightsword
-- Forlorn
-- Unhallowed
 - Direblade
 - Bleaksteel
-- Voidsworn
+- Grimward
+- Ruinhold
+- Hexgate
+- Ashkeep
