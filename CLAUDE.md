@@ -42,12 +42,23 @@ Trois niveaux. Les mots de l'écran et les identifiants du code coïncident depu
 |---|---|---|
 | **alliance** | Les Royaumes Libres | `alliance` (`cards.alliance`, `ALLIANCES`, `vocab.alliances`, `/alliances`) |
 | **faction** | Le Royaume du Nord | `faction` (`cards.faction`, `factionProfiles`, `vocab.factions`) |
-| **clan** | à venir : sous-groupe narratif, sans règle | aucun : le mot est LIBRE, réservé à ce troisième niveau |
+| **clan** | Tianheng (dans La Dynastie du Lotus) | `cards.clan` — narratif, AUCUNE règle ne le lit |
 
-1. L'identifiant `clan` n'existe plus dans le code ni dans la base. Ne le réintroduis que pour le troisième niveau, quand il sera conçu. « Armée » désigne le deck du joueur, jamais une alliance.
+1. Le clan est le troisième niveau : dix clans par faction (`docs/CLANS-PAR-FACTION.md`), qui servent au nom des cartes et à l'univers. N'y accroche aucune règle de jeu, aucun filtre de capacité, aucune contrainte de deck sans décision explicite. « Armée » désigne le deck du joueur, jamais une alliance.
 2. Historique du mot : jusqu'en 2026-12, `faction` désignait le niveau du HAUT et `clan` celui du milieu. Un vieux commentaire, un ancien fichier SQL ou un titre de test peut encore le dire ainsi.
 3. Les capacités `fierte_de_la_faction` et `appel_de_la_faction` s'affichent « Fierté de la faction X » et « Appel de la faction X ». Les anciens libellés « … du clan » restent lus : alias d'entrée de la forge (`keyword-instances.ts`) et texte stocké des cartes (`ANCIENS_LIBELLES_TEXTE` dans `keyword-labels.ts`).
 4. Pour afficher un nom de faction, passe par `getFactionName` ou `vocab.factionName`, jamais par la valeur brute : `FACTION_DISPLAY_FR` (`constants.ts`, vide aujourd'hui) permet de rebaptiser une faction à l'écran sans migration. Les deux factions jadis nommées « Clan des… » s'appellent « Les Mille Tunnels » et « Les Premiers Géants », en base comme à l'écran (`supabase-migration-factions-mille-tunnels.sql`).
 5. L'historique des parties (`match_state`, `match_setups`, `match_actions`) garde ses anciennes clés en base : toute lecture passe par `lireHistorique` (`src/lib/game/historique-vocabulaire.ts`), à qui l'on donne le document ENTIER.
 6. Les anciens fichiers `supabase-migration-*.sql` gardent les noms de leur époque ; `supabase-migration-renommage-alliance.sql` puis `supabase-migration-renommage-faction.sql` les renomment, dans cet ordre. Un banc d'essai qui rejoue une ancienne migration charge ces deux-là à la fin.
 7. Traductions : `node scripts/translate-messages.mjs --keys=fichier.json` retraduit les seules clés listées ; le trio de mots par langue est dans le glossaire du script.
+
+## Noms de cartes
+
+Méthode validée le 2026-12-28 (pilote : `docs/pilote-noms-dynastie-du-lotus.md`), appliquée faction par faction avec l'accord de Fab sur chaque tableau avant/après.
+
+1. Commune : « rôle + clan » en apposition (« Stratège Tianheng »), trois mots au plus. Le clan remplace le complément inventé.
+2. Créature (dragon, phénix…) : un qualificatif simple plutôt que le clan (« Dragon de Pluie »).
+3. Un nom déjà simple et concret se garde (« Moine Errant »).
+4. Action : nommée par le geste ; le clan seulement sur une action signature.
+5. Les noms propres sont réservés aux cartes Uniques.
+6. Un nom de clan ne se traduit pas ; hors alphabet latin (ja, zh, zh-TW, ko, ar) il suit la transcription fixée dans `docs/CLANS-TRANSCRIPTIONS.md`.

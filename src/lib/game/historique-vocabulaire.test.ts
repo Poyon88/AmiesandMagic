@@ -35,6 +35,14 @@ describe("historique d'avant les renommages", () => {
     expect(lireHistorique(recent)).toBe(recent);
   });
 
+  it("depuis l'arrivée du troisième niveau : une carte qui porte les trois clés n'est pas convertie", () => {
+    const recent = { card: { alliance: "EmpireDuMilieu", faction: "La Dynastie du Lotus", [MILIEU]: "Tianheng" } };
+    expect(lireHistorique(recent)).toBe(recent);
+    // … même si une de ses valeurs est un nom rebaptisé depuis : ce n'est pas un vieux document.
+    const avecAncienneValeur = { card: { alliance: "Elfes", faction: "Les Hauts-Elfes", [MILIEU]: null } };
+    expect(lireHistorique(avecAncienneValeur)).toBe(avecAncienneValeur);
+  });
+
   it("un milieu absent (null) suffit à reconnaître un ancien document", () => {
     const ancien = { card: { [HAUT]: "Mercenaires", [MILIEU]: null } };
     expect(lireHistorique(ancien)).toEqual({ card: { alliance: "Mercenaires", faction: null } });

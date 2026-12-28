@@ -1188,6 +1188,10 @@ export interface Card {
    *  `cardRaces` / `hasRace` (races.ts), jamais `card.race` seul. */
   race2?: string | null;
   faction?: string;
+  /** Troisième niveau, purement NARRATIF (docs/CLANS-PAR-FACTION.md) : aucune
+   *  règle ne le lit. Sert au nom et à l'univers. Absent sur la plupart des
+   *  cartes tant que le renommage faction par faction n'est pas terminé. */
+  clan?: string | null;
   rarity?: string;
   card_alignment?: string;
   convocation_token_id?: number | null;

@@ -13,8 +13,14 @@
 //   3. depuis B   : « alliance » / « faction ».
 // Le mot « faction » a donc désigné le niveau du HAUT (1) puis celui du MILIEU
 // (3). Ce qui les distingue : un document 1 ou 2 contient toujours l'ancien nom
-// du milieu (toute carte le porte), un document 3 jamais. On convertit donc un
-// document entier dès qu'il contient cet ancien nom, et on n'y touche pas sinon.
+// du milieu (toute carte le porte) SANS que le même objet porte à la fois
+// « alliance » et « faction » ; un document 3, si.
+//
+// Depuis fin 2026-12 l'ancien nom du milieu est REVENU dans les données, avec
+// un autre sens : c'est le troisième niveau, narratif (colonne des cartes). Une
+// carte récente porte donc les trois clés. La présence du mot ne suffit plus à
+// reconnaître un vieux document : il faut qu'il apparaisse dans un objet qui
+// n'a pas les deux clés du format actuel.
 //
 // Limite connue : un document d'avant A qui ne contiendrait AUCUNE carte ni
 // aucun filtre du milieu, mais une clé du haut, serait lu comme récent. Les
@@ -33,6 +39,11 @@ const RE_HAUT_G = new RegExp(HAUT, "gi");
 /** Valeurs renommées (clés ET valeurs) : les deux identifiants de capacité du
  *  temps B, et les deux factions dont le nom commençait par l'ancien mot. */
 const ANCIEN_NOM = MILIEU[0].toUpperCase() + MILIEU.slice(1) + " des ";
+/** Les deux ids de capacité d'avant B : leur seule présence date le document. */
+const ANCIENS_IDS_DE_CAPACITE: Record<string, true> = {
+  ["appel_du_" + MILIEU]: true,
+  ["fierte_du_" + MILIEU]: true,
+};
 const IDS: Record<string, string> = {
   ["appel_du_" + MILIEU]: "appel_de_la_faction",
   ["fierte_du_" + MILIEU]: "fierte_de_la_faction",
@@ -69,12 +80,17 @@ function nouvelleCle(cle: string): string {
 function estAncien(v: unknown): boolean {
   if (Array.isArray(v)) return v.some(estAncien);
   if (v && typeof v === "object") {
-    for (const [k, x] of Object.entries(v as Record<string, unknown>)) {
-      if (RE_MILIEU.test(k) || estAncien(x)) return true;
+    const o = v as Record<string, unknown>;
+    // Format actuel : l'objet porte « alliance » ET « faction » ; le troisième
+    // niveau peut alors s'y trouver sans rien dire de l'âge du document.
+    const actuel = "alliance" in o && "faction" in o;
+    for (const [k, x] of Object.entries(o)) {
+      if (!actuel && RE_MILIEU.test(k)) return true;
+      if (estAncien(x)) return true;
     }
     return false;
   }
-  return typeof v === "string" && v in IDS;
+  return typeof v === "string" && v in ANCIENS_IDS_DE_CAPACITE;
 }
 
 function convertir(v: unknown): unknown {
