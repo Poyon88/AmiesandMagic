@@ -44,15 +44,15 @@ it("pouvoir de héros (une unité de plus en main) avant l'Entrainement, puis l'
   expect(jumeaux.map((c) => `${c.currentAttack}/${c.currentHealth}`)).toEqual(["2/2", "2/2"]);
 });
 
-// Signalé le même jour : il posait le « Warg Nécrophage » (Instinct de meute 3 :
+// Signalé le même jour : il posait le « Varg Nécrophage » (Instinct de meute 3 :
 // +3/+3 si un allié est mort ce tour) AVANT d'envoyer son Glaneur 1/1 mourir
-// dans un échange — le Warg arrivait en 3/3 au lieu de 6/6.
+// dans un échange — le Varg arrivait en 3/3 au lieu de 6/6.
 it("l'attaque qui coûte une unité passe avant la pose de l'Instinct de meute", () => {
   const s = mkState();
   const F = "Démons";
   const glaneur = mkInstance(mkCard({ id: 3329, name: "Glaneur", alliance: F, attack: 1, health: 1, mana_cost: 1 }));
   glaneur.hasSummoningSickness = false;
-  const warg = mkInstance(mkCard({ id: 192, name: "Warg", alliance: F, attack: 3, health: 3, mana_cost: 4, effect_text: "[Instinct de meute 3]", keywords: ["instinct_de_meute"] as never,
+  const warg = mkInstance(mkCard({ id: 192, name: "Varg", alliance: F, attack: 3, health: 3, mana_cost: 4, effect_text: "[Instinct de meute 3]", keywords: ["instinct_de_meute"] as never,
     keyword_instances: [{ id: "instinct_de_meute", x: 3 }] as never,
     capabilities: [{ uid: "cw_0", params: { x: 3 }, targets: [], trigger: "on_play", abilityId: "instinct_de_meute", effectKind: "immediate" }] as never }));
   s.players[0].board = [glaneur];
@@ -65,11 +65,11 @@ it("l'attaque qui coûte une unité passe avant la pose de l'Instinct de meute",
   for (let n = 0; n < 6; n++) {
     const a: GameAction = coupsHeuristiques(t, seededRand(1), W, 8)[0];
     if (!a || a.type === "end_turn") break;
-    joues.push(a.type === "play_card" ? "Warg" : a.type === "attack" ? (a.targetInstanceId === "enemy_hero" ? "héros" : "échange") : a.type);
+    joues.push(a.type === "play_card" ? "Varg" : a.type === "attack" ? (a.targetInstanceId === "enemy_hero" ? "héros" : "échange") : a.type);
     t = applyAction(t, a);
   }
-  expect(joues).toEqual(["échange", "Warg"]);
-  const pose = t.players[0].board.find((c) => c.card.name === "Warg")!;
+  expect(joues).toEqual(["échange", "Varg"]);
+  const pose = t.players[0].board.find((c) => c.card.name === "Varg")!;
   expect(`${pose.currentAttack}/${pose.currentHealth}`).toBe("6/6");
 });
 
