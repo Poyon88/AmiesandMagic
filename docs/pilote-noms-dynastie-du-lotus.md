@@ -1,6 +1,6 @@
 # Pilote : noms de cartes de La Dynastie du Lotus
 
-Document de travail du 2026-12-28. **Rien n'est modifié en base** : ce sont des propositions à valider.
+Méthode validée par Fab et **appliquée en base le 2026-12-28** : 65 noms français, le clan de 64 cartes (colonne `cards.clan`), 819 noms traduits. L'état d'avant figure dans les colonnes « Nom actuel » ci-dessous.
 
 ## Méthode appliquée
 
