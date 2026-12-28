@@ -16,24 +16,27 @@ import MesureAudience from "@/components/MesureAudience";
 import BandeauDiagnostic from "@/components/consent/BandeauDiagnostic";
 import { geoContext } from "@/lib/geo/rules";
 
+// « latin-ext » : lettres turques, polonaises et hawaïennes (ş, ı, ğ, ł, ō, ū…),
+// présentes dans des noms de clans et dans les langues tr et pl. Sans lui, ces
+// lettres tombent sur une police de repli au milieu d'un titre.
 const geistSans = Geist({
   variable: "--font-geist-sans",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
 });
 
 const cinzel = Cinzel({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   weight: ["400", "600", "700", "900"],
   variable: "--font-cinzel",
 });
 
 const crimsonText = Crimson_Text({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   weight: ["400", "600"],
   style: ["normal", "italic"],
   variable: "--font-crimson",
