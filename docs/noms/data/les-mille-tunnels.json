@@ -1057,5 +1057,46 @@
   }
  },
  "traduit": "2026-12-28",
- "traductions_ratees": 0
+ "traductions_ratees": 0,
+ "equilibrage": {
+  "bande": [
+   3,
+   8
+  ],
+  "petite": false,
+  "avant": {
+   "Granitebeard": 6,
+   "Keystone": 5,
+   "Sevenlocks": 6,
+   "Deepcolumn": 6,
+   "Cragwarden": 6,
+   "Doorward": 5,
+   "Highlintel": 6,
+   "Greyanvil": 5,
+   "Oldbasalt": 6,
+   "Shutgate": 6
+  },
+  "apres": {
+   "Granitebeard": 6,
+   "Keystone": 5,
+   "Sevenlocks": 6,
+   "Deepcolumn": 6,
+   "Cragwarden": 6,
+   "Doorward": 5,
+   "Highlintel": 6,
+   "Greyanvil": 5,
+   "Oldbasalt": 6,
+   "Shutgate": 6
+  },
+  "deplacements": [],
+  "attributions": [],
+  "heros": [
+   {
+    "id": 55,
+    "nom": "Borin, Gardien du Premier Filon",
+    "clan": "Deepcolumn"
+   }
+  ]
+ },
+ "equilibre": "2026-12-28"
 }

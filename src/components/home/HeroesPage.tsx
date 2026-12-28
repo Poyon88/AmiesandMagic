@@ -28,6 +28,8 @@ interface HeroRow {
   race: string | null;
   alliance: string | null;
   faction: string | null;
+  /** Clan du héros (narratif). */
+  clan?: string | null;
   rarity: string | null;
   thumbnail_url: string | null;
   power_name: string | null;
@@ -384,7 +386,7 @@ function HeroCard({
 
         {(hero.alliance || hero.race || hero.faction) && (
           <p className="font-serif italic text-am-arcane-bright/80 text-sm tracking-wide">
-            {[hero.alliance ? vocab.allianceName(hero.alliance) : hero.race, hero.faction ? vocab.factionName(hero.faction) : null]
+            {[hero.alliance ? vocab.allianceName(hero.alliance) : hero.race, hero.faction ? vocab.factionName(hero.faction) : null, hero.clan ? vocab.clanName(hero.clan) : null]
               .filter(Boolean)
               .join(" · ")}
           </p>

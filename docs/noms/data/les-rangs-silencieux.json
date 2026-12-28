@@ -1102,5 +1102,59 @@
   }
  },
  "traduit": "2026-12-28",
- "traductions_ratees": 0
+ "traductions_ratees": 0,
+ "equilibrage": {
+  "bande": [
+   4,
+   9
+  ],
+  "petite": false,
+  "avant": {
+   "Greyshroud": 6,
+   "Slowmarch": 7,
+   "Dustlegion": 7,
+   "Bonewarden": 7,
+   "Cryptward": 7,
+   "Stillmarch": 7,
+   "Gravebell": 5,
+   "Ashenrank": 8,
+   "Palebanner": 5,
+   "Hollowhelm": 5
+  },
+  "apres": {
+   "Greyshroud": 6,
+   "Slowmarch": 7,
+   "Dustlegion": 7,
+   "Bonewarden": 7,
+   "Cryptward": 7,
+   "Stillmarch": 7,
+   "Gravebell": 6,
+   "Ashenrank": 8,
+   "Palebanner": 6,
+   "Hollowhelm": 5
+  },
+  "deplacements": [],
+  "attributions": [
+   {
+    "id": 125,
+    "clan": "Gravebell",
+    "nom": "Nécromancien Protéen",
+    "rarete": "Épique"
+   },
+   {
+    "id": 22,
+    "clan": "Palebanner",
+    "nom": "Undead Knight",
+    "rarete": "Peu Commune"
+   }
+  ],
+  "heros": [
+   {
+    "id": 71,
+    "nom": "Azhkar, le Roi d’Os",
+    "clan": "Palebanner"
+   }
+  ]
+ },
+ "equilibre": "2026-12-28"
 }

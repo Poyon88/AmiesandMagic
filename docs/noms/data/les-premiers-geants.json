@@ -1121,5 +1121,53 @@
   }
  },
  "traduit": "2026-12-28",
- "traductions_ratees": 0
+ "traductions_ratees": 0,
+ "equilibrage": {
+  "bande": [
+   4,
+   8
+  ],
+  "petite": false,
+  "avant": {
+   "Skybearer": 6,
+   "Thundertread": 7,
+   "Cloudbrow": 6,
+   "Elderstone": 6,
+   "Hillsleeper": 6,
+   "Hillrise": 6,
+   "Longshadow": 6,
+   "Valleymaker": 6,
+   "Stonecradle": 6,
+   "Skyhearth": 5
+  },
+  "apres": {
+   "Skybearer": 6,
+   "Thundertread": 7,
+   "Cloudbrow": 7,
+   "Elderstone": 6,
+   "Hillsleeper": 6,
+   "Hillrise": 6,
+   "Longshadow": 6,
+   "Valleymaker": 6,
+   "Stonecradle": 6,
+   "Skyhearth": 5
+  },
+  "deplacements": [],
+  "attributions": [
+   {
+    "id": 3047,
+    "clan": "Cloudbrow",
+    "nom": "Lucamembert, le géant qui ne laisse jamais une meule entière !",
+    "rarete": "Légendaire"
+   }
+  ],
+  "heros": [
+   {
+    "id": 63,
+    "nom": "Aldoran, le Premier Éveillé",
+    "clan": "Valleymaker"
+   }
+  ]
+ },
+ "equilibre": "2026-12-28"
 }

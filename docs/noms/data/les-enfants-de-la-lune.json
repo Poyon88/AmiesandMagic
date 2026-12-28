@@ -988,5 +988,59 @@
   }
  },
  "traduit": "2026-12-28",
- "traductions_ratees": 0
+ "traductions_ratees": 0,
+ "equilibrage": {
+  "bande": [
+   3,
+   8
+  ],
+  "petite": false,
+  "avant": {
+   "Firsthowl": 6,
+   "Skyhowl": 4,
+   "Frostpelt": 5,
+   "Moonwane": 6,
+   "Palefang": 6,
+   "Redmoon": 5,
+   "Moonmark": 5,
+   "Starhowl": 5,
+   "Silvermaw": 5,
+   "Howlridge": 6
+  },
+  "apres": {
+   "Firsthowl": 6,
+   "Skyhowl": 4,
+   "Frostpelt": 6,
+   "Moonwane": 6,
+   "Palefang": 6,
+   "Redmoon": 6,
+   "Moonmark": 5,
+   "Starhowl": 6,
+   "Silvermaw": 5,
+   "Howlridge": 6
+  },
+  "deplacements": [],
+  "attributions": [
+   {
+    "id": 182,
+    "clan": "Redmoon",
+    "nom": "Alpha des Crocs Sanglants",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 150,
+    "clan": "Starhowl",
+    "nom": "Sorcier Sang-de-Lune",
+    "rarete": "Rare"
+   },
+   {
+    "id": 151,
+    "clan": "Frostpelt",
+    "nom": "Alpha des Brumes",
+    "rarete": "Rare"
+   }
+  ],
+  "heros": []
+ },
+ "equilibre": "2026-12-28"
 }

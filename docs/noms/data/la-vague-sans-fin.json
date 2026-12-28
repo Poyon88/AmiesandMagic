@@ -1073,5 +1073,40 @@
   }
  },
  "traduit": "2026-12-28",
- "traductions_ratees": 0
+ "traductions_ratees": 0,
+ "equilibrage": {
+  "bande": [
+   4,
+   8
+  ],
+  "petite": false,
+  "avant": {
+   "Hightide": 6,
+   "Whitecrest": 5,
+   "Clearspring": 6,
+   "Eldersalt": 6,
+   "Slowripple": 7,
+   "Icefloe": 6,
+   "Endlessrain": 7,
+   "Abysswell": 6,
+   "Moontide": 7,
+   "Foamrider": 5
+  },
+  "apres": {
+   "Hightide": 6,
+   "Whitecrest": 5,
+   "Clearspring": 6,
+   "Eldersalt": 6,
+   "Slowripple": 7,
+   "Icefloe": 6,
+   "Endlessrain": 7,
+   "Abysswell": 6,
+   "Moontide": 7,
+   "Foamrider": 5
+  },
+  "deplacements": [],
+  "attributions": [],
+  "heros": []
+ },
+ "equilibre": "2026-12-28"
 }

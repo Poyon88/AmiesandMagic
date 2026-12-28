@@ -972,5 +972,101 @@
   }
  },
  "traduit": "2026-12-28",
- "traductions_ratees": 0
+ "traductions_ratees": 0,
+ "equilibrage": {
+  "bande": [
+   4,
+   8
+  ],
+  "petite": false,
+  "avant": {
+   "Anémora": 5,
+   "Hipparéa": 5,
+   "Eurydroma": 5,
+   "Lysandréa": 5,
+   "Toxaris": 5,
+   "Nikandra": 5,
+   "Thermodia": 5,
+   "Aellaris": 5,
+   "Zéphyrine": 5,
+   "Penthéra": 6
+  },
+  "apres": {
+   "Anémora": 6,
+   "Hipparéa": 6,
+   "Eurydroma": 5,
+   "Lysandréa": 6,
+   "Toxaris": 5,
+   "Nikandra": 8,
+   "Thermodia": 6,
+   "Aellaris": 5,
+   "Zéphyrine": 6,
+   "Penthéra": 7
+  },
+  "deplacements": [],
+  "attributions": [
+   {
+    "id": 2403,
+    "clan": "Penthéra",
+    "nom": "Lionne des Premières Chasses",
+    "rarete": "Peu Commune"
+   },
+   {
+    "id": 2401,
+    "clan": "Nikandra",
+    "nom": "Novice du Bouclier Brisé",
+    "rarete": "Peu Commune"
+   },
+   {
+    "id": 3046,
+    "clan": "Anémora",
+    "nom": "Zoé Star",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 2439,
+    "clan": "Nikandra",
+    "nom": "Championne du Cercle Rouge",
+    "rarete": "Peu Commune"
+   },
+   {
+    "id": 2449,
+    "clan": "Zéphyrine",
+    "nom": "Protectrice des Trois Portes",
+    "rarete": "Épique"
+   },
+   {
+    "id": 2464,
+    "clan": "Lysandréa",
+    "nom": "Basilissa des Cent Boucliers",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 2472,
+    "clan": "Nikandra",
+    "nom": "Alkéa, Dernière à Reculer",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 2477,
+    "clan": "Hipparéa",
+    "nom": "Hippolyte, Couronne de l’Aurore",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 2478,
+    "clan": "Thermodia",
+    "nom": "Mélanippe, Serment Incarné",
+    "rarete": "Légendaire"
+   }
+  ],
+  "heros": [
+   {
+    "id": 61,
+    "nom": "Asteria, Première des Cavalières",
+    "clan": "Hipparéa"
+   }
+  ]
+ },
+ "equilibre": "2026-12-28"
 }

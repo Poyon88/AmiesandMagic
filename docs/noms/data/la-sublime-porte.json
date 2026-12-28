@@ -1006,5 +1006,46 @@
   }
  },
  "traduit": "2026-12-28",
- "traductions_ratees": 0
+ "traductions_ratees": 0,
+ "equilibrage": {
+  "bande": [
+   3,
+   8
+  ],
+  "petite": false,
+  "avant": {
+   "Demirhan": 6,
+   "Karabulut": 6,
+   "Lalezar": 5,
+   "Aslanpaşa": 5,
+   "Yıldırımoğlu": 5,
+   "Kılıçoğlu": 6,
+   "Barutçu": 6,
+   "Altınay": 5,
+   "Şahinbey": 5,
+   "Gümüşkapı": 5
+  },
+  "apres": {
+   "Demirhan": 6,
+   "Karabulut": 6,
+   "Lalezar": 5,
+   "Aslanpaşa": 5,
+   "Yıldırımoğlu": 5,
+   "Kılıçoğlu": 6,
+   "Barutçu": 6,
+   "Altınay": 5,
+   "Şahinbey": 5,
+   "Gümüşkapı": 5
+  },
+  "deplacements": [],
+  "attributions": [],
+  "heros": [
+   {
+    "id": 59,
+    "nom": "Orhan, Agha des Mille Fusils",
+    "clan": "Karabulut"
+   }
+  ]
+ },
+ "equilibre": "2026-12-28"
 }

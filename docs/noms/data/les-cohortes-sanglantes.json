@@ -1206,5 +1206,89 @@
   }
  },
  "traduit": "2026-12-28",
- "traductions_ratees": 0
+ "traductions_ratees": 0,
+ "equilibrage": {
+  "bande": [
+   5,
+   11
+  ],
+  "petite": false,
+  "avant": {
+   "Gorzakh": 6,
+   "Snikkit": 7,
+   "Oggmur": 8,
+   "Rhazgar": 8,
+   "Vorgrash": 7,
+   "Urzkar": 7,
+   "Grakhul": 7,
+   "Grubnak": 7,
+   "Throbgul": 7,
+   "Morgruk": 7
+  },
+  "apres": {
+   "Gorzakh": 7,
+   "Snikkit": 8,
+   "Oggmur": 9,
+   "Rhazgar": 9,
+   "Vorgrash": 8,
+   "Urzkar": 8,
+   "Grakhul": 8,
+   "Grubnak": 7,
+   "Throbgul": 7,
+   "Morgruk": 7
+  },
+  "deplacements": [],
+  "attributions": [
+   {
+    "id": 3231,
+    "clan": "Snikkit",
+    "nom": "Rabatteur de Marmots",
+    "rarete": "Peu Commune"
+   },
+   {
+    "id": 3261,
+    "clan": "Urzkar",
+    "nom": "Sonneur de Cor Cérémoniel",
+    "rarete": "Peu Commune"
+   },
+   {
+    "id": 3253,
+    "clan": "Grakhul",
+    "nom": "Charognard de l'Aube",
+    "rarete": "Rare"
+   },
+   {
+    "id": 197,
+    "clan": "Vorgrash",
+    "nom": "Grul le sanguinaire",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 172,
+    "clan": "Rhazgar",
+    "nom": "Varg des Cimes",
+    "rarete": "Rare"
+   },
+   {
+    "id": 210,
+    "clan": "Gorzakh",
+    "nom": "Sylvok Seigneur de guerre",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 3272,
+    "clan": "Oggmur",
+    "nom": "Fouleur des Brumes Mortes",
+    "rarete": "Peu Commune"
+   }
+  ],
+  "heros": [
+   {
+    "id": 66,
+    "nom": "Grakk, Sergent de la Horde",
+    "clan": "Urzkar"
+   }
+  ]
+ },
+ "equilibre": "2026-12-28"
 }

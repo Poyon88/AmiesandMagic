@@ -647,12 +647,23 @@ export default function GameCard({
           borderBottom: `1px solid ${accentColor}55`, paddingBottom: 7 * s,
         }}>{localizeName(card)}</div>
 
-        {/* Race / Faction */}
-        {(card.race || card.faction) && (
-          <div style={{ display: "flex", justifyContent: "center", gap: 6 * s, fontSize: 13 * so, color: "#ddd", fontFamily: "'Crimson Text',serif" }}>
-            {card.race && <span>{formatRaces(card, vocab.raceName)}</span>}
-            {card.race && card.faction && <span style={{ color: "#888" }}>·</span>}
+        {/* Race */}
+        {card.race && (
+          <div style={{ display: "flex", justifyContent: "center", fontSize: 13 * so, color: "#ddd", fontFamily: "'Crimson Text',serif" }}>
+            <span>{formatRaces(card, vocab.raceName)}</span>
+          </div>
+        )}
+
+        {/* Appartenance : Alliance · Faction · Clan, dans cet ordre. Le clan est
+            narratif (aucune règle) ; il n'existe que sur les unités. Ligne
+            propre à la carte détaillée : les petites cartes ne la montrent pas. */}
+        {(card.alliance || card.faction || card.clan) && (
+          <div data-appartenance style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", columnGap: 6 * s, rowGap: 2 * s, fontSize: 13 * so, color: "#ddd", fontFamily: "'Crimson Text',serif", textAlign: "center" }}>
+            {card.alliance && <span style={{ color: accentColor, fontWeight: 600 }}>{vocab.allianceName(card.alliance)}</span>}
+            {card.alliance && card.faction && <span style={{ color: "#888" }}>·</span>}
             {card.faction && <span style={{ fontStyle: "italic" }}>{vocab.factionName(card.faction)}</span>}
+            {card.clan && (card.alliance || card.faction) && <span style={{ color: "#888" }}>·</span>}
+            {card.clan && <span title={vocab.clanPresentation(card.clan)}>{vocab.clanName(card.clan)}</span>}
           </div>
         )}
 
@@ -810,7 +821,6 @@ export default function GameCard({
           // visibles par-dessus — on lui retire leur largeur à droite.
           ...(cadreDroit ? { paddingRight: `${statShieldsReserve(bonusAtk, bonusPv, isItem)}cqw` } : null),
         }}>
-          {card.alliance && !enJeu && <span style={{ color: accentColor, fontWeight: 600 }}>{vocab.allianceName(card.alliance)}</span>}
           {(() => {
             const align = getEffectiveAlignment(card);
             if (!align) return null;

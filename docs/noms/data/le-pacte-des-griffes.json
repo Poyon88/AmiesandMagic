@@ -1127,5 +1127,40 @@
   }
  },
  "traduit": "2026-12-28",
- "traductions_ratees": 0
+ "traductions_ratees": 0,
+ "equilibrage": {
+  "bande": [
+   4,
+   8
+  ],
+  "petite": false,
+  "avant": {
+   "Givenpaw": 6,
+   "Hundredburrow": 6,
+   "Ninewiles": 5,
+   "Sevenpacks": 6,
+   "Firstbond": 6,
+   "Brotherhide": 7,
+   "Threetails": 5,
+   "Boundclaw": 6,
+   "Swornclaw": 7,
+   "Loyalhowl": 7
+  },
+  "apres": {
+   "Givenpaw": 6,
+   "Hundredburrow": 6,
+   "Ninewiles": 5,
+   "Sevenpacks": 6,
+   "Firstbond": 6,
+   "Brotherhide": 7,
+   "Threetails": 5,
+   "Boundclaw": 6,
+   "Swornclaw": 7,
+   "Loyalhowl": 7
+  },
+  "deplacements": [],
+  "attributions": [],
+  "heros": []
+ },
+ "equilibre": "2026-12-28"
 }

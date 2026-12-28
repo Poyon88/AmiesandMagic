@@ -5,6 +5,7 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
 import { LIMITED_PRINT_COUNTS, alignementAEnregistrer } from '@/lib/card-engine/constants';
 import { refusUniteUniverselle, validateRace, validateRace2 } from '@/lib/validation/alliance-faction';
+import { validateClan } from '@/lib/card-engine/clans';
 import { deriveCapabilities } from '@/lib/game/capability-adapter';
 import type { Capability, Card, CardStatus } from '@/lib/game/types';
 import { requireAdmin } from '@/lib/admin/requireAdmin';
@@ -85,7 +86,7 @@ export async function GET() {
   // nous-mêmes les BROUILLONS pour qui n'est ni admin ni testeur.
   const { data: profil } = await supabaseAdmin.from('profiles').select('role').eq('id', user.id).maybeSingle();
   const voitBrouillons = profil?.role === 'admin' || profil?.role === 'testeur';
-  const COLONNES = 'id, name, mana_cost, card_type, attack, health, effect_text, flavor_text, keywords, keyword_instances, spell_keywords, spell_effects, capabilities, image_url, illustration_prompt, alliance, race, race2, faction, rarity, card_alignment, convocation_token_id, convocation_tokens, lycanthropie_token_id, entraide_race, set_id, card_year, card_month, sfx_play_url, sfx_death_url, sfx_exile_url, life_cost, discard_cost, sacrifice_cost, exile_cost, topdeck_cost, retreat_cost, eveil_cost, equip_cost, discoverable, deckable, status, status_reason, status_changed_at, style_guide_id, created_at';
+  const COLONNES = 'id, name, mana_cost, card_type, attack, health, effect_text, flavor_text, keywords, keyword_instances, spell_keywords, spell_effects, capabilities, image_url, illustration_prompt, alliance, race, race2, faction, clan, rarity, card_alignment, convocation_token_id, convocation_tokens, lycanthropie_token_id, entraide_race, set_id, card_year, card_month, sfx_play_url, sfx_death_url, sfx_exile_url, life_cost, discard_cost, sacrifice_cost, exile_cost, topdeck_cost, retreat_cost, eveil_cost, equip_cost, discoverable, deckable, status, status_reason, status_changed_at, style_guide_id, created_at';
 
   // Lecture PAGINÉE : c'est la liste que charge l'éditeur de cartes. Sans
   // `.range()`, PostgREST plafonnait la réponse à 1 000 lignes sur les 1 713 de
@@ -149,7 +150,7 @@ export async function POST(request: Request) {
         'name', 'mana_cost', 'card_type', 'attack', 'health',
         'effect_text', 'flavor_text', 'illustration_prompt',
         'keywords', 'keyword_instances', 'spell_keywords', 'spell_effects',
-        'alliance', 'race', 'race2', 'faction', 'rarity', 'card_alignment',
+        'alliance', 'race', 'race2', 'faction', 'clan', 'rarity', 'card_alignment',
         'convocation_token_id', 'convocation_tokens',
         'lycanthropie_token_id', 'entraide_race',
         'set_id', 'card_year', 'card_month',
@@ -215,6 +216,25 @@ export async function POST(request: Request) {
         }
         const refus = await refusTransition(supabaseAdmin, updateId, patch.status);
         if (refus) return NextResponse.json({ error: refus }, { status: 409 });
+      }
+      // Clan : troisième niveau, narratif. Seules les unités en portent un, et il
+      // doit appartenir à la faction de la carte. Changer de faction ou de type
+      // emporte un clan devenu incohérent, plutôt que de le laisser traîner.
+      if ('clan' in patch || 'faction' in patch || 'card_type' in patch) {
+        const { data: courante } = await supabaseAdmin
+          .from('cards').select('faction, card_type, clan').eq('id', updateId).single();
+        const faction = ('faction' in patch ? patch.faction : courante?.faction) as string | null | undefined;
+        const type = ('card_type' in patch ? patch.card_type : courante?.card_type) as string | null | undefined;
+        const clan = ('clan' in patch ? patch.clan : courante?.clan) as string | null | undefined;
+        if (type !== 'creature' || !faction) {
+          if (clan) patch.clan = null;
+        } else if ('clan' in patch) {
+          const vc = validateClan(faction, clan);
+          if (!vc.ok) return NextResponse.json({ error: vc.error }, { status: 400 });
+          patch.clan = vc.clan;
+        } else if (clan && !validateClan(faction, clan).ok) {
+          patch.clan = null;
+        }
       }
       // Universel : jamais d'unité — contrôlé dès que l'alliance OU le type change.
       if ('alliance' in patch || 'card_type' in patch) {

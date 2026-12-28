@@ -921,5 +921,46 @@
   }
  },
  "traduit": "2026-12-28",
- "traductions_ratees": 0
+ "traductions_ratees": 0,
+ "equilibrage": {
+  "bande": [
+   3,
+   7
+  ],
+  "petite": false,
+  "avant": {
+   "Amanar": 5,
+   "Azalaï": 5,
+   "Assouf": 5,
+   "Aman": 5,
+   "Ténéré": 5,
+   "Itran": 5,
+   "Imzad": 4,
+   "Takouba": 5,
+   "Tilelli": 5,
+   "Adrar": 6
+  },
+  "apres": {
+   "Amanar": 5,
+   "Azalaï": 5,
+   "Assouf": 5,
+   "Aman": 5,
+   "Ténéré": 5,
+   "Itran": 5,
+   "Imzad": 4,
+   "Takouba": 5,
+   "Tilelli": 5,
+   "Adrar": 6
+  },
+  "deplacements": [],
+  "attributions": [],
+  "heros": [
+   {
+    "id": 50,
+    "nom": "Noham le négociateur",
+    "clan": "Azalaï"
+   }
+  ]
+ },
+ "equilibre": "2026-12-28"
 }

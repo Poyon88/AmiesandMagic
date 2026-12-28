@@ -1006,5 +1006,53 @@
   }
  },
  "traduit": "2026-12-28",
- "traductions_ratees": 0
+ "traductions_ratees": 0,
+ "equilibrage": {
+  "bande": [
+   3,
+   8
+  ],
+  "petite": false,
+  "avant": {
+   "Vyaghra": 6,
+   "Ratnamahal": 6,
+   "Chitrak": 6,
+   "Swarnagarh": 5,
+   "Simharaj": 5,
+   "Raktamani": 6,
+   "Ranajit": 5,
+   "Kesari": 5,
+   "Mayurasana": 6,
+   "Vajranakha": 6
+  },
+  "apres": {
+   "Vyaghra": 6,
+   "Ratnamahal": 6,
+   "Chitrak": 6,
+   "Swarnagarh": 5,
+   "Simharaj": 5,
+   "Raktamani": 6,
+   "Ranajit": 5,
+   "Kesari": 5,
+   "Mayurasana": 6,
+   "Vajranakha": 7
+  },
+  "deplacements": [],
+  "attributions": [
+   {
+    "id": 3043,
+    "clan": "Vajranakha",
+    "nom": "Lily Chandra",
+    "rarete": "Légendaire"
+   }
+  ],
+  "heros": [
+   {
+    "id": 47,
+    "nom": "Arjun Griffe-de-Feu",
+    "clan": "Vyaghra"
+   }
+  ]
+ },
+ "equilibre": "2026-12-28"
 }

@@ -1012,5 +1012,65 @@
   }
  },
  "traduit": "2026-12-28",
- "traductions_ratees": 0
+ "traductions_ratees": 0,
+ "equilibrage": {
+  "bande": [
+   4,
+   8
+  ],
+  "petite": false,
+  "avant": {
+   "Salkhit": 6,
+   "Ayanga": 6,
+   "Chono": 5,
+   "Temür": 5,
+   "Bürged": 6,
+   "Altaï": 6,
+   "Orkhon": 5,
+   "Irves": 5,
+   "Tenger": 6,
+   "Arslan": 6
+  },
+  "apres": {
+   "Salkhit": 6,
+   "Ayanga": 7,
+   "Chono": 5,
+   "Temür": 6,
+   "Bürged": 7,
+   "Altaï": 6,
+   "Orkhon": 5,
+   "Irves": 5,
+   "Tenger": 6,
+   "Arslan": 6
+  },
+  "deplacements": [],
+  "attributions": [
+   {
+    "id": 750,
+    "clan": "Temür",
+    "nom": "Mila, Bouclier Dévoué",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 751,
+    "clan": "Ayanga",
+    "nom": "Oyun, Voix de la Taïga",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 749,
+    "clan": "Bürged",
+    "nom": "Sür, Flèche des Steppes",
+    "rarete": "Légendaire"
+   }
+  ],
+  "heros": [
+   {
+    "id": 58,
+    "nom": "Orghun, Khan des Trois Frontières",
+    "clan": "Arslan"
+   }
+  ]
+ },
+ "equilibre": "2026-12-28"
 }

@@ -1,3 +1,4 @@
+import { validateClan } from '@/lib/card-engine/clans';
 import { NextResponse } from 'next/server';
 import { CLES_COUTS_POUVOIR, MAX_COUT_POUVOIR, coutsPouvoirStockes } from "@/lib/game/hero-power";
 import type { CoutsPouvoir } from "@/lib/game/types";
@@ -417,6 +418,19 @@ export async function PUT(request: Request) {
       if (!fc.ok) return NextResponse.json({ error: fc.error }, { status: 400 });
       if (alliance !== undefined) updates.alliance = fc.alliance;
       if (faction !== undefined) updates.faction = fc.faction;
+    }
+    // Clan du héros (narratif) : accepté s'il appartient à sa faction — celle du
+    // corps de la requête, sinon celle déjà en base. Une faction qui change
+    // emporte un clan devenu étranger.
+    if (body.clan !== undefined || updates.faction !== undefined) {
+      const { data: courant } = await supabase.from('heroes').select('faction, clan').eq('id', id).single();
+      const factionFinale = (updates.faction !== undefined ? updates.faction : courant?.faction) as string | null;
+      const clanVoulu = (body.clan !== undefined ? body.clan : courant?.clan) as string | null;
+      const vc = validateClan(factionFinale, clanVoulu);
+      if (vc.ok) updates.clan = vc.clan;
+      else if (body.clan !== undefined && body.clan !== null && body.clan !== '') {
+        return NextResponse.json({ error: vc.error }, { status: 400 });
+      } else updates.clan = null;
     }
     if (typeof power_name === 'string') updates.power_name = power_name;
     if (typeof power_cost === 'number') updates.power_cost = power_cost;

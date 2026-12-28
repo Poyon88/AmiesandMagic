@@ -1,5 +1,6 @@
 "use client";
 
+import { getClansForFaction } from "@/lib/card-engine/clans";
 import { factionDuDeck, plateauPermis } from "@/lib/game/board-faction";
 import { useState, useMemo, useRef, useEffect } from "react";
 import { pvDeDepart } from "@/lib/game/hero-hp";
@@ -370,7 +371,10 @@ export default function DeckBuilder({
   const [rarityFilter, setRarityFilter] = useState<string | null>(null);
   const [expertOnly, setExpertOnly] = useState(false);
   const [raceFilter, setRaceFilter] = useState<string | null>(null);
-  const [factionFilter, setFactionFilter] = useState<string | null>(null);
+  const [factionFilter, setFactionFilterBrut] = useState<string | null>(null);
+  // Clan : proposé une fois la faction choisie ; remis à zéro avec elle.
+  const [clanFilter, setClanFilter] = useState<string | null>(null);
+  const setFactionFilter = (next: string | null) => { setFactionFilterBrut(next); setClanFilter(null); };
   const [filterSet, setFilterSet] = useState("");
   const [filterYear, setFilterYear] = useState("");
 
@@ -453,13 +457,15 @@ export default function DeckBuilder({
         return false;
       if (factionFilter !== null && card.faction !== factionFilter)
         return false;
+      if (clanFilter !== null && card.clan !== clanFilter)
+        return false;
       if (filterSet && card.set_id !== parseInt(filterSet))
         return false;
       if (filterYear && String(card.card_year) !== filterYear)
         return false;
       return true;
     });
-  }, [cards, formatPredicate, search, manaCostFilter, typeFilter, keywordFilter, selectedAlliance, rarityFilter, expertOnly, raceFilter, factionFilter, filterSet, filterYear]);
+  }, [cards, formatPredicate, search, manaCostFilter, typeFilter, keywordFilter, selectedAlliance, rarityFilter, expertOnly, raceFilter, factionFilter, clanFilter, filterSet, filterYear]);
 
   // Mana curve : nombre de cartes par coût (0..7+). Tout ce qui coûte 7 ou
   // plus est agrégé dans la dernière colonne pour garder la courbe compacte
@@ -1003,6 +1009,19 @@ export default function DeckBuilder({
               <option key={c} value={c}>{vocab.factionNameWithRaces(c)}</option>
             ))}
           </select>
+          {getClansForFaction(factionFilter).length > 0 && (
+            <select
+              value={clanFilter ?? ""}
+              onChange={(e) => setClanFilter(e.target.value || null)}
+              aria-label={t("all_clans")}
+              className="am-gild-border px-2 py-1 bg-am-bg-2 rounded-md text-xs text-am-ink-soft focus:outline-none focus:ring-2 focus:ring-am-gold/60"
+            >
+              <option value="">{t("all_clans")}</option>
+              {getClansForFaction(factionFilter).map((c) => (
+                <option key={c} value={c} title={vocab.clanPresentation(c)}>{vocab.clanName(c)}</option>
+              ))}
+            </select>
+          )}
           <select
             value={filterSet}
             onChange={(e) => setFilterSet(e.target.value)}

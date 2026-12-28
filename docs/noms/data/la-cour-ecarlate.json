@@ -1102,5 +1102,89 @@
   }
  },
  "traduit": "2026-12-28",
- "traductions_ratees": 0
+ "traductions_ratees": 0,
+ "equilibrage": {
+  "bande": [
+   4,
+   9
+  ],
+  "petite": false,
+  "avant": {
+   "Crimsonvale": 6,
+   "Redthorne": 5,
+   "Duskmoor": 5,
+   "Scarletlily": 6,
+   "Bloodmere": 7,
+   "Carminehall": 6,
+   "Garnetmoor": 7,
+   "Winterblood": 6,
+   "Darkheron": 8,
+   "Nightrose": 5
+  },
+  "apres": {
+   "Crimsonvale": 6,
+   "Redthorne": 6,
+   "Duskmoor": 5,
+   "Scarletlily": 8,
+   "Bloodmere": 7,
+   "Carminehall": 6,
+   "Garnetmoor": 9,
+   "Winterblood": 7,
+   "Darkheron": 9,
+   "Nightrose": 6
+  },
+  "deplacements": [],
+  "attributions": [
+   {
+    "id": 2937,
+    "clan": "Winterblood",
+    "nom": "Maëlis Veine-Froide",
+    "rarete": "Peu Commune"
+   },
+   {
+    "id": 128,
+    "clan": "Nightrose",
+    "nom": "Mangeur d'âmes",
+    "rarete": "Peu Commune"
+   },
+   {
+    "id": 124,
+    "clan": "Darkheron",
+    "nom": "Seigneur Vampire Ailé",
+    "rarete": "Rare"
+   },
+   {
+    "id": 30,
+    "clan": "Scarletlily",
+    "nom": "Vampire Lord",
+    "rarete": "Rare"
+   },
+   {
+    "id": 1138,
+    "clan": "Garnetmoor",
+    "nom": "Protecteur de la cathédrale",
+    "rarete": "Peu Commune"
+   },
+   {
+    "id": 1132,
+    "clan": "Garnetmoor",
+    "nom": "Gargouille des portes sanglantes",
+    "rarete": "Épique"
+   },
+   {
+    "id": 2939,
+    "clan": "Redthorne",
+    "nom": "Orlan, Gardien d'Orfeuil",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 1153,
+    "clan": "Scarletlily",
+    "nom": "Éléonara, Reine de la Cour Écarlate",
+    "rarete": "Légendaire"
+   }
+  ],
+  "heros": []
+ },
+ "equilibre": "2026-12-28"
 }

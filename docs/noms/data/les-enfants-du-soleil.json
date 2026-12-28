@@ -918,5 +918,53 @@
   }
  },
  "traduit": "2026-12-28",
- "traductions_ratees": 0
+ "traductions_ratees": 0,
+ "equilibrage": {
+  "bande": [
+   3,
+   7
+  ],
+  "petite": false,
+  "avant": {
+   "Kuntur": 4,
+   "Amaru": 5,
+   "Quilla": 5,
+   "Chaska": 5,
+   "Wayra": 4,
+   "Inti": 5,
+   "Uturunku": 6,
+   "Sinchi": 5,
+   "Illapa": 5,
+   "Pukara": 5
+  },
+  "apres": {
+   "Kuntur": 4,
+   "Amaru": 5,
+   "Quilla": 5,
+   "Chaska": 5,
+   "Wayra": 4,
+   "Inti": 6,
+   "Uturunku": 6,
+   "Sinchi": 5,
+   "Illapa": 5,
+   "Pukara": 5
+  },
+  "deplacements": [],
+  "attributions": [
+   {
+    "id": 527,
+    "clan": "Inti",
+    "nom": "Nusta Wirina",
+    "rarete": "Légendaire"
+   }
+  ],
+  "heros": [
+   {
+    "id": 45,
+    "nom": "Amaya",
+    "clan": "Inti"
+   }
+  ]
+ },
+ "equilibre": "2026-12-28"
 }

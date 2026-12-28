@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useMemo } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { getClanDisplayName, getClanPresentation } from "@/lib/card-engine/clans";
 import type { Keyword, KeywordInstance, KeywordMode, SpellKeywordInstance, Card, TokenTemplate, Capability, ConvocationTokenDef, TargetScope } from "@/lib/game/types";
 import { getKeywordDisplayLabel, KEYWORD_LABELS } from "@/lib/game/keyword-labels";
 import { getSpellKeywordLabel, getSpellKeywordDesc, formatConvocationTokens, formatConvocationToken, convocationPrefix } from "@/lib/game/spell-keywords";
@@ -66,6 +67,10 @@ export interface Vocab {
   allianceNameWithRaces: (alliance: string | null | undefined) => string;
   rarityLabel: (rarity: string | null | undefined) => string;
   factionName: (faction: string | null | undefined) => string;
+  // Clan (troisième niveau, narratif). Le nom ne se traduit pas : seule sa
+  // transcription change hors alphabet latin.
+  clanName: (clan: string | null | undefined) => string;
+  clanPresentation: (clan: string | null | undefined) => string;
   // Comme `factionName`, mais suffixé des races de la faction entre parenthèses
   // (ex. « Les Sylvains (Elfes) »). Cap à 3 races + « … ».
   factionNameWithRaces: (faction: string | null | undefined) => string;
@@ -137,6 +142,7 @@ export function useSafeT(): SafeT {
 
 export function useVocab(): Vocab {
   const safe = useSafeT();
+  const locale = useLocale();
 
   return useMemo(
     () => ({
@@ -172,6 +178,8 @@ export function useVocab(): Vocab {
       rarityLabel: (rarity: string | null | undefined) =>
         getRarityLabel(rarity, safe),
       factionName: (faction: string | null | undefined) => getFactionName(faction, safe),
+      clanName: (clan: string | null | undefined) => getClanDisplayName(clan, locale),
+      clanPresentation: (clan: string | null | undefined) => getClanPresentation(clan, safe),
       factionNameWithRaces: (faction: string | null | undefined) =>
         labelWithRaces(getFactionName(faction, safe), getRacesForFaction(faction), safe),
       raceName: (race: string | null | undefined) => getRaceName(race, safe),
@@ -193,6 +201,6 @@ export function useVocab(): Vocab {
       convocationPrefix: (content: string) => convocationPrefix(content, safe),
       usurpationNote: (n: number, x: number, y: number) => usurpationNote(n, x, y, safe),
     }),
-    [safe],
+    [safe, locale],
   );
 }

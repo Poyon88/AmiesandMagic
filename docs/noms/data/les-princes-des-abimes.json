@@ -1154,5 +1154,51 @@
   }
  },
  "traduit": "2026-12-28",
- "traductions_ratees": 0
+ "traductions_ratees": 0,
+ "equilibrage": {
+  "bande": [
+   4,
+   9
+  ],
+  "petite": false,
+  "avant": {
+   "Brimthrone": 6,
+   "Seventhpit": 7,
+   "Everhunger": 6,
+   "Craveheart": 6,
+   "Redabyss": 7,
+   "Ashcrown": 6,
+   "Nightthrone": 7,
+   "Thornscepter": 6,
+   "Blackhalo": 6,
+   "Sinmantle": 5
+  },
+  "apres": {
+   "Brimthrone": 6,
+   "Seventhpit": 7,
+   "Everhunger": 6,
+   "Craveheart": 6,
+   "Redabyss": 7,
+   "Ashcrown": 6,
+   "Nightthrone": 7,
+   "Thornscepter": 6,
+   "Blackhalo": 6,
+   "Sinmantle": 5
+  },
+  "deplacements": [],
+  "attributions": [],
+  "heros": [
+   {
+    "id": 77,
+    "nom": "Kharzûl le Croyant déchu",
+    "clan": "Blackhalo"
+   },
+   {
+    "id": 51,
+    "nom": "Vaelkor, Maître des Abysses",
+    "clan": "Brimthrone"
+   }
+  ]
+ },
+ "equilibre": "2026-12-28"
 }

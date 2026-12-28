@@ -1123,5 +1123,51 @@
   }
  },
  "traduit": "2026-12-28",
- "traductions_ratees": 0
+ "traductions_ratees": 0,
+ "equilibrage": {
+  "bande": [
+   4,
+   8
+  ],
+  "petite": false,
+  "avant": {
+   "Petalwing": 6,
+   "Foxglove": 7,
+   "Fireflight": 6,
+   "Dewdrop": 8,
+   "Moonthread": 5,
+   "Glimmerfen": 6,
+   "Honeydust": 6,
+   "Nightbloom": 5,
+   "Starpollen": 5,
+   "Primrose": 6
+  },
+  "apres": {
+   "Petalwing": 6,
+   "Foxglove": 7,
+   "Fireflight": 6,
+   "Dewdrop": 8,
+   "Moonthread": 5,
+   "Glimmerfen": 6,
+   "Honeydust": 6,
+   "Nightbloom": 5,
+   "Starpollen": 5,
+   "Primrose": 6
+  },
+  "deplacements": [],
+  "attributions": [],
+  "heros": [
+   {
+    "id": 39,
+    "nom": "Naïa",
+    "clan": "Starpollen"
+   },
+   {
+    "id": 74,
+    "nom": "Lioraë, Couronne de Sève",
+    "clan": "Dewdrop"
+   }
+  ]
+ },
+ "equilibre": "2026-12-28"
 }

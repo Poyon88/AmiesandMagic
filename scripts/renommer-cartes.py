@@ -476,6 +476,153 @@ def cmd_illustrations(args):
         print("%s : %s" % _sur(illustrations, f), flush=True)
 
 
+# ─── 1 ter. Rééquilibrage des clans, unités sans clan, héros ─────────────────
+# Décisions du 2026-12-28 : toute unité de faction et tout héros portent un
+# clan ; dix clans par faction, d'effectifs comparables (sauf petites factions).
+
+def bande(n):
+    moy = n / 10
+    return max(1, int(moy * 0.7)), max(2, -int(-moy * 1.3 // 1))
+
+
+def donnees_equilibre(faction):
+    f = urllib.parse.quote(faction)
+    unites = sb_tout(f"/cards?faction=eq.{f}&card_type=eq.creature&select=id,name,rarity,mana_cost,race,clan&order=mana_cost,name")
+    heros = sb_tout(f"/heroes?faction=eq.{f}&select=id,name,race,power_name,power_description")
+    return unites, heros
+
+
+def equilibrer(faction):
+    d = charger(faction)
+    if not d or d.get("equilibre"):
+        return faction, "rien à faire"
+    clans = CLANS[faction]
+    couleurs = {c["nom"]: c["couleur"] for c in d["clans"]}
+    unites, heros = donnees_equilibre(faction)
+    lo, hi = bande(len(unites))
+    petite = len(unites) < 50
+    avant = {c: sum(1 for u in unites if u.get("clan") == c) for c in clans}
+
+    def tableau():
+        L = []
+        for u in unites:
+            cite = bool(u.get("clan")) and clan_dans(u["name"], clans) == u["clan"]
+            L.append(f"{u['id']}\t{u.get('clan') or '(aucun)'}\t{'oui' if cite else 'non'}\t{u['rarity']}\t{u['mana_cost']}\t{u.get('race') or '-'}\t{u['name'].strip()}")
+        return "\n".join(L)
+
+    consigne_equilibre = ("Cette faction est petite : NE DÉPLACE AUCUNE unité, attribue seulement un clan aux unités et aux héros qui n'en ont pas."
+                          if petite else
+                          f"OBJECTIF D'EFFECTIF : après tes changements, chaque clan doit compter entre {lo} et {hi} unités (attributions comprises). "
+                          "Déplace le MOINS d'unités possible pour y arriver.")
+    prompt = f"""Jeu de cartes « Armies of Legends », faction « {faction} ». Chaque unité de la faction appartient à l'un de ses dix CLANS, un niveau narratif. Tu dois (1) équilibrer les effectifs des clans, (2) donner un clan aux unités qui n'en ont pas, (3) donner un clan à chaque héros.
+
+LES DIX CLANS et ce que chacun regroupe :
+{chr(10).join(f"- {c} ({avant[c]} unités) : {couleurs.get(c, '')}" for c in clans)}
+
+{consigne_equilibre}
+
+RÈGLES.
+- Une unité va dans le clan dont la « couleur » lui convient le mieux ; un déplacement ne doit pas la rendre incohérente.
+- Déplace de préférence une unité dont le nom NE cite PAS son clan (colonne « cite » = non) : son nom ne change pas.
+- Si tu déplaces une unité dont le nom cite son clan (« Lancier Zhulin »), son nom devient le même rôle suivi du nouveau clan (« Lancier Yulong »). Ne change jamais le rôle. Le nouveau nom ne doit pas exister déjà dans la faction.
+- Ne change JAMAIS le nom d'une unité que tu ne déplaces pas, ni celui d'une unité sans clan ou d'un héros : tu leur attribues seulement un clan.
+- Les noms de clans s'écrivent exactement comme ci-dessus.
+
+UNITÉS (id, clan actuel, le nom cite-t-il le clan, rareté, coût, race, nom) :
+{tableau()}
+
+HÉROS (id, race, nom, pouvoir) :
+{chr(10).join(f"{h['id']}{chr(9)}{h.get('race') or '-'}{chr(9)}{h['name']}{chr(9)}{h.get('power_name') or ''} — {(h.get('power_description') or '')[:90]}" for h in heros) or '(aucun)'}
+
+FORMAT DE RÉPONSE, strict, sans rien d'autre :
+=== DEPLACEMENTS ===
+une ligne par unité déplacée : id<TAB>nouveau clan<TAB>nom après déplacement (identique à l'actuel si le nom ne cite pas le clan)
+=== ATTRIBUTIONS ===
+une ligne par unité qui n'avait pas de clan : id<TAB>clan
+=== HEROS ===
+une ligne par héros : id<TAB>clan
+"""
+    par_id = {u["id"]: u for u in unites}
+    pris = {cle(c["name"]): c["id"] for c in sb_tout("/cards?select=id,name")}
+    dep, att, her, probleme = {}, {}, {}, ""
+    for essai in range(4):
+        txt = claude(prompt + (f"\n\nTA RÉPONSE PRÉCÉDENTE EST REFUSÉE : {probleme}\nRefais la réponse COMPLÈTE en corrigeant." if probleme else ""), max_tokens=9000)
+        dep, att, her, mode = {}, {}, {}, None
+        for line in txt.split("\n"):
+            if "=== DEPL" in line: mode = "d"; continue
+            if "=== ATTR" in line: mode = "a"; continue
+            if "=== HER" in line: mode = "h"; continue
+            p = [x.strip() for x in line.split("\t")]
+            if len(p) < 2 or not p[0].isdigit():
+                continue
+            i = int(p[0])
+            if mode == "d" and i in par_id:
+                dep[i] = (p[1], (p[2] if len(p) > 2 and p[2] else par_id[i]["name"].strip()).replace("'", "’"))
+            elif mode == "a" and i in par_id:
+                att[i] = p[1]
+            elif mode == "h":
+                her[i] = p[1]
+        err = []
+        final = {}
+        noms = {}
+        for u in unites:
+            i = u["id"]
+            clan, nom = u.get("clan"), u["name"].strip()
+            if i in dep:
+                if petite or not u.get("clan"):
+                    dep.pop(i); 
+                else:
+                    clan, nom = dep[i]
+            if not u.get("clan"):
+                clan = att.get(i)
+                if clan not in clans:
+                    err.append(f"unité {i} sans clan valide dans ATTRIBUTIONS")
+            if clan not in clans:
+                err.append(f"clan inconnu pour l'unité {i}")
+                continue
+            if i in dep:
+                cite_avant = clan_dans(u["name"], clans) == u["clan"]
+                if cite_avant and clan_dans(nom, clans) != clan:
+                    err.append(f"unité {i} : le nom cite l'ancien clan, il doit citer le nouveau ({clan})")
+                if not cite_avant and cle(nom) != cle(u["name"]):
+                    err.append(f"unité {i} : son nom ne cite pas le clan, il ne doit pas changer")
+                if cite_avant and cle(nom.replace(clan, "")) != cle(u["name"].replace(u["clan"], "")):
+                    err.append(f"unité {i} : seul le clan doit changer dans le nom, pas le rôle")
+                k = cle(nom)
+                if k in pris and pris[k] != i:
+                    err.append(f"unité {i} : le nom « {nom} » existe déjà")
+            if cle(nom) in noms:
+                err.append(f"doublon de nom « {nom} »")
+            noms[cle(nom)] = i
+            final[i] = (clan, nom)
+        for h in heros:
+            if her.get(h["id"]) not in clans:
+                err.append(f"héros {h['id']} sans clan valide")
+        apres = {c: sum(1 for v in final.values() if v[0] == c) for c in clans}
+        if not petite:
+            hors = [f"{c} = {n}" for c, n in apres.items() if n < lo or n > hi]
+            if hors:
+                err.append(f"effectifs hors de la bande {lo}–{hi} : {', '.join(hors)} (effectifs obtenus : {apres})")
+        if not err:
+            break
+        probleme = " ; ".join(err[:12])
+    else:
+        return faction, f"ÉCHEC après 4 essais : {probleme[:200]}"
+    d["equilibrage"] = {"bande": [lo, hi], "petite": petite, "avant": avant, "apres": apres,
+                        "deplacements": [{"id": i, "de": par_id[i]["clan"], "vers": c, "avant": par_id[i]["name"].strip(), "nom": n} for i, (c, n) in dep.items()],
+                        "attributions": [{"id": i, "clan": final[i][0], "nom": par_id[i]["name"].strip(), "rarete": par_id[i]["rarity"]} for i in par_id if not par_id[i].get("clan")],
+                        "heros": [{"id": h["id"], "nom": h["name"], "clan": her[h["id"]]} for h in heros]}
+    d["equilibre"] = "proposé"
+    sauver(faction, d)
+    return faction, f"{len(unites)} unités, bande {lo}–{hi}, {len(dep)} déplacées dont {sum(1 for i,(c,n) in dep.items() if cle(n)!=cle(par_id[i]['name']))} renommées, {len(d['equilibrage']['attributions'])} attributions, {len(heros)} héros"
+
+
+def cmd_equilibrer(args):
+    with concurrent.futures.ThreadPoolExecutor(6) as ex:
+        for f, msg in ex.map(lambda f: _sur(equilibrer, f), [f for f in CLANS if not args or f in args]):
+            print(f"{f} : {msg}", flush=True)
+
+
 # ─── 2. Application en base ──────────────────────────────────────────────────
 
 def appliquer(faction):
@@ -656,7 +803,7 @@ def cmd_traduire(args):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2 or sys.argv[1] not in ("proposer", "doublons", "illustrations", "appliquer", "transcrire", "traduire"):
+    if len(sys.argv) < 2 or sys.argv[1] not in ("proposer", "doublons", "illustrations", "equilibrer", "appliquer", "transcrire", "traduire"):
         sys.exit(__doc__)
-    {"proposer": cmd_proposer, "doublons": cmd_doublons, "illustrations": cmd_illustrations, "appliquer": cmd_appliquer,
+    {"proposer": cmd_proposer, "doublons": cmd_doublons, "illustrations": cmd_illustrations, "equilibrer": cmd_equilibrer, "appliquer": cmd_appliquer,
      "transcrire": cmd_transcrire, "traduire": cmd_traduire}[sys.argv[1]](sys.argv[2:])

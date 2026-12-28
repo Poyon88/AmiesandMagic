@@ -42,7 +42,7 @@ Trois niveaux. Les mots de l'écran et les identifiants du code coïncident depu
 |---|---|---|
 | **alliance** | Les Royaumes Libres | `alliance` (`cards.alliance`, `ALLIANCES`, `vocab.alliances`, `/alliances`) |
 | **faction** | Le Royaume du Nord | `faction` (`cards.faction`, `factionProfiles`, `vocab.factions`) |
-| **clan** | Tianheng (dans La Dynastie du Lotus) | `cards.clan` — narratif, AUCUNE règle ne le lit |
+| **clan** | Tianheng (dans La Dynastie du Lotus) | `cards.clan`, `heroes.clan`, registre `src/lib/card-engine/clans.ts` — narratif, AUCUNE règle ne le lit |
 
 1. Le clan est le troisième niveau : dix clans par faction (`docs/CLANS-PAR-FACTION.md`), qui servent au nom des cartes et à l'univers. N'y accroche aucune règle de jeu, aucun filtre de capacité, aucune contrainte de deck sans décision explicite. « Armée » désigne le deck du joueur, jamais une alliance.
 2. Historique du mot : jusqu'en 2026-12, `faction` désignait le niveau du HAUT et `clan` celui du milieu. Un vieux commentaire, un ancien fichier SQL ou un titre de test peut encore le dire ainsi.
@@ -50,6 +50,7 @@ Trois niveaux. Les mots de l'écran et les identifiants du code coïncident depu
 4. Pour afficher un nom de faction, passe par `getFactionName` ou `vocab.factionName`, jamais par la valeur brute : `FACTION_DISPLAY_FR` (`constants.ts`, vide aujourd'hui) permet de rebaptiser une faction à l'écran sans migration. Les deux factions jadis nommées « Clan des… » s'appellent « Les Mille Tunnels » et « Les Premiers Géants », en base comme à l'écran (`supabase-migration-factions-mille-tunnels.sql`).
 5. L'historique des parties (`match_state`, `match_setups`, `match_actions`) garde ses anciennes clés en base : toute lecture passe par `lireHistorique` (`src/lib/game/historique-vocabulaire.ts`), à qui l'on donne le document ENTIER.
 6. Les anciens fichiers `supabase-migration-*.sql` gardent les noms de leur époque ; `supabase-migration-renommage-alliance.sql` puis `supabase-migration-renommage-faction.sql` les renomment, dans cet ordre. Un banc d'essai qui rejoue une ancienne migration charge ces deux-là à la fin.
+8. Le clan est officiel depuis 2026-12-28 : seuls les unités et les héros en portent un (jamais une action, un objet ou un jeton), et il doit appartenir à leur faction (`validateClan`, contrôlé par les routes d'enregistrement). Il s'affiche sur la carte détaillée (ligne « Alliance · Faction · Clan »), se filtre dans la collection et le constructeur de deck, et structure la page d'alliance. Nom à l'écran : `vocab.clanName` (jamais traduit, transcrit hors alphabet latin) ; présentation : `vocab.clanPresentation` (`vocab.clans.<nom>`, générée depuis `clans.generated.json`).
 7. Traductions : `node scripts/translate-messages.mjs --keys=fichier.json` retraduit les seules clés listées ; le trio de mots par langue est dans le glossaire du script.
 
 ## Noms de cartes

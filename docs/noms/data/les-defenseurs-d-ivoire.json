@@ -1047,5 +1047,40 @@
   }
  },
  "traduit": "2026-12-28",
- "traductions_ratees": 0
+ "traductions_ratees": 0,
+ "equilibrage": {
+  "bande": [
+   4,
+   8
+  ],
+  "petite": false,
+  "avant": {
+   "Airavarman": 5,
+   "Gajendra": 6,
+   "Vajrapura": 6,
+   "Damrei": 5,
+   "Neakta": 8,
+   "Mahendra": 6,
+   "Dantapura": 5,
+   "Lohapura": 6,
+   "Prasat": 6,
+   "Kampheng": 6
+  },
+  "apres": {
+   "Airavarman": 5,
+   "Gajendra": 6,
+   "Vajrapura": 6,
+   "Damrei": 5,
+   "Neakta": 8,
+   "Mahendra": 6,
+   "Dantapura": 5,
+   "Lohapura": 6,
+   "Prasat": 6,
+   "Kampheng": 6
+  },
+  "deplacements": [],
+  "attributions": [],
+  "heros": []
+ },
+ "equilibre": "2026-12-28"
 }

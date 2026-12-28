@@ -22,7 +22,7 @@
 10. [Construire un deck, formats et Singulier](#10-construire-un-deck-formats-et-singulier)
 11. [Lexique des capacités](#11-lexique-des-capacites)
 12. [Précisions par capacité](#12-precisions-par-capacite)
-13. [Alliances, factions et races](#13-alliances-factions-et-races)
+13. [Alliances, factions, clans et races](#13-alliances-factions-clans-et-races)
 14. [Le site et l'économie](#14-le-site-et-leconomie)
 
 ## 1. Le but du jeu et les cartes
@@ -45,7 +45,7 @@
 - barre du bas : une icône par capacité, teintée selon le moment où elle agit.
 Le texte exact des capacités d'une carte se lit dans sa bulle de détail (survol, ou appui long sur tablette).
 
-**Appartenance.** Une carte appartient à une alliance, souvent à une faction de cette alliance, et une unité a une race. Les Mercenaires n'ont ni faction ni allégeance. Les cartes Universel (actions et objets seulement) n'appartiennent à aucune alliance et n'ont ni faction ni alignement. Chaque alliance a un alignement : bon, neutre ou maléfique.
+**Appartenance.** Une carte appartient à une alliance, souvent à une faction de cette alliance, et une unité a une race. Une unité de faction appartient aussi à un clan, un repère d'univers sans aucune règle. Les Mercenaires n'ont ni faction ni allégeance. Les cartes Universel (actions et objets seulement) n'appartiennent à aucune alliance et n'ont ni faction ni alignement. Chaque alliance a un alignement : bon, neutre ou maléfique.
 
 **Rareté.** Commune, Peu Commune, Rare, Épique, Unique (appelée « Légendaire » dans d'anciennes versions).
 
@@ -1295,8 +1295,17 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Déclenchée à sa mort, elle exile de même les autres cartes de votre cimetière, sans s'exiler elle-même.
 - Portée par une action, Profanation ne fait rien et aucune carte n'est exilée : il faut une unité pour recevoir le gain.
 
-## 13. Alliances, factions et races
+## 13. Alliances, factions, clans et races
 
+**Trois niveaux.** Une alliance regroupe plusieurs factions ; une faction regroupe dix clans.
+- L'**alliance** et la **faction** ont des règles : un deck se construit sur une seule alliance et une seule faction (voir « Construire un deck »), et des capacités visent « la même alliance » ou « la même faction ».
+- Le **clan** n'a AUCUNE règle. C'est un repère d'univers : il dit à quel groupe appartient une unité et explique son nom (« Stratège Tianheng » est un stratège du clan Tianheng). Aucune capacité ne vise un clan, et un deck peut mêler librement les clans de sa faction.
+- Seuls les unités et les héros ont un clan. Les actions, les objets et les jetons n'en ont pas, même quand le nom d'une action cite un clan (« Plan Tianheng »).
+- Le clan d'un héros n'apporte aucun bonus et n'impose rien au deck.
+- Sur la carte détaillée, l'appartenance se lit sur une ligne : alliance, faction, clan.
+- Un nom de clan ne se traduit pas : il est le même dans toutes les langues (transcrit dans les alphabets non latins).
+
+**Les alliances.**
 - **L'Alliance Céleste** (bon) — races : Elfes, Fées, Aigles Géants, Hobbits, Hommes-Arbres, Farfadets, Korrigans, Faunes, Dryades — factions : Les Sylvains, Les Elfes de Lumière, La Forêt d'Émeraude, La Combe Verte
 - **Les Armées des Montagnes** (bon) — races : Nains, Golems, Gnomes, Machines, Kobolds, Géants, Mammouths — factions : La Forge Ardente, Les Inventeurs du Sous-Monde, Les Mille Tunnels, Les Premiers Géants
 - **L'Empire du Milieu** (neutre) — races : Humains, Nagas, Tengu, Oni, Qilins — factions : Les Hordes des Steppes, La Dynastie du Lotus, Les Lames de l'Ombre, Les Défenseurs d'Ivoire
@@ -1308,6 +1317,45 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - **Universel** (sans alliance ni alignement ; actions et objets seulement) — familles : Potions
 - **La Nécropole** (maléfique) — races : Squelettes, Zombies, Ghoules, Spectres, Vampires, Lich, Banshees, Homuncules de Sang, Gargouilles, Dhampirs, Chiroptères, Momies, Chimères nécrotiques, Vermines mortuaires, Poltergeists, Dullahans, Sluaghs — factions : Les Rangs Silencieux, Le Voile Hurlant, La Cour Écarlate, Le Cénacle Nécromant
 - **Les Légions Déchues** (maléfique) — races : Elfes Corrompus, Araignées Géantes, Démons, Rejetons du Néant, Bêtes Abyssales, Orcs, Gobelins, Trolls, Vargs, Humains — factions : Les Cohortes Sanglantes, Les Princes des Abîmes, La Forêt Maudite, La Garde Damnée
+
+**Les clans de chaque faction.**
+- **Les Sylvains** : Leafshade, Oakwhisper, Hawkthorn, Briarfletch, Elmrunner, Willowbow, Dapplewood, Greenveil, Yewstring, Wrenwood
+- **Les Elfes de Lumière** : Starhallow, Silverlore, Skysonnet, Astermere, Dawnglass, Truegleam, Prismward, Goldenspire, Moonscribe, Dawncrest
+- **La Forêt d'Émeraude** : Petalwing, Foxglove, Fireflight, Dewdrop, Moonthread, Glimmerfen, Honeydust, Nightbloom, Starpollen, Primrose
+- **La Combe Verte** : Applecroft, Oldstump, Hopsworth, Crumbleton, Honeycroft, Berrydown, Cloverdell, Meadowby, Ryecombe, Kettleby
+- **La Forge Ardente** : Emberbeard, Redhammer, Moltenhand, Quenchsteel, Bellowsmoke, Sparkfury, Goldcrucible, Copperflame, Hearthiron, Blazeanvil
+- **Les Inventeurs du Sous-Monde** : Tickwell, Pendlewick, Brasscompass, Steamwright, Finetooth, Silverspanner, Quillgear, Copperwick, Lenswright, Leverly
+- **Les Mille Tunnels** : Granitebeard, Keystone, Sevenlocks, Deepcolumn, Cragwarden, Doorward, Highlintel, Greyanvil, Oldbasalt, Shutgate
+- **Les Premiers Géants** : Skybearer, Thundertread, Cloudbrow, Elderstone, Hillsleeper, Hillrise, Longshadow, Valleymaker, Stonecradle, Skyhearth
+- **Les Hordes des Steppes** : Salkhit, Ayanga, Chono, Temür, Bürged, Altaï, Orkhon, Irves, Tenger, Arslan
+- **La Dynastie du Lotus** : Yulong, Baihe, Tianheng, Moyun, Jinfeng, Qinglian, Hanyue, Zhulin, Yuxi, Tiesuan
+- **Les Lames de l'Ombre** : Kagehara, Shirasagi, Onibi, Yoizuki, Tsukikage, Akatsuji, Fuyuzakura, Kurogane, Hayasegawa, Kirimori
+- **Les Défenseurs d'Ivoire** : Airavarman, Gajendra, Vajrapura, Damrei, Neakta, Mahendra, Dantapura, Lohapura, Prasat, Kampheng
+- **Les Enfants du Soleil** : Kuntur, Amaru, Quilla, Chaska, Wayra, Inti, Uturunku, Sinchi, Illapa, Pukara
+- **Les Seigneurs des Dunes** : Amanar, Azalaï, Assouf, Aman, Ténéré, Itran, Imzad, Takouba, Tilelli, Adrar
+- **Le Royaume des Masques** : Ekun, Kiniun, Imole, Okuta, Osupa, Irawo, Iroko, Afefe, Ogbon, Akoni
+- **Les Fils du Volcan** : Manō, Hōkū, Uila, Nalu, Makani, Mahina, Lehua, Hekili, Kaimana, Pōhaku
+- **Le Royaume du Nord** : Hrafnvik, Isbrand, Skarnheim, Runevald, Jernskjold, Stormhavn, Knarrsund, Vargstrand, Bjornfell, Haldrsten
+- **L'Ordre de l'Aube** : Highvow, Whitespire, Lightmantle, Dawnward, Truehelm, Shieldcross, Brightmere, Goldenward, Bannerlight, Vigilstone
+- **Les Guerrières du Vent** : Anémora, Hipparéa, Eurydroma, Lysandréa, Toxaris, Nikandra, Thermodia, Aellaris, Zéphyrine, Penthéra
+- **La Sublime Porte** : Demirhan, Karabulut, Lalezar, Aslanpaşa, Yıldırımoğlu, Kılıçoğlu, Barutçu, Altınay, Şahinbey, Gümüşkapı
+- **Les Seigneurs Fauves** : Vyaghra, Ratnamahal, Chitrak, Swarnagarh, Simharaj, Raktamani, Ranajit, Kesari, Mayurasana, Vajranakha
+- **Les Enfants de la Lune** : Firsthowl, Skyhowl, Frostpelt, Moonwane, Palefang, Redmoon, Moonmark, Starhowl, Silvermaw, Howlridge
+- **Le Pacte des Griffes** : Givenpaw, Hundredburrow, Ninewiles, Sevenpacks, Firstbond, Brotherhide, Threetails, Boundclaw, Swornclaw, Loyalhowl
+- **La Harde Sauvage** : Highantler, Windmane, Velvethorn, Farwander, Autumnroar, Redplain, Tallgrass, Lastford, Dawnherd, Longmeadow
+- **La Forêt Enchantée** : Velvetpaw, Chubcheek, Mossnap, Pinksnout, Purrington, Acornhoard, Threewhisker, Fiercehug, Tinydrop, Pompuff
+- **La Colère des Flammes** : Embermother, Fallensun, Smoulder, Firstblaze, Whitefurnace, Firetongue, Magmawell, Emberfall, Cinderwake, Goldflare
+- **Le Socle du Monde** : Walkingpeak, Oldgranite, Faultsleeper, Stoneroot, Geodeheart, Glassrock, Blackonyx, Flintspark, Marblecrown, Ironvein
+- **La Vague Sans Fin** : Hightide, Whitecrest, Clearspring, Eldersalt, Slowripple, Icefloe, Endlessrain, Abysswell, Moontide, Foamrider
+- **Le Souffle des Cimes** : Blackgale, Highcloud, Thunderwing, Stormeye, Skybolt, Sandgust, Eaglegust, Cloudharbor, Galecrest, Frostbreeze
+- **Les Rangs Silencieux** : Greyshroud, Slowmarch, Dustlegion, Bonewarden, Cryptward, Stillmarch, Gravebell, Ashenrank, Palebanner, Hollowhelm
+- **Le Voile Hurlant** : Tornveil, Greybride, Wintersob, Deadmoor, Seventhwail, Palemist, Ghostmere, Whitewraith, Coldwhisper, Sorrowmist
+- **La Cour Écarlate** : Crimsonvale, Redthorne, Duskmoor, Scarletlily, Bloodmere, Carminehall, Garnetmoor, Winterblood, Darkheron, Nightrose
+- **Le Cénacle Nécromant** : Sealedtome, Deadink, Hollowcrown, Gravelore, Elderrite, Urnkeeper, Blackseal, Shadowscript, Tombscholar, Blackquill
+- **Les Cohortes Sanglantes** : Gorzakh, Snikkit, Oggmur, Rhazgar, Vorgrash, Urzkar, Grakhul, Grubnak, Throbgul, Morgruk
+- **Les Princes des Abîmes** : Brimthrone, Seventhpit, Everhunger, Craveheart, Redabyss, Ashcrown, Nightthrone, Thornscepter, Blackhalo, Sinmantle
+- **La Forêt Maudite** : Blacksilk, Deadleaf, Firstweaver, Eightgaze, Blackbriar, Nightshade, Silkgrave, Hollowroot, Poisonmere, Palethread
+- **La Garde Damnée** : Brokenoath, Cursediron, Blackvow, Blightsword, Direblade, Bleaksteel, Grimward, Ruinhold, Hexgate, Ashkeep
 
 ## 14. Le site et l'économie
 

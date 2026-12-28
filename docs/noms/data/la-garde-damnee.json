@@ -1333,5 +1333,51 @@
   }
  },
  "traduit": "2026-12-28",
- "traductions_ratees": 0
+ "traductions_ratees": 0,
+ "equilibrage": {
+  "bande": [
+   5,
+   10
+  ],
+  "petite": false,
+  "avant": {
+   "Brokenoath": 9,
+   "Cursediron": 8,
+   "Blackvow": 7,
+   "Blightsword": 7,
+   "Direblade": 7,
+   "Bleaksteel": 7,
+   "Grimward": 8,
+   "Ruinhold": 6,
+   "Hexgate": 6,
+   "Ashkeep": 7
+  },
+  "apres": {
+   "Brokenoath": 9,
+   "Cursediron": 8,
+   "Blackvow": 7,
+   "Blightsword": 7,
+   "Direblade": 7,
+   "Bleaksteel": 7,
+   "Grimward": 8,
+   "Ruinhold": 6,
+   "Hexgate": 6,
+   "Ashkeep": 7
+  },
+  "deplacements": [],
+  "attributions": [],
+  "heros": [
+   {
+    "id": 73,
+    "nom": "Varkhan, Briseur de Lignes",
+    "clan": "Bleaksteel"
+   },
+   {
+    "id": 76,
+    "nom": "Varkhûn, le Porte-Sang",
+    "clan": "Blightsword"
+   }
+  ]
+ },
+ "equilibre": "2026-12-28"
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { getClansForFaction, getClanPresentation, isClanOfFaction } from "@/lib/card-engine/clans";
 import DureeEmblemeInput from "@/components/card-forge/DureeEmblemeInput";
 import StyleGuidePicker from "@/components/card-forge/StyleGuidePicker";
 import { grantModesFor, LIBELLE_MODE_DON } from "@/lib/card-forge/keyword-instances";
@@ -111,6 +112,8 @@ interface DbCard {
   /** Seconde race (unité bi-race), toutes alliances confondues. */
   race2?: string | null;
   faction: string | null;
+  /** Clan (narratif, unités seulement). */
+  clan?: string | null;
   rarity: string | null;
   card_alignment: string | null;
   convocation_token_id: number | null;
@@ -607,6 +610,7 @@ export default function CardEditor() {
       race: card.race || "",
       race2: card.race2 || "",
       faction: card.faction || "",
+      clan: card.clan || "",
       rarity: card.rarity || "Commune",
       // Alignement de l'alliance (choix libre pour les seuls Mercenaires).
       card_alignment: alignementAEnregistrer(card.alliance, card.card_alignment) ?? "neutre",
@@ -961,6 +965,8 @@ export default function CardEditor() {
         // Une seconde race sans principale (ou identique) n'a pas de sens.
         race2: editFields.race && editFields.race2 !== editFields.race ? (editFields.race2 || null) : null,
         faction: editFields.faction || null,
+        // Unités seulement ; le serveur revalide l'appartenance à la faction.
+        clan: editFields.card_type === "creature" && isClanOfFaction(editFields.faction as string, editFields.clan as string) ? editFields.clan : null,
         rarity: editFields.rarity || null,
         card_alignment: alignementAEnregistrer(editFields.alliance as string, editFields.card_alignment as string),
         convocation_token_id: editFields.convocation_token_id ?? null,
@@ -1722,6 +1728,19 @@ export default function CardEditor() {
                   {editFactions.map(c => <option key={c} value={c}>{c}</option>)}
                 </select>
               </div>
+              {/* Clan : troisième niveau, narratif, unités seulement. Aucune règle
+                  ne le lit ; il sert au nom et à la ligne d'appartenance. */}
+              {editFields.card_type === "creature" && getClansForFaction(editFields.faction as string).length > 0 && (
+                <div style={{ flex: 1 }}>
+                  <div style={S.label}>Clan</div>
+                  <select value={(editFields.clan as string) || ""} onChange={e => updateField("clan", e.target.value || null)} style={S.select}>
+                    <option value="">—</option>
+                    {getClansForFaction(editFields.faction as string).map(c => (
+                      <option key={c} value={c} title={getClanPresentation(c)}>{c}</option>
+                    ))}
+                  </select>
+                </div>
+              )}
             </div>
 
             {/* Rarity */}

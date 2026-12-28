@@ -1,0 +1,1071 @@
+{
+ "faction": "La Dynastie du Lotus",
+ "alliance": "EmpireDuMilieu",
+ "clans": [
+  {
+   "nom": "Yulong",
+   "couleur": "Les dragons et la garde impériale : ce qui protège le trône."
+  },
+  {
+   "nom": "Baihe",
+   "couleur": "Les monastères : novices, disciples, moines, maîtres d'armes."
+  },
+  {
+   "nom": "Tianheng",
+   "couleur": "L'état-major : généraux, stratèges, conseillers, cavalerie."
+  },
+  {
+   "nom": "Moyun",
+   "couleur": "Les lettrés : calligraphes, copistes, archivistes, cartographes."
+  },
+  {
+   "nom": "Jinfeng",
+   "couleur": "La cour et ses emblèmes : phénix, bannières, porte-étendards."
+  },
+  {
+   "nom": "Qinglian",
+   "couleur": "Le sacré : prêtresses, esprits, qilins."
+  },
+  {
+   "nom": "Hanyue",
+   "couleur": "Les routes : éclaireurs, pisteurs, relais de poste, duellistes."
+  },
+  {
+   "nom": "Zhulin",
+   "couleur": "La troupe : conscrits, lanciers, fantassins, bêtes de guerre."
+  },
+  {
+   "nom": "Yuxi",
+   "couleur": "L'administration : ministres, chanceliers, ambassadeurs, messagers officiels."
+  },
+  {
+   "nom": "Tiesuan",
+   "couleur": "Les arsenaux : arbalétriers, alchimistes, intendance."
+  }
+ ],
+ "cartes": [
+  {
+   "id": 536,
+   "type": "U",
+   "cout": 1,
+   "race": null,
+   "avant": "Apprenti calligraphe",
+   "d": "G",
+   "nom": "Apprenti calligraphe",
+   "clan": "Moyun"
+  },
+  {
+   "id": 540,
+   "type": "U",
+   "cout": 1,
+   "race": null,
+   "avant": "Chien de Guerre Dressé",
+   "d": "S",
+   "nom": "Chien de guerre",
+   "clan": "Zhulin"
+  },
+  {
+   "id": 2566,
+   "type": "U",
+   "cout": 1,
+   "race": null,
+   "avant": "Conscrit des Rizières",
+   "d": "G",
+   "nom": "Conscrit des Rizières",
+   "clan": "Zhulin"
+  },
+  {
+   "id": 2568,
+   "type": "U",
+   "cout": 1,
+   "race": null,
+   "avant": "Copiste du Pavillon de Jade",
+   "d": "C",
+   "nom": "Copiste Moyun",
+   "clan": "Moyun"
+  },
+  {
+   "id": 538,
+   "type": "U",
+   "cout": 1,
+   "race": null,
+   "avant": "Éclaireur des Cols",
+   "d": "G",
+   "nom": "Éclaireur des Cols",
+   "clan": "Hanyue"
+  },
+  {
+   "id": 2567,
+   "type": "U",
+   "cout": 1,
+   "race": null,
+   "avant": "Éclaireuse du Fleuve Bleu",
+   "d": "C",
+   "nom": "Éclaireuse Hanyue",
+   "clan": "Hanyue"
+  },
+  {
+   "id": 539,
+   "type": "U",
+   "cout": 1,
+   "race": null,
+   "avant": "Messager à cheval",
+   "d": "G",
+   "nom": "Messager à cheval",
+   "clan": "Hanyue"
+  },
+  {
+   "id": 2570,
+   "type": "U",
+   "cout": 1,
+   "race": null,
+   "avant": "Messagère au Ruban Rouge",
+   "d": "C",
+   "nom": "Messagère Yuxi",
+   "clan": "Yuxi"
+  },
+  {
+   "id": 2569,
+   "type": "U",
+   "cout": 1,
+   "race": null,
+   "avant": "Novice des Pins Silencieux",
+   "d": "C",
+   "nom": "Novice Baihe",
+   "clan": "Baihe"
+  },
+  {
+   "id": 2571,
+   "type": "U",
+   "cout": 1,
+   "race": null,
+   "avant": "Sentinelle de la Porte Orientale",
+   "d": "C",
+   "nom": "Sentinelle Zhulin",
+   "clan": "Zhulin"
+  },
+  {
+   "id": 2577,
+   "type": "U",
+   "cout": 2,
+   "race": null,
+   "avant": "Arbalétrière des Trois Gués",
+   "d": "C",
+   "nom": "Arbalétrière Tiesuan",
+   "clan": "Tiesuan"
+  },
+  {
+   "id": 2580,
+   "type": "U",
+   "cout": 2,
+   "race": null,
+   "avant": "Archiviste des Campagnes",
+   "d": "C",
+   "nom": "Archiviste Moyun",
+   "clan": "Moyun"
+  },
+  {
+   "id": 2581,
+   "type": "U",
+   "cout": 2,
+   "race": null,
+   "avant": "Cavalière des Relais",
+   "d": "G",
+   "nom": "Cavalière des Relais",
+   "clan": "Hanyue"
+  },
+  {
+   "id": 2579,
+   "type": "U",
+   "cout": 2,
+   "race": null,
+   "avant": "Disciple du Poing Calme",
+   "d": "C",
+   "nom": "Disciple Baihe",
+   "clan": "Baihe"
+  },
+  {
+   "id": 545,
+   "type": "U",
+   "cout": 2,
+   "race": null,
+   "avant": "Esprit-Lanterne",
+   "d": "G",
+   "nom": "Esprit-Lanterne",
+   "clan": "Qinglian"
+  },
+  {
+   "id": 2578,
+   "type": "U",
+   "cout": 2,
+   "race": null,
+   "avant": "Intendante des Greniers",
+   "d": "G",
+   "nom": "Intendante des Greniers",
+   "clan": "Tiesuan"
+  },
+  {
+   "id": 2576,
+   "type": "U",
+   "cout": 2,
+   "race": null,
+   "avant": "Lancier du Rempart Pourpre",
+   "d": "C",
+   "nom": "Lancier Zhulin",
+   "clan": "Zhulin"
+  },
+  {
+   "id": 543,
+   "type": "U",
+   "cout": 2,
+   "race": null,
+   "avant": "Moine Errant",
+   "d": "G",
+   "nom": "Moine Errant",
+   "clan": "Baihe"
+  },
+  {
+   "id": 2589,
+   "type": "U",
+   "cout": 3,
+   "race": null,
+   "avant": "Alchimiste du Cinabre",
+   "d": "G",
+   "nom": "Alchimiste du Cinabre",
+   "clan": "Tiesuan"
+  },
+  {
+   "id": 2586,
+   "type": "U",
+   "cout": 3,
+   "race": null,
+   "avant": "Capitaine des Arbalètes",
+   "d": "G",
+   "nom": "Capitaine des Arbalètes",
+   "clan": "Tiesuan"
+  },
+  {
+   "id": 2590,
+   "type": "U",
+   "cout": 3,
+   "race": null,
+   "avant": "Conseillère des Neuf Routes",
+   "d": "C",
+   "nom": "Conseillère Tianheng",
+   "clan": "Tianheng"
+  },
+  {
+   "id": 2588,
+   "type": "U",
+   "cout": 3,
+   "race": null,
+   "avant": "Duelliste du Pont de Pierre",
+   "d": "C",
+   "nom": "Duelliste Hanyue",
+   "clan": "Hanyue"
+  },
+  {
+   "id": 3545,
+   "type": "U",
+   "cout": 3,
+   "race": null,
+   "avant": "Escouade des Copistes",
+   "d": "G",
+   "nom": "Escouade des Copistes",
+   "clan": "Moyun"
+  },
+  {
+   "id": 2591,
+   "type": "U",
+   "cout": 3,
+   "race": null,
+   "avant": "Garde des Marches du Palais",
+   "d": "C",
+   "nom": "Garde Yulong",
+   "clan": "Yulong"
+  },
+  {
+   "id": 3546,
+   "type": "U",
+   "cout": 3,
+   "race": null,
+   "avant": "Pisteur de la route de poste",
+   "d": "C",
+   "nom": "Pisteur Hanyue",
+   "clan": "Hanyue"
+  },
+  {
+   "id": 2587,
+   "type": "U",
+   "cout": 3,
+   "race": null,
+   "avant": "Porte-Étendard du Ciel Clair",
+   "d": "C",
+   "nom": "Porte-étendard Jinfeng",
+   "clan": "Jinfeng"
+  },
+  {
+   "id": 549,
+   "type": "U",
+   "cout": 3,
+   "race": null,
+   "avant": "Prêtresse des Ancêtres",
+   "d": "G",
+   "nom": "Prêtresse des Ancêtres",
+   "clan": "Qinglian"
+  },
+  {
+   "id": 548,
+   "type": "U",
+   "cout": 3,
+   "race": null,
+   "avant": "Tigre de Guerre",
+   "d": "G",
+   "nom": "Tigre de Guerre",
+   "clan": "Zhulin"
+  },
+  {
+   "id": 2597,
+   "type": "U",
+   "cout": 4,
+   "race": null,
+   "avant": "Cavalier du Vent de l’Est",
+   "d": "C",
+   "nom": "Cavalier Tianheng",
+   "clan": "Tianheng"
+  },
+  {
+   "id": 2596,
+   "type": "U",
+   "cout": 4,
+   "race": null,
+   "avant": "Commandante des Lances Unies",
+   "d": "C",
+   "nom": "Commandante Zhulin",
+   "clan": "Zhulin"
+  },
+  {
+   "id": 537,
+   "type": "U",
+   "cout": 4,
+   "race": null,
+   "avant": "Fantassins du soleil levant",
+   "d": "C",
+   "nom": "Fantassins Zhulin",
+   "clan": "Zhulin"
+  },
+  {
+   "id": 553,
+   "type": "U",
+   "cout": 4,
+   "race": null,
+   "avant": "Garde des Portes Orientales",
+   "d": "S",
+   "nom": "Garde des Portes",
+   "clan": "Yulong"
+  },
+  {
+   "id": 552,
+   "type": "U",
+   "cout": 4,
+   "race": null,
+   "avant": "Jeune Dragon des Nuages",
+   "d": "S",
+   "nom": "Jeune Dragon",
+   "clan": "Yulong"
+  },
+  {
+   "id": 2600,
+   "type": "U",
+   "cout": 4,
+   "race": null,
+   "avant": "Maître des Cartes Dépliées",
+   "d": "C",
+   "nom": "Cartographe Moyun",
+   "clan": "Moyun"
+  },
+  {
+   "id": 2598,
+   "type": "U",
+   "cout": 4,
+   "race": null,
+   "avant": "Maîtresse du Bâton de Fer",
+   "d": "C",
+   "nom": "Maîtresse d’armes Baihe",
+   "clan": "Baihe"
+  },
+  {
+   "id": 2599,
+   "type": "U",
+   "cout": 4,
+   "race": null,
+   "avant": "Ministre des Réserves",
+   "d": "C",
+   "nom": "Ministre Yuxi",
+   "clan": "Yuxi"
+  },
+  {
+   "id": 2601,
+   "type": "U",
+   "cout": 4,
+   "race": null,
+   "avant": "Qilin des Sources ",
+   "d": "G",
+   "nom": "Qilin des Sources",
+   "clan": "Qinglian"
+  },
+  {
+   "id": 2608,
+   "type": "U",
+   "cout": 5,
+   "race": null,
+   "avant": "Ambassadeur des Frontières",
+   "d": "C",
+   "nom": "Ambassadeur Yuxi",
+   "clan": "Yuxi"
+  },
+  {
+   "id": 2607,
+   "type": "U",
+   "cout": 5,
+   "race": null,
+   "avant": "Dame des Cent Arbalètes",
+   "d": "C",
+   "nom": "Dame Tiesuan",
+   "clan": "Tiesuan"
+  },
+  {
+   "id": 2610,
+   "type": "U",
+   "cout": 5,
+   "race": null,
+   "avant": "Dragon des Pluies Fines",
+   "d": "S",
+   "nom": "Dragon de Pluie",
+   "clan": "Yulong"
+  },
+  {
+   "id": 2606,
+   "type": "U",
+   "cout": 5,
+   "race": null,
+   "avant": "Général de la muraille",
+   "d": "G",
+   "nom": "Général de la Muraille",
+   "clan": "Tianheng"
+  },
+  {
+   "id": 555,
+   "type": "U",
+   "cout": 5,
+   "race": null,
+   "avant": "Général des Trois Armées",
+   "d": "C",
+   "nom": "Général Tianheng",
+   "clan": "Tianheng"
+  },
+  {
+   "id": 2609,
+   "type": "U",
+   "cout": 5,
+   "race": null,
+   "avant": "Maître du Souffle Intérieur",
+   "d": "C",
+   "nom": "Maître Baihe",
+   "clan": "Baihe"
+  },
+  {
+   "id": 2611,
+   "type": "U",
+   "cout": 5,
+   "race": null,
+   "avant": "Phénix des Jardins ",
+   "d": "G",
+   "nom": "Phénix des Jardins",
+   "clan": "Jinfeng"
+  },
+  {
+   "id": 2620,
+   "type": "U",
+   "cout": 6,
+   "race": null,
+   "avant": "Dragon des Méandres d’Argent",
+   "d": "S",
+   "nom": "Dragon d’Argent",
+   "clan": "Yulong"
+  },
+  {
+   "id": 2617,
+   "type": "U",
+   "cout": 6,
+   "race": null,
+   "avant": "Gardien du Trône Intérieur",
+   "d": "S",
+   "nom": "Gardien du Trône",
+   "clan": "Yulong"
+  },
+  {
+   "id": 2618,
+   "type": "U",
+   "cout": 6,
+   "race": null,
+   "avant": "Grande Alchimiste du Palais",
+   "d": "C",
+   "nom": "Grande Alchimiste Tiesuan",
+   "clan": "Tiesuan"
+  },
+  {
+   "id": 2616,
+   "type": "U",
+   "cout": 6,
+   "race": null,
+   "avant": "Maréchale des Six Bannières",
+   "d": "C",
+   "nom": "Maréchale Jinfeng",
+   "clan": "Jinfeng"
+  },
+  {
+   "id": 2621,
+   "type": "U",
+   "cout": 6,
+   "race": null,
+   "avant": "Qilin du Serment Fidèle",
+   "d": "S",
+   "nom": "Qilin Fidèle",
+   "clan": "Qinglian"
+  },
+  {
+   "id": 2619,
+   "type": "U",
+   "cout": 6,
+   "race": null,
+   "avant": "Stratège des Batailles Différées",
+   "d": "C",
+   "nom": "Stratège Tianheng",
+   "clan": "Tianheng"
+  },
+  {
+   "id": 2628,
+   "type": "U",
+   "cout": 7,
+   "race": null,
+   "avant": "Chancelier des Décrets Secrets",
+   "d": "C",
+   "nom": "Chancelier Yuxi",
+   "clan": "Yuxi"
+  },
+  {
+   "id": 2629,
+   "type": "U",
+   "cout": 7,
+   "race": null,
+   "avant": "Dragon du Fleuve Sans Fin",
+   "d": "S",
+   "nom": "Dragon du Fleuve",
+   "clan": "Yulong"
+  },
+  {
+   "id": 2626,
+   "type": "U",
+   "cout": 7,
+   "race": null,
+   "avant": "Général des Portes Invaincues",
+   "d": "C",
+   "nom": "Général Yulong",
+   "clan": "Yulong"
+  },
+  {
+   "id": 559,
+   "type": "U",
+   "cout": 7,
+   "race": null,
+   "avant": "Maître des Bannières",
+   "d": "G",
+   "nom": "Maître des Bannières",
+   "clan": "Jinfeng"
+  },
+  {
+   "id": 2627,
+   "type": "U",
+   "cout": 7,
+   "race": null,
+   "avant": "Maîtresse des Dix Mille Traits",
+   "d": "C",
+   "nom": "Maîtresse-archère Tiesuan",
+   "clan": "Tiesuan"
+  },
+  {
+   "id": 2635,
+   "type": "U",
+   "cout": 8,
+   "race": null,
+   "avant": "Phénix aux Mille Couleurs",
+   "d": "S",
+   "nom": "Phénix Chatoyant",
+   "clan": "Jinfeng"
+  },
+  {
+   "id": 560,
+   "type": "U",
+   "cout": 8,
+   "race": null,
+   "avant": "Phénix de l’Aube Écarlate",
+   "d": "S",
+   "nom": "Phénix Écarlate",
+   "clan": "Jinfeng"
+  },
+  {
+   "id": 2641,
+   "type": "U",
+   "cout": 9,
+   "race": null,
+   "avant": "Dragon des Neuf Nuées",
+   "d": "S",
+   "nom": "Dragon des Nuées",
+   "clan": "Yulong"
+  },
+  {
+   "id": 562,
+   "type": "U",
+   "cout": 9,
+   "race": null,
+   "avant": "Dragon des Neuf Vents",
+   "d": "S",
+   "nom": "Dragon des Vents",
+   "clan": "Yulong"
+  },
+  {
+   "id": 564,
+   "type": "U",
+   "cout": 10,
+   "race": null,
+   "avant": "Empereur-Dragon Céleste",
+   "d": "S",
+   "nom": "Empereur-Dragon",
+   "clan": "Yulong"
+  },
+  {
+   "id": 2592,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Embuscade du Col Étroit",
+   "d": "S",
+   "nom": "Embuscade au Col",
+   "clan": null
+  },
+  {
+   "id": 2593,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Mobilisation des Préfectures",
+   "d": "S",
+   "nom": "Levée des Préfectures",
+   "clan": null
+  },
+  {
+   "id": 2605,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Appel des Nuages Bas",
+   "d": "S",
+   "nom": "Appel des Nuages",
+   "clan": null
+  },
+  {
+   "id": 2615,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Audience du Pavillon Vert",
+   "d": "C",
+   "nom": "Audience Yuxi",
+   "clan": null
+  },
+  {
+   "id": 2614,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Crue des Mille Marches",
+   "d": "S",
+   "nom": "Crue soudaine",
+   "clan": null
+  },
+  {
+   "id": 2612,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Manœuvre des Ailes Fermées",
+   "d": "S",
+   "nom": "Manœuvre en tenaille",
+   "clan": null
+  },
+  {
+   "id": 2613,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Sentence du Sceau Impérial",
+   "d": "C",
+   "nom": "Sentence Yuxi",
+   "clan": null
+  },
+  {
+   "id": 2622,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Mobilisation des Six Provinces",
+   "d": "S",
+   "nom": "Mobilisation générale",
+   "clan": null
+  },
+  {
+   "id": 2623,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Orage du Dragon Couronné",
+   "d": "C",
+   "nom": "Orage Yulong",
+   "clan": null
+  },
+  {
+   "id": 2624,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Paix des Jardins Célestes",
+   "d": "S",
+   "nom": "Paix des Jardins",
+   "clan": null
+  },
+  {
+   "id": 2625,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Plan des Neuf Étapes",
+   "d": "C",
+   "nom": "Plan Tianheng",
+   "clan": null
+  },
+  {
+   "id": 2631,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Exil au-delà des Brumes",
+   "d": "S",
+   "nom": "Exil dans les Brumes",
+   "clan": null
+  },
+  {
+   "id": 3547,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Marée sous les étoiles",
+   "d": "S",
+   "nom": "Marée nocturne",
+   "clan": null
+  },
+  {
+   "id": 2636,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Convergence des Neuf Armées",
+   "d": "S",
+   "nom": "Convergence des Armées",
+   "clan": null
+  },
+  {
+   "id": 2637,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Jugement de la Voûte Céleste",
+   "d": "S",
+   "nom": "Jugement céleste",
+   "clan": null
+  },
+  {
+   "id": 563,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Colère du Ciel et de la Terre",
+   "d": "S",
+   "nom": "Colère du Ciel",
+   "clan": null
+  },
+  {
+   "id": 2643,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Retour du Printemps Impérial",
+   "d": "S",
+   "nom": "Printemps impérial",
+   "clan": null
+  },
+  {
+   "id": 2649,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "L’Accord du Ciel et de la Terre",
+   "d": "S",
+   "nom": "Accord du Ciel et de la Terre",
+   "clan": null
+  },
+  {
+   "id": 2648,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "L’Empire Marche d’un Seul Pas",
+   "d": "S",
+   "nom": "Marche de l’Empire",
+   "clan": null
+  }
+ ],
+ "applique": "2026-12-28",
+ "traduit": "2026-12-28",
+ "illustrations": 0,
+ "transcriptions": {
+  "Yulong": {
+   "zh": "玉龙",
+   "zh-TW": "玉龍",
+   "ja": "玉龍",
+   "ko": "위룽",
+   "ar": "يولونغ"
+  },
+  "Tianheng": {
+   "zh": "天衡",
+   "zh-TW": "天衡",
+   "ja": "天衡",
+   "ko": "톈헝",
+   "ar": "تيانهنغ"
+  },
+  "Zhulin": {
+   "zh": "竹林",
+   "zh-TW": "竹林",
+   "ja": "竹林",
+   "ko": "주린",
+   "ar": "تشولين"
+  },
+  "Tiesuan": {
+   "zh": "铁算",
+   "zh-TW": "鐵算",
+   "ja": "鉄算",
+   "ko": "톄쏸",
+   "ar": "تييسوان"
+  },
+  "Moyun": {
+   "zh": "墨云",
+   "zh-TW": "墨雲",
+   "ja": "墨雲",
+   "ko": "모윈",
+   "ar": "مويون"
+  },
+  "Yuxi": {
+   "zh": "玉玺",
+   "zh-TW": "玉璽",
+   "ja": "玉璽",
+   "ko": "위시",
+   "ar": "يوشي"
+  },
+  "Baihe": {
+   "zh": "白鹤",
+   "zh-TW": "白鶴",
+   "ja": "白鶴",
+   "ko": "바이허",
+   "ar": "بايهي"
+  },
+  "Hanyue": {
+   "zh": "寒月",
+   "zh-TW": "寒月",
+   "ja": "寒月",
+   "ko": "한웨",
+   "ar": "هانيوي"
+  },
+  "Jinfeng": {
+   "zh": "金凤",
+   "zh-TW": "金鳳",
+   "ja": "金鳳",
+   "ko": "진펑",
+   "ar": "جينفنغ"
+  },
+  "Qinglian": {
+   "zh": "青莲",
+   "zh-TW": "青蓮",
+   "ja": "青蓮",
+   "ko": "칭롄",
+   "ar": "تشينغليان"
+  }
+ },
+ "equilibrage": {
+  "bande": [
+   5,
+   11
+  ],
+  "petite": false,
+  "avant": {
+   "Yulong": 11,
+   "Baihe": 5,
+   "Tianheng": 5,
+   "Moyun": 5,
+   "Jinfeng": 6,
+   "Qinglian": 4,
+   "Hanyue": 6,
+   "Zhulin": 7,
+   "Yuxi": 4,
+   "Tiesuan": 7
+  },
+  "apres": {
+   "Yulong": 11,
+   "Baihe": 8,
+   "Tianheng": 8,
+   "Moyun": 5,
+   "Jinfeng": 10,
+   "Qinglian": 7,
+   "Hanyue": 7,
+   "Zhulin": 8,
+   "Yuxi": 6,
+   "Tiesuan": 8
+  },
+  "deplacements": [
+   {
+    "id": 553,
+    "de": "Yulong",
+    "vers": "Zhulin",
+    "avant": "Garde des Portes",
+    "nom": "Garde des Portes"
+   }
+  ],
+  "attributions": [
+   {
+    "id": 530,
+    "clan": "Tiesuan",
+    "nom": "Alchimiste Éternel",
+    "rarete": "Peu Commune"
+   },
+   {
+    "id": 531,
+    "clan": "Qinglian",
+    "nom": "Flûtiste des Vents Sacrés",
+    "rarete": "Peu Commune"
+   },
+   {
+    "id": 529,
+    "clan": "Qinglian",
+    "nom": "Immortelle du Lotus Blanc",
+    "rarete": "Peu Commune"
+   },
+   {
+    "id": 532,
+    "clan": "Jinfeng",
+    "nom": "Jardinier des Mille Fleurs",
+    "rarete": "Peu Commune"
+   },
+   {
+    "id": 528,
+    "clan": "Baihe",
+    "nom": "Maître de l'Épée Céleste",
+    "rarete": "Peu Commune"
+   },
+   {
+    "id": 535,
+    "clan": "Jinfeng",
+    "nom": "Porteur de l'Éventail Céleste",
+    "rarete": "Peu Commune"
+   },
+   {
+    "id": 533,
+    "clan": "Baihe",
+    "nom": "Sage du Bambou Blanc",
+    "rarete": "Peu Commune"
+   },
+   {
+    "id": 534,
+    "clan": "Yuxi",
+    "nom": "Seigneur des Tablettes de Jade",
+    "rarete": "Peu Commune"
+   },
+   {
+    "id": 2632,
+    "clan": "Tianheng",
+    "nom": "Liang Shen, Maréchal des Neuf Frontières",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 2633,
+    "clan": "Yuxi",
+    "nom": "Mei Lian, Voix du Trône",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 2634,
+    "clan": "Qinglian",
+    "nom": "Qilin de l’Aube Intacte",
+    "rarete": "Épique"
+   },
+   {
+    "id": 2640,
+    "clan": "Baihe",
+    "nom": "Maître Heng, Souffle de la Montagne",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 2638,
+    "clan": "Hanyue",
+    "nom": "Wen Zhao, l’Invaincu du Nord",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 2639,
+    "clan": "Tianheng",
+    "nom": "Xiu Lan, Stratège de la Dernière Heure",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 2644,
+    "clan": "Jinfeng",
+    "nom": "Empereur Jianlong, Héritier du Ciel",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 2647,
+    "clan": "Jinfeng",
+    "nom": "Fenghua, Aube de l’Empire",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 2645,
+    "clan": "Tianheng",
+    "nom": "Impératrice Yulan, Architecte des Victoires",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 2646,
+    "clan": "Yulong",
+    "nom": "Longwei, Souverain des Fleuves et du Ciel",
+    "rarete": "Légendaire"
+   }
+  ],
+  "heros": [
+   {
+    "id": 54,
+    "nom": "Grand Stratège des Trois Royaumes",
+    "clan": "Tianheng"
+   }
+  ]
+ },
+ "equilibre": "2026-12-28"
+}

@@ -1335,5 +1335,76 @@
   }
  },
  "traduit": "2026-12-28",
- "traductions_ratees": 0
+ "traductions_ratees": 0,
+ "equilibrage": {
+  "bande": [
+   5,
+   10
+  ],
+  "petite": false,
+  "avant": {
+   "Leafshade": 6,
+   "Oakwhisper": 8,
+   "Hawkthorn": 9,
+   "Briarfletch": 6,
+   "Elmrunner": 7,
+   "Willowbow": 6,
+   "Dapplewood": 7,
+   "Greenveil": 6,
+   "Yewstring": 7,
+   "Wrenwood": 8
+  },
+  "apres": {
+   "Leafshade": 8,
+   "Oakwhisper": 8,
+   "Hawkthorn": 9,
+   "Briarfletch": 6,
+   "Elmrunner": 7,
+   "Willowbow": 7,
+   "Dapplewood": 7,
+   "Greenveil": 7,
+   "Yewstring": 7,
+   "Wrenwood": 8
+  },
+  "deplacements": [],
+  "attributions": [
+   {
+    "id": 181,
+    "clan": "Leafshade",
+    "nom": "Gardien des Profondeurs",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 86,
+    "clan": "Leafshade",
+    "nom": "V",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 93,
+    "clan": "Greenveil",
+    "nom": "Apprenti Mage",
+    "rarete": "Peu Commune"
+   },
+   {
+    "id": 12,
+    "clan": "Willowbow",
+    "nom": "River Nymph",
+    "rarete": "Peu Commune"
+   }
+  ],
+  "heros": [
+   {
+    "id": 40,
+    "nom": "Elyndra",
+    "clan": "Willowbow"
+   },
+   {
+    "id": 24,
+    "nom": "Sylwen, Dame des Frondaisons",
+    "clan": "Briarfletch"
+   }
+  ]
+ },
+ "equilibre": "2026-12-28"
 }

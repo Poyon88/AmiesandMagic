@@ -1016,5 +1016,59 @@
   }
  },
  "traduit": "2026-12-28",
- "traductions_ratees": 0
+ "traductions_ratees": 0,
+ "equilibrage": {
+  "bande": [
+   4,
+   8
+  ],
+  "petite": false,
+  "avant": {
+   "Tornveil": 5,
+   "Greybride": 5,
+   "Wintersob": 5,
+   "Deadmoor": 6,
+   "Seventhwail": 6,
+   "Palemist": 6,
+   "Ghostmere": 5,
+   "Whitewraith": 5,
+   "Coldwhisper": 6,
+   "Sorrowmist": 7
+  },
+  "apres": {
+   "Tornveil": 5,
+   "Greybride": 5,
+   "Wintersob": 5,
+   "Deadmoor": 7,
+   "Seventhwail": 7,
+   "Palemist": 6,
+   "Ghostmere": 5,
+   "Whitewraith": 5,
+   "Coldwhisper": 6,
+   "Sorrowmist": 7
+  },
+  "deplacements": [],
+  "attributions": [
+   {
+    "id": 1406,
+    "clan": "Seventhwail",
+    "nom": "Eithne, Reine de l’Ultime Plainte",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 1407,
+    "clan": "Deadmoor",
+    "nom": "Morcant, Cavalier du Dernier Nom",
+    "rarete": "Légendaire"
+   }
+  ],
+  "heros": [
+   {
+    "id": 70,
+    "nom": "Morvhaël, le Seigneur du Voile",
+    "clan": "Tornveil"
+   }
+  ]
+ },
+ "equilibre": "2026-12-28"
 }

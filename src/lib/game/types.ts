@@ -1767,6 +1767,8 @@ export interface HeroDefinition {
   race: string;
   alliance?: string | null;
   faction?: string | null;
+  /** Clan du héros (narratif, aucune règle). Voir src/lib/card-engine/clans.ts. */
+  clan?: string | null;
   powerName: string;
   // Activation cost in mana. Paid every activation (mode 3 included — each
   // payment adds another aura stack).

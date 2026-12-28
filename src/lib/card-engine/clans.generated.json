@@ -1,0 +1,4146 @@
+{
+ "Le Royaume du Nord": [
+  {
+   "nom": "Hrafnvik",
+   "presentation": "La baie du corbeau : skaldes, hérauts, fauconniers, guetteurs et archers, voix et yeux du Royaume.",
+   "transcriptions": {
+    "zh": "赫拉夫恩维克",
+    "zh-TW": "赫拉夫恩維克",
+    "ja": "フラフンヴィク",
+    "ko": "흐라프른비크",
+    "ar": "هرافنفيك"
+   }
+  },
+  {
+   "nom": "Isbrand",
+   "presentation": "Le givre et la braise : berserkers, porteurs de feu, magie et esprits du froid.",
+   "transcriptions": {
+    "zh": "伊斯布兰德",
+    "zh-TW": "伊斯布蘭德",
+    "ja": "イスブランド",
+    "ko": "이스브란드",
+    "ar": "إسبراند"
+   }
+  },
+  {
+   "nom": "Skarnheim",
+   "presentation": "Les hauts cols glacés : yétis, chasseurs des glaces et bêtes blanches.",
+   "transcriptions": {
+    "zh": "斯卡恩海姆",
+    "zh-TW": "斯卡恩海姆",
+    "ja": "スカルンハイム",
+    "ko": "스카른하임",
+    "ar": "سكارنهايم"
+   }
+  },
+  {
+   "nom": "Runevald",
+   "presentation": "Les runes et les morts : culte des ancêtres, veilleurs funéraires et bêtes primordiales.",
+   "transcriptions": {
+    "zh": "鲁内瓦尔德",
+    "zh-TW": "魯內瓦爾德",
+    "ja": "ルーネヴァルド",
+    "ko": "루네발드",
+    "ar": "رونفالد"
+   }
+  },
+  {
+   "nom": "Jernskjold",
+   "presentation": "Le bouclier de fer : porte-boucliers, sentinelles, guerriers de ligne et bêtes de guerre caparaçonnées.",
+   "transcriptions": {
+    "zh": "耶恩斯约尔德",
+    "zh-TW": "耶恩斯約爾德",
+    "ja": "イェルンスキョルド",
+    "ko": "예른스키올드",
+    "ar": "يرنسكيولد"
+   }
+  },
+  {
+   "nom": "Stormhavn",
+   "presentation": "Le port des tempêtes : pillards, écumeurs et troupes d'assaut.",
+   "transcriptions": {
+    "zh": "斯托姆哈夫恩",
+    "zh-TW": "斯托姆哈夫恩",
+    "ja": "ストームハヴン",
+    "ko": "스토름하븐",
+    "ar": "ستورمهافن"
+   }
+  },
+  {
+   "nom": "Knarrsund",
+   "presentation": "Le détroit des navires : marins, explorateurs, pisteurs et bannis embarqués.",
+   "transcriptions": {
+    "zh": "克纳尔松德",
+    "zh-TW": "克納爾松德",
+    "ja": "クナルスンド",
+    "ko": "크나르순드",
+    "ar": "كنارسوند"
+   }
+  },
+  {
+   "nom": "Vargstrand",
+   "presentation": "La grève aux loups : meutes, dresseurs et meneurs de loups.",
+   "transcriptions": {
+    "zh": "瓦尔格斯特兰德",
+    "zh-TW": "瓦爾格斯特蘭德",
+    "ja": "ヴァルグストランド",
+    "ko": "바르그스트란드",
+    "ar": "فارغستراند"
+   }
+  },
+  {
+   "nom": "Bjornfell",
+   "presentation": "La montagne aux ours : ours sauvages, dompteurs et éleveuses.",
+   "transcriptions": {
+    "zh": "比约恩费尔",
+    "zh-TW": "比約恩費爾",
+    "ja": "ビョルンフェル",
+    "ko": "비에른펠",
+    "ar": "بيورنفيل"
+   }
+  },
+  {
+   "nom": "Haldrsten",
+   "presentation": "La pierre des seigneurs : jarls, combattants de renom et gens de leur cour.",
+   "transcriptions": {
+    "zh": "哈尔德斯滕",
+    "zh-TW": "哈爾德斯滕",
+    "ja": "ハルドルステン",
+    "ko": "할드르스텐",
+    "ar": "هالدرستن"
+   }
+  }
+ ],
+ "L'Ordre de l'Aube": [
+  {
+   "nom": "Highvow",
+   "presentation": "Haute chevalerie liée par serment : chevaliers, gardiens du vœu et grands maîtres",
+   "transcriptions": {
+    "zh": "海瓦沃",
+    "zh-TW": "海瓦沃",
+    "ja": "ハイヴォウ",
+    "ko": "하이보우",
+    "ar": "هايفاو"
+   }
+  },
+  {
+   "nom": "Whitespire",
+   "presentation": "Clergé du Temple : clercs, chapelains, prieurs et gardes du sanctuaire",
+   "transcriptions": {
+    "zh": "怀特斯派尔",
+    "zh-TW": "懷特斯派爾",
+    "ja": "ホワイトスパイア",
+    "ko": "화이트스파이어",
+    "ar": "وايتسباير"
+   }
+  },
+  {
+   "nom": "Lightmantle",
+   "presentation": "Sœurs soignantes, pèlerins, saintes et martyrs",
+   "transcriptions": {
+    "zh": "莱特曼托",
+    "zh-TW": "萊特曼托",
+    "ja": "ライトマントル",
+    "ko": "라이트맨틀",
+    "ar": "لايتمانتل"
+   }
+  },
+  {
+   "nom": "Dawnward",
+   "presentation": "Élus du feu sacré : porte-flamme, inquisiteurs et champions de l'Aube",
+   "transcriptions": {
+    "zh": "道恩沃德",
+    "zh-TW": "道恩沃德",
+    "ja": "ドーンワード",
+    "ko": "돈워드",
+    "ar": "داونوورد"
+   }
+  },
+  {
+   "nom": "Truehelm",
+   "presentation": "Infanterie de ligne : recrues, miliciens, piquiers et maîtres d'armes",
+   "transcriptions": {
+    "zh": "特鲁赫尔姆",
+    "zh-TW": "特魯赫爾姆",
+    "ja": "トゥルーヘルム",
+    "ko": "트루헬름",
+    "ar": "ترو هيلم"
+   }
+  },
+  {
+   "nom": "Shieldcross",
+   "presentation": "Défenseurs lourds : porteurs de bouclier, phalanges et engins de siège",
+   "transcriptions": {
+    "zh": "希尔德克罗斯",
+    "zh-TW": "希爾德克羅斯",
+    "ja": "シールドクロス",
+    "ko": "실드크로스",
+    "ar": "شيلدكروس"
+   }
+  },
+  {
+   "nom": "Brightmere",
+   "presentation": "Éclaireurs, coureurs, tireurs, patrouilles des frontières et griffons",
+   "transcriptions": {
+    "zh": "布莱特米尔",
+    "zh-TW": "布萊特米爾",
+    "ja": "ブライトミア",
+    "ko": "브라이트미어",
+    "ar": "برايتمير"
+   }
+  },
+  {
+   "nom": "Goldenward",
+   "presentation": "Garde royale et officiers de la cour : gardes, prévôts et sénéchaux",
+   "transcriptions": {
+    "zh": "戈尔登沃德",
+    "zh-TW": "戈爾登沃德",
+    "ja": "ゴールデンワード",
+    "ko": "골든워드",
+    "ar": "غولدنوورد"
+   }
+  },
+  {
+   "nom": "Bannerlight",
+   "presentation": "Porte-étendards, recruteurs, hérauts et commandants d'armée",
+   "transcriptions": {
+    "zh": "班纳莱特",
+    "zh-TW": "班納萊特",
+    "ja": "バナーライト",
+    "ko": "배너라이트",
+    "ar": "بانرلايت"
+   }
+  },
+  {
+   "nom": "Vigilstone",
+   "presentation": "Veilleurs des portes, des reliques et des tombes",
+   "transcriptions": {
+    "zh": "维吉尔斯通",
+    "zh-TW": "維吉爾斯通",
+    "ja": "ヴィジルストーン",
+    "ko": "비질스톤",
+    "ar": "فيجيلستون"
+   }
+  }
+ ],
+ "Les Guerrières du Vent": [
+  {
+   "nom": "Anémora",
+   "presentation": "Les guetteuses, hérautes et cavalières du ciel, voix et regard de la faction.",
+   "transcriptions": {
+    "zh": "阿内莫拉",
+    "zh-TW": "阿內莫拉",
+    "ja": "アネモラ",
+    "ko": "아네모라",
+    "ar": "أنيمورا"
+   }
+  },
+  {
+   "nom": "Hipparéa",
+   "presentation": "Les cavalières et leurs hardes de pégases.",
+   "transcriptions": {
+    "zh": "希帕蕾亚",
+    "zh-TW": "希帕蕾亞",
+    "ja": "イッパレア",
+    "ko": "이파레아",
+    "ar": "هيباريا"
+   }
+  },
+  {
+   "nom": "Eurydroma",
+   "presentation": "Les chasseresses, pisteuses et voyageurs des longues routes.",
+   "transcriptions": {
+    "zh": "欧里德罗玛",
+    "zh-TW": "歐里德羅瑪",
+    "ja": "ウリドロマ",
+    "ko": "외리드로마",
+    "ar": "أوريدروما"
+   }
+  },
+  {
+   "nom": "Lysandréa",
+   "presentation": "Les officières et lancières de ligne, école de stratégie et de commandement.",
+   "transcriptions": {
+    "zh": "利桑德蕾亚",
+    "zh-TW": "利桑德蕾亞",
+    "ja": "リサンドレア",
+    "ko": "리상드레아",
+    "ar": "ليساندريا"
+   }
+  },
+  {
+   "nom": "Toxaris",
+   "presentation": "Les archères et javelinières, maîtresses des armes de trait et de jet.",
+   "transcriptions": {
+    "zh": "托克萨里斯",
+    "zh-TW": "托克薩里斯",
+    "ja": "トクサリス",
+    "ko": "톡사리스",
+    "ar": "توكساريس"
+   }
+  },
+  {
+   "nom": "Nikandra",
+   "presentation": "Les hoplites et duellistes, infanterie de mêlée formée de la recrue à l’héroïne.",
+   "transcriptions": {
+    "zh": "尼坎德拉",
+    "zh-TW": "尼坎德拉",
+    "ja": "ニカンドラ",
+    "ko": "니칸드라",
+    "ar": "نيكاندرا"
+   }
+  },
+  {
+   "nom": "Thermodia",
+   "presentation": "Les gardiennes du feu sacré, de ses rites d’initiation et de ses oiseaux de braise.",
+   "transcriptions": {
+    "zh": "泰尔莫迪亚",
+    "zh-TW": "泰爾莫迪亞",
+    "ja": "テルモディア",
+    "ko": "테르모디아",
+    "ar": "تيرموديا"
+   }
+  },
+  {
+   "nom": "Aellaris",
+   "presentation": "Les griffons de guerre et celles qui les montent.",
+   "transcriptions": {
+    "zh": "艾拉里斯",
+    "zh-TW": "艾拉里斯",
+    "ja": "アエラリス",
+    "ko": "아엘라리스",
+    "ar": "أيلاريس"
+   }
+  },
+  {
+   "nom": "Zéphyrine",
+   "presentation": "Les prêtresses, soigneuses et oracles des sanctuaires.",
+   "transcriptions": {
+    "zh": "泽菲琳",
+    "zh-TW": "澤菲琳",
+    "ja": "ゼフィリーヌ",
+    "ko": "제피린",
+    "ar": "زيفيرين"
+   }
+  },
+  {
+   "nom": "Penthéra",
+   "presentation": "Les lionnes, les sphinx et les martyres, veilleuses des tombeaux.",
+   "transcriptions": {
+    "zh": "彭泰拉",
+    "zh-TW": "彭泰拉",
+    "ja": "パンテラ",
+    "ko": "팡테라",
+    "ar": "بانتيرا"
+   }
+  }
+ ],
+ "La Sublime Porte": [
+  {
+   "nom": "Demirhan",
+   "presentation": "Les gens du fer et du feu : fondeurs, fourbisseurs, mineurs et sapeurs",
+   "transcriptions": {
+    "zh": "德米尔汉",
+    "zh-TW": "德米爾汗",
+    "ja": "デミルハン",
+    "ko": "데미르한",
+    "ar": "ديميرخان"
+   }
+  },
+  {
+   "nom": "Karabulut",
+   "presentation": "Les tireurs de la poudre noire : mousquets, bombes, fumée et brume",
+   "transcriptions": {
+    "zh": "卡拉布卢特",
+    "zh-TW": "卡拉布魯特",
+    "ja": "カラブルト",
+    "ko": "카라불루트",
+    "ar": "قره بولوت"
+   }
+  },
+  {
+   "nom": "Lalezar",
+   "presentation": "La cour et le Divan : archivistes, intendants et troupes du palais",
+   "transcriptions": {
+    "zh": "拉莱扎尔",
+    "zh-TW": "拉萊扎爾",
+    "ja": "ラレザル",
+    "ko": "랄레자르",
+    "ar": "لالزار"
+   }
+  },
+  {
+   "nom": "Aslanpaşa",
+   "presentation": "Le commandement en campagne : officiers, étendards, musique militaire et troupes de siège",
+   "transcriptions": {
+    "zh": "阿斯兰帕夏",
+    "zh-TW": "阿斯蘭帕夏",
+    "ja": "アスランパシャ",
+    "ko": "아슬란파샤",
+    "ar": "أصلان باشا"
+   }
+  },
+  {
+   "nom": "Yıldırımoğlu",
+   "presentation": "La cavalerie de choc : sipahis, lanciers et maraudeurs montés",
+   "transcriptions": {
+    "zh": "伊尔德勒姆奥卢",
+    "zh-TW": "伊爾德勒姆奧盧",
+    "ja": "ユルドゥルムオール",
+    "ko": "으일드르므오울루",
+    "ar": "يلدرم أوغلو"
+   }
+  },
+  {
+   "nom": "Kılıçoğlu",
+   "presentation": "Les janissaires et les gens du sabre, de la recrue au silahdar",
+   "transcriptions": {
+    "zh": "克勒奇奥卢",
+    "zh-TW": "克勒奇奧盧",
+    "ja": "クルチオール",
+    "ko": "클르치오울루",
+    "ar": "قيليچ أوغلو"
+   }
+  },
+  {
+   "nom": "Barutçu",
+   "presentation": "L'artillerie : canons, pointeurs et servants de pièce",
+   "transcriptions": {
+    "zh": "巴鲁特丘",
+    "zh-TW": "巴魯特丘",
+    "ja": "バルトチュ",
+    "ko": "바루트추",
+    "ar": "باروتشو"
+   }
+  },
+  {
+   "nom": "Altınay",
+   "presentation": "Le négoce et le trésor : marchands, muletiers, caravanes et convois",
+   "transcriptions": {
+    "zh": "阿尔特纳伊",
+    "zh-TW": "阿爾特納伊",
+    "ja": "アルトゥナイ",
+    "ko": "알트나이",
+    "ar": "ألتن آي"
+   }
+  },
+  {
+   "nom": "Şahinbey",
+   "presentation": "Les yeux de l'armée : éclaireurs, courriers et tireurs d'élite",
+   "transcriptions": {
+    "zh": "沙欣贝伊",
+    "zh-TW": "沙欣貝伊",
+    "ja": "シャヒンベイ",
+    "ko": "샤힌베이",
+    "ar": "شاهين بك"
+   }
+  },
+  {
+   "nom": "Gümüşkapı",
+   "presentation": "Les gardiens des portes : piquiers, boucliers et cuirasses",
+   "transcriptions": {
+    "zh": "居米什卡普",
+    "zh-TW": "居米什卡普",
+    "ja": "ギュミュシュカプ",
+    "ko": "귀뮈시카프",
+    "ar": "گومش قابي"
+   }
+  }
+ ],
+ "Les Hordes des Steppes": [
+  {
+   "nom": "Salkhit",
+   "presentation": "Le vent : éclaireurs, coureurs, messagers et cavaliers légers.",
+   "transcriptions": {
+    "zh": "萨尔希特",
+    "zh-TW": "薩爾希特",
+    "ja": "サルヒト",
+    "ko": "살키트",
+    "ar": "سالخيت"
+   }
+  },
+  {
+   "nom": "Ayanga",
+   "presentation": "La foudre : chamanes et guerriers de la tempête et de la pluie.",
+   "transcriptions": {
+    "zh": "阿扬加",
+    "zh-TW": "阿揚加",
+    "ja": "アヤンガ",
+    "ko": "아양가",
+    "ar": "أيانغا"
+   }
+  },
+  {
+   "nom": "Chono",
+   "presentation": "Le loup : pillards, ravageurs et meneurs de meutes.",
+   "transcriptions": {
+    "zh": "乔诺",
+    "zh-TW": "喬諾",
+    "ja": "チョノ",
+    "ko": "초노",
+    "ar": "تشونو"
+   }
+  },
+  {
+   "nom": "Temür",
+   "presentation": "Le fer : forgerons, maîtres d'armes et combattants en armure.",
+   "transcriptions": {
+    "zh": "铁木尔",
+    "zh-TW": "鐵木爾",
+    "ja": "テムル",
+    "ko": "테무르",
+    "ar": "تيمور"
+   }
+  },
+  {
+   "nom": "Bürged",
+   "presentation": "L'aigle : fauconniers et archers.",
+   "transcriptions": {
+    "zh": "比尔格德",
+    "zh-TW": "比爾格德",
+    "ja": "ビュルゲド",
+    "ko": "뷔르게드",
+    "ar": "بورغد"
+   }
+  },
+  {
+   "nom": "Altaï",
+   "presentation": "La montagne : gardes des cols, veilleurs et montagnards endurcis.",
+   "transcriptions": {
+    "zh": "阿尔泰",
+    "zh-TW": "阿爾泰",
+    "ja": "アルタイ",
+    "ko": "알타이",
+    "ar": "ألطاي"
+   }
+  },
+  {
+   "nom": "Orkhon",
+   "presentation": "Le fleuve : éleveurs de chevaux et cavaliers nomades de la vallée.",
+   "transcriptions": {
+    "zh": "鄂尔浑",
+    "zh-TW": "鄂爾渾",
+    "ja": "オルホン",
+    "ko": "오르혼",
+    "ar": "أورخون"
+   }
+  },
+  {
+   "nom": "Irves",
+   "presentation": "Le léopard des neiges : chasseurs des brumes, tueurs embusqués et bêtes des lisières.",
+   "transcriptions": {
+    "zh": "伊尔维斯",
+    "zh-TW": "伊爾維斯",
+    "ja": "イルヴェス",
+    "ko": "이르베스",
+    "ar": "إيرفس"
+   }
+  },
+  {
+   "nom": "Tenger",
+   "presentation": "Le ciel : oracles, devins, juges sacrés, esprits et défunts.",
+   "transcriptions": {
+    "zh": "腾格尔",
+    "zh-TW": "騰格爾",
+    "ja": "テンゲル",
+    "ko": "텡게르",
+    "ar": "تنغر"
+   }
+  },
+  {
+   "nom": "Arslan",
+   "presentation": "Le lion : noblesse guerrière, champions et suite du Khan.",
+   "transcriptions": {
+    "zh": "阿尔斯兰",
+    "zh-TW": "阿爾斯蘭",
+    "ja": "アルスラン",
+    "ko": "아르슬란",
+    "ar": "أرسلان"
+   }
+  }
+ ],
+ "La Dynastie du Lotus": [
+  {
+   "nom": "Yulong",
+   "presentation": "Les dragons et la garde impériale : ce qui protège le trône.",
+   "transcriptions": {
+    "zh": "玉龙",
+    "zh-TW": "玉龍",
+    "ja": "玉龍",
+    "ko": "위룽",
+    "ar": "يولونغ"
+   }
+  },
+  {
+   "nom": "Baihe",
+   "presentation": "Les monastères : novices, disciples, moines, maîtres d'armes.",
+   "transcriptions": {
+    "zh": "白鹤",
+    "zh-TW": "白鶴",
+    "ja": "白鶴",
+    "ko": "바이허",
+    "ar": "بايهي"
+   }
+  },
+  {
+   "nom": "Tianheng",
+   "presentation": "L'état-major : généraux, stratèges, conseillers, cavalerie.",
+   "transcriptions": {
+    "zh": "天衡",
+    "zh-TW": "天衡",
+    "ja": "天衡",
+    "ko": "톈헝",
+    "ar": "تيانهنغ"
+   }
+  },
+  {
+   "nom": "Moyun",
+   "presentation": "Les lettrés : calligraphes, copistes, archivistes, cartographes.",
+   "transcriptions": {
+    "zh": "墨云",
+    "zh-TW": "墨雲",
+    "ja": "墨雲",
+    "ko": "모윈",
+    "ar": "مويون"
+   }
+  },
+  {
+   "nom": "Jinfeng",
+   "presentation": "La cour et ses emblèmes : phénix, bannières, porte-étendards.",
+   "transcriptions": {
+    "zh": "金凤",
+    "zh-TW": "金鳳",
+    "ja": "金鳳",
+    "ko": "진펑",
+    "ar": "جينفنغ"
+   }
+  },
+  {
+   "nom": "Qinglian",
+   "presentation": "Le sacré : prêtresses, esprits, qilins.",
+   "transcriptions": {
+    "zh": "青莲",
+    "zh-TW": "青蓮",
+    "ja": "青蓮",
+    "ko": "칭롄",
+    "ar": "تشينغليان"
+   }
+  },
+  {
+   "nom": "Hanyue",
+   "presentation": "Les routes : éclaireurs, pisteurs, relais de poste, duellistes.",
+   "transcriptions": {
+    "zh": "寒月",
+    "zh-TW": "寒月",
+    "ja": "寒月",
+    "ko": "한웨",
+    "ar": "هانيوي"
+   }
+  },
+  {
+   "nom": "Zhulin",
+   "presentation": "La troupe : conscrits, lanciers, fantassins, bêtes de guerre.",
+   "transcriptions": {
+    "zh": "竹林",
+    "zh-TW": "竹林",
+    "ja": "竹林",
+    "ko": "주린",
+    "ar": "تشولين"
+   }
+  },
+  {
+   "nom": "Yuxi",
+   "presentation": "L'administration : ministres, chanceliers, ambassadeurs, messagers officiels.",
+   "transcriptions": {
+    "zh": "玉玺",
+    "zh-TW": "玉璽",
+    "ja": "玉璽",
+    "ko": "위시",
+    "ar": "يوشي"
+   }
+  },
+  {
+   "nom": "Tiesuan",
+   "presentation": "Les arsenaux : arbalétriers, alchimistes, intendance.",
+   "transcriptions": {
+    "zh": "铁算",
+    "zh-TW": "鐵算",
+    "ja": "鉄算",
+    "ko": "톄쏸",
+    "ar": "تييسوان"
+   }
+  }
+ ],
+ "Les Lames de l'Ombre": [
+  {
+   "nom": "Kagehara",
+   "presentation": "Les assassins et maîtres des ombres, tueurs attitrés de la faction",
+   "transcriptions": {
+    "zh": "影原",
+    "zh-TW": "影原",
+    "ja": "影原",
+    "ko": "카게하라",
+    "ar": "كاغيهارا"
+   }
+  },
+  {
+   "nom": "Shirasagi",
+   "presentation": "L'armée régulière : éclaireurs, archers, officiers et shōgun sous la bannière du héron blanc",
+   "transcriptions": {
+    "zh": "白鹭",
+    "zh-TW": "白鷺",
+    "ja": "白鷺",
+    "ko": "시라사기",
+    "ar": "شيراساغي"
+   }
+  },
+  {
+   "nom": "Onibi",
+   "presentation": "Les ninjas de la fumée et du feu : illusions, leurres, pièges et sabotages",
+   "transcriptions": {
+    "zh": "鬼火",
+    "zh-TW": "鬼火",
+    "ja": "鬼火",
+    "ko": "오니비",
+    "ar": "أونيبي"
+   }
+  },
+  {
+   "nom": "Yoizuki",
+   "presentation": "Le clergé de la lune : moines, prêtresses et gardiennes de sanctuaire",
+   "transcriptions": {
+    "zh": "宵月",
+    "zh-TW": "宵月",
+    "ja": "宵月",
+    "ko": "요이즈키",
+    "ar": "يويزوكي"
+   }
+  },
+  {
+   "nom": "Tsukikage",
+   "presentation": "Les kunoichi : danseuses, espionnes et empoisonneuses",
+   "transcriptions": {
+    "zh": "月影",
+    "zh-TW": "月影",
+    "ja": "月影",
+    "ko": "츠키카게",
+    "ar": "تسوكيكاغي"
+   }
+  },
+  {
+   "nom": "Akatsuji",
+   "presentation": "Les rōnin, recrues et pillards ralliés au carrefour rouge",
+   "transcriptions": {
+    "zh": "赤辻",
+    "zh-TW": "赤辻",
+    "ja": "赤辻",
+    "ko": "아카츠지",
+    "ar": "أكاتسوجي"
+   }
+  },
+  {
+   "nom": "Fuyuzakura",
+   "presentation": "La cour et la noblesse : intendance, archives, sceaux et intrigues",
+   "transcriptions": {
+    "zh": "冬樱",
+    "zh-TW": "冬櫻",
+    "ja": "冬桜",
+    "ko": "후유자쿠라",
+    "ar": "فويوزاكورا"
+   }
+  },
+  {
+   "nom": "Kurogane",
+   "presentation": "Les défenseurs de la forteresse de fer noir : gardes, seigneurs de guerre et oni",
+   "transcriptions": {
+    "zh": "黑金",
+    "zh-TW": "黑金",
+    "ja": "鉄",
+    "ko": "쿠로가네",
+    "ar": "كوروغاني"
+   }
+  },
+  {
+   "nom": "Hayasegawa",
+   "presentation": "L'école de sabre : samouraïs, duellistes et maîtres du iaijutsu",
+   "transcriptions": {
+    "zh": "早濑川",
+    "zh-TW": "早瀨川",
+    "ja": "早瀬川",
+    "ko": "하야세가와",
+    "ar": "هاياسيغاوا"
+   }
+  },
+  {
+   "nom": "Kirimori",
+   "presentation": "Les tengu et guetteurs de la forêt des brumes",
+   "transcriptions": {
+    "zh": "雾森",
+    "zh-TW": "霧森",
+    "ja": "霧森",
+    "ko": "키리모리",
+    "ar": "كيريموري"
+   }
+  }
+ ],
+ "Les Défenseurs d'Ivoire": [
+  {
+   "nom": "Airavarman",
+   "presentation": "La maison royale : souverains, protecteurs de la cour et grands officiers du trône.",
+   "transcriptions": {
+    "zh": "艾拉瓦曼",
+    "zh-TW": "艾拉瓦曼",
+    "ja": "アイラヴァルマン",
+    "ko": "아이라바르만",
+    "ar": "أيرافارمان"
+   }
+  },
+  {
+   "nom": "Gajendra",
+   "presentation": "Les éléphants de guerre, leurs cornacs et les rois qui les montent.",
+   "transcriptions": {
+    "zh": "伽金德拉",
+    "zh-TW": "伽金德拉",
+    "ja": "ガジェンドラ",
+    "ko": "가젠드라",
+    "ar": "غاجيندرا"
+   }
+  },
+  {
+   "nom": "Vajrapura",
+   "presentation": "Les troupes de choc, dures comme le diamant : champions, lutteurs, sapeurs et vétérans.",
+   "transcriptions": {
+    "zh": "瓦杰拉普拉",
+    "zh-TW": "瓦杰拉普拉",
+    "ja": "ヴァジュラプラ",
+    "ko": "바즈라푸라",
+    "ar": "فاجراپورا"
+   }
+  },
+  {
+   "nom": "Damrei",
+   "presentation": "Le petit peuple des quais et des routes : porteurs, marchands, gardiens de quartier et bêtes de trait.",
+   "transcriptions": {
+    "zh": "丹雷",
+    "zh-TW": "丹雷",
+    "ja": "ダムレイ",
+    "ko": "담레이",
+    "ar": "دامراي"
+   }
+  },
+  {
+   "nom": "Neakta",
+   "presentation": "Les nâgas des bassins : gardiennes, guerriers et noblesse des eaux.",
+   "transcriptions": {
+    "zh": "涅克塔",
+    "zh-TW": "涅克塔",
+    "ja": "ネアクタ",
+    "ko": "네아크타",
+    "ar": "نياكتا"
+   }
+  },
+  {
+   "nom": "Mahendra",
+   "presentation": "Le clergé de la montagne sacrée : officiants, moines et oracles.",
+   "transcriptions": {
+    "zh": "马亨德拉",
+    "zh-TW": "馬亨德拉",
+    "ja": "マヘンドラ",
+    "ko": "마헨드라",
+    "ar": "ماهيندرا"
+   }
+  },
+  {
+   "nom": "Dantapura",
+   "presentation": "Les gardiens de la relique d’ivoire : médecins, soigneuses et veilleurs des morts.",
+   "transcriptions": {
+    "zh": "丹塔普拉",
+    "zh-TW": "丹塔普拉",
+    "ja": "ダンタプラ",
+    "ko": "단타푸라",
+    "ar": "دانتابورا"
+   }
+  },
+  {
+   "nom": "Lohapura",
+   "presentation": "La cité du fer : porteurs de boucliers, armures lourdes et leur commandement.",
+   "transcriptions": {
+    "zh": "洛哈普拉",
+    "zh-TW": "洛哈普拉",
+    "ja": "ロハプラ",
+    "ko": "로하푸라",
+    "ar": "لوهابورا"
+   }
+  },
+  {
+   "nom": "Prasat",
+   "presentation": "Les temples-tours : bâtisseurs, gardes du sanctuaire et statues animées.",
+   "transcriptions": {
+    "zh": "普拉萨特",
+    "zh-TW": "普拉薩特",
+    "ja": "プラサット",
+    "ko": "프라삿",
+    "ar": "براسات"
+   }
+  },
+  {
+   "nom": "Kampheng",
+   "presentation": "L’armée des remparts et des digues : guetteurs, lanciers, archères et capitaines.",
+   "transcriptions": {
+    "zh": "甘烹",
+    "zh-TW": "甘烹",
+    "ja": "カンペン",
+    "ko": "캄펭",
+    "ar": "كامبنغ"
+   }
+  }
+ ],
+ "Les Enfants du Soleil": [
+  {
+   "nom": "Kuntur",
+   "presentation": "Le condor : éclaireurs, guetteurs et archers des hauteurs",
+   "transcriptions": {
+    "zh": "昆图尔",
+    "zh-TW": "昆圖爾",
+    "ja": "クントゥル",
+    "ko": "쿤투르",
+    "ar": "كونتور"
+   }
+  },
+  {
+   "nom": "Amaru",
+   "presentation": "Le serpent : sorciers, sacrificateurs et guerriers d’obsidienne",
+   "transcriptions": {
+    "zh": "阿马鲁",
+    "zh-TW": "阿馬魯",
+    "ja": "アマル",
+    "ko": "아마루",
+    "ar": "أمارو"
+   }
+  },
+  {
+   "nom": "Quilla",
+   "presentation": "La lune : pleureurs, passeurs d’âmes et combattants de la nuit",
+   "transcriptions": {
+    "zh": "基利亚",
+    "zh-TW": "基利亞",
+    "ja": "キージャ",
+    "ko": "키야",
+    "ar": "كيّا"
+   }
+  },
+  {
+   "nom": "Chaska",
+   "presentation": "L’étoile : astronomes, devins et gardiens des quipus",
+   "transcriptions": {
+    "zh": "恰斯卡",
+    "zh-TW": "恰斯卡",
+    "ja": "チャスカ",
+    "ko": "차스카",
+    "ar": "تشاسكا"
+   }
+  },
+  {
+   "nom": "Wayra",
+   "presentation": "Le vent : sonneurs, hérauts, herboristes et caravaniers des plateaux",
+   "transcriptions": {
+    "zh": "瓦伊拉",
+    "zh-TW": "瓦伊拉",
+    "ja": "ワイラ",
+    "ko": "와이라",
+    "ar": "وايرا"
+   }
+  },
+  {
+   "nom": "Inti",
+   "presentation": "Le soleil : noblesse, clergé solaire et maîtres du feu sacré",
+   "transcriptions": {
+    "zh": "因蒂",
+    "zh-TW": "因蒂",
+    "ja": "インティ",
+    "ko": "인티",
+    "ar": "إنتي"
+   }
+  },
+  {
+   "nom": "Uturunku",
+   "presentation": "Le jaguar : chasseurs, pisteurs et dresseurs de la jungle",
+   "transcriptions": {
+    "zh": "乌图伦库",
+    "zh-TW": "烏圖倫庫",
+    "ja": "ウトゥルンク",
+    "ko": "우투룬쿠",
+    "ar": "أوتورونكو"
+   }
+  },
+  {
+   "nom": "Sinchi",
+   "presentation": "Le chef de guerre : guerrières d’élite, cheffes et recruteuses",
+   "transcriptions": {
+    "zh": "辛奇",
+    "zh-TW": "辛奇",
+    "ja": "シンチ",
+    "ko": "신치",
+    "ar": "سينتشي"
+   }
+  },
+  {
+   "nom": "Illapa",
+   "presentation": "La foudre et les momies royales : embaumeurs, fossoyeurs et nécromanciens",
+   "transcriptions": {
+    "zh": "伊利亚帕",
+    "zh-TW": "伊利亞帕",
+    "ja": "イリャパ",
+    "ko": "일랴파",
+    "ar": "إيلابا"
+   }
+  },
+  {
+   "nom": "Pukara",
+   "presentation": "La forteresse : gardes, recrues et protectrices des remparts et des temples",
+   "transcriptions": {
+    "zh": "普卡拉",
+    "zh-TW": "普卡拉",
+    "ja": "プカラ",
+    "ko": "푸카라",
+    "ar": "بوكارا"
+   }
+  }
+ ],
+ "Les Seigneurs des Dunes": [
+  {
+   "nom": "Amanar",
+   "presentation": "Les guides de la constellation : éclaireurs, cartographes, courriers, fauconniers et chasseurs de piste.",
+   "transcriptions": {
+    "zh": "阿马纳尔",
+    "zh-TW": "阿馬納爾",
+    "ja": "アマナル",
+    "ko": "아마나르",
+    "ar": "أمانار"
+   }
+  },
+  {
+   "nom": "Azalaï",
+   "presentation": "Les gens de la grande caravane du sel : marchands au long cours, convoyeurs et maîtres-caravaniers.",
+   "transcriptions": {
+    "zh": "阿扎莱",
+    "zh-TW": "阿紮萊",
+    "ja": "アザライ",
+    "ko": "아잘라이",
+    "ar": "أزلاي"
+   }
+  },
+  {
+   "nom": "Assouf",
+   "presentation": "Les solitaires du désert : exilés, vétérans déchus et mercenaires sans patrie.",
+   "transcriptions": {
+    "zh": "阿苏夫",
+    "zh-TW": "阿蘇夫",
+    "ja": "アッスーフ",
+    "ko": "아수프",
+    "ar": "أسوف"
+   }
+  },
+  {
+   "nom": "Aman",
+   "presentation": "Le peuple de l'eau et des oasis : puits, jarres, jaugeage et petits marchés.",
+   "transcriptions": {
+    "zh": "阿曼",
+    "zh-TW": "阿曼",
+    "ja": "アマン",
+    "ko": "아만",
+    "ar": "أمان"
+   }
+  },
+  {
+   "nom": "Ténéré",
+   "presentation": "Les pillards du grand vide : bandits, voleurs de caravanes et pilleurs de tombes.",
+   "transcriptions": {
+    "zh": "泰内雷",
+    "zh-TW": "泰內雷",
+    "ja": "テネレ",
+    "ko": "테네레",
+    "ar": "تينيري"
+   }
+  },
+  {
+   "nom": "Itran",
+   "presentation": "La cour des étoiles : cheikhs, princes, hérauts, intendants et dévots.",
+   "transcriptions": {
+    "zh": "伊特兰",
+    "zh-TW": "伊特蘭",
+    "ja": "イトラン",
+    "ko": "이트랑",
+    "ar": "إيتران"
+   }
+  },
+  {
+   "nom": "Imzad",
+   "presentation": "Les gardiens du chant et du deuil : pleureuses, fossoyeurs, doyens et confréries funéraires.",
+   "transcriptions": {
+    "zh": "伊姆扎德",
+    "zh-TW": "伊姆扎德",
+    "ja": "イムザド",
+    "ko": "임자드",
+    "ar": "إمزاد"
+   }
+  },
+  {
+   "nom": "Takouba",
+   "presentation": "La caste de l'épée : forgerons, fondeuses, lames et troupes de guerre.",
+   "transcriptions": {
+    "zh": "塔库巴",
+    "zh-TW": "塔庫巴",
+    "ja": "タクーバ",
+    "ko": "타쿠바",
+    "ar": "تاكوبا"
+   }
+  },
+  {
+   "nom": "Tilelli",
+   "presentation": "Les insoumis de l'ombre : contrebandiers, receleurs, coupe-bourses et combattants invisibles.",
+   "transcriptions": {
+    "zh": "蒂莱利",
+    "zh-TW": "蒂萊利",
+    "ja": "ティレリ",
+    "ko": "틸렐리",
+    "ar": "تيليلي"
+   }
+  },
+  {
+   "nom": "Adrar",
+   "presentation": "Les maîtres de la montagne aux coffres : banquiers, trésoriers, péagers et leurs frondeurs.",
+   "transcriptions": {
+    "zh": "阿德拉尔",
+    "zh-TW": "阿德拉爾",
+    "ja": "アドラル",
+    "ko": "아드라르",
+    "ar": "أدرار"
+   }
+  }
+ ],
+ "Le Royaume des Masques": [
+  {
+   "nom": "Ekun",
+   "presentation": "Les danseurs masqués et guerriers-léopards, qui portent les masques rituels.",
+   "transcriptions": {
+    "zh": "埃昆",
+    "zh-TW": "埃昆",
+    "ja": "エクン",
+    "ko": "에쿤",
+    "ar": "إيكون"
+   }
+  },
+  {
+   "nom": "Kiniun",
+   "presentation": "La cour royale du lion : hérauts, dignitaires et porte-parole du trône.",
+   "transcriptions": {
+    "zh": "基尼温",
+    "zh-TW": "基尼溫",
+    "ja": "キニウン",
+    "ko": "키니운",
+    "ar": "كينيون"
+   }
+  },
+  {
+   "nom": "Imole",
+   "presentation": "Le clergé de la lumière, gardien des offrandes et des feux sacrés.",
+   "transcriptions": {
+    "zh": "伊莫莱",
+    "zh-TW": "伊莫萊",
+    "ja": "イモレ",
+    "ko": "이몰레",
+    "ar": "إيمولي"
+   }
+  },
+  {
+   "nom": "Okuta",
+   "presentation": "Les gardes de pierre, sentinelles des murailles et des frontières.",
+   "transcriptions": {
+    "zh": "奥库塔",
+    "zh-TW": "奧庫塔",
+    "ja": "オクタ",
+    "ko": "오쿠타",
+    "ar": "أوكوتا"
+   }
+  },
+  {
+   "nom": "Osupa",
+   "presentation": "Les tisseuses et parurières de la lune, liées à l'ombre et aux perles.",
+   "transcriptions": {
+    "zh": "奥苏帕",
+    "zh-TW": "奧蘇帕",
+    "ja": "オスパ",
+    "ko": "오수파",
+    "ar": "أوسوبا"
+   }
+  },
+  {
+   "nom": "Irawo",
+   "presentation": "Les devins qui lisent les étoiles et les cauris.",
+   "transcriptions": {
+    "zh": "伊拉沃",
+    "zh-TW": "伊拉沃",
+    "ja": "イラウォ",
+    "ko": "이라워",
+    "ar": "إيراو"
+   }
+  },
+  {
+   "nom": "Iroko",
+   "presentation": "Les gardiens de l'arbre sacré, des tambours et du culte des ancêtres.",
+   "transcriptions": {
+    "zh": "伊罗科",
+    "zh-TW": "伊羅科",
+    "ja": "イロコ",
+    "ko": "이로코",
+    "ar": "إيروكو"
+   }
+  },
+  {
+   "nom": "Afefe",
+   "presentation": "Les messagers et éclaireurs du vent, rapides et insaisissables.",
+   "transcriptions": {
+    "zh": "阿费费",
+    "zh-TW": "阿費費",
+    "ja": "アフェフェ",
+    "ko": "아페페",
+    "ar": "أفيفي"
+   }
+  },
+  {
+   "nom": "Ogbon",
+   "presentation": "Les griots et les sages, mémoire vivante du royaume.",
+   "transcriptions": {
+    "zh": "奥格本",
+    "zh-TW": "奧格本",
+    "ja": "オグボン",
+    "ko": "오그본",
+    "ar": "أوغبون"
+   }
+  },
+  {
+   "nom": "Akoni",
+   "presentation": "Les champions et colosses, héros des assauts en première ligne.",
+   "transcriptions": {
+    "zh": "阿科尼",
+    "zh-TW": "阿科尼",
+    "ja": "アコニ",
+    "ko": "아코니",
+    "ar": "أكوني"
+   }
+  }
+ ],
+ "Les Fils du Volcan": [
+  {
+   "nom": "Manō",
+   "presentation": "Le clan du requin : guerriers aux armes serties de dents, champions et ancêtres-requins.",
+   "transcriptions": {
+    "zh": "马诺",
+    "zh-TW": "馬諾",
+    "ja": "マノー",
+    "ko": "마노",
+    "ar": "مانو"
+   }
+  },
+  {
+   "nom": "Hōkū",
+   "presentation": "Le clan de l'étoile : navigateurs, pilotes et guetteurs qui lisent le ciel et les présages.",
+   "transcriptions": {
+    "zh": "霍库",
+    "zh-TW": "霍庫",
+    "ja": "ホークー",
+    "ko": "호쿠",
+    "ar": "هوكو"
+   }
+  },
+  {
+   "nom": "Uila",
+   "presentation": "Le clan de l'éclair : coureurs, veilleurs des feux d'alarme et porte-étendards, chargés des signaux.",
+   "transcriptions": {
+    "zh": "乌伊拉",
+    "zh-TW": "烏伊拉",
+    "ja": "ウイラ",
+    "ko": "우일라",
+    "ar": "أويلا"
+   }
+  },
+  {
+   "nom": "Nalu",
+   "presentation": "Le clan de la vague : pêcheurs, rameurs et créatures des eaux.",
+   "transcriptions": {
+    "zh": "纳卢",
+    "zh-TW": "納盧",
+    "ja": "ナル",
+    "ko": "날루",
+    "ar": "نالو"
+   }
+  },
+  {
+   "nom": "Makani",
+   "presentation": "Le clan du vent : choristes et lignées de chanteurs, gardiens du souffle et des chants sacrés.",
+   "transcriptions": {
+    "zh": "马卡尼",
+    "zh-TW": "馬卡尼",
+    "ja": "マカニ",
+    "ko": "마카니",
+    "ar": "ماكاني"
+   }
+  },
+  {
+   "nom": "Mahina",
+   "presentation": "Le clan de la lune : archivistes, pleureuses et envoûteuses, voués aux morts, à l'ombre et à la mémoire.",
+   "transcriptions": {
+    "zh": "马希纳",
+    "zh-TW": "馬希納",
+    "ja": "マヒナ",
+    "ko": "마히나",
+    "ar": "ماهينا"
+   }
+  },
+  {
+   "nom": "Lehua",
+   "presentation": "Le clan de la fleur rouge : enfants consacrés, danseuses, disciples et vétérans du culte de la floraison.",
+   "transcriptions": {
+    "zh": "莱胡亚",
+    "zh-TW": "萊胡亞",
+    "ja": "レフア",
+    "ko": "레후아",
+    "ar": "ليهوا"
+   }
+  },
+  {
+   "nom": "Hekili",
+   "presentation": "Le clan du tonnerre : tambours, sonneurs de conque et chantres qui mènent les troupes au combat.",
+   "transcriptions": {
+    "zh": "赫基利",
+    "zh-TW": "赫基利",
+    "ja": "ヘキリ",
+    "ko": "헤킬리",
+    "ar": "هيكيلي"
+   }
+  },
+  {
+   "nom": "Kaimana",
+   "presentation": "Le clan du diamant né du feu : forgerons, porteurs de braises et esprits ardents.",
+   "transcriptions": {
+    "zh": "凯马纳",
+    "zh-TW": "凱馬納",
+    "ja": "カイマナ",
+    "ko": "카이마나",
+    "ar": "كايمانا"
+   }
+  },
+  {
+   "nom": "Pōhaku",
+   "presentation": "Le clan de la pierre : arpenteurs, porteurs de boucliers et colosses de basalte, défenseurs du cratère.",
+   "transcriptions": {
+    "zh": "波哈库",
+    "zh-TW": "波哈庫",
+    "ja": "ポーハク",
+    "ko": "포하쿠",
+    "ar": "بوهاكو"
+   }
+  }
+ ],
+ "Les Sylvains": [
+  {
+   "nom": "Leafshade",
+   "presentation": "Les guetteurs et embusqués, maîtres du camouflage et de l’ombre",
+   "transcriptions": {
+    "zh": "里夫沙德",
+    "zh-TW": "里夫沙德",
+    "ja": "リーフシェイド",
+    "ko": "리프셰이드",
+    "ar": "ليفشيد"
+   }
+  },
+  {
+   "nom": "Oakwhisper",
+   "presentation": "Les druides, oracles et anciens qui veillent sur le grand chêne",
+   "transcriptions": {
+    "zh": "奥克维斯珀",
+    "zh-TW": "奧克維斯珀",
+    "ja": "オークウィスパー",
+    "ko": "오크위스퍼",
+    "ar": "أوكويسبر"
+   }
+  },
+  {
+   "nom": "Hawkthorn",
+   "presentation": "Les aigles de chasse et de guerre, avec leurs meneurs",
+   "transcriptions": {
+    "zh": "霍克索恩",
+    "zh-TW": "霍克索恩",
+    "ja": "ホークソーン",
+    "ko": "호크손",
+    "ar": "هوكثورن"
+   }
+  },
+  {
+   "nom": "Briarfletch",
+   "presentation": "Les francs-tireurs aux flèches barbelées de ronce",
+   "transcriptions": {
+    "zh": "布莱尔弗莱奇",
+    "zh-TW": "布萊爾弗萊奇",
+    "ja": "ブライアフレッチ",
+    "ko": "브라이어플레치",
+    "ar": "برايارفليتش"
+   }
+  },
+  {
+   "nom": "Elmrunner",
+   "presentation": "Les éclaireurs, pisteurs et messagers, coureurs des bois",
+   "transcriptions": {
+    "zh": "埃尔姆朗纳",
+    "zh-TW": "埃爾姆朗納",
+    "ja": "エルムランナー",
+    "ko": "엘름러너",
+    "ar": "إلمرنر"
+   }
+  },
+  {
+   "nom": "Willowbow",
+   "presentation": "Les guérisseuses, protectrices et diplomates",
+   "transcriptions": {
+    "zh": "威洛波",
+    "zh-TW": "威洛波",
+    "ja": "ウィローボウ",
+    "ko": "윌로보우",
+    "ar": "ويلوبو"
+   }
+  },
+  {
+   "nom": "Dapplewood",
+   "presentation": "Les combattants de mêlée, de la simple recrue au roi en armure",
+   "transcriptions": {
+    "zh": "达普尔伍德",
+    "zh-TW": "達普爾伍德",
+    "ja": "ダプルウッド",
+    "ko": "대플우드",
+    "ar": "دابلوود"
+   }
+  },
+  {
+   "nom": "Greenveil",
+   "presentation": "Les mages de la brume et des arcanes, et leurs créatures",
+   "transcriptions": {
+    "zh": "格林维尔",
+    "zh-TW": "格林維爾",
+    "ja": "グリーンヴェイル",
+    "ko": "그린베일",
+    "ar": "غرينفيل"
+   }
+  },
+  {
+   "nom": "Yewstring",
+   "presentation": "Les régiments d’archers à l’arc long et leurs maîtres",
+   "transcriptions": {
+    "zh": "尤斯特林",
+    "zh-TW": "尤斯特林",
+    "ja": "ユーストリング",
+    "ko": "유스트링",
+    "ar": "يوسترينغ"
+   }
+  },
+  {
+   "nom": "Wrenwood",
+   "presentation": "Les cavaliers du ciel et les aigles élevés à leurs côtés",
+   "transcriptions": {
+    "zh": "伦伍德",
+    "zh-TW": "倫伍德",
+    "ja": "レンウッド",
+    "ko": "렌우드",
+    "ar": "رينوود"
+   }
+  }
+ ],
+ "Les Elfes de Lumière": [
+  {
+   "nom": "Starhallow",
+   "presentation": "Les oracles, voyantes et gardiennes des sanctuaires stellaires.",
+   "transcriptions": {
+    "zh": "星哈洛",
+    "zh-TW": "星哈洛",
+    "ja": "スターハロウ",
+    "ko": "스타할로우",
+    "ar": "ستارهالو"
+   }
+  },
+  {
+   "nom": "Silverlore",
+   "presentation": "Les archivistes, érudits et archimages des grandes bibliothèques.",
+   "transcriptions": {
+    "zh": "希尔弗洛尔",
+    "zh-TW": "希爾弗洛爾",
+    "ja": "シルバーロア",
+    "ko": "실버로어",
+    "ar": "سيلفرلور"
+   }
+  },
+  {
+   "nom": "Skysonnet",
+   "presentation": "Les chevaucheurs du ciel, hérauts chanteurs, maîtres des vents et dragons.",
+   "transcriptions": {
+    "zh": "斯凯索奈特",
+    "zh-TW": "斯凱索奈特",
+    "ja": "スカイソネット",
+    "ko": "스카이소네트",
+    "ar": "سكاي سونيت"
+   }
+  },
+  {
+   "nom": "Astermere",
+   "presentation": "Les marins de la flotte blanche, cartographes, astronomes et bretteurs d’abordage.",
+   "transcriptions": {
+    "zh": "阿斯特米尔",
+    "zh-TW": "阿斯特米爾",
+    "ja": "アスターミア",
+    "ko": "애스터미어",
+    "ar": "أسترمير"
+   }
+  },
+  {
+   "nom": "Dawnglass",
+   "presentation": "Les messagers et pèlerins de l’aube, gardiens du culte des phénix.",
+   "transcriptions": {
+    "zh": "道恩格拉斯",
+    "zh-TW": "道恩格拉斯",
+    "ja": "ドーングラス",
+    "ko": "던글래스",
+    "ar": "دون غلاس"
+   }
+  },
+  {
+   "nom": "Truegleam",
+   "presentation": "Les archers, tireurs d’élite et gardes des frontières.",
+   "transcriptions": {
+    "zh": "特鲁格利姆",
+    "zh-TW": "特魯格利姆",
+    "ja": "トゥルーグリーム",
+    "ko": "트루글림",
+    "ar": "تروغليم"
+   }
+  },
+  {
+   "nom": "Prismward",
+   "presentation": "Les mages de protection et les défenseurs aux boucliers enchantés.",
+   "transcriptions": {
+    "zh": "普里斯姆沃德",
+    "zh-TW": "普里斯姆沃德",
+    "ja": "プリズムワード",
+    "ko": "프리즘워드",
+    "ar": "بريسموارد"
+   }
+  },
+  {
+   "nom": "Goldenspire",
+   "presentation": "La cour royale, sa noblesse, ses duellistes et la garde du trône.",
+   "transcriptions": {
+    "zh": "戈登斯派尔",
+    "zh-TW": "戈登斯派爾",
+    "ja": "ゴールデンスパイア",
+    "ko": "골든스파이어",
+    "ar": "غولدنسباير"
+   }
+  },
+  {
+   "nom": "Moonscribe",
+   "presentation": "Les scribes de runes, druidesses et veilleurs des cultes de la lune.",
+   "transcriptions": {
+    "zh": "穆恩斯克赖布",
+    "zh-TW": "穆恩斯克萊布",
+    "ja": "ムーンスクライブ",
+    "ko": "문스크라이브",
+    "ar": "مون سكرايب"
+   }
+  },
+  {
+   "nom": "Dawncrest",
+   "presentation": "Les lanciers, cavaliers et officiers de l’armée de ligne.",
+   "transcriptions": {
+    "zh": "道恩克雷斯特",
+    "zh-TW": "道恩克雷斯特",
+    "ja": "ドーンクレスト",
+    "ko": "던크레스트",
+    "ar": "دون كريست"
+   }
+  }
+ ],
+ "La Forêt d'Émeraude": [
+  {
+   "nom": "Petalwing",
+   "presentation": "La chevalerie ailée : fées duellistes, cavalières et gardes du palais.",
+   "transcriptions": {
+    "zh": "佩塔尔温",
+    "zh-TW": "佩塔爾溫",
+    "ja": "ペタルウィング",
+    "ko": "페탈윙",
+    "ar": "بيتالوينغ"
+   }
+  },
+  {
+   "nom": "Foxglove",
+   "presentation": "La guilde des farfadets voleurs, farceurs et receleurs.",
+   "transcriptions": {
+    "zh": "福克斯格洛夫",
+    "zh-TW": "福克斯格洛夫",
+    "ja": "フォックスグローヴ",
+    "ko": "폭스글러브",
+    "ar": "فوكسغلوف"
+   }
+  },
+  {
+   "nom": "Fireflight",
+   "presentation": "Les lucioles et les fées qui éclairent, guident et portent les messages.",
+   "transcriptions": {
+    "zh": "法尔弗莱特",
+    "zh-TW": "法爾弗萊特",
+    "ja": "ファイアフライト",
+    "ko": "파이어플라이트",
+    "ar": "فايرفلايت"
+   }
+  },
+  {
+   "nom": "Dewdrop",
+   "presentation": "Les dryades, gardiennes des arbres nourries de rosée et de sève.",
+   "transcriptions": {
+    "zh": "杜德罗普",
+    "zh-TW": "杜德羅普",
+    "ja": "デュードロップ",
+    "ko": "듀드롭",
+    "ar": "ديودروب"
+   }
+  },
+  {
+   "nom": "Moonthread",
+   "presentation": "Les fileuses, tisseuses et devineresses qui travaillent le fil de lune.",
+   "transcriptions": {
+    "zh": "穆恩斯瑞德",
+    "zh-TW": "穆恩斯瑞德",
+    "ja": "ムーンスレッド",
+    "ko": "문스레드",
+    "ar": "مونثريد"
+   }
+  },
+  {
+   "nom": "Glimmerfen",
+   "presentation": "Le peuple des tertres et des marais : korrigans, pactes, sabotages et malédictions.",
+   "transcriptions": {
+    "zh": "格林默芬",
+    "zh-TW": "格林默芬",
+    "ja": "グリマーフェン",
+    "ko": "글리머펜",
+    "ar": "غليمرفين"
+   }
+  },
+  {
+   "nom": "Honeydust",
+   "presentation": "Les faunes et les gens de la fête : musiciens, danseurs et forains.",
+   "transcriptions": {
+    "zh": "哈尼达斯特",
+    "zh-TW": "哈尼達斯特",
+    "ja": "ハニーダスト",
+    "ko": "허니더스트",
+    "ar": "هانيداست"
+   }
+  },
+  {
+   "nom": "Nightbloom",
+   "presentation": "Les êtres de la nuit : follets, chasseurs nocturnes et adeptes de la magie d'ombre.",
+   "transcriptions": {
+    "zh": "奈特布鲁姆",
+    "zh-TW": "奈特布魯姆",
+    "ja": "ナイトブルーム",
+    "ko": "나이트블룸",
+    "ar": "نايتبلوم"
+   }
+  },
+  {
+   "nom": "Starpollen",
+   "presentation": "Les fées magiciennes, de la novice à l'enchanteresse.",
+   "transcriptions": {
+    "zh": "斯塔波伦",
+    "zh-TW": "斯塔波倫",
+    "ja": "スターポレン",
+    "ko": "스타폴렌",
+    "ar": "ستاربولن"
+   }
+  },
+  {
+   "nom": "Primrose",
+   "presentation": "La cour royale : souveraines, marraines, diplomates et jardinières du palais.",
+   "transcriptions": {
+    "zh": "普里姆罗斯",
+    "zh-TW": "普里姆羅斯",
+    "ja": "プリムローズ",
+    "ko": "프림로즈",
+    "ar": "بريمروز"
+   }
+  }
+ ],
+ "La Combe Verte": [
+  {
+   "nom": "Applecroft",
+   "presentation": "Les vergers : pommiers vivants, vieux arbres fruitiers et leurs protecteurs",
+   "transcriptions": {
+    "zh": "苹果克罗夫特",
+    "zh-TW": "蘋果克羅夫特",
+    "ja": "アップルクロフト",
+    "ko": "애플크로프트",
+    "ar": "أبلكروفت"
+   }
+  },
+  {
+   "nom": "Oldstump",
+   "presentation": "Les colosses du vieux bois : chênes, anciens et géants de la forêt",
+   "transcriptions": {
+    "zh": "奥德斯坦普",
+    "zh-TW": "奧德斯坦普",
+    "ja": "オールドスタンプ",
+    "ko": "올드스텀프",
+    "ar": "أولدستمب"
+   }
+  },
+  {
+   "nom": "Hopsworth",
+   "presentation": "Les brasseurs et la taverne : celliers, houblon, fêtes, contes et souvenirs",
+   "transcriptions": {
+    "zh": "霍普斯沃思",
+    "zh-TW": "霍普斯沃斯",
+    "ja": "ホップスワース",
+    "ko": "홉스워스",
+    "ar": "هوبسورث"
+   }
+  },
+  {
+   "nom": "Crumbleton",
+   "presentation": "La cuisine et le grenier : cuisiniers, matrones, provisions et récoltes",
+   "transcriptions": {
+    "zh": "克朗布尔顿",
+    "zh-TW": "克朗布爾頓",
+    "ja": "クランブルトン",
+    "ko": "크럼블턴",
+    "ar": "كرامبلتون"
+   }
+  },
+  {
+   "nom": "Honeycroft",
+   "presentation": "Les ruches et les remèdes : apiculteurs, jardins, plantes, racines et guérison",
+   "transcriptions": {
+    "zh": "哈尼克罗夫特",
+    "zh-TW": "哈尼克羅夫特",
+    "ja": "ハニークロフト",
+    "ko": "허니크로프트",
+    "ar": "هانيكروفت"
+   }
+  },
+  {
+   "nom": "Berrydown",
+   "presentation": "Les haies et les baies : cueilleurs, jardiniers, aubépines et arbres épineux",
+   "transcriptions": {
+    "zh": "贝里道恩",
+    "zh-TW": "貝里道恩",
+    "ja": "ベリーダウン",
+    "ko": "베리다운",
+    "ar": "بيريداون"
+   }
+  },
+  {
+   "nom": "Cloverdell",
+   "presentation": "Les chemins : éclaireurs, messagers, vigies et cartographes",
+   "transcriptions": {
+    "zh": "克洛弗德尔",
+    "zh-TW": "克洛弗戴爾",
+    "ja": "クローバーデル",
+    "ko": "클로버델",
+    "ar": "كلوفرديل"
+   }
+  },
+  {
+   "nom": "Meadowby",
+   "presentation": "Les prés et les bosquets : bergers, saules, jeunes arbres et bois en marche",
+   "transcriptions": {
+    "zh": "米多比",
+    "zh-TW": "米多比",
+    "ja": "メドウビー",
+    "ko": "메도비",
+    "ar": "ميدوبي"
+   }
+  },
+  {
+   "nom": "Ryecombe",
+   "presentation": "La milice des champs : frondeurs, porte-fourches, guetteurs et patrouilles",
+   "transcriptions": {
+    "zh": "莱科姆",
+    "zh-TW": "萊科姆",
+    "ja": "ライクーム",
+    "ko": "라이쿰",
+    "ar": "رايكوم"
+   }
+  },
+  {
+   "nom": "Kettleby",
+   "presentation": "Le foyer et le bourg : gardes, portiers, conseillers et notables",
+   "transcriptions": {
+    "zh": "凯特尔比",
+    "zh-TW": "凱特爾比",
+    "ja": "ケトルビー",
+    "ko": "케틀비",
+    "ar": "كيتلبي"
+   }
+  }
+ ],
+ "Les Mille Tunnels": [
+  {
+   "nom": "Granitebeard",
+   "presentation": "La garde d'élite du trône et du trésor royal, menée par un vieux lignage de patriarches.",
+   "transcriptions": {
+    "zh": "格拉尼特比尔德",
+    "zh-TW": "格拉尼特比爾德",
+    "ja": "グラニートビアード",
+    "ko": "그래나이트비어드",
+    "ar": "غرانيتبيرد"
+   }
+  },
+  {
+   "nom": "Keystone",
+   "presentation": "Les bâtisseurs de la clef de voûte : géomètres, sculpteurs et graveurs de runes.",
+   "transcriptions": {
+    "zh": "基斯通",
+    "zh-TW": "基斯通",
+    "ja": "キーストーン",
+    "ko": "키스톤",
+    "ar": "كيستون"
+   }
+  },
+  {
+   "nom": "Sevenlocks",
+   "presentation": "Les serruriers, trésoriers et gardiens de coffres.",
+   "transcriptions": {
+    "zh": "塞文洛克斯",
+    "zh-TW": "塞文洛克斯",
+    "ja": "セブンロックス",
+    "ko": "세븐록스",
+    "ar": "سيفنلوكس"
+   }
+  },
+  {
+   "nom": "Deepcolumn",
+   "presentation": "Les mineurs de fond : piqueurs, sapeurs et prospecteurs.",
+   "transcriptions": {
+    "zh": "迪普科勒姆",
+    "zh-TW": "迪普科勒姆",
+    "ja": "ディープコラム",
+    "ko": "딥칼럼",
+    "ar": "ديبكولم"
+   }
+  },
+  {
+   "nom": "Cragwarden",
+   "presentation": "Les éclaireurs, vigies, guides et cartographes.",
+   "transcriptions": {
+    "zh": "克拉格沃登",
+    "zh-TW": "克拉格沃登",
+    "ja": "クラッグウォーデン",
+    "ko": "크래그워든",
+    "ar": "كراغواردن"
+   }
+  },
+  {
+   "nom": "Doorward",
+   "presentation": "Les portiers et soldats qui défendent les portes et les galeries.",
+   "transcriptions": {
+    "zh": "多尔沃德",
+    "zh-TW": "多爾沃德",
+    "ja": "ドアワード",
+    "ko": "도어워드",
+    "ar": "دورورد"
+   }
+  },
+  {
+   "nom": "Highlintel",
+   "presentation": "La haute administration : intendants, juges, archivistes et chanceliers.",
+   "transcriptions": {
+    "zh": "海林特尔",
+    "zh-TW": "海林特爾",
+    "ja": "ハイリンテル",
+    "ko": "하이린텔",
+    "ar": "هايلينتل"
+   }
+  },
+  {
+   "nom": "Greyanvil",
+   "presentation": "Les forgerons, ingénieurs et chefs d'atelier, maîtres des treuils et des machines.",
+   "transcriptions": {
+    "zh": "格雷安维尔",
+    "zh-TW": "格雷安維爾",
+    "ja": "グレイアンヴィル",
+    "ko": "그레이앤빌",
+    "ar": "غريه أنفيل"
+   }
+  },
+  {
+   "nom": "Oldbasalt",
+   "presentation": "Les anciens et les veilleurs, gardiens des lanternes et des traditions.",
+   "transcriptions": {
+    "zh": "奥德巴萨尔特",
+    "zh-TW": "奧德巴薩爾特",
+    "ja": "オールドバソルト",
+    "ko": "올드바솔트",
+    "ar": "أولدبازالت"
+   }
+  },
+  {
+   "nom": "Shutgate",
+   "presentation": "Les convoyeurs, magasiniers et secouristes, qui referment les portes derrière les derniers rentrés.",
+   "transcriptions": {
+    "zh": "沙特盖特",
+    "zh-TW": "沙特蓋特",
+    "ja": "シャットゲート",
+    "ko": "셧게이트",
+    "ar": "شاتغيت"
+   }
+  }
+ ],
+ "La Forge Ardente": [
+  {
+   "nom": "Emberbeard",
+   "presentation": "Le clergé du feu sacré : prêtresses, messagers et porteurs de braises.",
+   "transcriptions": {
+    "zh": "恩伯比尔德",
+    "zh-TW": "恩伯比爾德",
+    "ja": "エンバービアード",
+    "ko": "엠버비어드",
+    "ar": "إمبربيرد"
+   }
+  },
+  {
+   "nom": "Redhammer",
+   "presentation": "Les guerriers d'assaut et champions qui combattent au marteau.",
+   "transcriptions": {
+    "zh": "雷德哈默",
+    "zh-TW": "雷德哈默",
+    "ja": "レッドハマー",
+    "ko": "레드해머",
+    "ar": "ريدهامر"
+   }
+  },
+  {
+   "nom": "Moltenhand",
+   "presentation": "Les fondeurs et les golems et colosses sortis de leurs moules.",
+   "transcriptions": {
+    "zh": "莫尔滕汉德",
+    "zh-TW": "莫爾滕漢德",
+    "ja": "モルテンハンド",
+    "ko": "몰튼핸드",
+    "ar": "مولتنهاند"
+   }
+  },
+  {
+   "nom": "Quenchsteel",
+   "presentation": "Les armuriers de l'acier trempé et l'infanterie lourde qu'ils équipent.",
+   "transcriptions": {
+    "zh": "奎奇斯蒂尔",
+    "zh-TW": "奎奇斯蒂爾",
+    "ja": "クウェンチスティール",
+    "ko": "퀜치스틸",
+    "ar": "كوينتشستيل"
+   }
+  },
+  {
+   "nom": "Bellowsmoke",
+   "presentation": "Les mineurs, souffleurs et éclaireurs des galeries enfumées.",
+   "transcriptions": {
+    "zh": "贝洛斯莫克",
+    "zh-TW": "貝洛斯莫克",
+    "ja": "ベロウスモーク",
+    "ko": "벨로스모크",
+    "ar": "بيلوسموك"
+   }
+  },
+  {
+   "nom": "Sparkfury",
+   "presentation": "Les tireurs, sapeurs et artilleurs, avec leurs engins de siège.",
+   "transcriptions": {
+    "zh": "斯帕克弗里",
+    "zh-TW": "斯帕克弗里",
+    "ja": "スパークフューリー",
+    "ko": "스파크퓨리",
+    "ar": "سباركفيوري"
+   }
+  },
+  {
+   "nom": "Goldcrucible",
+   "presentation": "La cour royale, son trésor, ses intendants et ses prospecteurs.",
+   "transcriptions": {
+    "zh": "戈尔德克鲁西布尔",
+    "zh-TW": "戈爾德克魯西布爾",
+    "ja": "ゴールドクルーシブル",
+    "ko": "골드크루서블",
+    "ar": "غولدكروسيبل"
+   }
+  },
+  {
+   "nom": "Copperflame",
+   "presentation": "Les graveurs, chantres et seigneurs des runes.",
+   "transcriptions": {
+    "zh": "科珀弗莱姆",
+    "zh-TW": "科珀弗萊姆",
+    "ja": "コッパーフレイム",
+    "ko": "코퍼플레임",
+    "ar": "كوبرفليم"
+   }
+  },
+  {
+   "nom": "Hearthiron",
+   "presentation": "La garnison du foyer : remparts, portes et vie de la citadelle.",
+   "transcriptions": {
+    "zh": "哈斯艾恩",
+    "zh-TW": "哈斯艾恩",
+    "ja": "ハースアイアン",
+    "ko": "하스아이언",
+    "ar": "هيرثآيرن"
+   }
+  },
+  {
+   "nom": "Blazeanvil",
+   "presentation": "Les forgerons de la grande forge, de l'apprenti au haut maître, et leurs gardes.",
+   "transcriptions": {
+    "zh": "布莱兹安维尔",
+    "zh-TW": "布萊茲安維爾",
+    "ja": "ブレイズアンヴィル",
+    "ko": "블레이즈앤빌",
+    "ar": "بليزأنفيل"
+   }
+  }
+ ],
+ "Les Inventeurs du Sous-Monde": [
+  {
+   "nom": "Tickwell",
+   "presentation": "Les horlogers : cadrans, cadence des ateliers et grands automates à mouvement d'horlogerie",
+   "transcriptions": {
+    "zh": "蒂克威尔",
+    "zh-TW": "蒂克威爾",
+    "ja": "ティックウェル",
+    "ko": "틱웰",
+    "ar": "تيكويل"
+   }
+  },
+  {
+   "nom": "Pendlewick",
+   "presentation": "Les lampistes et chimistes : mèches, vapeurs, brumes, réactifs et plantes luminescentes",
+   "transcriptions": {
+    "zh": "彭德尔威克",
+    "zh-TW": "彭德爾威克",
+    "ja": "ペンドルウィック",
+    "ko": "펜들윅",
+    "ar": "بندلويك"
+   }
+  },
+  {
+   "nom": "Brasscompass",
+   "presentation": "Les explorateurs du sous-sol : éclaireurs, arpenteurs, prospecteurs et engins de forage",
+   "transcriptions": {
+    "zh": "布拉斯康帕斯",
+    "zh-TW": "布拉斯康帕斯",
+    "ja": "ブラスコンパス",
+    "ko": "브래스컴퍼스",
+    "ar": "براسكومباس"
+   }
+  },
+  {
+   "nom": "Steamwright",
+   "presentation": "Les gens de la vapeur : chaudières, réacteurs, graisseurs et lourds prototypes",
+   "transcriptions": {
+    "zh": "斯蒂姆赖特",
+    "zh-TW": "斯蒂姆萊特",
+    "ja": "スチームライト",
+    "ko": "스팀라이트",
+    "ar": "ستيمرايت"
+   }
+  },
+  {
+   "nom": "Finetooth",
+   "presentation": "Les petites mains du rouage : ajusteurs, monteurs, bricoleurs et récupérateurs",
+   "transcriptions": {
+    "zh": "法恩图斯",
+    "zh-TW": "法恩圖斯",
+    "ja": "ファインツース",
+    "ko": "파인투스",
+    "ar": "فاينتوث"
+   }
+  },
+  {
+   "nom": "Silverspanner",
+   "presentation": "Les bâtisseurs et patrons d'atelier : riveteurs, contremaîtres, architectes et régisseurs",
+   "transcriptions": {
+    "zh": "希尔弗斯潘纳",
+    "zh-TW": "希爾弗斯潘納",
+    "ja": "シルバースパナー",
+    "ko": "실버스패너",
+    "ar": "سيلفرسبانر"
+   }
+  },
+  {
+   "nom": "Quillgear",
+   "presentation": "Les gens de plume : commis, greffiers, archivistes, brevets, plans et catalogues",
+   "transcriptions": {
+    "zh": "奎尔吉尔",
+    "zh-TW": "奎爾吉爾",
+    "ja": "クイルギア",
+    "ko": "퀼기어",
+    "ar": "كويلغير"
+   }
+  },
+  {
+   "nom": "Copperwick",
+   "presentation": "Les électriciens : voltomanciens, bobines, moteurs et créatures sous tension",
+   "transcriptions": {
+    "zh": "科珀威克",
+    "zh-TW": "科珀威克",
+    "ja": "コッパーウィック",
+    "ko": "코퍼윅",
+    "ar": "كوبرويك"
+   }
+  },
+  {
+   "nom": "Lenswright",
+   "presentation": "Les opticiens et tireurs : lentilles de visée, artillerie et machines de tir",
+   "transcriptions": {
+    "zh": "伦斯赖特",
+    "zh-TW": "倫斯萊特",
+    "ja": "レンズライト",
+    "ko": "렌즈라이트",
+    "ar": "لينزرايت"
+   }
+  },
+  {
+   "nom": "Leverly",
+   "presentation": "La troupe mécanisée : soldats, pilotes, sentinelles et forteresses mobiles à leviers",
+   "transcriptions": {
+    "zh": "利弗利",
+    "zh-TW": "利弗利",
+    "ja": "レバーリー",
+    "ko": "레벌리",
+    "ar": "ليفرلي"
+   }
+  }
+ ],
+ "Les Premiers Géants": [
+  {
+   "nom": "Skybearer",
+   "presentation": "Les porteurs : porte-étendards, porte-boucliers, sonneurs et géants qui soulèvent les montagnes",
+   "transcriptions": {
+    "zh": "斯凯贝尔",
+    "zh-TW": "斯凱貝爾",
+    "ja": "スカイベアラー",
+    "ko": "스카이베어러",
+    "ar": "سكاي بيرر"
+   }
+  },
+  {
+   "nom": "Thundertread",
+   "presentation": "Les mammouths, leurs dresseurs et leurs guides, et les géants au pas lourd",
+   "transcriptions": {
+    "zh": "桑德特雷德",
+    "zh-TW": "桑德崔德",
+    "ja": "サンダートレッド",
+    "ko": "썬더트레드",
+    "ar": "ثندرتريد"
+   }
+  },
+  {
+   "nom": "Cloudbrow",
+   "presentation": "Les devins, oracles, bergers et errants des brumes",
+   "transcriptions": {
+    "zh": "克劳德布劳",
+    "zh-TW": "克勞德布勞",
+    "ja": "クラウドブロウ",
+    "ko": "클라우드브로우",
+    "ar": "كلاودبراو"
+   }
+  },
+  {
+   "nom": "Elderstone",
+   "presentation": "La caste dirigeante : rois, matriarches, juges et gardiens des serments",
+   "transcriptions": {
+    "zh": "埃尔德斯通",
+    "zh-TW": "艾爾德斯通",
+    "ja": "エルダーストーン",
+    "ko": "엘더스톤",
+    "ar": "إلدرستون"
+   }
+  },
+  {
+   "nom": "Hillsleeper",
+   "presentation": "Les ermites, pénitents, chamanes et gardiens des cairns, proches des morts et de la terre",
+   "transcriptions": {
+    "zh": "希尔斯利珀",
+    "zh-TW": "希爾斯利珀",
+    "ja": "ヒルスリーパー",
+    "ko": "힐슬리퍼",
+    "ar": "هيلسليبر"
+   }
+  },
+  {
+   "nom": "Hillrise",
+   "presentation": "Les guetteurs, pisteurs, chasseurs et champions des crêtes",
+   "transcriptions": {
+    "zh": "希尔莱斯",
+    "zh-TW": "希爾萊斯",
+    "ja": "ヒルライズ",
+    "ko": "힐라이즈",
+    "ar": "هيلرايز"
+   }
+  },
+  {
+   "nom": "Longshadow",
+   "presentation": "Les gardes et sentinelles qui défendent les cols, les ponts et le trône",
+   "transcriptions": {
+    "zh": "朗沙多",
+    "zh-TW": "朗沙多",
+    "ja": "ロングシャドウ",
+    "ko": "롱섀도우",
+    "ar": "لونغ شادو"
+   }
+  },
+  {
+   "nom": "Valleymaker",
+   "presentation": "Les lanceurs de roches, sapeurs et démolisseurs qui fendent les vallées",
+   "transcriptions": {
+    "zh": "瓦利梅克",
+    "zh-TW": "瓦利梅克",
+    "ja": "ヴァリーメイカー",
+    "ko": "밸리메이커",
+    "ar": "فالي ميكر"
+   }
+  },
+  {
+   "nom": "Stonecradle",
+   "presentation": "Les maçons, tailleurs de pierre, architectes et colosses de granit",
+   "transcriptions": {
+    "zh": "斯通克雷德尔",
+    "zh-TW": "斯通克雷德爾",
+    "ja": "ストーンクレイドル",
+    "ko": "스톤크레이들",
+    "ar": "ستونكريدل"
+   }
+  },
+  {
+   "nom": "Skyhearth",
+   "presentation": "Les forgerons, gardiens du feu céleste et maîtres des orages",
+   "transcriptions": {
+    "zh": "斯凯哈思",
+    "zh-TW": "斯凱哈思",
+    "ja": "スカイハース",
+    "ko": "스카이하스",
+    "ar": "سكاي هيرث"
+   }
+  }
+ ],
+ "Les Seigneurs Fauves": [
+  {
+   "nom": "Vyaghra",
+   "presentation": "Le clan du tigre : guerriers-tigres, grands fauves de combat et leurs dresseurs.",
+   "transcriptions": {
+    "zh": "维亚格拉",
+    "zh-TW": "維亞格拉",
+    "ja": "ヴィャグラ",
+    "ko": "비야그라",
+    "ar": "فياغرا"
+   }
+  },
+  {
+   "nom": "Ratnamahal",
+   "presentation": "Le palais des joyaux : marchands, caravaniers, scribes et percepteurs.",
+   "transcriptions": {
+    "zh": "拉特纳马哈尔",
+    "zh-TW": "拉特納馬哈爾",
+    "ja": "ラトナマハル",
+    "ko": "라트나마할",
+    "ar": "راتناماهال"
+   }
+  },
+  {
+   "nom": "Chitrak",
+   "presentation": "Le clan tacheté : chasseurs, éclaireurs et coureurs, léopards et guépards.",
+   "transcriptions": {
+    "zh": "奇特拉克",
+    "zh-TW": "奇特拉克",
+    "ja": "チトラク",
+    "ko": "치트락",
+    "ar": "تشيتراك"
+   }
+  },
+  {
+   "nom": "Swarnagarh",
+   "presentation": "La forteresse d'or : garnison, sentinelles, archers et engins de siège.",
+   "transcriptions": {
+    "zh": "斯瓦尔纳加尔",
+    "zh-TW": "斯瓦爾納加爾",
+    "ja": "スワルナガル",
+    "ko": "스와르나가르",
+    "ar": "سواناغار"
+   }
+  },
+  {
+   "nom": "Simharaj",
+   "presentation": "La lignée du roi-lion : souverains, matriarches, hérauts et dignitaires de la cour.",
+   "transcriptions": {
+    "zh": "辛哈拉吉",
+    "zh-TW": "辛哈拉吉",
+    "ja": "シンハラージ",
+    "ko": "심하라지",
+    "ar": "سيمهاراج"
+   }
+  },
+  {
+   "nom": "Raktamani",
+   "presentation": "Le rubis de sang : caste funéraire, veilleurs des morts et pillards nocturnes.",
+   "transcriptions": {
+    "zh": "拉克塔马尼",
+    "zh-TW": "拉克塔馬尼",
+    "ja": "ラクタマニ",
+    "ko": "락타마니",
+    "ar": "راكتاماني"
+   }
+  },
+  {
+   "nom": "Ranajit",
+   "presentation": "Les vainqueurs : soldats de métier, lanciers et troupes en formation.",
+   "transcriptions": {
+    "zh": "拉纳吉特",
+    "zh-TW": "拉納吉特",
+    "ja": "ラナジット",
+    "ko": "라나지트",
+    "ar": "راناجيت"
+   }
+  },
+  {
+   "nom": "Kesari",
+   "presentation": "L'ordre safran : novices, guérisseuses, gardiens du temple et inquisiteurs.",
+   "transcriptions": {
+    "zh": "凯萨里",
+    "zh-TW": "凱薩里",
+    "ja": "ケサリ",
+    "ko": "케사리",
+    "ar": "كيساري"
+   }
+  },
+  {
+   "nom": "Mayurasana",
+   "presentation": "Le trône du paon : danseuses, brodeurs et tisseurs.",
+   "transcriptions": {
+    "zh": "马尤拉萨纳",
+    "zh-TW": "馬尤拉薩納",
+    "ja": "マユラサナ",
+    "ko": "마유라사나",
+    "ar": "مايوراسانا"
+   }
+  },
+  {
+   "nom": "Vajranakha",
+   "presentation": "La griffe de foudre : oracles, maîtres de la mousson et guerriers de l'orage.",
+   "transcriptions": {
+    "zh": "瓦吉拉纳卡",
+    "zh-TW": "瓦吉拉納卡",
+    "ja": "ヴァジュラナカ",
+    "ko": "바지라나카",
+    "ar": "فاجرانخا"
+   }
+  }
+ ],
+ "Les Enfants de la Lune": [
+  {
+   "nom": "Firsthowl",
+   "presentation": "Les meneurs de la meute : chefs, conseillers, garde rapprochée et héritiers du premier hurlement.",
+   "transcriptions": {
+    "zh": "费斯特豪尔",
+    "zh-TW": "費斯特豪爾",
+    "ja": "ファーストハウル",
+    "ko": "퍼스트하울",
+    "ar": "فيرستهاول"
+   }
+  },
+  {
+   "nom": "Skyhowl",
+   "presentation": "Les coureurs des cols : messagers, hurleurs et avant-gardes rapides.",
+   "transcriptions": {
+    "zh": "斯凯豪尔",
+    "zh-TW": "斯凱豪爾",
+    "ja": "スカイハウル",
+    "ko": "스카이하울",
+    "ar": "سكايهاول"
+   }
+  },
+  {
+   "nom": "Frostpelt",
+   "presentation": "Les Hommes-Ours des montagnes gelées : protecteurs, guetteurs et soigneurs endurants.",
+   "transcriptions": {
+    "zh": "弗罗斯特佩尔特",
+    "zh-TW": "弗羅斯特佩爾特",
+    "ja": "フロストペルト",
+    "ko": "프로스트펠트",
+    "ar": "فروستبيلت"
+   }
+  },
+  {
+   "nom": "Moonwane",
+   "presentation": "Les gens des morts et des os : fossoyeurs, rebouteux et guérisseurs de la lune déclinante.",
+   "transcriptions": {
+    "zh": "穆恩韦恩",
+    "zh-TW": "穆恩韋恩",
+    "ja": "ムーンウェイン",
+    "ko": "문웨인",
+    "ar": "مونواين"
+   }
+  },
+  {
+   "nom": "Palefang",
+   "presentation": "Les chasseurs : pisteurs, veneurs et prédateurs nocturnes aux crocs pâles.",
+   "transcriptions": {
+    "zh": "佩尔范",
+    "zh-TW": "佩爾范",
+    "ja": "ペイルファング",
+    "ko": "페일팽",
+    "ar": "بيلفانغ"
+   }
+  },
+  {
+   "nom": "Redmoon",
+   "presentation": "Les enragés de la lune rouge : berserkers, ravageurs et dévoreurs.",
+   "transcriptions": {
+    "zh": "雷德穆恩",
+    "zh-TW": "雷德穆恩",
+    "ja": "レッドムーン",
+    "ko": "레드문",
+    "ar": "ريدمون"
+   }
+  },
+  {
+   "nom": "Moonmark",
+   "presentation": "Les marqués de la lune : sang-mêlé, maudits, pénitents et ceux qui les jugent.",
+   "transcriptions": {
+    "zh": "穆恩马克",
+    "zh-TW": "穆恩馬克",
+    "ja": "ムーンマーク",
+    "ko": "문마크",
+    "ar": "مونمارك"
+   }
+  },
+  {
+   "nom": "Starhowl",
+   "presentation": "Les mystiques : prêtresses, augures et lanceurs d'osselets qui lisent les étoiles.",
+   "transcriptions": {
+    "zh": "斯塔豪尔",
+    "zh-TW": "斯塔豪爾",
+    "ja": "スターハウル",
+    "ko": "스타하울",
+    "ar": "ستارهاول"
+   }
+  },
+  {
+   "nom": "Silvermaw",
+   "presentation": "Les amasseurs de butin : brocanteurs, trésorières, écorcheuses et pilleurs.",
+   "transcriptions": {
+    "zh": "西尔弗茂",
+    "zh-TW": "西爾弗茂",
+    "ja": "シルバーマウ",
+    "ko": "실버마우",
+    "ar": "سيلفرماو"
+   }
+  },
+  {
+   "nom": "Howlridge",
+   "presentation": "Les guerriers de la crête : combattants griffus, vétérans, cadets et louves de guerre.",
+   "transcriptions": {
+    "zh": "豪尔里奇",
+    "zh-TW": "豪爾里奇",
+    "ja": "ハウルリッジ",
+    "ko": "하울리지",
+    "ar": "هاولريدج"
+   }
+  }
+ ],
+ "Le Pacte des Griffes": [
+  {
+   "nom": "Givenpaw",
+   "presentation": "La patte tendue : diplomates, messagers, soigneurs et collecteurs de tributs.",
+   "transcriptions": {
+    "zh": "吉文波",
+    "zh-TW": "吉文波",
+    "ja": "ギヴンポー",
+    "ko": "기븐포",
+    "ar": "غيفن باو"
+   }
+  },
+  {
+   "nom": "Hundredburrow",
+   "presentation": "Les cent terriers : sapeurs, terrassiers, bâtisseurs et maîtres du roc.",
+   "transcriptions": {
+    "zh": "亨德雷德伯罗",
+    "zh-TW": "亨德雷德伯羅",
+    "ja": "ハンドレッドバロウ",
+    "ko": "헌드레드버로",
+    "ar": "هندرد بارو"
+   }
+  },
+  {
+   "nom": "Ninewiles",
+   "presentation": "Les neuf ruses : chapardeurs, coureurs, acrobates et esprits malins.",
+   "transcriptions": {
+    "zh": "奈因怀尔斯",
+    "zh-TW": "奈因懷爾斯",
+    "ja": "ナインワイルズ",
+    "ko": "나인와일즈",
+    "ar": "ناين وايلز"
+   }
+  },
+  {
+   "nom": "Sevenpacks",
+   "presentation": "Les meutes de chasse : limiers, traqueurs, dresseurs et meneurs.",
+   "transcriptions": {
+    "zh": "塞文帕克斯",
+    "zh-TW": "塞文帕克斯",
+    "ja": "セブンパックス",
+    "ko": "세븐팩스",
+    "ar": "سفن باكس"
+   }
+  },
+  {
+   "nom": "Firstbond",
+   "presentation": "Le premier lien : druides, oracles, pénitents et gardiens des bois sacrés.",
+   "transcriptions": {
+    "zh": "弗斯特邦德",
+    "zh-TW": "弗斯特邦德",
+    "ja": "ファーストボンド",
+    "ko": "퍼스트본드",
+    "ar": "فيرست بوند"
+   }
+  },
+  {
+   "nom": "Brotherhide",
+   "presentation": "Les frères de cuir : cavaliers, lanciers et guerriers lourds des plaines.",
+   "transcriptions": {
+    "zh": "布拉泽海德",
+    "zh-TW": "布拉澤海德",
+    "ja": "ブラザーハイド",
+    "ko": "브라더하이드",
+    "ar": "براذر هايد"
+   }
+  },
+  {
+   "nom": "Threetails",
+   "presentation": "Le peuple des eaux : harponneurs, pêcheurs et gardiens des fleuves.",
+   "transcriptions": {
+    "zh": "斯里泰尔斯",
+    "zh-TW": "斯里泰爾斯",
+    "ja": "スリーテイルズ",
+    "ko": "스리테일즈",
+    "ar": "ثري تيلز"
+   }
+  },
+  {
+   "nom": "Boundclaw",
+   "presentation": "Les griffes bandées : duellistes, champions et grands fauves.",
+   "transcriptions": {
+    "zh": "邦德克劳",
+    "zh-TW": "邦德克勞",
+    "ja": "バウンドクロー",
+    "ko": "바운드클로",
+    "ar": "باوند كلو"
+   }
+  },
+  {
+   "nom": "Swornclaw",
+   "presentation": "La garde assermentée : veilleurs, protecteurs, officiers et prévôts.",
+   "transcriptions": {
+    "zh": "斯沃恩克劳",
+    "zh-TW": "斯沃恩克勞",
+    "ja": "スウォーンクロー",
+    "ko": "스원클로",
+    "ar": "سورن كلو"
+   }
+  },
+  {
+   "nom": "Loyalhowl",
+   "presentation": "Les voix d'alerte : guetteurs, archers des hauteurs et hurleurs.",
+   "transcriptions": {
+    "zh": "洛亚尔豪尔",
+    "zh-TW": "洛亞爾豪爾",
+    "ja": "ロイヤルハウル",
+    "ko": "로열하울",
+    "ar": "لويال هاول"
+   }
+  }
+ ],
+ "La Harde Sauvage": [
+  {
+   "nom": "Highantler",
+   "presentation": "Les druides, chamanes et devins qui président aux rites sous les grands bois de cerf",
+   "transcriptions": {
+    "zh": "海安特勒",
+    "zh-TW": "海安特勒",
+    "ja": "ハイアントラー",
+    "ko": "하이앤틀러",
+    "ar": "هاي أنتلر"
+   }
+  },
+  {
+   "nom": "Windmane",
+   "presentation": "Les coureurs de charge et les avatars du vent, crinière au galop",
+   "transcriptions": {
+    "zh": "温德曼",
+    "zh-TW": "溫德曼",
+    "ja": "ウィンドメイン",
+    "ko": "윈드메인",
+    "ar": "ويندمين"
+   }
+  },
+  {
+   "nom": "Velvethorn",
+   "presentation": "Les guérisseurs, chanteurs et esprits bienveillants de la harde",
+   "transcriptions": {
+    "zh": "维尔维索恩",
+    "zh-TW": "維爾維索恩",
+    "ja": "ベルベットソーン",
+    "ko": "벨벳손",
+    "ar": "فيلفيثورن"
+   }
+  },
+  {
+   "nom": "Farwander",
+   "presentation": "Les éclaireurs, messagers et traqueurs nomades des longues pistes",
+   "transcriptions": {
+    "zh": "法旺德",
+    "zh-TW": "法旺德",
+    "ja": "ファーワンダー",
+    "ko": "파원더",
+    "ar": "فارواندر"
+   }
+  },
+  {
+   "nom": "Autumnroar",
+   "presentation": "Les brutes, briseurs de lignes et tueurs de gros gibier",
+   "transcriptions": {
+    "zh": "奥特姆罗尔",
+    "zh-TW": "奧特姆羅爾",
+    "ja": "オータムロア",
+    "ko": "오텀로어",
+    "ar": "أوتمرور"
+   }
+  },
+  {
+   "nom": "Redplain",
+   "presentation": "Les lanciers, porte-étendards et chefs de guerre des plaines",
+   "transcriptions": {
+    "zh": "雷德普兰",
+    "zh-TW": "雷德普蘭",
+    "ja": "レッドプレイン",
+    "ko": "레드플레인",
+    "ar": "ريدبلين"
+   }
+  },
+  {
+   "nom": "Tallgrass",
+   "presentation": "Les archers, frondeurs et tireurs embusqués dans les hautes herbes",
+   "transcriptions": {
+    "zh": "托尔格拉斯",
+    "zh-TW": "托爾格拉斯",
+    "ja": "トールグラス",
+    "ko": "톨그래스",
+    "ar": "تولغراس"
+   }
+  },
+  {
+   "nom": "Lastford",
+   "presentation": "Les gardes, sentinelles et colosses qui tiennent les gués et les frontières",
+   "transcriptions": {
+    "zh": "拉斯特福德",
+    "zh-TW": "拉斯特福德",
+    "ja": "ラストフォード",
+    "ko": "라스트포드",
+    "ar": "لاستفورد"
+   }
+  },
+  {
+   "nom": "Dawnherd",
+   "presentation": "Les poulains, les mères et les protecteurs de la lignée",
+   "transcriptions": {
+    "zh": "道恩赫德",
+    "zh-TW": "道恩赫德",
+    "ja": "ドーンハード",
+    "ko": "돈허드",
+    "ar": "دونهيرد"
+   }
+  },
+  {
+   "nom": "Longmeadow",
+   "presentation": "Les artisans, cueilleurs, herboristes et gardiens de troupeaux des prairies",
+   "transcriptions": {
+    "zh": "朗梅多",
+    "zh-TW": "朗梅多",
+    "ja": "ロングメドウ",
+    "ko": "롱메도",
+    "ar": "لونغميدو"
+   }
+  }
+ ],
+ "La Forêt Enchantée": [
+  {
+   "nom": "Velvetpaw",
+   "presentation": "Les rôdeurs à pas de velours : renards, chapardeurs et éclaireurs furtifs.",
+   "transcriptions": {
+    "zh": "维尔维特波",
+    "zh-TW": "維爾維特波",
+    "ja": "ヴェルヴェットポー",
+    "ko": "벨벳포",
+    "ar": "فيلفتباو"
+   }
+  },
+  {
+   "nom": "Chubcheek",
+   "presentation": "Les tireurs aux joues pleines, qui crachent graines et noyaux à distance.",
+   "transcriptions": {
+    "zh": "查布奇克",
+    "zh-TW": "查布奇克",
+    "ja": "チャブチーク",
+    "ko": "처브칙",
+    "ar": "تشبتشيك"
+   }
+  },
+  {
+   "nom": "Mossnap",
+   "presentation": "Les troupeaux et bergers des clairières moussues, rêveurs et inspirés.",
+   "transcriptions": {
+    "zh": "莫斯纳普",
+    "zh-TW": "莫斯納普",
+    "ja": "モスナップ",
+    "ko": "모스냅",
+    "ar": "موسناب"
+   }
+  },
+  {
+   "nom": "Pinksnout",
+   "presentation": "Les familles de lapins au museau rose, leurs terriers et leurs portées.",
+   "transcriptions": {
+    "zh": "平克斯诺特",
+    "zh-TW": "平克斯諾特",
+    "ja": "ピンクスナウト",
+    "ko": "핑크스나우트",
+    "ar": "بينكسناوت"
+   }
+  },
+  {
+   "nom": "Purrington",
+   "presentation": "La noblesse de la forêt : souverains, courtisans et dignitaires.",
+   "transcriptions": {
+    "zh": "珀灵顿",
+    "zh-TW": "珀靈頓",
+    "ja": "パーリントン",
+    "ko": "퍼링턴",
+    "ar": "بيرينغتون"
+   }
+  },
+  {
+   "nom": "Acornhoard",
+   "presentation": "Les écureuils amasseurs de glands, farouches défenseurs de leurs réserves.",
+   "transcriptions": {
+    "zh": "阿康霍德",
+    "zh-TW": "阿康霍德",
+    "ja": "エイコーンホード",
+    "ko": "에이콘호드",
+    "ar": "أكورنهورد"
+   }
+  },
+  {
+   "nom": "Threewhisker",
+   "presentation": "Les souris et petits rongeurs, hérauts et messagers de la faction.",
+   "transcriptions": {
+    "zh": "斯里维斯克",
+    "zh-TW": "斯里維斯克",
+    "ja": "スリーウィスカー",
+    "ko": "쓰리위스커",
+    "ar": "ثريويسكر"
+   }
+  },
+  {
+   "nom": "Fiercehug",
+   "presentation": "Les lutteurs en peluche, qui protègent les leurs par des étreintes redoutables.",
+   "transcriptions": {
+    "zh": "菲尔斯哈格",
+    "zh-TW": "菲爾斯哈格",
+    "ja": "フィアスハグ",
+    "ko": "피어스허그",
+    "ar": "فيرسهاغ"
+   }
+  },
+  {
+   "nom": "Tinydrop",
+   "presentation": "Les couvées à peine écloses : poussins, dragonnets et autres nouveau-nés.",
+   "transcriptions": {
+    "zh": "泰尼德罗普",
+    "zh-TW": "泰尼德羅普",
+    "ja": "タイニードロップ",
+    "ko": "타이니드롭",
+    "ar": "تايني دروب"
+   }
+  },
+  {
+   "nom": "Pompuff",
+   "presentation": "Les chiens au poil bouffant, gardiens loyaux et compagnons fidèles.",
+   "transcriptions": {
+    "zh": "蓬帕夫",
+    "zh-TW": "蓬帕夫",
+    "ja": "ポンパフ",
+    "ko": "폼퍼프",
+    "ar": "بومباف"
+   }
+  }
+ ],
+ "La Colère des Flammes": [
+  {
+   "nom": "Embermother",
+   "presentation": "Les gardiens du foyer et des nids : veilleurs, porteurs de braise, œufs et phénix.",
+   "transcriptions": {
+    "zh": "恩伯莫瑟",
+    "zh-TW": "恩伯莫瑟",
+    "ja": "エンバーマザー",
+    "ko": "엠버머더",
+    "ar": "إمبرماذر"
+   }
+  },
+  {
+   "nom": "Fallensun",
+   "presentation": "Les êtres tombés du ciel : soleils, étoiles et créatures solaires.",
+   "transcriptions": {
+    "zh": "法伦桑",
+    "zh-TW": "法倫桑",
+    "ja": "フォーレンサン",
+    "ko": "폴른선",
+    "ar": "فالنسن"
+   }
+  },
+  {
+   "nom": "Smoulder",
+   "presentation": "Les petits feux qui couvent : étincelles, tisons et flammèches, avec leur seigneur.",
+   "transcriptions": {
+    "zh": "斯莫德",
+    "zh-TW": "斯莫爾德",
+    "ja": "スモルダー",
+    "ko": "스몰더",
+    "ar": "سمولدر"
+   }
+  },
+  {
+   "nom": "Firstblaze",
+   "presentation": "Les feux des origines : avatars, titans et forces primordiales.",
+   "transcriptions": {
+    "zh": "费斯特布雷兹",
+    "zh-TW": "費斯特布雷茲",
+    "ja": "ファーストブレイズ",
+    "ko": "퍼스트블레이즈",
+    "ar": "فيرستبليز"
+   }
+  },
+  {
+   "nom": "Whitefurnace",
+   "presentation": "La caste de la fournaise : gardiens, titans et souverain de la flamme blanche.",
+   "transcriptions": {
+    "zh": "怀特弗内斯",
+    "zh-TW": "懷特弗內斯",
+    "ja": "ホワイトファーネス",
+    "ko": "화이트퍼니스",
+    "ar": "وايتفيرنس"
+   }
+  },
+  {
+   "nom": "Firetongue",
+   "presentation": "Les voix et les rites du feu : ritualistes, hérauts, danseurs et archivistes.",
+   "transcriptions": {
+    "zh": "法耶通",
+    "zh-TW": "法耶通",
+    "ja": "ファイアタング",
+    "ko": "파이어텅",
+    "ar": "فايرتانغ"
+   }
+  },
+  {
+   "nom": "Magmawell",
+   "presentation": "Les créatures de lave et de roche en fusion : géants, colosses et volcans.",
+   "transcriptions": {
+    "zh": "马格玛威尔",
+    "zh-TW": "馬格瑪威爾",
+    "ja": "マグマウェル",
+    "ko": "마그마웰",
+    "ar": "ماغماويل"
+   }
+  },
+  {
+   "nom": "Emberfall",
+   "presentation": "Les pillards incendiaires : bandes, tempêtes et brasiers qui ravagent tout sur leur passage.",
+   "transcriptions": {
+    "zh": "恩伯法尔",
+    "zh-TW": "恩伯法爾",
+    "ja": "エンバーフォール",
+    "ko": "엠버폴",
+    "ar": "إمبرفول"
+   }
+  },
+  {
+   "nom": "Cinderwake",
+   "presentation": "Le peuple des cendres : marcheurs, fossoyeurs, exécuteurs et créatures nées des restes du feu.",
+   "transcriptions": {
+    "zh": "辛德维克",
+    "zh-TW": "辛德維克",
+    "ja": "シンダーウェイク",
+    "ko": "신더웨이크",
+    "ar": "سيندرويك"
+   }
+  },
+  {
+   "nom": "Goldflare",
+   "presentation": "La lignée des salamandres : bêtes de chasse, fouisseuses et reptiles couronnés.",
+   "transcriptions": {
+    "zh": "戈德弗莱尔",
+    "zh-TW": "戈德弗萊爾",
+    "ja": "ゴールドフレア",
+    "ko": "골드플레어",
+    "ar": "غولدفلير"
+   }
+  }
+ ],
+ "Le Socle du Monde": [
+  {
+   "nom": "Walkingpeak",
+   "presentation": "Les colosses et les roches en mouvement : marcheurs, béliers, montagnes qui avancent",
+   "transcriptions": {
+    "zh": "沃金峰",
+    "zh-TW": "沃金峰",
+    "ja": "ウォーキングピーク",
+    "ko": "워킹피크",
+    "ar": "ووكينغ بيك"
+   }
+  },
+  {
+   "nom": "Oldgranite",
+   "presentation": "Les défenseurs de granit : murs, sentinelles, gardiens et doyens des remparts",
+   "transcriptions": {
+    "zh": "奥德格拉奈特",
+    "zh-TW": "奧德格拉奈特",
+    "ja": "オールドグラナイト",
+    "ko": "올드그라나이트",
+    "ar": "أولد غرانيت"
+   }
+  },
+  {
+   "nom": "Faultsleeper",
+   "presentation": "Les dormeurs des failles : oracles aveugles, bêtes fouisseuses et esprits des séismes",
+   "transcriptions": {
+    "zh": "福尔特斯利珀",
+    "zh-TW": "福爾特斯利珀",
+    "ja": "フォールトスリーパー",
+    "ko": "폴트슬리퍼",
+    "ar": "فولت سليبر"
+   }
+  },
+  {
+   "nom": "Stoneroot",
+   "presentation": "Le peuple de l'argile et de la terre nourricière : serviteurs, chasseurs et façonneurs",
+   "transcriptions": {
+    "zh": "斯通鲁特",
+    "zh-TW": "斯通魯特",
+    "ja": "ストーンルート",
+    "ko": "스톤루트",
+    "ar": "ستون روت"
+   }
+  },
+  {
+   "nom": "Geodeheart",
+   "presentation": "Les Cristallins des géodes : améthyste, malachite et veilleurs des gemmes",
+   "transcriptions": {
+    "zh": "吉奥德哈特",
+    "zh-TW": "吉奧德哈特",
+    "ja": "ジオードハート",
+    "ko": "지오드하트",
+    "ar": "جيود هارت"
+   }
+  },
+  {
+   "nom": "Glassrock",
+   "presentation": "Le sable, le quartz et le verre : danseurs, tisseurs et architectures translucides",
+   "transcriptions": {
+    "zh": "格拉斯洛克",
+    "zh-TW": "格拉斯洛克",
+    "ja": "グラスロック",
+    "ko": "글래스록",
+    "ar": "غلاس روك"
+   }
+  },
+  {
+   "nom": "Blackonyx",
+   "presentation": "Les puissances sombres du sous-sol : pactes de sang, drains de vie et carapaces noires",
+   "transcriptions": {
+    "zh": "布莱克奥尼克斯",
+    "zh-TW": "布萊克奧尼克斯",
+    "ja": "ブラックオニキス",
+    "ko": "블랙오닉스",
+    "ar": "بلاك أونيكس"
+   }
+  },
+  {
+   "nom": "Flintspark",
+   "presentation": "Les guerriers du silex et du feu : éclats tranchants, fureur, explosions et magma",
+   "transcriptions": {
+    "zh": "弗林特斯帕克",
+    "zh-TW": "弗林特斯帕克",
+    "ja": "フリントスパーク",
+    "ko": "플린트스파크",
+    "ar": "فلينت سبارك"
+   }
+  },
+  {
+   "nom": "Marblecrown",
+   "presentation": "La noblesse de marbre : seigneurs, sculpteurs, temples et monuments vivants",
+   "transcriptions": {
+    "zh": "马布尔克朗",
+    "zh-TW": "馬布爾克朗",
+    "ja": "マーブルクラウン",
+    "ko": "마블크라운",
+    "ar": "ماربل كراون"
+   }
+  },
+  {
+   "nom": "Ironvein",
+   "presentation": "Les mineurs et le métal : excavateurs, filons éveillés et élémentaires de minerai",
+   "transcriptions": {
+    "zh": "艾恩维因",
+    "zh-TW": "艾恩維因",
+    "ja": "アイアンヴェイン",
+    "ko": "아이언베인",
+    "ar": "أيرون فاين"
+   }
+  }
+ ],
+ "La Vague Sans Fin": [
+  {
+   "nom": "Hightide",
+   "presentation": "La cour des marées : souverains, princes, sentinelles du palais et puissances de l’océan.",
+   "transcriptions": {
+    "zh": "海泰德",
+    "zh-TW": "海泰德",
+    "ja": "ハイタイド",
+    "ko": "하이타이드",
+    "ar": "هايتايد"
+   }
+  },
+  {
+   "nom": "Whitecrest",
+   "presentation": "Les troupes de choc : duellistes, briseurs et vagues d’assaut.",
+   "transcriptions": {
+    "zh": "怀特克雷斯特",
+    "zh-TW": "懷特克雷斯特",
+    "ja": "ホワイトクレスト",
+    "ko": "화이트크레스트",
+    "ar": "وايتكريست"
+   }
+  },
+  {
+   "nom": "Clearspring",
+   "presentation": "Les gardiens des sources : veilleurs, éclusiers, prêtres et esprits d’eau douce.",
+   "transcriptions": {
+    "zh": "克利尔斯普林",
+    "zh-TW": "克利爾斯普林",
+    "ja": "クリアスプリング",
+    "ko": "클리어스프링",
+    "ar": "كليرسبرينغ"
+   }
+  },
+  {
+   "nom": "Eldersalt",
+   "presentation": "Les érudits et les anciens : scribes, archivistes, cartographes, mages et oracles.",
+   "transcriptions": {
+    "zh": "埃尔德索尔特",
+    "zh-TW": "艾爾德索爾特",
+    "ja": "エルダーソルト",
+    "ko": "엘더솔트",
+    "ar": "إلدرسولت"
+   }
+  },
+  {
+   "nom": "Slowripple",
+   "presentation": "Les mystiques des eaux calmes : pénitents, tisseurs de sorts, reflets et charmes.",
+   "transcriptions": {
+    "zh": "斯洛里普尔",
+    "zh-TW": "斯洛里普爾",
+    "ja": "スローリップル",
+    "ko": "슬로리플",
+    "ar": "سلوريبل"
+   }
+  },
+  {
+   "nom": "Icefloe",
+   "presentation": "Les géants et les êtres de glace ou de roche.",
+   "transcriptions": {
+    "zh": "艾斯弗洛",
+    "zh-TW": "艾斯弗洛",
+    "ja": "アイスフロー",
+    "ko": "아이스플로",
+    "ar": "آيسفلو"
+   }
+  },
+  {
+   "nom": "Endlessrain",
+   "presentation": "Le peuple du ciel : seigneurs de la pluie, cyclones et créatures d’orage.",
+   "transcriptions": {
+    "zh": "恩德莱斯雷恩",
+    "zh-TW": "恩德萊斯雷恩",
+    "ja": "エンドレスレイン",
+    "ko": "엔드리스레인",
+    "ar": "إندليسرين"
+   }
+  },
+  {
+   "nom": "Abysswell",
+   "presentation": "Les prédateurs des grands fonds : léviathans, crocs et mâchoires.",
+   "transcriptions": {
+    "zh": "阿比斯威尔",
+    "zh-TW": "阿比斯威爾",
+    "ja": "アビスウェル",
+    "ko": "어비스웰",
+    "ar": "أبيسويل"
+   }
+  },
+  {
+   "nom": "Moontide",
+   "presentation": "Le chœur des sirènes : chanteuses, musiciennes, prêtresses et reines.",
+   "transcriptions": {
+    "zh": "穆恩泰德",
+    "zh-TW": "穆恩泰德",
+    "ja": "ムーンタイド",
+    "ko": "문타이드",
+    "ar": "مونتايد"
+   }
+  },
+  {
+   "nom": "Foamrider",
+   "presentation": "Les coureurs d’écume : cavaliers, messagers et élémentaires rapides.",
+   "transcriptions": {
+    "zh": "福姆莱德",
+    "zh-TW": "福姆萊德",
+    "ja": "フォームライダー",
+    "ko": "폼라이더",
+    "ar": "فومرايدر"
+   }
+  }
+ ],
+ "Le Souffle des Cimes": [
+  {
+   "nom": "Blackgale",
+   "presentation": "Les vents destructeurs : cyclones, tornades et ouragans, sous la coupe d'un seigneur maudit.",
+   "transcriptions": {
+    "zh": "黑盖尔",
+    "zh-TW": "黑蓋爾",
+    "ja": "ブラックゲイル",
+    "ko": "블랙게일",
+    "ar": "بلاكغيل"
+   }
+  },
+  {
+   "nom": "Highcloud",
+   "presentation": "La cour du ciel : souverains, dignitaires et gardes du palais des nuées.",
+   "transcriptions": {
+    "zh": "海克劳德",
+    "zh-TW": "海克勞德",
+    "ja": "ハイクラウド",
+    "ko": "하이클라우드",
+    "ar": "هايكلاود"
+   }
+  },
+  {
+   "nom": "Thunderwing",
+   "presentation": "Les guerriers de l'orage : combattants de mêlée et incarnations du tonnerre.",
+   "transcriptions": {
+    "zh": "桑德温",
+    "zh-TW": "桑德溫",
+    "ja": "サンダーウィング",
+    "ko": "썬더윙",
+    "ar": "ثاندروينغ"
+   }
+  },
+  {
+   "nom": "Stormeye",
+   "presentation": "Les voyants : oracles, guetteurs et yeux vivants de la tempête.",
+   "transcriptions": {
+    "zh": "斯托姆艾",
+    "zh-TW": "斯托姆艾",
+    "ja": "ストームアイ",
+    "ko": "스톰아이",
+    "ar": "ستورمآي"
+   }
+  },
+  {
+   "nom": "Skybolt",
+   "presentation": "Les tireurs et la foudre vive : frondeurs, étincelles et éclairs.",
+   "transcriptions": {
+    "zh": "斯凯博尔特",
+    "zh-TW": "斯凱博爾特",
+    "ja": "スカイボルト",
+    "ko": "스카이볼트",
+    "ar": "سكاي بولت"
+   }
+  },
+  {
+   "nom": "Sandgust",
+   "presentation": "Les nomades des vents chauds : danseurs, conteurs, maraudeurs et esprits vagabonds.",
+   "transcriptions": {
+    "zh": "桑德加斯特",
+    "zh-TW": "桑德加斯特",
+    "ja": "サンドガスト",
+    "ko": "샌드거스트",
+    "ar": "ساندغاست"
+   }
+  },
+  {
+   "nom": "Eaglegust",
+   "presentation": "Les coureurs du ciel : messagères, éclaireurs et souffles d'altitude.",
+   "transcriptions": {
+    "zh": "伊格尔加斯特",
+    "zh-TW": "伊格爾加斯特",
+    "ja": "イーグルガスト",
+    "ko": "이글거스트",
+    "ar": "إيغل غاست"
+   }
+  },
+  {
+   "nom": "Cloudharbor",
+   "presentation": "Les lettrés du port des nuages : archivistes, scribes, navigatrices et musiciennes.",
+   "transcriptions": {
+    "zh": "克劳德哈勃",
+    "zh-TW": "克勞德哈勃",
+    "ja": "クラウドハーバー",
+    "ko": "클라우드하버",
+    "ar": "كلاود هاربر"
+   }
+  },
+  {
+   "nom": "Galecrest",
+   "presentation": "Les défenseurs des crêtes : gardiens, piliers et colosses.",
+   "transcriptions": {
+    "zh": "盖尔克雷斯特",
+    "zh-TW": "蓋爾克雷斯特",
+    "ja": "ゲイルクレスト",
+    "ko": "게일크레스트",
+    "ar": "غيل كريست"
+   }
+  },
+  {
+   "nom": "Frostbreeze",
+   "presentation": "Le peuple du froid et de la brume : néphélides, givre et neige.",
+   "transcriptions": {
+    "zh": "弗罗斯特布里兹",
+    "zh-TW": "弗羅斯特布里茲",
+    "ja": "フロストブリーズ",
+    "ko": "프로스트브리즈",
+    "ar": "فروست بريز"
+   }
+  }
+ ],
+ "Les Rangs Silencieux": [
+  {
+   "nom": "Greyshroud",
+   "presentation": "Les pestiférés, bêtes malades et cadavres de fosse commune, sous leur linceul gris",
+   "transcriptions": {
+    "zh": "格雷什劳德",
+    "zh-TW": "格雷什勞德",
+    "ja": "グレイシュラウド",
+    "ko": "그레이슈라우드",
+    "ar": "غريشراود"
+   }
+  },
+  {
+   "nom": "Slowmarch",
+   "presentation": "Les colosses, titans et hordes compactes qui avancent lentement et écrasent tout",
+   "transcriptions": {
+    "zh": "斯洛马奇",
+    "zh-TW": "斯洛馬奇",
+    "ja": "スローマーチ",
+    "ko": "슬로마치",
+    "ar": "سلومارش"
+   }
+  },
+  {
+   "nom": "Dustlegion",
+   "presentation": "L'infanterie squelette de ligne : recrues, archers, lanciers et artilleurs",
+   "transcriptions": {
+    "zh": "达斯特利金",
+    "zh-TW": "達斯特利金",
+    "ja": "ダストリージョン",
+    "ko": "더스트리전",
+    "ar": "داستليجن"
+   }
+  },
+  {
+   "nom": "Bonewarden",
+   "presentation": "Les métiers du charnier : fouilleurs, glaneurs, dépeceurs et bouchers d'ossements",
+   "transcriptions": {
+    "zh": "邦沃登",
+    "zh-TW": "邦沃登",
+    "ja": "ボーンウォーデン",
+    "ko": "본워든",
+    "ar": "بونواردن"
+   }
+  },
+  {
+   "nom": "Cryptward",
+   "presentation": "Les gardiens des cryptes et les monstres tapis dans leurs profondeurs",
+   "transcriptions": {
+    "zh": "克里普特沃德",
+    "zh-TW": "克里普特沃德",
+    "ja": "クリプトワード",
+    "ko": "크립트워드",
+    "ar": "كريبتوارد"
+   }
+  },
+  {
+   "nom": "Stillmarch",
+   "presentation": "Les morts sans repos : noyés, suppliciés, villageois et spectres errants",
+   "transcriptions": {
+    "zh": "斯蒂尔马奇",
+    "zh-TW": "斯蒂爾馬奇",
+    "ja": "スティルマーチ",
+    "ko": "스틸마치",
+    "ar": "ستيلمارش"
+   }
+  },
+  {
+   "nom": "Gravebell",
+   "presentation": "Les sonneurs, tambours et invocateurs qui appellent les morts, et les hôtes des clochers",
+   "transcriptions": {
+    "zh": "格雷夫贝尔",
+    "zh-TW": "格雷夫貝爾",
+    "ja": "グレイヴベル",
+    "ko": "그레이브벨",
+    "ar": "غريفبيل"
+   }
+  },
+  {
+   "nom": "Ashenrank",
+   "presentation": "Les meutes de goules chasseuses, menées par leurs anciennes",
+   "transcriptions": {
+    "zh": "阿森兰克",
+    "zh-TW": "阿森蘭克",
+    "ja": "アッシェンランク",
+    "ko": "애셴랭크",
+    "ar": "آشنرانك"
+   }
+  },
+  {
+   "nom": "Palebanner",
+   "presentation": "La cavalerie, les porte-étendards et le haut commandement",
+   "transcriptions": {
+    "zh": "佩尔班纳",
+    "zh-TW": "佩爾班納",
+    "ja": "ペイルバナー",
+    "ko": "페일배너",
+    "ar": "بيلبانر"
+   }
+  },
+  {
+   "nom": "Hollowhelm",
+   "presentation": "L'infanterie lourde d'élite, aux boucliers levés et aux heaumes vides",
+   "transcriptions": {
+    "zh": "霍洛赫尔姆",
+    "zh-TW": "霍洛赫爾姆",
+    "ja": "ホロウヘルム",
+    "ko": "홀로헬름",
+    "ar": "هولوهيلم"
+   }
+  }
+ ],
+ "Le Voile Hurlant": [
+  {
+   "nom": "Tornveil",
+   "presentation": "La haute noblesse spectrale, maîtresse du Voile déchiré : seigneurs, reines et archispectres",
+   "transcriptions": {
+    "zh": "托恩维尔",
+    "zh-TW": "托恩維爾",
+    "ja": "トーンヴェイル",
+    "ko": "톤베일",
+    "ar": "تورنفيل"
+   }
+  },
+  {
+   "nom": "Greybride",
+   "presentation": "Les dames blanches, veuves et religieuses des chapelles hantées",
+   "transcriptions": {
+    "zh": "格雷布莱德",
+    "zh-TW": "格雷布萊德",
+    "ja": "グレイブライド",
+    "ko": "그레이브라이드",
+    "ar": "غريبرايد"
+   }
+  },
+  {
+   "nom": "Wintersob",
+   "presentation": "Les pleureuses et chanteuses de deuil, dont les sanglots glacent les vivants",
+   "transcriptions": {
+    "zh": "温特索布",
+    "zh-TW": "溫特索布",
+    "ja": "ウィンターソブ",
+    "ko": "윈터소브",
+    "ar": "وينترسوب"
+   }
+  },
+  {
+   "nom": "Deadmoor",
+   "presentation": "Les Dullahans des landes mortes : cavaliers sans tête, bourreaux et fossoyeurs",
+   "transcriptions": {
+    "zh": "德德穆尔",
+    "zh-TW": "德德穆爾",
+    "ja": "デッドムーア",
+    "ko": "데드무어",
+    "ar": "ديدمور"
+   }
+  },
+  {
+   "nom": "Seventhwail",
+   "presentation": "Les hurleuses : grandes Banshees et voix qui tuent",
+   "transcriptions": {
+    "zh": "塞文斯威尔",
+    "zh-TW": "塞文斯威爾",
+    "ja": "セヴンスウェイル",
+    "ko": "세븐스웨일",
+    "ar": "سفنثويل"
+   }
+  },
+  {
+   "nom": "Palemist",
+   "presentation": "Les éclaireurs, porte-lanternes, hérauts et rôdeurs de la brume",
+   "transcriptions": {
+    "zh": "佩尔米斯特",
+    "zh-TW": "佩爾米斯特",
+    "ja": "ペイルミスト",
+    "ko": "페일미스트",
+    "ar": "بيلميست"
+   }
+  },
+  {
+   "nom": "Ghostmere",
+   "presentation": "Les noyés, captifs et reflets des eaux mortes, sous la loi de leur souverain",
+   "transcriptions": {
+    "zh": "戈斯特米尔",
+    "zh-TW": "戈斯特米爾",
+    "ja": "ゴーストミア",
+    "ko": "고스트미어",
+    "ar": "غوستمير"
+   }
+  },
+  {
+   "nom": "Whitewraith",
+   "presentation": "Les chevaliers et gardiens spectraux, avec leurs armes et armures hantées",
+   "transcriptions": {
+    "zh": "怀特瑞斯",
+    "zh-TW": "懷特瑞斯",
+    "ja": "ホワイトレイス",
+    "ko": "화이트레이스",
+    "ar": "وايتريث"
+   }
+  },
+  {
+   "nom": "Coldwhisper",
+   "presentation": "Les Poltergeists et esprits murmurants qui hantent les maisons",
+   "transcriptions": {
+    "zh": "科尔德威斯珀",
+    "zh-TW": "科爾德威斯珀",
+    "ja": "コールドウィスパー",
+    "ko": "콜드위스퍼",
+    "ar": "كولدويسبر"
+   }
+  },
+  {
+   "nom": "Sorrowmist",
+   "presentation": "Les nuées de Sluaghs, morts sans repos qui obscurcissent le ciel",
+   "transcriptions": {
+    "zh": "索罗米斯特",
+    "zh-TW": "索羅米斯特",
+    "ja": "ソロウミスト",
+    "ko": "소로미스트",
+    "ar": "سورومست"
+   }
+  }
+ ],
+ "La Cour Écarlate": [
+  {
+   "nom": "Crimsonvale",
+   "presentation": "Les troupes de ligne : vassaux levés dans la vallée, cohortes, légions et colosses de guerre",
+   "transcriptions": {
+    "zh": "克里姆森谷",
+    "zh-TW": "克里姆森谷",
+    "ja": "クリムゾンヴェイル",
+    "ko": "크림슨베일",
+    "ar": "كريمسونفيل"
+   }
+  },
+  {
+   "nom": "Redthorne",
+   "presentation": "Les lames : bretteurs, chevaliers et chefs de guerre",
+   "transcriptions": {
+    "zh": "雷德索恩",
+    "zh-TW": "雷德索恩",
+    "ja": "レッドソーン",
+    "ko": "레드손",
+    "ar": "ريدثورن"
+   }
+  },
+  {
+   "nom": "Duskmoor",
+   "presentation": "Les chasseurs de la lande : éclaireurs, pisteurs, archères et traqueurs",
+   "transcriptions": {
+    "zh": "达斯克穆尔",
+    "zh-TW": "達斯克穆爾",
+    "ja": "ダスクムーア",
+    "ko": "더스크무어",
+    "ar": "داسكمور"
+   }
+  },
+  {
+   "nom": "Scarletlily",
+   "presentation": "La haute noblesse de cour : titres, bals, séduction et faux-semblants",
+   "transcriptions": {
+    "zh": "斯卡利特利利",
+    "zh-TW": "斯卡利特莉莉",
+    "ja": "スカーレットリリー",
+    "ko": "스칼렛릴리",
+    "ar": "سكارليتليلي"
+   }
+  },
+  {
+   "nom": "Bloodmere",
+   "presentation": "Les hémomanciens et leurs cuves : homuncules et créatures de sang",
+   "transcriptions": {
+    "zh": "布拉德米尔",
+    "zh-TW": "布拉德米爾",
+    "ja": "ブラッドミア",
+    "ko": "블러드미어",
+    "ar": "بلودمير"
+   }
+  },
+  {
+   "nom": "Carminehall",
+   "presentation": "La maisonnée du palais : pages, intendants, messagers et serviteurs",
+   "transcriptions": {
+    "zh": "卡尔明霍尔",
+    "zh-TW": "卡爾明霍爾",
+    "ja": "カーマインホール",
+    "ko": "카마인홀",
+    "ar": "كارمينهول"
+   }
+  },
+  {
+   "nom": "Garnetmoor",
+   "presentation": "Les gargouilles de guet et les gardiens de pierre",
+   "transcriptions": {
+    "zh": "加内特穆尔",
+    "zh-TW": "加內特穆爾",
+    "ja": "ガーネットムーア",
+    "ko": "가넷무어",
+    "ar": "غارنتمور"
+   }
+  },
+  {
+   "nom": "Winterblood",
+   "presentation": "La vieille lignée glaciale qui rend la justice : juges, inquisiteurs et archivistes",
+   "transcriptions": {
+    "zh": "温特布拉德",
+    "zh-TW": "溫特布拉德",
+    "ja": "ウィンターブラッド",
+    "ko": "윈터블러드",
+    "ar": "وينتربلود"
+   }
+  },
+  {
+   "nom": "Darkheron",
+   "presentation": "Les chiroptères des volières : bêtes ailées et venimeuses",
+   "transcriptions": {
+    "zh": "达克赫伦",
+    "zh-TW": "達克赫倫",
+    "ja": "ダークヘロン",
+    "ko": "다크헤론",
+    "ar": "داركهيرون"
+   }
+  },
+  {
+   "nom": "Nightrose",
+   "presentation": "Le culte de la nuit : novices, pénitents, fossoyeurs et horreurs des cryptes",
+   "transcriptions": {
+    "zh": "奈特罗斯",
+    "zh-TW": "奈特羅斯",
+    "ja": "ナイトローズ",
+    "ko": "나이트로즈",
+    "ar": "نايتروز"
+   }
+  }
+ ],
+ "Le Cénacle Nécromant": [
+  {
+   "nom": "Sealedtome",
+   "presentation": "Les liches et leurs archivistes, gardiens des grimoires interdits.",
+   "transcriptions": {
+    "zh": "西尔德托姆",
+    "zh-TW": "西爾德托姆",
+    "ja": "シールドトーム",
+    "ko": "실드톰",
+    "ar": "سيلدتوم"
+   }
+  },
+  {
+   "nom": "Deadink",
+   "presentation": "Les chimères nées dans les cuves d'encre nécrotique.",
+   "transcriptions": {
+    "zh": "德德因克",
+    "zh-TW": "德德因克",
+    "ja": "デッドインク",
+    "ko": "데드잉크",
+    "ar": "ديد إنك"
+   }
+  },
+  {
+   "nom": "Hollowcrown",
+   "presentation": "Les momies royales, souverains et prêtresses des dynasties mortes.",
+   "transcriptions": {
+    "zh": "霍洛克朗",
+    "zh-TW": "霍洛克朗",
+    "ja": "ホロウクラウン",
+    "ko": "홀로우크라운",
+    "ar": "هولو كراون"
+   }
+  },
+  {
+   "nom": "Gravelore",
+   "presentation": "Les fossoyeurs, les veilleuses de cimetière et la vermine rampante des tombes.",
+   "transcriptions": {
+    "zh": "格雷夫洛尔",
+    "zh-TW": "格雷夫洛爾",
+    "ja": "グレイヴロア",
+    "ko": "그레이브로어",
+    "ar": "جرايفلور"
+   }
+  },
+  {
+   "nom": "Elderrite",
+   "presentation": "Les nécromanciens et ritualistes, avec leurs fidèles et ce qu'ils invoquent.",
+   "transcriptions": {
+    "zh": "埃尔德莱特",
+    "zh-TW": "埃爾德萊特",
+    "ja": "エルダーライト",
+    "ko": "엘더라이트",
+    "ar": "إلدرايت"
+   }
+  },
+  {
+   "nom": "Urnkeeper",
+   "presentation": "Les embaumeurs et gardiens des urnes, des cendres et des phylactères.",
+   "transcriptions": {
+    "zh": "恩基珀",
+    "zh-TW": "恩基珀",
+    "ja": "アーンキーパー",
+    "ko": "언키퍼",
+    "ar": "أورنكيبر"
+   }
+  },
+  {
+   "nom": "Blackseal",
+   "presentation": "Les momies gardiennes, scellées pour défendre les seuils et les tombeaux.",
+   "transcriptions": {
+    "zh": "布莱克西尔",
+    "zh-TW": "布萊克西爾",
+    "ja": "ブラックシール",
+    "ko": "블랙실",
+    "ar": "بلاكسيل"
+   }
+  },
+  {
+   "nom": "Shadowscript",
+   "presentation": "Les voleurs de mémoire et les créatures ailées qui les servent.",
+   "transcriptions": {
+    "zh": "沙多斯克里普特",
+    "zh-TW": "沙多斯克里普特",
+    "ja": "シャドウスクリプト",
+    "ko": "섀도스크립트",
+    "ar": "شادوسكريبت"
+   }
+  },
+  {
+   "nom": "Tombscholar",
+   "presentation": "Les professeurs, scribes et savants de l'académie mortuaire.",
+   "transcriptions": {
+    "zh": "通姆斯科拉",
+    "zh-TW": "通姆斯科拉",
+    "ja": "トゥームスカラー",
+    "ko": "툼스콜라",
+    "ar": "تومسكولار"
+   }
+  },
+  {
+   "nom": "Blackquill",
+   "presentation": "Les anatomistes et chirurgiens, avec leurs créatures recousues.",
+   "transcriptions": {
+    "zh": "布莱克奎尔",
+    "zh-TW": "布萊克奎爾",
+    "ja": "ブラッククィル",
+    "ko": "블랙퀼",
+    "ar": "بلاككويل"
+   }
+  }
+ ],
+ "Les Cohortes Sanglantes": [
+  {
+   "nom": "Gorzakh",
+   "presentation": "Les chefs de guerre orcs, leurs stratèges et leur garde d'élite",
+   "transcriptions": {
+    "zh": "戈尔扎克",
+    "zh-TW": "戈爾扎克",
+    "ja": "ゴルザフ",
+    "ko": "고르자크",
+    "ar": "غورزاخ"
+   }
+  },
+  {
+   "nom": "Snikkit",
+   "presentation": "Les gobelins éclaireurs, espions, messagers et chapardeurs",
+   "transcriptions": {
+    "zh": "斯尼基特",
+    "zh-TW": "斯尼基特",
+    "ja": "スニキット",
+    "ko": "스니킷",
+    "ar": "سنيكيت"
+   }
+  },
+  {
+   "nom": "Oggmur",
+   "presentation": "Les trolls sauvages des montagnes, des cavernes et des brumes",
+   "transcriptions": {
+    "zh": "奥格穆尔",
+    "zh-TW": "奧格穆爾",
+    "ja": "オグムル",
+    "ko": "오그무르",
+    "ar": "أوغمور"
+   }
+  },
+  {
+   "nom": "Rhazgar",
+   "presentation": "Les vargs, leurs cavaliers, leurs pisteurs et leurs dresseurs",
+   "transcriptions": {
+    "zh": "拉兹加尔",
+    "zh-TW": "拉茲加爾",
+    "ja": "ラズガル",
+    "ko": "라즈가르",
+    "ar": "رازغار"
+   }
+  },
+  {
+   "nom": "Vorgrash",
+   "presentation": "Les pillards et ravageurs qui mènent les raids",
+   "transcriptions": {
+    "zh": "沃格拉什",
+    "zh-TW": "沃格拉什",
+    "ja": "ヴォルグラシュ",
+    "ko": "보르그라쉬",
+    "ar": "فورغراش"
+   }
+  },
+  {
+   "nom": "Urzkar",
+   "presentation": "Les instructeurs, les recrues et les musiciens de marche",
+   "transcriptions": {
+    "zh": "乌尔兹卡尔",
+    "zh-TW": "烏爾茲卡爾",
+    "ja": "ウルズカル",
+    "ko": "우르즈카르",
+    "ar": "أورزكار"
+   }
+  },
+  {
+   "nom": "Grakhul",
+   "presentation": "Les fossoyeurs, pleureurs et profanateurs qui vivent des morts",
+   "transcriptions": {
+    "zh": "格拉胡尔",
+    "zh-TW": "格拉胡爾",
+    "ja": "グラクル",
+    "ko": "그라쿨",
+    "ar": "غراخول"
+   }
+  },
+  {
+   "nom": "Grubnak",
+   "presentation": "Les cuisiniers, colporteurs et gros mangeurs de l'intendance",
+   "transcriptions": {
+    "zh": "格鲁布纳克",
+    "zh-TW": "格魯布納克",
+    "ja": "グルブナク",
+    "ko": "그루브나크",
+    "ar": "غروبناك"
+   }
+  },
+  {
+   "nom": "Throbgul",
+   "presentation": "Les briseurs de murs, sapeurs et troupes de siège",
+   "transcriptions": {
+    "zh": "斯罗布古尔",
+    "zh-TW": "斯羅布古爾",
+    "ja": "スロブグル",
+    "ko": "스로브굴",
+    "ar": "ثروبغول"
+   }
+  },
+  {
+   "nom": "Morgruk",
+   "presentation": "Les geôliers, bourreaux et monstres des fosses",
+   "transcriptions": {
+    "zh": "莫尔格鲁克",
+    "zh-TW": "莫爾格魯克",
+    "ja": "モルグルク",
+    "ko": "모르그룩",
+    "ar": "مورغروك"
+   }
+  }
+ ],
+ "Les Princes des Abîmes": [
+  {
+   "nom": "Brimthrone",
+   "presentation": "Démons du feu et du soufre : diablotins de braise, invocateurs et ravageurs",
+   "transcriptions": {
+    "zh": "布林姆索恩",
+    "zh-TW": "布林姆索恩",
+    "ja": "ブリムスローン",
+    "ko": "브림스론",
+    "ar": "بريمثرون"
+   }
+  },
+  {
+   "nom": "Seventhpit",
+   "presentation": "Peuple des fosses : fossoyeurs, terrassiers, écorcheurs et gardiens des profondeurs",
+   "transcriptions": {
+    "zh": "塞文斯皮特",
+    "zh-TW": "塞文斯皮特",
+    "ja": "セブンスピット",
+    "ko": "세븐스핏",
+    "ar": "سيفنثبيت"
+   }
+  },
+  {
+   "nom": "Everhunger",
+   "presentation": "Dévoreurs insatiables : larves, voraces, mangeurs d'âmes et d'os",
+   "transcriptions": {
+    "zh": "埃弗亨格",
+    "zh-TW": "埃弗亨格",
+    "ja": "エバーハンガー",
+    "ko": "에버헝거",
+    "ar": "إيفرهانغر"
+   }
+  },
+  {
+   "nom": "Craveheart",
+   "presentation": "Tentateurs et marchands de pactes, avec leurs débiteurs et leurs serviteurs",
+   "transcriptions": {
+    "zh": "克雷夫哈特",
+    "zh-TW": "克雷夫哈特",
+    "ja": "クレイヴハート",
+    "ko": "크레이브하트",
+    "ar": "كريفهارت"
+   }
+  },
+  {
+   "nom": "Redabyss",
+   "presentation": "Bêtes abyssales de chasse et de sang, avec leurs piqueurs et leurs sonneurs",
+   "transcriptions": {
+    "zh": "雷德阿比斯",
+    "zh-TW": "雷德阿比斯",
+    "ja": "レッドアビス",
+    "ko": "레드어비스",
+    "ar": "ريد أبيس"
+   }
+  },
+  {
+   "nom": "Ashcrown",
+   "presentation": "Cour des cendres et des morts : hérauts, nécromanciens et cortèges funèbres",
+   "transcriptions": {
+    "zh": "阿什克朗",
+    "zh-TW": "阿什克朗",
+    "ja": "アッシュクラウン",
+    "ko": "애시크라운",
+    "ar": "آشكراون"
+   }
+  },
+  {
+   "nom": "Nightthrone",
+   "presentation": "Puissances de l'ombre et de la terreur : guetteurs, spectres et cauchemars",
+   "transcriptions": {
+    "zh": "奈特索恩",
+    "zh-TW": "奈特索恩",
+    "ja": "ナイトスローン",
+    "ko": "나이트스론",
+    "ar": "نايتثرون"
+   }
+  },
+  {
+   "nom": "Thornscepter",
+   "presentation": "Caste militaire et punitive : sergents, commandants, tourmenteurs et bourreaux",
+   "transcriptions": {
+    "zh": "索恩塞普特",
+    "zh-TW": "索恩塞普特",
+    "ja": "ソーンセプター",
+    "ko": "손셉터",
+    "ar": "ثورنسبتر"
+   }
+  },
+  {
+   "nom": "Blackhalo",
+   "presentation": "Clergé déchu : cultistes, pèlerins, oracles et anges maudits",
+   "transcriptions": {
+    "zh": "布莱克哈罗",
+    "zh-TW": "布萊克哈羅",
+    "ja": "ブラックヘイロー",
+    "ko": "블랙헤일로",
+    "ar": "بلاك هيلو"
+   }
+  },
+  {
+   "nom": "Sinmantle",
+   "presentation": "Maîtres du masque et du double : mimes, illusionnistes et usurpateurs",
+   "transcriptions": {
+    "zh": "辛曼特尔",
+    "zh-TW": "辛曼特爾",
+    "ja": "シンマントル",
+    "ko": "신맨틀",
+    "ar": "سينمانتل"
+   }
+  }
+ ],
+ "La Forêt Maudite": [
+  {
+   "nom": "Blacksilk",
+   "presentation": "La maison noble et marchande : courtisans, diplomates, négociants et caravanes.",
+   "transcriptions": {
+    "zh": "布萊克西爾克",
+    "zh-TW": "布萊克希爾克",
+    "ja": "ブラックシルク",
+    "ko": "블랙실크",
+    "ar": "بلاكسيلك"
+   }
+  },
+  {
+   "nom": "Deadleaf",
+   "presentation": "Les gens des sous-bois : éclaireurs, arbalétriers, rabatteurs et veneurs.",
+   "transcriptions": {
+    "zh": "德德利夫",
+    "zh-TW": "戴德利夫",
+    "ja": "デッドリーフ",
+    "ko": "데드리프",
+    "ar": "ديدليف"
+   }
+  },
+  {
+   "nom": "Firstweaver",
+   "presentation": "La lignée des tisseuses : reines, matriarches et artisans de la toile.",
+   "transcriptions": {
+    "zh": "弗斯特韋弗",
+    "zh-TW": "弗斯特維弗",
+    "ja": "ファーストウィーバー",
+    "ko": "퍼스트위버",
+    "ar": "فيرستويفر"
+   }
+  },
+  {
+   "nom": "Eightgaze",
+   "presentation": "Les yeux de la forêt : guetteurs, espions, augures et devins.",
+   "transcriptions": {
+    "zh": "艾特蓋兹",
+    "zh-TW": "艾特蓋茲",
+    "ja": "エイトゲイズ",
+    "ko": "에이트게이즈",
+    "ar": "إيتغيز"
+   }
+  },
+  {
+   "nom": "Blackbriar",
+   "presentation": "La force militaire : troupes de ligne, mercenaires, armuriers et geôliers.",
+   "transcriptions": {
+    "zh": "布萊克布賴爾",
+    "zh-TW": "布萊克布萊爾",
+    "ja": "ブラックブライア",
+    "ko": "블랙브라이어",
+    "ar": "بلاكبرايار"
+   }
+  },
+  {
+   "nom": "Nightshade",
+   "presentation": "La confrérie des assassins : lames furtives, tueuses et exécuteurs.",
+   "transcriptions": {
+    "zh": "奈特謝德",
+    "zh-TW": "奈特謝德",
+    "ja": "ナイトシェイド",
+    "ko": "나이트셰이드",
+    "ar": "نايتشيد"
+   }
+  },
+  {
+   "nom": "Silkgrave",
+   "presentation": "Les serviteurs des morts : fossoyeurs, embaumeurs, pleureuses et nécromanciens.",
+   "transcriptions": {
+    "zh": "西爾克格雷夫",
+    "zh-TW": "希爾克格雷夫",
+    "ja": "シルクグレイヴ",
+    "ko": "실크그레이브",
+    "ar": "سيلكغريف"
+   }
+  },
+  {
+   "nom": "Hollowroot",
+   "presentation": "Le peuple des galeries : pillards, rôdeurs, dresseurs et meutes souterraines.",
+   "transcriptions": {
+    "zh": "霍洛魯特",
+    "zh-TW": "霍洛魯特",
+    "ja": "ホロウルート",
+    "ko": "홀로루트",
+    "ar": "هولوروت"
+   }
+  },
+  {
+   "nom": "Poisonmere",
+   "presentation": "Les maîtres du venin : apothicaires, empoisonneurs, verriers et monstres des marais.",
+   "transcriptions": {
+    "zh": "波依森米爾",
+    "zh-TW": "波依森米爾",
+    "ja": "ポイズンミア",
+    "ko": "포이즌미어",
+    "ar": "بويزنمير"
+   }
+  },
+  {
+   "nom": "Palethread",
+   "presentation": "Le culte des envoûteurs : prêtresses, pénitents, hypnotiseurs et scribes sacrés.",
+   "transcriptions": {
+    "zh": "佩爾斯雷德",
+    "zh-TW": "佩爾斯雷德",
+    "ja": "ペイルスレッド",
+    "ko": "페일스레드",
+    "ar": "بيلثريد"
+   }
+  }
+ ],
+ "La Garde Damnée": [
+  {
+   "nom": "Brokenoath",
+   "presentation": "Les parjures : recrues, pénitents et prêcheurs liés par le serment du sang",
+   "transcriptions": {
+    "zh": "布罗肯奥斯",
+    "zh-TW": "布羅肯奧斯",
+    "ja": "ブロークンオース",
+    "ko": "브로큰오스",
+    "ar": "بروكن أوث"
+   }
+  },
+  {
+   "nom": "Cursediron",
+   "presentation": "Les gens de forge : armuriers, fondeurs et porteurs d'armures maudites",
+   "transcriptions": {
+    "zh": "卡斯德艾恩",
+    "zh-TW": "卡斯德艾恩",
+    "ja": "カースドアイアン",
+    "ko": "커스드아이언",
+    "ar": "كيرسد آيرون"
+   }
+  },
+  {
+   "nom": "Blackvow",
+   "presentation": "La noblesse noire : chevaliers, officiers et gardiens des étendards",
+   "transcriptions": {
+    "zh": "布莱克沃",
+    "zh-TW": "布萊克沃",
+    "ja": "ブラックヴァウ",
+    "ko": "블랙바우",
+    "ar": "بلاك فاو"
+   }
+  },
+  {
+   "nom": "Blightsword",
+   "presentation": "Les corrompus : empoisonneurs, fossoyeurs et collecteurs de sang",
+   "transcriptions": {
+    "zh": "布莱特索德",
+    "zh-TW": "布萊特索德",
+    "ja": "ブライトソード",
+    "ko": "블라이트소드",
+    "ar": "بلايت سورد"
+   }
+  },
+  {
+   "nom": "Direblade",
+   "presentation": "Les bourreaux : exécuteurs, rémouleurs et manieurs de grandes lames",
+   "transcriptions": {
+    "zh": "戴尔布莱德",
+    "zh-TW": "戴爾布萊德",
+    "ja": "ダイアブレイド",
+    "ko": "다이어블레이드",
+    "ar": "داير بليد"
+   }
+  },
+  {
+   "nom": "Bleaksteel",
+   "presentation": "L'infanterie lourde : hallebardiers, boucliers et phalanges en acier terne",
+   "transcriptions": {
+    "zh": "布里克斯蒂尔",
+    "zh-TW": "布里克斯蒂爾",
+    "ja": "ブリークスティール",
+    "ko": "블리크스틸",
+    "ar": "بليك ستيل"
+   }
+  },
+  {
+   "nom": "Grimward",
+   "presentation": "Les défenseurs du rempart : arbalétriers, veilleurs et garnison de la forteresse",
+   "transcriptions": {
+    "zh": "格里姆沃德",
+    "zh-TW": "格里姆沃德",
+    "ja": "グリムウォード",
+    "ko": "그림워드",
+    "ar": "غريم وورد"
+   }
+  },
+  {
+   "nom": "Ruinhold",
+   "presentation": "Les pillards : éclaireurs, mercenaires et hordes qui vivent du butin",
+   "transcriptions": {
+    "zh": "鲁因霍尔德",
+    "zh-TW": "魯因霍爾德",
+    "ja": "ルーインホールド",
+    "ko": "루인홀드",
+    "ar": "روين هولد"
+   }
+  },
+  {
+   "nom": "Hexgate",
+   "presentation": "Les geôliers occultes : gardiens des cachots, fouilleurs d'archives et traqueurs maudits",
+   "transcriptions": {
+    "zh": "赫克斯盖特",
+    "zh-TW": "赫克斯蓋特",
+    "ja": "ヘックスゲート",
+    "ko": "헥스게이트",
+    "ar": "هكس غيت"
+   }
+  },
+  {
+   "nom": "Ashkeep",
+   "presentation": "Les cavaliers des cendres : guetteurs, veneurs et montures des terres brûlées",
+   "transcriptions": {
+    "zh": "阿什基普",
+    "zh-TW": "阿什基普",
+    "ja": "アッシュキープ",
+    "ko": "애시킵",
+    "ar": "آش كيب"
+   }
+  }
+ ]
+}

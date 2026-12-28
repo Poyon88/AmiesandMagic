@@ -351,5 +351,46 @@
   }
  },
  "traduit": "2026-12-28",
- "traductions_ratees": 0
+ "traductions_ratees": 0,
+ "equilibrage": {
+  "bande": [
+   1,
+   3
+  ],
+  "petite": true,
+  "avant": {
+   "Ekun": 2,
+   "Kiniun": 1,
+   "Imole": 2,
+   "Okuta": 1,
+   "Osupa": 2,
+   "Irawo": 2,
+   "Iroko": 2,
+   "Afefe": 2,
+   "Ogbon": 1,
+   "Akoni": 1
+  },
+  "apres": {
+   "Ekun": 2,
+   "Kiniun": 1,
+   "Imole": 2,
+   "Okuta": 1,
+   "Osupa": 2,
+   "Irawo": 2,
+   "Iroko": 2,
+   "Afefe": 2,
+   "Ogbon": 1,
+   "Akoni": 1
+  },
+  "deplacements": [],
+  "attributions": [],
+  "heros": [
+   {
+    "id": 56,
+    "nom": "Ayomidé, Celle qui Parle aux Masques",
+    "clan": "Ekun"
+   }
+  ]
+ },
+ "equilibre": "2026-12-28"
 }

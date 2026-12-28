@@ -161,6 +161,12 @@ try {
   fr = {};
 }
 // Préserve les codes de set/format déjà présents (seeds manuels).
+// Clans (troisième niveau, narratif) : la PRÉSENTATION de chaque clan, traduite
+// par le pipeline. Le nom du clan, lui, ne se traduit pas (cf. clans.ts).
+vocab.clans = {};
+for (const clans of Object.values(JSON.parse(fs.readFileSync(path.join(ROOT, "src", "lib", "card-engine", "clans.generated.json"), "utf8")))) {
+  for (const c of clans) vocab.clans[c.nom] = c.presentation;
+}
 vocab.sets = { ...(fr.vocab?.sets ?? {}), ...vocab.sets };
 vocab.formats = { ...(fr.vocab?.formats ?? {}), ...vocab.formats };
 // Préserve les SOUS-NAMESPACES de vocab que ce script ne produit PAS.

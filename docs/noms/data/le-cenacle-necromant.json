@@ -1052,5 +1052,89 @@
   }
  },
  "traduit": "2026-12-28",
- "traductions_ratees": 0
+ "traductions_ratees": 0,
+ "equilibrage": {
+  "bande": [
+   4,
+   9
+  ],
+  "petite": false,
+  "avant": {
+   "Sealedtome": 6,
+   "Deadink": 6,
+   "Hollowcrown": 5,
+   "Gravelore": 6,
+   "Elderrite": 6,
+   "Urnkeeper": 6,
+   "Blackseal": 5,
+   "Shadowscript": 6,
+   "Tombscholar": 5,
+   "Blackquill": 6
+  },
+  "apres": {
+   "Sealedtome": 9,
+   "Deadink": 6,
+   "Hollowcrown": 6,
+   "Gravelore": 6,
+   "Elderrite": 8,
+   "Urnkeeper": 7,
+   "Blackseal": 5,
+   "Shadowscript": 6,
+   "Tombscholar": 5,
+   "Blackquill": 6
+  },
+  "deplacements": [],
+  "attributions": [
+   {
+    "id": 70,
+    "clan": "Elderrite",
+    "nom": "Chevalier de l'Effroi",
+    "rarete": "Peu Commune"
+   },
+   {
+    "id": 129,
+    "clan": "Sealedtome",
+    "nom": "Seigneur-Liche Vorthak",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 1309,
+    "clan": "Sealedtome",
+    "nom": "Vhalmer, Premier des Transcendés",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 1317,
+    "clan": "Sealedtome",
+    "nom": "Vaelthar, Mémoire du Cénacle",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 1321,
+    "clan": "Elderrite",
+    "nom": "Azramor, Père de la Non-mort",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 1322,
+    "clan": "Hollowcrown",
+    "nom": "Nefersara, Reine des Tombeaux scellés",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 1324,
+    "clan": "Urnkeeper",
+    "nom": "Théodras, Celui qui refusa la Fin",
+    "rarete": "Légendaire"
+   }
+  ],
+  "heros": [
+   {
+    "id": 69,
+    "nom": "Malveris, l’Archonte du Dernier Souffle",
+    "clan": "Gravelore"
+   }
+  ]
+ },
+ "equilibre": "2026-12-28"
 }

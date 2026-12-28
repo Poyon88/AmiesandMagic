@@ -1222,5 +1222,77 @@
   }
  },
  "traduit": "2026-12-28",
- "traductions_ratees": 0
+ "traductions_ratees": 0,
+ "equilibrage": {
+  "bande": [
+   5,
+   10
+  ],
+  "petite": false,
+  "avant": {
+   "Applecroft": 7,
+   "Oldstump": 8,
+   "Hopsworth": 6,
+   "Crumbleton": 6,
+   "Honeycroft": 7,
+   "Berrydown": 8,
+   "Cloverdell": 7,
+   "Meadowby": 7,
+   "Ryecombe": 7,
+   "Kettleby": 7
+  },
+  "apres": {
+   "Applecroft": 7,
+   "Oldstump": 9,
+   "Hopsworth": 7,
+   "Crumbleton": 7,
+   "Honeycroft": 8,
+   "Berrydown": 9,
+   "Cloverdell": 7,
+   "Meadowby": 7,
+   "Ryecombe": 7,
+   "Kettleby": 7
+  },
+  "deplacements": [],
+  "attributions": [
+   {
+    "id": 2277,
+    "clan": "Honeycroft",
+    "nom": "Essaim d'abeilles",
+    "rarete": "Rare"
+   },
+   {
+    "id": 88,
+    "clan": "Berrydown",
+    "nom": "Lilotte",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 205,
+    "clan": "Crumbleton",
+    "nom": "Lau mère dévouée",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 87,
+    "clan": "Hopsworth",
+    "nom": "Zouzou",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 84,
+    "clan": "Oldstump",
+    "nom": "Gardien Millénaire",
+    "rarete": "Épique"
+   }
+  ],
+  "heros": [
+   {
+    "id": 38,
+    "nom": "Milo",
+    "clan": "Cloverdell"
+   }
+  ]
+ },
+ "equilibre": "2026-12-28"
 }

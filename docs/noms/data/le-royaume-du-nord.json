@@ -1185,5 +1185,82 @@
   }
  },
  "traduit": "2026-12-28",
- "traductions_ratees": 0
+ "traductions_ratees": 0,
+ "equilibrage": {
+  "bande": [
+   5,
+   10
+  ],
+  "petite": false,
+  "avant": {
+   "Hrafnvik": 6,
+   "Isbrand": 7,
+   "Skarnheim": 9,
+   "Runevald": 5,
+   "Jernskjold": 6,
+   "Stormhavn": 6,
+   "Knarrsund": 6,
+   "Vargstrand": 9,
+   "Bjornfell": 9,
+   "Haldrsten": 5
+  },
+  "apres": {
+   "Hrafnvik": 6,
+   "Isbrand": 10,
+   "Skarnheim": 9,
+   "Runevald": 5,
+   "Jernskjold": 6,
+   "Stormhavn": 6,
+   "Knarrsund": 6,
+   "Vargstrand": 10,
+   "Bjornfell": 9,
+   "Haldrsten": 6
+  },
+  "deplacements": [],
+  "attributions": [
+   {
+    "id": 184,
+    "clan": "Isbrand",
+    "nom": "Leïa l'envoûteuse",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 176,
+    "clan": "Isbrand",
+    "nom": "Jarl des Flammes Noires",
+    "rarete": "Peu Commune"
+   },
+   {
+    "id": 2852,
+    "clan": "Vargstrand",
+    "nom": "Skjold, Maître des Meutes",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 2865,
+    "clan": "Isbrand",
+    "nom": "Völva de la Glace Vive",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 2891,
+    "clan": "Haldrsten",
+    "nom": "Jarl Eirik, Porte-Serment",
+    "rarete": "Légendaire"
+   }
+  ],
+  "heros": [
+   {
+    "id": 44,
+    "nom": "Sigurd",
+    "clan": "Isbrand"
+   },
+   {
+    "id": 68,
+    "nom": "Eirik Brise-Rempart",
+    "clan": "Stormhavn"
+   }
+  ]
+ },
+ "equilibre": "2026-12-28"
 }

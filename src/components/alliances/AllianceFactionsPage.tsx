@@ -16,6 +16,7 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { useMessages } from "next-intl";
 import { useVocab } from "@/i18n/useVocab";
+import { getClansForFaction } from "@/lib/card-engine/clans";
 import { useHeroText } from "@/i18n/useHeroText";
 import { pvDeDepart } from "@/lib/game/hero-hp";
 import { useTranslations } from "next-intl";
@@ -309,6 +310,14 @@ function FactionSection({
   t: ReturnType<typeof useTranslations>;
 }) {
   const { profil, cartes } = section;
+  const vocabClans = useVocab();
+  // Les unités sont rangées par clan (troisième niveau, narratif) ; les actions
+  // et ce qui n'a pas de clan suivent, d'un seul tenant.
+  const clansDeLaFaction = getClansForFaction(profil.nom);
+  const parClan = clansDeLaFaction
+    .map((clan) => ({ clan, cartes: cartes.filter((c) => c.clan === clan) }))
+    .filter((g) => g.cartes.length > 0);
+  const horsClan = cartes.filter((c) => !c.clan || !clansDeLaFaction.includes(c.clan));
 
   const racesVisibles = profil.races.slice(0, RACES_AFFICHEES);
   const racesEnPlus = profil.races.length - racesVisibles.length;
@@ -390,12 +399,42 @@ function FactionSection({
             )}
           </div>
 
-          {/* Toutes les communes de la faction */}
-          <div className="flex flex-wrap gap-3 md:gap-4 justify-center sm:justify-start">
-            {cartes.map((c) => (
-              <GameCard key={c.id} card={c} size="sm" />
-            ))}
-          </div>
+          {/* Les unités, clan par clan : c'est ici que le joueur apprend ce
+              qu'est « Tianheng » quand il le lit dans un nom de carte. */}
+          {parClan.length > 0 && (
+            <div className="mb-8">
+              <div style={{ fontSize: 15, fontWeight: 800, color: OR, marginBottom: 14 }}>{t("clans")}</div>
+              <div className="flex flex-col gap-7">
+                {parClan.map((g) => (
+                  <div key={g.clan} data-clan={g.clan}>
+                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-3">
+                      <span style={{ fontSize: 17, fontWeight: 800, color: "#f3efe6" }}>{vocabClans.clanName(g.clan)}</span>
+                      <span style={{ fontSize: 14, color: "#a9a59b" }}>{vocabClans.clanPresentation(g.clan)}</span>
+                    </div>
+                    <div className="flex flex-wrap gap-3 md:gap-4 justify-center sm:justify-start">
+                      {g.cartes.map((c) => (
+                        <GameCard key={c.id} card={c} size="sm" />
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Le reste des communes de la faction (actions, objets) */}
+          {horsClan.length > 0 && (
+            <div>
+              {parClan.length > 0 && (
+                <div style={{ fontSize: 15, fontWeight: 800, color: OR, marginBottom: 14 }}>{t("clans_other")}</div>
+              )}
+              <div className="flex flex-wrap gap-3 md:gap-4 justify-center sm:justify-start">
+                {horsClan.map((c) => (
+                  <GameCard key={c.id} card={c} size="sm" />
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </section>

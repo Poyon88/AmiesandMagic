@@ -1181,5 +1181,59 @@
   }
  },
  "traduit": "2026-12-28",
- "traductions_ratees": 0
+ "traductions_ratees": 0,
+ "equilibrage": {
+  "bande": [
+   4,
+   9
+  ],
+  "petite": false,
+  "avant": {
+   "Blacksilk": 6,
+   "Deadleaf": 7,
+   "Firstweaver": 7,
+   "Eightgaze": 7,
+   "Blackbriar": 5,
+   "Nightshade": 5,
+   "Silkgrave": 6,
+   "Hollowroot": 7,
+   "Poisonmere": 6,
+   "Palethread": 6
+  },
+  "apres": {
+   "Blacksilk": 7,
+   "Deadleaf": 8,
+   "Firstweaver": 7,
+   "Eightgaze": 7,
+   "Blackbriar": 5,
+   "Nightshade": 5,
+   "Silkgrave": 6,
+   "Hollowroot": 7,
+   "Poisonmere": 6,
+   "Palethread": 6
+  },
+  "deplacements": [],
+  "attributions": [
+   {
+    "id": 3187,
+    "clan": "Deadleaf",
+    "nom": "Rabatteur des Fils Rompus",
+    "rarete": "Peu Commune"
+   },
+   {
+    "id": 3185,
+    "clan": "Blacksilk",
+    "nom": "Veuve des Serments Cédés",
+    "rarete": "Épique"
+   }
+  ],
+  "heros": [
+   {
+    "id": 34,
+    "nom": "Velkyn",
+    "clan": "Palethread"
+   }
+  ]
+ },
+ "equilibre": "2026-12-28"
 }

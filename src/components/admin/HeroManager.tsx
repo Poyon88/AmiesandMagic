@@ -1,5 +1,6 @@
 "use client";
 
+import { getClansForFaction, getClanPresentation, isClanOfFaction } from "@/lib/card-engine/clans";
 import { HERO_MAX_HP } from "@/lib/game/constants";
 import { HERO_HP_MAX, HERO_HP_MIN, pvDeDepart } from "@/lib/game/hero-hp";
 import { useState, useEffect, useCallback, useMemo, Suspense } from "react";
@@ -148,6 +149,8 @@ const LIBELLES_COUTS_POUVOIR: Record<CleCoutPouvoir, { nom: string; aide: string
 };
 
 interface HeroRow {
+  /** Clan du héros (narratif). */
+  clan?: string | null;
   id: number;
   name: string;
   race: string;
@@ -221,6 +224,8 @@ export default function HeroManager() {
   const [race, setRace] = useState<string>(INITIAL_RACE);
   const [alliance, setAlliance] = useState<string>(INITIAL_ALLIANCE);
   const [faction, setFaction] = useState<string>("");
+  // Clan du héros : narratif, parmi ceux de sa faction.
+  const [clan, setClan] = useState<string>("");
   const [generatingPortrait, setGeneratingPortrait] = useState(false);
   const [portraitError, setPortraitError] = useState<string | null>(null);
   const [extraContext, setExtraContext] = useState("");
@@ -507,6 +512,7 @@ export default function HeroManager() {
     setAlliance(hero.alliance ?? "");
     setRace(hero.race ?? "");
     setFaction(hero.faction ?? "");
+    setClan(hero.clan ?? "");
 
     setPowerName(hero.power_name ?? "");
     setPowerCost(typeof hero.power_cost === "number" ? hero.power_cost : 2);
@@ -959,6 +965,7 @@ export default function HeroManager() {
         race,
         alliance: alliance || null,
         faction: faction || null,
+        clan: isClanOfFaction(faction, clan) ? clan : null,
         power_name: powerName || null,
         power_cost: powerCost,
         power_effect: powerEffect,
@@ -1164,6 +1171,15 @@ export default function HeroManager() {
                   </div>
                 )}
               </div>
+              {getClansForFaction(faction).length > 0 && (
+                <div>
+                  <label style={STYLE.label}>Clan</label>
+                  <select value={isClanOfFaction(faction, clan) ? clan : ""} onChange={(e) => setClan(e.target.value)} style={STYLE.input}>
+                    <option value="">— Aucun —</option>
+                    {getClansForFaction(faction).map((c) => <option key={c} value={c} title={getClanPresentation(c)}>{c}</option>)}
+                  </select>
+                </div>
+              )}
             </div>
             {moisEdition ? (
               <div>

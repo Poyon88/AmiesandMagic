@@ -1201,5 +1201,59 @@
   }
  },
  "traduit": "2026-12-28",
- "traductions_ratees": 0
+ "traductions_ratees": 0,
+ "equilibrage": {
+  "bande": [
+   4,
+   9
+  ],
+  "petite": false,
+  "avant": {
+   "Tickwell": 6,
+   "Pendlewick": 5,
+   "Brasscompass": 7,
+   "Steamwright": 7,
+   "Finetooth": 5,
+   "Silverspanner": 6,
+   "Quillgear": 6,
+   "Copperwick": 6,
+   "Lenswright": 7,
+   "Leverly": 6
+  },
+  "apres": {
+   "Tickwell": 6,
+   "Pendlewick": 6,
+   "Brasscompass": 7,
+   "Steamwright": 7,
+   "Finetooth": 6,
+   "Silverspanner": 6,
+   "Quillgear": 6,
+   "Copperwick": 6,
+   "Lenswright": 7,
+   "Leverly": 6
+  },
+  "deplacements": [],
+  "attributions": [
+   {
+    "id": 3044,
+    "clan": "Finetooth",
+    "nom": "Julien, ami des gnomes",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 3048,
+    "clan": "Pendlewick",
+    "nom": "Lucas, l'ami des gnomes",
+    "rarete": "Légendaire"
+   }
+  ],
+  "heros": [
+   {
+    "id": 67,
+    "nom": "Turlin Vireboulon",
+    "clan": "Finetooth"
+   }
+  ]
+ },
+ "equilibre": "2026-12-28"
 }

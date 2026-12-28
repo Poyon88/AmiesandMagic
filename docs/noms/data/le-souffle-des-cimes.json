@@ -1136,5 +1136,53 @@
   }
  },
  "traduit": "2026-12-28",
- "traductions_ratees": 0
+ "traductions_ratees": 0,
+ "equilibrage": {
+  "bande": [
+   4,
+   9
+  ],
+  "petite": false,
+  "avant": {
+   "Blackgale": 7,
+   "Highcloud": 5,
+   "Thunderwing": 5,
+   "Stormeye": 7,
+   "Skybolt": 6,
+   "Sandgust": 7,
+   "Eaglegust": 6,
+   "Cloudharbor": 6,
+   "Galecrest": 6,
+   "Frostbreeze": 7
+  },
+  "apres": {
+   "Blackgale": 7,
+   "Highcloud": 5,
+   "Thunderwing": 6,
+   "Stormeye": 7,
+   "Skybolt": 6,
+   "Sandgust": 7,
+   "Eaglegust": 6,
+   "Cloudharbor": 6,
+   "Galecrest": 6,
+   "Frostbreeze": 7
+  },
+  "deplacements": [],
+  "attributions": [
+   {
+    "id": 43,
+    "clan": "Thunderwing",
+    "nom": "Storm Giant",
+    "rarete": "Rare"
+   }
+  ],
+  "heros": [
+   {
+    "id": 48,
+    "nom": "Nimbor, Gardien des Orages",
+    "clan": "Thunderwing"
+   }
+  ]
+ },
+ "equilibre": "2026-12-28"
 }

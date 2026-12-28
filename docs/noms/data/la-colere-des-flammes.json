@@ -1092,5 +1092,46 @@
   }
  },
  "traduit": "2026-12-28",
- "traductions_ratees": 0
+ "traductions_ratees": 0,
+ "equilibrage": {
+  "bande": [
+   4,
+   9
+  ],
+  "petite": false,
+  "avant": {
+   "Embermother": 5,
+   "Fallensun": 7,
+   "Smoulder": 6,
+   "Firstblaze": 6,
+   "Whitefurnace": 6,
+   "Firetongue": 6,
+   "Magmawell": 7,
+   "Emberfall": 6,
+   "Cinderwake": 7,
+   "Goldflare": 6
+  },
+  "apres": {
+   "Embermother": 5,
+   "Fallensun": 7,
+   "Smoulder": 6,
+   "Firstblaze": 6,
+   "Whitefurnace": 6,
+   "Firetongue": 6,
+   "Magmawell": 7,
+   "Emberfall": 6,
+   "Cinderwake": 7,
+   "Goldflare": 6
+  },
+  "deplacements": [],
+  "attributions": [],
+  "heros": [
+   {
+    "id": 43,
+    "nom": "Aetheron",
+    "clan": "Emberfall"
+   }
+  ]
+ },
+ "equilibre": "2026-12-28"
 }

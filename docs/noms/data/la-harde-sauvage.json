@@ -1072,5 +1072,46 @@
   }
  },
  "traduit": "2026-12-28",
- "traductions_ratees": 0
+ "traductions_ratees": 0,
+ "equilibrage": {
+  "bande": [
+   4,
+   9
+  ],
+  "petite": false,
+  "avant": {
+   "Highantler": 7,
+   "Windmane": 6,
+   "Velvethorn": 6,
+   "Farwander": 7,
+   "Autumnroar": 8,
+   "Redplain": 7,
+   "Tallgrass": 6,
+   "Lastford": 5,
+   "Dawnherd": 7,
+   "Longmeadow": 6
+  },
+  "apres": {
+   "Highantler": 7,
+   "Windmane": 6,
+   "Velvethorn": 6,
+   "Farwander": 7,
+   "Autumnroar": 8,
+   "Redplain": 7,
+   "Tallgrass": 6,
+   "Lastford": 5,
+   "Dawnherd": 7,
+   "Longmeadow": 6
+  },
+  "deplacements": [],
+  "attributions": [],
+  "heros": [
+   {
+    "id": 30,
+    "nom": "Asterion",
+    "clan": "Windmane"
+   }
+  ]
+ },
+ "equilibre": "2026-12-28"
 }

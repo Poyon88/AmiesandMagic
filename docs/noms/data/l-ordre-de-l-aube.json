@@ -1451,5 +1451,153 @@
   }
  },
  "traduit": "2026-12-28",
- "traductions_ratees": 0
+ "traductions_ratees": 0,
+ "equilibrage": {
+  "bande": [
+   6,
+   13
+  ],
+  "petite": false,
+  "avant": {
+   "Highvow": 7,
+   "Whitespire": 9,
+   "Lightmantle": 7,
+   "Dawnward": 8,
+   "Truehelm": 8,
+   "Shieldcross": 9,
+   "Brightmere": 7,
+   "Goldenward": 8,
+   "Bannerlight": 9,
+   "Vigilstone": 9
+  },
+  "apres": {
+   "Highvow": 9,
+   "Whitespire": 12,
+   "Lightmantle": 8,
+   "Dawnward": 11,
+   "Truehelm": 10,
+   "Shieldcross": 10,
+   "Brightmere": 7,
+   "Goldenward": 10,
+   "Bannerlight": 10,
+   "Vigilstone": 10
+  },
+  "deplacements": [],
+  "attributions": [
+   {
+    "id": 185,
+    "clan": "Whitespire",
+    "nom": "Initié du Temple",
+    "rarete": "Peu Commune"
+   },
+   {
+    "id": 97,
+    "clan": "Whitespire",
+    "nom": "Fédé the White Wizard",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 173,
+    "clan": "Whitespire",
+    "nom": "Sylvain the wise",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 69,
+    "clan": "Bannerlight",
+    "nom": "Capitaine de Guerre",
+    "rarete": "Rare"
+   },
+   {
+    "id": 101,
+    "clan": "Goldenward",
+    "nom": "Capitaine de la Garde",
+    "rarete": "Peu Commune"
+   },
+   {
+    "id": 72,
+    "clan": "Goldenward",
+    "nom": "Garde Royal Dévoué",
+    "rarete": "Rare"
+   },
+   {
+    "id": 174,
+    "clan": "Dawnward",
+    "nom": "Grand Inquisiteur Aldric",
+    "rarete": "Épique"
+   },
+   {
+    "id": 67,
+    "clan": "Dawnward",
+    "nom": "Paladin de l'Aube Dorée",
+    "rarete": "Peu Commune"
+   },
+   {
+    "id": 183,
+    "clan": "Truehelm",
+    "nom": "Sam the Brave",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 2989,
+    "clan": "Vigilstone",
+    "nom": "Porte de la caserne",
+    "rarete": "Rare"
+   },
+   {
+    "id": 487,
+    "clan": "Truehelm",
+    "nom": "Colonne de Croisés",
+    "rarete": "Épique"
+   },
+   {
+    "id": 175,
+    "clan": "Highvow",
+    "nom": "Seigneur-Templier Invaincu",
+    "rarete": "Épique"
+   },
+   {
+    "id": 68,
+    "clan": "Dawnward",
+    "nom": "Champion des Croisés",
+    "rarete": "Épique"
+   },
+   {
+    "id": 2809,
+    "clan": "Shieldcross",
+    "nom": "Arnaud, Bouclier des Sept Maisons",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 2807,
+    "clan": "Highvow",
+    "nom": "Joscelin, Premier Grand Maître",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 2808,
+    "clan": "Lightmantle",
+    "nom": "Sainte Ysoria, Gardienne des Vivants",
+    "rarete": "Légendaire"
+   }
+  ],
+  "heros": [
+   {
+    "id": 33,
+    "nom": "Aldric le Juste",
+    "clan": "Dawnward"
+   },
+   {
+    "id": 60,
+    "nom": "Federico le Flamboyant",
+    "clan": "Bannerlight"
+   },
+   {
+    "id": 62,
+    "nom": "Godefroy, Champion du Soleil invaincu",
+    "clan": "Dawnward"
+   }
+  ]
+ },
+ "equilibre": "2026-12-28"
 }

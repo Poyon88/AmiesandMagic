@@ -1,5 +1,6 @@
 "use client";
 
+import { getClansForFaction } from "@/lib/card-engine/clans";
 import { useState, useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { CardStatusBadge } from "@/components/cards/CardStatusBadge";
@@ -96,7 +97,11 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
   const [rarityFilter, setRarityFilter] = useState<string | null>(null);
   const [expertOnly, setExpertOnly] = useState(false);
   const [raceFilter, setRaceFilter] = useState<string | null>(null);
-  const [factionFilter, setFactionFilter] = useState<string | null>(null);
+  const [factionFilter, setFactionFilterBrut] = useState<string | null>(null);
+  // Clan : troisième niveau, proposé une fois la faction choisie. Changer de
+  // faction le remet à zéro (ses clans ne sont plus dans le sélecteur).
+  const [clanFilter, setClanFilter] = useState<string | null>(null);
+  const setFactionFilter = (next: string | null) => { setFactionFilterBrut(next); setClanFilter(null); };
   const [alignmentFilter, setAlignmentFilter] = useState<string | null>(null);
   const [filterSet, setFilterSet] = useState("");
   const [filterYear, setFilterYear] = useState("");
@@ -192,6 +197,8 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
         if (card.faction) return false;
       } else if (factionFilter !== null && card.faction !== factionFilter)
         return false;
+      if (clanFilter !== null && card.clan !== clanFilter)
+        return false;
       if (alignmentFilter !== null && getEffectiveAlignment(card) !== alignmentFilter)
         return false;
       if (filterSet && card.set_id !== parseInt(filterSet))
@@ -200,7 +207,7 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
         return false;
       return true;
     });
-  }, [cards, formatPredicate, search, manaCostFilter, typeFilter, keywordFilter, allianceFilter, rarityFilter, expertOnly, raceFilter, factionFilter, alignmentFilter, filterSet, filterYear]);
+  }, [cards, formatPredicate, search, manaCostFilter, typeFilter, keywordFilter, allianceFilter, rarityFilter, expertOnly, raceFilter, factionFilter, clanFilter, alignmentFilter, filterSet, filterYear]);
 
   // For normal players: expand cards to show each print separately
   type DisplayItem = {
@@ -489,6 +496,23 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
                 ))}
               </select>
             </div>
+
+            {/* Clan filter — seulement quand une faction est choisie. */}
+            {getClansForFaction(factionFilter).length > 0 && (
+              <div className="flex flex-wrap items-center gap-1">
+                <span className={FILTER_LABEL_CLS}>{t("clan_label")}</span>
+                <select
+                  value={clanFilter ?? ""}
+                  onChange={(e) => setClanFilter(e.target.value || null)}
+                  className={SELECT_CLS}
+                >
+                  <option value="">{t("all_masc")}</option>
+                  {getClansForFaction(factionFilter).map((c) => (
+                    <option key={c} value={c} title={vocab.clanPresentation(c)}>{vocab.clanName(c)}</option>
+                  ))}
+                </select>
+              </div>
+            )}
 
             {/* Alignment filter — dérivé de l'alliance, pas d'une colonne. */}
             <div className="flex flex-wrap items-center gap-1">

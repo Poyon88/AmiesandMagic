@@ -1426,5 +1426,112 @@
   }
  },
  "traduit": "2026-12-28",
- "traductions_ratees": 0
+ "traductions_ratees": 0,
+ "equilibrage": {
+  "bande": [
+   6,
+   13
+  ],
+  "petite": false,
+  "avant": {
+   "Emberbeard": 9,
+   "Redhammer": 9,
+   "Moltenhand": 10,
+   "Quenchsteel": 7,
+   "Bellowsmoke": 7,
+   "Sparkfury": 8,
+   "Goldcrucible": 9,
+   "Copperflame": 7,
+   "Hearthiron": 8,
+   "Blazeanvil": 9
+  },
+  "apres": {
+   "Emberbeard": 10,
+   "Redhammer": 9,
+   "Moltenhand": 13,
+   "Quenchsteel": 7,
+   "Bellowsmoke": 7,
+   "Sparkfury": 8,
+   "Goldcrucible": 11,
+   "Copperflame": 7,
+   "Hearthiron": 11,
+   "Blazeanvil": 10
+  },
+  "deplacements": [],
+  "attributions": [
+   {
+    "id": 2907,
+    "clan": "Goldcrucible",
+    "nom": "Brom Registre-Noir",
+    "rarete": "Rare"
+   },
+   {
+    "id": 2896,
+    "clan": "Emberbeard",
+    "nom": "Brunhilde Garde-Braise",
+    "rarete": "Rare"
+   },
+   {
+    "id": 2908,
+    "clan": "Hearthiron",
+    "nom": "Ulfar le Pont-Fermé",
+    "rarete": "Peu Commune"
+   },
+   {
+    "id": 85,
+    "clan": "Goldcrucible",
+    "nom": "Bourin I",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 2903,
+    "clan": "Blazeanvil",
+    "nom": "Brogar Garde-Fournaise",
+    "rarete": "Rare"
+   },
+   {
+    "id": 160,
+    "clan": "Hearthiron",
+    "nom": "Gardien du Bastion Ancestral",
+    "rarete": "Rare"
+   },
+   {
+    "id": 42,
+    "clan": "Moltenhand",
+    "nom": "Colossus",
+    "rarete": "Rare"
+   },
+   {
+    "id": 2655,
+    "clan": "Hearthiron",
+    "nom": "Portes de Kar-Dur",
+    "rarete": "Peu Commune"
+   },
+   {
+    "id": 159,
+    "clan": "Moltenhand",
+    "nom": "Thane l'Inébranlable",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 651,
+    "clan": "Moltenhand",
+    "nom": "Titan de la fournaise",
+    "rarete": "Épique"
+   }
+  ],
+  "heros": [
+   {
+    "id": 29,
+    "nom": "Durgrim",
+    "clan": "Quenchsteel"
+   },
+   {
+    "id": 35,
+    "nom": "Balinor",
+    "clan": "Goldcrucible"
+   }
+  ]
+ },
+ "equilibre": "2026-12-28"
 }

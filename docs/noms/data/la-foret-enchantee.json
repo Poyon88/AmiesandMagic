@@ -291,5 +291,59 @@
   }
  },
  "traduit": "2026-12-28",
- "traductions_ratees": 0
+ "traductions_ratees": 0,
+ "equilibrage": {
+  "bande": [
+   1,
+   2
+  ],
+  "petite": true,
+  "avant": {
+   "Velvetpaw": 1,
+   "Chubcheek": 1,
+   "Mossnap": 1,
+   "Pinksnout": 2,
+   "Purrington": 1,
+   "Acornhoard": 1,
+   "Threewhisker": 1,
+   "Fiercehug": 1,
+   "Tinydrop": 2,
+   "Pompuff": 1
+  },
+  "apres": {
+   "Velvetpaw": 1,
+   "Chubcheek": 1,
+   "Mossnap": 2,
+   "Pinksnout": 2,
+   "Purrington": 2,
+   "Acornhoard": 1,
+   "Threewhisker": 1,
+   "Fiercehug": 1,
+   "Tinydrop": 2,
+   "Pompuff": 1
+  },
+  "deplacements": [],
+  "attributions": [
+   {
+    "id": 209,
+    "clan": "Mossnap",
+    "nom": "Dixie The Pixie",
+    "rarete": "Épique"
+   },
+   {
+    "id": 404,
+    "clan": "Purrington",
+    "nom": "Audrey Princesse de la forêt",
+    "rarete": "Légendaire"
+   }
+  ],
+  "heros": [
+   {
+    "id": 49,
+    "nom": "Nutkin, gardienne des rêves",
+    "clan": "Acornhoard"
+   }
+  ]
+ },
+ "equilibre": "2026-12-28"
 }

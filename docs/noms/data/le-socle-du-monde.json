@@ -1052,5 +1052,53 @@
   }
  },
  "traduit": "2026-12-28",
- "traductions_ratees": 0
+ "traductions_ratees": 0,
+ "equilibrage": {
+  "bande": [
+   4,
+   8
+  ],
+  "petite": false,
+  "avant": {
+   "Walkingpeak": 7,
+   "Oldgranite": 7,
+   "Faultsleeper": 6,
+   "Stoneroot": 6,
+   "Geodeheart": 5,
+   "Glassrock": 5,
+   "Blackonyx": 6,
+   "Flintspark": 6,
+   "Marblecrown": 6,
+   "Ironvein": 6
+  },
+  "apres": {
+   "Walkingpeak": 7,
+   "Oldgranite": 7,
+   "Faultsleeper": 6,
+   "Stoneroot": 6,
+   "Geodeheart": 6,
+   "Glassrock": 5,
+   "Blackonyx": 6,
+   "Flintspark": 6,
+   "Marblecrown": 6,
+   "Ironvein": 6
+  },
+  "deplacements": [],
+  "attributions": [
+   {
+    "id": 34,
+    "clan": "Geodeheart",
+    "nom": "Crystal Guardian",
+    "rarete": "Épique"
+   }
+  ],
+  "heros": [
+   {
+    "id": 36,
+    "nom": "Primordis",
+    "clan": "Oldgranite"
+   }
+  ]
+ },
+ "equilibre": "2026-12-28"
 }

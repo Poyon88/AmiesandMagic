@@ -1175,5 +1175,59 @@
   }
  },
  "traduit": "2026-12-28",
- "traductions_ratees": 0
+ "traductions_ratees": 0,
+ "equilibrage": {
+  "bande": [
+   4,
+   9
+  ],
+  "petite": false,
+  "avant": {
+   "Kagehara": 8,
+   "Shirasagi": 6,
+   "Onibi": 6,
+   "Yoizuki": 6,
+   "Tsukikage": 8,
+   "Akatsuji": 7,
+   "Fuyuzakura": 7,
+   "Kurogane": 6,
+   "Hayasegawa": 6,
+   "Kirimori": 7
+  },
+  "apres": {
+   "Kagehara": 8,
+   "Shirasagi": 6,
+   "Onibi": 6,
+   "Yoizuki": 6,
+   "Tsukikage": 8,
+   "Akatsuji": 8,
+   "Fuyuzakura": 7,
+   "Kurogane": 6,
+   "Hayasegawa": 7,
+   "Kirimori": 7
+  },
+  "deplacements": [],
+  "attributions": [
+   {
+    "id": 178,
+    "clan": "Hayasegawa",
+    "nom": "Maître Samouraï Légendaire",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 526,
+    "clan": "Akatsuji",
+    "nom": "Rōransu",
+    "rarete": "Légendaire"
+   }
+  ],
+  "heros": [
+   {
+    "id": 53,
+    "nom": "Hayato, Maître des Ombres",
+    "clan": "Kagehara"
+   }
+  ]
+ },
+ "equilibre": "2026-12-28"
 }

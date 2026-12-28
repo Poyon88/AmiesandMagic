@@ -562,5 +562,46 @@
   }
  },
  "traduit": "2026-12-28",
- "traductions_ratees": 0
+ "traductions_ratees": 0,
+ "equilibrage": {
+  "bande": [
+   2,
+   5
+  ],
+  "petite": true,
+  "avant": {
+   "Manō": 3,
+   "Hōkū": 3,
+   "Uila": 3,
+   "Nalu": 3,
+   "Makani": 3,
+   "Mahina": 4,
+   "Lehua": 4,
+   "Hekili": 3,
+   "Kaimana": 4,
+   "Pōhaku": 4
+  },
+  "apres": {
+   "Manō": 3,
+   "Hōkū": 3,
+   "Uila": 3,
+   "Nalu": 3,
+   "Makani": 3,
+   "Mahina": 4,
+   "Lehua": 4,
+   "Hekili": 3,
+   "Kaimana": 4,
+   "Pōhaku": 4
+  },
+  "deplacements": [],
+  "attributions": [],
+  "heros": [
+   {
+    "id": 57,
+    "nom": "Keahi, Héritier du Volcan",
+    "clan": "Kaimana"
+   }
+  ]
+ },
+ "equilibre": "2026-12-28"
 }

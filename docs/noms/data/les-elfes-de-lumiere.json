@@ -1182,5 +1182,100 @@
   }
  },
  "traduit": "2026-12-28",
- "traductions_ratees": 0
+ "traductions_ratees": 0,
+ "equilibrage": {
+  "bande": [
+   4,
+   9
+  ],
+  "petite": false,
+  "avant": {
+   "Starhallow": 6,
+   "Silverlore": 5,
+   "Skysonnet": 7,
+   "Astermere": 5,
+   "Dawnglass": 7,
+   "Truegleam": 5,
+   "Prismward": 6,
+   "Goldenspire": 6,
+   "Moonscribe": 5,
+   "Dawncrest": 6
+  },
+  "apres": {
+   "Starhallow": 7,
+   "Silverlore": 8,
+   "Skysonnet": 8,
+   "Astermere": 5,
+   "Dawnglass": 7,
+   "Truegleam": 5,
+   "Prismward": 6,
+   "Goldenspire": 8,
+   "Moonscribe": 5,
+   "Dawncrest": 7
+  },
+  "deplacements": [],
+  "attributions": [
+   {
+    "id": 111,
+    "clan": "Dawncrest",
+    "nom": "Cavaliers du roi",
+    "rarete": "Épique"
+   },
+   {
+    "id": 113,
+    "clan": "Goldenspire",
+    "nom": "Garde Royale",
+    "rarete": "Épique"
+   },
+   {
+    "id": 2274,
+    "clan": "Starhallow",
+    "nom": "Porte stellaire",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 225,
+    "clan": "Silverlore",
+    "nom": "Savante Elfe",
+    "rarete": "Épique"
+   },
+   {
+    "id": 180,
+    "clan": "Silverlore",
+    "nom": "Archimage Stellaire",
+    "rarete": "Légendaire"
+   },
+   {
+    "id": 226,
+    "clan": "Silverlore",
+    "nom": "Bibliothécaire Elfe",
+    "rarete": "Épique"
+   },
+   {
+    "id": 142,
+    "clan": "Skysonnet",
+    "nom": "Seigneur des Vents Stellaires",
+    "rarete": "Épique"
+   },
+   {
+    "id": 66,
+    "clan": "Goldenspire",
+    "nom": "Seigneur de l'Éternité",
+    "rarete": "Rare"
+   }
+  ],
+  "heros": [
+   {
+    "id": 65,
+    "nom": "Caeltharion, Maréchal de l’Aube",
+    "clan": "Dawncrest"
+   },
+   {
+    "id": 72,
+    "nom": "Elarion, Général des Étoiles",
+    "clan": "Starhallow"
+   }
+  ]
+ },
+ "equilibre": "2026-12-28"
 }
