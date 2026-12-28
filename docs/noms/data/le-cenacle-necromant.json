@@ -1,0 +1,981 @@
+{
+ "faction": "Le Cénacle Nécromant",
+ "alliance": "Morts-Vivants",
+ "clans": [
+  {
+   "nom": "Sealedtome",
+   "couleur": "Les liches et leurs archivistes, gardiens des grimoires interdits."
+  },
+  {
+   "nom": "Deadink",
+   "couleur": "Les chimères nées dans les cuves d'encre nécrotique."
+  },
+  {
+   "nom": "Hollowcrown",
+   "couleur": "Les momies royales, souverains et prêtresses des dynasties mortes."
+  },
+  {
+   "nom": "Gravelore",
+   "couleur": "Les fossoyeurs, les veilleuses de cimetière et la vermine rampante des tombes."
+  },
+  {
+   "nom": "Elderrite",
+   "couleur": "Les nécromanciens et ritualistes, avec leurs fidèles et ce qu'ils invoquent."
+  },
+  {
+   "nom": "Urnkeeper",
+   "couleur": "Les embaumeurs et gardiens des urnes, des cendres et des phylactères."
+  },
+  {
+   "nom": "Blackseal",
+   "couleur": "Les momies gardiennes, scellées pour défendre les seuils et les tombeaux."
+  },
+  {
+   "nom": "Shadowscript",
+   "couleur": "Les voleurs de mémoire et les créatures ailées qui les servent."
+  },
+  {
+   "nom": "Tombscholar",
+   "couleur": "Les professeurs, scribes et savants de l'académie mortuaire."
+  },
+  {
+   "nom": "Blackquill",
+   "couleur": "Les anatomistes et chirurgiens, avec leurs créatures recousues."
+  }
+ ],
+ "cartes": [
+  {
+   "id": 3041,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Ame dévouée",
+   "d": "S",
+   "nom": "Âme dévouée",
+   "clan": "Elderrite"
+  },
+  {
+   "id": 1274,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Apprentie des Cryptes",
+   "d": "C",
+   "nom": "Apprentie Gravelore",
+   "clan": "Gravelore"
+  },
+  {
+   "id": 1277,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Embaumeur novice",
+   "d": "G",
+   "nom": "Embaumeur novice",
+   "clan": "Urnkeeper"
+  },
+  {
+   "id": 1276,
+   "type": "U",
+   "cout": 1,
+   "race": "Vermines mortuaires",
+   "avant": "Mite de Linceul",
+   "d": "G",
+   "nom": "Mite de Linceul",
+   "clan": "Shadowscript"
+  },
+  {
+   "id": 3374,
+   "type": "U",
+   "cout": 1,
+   "race": "Momies",
+   "avant": "Pèlerin momifié",
+   "d": "G",
+   "nom": "Pèlerin momifié",
+   "clan": "Blackseal"
+  },
+  {
+   "id": 1278,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Porteuse de Cendres",
+   "d": "G",
+   "nom": "Porteuse de Cendres",
+   "clan": "Urnkeeper"
+  },
+  {
+   "id": 1273,
+   "type": "U",
+   "cout": 1,
+   "race": "Vermines mortuaires",
+   "avant": "Scarabée du Dernier Sceau",
+   "d": "S",
+   "nom": "Scarabée Funéraire",
+   "clan": "Gravelore"
+  },
+  {
+   "id": 1275,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Scribe des Morts Récents",
+   "d": "C",
+   "nom": "Scribe Tombscholar",
+   "clan": "Tombscholar"
+  },
+  {
+   "id": 1279,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Anatomiste interdit",
+   "d": "G",
+   "nom": "Anatomiste interdit",
+   "clan": "Blackquill"
+  },
+  {
+   "id": 1282,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Collecteur de Phylactères",
+   "d": "C",
+   "nom": "Collecteur Urnkeeper",
+   "clan": "Urnkeeper"
+  },
+  {
+   "id": 1281,
+   "type": "U",
+   "cout": 2,
+   "race": "Vermines mortuaires",
+   "avant": "Corbeau de Dissection",
+   "d": "S",
+   "nom": "Corbeau Charognard",
+   "clan": "Shadowscript"
+  },
+  {
+   "id": 1284,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Disciple au Scalpel d’Ivoire",
+   "d": "C",
+   "nom": "Disciple Blackquill",
+   "clan": "Blackquill"
+  },
+  {
+   "id": 3377,
+   "type": "U",
+   "cout": 2,
+   "race": "Momies",
+   "avant": "Gardien du cloître",
+   "d": "G",
+   "nom": "Gardien du cloître",
+   "clan": "Blackseal"
+  },
+  {
+   "id": 1280,
+   "type": "U",
+   "cout": 2,
+   "race": "Momies",
+   "avant": "Gardien momifié du Seuil",
+   "d": "C",
+   "nom": "Portier Blackseal",
+   "clan": "Blackseal"
+  },
+  {
+   "id": 1283,
+   "type": "U",
+   "cout": 2,
+   "race": "Vermines mortuaires",
+   "avant": "Larve de la Septième Crypte",
+   "d": "S",
+   "nom": "Larve de Crypte",
+   "clan": "Gravelore"
+  },
+  {
+   "id": 3376,
+   "type": "U",
+   "cout": 2,
+   "race": "Lich",
+   "avant": "Veilleuses du Venin d'Ossuaire",
+   "d": "C",
+   "nom": "Veilleuses Gravelore",
+   "clan": "Gravelore"
+  },
+  {
+   "id": 1290,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Adepte du Cercle incomplet",
+   "d": "C",
+   "nom": "Adepte Elderrite",
+   "clan": "Elderrite"
+  },
+  {
+   "id": 1287,
+   "type": "U",
+   "cout": 3,
+   "race": "Chimères nécrotiques",
+   "avant": "Chimère aux Trois Cœurs",
+   "d": "S",
+   "nom": "Chimère Cousue",
+   "clan": "Deadink"
+  },
+  {
+   "id": 3378,
+   "type": "U",
+   "cout": 3,
+   "race": "Chimères nécrotiques",
+   "avant": "Chimère de la Herse",
+   "d": "S",
+   "nom": "Chimère Polycéphale",
+   "clan": "Blackquill",
+   "avant_illustration": "Chimère Bicéphale"
+  },
+  {
+   "id": 1289,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Fossoyeur du Cénacle",
+   "d": "C",
+   "nom": "Fossoyeur Gravelore",
+   "clan": "Gravelore"
+  },
+  {
+   "id": 1285,
+   "type": "U",
+   "cout": 3,
+   "race": "Momies",
+   "avant": "Maîtresse des Bandelettes runiques",
+   "d": "C",
+   "nom": "Prêtresse Hollowcrown",
+   "clan": "Hollowcrown"
+  },
+  {
+   "id": 1288,
+   "type": "U",
+   "cout": 3,
+   "race": "Vermines mortuaires",
+   "avant": "Nuée de Mites sépulcrales",
+   "d": "S",
+   "nom": "Nuée de Mites",
+   "clan": "Shadowscript"
+  },
+  {
+   "id": 3375,
+   "type": "U",
+   "cout": 3,
+   "race": "Lich",
+   "avant": "Pénitents du jardin funéraire",
+   "d": "C",
+   "nom": "Pénitents Elderrite",
+   "clan": "Elderrite"
+  },
+  {
+   "id": 1286,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Thaumaturge des Mémoires",
+   "d": "C",
+   "nom": "Thaumaturge Shadowscript",
+   "clan": "Shadowscript"
+  },
+  {
+   "id": 1293,
+   "type": "U",
+   "cout": 4,
+   "race": "Chimères nécrotiques",
+   "avant": "Chimère vertébrale",
+   "d": "G",
+   "nom": "Chimère vertébrale",
+   "clan": "Deadink"
+  },
+  {
+   "id": 1296,
+   "type": "U",
+   "cout": 4,
+   "race": "Vermines mortuaires",
+   "avant": "Essaim des Urnes brisées",
+   "d": "S",
+   "nom": "Essaim des Urnes",
+   "clan": "Urnkeeper"
+  },
+  {
+   "id": 1294,
+   "type": "U",
+   "cout": 4,
+   "race": "Lich",
+   "avant": "Liche récemment transcendée",
+   "d": "S",
+   "nom": "Jeune Liche",
+   "clan": "Sealedtome"
+  },
+  {
+   "id": 1295,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Médecin des Chairs froides",
+   "d": "C",
+   "nom": "Médecin Blackquill",
+   "clan": "Blackquill"
+  },
+  {
+   "id": 1292,
+   "type": "U",
+   "cout": 4,
+   "race": "Momies",
+   "avant": "Momie aux Sept Sceaux",
+   "d": "S",
+   "nom": "Momie Scellée",
+   "clan": "Blackseal"
+  },
+  {
+   "id": 448,
+   "type": "U",
+   "cout": 4,
+   "race": "Lich",
+   "avant": "Nécromancien",
+   "d": "G",
+   "nom": "Nécromancien",
+   "clan": "Elderrite"
+  },
+  {
+   "id": 1291,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Préceptrice de la Non-vie",
+   "d": "C",
+   "nom": "Préceptrice Tombscholar",
+   "clan": "Tombscholar"
+  },
+  {
+   "id": 1297,
+   "type": "U",
+   "cout": 5,
+   "race": "Lich",
+   "avant": "Archivaire sans Souffle",
+   "d": "C",
+   "nom": "Archiviste Sealedtome",
+   "clan": "Sealedtome"
+  },
+  {
+   "id": 1299,
+   "type": "U",
+   "cout": 5,
+   "race": "Chimères nécrotiques",
+   "avant": "Chimère de la Cuve noire",
+   "d": "S",
+   "nom": "Chimère de Cuve",
+   "clan": "Deadink"
+  },
+  {
+   "id": 1301,
+   "type": "U",
+   "cout": 5,
+   "race": "Vermines mortuaires",
+   "avant": "Dévoreur de Souvenirs",
+   "d": "G",
+   "nom": "Dévoreur de Souvenirs",
+   "clan": "Shadowscript"
+  },
+  {
+   "id": 1302,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Gardienne du Phylactère central",
+   "d": "C",
+   "nom": "Gardienne Urnkeeper",
+   "clan": "Urnkeeper"
+  },
+  {
+   "id": 1298,
+   "type": "U",
+   "cout": 5,
+   "race": "Momies",
+   "avant": "Roi momifié des Chambres basses",
+   "d": "S",
+   "nom": "Roi momifié",
+   "clan": "Hollowcrown"
+  },
+  {
+   "id": 1300,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Thanatologue suprême",
+   "d": "G",
+   "nom": "Thanatologue suprême",
+   "clan": "Tombscholar"
+  },
+  {
+   "id": 1305,
+   "type": "U",
+   "cout": 6,
+   "race": "Chimères nécrotiques",
+   "avant": "Chimère aux Neuf Organes",
+   "d": "S",
+   "nom": "Chimère Luminescente",
+   "clan": "Blackquill",
+   "avant_illustration": "Chimère Difforme"
+  },
+  {
+   "id": 1306,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Grand Embaumeur du Voile",
+   "d": "S",
+   "nom": "Grand Embaumeur",
+   "clan": "Urnkeeper"
+  },
+  {
+   "id": 1303,
+   "type": "U",
+   "cout": 6,
+   "race": "Lich",
+   "avant": "Liche du Livre fermé",
+   "d": "C",
+   "nom": "Liche Sealedtome",
+   "clan": "Sealedtome"
+  },
+  {
+   "id": 1307,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Maître du Cercle d’Ivoire",
+   "d": "C",
+   "nom": "Maître Tombscholar",
+   "clan": "Tombscholar"
+  },
+  {
+   "id": 1304,
+   "type": "U",
+   "cout": 6,
+   "race": "Momies",
+   "avant": "Matriarche aux Mille Bandelettes",
+   "d": "C",
+   "nom": "Matriarche Hollowcrown",
+   "clan": "Hollowcrown"
+  },
+  {
+   "id": 1308,
+   "type": "U",
+   "cout": 6,
+   "race": "Vermines mortuaires",
+   "avant": "Papillon du Dernier Soupir",
+   "d": "S",
+   "nom": "Papillon Funèbre",
+   "clan": "Shadowscript"
+  },
+  {
+   "id": 127,
+   "type": "U",
+   "cout": 7,
+   "race": "Lich",
+   "avant": "Dragon Liche Séculaire",
+   "d": "G",
+   "nom": "Dragon Liche Séculaire",
+   "clan": "Sealedtome"
+  },
+  {
+   "id": 1311,
+   "type": "U",
+   "cout": 7,
+   "race": "Chimères nécrotiques",
+   "avant": "Hydre anatomique",
+   "d": "G",
+   "nom": "Hydre anatomique",
+   "clan": "Blackquill"
+  },
+  {
+   "id": 1312,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Recteur de l’Académie mortuaire",
+   "d": "C",
+   "nom": "Recteur Tombscholar",
+   "clan": "Tombscholar"
+  },
+  {
+   "id": 1310,
+   "type": "U",
+   "cout": 7,
+   "race": "Momies",
+   "avant": "Souveraine momifiée d’Akhérys",
+   "d": "C",
+   "nom": "Souveraine Hollowcrown",
+   "clan": "Hollowcrown"
+  },
+  {
+   "id": 44,
+   "type": "U",
+   "cout": 7,
+   "race": "Lich",
+   "avant": "World Eater",
+   "d": "S",
+   "nom": "Dévoreur de Mondes",
+   "clan": "Elderrite"
+  },
+  {
+   "id": 1313,
+   "type": "U",
+   "cout": 8,
+   "race": "Lich",
+   "avant": "Archiliche aux Sept Phylactères",
+   "d": "S",
+   "nom": "Archiliche",
+   "clan": "Sealedtome"
+  },
+  {
+   "id": 1315,
+   "type": "U",
+   "cout": 8,
+   "race": "Chimères nécrotiques",
+   "avant": "Chimère au Cœur emprunté",
+   "d": "S",
+   "nom": "Chimère Hurlante",
+   "clan": "Deadink"
+  },
+  {
+   "id": 1314,
+   "type": "U",
+   "cout": 8,
+   "race": "Momies",
+   "avant": "Colosse momifié du Sarcophage noir",
+   "d": "S",
+   "nom": "Colosse momifié",
+   "clan": "Blackseal"
+  },
+  {
+   "id": 1316,
+   "type": "U",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Nécromancienne impérissable",
+   "d": "C",
+   "nom": "Nécromancienne Elderrite",
+   "clan": "Elderrite"
+  },
+  {
+   "id": 1319,
+   "type": "U",
+   "cout": 9,
+   "race": "Chimères nécrotiques",
+   "avant": "Chimère de la Neuvième Cuve",
+   "d": "S",
+   "nom": "Chimère Colossale",
+   "clan": "Deadink"
+  },
+  {
+   "id": 1320,
+   "type": "U",
+   "cout": 9,
+   "race": "Lich",
+   "avant": "Concile des Neuf Liches",
+   "d": "S",
+   "nom": "Concile des Liches",
+   "clan": "Sealedtome"
+  },
+  {
+   "id": 1318,
+   "type": "U",
+   "cout": 9,
+   "race": "Momies",
+   "avant": "Le Roi sous les Bandelettes",
+   "d": "C",
+   "nom": "Pharaon Hollowcrown",
+   "clan": "Hollowcrown"
+  },
+  {
+   "id": 3373,
+   "type": "U",
+   "cout": 10,
+   "race": "Vermines mortuaires",
+   "avant": "Fossoyeuse-Mère",
+   "d": "G",
+   "nom": "Fossoyeuse-Mère",
+   "clan": "Gravelore"
+  },
+  {
+   "id": 1323,
+   "type": "U",
+   "cout": 10,
+   "race": "Chimères nécrotiques",
+   "avant": "La Chimère parfaite",
+   "d": "G",
+   "nom": "La Chimère parfaite",
+   "clan": "Deadink"
+  },
+  {
+   "id": 1327,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Appel du Scarabée",
+   "d": "G",
+   "nom": "Appel du Scarabée",
+   "clan": null
+  },
+  {
+   "id": 1328,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Échange de Mémoire",
+   "d": "G",
+   "nom": "Échange de Mémoire",
+   "clan": null
+  },
+  {
+   "id": 1325,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Leçon posthume",
+   "d": "G",
+   "nom": "Leçon posthume",
+   "clan": null
+  },
+  {
+   "id": 1326,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Sceau de Conservation",
+   "d": "G",
+   "nom": "Sceau de Conservation",
+   "clan": null
+  },
+  {
+   "id": 1329,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Autopsie divinatoire",
+   "d": "G",
+   "nom": "Autopsie divinatoire",
+   "clan": null
+  },
+  {
+   "id": 1330,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Dernier Fil de l’âme",
+   "d": "G",
+   "nom": "Dernier Fil de l’Âme",
+   "clan": null
+  },
+  {
+   "id": 1331,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Étreinte des Bandelettes",
+   "d": "G",
+   "nom": "Étreinte des Bandelettes",
+   "clan": null
+  },
+  {
+   "id": 1332,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Petit Rite d’Exhumation",
+   "d": "S",
+   "nom": "Exhumation hâtive",
+   "clan": null
+  },
+  {
+   "id": 1333,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Exhumation méthodique",
+   "d": "G",
+   "nom": "Exhumation méthodique",
+   "clan": null
+  },
+  {
+   "id": 1335,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Greffe du Cœur emprunté",
+   "d": "S",
+   "nom": "Greffe de Cœur",
+   "clan": null
+  },
+  {
+   "id": 1334,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Malédiction des Sept Bandelettes",
+   "d": "S",
+   "nom": "Malédiction des Bandelettes",
+   "clan": null
+  },
+  {
+   "id": 1336,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Réveil des Urnes",
+   "d": "G",
+   "nom": "Réveil des Urnes",
+   "clan": null
+  },
+  {
+   "id": 1339,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Anathème de Dessiccation",
+   "d": "S",
+   "nom": "Dessiccation brutale",
+   "clan": null
+  },
+  {
+   "id": 1340,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Mise en Cuve",
+   "d": "G",
+   "nom": "Mise en Cuve",
+   "clan": null
+  },
+  {
+   "id": 1338,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Ouverture des Archives interdites",
+   "d": "S",
+   "nom": "Ouverture des Archives",
+   "clan": null
+  },
+  {
+   "id": 1337,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Rituel du Cercle incomplet",
+   "d": "C",
+   "nom": "Rituel Elderrite",
+   "clan": "Elderrite"
+  },
+  {
+   "id": 1341,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Fracture de l’Âme",
+   "d": "G",
+   "nom": "Fracture de l’Âme",
+   "clan": null
+  },
+  {
+   "id": 1343,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Grande Dissection",
+   "d": "G",
+   "nom": "Grande Dissection",
+   "clan": null
+  },
+  {
+   "id": 1344,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Mémoire arrachée",
+   "d": "G",
+   "nom": "Mémoire arrachée",
+   "clan": null
+  },
+  {
+   "id": 1342,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Procession des Momies",
+   "d": "G",
+   "nom": "Procession des Momies",
+   "clan": null
+  },
+  {
+   "id": 63,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Resurrection",
+   "d": "S",
+   "nom": "Résurrection",
+   "clan": null
+  },
+  {
+   "id": 1348,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Dévoration des Archives",
+   "d": "G",
+   "nom": "Dévoration des Archives",
+   "clan": null
+  },
+  {
+   "id": 1346,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Réveil des Tombeaux scellés",
+   "d": "S",
+   "nom": "Réveil des Tombeaux",
+   "clan": null
+  },
+  {
+   "id": 1347,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Théorème de la Mort inévitable",
+   "d": "C",
+   "nom": "Théorème Tombscholar",
+   "clan": "Tombscholar"
+  },
+  {
+   "id": 1345,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Transcendance forcée",
+   "d": "G",
+   "nom": "Transcendance forcée",
+   "clan": null
+  },
+  {
+   "id": 3379,
+   "type": "A",
+   "cout": 7,
+   "race": "Lich",
+   "avant": "Cantique des deuils rendus",
+   "d": "S",
+   "nom": "Cantique funèbre",
+   "clan": null
+  },
+  {
+   "id": 1349,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Concile des Morts savants",
+   "d": "C",
+   "nom": "Concile Sealedtome",
+   "clan": "Sealedtome"
+  },
+  {
+   "id": 49,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Douche de météores",
+   "d": "S",
+   "nom": "Pluie de Météores",
+   "clan": null
+  },
+  {
+   "id": 1350,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Malédiction du Royaume oublié",
+   "d": "C",
+   "nom": "Malédiction Hollowcrown",
+   "clan": "Hollowcrown"
+  },
+  {
+   "id": 62,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Pluie de Cendres",
+   "d": "G",
+   "nom": "Pluie de Cendres",
+   "clan": null
+  },
+  {
+   "id": 1352,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Chef-d’œuvre anatomique",
+   "d": "G",
+   "nom": "Chef-d’œuvre anatomique",
+   "clan": null
+  },
+  {
+   "id": 1351,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Ouverture du Phylactère central",
+   "d": "S",
+   "nom": "Ouverture du Phylactère",
+   "clan": null
+  },
+  {
+   "id": 1354,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Jugement de Nefersara",
+   "d": "S",
+   "nom": "Jugement des Morts",
+   "clan": null
+  },
+  {
+   "id": 1353,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "La Neuvième Étude",
+   "d": "S",
+   "nom": "Étude interdite",
+   "clan": null
+  },
+  {
+   "id": 1356,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "Démonstration de l’Immortalité",
+   "d": "S",
+   "nom": "Preuve d’Immortalité",
+   "clan": null
+  },
+  {
+   "id": 1355,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "Le Cénacle refuse la Mort",
+   "d": "S",
+   "nom": "Refus de la Mort",
+   "clan": null
+  }
+ ],
+ "illustrations": 2
+}

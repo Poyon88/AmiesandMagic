@@ -1,0 +1,1380 @@
+{
+ "faction": "L'Ordre de l'Aube",
+ "alliance": "Humains",
+ "clans": [
+  {
+   "nom": "Highvow",
+   "couleur": "Haute chevalerie liée par serment : chevaliers, gardiens du vœu et grands maîtres"
+  },
+  {
+   "nom": "Whitespire",
+   "couleur": "Clergé du Temple : clercs, chapelains, prieurs et gardes du sanctuaire"
+  },
+  {
+   "nom": "Lightmantle",
+   "couleur": "Sœurs soignantes, pèlerins, saintes et martyrs"
+  },
+  {
+   "nom": "Dawnward",
+   "couleur": "Élus du feu sacré : porte-flamme, inquisiteurs et champions de l'Aube"
+  },
+  {
+   "nom": "Truehelm",
+   "couleur": "Infanterie de ligne : recrues, miliciens, piquiers et maîtres d'armes"
+  },
+  {
+   "nom": "Shieldcross",
+   "couleur": "Défenseurs lourds : porteurs de bouclier, phalanges et engins de siège"
+  },
+  {
+   "nom": "Brightmere",
+   "couleur": "Éclaireurs, coureurs, tireurs, patrouilles des frontières et griffons"
+  },
+  {
+   "nom": "Goldenward",
+   "couleur": "Garde royale et officiers de la cour : gardes, prévôts et sénéchaux"
+  },
+  {
+   "nom": "Bannerlight",
+   "couleur": "Porte-étendards, recruteurs, hérauts et commandants d'armée"
+  },
+  {
+   "nom": "Vigilstone",
+   "couleur": "Veilleurs des portes, des reliques et des tombes"
+  }
+ ],
+ "cartes": [
+  {
+   "id": 2733,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Archer du Porche",
+   "d": "C",
+   "nom": "Archer Brightmere",
+   "clan": "Brightmere"
+  },
+  {
+   "id": 710,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Aspirant de l’Aube",
+   "d": "G",
+   "nom": "Aspirant de l’Aube",
+   "clan": "Dawnward"
+  },
+  {
+   "id": 486,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Chevalier du Ralliement",
+   "d": "C",
+   "nom": "Chevalier Bannerlight",
+   "clan": "Bannerlight"
+  },
+  {
+   "id": 2735,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Coureur de la Commanderie",
+   "d": "C",
+   "nom": "Coureur Brightmere",
+   "clan": "Brightmere"
+  },
+  {
+   "id": 2731,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Écuyer à la Croix Fanée",
+   "d": "C",
+   "nom": "Écuyer Shieldcross",
+   "clan": "Shieldcross"
+  },
+  {
+   "id": 2734,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Frère des Aumônes",
+   "d": "C",
+   "nom": "Aumônier Whitespire",
+   "clan": "Whitespire"
+  },
+  {
+   "id": 207,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Jeune recrue de la garde",
+   "d": "C",
+   "nom": "Recrue Truehelm",
+   "clan": "Truehelm"
+  },
+  {
+   "id": 208,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Milice villageoise",
+   "d": "G",
+   "nom": "Milice villageoise",
+   "clan": "Truehelm"
+  },
+  {
+   "id": 2730,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Novice des Veilles",
+   "d": "C",
+   "nom": "Novice Vigilstone",
+   "clan": "Vigilstone"
+  },
+  {
+   "id": 484,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Oblat Zélé",
+   "d": "G",
+   "nom": "Oblat Zélé",
+   "clan": "Whitespire"
+  },
+  {
+   "id": 711,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Porte-flamme du Matin",
+   "d": "C",
+   "nom": "Porte-flamme Dawnward",
+   "clan": "Dawnward"
+  },
+  {
+   "id": 2732,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Porte-lanterne de la Porte Est",
+   "d": "C",
+   "nom": "Porte-lanterne Vigilstone",
+   "clan": "Vigilstone"
+  },
+  {
+   "id": 135,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Recruteur de l'armée",
+   "d": "G",
+   "nom": "Recruteur de l’armée",
+   "clan": "Bannerlight"
+  },
+  {
+   "id": 496,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Sergent-Instructeur de l'Aube",
+   "d": "C",
+   "nom": "Instructeur Truehelm",
+   "clan": "Truehelm"
+  },
+  {
+   "id": 2744,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Arbalétrier du Chemin",
+   "d": "C",
+   "nom": "Arbalétrier Brightmere",
+   "clan": "Brightmere"
+  },
+  {
+   "id": 499,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Caporal recruteur",
+   "d": "G",
+   "nom": "Caporal recruteur",
+   "clan": "Bannerlight"
+  },
+  {
+   "id": 2742,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Cavalier des Patrouilles",
+   "d": "C",
+   "nom": "Cavalier Brightmere",
+   "clan": "Brightmere"
+  },
+  {
+   "id": 495,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Clerc de l'Aube",
+   "d": "G",
+   "nom": "Clerc de l’Aube",
+   "clan": "Whitespire"
+  },
+  {
+   "id": 137,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Frêres d'armes",
+   "d": "S",
+   "nom": "Frères d’armes",
+   "clan": "Shieldcross"
+  },
+  {
+   "id": 2745,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Gardien des Reliques",
+   "d": "G",
+   "nom": "Gardien des Reliques",
+   "clan": "Vigilstone"
+  },
+  {
+   "id": 102,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Jeune Piquier",
+   "d": "G",
+   "nom": "Jeune Piquier",
+   "clan": "Truehelm"
+  },
+  {
+   "id": 712,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Lancier de la Ligne dorée",
+   "d": "C",
+   "nom": "Lancier Goldenward",
+   "clan": "Goldenward"
+  },
+  {
+   "id": 485,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Porte-Bannière de l'Ordre",
+   "d": "G",
+   "nom": "Porte-Bannière de l’Ordre",
+   "clan": "Bannerlight"
+  },
+  {
+   "id": 2743,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Porte-étendard de Relève",
+   "d": "C",
+   "nom": "Porte-étendard Bannerlight",
+   "clan": "Bannerlight"
+  },
+  {
+   "id": 2740,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Sergent des Portes",
+   "d": "C",
+   "nom": "Sergent Goldenward",
+   "clan": "Goldenward"
+  },
+  {
+   "id": 2741,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Sœur de l’Infirmerie",
+   "d": "C",
+   "nom": "Infirmière Lightmantle",
+   "clan": "Lightmantle"
+  },
+  {
+   "id": 2753,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Chapelain de Campagne",
+   "d": "G",
+   "nom": "Chapelain de Campagne",
+   "clan": "Whitespire"
+  },
+  {
+   "id": 2750,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Chevalier de la Première Veille",
+   "d": "C",
+   "nom": "Chevalier Highvow",
+   "clan": "Highvow"
+  },
+  {
+   "id": 494,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Chœur des Frères",
+   "d": "G",
+   "nom": "Chœur des Frères",
+   "clan": "Whitespire"
+  },
+  {
+   "id": 491,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Convoi de Pèlerins",
+   "d": "G",
+   "nom": "Convoi de Pèlerins",
+   "clan": "Lightmantle"
+  },
+  {
+   "id": 2755,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Éclaireur des Bornes",
+   "d": "C",
+   "nom": "Éclaireur Brightmere",
+   "clan": "Brightmere"
+  },
+  {
+   "id": 99,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Garde Vétéran",
+   "d": "G",
+   "nom": "Garde Vétéran",
+   "clan": "Goldenward"
+  },
+  {
+   "id": 100,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Garde-lame Vétéran",
+   "d": "G",
+   "nom": "Garde-lame Vétéran",
+   "clan": "Goldenward"
+  },
+  {
+   "id": 2752,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Gardienne du Vœu",
+   "d": "C",
+   "nom": "Gardienne Highvow",
+   "clan": "Highvow"
+  },
+  {
+   "id": 2754,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Lancier de la Porte Haute",
+   "d": "C",
+   "nom": "Lancier Vigilstone",
+   "clan": "Vigilstone"
+  },
+  {
+   "id": 488,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Ligne de Piquiers",
+   "d": "G",
+   "nom": "Ligne de Piquiers",
+   "clan": "Truehelm"
+  },
+  {
+   "id": 2751,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Maître d’Armes du Cloître",
+   "d": "C",
+   "nom": "Maître d’armes Truehelm",
+   "clan": "Truehelm"
+  },
+  {
+   "id": 490,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Sœur Hospitalière",
+   "d": "G",
+   "nom": "Sœur Hospitalière",
+   "clan": "Lightmantle"
+  },
+  {
+   "id": 2762,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Abbesse des Veilleurs",
+   "d": "C",
+   "nom": "Abbesse Lightmantle",
+   "clan": "Lightmantle"
+  },
+  {
+   "id": 2764,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Arbalétrière des Marches",
+   "d": "C",
+   "nom": "Arbalétrière Vigilstone",
+   "clan": "Vigilstone"
+  },
+  {
+   "id": 2761,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Chevalier au Bouclier Fendu",
+   "d": "C",
+   "nom": "Chevalier Shieldcross",
+   "clan": "Shieldcross"
+  },
+  {
+   "id": 722,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Chevaliers de la Couronne solaire",
+   "d": "C",
+   "nom": "Chevaliers Dawnward",
+   "clan": "Dawnward"
+  },
+  {
+   "id": 2760,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Commandant des Trois Portes",
+   "d": "C",
+   "nom": "Commandant Bannerlight",
+   "clan": "Bannerlight"
+  },
+  {
+   "id": 2765,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Frère Porte-Relique",
+   "d": "G",
+   "nom": "Frère Porte-Relique",
+   "clan": "Vigilstone"
+  },
+  {
+   "id": 508,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Gardien du cimetierre",
+   "d": "S",
+   "nom": "Gardien du cimetière",
+   "clan": "Vigilstone"
+  },
+  {
+   "id": 723,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Inquisiteur de l’Aube",
+   "d": "G",
+   "nom": "Inquisiteur de l’Aube",
+   "clan": "Dawnward"
+  },
+  {
+   "id": 493,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Maître d'Armes du Temple",
+   "d": "G",
+   "nom": "Maître d’Armes du Temple",
+   "clan": "Whitespire"
+  },
+  {
+   "id": 2763,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Porte-Hampe des Remparts",
+   "d": "C",
+   "nom": "Enseigne Bannerlight",
+   "clan": "Bannerlight"
+  },
+  {
+   "id": 489,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Bélier Sacré",
+   "d": "G",
+   "nom": "Bélier Sacré",
+   "clan": "Shieldcross"
+  },
+  {
+   "id": 2771,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Chevalière du Serment Rouge",
+   "d": "C",
+   "nom": "Chevalière Highvow",
+   "clan": "Highvow"
+  },
+  {
+   "id": 780,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Commandant de la Garde Seignieuriale",
+   "d": "C",
+   "nom": "Commandant Goldenward",
+   "clan": "Goldenward"
+  },
+  {
+   "id": 98,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Garde Royal Vétéran",
+   "d": "G",
+   "nom": "Garde Royal Vétéran",
+   "clan": "Goldenward"
+  },
+  {
+   "id": 2770,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Grand Maître de la Porte Rouge",
+   "d": "C",
+   "nom": "Grand Maître Shieldcross",
+   "clan": "Shieldcross"
+  },
+  {
+   "id": 503,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "La companie des cents",
+   "d": "C",
+   "nom": "Compagnie Truehelm",
+   "clan": "Truehelm"
+  },
+  {
+   "id": 2773,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Maréchal des Bornes",
+   "d": "C",
+   "nom": "Maréchal Brightmere",
+   "clan": "Brightmere"
+  },
+  {
+   "id": 2774,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Porte-Bouclier de l’Ancien Vœu",
+   "d": "C",
+   "nom": "Porte-bouclier Highvow",
+   "clan": "Highvow"
+  },
+  {
+   "id": 2772,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Prieur des Maisons Fortes",
+   "d": "C",
+   "nom": "Prieur Whitespire",
+   "clan": "Whitespire"
+  },
+  {
+   "id": 2775,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Veuve de la Commanderie",
+   "d": "C",
+   "nom": "Veuve Shieldcross",
+   "clan": "Shieldcross"
+  },
+  {
+   "id": 2782,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Abbé des Cendres Claires",
+   "d": "C",
+   "nom": "Abbé Dawnward",
+   "clan": "Dawnward"
+  },
+  {
+   "id": 2783,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Cavalier du Dernier Appel",
+   "d": "C",
+   "nom": "Cavalier Highvow",
+   "clan": "Highvow"
+  },
+  {
+   "id": 2781,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Championne des Remparts",
+   "d": "C",
+   "nom": "Championne Shieldcross",
+   "clan": "Shieldcross"
+  },
+  {
+   "id": 492,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Gardes du Sanctuaire",
+   "d": "G",
+   "nom": "Gardes du Sanctuaire",
+   "clan": "Whitespire"
+  },
+  {
+   "id": 2784,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Gardienne de l’Aube",
+   "d": "G",
+   "nom": "Gardienne de l’Aube",
+   "clan": "Dawnward"
+  },
+  {
+   "id": 2785,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Martyr de la Porte Brisée",
+   "d": "C",
+   "nom": "Martyr Lightmantle",
+   "clan": "Lightmantle"
+  },
+  {
+   "id": 2780,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Prévôt des Sept Maisons",
+   "d": "C",
+   "nom": "Prévôt Goldenward",
+   "clan": "Goldenward"
+  },
+  {
+   "id": 2789,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Grand Maître des Maisons Réunies",
+   "d": "C",
+   "nom": "Grand Maître Highvow",
+   "clan": "Highvow"
+  },
+  {
+   "id": 505,
+   "type": "U",
+   "cout": 7,
+   "race": "Griffons",
+   "avant": "Griffon des cols",
+   "d": "G",
+   "nom": "Griffon des cols",
+   "clan": "Brightmere"
+  },
+  {
+   "id": 725,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Phalange des Sept Serments",
+   "d": "C",
+   "nom": "Phalange Shieldcross",
+   "clan": "Shieldcross"
+  },
+  {
+   "id": 2792,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Porte-Lance du Serment Premier",
+   "d": "C",
+   "nom": "Porte-lance Truehelm",
+   "clan": "Truehelm"
+  },
+  {
+   "id": 2791,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Sainte Veilleuse des Cendres",
+   "d": "C",
+   "nom": "Sainte Lightmantle",
+   "clan": "Lightmantle"
+  },
+  {
+   "id": 2790,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Sénéchal du Rempart Blanc",
+   "d": "C",
+   "nom": "Sénéchal Goldenward",
+   "clan": "Goldenward"
+  },
+  {
+   "id": 2797,
+   "type": "U",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Chevalier des Sept Veilles",
+   "d": "C",
+   "nom": "Chevalier Vigilstone",
+   "clan": "Vigilstone"
+  },
+  {
+   "id": 2795,
+   "type": "U",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Connétable de l’Aube",
+   "d": "G",
+   "nom": "Connétable de l’Aube",
+   "clan": "Dawnward"
+  },
+  {
+   "id": 2796,
+   "type": "U",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Dame du Chapitre Silencieux",
+   "d": "C",
+   "nom": "Commandante Whitespire",
+   "clan": "Whitespire",
+   "avant_illustration": "Chanoinesse Whitespire"
+  },
+  {
+   "id": 2798,
+   "type": "U",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Héraut de la Porte Ouverte",
+   "d": "C",
+   "nom": "Grand Héraut Bannerlight",
+   "clan": "Bannerlight"
+  },
+  {
+   "id": 2804,
+   "type": "U",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Gardien du Vœu Inaltéré",
+   "d": "C",
+   "nom": "Grand Gardien Highvow",
+   "clan": "Highvow"
+  },
+  {
+   "id": 2801,
+   "type": "U",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Héros de la Porte Première",
+   "d": "C",
+   "nom": "Héros Shieldcross",
+   "clan": "Shieldcross"
+  },
+  {
+   "id": 2803,
+   "type": "U",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Maréchal des Frontières Éteintes",
+   "d": "C",
+   "nom": "Grand Maréchal Bannerlight",
+   "clan": "Bannerlight"
+  },
+  {
+   "id": 2802,
+   "type": "U",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Matriarche des Veilles",
+   "d": "C",
+   "nom": "Matriarche Lightmantle",
+   "clan": "Lightmantle"
+  },
+  {
+   "id": 3414,
+   "type": "U",
+   "cout": 10,
+   "race": "Humains",
+   "avant": "L'Ost de la Longue Veille",
+   "d": "C",
+   "nom": "Ost Vigilstone",
+   "clan": "Vigilstone"
+  },
+  {
+   "id": 2810,
+   "type": "U",
+   "cout": 10,
+   "race": "Humains",
+   "avant": "Le Veilleur de l’Aube Éternelle",
+   "d": "S",
+   "nom": "Veilleur de l’Aube",
+   "clan": "Dawnward"
+  },
+  {
+   "id": 497,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Appel aux Armes",
+   "d": "G",
+   "nom": "Appel aux Armes",
+   "clan": null
+  },
+  {
+   "id": 498,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Coup de Semonce",
+   "d": "G",
+   "nom": "Coup de Semonce",
+   "clan": null
+  },
+  {
+   "id": 2737,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Fermer les rangs",
+   "d": "G",
+   "nom": "Fermer les rangs",
+   "clan": null
+  },
+  {
+   "id": 784,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Gardien du Serment dédoublé",
+   "d": "S",
+   "nom": "Gardien dédoublé",
+   "clan": null
+  },
+  {
+   "id": 2736,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Prière avant l’aube",
+   "d": "G",
+   "nom": "Prière avant l’aube",
+   "clan": null
+  },
+  {
+   "id": 714,
+   "type": "A",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Réprimande sacrée",
+   "d": "G",
+   "nom": "Réprimande sacrée",
+   "clan": null
+  },
+  {
+   "id": 715,
+   "type": "A",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Serment de vaillance",
+   "d": "G",
+   "nom": "Serment de vaillance",
+   "clan": null
+  },
+  {
+   "id": 2738,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Signal de la lanterne",
+   "d": "G",
+   "nom": "Signal de la lanterne",
+   "clan": null
+  },
+  {
+   "id": 2739,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Trait depuis les remparts",
+   "d": "S",
+   "nom": "Tir des remparts",
+   "clan": null
+  },
+  {
+   "id": 2746,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Bouclier levé",
+   "d": "G",
+   "nom": "Bouclier levé",
+   "clan": null
+  },
+  {
+   "id": 109,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Cri de Ralliement",
+   "d": "G",
+   "nom": "Cri de Ralliement",
+   "clan": null
+  },
+  {
+   "id": 782,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Décret de Bannissement",
+   "d": "G",
+   "nom": "Décret de Bannissement",
+   "clan": null
+  },
+  {
+   "id": 716,
+   "type": "A",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Formation du Soleil",
+   "d": "S",
+   "nom": "Formation solaire",
+   "clan": null
+  },
+  {
+   "id": 2749,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Frappe de la herse",
+   "d": "S",
+   "nom": "Chute de la herse",
+   "clan": null
+  },
+  {
+   "id": 717,
+   "type": "A",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Lame consacrée",
+   "d": "G",
+   "nom": "Lame consacrée",
+   "clan": null
+  },
+  {
+   "id": 2748,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Panser les plaies",
+   "d": "G",
+   "nom": "Panser les plaies",
+   "clan": null
+  },
+  {
+   "id": 2747,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Ralliement de la cour",
+   "d": "C",
+   "nom": "Ralliement Bannerlight",
+   "clan": "Bannerlight"
+  },
+  {
+   "id": 136,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Renfort bienvenu",
+   "d": "G",
+   "nom": "Renfort bienvenu",
+   "clan": null
+  },
+  {
+   "id": 783,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Sentence des Trois Vérités",
+   "d": "C",
+   "nom": "Sentence Dawnward",
+   "clan": "Dawnward"
+  },
+  {
+   "id": 718,
+   "type": "A",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Veillée d’armes",
+   "d": "G",
+   "nom": "Veillée d’armes",
+   "clan": null
+  },
+  {
+   "id": 719,
+   "type": "A",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Cercle de lumière",
+   "d": "G",
+   "nom": "Cercle de lumière",
+   "clan": null
+  },
+  {
+   "id": 720,
+   "type": "A",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Jugement de l’Aube",
+   "d": "G",
+   "nom": "Jugement de l’Aube",
+   "clan": null
+  },
+  {
+   "id": 781,
+   "type": "A",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Lances du Zénith",
+   "d": "S",
+   "nom": "Lances de lumière",
+   "clan": null
+  },
+  {
+   "id": 2758,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Lumière sur les blessés",
+   "d": "S",
+   "nom": "Lumière guérisseuse",
+   "clan": null
+  },
+  {
+   "id": 2757,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Percée disciplinée",
+   "d": "G",
+   "nom": "Percée disciplinée",
+   "clan": null
+  },
+  {
+   "id": 721,
+   "type": "A",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Rappel au Serment",
+   "d": "G",
+   "nom": "Rappel au Serment",
+   "clan": null
+  },
+  {
+   "id": 500,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Renfort d'Élite",
+   "d": "G",
+   "nom": "Renfort d’Élite",
+   "clan": null
+  },
+  {
+   "id": 2756,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Vœu de protection",
+   "d": "G",
+   "nom": "Vœu de protection",
+   "clan": null
+  },
+  {
+   "id": 2759,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Volée des archers du cloître",
+   "d": "C",
+   "nom": "Volée Brightmere",
+   "clan": "Brightmere"
+  },
+  {
+   "id": 110,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Charge Héroïque",
+   "d": "G",
+   "nom": "Charge Héroïque",
+   "clan": null
+  },
+  {
+   "id": 2767,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Contre-charge des chevaliers",
+   "d": "S",
+   "nom": "Contre-charge montée",
+   "clan": null
+  },
+  {
+   "id": 2769,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Décret du Chapitre",
+   "d": "G",
+   "nom": "Décret du Chapitre",
+   "clan": null
+  },
+  {
+   "id": 2768,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Relève de l’Ordre",
+   "d": "G",
+   "nom": "Relève de l’Ordre",
+   "clan": null
+  },
+  {
+   "id": 2766,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Tenir la brèche",
+   "d": "G",
+   "nom": "Tenir la brèche",
+   "clan": null
+  },
+  {
+   "id": 724,
+   "type": "A",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Verdict solaire",
+   "d": "G",
+   "nom": "Verdict solaire",
+   "clan": null
+  },
+  {
+   "id": 506,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Convergence des Arcanes",
+   "d": "G",
+   "nom": "Convergence des Arcanes",
+   "clan": null
+  },
+  {
+   "id": 2779,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Frappe sur le flanc",
+   "d": "S",
+   "nom": "Attaque de flanc",
+   "clan": null
+  },
+  {
+   "id": 2777,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Lames à l’unisson",
+   "d": "G",
+   "nom": "Lames à l’unisson",
+   "clan": null
+  },
+  {
+   "id": 2776,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Litanie des survivants",
+   "d": "G",
+   "nom": "Litanie des survivants",
+   "clan": null
+  },
+  {
+   "id": 2778,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Repli derrière les murs",
+   "d": "S",
+   "nom": "Repli aux remparts",
+   "clan": null
+  },
+  {
+   "id": 2788,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Appel aux Maisons Alliées",
+   "d": "S",
+   "nom": "Appel aux alliés",
+   "clan": null
+  },
+  {
+   "id": 2786,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Consécration des armes",
+   "d": "G",
+   "nom": "Consécration des armes",
+   "clan": null
+  },
+  {
+   "id": 2787,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Le mur des boucliers",
+   "d": "C",
+   "nom": "Rempart Shieldcross",
+   "clan": "Shieldcross"
+  },
+  {
+   "id": 3416,
+   "type": "A",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Exercice des Pains Muets",
+   "d": "S",
+   "nom": "Jeûne des moines",
+   "clan": null
+  },
+  {
+   "id": 2793,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Le serment rassemble",
+   "d": "C",
+   "nom": "Serment Highvow",
+   "clan": "Highvow"
+  },
+  {
+   "id": 2794,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Siège de la lumière basse",
+   "d": "S",
+   "nom": "Siège au crépuscule",
+   "clan": null
+  },
+  {
+   "id": 2800,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Charge des Maisons Réunies",
+   "d": "S",
+   "nom": "Charge générale",
+   "clan": null
+  },
+  {
+   "id": 2799,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "L’aube ne cède pas",
+   "d": "S",
+   "nom": "Résister jusqu’à l’aube",
+   "clan": null
+  },
+  {
+   "id": 2805,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Chapitre du dernier recours",
+   "d": "S",
+   "nom": "Dernier recours",
+   "clan": null
+  },
+  {
+   "id": 2806,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "La porte tient encore",
+   "d": "S",
+   "nom": "Défense de la porte",
+   "clan": null
+  },
+  {
+   "id": 3415,
+   "type": "A",
+   "cout": 10,
+   "race": "Griffons",
+   "avant": "Déluge des ailes patientes",
+   "d": "S",
+   "nom": "Nuée de griffons",
+   "clan": null
+  },
+  {
+   "id": 2811,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "L’Ordre se relève",
+   "d": "G",
+   "nom": "L’Ordre se relève",
+   "clan": null
+  }
+ ],
+ "illustrations": 1
+}

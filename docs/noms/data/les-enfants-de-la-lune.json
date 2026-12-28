@@ -1,0 +1,917 @@
+{
+ "faction": "Les Enfants de la Lune",
+ "alliance": "Hommes-Bêtes",
+ "clans": [
+  {
+   "nom": "Firsthowl",
+   "couleur": "Les meneurs de la meute : chefs, conseillers, garde rapprochée et héritiers du premier hurlement."
+  },
+  {
+   "nom": "Skyhowl",
+   "couleur": "Les coureurs des cols : messagers, hurleurs et avant-gardes rapides."
+  },
+  {
+   "nom": "Frostpelt",
+   "couleur": "Les Hommes-Ours des montagnes gelées : protecteurs, guetteurs et soigneurs endurants."
+  },
+  {
+   "nom": "Moonwane",
+   "couleur": "Les gens des morts et des os : fossoyeurs, rebouteux et guérisseurs de la lune déclinante."
+  },
+  {
+   "nom": "Palefang",
+   "couleur": "Les chasseurs : pisteurs, veneurs et prédateurs nocturnes aux crocs pâles."
+  },
+  {
+   "nom": "Redmoon",
+   "couleur": "Les enragés de la lune rouge : berserkers, ravageurs et dévoreurs."
+  },
+  {
+   "nom": "Moonmark",
+   "couleur": "Les marqués de la lune : sang-mêlé, maudits, pénitents et ceux qui les jugent."
+  },
+  {
+   "nom": "Starhowl",
+   "couleur": "Les mystiques : prêtresses, augures et lanceurs d'osselets qui lisent les étoiles."
+  },
+  {
+   "nom": "Silvermaw",
+   "couleur": "Les amasseurs de butin : brocanteurs, trésorières, écorcheuses et pilleurs."
+  },
+  {
+   "nom": "Howlridge",
+   "couleur": "Les guerriers de la crête : combattants griffus, vétérans, cadets et louves de guerre."
+  }
+ ],
+ "cartes": [
+  {
+   "id": 421,
+   "type": "U",
+   "cout": 1,
+   "race": "Hommes-Ours",
+   "avant": "Apprenti Protecteur",
+   "d": "G",
+   "nom": "Apprenti Protecteur",
+   "clan": "Frostpelt"
+  },
+  {
+   "id": 3723,
+   "type": "U",
+   "cout": 1,
+   "race": "Hommes-Loups",
+   "avant": "Chasseur aux amulettes",
+   "d": "C",
+   "nom": "Chasseur Starhowl",
+   "clan": "Starhowl",
+   "avant_illustration": "Acolyte Starhowl"
+  },
+  {
+   "id": 321,
+   "type": "U",
+   "cout": 1,
+   "race": "Hommes-Loups",
+   "avant": "Fils de la Meute",
+   "d": "G",
+   "nom": "Fils de la Meute",
+   "clan": "Firsthowl"
+  },
+  {
+   "id": 3653,
+   "type": "U",
+   "cout": 1,
+   "race": "Hommes-Ours",
+   "avant": "Jeune veilleur de pierre",
+   "d": "C",
+   "nom": "Jeune Guetteur Frostpelt",
+   "clan": "Frostpelt"
+  },
+  {
+   "id": 3725,
+   "type": "U",
+   "cout": 1,
+   "race": "Hommes-Loups",
+   "avant": "Messagère des cols",
+   "d": "C",
+   "nom": "Messagère Skyhowl",
+   "clan": "Skyhowl"
+  },
+  {
+   "id": 513,
+   "type": "U",
+   "cout": 1,
+   "race": "Hommes-Loups",
+   "avant": "Premier Hurlement",
+   "d": "G",
+   "nom": "Premier Hurlement",
+   "clan": "Firsthowl"
+  },
+  {
+   "id": 331,
+   "type": "U",
+   "cout": 1,
+   "race": "Hommes-Loups",
+   "avant": "Primordial Hybride",
+   "d": "S",
+   "nom": "Hybride Primordial",
+   "clan": "Moonmark",
+   "avant_illustration": "Jeune Hybride"
+  },
+  {
+   "id": 3724,
+   "type": "U",
+   "cout": 1,
+   "race": "Hommes-Loups",
+   "avant": "Rapetasseur d'os",
+   "d": "C",
+   "nom": "Rapetasseur Moonwane",
+   "clan": "Moonwane",
+   "avant_illustration": "Ramasseur d’os"
+  },
+  {
+   "id": 149,
+   "type": "U",
+   "cout": 2,
+   "race": "Hommes-Ours",
+   "avant": "Berserker Ursin",
+   "d": "G",
+   "nom": "Berserker Ursin",
+   "clan": "Redmoon"
+  },
+  {
+   "id": 3650,
+   "type": "U",
+   "cout": 2,
+   "race": "Hommes-Loups",
+   "avant": "Brocanteur de grand-route",
+   "d": "C",
+   "nom": "Brocanteur Silvermaw",
+   "clan": "Silvermaw"
+  },
+  {
+   "id": 3667,
+   "type": "U",
+   "cout": 2,
+   "race": "Hommes-Ours",
+   "avant": "Fossoyeur des cryptes basses",
+   "d": "C",
+   "nom": "Fossoyeur Moonwane",
+   "clan": "Moonwane"
+  },
+  {
+   "id": 3680,
+   "type": "U",
+   "cout": 2,
+   "race": "Hommes-Ours",
+   "avant": "Maisonnée du Roc Gelé",
+   "d": "C",
+   "nom": "Montagnards Frostpelt",
+   "clan": "Frostpelt"
+  },
+  {
+   "id": 3660,
+   "type": "U",
+   "cout": 2,
+   "race": "Hommes-Ours",
+   "avant": "Ours des sentiers",
+   "d": "G",
+   "nom": "Ours des sentiers",
+   "clan": "Howlridge"
+  },
+  {
+   "id": 433,
+   "type": "U",
+   "cout": 2,
+   "race": "Hommes-Ours",
+   "avant": "Ours Maudit",
+   "d": "G",
+   "nom": "Ours Maudit",
+   "clan": "Moonmark"
+  },
+  {
+   "id": 3722,
+   "type": "U",
+   "cout": 2,
+   "race": "Hommes-Ours",
+   "avant": "Pénitent des Ruines",
+   "d": "C",
+   "nom": "Pénitent Moonmark",
+   "clan": "Moonmark"
+  },
+  {
+   "id": 515,
+   "type": "U",
+   "cout": 2,
+   "race": "Hommes-Loups",
+   "avant": "Pisteuse Agile",
+   "d": "G",
+   "nom": "Pisteuse Agile",
+   "clan": "Palefang"
+  },
+  {
+   "id": 10,
+   "type": "U",
+   "cout": 2,
+   "race": "Hommes-Loups",
+   "avant": "Shadow Wolf",
+   "d": "S",
+   "nom": "Loup des Ombres",
+   "clan": "Palefang"
+  },
+  {
+   "id": 3658,
+   "type": "U",
+   "cout": 3,
+   "race": "Hommes-Loups",
+   "avant": "Cacheuse de pierres",
+   "d": "C",
+   "nom": "Cacheuse Silvermaw",
+   "clan": "Silvermaw",
+   "avant_illustration": "Trésorière Silvermaw"
+  },
+  {
+   "id": 118,
+   "type": "U",
+   "cout": 3,
+   "race": "Hommes-Loups",
+   "avant": "Chasseur des Crocs",
+   "d": "C",
+   "nom": "Chasseur Palefang",
+   "clan": "Palefang"
+  },
+  {
+   "id": 3669,
+   "type": "U",
+   "cout": 3,
+   "race": "Hommes-Loups",
+   "avant": "Chasseur irascible",
+   "d": "G",
+   "nom": "Chasseur irascible",
+   "clan": "Redmoon"
+  },
+  {
+   "id": 3721,
+   "type": "U",
+   "cout": 3,
+   "race": "Hommes-Loups",
+   "avant": "Conseil des Os Tirés",
+   "d": "C",
+   "nom": "Conseillers Firsthowl",
+   "clan": "Firsthowl"
+  },
+  {
+   "id": 81,
+   "type": "U",
+   "cout": 3,
+   "race": "Hommes-Loups",
+   "avant": "Guerrier Griffefer",
+   "d": "G",
+   "nom": "Guerrier Griffefer",
+   "clan": "Howlridge"
+  },
+  {
+   "id": 332,
+   "type": "U",
+   "cout": 3,
+   "race": "Hommes-Loups",
+   "avant": "Hurle-Mort",
+   "d": "G",
+   "nom": "Hurle-Mort",
+   "clan": "Skyhowl"
+  },
+  {
+   "id": 323,
+   "type": "U",
+   "cout": 3,
+   "race": "Hommes-Loups",
+   "avant": "Prédateur Nocturne",
+   "d": "G",
+   "nom": "Prédateur Nocturne",
+   "clan": "Palefang"
+  },
+  {
+   "id": 3657,
+   "type": "U",
+   "cout": 3,
+   "race": "Hommes-Loups",
+   "avant": "Ravaudeuse d'os",
+   "d": "C",
+   "nom": "Ravaudeuse Moonwane",
+   "clan": "Moonwane"
+  },
+  {
+   "id": 333,
+   "type": "U",
+   "cout": 4,
+   "race": "Hommes-Loups",
+   "avant": "Dévoreur de Chagrin",
+   "d": "C",
+   "nom": "Champion Redmoon",
+   "clan": "Redmoon",
+   "avant_illustration": "Loup Vorace"
+  },
+  {
+   "id": 3670,
+   "type": "U",
+   "cout": 4,
+   "race": "Hommes-Loups",
+   "avant": "Les Apprenties du Croissant",
+   "d": "C",
+   "nom": "Initiées Starhowl",
+   "clan": "Starhowl"
+  },
+  {
+   "id": 117,
+   "type": "U",
+   "cout": 4,
+   "race": "Hommes-Loups",
+   "avant": "Maraudeur Griffacier",
+   "d": "G",
+   "nom": "Maraudeur Griffacier",
+   "clan": "Howlridge"
+  },
+  {
+   "id": 3662,
+   "type": "U",
+   "cout": 4,
+   "race": "Hommes-Loups",
+   "avant": "Meute des Boueux Argentés",
+   "d": "S",
+   "nom": "Meute Argentée",
+   "clan": "Silvermaw"
+  },
+  {
+   "id": 325,
+   "type": "U",
+   "cout": 4,
+   "race": "Hommes-Loups",
+   "avant": "Seigneur de la Meute",
+   "d": "G",
+   "nom": "Seigneur de la Meute",
+   "clan": "Firsthowl"
+  },
+  {
+   "id": 3674,
+   "type": "U",
+   "cout": 4,
+   "race": "Hommes-Loups",
+   "avant": "Survivant de la mêlée",
+   "d": "C",
+   "nom": "Vétéran Howlridge",
+   "clan": "Howlridge"
+  },
+  {
+   "id": 3663,
+   "type": "U",
+   "cout": 5,
+   "race": "Hommes-Loups",
+   "avant": "Atelier des écorcheuses",
+   "d": "C",
+   "nom": "Écorcheuses Silvermaw",
+   "clan": "Silvermaw"
+  },
+  {
+   "id": 3668,
+   "type": "U",
+   "cout": 5,
+   "race": "Hommes-Ours",
+   "avant": "Cercle des Mains d'Argent",
+   "d": "C",
+   "nom": "Soigneurs Frostpelt",
+   "clan": "Frostpelt"
+  },
+  {
+   "id": 3676,
+   "type": "U",
+   "cout": 5,
+   "race": "Hommes-Ours",
+   "avant": "Cohorte des Élèves du Val",
+   "d": "C",
+   "nom": "Cadets Howlridge",
+   "clan": "Howlridge"
+  },
+  {
+   "id": 3666,
+   "type": "U",
+   "cout": 5,
+   "race": "Hommes-Loups",
+   "avant": "Coureur pénitent",
+   "d": "G",
+   "nom": "Coureur pénitent",
+   "clan": "Skyhowl"
+  },
+  {
+   "id": 327,
+   "type": "U",
+   "cout": 5,
+   "race": "Hommes-Loups",
+   "avant": "Ravageur de la Meute",
+   "d": "C",
+   "nom": "Ravageur Redmoon",
+   "clan": "Redmoon"
+  },
+  {
+   "id": 328,
+   "type": "U",
+   "cout": 6,
+   "race": "Hommes-Loups",
+   "avant": "Commandant de la Meute",
+   "d": "C",
+   "nom": "Commandant Firsthowl",
+   "clan": "Firsthowl"
+  },
+  {
+   "id": 3664,
+   "type": "U",
+   "cout": 6,
+   "race": "Hommes-Loups",
+   "avant": "Garde des Premiers Crocs",
+   "d": "C",
+   "nom": "Garde Firsthowl",
+   "clan": "Firsthowl"
+  },
+  {
+   "id": 3673,
+   "type": "U",
+   "cout": 6,
+   "race": "Hommes-Loups",
+   "avant": "Muet du deuil",
+   "d": "C",
+   "nom": "Croque-mort Moonwane",
+   "clan": "Moonwane"
+  },
+  {
+   "id": 3648,
+   "type": "U",
+   "cout": 6,
+   "race": "Hommes-Loups",
+   "avant": "Rôdeur de sang mêlé",
+   "d": "C",
+   "nom": "Rôdeur Moonmark",
+   "clan": "Moonmark"
+  },
+  {
+   "id": 428,
+   "type": "U",
+   "cout": 6,
+   "race": "Hommes-Ours",
+   "avant": "Veilleur des Montagnes",
+   "d": "G",
+   "nom": "Veilleur des Montagnes",
+   "clan": "Frostpelt"
+  },
+  {
+   "id": 3649,
+   "type": "U",
+   "cout": 7,
+   "race": "Hommes-Loups",
+   "avant": "Escouade de louves endeuillées",
+   "d": "S",
+   "nom": "Louves de Guerre",
+   "clan": "Howlridge"
+  },
+  {
+   "id": 3679,
+   "type": "U",
+   "cout": 7,
+   "race": "Hommes-Loups",
+   "avant": "Grande Prêtresse du Crépuscule",
+   "d": "C",
+   "nom": "Grande Prêtresse Starhowl",
+   "clan": "Starhowl"
+  },
+  {
+   "id": 3651,
+   "type": "U",
+   "cout": 7,
+   "race": "Hommes-Loups",
+   "avant": "Lanceur d'osselets",
+   "d": "G",
+   "nom": "Lanceur d’osselets",
+   "clan": "Starhowl"
+  },
+  {
+   "id": 3665,
+   "type": "U",
+   "cout": 7,
+   "race": "Hommes-Loups",
+   "avant": "Les Jumeaux du Croc Brisé",
+   "d": "C",
+   "nom": "Guerriers Palefang",
+   "clan": "Palefang",
+   "avant_illustration": "Jumeaux Palefang"
+  },
+  {
+   "id": 3672,
+   "type": "U",
+   "cout": 8,
+   "race": "Hommes-Loups",
+   "avant": "Guérisseur de la poussière blanche",
+   "d": "C",
+   "nom": "Guérisseur Moonwane",
+   "clan": "Moonwane"
+  },
+  {
+   "id": 3654,
+   "type": "U",
+   "cout": 8,
+   "race": "Hommes-Loups",
+   "avant": "Horde des Fouilleurs de cendres",
+   "d": "C",
+   "nom": "Fouilleurs Silvermaw",
+   "clan": "Silvermaw",
+   "avant_illustration": "Pilleurs de tombes"
+  },
+  {
+   "id": 3655,
+   "type": "U",
+   "cout": 8,
+   "race": "Hommes-Loups",
+   "avant": "Ost du Silence Blanc",
+   "d": "C",
+   "nom": "Avant-garde Skyhowl",
+   "clan": "Skyhowl"
+  },
+  {
+   "id": 3675,
+   "type": "U",
+   "cout": 9,
+   "race": "Hommes-Loups",
+   "avant": "Battue des Sept Lunes",
+   "d": "C",
+   "nom": "Grands Veneurs Palefang",
+   "clan": "Palefang"
+  },
+  {
+   "id": 3682,
+   "type": "U",
+   "cout": 9,
+   "race": "Hommes-Loups",
+   "avant": "Congrégation des Louves-Charognardes",
+   "d": "S",
+   "nom": "Louves Charognardes",
+   "clan": "Redmoon"
+  },
+  {
+   "id": 3656,
+   "type": "U",
+   "cout": 9,
+   "race": "Hommes-Loups",
+   "avant": "Juge du Silence Lunaire",
+   "d": "C",
+   "nom": "Haut Juge Moonmark",
+   "clan": "Moonmark"
+  },
+  {
+   "id": 3661,
+   "type": "U",
+   "cout": 10,
+   "race": "Hommes-Loups",
+   "avant": "Légion des Augures Aveugles",
+   "d": "C",
+   "nom": "Augures Starhowl",
+   "clan": "Starhowl"
+  },
+  {
+   "id": 3652,
+   "type": "U",
+   "cout": 10,
+   "race": "Hommes-Loups",
+   "avant": "Rebouteux cuirassé",
+   "d": "G",
+   "nom": "Rebouteux cuirassé",
+   "clan": "Moonwane"
+  },
+  {
+   "id": 324,
+   "type": "A",
+   "cout": 1,
+   "race": "Hommes-Loups",
+   "avant": "Bénédiction de la Pleine Lune",
+   "d": "S",
+   "nom": "Bénédiction lunaire",
+   "clan": null
+  },
+  {
+   "id": 3726,
+   "type": "A",
+   "cout": 1,
+   "race": "Hommes-Loups",
+   "avant": "Offrande du cairn",
+   "d": "G",
+   "nom": "Offrande du cairn",
+   "clan": null
+  },
+  {
+   "id": 3728,
+   "type": "A",
+   "cout": 1,
+   "race": "Hommes-Ours",
+   "avant": "Salve de l'éperon",
+   "d": "S",
+   "nom": "Salve de flèches",
+   "clan": null
+  },
+  {
+   "id": 3727,
+   "type": "A",
+   "cout": 1,
+   "race": "Hommes-Loups",
+   "avant": "Tir d'essai",
+   "d": "G",
+   "nom": "Tir d’essai",
+   "clan": null
+  },
+  {
+   "id": 420,
+   "type": "A",
+   "cout": 2,
+   "race": "Hommes-Loups",
+   "avant": "Appel de la meute",
+   "d": "G",
+   "nom": "Appel de la meute",
+   "clan": null
+  },
+  {
+   "id": 3698,
+   "type": "A",
+   "cout": 2,
+   "race": "Hommes-Ours",
+   "avant": "Descente des prêtres",
+   "d": "S",
+   "nom": "Procession sacrée",
+   "clan": null
+  },
+  {
+   "id": 329,
+   "type": "A",
+   "cout": 2,
+   "race": "Hommes-Loups",
+   "avant": "Faim de la Bête",
+   "d": "G",
+   "nom": "Faim de la Bête",
+   "clan": null
+  },
+  {
+   "id": 3703,
+   "type": "A",
+   "cout": 2,
+   "race": "Hommes-Loups",
+   "avant": "Inspection des trois recrues",
+   "d": "S",
+   "nom": "Inspection des recrues",
+   "clan": null
+  },
+  {
+   "id": 519,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Second Croc",
+   "d": "S",
+   "nom": "Morsure furieuse",
+   "clan": null
+  },
+  {
+   "id": 3696,
+   "type": "A",
+   "cout": 3,
+   "race": "Hommes-Loups",
+   "avant": "Étape d'instruction",
+   "d": "S",
+   "nom": "Leçon de chasse",
+   "clan": null
+  },
+  {
+   "id": 3707,
+   "type": "A",
+   "cout": 3,
+   "race": "Hommes-Loups",
+   "avant": "Étreinte dans la brume",
+   "d": "G",
+   "nom": "Étreinte dans la brume",
+   "clan": null
+  },
+  {
+   "id": 330,
+   "type": "A",
+   "cout": 3,
+   "race": "Hommes-Loups",
+   "avant": "Piste de sang",
+   "d": "G",
+   "nom": "Piste de sang",
+   "clan": null
+  },
+  {
+   "id": 3686,
+   "type": "A",
+   "cout": 3,
+   "race": "Hommes-Ours",
+   "avant": "Veillée du cairn",
+   "d": "G",
+   "nom": "Veillée du cairn",
+   "clan": null
+  },
+  {
+   "id": 3705,
+   "type": "A",
+   "cout": 4,
+   "race": "Hommes-Loups",
+   "avant": "Marque du village muet",
+   "d": "S",
+   "nom": "Marque maudite",
+   "clan": null
+  },
+  {
+   "id": 3697,
+   "type": "A",
+   "cout": 4,
+   "race": "Hommes-Ours",
+   "avant": "Trois coffrets du colporteur",
+   "d": "S",
+   "nom": "Coffrets du colporteur",
+   "clan": null
+  },
+  {
+   "id": 3694,
+   "type": "A",
+   "cout": 4,
+   "race": "Hommes-Loups",
+   "avant": "Voile de brume muette",
+   "d": "G",
+   "nom": "Voile de brume muette",
+   "clan": null,
+   "repli": "doublon entre factions non résolu"
+  },
+  {
+   "id": 3699,
+   "type": "A",
+   "cout": 5,
+   "race": "Hommes-Loups",
+   "avant": "Appel du frère",
+   "d": "G",
+   "nom": "Appel du frère",
+   "clan": null
+  },
+  {
+   "id": 3700,
+   "type": "A",
+   "cout": 5,
+   "race": "Hommes-Loups",
+   "avant": "Relève des endeuillés",
+   "d": "S",
+   "nom": "Relève funèbre",
+   "clan": null
+  },
+  {
+   "id": 3688,
+   "type": "A",
+   "cout": 5,
+   "race": "Hommes-Loups",
+   "avant": "Souffle des cols",
+   "d": "C",
+   "nom": "Bourrasque Skyhowl",
+   "clan": "Skyhowl"
+  },
+  {
+   "id": 3701,
+   "type": "A",
+   "cout": 6,
+   "race": "Hommes-Loups",
+   "avant": "Foudre de la battue",
+   "d": "S",
+   "nom": "Foudre nocturne",
+   "clan": null
+  },
+  {
+   "id": 524,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Grande chasse",
+   "d": "G",
+   "nom": "Grande chasse",
+   "clan": null
+  },
+  {
+   "id": 3692,
+   "type": "A",
+   "cout": 6,
+   "race": "Hommes-Loups",
+   "avant": "Peaux tendues aux étoiles",
+   "d": "C",
+   "nom": "Rituel Starhowl",
+   "clan": "Starhowl"
+  },
+  {
+   "id": 3687,
+   "type": "A",
+   "cout": 6,
+   "race": "Hommes-Loups",
+   "avant": "Volée du mauvais flanc",
+   "d": "S",
+   "nom": "Tir de flanc",
+   "clan": null
+  },
+  {
+   "id": 3690,
+   "type": "A",
+   "cout": 7,
+   "race": "Hommes-Loups",
+   "avant": "Forge du dernier crépuscule",
+   "d": "C",
+   "nom": "Forge Silvermaw",
+   "clan": "Silvermaw"
+  },
+  {
+   "id": 3684,
+   "type": "A",
+   "cout": 7,
+   "race": "Hommes-Loups",
+   "avant": "Marche des coffres pris",
+   "d": "S",
+   "nom": "Convoi de butin",
+   "clan": null
+  },
+  {
+   "id": 3691,
+   "type": "A",
+   "cout": 7,
+   "race": "Hommes-Loups",
+   "avant": "Ronde des figés",
+   "d": "S",
+   "nom": "Ronde pétrifiante",
+   "clan": null
+  },
+  {
+   "id": 3706,
+   "type": "A",
+   "cout": 8,
+   "race": "Hommes-Loups",
+   "avant": "Banquet de l'autel",
+   "d": "S",
+   "nom": "Banquet sacrificiel",
+   "clan": null
+  },
+  {
+   "id": 3708,
+   "type": "A",
+   "cout": 8,
+   "race": "Hommes-Loups",
+   "avant": "Étau de la Tour-Noire",
+   "d": "S",
+   "nom": "Prise en étau",
+   "clan": null
+  },
+  {
+   "id": 3689,
+   "type": "A",
+   "cout": 9,
+   "race": "Hommes-Loups",
+   "avant": "Éboulement de la tanière",
+   "d": "S",
+   "nom": "Éboulement soudain",
+   "clan": null
+  },
+  {
+   "id": 3683,
+   "type": "A",
+   "cout": 9,
+   "race": "Hommes-Loups",
+   "avant": "Sentence sous l'averse",
+   "d": "C",
+   "nom": "Sentence Moonmark",
+   "clan": "Moonmark"
+  },
+  {
+   "id": 3702,
+   "type": "A",
+   "cout": 10,
+   "race": "Hommes-Loups",
+   "avant": "Barrage du défilé",
+   "d": "G",
+   "nom": "Barrage du défilé",
+   "clan": null
+  },
+  {
+   "id": 525,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "La Meute se Lève",
+   "d": "G",
+   "nom": "La Meute se Lève",
+   "clan": null
+  },
+  {
+   "id": 3685,
+   "type": "A",
+   "cout": 10,
+   "race": "Hommes-Loups",
+   "avant": "Relevailles de la halle basse",
+   "d": "S",
+   "nom": "Retour au combat",
+   "clan": null
+  }
+ ],
+ "illustrations": 7
+}

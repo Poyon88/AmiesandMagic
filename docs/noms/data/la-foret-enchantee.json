@@ -1,0 +1,220 @@
+{
+ "faction": "La Forêt Enchantée",
+ "alliance": "Hommes-Bêtes",
+ "clans": [
+  {
+   "nom": "Velvetpaw",
+   "couleur": "Les rôdeurs à pas de velours : renards, chapardeurs et éclaireurs furtifs."
+  },
+  {
+   "nom": "Chubcheek",
+   "couleur": "Les tireurs aux joues pleines, qui crachent graines et noyaux à distance."
+  },
+  {
+   "nom": "Mossnap",
+   "couleur": "Les troupeaux et bergers des clairières moussues, rêveurs et inspirés."
+  },
+  {
+   "nom": "Pinksnout",
+   "couleur": "Les familles de lapins au museau rose, leurs terriers et leurs portées."
+  },
+  {
+   "nom": "Purrington",
+   "couleur": "La noblesse de la forêt : souverains, courtisans et dignitaires."
+  },
+  {
+   "nom": "Acornhoard",
+   "couleur": "Les écureuils amasseurs de glands, farouches défenseurs de leurs réserves."
+  },
+  {
+   "nom": "Threewhisker",
+   "couleur": "Les souris et petits rongeurs, hérauts et messagers de la faction."
+  },
+  {
+   "nom": "Fiercehug",
+   "couleur": "Les lutteurs en peluche, qui protègent les leurs par des étreintes redoutables."
+  },
+  {
+   "nom": "Tinydrop",
+   "couleur": "Les couvées à peine écloses : poussins, dragonnets et autres nouveau-nés."
+  },
+  {
+   "nom": "Pompuff",
+   "couleur": "Les chiens au poil bouffant, gardiens loyaux et compagnons fidèles."
+  }
+ ],
+ "cartes": [
+  {
+   "id": 356,
+   "type": "U",
+   "cout": 1,
+   "race": "Mimis",
+   "avant": "Bébé Lapin Courageux",
+   "d": "G",
+   "nom": "Bébé Lapin Courageux",
+   "clan": "Pinksnout"
+  },
+  {
+   "id": 360,
+   "type": "U",
+   "cout": 1,
+   "race": "Mimis",
+   "avant": "Calimero",
+   "d": "S",
+   "nom": "Poussin Casqué",
+   "clan": "Tinydrop"
+  },
+  {
+   "id": 361,
+   "type": "U",
+   "cout": 1,
+   "race": "Mimis",
+   "avant": "Titi",
+   "d": "S",
+   "nom": "Canari Frondeur",
+   "clan": "Chubcheek"
+  },
+  {
+   "id": 369,
+   "type": "U",
+   "cout": 2,
+   "race": "Mimis",
+   "avant": "Bon Toutou ",
+   "d": "G",
+   "nom": "Bon Toutou",
+   "clan": "Pompuff"
+  },
+  {
+   "id": 362,
+   "type": "U",
+   "cout": 2,
+   "race": "Mimis",
+   "avant": "Ecureuil enragé",
+   "d": "S",
+   "nom": "Écureuil Enragé",
+   "clan": "Acornhoard"
+  },
+  {
+   "id": 366,
+   "type": "U",
+   "cout": 2,
+   "race": "Mimis",
+   "avant": "Jerrry",
+   "d": "C",
+   "nom": "Stratège Threewhisker",
+   "clan": "Threewhisker",
+   "avant_illustration": "Héraut Threewhisker"
+  },
+  {
+   "id": 364,
+   "type": "U",
+   "cout": 2,
+   "race": "Mimis",
+   "avant": "Renardeau Malicieux",
+   "d": "G",
+   "nom": "Renardeau Malicieux",
+   "clan": "Velvetpaw"
+  },
+  {
+   "id": 358,
+   "type": "U",
+   "cout": 3,
+   "race": "Mimis",
+   "avant": "Mère des Cent Lapins",
+   "d": "S",
+   "nom": "Mère Lapine",
+   "clan": "Pinksnout"
+  },
+  {
+   "id": 359,
+   "type": "U",
+   "cout": 3,
+   "race": "Mimis",
+   "avant": "Mouton Noir",
+   "d": "G",
+   "nom": "Mouton Noir",
+   "clan": "Mossnap"
+  },
+  {
+   "id": 370,
+   "type": "U",
+   "cout": 4,
+   "race": "Mimis",
+   "avant": "Furie en peluche",
+   "d": "G",
+   "nom": "Furie en peluche",
+   "clan": "Fiercehug"
+  },
+  {
+   "id": 363,
+   "type": "U",
+   "cout": 5,
+   "race": "Mimis",
+   "avant": "Impératrice grandes oreilles",
+   "d": "C",
+   "nom": "Impératrice Purrington",
+   "clan": "Purrington"
+  },
+  {
+   "id": 368,
+   "type": "U",
+   "cout": 8,
+   "race": "Mimis",
+   "avant": "Dragonnet maladroit",
+   "d": "G",
+   "nom": "Dragonnet maladroit",
+   "clan": "Tinydrop"
+  },
+  {
+   "id": 367,
+   "type": "A",
+   "cout": 1,
+   "race": "Mimis",
+   "avant": "Noisettes enchantées",
+   "d": "G",
+   "nom": "Noisettes enchantées",
+   "clan": null
+  },
+  {
+   "id": 365,
+   "type": "A",
+   "cout": 1,
+   "race": "Mimis",
+   "avant": "Pouvoir de l'Amitié",
+   "d": "G",
+   "nom": "Pouvoir de l’Amitié",
+   "clan": null
+  },
+  {
+   "id": 357,
+   "type": "A",
+   "cout": 3,
+   "race": "Mimis",
+   "avant": "La Grande Portée",
+   "d": "G",
+   "nom": "La Grande Portée",
+   "clan": null
+  },
+  {
+   "id": 523,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "La Forêt se Déchaîne",
+   "d": "G",
+   "nom": "La Forêt se Déchaîne",
+   "clan": null
+  },
+  {
+   "id": 371,
+   "type": "A",
+   "cout": 6,
+   "race": "Mimis",
+   "avant": "C'est l'heure du goûter !",
+   "d": "S",
+   "nom": "Heure du Goûter",
+   "clan": null
+  }
+ ],
+ "illustrations": 1
+}

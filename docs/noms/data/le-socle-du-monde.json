@@ -1,0 +1,981 @@
+{
+ "faction": "Le Socle du Monde",
+ "alliance": "Élémentaires",
+ "clans": [
+  {
+   "nom": "Walkingpeak",
+   "couleur": "Les colosses et les roches en mouvement : marcheurs, béliers, montagnes qui avancent"
+  },
+  {
+   "nom": "Oldgranite",
+   "couleur": "Les défenseurs de granit : murs, sentinelles, gardiens et doyens des remparts"
+  },
+  {
+   "nom": "Faultsleeper",
+   "couleur": "Les dormeurs des failles : oracles aveugles, bêtes fouisseuses et esprits des séismes"
+  },
+  {
+   "nom": "Stoneroot",
+   "couleur": "Le peuple de l'argile et de la terre nourricière : serviteurs, chasseurs et façonneurs"
+  },
+  {
+   "nom": "Geodeheart",
+   "couleur": "Les Cristallins des géodes : améthyste, malachite et veilleurs des gemmes"
+  },
+  {
+   "nom": "Glassrock",
+   "couleur": "Le sable, le quartz et le verre : danseurs, tisseurs et architectures translucides"
+  },
+  {
+   "nom": "Blackonyx",
+   "couleur": "Les puissances sombres du sous-sol : pactes de sang, drains de vie et carapaces noires"
+  },
+  {
+   "nom": "Flintspark",
+   "couleur": "Les guerriers du silex et du feu : éclats tranchants, fureur, explosions et magma"
+  },
+  {
+   "nom": "Marblecrown",
+   "couleur": "La noblesse de marbre : seigneurs, sculpteurs, temples et monuments vivants"
+  },
+  {
+   "nom": "Ironvein",
+   "couleur": "Les mineurs et le métal : excavateurs, filons éveillés et élémentaires de minerai"
+  }
+ ],
+ "cartes": [
+  {
+   "id": 1608,
+   "type": "U",
+   "cout": 1,
+   "race": "Élémentaire",
+   "avant": "Éclat du Premier Socle",
+   "d": "S",
+   "nom": "Éclat de Silex",
+   "clan": "Flintspark"
+  },
+  {
+   "id": 1613,
+   "type": "U",
+   "cout": 1,
+   "race": "Troglodytes",
+   "avant": "Fouisseur des fentes",
+   "d": "C",
+   "nom": "Fouisseur Ironvein",
+   "clan": "Ironvein"
+  },
+  {
+   "id": 1611,
+   "type": "U",
+   "cout": 1,
+   "race": "Élémentaire",
+   "avant": "Fragment de schiste",
+   "d": "G",
+   "nom": "Fragment de schiste",
+   "clan": "Blackonyx"
+  },
+  {
+   "id": 1609,
+   "type": "U",
+   "cout": 1,
+   "race": "Élémentaire",
+   "avant": "Galet-Garde",
+   "d": "G",
+   "nom": "Galet-Garde",
+   "clan": "Oldgranite"
+  },
+  {
+   "id": 1612,
+   "type": "U",
+   "cout": 1,
+   "race": "Cristallins",
+   "avant": "Germe de géode",
+   "d": "G",
+   "nom": "Germe de géode",
+   "clan": "Geodeheart"
+  },
+  {
+   "id": 227,
+   "type": "U",
+   "cout": 1,
+   "race": "Élémentaire",
+   "avant": "Roc Inébranlable",
+   "d": "G",
+   "nom": "Roc Inébranlable",
+   "clan": "Walkingpeak"
+  },
+  {
+   "id": 1610,
+   "type": "U",
+   "cout": 1,
+   "race": "Élémentaire",
+   "avant": "Serviteur d’argile",
+   "d": "G",
+   "nom": "Serviteur d’argile",
+   "clan": "Stoneroot"
+  },
+  {
+   "id": 1618,
+   "type": "U",
+   "cout": 2,
+   "race": "Troglodytes",
+   "avant": "Carrier des failles",
+   "d": "C",
+   "nom": "Carrier Flintspark",
+   "clan": "Flintspark"
+  },
+  {
+   "id": 119,
+   "type": "U",
+   "cout": 2,
+   "race": "Élémentaire",
+   "avant": "Chasseur des Terres Sauvages",
+   "d": "C",
+   "nom": "Chasseur Stoneroot",
+   "clan": "Stoneroot"
+  },
+  {
+   "id": 1616,
+   "type": "U",
+   "cout": 2,
+   "race": "Élémentaire",
+   "avant": "Danse-Sable",
+   "d": "G",
+   "nom": "Danse-Sable",
+   "clan": "Glassrock"
+  },
+  {
+   "id": 1615,
+   "type": "U",
+   "cout": 2,
+   "race": "Élémentaire",
+   "avant": "Gardien d’argile",
+   "d": "G",
+   "nom": "Gardien d’argile",
+   "clan": "Stoneroot"
+  },
+  {
+   "id": 1614,
+   "type": "U",
+   "cout": 2,
+   "race": "Élémentaire",
+   "avant": "Poing de schiste",
+   "d": "G",
+   "nom": "Poing de schiste",
+   "clan": "Flintspark"
+  },
+  {
+   "id": 232,
+   "type": "U",
+   "cout": 2,
+   "race": "Élémentaire",
+   "avant": "Roc Éternel Ancien",
+   "d": "S",
+   "nom": "Roc Ancien",
+   "clan": "Oldgranite"
+  },
+  {
+   "id": 1619,
+   "type": "U",
+   "cout": 2,
+   "race": "Bêtes Chtoniennes",
+   "avant": "Scarabée de basalte",
+   "d": "G",
+   "nom": "Scarabée de basalte",
+   "clan": "Blackonyx"
+  },
+  {
+   "id": 24,
+   "type": "U",
+   "cout": 2,
+   "race": "Élémentaire",
+   "avant": "Stone Wall",
+   "d": "S",
+   "nom": "Mur de Pierre",
+   "clan": "Oldgranite"
+  },
+  {
+   "id": 1617,
+   "type": "U",
+   "cout": 2,
+   "race": "Élémentaire",
+   "avant": "Veine éveillée",
+   "d": "G",
+   "nom": "Veine éveillée",
+   "clan": "Ironvein"
+  },
+  {
+   "id": 1624,
+   "type": "U",
+   "cout": 3,
+   "race": "Cristallins",
+   "avant": "Diapason de quartz",
+   "d": "G",
+   "nom": "Diapason de quartz",
+   "clan": "Glassrock"
+  },
+  {
+   "id": 1621,
+   "type": "U",
+   "cout": 3,
+   "race": "Élémentaire",
+   "avant": "Marcheur de grès",
+   "d": "G",
+   "nom": "Marcheur de grès",
+   "clan": "Walkingpeak"
+  },
+  {
+   "id": 1625,
+   "type": "U",
+   "cout": 3,
+   "race": "Troglodytes",
+   "avant": "Oracle sans yeux",
+   "d": "G",
+   "nom": "Oracle sans yeux",
+   "clan": "Faultsleeper"
+  },
+  {
+   "id": 1622,
+   "type": "U",
+   "cout": 3,
+   "race": "Élémentaire",
+   "avant": "Rejeton de la faille",
+   "d": "C",
+   "nom": "Rejeton Faultsleeper",
+   "clan": "Faultsleeper"
+  },
+  {
+   "id": 1620,
+   "type": "U",
+   "cout": 3,
+   "race": "Élémentaire",
+   "avant": "Sentinelle de granit",
+   "d": "G",
+   "nom": "Sentinelle de granit",
+   "clan": "Oldgranite"
+  },
+  {
+   "id": 3542,
+   "type": "U",
+   "cout": 3,
+   "race": "Élémentaire",
+   "avant": "Siphonneur de veine",
+   "d": "C",
+   "nom": "Siphonneur Blackonyx",
+   "clan": "Blackonyx"
+  },
+  {
+   "id": 20,
+   "type": "U",
+   "cout": 3,
+   "race": "Élémentaire",
+   "avant": "Temple Guardian",
+   "d": "S",
+   "nom": "Gardien du Temple",
+   "clan": "Marblecrown"
+  },
+  {
+   "id": 1623,
+   "type": "U",
+   "cout": 3,
+   "race": "Élémentaire",
+   "avant": "Tisseur d’argile",
+   "d": "C",
+   "nom": "Tisseur Glassrock",
+   "clan": "Glassrock"
+  },
+  {
+   "id": 1626,
+   "type": "U",
+   "cout": 4,
+   "race": "Élémentaire",
+   "avant": "Bélier basaltique",
+   "d": "G",
+   "nom": "Bélier basaltique",
+   "clan": "Walkingpeak"
+  },
+  {
+   "id": 1629,
+   "type": "U",
+   "cout": 4,
+   "race": "Élémentaire",
+   "avant": "Cœur ferrugineux",
+   "d": "G",
+   "nom": "Cœur ferrugineux",
+   "clan": "Ironvein"
+  },
+  {
+   "id": 1628,
+   "type": "U",
+   "cout": 4,
+   "race": "Élémentaire",
+   "avant": "Élémentaire de poussière",
+   "d": "G",
+   "nom": "Élémentaire de poussière",
+   "clan": "Glassrock"
+  },
+  {
+   "id": 1627,
+   "type": "U",
+   "cout": 4,
+   "race": "Élémentaire",
+   "avant": "Gardien des strates",
+   "d": "C",
+   "nom": "Gardien Oldgranite",
+   "clan": "Oldgranite"
+  },
+  {
+   "id": 1630,
+   "type": "U",
+   "cout": 4,
+   "race": "Cristallins",
+   "avant": "Prismate de malachite",
+   "d": "G",
+   "nom": "Prismate de malachite",
+   "clan": "Geodeheart"
+  },
+  {
+   "id": 1631,
+   "type": "U",
+   "cout": 4,
+   "race": "Bêtes Chtoniennes",
+   "avant": "Taupe tectonique",
+   "d": "G",
+   "nom": "Taupe tectonique",
+   "clan": "Faultsleeper"
+  },
+  {
+   "id": 240,
+   "type": "U",
+   "cout": 4,
+   "race": "Élémentaire",
+   "avant": "Titan des Profondeurs",
+   "d": "S",
+   "nom": "Titan de Marbre",
+   "clan": "Marblecrown"
+  },
+  {
+   "id": 1632,
+   "type": "U",
+   "cout": 5,
+   "race": "Élémentaire",
+   "avant": "Avatar d’argile",
+   "d": "G",
+   "nom": "Avatar d’argile",
+   "clan": "Stoneroot"
+  },
+  {
+   "id": 1633,
+   "type": "U",
+   "cout": 5,
+   "race": "Élémentaire",
+   "avant": "Colonne vivante",
+   "d": "G",
+   "nom": "Colonne vivante",
+   "clan": "Marblecrown"
+  },
+  {
+   "id": 1634,
+   "type": "U",
+   "cout": 5,
+   "race": "Élémentaire",
+   "avant": "Mâchoire du canyon",
+   "d": "G",
+   "nom": "Mâchoire du canyon",
+   "clan": "Faultsleeper"
+  },
+  {
+   "id": 1636,
+   "type": "U",
+   "cout": 5,
+   "race": "Troglodytes",
+   "avant": "Maître excavateur",
+   "d": "G",
+   "nom": "Maître excavateur",
+   "clan": "Ironvein"
+  },
+  {
+   "id": 1635,
+   "type": "U",
+   "cout": 5,
+   "race": "Élémentaire",
+   "avant": "Veilleur des minerais",
+   "d": "C",
+   "nom": "Veilleur Geodeheart",
+   "clan": "Geodeheart"
+  },
+  {
+   "id": 1637,
+   "type": "U",
+   "cout": 5,
+   "race": "Bêtes Chtoniennes",
+   "avant": "Ver des veines",
+   "d": "S",
+   "nom": "Ver de Roche",
+   "clan": "Ironvein"
+  },
+  {
+   "id": 1638,
+   "type": "U",
+   "cout": 6,
+   "race": "Élémentaire",
+   "avant": "Bastion de granit",
+   "d": "G",
+   "nom": "Bastion de granit",
+   "clan": "Oldgranite"
+  },
+  {
+   "id": 244,
+   "type": "U",
+   "cout": 6,
+   "race": "Élémentaire",
+   "avant": "Colosse de Granit Éternel",
+   "d": "C",
+   "nom": "Colosse Walkingpeak",
+   "clan": "Walkingpeak"
+  },
+  {
+   "id": 1639,
+   "type": "U",
+   "cout": 6,
+   "race": "Élémentaire",
+   "avant": "Éboulement incarné",
+   "d": "G",
+   "nom": "Éboulement incarné",
+   "clan": "Walkingpeak"
+  },
+  {
+   "id": 1640,
+   "type": "U",
+   "cout": 6,
+   "race": "Élémentaire",
+   "avant": "Élémentaire de magnétite",
+   "d": "G",
+   "nom": "Élémentaire de magnétite",
+   "clan": "Ironvein"
+  },
+  {
+   "id": 1642,
+   "type": "U",
+   "cout": 6,
+   "race": "Cristallins",
+   "avant": "Harmonie d’améthyste",
+   "d": "S",
+   "nom": "Carillon d’améthyste",
+   "clan": "Geodeheart"
+  },
+  {
+   "id": 1643,
+   "type": "U",
+   "cout": 6,
+   "race": "Bêtes Chtoniennes",
+   "avant": "Mante cuirassée des profondeurs",
+   "d": "S",
+   "nom": "Mante cuirassée",
+   "clan": "Blackonyx"
+  },
+  {
+   "id": 1641,
+   "type": "U",
+   "cout": 6,
+   "race": "Élémentaire",
+   "avant": "Sculpteur des strates",
+   "d": "C",
+   "nom": "Sculpteur Marblecrown",
+   "clan": "Marblecrown"
+  },
+  {
+   "id": 1646,
+   "type": "U",
+   "cout": 7,
+   "race": "Élémentaire",
+   "avant": "Avalanche consciente",
+   "d": "S",
+   "nom": "Avalanche furieuse",
+   "clan": "Flintspark"
+  },
+  {
+   "id": 1644,
+   "type": "U",
+   "cout": 7,
+   "race": "Élémentaire",
+   "avant": "Bastion ambulant",
+   "d": "G",
+   "nom": "Bastion ambulant",
+   "clan": "Walkingpeak"
+  },
+  {
+   "id": 1647,
+   "type": "U",
+   "cout": 7,
+   "race": "Cristallins",
+   "avant": "Cœur d’améthyste",
+   "d": "G",
+   "nom": "Cœur d’améthyste",
+   "clan": "Geodeheart"
+  },
+  {
+   "id": 1645,
+   "type": "U",
+   "cout": 7,
+   "race": "Élémentaire",
+   "avant": "Seigneur des strates",
+   "d": "C",
+   "nom": "Seigneur Marblecrown",
+   "clan": "Marblecrown"
+  },
+  {
+   "id": 1648,
+   "type": "U",
+   "cout": 8,
+   "race": "Élémentaire",
+   "avant": "Arche primordiale",
+   "d": "S",
+   "nom": "Arche de Pierre",
+   "clan": "Marblecrown"
+  },
+  {
+   "id": 1650,
+   "type": "U",
+   "cout": 8,
+   "race": "Élémentaire",
+   "avant": "Diamant noir incarné",
+   "d": "S",
+   "nom": "Diamant noir",
+   "clan": "Blackonyx"
+  },
+  {
+   "id": 1649,
+   "type": "U",
+   "cout": 8,
+   "race": "Élémentaire",
+   "avant": "Façonneur de vallées",
+   "d": "C",
+   "nom": "Façonneur Stoneroot",
+   "clan": "Stoneroot"
+  },
+  {
+   "id": 1651,
+   "type": "U",
+   "cout": 8,
+   "race": "Troglodytes",
+   "avant": "Roi sous la Pierre",
+   "d": "S",
+   "nom": "Roi troglodyte",
+   "clan": "Blackonyx"
+  },
+  {
+   "id": 1654,
+   "type": "U",
+   "cout": 9,
+   "race": "Élémentaire",
+   "avant": "Briseur de continents",
+   "d": "S",
+   "nom": "Géant de Silex",
+   "clan": "Flintspark"
+  },
+  {
+   "id": 1653,
+   "type": "U",
+   "cout": 9,
+   "race": "Élémentaire",
+   "avant": "Gardien du manteau",
+   "d": "C",
+   "nom": "Protecteur Oldgranite",
+   "clan": "Oldgranite",
+   "avant_illustration": "Doyen Oldgranite"
+  },
+  {
+   "id": 1652,
+   "type": "U",
+   "cout": 9,
+   "race": "Élémentaire",
+   "avant": "Montagne en marche",
+   "d": "G",
+   "nom": "Montagne en marche",
+   "clan": "Walkingpeak"
+  },
+  {
+   "id": 1655,
+   "type": "U",
+   "cout": 9,
+   "race": "Bêtes Chtoniennes",
+   "avant": "Ver-Monde chthonien",
+   "d": "S",
+   "nom": "Ver-Monde",
+   "clan": "Faultsleeper"
+  },
+  {
+   "id": 1659,
+   "type": "U",
+   "cout": 10,
+   "race": "Cristallins",
+   "avant": "Cathédrale cristalline vivante",
+   "d": "S",
+   "nom": "Cathédrale de Cristal",
+   "clan": "Glassrock"
+  },
+  {
+   "id": 1656,
+   "type": "U",
+   "cout": 10,
+   "race": "Élémentaire",
+   "avant": "Le Socle incarné",
+   "d": "G",
+   "nom": "Le Socle incarné",
+   "clan": "Stoneroot"
+  },
+  {
+   "id": 1658,
+   "type": "U",
+   "cout": 10,
+   "race": "Élémentaire",
+   "avant": "Omphalion, Cœur du Monde",
+   "d": "S",
+   "nom": "Cœur du Monde",
+   "clan": "Flintspark",
+   "avant_illustration": "Cœur de Magma"
+  },
+  {
+   "id": 1657,
+   "type": "U",
+   "cout": 10,
+   "race": "Élémentaire",
+   "avant": "Tecton, le Premier Tremblement",
+   "d": "S",
+   "nom": "Titan Sismique",
+   "clan": "Faultsleeper"
+  },
+  {
+   "id": 1662,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Éclat de quartz",
+   "d": "G",
+   "nom": "Éclat de quartz",
+   "clan": null
+  },
+  {
+   "id": 1660,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Murmure des strates",
+   "d": "S",
+   "nom": "Murmure de la roche",
+   "clan": null
+  },
+  {
+   "id": 1661,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Pellicule minérale",
+   "d": "S",
+   "nom": "Épiderme rocheux",
+   "clan": null
+  },
+  {
+   "id": 1663,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Refuge tellurique",
+   "d": "S",
+   "nom": "Abri rocheux",
+   "clan": null
+  },
+  {
+   "id": 1666,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Filon découvert",
+   "d": "G",
+   "nom": "Filon découvert",
+   "clan": null
+  },
+  {
+   "id": 1665,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Fissure ciblée",
+   "d": "G",
+   "nom": "Fissure ciblée",
+   "clan": null
+  },
+  {
+   "id": 1664,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Fortification naturelle",
+   "d": "G",
+   "nom": "Fortification naturelle",
+   "clan": null
+  },
+  {
+   "id": 1667,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Vibrations harmoniques",
+   "d": "S",
+   "nom": "Vibration cristalline",
+   "clan": null
+  },
+  {
+   "id": 1670,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Mémoire du minerai",
+   "d": "S",
+   "nom": "Mémoire de pierre",
+   "clan": null
+  },
+  {
+   "id": 1671,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Onde de quartz",
+   "d": "G",
+   "nom": "Onde de quartz",
+   "clan": null
+  },
+  {
+   "id": 1668,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Rempart instantané",
+   "d": "C",
+   "nom": "Rempart Oldgranite",
+   "clan": "Oldgranite"
+  },
+  {
+   "id": 1669,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Secousse locale",
+   "d": "S",
+   "nom": "Brève secousse",
+   "clan": null
+  },
+  {
+   "id": 1675,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Chant des géodes",
+   "d": "C",
+   "nom": "Chant Geodeheart",
+   "clan": "Geodeheart"
+  },
+  {
+   "id": 1674,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Modelage primordial",
+   "d": "C",
+   "nom": "Modelage Stoneroot",
+   "clan": "Stoneroot"
+  },
+  {
+   "id": 1673,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Pluie de pierres",
+   "d": "G",
+   "nom": "Pluie de pierres",
+   "clan": null
+  },
+  {
+   "id": 1672,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Poigne de la montagne",
+   "d": "G",
+   "nom": "Poigne de la montagne",
+   "clan": null
+  },
+  {
+   "id": 1678,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Appel des couches profondes",
+   "d": "S",
+   "nom": "Appel souterrain",
+   "clan": null
+  },
+  {
+   "id": 1676,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Faille vorace",
+   "d": "G",
+   "nom": "Faille vorace",
+   "clan": null
+  },
+  {
+   "id": 1677,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Marée lithique",
+   "d": "S",
+   "nom": "Marée de roche",
+   "clan": null
+  },
+  {
+   "id": 1679,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Sépulture protectrice",
+   "d": "C",
+   "nom": "Sépulture Blackonyx",
+   "clan": "Blackonyx"
+  },
+  {
+   "id": 1681,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Consolidation absolue",
+   "d": "S",
+   "nom": "Murailles renforcées",
+   "clan": null
+  },
+  {
+   "id": 1680,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Marche des monolithes",
+   "d": "G",
+   "nom": "Marche des monolithes",
+   "clan": null
+  },
+  {
+   "id": 1683,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Prison de cristal",
+   "d": "G",
+   "nom": "Prison de cristal",
+   "clan": null
+  },
+  {
+   "id": 1682,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Rupture tectonique",
+   "d": "G",
+   "nom": "Rupture tectonique",
+   "clan": null
+  },
+  {
+   "id": 1684,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Effondrement cataclysmique",
+   "d": "S",
+   "nom": "Grand effondrement",
+   "clan": null
+  },
+  {
+   "id": 1685,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Éveil des profondeurs",
+   "d": "G",
+   "nom": "Éveil des profondeurs",
+   "clan": null
+  },
+  {
+   "id": 3543,
+   "type": "A",
+   "cout": 7,
+   "race": "Élémentaire",
+   "avant": "Rite de restitution",
+   "d": "G",
+   "nom": "Rite de restitution",
+   "clan": null
+  },
+  {
+   "id": 1686,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Colère des plaques",
+   "d": "S",
+   "nom": "Séisme dévastateur",
+   "clan": null
+  },
+  {
+   "id": 1687,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Synode cristallin",
+   "d": "S",
+   "nom": "Conseil des cristaux",
+   "clan": null
+  },
+  {
+   "id": 1689,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Appel du Ver-Monde",
+   "d": "G",
+   "nom": "Appel du Ver-Monde",
+   "clan": null
+  },
+  {
+   "id": 1688,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Le Monde se referme",
+   "d": "G",
+   "nom": "Le Monde se referme",
+   "clan": null
+  },
+  {
+   "id": 1691,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "Fin des empires",
+   "d": "G",
+   "nom": "Fin des empires",
+   "clan": null
+  },
+  {
+   "id": 1690,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "Soulèvement primordial",
+   "d": "S",
+   "nom": "Soulèvement des montagnes",
+   "clan": null
+  }
+ ],
+ "illustrations": 2
+}

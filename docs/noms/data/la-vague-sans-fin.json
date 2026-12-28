@@ -1,0 +1,1002 @@
+{
+ "faction": "La Vague Sans Fin",
+ "alliance": "Élémentaires",
+ "clans": [
+  {
+   "nom": "Hightide",
+   "couleur": "La cour des marées : souverains, princes, sentinelles du palais et puissances de l’océan."
+  },
+  {
+   "nom": "Whitecrest",
+   "couleur": "Les troupes de choc : duellistes, briseurs et vagues d’assaut."
+  },
+  {
+   "nom": "Clearspring",
+   "couleur": "Les gardiens des sources : veilleurs, éclusiers, prêtres et esprits d’eau douce."
+  },
+  {
+   "nom": "Eldersalt",
+   "couleur": "Les érudits et les anciens : scribes, archivistes, cartographes, mages et oracles."
+  },
+  {
+   "nom": "Slowripple",
+   "couleur": "Les mystiques des eaux calmes : pénitents, tisseurs de sorts, reflets et charmes."
+  },
+  {
+   "nom": "Icefloe",
+   "couleur": "Les géants et les êtres de glace ou de roche."
+  },
+  {
+   "nom": "Endlessrain",
+   "couleur": "Le peuple du ciel : seigneurs de la pluie, cyclones et créatures d’orage."
+  },
+  {
+   "nom": "Abysswell",
+   "couleur": "Les prédateurs des grands fonds : léviathans, crocs et mâchoires."
+  },
+  {
+   "nom": "Moontide",
+   "couleur": "Le chœur des sirènes : chanteuses, musiciennes, prêtresses et reines."
+  },
+  {
+   "nom": "Foamrider",
+   "couleur": "Les coureurs d’écume : cavaliers, messagers et élémentaires rapides."
+  }
+ ],
+ "cartes": [
+  {
+   "id": 1527,
+   "type": "U",
+   "cout": 1,
+   "race": "Ondins",
+   "avant": "Apprenti des Courants",
+   "d": "C",
+   "nom": "Apprenti Slowripple",
+   "clan": "Slowripple"
+  },
+  {
+   "id": 1528,
+   "type": "U",
+   "cout": 1,
+   "race": "Ondins",
+   "avant": "Cartographe des Marées",
+   "d": "C",
+   "nom": "Cartographe Eldersalt",
+   "clan": "Eldersalt"
+  },
+  {
+   "id": 1525,
+   "type": "U",
+   "cout": 1,
+   "race": "Élémentaire",
+   "avant": "Éclat d’écume",
+   "d": "G",
+   "nom": "Éclat d’écume",
+   "clan": "Foamrider"
+  },
+  {
+   "id": 1524,
+   "type": "U",
+   "cout": 1,
+   "race": "Élémentaire",
+   "avant": "Goutte éveillée",
+   "d": "G",
+   "nom": "Goutte éveillée",
+   "clan": "Clearspring"
+  },
+  {
+   "id": 1529,
+   "type": "U",
+   "cout": 1,
+   "race": "Sirènes",
+   "avant": "Murmureuse des Récifs",
+   "d": "C",
+   "nom": "Choriste Moontide",
+   "clan": "Moontide"
+  },
+  {
+   "id": 229,
+   "type": "U",
+   "cout": 1,
+   "race": "Élémentaire",
+   "avant": "Vague de l'Aube",
+   "d": "S",
+   "nom": "Vague d’Assaut",
+   "clan": "Whitecrest"
+  },
+  {
+   "id": 1526,
+   "type": "U",
+   "cout": 1,
+   "race": "Élémentaire",
+   "avant": "Veilleur de la Source",
+   "d": "C",
+   "nom": "Veilleur Clearspring",
+   "clan": "Clearspring"
+  },
+  {
+   "id": 1535,
+   "type": "U",
+   "cout": 2,
+   "race": "Sirènes",
+   "avant": "Chanteuse de la Crique Cachée",
+   "d": "C",
+   "nom": "Chanteuse Moontide",
+   "clan": "Moontide"
+  },
+  {
+   "id": 1530,
+   "type": "U",
+   "cout": 2,
+   "race": "Élémentaire",
+   "avant": "Danse-Vague",
+   "d": "G",
+   "nom": "Danse-Vague",
+   "clan": "Foamrider"
+  },
+  {
+   "id": 1531,
+   "type": "U",
+   "cout": 2,
+   "race": "Élémentaire",
+   "avant": "Gardien de la Pluie",
+   "d": "C",
+   "nom": "Gardien Endlessrain",
+   "clan": "Endlessrain"
+  },
+  {
+   "id": 3541,
+   "type": "U",
+   "cout": 2,
+   "race": "Élémentaire",
+   "avant": "Pénitent de la Marée Muette",
+   "d": "C",
+   "nom": "Pénitent Slowripple",
+   "clan": "Slowripple"
+  },
+  {
+   "id": 1534,
+   "type": "U",
+   "cout": 2,
+   "race": "Ondins",
+   "avant": "Scribe de Nacre",
+   "d": "C",
+   "nom": "Scribe Eldersalt",
+   "clan": "Eldersalt"
+  },
+  {
+   "id": 1533,
+   "type": "U",
+   "cout": 2,
+   "race": "Ondins",
+   "avant": "Tisseur de Remous",
+   "d": "C",
+   "nom": "Tisseur Slowripple",
+   "clan": "Slowripple"
+  },
+  {
+   "id": 233,
+   "type": "U",
+   "cout": 2,
+   "race": "Élémentaire",
+   "avant": "Torrent Précis",
+   "d": "S",
+   "nom": "Torrent Perçant",
+   "clan": "Whitecrest"
+  },
+  {
+   "id": 1532,
+   "type": "U",
+   "cout": 2,
+   "race": "Élémentaire",
+   "avant": "Trait du Contre-courant",
+   "d": "S",
+   "nom": "Trait Fulgurant",
+   "clan": "Icefloe",
+   "avant_illustration": "Trait de Givre"
+  },
+  {
+   "id": 1539,
+   "type": "U",
+   "cout": 3,
+   "race": "Ondins",
+   "avant": "Archiviste des Abysses",
+   "d": "C",
+   "nom": "Archiviste Eldersalt",
+   "clan": "Eldersalt"
+  },
+  {
+   "id": 1536,
+   "type": "U",
+   "cout": 3,
+   "race": "Élémentaire",
+   "avant": "Cavalier du Ressac",
+   "d": "C",
+   "nom": "Cavalier Foamrider",
+   "clan": "Foamrider"
+  },
+  {
+   "id": 1537,
+   "type": "U",
+   "cout": 3,
+   "race": "Élémentaire",
+   "avant": "Colosse d’Averse",
+   "d": "G",
+   "nom": "Colosse d’Averse",
+   "clan": "Endlessrain"
+  },
+  {
+   "id": 23,
+   "type": "U",
+   "cout": 3,
+   "race": "Élémentaire",
+   "avant": "Elémentaire de Gel",
+   "d": "G",
+   "nom": "Elémentaire de Gel",
+   "clan": "Icefloe"
+  },
+  {
+   "id": 1538,
+   "type": "U",
+   "cout": 3,
+   "race": "Élémentaire",
+   "avant": "Reflet sans visage",
+   "d": "G",
+   "nom": "Reflet sans visage",
+   "clan": "Slowripple"
+  },
+  {
+   "id": 1541,
+   "type": "U",
+   "cout": 3,
+   "race": "Léviathans",
+   "avant": "Rejeton du Gouffre",
+   "d": "S",
+   "nom": "Jeune Léviathan",
+   "clan": "Abysswell"
+  },
+  {
+   "id": 241,
+   "type": "U",
+   "cout": 3,
+   "race": "Élémentaire",
+   "avant": "Roc Miroir Vivant",
+   "d": "S",
+   "nom": "Roc Miroir",
+   "clan": "Icefloe"
+  },
+  {
+   "id": 1540,
+   "type": "U",
+   "cout": 3,
+   "race": "Sirènes",
+   "avant": "Sirène des Eaux Calmes",
+   "d": "S",
+   "nom": "Sirène Paisible",
+   "clan": "Slowripple"
+  },
+  {
+   "id": 1543,
+   "type": "U",
+   "cout": 4,
+   "race": "Élémentaire",
+   "avant": "Âme du Fleuve ancien",
+   "d": "S",
+   "nom": "Esprit du Fleuve",
+   "clan": "Clearspring"
+  },
+  {
+   "id": 1547,
+   "type": "U",
+   "cout": 4,
+   "race": "Léviathans",
+   "avant": "Baleine-tempête juvénile",
+   "d": "S",
+   "nom": "Jeune Baleine-tempête",
+   "clan": "Endlessrain"
+  },
+  {
+   "id": 1542,
+   "type": "U",
+   "cout": 4,
+   "race": "Élémentaire",
+   "avant": "Briseur de Digues",
+   "d": "G",
+   "nom": "Briseur de Digues",
+   "clan": "Whitecrest"
+  },
+  {
+   "id": 1545,
+   "type": "U",
+   "cout": 4,
+   "race": "Ondins",
+   "avant": "Duelliste des Vagues jumelles",
+   "d": "C",
+   "nom": "Duelliste Whitecrest",
+   "clan": "Whitecrest"
+  },
+  {
+   "id": 1546,
+   "type": "U",
+   "cout": 4,
+   "race": "Sirènes",
+   "avant": "Ensorceleuse d’Écume noire",
+   "d": "C",
+   "nom": "Ensorceleuse Slowripple",
+   "clan": "Slowripple"
+  },
+  {
+   "id": 1544,
+   "type": "U",
+   "cout": 4,
+   "race": "Ondins",
+   "avant": "Maître des Confluences",
+   "d": "C",
+   "nom": "Maître Clearspring",
+   "clan": "Clearspring",
+   "avant_illustration": "Éclusier Clearspring"
+  },
+  {
+   "id": 708,
+   "type": "U",
+   "cout": 4,
+   "race": "Élémentaire",
+   "avant": "Messager des Profondeurs",
+   "d": "C",
+   "nom": "Messager Foamrider",
+   "clan": "Foamrider"
+  },
+  {
+   "id": 706,
+   "type": "U",
+   "cout": 4,
+   "race": "Élémentaire",
+   "avant": "Sentinelle des Marées",
+   "d": "C",
+   "nom": "Sentinelle Hightide",
+   "clan": "Hightide"
+  },
+  {
+   "id": 1553,
+   "type": "U",
+   "cout": 5,
+   "race": "Léviathans",
+   "avant": "Dévoreur des Hauts-fonds",
+   "d": "S",
+   "nom": "Dévoreur Marin",
+   "clan": "Abysswell"
+  },
+  {
+   "id": 1549,
+   "type": "U",
+   "cout": 5,
+   "race": "Élémentaire",
+   "avant": "Fureur du Cyclone",
+   "d": "S",
+   "nom": "Cyclone Furieux",
+   "clan": "Endlessrain"
+  },
+  {
+   "id": 1552,
+   "type": "U",
+   "cout": 5,
+   "race": "Sirènes",
+   "avant": "Harpiste des Profondeurs",
+   "d": "C",
+   "nom": "Harpiste Moontide",
+   "clan": "Moontide"
+  },
+  {
+   "id": 1550,
+   "type": "U",
+   "cout": 5,
+   "race": "Ondins",
+   "avant": "Hiérophante des Sept Sources",
+   "d": "C",
+   "nom": "Hiérophante Clearspring",
+   "clan": "Clearspring"
+  },
+  {
+   "id": 1551,
+   "type": "U",
+   "cout": 5,
+   "race": "Sirènes",
+   "avant": "Reine des Récifs chantants",
+   "d": "C",
+   "nom": "Matriarche Moontide",
+   "clan": "Moontide"
+  },
+  {
+   "id": 1548,
+   "type": "U",
+   "cout": 5,
+   "race": "Élémentaire",
+   "avant": "Titan de la Cascade",
+   "d": "S",
+   "nom": "Géant des Cascades",
+   "clan": "Icefloe"
+  },
+  {
+   "id": 243,
+   "type": "U",
+   "cout": 5,
+   "race": "Élémentaire",
+   "avant": "Vague de l'Éternité",
+   "d": "S",
+   "nom": "Vague Changeante",
+   "clan": "Foamrider"
+  },
+  {
+   "id": 1556,
+   "type": "U",
+   "cout": 6,
+   "race": "Ondins",
+   "avant": "Archimage de l’Onde première",
+   "d": "C",
+   "nom": "Archimage Eldersalt",
+   "clan": "Eldersalt"
+  },
+  {
+   "id": 1554,
+   "type": "U",
+   "cout": 6,
+   "race": "Élémentaire",
+   "avant": "Avatar de la Marée haute",
+   "d": "S",
+   "nom": "Avatar des Marées",
+   "clan": "Hightide"
+  },
+  {
+   "id": 1557,
+   "type": "U",
+   "cout": 6,
+   "race": "Sirènes",
+   "avant": "Cantatrice du Naufrage",
+   "d": "C",
+   "nom": "Cantatrice Moontide",
+   "clan": "Moontide"
+  },
+  {
+   "id": 1558,
+   "type": "U",
+   "cout": 6,
+   "race": "Léviathans",
+   "avant": "Croc des Abysses",
+   "d": "G",
+   "nom": "Croc des Abysses",
+   "clan": "Abysswell"
+  },
+  {
+   "id": 1555,
+   "type": "U",
+   "cout": 6,
+   "race": "Élémentaire",
+   "avant": "Seigneur de la Pluie sans fin",
+   "d": "C",
+   "nom": "Seigneur Endlessrain",
+   "clan": "Endlessrain"
+  },
+  {
+   "id": 1559,
+   "type": "U",
+   "cout": 6,
+   "race": "Léviathans",
+   "avant": "Tortue-Île ancestrale",
+   "d": "G",
+   "nom": "Tortue-Île ancestrale",
+   "clan": "Eldersalt"
+  },
+  {
+   "id": 1560,
+   "type": "U",
+   "cout": 7,
+   "race": "Élémentaire",
+   "avant": "Cathédrale mouvante des Flots",
+   "d": "S",
+   "nom": "Cathédrale Mouvante",
+   "clan": "Hightide"
+  },
+  {
+   "id": 1563,
+   "type": "U",
+   "cout": 7,
+   "race": "Léviathans",
+   "avant": "Mâchoire de la Fosse bleue",
+   "d": "S",
+   "nom": "Mâchoire Abyssale",
+   "clan": "Abysswell"
+  },
+  {
+   "id": 1561,
+   "type": "U",
+   "cout": 7,
+   "race": "Ondins",
+   "avant": "Prince des Courants croisés",
+   "d": "C",
+   "nom": "Prince Hightide",
+   "clan": "Hightide"
+  },
+  {
+   "id": 1562,
+   "type": "U",
+   "cout": 7,
+   "race": "Sirènes",
+   "avant": "Sirène aux Mille Voix",
+   "d": "S",
+   "nom": "Sirène Envoûtante",
+   "clan": "Slowripple"
+  },
+  {
+   "id": 1565,
+   "type": "U",
+   "cout": 8,
+   "race": "Élémentaire",
+   "avant": "Glacier errant",
+   "d": "G",
+   "nom": "Glacier errant",
+   "clan": "Icefloe"
+  },
+  {
+   "id": 1566,
+   "type": "U",
+   "cout": 8,
+   "race": "Ondins",
+   "avant": "Grand Oracle des Marées",
+   "d": "C",
+   "nom": "Grand Oracle Eldersalt",
+   "clan": "Eldersalt"
+  },
+  {
+   "id": 709,
+   "type": "U",
+   "cout": 8,
+   "race": "Élémentaire",
+   "avant": "Léviathan des Eaux Premières",
+   "d": "S",
+   "nom": "Léviathan d’Orage",
+   "clan": "Endlessrain"
+  },
+  {
+   "id": 1567,
+   "type": "U",
+   "cout": 8,
+   "race": "Léviathans",
+   "avant": "Léviathan des Récifs engloutis",
+   "d": "S",
+   "nom": "Léviathan des Récifs",
+   "clan": "Abysswell"
+  },
+  {
+   "id": 1564,
+   "type": "U",
+   "cout": 8,
+   "race": "Élémentaire",
+   "avant": "Tempête incarnée",
+   "d": "G",
+   "nom": "Tempête incarnée",
+   "clan": "Endlessrain"
+  },
+  {
+   "id": 1571,
+   "type": "U",
+   "cout": 9,
+   "race": "Léviathans",
+   "avant": "Léviathan du Maelström",
+   "d": "G",
+   "nom": "Léviathan du Maelström",
+   "clan": "Whitecrest"
+  },
+  {
+   "id": 1568,
+   "type": "U",
+   "cout": 9,
+   "race": "Élémentaire",
+   "avant": "Océan sans Rivage",
+   "d": "S",
+   "nom": "Océan Vivant",
+   "clan": "Hightide"
+  },
+  {
+   "id": 1570,
+   "type": "U",
+   "cout": 9,
+   "race": "Sirènes",
+   "avant": "Reine des Sirènes abyssales",
+   "d": "S",
+   "nom": "Reine des Sirènes",
+   "clan": "Moontide"
+  },
+  {
+   "id": 1569,
+   "type": "U",
+   "cout": 9,
+   "race": "Ondins",
+   "avant": "Souveraine des Sept Marées",
+   "d": "C",
+   "nom": "Souveraine Hightide",
+   "clan": "Hightide"
+  },
+  {
+   "id": 1575,
+   "type": "U",
+   "cout": 10,
+   "race": "Léviathans",
+   "avant": "Azhur-Ka, Celui qui Boit les Tempêtes",
+   "d": "S",
+   "nom": "Buveur de Tempêtes",
+   "clan": "Abysswell"
+  },
+  {
+   "id": 1573,
+   "type": "U",
+   "cout": 10,
+   "race": "Ondins",
+   "avant": "Naëlyr, Gardien de l’Onde première",
+   "d": "C",
+   "nom": "Patriarche Clearspring",
+   "clan": "Clearspring"
+  },
+  {
+   "id": 1572,
+   "type": "U",
+   "cout": 10,
+   "race": "Élémentaire",
+   "avant": "Thalassor, Cœur du Monde",
+   "d": "S",
+   "nom": "Titan Océanique",
+   "clan": "Icefloe"
+  },
+  {
+   "id": 1574,
+   "type": "U",
+   "cout": 10,
+   "race": "Sirènes",
+   "avant": "Ysélia, Voix de l’Océan",
+   "d": "C",
+   "nom": "Grande Voix Moontide",
+   "clan": "Moontide",
+   "avant_illustration": "Grande Prêtresse Moontide"
+  },
+  {
+   "id": 1577,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Éclaboussure cinglante",
+   "d": "G",
+   "nom": "Éclaboussure cinglante",
+   "clan": null
+  },
+  {
+   "id": 1578,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Lecture des Courants",
+   "d": "G",
+   "nom": "Lecture des Courants",
+   "clan": null
+  },
+  {
+   "id": 1576,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Murmure de la Source",
+   "d": "C",
+   "nom": "Murmure Clearspring",
+   "clan": "Clearspring"
+  },
+  {
+   "id": 1579,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Reflux prudent",
+   "d": "G",
+   "nom": "Reflux prudent",
+   "clan": null
+  },
+  {
+   "id": 1581,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Appel de la Bruine",
+   "d": "S",
+   "nom": "Bruine légère",
+   "clan": null
+  },
+  {
+   "id": 1582,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Chant des Hauts-fonds",
+   "d": "C",
+   "nom": "Chant Moontide",
+   "clan": "Moontide"
+  },
+  {
+   "id": 1583,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Onde réparatrice",
+   "d": "G",
+   "nom": "Onde réparatrice",
+   "clan": null
+  },
+  {
+   "id": 1580,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Prison de Givre",
+   "d": "G",
+   "nom": "Prison de Givre",
+   "clan": null
+  },
+  {
+   "id": 1587,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Courant porteur",
+   "d": "G",
+   "nom": "Courant porteur",
+   "clan": null
+  },
+  {
+   "id": 1585,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Mémoire des Profondeurs",
+   "d": "C",
+   "nom": "Mémoire Eldersalt",
+   "clan": "Eldersalt"
+  },
+  {
+   "id": 1586,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Miroir liquide",
+   "d": "G",
+   "nom": "Miroir liquide",
+   "clan": null
+  },
+  {
+   "id": 131,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Torrent Purificateur",
+   "d": "G",
+   "nom": "Torrent Purificateur",
+   "clan": null
+  },
+  {
+   "id": 1584,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Vague de Renvoi",
+   "d": "G",
+   "nom": "Vague de Renvoi",
+   "clan": null
+  },
+  {
+   "id": 1589,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Chant d’Immobilité",
+   "d": "S",
+   "nom": "Chant paralysant",
+   "clan": null
+  },
+  {
+   "id": 1588,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Déferlante",
+   "d": "G",
+   "nom": "Déferlante",
+   "clan": null
+  },
+  {
+   "id": 1591,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Éveil du Jeune Gouffre",
+   "d": "S",
+   "nom": "Éveil du Gouffre",
+   "clan": null
+  },
+  {
+   "id": 1590,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Savoir du Palais liquide",
+   "d": "C",
+   "nom": "Conseil Hightide",
+   "clan": "Hightide"
+  },
+  {
+   "id": 1594,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Cascade inexorable",
+   "d": "G",
+   "nom": "Cascade inexorable",
+   "clan": null
+  },
+  {
+   "id": 1595,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Colère des Récifs",
+   "d": "G",
+   "nom": "Colère des Récifs",
+   "clan": null
+  },
+  {
+   "id": 1593,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Envoûtement des Sirènes",
+   "d": "G",
+   "nom": "Envoûtement des Sirènes",
+   "clan": null
+  },
+  {
+   "id": 1592,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Marée purificatrice",
+   "d": "G",
+   "nom": "Marée purificatrice",
+   "clan": null
+  },
+  {
+   "id": 1596,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Appel du Léviathan",
+   "d": "G",
+   "nom": "Appel du Léviathan",
+   "clan": null
+  },
+  {
+   "id": 1598,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Confluence des Sept Sources",
+   "d": "S",
+   "nom": "Confluence des Sources",
+   "clan": null
+  },
+  {
+   "id": 1599,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Refuge sous la Vague",
+   "d": "G",
+   "nom": "Refuge sous la Vague",
+   "clan": null
+  },
+  {
+   "id": 1597,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Tempête horizontale",
+   "d": "S",
+   "nom": "Tempête rasante",
+   "clan": null
+  },
+  {
+   "id": 1601,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Chœur des Noyées",
+   "d": "G",
+   "nom": "Chœur des Noyées",
+   "clan": null
+  },
+  {
+   "id": 1600,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Grand Reflux",
+   "d": "G",
+   "nom": "Grand Reflux",
+   "clan": null
+  },
+  {
+   "id": 248,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Vague Primordiale",
+   "d": "G",
+   "nom": "Vague Primordiale",
+   "clan": null
+  },
+  {
+   "id": 1602,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Colère des Profondeurs",
+   "d": "G",
+   "nom": "Colère des Profondeurs",
+   "clan": null
+  },
+  {
+   "id": 1603,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Émergence de l’Île vivante",
+   "d": "S",
+   "nom": "Émergence de l’Île",
+   "clan": null
+  },
+  {
+   "id": 1605,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "La Septième Marée",
+   "d": "S",
+   "nom": "Raz-de-marée",
+   "clan": null
+  },
+  {
+   "id": 1604,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Maelström dévorant",
+   "d": "G",
+   "nom": "Maelström dévorant",
+   "clan": null
+  },
+  {
+   "id": 1607,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "Appel de l’Onde première",
+   "d": "S",
+   "nom": "Appel de l’Océan",
+   "clan": null
+  },
+  {
+   "id": 1606,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "Le Déluge du Monde",
+   "d": "S",
+   "nom": "Déluge sans rivage",
+   "clan": null
+  }
+ ],
+ "illustrations": 3
+}

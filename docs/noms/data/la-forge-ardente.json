@@ -1,0 +1,1355 @@
+{
+ "faction": "La Forge Ardente",
+ "alliance": "Nains",
+ "clans": [
+  {
+   "nom": "Emberbeard",
+   "couleur": "Le clergé du feu sacré : prêtresses, messagers et porteurs de braises."
+  },
+  {
+   "nom": "Redhammer",
+   "couleur": "Les guerriers d'assaut et champions qui combattent au marteau."
+  },
+  {
+   "nom": "Moltenhand",
+   "couleur": "Les fondeurs et les golems et colosses sortis de leurs moules."
+  },
+  {
+   "nom": "Quenchsteel",
+   "couleur": "Les armuriers de l'acier trempé et l'infanterie lourde qu'ils équipent."
+  },
+  {
+   "nom": "Bellowsmoke",
+   "couleur": "Les mineurs, souffleurs et éclaireurs des galeries enfumées."
+  },
+  {
+   "nom": "Sparkfury",
+   "couleur": "Les tireurs, sapeurs et artilleurs, avec leurs engins de siège."
+  },
+  {
+   "nom": "Goldcrucible",
+   "couleur": "La cour royale, son trésor, ses intendants et ses prospecteurs."
+  },
+  {
+   "nom": "Copperflame",
+   "couleur": "Les graveurs, chantres et seigneurs des runes."
+  },
+  {
+   "nom": "Hearthiron",
+   "couleur": "La garnison du foyer : remparts, portes et vie de la citadelle."
+  },
+  {
+   "nom": "Blazeanvil",
+   "couleur": "Les forgerons de la grande forge, de l'apprenti au haut maître, et leurs gardes."
+  }
+ ],
+ "cartes": [
+  {
+   "id": 1859,
+   "type": "U",
+   "cout": 1,
+   "race": "Nains",
+   "avant": "Apprenti de l’Enclume",
+   "d": "C",
+   "nom": "Apprenti Blazeanvil",
+   "clan": "Blazeanvil"
+  },
+  {
+   "id": 1864,
+   "type": "U",
+   "cout": 1,
+   "race": "Golems",
+   "avant": "Étincelle-Golem",
+   "d": "S",
+   "nom": "Golem de Braise",
+   "clan": "Moltenhand"
+  },
+  {
+   "id": 169,
+   "type": "U",
+   "cout": 1,
+   "race": "Nains",
+   "avant": "Gardien des Pics",
+   "d": "G",
+   "nom": "Gardien des Pics",
+   "clan": "Hearthiron"
+  },
+  {
+   "id": 1863,
+   "type": "U",
+   "cout": 1,
+   "race": "Nains",
+   "avant": "Graveuse de Runes Novice",
+   "d": "C",
+   "nom": "Graveuse Copperflame",
+   "clan": "Copperflame"
+  },
+  {
+   "id": 437,
+   "type": "U",
+   "cout": 1,
+   "race": "Nains",
+   "avant": "Jeune Mineur des Profondeurs",
+   "d": "C",
+   "nom": "Jeune Mineur Bellowsmoke",
+   "clan": "Bellowsmoke"
+  },
+  {
+   "id": 1862,
+   "type": "U",
+   "cout": 1,
+   "race": "Nains",
+   "avant": "Messager des Braises",
+   "d": "C",
+   "nom": "Messager Emberbeard",
+   "clan": "Emberbeard"
+  },
+  {
+   "id": 1860,
+   "type": "U",
+   "cout": 1,
+   "race": "Nains",
+   "avant": "Mineur des Veines Rouges",
+   "d": "C",
+   "nom": "Mineur Goldcrucible",
+   "clan": "Goldcrucible",
+   "avant_illustration": "Orpailleur Goldcrucible"
+  },
+  {
+   "id": 441,
+   "type": "U",
+   "cout": 1,
+   "race": "Nains",
+   "avant": "Porteur de Torches",
+   "d": "G",
+   "nom": "Porteur de Torches",
+   "clan": "Emberbeard"
+  },
+  {
+   "id": 2900,
+   "type": "U",
+   "cout": 1,
+   "race": "Nains",
+   "avant": "Sentinelle des Braises",
+   "d": "C",
+   "nom": "Sentinelle Emberbeard",
+   "clan": "Emberbeard"
+  },
+  {
+   "id": 152,
+   "type": "U",
+   "cout": 1,
+   "race": "Nains",
+   "avant": "Sentinelle des Galeries",
+   "d": "G",
+   "nom": "Sentinelle des Galeries",
+   "clan": "Bellowsmoke"
+  },
+  {
+   "id": 1861,
+   "type": "U",
+   "cout": 1,
+   "race": "Nains",
+   "avant": "Sentinelle du Boyau Étroit",
+   "d": "C",
+   "nom": "Sentinelle Bellowsmoke",
+   "clan": "Bellowsmoke",
+   "avant_illustration": "Guetteur Bellowsmoke"
+  },
+  {
+   "id": 301,
+   "type": "U",
+   "cout": 2,
+   "race": "Nains",
+   "avant": "Briseurs d'Enchantements",
+   "d": "G",
+   "nom": "Briseurs d’Enchantements",
+   "clan": "Copperflame"
+  },
+  {
+   "id": 1868,
+   "type": "U",
+   "cout": 2,
+   "race": "Nains",
+   "avant": "Forgeron des Mailles Noires",
+   "d": "C",
+   "nom": "Forgeron Quenchsteel",
+   "clan": "Quenchsteel"
+  },
+  {
+   "id": 95,
+   "type": "U",
+   "cout": 2,
+   "race": "Nains",
+   "avant": "Gardien de Forge",
+   "d": "G",
+   "nom": "Gardien de Forge",
+   "clan": "Blazeanvil"
+  },
+  {
+   "id": 2897,
+   "type": "U",
+   "cout": 2,
+   "race": "Nains",
+   "avant": "Gardien des Forges de Burin",
+   "d": "C",
+   "nom": "Gardien Hearthiron",
+   "clan": "Hearthiron"
+  },
+  {
+   "id": 1866,
+   "type": "U",
+   "cout": 2,
+   "race": "Nains",
+   "avant": "Gardien des Soufflets",
+   "d": "C",
+   "nom": "Souffleur Bellowsmoke",
+   "clan": "Bellowsmoke"
+  },
+  {
+   "id": 153,
+   "type": "U",
+   "cout": 2,
+   "race": "Nains",
+   "avant": "Gardien du Rempart",
+   "d": "G",
+   "nom": "Gardien du Rempart",
+   "clan": "Hearthiron"
+  },
+  {
+   "id": 439,
+   "type": "U",
+   "cout": 2,
+   "race": "Nains",
+   "avant": "Intendant des Gemmes",
+   "d": "G",
+   "nom": "Intendant des Gemmes",
+   "clan": "Goldcrucible"
+  },
+  {
+   "id": 1870,
+   "type": "U",
+   "cout": 2,
+   "race": "Nains",
+   "avant": "Intendante du Fût de Chêne",
+   "d": "C",
+   "nom": "Tavernière Hearthiron",
+   "clan": "Hearthiron"
+  },
+  {
+   "id": 2909,
+   "type": "U",
+   "cout": 2,
+   "race": "Nains",
+   "avant": "Lancière de la poterne",
+   "d": "C",
+   "nom": "Lancière Hearthiron",
+   "clan": "Hearthiron"
+  },
+  {
+   "id": 438,
+   "type": "U",
+   "cout": 2,
+   "race": "Nains",
+   "avant": "Maître Armurier des Forges",
+   "d": "C",
+   "nom": "Armurier Quenchsteel",
+   "clan": "Quenchsteel"
+  },
+  {
+   "id": 1865,
+   "type": "U",
+   "cout": 2,
+   "race": "Nains",
+   "avant": "Porte-Bouclier des Profondeurs",
+   "d": "C",
+   "nom": "Porte-Bouclier Quenchsteel",
+   "clan": "Quenchsteel"
+  },
+  {
+   "id": 1867,
+   "type": "U",
+   "cout": 2,
+   "race": "Nains",
+   "avant": "Prospecteur des Galeries Oubliées",
+   "d": "C",
+   "nom": "Prospecteur Goldcrucible",
+   "clan": "Goldcrucible"
+  },
+  {
+   "id": 620,
+   "type": "U",
+   "cout": 2,
+   "race": "Nains",
+   "avant": "Tailleuse de Runes",
+   "d": "G",
+   "nom": "Tailleuse de Runes",
+   "clan": "Copperflame"
+  },
+  {
+   "id": 1869,
+   "type": "U",
+   "cout": 2,
+   "race": "Nains",
+   "avant": "Tireur des Meurtrières",
+   "d": "C",
+   "nom": "Tireur Sparkfury",
+   "clan": "Sparkfury"
+  },
+  {
+   "id": 1873,
+   "type": "U",
+   "cout": 3,
+   "race": "Nains",
+   "avant": "Arbalétrier du Pont de Fer",
+   "d": "C",
+   "nom": "Arbalétrière Sparkfury",
+   "clan": "Sparkfury",
+   "avant_illustration": "Arbalétrier Sparkfury"
+  },
+  {
+   "id": 1875,
+   "type": "U",
+   "cout": 3,
+   "race": "Nains",
+   "avant": "Armurier des Cent Rivets",
+   "d": "C",
+   "nom": "Riveteur Quenchsteel",
+   "clan": "Quenchsteel"
+  },
+  {
+   "id": 622,
+   "type": "U",
+   "cout": 3,
+   "race": "Nains",
+   "avant": "Armurière Runique",
+   "d": "G",
+   "nom": "Armurière Runique",
+   "clan": "Copperflame"
+  },
+  {
+   "id": 443,
+   "type": "U",
+   "cout": 3,
+   "race": "Nains",
+   "avant": "Contremaître des Profondeurs",
+   "d": "C",
+   "nom": "Contremaître Bellowsmoke",
+   "clan": "Bellowsmoke"
+  },
+  {
+   "id": 2902,
+   "type": "U",
+   "cout": 3,
+   "race": "Nains",
+   "avant": "Garde des Forges de Burin",
+   "d": "C",
+   "nom": "Garde Blazeanvil",
+   "clan": "Blazeanvil"
+  },
+  {
+   "id": 2899,
+   "type": "U",
+   "cout": 3,
+   "race": "Nains",
+   "avant": "Garde des Fournaises de Burin",
+   "d": "C",
+   "nom": "Veilleur Moltenhand",
+   "clan": "Moltenhand"
+  },
+  {
+   "id": 154,
+   "type": "U",
+   "cout": 3,
+   "race": "Nains",
+   "avant": "Garde-Clan Vétéran",
+   "d": "G",
+   "nom": "Garde-Clan Vétéran",
+   "clan": "Redhammer"
+  },
+  {
+   "id": 17,
+   "type": "U",
+   "cout": 3,
+   "race": "Golems",
+   "avant": "Iron Golem",
+   "d": "S",
+   "nom": "Golem de Fer",
+   "clan": "Moltenhand"
+  },
+  {
+   "id": 200,
+   "type": "U",
+   "cout": 3,
+   "race": "Nains",
+   "avant": "Paulus des grottes claires",
+   "d": "C",
+   "nom": "Guerrier Bellowsmoke",
+   "clan": "Bellowsmoke",
+   "avant_illustration": "Éclaireur Bellowsmoke"
+  },
+  {
+   "id": 1876,
+   "type": "U",
+   "cout": 3,
+   "race": "Nains",
+   "avant": "Porte-Braise Cuirassé",
+   "d": "G",
+   "nom": "Porte-Braise Cuirassé",
+   "clan": "Emberbeard"
+  },
+  {
+   "id": 2906,
+   "type": "U",
+   "cout": 3,
+   "race": "Nains",
+   "avant": "Porteuse d'eau de Burin",
+   "d": "C",
+   "nom": "Porteuse d’eau Moltenhand",
+   "clan": "Moltenhand"
+  },
+  {
+   "id": 1872,
+   "type": "U",
+   "cout": 3,
+   "race": "Nains",
+   "avant": "Prêtresse de la Flamme Gardée",
+   "d": "C",
+   "nom": "Prêtresse Emberbeard",
+   "clan": "Emberbeard"
+  },
+  {
+   "id": 444,
+   "type": "U",
+   "cout": 3,
+   "race": "Nains",
+   "avant": "Protecteurs de la Forge",
+   "d": "C",
+   "nom": "Protecteurs Blazeanvil",
+   "clan": "Blazeanvil"
+  },
+  {
+   "id": 1874,
+   "type": "U",
+   "cout": 3,
+   "race": "Nains",
+   "avant": "Sapeur aux Mèches Courtes",
+   "d": "C",
+   "nom": "Sapeur Sparkfury",
+   "clan": "Sparkfury"
+  },
+  {
+   "id": 1871,
+   "type": "U",
+   "cout": 3,
+   "race": "Nains",
+   "avant": "Vétéran au Marteau Ébréché",
+   "d": "C",
+   "nom": "Vétéran Redhammer",
+   "clan": "Redhammer"
+  },
+  {
+   "id": 1880,
+   "type": "U",
+   "cout": 4,
+   "race": "Nains",
+   "avant": "Capitaine Arquebusier",
+   "d": "G",
+   "nom": "Capitaine Arquebusier",
+   "clan": "Sparkfury"
+  },
+  {
+   "id": 1879,
+   "type": "U",
+   "cout": 4,
+   "race": "Nains",
+   "avant": "Chantre des Runes Ardentes",
+   "d": "C",
+   "nom": "Chantre Copperflame",
+   "clan": "Copperflame"
+  },
+  {
+   "id": 1882,
+   "type": "U",
+   "cout": 4,
+   "race": "Nains",
+   "avant": "Contremaîtresse de la Grande Forge",
+   "d": "C",
+   "nom": "Contremaîtresse Blazeanvil",
+   "clan": "Blazeanvil"
+  },
+  {
+   "id": 155,
+   "type": "U",
+   "cout": 4,
+   "race": "Nains",
+   "avant": "Gardien de Forge veteran",
+   "d": "C",
+   "nom": "Vétéran Hearthiron",
+   "clan": "Hearthiron",
+   "avant_illustration": "Sergent Hearthiron"
+  },
+  {
+   "id": 1878,
+   "type": "U",
+   "cout": 4,
+   "race": "Nains",
+   "avant": "Gardien du Seuil de Fer",
+   "d": "C",
+   "nom": "Portier Hearthiron",
+   "clan": "Hearthiron"
+  },
+  {
+   "id": 2901,
+   "type": "U",
+   "cout": 4,
+   "race": "Nains",
+   "avant": "Gardienne du Rempart de Burin",
+   "d": "C",
+   "nom": "Gardienne Quenchsteel",
+   "clan": "Quenchsteel"
+  },
+  {
+   "id": 447,
+   "type": "U",
+   "cout": 4,
+   "race": "Nains",
+   "avant": "Gardiens du Trésor",
+   "d": "G",
+   "nom": "Gardiens du Trésor",
+   "clan": "Goldcrucible"
+  },
+  {
+   "id": 1877,
+   "type": "U",
+   "cout": 4,
+   "race": "Nains",
+   "avant": "Maître Armurier de Kar-Dur",
+   "d": "S",
+   "nom": "Maître Armurier",
+   "clan": "Quenchsteel"
+  },
+  {
+   "id": 446,
+   "type": "U",
+   "cout": 4,
+   "race": "Nains",
+   "avant": "Maître d’armes",
+   "d": "G",
+   "nom": "Maître d’armes",
+   "clan": "Redhammer"
+  },
+  {
+   "id": 80,
+   "type": "U",
+   "cout": 4,
+   "race": "Golems",
+   "avant": "Sentinelle de Pierre",
+   "d": "G",
+   "nom": "Sentinelle de Pierre",
+   "clan": "Moltenhand"
+  },
+  {
+   "id": 1885,
+   "type": "U",
+   "cout": 5,
+   "race": "Nains",
+   "avant": "Capitaine des Galeries",
+   "d": "G",
+   "nom": "Capitaine des Galeries",
+   "clan": "Bellowsmoke"
+  },
+  {
+   "id": 1887,
+   "type": "U",
+   "cout": 5,
+   "race": "Nains",
+   "avant": "Champion de l’Enclume",
+   "d": "C",
+   "nom": "Champion Redhammer",
+   "clan": "Redhammer"
+  },
+  {
+   "id": 74,
+   "type": "U",
+   "cout": 5,
+   "race": "Nains",
+   "avant": "Garde-Forge Vétéran",
+   "d": "G",
+   "nom": "Garde-Forge Vétéran",
+   "clan": "Blazeanvil"
+  },
+  {
+   "id": 1881,
+   "type": "U",
+   "cout": 5,
+   "race": "Golems",
+   "avant": "Golem aux Chaînes de Bronze",
+   "d": "S",
+   "nom": "Golem de Bronze",
+   "clan": "Moltenhand"
+  },
+  {
+   "id": 625,
+   "type": "U",
+   "cout": 5,
+   "race": "Nains",
+   "avant": "Haut Maître des Forges",
+   "d": "C",
+   "nom": "Haut Maître Blazeanvil",
+   "clan": "Blazeanvil"
+  },
+  {
+   "id": 1883,
+   "type": "U",
+   "cout": 5,
+   "race": "Nains",
+   "avant": "Maître des Sept Marteaux",
+   "d": "C",
+   "nom": "Marteleur Redhammer",
+   "clan": "Redhammer"
+  },
+  {
+   "id": 1884,
+   "type": "U",
+   "cout": 5,
+   "race": "Nains",
+   "avant": "Matriarche des Braises",
+   "d": "C",
+   "nom": "Matriarche Emberbeard",
+   "clan": "Emberbeard"
+  },
+  {
+   "id": 1888,
+   "type": "U",
+   "cout": 5,
+   "race": "Nains",
+   "avant": "Prospecteur du Roi",
+   "d": "G",
+   "nom": "Prospecteur du Roi",
+   "clan": "Goldcrucible"
+  },
+  {
+   "id": 1886,
+   "type": "U",
+   "cout": 5,
+   "race": "Nains",
+   "avant": "Servants du Canon de Fonte",
+   "d": "C",
+   "nom": "Canonniers Sparkfury",
+   "clan": "Sparkfury"
+  },
+  {
+   "id": 1891,
+   "type": "U",
+   "cout": 6,
+   "race": "Nains",
+   "avant": "Briseur des Portes Noires",
+   "d": "C",
+   "nom": "Briseur Redhammer",
+   "clan": "Redhammer"
+  },
+  {
+   "id": 1892,
+   "type": "U",
+   "cout": 6,
+   "race": "Golems",
+   "avant": "Colosse de la Forge Basse",
+   "d": "S",
+   "nom": "Colosse de Fonte",
+   "clan": "Moltenhand"
+  },
+  {
+   "id": 170,
+   "type": "U",
+   "cout": 6,
+   "race": "Golems",
+   "avant": "Gardien de Forge Runique",
+   "d": "S",
+   "nom": "Golem Runique",
+   "clan": "Copperflame"
+  },
+  {
+   "id": 1890,
+   "type": "U",
+   "cout": 6,
+   "race": "Nains",
+   "avant": "Grande Prêtresse de la Première Flamme",
+   "d": "S",
+   "nom": "Grande Prêtresse",
+   "clan": "Emberbeard"
+  },
+  {
+   "id": 1893,
+   "type": "U",
+   "cout": 6,
+   "race": "Nains",
+   "avant": "Maître des Poudres Profondes",
+   "d": "C",
+   "nom": "Maître-poudrier Sparkfury",
+   "clan": "Sparkfury"
+  },
+  {
+   "id": 1894,
+   "type": "U",
+   "cout": 6,
+   "race": "Nains",
+   "avant": "Seigneur des Runes Damasquinées",
+   "d": "C",
+   "nom": "Seigneur Copperflame",
+   "clan": "Copperflame"
+  },
+  {
+   "id": 1889,
+   "type": "U",
+   "cout": 6,
+   "race": "Nains",
+   "avant": "Thane aux Épaules d’Acier",
+   "d": "C",
+   "nom": "Thane Redhammer",
+   "clan": "Redhammer"
+  },
+  {
+   "id": 1898,
+   "type": "U",
+   "cout": 7,
+   "race": "Nains",
+   "avant": "Forgeron Ancestral",
+   "d": "G",
+   "nom": "Forgeron Ancestral",
+   "clan": "Blazeanvil"
+  },
+  {
+   "id": 171,
+   "type": "U",
+   "cout": 7,
+   "race": "Golems",
+   "avant": "Gardien des Forges",
+   "d": "S",
+   "nom": "Golem Gardien",
+   "clan": "Moltenhand",
+   "avant_illustration": "Golem de Lave"
+  },
+  {
+   "id": 1895,
+   "type": "U",
+   "cout": 7,
+   "race": "Nains",
+   "avant": "Gardien du Cœur-Enflammé",
+   "d": "C",
+   "nom": "Grand Gardien Emberbeard",
+   "clan": "Emberbeard"
+  },
+  {
+   "id": 1896,
+   "type": "U",
+   "cout": 7,
+   "race": "Golems",
+   "avant": "Golem-Rempart",
+   "d": "G",
+   "nom": "Golem-Rempart",
+   "clan": "Hearthiron"
+  },
+  {
+   "id": 1897,
+   "type": "U",
+   "cout": 7,
+   "race": "Nains",
+   "avant": "Maréchal des Rangs de Fer",
+   "d": "C",
+   "nom": "Maréchal Quenchsteel",
+   "clan": "Quenchsteel"
+  },
+  {
+   "id": 1899,
+   "type": "U",
+   "cout": 8,
+   "race": "Golems",
+   "avant": "Colosse de la Grande Fonderie",
+   "d": "S",
+   "nom": "Colosse d’Acier",
+   "clan": "Moltenhand"
+  },
+  {
+   "id": 1901,
+   "type": "U",
+   "cout": 8,
+   "race": "Nains",
+   "avant": "Maître du Canon Infernal",
+   "d": "C",
+   "nom": "Maître-canonnier Sparkfury",
+   "clan": "Sparkfury"
+  },
+  {
+   "id": 1902,
+   "type": "U",
+   "cout": 8,
+   "race": "Nains",
+   "avant": "Phalange de la Porte Vivante",
+   "d": "C",
+   "nom": "Phalange Redhammer",
+   "clan": "Redhammer"
+  },
+  {
+   "id": 1900,
+   "type": "U",
+   "cout": 8,
+   "race": "Nains",
+   "avant": "Reine Sous-la-Montagne",
+   "d": "G",
+   "nom": "Reine Sous-la-Montagne",
+   "clan": "Goldcrucible"
+  },
+  {
+   "id": 1906,
+   "type": "U",
+   "cout": 9,
+   "race": "Golems",
+   "avant": "Citadelle en Marche",
+   "d": "G",
+   "nom": "Citadelle en Marche",
+   "clan": "Sparkfury"
+  },
+  {
+   "id": 1905,
+   "type": "U",
+   "cout": 9,
+   "race": "Nains",
+   "avant": "Dernière Prêtresse des Fournaises Anciennes",
+   "d": "C",
+   "nom": "Archiprêtresse Emberbeard",
+   "clan": "Emberbeard"
+  },
+  {
+   "id": 1904,
+   "type": "U",
+   "cout": 9,
+   "race": "Nains",
+   "avant": "Marteau Royal de Kar-Azgor",
+   "d": "S",
+   "nom": "Marteau Royal",
+   "clan": "Redhammer"
+  },
+  {
+   "id": 1903,
+   "type": "U",
+   "cout": 9,
+   "race": "Nains",
+   "avant": "Roi des Sept Forges",
+   "d": "S",
+   "nom": "Roi des Forges",
+   "clan": "Goldcrucible"
+  },
+  {
+   "id": 1909,
+   "type": "U",
+   "cout": 10,
+   "race": "Golems",
+   "avant": "Colosse de l’Enclume-Monde",
+   "d": "S",
+   "nom": "Colosse-Enclume",
+   "clan": "Moltenhand"
+  },
+  {
+   "id": 1910,
+   "type": "U",
+   "cout": 10,
+   "race": "Nains",
+   "avant": "Conseil des Premiers Forgerons",
+   "d": "S",
+   "nom": "Conseil des Forgerons",
+   "clan": "Blazeanvil"
+  },
+  {
+   "id": 1907,
+   "type": "U",
+   "cout": 10,
+   "race": "Golems",
+   "avant": "Dernier Ouvrage du Roi",
+   "d": "S",
+   "nom": "Golem Royal",
+   "clan": "Goldcrucible"
+  },
+  {
+   "id": 1908,
+   "type": "U",
+   "cout": 10,
+   "race": "Nains",
+   "avant": "Haut-Roi de la Forge Ardente",
+   "d": "C",
+   "nom": "Haut-Roi Goldcrucible",
+   "clan": "Goldcrucible"
+  },
+  {
+   "id": 1911,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Affûtage Minutieux",
+   "d": "G",
+   "nom": "Affûtage Minutieux",
+   "clan": null
+  },
+  {
+   "id": 1912,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Étincelle Captive",
+   "d": "S",
+   "nom": "Gerbe d’Étincelles",
+   "clan": null
+  },
+  {
+   "id": 300,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Peau de Pierre",
+   "d": "G",
+   "nom": "Peau de Pierre",
+   "clan": null
+  },
+  {
+   "id": 1913,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Premier Coup de Marteau",
+   "d": "G",
+   "nom": "Premier Coup de Marteau",
+   "clan": null
+  },
+  {
+   "id": 440,
+   "type": "A",
+   "cout": 1,
+   "race": "Nains",
+   "avant": "Projection de Lave",
+   "d": "G",
+   "nom": "Projection de Lave",
+   "clan": null
+  },
+  {
+   "id": 1914,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Réserve de Charbon",
+   "d": "G",
+   "nom": "Réserve de Charbon",
+   "clan": null
+  },
+  {
+   "id": 156,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Divine Blessing",
+   "d": "S",
+   "nom": "Bénédiction Divine",
+   "clan": null
+  },
+  {
+   "id": 1918,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Éboulement Calculé",
+   "d": "S",
+   "nom": "Chute de Pierres",
+   "clan": null
+  },
+  {
+   "id": 158,
+   "type": "A",
+   "cout": 2,
+   "race": "Nains",
+   "avant": "Foudre du Marteau Runique",
+   "d": "S",
+   "nom": "Foudre Runique",
+   "clan": null
+  },
+  {
+   "id": 1916,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Plaques Rivetées",
+   "d": "G",
+   "nom": "Plaques Rivetées",
+   "clan": null
+  },
+  {
+   "id": 442,
+   "type": "A",
+   "cout": 2,
+   "race": "Nains",
+   "avant": "Rune de Domination",
+   "d": "G",
+   "nom": "Rune de Domination",
+   "clan": null
+  },
+  {
+   "id": 302,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Rune de Protection",
+   "d": "G",
+   "nom": "Rune de Protection",
+   "clan": null
+  },
+  {
+   "id": 1917,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Rune de Rappel",
+   "d": "G",
+   "nom": "Rune de Rappel",
+   "clan": null
+  },
+  {
+   "id": 94,
+   "type": "A",
+   "cout": 2,
+   "race": "Nains",
+   "avant": "Sceau des Runes",
+   "d": "C",
+   "nom": "Sceau Copperflame",
+   "clan": "Copperflame"
+  },
+  {
+   "id": 1915,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Trempe Vive",
+   "d": "G",
+   "nom": "Trempe Vive",
+   "clan": null
+  },
+  {
+   "id": 1919,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Armement de la Garnison",
+   "d": "G",
+   "nom": "Armement de la Garnison",
+   "clan": null
+  },
+  {
+   "id": 445,
+   "type": "A",
+   "cout": 3,
+   "race": "Nains",
+   "avant": "Flamme Restauratrice",
+   "d": "G",
+   "nom": "Flamme Restauratrice",
+   "clan": null
+  },
+  {
+   "id": 157,
+   "type": "A",
+   "cout": 3,
+   "race": "Nains",
+   "avant": "Forge Ancestrale",
+   "d": "G",
+   "nom": "Forge Ancestrale",
+   "clan": null
+  },
+  {
+   "id": 1921,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Le Marteau Répond",
+   "d": "S",
+   "nom": "Riposte au Marteau",
+   "clan": null
+  },
+  {
+   "id": 1925,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Mur de Boucliers",
+   "d": "G",
+   "nom": "Mur de Boucliers",
+   "clan": null
+  },
+  {
+   "id": 1922,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Réparation d’Urgence",
+   "d": "G",
+   "nom": "Réparation d’Urgence",
+   "clan": null
+  },
+  {
+   "id": 623,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Rune de Stabilité",
+   "d": "G",
+   "nom": "Rune de Stabilité",
+   "clan": null
+  },
+  {
+   "id": 1920,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Salve des Meurtrières",
+   "d": "C",
+   "nom": "Salve Sparkfury",
+   "clan": "Sparkfury"
+  },
+  {
+   "id": 1926,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Charge des Sapeurs",
+   "d": "G",
+   "nom": "Charge des Sapeurs",
+   "clan": null
+  },
+  {
+   "id": 626,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Chef-d’Œuvre Runique",
+   "d": "G",
+   "nom": "Chef-d’Œuvre Runique",
+   "clan": null
+  },
+  {
+   "id": 1924,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Commande Royale",
+   "d": "G",
+   "nom": "Commande Royale",
+   "clan": null
+  },
+  {
+   "id": 1923,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Ouverture des Fournaises",
+   "d": "G",
+   "nom": "Ouverture des Fournaises",
+   "clan": null
+  },
+  {
+   "id": 1928,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Barrage de Fonte",
+   "d": "G",
+   "nom": "Barrage de Fonte",
+   "clan": null
+  },
+  {
+   "id": 1927,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Grand Ouvrage",
+   "d": "G",
+   "nom": "Grand Ouvrage",
+   "clan": null
+  },
+  {
+   "id": 2910,
+   "type": "A",
+   "cout": 5,
+   "race": "Nains",
+   "avant": "Pluie de scories ardentes",
+   "d": "S",
+   "nom": "Pluie de Scories",
+   "clan": null
+  },
+  {
+   "id": 1929,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Rallumer les Fours",
+   "d": "G",
+   "nom": "Rallumer les Fours",
+   "clan": null
+  },
+  {
+   "id": 1930,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Serment des Clans de Fer",
+   "d": "S",
+   "nom": "Serment des Clans",
+   "clan": null
+  },
+  {
+   "id": 1932,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Armurerie Ancestrale",
+   "d": "G",
+   "nom": "Armurerie Ancestrale",
+   "clan": null
+  },
+  {
+   "id": 1933,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Épreuve du Feu",
+   "d": "G",
+   "nom": "Épreuve du Feu",
+   "clan": null
+  },
+  {
+   "id": 1934,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Éveil du Colosse",
+   "d": "G",
+   "nom": "Éveil du Colosse",
+   "clan": null
+  },
+  {
+   "id": 1931,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Frappe de l’Enclume",
+   "d": "G",
+   "nom": "Frappe de l’Enclume",
+   "clan": null
+  },
+  {
+   "id": 1936,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Déluge de Métal",
+   "d": "G",
+   "nom": "Déluge de Métal",
+   "clan": null
+  },
+  {
+   "id": 3419,
+   "type": "A",
+   "cout": 7,
+   "race": "Nains",
+   "avant": "Éboulement des profondeurs",
+   "d": "S",
+   "nom": "Grand Éboulement",
+   "clan": null
+  },
+  {
+   "id": 455,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Le Roi répond à l'Appel",
+   "d": "S",
+   "nom": "Appel du Roi",
+   "clan": null
+  },
+  {
+   "id": 3420,
+   "type": "A",
+   "cout": 7,
+   "race": "Nains",
+   "avant": "Rite de la brume grise",
+   "d": "S",
+   "nom": "Rite de Brume",
+   "clan": null
+  },
+  {
+   "id": 1937,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Chef-d’Œuvre Absolu",
+   "d": "S",
+   "nom": "Chef-d’Œuvre Royal",
+   "clan": null
+  },
+  {
+   "id": 1938,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Marche des Remparts",
+   "d": "G",
+   "nom": "Marche des Remparts",
+   "clan": null
+  },
+  {
+   "id": 1940,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Appel des Sept Forges",
+   "d": "S",
+   "nom": "Appel des Forges",
+   "clan": null
+  },
+  {
+   "id": 1939,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Coulée du Cœur-Montagne",
+   "d": "C",
+   "nom": "Coulée Moltenhand",
+   "clan": "Moltenhand"
+  },
+  {
+   "id": 1935,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Ouverture des Portes de Kar-Dur",
+   "d": "S",
+   "nom": "Ouverture des Portes",
+   "clan": null
+  },
+  {
+   "id": 1942,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "Le Dernier Coup de Marteau",
+   "d": "S",
+   "nom": "Dernier Coup de Marteau",
+   "clan": null
+  },
+  {
+   "id": 1941,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "Le Roi Répond à l’Appel",
+   "d": "S",
+   "nom": "Arrivée du Roi",
+   "clan": null
+  }
+ ],
+ "illustrations": 6
+}

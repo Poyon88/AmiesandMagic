@@ -1,0 +1,1264 @@
+{
+ "faction": "Les Sylvains",
+ "alliance": "Elfes",
+ "clans": [
+  {
+   "nom": "Leafshade",
+   "couleur": "Les guetteurs et embusqués, maîtres du camouflage et de l’ombre"
+  },
+  {
+   "nom": "Oakwhisper",
+   "couleur": "Les druides, oracles et anciens qui veillent sur le grand chêne"
+  },
+  {
+   "nom": "Hawkthorn",
+   "couleur": "Les aigles de chasse et de guerre, avec leurs meneurs"
+  },
+  {
+   "nom": "Briarfletch",
+   "couleur": "Les francs-tireurs aux flèches barbelées de ronce"
+  },
+  {
+   "nom": "Elmrunner",
+   "couleur": "Les éclaireurs, pisteurs et messagers, coureurs des bois"
+  },
+  {
+   "nom": "Willowbow",
+   "couleur": "Les guérisseuses, protectrices et diplomates"
+  },
+  {
+   "nom": "Dapplewood",
+   "couleur": "Les combattants de mêlée, de la simple recrue au roi en armure"
+  },
+  {
+   "nom": "Greenveil",
+   "couleur": "Les mages de la brume et des arcanes, et leurs créatures"
+  },
+  {
+   "nom": "Yewstring",
+   "couleur": "Les régiments d’archers à l’arc long et leurs maîtres"
+  },
+  {
+   "nom": "Wrenwood",
+   "couleur": "Les cavaliers du ciel et les aigles élevés à leurs côtés"
+  }
+ ],
+ "cartes": [
+  {
+   "id": 2046,
+   "type": "U",
+   "cout": 1,
+   "race": "Aigles Géants",
+   "avant": "Aiglon des Hautes Branches",
+   "d": "S",
+   "nom": "Aiglon Farouche",
+   "clan": "Wrenwood"
+  },
+  {
+   "id": 568,
+   "type": "U",
+   "cout": 1,
+   "race": "Aigles Géants",
+   "avant": "Aiglon des Hautes Cimes",
+   "d": "S",
+   "nom": "Aiglon des Cimes",
+   "clan": "Wrenwood"
+  },
+  {
+   "id": 116,
+   "type": "U",
+   "cout": 1,
+   "race": "Elfes",
+   "avant": "Apprentie Guerisseuse",
+   "d": "S",
+   "nom": "Apprentie Guérisseuse",
+   "clan": "Willowbow"
+  },
+  {
+   "id": 2043,
+   "type": "U",
+   "cout": 1,
+   "race": "Elfes",
+   "avant": "Archer du Sentier Vert",
+   "d": "C",
+   "nom": "Archer Yewstring",
+   "clan": "Yewstring"
+  },
+  {
+   "id": 138,
+   "type": "U",
+   "cout": 1,
+   "race": "Elfes",
+   "avant": "Éclaireur de la Canopée",
+   "d": "C",
+   "nom": "Éclaireur Leafshade",
+   "clan": "Leafshade"
+  },
+  {
+   "id": 569,
+   "type": "U",
+   "cout": 1,
+   "race": "Elfes",
+   "avant": "Éclaireur des Clairières",
+   "d": "C",
+   "nom": "Éclaireur Elmrunner",
+   "clan": "Elmrunner"
+  },
+  {
+   "id": 5,
+   "type": "U",
+   "cout": 1,
+   "race": "Elfes",
+   "avant": "Flèche de la vengeance",
+   "d": "C",
+   "nom": "Vengeur Briarfletch",
+   "clan": "Briarfletch"
+  },
+  {
+   "id": 2042,
+   "type": "U",
+   "cout": 1,
+   "race": "Elfes",
+   "avant": "Guetteuse des Frondaisons",
+   "d": "C",
+   "nom": "Guetteuse Leafshade",
+   "clan": "Leafshade"
+  },
+  {
+   "id": 312,
+   "type": "U",
+   "cout": 1,
+   "race": "Elfes",
+   "avant": "Jeune Archère Sylvain",
+   "d": "S",
+   "nom": "Jeune Archère",
+   "clan": "Briarfletch"
+  },
+  {
+   "id": 2045,
+   "type": "U",
+   "cout": 1,
+   "race": "Elfes",
+   "avant": "Messagère des Ramures",
+   "d": "C",
+   "nom": "Messagère Elmrunner",
+   "clan": "Elmrunner"
+  },
+  {
+   "id": 2044,
+   "type": "U",
+   "cout": 1,
+   "race": "Elfes",
+   "avant": "Novice du Chêne ancien",
+   "d": "C",
+   "nom": "Novice Oakwhisper",
+   "clan": "Oakwhisper"
+  },
+  {
+   "id": 2051,
+   "type": "U",
+   "cout": 2,
+   "race": "Aigles Géants",
+   "avant": "Aigle éclaireur",
+   "d": "G",
+   "nom": "Aigle éclaireur",
+   "clan": "Wrenwood"
+  },
+  {
+   "id": 115,
+   "type": "U",
+   "cout": 2,
+   "race": "Elfes",
+   "avant": "Archer du brouillard",
+   "d": "G",
+   "nom": "Archer du brouillard",
+   "clan": "Greenveil"
+  },
+  {
+   "id": 313,
+   "type": "U",
+   "cout": 2,
+   "race": "Elfes",
+   "avant": "Archer embusqué",
+   "d": "G",
+   "nom": "Archer embusqué",
+   "clan": "Leafshade"
+  },
+  {
+   "id": 2050,
+   "type": "U",
+   "cout": 2,
+   "race": "Elfes",
+   "avant": "Druidesse des Racines claires",
+   "d": "C",
+   "nom": "Druidesse Oakwhisper",
+   "clan": "Oakwhisper"
+  },
+  {
+   "id": 21,
+   "type": "U",
+   "cout": 2,
+   "race": "Elfes",
+   "avant": "Eclaireuse Aérienne",
+   "d": "S",
+   "nom": "Éclaireuse Aérienne",
+   "clan": "Elmrunner"
+  },
+  {
+   "id": 2048,
+   "type": "U",
+   "cout": 2,
+   "race": "Elfes",
+   "avant": "Gardienne de la Lisière",
+   "d": "C",
+   "nom": "Gardienne Dapplewood",
+   "clan": "Dapplewood"
+  },
+  {
+   "id": 114,
+   "type": "U",
+   "cout": 2,
+   "race": "Elfes",
+   "avant": "Jeune Recrue Elfique",
+   "d": "G",
+   "nom": "Jeune Recrue Elfique",
+   "clan": "Dapplewood"
+  },
+  {
+   "id": 16,
+   "type": "U",
+   "cout": 2,
+   "race": "Aigles Géants",
+   "avant": "Mountain Eagle",
+   "d": "S",
+   "nom": "Aigle des Montagnes",
+   "clan": "Hawkthorn"
+  },
+  {
+   "id": 2049,
+   "type": "U",
+   "cout": 2,
+   "race": "Elfes",
+   "avant": "Pisteur aux Flèches blanches",
+   "d": "C",
+   "nom": "Pisteur Elmrunner",
+   "clan": "Elmrunner"
+  },
+  {
+   "id": 573,
+   "type": "U",
+   "cout": 2,
+   "race": "Elfes",
+   "avant": "Protectrice du Cercle Fleuri",
+   "d": "C",
+   "nom": "Protectrice Willowbow",
+   "clan": "Willowbow"
+  },
+  {
+   "id": 2047,
+   "type": "U",
+   "cout": 2,
+   "race": "Elfes",
+   "avant": "Tireur des Bois",
+   "d": "G",
+   "nom": "Tireur des Bois",
+   "clan": "Briarfletch"
+  },
+  {
+   "id": 2054,
+   "type": "U",
+   "cout": 3,
+   "race": "Aigles Géants",
+   "avant": "Aigle chasseur des Clairières",
+   "d": "S",
+   "nom": "Aigle chasseur",
+   "clan": "Hawkthorn"
+  },
+  {
+   "id": 2055,
+   "type": "U",
+   "cout": 3,
+   "race": "Aigles Géants",
+   "avant": "Archère des Cieux",
+   "d": "C",
+   "nom": "Archère Briarfletch",
+   "clan": "Briarfletch"
+  },
+  {
+   "id": 315,
+   "type": "U",
+   "cout": 3,
+   "race": "Elfes",
+   "avant": "Archers Emeraude",
+   "d": "S",
+   "nom": "Archers Émeraude",
+   "clan": "Yewstring"
+  },
+  {
+   "id": 2052,
+   "type": "U",
+   "cout": 3,
+   "race": "Elfes",
+   "avant": "Danse-lame des Fougères",
+   "d": "C",
+   "nom": "Danse-lame Dapplewood",
+   "clan": "Dapplewood"
+  },
+  {
+   "id": 140,
+   "type": "U",
+   "cout": 3,
+   "race": "Elfes",
+   "avant": "Éclaireur des Canopées",
+   "d": "C",
+   "nom": "Patrouilleur Elmrunner",
+   "clan": "Elmrunner"
+  },
+  {
+   "id": 3400,
+   "type": "U",
+   "cout": 3,
+   "race": "Elfes",
+   "avant": "Escouade de fuyards des racines",
+   "d": "S",
+   "nom": "Escouade de Fuyards",
+   "clan": "Elmrunner"
+  },
+  {
+   "id": 576,
+   "type": "U",
+   "cout": 3,
+   "race": "Elfes",
+   "avant": "Fantassins de la Canopée",
+   "d": "C",
+   "nom": "Fantassins Dapplewood",
+   "clan": "Dapplewood"
+  },
+  {
+   "id": 2053,
+   "type": "U",
+   "cout": 3,
+   "race": "Elfes",
+   "avant": "Médiatrice des Plumes",
+   "d": "C",
+   "nom": "Médiatrice Willowbow",
+   "clan": "Willowbow"
+  },
+  {
+   "id": 143,
+   "type": "U",
+   "cout": 3,
+   "race": "Aigles Géants",
+   "avant": "Oracle des Vents",
+   "d": "G",
+   "nom": "Oracle des Vents",
+   "clan": "Oakwhisper"
+  },
+  {
+   "id": 320,
+   "type": "U",
+   "cout": 3,
+   "race": "Elfes",
+   "avant": "Sentinelle Sylvestre",
+   "d": "G",
+   "nom": "Sentinelle Sylvestre",
+   "clan": "Briarfletch"
+  },
+  {
+   "id": 2058,
+   "type": "U",
+   "cout": 4,
+   "race": "Aigles Géants",
+   "avant": "Aigle aux Serres d’Ambre",
+   "d": "S",
+   "nom": "Aigle d’Ambre",
+   "clan": "Hawkthorn"
+  },
+  {
+   "id": 141,
+   "type": "U",
+   "cout": 4,
+   "race": "Aigles Géants",
+   "avant": "Aigle de Braise",
+   "d": "G",
+   "nom": "Aigle de Braise",
+   "clan": "Hawkthorn"
+  },
+  {
+   "id": 3401,
+   "type": "U",
+   "cout": 4,
+   "race": "Elfes",
+   "avant": "Archiviste de la Sève Grise",
+   "d": "C",
+   "nom": "Archiviste Oakwhisper",
+   "clan": "Oakwhisper"
+  },
+  {
+   "id": 3399,
+   "type": "U",
+   "cout": 4,
+   "race": "Elfes",
+   "avant": "Fumeuse de Brumefonds",
+   "d": "C",
+   "nom": "Fumeuse Greenveil",
+   "clan": "Greenveil"
+  },
+  {
+   "id": 2057,
+   "type": "U",
+   "cout": 4,
+   "race": "Elfes",
+   "avant": "Œil du Grand Chêne",
+   "d": "C",
+   "nom": "Vigie Leafshade",
+   "clan": "Leafshade"
+  },
+  {
+   "id": 2056,
+   "type": "U",
+   "cout": 4,
+   "race": "Elfes",
+   "avant": "Protectrice des Clairières",
+   "d": "C",
+   "nom": "Paladine Willowbow",
+   "clan": "Willowbow"
+  },
+  {
+   "id": 2059,
+   "type": "U",
+   "cout": 4,
+   "race": "Elfes",
+   "avant": "Sentinelle des Nuages",
+   "d": "C",
+   "nom": "Sentinelle Wrenwood",
+   "clan": "Wrenwood"
+  },
+  {
+   "id": 2063,
+   "type": "U",
+   "cout": 5,
+   "race": "Aigles Géants",
+   "avant": "Aigle de l’Orage vert",
+   "d": "S",
+   "nom": "Aigle Foudroyant",
+   "clan": "Hawkthorn"
+  },
+  {
+   "id": 578,
+   "type": "U",
+   "cout": 5,
+   "race": "Elfes",
+   "avant": "Ambassadrice de l’Alliance",
+   "d": "C",
+   "nom": "Ambassadrice Willowbow",
+   "clan": "Willowbow"
+  },
+  {
+   "id": 29,
+   "type": "U",
+   "cout": 5,
+   "race": "Aigles Géants",
+   "avant": "Arcane Turret",
+   "d": "S",
+   "nom": "Aigle Arcanique",
+   "clan": "Greenveil",
+   "avant_illustration": "Tourelle Arcanique"
+  },
+  {
+   "id": 2062,
+   "type": "U",
+   "cout": 5,
+   "race": "Elfes",
+   "avant": "Capitaine des Sentiers cachés",
+   "d": "C",
+   "nom": "Capitaine Elmrunner",
+   "clan": "Elmrunner"
+  },
+  {
+   "id": 2064,
+   "type": "U",
+   "cout": 5,
+   "race": "Aigles Géants",
+   "avant": "Cavalière des Cimes",
+   "d": "C",
+   "nom": "Cavalière Wrenwood",
+   "clan": "Wrenwood"
+  },
+  {
+   "id": 2060,
+   "type": "U",
+   "cout": 5,
+   "race": "Elfes",
+   "avant": "Maître-Archer de la Canopée",
+   "d": "C",
+   "nom": "Maître-archer Yewstring",
+   "clan": "Yewstring"
+  },
+  {
+   "id": 2061,
+   "type": "U",
+   "cout": 5,
+   "race": "Elfes",
+   "avant": "Tisseuse de Brume verte",
+   "d": "C",
+   "nom": "Tisseuse Greenveil",
+   "clan": "Greenveil"
+  },
+  {
+   "id": 588,
+   "type": "U",
+   "cout": 6,
+   "race": "Aigles Géants",
+   "avant": "Aigle Protecteur des Vallées",
+   "d": "S",
+   "nom": "Aigle Protecteur",
+   "clan": "Hawkthorn"
+  },
+  {
+   "id": 2067,
+   "type": "U",
+   "cout": 6,
+   "race": "Elfes",
+   "avant": "Druide de la Sève ancienne",
+   "d": "C",
+   "nom": "Archidruide Oakwhisper",
+   "clan": "Oakwhisper"
+  },
+  {
+   "id": 2065,
+   "type": "U",
+   "cout": 6,
+   "race": "Elfes",
+   "avant": "Gardien du Chêne-Monde",
+   "d": "C",
+   "nom": "Gardien Oakwhisper",
+   "clan": "Oakwhisper"
+  },
+  {
+   "id": 2069,
+   "type": "U",
+   "cout": 6,
+   "race": "Elfes",
+   "avant": "Gardienne du Zénith",
+   "d": "C",
+   "nom": "Gardienne Yewstring",
+   "clan": "Yewstring"
+  },
+  {
+   "id": 2066,
+   "type": "U",
+   "cout": 6,
+   "race": "Elfes",
+   "avant": "Lethariel, Flèche de l’Aube",
+   "d": "C",
+   "nom": "Tireuse Briarfletch",
+   "clan": "Briarfletch",
+   "avant_illustration": "Traqueuse Briarfletch"
+  },
+  {
+   "id": 2072,
+   "type": "U",
+   "cout": 7,
+   "race": "Aigles Géants",
+   "avant": "Aigle royal des Sept Vallées",
+   "d": "S",
+   "nom": "Aigle royal",
+   "clan": "Hawkthorn"
+  },
+  {
+   "id": 586,
+   "type": "U",
+   "cout": 7,
+   "race": "Elfes",
+   "avant": "Champion des Sentiers Unis",
+   "d": "C",
+   "nom": "Champion Dapplewood",
+   "clan": "Dapplewood"
+  },
+  {
+   "id": 2073,
+   "type": "U",
+   "cout": 7,
+   "race": "Elfes",
+   "avant": "Dame des Aigles",
+   "d": "G",
+   "nom": "Dame des Aigles",
+   "clan": "Wrenwood"
+  },
+  {
+   "id": 2071,
+   "type": "U",
+   "cout": 7,
+   "race": "Elfes",
+   "avant": "Oracle du Ciel feuillu",
+   "d": "C",
+   "nom": "Oracle Greenveil",
+   "clan": "Greenveil"
+  },
+  {
+   "id": 2070,
+   "type": "U",
+   "cout": 7,
+   "race": "Elfes",
+   "avant": "Seigneur des Frondaisons",
+   "d": "C",
+   "nom": "Seigneur Yewstring",
+   "clan": "Yewstring"
+  },
+  {
+   "id": 2076,
+   "type": "U",
+   "cout": 8,
+   "race": "Aigles Géants",
+   "avant": "Aigle ancestral au Plumage d’Or",
+   "d": "S",
+   "nom": "Aigle Ancestral",
+   "clan": "Oakwhisper"
+  },
+  {
+   "id": 2075,
+   "type": "U",
+   "cout": 8,
+   "race": "Elfes",
+   "avant": "Mère des Clairières",
+   "d": "C",
+   "nom": "Matriarche Willowbow",
+   "clan": "Willowbow"
+  },
+  {
+   "id": 2077,
+   "type": "U",
+   "cout": 8,
+   "race": "Aigles Géants",
+   "avant": "Porteuse du Serment céleste",
+   "d": "C",
+   "nom": "Porte-étendard Hawkthorn",
+   "clan": "Hawkthorn",
+   "avant_illustration": "Commandante Hawkthorn"
+  },
+  {
+   "id": 2074,
+   "type": "U",
+   "cout": 8,
+   "race": "Elfes",
+   "avant": "Thalanor, Premier Arc",
+   "d": "C",
+   "nom": "Premier Archer Yewstring",
+   "clan": "Yewstring"
+  },
+  {
+   "id": 2078,
+   "type": "U",
+   "cout": 9,
+   "race": "Elfes",
+   "avant": "Aelarion, Roi sous les Ramures",
+   "d": "C",
+   "nom": "Roi Dapplewood",
+   "clan": "Dapplewood"
+  },
+  {
+   "id": 581,
+   "type": "U",
+   "cout": 9,
+   "race": "Aigles Géants",
+   "avant": "Aigle des Horizons Infinis",
+   "d": "S",
+   "nom": "Aigle Majestueux",
+   "clan": "Wrenwood"
+  },
+  {
+   "id": 2080,
+   "type": "U",
+   "cout": 9,
+   "race": "Aigles Géants",
+   "avant": "Aigle des Tempêtes éternelles",
+   "d": "S",
+   "nom": "Aigle des Tempêtes",
+   "clan": "Hawkthorn"
+  },
+  {
+   "id": 2081,
+   "type": "U",
+   "cout": 9,
+   "race": "Elfes",
+   "avant": "Les Jumeaux du Zénith",
+   "d": "C",
+   "nom": "Jumeaux Yewstring",
+   "clan": "Yewstring"
+  },
+  {
+   "id": 2079,
+   "type": "U",
+   "cout": 9,
+   "race": "Elfes",
+   "avant": "Veilleuse de l’Arbre-Monde",
+   "d": "C",
+   "nom": "Veilleuse Oakwhisper",
+   "clan": "Oakwhisper",
+   "avant_illustration": "Doyenne Oakwhisper"
+  },
+  {
+   "id": 2084,
+   "type": "U",
+   "cout": 10,
+   "race": "Aigles Géants",
+   "avant": "Aeralis, Père des Aigles",
+   "d": "S",
+   "nom": "Père des Aigles",
+   "clan": "Wrenwood"
+  },
+  {
+   "id": 2082,
+   "type": "U",
+   "cout": 10,
+   "race": "Elfes",
+   "avant": "Elyndra, Reine de la Canopée",
+   "d": "C",
+   "nom": "Reine Leafshade",
+   "clan": "Leafshade"
+  },
+  {
+   "id": 2068,
+   "type": "U",
+   "cout": 10,
+   "race": "Aigles Géants",
+   "avant": "Grand Aigle des Brumes",
+   "d": "S",
+   "nom": "Aigle des Brumes",
+   "clan": "Greenveil"
+  },
+  {
+   "id": 2085,
+   "type": "U",
+   "cout": 10,
+   "race": "Aigles Géants",
+   "avant": "L’Aile qui couvre le monde",
+   "d": "S",
+   "nom": "Aigle Colossal",
+   "clan": "Leafshade"
+  },
+  {
+   "id": 2083,
+   "type": "U",
+   "cout": 10,
+   "race": "Elfes",
+   "avant": "Vaelorn, Dernier Gardien",
+   "d": "C",
+   "nom": "Défenseur Dapplewood",
+   "clan": "Dapplewood",
+   "avant_illustration": "Connétable Dapplewood"
+  },
+  {
+   "id": 132,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Appel de la forêt",
+   "d": "G",
+   "nom": "Appel de la forêt",
+   "clan": null
+  },
+  {
+   "id": 2089,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Appel des hauteurs",
+   "d": "G",
+   "nom": "Appel des hauteurs",
+   "clan": null
+  },
+  {
+   "id": 2088,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Disparition sous les branches",
+   "d": "G",
+   "nom": "Disparition sous les branches",
+   "clan": null
+  },
+  {
+   "id": 2087,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Flèche de ronce",
+   "d": "G",
+   "nom": "Flèche de ronce",
+   "clan": null
+  },
+  {
+   "id": 54,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Healing Touch",
+   "d": "S",
+   "nom": "Toucher guérisseur",
+   "clan": null
+  },
+  {
+   "id": 2086,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Œil dans les feuillages",
+   "d": "S",
+   "nom": "Guet silencieux",
+   "clan": null
+  },
+  {
+   "id": 318,
+   "type": "A",
+   "cout": 1,
+   "race": "Elfes",
+   "avant": "Tir rapide",
+   "d": "G",
+   "nom": "Tir rapide",
+   "clan": null
+  },
+  {
+   "id": 2100,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Ailes protectrices",
+   "d": "G",
+   "nom": "Ailes protectrices",
+   "clan": null
+  },
+  {
+   "id": 56,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Battle Rage",
+   "d": "S",
+   "nom": "Rage de bataille",
+   "clan": null
+  },
+  {
+   "id": 91,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Bourrasque Rapace",
+   "d": "G",
+   "nom": "Bourrasque Rapace",
+   "clan": null
+  },
+  {
+   "id": 2092,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Brume des Sous-Bois",
+   "d": "G",
+   "nom": "Brume des Sous-Bois",
+   "clan": null
+  },
+  {
+   "id": 2093,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Courants ascendants",
+   "d": "G",
+   "nom": "Courants ascendants",
+   "clan": null
+  },
+  {
+   "id": 133,
+   "type": "A",
+   "cout": 2,
+   "race": "Elfes",
+   "avant": "Entrelacement",
+   "d": "G",
+   "nom": "Entrelacement",
+   "clan": null
+  },
+  {
+   "id": 90,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Flèche Guidée",
+   "d": "G",
+   "nom": "Flèche Guidée",
+   "clan": null
+  },
+  {
+   "id": 145,
+   "type": "A",
+   "cout": 2,
+   "race": "Elfes",
+   "avant": "Grâce de l'Aigle",
+   "d": "G",
+   "nom": "Grâce de l’Aigle",
+   "clan": null
+  },
+  {
+   "id": 2091,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Serment de la Plume et de la Feuille",
+   "d": "C",
+   "nom": "Serment Willowbow",
+   "clan": "Willowbow"
+  },
+  {
+   "id": 319,
+   "type": "A",
+   "cout": 3,
+   "race": "Elfes",
+   "avant": "Flèche mortelle",
+   "d": "G",
+   "nom": "Flèche mortelle",
+   "clan": null
+  },
+  {
+   "id": 146,
+   "type": "A",
+   "cout": 3,
+   "race": "Elfes",
+   "avant": "Flèche Mortelle Elfique",
+   "d": "S",
+   "nom": "Trait fatal",
+   "clan": null
+  },
+  {
+   "id": 2095,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Fondre sur la Proie",
+   "d": "G",
+   "nom": "Fondre sur la Proie",
+   "clan": null
+  },
+  {
+   "id": 2094,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Salve des Frondaisons",
+   "d": "C",
+   "nom": "Salve Yewstring",
+   "clan": "Yewstring"
+  },
+  {
+   "id": 2096,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Sentier introuvable",
+   "d": "G",
+   "nom": "Sentier introuvable",
+   "clan": null
+  },
+  {
+   "id": 2097,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Sève réparatrice",
+   "d": "G",
+   "nom": "Sève réparatrice",
+   "clan": null
+  },
+  {
+   "id": 2090,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Tir depuis l’ombre",
+   "d": "G",
+   "nom": "Tir depuis l’ombre",
+   "clan": null
+  },
+  {
+   "id": 52,
+   "type": "A",
+   "cout": 4,
+   "race": "Elfes",
+   "avant": "Appel des cimes",
+   "d": "G",
+   "nom": "Appel des cimes",
+   "clan": null
+  },
+  {
+   "id": 2098,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Embuscade parfaite",
+   "d": "G",
+   "nom": "Embuscade parfaite",
+   "clan": null
+  },
+  {
+   "id": 2099,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Pluie de flèches blanches",
+   "d": "S",
+   "nom": "Pluie de flèches",
+   "clan": null
+  },
+  {
+   "id": 147,
+   "type": "A",
+   "cout": 4,
+   "race": "Elfes",
+   "avant": "Rituel du Bosquet Ancien",
+   "d": "S",
+   "nom": "Rituel du Bosquet",
+   "clan": null
+  },
+  {
+   "id": 89,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Tempête des Mille Serres",
+   "d": "S",
+   "nom": "Tempête de serres",
+   "clan": null
+  },
+  {
+   "id": 2105,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Appel de l’Escadrille",
+   "d": "G",
+   "nom": "Appel de l’Escadrille",
+   "clan": null
+  },
+  {
+   "id": 2103,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Brume infranchissable",
+   "d": "G",
+   "nom": "Brume infranchissable",
+   "clan": null
+  },
+  {
+   "id": 2102,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Chasse des Deux Royaumes",
+   "d": "C",
+   "nom": "Chasse Hawkthorn",
+   "clan": "Hawkthorn"
+  },
+  {
+   "id": 2104,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Flèche du Grand Silence",
+   "d": "S",
+   "nom": "Flèche silencieuse",
+   "clan": null
+  },
+  {
+   "id": 2101,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Voix du Chêne-Monde",
+   "d": "S",
+   "nom": "Voix du Chêne",
+   "clan": null
+  },
+  {
+   "id": 2106,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Colère de la Canopée",
+   "d": "G",
+   "nom": "Colère de la Canopée",
+   "clan": null
+  },
+  {
+   "id": 587,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Convergence des Clairières",
+   "d": "S",
+   "nom": "Grand rassemblement",
+   "clan": null
+  },
+  {
+   "id": 2108,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Refuge sous l’Arbre-Monde",
+   "d": "S",
+   "nom": "Refuge sylvestre",
+   "clan": null
+  },
+  {
+   "id": 2107,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Serment des Cimes",
+   "d": "G",
+   "nom": "Serment des Cimes",
+   "clan": null
+  },
+  {
+   "id": 2109,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Vol de la Dernière Flèche",
+   "d": "S",
+   "nom": "Dernière flèche",
+   "clan": null
+  },
+  {
+   "id": 2111,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Conseil des Sept Clairières",
+   "d": "C",
+   "nom": "Conseil Oakwhisper",
+   "clan": "Oakwhisper"
+  },
+  {
+   "id": 2110,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Jugement des Hautes Branches",
+   "d": "S",
+   "nom": "Jugement sylvestre",
+   "clan": null
+  },
+  {
+   "id": 585,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Pluie de Lumière Sylvestre",
+   "d": "S",
+   "nom": "Pluie de lumière",
+   "clan": null
+  },
+  {
+   "id": 3402,
+   "type": "A",
+   "cout": 7,
+   "race": "Elfes",
+   "avant": "Reflux des Frondaisons",
+   "d": "S",
+   "nom": "Reflux soudain",
+   "clan": null
+  },
+  {
+   "id": 2112,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Descente des Aigles royaux",
+   "d": "S",
+   "nom": "Descente des aigles",
+   "clan": null
+  },
+  {
+   "id": 584,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Les Ailes de la Liberté",
+   "d": "S",
+   "nom": "Envol libérateur",
+   "clan": null
+  },
+  {
+   "id": 2113,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Mille Flèches, un seul souffle",
+   "d": "S",
+   "nom": "Volée massive",
+   "clan": null
+  },
+  {
+   "id": 2114,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Éclipse des Grandes Ailes",
+   "d": "S",
+   "nom": "Ciel obscurci",
+   "clan": null
+  },
+  {
+   "id": 582,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Jugement des Cieux et des Racines",
+   "d": "S",
+   "nom": "Jugement des cieux",
+   "clan": null
+  },
+  {
+   "id": 2115,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Mémoire du Chêne-Monde",
+   "d": "S",
+   "nom": "Mémoire du Chêne",
+   "clan": null
+  },
+  {
+   "id": 2117,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "Le Ciel répond à la Forêt",
+   "d": "S",
+   "nom": "Réponse du ciel",
+   "clan": null
+  },
+  {
+   "id": 2116,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "Serment éternel de la Canopée",
+   "d": "S",
+   "nom": "Serment éternel",
+   "clan": null
+  },
+  {
+   "id": 580,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "Union des Cinq Peuples",
+   "d": "S",
+   "nom": "Union des peuples",
+   "clan": null
+  }
+ ],
+ "illustrations": 5
+}

@@ -1,0 +1,1262 @@
+{
+ "faction": "La Garde Damnée",
+ "alliance": "LegionsDechues",
+ "clans": [
+  {
+   "nom": "Brokenoath",
+   "couleur": "Les parjures : recrues, pénitents et prêcheurs liés par le serment du sang"
+  },
+  {
+   "nom": "Cursediron",
+   "couleur": "Les gens de forge : armuriers, fondeurs et porteurs d'armures maudites"
+  },
+  {
+   "nom": "Blackvow",
+   "couleur": "La noblesse noire : chevaliers, officiers et gardiens des étendards"
+  },
+  {
+   "nom": "Blightsword",
+   "couleur": "Les corrompus : empoisonneurs, fossoyeurs et collecteurs de sang"
+  },
+  {
+   "nom": "Direblade",
+   "couleur": "Les bourreaux : exécuteurs, rémouleurs et manieurs de grandes lames"
+  },
+  {
+   "nom": "Bleaksteel",
+   "couleur": "L'infanterie lourde : hallebardiers, boucliers et phalanges en acier terne"
+  },
+  {
+   "nom": "Grimward",
+   "couleur": "Les défenseurs du rempart : arbalétriers, veilleurs et garnison de la forteresse"
+  },
+  {
+   "nom": "Ruinhold",
+   "couleur": "Les pillards : éclaireurs, mercenaires et hordes qui vivent du butin"
+  },
+  {
+   "nom": "Hexgate",
+   "couleur": "Les geôliers occultes : gardiens des cachots, fouilleurs d'archives et traqueurs maudits"
+  },
+  {
+   "nom": "Ashkeep",
+   "couleur": "Les cavaliers des cendres : guetteurs, veneurs et montures des terres brûlées"
+  }
+ ],
+ "cartes": [
+  {
+   "id": 1036,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Armurière des Cendres",
+   "d": "C",
+   "nom": "Armurière Cursediron",
+   "clan": "Cursediron"
+  },
+  {
+   "id": 589,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Aspirant de la Lame Noire",
+   "d": "C",
+   "nom": "Aspirant Blackvow",
+   "clan": "Blackvow"
+  },
+  {
+   "id": 1034,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Écuyer de l’Armure noire",
+   "d": "C",
+   "nom": "Écuyer Cursediron",
+   "clan": "Cursediron"
+  },
+  {
+   "id": 3552,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Héraut des Sentences",
+   "d": "C",
+   "nom": "Héraut Direblade",
+   "clan": "Direblade"
+  },
+  {
+   "id": 1037,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Porte-Chaînes du Bastion",
+   "d": "C",
+   "nom": "Porte-Chaînes Hexgate",
+   "clan": "Hexgate"
+  },
+  {
+   "id": 1033,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Porte-Tison des Marches",
+   "d": "C",
+   "nom": "Porte-Tison Ashkeep",
+   "clan": "Ashkeep"
+  },
+  {
+   "id": 1032,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Recrue au Serment brisé",
+   "d": "C",
+   "nom": "Recrue Brokenoath",
+   "clan": "Brokenoath"
+  },
+  {
+   "id": 3061,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Rémouleuse de Rempart",
+   "d": "C",
+   "nom": "Rémouleuse Direblade",
+   "clan": "Direblade"
+  },
+  {
+   "id": 1039,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Arbalétrier du Rempart noir",
+   "d": "C",
+   "nom": "Arbalétrier Grimward",
+   "clan": "Grimward"
+  },
+  {
+   "id": 1042,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Cavalier des Marches mortes",
+   "d": "C",
+   "nom": "Cavalier Ashkeep",
+   "clan": "Ashkeep"
+  },
+  {
+   "id": 1041,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Disciple des Sept Serments",
+   "d": "C",
+   "nom": "Disciple Brokenoath",
+   "clan": "Brokenoath"
+  },
+  {
+   "id": 3049,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Empoisonneuse des Cendres",
+   "d": "C",
+   "nom": "Empoisonneuse Blightsword",
+   "clan": "Blightsword"
+  },
+  {
+   "id": 3054,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Fouilleur des Archives sombres",
+   "d": "C",
+   "nom": "Fouilleur Hexgate",
+   "clan": "Hexgate"
+  },
+  {
+   "id": 1043,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Geôlier aux Clefs de fer",
+   "d": "C",
+   "nom": "Geôlier Hexgate",
+   "clan": "Hexgate"
+  },
+  {
+   "id": 1035,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Guetteur de la Route noire",
+   "d": "C",
+   "nom": "Guetteur Ashkeep",
+   "clan": "Ashkeep"
+  },
+  {
+   "id": 1040,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Porte-Étendard du Dernier Roi",
+   "d": "C",
+   "nom": "Porte-Étendard Blackvow",
+   "clan": "Blackvow"
+  },
+  {
+   "id": 3087,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Récureur de la Salle des Offrandes",
+   "d": "C",
+   "nom": "Récureur Blightsword",
+   "clan": "Blightsword"
+  },
+  {
+   "id": 3053,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Tisseuse de Ronces d'Acier",
+   "d": "C",
+   "nom": "Tisseuse Bleaksteel",
+   "clan": "Bleaksteel"
+  },
+  {
+   "id": 1047,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Brise-Ligne de Fer noir",
+   "d": "C",
+   "nom": "Brise-Ligne Bleaksteel",
+   "clan": "Bleaksteel"
+  },
+  {
+   "id": 3062,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Cortège des Boucliers Ardents",
+   "d": "C",
+   "nom": "Boucliers Bleaksteel",
+   "clan": "Bleaksteel"
+  },
+  {
+   "id": 3074,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Éclaireur des Réserves Noires",
+   "d": "C",
+   "nom": "Éclaireur Ruinhold",
+   "clan": "Ruinhold"
+  },
+  {
+   "id": 1045,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Exécuteur au Heaume clos",
+   "d": "C",
+   "nom": "Exécuteur Direblade",
+   "clan": "Direblade"
+  },
+  {
+   "id": 1038,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Hallebardier des Cendres",
+   "d": "C",
+   "nom": "Hallebardier Bleaksteel",
+   "clan": "Bleaksteel"
+  },
+  {
+   "id": 1046,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Maître des Serments",
+   "d": "G",
+   "nom": "Maître des Serments",
+   "clan": "Brokenoath"
+  },
+  {
+   "id": 1065,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Porteur de la Bannière éternelle",
+   "d": "C",
+   "nom": "Porte-Bannière Grimward",
+   "clan": "Grimward"
+  },
+  {
+   "id": 1048,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Prêcheuse de la Couronne brisée",
+   "d": "C",
+   "nom": "Prêcheuse Brokenoath",
+   "clan": "Brokenoath"
+  },
+  {
+   "id": 1044,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Vétéran des Cent Batailles",
+   "d": "C",
+   "nom": "Vétéran Bleaksteel",
+   "clan": "Bleaksteel"
+  },
+  {
+   "id": 1051,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Capitaine du Dernier Rempart",
+   "d": "C",
+   "nom": "Capitaine Grimward",
+   "clan": "Grimward"
+  },
+  {
+   "id": 1054,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Cavaliers de l’Éclipse",
+   "d": "S",
+   "nom": "Cavaliers noirs",
+   "clan": "Ashkeep"
+  },
+  {
+   "id": 1050,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Chevalier sans Royaume",
+   "d": "G",
+   "nom": "Chevalier sans Royaume",
+   "clan": "Blackvow"
+  },
+  {
+   "id": 1055,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Gardienne de la Bannière maudite",
+   "d": "C",
+   "nom": "Gardienne Blackvow",
+   "clan": "Blackvow"
+  },
+  {
+   "id": 1052,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Porteur de l’Armure vivante",
+   "d": "C",
+   "nom": "Cuirassier Cursediron",
+   "clan": "Cursediron"
+  },
+  {
+   "id": 1053,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Stratège des Terres brûlées",
+   "d": "C",
+   "nom": "Stratège Blackvow",
+   "clan": "Blackvow"
+  },
+  {
+   "id": 1059,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Bourreau des Couronnes",
+   "d": "C",
+   "nom": "Bourreau Direblade",
+   "clan": "Direblade"
+  },
+  {
+   "id": 1056,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Champion aux Sept Serments",
+   "d": "C",
+   "nom": "Champion Brokenoath",
+   "clan": "Brokenoath"
+  },
+  {
+   "id": 1058,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Chevalier du Destrier infernal",
+   "d": "C",
+   "nom": "Chevalier Ashkeep",
+   "clan": "Ashkeep"
+  },
+  {
+   "id": 1061,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Colosse de Fer maudit",
+   "d": "S",
+   "nom": "Colosse de Fer",
+   "clan": "Cursediron"
+  },
+  {
+   "id": 1057,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Connétable de la Citadelle noire",
+   "d": "C",
+   "nom": "Connétable Grimward",
+   "clan": "Grimward"
+  },
+  {
+   "id": 1060,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Maîtresse des Forges maudites",
+   "d": "S",
+   "nom": "Maîtresse des Forges",
+   "clan": "Cursediron"
+  },
+  {
+   "id": 1067,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Avatar du Dernier Serment",
+   "d": "S",
+   "nom": "Avatar du Serment",
+   "clan": "Brokenoath"
+  },
+  {
+   "id": 1066,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Cavalcade de l’Ultime Nuit",
+   "d": "C",
+   "nom": "Cavalcade Ashkeep",
+   "clan": "Ashkeep"
+  },
+  {
+   "id": 1064,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Exécuteur du Soleil noir",
+   "d": "C",
+   "nom": "Décapiteur Direblade",
+   "clan": "Direblade"
+  },
+  {
+   "id": 1062,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Maréchal de la Garde Noire",
+   "d": "C",
+   "nom": "Maréchal Blackvow",
+   "clan": "Blackvow"
+  },
+  {
+   "id": 1049,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Patrouille de la Route noire",
+   "d": "C",
+   "nom": "Patrouille Grimward",
+   "clan": "Grimward"
+  },
+  {
+   "id": 3422,
+   "type": "U",
+   "cout": 6,
+   "race": "Bâtiments",
+   "avant": "Porte de la Forteresse",
+   "d": "G",
+   "nom": "Porte de la Forteresse",
+   "clan": "Grimward"
+  },
+  {
+   "id": 1063,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Seigneur de la Corruption contenue",
+   "d": "C",
+   "nom": "Seigneur Blightsword",
+   "clan": "Blightsword"
+  },
+  {
+   "id": 3055,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Brigade des Moissonneurs Noirs",
+   "d": "C",
+   "nom": "Moissonneurs Direblade",
+   "clan": "Direblade"
+  },
+  {
+   "id": 611,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Champion de l’Armure Maudite",
+   "d": "C",
+   "nom": "Champion Cursediron",
+   "clan": "Cursediron"
+  },
+  {
+   "id": 3050,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Cohorte des Fosses d'Armes",
+   "d": "C",
+   "nom": "Cohorte Bleaksteel",
+   "clan": "Bleaksteel"
+  },
+  {
+   "id": 3071,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Fondeuse de Cloches de Guerre",
+   "d": "C",
+   "nom": "Fondeuse Cursediron",
+   "clan": "Cursediron"
+  },
+  {
+   "id": 3084,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Garde des Meules Ardentes",
+   "d": "C",
+   "nom": "Gardiennes Brokenoath",
+   "clan": "Brokenoath",
+   "avant_illustration": "Protecteur Brokenoath"
+  },
+  {
+   "id": 3070,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Pénitent des Braises Muettes",
+   "d": "C",
+   "nom": "Pénitent Brokenoath",
+   "clan": "Brokenoath"
+  },
+  {
+   "id": 3057,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Pillard des Archives noires",
+   "d": "C",
+   "nom": "Pillard Ruinhold",
+   "clan": "Ruinhold"
+  },
+  {
+   "id": 3072,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Veneur des Landes cendreuses",
+   "d": "C",
+   "nom": "Veneur Ashkeep",
+   "clan": "Ashkeep"
+  },
+  {
+   "id": 3066,
+   "type": "U",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Briseur de Herses",
+   "d": "G",
+   "nom": "Briseur de Herses",
+   "clan": "Ruinhold"
+  },
+  {
+   "id": 3068,
+   "type": "U",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Brûleuse de Lignées",
+   "d": "C",
+   "nom": "Brûleuse Blightsword",
+   "clan": "Blightsword",
+   "avant_illustration": "Nécrophage Blightsword"
+  },
+  {
+   "id": 3060,
+   "type": "U",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Collectrice des Dîmes de Sang",
+   "d": "C",
+   "nom": "Collectrice Blightsword",
+   "clan": "Blightsword"
+  },
+  {
+   "id": 3059,
+   "type": "U",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Maître des Fers rouges",
+   "d": "C",
+   "nom": "Tourmenteur Hexgate",
+   "clan": "Hexgate"
+  },
+  {
+   "id": 3063,
+   "type": "U",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Phalange des Vents de Cendre",
+   "d": "C",
+   "nom": "Phalange Bleaksteel",
+   "clan": "Bleaksteel"
+  },
+  {
+   "id": 3089,
+   "type": "U",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Veilleur des Adieux Muets",
+   "d": "C",
+   "nom": "Veilleur Grimward",
+   "clan": "Grimward"
+  },
+  {
+   "id": 3077,
+   "type": "U",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Veuf du Rempart noir",
+   "d": "C",
+   "nom": "Veuf Grimward",
+   "clan": "Grimward",
+   "avant_illustration": "Doyen Grimward"
+  },
+  {
+   "id": 3076,
+   "type": "U",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Chasseur de Chroniqueurs",
+   "d": "C",
+   "nom": "Traqueur Hexgate",
+   "clan": "Hexgate"
+  },
+  {
+   "id": 3081,
+   "type": "U",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Congrégation des Cloîtres Rouges",
+   "d": "C",
+   "nom": "Congrégation Brokenoath",
+   "clan": "Brokenoath"
+  },
+  {
+   "id": 3064,
+   "type": "U",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Légion des Veilleuses en Haillons",
+   "d": "S",
+   "nom": "Veilleuses en Haillons",
+   "clan": "Blightsword"
+  },
+  {
+   "id": 3052,
+   "type": "U",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Les Murmurants des Galeries",
+   "d": "C",
+   "nom": "Murmurants Hexgate",
+   "clan": "Hexgate"
+  },
+  {
+   "id": 3056,
+   "type": "U",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Ost des Lames de Rançon",
+   "d": "C",
+   "nom": "Mercenaires Ruinhold",
+   "clan": "Ruinhold"
+  },
+  {
+   "id": 3073,
+   "type": "U",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Ost des Pilleuses de Cendre",
+   "d": "C",
+   "nom": "Pilleuses Ruinhold",
+   "clan": "Ruinhold"
+  },
+  {
+   "id": 3058,
+   "type": "U",
+   "cout": 10,
+   "race": "Humains",
+   "avant": "Fossoyeur du Champ Rouge",
+   "d": "C",
+   "nom": "Fossoyeur Blightsword",
+   "clan": "Blightsword"
+  },
+  {
+   "id": 3083,
+   "type": "U",
+   "cout": 10,
+   "race": "Humains",
+   "avant": "Horde des Sentences Rouges",
+   "d": "C",
+   "nom": "Horde Ruinhold",
+   "clan": "Ruinhold"
+  },
+  {
+   "id": 3080,
+   "type": "U",
+   "cout": 10,
+   "race": "Humains",
+   "avant": "Intendante du Bastion noir",
+   "d": "C",
+   "nom": "Grande Intendante Blackvow",
+   "clan": "Blackvow"
+  },
+  {
+   "id": 3051,
+   "type": "U",
+   "cout": 10,
+   "race": "Humains",
+   "avant": "Procession des Forges closes",
+   "d": "C",
+   "nom": "Procession Cursediron",
+   "clan": "Cursediron"
+  },
+  {
+   "id": 3088,
+   "type": "U",
+   "cout": 10,
+   "race": "Humains",
+   "avant": "Sacrificatrice des Vêpres",
+   "d": "C",
+   "nom": "Sacrificatrice Direblade",
+   "clan": "Direblade"
+  },
+  {
+   "id": 1069,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Cendres dans les yeux",
+   "d": "G",
+   "nom": "Cendres dans les yeux",
+   "clan": null
+  },
+  {
+   "id": 3082,
+   "type": "A",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Litanie des Pas Cadencés",
+   "d": "S",
+   "nom": "Marche cadencée",
+   "clan": null
+  },
+  {
+   "id": 1072,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Marque de la Braise",
+   "d": "G",
+   "nom": "Marque de la Braise",
+   "clan": null
+  },
+  {
+   "id": 1073,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Nul ne recule",
+   "d": "G",
+   "nom": "Nul ne recule",
+   "clan": null
+  },
+  {
+   "id": 1071,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Ordre d’avancer",
+   "d": "G",
+   "nom": "Ordre d’avancer",
+   "clan": null
+  },
+  {
+   "id": 1068,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Premier Serment",
+   "d": "G",
+   "nom": "Premier Serment",
+   "clan": null
+  },
+  {
+   "id": 1070,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Réparation de campagne",
+   "d": "G",
+   "nom": "Réparation de campagne",
+   "clan": null
+  },
+  {
+   "id": 1078,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Appel du Rempart",
+   "d": "G",
+   "nom": "Appel du Rempart",
+   "clan": null
+  },
+  {
+   "id": 1075,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Du sang sur l’acier",
+   "d": "G",
+   "nom": "Du sang sur l’acier",
+   "clan": null
+  },
+  {
+   "id": 1077,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "La Braise sous l’armure",
+   "d": "S",
+   "nom": "Braise sous l’armure",
+   "clan": null
+  },
+  {
+   "id": 1079,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Marche sous les Cendres",
+   "d": "G",
+   "nom": "Marche sous les Cendres",
+   "clan": null
+  },
+  {
+   "id": 1074,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Mur de Fer noir",
+   "d": "G",
+   "nom": "Mur de Fer noir",
+   "clan": null
+  },
+  {
+   "id": 3069,
+   "type": "A",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Razzia sous l'Averse",
+   "d": "G",
+   "nom": "Razzia sous l’Averse",
+   "clan": null
+  },
+  {
+   "id": 1076,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Sentence du Capitaine",
+   "d": "G",
+   "nom": "Sentence du Capitaine",
+   "clan": null
+  },
+  {
+   "id": 1093,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Aucun pas en arrière",
+   "d": "G",
+   "nom": "Aucun pas en arrière",
+   "clan": null
+  },
+  {
+   "id": 1082,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "L’Armure se referme",
+   "d": "G",
+   "nom": "L’Armure se referme",
+   "clan": null
+  },
+  {
+   "id": 1092,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Les Forges maudites",
+   "d": "G",
+   "nom": "Les Forges maudites",
+   "clan": null
+  },
+  {
+   "id": 1084,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Mise à mort méthodique",
+   "d": "S",
+   "nom": "Mise à mort",
+   "clan": null
+  },
+  {
+   "id": 3078,
+   "type": "A",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Rafle des Chambres d'Archives",
+   "d": "S",
+   "nom": "Rafle des Archives",
+   "clan": null
+  },
+  {
+   "id": 1080,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Serment de vengeance",
+   "d": "G",
+   "nom": "Serment de vengeance",
+   "clan": null
+  },
+  {
+   "id": 1081,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Volée du Rempart noir",
+   "d": "C",
+   "nom": "Volée Grimward",
+   "clan": "Grimward"
+  },
+  {
+   "id": 1088,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Charge sous l’Éclipse",
+   "d": "S",
+   "nom": "Charge nocturne",
+   "clan": null
+  },
+  {
+   "id": 1089,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Les Tombés reprennent les armes",
+   "d": "S",
+   "nom": "Retour des Tombés",
+   "clan": null
+  },
+  {
+   "id": 1086,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Marche inexorable",
+   "d": "G",
+   "nom": "Marche inexorable",
+   "clan": null
+  },
+  {
+   "id": 607,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Ordre d’Extermination",
+   "d": "G",
+   "nom": "Ordre d’Extermination",
+   "clan": null
+  },
+  {
+   "id": 1090,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Ordre sans appel",
+   "d": "G",
+   "nom": "Ordre sans appel",
+   "clan": null
+  },
+  {
+   "id": 1087,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Pacte de l’Armure vivante",
+   "d": "S",
+   "nom": "Pacte de l’Armure",
+   "clan": null
+  },
+  {
+   "id": 1095,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Arrivée de la Cavalerie noire",
+   "d": "C",
+   "nom": "Cavalerie Ashkeep",
+   "clan": "Ashkeep"
+  },
+  {
+   "id": 1094,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Jugement du Soleil noir",
+   "d": "G",
+   "nom": "Jugement du Soleil noir",
+   "clan": null
+  },
+  {
+   "id": 1091,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "La Couronne est brisée",
+   "d": "S",
+   "nom": "Couronne brisée",
+   "clan": null
+  },
+  {
+   "id": 1085,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "La Route ne finit jamais",
+   "d": "S",
+   "nom": "Avancée sans répit",
+   "clan": null
+  },
+  {
+   "id": 1096,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Le Dernier Rempart",
+   "d": "G",
+   "nom": "Le Dernier Rempart",
+   "clan": null
+  },
+  {
+   "id": 1083,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Planter la Bannière",
+   "d": "G",
+   "nom": "Planter la Bannière",
+   "clan": null
+  },
+  {
+   "id": 1097,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Le Soleil devient noir",
+   "d": "S",
+   "nom": "Soleil noir",
+   "clan": null
+  },
+  {
+   "id": 1102,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Les Portes ne tomberont pas",
+   "d": "S",
+   "nom": "Tenir les Portes",
+   "clan": null
+  },
+  {
+   "id": 1099,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Les Sept Serments",
+   "d": "C",
+   "nom": "Serment Brokenoath",
+   "clan": "Brokenoath"
+  },
+  {
+   "id": 1098,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Mobilisation de la Garde Noire",
+   "d": "C",
+   "nom": "Mobilisation Blackvow",
+   "clan": "Blackvow"
+  },
+  {
+   "id": 1100,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Réveil des Armures",
+   "d": "G",
+   "nom": "Réveil des Armures",
+   "clan": null
+  },
+  {
+   "id": 1101,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Sentence du Maréchal",
+   "d": "G",
+   "nom": "Sentence du Maréchal",
+   "clan": null
+  },
+  {
+   "id": 3086,
+   "type": "A",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Fonte des Remparts sous l'Averse",
+   "d": "S",
+   "nom": "Fonte des Remparts",
+   "clan": null
+  },
+  {
+   "id": 3554,
+   "type": "A",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Lecture des Augures de Guerre",
+   "d": "S",
+   "nom": "Présages de Guerre",
+   "clan": null
+  },
+  {
+   "id": 3075,
+   "type": "A",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Pillage du Cénacle Rouge",
+   "d": "C",
+   "nom": "Pillage Ruinhold",
+   "clan": "Ruinhold"
+  },
+  {
+   "id": 3067,
+   "type": "A",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Appel des Armures vides",
+   "d": "S",
+   "nom": "Appel des Armures",
+   "clan": null
+  },
+  {
+   "id": 614,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Légion des Damnés",
+   "d": "G",
+   "nom": "Légion des Damnés",
+   "clan": null
+  },
+  {
+   "id": 3553,
+   "type": "A",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Souffle des Treize Torches",
+   "d": "S",
+   "nom": "Souffle des Torches",
+   "clan": null
+  },
+  {
+   "id": 3065,
+   "type": "A",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Rite de la Forge pleureuse",
+   "d": "C",
+   "nom": "Rite Cursediron",
+   "clan": "Cursediron"
+  },
+  {
+   "id": 3085,
+   "type": "A",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Sentence des Heures Muettes",
+   "d": "S",
+   "nom": "Sentence muette",
+   "clan": null
+  },
+  {
+   "id": 3079,
+   "type": "A",
+   "cout": 10,
+   "race": "Humains",
+   "avant": "Marée des Chaînes rompues",
+   "d": "S",
+   "nom": "Chaînes rompues",
+   "clan": null
+  },
+  {
+   "id": 3555,
+   "type": "A",
+   "cout": 10,
+   "race": "Humains",
+   "avant": "Verdict de la Cendre Close",
+   "d": "C",
+   "nom": "Verdict Direblade",
+   "clan": "Direblade"
+  }
+ ],
+ "illustrations": 3
+}

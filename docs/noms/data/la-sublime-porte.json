@@ -1,0 +1,935 @@
+{
+ "faction": "La Sublime Porte",
+ "alliance": "Humains",
+ "clans": [
+  {
+   "nom": "Demirhan",
+   "couleur": "Les gens du fer et du feu : fondeurs, fourbisseurs, mineurs et sapeurs"
+  },
+  {
+   "nom": "Karabulut",
+   "couleur": "Les tireurs de la poudre noire : mousquets, bombes, fumée et brume"
+  },
+  {
+   "nom": "Lalezar",
+   "couleur": "La cour et le Divan : archivistes, intendants et troupes du palais"
+  },
+  {
+   "nom": "Aslanpaşa",
+   "couleur": "Le commandement en campagne : officiers, étendards, musique militaire et troupes de siège"
+  },
+  {
+   "nom": "Yıldırımoğlu",
+   "couleur": "La cavalerie de choc : sipahis, lanciers et maraudeurs montés"
+  },
+  {
+   "nom": "Kılıçoğlu",
+   "couleur": "Les janissaires et les gens du sabre, de la recrue au silahdar"
+  },
+  {
+   "nom": "Barutçu",
+   "couleur": "L'artillerie : canons, pointeurs et servants de pièce"
+  },
+  {
+   "nom": "Altınay",
+   "couleur": "Le négoce et le trésor : marchands, muletiers, caravanes et convois"
+  },
+  {
+   "nom": "Şahinbey",
+   "couleur": "Les yeux de l'armée : éclaireurs, courriers et tireurs d'élite"
+  },
+  {
+   "nom": "Gümüşkapı",
+   "couleur": "Les gardiens des portes : piquiers, boucliers et cuirasses"
+  }
+ ],
+ "cartes": [
+  {
+   "id": 3008,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Crieur des Tentes Bleues",
+   "d": "C",
+   "nom": "Crieur Aslanpaşa",
+   "clan": "Aslanpaşa"
+  },
+  {
+   "id": 754,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Éclaireuse des Marches",
+   "d": "C",
+   "nom": "Éclaireuse Şahinbey",
+   "clan": "Şahinbey"
+  },
+  {
+   "id": 3028,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Muletier du Gué Clair",
+   "d": "C",
+   "nom": "Muletier Altınay",
+   "clan": "Altınay"
+  },
+  {
+   "id": 755,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Porte-Étendard des Ocaks",
+   "d": "C",
+   "nom": "Porte-Étendard Aslanpaşa",
+   "clan": "Aslanpaşa"
+  },
+  {
+   "id": 753,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Porte-Mèche de Tophane",
+   "d": "C",
+   "nom": "Porte-Mèche Barutçu",
+   "clan": "Barutçu"
+  },
+  {
+   "id": 2998,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Porteuse de Bouclier d'Osier",
+   "d": "S",
+   "nom": "Porteuse de Bouclier",
+   "clan": "Gümüşkapı"
+  },
+  {
+   "id": 752,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Recrue du Premier Rang",
+   "d": "C",
+   "nom": "Recrue Kılıçoğlu",
+   "clan": "Kılıçoğlu"
+  },
+  {
+   "id": 3003,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Archiviste du Divan Fendu",
+   "d": "C",
+   "nom": "Archiviste Lalezar",
+   "clan": "Lalezar"
+  },
+  {
+   "id": 3010,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Arpenteur du Chemin des Étoiles",
+   "d": "C",
+   "nom": "Arpenteur Şahinbey",
+   "clan": "Şahinbey"
+  },
+  {
+   "id": 765,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Arquebusier des Remparts",
+   "d": "C",
+   "nom": "Arquebusier Karabulut",
+   "clan": "Karabulut"
+  },
+  {
+   "id": 2990,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Artilleuses du Bazar de Cuivre",
+   "d": "C",
+   "nom": "Artilleuses Barutçu",
+   "clan": "Barutçu"
+  },
+  {
+   "id": 778,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Cavaliers de la Lune Rouge",
+   "d": "C",
+   "nom": "Escadron Yıldırımoğlu",
+   "clan": "Yıldırımoğlu",
+   "avant_illustration": "Maraudeurs Yıldırımoğlu"
+  },
+  {
+   "id": 3021,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Fourbisseur de Mitraille",
+   "d": "C",
+   "nom": "Fourbisseur Demirhan",
+   "clan": "Demirhan"
+  },
+  {
+   "id": 3013,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Mousquetaire du Pont de Pierre",
+   "d": "C",
+   "nom": "Mousquetaire Karabulut",
+   "clan": "Karabulut"
+  },
+  {
+   "id": 761,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Piquier de la Porte de Fer",
+   "d": "C",
+   "nom": "Piquier Gümüşkapı",
+   "clan": "Gümüşkapı"
+  },
+  {
+   "id": 764,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Sabreur du Second Rang",
+   "d": "C",
+   "nom": "Sabreur Kılıçoğlu",
+   "clan": "Kılıçoğlu"
+  },
+  {
+   "id": 787,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Caporal des Trois Mèches",
+   "d": "C",
+   "nom": "Caporal Kılıçoğlu",
+   "clan": "Kılıçoğlu"
+  },
+  {
+   "id": 779,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Intendant des Arsenaux",
+   "d": "G",
+   "nom": "Intendant des Arsenaux",
+   "clan": "Lalezar"
+  },
+  {
+   "id": 3020,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Intendante des Provisions",
+   "d": "C",
+   "nom": "Intendante Lalezar",
+   "clan": "Lalezar"
+  },
+  {
+   "id": 759,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Mehter Impérial",
+   "d": "G",
+   "nom": "Mehter Impérial",
+   "clan": "Aslanpaşa"
+  },
+  {
+   "id": 3015,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Pointeur de Bombarde",
+   "d": "G",
+   "nom": "Pointeur de Bombarde",
+   "clan": "Barutçu"
+  },
+  {
+   "id": 3360,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Sapeur de la galerie sourde",
+   "d": "C",
+   "nom": "Sapeur Demirhan",
+   "clan": "Demirhan"
+  },
+  {
+   "id": 766,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Sipahi de la Lance Noire",
+   "d": "C",
+   "nom": "Sipahi Yıldırımoğlu",
+   "clan": "Yıldırımoğlu"
+  },
+  {
+   "id": 756,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Vétéran de la Chambre",
+   "d": "C",
+   "nom": "Vétéran Kılıçoğlu",
+   "clan": "Kılıçoğlu"
+  },
+  {
+   "id": 2999,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Veuf des Galeries Basses",
+   "d": "C",
+   "nom": "Artilleur Demirhan",
+   "clan": "Demirhan",
+   "avant_illustration": "Mineur Demirhan"
+  },
+  {
+   "id": 2995,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Bombardier sous l'Averse",
+   "d": "C",
+   "nom": "Bombardier Karabulut",
+   "clan": "Karabulut"
+  },
+  {
+   "id": 776,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Canon aux Sept Gueules",
+   "d": "S",
+   "nom": "Canon de Rempart",
+   "clan": "Barutçu"
+  },
+  {
+   "id": 3009,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Canonnier du Gué Brumeux",
+   "d": "C",
+   "nom": "Canonnier Barutçu",
+   "clan": "Barutçu"
+  },
+  {
+   "id": 763,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Cavalier des Six Divisions",
+   "d": "C",
+   "nom": "Cavalier Yıldırımoğlu",
+   "clan": "Yıldırımoğlu"
+  },
+  {
+   "id": 2994,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Estafette des Courriers du Divan",
+   "d": "C",
+   "nom": "Estafette Şahinbey",
+   "clan": "Şahinbey"
+  },
+  {
+   "id": 758,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Gardienne de la Porte Intérieure",
+   "d": "C",
+   "nom": "Gardienne Gümüşkapı",
+   "clan": "Gümüşkapı"
+  },
+  {
+   "id": 760,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Sipahi aux Étriers d’Or",
+   "d": "C",
+   "nom": "Sipahi léger Yıldırımoğlu",
+   "clan": "Yıldırımoğlu",
+   "avant_illustration": "Capitaine Yıldırımoğlu"
+  },
+  {
+   "id": 3036,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Sipahi du Couchant Doré",
+   "d": "C",
+   "nom": "Capitaine Yıldırımoğlu",
+   "clan": "Yıldırımoğlu",
+   "avant_illustration": "Lancier Yıldırımoğlu"
+  },
+  {
+   "id": 757,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Agha du Régiment Grenat",
+   "d": "C",
+   "nom": "Agha Aslanpaşa",
+   "clan": "Aslanpaşa"
+  },
+  {
+   "id": 3011,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Batterie des Marchands de Galata",
+   "d": "C",
+   "nom": "Batterie Altınay",
+   "clan": "Altınay"
+  },
+  {
+   "id": 3012,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Escouade des Mousquetaires Voyageuses",
+   "d": "C",
+   "nom": "Mousquetaires Şahinbey",
+   "clan": "Şahinbey"
+  },
+  {
+   "id": 2996,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Maître des Cadences",
+   "d": "C",
+   "nom": "Instructeur Barutçu",
+   "clan": "Barutçu",
+   "avant_illustration": "Maître-artilleur Barutçu"
+  },
+  {
+   "id": 3017,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Maîtresse des Boucliers de Cuivre",
+   "d": "C",
+   "nom": "Maîtresse d’armes Gümüşkapı",
+   "clan": "Gümüşkapı"
+  },
+  {
+   "id": 3033,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Compagnie de fusilleuses",
+   "d": "G",
+   "nom": "Compagnie de fusilleuses",
+   "clan": "Karabulut"
+  },
+  {
+   "id": 2997,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Escouade des Canons de Siège",
+   "d": "S",
+   "nom": "Escouade de Siège",
+   "clan": "Aslanpaşa"
+  },
+  {
+   "id": 3361,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Gardes lamellaires de la halte",
+   "d": "C",
+   "nom": "Cuirassières Gümüşkapı",
+   "clan": "Gümüşkapı",
+   "avant_illustration": "Cuirassiers Gümüşkapı"
+  },
+  {
+   "id": 762,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Silahdar de la Maison Impériale",
+   "d": "C",
+   "nom": "Silahdar Kılıçoğlu",
+   "clan": "Kılıçoğlu"
+  },
+  {
+   "id": 2991,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Fondeur en Deuil",
+   "d": "C",
+   "nom": "Maître-fondeur Demirhan",
+   "clan": "Demirhan"
+  },
+  {
+   "id": 3005,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Fondeuse de Relève",
+   "d": "C",
+   "nom": "Fondeuse Demirhan",
+   "clan": "Demirhan"
+  },
+  {
+   "id": 3018,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Trésorier des Écuries Impériales",
+   "d": "C",
+   "nom": "Trésorier Altınay",
+   "clan": "Altınay"
+  },
+  {
+   "id": 3031,
+   "type": "U",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Colonne des Fourgons Sauvés",
+   "d": "C",
+   "nom": "Fourgons Altınay",
+   "clan": "Altınay"
+  },
+  {
+   "id": 3002,
+   "type": "U",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Cortège des Canonnières du Divan",
+   "d": "C",
+   "nom": "Canonnières Lalezar",
+   "clan": "Lalezar"
+  },
+  {
+   "id": 2992,
+   "type": "U",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Fondeuse de Bronze Vive",
+   "d": "S",
+   "nom": "Fondeuse de Bronze",
+   "clan": "Demirhan"
+  },
+  {
+   "id": 777,
+   "type": "U",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Gardes de l’Étendard Émeraude",
+   "d": "C",
+   "nom": "Gardes Lalezar",
+   "clan": "Lalezar"
+  },
+  {
+   "id": 3000,
+   "type": "U",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Canonnière des Brumes de Tophane",
+   "d": "C",
+   "nom": "Canonnière Karabulut",
+   "clan": "Karabulut"
+  },
+  {
+   "id": 2993,
+   "type": "U",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Caravane des Quais de Cuivre",
+   "d": "C",
+   "nom": "Caravane Altınay",
+   "clan": "Altınay"
+  },
+  {
+   "id": 3359,
+   "type": "U",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Escouade d'experts bombardiers ",
+   "d": "C",
+   "nom": "Bombardiers Şahinbey",
+   "clan": "Şahinbey"
+  },
+  {
+   "id": 3040,
+   "type": "U",
+   "cout": 10,
+   "race": "Humains",
+   "avant": "Janissaires du Sceau impérial",
+   "d": "C",
+   "nom": "Janissaires Kılıçoğlu",
+   "clan": "Kılıçoğlu"
+  },
+  {
+   "id": 3035,
+   "type": "U",
+   "cout": 10,
+   "race": "Humains",
+   "avant": "Légion des Fumigatrices Matinales",
+   "d": "C",
+   "nom": "Fumigatrices Karabulut",
+   "clan": "Karabulut"
+  },
+  {
+   "id": 768,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Étincelle de l’Arsenal",
+   "d": "S",
+   "nom": "Étincelle de Poudre",
+   "clan": null
+  },
+  {
+   "id": 3024,
+   "type": "A",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Étincelle du Fondeur Pressé",
+   "d": "S",
+   "nom": "Étincelle de Forge",
+   "clan": null
+  },
+  {
+   "id": 774,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Faveur du Vizir",
+   "d": "G",
+   "nom": "Faveur du Vizir",
+   "clan": null
+  },
+  {
+   "id": 3023,
+   "type": "A",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Pansement de Fortune",
+   "d": "G",
+   "nom": "Pansement de Fortune",
+   "clan": null
+  },
+  {
+   "id": 767,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Tenez la ligne !",
+   "d": "G",
+   "nom": "Tenez la ligne !",
+   "clan": null
+  },
+  {
+   "id": 3364,
+   "type": "A",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Bénédiction du veneur",
+   "d": "G",
+   "nom": "Bénédiction du veneur",
+   "clan": null
+  },
+  {
+   "id": 3365,
+   "type": "A",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Convoi voilé",
+   "d": "G",
+   "nom": "Convoi voilé",
+   "clan": null
+  },
+  {
+   "id": 770,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Feu du Premier Rang",
+   "d": "G",
+   "nom": "Feu du Premier Rang",
+   "clan": null
+  },
+  {
+   "id": 769,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Marque du Croissant",
+   "d": "G",
+   "nom": "Marque du Croissant",
+   "clan": null
+  },
+  {
+   "id": 3014,
+   "type": "A",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Inventaire du Trésorier Nocturne",
+   "d": "S",
+   "nom": "Inventaire du Trésor",
+   "clan": null
+  },
+  {
+   "id": 3027,
+   "type": "A",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Rationnement des Casemates",
+   "d": "S",
+   "nom": "Rationnement de Siège",
+   "clan": null
+  },
+  {
+   "id": 771,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Recharge accélérée",
+   "d": "G",
+   "nom": "Recharge accélérée",
+   "clan": null
+  },
+  {
+   "id": 3362,
+   "type": "A",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Salve des embrasures",
+   "d": "G",
+   "nom": "Salve des embrasures",
+   "clan": null
+  },
+  {
+   "id": 773,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Double Salve",
+   "d": "G",
+   "nom": "Double Salve",
+   "clan": null
+  },
+  {
+   "id": 3034,
+   "type": "A",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Fracas des Voiles Noires",
+   "d": "S",
+   "nom": "Fracas des Voiles",
+   "clan": null
+  },
+  {
+   "id": 501,
+   "type": "A",
+   "cout": 4,
+   "race": "Machines",
+   "avant": "Tir de balliste",
+   "d": "G",
+   "nom": "Tir de balliste",
+   "clan": null
+  },
+  {
+   "id": 772,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Tir de couverture",
+   "d": "G",
+   "nom": "Tir de couverture",
+   "clan": null
+  },
+  {
+   "id": 3007,
+   "type": "A",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Volée et Baume du Caravansérail",
+   "d": "S",
+   "nom": "Volée et Baume",
+   "clan": null
+  },
+  {
+   "id": 3037,
+   "type": "A",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Offrande des Tentes Étoilées",
+   "d": "C",
+   "nom": "Offrande Lalezar",
+   "clan": "Lalezar"
+  },
+  {
+   "id": 3363,
+   "type": "A",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Repli sous les voûtes",
+   "d": "G",
+   "nom": "Repli sous les voûtes",
+   "clan": null
+  },
+  {
+   "id": 775,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Tonnerre sur les remparts",
+   "d": "G",
+   "nom": "Tonnerre sur les remparts",
+   "clan": null
+  },
+  {
+   "id": 3019,
+   "type": "A",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Dernière Salve du Muletier",
+   "d": "S",
+   "nom": "Dernière Salve",
+   "clan": null
+  },
+  {
+   "id": 3006,
+   "type": "A",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Rempart de Toiles Tendues",
+   "d": "S",
+   "nom": "Rempart de Toile",
+   "clan": null
+  },
+  {
+   "id": 3032,
+   "type": "A",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Serment des Cendres Froides",
+   "d": "C",
+   "nom": "Serment Kılıçoğlu",
+   "clan": "Kılıçoğlu"
+  },
+  {
+   "id": 3038,
+   "type": "A",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Éclaircie sur la Batterie",
+   "d": "S",
+   "nom": "Éclaircie soudaine",
+   "clan": null
+  },
+  {
+   "id": 3001,
+   "type": "A",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Salve dans la Brume",
+   "d": "G",
+   "nom": "Salve dans la Brume",
+   "clan": null
+  },
+  {
+   "id": 3039,
+   "type": "A",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Sape des Galeries Condamnées",
+   "d": "S",
+   "nom": "Sape des Galeries",
+   "clan": null
+  },
+  {
+   "id": 3016,
+   "type": "A",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Pluie de Mitraille sur Tophane",
+   "d": "S",
+   "nom": "Pluie de Mitraille",
+   "clan": null
+  },
+  {
+   "id": 3022,
+   "type": "A",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Tempête des Sept Bastions",
+   "d": "C",
+   "nom": "Tempête Yıldırımoğlu",
+   "clan": "Yıldırımoğlu"
+  },
+  {
+   "id": 3029,
+   "type": "A",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Éboulement des Mines de Sapeurs",
+   "d": "S",
+   "nom": "Éboulement de Mine",
+   "clan": null
+  },
+  {
+   "id": 3004,
+   "type": "A",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Fermeture des Greniers",
+   "d": "G",
+   "nom": "Fermeture des Greniers",
+   "clan": null
+  },
+  {
+   "id": 3025,
+   "type": "A",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Veillée des Cortèges Endeuillés",
+   "d": "S",
+   "nom": "Veillée funèbre",
+   "clan": null
+  },
+  {
+   "id": 3030,
+   "type": "A",
+   "cout": 10,
+   "race": "Humains",
+   "avant": "Fête des Mille Bouches",
+   "d": "S",
+   "nom": "Grand Festin",
+   "clan": null
+  },
+  {
+   "id": 3026,
+   "type": "A",
+   "cout": 10,
+   "race": "Humains",
+   "avant": "Ordre de Halte au Péage",
+   "d": "S",
+   "nom": "Halte au Péage",
+   "clan": null
+  }
+ ],
+ "illustrations": 6
+}

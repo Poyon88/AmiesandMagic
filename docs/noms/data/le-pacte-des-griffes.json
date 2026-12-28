@@ -1,0 +1,1056 @@
+{
+ "faction": "Le Pacte des Griffes",
+ "alliance": "Hommes-Bêtes",
+ "clans": [
+  {
+   "nom": "Givenpaw",
+   "couleur": "La patte tendue : diplomates, messagers, soigneurs et collecteurs de tributs."
+  },
+  {
+   "nom": "Hundredburrow",
+   "couleur": "Les cent terriers : sapeurs, terrassiers, bâtisseurs et maîtres du roc."
+  },
+  {
+   "nom": "Ninewiles",
+   "couleur": "Les neuf ruses : chapardeurs, coureurs, acrobates et esprits malins."
+  },
+  {
+   "nom": "Sevenpacks",
+   "couleur": "Les meutes de chasse : limiers, traqueurs, dresseurs et meneurs."
+  },
+  {
+   "nom": "Firstbond",
+   "couleur": "Le premier lien : druides, oracles, pénitents et gardiens des bois sacrés."
+  },
+  {
+   "nom": "Brotherhide",
+   "couleur": "Les frères de cuir : cavaliers, lanciers et guerriers lourds des plaines."
+  },
+  {
+   "nom": "Threetails",
+   "couleur": "Le peuple des eaux : harponneurs, pêcheurs et gardiens des fleuves."
+  },
+  {
+   "nom": "Boundclaw",
+   "couleur": "Les griffes bandées : duellistes, champions et grands fauves."
+  },
+  {
+   "nom": "Swornclaw",
+   "couleur": "La garde assermentée : veilleurs, protecteurs, officiers et prévôts."
+  },
+  {
+   "nom": "Loyalhowl",
+   "couleur": "Les voix d'alerte : guetteurs, archers des hauteurs et hurleurs."
+  }
+ ],
+ "cartes": [
+  {
+   "id": 1442,
+   "type": "U",
+   "cout": 1,
+   "race": "Hommes-Renards",
+   "avant": "Coureuse des Sentiers cachés",
+   "d": "C",
+   "nom": "Coureuse Ninewiles",
+   "clan": "Ninewiles"
+  },
+  {
+   "id": 1445,
+   "type": "U",
+   "cout": 1,
+   "race": "Hommes-Poissons",
+   "avant": "Éclaireur des Roseaux",
+   "d": "C",
+   "nom": "Éclaireur Threetails",
+   "clan": "Threetails"
+  },
+  {
+   "id": 1443,
+   "type": "U",
+   "cout": 1,
+   "race": "Hommes-Félins",
+   "avant": "Griffe des Hautes Herbes",
+   "d": "C",
+   "nom": "Rôdeuse Boundclaw",
+   "clan": "Boundclaw"
+  },
+  {
+   "id": 1444,
+   "type": "U",
+   "cout": 1,
+   "race": "Hommes-Oiseaux",
+   "avant": "Guetteur des Premiers Vents",
+   "d": "C",
+   "nom": "Guetteur Loyalhowl",
+   "clan": "Loyalhowl"
+  },
+  {
+   "id": 1446,
+   "type": "U",
+   "cout": 1,
+   "race": "Hommes-Singes",
+   "avant": "Ramasseur de Talismans",
+   "d": "G",
+   "nom": "Ramasseur de Talismans",
+   "clan": "Ninewiles"
+  },
+  {
+   "id": 434,
+   "type": "U",
+   "cout": 1,
+   "race": "Hommes-Renards",
+   "avant": "Renardeau Chapardeur",
+   "d": "G",
+   "nom": "Renardeau Chapardeur",
+   "clan": "Ninewiles"
+  },
+  {
+   "id": 1441,
+   "type": "U",
+   "cout": 1,
+   "race": "Hommes-Chiens",
+   "avant": "Veilleur aux Crocs fidèles",
+   "d": "C",
+   "nom": "Veilleur Swornclaw",
+   "clan": "Swornclaw"
+  },
+  {
+   "id": 1449,
+   "type": "U",
+   "cout": 2,
+   "race": "Centaures",
+   "avant": "Cavalière des Bornes rouges",
+   "d": "C",
+   "nom": "Cavalière Brotherhide",
+   "clan": "Brotherhide"
+  },
+  {
+   "id": 514,
+   "type": "U",
+   "cout": 2,
+   "race": "Hommes-Chiens",
+   "avant": "Limier des Marches",
+   "d": "C",
+   "nom": "Limier Sevenpacks",
+   "clan": "Sevenpacks"
+  },
+  {
+   "id": 1452,
+   "type": "U",
+   "cout": 2,
+   "race": "Hommes-Renards",
+   "avant": "Messagère aux Neuf Rubans",
+   "d": "C",
+   "nom": "Messagère Givenpaw",
+   "clan": "Givenpaw"
+  },
+  {
+   "id": 1447,
+   "type": "U",
+   "cout": 2,
+   "race": "Hommes-Ours",
+   "avant": "Ourse du Petit Rempart",
+   "d": "C",
+   "nom": "Protectrice Hundredburrow",
+   "clan": "Hundredburrow",
+   "avant_illustration": "Piquière Hundredburrow"
+  },
+  {
+   "id": 3557,
+   "type": "U",
+   "cout": 2,
+   "race": "Hommes-Félins",
+   "avant": "Pénitent des Dalles",
+   "d": "C",
+   "nom": "Pénitent Firstbond",
+   "clan": "Firstbond"
+  },
+  {
+   "id": 1451,
+   "type": "U",
+   "cout": 2,
+   "race": "Hommes-Chiens",
+   "avant": "Protecteur au Collier d’airain",
+   "d": "C",
+   "nom": "Protecteur Swornclaw",
+   "clan": "Swornclaw"
+  },
+  {
+   "id": 1450,
+   "type": "U",
+   "cout": 2,
+   "race": "Hommes-Cerfs",
+   "avant": "Soigneur aux Jeunes Ramures",
+   "d": "C",
+   "nom": "Soigneur Givenpaw",
+   "clan": "Givenpaw"
+  },
+  {
+   "id": 1448,
+   "type": "U",
+   "cout": 2,
+   "race": "Hommes-Loups",
+   "avant": "Traqueur de la Lune grise",
+   "d": "C",
+   "nom": "Traqueur Sevenpacks",
+   "clan": "Sevenpacks"
+  },
+  {
+   "id": 422,
+   "type": "U",
+   "cout": 2,
+   "race": "Hommes-Félins",
+   "avant": "Vétéran des Clans",
+   "d": "G",
+   "nom": "Vétéran des Clans",
+   "clan": "Boundclaw"
+  },
+  {
+   "id": 1456,
+   "type": "U",
+   "cout": 3,
+   "race": "Hommes-Singes",
+   "avant": "Acrobate aux Cordes rouges",
+   "d": "C",
+   "nom": "Acrobate Ninewiles",
+   "clan": "Ninewiles"
+  },
+  {
+   "id": 1454,
+   "type": "U",
+   "cout": 3,
+   "race": "Hommes-Oiseaux",
+   "avant": "Archer des Courants ascendants",
+   "d": "C",
+   "nom": "Archer Loyalhowl",
+   "clan": "Loyalhowl"
+  },
+  {
+   "id": 435,
+   "type": "U",
+   "cout": 3,
+   "race": "Hommes-Cerfs",
+   "avant": "Collecteur des Tributs",
+   "d": "G",
+   "nom": "Collecteur des Tributs",
+   "clan": "Givenpaw"
+  },
+  {
+   "id": 1453,
+   "type": "U",
+   "cout": 3,
+   "race": "Hommes-Félins",
+   "avant": "Duelliste aux Griffes d’ambre",
+   "d": "C",
+   "nom": "Duelliste Boundclaw",
+   "clan": "Boundclaw"
+  },
+  {
+   "id": 1457,
+   "type": "U",
+   "cout": 3,
+   "race": "Hommes-Ours",
+   "avant": "Gardienne du Cercle extérieur",
+   "d": "C",
+   "nom": "Gardienne Hundredburrow",
+   "clan": "Hundredburrow",
+   "avant_illustration": "Terrassière Hundredburrow"
+  },
+  {
+   "id": 1455,
+   "type": "U",
+   "cout": 3,
+   "race": "Hommes-Poissons",
+   "avant": "Harponneur des Eaux dormantes",
+   "d": "C",
+   "nom": "Harponneur Threetails",
+   "clan": "Threetails"
+  },
+  {
+   "id": 423,
+   "type": "U",
+   "cout": 3,
+   "race": "Hommes-Chiens",
+   "avant": "Mâchoire de Fer",
+   "d": "G",
+   "nom": "Mâchoire de Fer",
+   "clan": "Swornclaw"
+  },
+  {
+   "id": 1458,
+   "type": "U",
+   "cout": 3,
+   "race": "Hommes-Loups",
+   "avant": "Meneur de la Chasse grise",
+   "d": "C",
+   "nom": "Meneur Sevenpacks",
+   "clan": "Sevenpacks"
+  },
+  {
+   "id": 3556,
+   "type": "U",
+   "cout": 3,
+   "race": "Hommes-Chiens",
+   "avant": "Sapeur enragé",
+   "d": "G",
+   "nom": "Sapeur enragé",
+   "clan": "Hundredburrow"
+  },
+  {
+   "id": 1461,
+   "type": "U",
+   "cout": 4,
+   "race": "Hommes-Chiens",
+   "avant": "Capitaine de la Garde commune",
+   "d": "C",
+   "nom": "Capitaine Swornclaw",
+   "clan": "Swornclaw"
+  },
+  {
+   "id": 430,
+   "type": "U",
+   "cout": 4,
+   "race": "Hommes-Chiens",
+   "avant": "Dresseur de Guerre",
+   "d": "G",
+   "nom": "Dresseur de Guerre",
+   "clan": "Sevenpacks"
+  },
+  {
+   "id": 1460,
+   "type": "U",
+   "cout": 4,
+   "race": "Hommes-Cerfs",
+   "avant": "Druidesse des Bois entrelacés",
+   "d": "C",
+   "nom": "Druidesse Firstbond",
+   "clan": "Firstbond"
+  },
+  {
+   "id": 1459,
+   "type": "U",
+   "cout": 4,
+   "race": "Centaures",
+   "avant": "Lancier de la Plaine unie",
+   "d": "C",
+   "nom": "Lancier Brotherhide",
+   "clan": "Brotherhide"
+  },
+  {
+   "id": 1463,
+   "type": "U",
+   "cout": 4,
+   "race": "Hommes-Félins",
+   "avant": "Panthère de la Frontière noire",
+   "d": "S",
+   "nom": "Panthère Noire",
+   "clan": "Boundclaw"
+  },
+  {
+   "id": 1462,
+   "type": "U",
+   "cout": 4,
+   "race": "Hommes-Renards",
+   "avant": "Tisseuse d’alliances",
+   "d": "C",
+   "nom": "Négociatrice Givenpaw",
+   "clan": "Givenpaw"
+  },
+  {
+   "id": 1464,
+   "type": "U",
+   "cout": 4,
+   "race": "Hommes-Oiseaux",
+   "avant": "Vigie du Pic partagé",
+   "d": "C",
+   "nom": "Vigie Loyalhowl",
+   "clan": "Loyalhowl"
+  },
+  {
+   "id": 1468,
+   "type": "U",
+   "cout": 5,
+   "race": "Hommes-Loups",
+   "avant": "Alpha du Serment rouge",
+   "d": "C",
+   "nom": "Alpha Sevenpacks",
+   "clan": "Sevenpacks"
+  },
+  {
+   "id": 424,
+   "type": "U",
+   "cout": 5,
+   "race": "Hommes-Cerfs",
+   "avant": "Gardien des Trois Pistes",
+   "d": "C",
+   "nom": "Gardien Sevenpacks",
+   "clan": "Sevenpacks",
+   "avant_illustration": "Maître-pisteur Sevenpacks"
+  },
+  {
+   "id": 1465,
+   "type": "U",
+   "cout": 5,
+   "race": "Hommes-Poissons",
+   "avant": "Maître des Harpons liés",
+   "d": "C",
+   "nom": "Maître-harpon Threetails",
+   "clan": "Threetails",
+   "avant_illustration": "Maître-pêcheur Threetails"
+  },
+  {
+   "id": 1466,
+   "type": "U",
+   "cout": 5,
+   "race": "Hommes-Singes",
+   "avant": "Maître des Passerelles",
+   "d": "G",
+   "nom": "Maître des Passerelles",
+   "clan": "Hundredburrow"
+  },
+  {
+   "id": 1467,
+   "type": "U",
+   "cout": 5,
+   "race": "Hommes-Ours",
+   "avant": "Matriarche du Roc brun",
+   "d": "C",
+   "nom": "Matriarche Brotherhide",
+   "clan": "Brotherhide"
+  },
+  {
+   "id": 1470,
+   "type": "U",
+   "cout": 5,
+   "race": "Hommes-Cerfs",
+   "avant": "Oracle des Ramures d’or",
+   "d": "C",
+   "nom": "Oracle Firstbond",
+   "clan": "Firstbond"
+  },
+  {
+   "id": 1469,
+   "type": "U",
+   "cout": 5,
+   "race": "Centaures",
+   "avant": "Porte-Bannière des Grandes Plaines",
+   "d": "C",
+   "nom": "Porte-Bannière Brotherhide",
+   "clan": "Brotherhide"
+  },
+  {
+   "id": 1472,
+   "type": "U",
+   "cout": 6,
+   "race": "Hommes-Renards",
+   "avant": "Ambassadrice des Frontières mouvantes",
+   "d": "C",
+   "nom": "Ambassadrice Givenpaw",
+   "clan": "Givenpaw"
+  },
+  {
+   "id": 1476,
+   "type": "U",
+   "cout": 6,
+   "race": "Hommes-Singes",
+   "avant": "Architecte des Mille Chemins",
+   "d": "C",
+   "nom": "Architecte Hundredburrow",
+   "clan": "Hundredburrow"
+  },
+  {
+   "id": 1473,
+   "type": "U",
+   "cout": 6,
+   "race": "Hommes-Félins",
+   "avant": "Champion aux Griffes solaires",
+   "d": "C",
+   "nom": "Championne Boundclaw",
+   "clan": "Boundclaw",
+   "avant_illustration": "Champion Boundclaw"
+  },
+  {
+   "id": 1475,
+   "type": "U",
+   "cout": 6,
+   "race": "Hommes-Poissons",
+   "avant": "Gardien de la Marée intérieure",
+   "d": "C",
+   "nom": "Gardien Threetails",
+   "clan": "Threetails"
+  },
+  {
+   "id": 1474,
+   "type": "U",
+   "cout": 6,
+   "race": "Hommes-Oiseaux",
+   "avant": "Maître des Cieux partagés",
+   "d": "C",
+   "nom": "Maître-lancier Loyalhowl",
+   "clan": "Loyalhowl",
+   "avant_illustration": "Maître-archer Loyalhowl"
+  },
+  {
+   "id": 1471,
+   "type": "U",
+   "cout": 6,
+   "race": "Hommes-Chiens",
+   "avant": "Prévôt des Dix Portes",
+   "d": "C",
+   "nom": "Prévôt Swornclaw",
+   "clan": "Swornclaw"
+  },
+  {
+   "id": 1477,
+   "type": "U",
+   "cout": 7,
+   "race": "Hommes-Ours",
+   "avant": "Bastion aux Griffes de cuivre",
+   "d": "S",
+   "nom": "Ours Cuirassé",
+   "clan": "Brotherhide"
+  },
+  {
+   "id": 1480,
+   "type": "U",
+   "cout": 7,
+   "race": "Hommes-Cerfs",
+   "avant": "Gardienne du Premier Bosquet",
+   "d": "C",
+   "nom": "Gardienne Firstbond",
+   "clan": "Firstbond"
+  },
+  {
+   "id": 1478,
+   "type": "U",
+   "cout": 7,
+   "race": "Hommes-Loups",
+   "avant": "Hurleur des Meutes réunies",
+   "d": "S",
+   "nom": "Grand Hurleur",
+   "clan": "Loyalhowl"
+  },
+  {
+   "id": 1479,
+   "type": "U",
+   "cout": 7,
+   "race": "Centaures",
+   "avant": "Seigneur des Routes sans fin",
+   "d": "C",
+   "nom": "Conquérant Brotherhide",
+   "clan": "Brotherhide"
+  },
+  {
+   "id": 1481,
+   "type": "U",
+   "cout": 8,
+   "race": "Hommes-Chiens",
+   "avant": "Grand Gardien du Serment",
+   "d": "C",
+   "nom": "Grand Gardien Swornclaw",
+   "clan": "Swornclaw"
+  },
+  {
+   "id": 1483,
+   "type": "U",
+   "cout": 8,
+   "race": "Hommes-Félins",
+   "avant": "Lion du Soleil indivisible",
+   "d": "S",
+   "nom": "Lion à Crinière d’Or",
+   "clan": "Boundclaw"
+  },
+  {
+   "id": 1484,
+   "type": "U",
+   "cout": 8,
+   "race": "Hommes-Oiseaux",
+   "avant": "Reine des Hautes Nuées",
+   "d": "S",
+   "nom": "Reine des Nuées",
+   "clan": "Loyalhowl"
+  },
+  {
+   "id": 1482,
+   "type": "U",
+   "cout": 8,
+   "race": "Hommes-Renards",
+   "avant": "Voix des Dix Ambassades",
+   "d": "C",
+   "nom": "Grande Émissaire Givenpaw",
+   "clan": "Givenpaw"
+  },
+  {
+   "id": 1488,
+   "type": "U",
+   "cout": 9,
+   "race": "Hommes-Cerfs",
+   "avant": "Avatar des Ramures éternelles",
+   "d": "S",
+   "nom": "Cerf Ancestral",
+   "clan": "Firstbond"
+  },
+  {
+   "id": 1487,
+   "type": "U",
+   "cout": 9,
+   "race": "Hommes-Ours",
+   "avant": "Père des Montagnes brunes",
+   "d": "S",
+   "nom": "Père des Montagnes",
+   "clan": "Hundredburrow"
+  },
+  {
+   "id": 1486,
+   "type": "U",
+   "cout": 9,
+   "race": "Hommes-Singes",
+   "avant": "Sage aux Mille Solutions",
+   "d": "C",
+   "nom": "Grand Sage Ninewiles",
+   "clan": "Ninewiles"
+  },
+  {
+   "id": 1485,
+   "type": "U",
+   "cout": 9,
+   "race": "Hommes-Poissons",
+   "avant": "Souverain des Fleuves convergents",
+   "d": "S",
+   "nom": "Souverain des Fleuves",
+   "clan": "Threetails"
+  },
+  {
+   "id": 1491,
+   "type": "U",
+   "cout": 10,
+   "race": "Centaures",
+   "avant": "Avaran, Seigneur des Mille Routes",
+   "d": "S",
+   "nom": "Seigneur Centaure",
+   "clan": "Brotherhide"
+  },
+  {
+   "id": 1492,
+   "type": "U",
+   "cout": 10,
+   "race": "Hommes-Cerfs",
+   "avant": "Eryndor, Cœur du Premier Pacte",
+   "d": "C",
+   "nom": "Souverain Firstbond",
+   "clan": "Firstbond",
+   "avant_illustration": "Grand Druide Firstbond"
+  },
+  {
+   "id": 1489,
+   "type": "U",
+   "cout": 10,
+   "race": "Hommes-Ours",
+   "avant": "Ursakar, Rempart des Dix Peuples",
+   "d": "C",
+   "nom": "Grand Maréchal Swornclaw",
+   "clan": "Swornclaw"
+  },
+  {
+   "id": 1490,
+   "type": "U",
+   "cout": 10,
+   "race": "Hommes-Loups",
+   "avant": "Vaelkor, Hurlement de l’Alliance",
+   "d": "C",
+   "nom": "Patriarche Loyalhowl",
+   "clan": "Loyalhowl"
+  },
+  {
+   "id": 425,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Piste Oubliée",
+   "d": "S",
+   "nom": "Piste Secrète",
+   "clan": null
+  },
+  {
+   "id": 1493,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Pistes convergentes",
+   "d": "S",
+   "nom": "Croisée des Pistes",
+   "clan": null
+  },
+  {
+   "id": 3559,
+   "type": "A",
+   "cout": 1,
+   "race": "Hommes-Félins",
+   "avant": "Reconnaissance dans la brume",
+   "d": "G",
+   "nom": "Reconnaissance dans la brume",
+   "clan": null
+  },
+  {
+   "id": 1495,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Repli par les Passerelles",
+   "d": "G",
+   "nom": "Repli par les Passerelles",
+   "clan": null
+  },
+  {
+   "id": 1494,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Signal des Éclaireurs",
+   "d": "G",
+   "nom": "Signal des Éclaireurs",
+   "clan": null
+  },
+  {
+   "id": 1497,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Boucliers entremêlés",
+   "d": "S",
+   "nom": "Boucliers Imbriqués",
+   "clan": null
+  },
+  {
+   "id": 1496,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Chasse coordonnée",
+   "d": "G",
+   "nom": "Chasse coordonnée",
+   "clan": null
+  },
+  {
+   "id": 1499,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Courant des Eaux froides",
+   "d": "S",
+   "nom": "Courant Glacé",
+   "clan": null
+  },
+  {
+   "id": 426,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Embuscade des Griffes",
+   "d": "C",
+   "nom": "Embuscade Ninewiles",
+   "clan": "Ninewiles"
+  },
+  {
+   "id": 1498,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Message des Hauts Vents",
+   "d": "S",
+   "nom": "Message Ailé",
+   "clan": null
+  },
+  {
+   "id": 432,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Rugissement des Clans",
+   "d": "G",
+   "nom": "Rugissement des Clans",
+   "clan": null
+  },
+  {
+   "id": 1500,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Conseil des Pisteurs",
+   "d": "G",
+   "nom": "Conseil des Pisteurs",
+   "clan": null
+  },
+  {
+   "id": 1501,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Griffes croisées",
+   "d": "G",
+   "nom": "Griffes croisées",
+   "clan": null
+  },
+  {
+   "id": 1503,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Harpons convergents",
+   "d": "S",
+   "nom": "Volée de Harpons",
+   "clan": null
+  },
+  {
+   "id": 427,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Renfort des Trois Peuples",
+   "d": "S",
+   "nom": "Envoi de Renforts",
+   "clan": null
+  },
+  {
+   "id": 1502,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Sève du Premier Bosquet",
+   "d": "S",
+   "nom": "Sève du Bosquet",
+   "clan": null
+  },
+  {
+   "id": 1504,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Appel des Quatre Horizons",
+   "d": "S",
+   "nom": "Appel du Cor",
+   "clan": null
+  },
+  {
+   "id": 1506,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Battue des Sang-liés",
+   "d": "C",
+   "nom": "Battue Sevenpacks",
+   "clan": "Sevenpacks"
+  },
+  {
+   "id": 1507,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Détour des Mille Cordes",
+   "d": "S",
+   "nom": "Détour par les Cordes",
+   "clan": null
+  },
+  {
+   "id": 522,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Éveil des Premiers-Nés",
+   "d": "S",
+   "nom": "Éveil des Ancêtres",
+   "clan": null
+  },
+  {
+   "id": 1505,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Garde des Dix Portes",
+   "d": "S",
+   "nom": "Défense des Portes",
+   "clan": null
+  },
+  {
+   "id": 1509,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Cercle des Ambassadeurs",
+   "d": "G",
+   "nom": "Cercle des Ambassadeurs",
+   "clan": null
+  },
+  {
+   "id": 1510,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Confluence sauvage",
+   "d": "S",
+   "nom": "Ruée Sauvage",
+   "clan": null
+  },
+  {
+   "id": 1508,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Le sang reconnaît le sang",
+   "d": "S",
+   "nom": "Appel du Sang",
+   "clan": null
+  },
+  {
+   "id": 1511,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Nul ne combat seul",
+   "d": "G",
+   "nom": "Nul ne combat seul",
+   "clan": null
+  },
+  {
+   "id": 1513,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Assaut par la Terre et le Ciel",
+   "d": "S",
+   "nom": "Assaut Combiné",
+   "clan": null
+  },
+  {
+   "id": 1514,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Racines du Serment",
+   "d": "C",
+   "nom": "Serment Firstbond",
+   "clan": "Firstbond"
+  },
+  {
+   "id": 1512,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Ralliement des Dix Peuples",
+   "d": "S",
+   "nom": "Ralliement des Peuples",
+   "clan": null
+  },
+  {
+   "id": 1515,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Sang sans frontières",
+   "d": "S",
+   "nom": "Fraternité de Sang",
+   "clan": null
+  },
+  {
+   "id": 436,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Appel des Trois Protecteurs",
+   "d": "S",
+   "nom": "Appel des Protecteurs",
+   "clan": null
+  },
+  {
+   "id": 3558,
+   "type": "A",
+   "cout": 7,
+   "race": "Hommes-Chiens",
+   "avant": "Battue du Silence",
+   "d": "S",
+   "nom": "Battue Silencieuse",
+   "clan": null
+  },
+  {
+   "id": 1517,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Conseil des Dix Voix",
+   "d": "S",
+   "nom": "Grand Conseil",
+   "clan": null
+  },
+  {
+   "id": 1516,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Tempête de Serres et de Crocs",
+   "d": "S",
+   "nom": "Tempête de Crocs",
+   "clan": null
+  },
+  {
+   "id": 1518,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Les Dix Bannières",
+   "d": "S",
+   "nom": "Levée des Bannières",
+   "clan": null
+  },
+  {
+   "id": 1519,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Routes convergentes",
+   "d": "S",
+   "nom": "Jonction des Armées",
+   "clan": null
+  },
+  {
+   "id": 1521,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Déferlement des Peuples",
+   "d": "S",
+   "nom": "Déferlement Bestial",
+   "clan": null
+  },
+  {
+   "id": 1520,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Retour des Sang-liés",
+   "d": "S",
+   "nom": "Retour des Guerriers",
+   "clan": null
+  },
+  {
+   "id": 1522,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "Le Pacte se lève",
+   "d": "G",
+   "nom": "Le Pacte se lève",
+   "clan": null
+  },
+  {
+   "id": 1523,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "Un seul cœur, dix sangs",
+   "d": "S",
+   "nom": "Union Sacrée",
+   "clan": null
+  }
+ ],
+ "illustrations": 7
+}

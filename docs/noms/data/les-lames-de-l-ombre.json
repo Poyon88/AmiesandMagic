@@ -1,0 +1,1104 @@
+{
+ "faction": "Les Lames de l'Ombre",
+ "alliance": "EmpireDuMilieu",
+ "clans": [
+  {
+   "nom": "Kagehara",
+   "couleur": "Les assassins et maîtres des ombres, tueurs attitrés de la faction"
+  },
+  {
+   "nom": "Shirasagi",
+   "couleur": "L'armée régulière : éclaireurs, archers, officiers et shōgun sous la bannière du héron blanc"
+  },
+  {
+   "nom": "Onibi",
+   "couleur": "Les ninjas de la fumée et du feu : illusions, leurres, pièges et sabotages"
+  },
+  {
+   "nom": "Yoizuki",
+   "couleur": "Le clergé de la lune : moines, prêtresses et gardiennes de sanctuaire"
+  },
+  {
+   "nom": "Tsukikage",
+   "couleur": "Les kunoichi : danseuses, espionnes et empoisonneuses"
+  },
+  {
+   "nom": "Akatsuji",
+   "couleur": "Les rōnin, recrues et pillards ralliés au carrefour rouge"
+  },
+  {
+   "nom": "Fuyuzakura",
+   "couleur": "La cour et la noblesse : intendance, archives, sceaux et intrigues"
+  },
+  {
+   "nom": "Kurogane",
+   "couleur": "Les défenseurs de la forteresse de fer noir : gardes, seigneurs de guerre et oni"
+  },
+  {
+   "nom": "Hayasegawa",
+   "couleur": "L'école de sabre : samouraïs, duellistes et maîtres du iaijutsu"
+  },
+  {
+   "nom": "Kirimori",
+   "couleur": "Les tengu et guetteurs de la forêt des brumes"
+  }
+ ],
+ "cartes": [
+  {
+   "id": 2484,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Aspirant au Sabre Court",
+   "d": "C",
+   "nom": "Aspirant Hayasegawa",
+   "clan": "Hayasegawa"
+  },
+  {
+   "id": 2483,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Éclaireuse des Tuiles",
+   "d": "C",
+   "nom": "Éclaireuse Shirasagi",
+   "clan": "Shirasagi"
+  },
+  {
+   "id": 2486,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Guetteur des Roseaux",
+   "d": "C",
+   "nom": "Guetteur Kirimori",
+   "clan": "Kirimori"
+  },
+  {
+   "id": 406,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Lame Revenante",
+   "d": "G",
+   "nom": "Lame Revenante",
+   "clan": "Akatsuji"
+  },
+  {
+   "id": 306,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Maître de l'Évasion",
+   "d": "C",
+   "nom": "Illusionniste Onibi",
+   "clan": "Onibi"
+  },
+  {
+   "id": 2485,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Messagère du Croissant",
+   "d": "C",
+   "nom": "Messagère Shirasagi",
+   "clan": "Shirasagi"
+  },
+  {
+   "id": 2487,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Novice du Monastère Gris",
+   "d": "C",
+   "nom": "Novice Yoizuki",
+   "clan": "Yoizuki"
+  },
+  {
+   "id": 2482,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Recrue du Portail Rouge",
+   "d": "C",
+   "nom": "Recrue Akatsuji",
+   "clan": "Akatsuji"
+  },
+  {
+   "id": 2494,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Archer des Douves",
+   "d": "C",
+   "nom": "Archer Shirasagi",
+   "clan": "Shirasagi"
+  },
+  {
+   "id": 409,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Danseuse du Vent",
+   "d": "G",
+   "nom": "Danseuse du Vent",
+   "clan": "Tsukikage"
+  },
+  {
+   "id": 2492,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Duelliste du Premier Geste",
+   "d": "C",
+   "nom": "Duelliste Hayasegawa",
+   "clan": "Hayasegawa"
+  },
+  {
+   "id": 2495,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Garde du Seuil Scellé",
+   "d": "C",
+   "nom": "Garde Kurogane",
+   "clan": "Kurogane"
+  },
+  {
+   "id": 2493,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Kunoichi aux Cordes Fines",
+   "d": "C",
+   "nom": "Kunoichi Tsukikage",
+   "clan": "Tsukikage"
+  },
+  {
+   "id": 407,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Ombre Insaisissable",
+   "d": "G",
+   "nom": "Ombre Insaisissable",
+   "clan": "Kagehara"
+  },
+  {
+   "id": 2496,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Porteuse des Sceaux",
+   "d": "C",
+   "nom": "Porte-sceau Fuyuzakura",
+   "clan": "Fuyuzakura"
+  },
+  {
+   "id": 308,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Ronin Dévoué",
+   "d": "G",
+   "nom": "Ronin Dévoué",
+   "clan": "Akatsuji"
+  },
+  {
+   "id": 2497,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Saboteur des Lanternes",
+   "d": "C",
+   "nom": "Saboteur Onibi",
+   "clan": "Onibi"
+  },
+  {
+   "id": 412,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Vipère de Jade",
+   "d": "G",
+   "nom": "Vipère de Jade",
+   "clan": "Tsukikage"
+  },
+  {
+   "id": 2503,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Assassine des Jardins Clos",
+   "d": "C",
+   "nom": "Assassine Tsukikage",
+   "clan": "Tsukikage"
+  },
+  {
+   "id": 411,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Assassins au Voile Noir",
+   "d": "C",
+   "nom": "Assassines Kagehara",
+   "clan": "Kagehara",
+   "avant_illustration": "Assassins Kagehara"
+  },
+  {
+   "id": 414,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Danseuse des Ombres",
+   "d": "G",
+   "nom": "Danseuse des Ombres",
+   "clan": "Tsukikage"
+  },
+  {
+   "id": 2505,
+   "type": "U",
+   "cout": 3,
+   "race": "Tengu",
+   "avant": "Disciple des Ailes Noires",
+   "d": "C",
+   "nom": "Disciple Kirimori",
+   "clan": "Kirimori"
+  },
+  {
+   "id": 408,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Émissaire du Crépuscule",
+   "d": "C",
+   "nom": "Émissaire Fuyuzakura",
+   "clan": "Fuyuzakura"
+  },
+  {
+   "id": 307,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Fumée et Ombres",
+   "d": "C",
+   "nom": "Ninja Onibi",
+   "clan": "Onibi"
+  },
+  {
+   "id": 309,
+   "type": "U",
+   "cout": 3,
+   "race": null,
+   "avant": "Maître de la Substitution",
+   "d": "C",
+   "nom": "Maître-leurre Onibi",
+   "clan": "Onibi",
+   "avant_illustration": "Leurre de Bois"
+  },
+  {
+   "id": 2506,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Maîtresse des Guetteurs",
+   "d": "G",
+   "nom": "Maîtresse des Guetteurs",
+   "clan": "Kirimori"
+  },
+  {
+   "id": 2507,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Moine du Souffle Mesuré",
+   "d": "C",
+   "nom": "Moine Yoizuki",
+   "clan": "Yoizuki"
+  },
+  {
+   "id": 415,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Murmure Nocturne",
+   "d": "C",
+   "nom": "Rôdeuse Kagehara",
+   "clan": "Kagehara",
+   "avant_illustration": "Rôdeur Kagehara"
+  },
+  {
+   "id": 2504,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Rōnin de la Pluie Froide",
+   "d": "C",
+   "nom": "Rōnin Akatsuji",
+   "clan": "Akatsuji"
+  },
+  {
+   "id": 2502,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Samouraï du Pont Étroit",
+   "d": "C",
+   "nom": "Samouraï Hayasegawa",
+   "clan": "Hayasegawa"
+  },
+  {
+   "id": 2512,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Capitaine du Croissant Noir",
+   "d": "C",
+   "nom": "Capitaine Shirasagi",
+   "clan": "Shirasagi"
+  },
+  {
+   "id": 2514,
+   "type": "U",
+   "cout": 4,
+   "race": "Tengu",
+   "avant": "Duelliste du Vent Noir",
+   "d": "C",
+   "nom": "Bretteur Kirimori",
+   "clan": "Kirimori"
+  },
+  {
+   "id": 2515,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Gardienne des Archives",
+   "d": "G",
+   "nom": "Gardienne des Archives",
+   "clan": "Fuyuzakura"
+  },
+  {
+   "id": 2516,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Maître des Cordes Muettes",
+   "d": "C",
+   "nom": "Cordiste Kagehara",
+   "clan": "Kagehara",
+   "avant_illustration": "Étrangleur Kagehara"
+  },
+  {
+   "id": 413,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Maîtresse de la Brume",
+   "d": "S",
+   "nom": "Maîtresse des Brumes",
+   "clan": "Onibi"
+  },
+  {
+   "id": 410,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Maîtresse des Ombres",
+   "d": "G",
+   "nom": "Maîtresse des Ombres",
+   "clan": "Kagehara"
+  },
+  {
+   "id": 2517,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Prêtresse du Sceau de Fer",
+   "d": "C",
+   "nom": "Exorciste Yoizuki",
+   "clan": "Yoizuki"
+  },
+  {
+   "id": 2513,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Vipère des Passages Secrets",
+   "d": "C",
+   "nom": "Infiltratrice Tsukikage",
+   "clan": "Tsukikage"
+  },
+  {
+   "id": 2523,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Assassin du Dernier Souffle",
+   "d": "C",
+   "nom": "Exécuteur Kagehara",
+   "clan": "Kagehara"
+  },
+  {
+   "id": 2524,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Commandante des Naginatas",
+   "d": "C",
+   "nom": "Commandante Shirasagi",
+   "clan": "Shirasagi"
+  },
+  {
+   "id": 2526,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Gardienne du Sanctuaire Muet",
+   "d": "C",
+   "nom": "Gardienne Yoizuki",
+   "clan": "Yoizuki"
+  },
+  {
+   "id": 2527,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Intendante des Réseaux Secrets",
+   "d": "C",
+   "nom": "Intendante Fuyuzakura",
+   "clan": "Fuyuzakura"
+  },
+  {
+   "id": 2522,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Maîtresse du Iaijutsu",
+   "d": "G",
+   "nom": "Maîtresse du Iaijutsu",
+   "clan": "Hayasegawa"
+  },
+  {
+   "id": 418,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Prêtresse de la Lune",
+   "d": "G",
+   "nom": "Prêtresse de la Lune",
+   "clan": "Yoizuki"
+  },
+  {
+   "id": 2525,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Rōnin aux Sept Cicatrices",
+   "d": "S",
+   "nom": "Rōnin Balafré",
+   "clan": "Akatsuji"
+  },
+  {
+   "id": 2537,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Architecte des Embuscades",
+   "d": "C",
+   "nom": "Maître-piégeur Onibi",
+   "clan": "Onibi"
+  },
+  {
+   "id": 2536,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Championne de la Cour d’Hiver",
+   "d": "C",
+   "nom": "Championne Fuyuzakura",
+   "clan": "Fuyuzakura"
+  },
+  {
+   "id": 2532,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Général des Bannières Sombres",
+   "d": "C",
+   "nom": "Général Kurogane",
+   "clan": "Kurogane"
+  },
+  {
+   "id": 2534,
+   "type": "U",
+   "cout": 6,
+   "race": "Tengu",
+   "avant": "Maître des Mille Marches",
+   "d": "C",
+   "nom": "Ascète Kirimori",
+   "clan": "Kirimori"
+  },
+  {
+   "id": 2533,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Ombre du Pavillon Intérieur",
+   "d": "C",
+   "nom": "Kunoichi Fuyuzakura",
+   "clan": "Fuyuzakura",
+   "avant_illustration": "Courtisane Fuyuzakura"
+  },
+  {
+   "id": 2535,
+   "type": "U",
+   "cout": 6,
+   "race": "Oni",
+   "avant": "Oni du Serment de Fer",
+   "d": "S",
+   "nom": "Oni de Fer",
+   "clan": "Kurogane"
+  },
+  {
+   "id": 2545,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Abbesse des Cloches Muettes",
+   "d": "C",
+   "nom": "Abbesse Yoizuki",
+   "clan": "Yoizuki"
+  },
+  {
+   "id": 2543,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Maîtresse de la Lune Voilée",
+   "d": "C",
+   "nom": "Matriarche Tsukikage",
+   "clan": "Tsukikage"
+  },
+  {
+   "id": 2544,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Rōnin sans Dernier Maître",
+   "d": "C",
+   "nom": "Vétéran Akatsuji",
+   "clan": "Akatsuji"
+  },
+  {
+   "id": 2542,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Seigneur des Sept Bannières",
+   "d": "C",
+   "nom": "Seigneur Akatsuji",
+   "clan": "Akatsuji"
+  },
+  {
+   "id": 2548,
+   "type": "U",
+   "cout": 8,
+   "race": "Tengu",
+   "avant": "Grand Maître du Pic Silencieux",
+   "d": "S",
+   "nom": "Grand Tengu",
+   "clan": "Kirimori"
+  },
+  {
+   "id": 2549,
+   "type": "U",
+   "cout": 8,
+   "race": "Oni",
+   "avant": "Oni Briseur des Sept Remparts",
+   "d": "S",
+   "nom": "Oni Brise-Rempart",
+   "clan": "Kurogane"
+  },
+  {
+   "id": 2551,
+   "type": "U",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Premier Maître des Ombres",
+   "d": "C",
+   "nom": "Grand Maître Kagehara",
+   "clan": "Kagehara"
+  },
+  {
+   "id": 2550,
+   "type": "U",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Régente du Croissant d’Acier",
+   "d": "C",
+   "nom": "Régente Fuyuzakura",
+   "clan": "Fuyuzakura"
+  },
+  {
+   "id": 2557,
+   "type": "U",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Champion du Serment Inviolé",
+   "d": "C",
+   "nom": "Champion Hayasegawa",
+   "clan": "Hayasegawa"
+  },
+  {
+   "id": 2555,
+   "type": "U",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Daimyō de l’Éclipse",
+   "d": "C",
+   "nom": "Daimyō Kurogane",
+   "clan": "Kurogane"
+  },
+  {
+   "id": 2556,
+   "type": "U",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Kunoichi des Neuf Verrous",
+   "d": "S",
+   "nom": "Kunoichi d’Élite",
+   "clan": "Tsukikage"
+  },
+  {
+   "id": 2554,
+   "type": "U",
+   "cout": 9,
+   "race": "Tengu",
+   "avant": "Tengu du Dernier Enseignement",
+   "d": "S",
+   "nom": "Tengu Ancestral",
+   "clan": "Kirimori"
+  },
+  {
+   "id": 2563,
+   "type": "U",
+   "cout": 10,
+   "race": "Humains",
+   "avant": "Dernière Lame du Premier Serment",
+   "d": "C",
+   "nom": "Maîtresse-lame Hayasegawa",
+   "clan": "Hayasegawa"
+  },
+  {
+   "id": 2562,
+   "type": "U",
+   "cout": 10,
+   "race": "Humains",
+   "avant": "Ombre du Trône Vide",
+   "d": "S",
+   "nom": "Ombre du Trône",
+   "clan": "Kagehara"
+  },
+  {
+   "id": 2560,
+   "type": "U",
+   "cout": 10,
+   "race": "Oni",
+   "avant": "Oni Gardien du Pacte Originel",
+   "d": "S",
+   "nom": "Grand Oni Gardien",
+   "clan": "Kurogane"
+  },
+  {
+   "id": 2561,
+   "type": "U",
+   "cout": 10,
+   "race": "Humains",
+   "avant": "Shōgun des Lames de l’Ombre",
+   "d": "C",
+   "nom": "Shōgun Shirasagi",
+   "clan": "Shirasagi"
+  },
+  {
+   "id": 405,
+   "type": "A",
+   "cout": 0,
+   "race": "Humains",
+   "avant": "Retour dans les Ombres",
+   "d": "G",
+   "nom": "Retour dans les Ombres",
+   "clan": null
+  },
+  {
+   "id": 2488,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Aiguille dans la Nuit",
+   "d": "G",
+   "nom": "Aiguille dans la Nuit",
+   "clan": null
+  },
+  {
+   "id": 2491,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Garde du Fourreau",
+   "d": "S",
+   "nom": "Parade au Fourreau",
+   "clan": null
+  },
+  {
+   "id": 2490,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Lecture du Terrain",
+   "d": "G",
+   "nom": "Lecture du Terrain",
+   "clan": null
+  },
+  {
+   "id": 2489,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Pas de Fumée",
+   "d": "G",
+   "nom": "Pas de Fumée",
+   "clan": null
+  },
+  {
+   "id": 2498,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Coupe Oblique",
+   "d": "G",
+   "nom": "Coupe Oblique",
+   "clan": null
+  },
+  {
+   "id": 416,
+   "type": "A",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Esprit du Bushidō",
+   "d": "G",
+   "nom": "Esprit du Bushidō",
+   "clan": null
+  },
+  {
+   "id": 2501,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Fil de Retraite",
+   "d": "S",
+   "nom": "Retraite Discrète",
+   "clan": null
+  },
+  {
+   "id": 417,
+   "type": "A",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Frappe Éclair",
+   "d": "G",
+   "nom": "Frappe Éclair",
+   "clan": null
+  },
+  {
+   "id": 2500,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Ordre à Voix Basse",
+   "d": "S",
+   "nom": "Ordre Murmuré",
+   "clan": null
+  },
+  {
+   "id": 2499,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Poudre Aveuglante",
+   "d": "G",
+   "nom": "Poudre Aveuglante",
+   "clan": null
+  },
+  {
+   "id": 305,
+   "type": "A",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Rappel de l'ombre",
+   "d": "G",
+   "nom": "Rappel de l’ombre",
+   "clan": null
+  },
+  {
+   "id": 546,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Route Clandestine",
+   "d": "G",
+   "nom": "Route Clandestine",
+   "clan": null
+  },
+  {
+   "id": 2509,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Défi sous la Lune",
+   "d": "G",
+   "nom": "Défi sous la Lune",
+   "clan": null
+  },
+  {
+   "id": 2508,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Embuscade des Trois Toits",
+   "d": "S",
+   "nom": "Embuscade sur les Toits",
+   "clan": null
+  },
+  {
+   "id": 2511,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Relève du Rempart",
+   "d": "S",
+   "nom": "Relève de la Garde",
+   "clan": null
+  },
+  {
+   "id": 2510,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Rideau d’Encens",
+   "d": "G",
+   "nom": "Rideau d’Encens",
+   "clan": null
+  },
+  {
+   "id": 2520,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Discipline du Sabre",
+   "d": "G",
+   "nom": "Discipline du Sabre",
+   "clan": null
+  },
+  {
+   "id": 2521,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Échange dans la Brume",
+   "d": "G",
+   "nom": "Échange dans la Brume",
+   "clan": null
+  },
+  {
+   "id": 2519,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "La Cour se Referme",
+   "d": "C",
+   "nom": "Intrigue Fuyuzakura",
+   "clan": "Fuyuzakura"
+  },
+  {
+   "id": 2518,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Sentence du Fourreau Vide",
+   "d": "C",
+   "nom": "Sentence Kagehara",
+   "clan": "Kagehara"
+  },
+  {
+   "id": 2529,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Assemblée des Sabres",
+   "d": "G",
+   "nom": "Assemblée des Sabres",
+   "clan": null
+  },
+  {
+   "id": 2530,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Disparition Concertée",
+   "d": "C",
+   "nom": "Disparition Onibi",
+   "clan": "Onibi"
+  },
+  {
+   "id": 2531,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Leçon du Maître Invisible",
+   "d": "S",
+   "nom": "Leçon du Maître",
+   "clan": null
+  },
+  {
+   "id": 2528,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Les Portes Cèdent",
+   "d": "G",
+   "nom": "Les Portes Cèdent",
+   "clan": null
+  },
+  {
+   "id": 2541,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Le Serment avant l’Aube",
+   "d": "C",
+   "nom": "Serment Akatsuji",
+   "clan": "Akatsuji"
+  },
+  {
+   "id": 2539,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Mur des Lances Noires",
+   "d": "S",
+   "nom": "Mur de Lances",
+   "clan": null
+  },
+  {
+   "id": 2538,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Nuit sans Sentinelles",
+   "d": "S",
+   "nom": "Infiltration Nocturne",
+   "clan": null
+  },
+  {
+   "id": 2540,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Pluie d’Acier",
+   "d": "G",
+   "nom": "Pluie d’Acier",
+   "clan": null
+  },
+  {
+   "id": 2546,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Le Château Retient son Souffle",
+   "d": "S",
+   "nom": "Château en Alerte",
+   "clan": null
+  },
+  {
+   "id": 2547,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Les Sabres se Lèvent",
+   "d": "S",
+   "nom": "Sabres au Clair",
+   "clan": null
+  },
+  {
+   "id": 3544,
+   "type": "A",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Rite du Vent Prophète",
+   "d": "S",
+   "nom": "Rite du Vent",
+   "clan": null
+  },
+  {
+   "id": 2553,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "La Montagne Descend en Guerre",
+   "d": "C",
+   "nom": "Assaut Kirimori",
+   "clan": "Kirimori"
+  },
+  {
+   "id": 2552,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "La Nuit des Portes Scellées",
+   "d": "S",
+   "nom": "Portes Barricadées",
+   "clan": null
+  },
+  {
+   "id": 2558,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Le Jugement des Lames",
+   "d": "S",
+   "nom": "Jugement des Lames",
+   "clan": null
+  },
+  {
+   "id": 2559,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Retour des Bannières Perdues",
+   "d": "S",
+   "nom": "Retour des Bannières",
+   "clan": null
+  },
+  {
+   "id": 2564,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "L’Aube appartient aux Survivants",
+   "d": "S",
+   "nom": "Derniers Survivants",
+   "clan": null
+  },
+  {
+   "id": 2565,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "Le Clan sort de l’Ombre",
+   "d": "S",
+   "nom": "Sortie de l’Ombre",
+   "clan": null
+  }
+ ],
+ "illustrations": 5
+}

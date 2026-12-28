@@ -1,0 +1,1114 @@
+{
+ "faction": "Le Royaume du Nord",
+ "alliance": "Humains",
+ "clans": [
+  {
+   "nom": "Hrafnvik",
+   "couleur": "La baie du corbeau : skaldes, hérauts, fauconniers, guetteurs et archers, voix et yeux du Royaume."
+  },
+  {
+   "nom": "Isbrand",
+   "couleur": "Le givre et la braise : berserkers, porteurs de feu, magie et esprits du froid."
+  },
+  {
+   "nom": "Skarnheim",
+   "couleur": "Les hauts cols glacés : yétis, chasseurs des glaces et bêtes blanches."
+  },
+  {
+   "nom": "Runevald",
+   "couleur": "Les runes et les morts : culte des ancêtres, veilleurs funéraires et bêtes primordiales."
+  },
+  {
+   "nom": "Jernskjold",
+   "couleur": "Le bouclier de fer : porte-boucliers, sentinelles, guerriers de ligne et bêtes de guerre caparaçonnées."
+  },
+  {
+   "nom": "Stormhavn",
+   "couleur": "Le port des tempêtes : pillards, écumeurs et troupes d'assaut."
+  },
+  {
+   "nom": "Knarrsund",
+   "couleur": "Le détroit des navires : marins, explorateurs, pisteurs et bannis embarqués."
+  },
+  {
+   "nom": "Vargstrand",
+   "couleur": "La grève aux loups : meutes, dresseurs et meneurs de loups."
+  },
+  {
+   "nom": "Bjornfell",
+   "couleur": "La montagne aux ours : ours sauvages, dompteurs et éleveuses."
+  },
+  {
+   "nom": "Haldrsten",
+   "couleur": "La pierre des seigneurs : jarls, combattants de renom et gens de leur cour."
+  }
+ ],
+ "cartes": [
+  {
+   "id": 256,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Chasseur des Glaces",
+   "d": "G",
+   "nom": "Chasseur des Glaces",
+   "clan": "Skarnheim"
+  },
+  {
+   "id": 2816,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Chasseuse au Javelot",
+   "d": "G",
+   "nom": "Chasseuse au Javelot",
+   "clan": "Knarrsund"
+  },
+  {
+   "id": 2813,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Dresseuse des Louveteaux",
+   "d": "G",
+   "nom": "Dresseuse des Louveteaux",
+   "clan": "Vargstrand"
+  },
+  {
+   "id": 2812,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Guetteur de la Lisière",
+   "d": "C",
+   "nom": "Guetteur Hrafnvik",
+   "clan": "Hrafnvik"
+  },
+  {
+   "id": 2814,
+   "type": "U",
+   "cout": 1,
+   "race": "Loups",
+   "avant": "Loup des Pins Noirs",
+   "d": "S",
+   "nom": "Loup Noir",
+   "clan": "Vargstrand"
+  },
+  {
+   "id": 255,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Pillard du Fjord",
+   "d": "G",
+   "nom": "Pillard du Fjord",
+   "clan": "Stormhavn"
+  },
+  {
+   "id": 2815,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Porte-Braise du Clan",
+   "d": "C",
+   "nom": "Porte-Braise Isbrand",
+   "clan": "Isbrand"
+  },
+  {
+   "id": 2817,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Skalde des Premières Neiges",
+   "d": "C",
+   "nom": "Jeune Skalde Hrafnvik",
+   "clan": "Hrafnvik"
+  },
+  {
+   "id": 298,
+   "type": "U",
+   "cout": 1,
+   "race": null,
+   "avant": "Viking valeureux",
+   "d": "G",
+   "nom": "Viking valeureux",
+   "clan": "Stormhavn"
+  },
+  {
+   "id": 2822,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Dresseur de la Meute Grise",
+   "d": "C",
+   "nom": "Dresseur Vargstrand",
+   "clan": "Vargstrand"
+  },
+  {
+   "id": 2826,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Dresseuse de l’Ours Noir",
+   "d": "C",
+   "nom": "Dresseuse Bjornfell",
+   "clan": "Bjornfell"
+  },
+  {
+   "id": 2824,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Guerrier au Bouclier Rond",
+   "d": "C",
+   "nom": "Porte-bouclier Jernskjold",
+   "clan": "Jernskjold"
+  },
+  {
+   "id": 259,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Guerrier des Glaces",
+   "d": "G",
+   "nom": "Guerrier des Glaces",
+   "clan": "Jernskjold"
+  },
+  {
+   "id": 2827,
+   "type": "U",
+   "cout": 2,
+   "race": "Loups",
+   "avant": "Loup Cendré",
+   "d": "G",
+   "nom": "Loup Cendré",
+   "clan": "Isbrand"
+  },
+  {
+   "id": 512,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Maître Fauconier",
+   "d": "C",
+   "nom": "Fauconnier Hrafnvik",
+   "clan": "Hrafnvik"
+  },
+  {
+   "id": 2823,
+   "type": "U",
+   "cout": 2,
+   "race": "Ours",
+   "avant": "Ours Brun Juvénile",
+   "d": "S",
+   "nom": "Jeune Ours Brun",
+   "clan": "Bjornfell"
+  },
+  {
+   "id": 258,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Sigrid Lame-Tempête",
+   "d": "C",
+   "nom": "Guerrière Stormhavn",
+   "clan": "Stormhavn",
+   "avant_illustration": "Bretteuse Stormhavn"
+  },
+  {
+   "id": 2825,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Traqueuse des Traces",
+   "d": "C",
+   "nom": "Pisteuse Knarrsund",
+   "clan": "Knarrsund"
+  },
+  {
+   "id": 299,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Archère des neiges",
+   "d": "G",
+   "nom": "Archère des neiges",
+   "clan": "Hrafnvik"
+  },
+  {
+   "id": 2833,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Berserker de la Côte Brisée",
+   "d": "C",
+   "nom": "Berserker Isbrand",
+   "clan": "Isbrand"
+  },
+  {
+   "id": 262,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Björn le Brasier",
+   "d": "C",
+   "nom": "Incendiaire Isbrand",
+   "clan": "Isbrand"
+  },
+  {
+   "id": 2837,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Chasseur de l’Ours",
+   "d": "C",
+   "nom": "Chasseur Skarnheim",
+   "clan": "Skarnheim"
+  },
+  {
+   "id": 2832,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Dresseur des Loups du Col",
+   "d": "C",
+   "nom": "Meneur Vargstrand",
+   "clan": "Vargstrand"
+  },
+  {
+   "id": 510,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Gardien des ancêtres",
+   "d": "G",
+   "nom": "Gardien des ancêtres",
+   "clan": "Runevald"
+  },
+  {
+   "id": 2836,
+   "type": "U",
+   "cout": 3,
+   "race": "Loups",
+   "avant": "Louve aux Crocs Pâles",
+   "d": "S",
+   "nom": "Louve du Givre",
+   "clan": "Vargstrand",
+   "avant_illustration": "Louve Blanche"
+  },
+  {
+   "id": 2834,
+   "type": "U",
+   "cout": 3,
+   "race": "Ours",
+   "avant": "Ours des Roches Noires",
+   "d": "S",
+   "nom": "Ours des Roches",
+   "clan": "Bjornfell",
+   "avant_illustration": "Ours Noir"
+  },
+  {
+   "id": 261,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Pillard du Frost",
+   "d": "C",
+   "nom": "Écumeur Stormhavn",
+   "clan": "Stormhavn"
+  },
+  {
+   "id": 2835,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Skalde des Longues Nuits",
+   "d": "C",
+   "nom": "Skalde Runevald",
+   "clan": "Runevald"
+  },
+  {
+   "id": 264,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Combatant du Fjord",
+   "d": "C",
+   "nom": "Combattant Knarrsund",
+   "clan": "Knarrsund"
+  },
+  {
+   "id": 265,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Combattante respectée",
+   "d": "G",
+   "nom": "Combattante respectée",
+   "clan": "Haldrsten"
+  },
+  {
+   "id": 2847,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Dresseur de la Meute Rouge",
+   "d": "C",
+   "nom": "Veneur Haldrsten",
+   "clan": "Haldrsten"
+  },
+  {
+   "id": 2842,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Dresseuse des Ours de Guerre",
+   "d": "C",
+   "nom": "Dompteuse Bjornfell",
+   "clan": "Bjornfell"
+  },
+  {
+   "id": 2845,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Gardienne du Foyer Long",
+   "d": "C",
+   "nom": "Sentinelle Jernskjold",
+   "clan": "Jernskjold"
+  },
+  {
+   "id": 2843,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Jarl des Pins Rouges",
+   "d": "C",
+   "nom": "Jarl Haldrsten",
+   "clan": "Haldrsten"
+  },
+  {
+   "id": 2844,
+   "type": "U",
+   "cout": 4,
+   "race": "Loups",
+   "avant": "Loup de Guerre de Skarn",
+   "d": "S",
+   "nom": "Loup de Guerre",
+   "clan": "Skarnheim"
+  },
+  {
+   "id": 2846,
+   "type": "U",
+   "cout": 4,
+   "race": "Ours",
+   "avant": "Ours des Hautes Landes",
+   "d": "S",
+   "nom": "Ours des Landes",
+   "clan": "Bjornfell"
+  },
+  {
+   "id": 502,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Veilleurs de la frontière",
+   "d": "C",
+   "nom": "Veilleur Jernskjold",
+   "clan": "Jernskjold",
+   "avant_illustration": "Veilleurs Jernskjold"
+  },
+  {
+   "id": 2855,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Berserker de la Dernière Braise",
+   "d": "C",
+   "nom": "Ravageur Isbrand",
+   "clan": "Isbrand"
+  },
+  {
+   "id": 2857,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Dresseuse des Deux Ours",
+   "d": "C",
+   "nom": "Éleveuse Bjornfell",
+   "clan": "Bjornfell"
+  },
+  {
+   "id": 2854,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Héraut des Neiges Noires",
+   "d": "C",
+   "nom": "Héraut Hrafnvik",
+   "clan": "Hrafnvik"
+  },
+  {
+   "id": 2856,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Loup Alpha des Marches",
+   "d": "S",
+   "nom": "Loup Alpha",
+   "clan": "Vargstrand"
+  },
+  {
+   "id": 2853,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Ourse Mère des Landes",
+   "d": "S",
+   "nom": "Ourse Mère",
+   "clan": "Bjornfell"
+  },
+  {
+   "id": 266,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Pillard des Glaces",
+   "d": "G",
+   "nom": "Pillard des Glaces",
+   "clan": "Stormhavn"
+  },
+  {
+   "id": 504,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Armée des bannis",
+   "d": "G",
+   "nom": "Armée des bannis",
+   "clan": "Knarrsund"
+  },
+  {
+   "id": 2863,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Gardienne des Loups Blancs",
+   "d": "C",
+   "nom": "Gardienne Vargstrand",
+   "clan": "Vargstrand"
+  },
+  {
+   "id": 2862,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Jarl des Trois Fjords",
+   "d": "C",
+   "nom": "Jarl Knarrsund",
+   "clan": "Knarrsund"
+  },
+  {
+   "id": 2866,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Loup des Neiges Éternelles",
+   "d": "S",
+   "nom": "Loup des Neiges",
+   "clan": "Skarnheim"
+  },
+  {
+   "id": 267,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Mammouth de guerre",
+   "d": "G",
+   "nom": "Mammouth de guerre",
+   "clan": "Jernskjold"
+  },
+  {
+   "id": 2864,
+   "type": "U",
+   "cout": 6,
+   "race": "Ours",
+   "avant": "Ours de Guerre des Hautes-Crêtes",
+   "d": "S",
+   "nom": "Ours de Guerre",
+   "clan": "Jernskjold"
+  },
+  {
+   "id": 2867,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Skalde de la Longue Maison",
+   "d": "C",
+   "nom": "Skalde Haldrsten",
+   "clan": "Haldrsten"
+  },
+  {
+   "id": 269,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Drakhar Sombre",
+   "d": "C",
+   "nom": "Seigneur Knarrsund",
+   "clan": "Knarrsund",
+   "avant_illustration": "Drakkar Sombre"
+  },
+  {
+   "id": 2873,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Dresseuse de la Meute Royale",
+   "d": "C",
+   "nom": "Maîtresse-louve Vargstrand",
+   "clan": "Vargstrand"
+  },
+  {
+   "id": 2874,
+   "type": "U",
+   "cout": 7,
+   "race": "Ours",
+   "avant": "Ours Blanc des Glaces Fendues",
+   "d": "S",
+   "nom": "Ours Blanc",
+   "clan": "Skarnheim"
+  },
+  {
+   "id": 268,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Reine des glaces",
+   "d": "G",
+   "nom": "Reine des glaces",
+   "clan": "Isbrand"
+  },
+  {
+   "id": 2875,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Skald des Hivers Anciens",
+   "d": "C",
+   "nom": "Maître-skalde Hrafnvik",
+   "clan": "Hrafnvik"
+  },
+  {
+   "id": 509,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Veilleur des Héros Défunts",
+   "d": "C",
+   "nom": "Grand Veilleur Runevald",
+   "clan": "Runevald"
+  },
+  {
+   "id": 2872,
+   "type": "U",
+   "cout": 7,
+   "race": "Yétis",
+   "avant": "Yéti du Col Fermé",
+   "d": "S",
+   "nom": "Yéti du Col",
+   "clan": "Skarnheim"
+  },
+  {
+   "id": 2879,
+   "type": "U",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Héraut des Yétis",
+   "d": "G",
+   "nom": "Héraut des Yétis",
+   "clan": "Skarnheim"
+  },
+  {
+   "id": 2881,
+   "type": "U",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Jarl des Neuf Vallées",
+   "d": "C",
+   "nom": "Haut-Jarl Haldrsten",
+   "clan": "Haldrsten"
+  },
+  {
+   "id": 2880,
+   "type": "U",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Matriarche des Ours",
+   "d": "G",
+   "nom": "Matriarche des Ours",
+   "clan": "Bjornfell"
+  },
+  {
+   "id": 2878,
+   "type": "U",
+   "cout": 8,
+   "race": "Loups",
+   "avant": "Roi de la Meute du Nord",
+   "d": "S",
+   "nom": "Roi des Loups",
+   "clan": "Vargstrand"
+  },
+  {
+   "id": 2885,
+   "type": "U",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Dresseur des Ours Anciens",
+   "d": "C",
+   "nom": "Maître-dresseur Bjornfell",
+   "clan": "Bjornfell"
+  },
+  {
+   "id": 2886,
+   "type": "U",
+   "cout": 9,
+   "race": "Esprits",
+   "avant": "Esprit de la Première Neige",
+   "d": "S",
+   "nom": "Esprit du Givre",
+   "clan": "Isbrand"
+  },
+  {
+   "id": 2887,
+   "type": "U",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Hakon, Briseur de Sièges",
+   "d": "C",
+   "nom": "Maître de siège Stormhavn",
+   "clan": "Stormhavn"
+  },
+  {
+   "id": 2884,
+   "type": "U",
+   "cout": 9,
+   "race": "Vargs",
+   "avant": "Yéti des Glaciers Bleus",
+   "d": "S",
+   "nom": "Yéti des Glaciers",
+   "clan": "Skarnheim"
+  },
+  {
+   "id": 2892,
+   "type": "U",
+   "cout": 10,
+   "race": "Humains",
+   "avant": "Grand Ours des Confins",
+   "d": "S",
+   "nom": "Ours Ancestral",
+   "clan": "Runevald"
+  },
+  {
+   "id": 2893,
+   "type": "U",
+   "cout": 10,
+   "race": "Humains",
+   "avant": "Loup Primordial, Croc du Nord",
+   "d": "S",
+   "nom": "Loup Primordial",
+   "clan": "Runevald"
+  },
+  {
+   "id": 2890,
+   "type": "U",
+   "cout": 10,
+   "race": "Yétis",
+   "avant": "Yéti Ancien du Trône de Givre",
+   "d": "S",
+   "nom": "Yéti Ancien",
+   "clan": "Skarnheim"
+  },
+  {
+   "id": 511,
+   "type": "A",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Caprice des Nornes",
+   "d": "G",
+   "nom": "Caprice des Nornes",
+   "clan": null
+  },
+  {
+   "id": 2818,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Corne du Guetteur",
+   "d": "G",
+   "nom": "Corne du Guetteur",
+   "clan": null
+  },
+  {
+   "id": 257,
+   "type": "A",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Invocation des Ancêtres",
+   "d": "G",
+   "nom": "Invocation des Ancêtres",
+   "clan": null
+  },
+  {
+   "id": 2819,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Morsure dans la Neige",
+   "d": "G",
+   "nom": "Morsure dans la Neige",
+   "clan": null
+  },
+  {
+   "id": 2821,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Pas dans la Poudreuse",
+   "d": "G",
+   "nom": "Pas dans la Poudreuse",
+   "clan": null
+  },
+  {
+   "id": 3538,
+   "type": "A",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Bain de la source chaude",
+   "d": "S",
+   "nom": "Source chaude",
+   "clan": null
+  },
+  {
+   "id": 2831,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Baume de Graisse de Phoque",
+   "d": "S",
+   "nom": "Baume de Phoque",
+   "clan": null
+  },
+  {
+   "id": 2829,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Cercle des Boucliers",
+   "d": "G",
+   "nom": "Cercle des Boucliers",
+   "clan": null
+  },
+  {
+   "id": 260,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Chant du Givre",
+   "d": "G",
+   "nom": "Chant du Givre",
+   "clan": null
+  },
+  {
+   "id": 2830,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Hurlement de Ralliement",
+   "d": "G",
+   "nom": "Hurlement de Ralliement",
+   "clan": null
+  },
+  {
+   "id": 271,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Destruction glaciaire",
+   "d": "G",
+   "nom": "Destruction glaciaire",
+   "clan": null
+  },
+  {
+   "id": 2838,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Embuscade dans les Sapins",
+   "d": "G",
+   "nom": "Embuscade dans les Sapins",
+   "clan": null
+  },
+  {
+   "id": 2839,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Sangle et Harnais",
+   "d": "G",
+   "nom": "Sangle et Harnais",
+   "clan": null
+  },
+  {
+   "id": 2841,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Traces Croisées",
+   "d": "G",
+   "nom": "Traces Croisées",
+   "clan": null
+  },
+  {
+   "id": 2840,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Vent du Fjord",
+   "d": "G",
+   "nom": "Vent du Fjord",
+   "clan": null
+  },
+  {
+   "id": 2848,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Charge des Boucliers Ronds",
+   "d": "C",
+   "nom": "Charge Jernskjold",
+   "clan": "Jernskjold"
+  },
+  {
+   "id": 2851,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Épreuve du Froid",
+   "d": "G",
+   "nom": "Épreuve du Froid",
+   "clan": null
+  },
+  {
+   "id": 2849,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "L’Ours Brise-Ligne",
+   "d": "S",
+   "nom": "Percée de l’Ours",
+   "clan": null
+  },
+  {
+   "id": 2850,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Piste de la Meute",
+   "d": "G",
+   "nom": "Piste de la Meute",
+   "clan": null
+  },
+  {
+   "id": 272,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Tempête de glace",
+   "d": "G",
+   "nom": "Tempête de glace",
+   "clan": null
+  },
+  {
+   "id": 2860,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Avalanche du Col",
+   "d": "G",
+   "nom": "Avalanche du Col",
+   "clan": null
+  },
+  {
+   "id": 2858,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Déferlement de la Meute",
+   "d": "C",
+   "nom": "Curée Vargstrand",
+   "clan": "Vargstrand"
+  },
+  {
+   "id": 270,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Eclair de Givre",
+   "d": "S",
+   "nom": "Éclair de Givre",
+   "clan": null
+  },
+  {
+   "id": 2859,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Festin après la Chasse",
+   "d": "S",
+   "nom": "Festin de Chasse",
+   "clan": null
+  },
+  {
+   "id": 2861,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Peaux et Acier",
+   "d": "G",
+   "nom": "Peaux et Acier",
+   "clan": null
+  },
+  {
+   "id": 2870,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Banquet des Survivants",
+   "d": "G",
+   "nom": "Banquet des Survivants",
+   "clan": null
+  },
+  {
+   "id": 2871,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Colère du Fjord",
+   "d": "G",
+   "nom": "Colère du Fjord",
+   "clan": null
+  },
+  {
+   "id": 2869,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Fourrure et Crocs",
+   "d": "G",
+   "nom": "Fourrure et Crocs",
+   "clan": null
+  },
+  {
+   "id": 2868,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Rassemblement des Clans",
+   "d": "G",
+   "nom": "Rassemblement des Clans",
+   "clan": null
+  },
+  {
+   "id": 3421,
+   "type": "A",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Décret d'exil",
+   "d": "G",
+   "nom": "Décret d’exil",
+   "clan": null
+  },
+  {
+   "id": 2877,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Le Col se Referme",
+   "d": "S",
+   "nom": "Blocage du Col",
+   "clan": null
+  },
+  {
+   "id": 2876,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Poursuite jusqu’au Dégel",
+   "d": "S",
+   "nom": "Poursuite acharnée",
+   "clan": null
+  },
+  {
+   "id": 2882,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Banquise en Rupture",
+   "d": "S",
+   "nom": "Débâcle des Glaces",
+   "clan": null
+  },
+  {
+   "id": 2883,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Serment des Neuf Vallées",
+   "d": "C",
+   "nom": "Serment Haldrsten",
+   "clan": "Haldrsten"
+  },
+  {
+   "id": 2888,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Nuit sans Lune",
+   "d": "G",
+   "nom": "Nuit sans Lune",
+   "clan": null
+  },
+  {
+   "id": 2889,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Réveil sous le Glacier",
+   "d": "G",
+   "nom": "Réveil sous le Glacier",
+   "clan": null
+  },
+  {
+   "id": 2894,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "Hiver des Mille Loups",
+   "d": "S",
+   "nom": "Hiver des Loups",
+   "clan": null
+  },
+  {
+   "id": 2895,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "Le Nord tient jusqu’au Printemps",
+   "d": "S",
+   "nom": "Résistance du Nord",
+   "clan": null
+  }
+ ],
+ "illustrations": 5
+}

@@ -1,0 +1,1110 @@
+{
+ "faction": "La Forêt Maudite",
+ "alliance": "LegionsDechues",
+ "clans": [
+  {
+   "nom": "Blacksilk",
+   "couleur": "La maison noble et marchande : courtisans, diplomates, négociants et caravanes."
+  },
+  {
+   "nom": "Deadleaf",
+   "couleur": "Les gens des sous-bois : éclaireurs, arbalétriers, rabatteurs et veneurs."
+  },
+  {
+   "nom": "Firstweaver",
+   "couleur": "La lignée des tisseuses : reines, matriarches et artisans de la toile."
+  },
+  {
+   "nom": "Eightgaze",
+   "couleur": "Les yeux de la forêt : guetteurs, espions, augures et devins."
+  },
+  {
+   "nom": "Blackbriar",
+   "couleur": "La force militaire : troupes de ligne, mercenaires, armuriers et geôliers."
+  },
+  {
+   "nom": "Nightshade",
+   "couleur": "La confrérie des assassins : lames furtives, tueuses et exécuteurs."
+  },
+  {
+   "nom": "Silkgrave",
+   "couleur": "Les serviteurs des morts : fossoyeurs, embaumeurs, pleureuses et nécromanciens."
+  },
+  {
+   "nom": "Hollowroot",
+   "couleur": "Le peuple des galeries : pillards, rôdeurs, dresseurs et meutes souterraines."
+  },
+  {
+   "nom": "Poisonmere",
+   "couleur": "Les maîtres du venin : apothicaires, empoisonneurs, verriers et monstres des marais."
+  },
+  {
+   "nom": "Palethread",
+   "couleur": "Le culte des envoûteurs : prêtresses, pénitents, hypnotiseurs et scribes sacrés."
+  }
+ ],
+ "cartes": [
+  {
+   "id": 3173,
+   "type": "U",
+   "cout": 1,
+   "race": "Elfes Corrompus",
+   "avant": "Apothicaire des Brumes Amères",
+   "d": "C",
+   "nom": "Apothicaire Poisonmere",
+   "clan": "Poisonmere"
+  },
+  {
+   "id": 3158,
+   "type": "U",
+   "cout": 1,
+   "race": "Elfes Corrompus",
+   "avant": "Augure des Veines Ouvertes",
+   "d": "C",
+   "nom": "Augure Eightgaze",
+   "clan": "Eightgaze"
+  },
+  {
+   "id": 77,
+   "type": "U",
+   "cout": 1,
+   "race": "Elfes Corrompus",
+   "avant": "Éclaireur Empoisonné",
+   "d": "G",
+   "nom": "Éclaireur Empoisonné",
+   "clan": "Deadleaf"
+  },
+  {
+   "id": 3147,
+   "type": "U",
+   "cout": 1,
+   "race": "Elfes Corrompus",
+   "avant": "Fossoyeur des Lianes Mortes",
+   "d": "C",
+   "nom": "Fossoyeur Silkgrave",
+   "clan": "Silkgrave"
+  },
+  {
+   "id": 3183,
+   "type": "U",
+   "cout": 1,
+   "race": "Elfes Corrompus",
+   "avant": "Porte-Étendard des Nuits Closes",
+   "d": "C",
+   "nom": "Porte-Étendard Blackbriar",
+   "clan": "Blackbriar"
+  },
+  {
+   "id": 3174,
+   "type": "U",
+   "cout": 1,
+   "race": "Elfes Corrompus",
+   "avant": "Sonneur des Glas Fêlés",
+   "d": "C",
+   "nom": "Sonneur Silkgrave",
+   "clan": "Silkgrave"
+  },
+  {
+   "id": 3178,
+   "type": "U",
+   "cout": 1,
+   "race": "Araignées Géantes",
+   "avant": "Veilleur des Torches Éteintes",
+   "d": "C",
+   "nom": "Veilleur Eightgaze",
+   "clan": "Eightgaze"
+  },
+  {
+   "id": 593,
+   "type": "U",
+   "cout": 2,
+   "race": "Elfes Corrompus",
+   "avant": "Arbalétrière du Crépuscule",
+   "d": "C",
+   "nom": "Arbalétrière Deadleaf",
+   "clan": "Deadleaf"
+  },
+  {
+   "id": 3151,
+   "type": "U",
+   "cout": 2,
+   "race": "Araignées Géantes",
+   "avant": "Chasseur des Nuées Pourpres",
+   "d": "C",
+   "nom": "Chasseur Hollowroot",
+   "clan": "Hollowroot"
+  },
+  {
+   "id": 3169,
+   "type": "U",
+   "cout": 2,
+   "race": "Araignées Géantes",
+   "avant": "Cueilleuse de Nuques",
+   "d": "G",
+   "nom": "Cueilleuse de Nuques",
+   "clan": "Nightshade"
+  },
+  {
+   "id": 467,
+   "type": "U",
+   "cout": 2,
+   "race": "Elfes Corrompus",
+   "avant": "Éclaireuses Crépusculaires",
+   "d": "G",
+   "nom": "Éclaireuses Crépusculaires",
+   "clan": "Deadleaf"
+  },
+  {
+   "id": 471,
+   "type": "U",
+   "cout": 2,
+   "race": "Elfes Corrompus",
+   "avant": "Espionne des Ombres",
+   "d": "C",
+   "nom": "Espionne Eightgaze",
+   "clan": "Eightgaze"
+  },
+  {
+   "id": 468,
+   "type": "U",
+   "cout": 2,
+   "race": "Elfes Corrompus",
+   "avant": "Fanatique de la Maison",
+   "d": "C",
+   "nom": "Fanatique Poisonmere",
+   "clan": "Poisonmere"
+  },
+  {
+   "id": 3166,
+   "type": "U",
+   "cout": 2,
+   "race": "Elfes Corrompus",
+   "avant": "Hypnotiseur des Brumes",
+   "d": "C",
+   "nom": "Hypnotiseur Palethread",
+   "clan": "Palethread"
+  },
+  {
+   "id": 472,
+   "type": "U",
+   "cout": 2,
+   "race": "Elfes Corrompus",
+   "avant": "Novice de l'Arbalète",
+   "d": "G",
+   "nom": "Novice de l’Arbalète",
+   "clan": "Deadleaf"
+  },
+  {
+   "id": 3162,
+   "type": "U",
+   "cout": 2,
+   "race": "Araignées Géantes",
+   "avant": "Pillard des Caves Closes",
+   "d": "C",
+   "nom": "Pillard Hollowroot",
+   "clan": "Hollowroot"
+  },
+  {
+   "id": 3163,
+   "type": "U",
+   "cout": 2,
+   "race": "Araignées Géantes",
+   "avant": "Rôdeuse des Gouttières Closes",
+   "d": "C",
+   "nom": "Rôdeuse Hollowroot",
+   "clan": "Hollowroot"
+  },
+  {
+   "id": 470,
+   "type": "U",
+   "cout": 3,
+   "race": "Elfes Corrompus",
+   "avant": "Arbalétrière Sombre",
+   "d": "G",
+   "nom": "Arbalétrière Sombre",
+   "clan": "Deadleaf"
+  },
+  {
+   "id": 3157,
+   "type": "U",
+   "cout": 3,
+   "race": "Elfes Corrompus",
+   "avant": "Caravane des Augures Saignés",
+   "d": "C",
+   "nom": "Caravane Blacksilk",
+   "clan": "Blacksilk"
+  },
+  {
+   "id": 3177,
+   "type": "U",
+   "cout": 3,
+   "race": "Elfes Corrompus",
+   "avant": "Chambellan des Rideaux d'Argent",
+   "d": "C",
+   "nom": "Chambellan Blacksilk",
+   "clan": "Blacksilk"
+  },
+  {
+   "id": 3179,
+   "type": "U",
+   "cout": 3,
+   "race": "Araignées Géantes",
+   "avant": "Colporteur des Vœux Tus",
+   "d": "C",
+   "nom": "Colporteur Blacksilk",
+   "clan": "Blacksilk"
+  },
+  {
+   "id": 473,
+   "type": "U",
+   "cout": 3,
+   "race": "Elfes Corrompus",
+   "avant": "Lame Fantôme",
+   "d": "G",
+   "nom": "Lame Fantôme",
+   "clan": "Nightshade"
+  },
+  {
+   "id": 474,
+   "type": "U",
+   "cout": 3,
+   "race": "Elfes Corrompus",
+   "avant": "Maître des Mercenaires",
+   "d": "G",
+   "nom": "Maître des Mercenaires",
+   "clan": "Blackbriar"
+  },
+  {
+   "id": 3170,
+   "type": "U",
+   "cout": 3,
+   "race": "Elfes Corrompus",
+   "avant": "Pénitent des Lames Closes",
+   "d": "C",
+   "nom": "Pénitent Palethread",
+   "clan": "Palethread"
+  },
+  {
+   "id": 3154,
+   "type": "U",
+   "cout": 3,
+   "race": "Elfes Corrompus",
+   "avant": "Séductrice des Salons Voilés",
+   "d": "C",
+   "nom": "Séductrice Blacksilk",
+   "clan": "Blacksilk"
+  },
+  {
+   "id": 28,
+   "type": "U",
+   "cout": 4,
+   "race": "Elfes Corrompus",
+   "avant": "Dark Assassin",
+   "d": "C",
+   "nom": "Assassin Nightshade",
+   "clan": "Nightshade"
+  },
+  {
+   "id": 469,
+   "type": "U",
+   "cout": 4,
+   "race": "Elfes Corrompus",
+   "avant": "Dresseuse d'Araignées",
+   "d": "G",
+   "nom": "Dresseuse d’Araignées",
+   "clan": "Hollowroot"
+  },
+  {
+   "id": 3186,
+   "type": "U",
+   "cout": 4,
+   "race": "Araignées Géantes",
+   "avant": "Écumeur des Vermines Rases",
+   "d": "C",
+   "nom": "Écumeur Hollowroot",
+   "clan": "Hollowroot"
+  },
+  {
+   "id": 3171,
+   "type": "U",
+   "cout": 4,
+   "race": "Elfes Corrompus",
+   "avant": "Escouade des Gorges Muettes",
+   "d": "C",
+   "nom": "Escouade Nightshade",
+   "clan": "Nightshade"
+  },
+  {
+   "id": 475,
+   "type": "U",
+   "cout": 4,
+   "race": "Elfes Corrompus",
+   "avant": "Marchand d'Armes",
+   "d": "G",
+   "nom": "Marchand d’Armes",
+   "clan": "Blackbriar"
+  },
+  {
+   "id": 601,
+   "type": "U",
+   "cout": 4,
+   "race": "Araignées Géantes",
+   "avant": "Matriarche de la Couvée Noire",
+   "d": "C",
+   "nom": "Matriarche Firstweaver",
+   "clan": "Firstweaver"
+  },
+  {
+   "id": 78,
+   "type": "U",
+   "cout": 4,
+   "race": "Elfes Corrompus",
+   "avant": "Sentinelle Venimeuse",
+   "d": "G",
+   "nom": "Sentinelle Venimeuse",
+   "clan": "Poisonmere"
+  },
+  {
+   "id": 3146,
+   "type": "U",
+   "cout": 4,
+   "race": "Araignées Géantes",
+   "avant": "Tisseur des Ruines Noires",
+   "d": "S",
+   "nom": "Tisseur de Toiles",
+   "clan": "Firstweaver"
+  },
+  {
+   "id": 476,
+   "type": "U",
+   "cout": 5,
+   "race": "Elfes Corrompus",
+   "avant": "Émissaire de la Décadence",
+   "d": "C",
+   "nom": "Émissaire Blacksilk",
+   "clan": "Blacksilk"
+  },
+  {
+   "id": 3190,
+   "type": "U",
+   "cout": 5,
+   "race": "Araignées Géantes",
+   "avant": "Fuseur des Nœuds Pressés",
+   "d": "C",
+   "nom": "Fileur Firstweaver",
+   "clan": "Firstweaver"
+  },
+  {
+   "id": 3164,
+   "type": "U",
+   "cout": 5,
+   "race": "Elfes Corrompus",
+   "avant": "Maîtresse des Encensoirs",
+   "d": "C",
+   "nom": "Encenseuse Palethread",
+   "clan": "Palethread"
+  },
+  {
+   "id": 3182,
+   "type": "U",
+   "cout": 5,
+   "race": "Araignées Géantes",
+   "avant": "Péager des Sentes d'Obsidienne",
+   "d": "C",
+   "nom": "Péager Hollowroot",
+   "clan": "Hollowroot"
+  },
+  {
+   "id": 3188,
+   "type": "U",
+   "cout": 5,
+   "race": "Araignées Géantes",
+   "avant": "Pleureuse des Seconds Glas",
+   "d": "C",
+   "nom": "Pleureuse Silkgrave",
+   "clan": "Silkgrave"
+  },
+  {
+   "id": 603,
+   "type": "U",
+   "cout": 5,
+   "race": "Elfes Corrompus",
+   "avant": "Prêtresse de la Maison Déchue",
+   "d": "C",
+   "nom": "Prêtresse Palethread",
+   "clan": "Palethread"
+  },
+  {
+   "id": 3149,
+   "type": "U",
+   "cout": 5,
+   "race": "Araignées Géantes",
+   "avant": "Veuve du Deuil Silencieux",
+   "d": "S",
+   "nom": "Veuve Noire",
+   "clan": "Nightshade"
+  },
+  {
+   "id": 477,
+   "type": "U",
+   "cout": 6,
+   "race": "Elfes Corrompus",
+   "avant": "Courtier des Déchus",
+   "d": "C",
+   "nom": "Courtier Blacksilk",
+   "clan": "Blacksilk"
+  },
+  {
+   "id": 3168,
+   "type": "U",
+   "cout": 6,
+   "race": "Araignées Géantes",
+   "avant": "Embaumeur des Soies Closes",
+   "d": "C",
+   "nom": "Embaumeur Silkgrave",
+   "clan": "Silkgrave"
+  },
+  {
+   "id": 3150,
+   "type": "U",
+   "cout": 6,
+   "race": "Araignées Géantes",
+   "avant": "Guetteur des Galeries Muettes",
+   "d": "C",
+   "nom": "Guetteur Eightgaze",
+   "clan": "Eightgaze"
+  },
+  {
+   "id": 3184,
+   "type": "U",
+   "cout": 6,
+   "race": "Elfes Corrompus",
+   "avant": "Matrone des Reliquaires Creux",
+   "d": "C",
+   "nom": "Matrone Silkgrave",
+   "clan": "Silkgrave"
+  },
+  {
+   "id": 3175,
+   "type": "U",
+   "cout": 6,
+   "race": "Araignées Géantes",
+   "avant": "Tisseuse des Mues Offertes",
+   "d": "S",
+   "nom": "Tisseuse Vorace",
+   "clan": "Firstweaver"
+  },
+  {
+   "id": 3180,
+   "type": "U",
+   "cout": 7,
+   "race": "Araignées Géantes",
+   "avant": "Brodeur des Oubliettes",
+   "d": "C",
+   "nom": "Brodeur Firstweaver",
+   "clan": "Firstweaver"
+  },
+  {
+   "id": 3156,
+   "type": "U",
+   "cout": 7,
+   "race": "Elfes Corrompus",
+   "avant": "Cortège des Sceaux Brisés",
+   "d": "C",
+   "nom": "Cortège Palethread",
+   "clan": "Palethread"
+  },
+  {
+   "id": 3155,
+   "type": "U",
+   "cout": 7,
+   "race": "Araignées Géantes",
+   "avant": "Dame des Rosées Amères",
+   "d": "C",
+   "nom": "Dame Poisonmere",
+   "clan": "Poisonmere"
+  },
+  {
+   "id": 3176,
+   "type": "U",
+   "cout": 7,
+   "race": "Elfes Corrompus",
+   "avant": "Rabatteurs des Sentes Mortes",
+   "d": "C",
+   "nom": "Rabatteurs Deadleaf",
+   "clan": "Deadleaf"
+  },
+  {
+   "id": 610,
+   "type": "U",
+   "cout": 7,
+   "race": "Araignées Géantes",
+   "avant": "Reine Araignée des Profondeurs",
+   "d": "S",
+   "nom": "Reine Araignée",
+   "clan": "Firstweaver"
+  },
+  {
+   "id": 3189,
+   "type": "U",
+   "cout": 7,
+   "race": "Araignées Géantes",
+   "avant": "Sentinelle des Gouttières Noyées",
+   "d": "C",
+   "nom": "Sentinelle Eightgaze",
+   "clan": "Eightgaze"
+  },
+  {
+   "id": 3181,
+   "type": "U",
+   "cout": 8,
+   "race": "Araignées Géantes",
+   "avant": "Guetteuse des Midis Sourds",
+   "d": "C",
+   "nom": "Grande Vigie Eightgaze",
+   "clan": "Eightgaze"
+  },
+  {
+   "id": 3167,
+   "type": "U",
+   "cout": 8,
+   "race": "Araignées Géantes",
+   "avant": "Meute des Lanternes Fanées",
+   "d": "S",
+   "nom": "Meute Lunaire",
+   "clan": "Hollowroot"
+  },
+  {
+   "id": 3153,
+   "type": "U",
+   "cout": 8,
+   "race": "Elfes Corrompus",
+   "avant": "Nécromancien des Cryptes Basses",
+   "d": "C",
+   "nom": "Nécromancien Silkgrave",
+   "clan": "Silkgrave"
+  },
+  {
+   "id": 3161,
+   "type": "U",
+   "cout": 8,
+   "race": "Elfes Corrompus",
+   "avant": "Scribe des Dettes de Sang",
+   "d": "C",
+   "nom": "Grande Scribe Palethread",
+   "clan": "Palethread",
+   "avant_illustration": "Grand Scribe Palethread"
+  },
+  {
+   "id": 3159,
+   "type": "U",
+   "cout": 9,
+   "race": "Araignées Géantes",
+   "avant": "Fileuse des Présages Voilés",
+   "d": "C",
+   "nom": "Devineresse Eightgaze",
+   "clan": "Eightgaze"
+  },
+  {
+   "id": 3165,
+   "type": "U",
+   "cout": 9,
+   "race": "Elfes Corrompus",
+   "avant": "Maître des Chaînes Muettes",
+   "d": "C",
+   "nom": "Maître-geôlier Blackbriar",
+   "clan": "Blackbriar"
+  },
+  {
+   "id": 3148,
+   "type": "U",
+   "cout": 9,
+   "race": "Elfes Corrompus",
+   "avant": "Matriarche des Chasses Noires",
+   "d": "C",
+   "nom": "Grande Veneuse Deadleaf",
+   "clan": "Deadleaf"
+  },
+  {
+   "id": 3172,
+   "type": "U",
+   "cout": 9,
+   "race": "Araignées Géantes",
+   "avant": "Ogresse des Fils Dévorés",
+   "d": "S",
+   "nom": "Ogresse Affamée",
+   "clan": "Poisonmere"
+  },
+  {
+   "id": 3160,
+   "type": "U",
+   "cout": 10,
+   "race": "Araignées Géantes",
+   "avant": "Gardienne des Cendres Tissées",
+   "d": "C",
+   "nom": "Aïeule Firstweaver",
+   "clan": "Firstweaver"
+  },
+  {
+   "id": 3152,
+   "type": "U",
+   "cout": 10,
+   "race": "Elfes Corrompus",
+   "avant": "Ost des Marcheurs de Cendre",
+   "d": "C",
+   "nom": "Ost Blackbriar",
+   "clan": "Blackbriar"
+  },
+  {
+   "id": 3191,
+   "type": "U",
+   "cout": 10,
+   "race": "Elfes Corrompus",
+   "avant": "Verrier des Serres Vineuses",
+   "d": "C",
+   "nom": "Maître-verrier Poisonmere",
+   "clan": "Poisonmere"
+  },
+  {
+   "id": 3200,
+   "type": "A",
+   "cout": 1,
+   "race": "Araignées Géantes",
+   "avant": "Averse des Fils Rongeurs",
+   "d": "S",
+   "nom": "Averse Corrosive",
+   "clan": null
+  },
+  {
+   "id": 3199,
+   "type": "A",
+   "cout": 1,
+   "race": "Elfes Corrompus",
+   "avant": "Flétrissure du Matin Pâle",
+   "d": "S",
+   "nom": "Flétrissure Soudaine",
+   "clan": null
+  },
+  {
+   "id": 461,
+   "type": "A",
+   "cout": 1,
+   "race": "Elfes Corrompus",
+   "avant": "Marque de Faiblesse",
+   "d": "G",
+   "nom": "Marque de Faiblesse",
+   "clan": null
+  },
+  {
+   "id": 591,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Morsure Infectée",
+   "d": "G",
+   "nom": "Morsure Infectée",
+   "clan": null
+  },
+  {
+   "id": 3202,
+   "type": "A",
+   "cout": 1,
+   "race": "Araignées Géantes",
+   "avant": "Pacte du Venin Offert",
+   "d": "C",
+   "nom": "Pacte Poisonmere",
+   "clan": "Poisonmere"
+  },
+  {
+   "id": 60,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Quick Study",
+   "d": "S",
+   "nom": "Étude Rapide",
+   "clan": null
+  },
+  {
+   "id": 3220,
+   "type": "A",
+   "cout": 2,
+   "race": "Araignées Géantes",
+   "avant": "Éveil des Œufs Tièdes",
+   "d": "S",
+   "nom": "Éclosion des Œufs",
+   "clan": null
+  },
+  {
+   "id": 463,
+   "type": "A",
+   "cout": 2,
+   "race": "Elfes Corrompus",
+   "avant": "Lame Empoisonnée",
+   "d": "G",
+   "nom": "Lame Empoisonnée",
+   "clan": null
+  },
+  {
+   "id": 47,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Lightning Bolt",
+   "d": "S",
+   "nom": "Éclair Foudroyant",
+   "clan": null
+  },
+  {
+   "id": 3221,
+   "type": "A",
+   "cout": 2,
+   "race": "Araignées Géantes",
+   "avant": "Remous des Soies Reprises",
+   "d": "S",
+   "nom": "Remous de Soie",
+   "clan": null
+  },
+  {
+   "id": 3198,
+   "type": "A",
+   "cout": 2,
+   "race": "Elfes Corrompus",
+   "avant": "Souffle des Racines Rances",
+   "d": "S",
+   "nom": "Souffle Putride",
+   "clan": null
+  },
+  {
+   "id": 462,
+   "type": "A",
+   "cout": 3,
+   "race": "Elfes Corrompus",
+   "avant": "Exécution Silencieuse",
+   "d": "G",
+   "nom": "Exécution Silencieuse",
+   "clan": null
+  },
+  {
+   "id": 3210,
+   "type": "A",
+   "cout": 3,
+   "race": "Araignées Géantes",
+   "avant": "Marée des Dettes Tissées",
+   "d": "S",
+   "nom": "Marée d’Araignées",
+   "clan": null
+  },
+  {
+   "id": 3203,
+   "type": "A",
+   "cout": 3,
+   "race": "Elfes Corrompus",
+   "avant": "Rappel des Cadets Soumis",
+   "d": "S",
+   "nom": "Rappel des Cadets",
+   "clan": null
+  },
+  {
+   "id": 3207,
+   "type": "A",
+   "cout": 3,
+   "race": "Elfes Corrompus",
+   "avant": "Salve des Batteries Closes",
+   "d": "C",
+   "nom": "Salve Deadleaf",
+   "clan": "Deadleaf"
+  },
+  {
+   "id": 465,
+   "type": "A",
+   "cout": 4,
+   "race": "Elfes Corrompus",
+   "avant": "Flétrissure Collective",
+   "d": "G",
+   "nom": "Flétrissure Collective",
+   "clan": null
+  },
+  {
+   "id": 3208,
+   "type": "A",
+   "cout": 4,
+   "race": "Araignées Géantes",
+   "avant": "Grésil des Venins Muets",
+   "d": "S",
+   "nom": "Grêle de Venin",
+   "clan": null
+  },
+  {
+   "id": 3216,
+   "type": "A",
+   "cout": 4,
+   "race": "Araignées Géantes",
+   "avant": "Orage des Mues Consenties",
+   "d": "S",
+   "nom": "Grande Mue",
+   "clan": null
+  },
+  {
+   "id": 3201,
+   "type": "A",
+   "cout": 4,
+   "race": "Araignées Géantes",
+   "avant": "Ressac des Toiles Tendues",
+   "d": "S",
+   "nom": "Lancer de Toiles",
+   "clan": null
+  },
+  {
+   "id": 464,
+   "type": "A",
+   "cout": 5,
+   "race": "Elfes Corrompus",
+   "avant": "Double assassinat",
+   "d": "G",
+   "nom": "Double assassinat",
+   "clan": null
+  },
+  {
+   "id": 48,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Flame Strike",
+   "d": "S",
+   "nom": "Frappe Enflammée",
+   "clan": null
+  },
+  {
+   "id": 61,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Knowledge Surge",
+   "d": "S",
+   "nom": "Afflux de Savoir",
+   "clan": null
+  },
+  {
+   "id": 3212,
+   "type": "A",
+   "cout": 5,
+   "race": "Elfes Corrompus",
+   "avant": "Litanie des Veines Offertes",
+   "d": "C",
+   "nom": "Litanie Palethread",
+   "clan": "Palethread"
+  },
+  {
+   "id": 3192,
+   "type": "A",
+   "cout": 5,
+   "race": "Elfes Corrompus",
+   "avant": "Pointe de la Dernière Aiguille",
+   "d": "S",
+   "nom": "Coup d’Aiguille",
+   "clan": null
+  },
+  {
+   "id": 598,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Rituel de Corruption",
+   "d": "G",
+   "nom": "Rituel de Corruption",
+   "clan": null
+  },
+  {
+   "id": 3219,
+   "type": "A",
+   "cout": 5,
+   "race": "Elfes Corrompus",
+   "avant": "Tourbillon des Lianes Rétractées",
+   "d": "S",
+   "nom": "Tourbillon de Lianes",
+   "clan": null
+  },
+  {
+   "id": 605,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Brume de Déchéance",
+   "d": "G",
+   "nom": "Brume de Déchéance",
+   "clan": null
+  },
+  {
+   "id": 466,
+   "type": "A",
+   "cout": 6,
+   "race": "Elfes Corrompus",
+   "avant": "Éclipse Mortelle",
+   "d": "G",
+   "nom": "Éclipse Mortelle",
+   "clan": null
+  },
+  {
+   "id": 606,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Nuée de la Couvée",
+   "d": "G",
+   "nom": "Nuée de la Couvée",
+   "clan": null
+  },
+  {
+   "id": 3194,
+   "type": "A",
+   "cout": 6,
+   "race": "Araignées Géantes",
+   "avant": "Rite des Fils Soumis",
+   "d": "C",
+   "nom": "Rite Firstweaver",
+   "clan": "Firstweaver"
+  },
+  {
+   "id": 3205,
+   "type": "A",
+   "cout": 6,
+   "race": "Araignées Géantes",
+   "avant": "Sacrifice des Fils Tranchants",
+   "d": "S",
+   "nom": "Sacrifice Sanglant",
+   "clan": null
+  },
+  {
+   "id": 3215,
+   "type": "A",
+   "cout": 6,
+   "race": "Elfes Corrompus",
+   "avant": "Vendange des Cœurs Amers",
+   "d": "S",
+   "nom": "Vendange de Cœurs",
+   "clan": null
+  },
+  {
+   "id": 3213,
+   "type": "A",
+   "cout": 7,
+   "race": "Elfes Corrompus",
+   "avant": "Deuil des Mains Vendues",
+   "d": "C",
+   "nom": "Deuil Silkgrave",
+   "clan": "Silkgrave"
+  },
+  {
+   "id": 3197,
+   "type": "A",
+   "cout": 7,
+   "race": "Elfes Corrompus",
+   "avant": "Envol des Cendres Noires",
+   "d": "S",
+   "nom": "Envol de Cendres",
+   "clan": null
+  },
+  {
+   "id": 3193,
+   "type": "A",
+   "cout": 7,
+   "race": "Araignées Géantes",
+   "avant": "Pluie des Mille Crocs",
+   "d": "S",
+   "nom": "Pluie de Crocs",
+   "clan": null
+  },
+  {
+   "id": 3209,
+   "type": "A",
+   "cout": 8,
+   "race": "Araignées Géantes",
+   "avant": "Battue des Brumes Closes",
+   "d": "S",
+   "nom": "Battue dans la Brume",
+   "clan": null
+  },
+  {
+   "id": 3211,
+   "type": "A",
+   "cout": 8,
+   "race": "Araignées Géantes",
+   "avant": "Crépuscule des Soies Scellées",
+   "d": "S",
+   "nom": "Linceul de Soie",
+   "clan": null
+  },
+  {
+   "id": 3195,
+   "type": "A",
+   "cout": 8,
+   "race": "Elfes Corrompus",
+   "avant": "Écho des Volontés Captives",
+   "d": "S",
+   "nom": "Écho Envoûtant",
+   "clan": null
+  },
+  {
+   "id": 3218,
+   "type": "A",
+   "cout": 9,
+   "race": "Elfes Corrompus",
+   "avant": "Banquet des Quatre Tributs",
+   "d": "C",
+   "nom": "Banquet Blacksilk",
+   "clan": "Blacksilk"
+  },
+  {
+   "id": 3196,
+   "type": "A",
+   "cout": 9,
+   "race": "Elfes Corrompus",
+   "avant": "Procession des Âmes Retournées",
+   "d": "S",
+   "nom": "Procession des Âmes",
+   "clan": null
+  },
+  {
+   "id": 3206,
+   "type": "A",
+   "cout": 9,
+   "race": "Elfes Corrompus",
+   "avant": "Récolte des Cent Épines",
+   "d": "S",
+   "nom": "Récolte d’Épines",
+   "clan": null
+  },
+  {
+   "id": 3204,
+   "type": "A",
+   "cout": 10,
+   "race": "Araignées Géantes",
+   "avant": "Fauchaison des Volontés Tues",
+   "d": "S",
+   "nom": "Grande Fauchaison",
+   "clan": null
+  },
+  {
+   "id": 3214,
+   "type": "A",
+   "cout": 10,
+   "race": "Araignées Géantes",
+   "avant": "Grand Marché des Soies",
+   "d": "G",
+   "nom": "Grand Marché des Soies",
+   "clan": null
+  },
+  {
+   "id": 3217,
+   "type": "A",
+   "cout": 10,
+   "race": "Elfes Corrompus",
+   "avant": "Rosée des Voiles Endeuillés",
+   "d": "S",
+   "nom": "Rosée Funèbre",
+   "clan": null
+  }
+ ],
+ "illustrations": 1
+}

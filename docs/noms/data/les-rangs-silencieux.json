@@ -1,0 +1,1031 @@
+{
+ "faction": "Les Rangs Silencieux",
+ "alliance": "Morts-Vivants",
+ "clans": [
+  {
+   "nom": "Greyshroud",
+   "couleur": "Les pestiférés, bêtes malades et cadavres de fosse commune, sous leur linceul gris"
+  },
+  {
+   "nom": "Slowmarch",
+   "couleur": "Les colosses, titans et hordes compactes qui avancent lentement et écrasent tout"
+  },
+  {
+   "nom": "Dustlegion",
+   "couleur": "L'infanterie squelette de ligne : recrues, archers, lanciers et artilleurs"
+  },
+  {
+   "nom": "Bonewarden",
+   "couleur": "Les métiers du charnier : fouilleurs, glaneurs, dépeceurs et bouchers d'ossements"
+  },
+  {
+   "nom": "Cryptward",
+   "couleur": "Les gardiens des cryptes et les monstres tapis dans leurs profondeurs"
+  },
+  {
+   "nom": "Stillmarch",
+   "couleur": "Les morts sans repos : noyés, suppliciés, villageois et spectres errants"
+  },
+  {
+   "nom": "Gravebell",
+   "couleur": "Les sonneurs, tambours et invocateurs qui appellent les morts, et les hôtes des clochers"
+  },
+  {
+   "nom": "Ashenrank",
+   "couleur": "Les meutes de goules chasseuses, menées par leurs anciennes"
+  },
+  {
+   "nom": "Palebanner",
+   "couleur": "La cavalerie, les porte-étendards et le haut commandement"
+  },
+  {
+   "nom": "Hollowhelm",
+   "couleur": "L'infanterie lourde d'élite, aux boucliers levés et aux heaumes vides"
+  }
+ ],
+ "cartes": [
+  {
+   "id": 1191,
+   "type": "U",
+   "cout": 1,
+   "race": "Zombies",
+   "avant": "Cadavre du Fossé",
+   "d": "G",
+   "nom": "Cadavre du Fossé",
+   "clan": "Greyshroud"
+  },
+  {
+   "id": 1194,
+   "type": "U",
+   "cout": 1,
+   "race": "Ghoules",
+   "avant": "Fouilleuse des Tertres",
+   "d": "C",
+   "nom": "Fouilleuse Bonewarden",
+   "clan": "Bonewarden"
+  },
+  {
+   "id": 121,
+   "type": "U",
+   "cout": 1,
+   "race": "Squelettes",
+   "avant": "Guerriers squelettes",
+   "d": "G",
+   "nom": "Guerriers squelettes",
+   "clan": "Dustlegion"
+  },
+  {
+   "id": 15,
+   "type": "U",
+   "cout": 1,
+   "race": "Zombies",
+   "avant": "Plague Rat",
+   "d": "S",
+   "nom": "Rat Pesteux",
+   "clan": "Greyshroud"
+  },
+  {
+   "id": 1190,
+   "type": "U",
+   "cout": 1,
+   "race": "Squelettes",
+   "avant": "Porte-Bouclier disloqué",
+   "d": "G",
+   "nom": "Porte-Bouclier disloqué",
+   "clan": "Hollowhelm"
+  },
+  {
+   "id": 1189,
+   "type": "U",
+   "cout": 1,
+   "race": "Squelettes",
+   "avant": "Recrue de la Fosse",
+   "d": "C",
+   "nom": "Recrue Dustlegion",
+   "clan": "Dustlegion"
+  },
+  {
+   "id": 1193,
+   "type": "U",
+   "cout": 1,
+   "race": "Ghoules",
+   "avant": "Ronge-Os famélique",
+   "d": "G",
+   "nom": "Ronge-Os famélique",
+   "clan": "Bonewarden"
+  },
+  {
+   "id": 7,
+   "type": "U",
+   "cout": 1,
+   "race": "Squelettes",
+   "avant": "Skeleton Soldier",
+   "d": "S",
+   "nom": "Soldat squelette",
+   "clan": "Dustlegion"
+  },
+  {
+   "id": 1195,
+   "type": "U",
+   "cout": 2,
+   "race": "Squelettes",
+   "avant": "Archer aux Doigts brisés",
+   "d": "C",
+   "nom": "Archer Dustlegion",
+   "clan": "Dustlegion"
+  },
+  {
+   "id": 1200,
+   "type": "U",
+   "cout": 2,
+   "race": "Ghoules",
+   "avant": "Collectrice de Moelles",
+   "d": "C",
+   "nom": "Collectrice Bonewarden",
+   "clan": "Bonewarden"
+  },
+  {
+   "id": 1196,
+   "type": "U",
+   "cout": 2,
+   "race": "Squelettes",
+   "avant": "Garde du Caveau désert",
+   "d": "C",
+   "nom": "Garde Cryptward",
+   "clan": "Cryptward"
+  },
+  {
+   "id": 126,
+   "type": "U",
+   "cout": 2,
+   "race": "Zombies",
+   "avant": "Goule Affamée",
+   "d": "G",
+   "nom": "Goule Affamée",
+   "clan": "Ashenrank"
+  },
+  {
+   "id": 1199,
+   "type": "U",
+   "cout": 2,
+   "race": "Ghoules",
+   "avant": "Goule des Talus",
+   "d": "S",
+   "nom": "Goule Enragée",
+   "clan": "Ashenrank"
+  },
+  {
+   "id": 253,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Invocateur du cimetierre",
+   "d": "C",
+   "nom": "Invocateur Gravebell",
+   "clan": "Gravebell"
+  },
+  {
+   "id": 1198,
+   "type": "U",
+   "cout": 2,
+   "race": "Zombies",
+   "avant": "Noyé des Douves",
+   "d": "G",
+   "nom": "Noyé des Douves",
+   "clan": "Stillmarch"
+  },
+  {
+   "id": 1192,
+   "type": "U",
+   "cout": 2,
+   "race": "Zombies",
+   "avant": "Pestiféré titubant",
+   "d": "G",
+   "nom": "Pestiféré titubant",
+   "clan": "Greyshroud"
+  },
+  {
+   "id": 254,
+   "type": "U",
+   "cout": 2,
+   "race": "Lich",
+   "avant": "Spectre Affamé",
+   "d": "G",
+   "nom": "Spectre Affamé",
+   "clan": "Stillmarch"
+  },
+  {
+   "id": 122,
+   "type": "U",
+   "cout": 2,
+   "race": "Squelettes",
+   "avant": "Squelette Affamé",
+   "d": "G",
+   "nom": "Squelette Affamé",
+   "clan": "Stillmarch"
+  },
+  {
+   "id": 1197,
+   "type": "U",
+   "cout": 2,
+   "race": "Zombies",
+   "avant": "Villageoise sans repos",
+   "d": "G",
+   "nom": "Villageoise sans repos",
+   "clan": "Stillmarch"
+  },
+  {
+   "id": 123,
+   "type": "U",
+   "cout": 2,
+   "race": "Zombies",
+   "avant": "Zombie nécrophage",
+   "d": "G",
+   "nom": "Zombie nécrophage",
+   "clan": "Stillmarch"
+  },
+  {
+   "id": 1204,
+   "type": "U",
+   "cout": 3,
+   "race": "Zombies",
+   "avant": "Contaminé des Faubourgs",
+   "d": "S",
+   "nom": "Zombie Contagieux",
+   "clan": "Greyshroud"
+  },
+  {
+   "id": 1206,
+   "type": "U",
+   "cout": 3,
+   "race": "Ghoules",
+   "avant": "Dépeceuse du Charnier",
+   "d": "C",
+   "nom": "Dépeceuse Bonewarden",
+   "clan": "Bonewarden"
+  },
+  {
+   "id": 3407,
+   "type": "U",
+   "cout": 3,
+   "race": "Squelettes",
+   "avant": "Glaneur de charniers",
+   "d": "G",
+   "nom": "Glaneur de charniers",
+   "clan": "Bonewarden"
+  },
+  {
+   "id": 1205,
+   "type": "U",
+   "cout": 3,
+   "race": "Ghoules",
+   "avant": "Goule Saute-Fosse",
+   "d": "S",
+   "nom": "Goule Bondissante",
+   "clan": "Ashenrank"
+  },
+  {
+   "id": 1201,
+   "type": "U",
+   "cout": 3,
+   "race": "Squelettes",
+   "avant": "Lanciers de la Route creuse",
+   "d": "C",
+   "nom": "Lanciers Dustlegion",
+   "clan": "Dustlegion"
+  },
+  {
+   "id": 449,
+   "type": "U",
+   "cout": 3,
+   "race": "Squelettes",
+   "avant": "Légionnaire Revenant",
+   "d": "G",
+   "nom": "Légionnaire Revenant",
+   "clan": "Dustlegion"
+  },
+  {
+   "id": 1203,
+   "type": "U",
+   "cout": 3,
+   "race": "Zombies",
+   "avant": "Porteur de la Cloche morte",
+   "d": "C",
+   "nom": "Sonneur Gravebell",
+   "clan": "Gravebell"
+  },
+  {
+   "id": 1202,
+   "type": "U",
+   "cout": 3,
+   "race": "Squelettes",
+   "avant": "Tambour muet",
+   "d": "G",
+   "nom": "Tambour muet",
+   "clan": "Gravebell"
+  },
+  {
+   "id": 1207,
+   "type": "U",
+   "cout": 4,
+   "race": "Squelettes",
+   "avant": "Centurion sans visage",
+   "d": "C",
+   "nom": "Centurion Hollowhelm",
+   "clan": "Hollowhelm"
+  },
+  {
+   "id": 1209,
+   "type": "U",
+   "cout": 4,
+   "race": "Zombies",
+   "avant": "Colosse rapiécé",
+   "d": "G",
+   "nom": "Colosse rapiécé",
+   "clan": "Slowmarch"
+  },
+  {
+   "id": 507,
+   "type": "U",
+   "cout": 4,
+   "race": "Squelettes",
+   "avant": "Gardien de l’au-delà",
+   "d": "C",
+   "nom": "Gardien Cryptward",
+   "clan": "Cryptward"
+  },
+  {
+   "id": 1212,
+   "type": "U",
+   "cout": 4,
+   "race": "Ghoules",
+   "avant": "Goule à la Mâchoire fendue",
+   "d": "S",
+   "nom": "Goule Balafrée",
+   "clan": "Ashenrank"
+  },
+  {
+   "id": 1210,
+   "type": "U",
+   "cout": 4,
+   "race": "Zombies",
+   "avant": "Mère de la Fosse",
+   "d": "C",
+   "nom": "Matrone Gravebell",
+   "clan": "Gravebell"
+  },
+  {
+   "id": 1211,
+   "type": "U",
+   "cout": 4,
+   "race": "Ghoules",
+   "avant": "Rabatteuse du Charnier",
+   "d": "C",
+   "nom": "Rabatteuse Ashenrank",
+   "clan": "Ashenrank"
+  },
+  {
+   "id": 1208,
+   "type": "U",
+   "cout": 4,
+   "race": "Squelettes",
+   "avant": "Servants de la Baliste funéraire",
+   "d": "C",
+   "nom": "Artilleurs Dustlegion",
+   "clan": "Dustlegion"
+  },
+  {
+   "id": 1213,
+   "type": "U",
+   "cout": 5,
+   "race": "Squelettes",
+   "avant": "Cavalier au Destrier d’os",
+   "d": "C",
+   "nom": "Cavalier Palebanner",
+   "clan": "Palebanner"
+  },
+  {
+   "id": 1218,
+   "type": "U",
+   "cout": 5,
+   "race": "Ghoules",
+   "avant": "Festoyeur des Héros",
+   "d": "S",
+   "nom": "Festoyeur Macabre",
+   "clan": "Bonewarden"
+  },
+  {
+   "id": 1215,
+   "type": "U",
+   "cout": 5,
+   "race": "Zombies",
+   "avant": "Géant pestilentiel",
+   "d": "G",
+   "nom": "Géant pestilentiel",
+   "clan": "Greyshroud"
+  },
+  {
+   "id": 1217,
+   "type": "U",
+   "cout": 5,
+   "race": "Ghoules",
+   "avant": "Goule pâle des Catacombes",
+   "d": "S",
+   "nom": "Goule des Catacombes",
+   "clan": "Cryptward"
+  },
+  {
+   "id": 1214,
+   "type": "U",
+   "cout": 5,
+   "race": "Squelettes",
+   "avant": "Phalange des Tombeaux",
+   "d": "C",
+   "nom": "Phalange Hollowhelm",
+   "clan": "Hollowhelm"
+  },
+  {
+   "id": 1216,
+   "type": "U",
+   "cout": 5,
+   "race": "Zombies",
+   "avant": "Supplicié aux Cent Clous",
+   "d": "S",
+   "nom": "Supplicié aux Clous",
+   "clan": "Stillmarch"
+  },
+  {
+   "id": 1223,
+   "type": "U",
+   "cout": 6,
+   "race": "Ghoules",
+   "avant": "Ancienne des Goules",
+   "d": "G",
+   "nom": "Ancienne des Goules",
+   "clan": "Ashenrank"
+  },
+  {
+   "id": 1224,
+   "type": "U",
+   "cout": 6,
+   "race": "Ghoules",
+   "avant": "Boucher des Derniers Souffles",
+   "d": "C",
+   "nom": "Boucher Bonewarden",
+   "clan": "Bonewarden"
+  },
+  {
+   "id": 1219,
+   "type": "U",
+   "cout": 6,
+   "race": "Squelettes",
+   "avant": "Maréchal des Légions brisées",
+   "d": "C",
+   "nom": "Maréchal Palebanner",
+   "clan": "Palebanner"
+  },
+  {
+   "id": 1231,
+   "type": "U",
+   "cout": 6,
+   "race": "Zombies",
+   "avant": "Patriarche pestilentiel",
+   "d": "G",
+   "nom": "Patriarche pestilentiel",
+   "clan": "Greyshroud"
+  },
+  {
+   "id": 1220,
+   "type": "U",
+   "cout": 6,
+   "race": "Squelettes",
+   "avant": "Serpent de Vertèbres",
+   "d": "G",
+   "nom": "Serpent de Vertèbres",
+   "clan": "Cryptward"
+  },
+  {
+   "id": 1221,
+   "type": "U",
+   "cout": 6,
+   "race": "Zombies",
+   "avant": "Titan des Portes murées",
+   "d": "S",
+   "nom": "Titan Emmuré",
+   "clan": "Slowmarch"
+  },
+  {
+   "id": 41,
+   "type": "U",
+   "cout": 7,
+   "race": "Dragons",
+   "avant": "Ancient Dragon",
+   "d": "S",
+   "nom": "Dragon Ancien",
+   "clan": "Cryptward"
+  },
+  {
+   "id": 1226,
+   "type": "U",
+   "cout": 7,
+   "race": "Squelettes",
+   "avant": "Chevalier du Tombeau ouvert",
+   "d": "C",
+   "nom": "Chevalier Palebanner",
+   "clan": "Palebanner"
+  },
+  {
+   "id": 1227,
+   "type": "U",
+   "cout": 7,
+   "race": "Zombies",
+   "avant": "Horde des Sans-Noms",
+   "d": "S",
+   "nom": "Horde de Zombies",
+   "clan": "Slowmarch"
+  },
+  {
+   "id": 1225,
+   "type": "U",
+   "cout": 7,
+   "race": "Squelettes",
+   "avant": "Porte-Étendard de l’Armée oubliée",
+   "d": "C",
+   "nom": "Porte-Étendard Palebanner",
+   "clan": "Palebanner"
+  },
+  {
+   "id": 1228,
+   "type": "U",
+   "cout": 7,
+   "race": "Ghoules",
+   "avant": "Vorace des Fosses royales",
+   "d": "S",
+   "nom": "Goule Vorace",
+   "clan": "Ashenrank"
+  },
+  {
+   "id": 1229,
+   "type": "U",
+   "cout": 8,
+   "race": "Squelettes",
+   "avant": "Général des Mille Crânes",
+   "d": "C",
+   "nom": "Général Palebanner",
+   "clan": "Palebanner"
+  },
+  {
+   "id": 1232,
+   "type": "U",
+   "cout": 8,
+   "race": "Ghoules",
+   "avant": "Goule des Clochers effondrés",
+   "d": "S",
+   "nom": "Goule des Clochers",
+   "clan": "Gravebell"
+  },
+  {
+   "id": 1230,
+   "type": "U",
+   "cout": 8,
+   "race": "Zombies",
+   "avant": "Mur de Morts",
+   "d": "G",
+   "nom": "Mur de Morts",
+   "clan": "Slowmarch"
+  },
+  {
+   "id": 1235,
+   "type": "U",
+   "cout": 9,
+   "race": "Zombies",
+   "avant": "Colosse des Neuf Fosses",
+   "d": "S",
+   "nom": "Colosse Putride",
+   "clan": "Slowmarch"
+  },
+  {
+   "id": 1236,
+   "type": "U",
+   "cout": 9,
+   "race": "Ghoules",
+   "avant": "Dévoreuse des Lignées",
+   "d": "S",
+   "nom": "Grande Dévoreuse",
+   "clan": "Ashenrank"
+  },
+  {
+   "id": 1234,
+   "type": "U",
+   "cout": 9,
+   "race": "Squelettes",
+   "avant": "Gardien du Dernier Ossuaire",
+   "d": "S",
+   "nom": "Gardien de l’Ossuaire",
+   "clan": "Cryptward"
+  },
+  {
+   "id": 1233,
+   "type": "U",
+   "cout": 9,
+   "race": "Squelettes",
+   "avant": "Légion sous la Colline",
+   "d": "C",
+   "nom": "Légion Hollowhelm",
+   "clan": "Hollowhelm"
+  },
+  {
+   "id": 1222,
+   "type": "U",
+   "cout": 10,
+   "race": "Zombies",
+   "avant": "Fosse ambulante",
+   "d": "G",
+   "nom": "Fosse ambulante",
+   "clan": "Slowmarch"
+  },
+  {
+   "id": 1240,
+   "type": "U",
+   "cout": 10,
+   "race": "Ghoules",
+   "avant": "La Faim sous la Cité",
+   "d": "S",
+   "nom": "Goule Titanesque",
+   "clan": "Cryptward",
+   "avant_illustration": "Reine des Goules"
+  },
+  {
+   "id": 1239,
+   "type": "U",
+   "cout": 10,
+   "race": "Zombies",
+   "avant": "Le Mort de Toutes les Guerres",
+   "d": "C",
+   "nom": "Titan Stillmarch",
+   "clan": "Stillmarch",
+   "avant_illustration": "Dévoreur de Cadavres"
+  },
+  {
+   "id": 1238,
+   "type": "U",
+   "cout": 10,
+   "race": "Squelettes",
+   "avant": "Les Cent Mille Sans-Noms",
+   "d": "S",
+   "nom": "Armée de Squelettes",
+   "clan": "Slowmarch"
+  },
+  {
+   "id": 1237,
+   "type": "U",
+   "cout": 10,
+   "race": "Squelettes",
+   "avant": "Premier Soldat du Tombeau",
+   "d": "C",
+   "nom": "Champion Hollowhelm",
+   "clan": "Hollowhelm"
+  },
+  {
+   "id": 1241,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "La Terre se souvient",
+   "d": "S",
+   "nom": "Terre Remuée",
+   "clan": null
+  },
+  {
+   "id": 1244,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Main sous la Terre",
+   "d": "G",
+   "nom": "Main sous la Terre",
+   "clan": null
+  },
+  {
+   "id": 1243,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Odeur du Sang",
+   "d": "G",
+   "nom": "Odeur du Sang",
+   "clan": null
+  },
+  {
+   "id": 1242,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Première Pelletée",
+   "d": "G",
+   "nom": "Première Pelletée",
+   "clan": null
+  },
+  {
+   "id": 1248,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Repas volé",
+   "d": "G",
+   "nom": "Repas volé",
+   "clan": null
+  },
+  {
+   "id": 1247,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Contagion du Dernier Souffle",
+   "d": "S",
+   "nom": "Dernier Souffle",
+   "clan": null
+  },
+  {
+   "id": 1251,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Festin des Faibles",
+   "d": "S",
+   "nom": "Festin Macabre",
+   "clan": null
+  },
+  {
+   "id": 1245,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Réassemblez les Rangs",
+   "d": "C",
+   "nom": "Ralliement Dustlegion",
+   "clan": "Dustlegion"
+  },
+  {
+   "id": 1246,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Volée des Archers morts",
+   "d": "S",
+   "nom": "Volée de Flèches",
+   "clan": null
+  },
+  {
+   "id": 1250,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "La Cloche fendue",
+   "d": "G",
+   "nom": "La Cloche fendue",
+   "clan": null
+  },
+  {
+   "id": 1252,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Pas derrière la Porte",
+   "d": "S",
+   "nom": "Bruits de Pas",
+   "clan": null
+  },
+  {
+   "id": 3408,
+   "type": "A",
+   "cout": 3,
+   "race": "Zombies",
+   "avant": "Salve de renfort",
+   "d": "G",
+   "nom": "Salve de renfort",
+   "clan": null
+  },
+  {
+   "id": 1249,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Sortie du Charnier",
+   "d": "G",
+   "nom": "Sortie du Charnier",
+   "clan": null
+  },
+  {
+   "id": 1253,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Les Rangs se reforment",
+   "d": "S",
+   "nom": "Regroupement des Rangs",
+   "clan": null
+  },
+  {
+   "id": 1255,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Meute des Charniers",
+   "d": "G",
+   "nom": "Meute des Charniers",
+   "clan": null
+  },
+  {
+   "id": 1256,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Nul ne reste enterré",
+   "d": "S",
+   "nom": "Exhumation Forcée",
+   "clan": null
+  },
+  {
+   "id": 1254,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Peste rampante",
+   "d": "G",
+   "nom": "Peste rampante",
+   "clan": null
+  },
+  {
+   "id": 1258,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Aucun Repos pour les Morts",
+   "d": "S",
+   "nom": "Assaut sans Repos",
+   "clan": null
+  },
+  {
+   "id": 1260,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Grand Festin des Goules",
+   "d": "S",
+   "nom": "Festin des Goules",
+   "clan": null
+  },
+  {
+   "id": 1257,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Levez les Boucliers vides",
+   "d": "C",
+   "nom": "Rempart Hollowhelm",
+   "clan": "Hollowhelm"
+  },
+  {
+   "id": 1259,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Marée des Corps",
+   "d": "G",
+   "nom": "Marée des Corps",
+   "clan": null
+  },
+  {
+   "id": 1261,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "L’Armée se souvient",
+   "d": "S",
+   "nom": "Retour de l’Armée",
+   "clan": null
+  },
+  {
+   "id": 1264,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "La Faim choisit les Faibles",
+   "d": "S",
+   "nom": "Traque des Faibles",
+   "clan": null
+  },
+  {
+   "id": 1262,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "La Ville devient Tombeau",
+   "d": "S",
+   "nom": "Chute de la Ville",
+   "clan": null
+  },
+  {
+   "id": 1263,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Procession des Pendus",
+   "d": "G",
+   "nom": "Procession des Pendus",
+   "clan": null
+  },
+  {
+   "id": 1265,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "La Colline s’ouvre",
+   "d": "S",
+   "nom": "Colline Éventrée",
+   "clan": null
+  },
+  {
+   "id": 1266,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Les Neuf Coups de la Cloche",
+   "d": "C",
+   "nom": "Glas Gravebell",
+   "clan": "Gravebell"
+  },
+  {
+   "id": 3409,
+   "type": "A",
+   "cout": 7,
+   "race": "Squelettes",
+   "avant": "Rappel de l'ossuaire",
+   "d": "G",
+   "nom": "Rappel de l’ossuaire",
+   "clan": null
+  },
+  {
+   "id": 1268,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Banquet des Vaincus",
+   "d": "G",
+   "nom": "Banquet des Vaincus",
+   "clan": null
+  },
+  {
+   "id": 1267,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "La Terre vomit ses Morts",
+   "d": "S",
+   "nom": "Éruption de Cadavres",
+   "clan": null
+  },
+  {
+   "id": 1270,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "La Marche ne s’arrête jamais",
+   "d": "S",
+   "nom": "Marche sans Fin",
+   "clan": null
+  },
+  {
+   "id": 1269,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Le Royaume des Fosses",
+   "d": "S",
+   "nom": "Ouverture des Fosses",
+   "clan": null
+  },
+  {
+   "id": 1271,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "Le Dernier Rang se lève",
+   "d": "S",
+   "nom": "Dernière Levée",
+   "clan": null
+  },
+  {
+   "id": 1272,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "Silence sur le Monde",
+   "d": "S",
+   "nom": "Silence de Mort",
+   "clan": null
+  }
+ ],
+ "illustrations": 2
+}

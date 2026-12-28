@@ -1,0 +1,976 @@
+{
+ "faction": "Les Défenseurs d'Ivoire",
+ "alliance": "EmpireDuMilieu",
+ "clans": [
+  {
+   "nom": "Airavarman",
+   "couleur": "La maison royale : souverains, protecteurs de la cour et grands officiers du trône."
+  },
+  {
+   "nom": "Gajendra",
+   "couleur": "Les éléphants de guerre, leurs cornacs et les rois qui les montent."
+  },
+  {
+   "nom": "Vajrapura",
+   "couleur": "Les troupes de choc, dures comme le diamant : champions, lutteurs, sapeurs et vétérans."
+  },
+  {
+   "nom": "Damrei",
+   "couleur": "Le petit peuple des quais et des routes : porteurs, marchands, gardiens de quartier et bêtes de trait."
+  },
+  {
+   "nom": "Neakta",
+   "couleur": "Les nâgas des bassins : gardiennes, guerriers et noblesse des eaux."
+  },
+  {
+   "nom": "Mahendra",
+   "couleur": "Le clergé de la montagne sacrée : officiants, moines et oracles."
+  },
+  {
+   "nom": "Dantapura",
+   "couleur": "Les gardiens de la relique d’ivoire : médecins, soigneuses et veilleurs des morts."
+  },
+  {
+   "nom": "Lohapura",
+   "couleur": "La cité du fer : porteurs de boucliers, armures lourdes et leur commandement."
+  },
+  {
+   "nom": "Prasat",
+   "couleur": "Les temples-tours : bâtisseurs, gardes du sanctuaire et statues animées."
+  },
+  {
+   "nom": "Kampheng",
+   "couleur": "L’armée des remparts et des digues : guetteurs, lanciers, archères et capitaines."
+  }
+ ],
+ "cartes": [
+  {
+   "id": 2317,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Apprentie des Rites",
+   "d": "G",
+   "nom": "Apprentie des Rites",
+   "clan": "Mahendra"
+  },
+  {
+   "id": 2318,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Écuyer des Portes",
+   "d": "C",
+   "nom": "Écuyer Lohapura",
+   "clan": "Lohapura"
+  },
+  {
+   "id": 3565,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Gardien de ruelle",
+   "d": "G",
+   "nom": "Gardien de ruelle",
+   "clan": "Damrei"
+  },
+  {
+   "id": 2316,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Guetteur des Chaussées",
+   "d": "C",
+   "nom": "Guetteur Kampheng",
+   "clan": "Kampheng"
+  },
+  {
+   "id": 2319,
+   "type": "U",
+   "cout": 1,
+   "race": "Nagas",
+   "avant": "Nâga des Vasques",
+   "d": "S",
+   "nom": "Jeune Nâga",
+   "clan": "Neakta"
+  },
+  {
+   "id": 2315,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Porteuse d’Eau du Temple",
+   "d": "S",
+   "nom": "Porteuse d’Eau",
+   "clan": "Damrei"
+  },
+  {
+   "id": 2314,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Recrue des Digues",
+   "d": "C",
+   "nom": "Recrue Kampheng",
+   "clan": "Kampheng"
+  },
+  {
+   "id": 3711,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Brocanteuse des quais",
+   "d": "G",
+   "nom": "Brocanteuse des quais",
+   "clan": "Damrei"
+  },
+  {
+   "id": 2327,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Cornac Novice",
+   "d": "G",
+   "nom": "Cornac Novice",
+   "clan": "Gajendra"
+  },
+  {
+   "id": 2328,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Éléphanteau des Bassins",
+   "d": "S",
+   "nom": "Éléphanteau Royal",
+   "clan": "Gajendra"
+  },
+  {
+   "id": 2324,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Garde de la Première Porte",
+   "d": "C",
+   "nom": "Garde Prasat",
+   "clan": "Prasat"
+  },
+  {
+   "id": 2325,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Lancier des Eaux Hautes",
+   "d": "C",
+   "nom": "Lancier Kampheng",
+   "clan": "Kampheng"
+  },
+  {
+   "id": 2329,
+   "type": "U",
+   "cout": 2,
+   "race": "Nagas",
+   "avant": "Novice aux Écailles Claires",
+   "d": "C",
+   "nom": "Novice Neakta",
+   "clan": "Neakta"
+  },
+  {
+   "id": 2326,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Soigneuse du Lotus Blanc",
+   "d": "C",
+   "nom": "Soigneuse Dantapura",
+   "clan": "Dantapura"
+  },
+  {
+   "id": 3712,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Veilleur endeuillé du bassin",
+   "d": "C",
+   "nom": "Veilleur Dantapura",
+   "clan": "Dantapura"
+  },
+  {
+   "id": 2335,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Archère des Galeries",
+   "d": "C",
+   "nom": "Archère Kampheng",
+   "clan": "Kampheng"
+  },
+  {
+   "id": 2334,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Capitaine des Digues",
+   "d": "C",
+   "nom": "Capitaine Kampheng",
+   "clan": "Kampheng"
+  },
+  {
+   "id": 3566,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Confrérie des Porteurs de Cendre",
+   "d": "S",
+   "nom": "Porteurs de Cendre",
+   "clan": "Dantapura"
+  },
+  {
+   "id": 2338,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Éléphant des Digues",
+   "d": "S",
+   "nom": "Éléphant de Trait",
+   "clan": "Damrei"
+  },
+  {
+   "id": 2339,
+   "type": "U",
+   "cout": 3,
+   "race": "Nagas",
+   "avant": "Gardienne du Voile Jade",
+   "d": "C",
+   "nom": "Gardienne Neakta",
+   "clan": "Neakta"
+  },
+  {
+   "id": 2336,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Médecin des Eaux Claires",
+   "d": "C",
+   "nom": "Médecin Dantapura",
+   "clan": "Dantapura"
+  },
+  {
+   "id": 3567,
+   "type": "U",
+   "cout": 3,
+   "race": "Nagas",
+   "avant": "Moine nāga repentant",
+   "d": "G",
+   "nom": "Moine nāga repentant",
+   "clan": "Mahendra"
+  },
+  {
+   "id": 2337,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Porte-Étendard des Chaussées",
+   "d": "C",
+   "nom": "Porte-Étendard Vajrapura",
+   "clan": "Vajrapura"
+  },
+  {
+   "id": 2349,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Lion du Seuil Éternel",
+   "d": "S",
+   "nom": "Lion Gardien",
+   "clan": "Prasat"
+  },
+  {
+   "id": 2345,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Maîtresse des Rites de Pluie",
+   "d": "C",
+   "nom": "Prêtresse Mahendra",
+   "clan": "Mahendra"
+  },
+  {
+   "id": 2348,
+   "type": "U",
+   "cout": 4,
+   "race": "Nagas",
+   "avant": "Nâga des Anneaux Scellés",
+   "d": "S",
+   "nom": "Nâga Constricteur",
+   "clan": "Neakta"
+  },
+  {
+   "id": 2347,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Porte-Boucliers du Roi",
+   "d": "S",
+   "nom": "Éléphant Porte-Boucliers",
+   "clan": "Lohapura",
+   "avant_illustration": "Porte-Bouclier Lohapura"
+  },
+  {
+   "id": 2344,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Protecteur de la Cour Intérieure",
+   "d": "C",
+   "nom": "Protecteur Airavarman",
+   "clan": "Airavarman"
+  },
+  {
+   "id": 2346,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Vétéran de la Chaussée Rouge",
+   "d": "C",
+   "nom": "Vétéran Vajrapura",
+   "clan": "Vajrapura"
+  },
+  {
+   "id": 27,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "War Elephant",
+   "d": "S",
+   "nom": "Éléphant de Guerre",
+   "clan": "Gajendra"
+  },
+  {
+   "id": 2357,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Briseur des Palissades",
+   "d": "S",
+   "nom": "Éléphant de Siège",
+   "clan": "Vajrapura",
+   "avant_illustration": "Sapeur Vajrapura"
+  },
+  {
+   "id": 2356,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Champion de la Digue Brisée",
+   "d": "C",
+   "nom": "Champion Vajrapura",
+   "clan": "Vajrapura"
+  },
+  {
+   "id": 2354,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Commandante des Boucliers Blancs",
+   "d": "C",
+   "nom": "Commandante Lohapura",
+   "clan": "Lohapura"
+  },
+  {
+   "id": 2355,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Grand Médecin des Bassins",
+   "d": "C",
+   "nom": "Grand Médecin Dantapura",
+   "clan": "Dantapura"
+  },
+  {
+   "id": 2359,
+   "type": "U",
+   "cout": 5,
+   "race": "Nagas",
+   "avant": "Héritière de la Première Source",
+   "d": "C",
+   "nom": "Héritière Neakta",
+   "clan": "Neakta",
+   "avant_illustration": "Magicienne Neakta"
+  },
+  {
+   "id": 2358,
+   "type": "U",
+   "cout": 5,
+   "race": "Nagas",
+   "avant": "Oracle du Palais Englouti",
+   "d": "C",
+   "nom": "Oracle Mahendra",
+   "clan": "Mahendra"
+  },
+  {
+   "id": 2367,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Bastion aux Défenses de Bronze",
+   "d": "S",
+   "nom": "Bastion de Bronze",
+   "clan": "Lohapura"
+  },
+  {
+   "id": 2369,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Colosse de la Porte Oubliée",
+   "d": "S",
+   "nom": "Colosse de Grès",
+   "clan": "Prasat"
+  },
+  {
+   "id": 558,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Éléphant de Guerre Cuirassé",
+   "d": "S",
+   "nom": "Éléphant Cuirassé",
+   "clan": "Gajendra"
+  },
+  {
+   "id": 2365,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Gardienne du Sang Royal",
+   "d": "C",
+   "nom": "Gardienne Airavarman",
+   "clan": "Airavarman"
+  },
+  {
+   "id": 2364,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Général des Longues Chaussées",
+   "d": "C",
+   "nom": "Général Vajrapura",
+   "clan": "Vajrapura"
+  },
+  {
+   "id": 2366,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Grand Officiant du Lotus",
+   "d": "C",
+   "nom": "Grand Officiant Mahendra",
+   "clan": "Mahendra"
+  },
+  {
+   "id": 2368,
+   "type": "U",
+   "cout": 6,
+   "race": "Nagas",
+   "avant": "Sentinelle des Eaux Noires",
+   "d": "C",
+   "nom": "Sentinelle Neakta",
+   "clan": "Neakta"
+  },
+  {
+   "id": 2376,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Champion des Mille Impacts",
+   "d": "C",
+   "nom": "Grand Champion Vajrapura",
+   "clan": "Vajrapura",
+   "avant_illustration": "Maître-lutteur Vajrapura"
+  },
+  {
+   "id": 2375,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Maître des Sept Bassins",
+   "d": "C",
+   "nom": "Intendant-Prêtre Prasat",
+   "clan": "Prasat",
+   "avant_illustration": "Maître-bâtisseur Prasat"
+  },
+  {
+   "id": 2374,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Maréchale des Portes d’Ivoire",
+   "d": "C",
+   "nom": "Maréchale Kampheng",
+   "clan": "Kampheng"
+  },
+  {
+   "id": 2377,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Tour Vivante du Roi",
+   "d": "S",
+   "nom": "Tour Vivante",
+   "clan": "Prasat"
+  },
+  {
+   "id": 2381,
+   "type": "U",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Gardien du Dernier Héritier",
+   "d": "C",
+   "nom": "Grand Gardien Airavarman",
+   "clan": "Airavarman",
+   "avant_illustration": "Connétable Airavarman"
+  },
+  {
+   "id": 2382,
+   "type": "U",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Matriarche des Longues Pluies",
+   "d": "C",
+   "nom": "Matriarche Damrei",
+   "clan": "Damrei"
+  },
+  {
+   "id": 2383,
+   "type": "U",
+   "cout": 8,
+   "race": "Nagas",
+   "avant": "Princesse du Serment Englouti",
+   "d": "C",
+   "nom": "Princesse Neakta",
+   "clan": "Neakta"
+  },
+  {
+   "id": 2380,
+   "type": "U",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Souveraine du Lotus Blanc",
+   "d": "C",
+   "nom": "Souveraine Airavarman",
+   "clan": "Airavarman"
+  },
+  {
+   "id": 2389,
+   "type": "U",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Colosse aux Quatre Visages",
+   "d": "S",
+   "nom": "Géant de Pierre",
+   "clan": "Prasat"
+  },
+  {
+   "id": 2387,
+   "type": "U",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Grande Stratège des Neuf Portes",
+   "d": "C",
+   "nom": "Grande Stratège Lohapura",
+   "clan": "Lohapura"
+  },
+  {
+   "id": 2388,
+   "type": "U",
+   "cout": 9,
+   "race": "Nagas",
+   "avant": "Oracle des Couronnes Submergées",
+   "d": "C",
+   "nom": "Grand Oracle Mahendra",
+   "clan": "Mahendra"
+  },
+  {
+   "id": 2386,
+   "type": "U",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Roi des Chaussées Éternelles",
+   "d": "S",
+   "nom": "Roi Bâtisseur",
+   "clan": "Airavarman"
+  },
+  {
+   "id": 2394,
+   "type": "U",
+   "cout": 10,
+   "race": "Humains",
+   "avant": "Mahakorn, Montagne d’Ivoire",
+   "d": "S",
+   "nom": "Titan d’Ivoire",
+   "clan": "Gajendra"
+  },
+  {
+   "id": 2395,
+   "type": "U",
+   "cout": 10,
+   "race": "Nagas",
+   "avant": "Sovannéa, Mère des Premières Eaux",
+   "d": "S",
+   "nom": "Mère des Nâgas",
+   "clan": "Neakta"
+  },
+  {
+   "id": 2392,
+   "type": "U",
+   "cout": 10,
+   "race": "Humains",
+   "avant": "Suryan, Roi sous le Lotus",
+   "d": "C",
+   "nom": "Roi-Guerrier Gajendra",
+   "clan": "Gajendra"
+  },
+  {
+   "id": 2393,
+   "type": "U",
+   "cout": 10,
+   "race": "Humains",
+   "avant": "Vannara, Dernière Muraille",
+   "d": "C",
+   "nom": "Protectrice Lohapura",
+   "clan": "Lohapura",
+   "avant_illustration": "Grand Protecteur Lohapura"
+  },
+  {
+   "id": 2322,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Eau des Premières Pluies",
+   "d": "S",
+   "nom": "Première Pluie",
+   "clan": null
+  },
+  {
+   "id": 2320,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Épreuve du Bouclier",
+   "d": "G",
+   "nom": "Épreuve du Bouclier",
+   "clan": null
+  },
+  {
+   "id": 2323,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Tenir la Digue",
+   "d": "G",
+   "nom": "Tenir la Digue",
+   "clan": null
+  },
+  {
+   "id": 2321,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Voile du Bassin",
+   "d": "S",
+   "nom": "Voile de Brume",
+   "clan": null
+  },
+  {
+   "id": 2331,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Courant Entravant",
+   "d": "G",
+   "nom": "Courant Entravant",
+   "clan": null
+  },
+  {
+   "id": 2332,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Discipline sous les Coups",
+   "d": "C",
+   "nom": "Discipline Lohapura",
+   "clan": "Lohapura"
+  },
+  {
+   "id": 2333,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Lecture des Reflets",
+   "d": "G",
+   "nom": "Lecture des Reflets",
+   "clan": null
+  },
+  {
+   "id": 2330,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Serment du Protecteur",
+   "d": "G",
+   "nom": "Serment du Protecteur",
+   "clan": null
+  },
+  {
+   "id": 2341,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Marche des Défenses",
+   "d": "S",
+   "nom": "Charge des Éléphants",
+   "clan": null
+  },
+  {
+   "id": 2343,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Pacte sous les Lotus",
+   "d": "S",
+   "nom": "Pacte du Lotus",
+   "clan": null
+  },
+  {
+   "id": 2340,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Retour aux Bassins",
+   "d": "G",
+   "nom": "Retour aux Bassins",
+   "clan": null
+  },
+  {
+   "id": 2342,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Riposte des Remparts",
+   "d": "C",
+   "nom": "Riposte Kampheng",
+   "clan": "Kampheng"
+  },
+  {
+   "id": 2352,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Crue des Escaliers Sacrés",
+   "d": "S",
+   "nom": "Crue du Temple",
+   "clan": null
+  },
+  {
+   "id": 2353,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Élan des Colosses",
+   "d": "G",
+   "nom": "Élan des Colosses",
+   "clan": null
+  },
+  {
+   "id": 2350,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Épreuve des Sept Portes",
+   "d": "S",
+   "nom": "Épreuve des Portes",
+   "clan": null
+  },
+  {
+   "id": 2351,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Manteau de Mucilinda",
+   "d": "S",
+   "nom": "Manteau d’Écailles",
+   "clan": null
+  },
+  {
+   "id": 2360,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "La Ligne se Referme",
+   "d": "G",
+   "nom": "La Ligne se Referme",
+   "clan": null
+  },
+  {
+   "id": 2361,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Les Eaux se Souviennent",
+   "d": "S",
+   "nom": "Mémoire des Eaux",
+   "clan": null
+  },
+  {
+   "id": 2363,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Révélation sous la Pluie",
+   "d": "C",
+   "nom": "Révélation Mahendra",
+   "clan": "Mahendra"
+  },
+  {
+   "id": 2362,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Sentence des Lions de Pierre",
+   "d": "S",
+   "nom": "Sentence des Lions",
+   "clan": null
+  },
+  {
+   "id": 2373,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Alliance des Deux Couronnes",
+   "d": "S",
+   "nom": "Alliance des Couronnes",
+   "clan": null
+  },
+  {
+   "id": 2370,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Charge de la Chaussée Royale",
+   "d": "S",
+   "nom": "Charge Royale",
+   "clan": null
+  },
+  {
+   "id": 2371,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Déluge des Bassins Sacrés",
+   "d": "S",
+   "nom": "Déluge Sacré",
+   "clan": null
+  },
+  {
+   "id": 2372,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Le Royaume tient Encore",
+   "d": "S",
+   "nom": "Dernier Rempart",
+   "clan": null
+  },
+  {
+   "id": 2379,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "La Source Refuse le Sang",
+   "d": "S",
+   "nom": "Source Purificatrice",
+   "clan": null
+  },
+  {
+   "id": 2378,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Les Portes s’Éveillent",
+   "d": "S",
+   "nom": "Réveil des Portes",
+   "clan": null
+  },
+  {
+   "id": 3570,
+   "type": "A",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Rideau des Six Eaux",
+   "d": "S",
+   "nom": "Rideau d’Eau",
+   "clan": null
+  },
+  {
+   "id": 2384,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Jugement des Eaux Anciennes",
+   "d": "S",
+   "nom": "Jugement des Eaux",
+   "clan": null
+  },
+  {
+   "id": 2385,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Le Serment des Survivants",
+   "d": "S",
+   "nom": "Serment des Survivants",
+   "clan": null
+  },
+  {
+   "id": 2391,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Déluge des Sept Couronnes",
+   "d": "S",
+   "nom": "Grand Déluge",
+   "clan": null
+  },
+  {
+   "id": 2390,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Le Temple Marche à la Guerre",
+   "d": "S",
+   "nom": "Temple en Marche",
+   "clan": null
+  },
+  {
+   "id": 2396,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "L’Aube des Défenseurs",
+   "d": "S",
+   "nom": "Aube des Défenseurs",
+   "clan": null
+  },
+  {
+   "id": 2397,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "Le Pacte des Premières Eaux",
+   "d": "C",
+   "nom": "Pacte Neakta",
+   "clan": "Neakta"
+  }
+ ],
+ "illustrations": 7
+}

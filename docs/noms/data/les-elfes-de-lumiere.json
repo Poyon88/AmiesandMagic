@@ -1,0 +1,1111 @@
+{
+ "faction": "Les Elfes de Lumière",
+ "alliance": "Elfes",
+ "clans": [
+  {
+   "nom": "Starhallow",
+   "couleur": "Les oracles, voyantes et gardiennes des sanctuaires stellaires."
+  },
+  {
+   "nom": "Silverlore",
+   "couleur": "Les archivistes, érudits et archimages des grandes bibliothèques."
+  },
+  {
+   "nom": "Skysonnet",
+   "couleur": "Les chevaucheurs du ciel, hérauts chanteurs, maîtres des vents et dragons."
+  },
+  {
+   "nom": "Astermere",
+   "couleur": "Les marins de la flotte blanche, cartographes, astronomes et bretteurs d’abordage."
+  },
+  {
+   "nom": "Dawnglass",
+   "couleur": "Les messagers et pèlerins de l’aube, gardiens du culte des phénix."
+  },
+  {
+   "nom": "Truegleam",
+   "couleur": "Les archers, tireurs d’élite et gardes des frontières."
+  },
+  {
+   "nom": "Prismward",
+   "couleur": "Les mages de protection et les défenseurs aux boucliers enchantés."
+  },
+  {
+   "nom": "Goldenspire",
+   "couleur": "La cour royale, sa noblesse, ses duellistes et la garde du trône."
+  },
+  {
+   "nom": "Moonscribe",
+   "couleur": "Les scribes de runes, druidesses et veilleurs des cultes de la lune."
+  },
+  {
+   "nom": "Dawncrest",
+   "couleur": "Les lanciers, cavaliers et officiers de l’armée de ligne."
+  }
+ ],
+ "cartes": [
+  {
+   "id": 960,
+   "type": "U",
+   "cout": 1,
+   "race": "Elfes",
+   "avant": "Apprentie Cartographe Céleste",
+   "d": "C",
+   "nom": "Apprentie Astermere",
+   "clan": "Astermere"
+  },
+  {
+   "id": 964,
+   "type": "U",
+   "cout": 1,
+   "race": "Elfes",
+   "avant": "Archère des Balcons Blancs",
+   "d": "C",
+   "nom": "Archère Truegleam",
+   "clan": "Truegleam"
+  },
+  {
+   "id": 963,
+   "type": "U",
+   "cout": 1,
+   "race": "Elfes",
+   "avant": "Disciple des Runes Solaires",
+   "d": "C",
+   "nom": "Disciple Moonscribe",
+   "clan": "Moonscribe"
+  },
+  {
+   "id": 6,
+   "type": "U",
+   "cout": 1,
+   "race": "Elfes",
+   "avant": "Holy Squire",
+   "d": "C",
+   "nom": "Écuyer Dawncrest",
+   "clan": "Dawncrest"
+  },
+  {
+   "id": 37,
+   "type": "U",
+   "cout": 1,
+   "race": "Elfes",
+   "avant": "Maître-Lame Évanescent",
+   "d": "C",
+   "nom": "Bretteur Astermere",
+   "clan": "Astermere"
+  },
+  {
+   "id": 962,
+   "type": "U",
+   "cout": 1,
+   "race": "Elfes",
+   "avant": "Messagère des Premières Lueurs",
+   "d": "C",
+   "nom": "Messagère Dawnglass",
+   "clan": "Dawnglass"
+  },
+  {
+   "id": 965,
+   "type": "U",
+   "cout": 1,
+   "race": "Elfes",
+   "avant": "Veilleuse du Sanctuaire Lunaire",
+   "d": "C",
+   "nom": "Veilleuse Moonscribe",
+   "clan": "Moonscribe"
+  },
+  {
+   "id": 112,
+   "type": "U",
+   "cout": 2,
+   "race": "Elfes",
+   "avant": "Archer royaux",
+   "d": "C",
+   "nom": "Archers Truegleam",
+   "clan": "Truegleam",
+   "avant_illustration": "Archer Royal"
+  },
+  {
+   "id": 971,
+   "type": "U",
+   "cout": 2,
+   "race": "Elfes",
+   "avant": "Archiviste des Sortilèges Oubliés",
+   "d": "C",
+   "nom": "Archiviste Silverlore",
+   "clan": "Silverlore"
+  },
+  {
+   "id": 970,
+   "type": "U",
+   "cout": 2,
+   "race": "Elfes",
+   "avant": "Cavalière des Routes Hautes",
+   "d": "C",
+   "nom": "Cavalière Dawncrest",
+   "clan": "Dawncrest"
+  },
+  {
+   "id": 139,
+   "type": "U",
+   "cout": 2,
+   "race": "Elfes",
+   "avant": "Garde-Lame",
+   "d": "G",
+   "nom": "Garde-Lame",
+   "clan": "Prismward"
+  },
+  {
+   "id": 3395,
+   "type": "U",
+   "cout": 2,
+   "race": "Elfes",
+   "avant": "Héraut du Cantique",
+   "d": "C",
+   "nom": "Héraut Skysonnet",
+   "clan": "Skysonnet"
+  },
+  {
+   "id": 967,
+   "type": "U",
+   "cout": 2,
+   "race": "Elfes",
+   "avant": "Oracle des Astres Proches",
+   "d": "C",
+   "nom": "Oracle Starhallow",
+   "clan": "Starhallow"
+  },
+  {
+   "id": 968,
+   "type": "U",
+   "cout": 2,
+   "race": "Elfes",
+   "avant": "Tireuse de la Flèche Stellaire",
+   "d": "C",
+   "nom": "Tireuse Truegleam",
+   "clan": "Truegleam"
+  },
+  {
+   "id": 969,
+   "type": "U",
+   "cout": 2,
+   "race": "Elfes",
+   "avant": "Tisseur de Barrières",
+   "d": "G",
+   "nom": "Tisseur de Barrières",
+   "clan": "Prismward"
+  },
+  {
+   "id": 972,
+   "type": "U",
+   "cout": 3,
+   "race": "Elfes",
+   "avant": "Capitaine des Lances Blanches",
+   "d": "C",
+   "nom": "Capitaine Dawncrest",
+   "clan": "Dawncrest"
+  },
+  {
+   "id": 974,
+   "type": "U",
+   "cout": 3,
+   "race": "Elfes",
+   "avant": "Chevaucheuse du Grand Aigle",
+   "d": "C",
+   "nom": "Chevaucheuse Skysonnet",
+   "clan": "Skysonnet"
+  },
+  {
+   "id": 975,
+   "type": "U",
+   "cout": 3,
+   "race": "Elfes",
+   "avant": "Duelliste de la Cour Solaire",
+   "d": "C",
+   "nom": "Duelliste Goldenspire",
+   "clan": "Goldenspire"
+  },
+  {
+   "id": 977,
+   "type": "U",
+   "cout": 3,
+   "race": "Elfes",
+   "avant": "Lame de Résonance",
+   "d": "C",
+   "nom": "Escrimeuse Prismward",
+   "clan": "Prismward"
+  },
+  {
+   "id": 973,
+   "type": "U",
+   "cout": 3,
+   "race": "Elfes",
+   "avant": "Mage de l’Égide Azurée",
+   "d": "C",
+   "nom": "Mage Prismward",
+   "clan": "Prismward"
+  },
+  {
+   "id": 3396,
+   "type": "U",
+   "cout": 3,
+   "race": "Elfes",
+   "avant": "Pèlerins du Chemin de Voile",
+   "d": "C",
+   "nom": "Pèlerins Dawnglass",
+   "clan": "Dawnglass"
+  },
+  {
+   "id": 961,
+   "type": "U",
+   "cout": 3,
+   "race": "Elfes",
+   "avant": "Recrue des Portes d’Ivoire",
+   "d": "C",
+   "nom": "Recrue Goldenspire",
+   "clan": "Goldenspire"
+  },
+  {
+   "id": 976,
+   "type": "U",
+   "cout": 3,
+   "race": "Elfes",
+   "avant": "Voyante des Quatre Horizons",
+   "d": "C",
+   "nom": "Voyante Starhallow",
+   "clan": "Starhallow"
+  },
+  {
+   "id": 980,
+   "type": "U",
+   "cout": 4,
+   "race": "Elfes",
+   "avant": "Amirale de la Flotte Blanche",
+   "d": "C",
+   "nom": "Amirale Astermere",
+   "clan": "Astermere"
+  },
+  {
+   "id": 981,
+   "type": "U",
+   "cout": 4,
+   "race": "Elfes",
+   "avant": "Aspirant Prince-Dragon",
+   "d": "G",
+   "nom": "Aspirant Prince-Dragon",
+   "clan": "Skysonnet"
+  },
+  {
+   "id": 979,
+   "type": "U",
+   "cout": 4,
+   "race": "Elfes",
+   "avant": "Astromancienne de la Tour Zénithale",
+   "d": "C",
+   "nom": "Astromancienne Starhallow",
+   "clan": "Starhallow"
+  },
+  {
+   "id": 2275,
+   "type": "U",
+   "cout": 4,
+   "race": "Dragons",
+   "avant": "Jeune Dragon Céleste",
+   "d": "G",
+   "nom": "Jeune Dragon Céleste",
+   "clan": "Skysonnet"
+  },
+  {
+   "id": 966,
+   "type": "U",
+   "cout": 4,
+   "race": "Elfes",
+   "avant": "Lancier de la Cohorte d’Azur",
+   "d": "C",
+   "nom": "Lancier Dawncrest",
+   "clan": "Dawncrest"
+  },
+  {
+   "id": 983,
+   "type": "U",
+   "cout": 4,
+   "race": "Elfes",
+   "avant": "Maître-Archer des Flèches d’Aube",
+   "d": "C",
+   "nom": "Maître-Archer Truegleam",
+   "clan": "Truegleam"
+  },
+  {
+   "id": 982,
+   "type": "U",
+   "cout": 4,
+   "race": "Elfes",
+   "avant": "Oisillon du Phénix Blanc",
+   "d": "S",
+   "nom": "Oisillon de Phénix",
+   "clan": "Dawnglass"
+  },
+  {
+   "id": 978,
+   "type": "U",
+   "cout": 4,
+   "race": "Elfes",
+   "avant": "Sentinelle du Rempart Solaire",
+   "d": "C",
+   "nom": "Sentinelle Prismward",
+   "clan": "Prismward"
+  },
+  {
+   "id": 984,
+   "type": "U",
+   "cout": 5,
+   "race": "Elfes",
+   "avant": "Archimage des Sept Cercles",
+   "d": "C",
+   "nom": "Archimage Silverlore",
+   "clan": "Silverlore"
+  },
+  {
+   "id": 199,
+   "type": "U",
+   "cout": 5,
+   "race": "Elfes",
+   "avant": "Druidesse Elfique",
+   "d": "G",
+   "nom": "Druidesse Elfique",
+   "clan": "Moonscribe"
+  },
+  {
+   "id": 987,
+   "type": "U",
+   "cout": 5,
+   "race": "Elfes",
+   "avant": "Grande Oracle des Destins Croisés",
+   "d": "C",
+   "nom": "Grande Oracle Starhallow",
+   "clan": "Starhallow"
+  },
+  {
+   "id": 985,
+   "type": "U",
+   "cout": 5,
+   "race": "Esprits",
+   "avant": "Lion du Soleil Éternel",
+   "d": "S",
+   "nom": "Lion Solaire",
+   "clan": "Dawncrest"
+  },
+  {
+   "id": 36,
+   "type": "U",
+   "cout": 5,
+   "race": "Elfes",
+   "avant": "Mage de bataille",
+   "d": "G",
+   "nom": "Mage de bataille",
+   "clan": "Silverlore"
+  },
+  {
+   "id": 988,
+   "type": "U",
+   "cout": 5,
+   "race": "Phoenix",
+   "avant": "Phénix de l’Aube Immémoriale",
+   "d": "S",
+   "nom": "Phénix de l’Aube",
+   "clan": "Dawnglass"
+  },
+  {
+   "id": 995,
+   "type": "U",
+   "cout": 6,
+   "race": "Elfes",
+   "avant": "Commandante du Premier Royaume",
+   "d": "C",
+   "nom": "Commandante Goldenspire",
+   "clan": "Goldenspire"
+  },
+  {
+   "id": 989,
+   "type": "U",
+   "cout": 6,
+   "race": "Elfes",
+   "avant": "Gardienne de la Porte Stellaire",
+   "d": "C",
+   "nom": "Gardienne Starhallow",
+   "clan": "Starhallow"
+  },
+  {
+   "id": 992,
+   "type": "U",
+   "cout": 6,
+   "race": "Elfes",
+   "avant": "Grande Sentinelle des Mille Marches",
+   "d": "C",
+   "nom": "Sentinelle Truegleam",
+   "clan": "Truegleam",
+   "avant_illustration": "Garde-frontière Truegleam"
+  },
+  {
+   "id": 993,
+   "type": "U",
+   "cout": 6,
+   "race": "Elfes",
+   "avant": "Hiérophante de la Mémoire Éternelle",
+   "d": "C",
+   "nom": "Hiérophante Moonscribe",
+   "clan": "Moonscribe"
+  },
+  {
+   "id": 990,
+   "type": "U",
+   "cout": 6,
+   "race": "Elfes",
+   "avant": "Maître des Sept Vents",
+   "d": "C",
+   "nom": "Aéromancien Skysonnet",
+   "clan": "Skysonnet"
+  },
+  {
+   "id": 994,
+   "type": "U",
+   "cout": 6,
+   "race": "Phoenix",
+   "avant": "Phénix du Dernier Crépuscule",
+   "d": "S",
+   "nom": "Phénix du Crépuscule",
+   "clan": "Moonscribe"
+  },
+  {
+   "id": 986,
+   "type": "U",
+   "cout": 6,
+   "race": "Elfes",
+   "avant": "Prince des Cohortes Blanches",
+   "d": "C",
+   "nom": "Prince Dawncrest",
+   "clan": "Dawncrest"
+  },
+  {
+   "id": 2281,
+   "type": "U",
+   "cout": 7,
+   "race": "Elfes",
+   "avant": "Astromancienne des Sept Voiles",
+   "d": "C",
+   "nom": "Grande Astronome Astermere",
+   "clan": "Astermere"
+  },
+  {
+   "id": 2279,
+   "type": "U",
+   "cout": 7,
+   "race": "Dragons",
+   "avant": "Jeune Dragon de l’Aube",
+   "d": "S",
+   "nom": "Dragon de l’Aube",
+   "clan": "Skysonnet"
+  },
+  {
+   "id": 3397,
+   "type": "U",
+   "cout": 7,
+   "race": "Elfes",
+   "avant": "Maîtresse du Gnomon",
+   "d": "C",
+   "nom": "Maîtresse Silverlore",
+   "clan": "Silverlore"
+  },
+  {
+   "id": 2280,
+   "type": "U",
+   "cout": 7,
+   "race": "Elfes",
+   "avant": "Vigile du Trône solaire",
+   "d": "S",
+   "nom": "Vigile du Trône",
+   "clan": "Goldenspire"
+  },
+  {
+   "id": 2285,
+   "type": "U",
+   "cout": 8,
+   "race": "Elfes",
+   "avant": "Archimage des Sept Sphères",
+   "d": "C",
+   "nom": "Grand Archimage Silverlore",
+   "clan": "Silverlore"
+  },
+  {
+   "id": 2284,
+   "type": "U",
+   "cout": 8,
+   "race": "Phoenix",
+   "avant": "Phénix blanc de l’Aube",
+   "d": "S",
+   "nom": "Phénix Blanc",
+   "clan": "Dawnglass"
+  },
+  {
+   "id": 2286,
+   "type": "U",
+   "cout": 8,
+   "race": "Elfes",
+   "avant": "Prince des Lances d’Ivoire",
+   "d": "C",
+   "nom": "Prince Goldenspire",
+   "clan": "Goldenspire"
+  },
+  {
+   "id": 991,
+   "type": "U",
+   "cout": 8,
+   "race": "Elfes",
+   "avant": "Prince-Dragon du Zénith",
+   "d": "C",
+   "nom": "Prince-Dragon Skysonnet",
+   "clan": "Skysonnet"
+  },
+  {
+   "id": 2291,
+   "type": "U",
+   "cout": 9,
+   "race": "Elfes",
+   "avant": "Champion des Mille Tours",
+   "d": "C",
+   "nom": "Champion Prismward",
+   "clan": "Prismward"
+  },
+  {
+   "id": 2289,
+   "type": "U",
+   "cout": 9,
+   "race": "Dragons",
+   "avant": "Dragon impérial d’Azur",
+   "d": "S",
+   "nom": "Dragon d’Azur",
+   "clan": "Astermere"
+  },
+  {
+   "id": 2290,
+   "type": "U",
+   "cout": 9,
+   "race": "Elfes",
+   "avant": "Oracle du Premier Soleil",
+   "d": "C",
+   "nom": "Haut Oracle Dawnglass",
+   "clan": "Dawnglass"
+  },
+  {
+   "id": 2294,
+   "type": "U",
+   "cout": 10,
+   "race": "Elfes",
+   "avant": "Aelyria, Reine des Mille Tours",
+   "d": "C",
+   "nom": "Reine Goldenspire",
+   "clan": "Goldenspire"
+  },
+  {
+   "id": 2295,
+   "type": "U",
+   "cout": 10,
+   "race": "Dragons",
+   "avant": "Astrael, Dragon des Constellations",
+   "d": "S",
+   "nom": "Dragon Astral",
+   "clan": "Starhallow"
+  },
+  {
+   "id": 2296,
+   "type": "U",
+   "cout": 10,
+   "race": "Phoenix",
+   "avant": "Phénix du Premier Jour",
+   "d": "S",
+   "nom": "Phénix Souverain",
+   "clan": "Dawnglass"
+  },
+  {
+   "id": 997,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Éclat du Soleil Naissant",
+   "d": "S",
+   "nom": "Éclat Solaire",
+   "clan": null
+  },
+  {
+   "id": 998,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Égide Naissante",
+   "d": "G",
+   "nom": "Égide Naissante",
+   "clan": null
+  },
+  {
+   "id": 996,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Lecture des Constellations",
+   "d": "G",
+   "nom": "Lecture des Constellations",
+   "clan": null
+  },
+  {
+   "id": 1001,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Ordre de la Première Lance",
+   "d": "C",
+   "nom": "Ordre Dawncrest",
+   "clan": "Dawncrest"
+  },
+  {
+   "id": 999,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Préincantation Runique",
+   "d": "S",
+   "nom": "Incantation Runique",
+   "clan": null
+  },
+  {
+   "id": 1000,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Souvenir Préservé",
+   "d": "S",
+   "nom": "Souvenir Ravivé",
+   "clan": null
+  },
+  {
+   "id": 1007,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Discipline des Cohortes",
+   "d": "S",
+   "nom": "Discipline Martiale",
+   "clan": null
+  },
+  {
+   "id": 1005,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Dissipation Souveraine",
+   "d": "S",
+   "nom": "Dissipation Magique",
+   "clan": null
+  },
+  {
+   "id": 1004,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Rempart des Sept Rayons",
+   "d": "C",
+   "nom": "Rempart Prismward",
+   "clan": "Prismward"
+  },
+  {
+   "id": 1006,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Repli par les Hautes Voies",
+   "d": "S",
+   "nom": "Repli Tactique",
+   "clan": null
+  },
+  {
+   "id": 3398,
+   "type": "A",
+   "cout": 2,
+   "race": "Elfes",
+   "avant": "Souffle de la Contagion",
+   "d": "S",
+   "nom": "Souffle Contagieux",
+   "clan": null
+  },
+  {
+   "id": 1002,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Trait d’Azur",
+   "d": "G",
+   "nom": "Trait d’Azur",
+   "clan": null
+  },
+  {
+   "id": 59,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Arcane Intellect",
+   "d": "S",
+   "nom": "Savoir Arcanique",
+   "clan": null
+  },
+  {
+   "id": 1012,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Carrefour des Destins",
+   "d": "S",
+   "nom": "Croisée des Chemins",
+   "clan": null
+  },
+  {
+   "id": 1011,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Convergence Mineure",
+   "d": "G",
+   "nom": "Convergence Mineure",
+   "clan": null
+  },
+  {
+   "id": 57,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Holy Light",
+   "d": "S",
+   "nom": "Lumière Sacrée",
+   "clan": null
+  },
+  {
+   "id": 1010,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Parchemin Retrouvé",
+   "d": "G",
+   "nom": "Parchemin Retrouvé",
+   "clan": null
+  },
+  {
+   "id": 1009,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Sentence du Zénith",
+   "d": "C",
+   "nom": "Sentence Goldenspire",
+   "clan": "Goldenspire"
+  },
+  {
+   "id": 1003,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Vision aux Mille Issues",
+   "d": "S",
+   "nom": "Vision Prophétique",
+   "clan": null
+  },
+  {
+   "id": 1013,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Voile de Lune",
+   "d": "G",
+   "nom": "Voile de Lune",
+   "clan": null
+  },
+  {
+   "id": 1008,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Volée des Balcons Blancs",
+   "d": "C",
+   "nom": "Volée Truegleam",
+   "clan": "Truegleam"
+  },
+  {
+   "id": 1016,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Appel de la Cohorte d’Azur",
+   "d": "C",
+   "nom": "Ralliement Skysonnet",
+   "clan": "Skysonnet"
+  },
+  {
+   "id": 1017,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Bannissement vers les Confins",
+   "d": "S",
+   "nom": "Exil Forcé",
+   "clan": null
+  },
+  {
+   "id": 1014,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Chute des Étoiles Pâles",
+   "d": "S",
+   "nom": "Étoiles Filantes",
+   "clan": null
+  },
+  {
+   "id": 1019,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Grâce du Phénix Blanc",
+   "d": "S",
+   "nom": "Grâce du Phénix",
+   "clan": null
+  },
+  {
+   "id": 1018,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Miroir de la Haute Tour",
+   "d": "S",
+   "nom": "Miroir Magique",
+   "clan": null
+  },
+  {
+   "id": 1015,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Refus du Destin",
+   "d": "G",
+   "nom": "Refus du Destin",
+   "clan": null
+  },
+  {
+   "id": 1024,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Appel de l’Aigle Souverain",
+   "d": "S",
+   "nom": "Appel de l’Aigle",
+   "clan": null
+  },
+  {
+   "id": 1022,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Égide de la Cité Blanche",
+   "d": "S",
+   "nom": "Égide de la Cité",
+   "clan": null
+  },
+  {
+   "id": 1023,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Grand Calcul des Astromanciens",
+   "d": "C",
+   "nom": "Calcul Astermere",
+   "clan": "Astermere"
+  },
+  {
+   "id": 148,
+   "type": "A",
+   "cout": 5,
+   "race": "Elfes",
+   "avant": "Invocation Draconique",
+   "d": "G",
+   "nom": "Invocation Draconique",
+   "clan": null
+  },
+  {
+   "id": 1020,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Jugement du Soleil Éternel",
+   "d": "S",
+   "nom": "Jugement Solaire",
+   "clan": null
+  },
+  {
+   "id": 1025,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Mémoire des Siècles",
+   "d": "G",
+   "nom": "Mémoire des Siècles",
+   "clan": null
+  },
+  {
+   "id": 1021,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Pluie des Mille Flèches",
+   "d": "C",
+   "nom": "Pluie de Flèches Truegleam",
+   "clan": "Truegleam"
+  },
+  {
+   "id": 1026,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Convergence des Sept Cercles",
+   "d": "S",
+   "nom": "Convergence Arcanique",
+   "clan": null
+  },
+  {
+   "id": 1028,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Décret des Hautes Maisons",
+   "d": "S",
+   "nom": "Décret des Nobles",
+   "clan": null
+  },
+  {
+   "id": 1027,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Lance du Premier Soleil",
+   "d": "S",
+   "nom": "Lance Solaire",
+   "clan": null
+  },
+  {
+   "id": 1030,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Le Destin Était Écrit",
+   "d": "S",
+   "nom": "Destin Écrit",
+   "clan": null
+  },
+  {
+   "id": 1029,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Les Vents Renversent la Bataille",
+   "d": "S",
+   "nom": "Vents Contraires",
+   "clan": null
+  },
+  {
+   "id": 1031,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Renaissance de l’Aube Immémoriale",
+   "d": "S",
+   "nom": "Renaissance du Phénix",
+   "clan": null
+  },
+  {
+   "id": 2283,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Convergence des Astres",
+   "d": "G",
+   "nom": "Convergence des Astres",
+   "clan": null
+  },
+  {
+   "id": 2282,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Décret de la Haute Cour",
+   "d": "S",
+   "nom": "Décret Royal",
+   "clan": null
+  },
+  {
+   "id": 2288,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Ouverture du Seuil astral",
+   "d": "S",
+   "nom": "Seuil Astral",
+   "clan": null
+  },
+  {
+   "id": 2287,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Pluie d’étoiles",
+   "d": "G",
+   "nom": "Pluie d’étoiles",
+   "clan": null
+  },
+  {
+   "id": 2292,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Alignement des Neuf Étoiles",
+   "d": "C",
+   "nom": "Alignement Starhallow",
+   "clan": "Starhallow"
+  },
+  {
+   "id": 2293,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Jugement du Zénith",
+   "d": "C",
+   "nom": "Verdict Dawncrest",
+   "clan": "Dawncrest"
+  },
+  {
+   "id": 2297,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "Couronnement du Soleil",
+   "d": "G",
+   "nom": "Couronnement du Soleil",
+   "clan": null
+  },
+  {
+   "id": 2298,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "La Porte au-delà des étoiles",
+   "d": "S",
+   "nom": "Porte des Étoiles",
+   "clan": null
+  }
+ ],
+ "illustrations": 2
+}

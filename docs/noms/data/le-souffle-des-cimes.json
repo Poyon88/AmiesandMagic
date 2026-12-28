@@ -1,0 +1,1065 @@
+{
+ "faction": "Le Souffle des Cimes",
+ "alliance": "Élémentaires",
+ "clans": [
+  {
+   "nom": "Blackgale",
+   "couleur": "Les vents destructeurs : cyclones, tornades et ouragans, sous la coupe d'un seigneur maudit."
+  },
+  {
+   "nom": "Highcloud",
+   "couleur": "La cour du ciel : souverains, dignitaires et gardes du palais des nuées."
+  },
+  {
+   "nom": "Thunderwing",
+   "couleur": "Les guerriers de l'orage : combattants de mêlée et incarnations du tonnerre."
+  },
+  {
+   "nom": "Stormeye",
+   "couleur": "Les voyants : oracles, guetteurs et yeux vivants de la tempête."
+  },
+  {
+   "nom": "Skybolt",
+   "couleur": "Les tireurs et la foudre vive : frondeurs, étincelles et éclairs."
+  },
+  {
+   "nom": "Sandgust",
+   "couleur": "Les nomades des vents chauds : danseurs, conteurs, maraudeurs et esprits vagabonds."
+  },
+  {
+   "nom": "Eaglegust",
+   "couleur": "Les coureurs du ciel : messagères, éclaireurs et souffles d'altitude."
+  },
+  {
+   "nom": "Cloudharbor",
+   "couleur": "Les lettrés du port des nuages : archivistes, scribes, navigatrices et musiciennes."
+  },
+  {
+   "nom": "Galecrest",
+   "couleur": "Les défenseurs des crêtes : gardiens, piliers et colosses."
+  },
+  {
+   "nom": "Frostbreeze",
+   "couleur": "Le peuple du froid et de la brume : néphélides, givre et neige."
+  }
+ ],
+ "cartes": [
+  {
+   "id": 348,
+   "type": "U",
+   "cout": 1,
+   "race": "Élémentaire",
+   "avant": "Bourrasque Fugace",
+   "d": "G",
+   "nom": "Bourrasque Fugace",
+   "clan": "Sandgust"
+  },
+  {
+   "id": 1778,
+   "type": "U",
+   "cout": 1,
+   "race": "Élémentaire",
+   "avant": "Courant insaisissable",
+   "d": "S",
+   "nom": "Courant Vif",
+   "clan": "Eaglegust"
+  },
+  {
+   "id": 1777,
+   "type": "U",
+   "cout": 1,
+   "race": "Élémentaire",
+   "avant": "Étincelle des Cimes",
+   "d": "G",
+   "nom": "Étincelle des Cimes",
+   "clan": "Skybolt"
+  },
+  {
+   "id": 1781,
+   "type": "U",
+   "cout": 1,
+   "race": "Sylphes",
+   "avant": "Messagère des alizés",
+   "d": "C",
+   "nom": "Messagère Eaglegust",
+   "clan": "Eaglegust"
+  },
+  {
+   "id": 1776,
+   "type": "U",
+   "cout": 1,
+   "race": "Élémentaire",
+   "avant": "Murmure naissant",
+   "d": "S",
+   "nom": "Murmure de Brise",
+   "clan": "Cloudharbor"
+  },
+  {
+   "id": 1780,
+   "type": "U",
+   "cout": 1,
+   "race": "Néphélides",
+   "avant": "Néphélide de rosée",
+   "d": "G",
+   "nom": "Néphélide de rosée",
+   "clan": "Frostbreeze"
+  },
+  {
+   "id": 1779,
+   "type": "U",
+   "cout": 1,
+   "race": "Sylphes",
+   "avant": "Sylphe des premiers souffles",
+   "d": "S",
+   "nom": "Jeune Sylphe",
+   "clan": "Eaglegust"
+  },
+  {
+   "id": 230,
+   "type": "U",
+   "cout": 1,
+   "race": "Élémentaire",
+   "avant": "Zéphyr Foudroyant",
+   "d": "G",
+   "nom": "Zéphyr Foudroyant",
+   "clan": "Skybolt"
+  },
+  {
+   "id": 1784,
+   "type": "U",
+   "cout": 2,
+   "race": "Élémentaire",
+   "avant": "Esprit des vents contraires",
+   "d": "S",
+   "nom": "Esprit du Vent",
+   "clan": "Sandgust"
+  },
+  {
+   "id": 481,
+   "type": "U",
+   "cout": 2,
+   "race": "Élémentaire",
+   "avant": "Frappeur des Alizés",
+   "d": "C",
+   "nom": "Frappeur Skybolt",
+   "clan": "Skybolt",
+   "avant_illustration": "Frondeur Skybolt"
+  },
+  {
+   "id": 1782,
+   "type": "U",
+   "cout": 2,
+   "race": "Élémentaire",
+   "avant": "Lame de bourrasque",
+   "d": "G",
+   "nom": "Lame de bourrasque",
+   "clan": "Blackgale"
+  },
+  {
+   "id": 1787,
+   "type": "U",
+   "cout": 2,
+   "race": "Néphélides",
+   "avant": "Néphélide voilée",
+   "d": "G",
+   "nom": "Néphélide voilée",
+   "clan": "Frostbreeze"
+  },
+  {
+   "id": 234,
+   "type": "U",
+   "cout": 2,
+   "race": "Élémentaire",
+   "avant": "Œil de la Tempête Éternelle",
+   "d": "S",
+   "nom": "Œil Errant",
+   "clan": "Stormeye"
+  },
+  {
+   "id": 1785,
+   "type": "U",
+   "cout": 2,
+   "race": "Élémentaire",
+   "avant": "Souffle-givre des pics",
+   "d": "S",
+   "nom": "Souffle de Givre",
+   "clan": "Frostbreeze"
+  },
+  {
+   "id": 1786,
+   "type": "U",
+   "cout": 2,
+   "race": "Sylphes",
+   "avant": "Sylphe accordeuse",
+   "d": "G",
+   "nom": "Sylphe accordeuse",
+   "clan": "Cloudharbor"
+  },
+  {
+   "id": 1783,
+   "type": "U",
+   "cout": 2,
+   "race": "Élémentaire",
+   "avant": "Tourbillon maraudeur",
+   "d": "G",
+   "nom": "Tourbillon maraudeur",
+   "clan": "Sandgust"
+  },
+  {
+   "id": 350,
+   "type": "U",
+   "cout": 2,
+   "race": "Élémentaire",
+   "avant": "Zéphyr Décisif",
+   "d": "S",
+   "nom": "Zéphyr Guetteur",
+   "clan": "Stormeye"
+  },
+  {
+   "id": 1792,
+   "type": "U",
+   "cout": 3,
+   "race": "Sylphes",
+   "avant": "Archiviste des courants",
+   "d": "C",
+   "nom": "Archiviste Cloudharbor",
+   "clan": "Cloudharbor"
+  },
+  {
+   "id": 351,
+   "type": "U",
+   "cout": 3,
+   "race": "Élémentaire",
+   "avant": "Archiviste des Nuages",
+   "d": "C",
+   "nom": "Scribe Cloudharbor",
+   "clan": "Cloudharbor"
+  },
+  {
+   "id": 352,
+   "type": "U",
+   "cout": 3,
+   "race": "Élémentaire",
+   "avant": "Conteur des Tempêtes",
+   "d": "C",
+   "nom": "Conteur Sandgust",
+   "clan": "Sandgust"
+  },
+  {
+   "id": 1788,
+   "type": "U",
+   "cout": 3,
+   "race": "Élémentaire",
+   "avant": "Danseur du cyclone",
+   "d": "C",
+   "nom": "Danseur Sandgust",
+   "clan": "Sandgust"
+  },
+  {
+   "id": 1789,
+   "type": "U",
+   "cout": 3,
+   "race": "Élémentaire",
+   "avant": "Foudre vagabonde",
+   "d": "G",
+   "nom": "Foudre vagabonde",
+   "clan": "Skybolt"
+  },
+  {
+   "id": 1790,
+   "type": "U",
+   "cout": 3,
+   "race": "Élémentaire",
+   "avant": "Gardien du courant ascendant",
+   "d": "C",
+   "nom": "Gardien Galecrest",
+   "clan": "Galecrest"
+  },
+  {
+   "id": 1793,
+   "type": "U",
+   "cout": 3,
+   "race": "Néphélides",
+   "avant": "Néphélide du silence blanc",
+   "d": "S",
+   "nom": "Néphélide des Neiges",
+   "clan": "Frostbreeze"
+  },
+  {
+   "id": 1791,
+   "type": "U",
+   "cout": 3,
+   "race": "Sylphes",
+   "avant": "Sylphe aux mille rubans",
+   "d": "S",
+   "nom": "Sylphe aux Rubans",
+   "clan": "Sandgust"
+  },
+  {
+   "id": 353,
+   "type": "U",
+   "cout": 4,
+   "race": "Élémentaire",
+   "avant": "Elémentaire insaisissable",
+   "d": "S",
+   "nom": "Élémentaire de Brume",
+   "clan": "Frostbreeze"
+  },
+  {
+   "id": 1795,
+   "type": "U",
+   "cout": 4,
+   "race": "Élémentaire",
+   "avant": "Fouet de la haute atmosphère",
+   "d": "S",
+   "nom": "Fouet de Foudre",
+   "clan": "Skybolt"
+  },
+  {
+   "id": 1799,
+   "type": "U",
+   "cout": 4,
+   "race": "Néphélides",
+   "avant": "Néphélide orageuse",
+   "d": "G",
+   "nom": "Néphélide orageuse",
+   "clan": "Thunderwing"
+  },
+  {
+   "id": 1796,
+   "type": "U",
+   "cout": 4,
+   "race": "Élémentaire",
+   "avant": "Pilier des quatre vents",
+   "d": "S",
+   "nom": "Pilier de Vent",
+   "clan": "Galecrest"
+  },
+  {
+   "id": 1797,
+   "type": "U",
+   "cout": 4,
+   "race": "Élémentaire",
+   "avant": "Sentinelle de l’Œil calme",
+   "d": "C",
+   "nom": "Sentinelle Stormeye",
+   "clan": "Stormeye"
+  },
+  {
+   "id": 1798,
+   "type": "U",
+   "cout": 4,
+   "race": "Sylphes",
+   "avant": "Sylphe maîtresse des reflux",
+   "d": "C",
+   "nom": "Maîtresse Cloudharbor",
+   "clan": "Cloudharbor",
+   "avant_illustration": "Navigatrice Cloudharbor"
+  },
+  {
+   "id": 1794,
+   "type": "U",
+   "cout": 4,
+   "race": "Élémentaire",
+   "avant": "Tornade ravisseuse",
+   "d": "G",
+   "nom": "Tornade ravisseuse",
+   "clan": "Blackgale"
+  },
+  {
+   "id": 1801,
+   "type": "U",
+   "cout": 5,
+   "race": "Élémentaire",
+   "avant": "Cyclone aux mille bras",
+   "d": "S",
+   "nom": "Cyclone Hurlant",
+   "clan": "Blackgale"
+  },
+  {
+   "id": 1800,
+   "type": "U",
+   "cout": 5,
+   "race": "Élémentaire",
+   "avant": "Foudre incarnée",
+   "d": "G",
+   "nom": "Foudre incarnée",
+   "clan": "Skybolt"
+  },
+  {
+   "id": 1802,
+   "type": "U",
+   "cout": 5,
+   "race": "Élémentaire",
+   "avant": "Gardien des Portes d’Azur",
+   "d": "C",
+   "nom": "Garde-porte Highcloud",
+   "clan": "Highcloud"
+  },
+  {
+   "id": 1803,
+   "type": "U",
+   "cout": 5,
+   "race": "Élémentaire",
+   "avant": "Maelström des hauteurs",
+   "d": "S",
+   "nom": "Maelström Noir",
+   "clan": "Blackgale"
+  },
+  {
+   "id": 1805,
+   "type": "U",
+   "cout": 5,
+   "race": "Néphélides",
+   "avant": "Oracle néphélide",
+   "d": "G",
+   "nom": "Oracle néphélide",
+   "clan": "Stormeye"
+  },
+  {
+   "id": 1804,
+   "type": "U",
+   "cout": 5,
+   "race": "Sylphes",
+   "avant": "Sylphe choriste des vents",
+   "d": "C",
+   "nom": "Cantatrice Cloudharbor",
+   "clan": "Cloudharbor"
+  },
+  {
+   "id": 242,
+   "type": "U",
+   "cout": 5,
+   "race": "Élémentaire",
+   "avant": "Tempête Éternelle",
+   "d": "G",
+   "nom": "Tempête Éternelle",
+   "clan": "Blackgale"
+  },
+  {
+   "id": 1810,
+   "type": "U",
+   "cout": 6,
+   "race": "Sylphes",
+   "avant": "Archonte des voix célestes",
+   "d": "C",
+   "nom": "Archonte Highcloud",
+   "clan": "Highcloud"
+  },
+  {
+   "id": 1807,
+   "type": "U",
+   "cout": 6,
+   "race": "Élémentaire",
+   "avant": "Colosse de pression",
+   "d": "S",
+   "nom": "Colosse de Nuages",
+   "clan": "Galecrest"
+  },
+  {
+   "id": 1808,
+   "type": "U",
+   "cout": 6,
+   "race": "Élémentaire",
+   "avant": "Fendeur des cieux",
+   "d": "C",
+   "nom": "Pourfendeur Thunderwing",
+   "clan": "Thunderwing"
+  },
+  {
+   "id": 1809,
+   "type": "U",
+   "cout": 6,
+   "race": "Élémentaire",
+   "avant": "Maître du courant inverse",
+   "d": "C",
+   "nom": "Maître Eaglegust",
+   "clan": "Eaglegust",
+   "avant_illustration": "Capitaine Eaglegust"
+  },
+  {
+   "id": 1811,
+   "type": "U",
+   "cout": 6,
+   "race": "Néphélides",
+   "avant": "Néphélide couronnée d’orage",
+   "d": "S",
+   "nom": "Néphélide Couronnée",
+   "clan": "Highcloud"
+  },
+  {
+   "id": 1806,
+   "type": "U",
+   "cout": 6,
+   "race": "Élémentaire",
+   "avant": "Ouragan enchaîné",
+   "d": "G",
+   "nom": "Ouragan enchaîné",
+   "clan": "Galecrest"
+  },
+  {
+   "id": 1815,
+   "type": "U",
+   "cout": 7,
+   "race": "Sylphes",
+   "avant": "Aélis, Première Sylphe",
+   "d": "C",
+   "nom": "Matriarche Galecrest",
+   "clan": "Galecrest"
+  },
+  {
+   "id": 1813,
+   "type": "U",
+   "cout": 7,
+   "race": "Élémentaire",
+   "avant": "Avatar du courant ascendant",
+   "d": "S",
+   "nom": "Avatar des Airs",
+   "clan": "Eaglegust"
+  },
+  {
+   "id": 1814,
+   "type": "U",
+   "cout": 7,
+   "race": "Élémentaire",
+   "avant": "Gardien du Septième Ciel",
+   "d": "C",
+   "nom": "Gardien Highcloud",
+   "clan": "Highcloud",
+   "avant_illustration": "Commandeur Highcloud"
+  },
+  {
+   "id": 1812,
+   "type": "U",
+   "cout": 7,
+   "race": "Élémentaire",
+   "avant": "Tourmente des Sept Vallées",
+   "d": "S",
+   "nom": "Tourmente Glaciale",
+   "clan": "Frostbreeze"
+  },
+  {
+   "id": 1817,
+   "type": "U",
+   "cout": 8,
+   "race": "Élémentaire",
+   "avant": "Incarnation du Tonnerre",
+   "d": "G",
+   "nom": "Incarnation du Tonnerre",
+   "clan": "Thunderwing"
+  },
+  {
+   "id": 1819,
+   "type": "U",
+   "cout": 8,
+   "race": "Néphélides",
+   "avant": "Néphélide au Cœur de Tempête",
+   "d": "C",
+   "nom": "Néphélide Stormeye",
+   "clan": "Stormeye",
+   "avant_illustration": "Prophétesse Stormeye"
+  },
+  {
+   "id": 246,
+   "type": "U",
+   "cout": 8,
+   "race": "Élémentaire",
+   "avant": "Œil de la Tempête",
+   "d": "G",
+   "nom": "Œil de la Tempête",
+   "clan": "Stormeye"
+  },
+  {
+   "id": 1816,
+   "type": "U",
+   "cout": 8,
+   "race": "Élémentaire",
+   "avant": "Seigneur du Grand Cyclone",
+   "d": "C",
+   "nom": "Seigneur Blackgale",
+   "clan": "Blackgale"
+  },
+  {
+   "id": 1818,
+   "type": "U",
+   "cout": 8,
+   "race": "Élémentaire",
+   "avant": "Stratos, Colonne du Firmament",
+   "d": "S",
+   "nom": "Titan des Cimes",
+   "clan": "Galecrest"
+  },
+  {
+   "id": 1823,
+   "type": "U",
+   "cout": 9,
+   "race": "Élémentaire",
+   "avant": "La Tempête qui marche",
+   "d": "S",
+   "nom": "Tempête en Marche",
+   "clan": "Sandgust",
+   "avant_illustration": "Tempête de Sable"
+  },
+  {
+   "id": 1822,
+   "type": "U",
+   "cout": 9,
+   "race": "Élémentaire",
+   "avant": "Œil du Monde supérieur",
+   "d": "S",
+   "nom": "Œil Céleste",
+   "clan": "Stormeye"
+  },
+  {
+   "id": 1820,
+   "type": "U",
+   "cout": 9,
+   "race": "Élémentaire",
+   "avant": "Ouragan des Neuf Horizons",
+   "d": "S",
+   "nom": "Ouragan Dévastateur",
+   "clan": "Blackgale"
+  },
+  {
+   "id": 1821,
+   "type": "U",
+   "cout": 9,
+   "race": "Élémentaire",
+   "avant": "Roi sans poids",
+   "d": "C",
+   "nom": "Roi Highcloud",
+   "clan": "Highcloud"
+  },
+  {
+   "id": 1824,
+   "type": "U",
+   "cout": 10,
+   "race": "Élémentaire",
+   "avant": "Aéralion, Souffle primordial",
+   "d": "S",
+   "nom": "Souffle Primordial",
+   "clan": "Eaglegust"
+  },
+  {
+   "id": 1825,
+   "type": "U",
+   "cout": 10,
+   "race": "Élémentaire",
+   "avant": "Cœur de la Haute Tempête",
+   "d": "S",
+   "nom": "Cœur de Tempête",
+   "clan": "Thunderwing"
+  },
+  {
+   "id": 1827,
+   "type": "U",
+   "cout": 10,
+   "race": "Néphélides",
+   "avant": "Nyméa, Mère des Néphélides",
+   "d": "S",
+   "nom": "Mère des Néphélides",
+   "clan": "Frostbreeze"
+  },
+  {
+   "id": 1826,
+   "type": "U",
+   "cout": 10,
+   "race": "Élémentaire",
+   "avant": "Souverain des Cieux déchaînés",
+   "d": "C",
+   "nom": "Souverain Thunderwing",
+   "clan": "Thunderwing"
+  },
+  {
+   "id": 1830,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Étincelle errante",
+   "d": "G",
+   "nom": "Étincelle errante",
+   "clan": null
+  },
+  {
+   "id": 1829,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Lecture des nuages",
+   "d": "G",
+   "nom": "Lecture des nuages",
+   "clan": null
+  },
+  {
+   "id": 1828,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Souffle contraire",
+   "d": "G",
+   "nom": "Souffle contraire",
+   "clan": null
+  },
+  {
+   "id": 236,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Souffle des Anciens",
+   "d": "G",
+   "nom": "Souffle des Anciens",
+   "clan": null
+  },
+  {
+   "id": 235,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Souffle des Origines",
+   "d": "S",
+   "nom": "Premier Souffle",
+   "clan": null
+  },
+  {
+   "id": 355,
+   "type": "A",
+   "cout": 2,
+   "race": "Élémentaire",
+   "avant": "Bourrasque Soudaine",
+   "d": "G",
+   "nom": "Bourrasque Soudaine",
+   "clan": null
+  },
+  {
+   "id": 1833,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Grondement lointain",
+   "d": "G",
+   "nom": "Grondement lointain",
+   "clan": null
+  },
+  {
+   "id": 1831,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Lame d’air",
+   "d": "G",
+   "nom": "Lame d’air",
+   "clan": null
+  },
+  {
+   "id": 1834,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Pas dans la brume",
+   "d": "G",
+   "nom": "Pas dans la brume",
+   "clan": null
+  },
+  {
+   "id": 238,
+   "type": "A",
+   "cout": 2,
+   "race": "Élémentaire",
+   "avant": "Tourbillon Foudroyant",
+   "d": "G",
+   "nom": "Tourbillon Foudroyant",
+   "clan": null
+  },
+  {
+   "id": 1832,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Voile de cirrus",
+   "d": "G",
+   "nom": "Voile de cirrus",
+   "clan": null
+  },
+  {
+   "id": 1837,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Brume suspendue",
+   "d": "S",
+   "nom": "Brume Épaisse",
+   "clan": null
+  },
+  {
+   "id": 1836,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Cartographie des courants",
+   "d": "S",
+   "nom": "Carte des Vents",
+   "clan": null
+  },
+  {
+   "id": 1838,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Écho des altitudes",
+   "d": "S",
+   "nom": "Écho des Cimes",
+   "clan": null
+  },
+  {
+   "id": 1835,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Rejet des Cimes",
+   "d": "S",
+   "nom": "Coup de Vent",
+   "clan": null
+  },
+  {
+   "id": 239,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Souffle royal",
+   "d": "G",
+   "nom": "Souffle royal",
+   "clan": null
+  },
+  {
+   "id": 1841,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Ascension soudaine",
+   "d": "G",
+   "nom": "Ascension soudaine",
+   "clan": null
+  },
+  {
+   "id": 1842,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Dispersion salvatrice",
+   "d": "C",
+   "nom": "Repli Eaglegust",
+   "clan": "Eaglegust"
+  },
+  {
+   "id": 1840,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Foudre descendante",
+   "d": "S",
+   "nom": "Frappe de Foudre",
+   "clan": null
+  },
+  {
+   "id": 354,
+   "type": "A",
+   "cout": 4,
+   "race": "Élémentaire",
+   "avant": "Rappel des Tempêtes",
+   "d": "G",
+   "nom": "Rappel des Tempêtes",
+   "clan": null
+  },
+  {
+   "id": 1839,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Rempart de vents",
+   "d": "C",
+   "nom": "Rempart Galecrest",
+   "clan": "Galecrest"
+  },
+  {
+   "id": 1845,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Chœur des Sylphes",
+   "d": "G",
+   "nom": "Chœur des Sylphes",
+   "clan": null
+  },
+  {
+   "id": 1846,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Ciel sans traces",
+   "d": "S",
+   "nom": "Ciel Dégagé",
+   "clan": null
+  },
+  {
+   "id": 1844,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Salve des sommets",
+   "d": "C",
+   "nom": "Salve Skybolt",
+   "clan": "Skybolt"
+  },
+  {
+   "id": 1843,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Tempête de reflux",
+   "d": "S",
+   "nom": "Vent de Reflux",
+   "clan": null
+  },
+  {
+   "id": 249,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Vortex Foudroyant",
+   "d": "G",
+   "nom": "Vortex Foudroyant",
+   "clan": null
+  },
+  {
+   "id": 1850,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Convergence des quatre vents",
+   "d": "S",
+   "nom": "Convergence des Vents",
+   "clan": null
+  },
+  {
+   "id": 1847,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Cyclone ravageur",
+   "d": "G",
+   "nom": "Cyclone ravageur",
+   "clan": null
+  },
+  {
+   "id": 1849,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Entre ciel et brume",
+   "d": "S",
+   "nom": "Montée de Brume",
+   "clan": null
+  },
+  {
+   "id": 1848,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Foudre en chaîne",
+   "d": "G",
+   "nom": "Foudre en chaîne",
+   "clan": null
+  },
+  {
+   "id": 1852,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Appel de la Première Sylphe",
+   "d": "S",
+   "nom": "Appel des Sylphes",
+   "clan": null
+  },
+  {
+   "id": 1851,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Ouragan aux portes closes",
+   "d": "S",
+   "nom": "Ouragan Déchaîné",
+   "clan": null
+  },
+  {
+   "id": 3540,
+   "type": "A",
+   "cout": 7,
+   "race": "Élémentaire",
+   "avant": "Veillée du retour",
+   "d": "S",
+   "nom": "Veillée d’Orage",
+   "clan": null
+  },
+  {
+   "id": 1853,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Jugement de la haute atmosphère",
+   "d": "C",
+   "nom": "Jugement Highcloud",
+   "clan": "Highcloud"
+  },
+  {
+   "id": 1854,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Mer de nuages",
+   "d": "G",
+   "nom": "Mer de nuages",
+   "clan": null
+  },
+  {
+   "id": 1855,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Exil au-delà des Cimes",
+   "d": "S",
+   "nom": "Exil Céleste",
+   "clan": null
+  },
+  {
+   "id": 1856,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Fureur des neuf vents",
+   "d": "S",
+   "nom": "Fureur des Vents",
+   "clan": null
+  },
+  {
+   "id": 1858,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "Genèse de l’Ouragan primordial",
+   "d": "S",
+   "nom": "Naissance de l’Ouragan",
+   "clan": null
+  },
+  {
+   "id": 1857,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "Le monde retient son souffle",
+   "d": "S",
+   "nom": "Souffle Coupé",
+   "clan": null
+  }
+ ],
+ "illustrations": 6
+}

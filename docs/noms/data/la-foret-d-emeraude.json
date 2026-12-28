@@ -1,0 +1,1052 @@
+{
+ "faction": "La Forêt d'Émeraude",
+ "alliance": "Elfes",
+ "clans": [
+  {
+   "nom": "Petalwing",
+   "couleur": "La chevalerie ailée : fées duellistes, cavalières et gardes du palais."
+  },
+  {
+   "nom": "Foxglove",
+   "couleur": "La guilde des farfadets voleurs, farceurs et receleurs."
+  },
+  {
+   "nom": "Fireflight",
+   "couleur": "Les lucioles et les fées qui éclairent, guident et portent les messages."
+  },
+  {
+   "nom": "Dewdrop",
+   "couleur": "Les dryades, gardiennes des arbres nourries de rosée et de sève."
+  },
+  {
+   "nom": "Moonthread",
+   "couleur": "Les fileuses, tisseuses et devineresses qui travaillent le fil de lune."
+  },
+  {
+   "nom": "Glimmerfen",
+   "couleur": "Le peuple des tertres et des marais : korrigans, pactes, sabotages et malédictions."
+  },
+  {
+   "nom": "Honeydust",
+   "couleur": "Les faunes et les gens de la fête : musiciens, danseurs et forains."
+  },
+  {
+   "nom": "Nightbloom",
+   "couleur": "Les êtres de la nuit : follets, chasseurs nocturnes et adeptes de la magie d'ombre."
+  },
+  {
+   "nom": "Starpollen",
+   "couleur": "Les fées magiciennes, de la novice à l'enchanteresse."
+  },
+  {
+   "nom": "Primrose",
+   "couleur": "La cour royale : souveraines, marraines, diplomates et jardinières du palais."
+  }
+ ],
+ "cartes": [
+  {
+   "id": 2120,
+   "type": "U",
+   "cout": 1,
+   "race": "Farfadets",
+   "avant": "Chapardeur de rosée",
+   "d": "G",
+   "nom": "Chapardeur de rosée",
+   "clan": "Foxglove"
+  },
+  {
+   "id": 2122,
+   "type": "U",
+   "cout": 1,
+   "race": "Faunes",
+   "avant": "Faune au pipeau clair",
+   "d": "S",
+   "nom": "Faune au pipeau",
+   "clan": "Honeydust"
+  },
+  {
+   "id": 2119,
+   "type": "U",
+   "cout": 1,
+   "race": "Fées",
+   "avant": "Fée des gouttes chantantes",
+   "d": "C",
+   "nom": "Novice Starpollen",
+   "clan": "Starpollen"
+  },
+  {
+   "id": 223,
+   "type": "U",
+   "cout": 1,
+   "race": "Fées",
+   "avant": "Fée Éclaireuse Sylvestre",
+   "d": "C",
+   "nom": "Éclaireuse Fireflight",
+   "clan": "Fireflight"
+  },
+  {
+   "id": 217,
+   "type": "U",
+   "cout": 1,
+   "race": "Fées",
+   "avant": "Fée Messagère Sylvaine",
+   "d": "C",
+   "nom": "Messagère Fireflight",
+   "clan": "Fireflight"
+  },
+  {
+   "id": 216,
+   "type": "U",
+   "cout": 1,
+   "race": "Fées",
+   "avant": "Fée Sylvestre ",
+   "d": "G",
+   "nom": "Fée Sylvestre",
+   "clan": "Starpollen"
+  },
+  {
+   "id": 2,
+   "type": "U",
+   "cout": 1,
+   "race": null,
+   "avant": "Forest Sprite",
+   "d": "S",
+   "nom": "Follet des Bois",
+   "clan": "Nightbloom"
+  },
+  {
+   "id": 571,
+   "type": "U",
+   "cout": 1,
+   "race": "Fées",
+   "avant": "Gardienne des Bourgeons",
+   "d": "C",
+   "nom": "Jardinière Primrose",
+   "clan": "Primrose"
+  },
+  {
+   "id": 2121,
+   "type": "U",
+   "cout": 1,
+   "race": "Dryades",
+   "avant": "Jeune Dryade du Bourgeon",
+   "d": "S",
+   "nom": "Jeune Dryade",
+   "clan": "Dewdrop"
+  },
+  {
+   "id": 2118,
+   "type": "U",
+   "cout": 1,
+   "race": "Fées",
+   "avant": "Luciole messagère",
+   "d": "G",
+   "nom": "Luciole messagère",
+   "clan": "Fireflight"
+  },
+  {
+   "id": 218,
+   "type": "U",
+   "cout": 2,
+   "race": "Fées",
+   "avant": "Apprentie magicienne",
+   "d": "G",
+   "nom": "Apprentie magicienne",
+   "clan": "Starpollen"
+  },
+  {
+   "id": 2125,
+   "type": "U",
+   "cout": 2,
+   "race": "Farfadets",
+   "avant": "Détrousseur du sentier mouvant",
+   "d": "C",
+   "nom": "Détrousseur Foxglove",
+   "clan": "Foxglove"
+  },
+  {
+   "id": 2126,
+   "type": "U",
+   "cout": 2,
+   "race": "Dryades",
+   "avant": "Dryade à la liane douce",
+   "d": "S",
+   "nom": "Dryade des Lianes",
+   "clan": "Dewdrop"
+  },
+  {
+   "id": 2123,
+   "type": "U",
+   "cout": 2,
+   "race": "Fées",
+   "avant": "Duelliste aux ailes d’opale",
+   "d": "C",
+   "nom": "Duelliste Petalwing",
+   "clan": "Petalwing"
+  },
+  {
+   "id": 8,
+   "type": "U",
+   "cout": 2,
+   "race": "Fées",
+   "avant": "Fée espiègle",
+   "d": "G",
+   "nom": "Fée espiègle",
+   "clan": "Petalwing"
+  },
+  {
+   "id": 213,
+   "type": "U",
+   "cout": 2,
+   "race": "Fées",
+   "avant": "Fée Lumineuse Ancestrale",
+   "d": "S",
+   "nom": "Fée Lumineuse",
+   "clan": "Starpollen"
+  },
+  {
+   "id": 2124,
+   "type": "U",
+   "cout": 2,
+   "race": "Fées",
+   "avant": "Fileuse de fil de lune",
+   "d": "C",
+   "nom": "Fileuse Moonthread",
+   "clan": "Moonthread"
+  },
+  {
+   "id": 574,
+   "type": "U",
+   "cout": 2,
+   "race": "Fées",
+   "avant": "Tisseuse de Rosée",
+   "d": "G",
+   "nom": "Tisseuse de Rosée",
+   "clan": "Moonthread"
+  },
+  {
+   "id": 2127,
+   "type": "U",
+   "cout": 2,
+   "race": "Korrigans",
+   "avant": "Veilleur du tertre voilé",
+   "d": "C",
+   "nom": "Veilleur Glimmerfen",
+   "clan": "Glimmerfen"
+  },
+  {
+   "id": 3393,
+   "type": "U",
+   "cout": 3,
+   "race": "Farfadets",
+   "avant": "Brocanteuse de la foire",
+   "d": "C",
+   "nom": "Brocanteuse Honeydust",
+   "clan": "Honeydust"
+  },
+  {
+   "id": 2129,
+   "type": "U",
+   "cout": 3,
+   "race": "Fées",
+   "avant": "Chevaucheuse de libellule",
+   "d": "G",
+   "nom": "Chevaucheuse de libellule",
+   "clan": "Petalwing"
+  },
+  {
+   "id": 2132,
+   "type": "U",
+   "cout": 3,
+   "race": "Faunes",
+   "avant": "Danseur aux sabots d’or",
+   "d": "C",
+   "nom": "Danseur Honeydust",
+   "clan": "Honeydust"
+  },
+  {
+   "id": 2131,
+   "type": "U",
+   "cout": 3,
+   "race": "Dryades",
+   "avant": "Dryade du Saule-Miroir",
+   "d": "S",
+   "nom": "Dryade du Saule",
+   "clan": "Dewdrop"
+  },
+  {
+   "id": 3392,
+   "type": "U",
+   "cout": 3,
+   "race": "Fées",
+   "avant": "Éclaireur des racines creuses",
+   "d": "C",
+   "nom": "Pisteur Fireflight",
+   "clan": "Fireflight"
+  },
+  {
+   "id": 220,
+   "type": "U",
+   "cout": 3,
+   "race": "Fées",
+   "avant": "Luciole des Anciens",
+   "d": "S",
+   "nom": "Vieille Luciole",
+   "clan": "Fireflight"
+  },
+  {
+   "id": 2130,
+   "type": "U",
+   "cout": 3,
+   "race": "Farfadets",
+   "avant": "Saboteur aux glands creux",
+   "d": "C",
+   "nom": "Saboteur Glimmerfen",
+   "clan": "Glimmerfen"
+  },
+  {
+   "id": 2128,
+   "type": "U",
+   "cout": 3,
+   "race": "Fées",
+   "avant": "Tisseuse de pollen",
+   "d": "G",
+   "nom": "Tisseuse de pollen",
+   "clan": "Moonthread"
+  },
+  {
+   "id": 2133,
+   "type": "U",
+   "cout": 4,
+   "race": "Fées",
+   "avant": "Chevalière du Papillon vert",
+   "d": "C",
+   "nom": "Chevalière Petalwing",
+   "clan": "Petalwing"
+  },
+  {
+   "id": 2136,
+   "type": "U",
+   "cout": 4,
+   "race": "Dryades",
+   "avant": "Dryade des racines enlacées",
+   "d": "S",
+   "nom": "Dryade des Racines",
+   "clan": "Dewdrop"
+  },
+  {
+   "id": 303,
+   "type": "U",
+   "cout": 4,
+   "race": "Fées",
+   "avant": "Fée Transcendée",
+   "d": "C",
+   "nom": "Transcendée Nightbloom",
+   "clan": "Nightbloom",
+   "avant_illustration": "Profanatrice Nightbloom"
+  },
+  {
+   "id": 2137,
+   "type": "U",
+   "cout": 4,
+   "race": "Korrigans",
+   "avant": "Korrigane Tisse-Nuit",
+   "d": "C",
+   "nom": "Envoûteuse Glimmerfen",
+   "clan": "Glimmerfen"
+  },
+  {
+   "id": 2135,
+   "type": "U",
+   "cout": 4,
+   "race": "Farfadets",
+   "avant": "Maître des farces invisibles",
+   "d": "C",
+   "nom": "Maître-farceur Foxglove",
+   "clan": "Foxglove"
+  },
+  {
+   "id": 2134,
+   "type": "U",
+   "cout": 4,
+   "race": "Fées",
+   "avant": "Marraine au rameau d’argent",
+   "d": "C",
+   "nom": "Marraine Primrose",
+   "clan": "Primrose"
+  },
+  {
+   "id": 2142,
+   "type": "U",
+   "cout": 5,
+   "race": "Faunes",
+   "avant": "Coryphée de la danse sauvage",
+   "d": "C",
+   "nom": "Coryphée Honeydust",
+   "clan": "Honeydust"
+  },
+  {
+   "id": 2141,
+   "type": "U",
+   "cout": 5,
+   "race": "Dryades",
+   "avant": "Dryade Cœur-de-Chêne",
+   "d": "G",
+   "nom": "Dryade Cœur-de-Chêne",
+   "clan": "Dewdrop"
+  },
+  {
+   "id": 2139,
+   "type": "U",
+   "cout": 5,
+   "race": "Fées",
+   "avant": "Enchanteresse aux cent pétales",
+   "d": "C",
+   "nom": "Enchanteresse Starpollen",
+   "clan": "Starpollen"
+  },
+  {
+   "id": 2138,
+   "type": "U",
+   "cout": 5,
+   "race": "Fées",
+   "avant": "Gardienne du Palais feuillu",
+   "d": "C",
+   "nom": "Gardienne Petalwing",
+   "clan": "Petalwing"
+  },
+  {
+   "id": 304,
+   "type": "U",
+   "cout": 5,
+   "race": "Fées",
+   "avant": "Reine des fées",
+   "d": "G",
+   "nom": "Reine des fées",
+   "clan": "Primrose"
+  },
+  {
+   "id": 2140,
+   "type": "U",
+   "cout": 5,
+   "race": "Farfadets",
+   "avant": "Roi des poches sans fond",
+   "d": "C",
+   "nom": "Roi Foxglove",
+   "clan": "Foxglove",
+   "avant_illustration": "Trésorier Foxglove"
+  },
+  {
+   "id": 2143,
+   "type": "U",
+   "cout": 6,
+   "race": "Fées",
+   "avant": "Ambassadrice de la Cour d’Émeraude",
+   "d": "C",
+   "nom": "Ambassadrice Primrose",
+   "clan": "Primrose"
+  },
+  {
+   "id": 2144,
+   "type": "U",
+   "cout": 6,
+   "race": "Fées",
+   "avant": "Arbitre des serments fleuris",
+   "d": "C",
+   "nom": "Arbitre Primrose",
+   "clan": "Primrose"
+  },
+  {
+   "id": 2145,
+   "type": "U",
+   "cout": 6,
+   "race": "Farfadets",
+   "avant": "Brigadier des mille tours",
+   "d": "C",
+   "nom": "Brigadier Foxglove",
+   "clan": "Foxglove"
+  },
+  {
+   "id": 2146,
+   "type": "U",
+   "cout": 6,
+   "race": "Dryades",
+   "avant": "Dryade de la Canopée vivante",
+   "d": "S",
+   "nom": "Dryade de la Canopée",
+   "clan": "Dewdrop"
+  },
+  {
+   "id": 2158,
+   "type": "U",
+   "cout": 6,
+   "race": "Farfadets",
+   "avant": "Grand Farfadet, Roi sans souliers",
+   "d": "S",
+   "nom": "Grand Farfadet",
+   "clan": "Foxglove"
+  },
+  {
+   "id": 2147,
+   "type": "U",
+   "cout": 6,
+   "race": "Korrigans",
+   "avant": "Korrigan maître des pactes",
+   "d": "C",
+   "nom": "Négociateur Glimmerfen",
+   "clan": "Glimmerfen"
+  },
+  {
+   "id": 2148,
+   "type": "U",
+   "cout": 7,
+   "race": "Fées",
+   "avant": "Archonte aux ailes prismatiques",
+   "d": "C",
+   "nom": "Archonte Petalwing",
+   "clan": "Petalwing"
+  },
+  {
+   "id": 2151,
+   "type": "U",
+   "cout": 7,
+   "race": "Faunes",
+   "avant": "Grand Veneur de l’Aube verte",
+   "d": "C",
+   "nom": "Grand Veneur Nightbloom",
+   "clan": "Nightbloom"
+  },
+  {
+   "id": 2149,
+   "type": "U",
+   "cout": 7,
+   "race": "Fées",
+   "avant": "Grande Chasseresse des songes",
+   "d": "C",
+   "nom": "Chasseresse Nightbloom",
+   "clan": "Nightbloom"
+  },
+  {
+   "id": 2150,
+   "type": "U",
+   "cout": 7,
+   "race": "Farfadets",
+   "avant": "Prince des chemins dérobés",
+   "d": "C",
+   "nom": "Prince Foxglove",
+   "clan": "Foxglove"
+  },
+  {
+   "id": 2153,
+   "type": "U",
+   "cout": 8,
+   "race": "Fées",
+   "avant": "Gardienne du Miroir de rosée",
+   "d": "S",
+   "nom": "Gardienne du Miroir",
+   "clan": "Moonthread"
+  },
+  {
+   "id": 2154,
+   "type": "U",
+   "cout": 8,
+   "race": "Dryades",
+   "avant": "Mère-Racine",
+   "d": "G",
+   "nom": "Mère-Racine",
+   "clan": "Dewdrop"
+  },
+  {
+   "id": 2152,
+   "type": "U",
+   "cout": 8,
+   "race": "Fées",
+   "avant": "Reine des lucioles couronnées",
+   "d": "S",
+   "nom": "Reine des lucioles",
+   "clan": "Fireflight"
+  },
+  {
+   "id": 2155,
+   "type": "U",
+   "cout": 8,
+   "race": "Korrigans",
+   "avant": "Sous-Roi du Tertre creux",
+   "d": "C",
+   "nom": "Sous-Roi Glimmerfen",
+   "clan": "Glimmerfen"
+  },
+  {
+   "id": 2156,
+   "type": "U",
+   "cout": 9,
+   "race": "Fées",
+   "avant": "Aélis du Premier Matin",
+   "d": "C",
+   "nom": "Purificatrice Nightbloom",
+   "clan": "Nightbloom",
+   "avant_illustration": "Grande Savante Nightbloom"
+  },
+  {
+   "id": 2159,
+   "type": "U",
+   "cout": 9,
+   "race": "Faunes",
+   "avant": "Maître de la Danse des saisons",
+   "d": "C",
+   "nom": "Maître-danseur Honeydust",
+   "clan": "Honeydust"
+  },
+  {
+   "id": 2157,
+   "type": "U",
+   "cout": 9,
+   "race": "Fées",
+   "avant": "Oracle des Sept Floraisons",
+   "d": "C",
+   "nom": "Oracle Moonthread",
+   "clan": "Moonthread"
+  },
+  {
+   "id": 2161,
+   "type": "U",
+   "cout": 10,
+   "race": "Dryades",
+   "avant": "Ancêtre aux mille ramures",
+   "d": "S",
+   "nom": "Dryade Ancestrale",
+   "clan": "Dewdrop"
+  },
+  {
+   "id": 2160,
+   "type": "U",
+   "cout": 10,
+   "race": "Fées",
+   "avant": "Élyndra, Souveraine d’Émeraude",
+   "d": "C",
+   "nom": "Souveraine Primrose",
+   "clan": "Primrose"
+  },
+  {
+   "id": 2163,
+   "type": "U",
+   "cout": 10,
+   "race": "Korrigans",
+   "avant": "Maelor, Roi des Pierres levées",
+   "d": "C",
+   "nom": "Roi Glimmerfen",
+   "clan": "Glimmerfen"
+  },
+  {
+   "id": 2162,
+   "type": "U",
+   "cout": 10,
+   "race": "Faunes",
+   "avant": "Orphéon, le Premier Chant",
+   "d": "C",
+   "nom": "Grand Chantre Honeydust",
+   "clan": "Honeydust"
+  },
+  {
+   "id": 144,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Concentration mystique",
+   "d": "G",
+   "nom": "Concentration mystique",
+   "clan": null
+  },
+  {
+   "id": 2166,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Graine impatiente",
+   "d": "S",
+   "nom": "Germination hâtive",
+   "clan": null
+  },
+  {
+   "id": 224,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Grimoire oublié",
+   "d": "S",
+   "nom": "Vieux Grimoire",
+   "clan": null
+  },
+  {
+   "id": 214,
+   "type": "A",
+   "cout": 1,
+   "race": "Fées",
+   "avant": "La force du nombre",
+   "d": "G",
+   "nom": "La force du nombre",
+   "clan": null
+  },
+  {
+   "id": 2167,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Note ensorcelante",
+   "d": "G",
+   "nom": "Note ensorcelante",
+   "clan": null
+  },
+  {
+   "id": 2164,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Poussière d’émeraude",
+   "d": "G",
+   "nom": "Poussière d’émeraude",
+   "clan": null
+  },
+  {
+   "id": 212,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Reflexion avancée",
+   "d": "S",
+   "nom": "Réflexion profonde",
+   "clan": null
+  },
+  {
+   "id": 2165,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Rire dans les feuilles",
+   "d": "S",
+   "nom": "Rire moqueur",
+   "clan": null
+  },
+  {
+   "id": 2171,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Berceuse sous la canopée",
+   "d": "S",
+   "nom": "Douce Berceuse",
+   "clan": null
+  },
+  {
+   "id": 2168,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Cercle de champignons",
+   "d": "G",
+   "nom": "Cercle de champignons",
+   "clan": null
+  },
+  {
+   "id": 219,
+   "type": "A",
+   "cout": 2,
+   "race": "Fées",
+   "avant": "Éclat Sylvestre",
+   "d": "G",
+   "nom": "Éclat Sylvestre",
+   "clan": null
+  },
+  {
+   "id": 2169,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Larcin de rosée",
+   "d": "G",
+   "nom": "Larcin de rosée",
+   "clan": null
+  },
+  {
+   "id": 222,
+   "type": "A",
+   "cout": 2,
+   "race": "Fées",
+   "avant": "Murmure des Sous-Bois",
+   "d": "G",
+   "nom": "Murmure des Sous-Bois",
+   "clan": null
+  },
+  {
+   "id": 2170,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Racines soudaines",
+   "d": "G",
+   "nom": "Racines soudaines",
+   "clan": null
+  },
+  {
+   "id": 3539,
+   "type": "A",
+   "cout": 3,
+   "race": "Fées",
+   "avant": "Lecture des brindilles",
+   "d": "G",
+   "nom": "Lecture des brindilles",
+   "clan": null
+  },
+  {
+   "id": 2172,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Pacte du tertre",
+   "d": "G",
+   "nom": "Pacte du tertre",
+   "clan": null
+  },
+  {
+   "id": 2173,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Pluie de pollen",
+   "d": "G",
+   "nom": "Pluie de pollen",
+   "clan": null
+  },
+  {
+   "id": 2174,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Sentier qui n’existait pas",
+   "d": "S",
+   "nom": "Sentier secret",
+   "clan": null
+  },
+  {
+   "id": 2178,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Piège aux mille clochettes",
+   "d": "S",
+   "nom": "Piège à clochettes",
+   "clan": null
+  },
+  {
+   "id": 2177,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Présent de la Marraine",
+   "d": "G",
+   "nom": "Présent de la Marraine",
+   "clan": null
+  },
+  {
+   "id": 2175,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Ronde des sabots",
+   "d": "G",
+   "nom": "Ronde des sabots",
+   "clan": null
+  },
+  {
+   "id": 2179,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Sève renouvelée",
+   "d": "S",
+   "nom": "Montée de sève",
+   "clan": null
+  },
+  {
+   "id": 2176,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Sommeil des ronces",
+   "d": "G",
+   "nom": "Sommeil des ronces",
+   "clan": null
+  },
+  {
+   "id": 2180,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Banquet sous la lune verte",
+   "d": "C",
+   "nom": "Banquet Honeydust",
+   "clan": "Honeydust"
+  },
+  {
+   "id": 2181,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Malédiction de la pierre fendue",
+   "d": "C",
+   "nom": "Malédiction Glimmerfen",
+   "clan": "Glimmerfen"
+  },
+  {
+   "id": 2183,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Réveil de la clairière",
+   "d": "G",
+   "nom": "Réveil de la clairière",
+   "clan": null
+  },
+  {
+   "id": 2182,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Tempête de pétales tranchants",
+   "d": "S",
+   "nom": "Tempête de pétales",
+   "clan": null
+  },
+  {
+   "id": 2186,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Chœur du printemps éternel",
+   "d": "S",
+   "nom": "Chœur du printemps",
+   "clan": null
+  },
+  {
+   "id": 2185,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Colère de la forêt couronnée",
+   "d": "S",
+   "nom": "Colère de la forêt",
+   "clan": null
+  },
+  {
+   "id": 2184,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Grande Mascarade",
+   "d": "G",
+   "nom": "Grande Mascarade",
+   "clan": null
+  },
+  {
+   "id": 2187,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Marché impossible",
+   "d": "S",
+   "nom": "Marché de dupes",
+   "clan": null
+  },
+  {
+   "id": 2188,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Cour d’Émeraude assemblée",
+   "d": "C",
+   "nom": "Assemblée Primrose",
+   "clan": "Primrose"
+  },
+  {
+   "id": 2189,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Labyrinthe des saisons",
+   "d": "S",
+   "nom": "Labyrinthe végétal",
+   "clan": null
+  },
+  {
+   "id": 3394,
+   "type": "A",
+   "cout": 7,
+   "race": "Fées",
+   "avant": "Voile de la Vieille Sève",
+   "d": "S",
+   "nom": "Voile de sève",
+   "clan": null
+  },
+  {
+   "id": 2190,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Nuit de la Chasse féerique",
+   "d": "C",
+   "nom": "Chasse Nightbloom",
+   "clan": "Nightbloom"
+  },
+  {
+   "id": 2191,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Racines du royaume",
+   "d": "G",
+   "nom": "Racines du royaume",
+   "clan": null
+  },
+  {
+   "id": 2192,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Bal des cent enchantements",
+   "d": "S",
+   "nom": "Bal enchanté",
+   "clan": null
+  },
+  {
+   "id": 2193,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Décret de la Reine sans âge",
+   "d": "C",
+   "nom": "Décret Primrose",
+   "clan": "Primrose"
+  },
+  {
+   "id": 2194,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "La Forêt s’éveille",
+   "d": "G",
+   "nom": "La Forêt s’éveille",
+   "clan": null
+  },
+  {
+   "id": 2195,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "Vœu au Cœur d’Émeraude",
+   "d": "S",
+   "nom": "Vœu exaucé",
+   "clan": null
+  }
+ ],
+ "illustrations": 3
+}

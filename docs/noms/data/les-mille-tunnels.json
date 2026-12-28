@@ -1,0 +1,986 @@
+{
+ "faction": "Les Mille Tunnels",
+ "alliance": "Nains",
+ "clans": [
+  {
+   "nom": "Granitebeard",
+   "couleur": "La garde d'élite du trône et du trésor royal, menée par un vieux lignage de patriarches."
+  },
+  {
+   "nom": "Keystone",
+   "couleur": "Les bâtisseurs de la clef de voûte : géomètres, sculpteurs et graveurs de runes."
+  },
+  {
+   "nom": "Sevenlocks",
+   "couleur": "Les serruriers, trésoriers et gardiens de coffres."
+  },
+  {
+   "nom": "Deepcolumn",
+   "couleur": "Les mineurs de fond : piqueurs, sapeurs et prospecteurs."
+  },
+  {
+   "nom": "Cragwarden",
+   "couleur": "Les éclaireurs, vigies, guides et cartographes."
+  },
+  {
+   "nom": "Doorward",
+   "couleur": "Les portiers et soldats qui défendent les portes et les galeries."
+  },
+  {
+   "nom": "Highlintel",
+   "couleur": "La haute administration : intendants, juges, archivistes et chanceliers."
+  },
+  {
+   "nom": "Greyanvil",
+   "couleur": "Les forgerons, ingénieurs et chefs d'atelier, maîtres des treuils et des machines."
+  },
+  {
+   "nom": "Oldbasalt",
+   "couleur": "Les anciens et les veilleurs, gardiens des lanternes et des traditions."
+  },
+  {
+   "nom": "Shutgate",
+   "couleur": "Les convoyeurs, magasiniers et secouristes, qui referment les portes derrière les derniers rentrés."
+  }
+ ],
+ "cartes": [
+  {
+   "id": 1975,
+   "type": "U",
+   "cout": 1,
+   "race": "Kobolds",
+   "avant": "Apprenti Cartographe",
+   "d": "G",
+   "nom": "Apprenti Cartographe",
+   "clan": "Cragwarden"
+  },
+  {
+   "id": 1973,
+   "type": "U",
+   "cout": 1,
+   "race": "Kobolds",
+   "avant": "Éclaireur au Nez de Suie",
+   "d": "C",
+   "nom": "Éclaireur Cragwarden",
+   "clan": "Cragwarden"
+  },
+  {
+   "id": 1977,
+   "type": "U",
+   "cout": 1,
+   "race": "Kobolds",
+   "avant": "Gardien de la Petite Porte",
+   "d": "C",
+   "nom": "Portier Doorward",
+   "clan": "Doorward"
+  },
+  {
+   "id": 631,
+   "type": "U",
+   "cout": 1,
+   "race": "Kobolds",
+   "avant": "Gardien des Cristaux",
+   "d": "G",
+   "nom": "Gardien des Cristaux",
+   "clan": "Sevenlocks"
+  },
+  {
+   "id": 630,
+   "type": "U",
+   "cout": 1,
+   "race": "Kobolds",
+   "avant": "Kobold des Filons",
+   "d": "G",
+   "nom": "Kobold des Filons",
+   "clan": "Deepcolumn"
+  },
+  {
+   "id": 1974,
+   "type": "U",
+   "cout": 1,
+   "race": "Kobolds",
+   "avant": "Porte-Lanterne du Premier Filon",
+   "d": "C",
+   "nom": "Porte-Lanterne Oldbasalt",
+   "clan": "Oldbasalt"
+  },
+  {
+   "id": 643,
+   "type": "U",
+   "cout": 1,
+   "race": "Kobolds",
+   "avant": "Protecteur des Mille Galeries",
+   "d": "C",
+   "nom": "Milicien Doorward",
+   "clan": "Doorward"
+  },
+  {
+   "id": 1976,
+   "type": "U",
+   "cout": 1,
+   "race": "Kobolds",
+   "avant": "Ramasseur de Minerai",
+   "d": "G",
+   "nom": "Ramasseur de Minerai",
+   "clan": "Deepcolumn"
+  },
+  {
+   "id": 644,
+   "type": "U",
+   "cout": 2,
+   "race": "Kobolds",
+   "avant": "Gardien des Sept Coffres",
+   "d": "C",
+   "nom": "Garde-coffre Sevenlocks",
+   "clan": "Sevenlocks"
+  },
+  {
+   "id": 1980,
+   "type": "U",
+   "cout": 2,
+   "race": "Kobolds",
+   "avant": "Géomètre des Profondeurs",
+   "d": "C",
+   "nom": "Géomètre Keystone",
+   "clan": "Keystone"
+  },
+  {
+   "id": 1978,
+   "type": "U",
+   "cout": 2,
+   "race": "Kobolds",
+   "avant": "Messager des Galeries",
+   "d": "C",
+   "nom": "Messager Shutgate",
+   "clan": "Shutgate"
+  },
+  {
+   "id": 637,
+   "type": "U",
+   "cout": 2,
+   "race": "Kobolds",
+   "avant": "Porte-Coffre Kobold",
+   "d": "G",
+   "nom": "Porte-Coffre Kobold",
+   "clan": "Sevenlocks"
+  },
+  {
+   "id": 1979,
+   "type": "U",
+   "cout": 2,
+   "race": "Kobolds",
+   "avant": "Porteur des Réserves",
+   "d": "C",
+   "nom": "Porteur Shutgate",
+   "clan": "Shutgate"
+  },
+  {
+   "id": 1982,
+   "type": "U",
+   "cout": 2,
+   "race": "Kobolds",
+   "avant": "Sapeur au Marteau Doux",
+   "d": "C",
+   "nom": "Sapeur Deepcolumn",
+   "clan": "Deepcolumn"
+  },
+  {
+   "id": 1981,
+   "type": "U",
+   "cout": 2,
+   "race": "Kobolds",
+   "avant": "Serrurier des Voûtes",
+   "d": "C",
+   "nom": "Serrurier Sevenlocks",
+   "clan": "Sevenlocks"
+  },
+  {
+   "id": 632,
+   "type": "U",
+   "cout": 2,
+   "race": "Kobolds",
+   "avant": "Veilleur des Profondeurs",
+   "d": "C",
+   "nom": "Veilleur Oldbasalt",
+   "clan": "Oldbasalt"
+  },
+  {
+   "id": 1987,
+   "type": "U",
+   "cout": 3,
+   "race": "Kobolds",
+   "avant": "Archiviste des Souterrains",
+   "d": "C",
+   "nom": "Archiviste Highlintel",
+   "clan": "Highlintel"
+  },
+  {
+   "id": 642,
+   "type": "U",
+   "cout": 3,
+   "race": "Kobolds",
+   "avant": "Gardien du Premier Filon",
+   "d": "C",
+   "nom": "Garde-filon Deepcolumn",
+   "clan": "Deepcolumn",
+   "avant_illustration": "Piqueur Deepcolumn"
+  },
+  {
+   "id": 641,
+   "type": "U",
+   "cout": 3,
+   "race": "Kobolds",
+   "avant": "Grand Intendant des Galeries",
+   "d": "C",
+   "nom": "Intendant Highlintel",
+   "clan": "Highlintel"
+  },
+  {
+   "id": 1984,
+   "type": "U",
+   "cout": 3,
+   "race": "Kobolds",
+   "avant": "Maître des Treuils",
+   "d": "G",
+   "nom": "Maître des Treuils",
+   "clan": "Greyanvil"
+  },
+  {
+   "id": 1983,
+   "type": "U",
+   "cout": 3,
+   "race": "Kobolds",
+   "avant": "Prospecteur des Veines Anciennes",
+   "d": "C",
+   "nom": "Prospecteur Deepcolumn",
+   "clan": "Deepcolumn"
+  },
+  {
+   "id": 633,
+   "type": "U",
+   "cout": 3,
+   "race": "Kobolds",
+   "avant": "Sculpteur de Pierre",
+   "d": "G",
+   "nom": "Sculpteur de Pierre",
+   "clan": "Keystone"
+  },
+  {
+   "id": 1986,
+   "type": "U",
+   "cout": 3,
+   "race": "Kobolds",
+   "avant": "Secouriste des Galeries",
+   "d": "C",
+   "nom": "Secouriste Shutgate",
+   "clan": "Shutgate"
+  },
+  {
+   "id": 639,
+   "type": "U",
+   "cout": 3,
+   "race": "Kobolds",
+   "avant": "Veilleur des Salles du Trésor",
+   "d": "C",
+   "nom": "Garde Granitebeard",
+   "clan": "Granitebeard"
+  },
+  {
+   "id": 1985,
+   "type": "U",
+   "cout": 3,
+   "race": "Kobolds",
+   "avant": "Vigie des Ponts Souterrains",
+   "d": "C",
+   "nom": "Vigie Cragwarden",
+   "clan": "Cragwarden"
+  },
+  {
+   "id": 634,
+   "type": "U",
+   "cout": 4,
+   "race": "Kobolds",
+   "avant": "Ancien des Profondeurs",
+   "d": "C",
+   "nom": "Ancien Oldbasalt",
+   "clan": "Oldbasalt"
+  },
+  {
+   "id": 1990,
+   "type": "U",
+   "cout": 4,
+   "race": "Kobolds",
+   "avant": "Contremaître du Premier Filon",
+   "d": "C",
+   "nom": "Contremaître Greyanvil",
+   "clan": "Greyanvil"
+  },
+  {
+   "id": 3412,
+   "type": "U",
+   "cout": 4,
+   "race": "Kobolds",
+   "avant": "Guetteuse des puits",
+   "d": "G",
+   "nom": "Guetteuse des puits",
+   "clan": "Deepcolumn"
+  },
+  {
+   "id": 1991,
+   "type": "U",
+   "cout": 4,
+   "race": "Kobolds",
+   "avant": "Guide des Chemins Cachés",
+   "d": "C",
+   "nom": "Guide Cragwarden",
+   "clan": "Cragwarden"
+  },
+  {
+   "id": 1989,
+   "type": "U",
+   "cout": 4,
+   "race": "Kobolds",
+   "avant": "Intendant des Réserves",
+   "d": "C",
+   "nom": "Magasinier Shutgate",
+   "clan": "Shutgate"
+  },
+  {
+   "id": 638,
+   "type": "U",
+   "cout": 4,
+   "race": "Kobolds",
+   "avant": "Tailleur de Runes",
+   "d": "G",
+   "nom": "Tailleur de Runes",
+   "clan": "Keystone"
+  },
+  {
+   "id": 1988,
+   "type": "U",
+   "cout": 4,
+   "race": "Kobolds",
+   "avant": "Tailleur de Runes de Passage",
+   "d": "C",
+   "nom": "Graveur Keystone",
+   "clan": "Keystone"
+  },
+  {
+   "id": 1995,
+   "type": "U",
+   "cout": 5,
+   "race": "Kobolds",
+   "avant": "Chef des Convois Souterrains",
+   "d": "C",
+   "nom": "Maître-convoyeur Shutgate",
+   "clan": "Shutgate"
+  },
+  {
+   "id": 1992,
+   "type": "U",
+   "cout": 5,
+   "race": "Kobolds",
+   "avant": "Grand Cartographe des Mille Tunnels",
+   "d": "C",
+   "nom": "Cartographe Cragwarden",
+   "clan": "Cragwarden"
+  },
+  {
+   "id": 3410,
+   "type": "U",
+   "cout": 5,
+   "race": "Kobolds",
+   "avant": "Juge des Bornes",
+   "d": "C",
+   "nom": "Juge Highlintel",
+   "clan": "Highlintel"
+  },
+  {
+   "id": 1993,
+   "type": "U",
+   "cout": 5,
+   "race": "Kobolds",
+   "avant": "Maître des Clefs Ancestrales",
+   "d": "S",
+   "nom": "Maître des Clefs",
+   "clan": "Sevenlocks"
+  },
+  {
+   "id": 1994,
+   "type": "U",
+   "cout": 5,
+   "race": "Kobolds",
+   "avant": "Veilleur des Trésors Oubliés",
+   "d": "C",
+   "nom": "Trésorier Sevenlocks",
+   "clan": "Sevenlocks"
+  },
+  {
+   "id": 1998,
+   "type": "U",
+   "cout": 6,
+   "race": "Kobolds",
+   "avant": "Gardien du Cœur de la Montagne",
+   "d": "C",
+   "nom": "Gardien Granitebeard",
+   "clan": "Granitebeard",
+   "avant_illustration": "Champion Granitebeard"
+  },
+  {
+   "id": 645,
+   "type": "U",
+   "cout": 6,
+   "race": "Kobolds",
+   "avant": "Intendant Suprême du Royaume",
+   "d": "C",
+   "nom": "Chancelier Highlintel",
+   "clan": "Highlintel"
+  },
+  {
+   "id": 1997,
+   "type": "U",
+   "cout": 6,
+   "race": "Kobolds",
+   "avant": "Maître des Souterrains",
+   "d": "C",
+   "nom": "Gouverneur Greyanvil",
+   "clan": "Greyanvil",
+   "avant_illustration": "Ingénieur Greyanvil"
+  },
+  {
+   "id": 1996,
+   "type": "U",
+   "cout": 6,
+   "race": "Kobolds",
+   "avant": "Premier Gardien des Profondeurs",
+   "d": "C",
+   "nom": "Capitaine Doorward",
+   "clan": "Doorward"
+  },
+  {
+   "id": 2000,
+   "type": "U",
+   "cout": 7,
+   "race": "Kobolds",
+   "avant": "Maître des Lanternes Éternelles",
+   "d": "S",
+   "nom": "Maître des Lanternes",
+   "clan": "Oldbasalt"
+  },
+  {
+   "id": 1999,
+   "type": "U",
+   "cout": 7,
+   "race": "Kobolds",
+   "avant": "Protecteur du Trône Souterrain",
+   "d": "S",
+   "nom": "Protecteur du Trône",
+   "clan": "Granitebeard"
+  },
+  {
+   "id": 3411,
+   "type": "U",
+   "cout": 7,
+   "race": "Kobolds",
+   "avant": "Rescapés de l'éboulis",
+   "d": "G",
+   "nom": "Rescapés de l’éboulis",
+   "clan": "Shutgate"
+  },
+  {
+   "id": 2001,
+   "type": "U",
+   "cout": 7,
+   "race": "Kobolds",
+   "avant": "Vénérable des Vieilles Galeries",
+   "d": "C",
+   "nom": "Vénérable Oldbasalt",
+   "clan": "Oldbasalt"
+  },
+  {
+   "id": 2003,
+   "type": "U",
+   "cout": 8,
+   "race": "Kobolds",
+   "avant": "Cartographe de l’Abîme",
+   "d": "S",
+   "nom": "Grand Cartographe",
+   "clan": "Cragwarden"
+  },
+  {
+   "id": 2002,
+   "type": "U",
+   "cout": 8,
+   "race": "Kobolds",
+   "avant": "Gardien du Grand Registre",
+   "d": "S",
+   "nom": "Gardien du Registre",
+   "clan": "Highlintel"
+  },
+  {
+   "id": 2004,
+   "type": "U",
+   "cout": 8,
+   "race": "Kobolds",
+   "avant": "Intendant des Forges Basses",
+   "d": "C",
+   "nom": "Intendant Greyanvil",
+   "clan": "Greyanvil",
+   "avant_illustration": "Maître-forgeron Greyanvil"
+  },
+  {
+   "id": 2005,
+   "type": "U",
+   "cout": 8,
+   "race": "Kobolds",
+   "avant": "Protecteur du Trésor des Rois",
+   "d": "S",
+   "nom": "Gardien du Trésor",
+   "clan": "Granitebeard"
+  },
+  {
+   "id": 2006,
+   "type": "U",
+   "cout": 9,
+   "race": "Kobolds",
+   "avant": "Doyen du Premier Filon",
+   "d": "C",
+   "nom": "Doyen Greyanvil",
+   "clan": "Greyanvil"
+  },
+  {
+   "id": 2007,
+   "type": "U",
+   "cout": 9,
+   "race": "Kobolds",
+   "avant": "Grand Maître des Mille Portes",
+   "d": "C",
+   "nom": "Grand Portier Doorward",
+   "clan": "Doorward"
+  },
+  {
+   "id": 2008,
+   "type": "U",
+   "cout": 9,
+   "race": "Kobolds",
+   "avant": "Régisseur du Royaume Profond",
+   "d": "C",
+   "nom": "Régisseur Highlintel",
+   "clan": "Highlintel"
+  },
+  {
+   "id": 2009,
+   "type": "U",
+   "cout": 9,
+   "race": "Kobolds",
+   "avant": "Veilleur de la Pierre-Mère",
+   "d": "C",
+   "nom": "Veilleur Keystone",
+   "clan": "Keystone",
+   "avant_illustration": "Maître-runiste Keystone"
+  },
+  {
+   "id": 2010,
+   "type": "U",
+   "cout": 10,
+   "race": "Kobolds",
+   "avant": "Conseil des Mille Tunnels",
+   "d": "S",
+   "nom": "Conseil des Anciens",
+   "clan": "Oldbasalt"
+  },
+  {
+   "id": 2011,
+   "type": "U",
+   "cout": 10,
+   "race": "Kobolds",
+   "avant": "Gardien de l’Héritage Éternel",
+   "d": "C",
+   "nom": "Grand Gardien Granitebeard",
+   "clan": "Granitebeard",
+   "avant_illustration": "Colosse Granitebeard"
+  },
+  {
+   "id": 2013,
+   "type": "U",
+   "cout": 10,
+   "race": "Kobolds",
+   "avant": "Maître du Royaume sous la Montagne",
+   "d": "C",
+   "nom": "Seigneur Doorward",
+   "clan": "Doorward",
+   "avant_illustration": "Général Doorward"
+  },
+  {
+   "id": 2012,
+   "type": "U",
+   "cout": 10,
+   "race": "Kobolds",
+   "avant": "Patriarche des Profondeurs",
+   "d": "C",
+   "nom": "Patriarche Granitebeard",
+   "clan": "Granitebeard"
+  },
+  {
+   "id": 636,
+   "type": "A",
+   "cout": 1,
+   "race": "Kobolds",
+   "avant": "Appel des Galeries",
+   "d": "C",
+   "nom": "Rappel Deepcolumn",
+   "clan": "Deepcolumn"
+  },
+  {
+   "id": 647,
+   "type": "A",
+   "cout": 1,
+   "race": "Kobolds",
+   "avant": "Clef de l’Intendant",
+   "d": "G",
+   "nom": "Clef de l’Intendant",
+   "clan": null
+  },
+  {
+   "id": 2014,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Lanterne de Secours",
+   "d": "G",
+   "nom": "Lanterne de Secours",
+   "clan": null
+  },
+  {
+   "id": 2017,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Marquage des Galeries",
+   "d": "G",
+   "nom": "Marquage des Galeries",
+   "clan": null
+  },
+  {
+   "id": 2015,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Passage Dérobé",
+   "d": "G",
+   "nom": "Passage Dérobé",
+   "clan": null
+  },
+  {
+   "id": 2016,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Petit Filon",
+   "d": "G",
+   "nom": "Petit Filon",
+   "clan": null
+  },
+  {
+   "id": 646,
+   "type": "A",
+   "cout": 1,
+   "race": "Kobolds",
+   "avant": "Raccourci Souterrain",
+   "d": "G",
+   "nom": "Raccourci Souterrain",
+   "clan": null
+  },
+  {
+   "id": 2020,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Barrage de Fortune",
+   "d": "G",
+   "nom": "Barrage de Fortune",
+   "clan": null
+  },
+  {
+   "id": 648,
+   "type": "A",
+   "cout": 2,
+   "race": "Kobolds",
+   "avant": "Éboulement maîtrisé",
+   "d": "G",
+   "nom": "Éboulement maîtrisé",
+   "clan": null
+  },
+  {
+   "id": 2019,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Inventaire Rapide",
+   "d": "G",
+   "nom": "Inventaire Rapide",
+   "clan": null
+  },
+  {
+   "id": 2018,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Relève des Veilleurs",
+   "d": "G",
+   "nom": "Relève des Veilleurs",
+   "clan": null
+  },
+  {
+   "id": 635,
+   "type": "A",
+   "cout": 3,
+   "race": "Kobolds",
+   "avant": "Héritage des Ancêtre",
+   "d": "S",
+   "nom": "Legs des Ancêtres",
+   "clan": null
+  },
+  {
+   "id": 650,
+   "type": "A",
+   "cout": 3,
+   "race": "Kobolds",
+   "avant": "Mobilisation des Profondeurs",
+   "d": "C",
+   "nom": "Levée Deepcolumn",
+   "clan": "Deepcolumn"
+  },
+  {
+   "id": 2021,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Plans des Mille Tunnels",
+   "d": "C",
+   "nom": "Plan Keystone",
+   "clan": "Keystone"
+  },
+  {
+   "id": 2022,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Réserves Cachées",
+   "d": "G",
+   "nom": "Réserves Cachées",
+   "clan": null
+  },
+  {
+   "id": 2023,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Signal des Lanternes",
+   "d": "G",
+   "nom": "Signal des Lanternes",
+   "clan": null
+  },
+  {
+   "id": 2026,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Appel des Gardiens",
+   "d": "G",
+   "nom": "Appel des Gardiens",
+   "clan": null
+  },
+  {
+   "id": 649,
+   "type": "A",
+   "cout": 4,
+   "race": "Kobolds",
+   "avant": "Défense des Mille Galeries",
+   "d": "C",
+   "nom": "Défense Doorward",
+   "clan": "Doorward"
+  },
+  {
+   "id": 2025,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Fermeture des Portes",
+   "d": "G",
+   "nom": "Fermeture des Portes",
+   "clan": null
+  },
+  {
+   "id": 2024,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Ouverture des Entrepôts",
+   "d": "G",
+   "nom": "Ouverture des Entrepôts",
+   "clan": null
+  },
+  {
+   "id": 2027,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Treuils de Secours",
+   "d": "G",
+   "nom": "Treuils de Secours",
+   "clan": null
+  },
+  {
+   "id": 2030,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Évacuation par les Profondeurs",
+   "d": "S",
+   "nom": "Évacuation d’urgence",
+   "clan": null
+  },
+  {
+   "id": 2029,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Grand Inventaire",
+   "d": "G",
+   "nom": "Grand Inventaire",
+   "clan": null
+  },
+  {
+   "id": 2028,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Héritage des Ancêtres",
+   "d": "G",
+   "nom": "Héritage des Ancêtres",
+   "clan": null
+  },
+  {
+   "id": 2032,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Contrepoids du Royaume",
+   "d": "S",
+   "nom": "Chute du contrepoids",
+   "clan": null
+  },
+  {
+   "id": 2033,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Le Royaume se Referme",
+   "d": "S",
+   "nom": "Verrouillage général",
+   "clan": null
+  },
+  {
+   "id": 2031,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Les Sept Coffres",
+   "d": "C",
+   "nom": "Coffres Sevenlocks",
+   "clan": "Sevenlocks"
+  },
+  {
+   "id": 2035,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Effondrement des Trois Passes",
+   "d": "S",
+   "nom": "Effondrement du tunnel",
+   "clan": null
+  },
+  {
+   "id": 3413,
+   "type": "A",
+   "cout": 7,
+   "race": "Kobolds",
+   "avant": "Repli de l'étai",
+   "d": "G",
+   "nom": "Repli de l’étai",
+   "clan": null
+  },
+  {
+   "id": 2034,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Trésor du Premier Filon",
+   "d": "S",
+   "nom": "Découverte du Filon",
+   "clan": null
+  },
+  {
+   "id": 2036,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Ouverture du Grand Trésor",
+   "d": "S",
+   "nom": "Ouverture du Trésor",
+   "clan": null
+  },
+  {
+   "id": 2037,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Toutes les Routes Mènent au Royaume",
+   "d": "C",
+   "nom": "Convergence Cragwarden",
+   "clan": "Cragwarden"
+  },
+  {
+   "id": 2038,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Le Grand Registre est Ouvert",
+   "d": "S",
+   "nom": "Lecture du Registre",
+   "clan": null
+  },
+  {
+   "id": 2039,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Scellement des Profondeurs",
+   "d": "S",
+   "nom": "Scellement des tunnels",
+   "clan": null
+  },
+  {
+   "id": 2041,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "Héritage de Toute une Montagne",
+   "d": "C",
+   "nom": "Héritage Granitebeard",
+   "clan": "Granitebeard"
+  },
+  {
+   "id": 2040,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "Le Royaume des Mille Tunnels",
+   "d": "S",
+   "nom": "Union des Clans",
+   "clan": null
+  }
+ ],
+ "illustrations": 7
+}

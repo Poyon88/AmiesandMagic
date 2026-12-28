@@ -1,0 +1,941 @@
+{
+ "faction": "Les Hordes des Steppes",
+ "alliance": "EmpireDuMilieu",
+ "clans": [
+  {
+   "nom": "Salkhit",
+   "couleur": "Le vent : éclaireurs, coureurs, messagers et cavaliers légers."
+  },
+  {
+   "nom": "Ayanga",
+   "couleur": "La foudre : chamanes et guerriers de la tempête et de la pluie."
+  },
+  {
+   "nom": "Chono",
+   "couleur": "Le loup : pillards, ravageurs et meneurs de meutes."
+  },
+  {
+   "nom": "Temür",
+   "couleur": "Le fer : forgerons, maîtres d'armes et combattants en armure."
+  },
+  {
+   "nom": "Bürged",
+   "couleur": "L'aigle : fauconniers et archers."
+  },
+  {
+   "nom": "Altaï",
+   "couleur": "La montagne : gardes des cols, veilleurs et montagnards endurcis."
+  },
+  {
+   "nom": "Orkhon",
+   "couleur": "Le fleuve : éleveurs de chevaux et cavaliers nomades de la vallée."
+  },
+  {
+   "nom": "Irves",
+   "couleur": "Le léopard des neiges : chasseurs des brumes, tueurs embusqués et bêtes des lisières."
+  },
+  {
+   "nom": "Tenger",
+   "couleur": "Le ciel : oracles, devins, juges sacrés, esprits et défunts."
+  },
+  {
+   "nom": "Arslan",
+   "couleur": "Le lion : noblesse guerrière, champions et suite du Khan."
+  }
+ ],
+ "cartes": [
+  {
+   "id": 726,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Coureur du Vent Long",
+   "d": "C",
+   "nom": "Coureur Salkhit",
+   "clan": "Salkhit"
+  },
+  {
+   "id": 731,
+   "type": "U",
+   "cout": 1,
+   "race": null,
+   "avant": "Éclaireuse des Herbes Grises",
+   "d": "C",
+   "nom": "Éclaireuse Altaï",
+   "clan": "Altaï"
+  },
+  {
+   "id": 3503,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Écuyers du pas de tir",
+   "d": "C",
+   "nom": "Écuyers Arslan",
+   "clan": "Arslan"
+  },
+  {
+   "id": 785,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Fauconnière de l’Aube",
+   "d": "C",
+   "nom": "Fauconnière Bürged",
+   "clan": "Bürged"
+  },
+  {
+   "id": 786,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Frondeuse du Zéphyr",
+   "d": "C",
+   "nom": "Frondeuse Salkhit",
+   "clan": "Salkhit"
+  },
+  {
+   "id": 788,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Messagère au Ruban Bleu",
+   "d": "C",
+   "nom": "Messagère Salkhit",
+   "clan": "Salkhit"
+  },
+  {
+   "id": 798,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Oracle des Nuées",
+   "d": "C",
+   "nom": "Oracle Tenger",
+   "clan": "Tenger"
+  },
+  {
+   "id": 544,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Archer à cheval",
+   "d": "G",
+   "nom": "Archer à cheval",
+   "clan": "Bürged"
+  },
+  {
+   "id": 797,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Brise-Ligne au Sabre Courbe",
+   "d": "C",
+   "nom": "Brise-Ligne Temür",
+   "clan": "Temür"
+  },
+  {
+   "id": 728,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Chamane aux Bois de Givre",
+   "d": "C",
+   "nom": "Chamane Tenger",
+   "clan": "Tenger"
+  },
+  {
+   "id": 733,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Chasseuse au Faucon",
+   "d": "G",
+   "nom": "Chasseuse au Faucon",
+   "clan": "Bürged"
+  },
+  {
+   "id": 790,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Coureuse des Crêtes",
+   "d": "C",
+   "nom": "Coureuse Altaï",
+   "clan": "Altaï"
+  },
+  {
+   "id": 483,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Éclaireur des Steppes",
+   "d": "G",
+   "nom": "Éclaireur des Steppes",
+   "clan": "Salkhit"
+  },
+  {
+   "id": 734,
+   "type": "U",
+   "cout": 2,
+   "race": "Esprits",
+   "avant": "Esprit-Cerf des Lisières",
+   "d": "S",
+   "nom": "Esprit-Cerf",
+   "clan": "Irves"
+  },
+  {
+   "id": 789,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Garde du Col",
+   "d": "C",
+   "nom": "Garde Altaï",
+   "clan": "Altaï"
+  },
+  {
+   "id": 727,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Louve kiptchake",
+   "d": "G",
+   "nom": "Louve kiptchake",
+   "clan": "Chono"
+  },
+  {
+   "id": 3505,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Passeur de brume",
+   "d": "G",
+   "nom": "Passeur de brume",
+   "clan": "Irves"
+  },
+  {
+   "id": 732,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Porte-Flèche du Khan",
+   "d": "C",
+   "nom": "Porte-Flèche Arslan",
+   "clan": "Arslan"
+  },
+  {
+   "id": 482,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Cavalier Kiptchak",
+   "d": "G",
+   "nom": "Cavalier Kiptchak",
+   "clan": "Orkhon"
+  },
+  {
+   "id": 742,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Cavalier méticuleux",
+   "d": "C",
+   "nom": "Armuriers Temür",
+   "clan": "Temür",
+   "avant_illustration": "Cuirassier Temür"
+  },
+  {
+   "id": 795,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Cavalière des Gués",
+   "d": "C",
+   "nom": "Cavalière Orkhon",
+   "clan": "Orkhon"
+  },
+  {
+   "id": 567,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Chamane des Vents",
+   "d": "G",
+   "nom": "Chamane des Vents",
+   "clan": "Ayanga"
+  },
+  {
+   "id": 801,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Chamanesse de la Tempête Blanche",
+   "d": "C",
+   "nom": "Chamanesse Ayanga",
+   "clan": "Ayanga"
+  },
+  {
+   "id": 794,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Chasseuse des Brumes",
+   "d": "C",
+   "nom": "Traqueuse Irves",
+   "clan": "Irves"
+  },
+  {
+   "id": 739,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Devin du Ciel Fendu",
+   "d": "C",
+   "nom": "Devin Tenger",
+   "clan": "Tenger"
+  },
+  {
+   "id": 748,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Mergen, Porteur des Trois Serments",
+   "d": "C",
+   "nom": "Frère juré Arslan",
+   "clan": "Arslan"
+  },
+  {
+   "id": 735,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Messager des Mille Feux",
+   "d": "C",
+   "nom": "Estafette Salkhit",
+   "clan": "Salkhit"
+  },
+  {
+   "id": 791,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Sœur au Bouclier",
+   "d": "G",
+   "nom": "Sœur au Bouclier",
+   "clan": "Temür"
+  },
+  {
+   "id": 792,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Capitaine de la Flèche Ailée",
+   "d": "C",
+   "nom": "Capitaine Bürged",
+   "clan": "Bürged"
+  },
+  {
+   "id": 793,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Cavalières nomades",
+   "d": "G",
+   "nom": "Cavalières nomades",
+   "clan": "Orkhon"
+  },
+  {
+   "id": 737,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Chamane du Tonnerre Bleu",
+   "d": "S",
+   "nom": "Chamane du Tonnerre",
+   "clan": "Ayanga"
+  },
+  {
+   "id": 3501,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Chasseuses des lisières",
+   "d": "C",
+   "nom": "Chasseuses Irves",
+   "clan": "Irves"
+  },
+  {
+   "id": 566,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Fauconnier du roi",
+   "d": "G",
+   "nom": "Fauconnier du roi",
+   "clan": "Bürged"
+  },
+  {
+   "id": 3514,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Maître d'armes des enclos",
+   "d": "C",
+   "nom": "Maître d’armes Temür",
+   "clan": "Temür"
+  },
+  {
+   "id": 736,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Tarkhan des Sept Pistes",
+   "d": "C",
+   "nom": "Tarkhan Altaï",
+   "clan": "Altaï"
+  },
+  {
+   "id": 796,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Chevaucheuse de l’Orage",
+   "d": "C",
+   "nom": "Chevaucheuse Ayanga",
+   "clan": "Ayanga"
+  },
+  {
+   "id": 3498,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Détrousseur de caravanes",
+   "d": "G",
+   "nom": "Détrousseur de caravanes",
+   "clan": "Chono"
+  },
+  {
+   "id": 3511,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Frères du Tertre",
+   "d": "C",
+   "nom": "Frères d’armes Altaï",
+   "clan": "Altaï"
+  },
+  {
+   "id": 729,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Noyan du Ciel Éternel",
+   "d": "C",
+   "nom": "Noyan Arslan",
+   "clan": "Arslan"
+  },
+  {
+   "id": 738,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Seigneur des Mille Chevaux",
+   "d": "S",
+   "nom": "Seigneur des Chevaux",
+   "clan": "Orkhon"
+  },
+  {
+   "id": 3509,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Archers du Rite",
+   "d": "C",
+   "nom": "Archers Bürged",
+   "clan": "Bürged"
+  },
+  {
+   "id": 799,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Championne aux Deux Lances",
+   "d": "C",
+   "nom": "Championne Arslan",
+   "clan": "Arslan"
+  },
+  {
+   "id": 3506,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Le Cortège des Reprises",
+   "d": "S",
+   "nom": "Cortège Funèbre",
+   "clan": "Tenger"
+  },
+  {
+   "id": 730,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Maîtresse de la Meute Blanche",
+   "d": "S",
+   "nom": "Maîtresse de Meute",
+   "clan": "Chono"
+  },
+  {
+   "id": 3516,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Chef de razzia",
+   "d": "G",
+   "nom": "Chef de razzia",
+   "clan": "Chono"
+  },
+  {
+   "id": 800,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Horde des Cavaliers du Vent",
+   "d": "C",
+   "nom": "Horde Salkhit",
+   "clan": "Salkhit"
+  },
+  {
+   "id": 3507,
+   "type": "U",
+   "cout": 7,
+   "race": "Esprits",
+   "avant": "L'Ost des Souffles d'Ulgan",
+   "d": "S",
+   "nom": "Ost des Esprits",
+   "clan": "Tenger"
+  },
+  {
+   "id": 3500,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Noyan de l'aube",
+   "d": "C",
+   "nom": "Général Arslan",
+   "clan": "Arslan"
+  },
+  {
+   "id": 3502,
+   "type": "U",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "La Horde des Peaux-Cendrées",
+   "d": "C",
+   "nom": "Ravageurs Chono",
+   "clan": "Chono"
+  },
+  {
+   "id": 3515,
+   "type": "U",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Messagères du Gué",
+   "d": "C",
+   "nom": "Messagères Orkhon",
+   "clan": "Orkhon",
+   "avant_illustration": "Lancières Orkhon"
+  },
+  {
+   "id": 3499,
+   "type": "U",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Veilleur pénitent",
+   "d": "G",
+   "nom": "Veilleur pénitent",
+   "clan": "Altaï"
+  },
+  {
+   "id": 3513,
+   "type": "U",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Forgerons de la Dette",
+   "d": "C",
+   "nom": "Forgerons Temür",
+   "clan": "Temür"
+  },
+  {
+   "id": 3510,
+   "type": "U",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "La Légion des Orages",
+   "d": "C",
+   "nom": "Légion Ayanga",
+   "clan": "Ayanga"
+  },
+  {
+   "id": 3512,
+   "type": "U",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Les Sept Lectrices de Pluie",
+   "d": "S",
+   "nom": "Lectrices de Pluie",
+   "clan": "Ayanga"
+  },
+  {
+   "id": 3508,
+   "type": "U",
+   "cout": 10,
+   "race": "Humains",
+   "avant": "Grand Juge de Tengri",
+   "d": "C",
+   "nom": "Grand Juge Tenger",
+   "clan": "Tenger"
+  },
+  {
+   "id": 3504,
+   "type": "U",
+   "cout": 10,
+   "race": "Humains",
+   "avant": "Les Veuves de Karaskol",
+   "d": "S",
+   "nom": "Veuves de guerre",
+   "clan": "Irves"
+  },
+  {
+   "id": 803,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Brume Protectrice",
+   "d": "G",
+   "nom": "Brume Protectrice",
+   "clan": null
+  },
+  {
+   "id": 740,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Corde tendue",
+   "d": "G",
+   "nom": "Corde tendue",
+   "clan": null
+  },
+  {
+   "id": 802,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Faucon par-delà les Crêtes",
+   "d": "S",
+   "nom": "Envol du Faucon",
+   "clan": null
+  },
+  {
+   "id": 741,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Trace dans le givre",
+   "d": "G",
+   "nom": "Trace dans le givre",
+   "clan": null
+  },
+  {
+   "id": 3534,
+   "type": "A",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Bénédiction du marteau et du canon",
+   "d": "C",
+   "nom": "Bénédiction Temür",
+   "clan": "Temür"
+  },
+  {
+   "id": 3530,
+   "type": "A",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Cache des maigres hivers",
+   "d": "S",
+   "nom": "Cache d’hiver",
+   "clan": null
+  },
+  {
+   "id": 3519,
+   "type": "A",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Entrave des chevaux sous les étoiles",
+   "d": "S",
+   "nom": "Entrave des chevaux",
+   "clan": null
+  },
+  {
+   "id": 3535,
+   "type": "A",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Lecture du sol au crépuscule",
+   "d": "S",
+   "nom": "Lecture du sol",
+   "clan": null
+  },
+  {
+   "id": 744,
+   "type": "A",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Chasse sous la Lune",
+   "d": "G",
+   "nom": "Chasse sous la Lune",
+   "clan": null
+  },
+  {
+   "id": 3520,
+   "type": "A",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Cri qui brise le sort",
+   "d": "S",
+   "nom": "Cri Brise-sort",
+   "clan": null
+  },
+  {
+   "id": 743,
+   "type": "A",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Rafale du Ciel Bleu",
+   "d": "S",
+   "nom": "Rafale soudaine",
+   "clan": null
+  },
+  {
+   "id": 3532,
+   "type": "A",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Visions dans la fumée",
+   "d": "G",
+   "nom": "Visions dans la fumée",
+   "clan": null
+  },
+  {
+   "id": 3521,
+   "type": "A",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Cercle des torches du serment",
+   "d": "C",
+   "nom": "Serment Arslan",
+   "clan": "Arslan"
+  },
+  {
+   "id": 3522,
+   "type": "A",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Flèche de la porte de feutre",
+   "d": "S",
+   "nom": "Flèche embusquée",
+   "clan": null
+  },
+  {
+   "id": 745,
+   "type": "A",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Raid de l’Aube",
+   "d": "G",
+   "nom": "Raid de l’Aube",
+   "clan": null
+  },
+  {
+   "id": 554,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Tempête des Steppes",
+   "d": "G",
+   "nom": "Tempête des Steppes",
+   "clan": null
+  },
+  {
+   "id": 556,
+   "type": "A",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Charge des Mille Sabots",
+   "d": "S",
+   "nom": "Charge au galop",
+   "clan": null
+  },
+  {
+   "id": 3529,
+   "type": "A",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Grêle du Col blanc",
+   "d": "S",
+   "nom": "Averse de grêle",
+   "clan": null
+  },
+  {
+   "id": 746,
+   "type": "A",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Pacte du Loup et du Fer",
+   "d": "C",
+   "nom": "Pacte Chono",
+   "clan": "Chono"
+  },
+  {
+   "id": 3533,
+   "type": "A",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Rafale du héraut glacé",
+   "d": "S",
+   "nom": "Rafale glacée",
+   "clan": null
+  },
+  {
+   "id": 3531,
+   "type": "A",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Appel sous la pluie",
+   "d": "G",
+   "nom": "Appel sous la pluie",
+   "clan": null
+  },
+  {
+   "id": 3518,
+   "type": "A",
+   "cout": 6,
+   "race": "Esprits",
+   "avant": "Morsure du loup de brume",
+   "d": "S",
+   "nom": "Morsure du loup",
+   "clan": null
+  },
+  {
+   "id": 3528,
+   "type": "A",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Repli sous les feutres",
+   "d": "S",
+   "nom": "Repli au camp",
+   "clan": null
+  },
+  {
+   "id": 557,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Souffle des Hautes Cimes",
+   "d": "S",
+   "nom": "Souffle des Cimes",
+   "clan": null
+  },
+  {
+   "id": 3536,
+   "type": "A",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Balayage de la plaine",
+   "d": "G",
+   "nom": "Balayage de la plaine",
+   "clan": null
+  },
+  {
+   "id": 3526,
+   "type": "A",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Camp aux talismans de la lisière",
+   "d": "S",
+   "nom": "Camp aux talismans",
+   "clan": null
+  },
+  {
+   "id": 3525,
+   "type": "A",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Souffle de la yourte hospitalière",
+   "d": "S",
+   "nom": "Refuge de la yourte",
+   "clan": null
+  },
+  {
+   "id": 747,
+   "type": "A",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Chevauchée des Mille Sabots",
+   "d": "S",
+   "nom": "Grande Chevauchée",
+   "clan": null
+  },
+  {
+   "id": 3537,
+   "type": "A",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Nuit du Cercle d'Altaï-Noir",
+   "d": "C",
+   "nom": "Nuit Altaï",
+   "clan": "Altaï"
+  },
+  {
+   "id": 3527,
+   "type": "A",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Charge des renforts du soir",
+   "d": "S",
+   "nom": "Charge des renforts",
+   "clan": null
+  },
+  {
+   "id": 3523,
+   "type": "A",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Marche des endeuillés dans le vent",
+   "d": "S",
+   "nom": "Marche des endeuillés",
+   "clan": null
+  },
+  {
+   "id": 3524,
+   "type": "A",
+   "cout": 10,
+   "race": "Humains",
+   "avant": "Brume dévoreuse du fleuve",
+   "d": "S",
+   "nom": "Brume dévoreuse",
+   "clan": null
+  },
+  {
+   "id": 3517,
+   "type": "A",
+   "cout": 10,
+   "race": "Humains",
+   "avant": "Rangement des chevaux de guerre",
+   "d": "S",
+   "nom": "Rassemblement des chevaux",
+   "clan": null
+  }
+ ],
+ "illustrations": 2
+}

@@ -1,0 +1,1001 @@
+{
+ "faction": "La Harde Sauvage",
+ "alliance": "Hommes-Bêtes",
+ "clans": [
+  {
+   "nom": "Highantler",
+   "couleur": "Les druides, chamanes et devins qui président aux rites sous les grands bois de cerf"
+  },
+  {
+   "nom": "Windmane",
+   "couleur": "Les coureurs de charge et les avatars du vent, crinière au galop"
+  },
+  {
+   "nom": "Velvethorn",
+   "couleur": "Les guérisseurs, chanteurs et esprits bienveillants de la harde"
+  },
+  {
+   "nom": "Farwander",
+   "couleur": "Les éclaireurs, messagers et traqueurs nomades des longues pistes"
+  },
+  {
+   "nom": "Autumnroar",
+   "couleur": "Les brutes, briseurs de lignes et tueurs de gros gibier"
+  },
+  {
+   "nom": "Redplain",
+   "couleur": "Les lanciers, porte-étendards et chefs de guerre des plaines"
+  },
+  {
+   "nom": "Tallgrass",
+   "couleur": "Les archers, frondeurs et tireurs embusqués dans les hautes herbes"
+  },
+  {
+   "nom": "Lastford",
+   "couleur": "Les gardes, sentinelles et colosses qui tiennent les gués et les frontières"
+  },
+  {
+   "nom": "Dawnherd",
+   "couleur": "Les poulains, les mères et les protecteurs de la lignée"
+  },
+  {
+   "nom": "Longmeadow",
+   "couleur": "Les artisans, cueilleurs, herboristes et gardiens de troupeaux des prairies"
+  }
+ ],
+ "cartes": [
+  {
+   "id": 3719,
+   "type": "U",
+   "cout": 1,
+   "race": "Centaures",
+   "avant": "Brute du serment",
+   "d": "C",
+   "nom": "Brute Autumnroar",
+   "clan": "Autumnroar"
+  },
+  {
+   "id": 821,
+   "type": "U",
+   "cout": 1,
+   "race": "Centaures",
+   "avant": "Cueilleuse de Rosée",
+   "d": "G",
+   "nom": "Cueilleuse de Rosée",
+   "clan": "Longmeadow"
+  },
+  {
+   "id": 3720,
+   "type": "U",
+   "cout": 1,
+   "race": "Centaures",
+   "avant": "Éclaireur des lisières",
+   "d": "C",
+   "nom": "Éclaireur Farwander",
+   "clan": "Farwander"
+  },
+  {
+   "id": 829,
+   "type": "U",
+   "cout": 1,
+   "race": "Centaures",
+   "avant": "Gardien du Premier Feu",
+   "d": "C",
+   "nom": "Garde-feu Highantler",
+   "clan": "Highantler"
+  },
+  {
+   "id": 3628,
+   "type": "U",
+   "cout": 1,
+   "race": "Centaures",
+   "avant": "Héraut de la réserve",
+   "d": "C",
+   "nom": "Héraut Redplain",
+   "clan": "Redplain"
+  },
+  {
+   "id": 827,
+   "type": "U",
+   "cout": 1,
+   "race": "Centaures",
+   "avant": "Jeune Éclaireur des Sentiers",
+   "d": "S",
+   "nom": "Jeune Éclaireur",
+   "clan": "Dawnherd"
+  },
+  {
+   "id": 828,
+   "type": "U",
+   "cout": 1,
+   "race": "Centaures",
+   "avant": "Messagère aux Sabots Légers",
+   "d": "C",
+   "nom": "Messagère Farwander",
+   "clan": "Farwander"
+  },
+  {
+   "id": 3718,
+   "type": "U",
+   "cout": 1,
+   "race": "Centaures",
+   "avant": "Novices de la bénédiction",
+   "d": "C",
+   "nom": "Novices Velvethorn",
+   "clan": "Velvethorn"
+  },
+  {
+   "id": 431,
+   "type": "U",
+   "cout": 1,
+   "race": "Centaures",
+   "avant": "Porte-Étendard des Hardes",
+   "d": "C",
+   "nom": "Porte-Étendard Redplain",
+   "clan": "Redplain"
+  },
+  {
+   "id": 820,
+   "type": "U",
+   "cout": 1,
+   "race": "Centaures",
+   "avant": "Poulain Impétueux",
+   "d": "G",
+   "nom": "Poulain Impétueux",
+   "clan": "Dawnherd"
+  },
+  {
+   "id": 823,
+   "type": "U",
+   "cout": 2,
+   "race": "Centaures",
+   "avant": "Archère au Galop",
+   "d": "G",
+   "nom": "Archère au Galop",
+   "clan": "Tallgrass"
+  },
+  {
+   "id": 832,
+   "type": "U",
+   "cout": 2,
+   "race": "Centaures",
+   "avant": "Chanteuse des Chemins",
+   "d": "C",
+   "nom": "Chanteuse Velvethorn",
+   "clan": "Velvethorn"
+  },
+  {
+   "id": 3624,
+   "type": "U",
+   "cout": 2,
+   "race": "Centaures",
+   "avant": "Devancier de la harde",
+   "d": "C",
+   "nom": "Avant-coureur Farwander",
+   "clan": "Farwander"
+  },
+  {
+   "id": 824,
+   "type": "U",
+   "cout": 2,
+   "race": "Centaures",
+   "avant": "Lanceur de Filet",
+   "d": "G",
+   "nom": "Lanceur de Filet",
+   "clan": "Longmeadow"
+  },
+  {
+   "id": 3629,
+   "type": "U",
+   "cout": 2,
+   "race": "Centaures",
+   "avant": "Lancier de la première heure",
+   "d": "C",
+   "nom": "Lancier Redplain",
+   "clan": "Redplain"
+  },
+  {
+   "id": 831,
+   "type": "U",
+   "cout": 2,
+   "race": "Centaures",
+   "avant": "Pisteuse des Hautes Herbes",
+   "d": "C",
+   "nom": "Pisteuse Tallgrass",
+   "clan": "Tallgrass"
+  },
+  {
+   "id": 830,
+   "type": "U",
+   "cout": 2,
+   "race": "Centaures",
+   "avant": "Protecteur des Poulains",
+   "d": "G",
+   "nom": "Protecteur des Poulains",
+   "clan": "Dawnherd"
+  },
+  {
+   "id": 3623,
+   "type": "U",
+   "cout": 2,
+   "race": "Centaures",
+   "avant": "Rabatteuse du Sentier",
+   "d": "C",
+   "nom": "Rabatteuse Longmeadow",
+   "clan": "Longmeadow"
+  },
+  {
+   "id": 857,
+   "type": "U",
+   "cout": 2,
+   "race": "Centaures",
+   "avant": "Traqueur aux Deux Lances",
+   "d": "C",
+   "nom": "Traqueur Farwander",
+   "clan": "Farwander"
+  },
+  {
+   "id": 429,
+   "type": "U",
+   "cout": 2,
+   "race": "Centaures",
+   "avant": "Veilleur des Lisières",
+   "d": "C",
+   "nom": "Veilleur Lastford",
+   "clan": "Lastford"
+  },
+  {
+   "id": 849,
+   "type": "U",
+   "cout": 3,
+   "race": "Centaures",
+   "avant": "Centaure Rassembleur",
+   "d": "G",
+   "nom": "Centaure Rassembleur",
+   "clan": "Redplain"
+  },
+  {
+   "id": 851,
+   "type": "U",
+   "cout": 3,
+   "race": "Centaures",
+   "avant": "Druide des Sources Vives",
+   "d": "C",
+   "nom": "Druide Highantler",
+   "clan": "Highantler"
+  },
+  {
+   "id": 3632,
+   "type": "U",
+   "cout": 3,
+   "race": "Centaures",
+   "avant": "Forgeron de plein vent",
+   "d": "C",
+   "nom": "Forgeron Longmeadow",
+   "clan": "Longmeadow"
+  },
+  {
+   "id": 822,
+   "type": "U",
+   "cout": 3,
+   "race": "Centaures",
+   "avant": "Frondeur des Lisières",
+   "d": "C",
+   "nom": "Frondeur Tallgrass",
+   "clan": "Tallgrass"
+  },
+  {
+   "id": 3633,
+   "type": "U",
+   "cout": 3,
+   "race": "Centaures",
+   "avant": "Garde du Gué Vif",
+   "d": "C",
+   "nom": "Gardiennes Lastford",
+   "clan": "Lastford",
+   "avant_illustration": "Garde Lastford"
+  },
+  {
+   "id": 853,
+   "type": "U",
+   "cout": 3,
+   "race": "Centaures",
+   "avant": "Gardien de la Lisière",
+   "d": "C",
+   "nom": "Piquier Lastford",
+   "clan": "Lastford"
+  },
+  {
+   "id": 3625,
+   "type": "U",
+   "cout": 3,
+   "race": "Centaures",
+   "avant": "Gardienne des Rites",
+   "d": "G",
+   "nom": "Gardienne des Rites",
+   "clan": "Highantler"
+  },
+  {
+   "id": 850,
+   "type": "U",
+   "cout": 3,
+   "race": "Centaures",
+   "avant": "Javelinière des Clairières",
+   "d": "C",
+   "nom": "Javelinière Tallgrass",
+   "clan": "Tallgrass"
+  },
+  {
+   "id": 825,
+   "type": "U",
+   "cout": 3,
+   "race": "Centaures",
+   "avant": "Sabots de Tonnerre",
+   "d": "G",
+   "nom": "Sabots de Tonnerre",
+   "clan": "Windmane"
+  },
+  {
+   "id": 852,
+   "type": "U",
+   "cout": 3,
+   "race": "Centaures",
+   "avant": "Veilleuse des Étoiles",
+   "d": "C",
+   "nom": "Astrologue Highantler",
+   "clan": "Highantler"
+  },
+  {
+   "id": 855,
+   "type": "U",
+   "cout": 4,
+   "race": "Centaures",
+   "avant": "Archère des Trois Flèches",
+   "d": "C",
+   "nom": "Archère Tallgrass",
+   "clan": "Tallgrass"
+  },
+  {
+   "id": 826,
+   "type": "U",
+   "cout": 4,
+   "race": "Centaures",
+   "avant": "Briseur de Formation",
+   "d": "G",
+   "nom": "Briseur de Formation",
+   "clan": "Autumnroar"
+  },
+  {
+   "id": 854,
+   "type": "U",
+   "cout": 4,
+   "race": "Centaures",
+   "avant": "Capitaine de la Cavalcade",
+   "d": "C",
+   "nom": "Capitaine Windmane",
+   "clan": "Windmane"
+  },
+  {
+   "id": 858,
+   "type": "U",
+   "cout": 4,
+   "race": "Centaures",
+   "avant": "Chamane des Sabots Anciens",
+   "d": "C",
+   "nom": "Chamane Highantler",
+   "clan": "Highantler"
+  },
+  {
+   "id": 856,
+   "type": "U",
+   "cout": 4,
+   "race": "Centaures",
+   "avant": "Guérisseuse du Cercle Sauvage",
+   "d": "C",
+   "nom": "Guérisseuse Velvethorn",
+   "clan": "Velvethorn"
+  },
+  {
+   "id": 3626,
+   "type": "U",
+   "cout": 4,
+   "race": "Centaures",
+   "avant": "Rebouteux errant des chemins",
+   "d": "C",
+   "nom": "Rebouteux Velvethorn",
+   "clan": "Velvethorn"
+  },
+  {
+   "id": 859,
+   "type": "U",
+   "cout": 4,
+   "race": "Centaures",
+   "avant": "Sentinelle Cuirassée",
+   "d": "G",
+   "nom": "Sentinelle Cuirassée",
+   "clan": "Lastford"
+  },
+  {
+   "id": 864,
+   "type": "U",
+   "cout": 5,
+   "race": "Centaures",
+   "avant": "Écraseur aux Sabots d’Airain",
+   "d": "C",
+   "nom": "Écraseur Autumnroar",
+   "clan": "Autumnroar"
+  },
+  {
+   "id": 861,
+   "type": "U",
+   "cout": 5,
+   "race": "Centaures",
+   "avant": "Gardienne du Troupeau Sacré",
+   "d": "C",
+   "nom": "Gardienne Longmeadow",
+   "clan": "Longmeadow"
+  },
+  {
+   "id": 860,
+   "type": "U",
+   "cout": 5,
+   "race": "Centaures",
+   "avant": "Maître de la Grande Charge",
+   "d": "C",
+   "nom": "Meneur Windmane",
+   "clan": "Windmane"
+  },
+  {
+   "id": 863,
+   "type": "U",
+   "cout": 5,
+   "race": "Centaures",
+   "avant": "Oracle des Routes Perdues",
+   "d": "C",
+   "nom": "Oracle Farwander",
+   "clan": "Farwander"
+  },
+  {
+   "id": 865,
+   "type": "U",
+   "cout": 5,
+   "race": "Centaures",
+   "avant": "Porte-Étendard des Mille Pistes",
+   "d": "C",
+   "nom": "Banneret Redplain",
+   "clan": "Redplain"
+  },
+  {
+   "id": 862,
+   "type": "U",
+   "cout": 5,
+   "race": "Centaures",
+   "avant": "Seigneur des Flèches Longues",
+   "d": "C",
+   "nom": "Maître-archer Tallgrass",
+   "clan": "Tallgrass"
+  },
+  {
+   "id": 868,
+   "type": "U",
+   "cout": 6,
+   "race": "Centaures",
+   "avant": "Avatar de la Cavalcade",
+   "d": "S",
+   "nom": "Avatar du Galop",
+   "clan": "Windmane"
+  },
+  {
+   "id": 871,
+   "type": "U",
+   "cout": 6,
+   "race": "Centaures",
+   "avant": "Brise-Murailles de la Meute",
+   "d": "C",
+   "nom": "Brise-Murailles Autumnroar",
+   "clan": "Autumnroar"
+  },
+  {
+   "id": 870,
+   "type": "U",
+   "cout": 6,
+   "race": "Centaures",
+   "avant": "Hiérophante des Sabots Éternels",
+   "d": "C",
+   "nom": "Hiérophante Highantler",
+   "clan": "Highantler"
+  },
+  {
+   "id": 866,
+   "type": "U",
+   "cout": 6,
+   "race": "Centaures",
+   "avant": "Khan des Plaines Sauvages",
+   "d": "C",
+   "nom": "Khan Redplain",
+   "clan": "Redplain"
+  },
+  {
+   "id": 869,
+   "type": "U",
+   "cout": 6,
+   "race": "Centaures",
+   "avant": "Maître-Chasseur des Terres Libres",
+   "d": "C",
+   "nom": "Maître-Chasseur Farwander",
+   "clan": "Farwander"
+  },
+  {
+   "id": 867,
+   "type": "U",
+   "cout": 6,
+   "race": "Centaures",
+   "avant": "Matriarche de la Première Harde",
+   "d": "C",
+   "nom": "Matriarche Dawnherd",
+   "clan": "Dawnherd"
+  },
+  {
+   "id": 873,
+   "type": "U",
+   "cout": 7,
+   "race": "Centaures",
+   "avant": "Archonte des Vents Sauvages",
+   "d": "C",
+   "nom": "Archonte Windmane",
+   "clan": "Windmane"
+  },
+  {
+   "id": 875,
+   "type": "U",
+   "cout": 7,
+   "race": "Centaures",
+   "avant": "Chasseur de Titans",
+   "d": "G",
+   "nom": "Chasseur de Titans",
+   "clan": "Autumnroar"
+  },
+  {
+   "id": 874,
+   "type": "U",
+   "cout": 7,
+   "race": "Centaures",
+   "avant": "Gardienne du Berceau Sacré",
+   "d": "S",
+   "nom": "Gardienne du Berceau",
+   "clan": "Dawnherd"
+  },
+  {
+   "id": 872,
+   "type": "U",
+   "cout": 7,
+   "race": "Centaures",
+   "avant": "Maréchal de la Harde Unifiée",
+   "d": "C",
+   "nom": "Maréchal Redplain",
+   "clan": "Redplain"
+  },
+  {
+   "id": 878,
+   "type": "U",
+   "cout": 8,
+   "race": "Centaures",
+   "avant": "Colosse aux Sabots de Granit",
+   "d": "C",
+   "nom": "Colosse Autumnroar",
+   "clan": "Autumnroar"
+  },
+  {
+   "id": 879,
+   "type": "U",
+   "cout": 8,
+   "race": "Centaures",
+   "avant": "Mère des Mille Poulains",
+   "d": "S",
+   "nom": "Mère des Poulains",
+   "clan": "Dawnherd"
+  },
+  {
+   "id": 877,
+   "type": "U",
+   "cout": 8,
+   "race": "Centaures",
+   "avant": "Oracle de la Voûte Infinie",
+   "d": "C",
+   "nom": "Prophétesse Highantler",
+   "clan": "Highantler",
+   "avant_illustration": "Grand Augure Highantler"
+  },
+  {
+   "id": 876,
+   "type": "U",
+   "cout": 8,
+   "race": "Centaures",
+   "avant": "Souverain des Terres Sans Frontières",
+   "d": "C",
+   "nom": "Souverain Farwander",
+   "clan": "Farwander"
+  },
+  {
+   "id": 883,
+   "type": "U",
+   "cout": 9,
+   "race": "Centaures",
+   "avant": "Ancêtre de la Première Empreinte",
+   "d": "C",
+   "nom": "Ancêtre Velvethorn",
+   "clan": "Velvethorn"
+  },
+  {
+   "id": 882,
+   "type": "U",
+   "cout": 9,
+   "race": "Centaures",
+   "avant": "Avatar des Quatre Vents",
+   "d": "S",
+   "nom": "Avatar du Vent",
+   "clan": "Windmane"
+  },
+  {
+   "id": 880,
+   "type": "U",
+   "cout": 9,
+   "race": "Centaures",
+   "avant": "Maître des Herbes Immortelles",
+   "d": "S",
+   "nom": "Maître Herboriste",
+   "clan": "Longmeadow"
+  },
+  {
+   "id": 881,
+   "type": "U",
+   "cout": 9,
+   "race": "Centaures",
+   "avant": "Seigneur de la Chasse Céleste",
+   "d": "C",
+   "nom": "Grand Veneur Autumnroar",
+   "clan": "Autumnroar"
+  },
+  {
+   "id": 887,
+   "type": "U",
+   "cout": 10,
+   "race": "Centaures",
+   "avant": "Dernier Gardien des Horizons",
+   "d": "S",
+   "nom": "Dernier Gardien",
+   "clan": "Lastford"
+  },
+  {
+   "id": 885,
+   "type": "U",
+   "cout": 10,
+   "race": "Esprits",
+   "avant": "Esprit de la Harde-Monde",
+   "d": "S",
+   "nom": "Esprit de la Harde",
+   "clan": "Velvethorn"
+  },
+  {
+   "id": 884,
+   "type": "U",
+   "cout": 10,
+   "race": "Centaures",
+   "avant": "Primarque aux Sabots d’Or",
+   "d": "C",
+   "nom": "Primarque Autumnroar",
+   "clan": "Autumnroar"
+  },
+  {
+   "id": 886,
+   "type": "U",
+   "cout": 10,
+   "race": "Centaures",
+   "avant": "Reine des Plaines Éternelles",
+   "d": "C",
+   "nom": "Reine Dawnherd",
+   "clan": "Dawnherd"
+  },
+  {
+   "id": 835,
+   "type": "A",
+   "cout": 1,
+   "race": "Centaures",
+   "avant": "Appel du Sentier",
+   "d": "G",
+   "nom": "Appel du Sentier",
+   "clan": null
+  },
+  {
+   "id": 833,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Départ au Galop",
+   "d": "G",
+   "nom": "Départ au Galop",
+   "clan": null
+  },
+  {
+   "id": 3639,
+   "type": "A",
+   "cout": 1,
+   "race": "Centaures",
+   "avant": "Éclat sous l'averse",
+   "d": "S",
+   "nom": "Averse Soudaine",
+   "clan": null
+  },
+  {
+   "id": 834,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Flèche au Passage",
+   "d": "G",
+   "nom": "Flèche au Passage",
+   "clan": null
+  },
+  {
+   "id": 836,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Charge de la Lisière",
+   "d": "C",
+   "nom": "Charge Windmane",
+   "clan": "Windmane"
+  },
+  {
+   "id": 838,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Formation en Fer de Lance",
+   "d": "S",
+   "nom": "Formation en Pointe",
+   "clan": null
+  },
+  {
+   "id": 839,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Relève des Sentinelles",
+   "d": "G",
+   "nom": "Relève des Sentinelles",
+   "clan": null
+  },
+  {
+   "id": 837,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Tir en Mouvement",
+   "d": "G",
+   "nom": "Tir en Mouvement",
+   "clan": null
+  },
+  {
+   "id": 841,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Cercle Protecteur",
+   "d": "G",
+   "nom": "Cercle Protecteur",
+   "clan": null
+  },
+  {
+   "id": 843,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Chant des Routes Anciennes",
+   "d": "C",
+   "nom": "Chant Velvethorn",
+   "clan": "Velvethorn"
+  },
+  {
+   "id": 842,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Piétinement Coordonné",
+   "d": "G",
+   "nom": "Piétinement Coordonné",
+   "clan": null
+  },
+  {
+   "id": 840,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Volée au Galop",
+   "d": "G",
+   "nom": "Volée au Galop",
+   "clan": null
+  },
+  {
+   "id": 846,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Appel de la Première Harde",
+   "d": "S",
+   "nom": "Appel de la Harde",
+   "clan": null
+  },
+  {
+   "id": 844,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Grande Cavalcade",
+   "d": "G",
+   "nom": "Grande Cavalcade",
+   "clan": null
+  },
+  {
+   "id": 845,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Pluie des Longs Arcs",
+   "d": "G",
+   "nom": "Pluie des Longs Arcs",
+   "clan": null
+  },
+  {
+   "id": 847,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Charge des Cent Sabots",
+   "d": "S",
+   "nom": "Charge Massive",
+   "clan": null
+  },
+  {
+   "id": 848,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Le Ciel sous les Flèches",
+   "d": "C",
+   "nom": "Salve Tallgrass",
+   "clan": "Tallgrass"
+  },
+  {
+   "id": 3645,
+   "type": "A",
+   "cout": 5,
+   "race": "Centaures",
+   "avant": "Piste de Hautebrume",
+   "d": "S",
+   "nom": "Piste dans la Brume",
+   "clan": null
+  },
+  {
+   "id": 3635,
+   "type": "A",
+   "cout": 6,
+   "race": "Centaures",
+   "avant": "Embuscade de grotte",
+   "d": "G",
+   "nom": "Embuscade de grotte",
+   "clan": null
+  },
+  {
+   "id": 3638,
+   "type": "A",
+   "cout": 6,
+   "race": "Centaures",
+   "avant": "Foudre sur l'enclume",
+   "d": "S",
+   "nom": "Frappe Foudroyante",
+   "clan": null
+  },
+  {
+   "id": 3634,
+   "type": "A",
+   "cout": 6,
+   "race": "Centaures",
+   "avant": "Rappel des torches",
+   "d": "S",
+   "nom": "Rappel des Troupes",
+   "clan": null
+  },
+  {
+   "id": 3641,
+   "type": "A",
+   "cout": 7,
+   "race": "Centaures",
+   "avant": "Chant de Cendre muette",
+   "d": "S",
+   "nom": "Chant Funèbre",
+   "clan": null
+  },
+  {
+   "id": 3647,
+   "type": "A",
+   "cout": 7,
+   "race": "Centaures",
+   "avant": "Don des Étoiles de Kaelen",
+   "d": "S",
+   "nom": "Don des Étoiles",
+   "clan": null
+  },
+  {
+   "id": 3636,
+   "type": "A",
+   "cout": 7,
+   "race": "Centaures",
+   "avant": "Repli sous la brume",
+   "d": "G",
+   "nom": "Repli sous la brume",
+   "clan": null
+  },
+  {
+   "id": 3646,
+   "type": "A",
+   "cout": 8,
+   "race": "Centaures",
+   "avant": "Sentence des Serments Brefs",
+   "d": "C",
+   "nom": "Sentence Highantler",
+   "clan": "Highantler"
+  },
+  {
+   "id": 3643,
+   "type": "A",
+   "cout": 8,
+   "race": "Centaures",
+   "avant": "Veillée des Arcs",
+   "d": "C",
+   "nom": "Veillée Tallgrass",
+   "clan": "Tallgrass"
+  },
+  {
+   "id": 3642,
+   "type": "A",
+   "cout": 9,
+   "race": "Centaures",
+   "avant": "Barrière du Col blanc",
+   "d": "C",
+   "nom": "Rempart Lastford",
+   "clan": "Lastford"
+  },
+  {
+   "id": 3644,
+   "type": "A",
+   "cout": 9,
+   "race": "Centaures",
+   "avant": "Prière du Chêne aux Sept Racines",
+   "d": "S",
+   "nom": "Prière au Chêne",
+   "clan": null
+  },
+  {
+   "id": 3640,
+   "type": "A",
+   "cout": 10,
+   "race": "Centaures",
+   "avant": "Éveil du Cercle de Vaelmor",
+   "d": "S",
+   "nom": "Éveil du Cercle",
+   "clan": null
+  },
+  {
+   "id": 3637,
+   "type": "A",
+   "cout": 10,
+   "race": "Centaures",
+   "avant": "Parade du Zénith",
+   "d": "S",
+   "nom": "Grande Parade",
+   "clan": null
+  }
+ ],
+ "illustrations": 2
+}

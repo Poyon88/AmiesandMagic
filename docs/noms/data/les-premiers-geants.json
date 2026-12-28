@@ -1,0 +1,1050 @@
+{
+ "faction": "Les Premiers Géants",
+ "alliance": "Nains",
+ "clans": [
+  {
+   "nom": "Skybearer",
+   "couleur": "Les porteurs : porte-étendards, porte-boucliers, sonneurs et géants qui soulèvent les montagnes"
+  },
+  {
+   "nom": "Thundertread",
+   "couleur": "Les mammouths, leurs dresseurs et leurs guides, et les géants au pas lourd"
+  },
+  {
+   "nom": "Cloudbrow",
+   "couleur": "Les devins, oracles, bergers et errants des brumes"
+  },
+  {
+   "nom": "Elderstone",
+   "couleur": "La caste dirigeante : rois, matriarches, juges et gardiens des serments"
+  },
+  {
+   "nom": "Hillsleeper",
+   "couleur": "Les ermites, pénitents, chamanes et gardiens des cairns, proches des morts et de la terre"
+  },
+  {
+   "nom": "Hillrise",
+   "couleur": "Les guetteurs, pisteurs, chasseurs et champions des crêtes"
+  },
+  {
+   "nom": "Longshadow",
+   "couleur": "Les gardes et sentinelles qui défendent les cols, les ponts et le trône"
+  },
+  {
+   "nom": "Valleymaker",
+   "couleur": "Les lanceurs de roches, sapeurs et démolisseurs qui fendent les vallées"
+  },
+  {
+   "nom": "Stonecradle",
+   "couleur": "Les maçons, tailleurs de pierre, architectes et colosses de granit"
+  },
+  {
+   "nom": "Skyhearth",
+   "couleur": "Les forgerons, gardiens du feu céleste et maîtres des orages"
+  }
+ ],
+ "cartes": [
+  {
+   "id": 3613,
+   "type": "U",
+   "cout": 1,
+   "race": "Géants",
+   "avant": "Ermite des galeries",
+   "d": "G",
+   "nom": "Ermite des galeries",
+   "clan": "Hillsleeper"
+  },
+  {
+   "id": 79,
+   "type": "U",
+   "cout": 1,
+   "race": "Géants",
+   "avant": "Géant des Fondations",
+   "d": "C",
+   "nom": "Mercenaire Stonecradle",
+   "clan": "Stonecradle",
+   "avant_illustration": "Maçon Stonecradle"
+  },
+  {
+   "id": 2697,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Guetteur des hautes crêtes",
+   "d": "C",
+   "nom": "Guetteur Hillrise",
+   "clan": "Hillrise"
+  },
+  {
+   "id": 3604,
+   "type": "U",
+   "cout": 1,
+   "race": "Géants",
+   "avant": "Liseur de tablettes",
+   "d": "G",
+   "nom": "Liseur de tablettes",
+   "clan": "Cloudbrow"
+  },
+  {
+   "id": 2698,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Porteur de pieux",
+   "d": "G",
+   "nom": "Porteur de pieux",
+   "clan": "Skybearer"
+  },
+  {
+   "id": 3714,
+   "type": "U",
+   "cout": 1,
+   "race": "Géants",
+   "avant": "Sentinelle hérissée",
+   "d": "G",
+   "nom": "Sentinelle hérissée",
+   "clan": "Longshadow"
+  },
+  {
+   "id": 3610,
+   "type": "U",
+   "cout": 1,
+   "race": "Géants",
+   "avant": "Tailleuse de linteaux",
+   "d": "G",
+   "nom": "Tailleuse de linteaux",
+   "clan": "Stonecradle"
+  },
+  {
+   "id": 2700,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Dresseuse des mammouths",
+   "d": "G",
+   "nom": "Dresseuse des mammouths",
+   "clan": "Thundertread"
+  },
+  {
+   "id": 3602,
+   "type": "U",
+   "cout": 2,
+   "race": "Géants",
+   "avant": "Éclaireur de brume",
+   "d": "C",
+   "nom": "Éclaireur Hillrise",
+   "clan": "Hillrise"
+  },
+  {
+   "id": 3609,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Guetteur cuirassé",
+   "d": "G",
+   "nom": "Guetteur cuirassé",
+   "clan": "Longshadow"
+  },
+  {
+   "id": 815,
+   "type": "U",
+   "cout": 2,
+   "race": "Géants",
+   "avant": "Mammouthon des Brumes",
+   "d": "S",
+   "nom": "Mammouthon Laineux",
+   "clan": "Thundertread"
+  },
+  {
+   "id": 3601,
+   "type": "U",
+   "cout": 2,
+   "race": "Géants",
+   "avant": "Pénitent du col",
+   "d": "G",
+   "nom": "Pénitent du col",
+   "clan": "Hillsleeper"
+  },
+  {
+   "id": 2699,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Sonneur de la Corne-Mère",
+   "d": "C",
+   "nom": "Sonneur Skybearer",
+   "clan": "Skybearer"
+  },
+  {
+   "id": 2701,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Traceur des empreintes",
+   "d": "C",
+   "nom": "Pisteur Hillrise",
+   "clan": "Hillrise"
+  },
+  {
+   "id": 3615,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Veuve du cairn",
+   "d": "G",
+   "nom": "Veuve du cairn",
+   "clan": "Hillsleeper"
+  },
+  {
+   "id": 3611,
+   "type": "U",
+   "cout": 3,
+   "race": "Géants",
+   "avant": "Chasseur de crête",
+   "d": "G",
+   "nom": "Chasseur de crête",
+   "clan": "Hillrise"
+  },
+  {
+   "id": 3605,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Devins de la pluie",
+   "d": "C",
+   "nom": "Devins Cloudbrow",
+   "clan": "Cloudbrow"
+  },
+  {
+   "id": 2703,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Forgeron des chaînes",
+   "d": "C",
+   "nom": "Forgeron Skyhearth",
+   "clan": "Skyhearth"
+  },
+  {
+   "id": 3603,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Gardien du disque",
+   "d": "G",
+   "nom": "Gardien du disque",
+   "clan": "Skyhearth"
+  },
+  {
+   "id": 2702,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Guide des Pas Colossaux",
+   "d": "C",
+   "nom": "Guide Thundertread",
+   "clan": "Thundertread"
+  },
+  {
+   "id": 2704,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Harponneur des glaciers",
+   "d": "G",
+   "nom": "Harponneur des glaciers",
+   "clan": "Hillrise"
+  },
+  {
+   "id": 814,
+   "type": "U",
+   "cout": 3,
+   "race": "Géants",
+   "avant": "Jeune Mammouth des Cairns",
+   "d": "S",
+   "nom": "Jeune Mammouth",
+   "clan": "Thundertread"
+  },
+  {
+   "id": 3606,
+   "type": "U",
+   "cout": 3,
+   "race": "Géants",
+   "avant": "Juge des Plateaux",
+   "d": "C",
+   "nom": "Juge Elderstone",
+   "clan": "Elderstone"
+  },
+  {
+   "id": 2707,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Capitaine des Veilleurs du col",
+   "d": "C",
+   "nom": "Capitaine Longshadow",
+   "clan": "Longshadow"
+  },
+  {
+   "id": 1944,
+   "type": "U",
+   "cout": 4,
+   "race": "Géants",
+   "avant": "Jeune Marche-Orage",
+   "d": "G",
+   "nom": "Jeune Marche-Orage",
+   "clan": "Skyhearth"
+  },
+  {
+   "id": 1943,
+   "type": "U",
+   "cout": 4,
+   "race": "Géants",
+   "avant": "Lanceuse des Roches Hautes",
+   "d": "C",
+   "nom": "Lanceuse Valleymaker",
+   "clan": "Valleymaker"
+  },
+  {
+   "id": 2706,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Maîtresse des attelages",
+   "d": "G",
+   "nom": "Maîtresse des attelages",
+   "clan": "Thundertread"
+  },
+  {
+   "id": 2705,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Porte-étendard des Géants",
+   "d": "C",
+   "nom": "Porte-étendard Skybearer",
+   "clan": "Skybearer"
+  },
+  {
+   "id": 1945,
+   "type": "U",
+   "cout": 4,
+   "race": "Géants",
+   "avant": "Veilleur du Pont Cyclopéen",
+   "d": "C",
+   "nom": "Veilleur Longshadow",
+   "clan": "Longshadow"
+  },
+  {
+   "id": 1949,
+   "type": "U",
+   "cout": 5,
+   "race": "Géants",
+   "avant": "Briseur des Portes de Basalte",
+   "d": "C",
+   "nom": "Sapeur Valleymaker",
+   "clan": "Valleymaker"
+  },
+  {
+   "id": 1948,
+   "type": "U",
+   "cout": 5,
+   "race": "Géants",
+   "avant": "Chanteuse de la Pierre Profonde",
+   "d": "C",
+   "nom": "Chanteuse Hillsleeper",
+   "clan": "Hillsleeper"
+  },
+  {
+   "id": 1946,
+   "type": "U",
+   "cout": 5,
+   "race": "Géants",
+   "avant": "Frondeur de la Vallée Fendue",
+   "d": "C",
+   "nom": "Frondeur Valleymaker",
+   "clan": "Valleymaker"
+  },
+  {
+   "id": 805,
+   "type": "U",
+   "cout": 5,
+   "race": "Géants",
+   "avant": "Gardien du Cairn Premier",
+   "d": "C",
+   "nom": "Gardien Hillsleeper",
+   "clan": "Hillsleeper"
+  },
+  {
+   "id": 806,
+   "type": "U",
+   "cout": 5,
+   "race": "Géants",
+   "avant": "Graveuse de Serments",
+   "d": "G",
+   "nom": "Graveuse de Serments",
+   "clan": "Elderstone"
+  },
+  {
+   "id": 816,
+   "type": "U",
+   "cout": 5,
+   "race": "Géants",
+   "avant": "Mammouth de Guerre aux Sept Clochettes",
+   "d": "C",
+   "nom": "Mammouth Thundertread",
+   "clan": "Thundertread"
+  },
+  {
+   "id": 1947,
+   "type": "U",
+   "cout": 5,
+   "race": "Géants",
+   "avant": "Porteuse du Bouclier-Rempart",
+   "d": "C",
+   "nom": "Porte-bouclier Skybearer",
+   "clan": "Skybearer"
+  },
+  {
+   "id": 807,
+   "type": "U",
+   "cout": 5,
+   "race": "Géants",
+   "avant": "Sonneur des Cimes Anciennes",
+   "d": "C",
+   "nom": "Maître-sonneur Skybearer",
+   "clan": "Skybearer"
+  },
+  {
+   "id": 808,
+   "type": "U",
+   "cout": 6,
+   "race": "Géants",
+   "avant": "Bâtisseur des Trois Monolithes",
+   "d": "C",
+   "nom": "Bâtisseur Stonecradle",
+   "clan": "Stonecradle"
+  },
+  {
+   "id": 1953,
+   "type": "U",
+   "cout": 6,
+   "race": "Géants",
+   "avant": "Défieur des Colosses Déchus",
+   "d": "C",
+   "nom": "Champion Hillrise",
+   "clan": "Hillrise"
+  },
+  {
+   "id": 811,
+   "type": "U",
+   "cout": 6,
+   "race": "Géants",
+   "avant": "Gardien du Trône de Falaise",
+   "d": "C",
+   "nom": "Garde royal Longshadow",
+   "clan": "Longshadow"
+  },
+  {
+   "id": 810,
+   "type": "U",
+   "cout": 6,
+   "race": "Géants",
+   "avant": "Lance-Mégalithe du Haut Plateau",
+   "d": "S",
+   "nom": "Lance-Mégalithe",
+   "clan": "Valleymaker"
+  },
+  {
+   "id": 1950,
+   "type": "U",
+   "cout": 6,
+   "race": "Géants",
+   "avant": "Maître des Orages Enchaînés",
+   "d": "C",
+   "nom": "Tempestaire Skyhearth",
+   "clan": "Skyhearth"
+  },
+  {
+   "id": 1952,
+   "type": "U",
+   "cout": 6,
+   "race": "Géants",
+   "avant": "Matriarche des Serments de Bronze",
+   "d": "C",
+   "nom": "Matriarche Elderstone",
+   "clan": "Elderstone"
+  },
+  {
+   "id": 1951,
+   "type": "U",
+   "cout": 6,
+   "race": "Géants",
+   "avant": "Tailleuse des Cols Interdits",
+   "d": "C",
+   "nom": "Sculptrice Stonecradle",
+   "clan": "Stonecradle"
+  },
+  {
+   "id": 1958,
+   "type": "U",
+   "cout": 7,
+   "race": "Géants",
+   "avant": "Ancien du Serment Brisé",
+   "d": "C",
+   "nom": "Doyen Elderstone",
+   "clan": "Elderstone"
+  },
+  {
+   "id": 1955,
+   "type": "U",
+   "cout": 7,
+   "race": "Géants",
+   "avant": "Architecte des Forteresses Vivantes",
+   "d": "C",
+   "nom": "Architecte Stonecradle",
+   "clan": "Stonecradle"
+  },
+  {
+   "id": 1959,
+   "type": "U",
+   "cout": 7,
+   "race": "Géants",
+   "avant": "Gardienne des Sept Vallées",
+   "d": "C",
+   "nom": "Protectrice Longshadow",
+   "clan": "Longshadow"
+  },
+  {
+   "id": 1957,
+   "type": "U",
+   "cout": 7,
+   "race": "Géants",
+   "avant": "Porte-Montagne des Sept Pics",
+   "d": "S",
+   "nom": "Porte-Montagne",
+   "clan": "Skybearer"
+  },
+  {
+   "id": 1956,
+   "type": "U",
+   "cout": 7,
+   "race": "Géants",
+   "avant": "Reine des Tempêtes Hautes",
+   "d": "S",
+   "nom": "Reine des Tempêtes",
+   "clan": "Skyhearth"
+  },
+  {
+   "id": 1954,
+   "type": "U",
+   "cout": 7,
+   "race": "Géants",
+   "avant": "Seigneur aux Pas Sismiques",
+   "d": "C",
+   "nom": "Seigneur Thundertread",
+   "clan": "Thundertread"
+  },
+  {
+   "id": 809,
+   "type": "U",
+   "cout": 8,
+   "race": "Géants",
+   "avant": "Berger des Bêtes de Brume",
+   "d": "C",
+   "nom": "Maître-berger Cloudbrow",
+   "clan": "Cloudbrow"
+  },
+  {
+   "id": 1962,
+   "type": "U",
+   "cout": 8,
+   "race": "Géants",
+   "avant": "Briseur des Cités de Bronze",
+   "d": "C",
+   "nom": "Démolisseur Valleymaker",
+   "clan": "Valleymaker"
+  },
+  {
+   "id": 1963,
+   "type": "U",
+   "cout": 8,
+   "race": "Géants",
+   "avant": "Celle qui Écoute sous la Terre",
+   "d": "C",
+   "nom": "Chamane Hillsleeper",
+   "clan": "Hillsleeper"
+  },
+  {
+   "id": 1961,
+   "type": "U",
+   "cout": 8,
+   "race": "Géants",
+   "avant": "Façonneur des Horizons",
+   "d": "C",
+   "nom": "Géomancien Cloudbrow",
+   "clan": "Cloudbrow"
+  },
+  {
+   "id": 1960,
+   "type": "U",
+   "cout": 8,
+   "race": "Géants",
+   "avant": "Mère des Avalanches",
+   "d": "G",
+   "nom": "Mère des Avalanches",
+   "clan": "Valleymaker"
+  },
+  {
+   "id": 812,
+   "type": "U",
+   "cout": 9,
+   "race": "Géants",
+   "avant": "Colosse du Premier Âge",
+   "d": "S",
+   "nom": "Colosse de Granit",
+   "clan": "Stonecradle"
+  },
+  {
+   "id": 3612,
+   "type": "U",
+   "cout": 9,
+   "race": "Géants",
+   "avant": "Les Aïeules de la Haie",
+   "d": "C",
+   "nom": "Aïeules Elderstone",
+   "clan": "Elderstone"
+  },
+  {
+   "id": 3607,
+   "type": "U",
+   "cout": 9,
+   "race": "Géants",
+   "avant": "Vagabonde de Mère Ougrane",
+   "d": "C",
+   "nom": "Vagabonde Cloudbrow",
+   "clan": "Cloudbrow"
+  },
+  {
+   "id": 3608,
+   "type": "U",
+   "cout": 10,
+   "race": "Géants",
+   "avant": "Oracle du Grand Silence",
+   "d": "C",
+   "nom": "Oracle Cloudbrow",
+   "clan": "Cloudbrow"
+  },
+  {
+   "id": 813,
+   "type": "U",
+   "cout": 10,
+   "race": "Géants",
+   "avant": "Roi des Sommets Immobiles",
+   "d": "C",
+   "nom": "Roi Elderstone",
+   "clan": "Elderstone"
+  },
+  {
+   "id": 817,
+   "type": "A",
+   "cout": 1,
+   "race": "Géants",
+   "avant": "Éclat du Premier Cairn",
+   "d": "S",
+   "nom": "Éclat de Cairn",
+   "clan": null
+  },
+  {
+   "id": 1964,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Fissure sous les Pas",
+   "d": "S",
+   "nom": "Fissure soudaine",
+   "clan": null
+  },
+  {
+   "id": 1965,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Murmure sous la Montagne",
+   "d": "G",
+   "nom": "Murmure sous la Montagne",
+   "clan": null
+  },
+  {
+   "id": 3617,
+   "type": "A",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Volée du Rempart Muet",
+   "d": "S",
+   "nom": "Volée du Rempart",
+   "clan": null
+  },
+  {
+   "id": 1966,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Bloc des Hautes Cimes",
+   "d": "S",
+   "nom": "Chute de Bloc",
+   "clan": null
+  },
+  {
+   "id": 819,
+   "type": "A",
+   "cout": 2,
+   "race": "Géants",
+   "avant": "Éboulement du Col Interdit",
+   "d": "S",
+   "nom": "Éboulement du Col",
+   "clan": null
+  },
+  {
+   "id": 818,
+   "type": "A",
+   "cout": 2,
+   "race": "Géants",
+   "avant": "Grêle de Pierres",
+   "d": "G",
+   "nom": "Grêle de Pierres",
+   "clan": null
+  },
+  {
+   "id": 1967,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Réveil dans le Fracas",
+   "d": "S",
+   "nom": "Réveil Fracassant",
+   "clan": null
+  },
+  {
+   "id": 3620,
+   "type": "A",
+   "cout": 3,
+   "race": "Géants",
+   "avant": "Grêle de Pierre-Vent",
+   "d": "S",
+   "nom": "Rafale de Gravier",
+   "clan": null
+  },
+  {
+   "id": 3622,
+   "type": "A",
+   "cout": 3,
+   "race": "Géants",
+   "avant": "Jet de cailloux gravés",
+   "d": "S",
+   "nom": "Jet de cailloux",
+   "clan": null
+  },
+  {
+   "id": 1968,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Mégalithe Abattu",
+   "d": "G",
+   "nom": "Mégalithe Abattu",
+   "clan": null
+  },
+  {
+   "id": 1969,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Onde du Pas Ancien",
+   "d": "S",
+   "nom": "Onde de Choc",
+   "clan": null
+  },
+  {
+   "id": 1970,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Avalanche des Sept Vallées",
+   "d": "C",
+   "nom": "Avalanche Valleymaker",
+   "clan": "Valleymaker"
+  },
+  {
+   "id": 2708,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Corne de ralliement",
+   "d": "G",
+   "nom": "Corne de ralliement",
+   "clan": null
+  },
+  {
+   "id": 2710,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Fracas de la carrière",
+   "d": "G",
+   "nom": "Fracas de la carrière",
+   "clan": null
+  },
+  {
+   "id": 1972,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Le Sommeil se Brise",
+   "d": "C",
+   "nom": "Réveil Hillsleeper",
+   "clan": "Hillsleeper"
+  },
+  {
+   "id": 2709,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Pieux contre les Colosses",
+   "d": "S",
+   "nom": "Barrage de Pieux",
+   "clan": null
+  },
+  {
+   "id": 1971,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Poing de la Montagne",
+   "d": "G",
+   "nom": "Poing de la Montagne",
+   "clan": null
+  },
+  {
+   "id": 2711,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Ravitaillement du camp",
+   "d": "G",
+   "nom": "Ravitaillement du camp",
+   "clan": null
+  },
+  {
+   "id": 2712,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Rempart des porteurs",
+   "d": "C",
+   "nom": "Rempart Skybearer",
+   "clan": "Skybearer"
+  },
+  {
+   "id": 2713,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Avalanche dirigée",
+   "d": "G",
+   "nom": "Avalanche dirigée",
+   "clan": null
+  },
+  {
+   "id": 2716,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Chaînes de contention",
+   "d": "G",
+   "nom": "Chaînes de contention",
+   "clan": null
+  },
+  {
+   "id": 2714,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Déchaînement des mammouths",
+   "d": "G",
+   "nom": "Déchaînement des mammouths",
+   "clan": null
+  },
+  {
+   "id": 2717,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Harnais de guerre",
+   "d": "G",
+   "nom": "Harnais de guerre",
+   "clan": null
+  },
+  {
+   "id": 2715,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Réveil sous la montagne",
+   "d": "G",
+   "nom": "Réveil sous la montagne",
+   "clan": null
+  },
+  {
+   "id": 3619,
+   "type": "A",
+   "cout": 6,
+   "race": "Géants",
+   "avant": "Calage du Bloc-Bouchon",
+   "d": "S",
+   "nom": "Passage Obstrué",
+   "clan": null
+  },
+  {
+   "id": 3715,
+   "type": "A",
+   "cout": 6,
+   "race": "Géants",
+   "avant": "Marche des Dalles Creuses",
+   "d": "S",
+   "nom": "Marche Pesante",
+   "clan": null
+  },
+  {
+   "id": 3616,
+   "type": "A",
+   "cout": 6,
+   "race": "Géants",
+   "avant": "Réveil des Cairns",
+   "d": "G",
+   "nom": "Réveil des Cairns",
+   "clan": null
+  },
+  {
+   "id": 2720,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "La Montagne gronde",
+   "d": "G",
+   "nom": "La Montagne gronde",
+   "clan": null
+  },
+  {
+   "id": 2718,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Le Pas qui fend la vallée",
+   "d": "C",
+   "nom": "Piétinement Thundertread",
+   "clan": "Thundertread"
+  },
+  {
+   "id": 2719,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Rassemblement des clans porteurs",
+   "d": "C",
+   "nom": "Ralliement Skybearer",
+   "clan": "Skybearer"
+  },
+  {
+   "id": 2723,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Chant du Premier Géant",
+   "d": "S",
+   "nom": "Chant des Géants",
+   "clan": null
+  },
+  {
+   "id": 2722,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Charge de la harde",
+   "d": "G",
+   "nom": "Charge de la harde",
+   "clan": null
+  },
+  {
+   "id": 2721,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "La Route s’ouvre",
+   "d": "G",
+   "nom": "La Route s’ouvre",
+   "clan": null
+  },
+  {
+   "id": 2724,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Avalanche du Trône",
+   "d": "S",
+   "nom": "Avalanche Royale",
+   "clan": null
+  },
+  {
+   "id": 2725,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "La Montagne s’anime",
+   "d": "G",
+   "nom": "La Montagne s’anime",
+   "clan": null
+  },
+  {
+   "id": 2726,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Le Serment des hautes passes",
+   "d": "C",
+   "nom": "Serment Elderstone",
+   "clan": "Elderstone"
+  },
+  {
+   "id": 2727,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "L’Éveil des Anciens",
+   "d": "G",
+   "nom": "L’Éveil des Anciens",
+   "clan": null
+  },
+  {
+   "id": 2729,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "Le Choc des sommets",
+   "d": "G",
+   "nom": "Le Choc des sommets",
+   "clan": null
+  },
+  {
+   "id": 2728,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "Le Déferlement des géants",
+   "d": "G",
+   "nom": "Le Déferlement des géants",
+   "clan": null
+  }
+ ],
+ "illustrations": 1
+}

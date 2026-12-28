@@ -5,6 +5,7 @@ Voir CLAUDE.md, « Noms de cartes », et docs/pilote-noms-dynastie-du-lotus.md.
 
   python3 scripts/renommer-cartes.py proposer  [faction…]   propositions → docs/noms/ (aucune écriture en base)
   python3 scripts/renommer-cartes.py doublons               règle les doublons ENTRE factions
+  python3 scripts/renommer-cartes.py illustrations [faction…] corrige les noms qui contredisent l'image existante
   python3 scripts/renommer-cartes.py appliquer [faction…]   noms français + clans en base
   python3 scripts/renommer-cartes.py transcrire [faction…]  transcriptions non latines des clans
   python3 scripts/renommer-cartes.py traduire  [faction…]   noms dans les 13 autres langues
@@ -404,6 +405,77 @@ def cmd_doublons(args):
     print("doublons : terminé")
 
 
+# ─── 1 bis. Cohérence avec l'illustration existante ──────────────────────────
+
+def illustrations(faction):
+    """Les cartes ont déjà une image. Un nom dont le rôle a changé peut la contredire
+    (« Messagères » devenues « Lancières »). On confronte chaque unité renommée à sa
+    consigne d'illustration et on corrige les noms incompatibles."""
+    d = charger(faction)
+    if not d or d.get("applique") or d.get("illustrations"):
+        return faction, "rien à faire"
+    cibles = [c for c in d["cartes"] if c["type"] == "U" and c["d"] != "G"]
+    if not cibles:
+        d["illustrations"] = 0
+        sauver(faction, d)
+        return faction, "aucune unité renommée"
+    ids = ",".join(str(c["id"]) for c in cibles)
+    consignes = {r["id"]: (r.get("illustration_prompt") or "") for r in sb_tout(f"/cards?id=in.({ids})&select=id,illustration_prompt")}
+    clans = CLANS[faction]
+    lignes = "\n".join(f"{c['id']}\t{c['cout']}\t{c.get('race') or '-'}\t{c['avant'].strip()}\t{c['nom']}\t{c.get('clan') or ''}\t"
+                       f"{re.sub(chr(92) + 's+', ' ', consignes.get(c['id'], ''))[:260] or '(pas de consigne)'}" for c in cibles)
+    txt = claude(f"""Contrôle de cohérence pour le jeu de cartes « Armies of Legends », faction « {faction} ». Les unités ci-dessous viennent d'être renommées en français, mais leur ILLUSTRATION existe déjà et ne changera pas. Pour chacune tu as : id, coût, race, ancien nom, nouveau nom, clan, et le début de la consigne qui a servi à générer l'illustration (en anglais).
+
+Un nouveau nom est INCOMPATIBLE s'il annonce autre chose que ce que montre l'image : un autre métier ou une autre arme (« Lancières » pour des messagères à cheval), un nombre différent (singulier pour un groupe, ou l'inverse), un autre genre, une autre créature, un rang sans rapport. Une simple reformulation du même personnage est compatible. En l'absence de consigne, fie-toi à l'ancien nom.
+
+Ne signale QUE les incompatibles et propose pour chacun un nom corrigé, avec la même méthode : « rôle + clan » en apposition (décision C, le clan écrit exactement comme dans la colonne), ou qualificatif simple sans clan pour une créature (décision S). Trois mots au plus, 26 caractères au plus, pas de virgule, pas de nom propre de personnage, pas de nombre décoratif.
+
+Clans de la faction : {', '.join(clans)}
+
+id\tcoût\trace\tancien nom\tnouveau nom\tclan\tconsigne d'illustration
+{lignes}
+
+Réponds par une ligne par carte INCOMPATIBLE, et rien d'autre (aucune ligne si tout est compatible) :
+id<TAB>décision (C ou S)<TAB>nom corrigé<TAB>clan""", max_tokens=8000)
+    _, corr = lire_reponse("=== CARTES ===\n" + txt)
+    connus = {c["id"] for c in cibles}
+    corr = {i: p for i, p in corr.items() if i in connus}
+    if corr:
+        cartes = [{"id": c["id"], "name": c["avant"], "card_type": "creature" if c["type"] == "U" else "spell",
+                   "mana_cost": c["cout"], "race": c.get("race")} for c in d["cartes"]]
+        props = {c["id"]: {"d": c["d"], "nom": c["nom"], "clan": c.get("clan")} for c in d["cartes"]}
+        avant = dict(props)
+        props.update(corr)
+        en_base = {cle(c["name"]): c["id"] for c in sb_tout("/cards?select=id,name")}
+        ids_faction = {c["id"] for c in d["cartes"]}
+        autres = set()
+        for f2 in CLANS:
+            d2 = charger(f2)
+            if d2 and f2 != faction:
+                autres |= {cle(c["nom"]) for c in d2["cartes"]}
+        pris = {k for k, i in en_base.items() if i not in ids_faction} | autres
+        refus = controler(cartes, props, clans, pris)
+        for i in list(corr):  # une correction refusée par les contrôles : on garde la proposition d'origine
+            if i in refus:
+                props[i] = avant[i]
+                del corr[i]
+        for c in d["cartes"]:
+            if c["id"] in corr:
+                p = props[c["id"]]
+                c["avant_illustration"] = c["nom"]
+                c.update({"d": p["d"], "nom": p["nom"], "clan": p.get("clan") or c.get("clan")})
+    d["illustrations"] = len(corr)
+    sauver(faction, d)
+    ecrire_doc(faction)
+    return faction, f"{len(cibles)} unités confrontées à leur illustration, {len(corr)} noms corrigés"
+
+
+def cmd_illustrations(args):
+    # séquentiel : chaque faction doit voir les corrections des précédentes (unicité)
+    for f in factions_demandees(args):
+        print("%s : %s" % _sur(illustrations, f), flush=True)
+
+
 # ─── 2. Application en base ──────────────────────────────────────────────────
 
 def appliquer(faction):
@@ -584,7 +656,7 @@ def cmd_traduire(args):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2 or sys.argv[1] not in ("proposer", "doublons", "appliquer", "transcrire", "traduire"):
+    if len(sys.argv) < 2 or sys.argv[1] not in ("proposer", "doublons", "illustrations", "appliquer", "transcrire", "traduire"):
         sys.exit(__doc__)
-    {"proposer": cmd_proposer, "doublons": cmd_doublons, "appliquer": cmd_appliquer,
+    {"proposer": cmd_proposer, "doublons": cmd_doublons, "illustrations": cmd_illustrations, "appliquer": cmd_appliquer,
      "transcrire": cmd_transcrire, "traduire": cmd_traduire}[sys.argv[1]](sys.argv[2:])

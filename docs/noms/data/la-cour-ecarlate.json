@@ -1,0 +1,1031 @@
+{
+ "faction": "La Cour Écarlate",
+ "alliance": "Morts-Vivants",
+ "clans": [
+  {
+   "nom": "Crimsonvale",
+   "couleur": "Les troupes de ligne : vassaux levés dans la vallée, cohortes, légions et colosses de guerre"
+  },
+  {
+   "nom": "Redthorne",
+   "couleur": "Les lames : bretteurs, chevaliers et chefs de guerre"
+  },
+  {
+   "nom": "Duskmoor",
+   "couleur": "Les chasseurs de la lande : éclaireurs, pisteurs, archères et traqueurs"
+  },
+  {
+   "nom": "Scarletlily",
+   "couleur": "La haute noblesse de cour : titres, bals, séduction et faux-semblants"
+  },
+  {
+   "nom": "Bloodmere",
+   "couleur": "Les hémomanciens et leurs cuves : homuncules et créatures de sang"
+  },
+  {
+   "nom": "Carminehall",
+   "couleur": "La maisonnée du palais : pages, intendants, messagers et serviteurs"
+  },
+  {
+   "nom": "Garnetmoor",
+   "couleur": "Les gargouilles de guet et les gardiens de pierre"
+  },
+  {
+   "nom": "Winterblood",
+   "couleur": "La vieille lignée glaciale qui rend la justice : juges, inquisiteurs et archivistes"
+  },
+  {
+   "nom": "Darkheron",
+   "couleur": "Les chiroptères des volières : bêtes ailées et venimeuses"
+  },
+  {
+   "nom": "Nightrose",
+   "couleur": "Le culte de la nuit : novices, pénitents, fossoyeurs et horreurs des cryptes"
+  }
+ ],
+ "cartes": [
+  {
+   "id": 1109,
+   "type": "U",
+   "cout": 1,
+   "race": "Chiroptères",
+   "avant": "Chiroptère des hautes tours",
+   "d": "S",
+   "nom": "Chiroptère Venimeux",
+   "clan": "Darkheron"
+  },
+  {
+   "id": 3405,
+   "type": "U",
+   "cout": 1,
+   "race": "Homuncules de Sang",
+   "avant": "Fratrie des Cuves",
+   "d": "S",
+   "nom": "Fratrie Difforme",
+   "clan": "Bloodmere"
+  },
+  {
+   "id": 1110,
+   "type": "U",
+   "cout": 1,
+   "race": "Homuncules de Sang",
+   "avant": "Goutte façonnée",
+   "d": "S",
+   "nom": "Goutte de Sang",
+   "clan": "Bloodmere"
+  },
+  {
+   "id": 1107,
+   "type": "U",
+   "cout": 1,
+   "race": "Dhampirs",
+   "avant": "Guetteur de l’aube",
+   "d": "C",
+   "nom": "Éclaireur Duskmoor",
+   "clan": "Duskmoor"
+  },
+  {
+   "id": 1105,
+   "type": "U",
+   "cout": 1,
+   "race": "Vampires",
+   "avant": "Héritier affamé",
+   "d": "G",
+   "nom": "Héritier affamé",
+   "clan": "Scarletlily"
+  },
+  {
+   "id": 1106,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Porte-coupe dévoué",
+   "d": "G",
+   "nom": "Porte-coupe dévoué",
+   "clan": "Carminehall"
+  },
+  {
+   "id": 1108,
+   "type": "U",
+   "cout": 1,
+   "race": "Gargouilles",
+   "avant": "Veilleuse de corniche",
+   "d": "G",
+   "nom": "Veilleuse de corniche",
+   "clan": "Garnetmoor"
+  },
+  {
+   "id": 1115,
+   "type": "U",
+   "cout": 2,
+   "race": "Chiroptères",
+   "avant": "Charognard aux ailes rouges",
+   "d": "S",
+   "nom": "Charognard Ailé",
+   "clan": "Darkheron"
+  },
+  {
+   "id": 1114,
+   "type": "U",
+   "cout": 2,
+   "race": "Gargouilles",
+   "avant": "Gargouille du portail",
+   "d": "G",
+   "nom": "Gargouille du portail",
+   "clan": "Garnetmoor"
+  },
+  {
+   "id": 1113,
+   "type": "U",
+   "cout": 2,
+   "race": "Dhampirs",
+   "avant": "Lame du sang mêlé",
+   "d": "C",
+   "nom": "Bretteur Redthorne",
+   "clan": "Redthorne",
+   "avant_illustration": "Bretteuse Redthorne"
+  },
+  {
+   "id": 3404,
+   "type": "U",
+   "cout": 2,
+   "race": "Gargouilles",
+   "avant": "Messager des corniches",
+   "d": "C",
+   "nom": "Messager Carminehall",
+   "clan": "Carminehall"
+  },
+  {
+   "id": 1111,
+   "type": "U",
+   "cout": 2,
+   "race": "Vampires",
+   "avant": "Novice du Banquet rouge",
+   "d": "C",
+   "nom": "Novice Nightrose",
+   "clan": "Nightrose"
+  },
+  {
+   "id": 1112,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Page de la Maison Vermeille",
+   "d": "C",
+   "nom": "Page Carminehall",
+   "clan": "Carminehall"
+  },
+  {
+   "id": 3403,
+   "type": "U",
+   "cout": 2,
+   "race": "Vampires",
+   "avant": "Pénitent du reliquaire",
+   "d": "C",
+   "nom": "Pénitent Nightrose",
+   "clan": "Nightrose"
+  },
+  {
+   "id": 1116,
+   "type": "U",
+   "cout": 2,
+   "race": "Homuncules de Sang",
+   "avant": "Transfuseur imparfait",
+   "d": "G",
+   "nom": "Transfuseur imparfait",
+   "clan": "Bloodmere"
+  },
+  {
+   "id": 1118,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Capitaine des vassaux",
+   "d": "C",
+   "nom": "Capitaine Crimsonvale",
+   "clan": "Crimsonvale"
+  },
+  {
+   "id": 1117,
+   "type": "U",
+   "cout": 3,
+   "race": "Vampires",
+   "avant": "Hémomancienne du Voile rouge",
+   "d": "C",
+   "nom": "Hémomancienne Bloodmere",
+   "clan": "Bloodmere"
+  },
+  {
+   "id": 1121,
+   "type": "U",
+   "cout": 3,
+   "race": "Chiroptères",
+   "avant": "Hurleur des cheminées",
+   "d": "S",
+   "nom": "Hurleur Nocturne",
+   "clan": "Darkheron"
+  },
+  {
+   "id": 252,
+   "type": "U",
+   "cout": 3,
+   "race": "Vampires",
+   "avant": "Jeune vampire",
+   "d": "G",
+   "nom": "Jeune vampire",
+   "clan": "Nightrose"
+  },
+  {
+   "id": 1119,
+   "type": "U",
+   "cout": 3,
+   "race": "Dhampirs",
+   "avant": "Pisteur des veines ouvertes",
+   "d": "C",
+   "nom": "Pisteur Duskmoor",
+   "clan": "Duskmoor"
+  },
+  {
+   "id": 1120,
+   "type": "U",
+   "cout": 3,
+   "race": "Gargouilles",
+   "avant": "Sentinelle au clair de lune",
+   "d": "C",
+   "nom": "Sentinelle Garnetmoor",
+   "clan": "Garnetmoor"
+  },
+  {
+   "id": 1122,
+   "type": "U",
+   "cout": 3,
+   "race": "Homuncules de Sang",
+   "avant": "Simulacre avide",
+   "d": "G",
+   "nom": "Simulacre avide",
+   "clan": "Scarletlily"
+  },
+  {
+   "id": 2942,
+   "type": "U",
+   "cout": 3,
+   "race": "Gargouilles",
+   "avant": "Sœur Vesprine des Mains Vides",
+   "d": "C",
+   "nom": "Sœurs Nightrose",
+   "clan": "Nightrose",
+   "avant_illustration": "Fossoyeuse Nightrose"
+  },
+  {
+   "id": 1123,
+   "type": "U",
+   "cout": 4,
+   "race": "Vampires",
+   "avant": "Chevalier du Calice noir",
+   "d": "C",
+   "nom": "Chevalier Redthorne",
+   "clan": "Redthorne"
+  },
+  {
+   "id": 1126,
+   "type": "U",
+   "cout": 4,
+   "race": "Gargouilles",
+   "avant": "Gardienne des vitraux",
+   "d": "G",
+   "nom": "Gardienne des vitraux",
+   "clan": "Garnetmoor"
+  },
+  {
+   "id": 1128,
+   "type": "U",
+   "cout": 4,
+   "race": "Homuncules de Sang",
+   "avant": "Homuncule de transfusion",
+   "d": "S",
+   "nom": "Homuncule Sanguin",
+   "clan": "Bloodmere"
+  },
+  {
+   "id": 1124,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Intendant de la Dîme rouge",
+   "d": "C",
+   "nom": "Intendant Carminehall",
+   "clan": "Carminehall"
+  },
+  {
+   "id": 1125,
+   "type": "U",
+   "cout": 4,
+   "race": "Dhampirs",
+   "avant": "Jumeaux du crépuscule",
+   "d": "C",
+   "nom": "Jumeaux Duskmoor",
+   "clan": "Duskmoor"
+  },
+  {
+   "id": 2941,
+   "type": "U",
+   "cout": 4,
+   "race": "Vampires",
+   "avant": "Les Archères des Vingt-Étoiles",
+   "d": "C",
+   "nom": "Archères Duskmoor",
+   "clan": "Duskmoor"
+  },
+  {
+   "id": 1127,
+   "type": "U",
+   "cout": 4,
+   "race": "Chiroptères",
+   "avant": "Matriarche des nuées",
+   "d": "C",
+   "nom": "Matriarche Darkheron",
+   "clan": "Darkheron"
+  },
+  {
+   "id": 1130,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Cohorte des Sang-liés",
+   "d": "C",
+   "nom": "Cohorte Crimsonvale",
+   "clan": "Crimsonvale"
+  },
+  {
+   "id": 1129,
+   "type": "U",
+   "cout": 5,
+   "race": "Vampires",
+   "avant": "Comtesse aux roses cruelles",
+   "d": "C",
+   "nom": "Comtesse Scarletlily",
+   "clan": "Scarletlily"
+  },
+  {
+   "id": 1133,
+   "type": "U",
+   "cout": 5,
+   "race": "Chiroptères",
+   "avant": "Exécuteur des clochers",
+   "d": "C",
+   "nom": "Exécuteur Winterblood",
+   "clan": "Winterblood"
+  },
+  {
+   "id": 1131,
+   "type": "U",
+   "cout": 5,
+   "race": "Dhampirs",
+   "avant": "Inquisiteur des lignées",
+   "d": "C",
+   "nom": "Inquisiteur Winterblood",
+   "clan": "Winterblood"
+  },
+  {
+   "id": 2933,
+   "type": "U",
+   "cout": 5,
+   "race": "Dhampirs",
+   "avant": "Juge du Sceau Rouge",
+   "d": "C",
+   "nom": "Juge Winterblood",
+   "clan": "Winterblood"
+  },
+  {
+   "id": 1134,
+   "type": "U",
+   "cout": 5,
+   "race": "Homuncules de Sang",
+   "avant": "Sang-façonné scissipare",
+   "d": "S",
+   "nom": "Homuncule Instable",
+   "clan": "Bloodmere"
+  },
+  {
+   "id": 1140,
+   "type": "U",
+   "cout": 6,
+   "race": "Homuncules de Sang",
+   "avant": "Abomination hématite",
+   "d": "S",
+   "nom": "Abomination Sanglante",
+   "clan": "Crimsonvale"
+  },
+  {
+   "id": 1137,
+   "type": "U",
+   "cout": 6,
+   "race": "Dhampirs",
+   "avant": "Commandante des Demi-Sangs",
+   "d": "C",
+   "nom": "Commandante Redthorne",
+   "clan": "Redthorne"
+  },
+  {
+   "id": 1135,
+   "type": "U",
+   "cout": 6,
+   "race": "Vampires",
+   "avant": "Duc des Veines anciennes",
+   "d": "C",
+   "nom": "Duc Winterblood",
+   "clan": "Winterblood"
+  },
+  {
+   "id": 2947,
+   "type": "U",
+   "cout": 6,
+   "race": "Gargouilles",
+   "avant": "Guetteuse de pont",
+   "d": "G",
+   "nom": "Guetteuse de pont",
+   "clan": "Garnetmoor"
+  },
+  {
+   "id": 1139,
+   "type": "U",
+   "cout": 6,
+   "race": "Chiroptères",
+   "avant": "Gueule rouge des profondeurs",
+   "d": "S",
+   "nom": "Gueule Rouge",
+   "clan": "Darkheron"
+  },
+  {
+   "id": 2934,
+   "type": "U",
+   "cout": 6,
+   "race": "Gargouilles",
+   "avant": "Les Archivistes du Chapitre",
+   "d": "C",
+   "nom": "Archivistes Winterblood",
+   "clan": "Winterblood"
+  },
+  {
+   "id": 1136,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Maître de la Maison silencieuse",
+   "d": "C",
+   "nom": "Majordome Carminehall",
+   "clan": "Carminehall"
+  },
+  {
+   "id": 1143,
+   "type": "U",
+   "cout": 7,
+   "race": "Gargouilles",
+   "avant": "Colosse des Sept Flèches",
+   "d": "S",
+   "nom": "Colosse de Pierre",
+   "clan": "Garnetmoor"
+  },
+  {
+   "id": 2940,
+   "type": "U",
+   "cout": 7,
+   "race": "Gargouilles",
+   "avant": "Colporteur de pierre",
+   "d": "G",
+   "nom": "Colporteur de pierre",
+   "clan": "Garnetmoor"
+  },
+  {
+   "id": 1141,
+   "type": "U",
+   "cout": 7,
+   "race": "Vampires",
+   "avant": "Marquise des Dernières Danses",
+   "d": "C",
+   "nom": "Marquise Scarletlily",
+   "clan": "Scarletlily"
+  },
+  {
+   "id": 1144,
+   "type": "U",
+   "cout": 7,
+   "race": "Homuncules de Sang",
+   "avant": "Matrice du sang vivant",
+   "d": "S",
+   "nom": "Matrice de Sang",
+   "clan": "Bloodmere"
+  },
+  {
+   "id": 1142,
+   "type": "U",
+   "cout": 7,
+   "race": "Dhampirs",
+   "avant": "Prince du Jour interdit",
+   "d": "C",
+   "nom": "Prince Scarletlily",
+   "clan": "Scarletlily"
+  },
+  {
+   "id": 1145,
+   "type": "U",
+   "cout": 8,
+   "race": "Vampires",
+   "avant": "Général des Lances vermeilles",
+   "d": "C",
+   "nom": "Général Redthorne",
+   "clan": "Redthorne"
+  },
+  {
+   "id": 1147,
+   "type": "U",
+   "cout": 8,
+   "race": "Gargouilles",
+   "avant": "Juge des clochers",
+   "d": "G",
+   "nom": "Juge des clochers",
+   "clan": "Winterblood"
+  },
+  {
+   "id": 1146,
+   "type": "U",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Procession des Mille Serments",
+   "d": "C",
+   "nom": "Procession Crimsonvale",
+   "clan": "Crimsonvale"
+  },
+  {
+   "id": 1148,
+   "type": "U",
+   "cout": 8,
+   "race": "Chiroptères",
+   "avant": "Roi des toits nocturnes",
+   "d": "S",
+   "nom": "Roi Chiroptère",
+   "clan": "Darkheron"
+  },
+  {
+   "id": 1152,
+   "type": "U",
+   "cout": 9,
+   "race": "Chiroptères",
+   "avant": "Aile de l’Éclipse rouge",
+   "d": "S",
+   "nom": "Terreur Ailée",
+   "clan": "Darkheron"
+  },
+  {
+   "id": 1149,
+   "type": "U",
+   "cout": 9,
+   "race": "Vampires",
+   "avant": "Archiduchesse de la Veine royale",
+   "d": "C",
+   "nom": "Archiduchesse Scarletlily",
+   "clan": "Scarletlily"
+  },
+  {
+   "id": 1150,
+   "type": "U",
+   "cout": 9,
+   "race": "Dhampirs",
+   "avant": "Bâtard des Deux Soleils",
+   "d": "C",
+   "nom": "Champion Redthorne",
+   "clan": "Redthorne"
+  },
+  {
+   "id": 1151,
+   "type": "U",
+   "cout": 9,
+   "race": "Homuncules de Sang",
+   "avant": "Colosse aux Cent Cœurs",
+   "d": "S",
+   "nom": "Colosse de Chair",
+   "clan": "Crimsonvale"
+  },
+  {
+   "id": 2938,
+   "type": "U",
+   "cout": 9,
+   "race": "Dhampirs",
+   "avant": "Les Rets d'Argent",
+   "d": "C",
+   "nom": "Traqueurs Duskmoor",
+   "clan": "Duskmoor"
+  },
+  {
+   "id": 2945,
+   "type": "U",
+   "cout": 10,
+   "race": "Chiroptères",
+   "avant": "Le Cortège du Jour Pâle",
+   "d": "C",
+   "nom": "Cortège Darkheron",
+   "clan": "Darkheron"
+  },
+  {
+   "id": 1154,
+   "type": "U",
+   "cout": 10,
+   "race": "Humains",
+   "avant": "Légion des Mille Serments",
+   "d": "C",
+   "nom": "Légion Crimsonvale",
+   "clan": "Crimsonvale"
+  },
+  {
+   "id": 1155,
+   "type": "U",
+   "cout": 10,
+   "race": "Bâtiments",
+   "avant": "Palais qui veille",
+   "d": "S",
+   "nom": "Palais Écarlate",
+   "clan": "Carminehall"
+  },
+  {
+   "id": 1156,
+   "type": "U",
+   "cout": 10,
+   "race": "Chiroptères",
+   "avant": "Primordial de la Nuit affamée",
+   "d": "S",
+   "nom": "Dévoreur Primordial",
+   "clan": "Nightrose"
+  },
+  {
+   "id": 1158,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Dîme personnelle",
+   "d": "S",
+   "nom": "Saignée volontaire",
+   "clan": null
+  },
+  {
+   "id": 1157,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Entaille cérémonielle",
+   "d": "G",
+   "nom": "Entaille cérémonielle",
+   "clan": null
+  },
+  {
+   "id": 1160,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Le sang réveille la pierre",
+   "d": "S",
+   "nom": "Réveil de la pierre",
+   "clan": null
+  },
+  {
+   "id": 1159,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Messager du clocher",
+   "d": "S",
+   "nom": "Envoi du messager",
+   "clan": null
+  },
+  {
+   "id": 1163,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Brume des anciens",
+   "d": "S",
+   "nom": "Levée de la brume",
+   "clan": null
+  },
+  {
+   "id": 1164,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Chasse entre deux lumières",
+   "d": "C",
+   "nom": "Chasse Duskmoor",
+   "clan": "Duskmoor"
+  },
+  {
+   "id": 1161,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Morsure dans l’ombre",
+   "d": "G",
+   "nom": "Morsure dans l’ombre",
+   "clan": null
+  },
+  {
+   "id": 1162,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Offrande consentie",
+   "d": "G",
+   "nom": "Offrande consentie",
+   "clan": null
+  },
+  {
+   "id": 2935,
+   "type": "A",
+   "cout": 2,
+   "race": "Chiroptères",
+   "avant": "Piqûre de la Couturière",
+   "d": "S",
+   "nom": "Piqûre venimeuse",
+   "clan": null
+  },
+  {
+   "id": 2944,
+   "type": "A",
+   "cout": 2,
+   "race": "Chiroptères",
+   "avant": "Sonnerie des tempêtes",
+   "d": "S",
+   "nom": "Sonnerie du tocsin",
+   "clan": null
+  },
+  {
+   "id": 1165,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Bal des visages empruntés",
+   "d": "S",
+   "nom": "Bal masqué",
+   "clan": null
+  },
+  {
+   "id": 1166,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Ordre de mobilisation nocturne",
+   "d": "S",
+   "nom": "Mobilisation nocturne",
+   "clan": null
+  },
+  {
+   "id": 1168,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Sceau des veines ouvertes",
+   "d": "S",
+   "nom": "Sceau sanglant",
+   "clan": null
+  },
+  {
+   "id": 1167,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Transfusion interdite",
+   "d": "G",
+   "nom": "Transfusion interdite",
+   "clan": null
+  },
+  {
+   "id": 1169,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Banquet des serviteurs",
+   "d": "G",
+   "nom": "Banquet des serviteurs",
+   "clan": null
+  },
+  {
+   "id": 1171,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Décret de soumission",
+   "d": "G",
+   "nom": "Décret de soumission",
+   "clan": null
+  },
+  {
+   "id": 1170,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Éveil des gardiens",
+   "d": "G",
+   "nom": "Éveil des gardiens",
+   "clan": null
+  },
+  {
+   "id": 1172,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Pluie écarlate",
+   "d": "G",
+   "nom": "Pluie écarlate",
+   "clan": null
+  },
+  {
+   "id": 1176,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Ouverture des volières royales",
+   "d": "S",
+   "nom": "Ouverture des volières",
+   "clan": null
+  },
+  {
+   "id": 1175,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Réserves des Mille Coupes",
+   "d": "S",
+   "nom": "Partage des coupes",
+   "clan": null
+  },
+  {
+   "id": 1173,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Sentence de la Cour",
+   "d": "G",
+   "nom": "Sentence de la Cour",
+   "clan": null
+  },
+  {
+   "id": 1174,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Valse des lames vermeilles",
+   "d": "S",
+   "nom": "Valse des lames",
+   "clan": null
+  },
+  {
+   "id": 1179,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Assemblage du cœur interdit",
+   "d": "S",
+   "nom": "Greffe du cœur",
+   "clan": null
+  },
+  {
+   "id": 1177,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Festin des Grandes Maisons",
+   "d": "C",
+   "nom": "Festin Carminehall",
+   "clan": "Carminehall"
+  },
+  {
+   "id": 1180,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Héritage immortel",
+   "d": "G",
+   "nom": "Héritage immortel",
+   "clan": null
+  },
+  {
+   "id": 1178,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "La cathédrale s’éveille",
+   "d": "S",
+   "nom": "Éveil de la cathédrale",
+   "clan": null
+  },
+  {
+   "id": 2946,
+   "type": "A",
+   "cout": 6,
+   "race": "Vampires",
+   "avant": "Rite des Basses-Cryptes",
+   "d": "C",
+   "nom": "Rite Nightrose",
+   "clan": "Nightrose"
+  },
+  {
+   "id": 3406,
+   "type": "A",
+   "cout": 7,
+   "race": "Vampires",
+   "avant": "Leçon de la rapière",
+   "d": "S",
+   "nom": "Leçon d’escrime",
+   "clan": null
+  },
+  {
+   "id": 1182,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Les cloches de la chasse",
+   "d": "S",
+   "nom": "Appel à la chasse",
+   "clan": null
+  },
+  {
+   "id": 1181,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Lune des chasseurs écarlates",
+   "d": "S",
+   "nom": "Lune rouge",
+   "clan": null
+  },
+  {
+   "id": 1183,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Le Bal des Cent Masques",
+   "d": "C",
+   "nom": "Bal Scarletlily",
+   "clan": "Scarletlily"
+  },
+  {
+   "id": 1184,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Les statues se prosternent",
+   "d": "S",
+   "nom": "Prosternation des statues",
+   "clan": null
+  },
+  {
+   "id": 1186,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Chef-d’œuvre de l’Hémomancien",
+   "d": "C",
+   "nom": "Chef-d’œuvre Bloodmere",
+   "clan": "Bloodmere"
+  },
+  {
+   "id": 1185,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Dîme de tout un royaume",
+   "d": "S",
+   "nom": "Dîme royale",
+   "clan": null
+  },
+  {
+   "id": 2943,
+   "type": "A",
+   "cout": 10,
+   "race": "Vampires",
+   "avant": "L'Exhumation d'Orsolan",
+   "d": "S",
+   "nom": "Grande Exhumation",
+   "clan": null
+  },
+  {
+   "id": 1188,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "La Nuit ne finira jamais",
+   "d": "S",
+   "nom": "Nuit éternelle",
+   "clan": null
+  },
+  {
+   "id": 1187,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "Le Dernier Banquet",
+   "d": "G",
+   "nom": "Le Dernier Banquet",
+   "clan": null
+  }
+ ],
+ "illustrations": 2
+}

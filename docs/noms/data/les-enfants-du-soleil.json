@@ -1,0 +1,847 @@
+{
+ "faction": "Les Enfants du Soleil",
+ "alliance": "RoyaumesDuSoleil",
+ "clans": [
+  {
+   "nom": "Kuntur",
+   "couleur": "Le condor : éclaireurs, guetteurs et archers des hauteurs"
+  },
+  {
+   "nom": "Amaru",
+   "couleur": "Le serpent : sorciers, sacrificateurs et guerriers d’obsidienne"
+  },
+  {
+   "nom": "Quilla",
+   "couleur": "La lune : pleureurs, passeurs d’âmes et combattants de la nuit"
+  },
+  {
+   "nom": "Chaska",
+   "couleur": "L’étoile : astronomes, devins et gardiens des quipus"
+  },
+  {
+   "nom": "Wayra",
+   "couleur": "Le vent : sonneurs, hérauts, herboristes et caravaniers des plateaux"
+  },
+  {
+   "nom": "Inti",
+   "couleur": "Le soleil : noblesse, clergé solaire et maîtres du feu sacré"
+  },
+  {
+   "nom": "Uturunku",
+   "couleur": "Le jaguar : chasseurs, pisteurs et dresseurs de la jungle"
+  },
+  {
+   "nom": "Sinchi",
+   "couleur": "Le chef de guerre : guerrières d’élite, cheffes et recruteuses"
+  },
+  {
+   "nom": "Illapa",
+   "couleur": "La foudre et les momies royales : embaumeurs, fossoyeurs et nécromanciens"
+  },
+  {
+   "nom": "Pukara",
+   "couleur": "La forteresse : gardes, recrues et protectrices des remparts et des temples"
+  }
+ ],
+ "cartes": [
+  {
+   "id": 278,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Archère Inca",
+   "d": "G",
+   "nom": "Archère Inca",
+   "clan": "Kuntur"
+  },
+  {
+   "id": 291,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Chasseuse silencieuse",
+   "d": "G",
+   "nom": "Chasseuse silencieuse",
+   "clan": "Uturunku"
+  },
+  {
+   "id": 274,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Mère des Clans",
+   "d": "G",
+   "nom": "Mère des Clans",
+   "clan": "Inti"
+  },
+  {
+   "id": 3115,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Murmureur des Pierres Creuses",
+   "d": "C",
+   "nom": "Murmureur Amaru",
+   "clan": "Amaru",
+   "avant_illustration": "Charmeur Amaru"
+  },
+  {
+   "id": 286,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Recrue Inca",
+   "d": "G",
+   "nom": "Recrue Inca",
+   "clan": "Pukara"
+  },
+  {
+   "id": 3091,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Veilleur de la Palissade d'Os",
+   "d": "C",
+   "nom": "Garde Pukara",
+   "clan": "Pukara"
+  },
+  {
+   "id": 3103,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Veilleurs des Momies Assises",
+   "d": "C",
+   "nom": "Veilleurs Pukara",
+   "clan": "Pukara"
+  },
+  {
+   "id": 294,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Cheffe de guerre Inca",
+   "d": "G",
+   "nom": "Cheffe de guerre Inca",
+   "clan": "Sinchi"
+  },
+  {
+   "id": 293,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Guerrière éclaire",
+   "d": "S",
+   "nom": "Guerrière Éclair",
+   "clan": "Sinchi"
+  },
+  {
+   "id": 290,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Guerrière éternelle",
+   "d": "G",
+   "nom": "Guerrière éternelle",
+   "clan": "Sinchi"
+  },
+  {
+   "id": 3090,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Passeur de l'Ombre Sacrifiée",
+   "d": "C",
+   "nom": "Occultiste Amaru",
+   "clan": "Amaru"
+  },
+  {
+   "id": 3113,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Porteur de Masque d'Obsidienne",
+   "d": "C",
+   "nom": "Prêtre Amaru",
+   "clan": "Amaru",
+   "avant_illustration": "Guerrier d’Obsidienne"
+  },
+  {
+   "id": 287,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Protectrices du temple",
+   "d": "G",
+   "nom": "Protectrices du temple",
+   "clan": "Pukara"
+  },
+  {
+   "id": 276,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Recruteuse de la jungle",
+   "d": "G",
+   "nom": "Recruteuse de la jungle",
+   "clan": "Uturunku"
+  },
+  {
+   "id": 277,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Traceuse des Étoiles",
+   "d": "C",
+   "nom": "Enchanteresse Chaska",
+   "clan": "Chaska",
+   "avant_illustration": "Astronome Chaska"
+  },
+  {
+   "id": 285,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Chasseresse de l'Ombre",
+   "d": "C",
+   "nom": "Pisteuse Uturunku",
+   "clan": "Uturunku"
+  },
+  {
+   "id": 279,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Cheffe de clan",
+   "d": "G",
+   "nom": "Cheffe de clan",
+   "clan": "Sinchi"
+  },
+  {
+   "id": 295,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Compagne des ancètres",
+   "d": "S",
+   "nom": "Compagne des Ancêtres",
+   "clan": "Quilla"
+  },
+  {
+   "id": 282,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Eclaireuses Inca",
+   "d": "G",
+   "nom": "Eclaireuses Inca",
+   "clan": "Kuntur"
+  },
+  {
+   "id": 3099,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Marche des Porteurs de Quipus",
+   "d": "S",
+   "nom": "Porteurs de Quipus",
+   "clan": "Chaska"
+  },
+  {
+   "id": 3107,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Prêtre des Offrandes Tues",
+   "d": "C",
+   "nom": "Prêtre Inti",
+   "clan": "Inti"
+  },
+  {
+   "id": 296,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Recruteuse Inca",
+   "d": "G",
+   "nom": "Recruteuse Inca",
+   "clan": "Sinchi"
+  },
+  {
+   "id": 3117,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Sonneur de Conques Funèbres",
+   "d": "C",
+   "nom": "Sonneur Wayra",
+   "clan": "Wayra"
+  },
+  {
+   "id": 3114,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Buveurs d'Âme du Matin",
+   "d": "C",
+   "nom": "Sacrificateurs Amaru",
+   "clan": "Amaru"
+  },
+  {
+   "id": 3104,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Convocateurs des Murmures Ancestraux",
+   "d": "C",
+   "nom": "Devins Chaska",
+   "clan": "Chaska"
+  },
+  {
+   "id": 3094,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Cortège des Veilleurs de Cendre",
+   "d": "C",
+   "nom": "Veilleurs Kuntur",
+   "clan": "Kuntur",
+   "avant_illustration": "Explorateurs Kuntur"
+  },
+  {
+   "id": 3116,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Guetteur des Brumes Mortes",
+   "d": "C",
+   "nom": "Guetteur Kuntur",
+   "clan": "Kuntur"
+  },
+  {
+   "id": 3101,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Pétrificateur des Cimes Mortes",
+   "d": "C",
+   "nom": "Pétrificateur Amaru",
+   "clan": "Amaru"
+  },
+  {
+   "id": 281,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Dresseuse de Panthères",
+   "d": "G",
+   "nom": "Dresseuse de Panthères",
+   "clan": "Uturunku"
+  },
+  {
+   "id": 3121,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Escouade des Porteurs de Momies",
+   "d": "S",
+   "nom": "Porteurs de Momies",
+   "clan": "Illapa"
+  },
+  {
+   "id": 3108,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Héraut des Ancêtres Rassemblés",
+   "d": "C",
+   "nom": "Héraut Wayra",
+   "clan": "Wayra"
+  },
+  {
+   "id": 3095,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Pleureur des Masques Creux",
+   "d": "C",
+   "nom": "Pleureur Quilla",
+   "clan": "Quilla"
+  },
+  {
+   "id": 3110,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Tisseur de Quipus Funèbres",
+   "d": "C",
+   "nom": "Tisseur Chaska",
+   "clan": "Chaska"
+  },
+  {
+   "id": 3112,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Brûleur de Sillons Morts",
+   "d": "C",
+   "nom": "Incendiaire Inti",
+   "clan": "Inti"
+  },
+  {
+   "id": 3102,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Herboriste des Ossuaires",
+   "d": "C",
+   "nom": "Herboriste Wayra",
+   "clan": "Wayra"
+  },
+  {
+   "id": 288,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Princesse Inca",
+   "d": "G",
+   "nom": "Princesse Inca",
+   "clan": "Inti"
+  },
+  {
+   "id": 3093,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Rappeleur des Ancêtres",
+   "d": "C",
+   "nom": "Invocateur Illapa",
+   "clan": "Illapa"
+  },
+  {
+   "id": 3105,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Cortège des Chasseurs Revenus",
+   "d": "C",
+   "nom": "Chasseurs Uturunku",
+   "clan": "Uturunku"
+  },
+  {
+   "id": 3109,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Passeur des Ossuaires Dorés",
+   "d": "C",
+   "nom": "Passeur Quilla",
+   "clan": "Quilla"
+  },
+  {
+   "id": 3111,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Rappeleur des Fosses Jumelles",
+   "d": "C",
+   "nom": "Nécromancien Illapa",
+   "clan": "Illapa"
+  },
+  {
+   "id": 3097,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Tisseurs des Greniers d'Ombre",
+   "d": "C",
+   "nom": "Intendants Wayra",
+   "clan": "Wayra",
+   "avant_illustration": "Caravaniers Wayra"
+  },
+  {
+   "id": 3100,
+   "type": "U",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Conclave des Voix Ancestrales",
+   "d": "C",
+   "nom": "Oracles Chaska",
+   "clan": "Chaska"
+  },
+  {
+   "id": 3096,
+   "type": "U",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Ost des Chasseurs de Spectres",
+   "d": "S",
+   "nom": "Traqueurs de Spectres",
+   "clan": "Uturunku"
+  },
+  {
+   "id": 3119,
+   "type": "U",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Ost des Lunes Muettes",
+   "d": "C",
+   "nom": "Vétérans Quilla",
+   "clan": "Quilla"
+  },
+  {
+   "id": 3098,
+   "type": "U",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Confrérie des Porteurs d'Ossements",
+   "d": "C",
+   "nom": "Porteurs Illapa",
+   "clan": "Illapa",
+   "avant_illustration": "Maîtres-fossoyeurs Illapa"
+  },
+  {
+   "id": 3118,
+   "type": "U",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Taciturne des Lèvres Cousues",
+   "d": "C",
+   "nom": "Taciturne Pukara",
+   "clan": "Pukara",
+   "avant_illustration": "Champion Pukara"
+  },
+  {
+   "id": 3120,
+   "type": "U",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Veilleur des Cendres Ancestrales",
+   "d": "C",
+   "nom": "Grand prêtre Inti",
+   "clan": "Inti"
+  },
+  {
+   "id": 3092,
+   "type": "U",
+   "cout": 10,
+   "race": "Humains",
+   "avant": "Convoi des Murmureurs de Momies",
+   "d": "C",
+   "nom": "Grands embaumeurs Illapa",
+   "clan": "Illapa"
+  },
+  {
+   "id": 3106,
+   "type": "U",
+   "cout": 10,
+   "race": "Humains",
+   "avant": "Pleureurs des Ombres Jumelles",
+   "d": "C",
+   "nom": "Sorciers Quilla",
+   "clan": "Quilla",
+   "avant_illustration": "Maîtres-assassins Quilla"
+  },
+  {
+   "id": 3142,
+   "type": "A",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Fauchaison des Âmes Cédées",
+   "d": "S",
+   "nom": "Moisson d’Âmes",
+   "clan": null
+  },
+  {
+   "id": 297,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Javelot incandescent",
+   "d": "G",
+   "nom": "Javelot incandescent",
+   "clan": null
+  },
+  {
+   "id": 275,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Sacrifice rituel",
+   "d": "G",
+   "nom": "Sacrifice rituel",
+   "clan": null
+  },
+  {
+   "id": 3131,
+   "type": "A",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Tir de la Veuve Muette",
+   "d": "S",
+   "nom": "Tir mortel",
+   "clan": null
+  },
+  {
+   "id": 280,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Appel à la guerre",
+   "d": "G",
+   "nom": "Appel à la guerre",
+   "clan": null
+  },
+  {
+   "id": 3139,
+   "type": "A",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Brasier des Voix Voilées",
+   "d": "S",
+   "nom": "Brasier sacré",
+   "clan": null
+  },
+  {
+   "id": 3135,
+   "type": "A",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Convocation des Lueurs Funéraires",
+   "d": "S",
+   "nom": "Lueurs funéraires",
+   "clan": null
+  },
+  {
+   "id": 3125,
+   "type": "A",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Salve des Ancêtres Guides",
+   "d": "C",
+   "nom": "Salve Kuntur",
+   "clan": "Kuntur"
+  },
+  {
+   "id": 289,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Aya Marcay Quilla",
+   "d": "C",
+   "nom": "Procession Quilla",
+   "clan": "Quilla"
+  },
+  {
+   "id": 3140,
+   "type": "A",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Fièvre des Cryptes Basses",
+   "d": "S",
+   "nom": "Fièvre des Cryptes",
+   "clan": null
+  },
+  {
+   "id": 3138,
+   "type": "A",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Fracas des Cimes Endeuillées",
+   "d": "S",
+   "nom": "Éboulement des Cimes",
+   "clan": null
+  },
+  {
+   "id": 3134,
+   "type": "A",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Pluie des Lamentations Creuses",
+   "d": "S",
+   "nom": "Pluie de Larmes",
+   "clan": null
+  },
+  {
+   "id": 284,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Ancêtre accompagée",
+   "d": "S",
+   "nom": "Ancêtre accompagnée",
+   "clan": null
+  },
+  {
+   "id": 283,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Invocation d’Anchanchu",
+   "d": "G",
+   "nom": "Invocation d’Anchanchu",
+   "clan": null
+  },
+  {
+   "id": 3136,
+   "type": "A",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Silence des Quipus Noués",
+   "d": "S",
+   "nom": "Silence imposé",
+   "clan": null
+  },
+  {
+   "id": 3129,
+   "type": "A",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Appel des Os Pleurés",
+   "d": "S",
+   "nom": "Appel des Ossements",
+   "clan": null
+  },
+  {
+   "id": 3127,
+   "type": "A",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Écho des Quipus Nocturnes",
+   "d": "S",
+   "nom": "Lecture des Quipus",
+   "clan": null
+  },
+  {
+   "id": 3132,
+   "type": "A",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Muraille des Souffles Anciens",
+   "d": "C",
+   "nom": "Muraille Pukara",
+   "clan": "Pukara"
+  },
+  {
+   "id": 3133,
+   "type": "A",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Brume des Fosses Sacrées",
+   "d": "S",
+   "nom": "Brume des Fosses",
+   "clan": null
+  },
+  {
+   "id": 3130,
+   "type": "A",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Cortège des Momies Rieuses",
+   "d": "S",
+   "nom": "Cortège des Momies",
+   "clan": null
+  },
+  {
+   "id": 3143,
+   "type": "A",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Descente des Pleureuses Cendrées",
+   "d": "S",
+   "nom": "Plainte des Pleureuses",
+   "clan": null
+  },
+  {
+   "id": 3124,
+   "type": "A",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Offrande aux Aïeux Repus",
+   "d": "S",
+   "nom": "Offrande aux Aïeux",
+   "clan": null
+  },
+  {
+   "id": 3126,
+   "type": "A",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Rite du Souffle Retenu",
+   "d": "C",
+   "nom": "Rite Inti",
+   "clan": "Inti"
+  },
+  {
+   "id": 3137,
+   "type": "A",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Tempête des Sept Lunes Creuses",
+   "d": "C",
+   "nom": "Tempête Illapa",
+   "clan": "Illapa"
+  },
+  {
+   "id": 3141,
+   "type": "A",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Éclaircie des Ossuaires Lavés",
+   "d": "C",
+   "nom": "Purification Illapa",
+   "clan": "Illapa"
+  },
+  {
+   "id": 3123,
+   "type": "A",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Veillée des Ossements Dorés",
+   "d": "C",
+   "nom": "Veillée Quilla",
+   "clan": "Quilla"
+  },
+  {
+   "id": 3122,
+   "type": "A",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Malédiction des Ancêtres Muets",
+   "d": "S",
+   "nom": "Malédiction des Ancêtres",
+   "clan": null
+  },
+  {
+   "id": 3128,
+   "type": "A",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Réveil des Tombes Brumeuses",
+   "d": "S",
+   "nom": "Réveil des Morts",
+   "clan": null
+  },
+  {
+   "id": 3144,
+   "type": "A",
+   "cout": 10,
+   "race": "Humains",
+   "avant": "Grand Deuil des Pierres Closes",
+   "d": "S",
+   "nom": "Grand Deuil",
+   "clan": null
+  },
+  {
+   "id": 3145,
+   "type": "A",
+   "cout": 10,
+   "race": "Humains",
+   "avant": "Rappel des Chasseurs Perdus",
+   "d": "S",
+   "nom": "Rappel des Chasseurs",
+   "clan": null
+  }
+ ],
+ "illustrations": 8
+}

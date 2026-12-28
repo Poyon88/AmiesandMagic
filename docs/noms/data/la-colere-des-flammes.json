@@ -1,0 +1,1021 @@
+{
+ "faction": "La Colère des Flammes",
+ "alliance": "Élémentaires",
+ "clans": [
+  {
+   "nom": "Embermother",
+   "couleur": "Les gardiens du foyer et des nids : veilleurs, porteurs de braise, œufs et phénix."
+  },
+  {
+   "nom": "Fallensun",
+   "couleur": "Les êtres tombés du ciel : soleils, étoiles et créatures solaires."
+  },
+  {
+   "nom": "Smoulder",
+   "couleur": "Les petits feux qui couvent : étincelles, tisons et flammèches, avec leur seigneur."
+  },
+  {
+   "nom": "Firstblaze",
+   "couleur": "Les feux des origines : avatars, titans et forces primordiales."
+  },
+  {
+   "nom": "Whitefurnace",
+   "couleur": "La caste de la fournaise : gardiens, titans et souverain de la flamme blanche."
+  },
+  {
+   "nom": "Firetongue",
+   "couleur": "Les voix et les rites du feu : ritualistes, hérauts, danseurs et archivistes."
+  },
+  {
+   "nom": "Magmawell",
+   "couleur": "Les créatures de lave et de roche en fusion : géants, colosses et volcans."
+  },
+  {
+   "nom": "Emberfall",
+   "couleur": "Les pillards incendiaires : bandes, tempêtes et brasiers qui ravagent tout sur leur passage."
+  },
+  {
+   "nom": "Cinderwake",
+   "couleur": "Le peuple des cendres : marcheurs, fossoyeurs, exécuteurs et créatures nées des restes du feu."
+  },
+  {
+   "nom": "Goldflare",
+   "couleur": "La lignée des salamandres : bêtes de chasse, fouisseuses et reptiles couronnés."
+  }
+ ],
+ "cartes": [
+  {
+   "id": 228,
+   "type": "U",
+   "cout": 1,
+   "race": "Élémentaire",
+   "avant": "Étincelle Primordiale",
+   "d": "G",
+   "nom": "Étincelle Primordiale",
+   "clan": "Firstblaze"
+  },
+  {
+   "id": 1692,
+   "type": "U",
+   "cout": 1,
+   "race": "Élémentaire",
+   "avant": "Étincelle vagabonde",
+   "d": "G",
+   "nom": "Étincelle vagabonde",
+   "clan": "Smoulder"
+  },
+  {
+   "id": 1694,
+   "type": "U",
+   "cout": 1,
+   "race": "Élémentaire",
+   "avant": "Flammèche affamée",
+   "d": "G",
+   "nom": "Flammèche affamée",
+   "clan": "Smoulder"
+  },
+  {
+   "id": 1697,
+   "type": "U",
+   "cout": 1,
+   "race": "Élémentaire",
+   "avant": "Œuf du Premier Phénix",
+   "d": "S",
+   "nom": "Œuf de Phénix",
+   "clan": "Embermother"
+  },
+  {
+   "id": 120,
+   "type": "U",
+   "cout": 1,
+   "race": "Élémentaire",
+   "avant": "Salamandre Ardente",
+   "d": "G",
+   "nom": "Salamandre Ardente",
+   "clan": "Goldflare"
+  },
+  {
+   "id": 1696,
+   "type": "U",
+   "cout": 1,
+   "race": "Salamandres",
+   "avant": "Salamandre des fissures",
+   "d": "G",
+   "nom": "Salamandre des fissures",
+   "clan": "Goldflare"
+  },
+  {
+   "id": 1693,
+   "type": "U",
+   "cout": 1,
+   "race": "Élémentaire",
+   "avant": "Tison persistant",
+   "d": "G",
+   "nom": "Tison persistant",
+   "clan": "Smoulder"
+  },
+  {
+   "id": 1695,
+   "type": "U",
+   "cout": 1,
+   "race": "Élémentaire",
+   "avant": "Veilleur du Premier Foyer",
+   "d": "C",
+   "nom": "Veilleur Embermother",
+   "clan": "Embermother"
+  },
+  {
+   "id": 3709,
+   "type": "U",
+   "cout": 2,
+   "race": "Élémentaire",
+   "avant": "Choisisseur de rites",
+   "d": "C",
+   "nom": "Ritualiste Firetongue",
+   "clan": "Firetongue"
+  },
+  {
+   "id": 231,
+   "type": "U",
+   "cout": 2,
+   "race": "Élémentaire",
+   "avant": "Cœur de la Fournaise",
+   "d": "S",
+   "nom": "Cœur de Fournaise",
+   "clan": "Whitefurnace"
+  },
+  {
+   "id": 1701,
+   "type": "U",
+   "cout": 2,
+   "race": "Élémentaire",
+   "avant": "Danse-flamme",
+   "d": "G",
+   "nom": "Danse-flamme",
+   "clan": "Firetongue"
+  },
+  {
+   "id": 1698,
+   "type": "U",
+   "cout": 2,
+   "race": "Élémentaire",
+   "avant": "Élémentaire crépitant",
+   "d": "G",
+   "nom": "Élémentaire crépitant",
+   "clan": "Smoulder"
+  },
+  {
+   "id": 1700,
+   "type": "U",
+   "cout": 2,
+   "race": "Élémentaire",
+   "avant": "Foyer instable",
+   "d": "G",
+   "nom": "Foyer instable",
+   "clan": "Embermother"
+  },
+  {
+   "id": 1699,
+   "type": "U",
+   "cout": 2,
+   "race": "Élémentaire",
+   "avant": "Porte-braise",
+   "d": "G",
+   "nom": "Porte-braise",
+   "clan": "Embermother"
+  },
+  {
+   "id": 1703,
+   "type": "U",
+   "cout": 2,
+   "race": "Salamandres",
+   "avant": "Salamandre à gorge solaire",
+   "d": "S",
+   "nom": "Salamandre solaire",
+   "clan": "Fallensun"
+  },
+  {
+   "id": 1702,
+   "type": "U",
+   "cout": 2,
+   "race": "Salamandres",
+   "avant": "Salamandre cendrée",
+   "d": "G",
+   "nom": "Salamandre cendrée",
+   "clan": "Cinderwake"
+  },
+  {
+   "id": 3548,
+   "type": "U",
+   "cout": 3,
+   "race": "Élémentaire",
+   "avant": "Archiviste errante",
+   "d": "G",
+   "nom": "Archiviste errante",
+   "clan": "Firetongue"
+  },
+  {
+   "id": 1705,
+   "type": "U",
+   "cout": 3,
+   "race": "Élémentaire",
+   "avant": "Élémentaire aux cent flammes",
+   "d": "S",
+   "nom": "Élémentaire vorace",
+   "clan": "Smoulder"
+  },
+  {
+   "id": 1707,
+   "type": "U",
+   "cout": 3,
+   "race": "Élémentaire",
+   "avant": "Flamme réfléchie",
+   "d": "S",
+   "nom": "Flammes jumelles",
+   "clan": "Emberfall",
+   "avant_illustration": "Flamme furieuse"
+  },
+  {
+   "id": 3550,
+   "type": "U",
+   "cout": 3,
+   "race": "Élémentaire",
+   "avant": "Héritier du Brasier Tombé",
+   "d": "C",
+   "nom": "Héritier Emberfall",
+   "clan": "Emberfall"
+  },
+  {
+   "id": 1704,
+   "type": "U",
+   "cout": 3,
+   "race": "Élémentaire",
+   "avant": "Incendiaire sans visage",
+   "d": "C",
+   "nom": "Incendiaire Emberfall",
+   "clan": "Emberfall"
+  },
+  {
+   "id": 1706,
+   "type": "U",
+   "cout": 3,
+   "race": "Élémentaire",
+   "avant": "Marche-cendre",
+   "d": "G",
+   "nom": "Marche-cendre",
+   "clan": "Cinderwake"
+  },
+  {
+   "id": 1708,
+   "type": "U",
+   "cout": 3,
+   "race": "Salamandres",
+   "avant": "Salamandre chasse-braise",
+   "d": "S",
+   "nom": "Salamandre de chasse",
+   "clan": "Goldflare"
+  },
+  {
+   "id": 1709,
+   "type": "U",
+   "cout": 3,
+   "race": "Salamandres",
+   "avant": "Salamandre des tunnels rouges",
+   "d": "S",
+   "nom": "Salamandre des tunnels",
+   "clan": "Goldflare"
+  },
+  {
+   "id": 1710,
+   "type": "U",
+   "cout": 4,
+   "race": "Élémentaire",
+   "avant": "Colosse de scories",
+   "d": "G",
+   "nom": "Colosse de scories",
+   "clan": "Cinderwake"
+  },
+  {
+   "id": 705,
+   "type": "U",
+   "cout": 4,
+   "race": "Élémentaire",
+   "avant": "Danseuse des Flammes",
+   "d": "G",
+   "nom": "Danseuse des Flammes",
+   "clan": "Firetongue"
+  },
+  {
+   "id": 707,
+   "type": "U",
+   "cout": 4,
+   "race": "Élémentaire",
+   "avant": "Gardien du Cœur-Ardent",
+   "d": "C",
+   "nom": "Gardien Whitefurnace",
+   "clan": "Whitefurnace"
+  },
+  {
+   "id": 1713,
+   "type": "U",
+   "cout": 4,
+   "race": "Élémentaire",
+   "avant": "Gardienne du cœur blanc",
+   "d": "C",
+   "nom": "Gardienne Cinderwake",
+   "clan": "Cinderwake",
+   "avant_illustration": "Fossoyeuse Cinderwake"
+  },
+  {
+   "id": 1711,
+   "type": "U",
+   "cout": 4,
+   "race": "Élémentaire",
+   "avant": "Héraut de la combustion",
+   "d": "C",
+   "nom": "Héraut Firetongue",
+   "clan": "Firetongue"
+  },
+  {
+   "id": 1714,
+   "type": "U",
+   "cout": 4,
+   "race": "Salamandres",
+   "avant": "Salamandre de verre noir",
+   "d": "S",
+   "nom": "Salamandre d’obsidienne",
+   "clan": "Magmawell"
+  },
+  {
+   "id": 1715,
+   "type": "U",
+   "cout": 4,
+   "race": "Salamandres",
+   "avant": "Salamandre volcanique",
+   "d": "G",
+   "nom": "Salamandre volcanique",
+   "clan": "Magmawell"
+  },
+  {
+   "id": 1712,
+   "type": "U",
+   "cout": 4,
+   "race": "Élémentaire",
+   "avant": "Vague incarnée",
+   "d": "S",
+   "nom": "Vague de lave",
+   "clan": "Magmawell"
+  },
+  {
+   "id": 1718,
+   "type": "U",
+   "cout": 5,
+   "race": "Élémentaire",
+   "avant": "Absorbeur thermique",
+   "d": "S",
+   "nom": "Dévoreur de chaleur",
+   "clan": "Whitefurnace"
+  },
+  {
+   "id": 1717,
+   "type": "U",
+   "cout": 5,
+   "race": "Élémentaire",
+   "avant": "Avatar du Brasier",
+   "d": "G",
+   "nom": "Avatar du Brasier",
+   "clan": "Firstblaze"
+  },
+  {
+   "id": 1720,
+   "type": "U",
+   "cout": 5,
+   "race": "Élémentaire",
+   "avant": "Exécuteur incandescent",
+   "d": "C",
+   "nom": "Exécuteur Cinderwake",
+   "clan": "Cinderwake"
+  },
+  {
+   "id": 1721,
+   "type": "U",
+   "cout": 5,
+   "race": "Salamandres",
+   "avant": "Salamandre couronnée",
+   "d": "G",
+   "nom": "Salamandre couronnée",
+   "clan": "Goldflare"
+  },
+  {
+   "id": 1719,
+   "type": "U",
+   "cout": 5,
+   "race": "Élémentaire",
+   "avant": "Tempête de brandons",
+   "d": "G",
+   "nom": "Tempête de brandons",
+   "clan": "Emberfall"
+  },
+  {
+   "id": 1716,
+   "type": "U",
+   "cout": 5,
+   "race": "Élémentaire",
+   "avant": "Titan de la Fournaise primitive",
+   "d": "S",
+   "nom": "Titan de Fournaise",
+   "clan": "Whitefurnace"
+  },
+  {
+   "id": 1725,
+   "type": "U",
+   "cout": 6,
+   "race": "Élémentaire",
+   "avant": "Brasier ambulant",
+   "d": "G",
+   "nom": "Brasier ambulant",
+   "clan": "Emberfall"
+  },
+  {
+   "id": 1723,
+   "type": "U",
+   "cout": 6,
+   "race": "Élémentaire",
+   "avant": "Cœur de caldeira",
+   "d": "G",
+   "nom": "Cœur de caldeira",
+   "clan": "Magmawell"
+  },
+  {
+   "id": 1726,
+   "type": "U",
+   "cout": 6,
+   "race": "Élémentaire",
+   "avant": "Flamme de l’extinction",
+   "d": "S",
+   "nom": "Flamme funèbre",
+   "clan": "Cinderwake"
+  },
+  {
+   "id": 1722,
+   "type": "U",
+   "cout": 6,
+   "race": "Élémentaire",
+   "avant": "Géant de lave",
+   "d": "G",
+   "nom": "Géant de lave",
+   "clan": "Magmawell"
+  },
+  {
+   "id": 1727,
+   "type": "U",
+   "cout": 6,
+   "race": "Salamandres",
+   "avant": "Salamandre ancestrale",
+   "d": "G",
+   "nom": "Salamandre ancestrale",
+   "clan": "Goldflare"
+  },
+  {
+   "id": 1724,
+   "type": "U",
+   "cout": 6,
+   "race": "Élémentaire",
+   "avant": "Seigneur des flammes rampantes",
+   "d": "C",
+   "nom": "Seigneur Smoulder",
+   "clan": "Smoulder"
+  },
+  {
+   "id": 1729,
+   "type": "U",
+   "cout": 7,
+   "race": "Élémentaire",
+   "avant": "Colosse du manteau ardent",
+   "d": "S",
+   "nom": "Colosse ardent",
+   "clan": "Magmawell"
+  },
+  {
+   "id": 1730,
+   "type": "U",
+   "cout": 7,
+   "race": "Élémentaire",
+   "avant": "Incarnation de la Canicule",
+   "d": "S",
+   "nom": "Esprit de Canicule",
+   "clan": "Fallensun"
+  },
+  {
+   "id": 245,
+   "type": "U",
+   "cout": 7,
+   "race": "Élémentaire",
+   "avant": "Inferno Primordial",
+   "d": "G",
+   "nom": "Inferno Primordial",
+   "clan": "Firstblaze"
+  },
+  {
+   "id": 1728,
+   "type": "U",
+   "cout": 7,
+   "race": "Élémentaire",
+   "avant": "Phénix des cendres rouges",
+   "d": "S",
+   "nom": "Phénix de Cendres",
+   "clan": "Cinderwake"
+  },
+  {
+   "id": 1731,
+   "type": "U",
+   "cout": 7,
+   "race": "Élémentaire",
+   "avant": "Volcan sans sommet",
+   "d": "S",
+   "nom": "Volcan grondant",
+   "clan": "Magmawell"
+  },
+  {
+   "id": 1733,
+   "type": "U",
+   "cout": 8,
+   "race": "Élémentaire",
+   "avant": "Cataclysme incarné",
+   "d": "G",
+   "nom": "Cataclysme incarné",
+   "clan": "Firstblaze"
+  },
+  {
+   "id": 1735,
+   "type": "U",
+   "cout": 8,
+   "race": "Élémentaire",
+   "avant": "Cœur du monde en fusion",
+   "d": "S",
+   "nom": "Cœur en fusion",
+   "clan": "Whitefurnace"
+  },
+  {
+   "id": 1732,
+   "type": "U",
+   "cout": 8,
+   "race": "Élémentaire",
+   "avant": "Phénix de l’Aube calcinée",
+   "d": "S",
+   "nom": "Phénix calciné",
+   "clan": "Fallensun"
+  },
+  {
+   "id": 1734,
+   "type": "U",
+   "cout": 8,
+   "race": "Élémentaire",
+   "avant": "Souverain de la Flamme blanche",
+   "d": "C",
+   "nom": "Souverain Whitefurnace",
+   "clan": "Whitefurnace"
+  },
+  {
+   "id": 1739,
+   "type": "U",
+   "cout": 9,
+   "race": "Élémentaire",
+   "avant": "Âme de l’Étoile rouge",
+   "d": "S",
+   "nom": "Étoile Rouge",
+   "clan": "Fallensun"
+  },
+  {
+   "id": 1738,
+   "type": "U",
+   "cout": 9,
+   "race": "Élémentaire",
+   "avant": "Conflagration pensante",
+   "d": "S",
+   "nom": "Esprit du Feu",
+   "clan": "Firetongue"
+  },
+  {
+   "id": 247,
+   "type": "U",
+   "cout": 9,
+   "race": "Élémentaire",
+   "avant": "Maelström de Braise",
+   "d": "G",
+   "nom": "Maelström de Braise",
+   "clan": "Emberfall"
+  },
+  {
+   "id": 1736,
+   "type": "U",
+   "cout": 9,
+   "race": "Élémentaire",
+   "avant": "Phénix de la Couronne solaire",
+   "d": "S",
+   "nom": "Phénix Solaire",
+   "clan": "Fallensun"
+  },
+  {
+   "id": 1737,
+   "type": "U",
+   "cout": 9,
+   "race": "Élémentaire",
+   "avant": "Titan de l’Incendie éternel",
+   "d": "S",
+   "nom": "Titan Incendiaire",
+   "clan": "Firstblaze"
+  },
+  {
+   "id": 1741,
+   "type": "U",
+   "cout": 10,
+   "race": "Élémentaire",
+   "avant": "Fin des Horizons",
+   "d": "S",
+   "nom": "Géant du Couchant",
+   "clan": "Fallensun"
+  },
+  {
+   "id": 1743,
+   "type": "U",
+   "cout": 10,
+   "race": "Élémentaire",
+   "avant": "Le Brasier primordial",
+   "d": "G",
+   "nom": "Le Brasier primordial",
+   "clan": "Firstblaze"
+  },
+  {
+   "id": 1740,
+   "type": "U",
+   "cout": 10,
+   "race": "Élémentaire",
+   "avant": "Phénix originel",
+   "d": "G",
+   "nom": "Phénix originel",
+   "clan": "Embermother"
+  },
+  {
+   "id": 1742,
+   "type": "U",
+   "cout": 10,
+   "race": "Élémentaire",
+   "avant": "Soleil vivant",
+   "d": "G",
+   "nom": "Soleil vivant",
+   "clan": "Fallensun"
+  },
+  {
+   "id": 1745,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Attiser les braises",
+   "d": "G",
+   "nom": "Attiser les braises",
+   "clan": null
+  },
+  {
+   "id": 1747,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Braises voyageuses",
+   "d": "G",
+   "nom": "Braises voyageuses",
+   "clan": null
+  },
+  {
+   "id": 1744,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Étincelle dirigée",
+   "d": "S",
+   "nom": "Trait d’étincelles",
+   "clan": null
+  },
+  {
+   "id": 1746,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Surchauffe soudaine",
+   "d": "G",
+   "nom": "Surchauffe soudaine",
+   "clan": null
+  },
+  {
+   "id": 1751,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Cercle de tisons",
+   "d": "G",
+   "nom": "Cercle de tisons",
+   "clan": null
+  },
+  {
+   "id": 1749,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Feu intérieur",
+   "d": "G",
+   "nom": "Feu intérieur",
+   "clan": null
+  },
+  {
+   "id": 237,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Flamme Errante",
+   "d": "G",
+   "nom": "Flamme Errante",
+   "clan": null
+  },
+  {
+   "id": 1748,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Jet de lave",
+   "d": "G",
+   "nom": "Jet de lave",
+   "clan": null
+  },
+  {
+   "id": 1750,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Propagation incendiaire",
+   "d": "S",
+   "nom": "Feu de broussaille",
+   "clan": null
+  },
+  {
+   "id": 1754,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Combustion forcée",
+   "d": "G",
+   "nom": "Combustion forcée",
+   "clan": null
+  },
+  {
+   "id": 1753,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Fissure ardente",
+   "d": "G",
+   "nom": "Fissure ardente",
+   "clan": null
+  },
+  {
+   "id": 1755,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Nourrir le Brasier",
+   "d": "G",
+   "nom": "Nourrir le Brasier",
+   "clan": null
+  },
+  {
+   "id": 1752,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Pluie de brandons",
+   "d": "G",
+   "nom": "Pluie de brandons",
+   "clan": null
+  },
+  {
+   "id": 1756,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Éruption soudaine",
+   "d": "G",
+   "nom": "Éruption soudaine",
+   "clan": null
+  },
+  {
+   "id": 1759,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Éveil de la salamandre",
+   "d": "G",
+   "nom": "Éveil de la salamandre",
+   "clan": null
+  },
+  {
+   "id": 1757,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Mur de flammes",
+   "d": "G",
+   "nom": "Mur de flammes",
+   "clan": null
+  },
+  {
+   "id": 53,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Pyroblast",
+   "d": "G",
+   "nom": "Pyroblast",
+   "clan": null
+  },
+  {
+   "id": 1758,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Vague incendiaire",
+   "d": "G",
+   "nom": "Vague incendiaire",
+   "clan": null
+  },
+  {
+   "id": 1760,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Conflagration en chaîne",
+   "d": "S",
+   "nom": "Explosions en chaîne",
+   "clan": null
+  },
+  {
+   "id": 1761,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Fournaise ouverte",
+   "d": "G",
+   "nom": "Fournaise ouverte",
+   "clan": null
+  },
+  {
+   "id": 1763,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Nid incandescent",
+   "d": "C",
+   "nom": "Nid Embermother",
+   "clan": "Embermother"
+  },
+  {
+   "id": 1762,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Soleil miniature",
+   "d": "G",
+   "nom": "Soleil miniature",
+   "clan": null
+  },
+  {
+   "id": 1767,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Appel des Flammes premières",
+   "d": "C",
+   "nom": "Appel Firstblaze",
+   "clan": "Firstblaze"
+  },
+  {
+   "id": 1765,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Lac de magma",
+   "d": "G",
+   "nom": "Lac de magma",
+   "clan": null
+  },
+  {
+   "id": 1766,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Surchauffe du cœur",
+   "d": "S",
+   "nom": "Cœur en surchauffe",
+   "clan": null
+  },
+  {
+   "id": 1764,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Tempête de feu",
+   "d": "G",
+   "nom": "Tempête de feu",
+   "clan": null
+  },
+  {
+   "id": 1768,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Éruption majeure",
+   "d": "G",
+   "nom": "Éruption majeure",
+   "clan": null
+  },
+  {
+   "id": 3551,
+   "type": "A",
+   "cout": 7,
+   "race": "Élémentaire",
+   "avant": "Fièvre des Tisons",
+   "d": "C",
+   "nom": "Fièvre Smoulder",
+   "clan": "Smoulder"
+  },
+  {
+   "id": 1769,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Renaissance flamboyante",
+   "d": "G",
+   "nom": "Renaissance flamboyante",
+   "clan": null
+  },
+  {
+   "id": 1771,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Jour blanc",
+   "d": "G",
+   "nom": "Jour blanc",
+   "clan": null
+  },
+  {
+   "id": 1770,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Océan de feu",
+   "d": "G",
+   "nom": "Océan de feu",
+   "clan": null
+  },
+  {
+   "id": 1773,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Couronne solaire",
+   "d": "G",
+   "nom": "Couronne solaire",
+   "clan": null
+  },
+  {
+   "id": 1772,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Extinction par le feu",
+   "d": "S",
+   "nom": "Terre brûlée",
+   "clan": null
+  },
+  {
+   "id": 1774,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "Conflagration primordiale",
+   "d": "S",
+   "nom": "Grand Embrasement",
+   "clan": null
+  },
+  {
+   "id": 1775,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "Le monde recommence",
+   "d": "G",
+   "nom": "Le monde recommence",
+   "clan": null
+  }
+ ],
+ "illustrations": 2
+}

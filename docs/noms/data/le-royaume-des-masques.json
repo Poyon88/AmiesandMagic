@@ -1,0 +1,280 @@
+{
+ "faction": "Le Royaume des Masques",
+ "alliance": "RoyaumesDuSoleil",
+ "clans": [
+  {
+   "nom": "Ekun",
+   "couleur": "Les danseurs masqués et guerriers-léopards, qui portent les masques rituels."
+  },
+  {
+   "nom": "Kiniun",
+   "couleur": "La cour royale du lion : hérauts, dignitaires et porte-parole du trône."
+  },
+  {
+   "nom": "Imole",
+   "couleur": "Le clergé de la lumière, gardien des offrandes et des feux sacrés."
+  },
+  {
+   "nom": "Okuta",
+   "couleur": "Les gardes de pierre, sentinelles des murailles et des frontières."
+  },
+  {
+   "nom": "Osupa",
+   "couleur": "Les tisseuses et parurières de la lune, liées à l'ombre et aux perles."
+  },
+  {
+   "nom": "Irawo",
+   "couleur": "Les devins qui lisent les étoiles et les cauris."
+  },
+  {
+   "nom": "Iroko",
+   "couleur": "Les gardiens de l'arbre sacré, des tambours et du culte des ancêtres."
+  },
+  {
+   "nom": "Afefe",
+   "couleur": "Les messagers et éclaireurs du vent, rapides et insaisissables."
+  },
+  {
+   "nom": "Ogbon",
+   "couleur": "Les griots et les sages, mémoire vivante du royaume."
+  },
+  {
+   "nom": "Akoni",
+   "couleur": "Les champions et colosses, héros des assauts en première ligne."
+  }
+ ],
+ "cartes": [
+  {
+   "id": 653,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Messagère des Lignées",
+   "d": "C",
+   "nom": "Messagère Afefe",
+   "clan": "Afefe"
+  },
+  {
+   "id": 652,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Porteuse de la Première Offrande",
+   "d": "C",
+   "nom": "Servante Imole",
+   "clan": "Imole"
+  },
+  {
+   "id": 654,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Tisseuse aux Fils Blancs",
+   "d": "C",
+   "nom": "Tisseuse Osupa",
+   "clan": "Osupa"
+  },
+  {
+   "id": 657,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Collecteur des Noms Perdus",
+   "d": "C",
+   "nom": "Griot Ogbon",
+   "clan": "Ogbon"
+  },
+  {
+   "id": 673,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Sentinelle des Deux Royaumes",
+   "d": "C",
+   "nom": "Sentinelle Okuta",
+   "clan": "Okuta"
+  },
+  {
+   "id": 670,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Danseuse du Premier Voile",
+   "d": "C",
+   "nom": "Danseuse Ekun",
+   "clan": "Ekun"
+  },
+  {
+   "id": 668,
+   "type": "U",
+   "cout": 3,
+   "race": "Esprits",
+   "avant": "Esprit aux Mille Perles",
+   "d": "S",
+   "nom": "Esprit aux Perles",
+   "clan": "Osupa"
+  },
+  {
+   "id": 664,
+   "type": "U",
+   "cout": 3,
+   "race": "Esprits",
+   "avant": "Esprit aux Rubans d’Ivoire",
+   "d": "S",
+   "nom": "Esprit aux Rubans",
+   "clan": "Afefe"
+  },
+  {
+   "id": 669,
+   "type": "U",
+   "cout": 3,
+   "race": "Esprits",
+   "avant": "Esprit des Braises Ancestrales",
+   "d": "S",
+   "nom": "Esprit des Braises",
+   "clan": "Imole"
+  },
+  {
+   "id": 666,
+   "type": "U",
+   "cout": 3,
+   "race": "Esprits",
+   "avant": "Esprit des Cauris Dispersés",
+   "d": "S",
+   "nom": "Esprit des Cauris",
+   "clan": "Irawo"
+  },
+  {
+   "id": 665,
+   "type": "U",
+   "cout": 3,
+   "race": "Esprits",
+   "avant": "Esprit du Masque Silencieux",
+   "d": "S",
+   "nom": "Esprit du Masque",
+   "clan": "Ekun"
+  },
+  {
+   "id": 667,
+   "type": "U",
+   "cout": 3,
+   "race": "Esprits",
+   "avant": "Esprit du Premier Ancêtre",
+   "d": "S",
+   "nom": "Esprit Ancestral",
+   "clan": "Iroko"
+  },
+  {
+   "id": 672,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Devin du Cercle d’Ivoire",
+   "d": "C",
+   "nom": "Devin Irawo",
+   "clan": "Irawo"
+  },
+  {
+   "id": 676,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Gardien du Tambour des Lignées",
+   "d": "C",
+   "nom": "Gardien Iroko",
+   "clan": "Iroko",
+   "avant_illustration": "Tambourinaire Iroko"
+  },
+  {
+   "id": 674,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Colosse au Masque de Terreur",
+   "d": "C",
+   "nom": "Colosse Akoni",
+   "clan": "Akoni"
+  },
+  {
+   "id": 675,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Porte-Parole des Masques Royaux",
+   "d": "C",
+   "nom": "Porte-parole Kiniun",
+   "clan": "Kiniun"
+  },
+  {
+   "id": 655,
+   "type": "A",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Murmure sous le Masque",
+   "d": "G",
+   "nom": "Murmure sous le Masque",
+   "clan": null
+  },
+  {
+   "id": 656,
+   "type": "A",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Les Cauris ont Parlé",
+   "d": "G",
+   "nom": "Les Cauris ont Parlé",
+   "clan": null
+  },
+  {
+   "id": 660,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Retour parmi les Vivants",
+   "d": "G",
+   "nom": "Retour parmi les Vivants",
+   "clan": null
+  },
+  {
+   "id": 671,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Appel des Petits Esprits",
+   "d": "S",
+   "nom": "Appel des Esprits",
+   "clan": null
+  },
+  {
+   "id": 663,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Présage de l’Esprit Éveillé",
+   "d": "S",
+   "nom": "Éveil de l’Esprit",
+   "clan": null
+  },
+  {
+   "id": 662,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Présage du Masque Courroucé",
+   "d": "S",
+   "nom": "Colère du Masque",
+   "clan": null
+  },
+  {
+   "id": 661,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Présages Favorables",
+   "d": "G",
+   "nom": "Présages Favorables",
+   "clan": null
+  }
+ ],
+ "illustrations": 1
+}

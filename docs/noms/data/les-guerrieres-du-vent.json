@@ -1,0 +1,901 @@
+{
+ "faction": "Les Guerrières du Vent",
+ "alliance": "Humains",
+ "clans": [
+  {
+   "nom": "Anémora",
+   "couleur": "Les guetteuses, hérautes et cavalières du ciel, voix et regard de la faction."
+  },
+  {
+   "nom": "Hipparéa",
+   "couleur": "Les cavalières et leurs hardes de pégases."
+  },
+  {
+   "nom": "Eurydroma",
+   "couleur": "Les chasseresses, pisteuses et voyageurs des longues routes."
+  },
+  {
+   "nom": "Lysandréa",
+   "couleur": "Les officières et lancières de ligne, école de stratégie et de commandement."
+  },
+  {
+   "nom": "Toxaris",
+   "couleur": "Les archères et javelinières, maîtresses des armes de trait et de jet."
+  },
+  {
+   "nom": "Nikandra",
+   "couleur": "Les hoplites et duellistes, infanterie de mêlée formée de la recrue à l’héroïne."
+  },
+  {
+   "nom": "Thermodia",
+   "couleur": "Les gardiennes du feu sacré, de ses rites d’initiation et de ses oiseaux de braise."
+  },
+  {
+   "nom": "Aellaris",
+   "couleur": "Les griffons de guerre et celles qui les montent."
+  },
+  {
+   "nom": "Zéphyrine",
+   "couleur": "Les prêtresses, soigneuses et oracles des sanctuaires."
+  },
+  {
+   "nom": "Penthéra",
+   "couleur": "Les lionnes, les sphinx et les martyres, veilleuses des tombeaux."
+  }
+ ],
+ "cartes": [
+  {
+   "id": 273,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Amazone Martyre",
+   "d": "G",
+   "nom": "Amazone Martyre",
+   "clan": "Penthéra"
+  },
+  {
+   "id": 3368,
+   "type": "U",
+   "cout": 1,
+   "race": "Faucons",
+   "avant": "Faucon du brasier",
+   "d": "G",
+   "nom": "Faucon du brasier",
+   "clan": "Thermodia"
+  },
+  {
+   "id": 3367,
+   "type": "U",
+   "cout": 1,
+   "race": "Griffons",
+   "avant": "Griffon pénitent",
+   "d": "G",
+   "nom": "Griffon pénitent",
+   "clan": "Aellaris"
+  },
+  {
+   "id": 2399,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Guetteuse des Oliviers",
+   "d": "C",
+   "nom": "Guetteuse Anémora",
+   "clan": "Anémora"
+  },
+  {
+   "id": 2402,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Javelinière des Hautes Herbes",
+   "d": "C",
+   "nom": "Javelinière Toxaris",
+   "clan": "Toxaris"
+  },
+  {
+   "id": 2400,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Porteuse des Bandelettes",
+   "d": "C",
+   "nom": "Soigneuse Zéphyrine",
+   "clan": "Zéphyrine"
+  },
+  {
+   "id": 2398,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Recrue du Premier Serment",
+   "d": "C",
+   "nom": "Recrue Nikandra",
+   "clan": "Nikandra"
+  },
+  {
+   "id": 2410,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Archère des Terrasses",
+   "d": "C",
+   "nom": "Archère Toxaris",
+   "clan": "Toxaris"
+  },
+  {
+   "id": 2412,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Chasseresse des Pistes Rouges",
+   "d": "C",
+   "nom": "Chasseresse Eurydroma",
+   "clan": "Eurydroma"
+  },
+  {
+   "id": 3370,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Colporteur des cyprès",
+   "d": "C",
+   "nom": "Colporteur Eurydroma",
+   "clan": "Eurydroma"
+  },
+  {
+   "id": 2409,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Gardienne du Seuil",
+   "d": "G",
+   "nom": "Gardienne du Seuil",
+   "clan": "Zéphyrine"
+  },
+  {
+   "id": 2408,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Lancière des Maisons Unies",
+   "d": "C",
+   "nom": "Lancière Lysandréa",
+   "clan": "Lysandréa"
+  },
+  {
+   "id": 2413,
+   "type": "U",
+   "cout": 2,
+   "race": "Pégases",
+   "avant": "Pégase des Sources Claires",
+   "d": "S",
+   "nom": "Pégase des Sources",
+   "clan": "Hipparéa"
+  },
+  {
+   "id": 2411,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Sœur du Dernier Rempart",
+   "d": "C",
+   "nom": "Hoplite Nikandra",
+   "clan": "Nikandra"
+  },
+  {
+   "id": 3369,
+   "type": "U",
+   "cout": 2,
+   "race": "Sphinx",
+   "avant": "Sphinx des sentences",
+   "d": "S",
+   "nom": "Jeune Sphinx",
+   "clan": "Penthéra"
+  },
+  {
+   "id": 2421,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Cavalière des Gorges",
+   "d": "C",
+   "nom": "Cavalière Hipparéa",
+   "clan": "Hipparéa"
+  },
+  {
+   "id": 2419,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Duelliste de la Cour Rouge",
+   "d": "C",
+   "nom": "Duelliste Nikandra",
+   "clan": "Nikandra"
+  },
+  {
+   "id": 3371,
+   "type": "U",
+   "cout": 3,
+   "race": "Pégases",
+   "avant": "Harde des torches",
+   "d": "S",
+   "nom": "Harde de Pégases",
+   "clan": "Hipparéa"
+  },
+  {
+   "id": 3366,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Initiatrice des Crêtes",
+   "d": "C",
+   "nom": "Initiatrice Thermodia",
+   "clan": "Thermodia"
+  },
+  {
+   "id": 2422,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Lionne des Roches Chaudes",
+   "d": "S",
+   "nom": "Lionne des Roches",
+   "clan": "Penthéra"
+  },
+  {
+   "id": 2423,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Pégase des Hauts Courants",
+   "d": "S",
+   "nom": "Pégase des Nuées",
+   "clan": "Anémora"
+  },
+  {
+   "id": 2418,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Porte-enseigne du Soleil Levant",
+   "d": "C",
+   "nom": "Porte-enseigne Lysandréa",
+   "clan": "Lysandréa"
+  },
+  {
+   "id": 2420,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Prêtresse des Noms Fidèles",
+   "d": "C",
+   "nom": "Prêtresse Zéphyrine",
+   "clan": "Zéphyrine"
+  },
+  {
+   "id": 2428,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Capitaine des Boucliers Joints",
+   "d": "C",
+   "nom": "Capitaine Lysandréa",
+   "clan": "Lysandréa"
+  },
+  {
+   "id": 2430,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Gardienne du Brasier Votif",
+   "d": "C",
+   "nom": "Gardienne Thermodia",
+   "clan": "Thermodia"
+  },
+  {
+   "id": 2432,
+   "type": "U",
+   "cout": 4,
+   "race": "Griffons",
+   "avant": "Griffon des Remparts Blancs",
+   "d": "S",
+   "nom": "Griffon des Remparts",
+   "clan": "Aellaris"
+  },
+  {
+   "id": 2433,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Pégase de la Procession",
+   "d": "S",
+   "nom": "Pégase de Procession",
+   "clan": "Hipparéa",
+   "avant_illustration": "Pégase Noir"
+  },
+  {
+   "id": 2431,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Rabatteuse des Vallées",
+   "d": "C",
+   "nom": "Rabatteuse Eurydroma",
+   "clan": "Eurydroma"
+  },
+  {
+   "id": 2429,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Vétérane des Sept Brèches",
+   "d": "C",
+   "nom": "Vétérane Nikandra",
+   "clan": "Nikandra"
+  },
+  {
+   "id": 2441,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Cavalière du Ciel Cuivré",
+   "d": "C",
+   "nom": "Cavalière Anémora",
+   "clan": "Anémora"
+  },
+  {
+   "id": 2442,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Lionne Matriarche",
+   "d": "G",
+   "nom": "Lionne Matriarche",
+   "clan": "Penthéra"
+  },
+  {
+   "id": 2443,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Pégase du Sanctuaire Perché",
+   "d": "S",
+   "nom": "Pégase du Sanctuaire",
+   "clan": "Zéphyrine"
+  },
+  {
+   "id": 2440,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Prêtresse du Serment Ultime",
+   "d": "C",
+   "nom": "Officiante Thermodia",
+   "clan": "Thermodia"
+  },
+  {
+   "id": 2438,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Stratège des Trois Maisons",
+   "d": "C",
+   "nom": "Stratège Lysandréa",
+   "clan": "Lysandréa"
+  },
+  {
+   "id": 2448,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Commandante de la Ligne Dorée",
+   "d": "C",
+   "nom": "Commandante Toxaris",
+   "clan": "Toxaris"
+  },
+  {
+   "id": 2452,
+   "type": "U",
+   "cout": 6,
+   "race": "Griffons",
+   "avant": "Griffon au Pectoral Solaire",
+   "d": "S",
+   "nom": "Griffon Solaire",
+   "clan": "Aellaris"
+  },
+  {
+   "id": 2450,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Héroïne du Dernier Serment",
+   "d": "C",
+   "nom": "Héroïne Nikandra",
+   "clan": "Nikandra"
+  },
+  {
+   "id": 2451,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Meneuse de la Poursuite",
+   "d": "C",
+   "nom": "Meneuse Eurydroma",
+   "clan": "Eurydroma"
+  },
+  {
+   "id": 2453,
+   "type": "U",
+   "cout": 6,
+   "race": "Pégases",
+   "avant": "Pégase de la Première Aurore",
+   "d": "S",
+   "nom": "Pégase de l’Aurore",
+   "clan": "Hipparéa"
+  },
+  {
+   "id": 2461,
+   "type": "U",
+   "cout": 7,
+   "race": "Griffons",
+   "avant": "Griffon du Trône de Bronze",
+   "d": "S",
+   "nom": "Griffon de Bronze",
+   "clan": "Aellaris"
+  },
+  {
+   "id": 2460,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Martyre des Portes du Matin",
+   "d": "C",
+   "nom": "Martyre Penthéra",
+   "clan": "Penthéra"
+  },
+  {
+   "id": 2458,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Polémarque des Maisons Unies",
+   "d": "C",
+   "nom": "Polémarque Lysandréa",
+   "clan": "Lysandréa"
+  },
+  {
+   "id": 2459,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Reine de la Chasse Rouge",
+   "d": "C",
+   "nom": "Reine Eurydroma",
+   "clan": "Eurydroma"
+  },
+  {
+   "id": 2466,
+   "type": "U",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Cavalière du Griffon Royal",
+   "d": "C",
+   "nom": "Grande Cavalière Aellaris",
+   "clan": "Aellaris"
+  },
+  {
+   "id": 2465,
+   "type": "U",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Gardienne du Pacte Éternel",
+   "d": "C",
+   "nom": "Protectrice Thermodia",
+   "clan": "Thermodia"
+  },
+  {
+   "id": 2467,
+   "type": "U",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Maîtresse des Lances Brisées",
+   "d": "C",
+   "nom": "Maîtresse d’armes Toxaris",
+   "clan": "Toxaris"
+  },
+  {
+   "id": 2473,
+   "type": "U",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Flèche de l’Aurore",
+   "d": "C",
+   "nom": "Championne Toxaris",
+   "clan": "Toxaris"
+  },
+  {
+   "id": 2470,
+   "type": "U",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Sphinx de la Neuvième Porte",
+   "d": "S",
+   "nom": "Sphinx Royal",
+   "clan": "Penthéra"
+  },
+  {
+   "id": 2471,
+   "type": "U",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Voix des Maisons",
+   "d": "C",
+   "nom": "Reine Anémora",
+   "clan": "Anémora",
+   "avant_illustration": "Grande Héraute Anémora"
+  },
+  {
+   "id": 2479,
+   "type": "U",
+   "cout": 10,
+   "race": "Humains",
+   "avant": "Mère des Maisons",
+   "d": "C",
+   "nom": "Matriarche Anémora",
+   "clan": "Anémora"
+  },
+  {
+   "id": 2476,
+   "type": "U",
+   "cout": 10,
+   "race": "Humains",
+   "avant": "Sphinx de l’Aube Immémoriale",
+   "d": "S",
+   "nom": "Sphinx de l’Aube",
+   "clan": "Zéphyrine"
+  },
+  {
+   "id": 2404,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Épaule contre Épaule",
+   "d": "G",
+   "nom": "Épaule contre Épaule",
+   "clan": null
+  },
+  {
+   "id": 2405,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Javelot de Sommation",
+   "d": "S",
+   "nom": "Jet de Javelot",
+   "clan": null
+  },
+  {
+   "id": 2407,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Nom Gravé dans le Bronze",
+   "d": "S",
+   "nom": "Nom Gravé",
+   "clan": null
+  },
+  {
+   "id": 2406,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Pas de Retraite",
+   "d": "G",
+   "nom": "Pas de Retraite",
+   "clan": null
+  },
+  {
+   "id": 804,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Bourrasque Magique",
+   "d": "G",
+   "nom": "Bourrasque Magique",
+   "clan": null
+  },
+  {
+   "id": 2417,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Huile des Sanctuaires",
+   "d": "S",
+   "nom": "Huile Sacrée",
+   "clan": null
+  },
+  {
+   "id": 2416,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Relève de la Chasse",
+   "d": "C",
+   "nom": "Relève Eurydroma",
+   "clan": "Eurydroma"
+  },
+  {
+   "id": 2415,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Serment des Sœurs",
+   "d": "G",
+   "nom": "Serment des Sœurs",
+   "clan": null
+  },
+  {
+   "id": 2414,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Volée des Oliviers",
+   "d": "C",
+   "nom": "Volée Toxaris",
+   "clan": "Toxaris"
+  },
+  {
+   "id": 2425,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Entraînement des Maisons",
+   "d": "C",
+   "nom": "Entraînement Nikandra",
+   "clan": "Nikandra"
+  },
+  {
+   "id": 2426,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Offrande au Premier Jour",
+   "d": "S",
+   "nom": "Offrande de l’Aube",
+   "clan": null
+  },
+  {
+   "id": 2424,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Pointes Convergentes",
+   "d": "S",
+   "nom": "Lances Croisées",
+   "clan": null
+  },
+  {
+   "id": 2427,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Repli sous les Ailes",
+   "d": "S",
+   "nom": "Repli Aérien",
+   "clan": null
+  },
+  {
+   "id": 2435,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "La Chasse se Referme",
+   "d": "S",
+   "nom": "Proie Encerclée",
+   "clan": null
+  },
+  {
+   "id": 2436,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Mémoire des Martyrs",
+   "d": "G",
+   "nom": "Mémoire des Martyrs",
+   "clan": null
+  },
+  {
+   "id": 2434,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Mur des Sœurs",
+   "d": "C",
+   "nom": "Rempart Thermodia",
+   "clan": "Thermodia"
+  },
+  {
+   "id": 2437,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Renforts de la Cour Haute",
+   "d": "S",
+   "nom": "Arrivée des Renforts",
+   "clan": null
+  },
+  {
+   "id": 2445,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Héritage des Tombées",
+   "d": "C",
+   "nom": "Héritage Penthéra",
+   "clan": "Penthéra"
+  },
+  {
+   "id": 2447,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Jugement de la Lance",
+   "d": "S",
+   "nom": "Coup de Lance",
+   "clan": null
+  },
+  {
+   "id": 2444,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Pluie de Bronze",
+   "d": "G",
+   "nom": "Pluie de Bronze",
+   "clan": null
+  },
+  {
+   "id": 2446,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Rassemblement des Maisons",
+   "d": "C",
+   "nom": "Ralliement Lysandréa",
+   "clan": "Lysandréa"
+  },
+  {
+   "id": 2457,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Charge des Sanctuaires",
+   "d": "C",
+   "nom": "Charge Hipparéa",
+   "clan": "Hipparéa"
+  },
+  {
+   "id": 2454,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "L’Armée se Relève",
+   "d": "G",
+   "nom": "L’Armée se Relève",
+   "clan": null
+  },
+  {
+   "id": 2456,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Le Serment demeure",
+   "d": "S",
+   "nom": "Serment Renouvelé",
+   "clan": null
+  },
+  {
+   "id": 2455,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Victoire des Survivantes",
+   "d": "G",
+   "nom": "Victoire des Survivantes",
+   "clan": null
+  },
+  {
+   "id": 2462,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Les Maisons marchent Ensemble",
+   "d": "S",
+   "nom": "Marche des Clans",
+   "clan": null
+  },
+  {
+   "id": 3372,
+   "type": "A",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Sonnerie du brasier",
+   "d": "S",
+   "nom": "Sonnerie de Cor",
+   "clan": null
+  },
+  {
+   "id": 2463,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Traque jusqu’au Dernier Souffle",
+   "d": "S",
+   "nom": "Traque Mortelle",
+   "clan": null
+  },
+  {
+   "id": 2468,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Aucune ne tombe Seule",
+   "d": "S",
+   "nom": "Protection Divine",
+   "clan": null
+  },
+  {
+   "id": 2469,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Le Ciel prend Parti",
+   "d": "C",
+   "nom": "Foudre Aellaris",
+   "clan": "Aellaris"
+  },
+  {
+   "id": 2474,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Le Jour des Héroïnes",
+   "d": "S",
+   "nom": "Jour des Héroïnes",
+   "clan": null
+  },
+  {
+   "id": 2475,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Sentence du Sanctuaire",
+   "d": "G",
+   "nom": "Sentence du Sanctuaire",
+   "clan": null
+  },
+  {
+   "id": 2480,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "Aucune ne combat Seule",
+   "d": "S",
+   "nom": "Toutes au Combat",
+   "clan": null
+  },
+  {
+   "id": 2481,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "L’Ultime Aurore",
+   "d": "S",
+   "nom": "Dernière Aurore",
+   "clan": null
+  }
+ ],
+ "illustrations": 2
+}

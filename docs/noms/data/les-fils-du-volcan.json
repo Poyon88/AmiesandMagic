@@ -1,0 +1,491 @@
+{
+ "faction": "Les Fils du Volcan",
+ "alliance": "RoyaumesDuSoleil",
+ "clans": [
+  {
+   "nom": "Manō",
+   "couleur": "Le clan du requin : guerriers aux armes serties de dents, champions et ancêtres-requins."
+  },
+  {
+   "nom": "Hōkū",
+   "couleur": "Le clan de l'étoile : navigateurs, pilotes et guetteurs qui lisent le ciel et les présages."
+  },
+  {
+   "nom": "Uila",
+   "couleur": "Le clan de l'éclair : coureurs, veilleurs des feux d'alarme et porte-étendards, chargés des signaux."
+  },
+  {
+   "nom": "Nalu",
+   "couleur": "Le clan de la vague : pêcheurs, rameurs et créatures des eaux."
+  },
+  {
+   "nom": "Makani",
+   "couleur": "Le clan du vent : choristes et lignées de chanteurs, gardiens du souffle et des chants sacrés."
+  },
+  {
+   "nom": "Mahina",
+   "couleur": "Le clan de la lune : archivistes, pleureuses et envoûteuses, voués aux morts, à l'ombre et à la mémoire."
+  },
+  {
+   "nom": "Lehua",
+   "couleur": "Le clan de la fleur rouge : enfants consacrés, danseuses, disciples et vétérans du culte de la floraison."
+  },
+  {
+   "nom": "Hekili",
+   "couleur": "Le clan du tonnerre : tambours, sonneurs de conque et chantres qui mènent les troupes au combat."
+  },
+  {
+   "nom": "Kaimana",
+   "couleur": "Le clan du diamant né du feu : forgerons, porteurs de braises et esprits ardents."
+  },
+  {
+   "nom": "Pōhaku",
+   "couleur": "Le clan de la pierre : arpenteurs, porteurs de boucliers et colosses de basalte, défenseurs du cratère."
+  }
+ ],
+ "cartes": [
+  {
+   "id": 682,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Coureur des Coulées",
+   "d": "C",
+   "nom": "Coureur Uila",
+   "clan": "Uila"
+  },
+  {
+   "id": 679,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Enfant de la Fleur Lehua",
+   "d": "C",
+   "nom": "Enfant Lehua",
+   "clan": "Lehua"
+  },
+  {
+   "id": 685,
+   "type": "U",
+   "cout": 1,
+   "race": "Esprits",
+   "avant": "Esprit des Fissures",
+   "d": "G",
+   "nom": "Esprit des Fissures",
+   "clan": "Kaimana"
+  },
+  {
+   "id": 678,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Guetteuse des Fumées",
+   "d": "C",
+   "nom": "Guetteuse Hōkū",
+   "clan": "Hōkū"
+  },
+  {
+   "id": 698,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Jeune Voix du Rivage",
+   "d": "C",
+   "nom": "Choriste Makani",
+   "clan": "Makani"
+  },
+  {
+   "id": 677,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Porte-Braise du Rivage",
+   "d": "C",
+   "nom": "Porte-Braise Kaimana",
+   "clan": "Kaimana"
+  },
+  {
+   "id": 699,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Chanteuse des Pierres Chaudes",
+   "d": "C",
+   "nom": "Chanteuse Kaimana",
+   "clan": "Kaimana"
+  },
+  {
+   "id": 701,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Chœur des Porte-Braises",
+   "d": "C",
+   "nom": "Chœur Makani",
+   "clan": "Makani"
+  },
+  {
+   "id": 683,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Danseuse des Fougères Rouges",
+   "d": "C",
+   "nom": "Danseuse Lehua",
+   "clan": "Lehua"
+  },
+  {
+   "id": 681,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Guerrier aux Dents de Requin",
+   "d": "C",
+   "nom": "Guerrier Manō",
+   "clan": "Manō"
+  },
+  {
+   "id": 2924,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Pilier de Basalte",
+   "d": "G",
+   "nom": "Pilier de Basalte",
+   "clan": "Pōhaku"
+  },
+  {
+   "id": 2917,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Archiviste des Cendres",
+   "d": "C",
+   "nom": "Archiviste Mahina",
+   "clan": "Mahina"
+  },
+  {
+   "id": 704,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Champion du Cratère Ardent",
+   "d": "C",
+   "nom": "Champion Manō",
+   "clan": "Manō"
+  },
+  {
+   "id": 688,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Chanteuse de la Lave Profonde",
+   "d": "C",
+   "nom": "Envoûteuse Mahina",
+   "clan": "Mahina"
+  },
+  {
+   "id": 2920,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Chanteuse des Cendres Tues",
+   "d": "C",
+   "nom": "Pleureuse Mahina",
+   "clan": "Mahina"
+  },
+  {
+   "id": 693,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Disciple de Hiʻiaka",
+   "d": "C",
+   "nom": "Disciple Lehua",
+   "clan": "Lehua"
+  },
+  {
+   "id": 2918,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Pêcheur de Braises",
+   "d": "C",
+   "nom": "Pêcheur Nalu",
+   "clan": "Nalu"
+  },
+  {
+   "id": 2919,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Veilleur du Dernier Sillon",
+   "d": "C",
+   "nom": "Veilleur Hōkū",
+   "clan": "Hōkū",
+   "avant_illustration": "Pilote Hōkū"
+  },
+  {
+   "id": 2921,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Chantre du Dessus",
+   "d": "C",
+   "nom": "Chantre Hekili",
+   "clan": "Hekili"
+  },
+  {
+   "id": 2923,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Compteur des Strates",
+   "d": "C",
+   "nom": "Arpenteur Pōhaku",
+   "clan": "Pōhaku"
+  },
+  {
+   "id": 689,
+   "type": "U",
+   "cout": 4,
+   "race": "Esprits",
+   "avant": "Moʻo de la Source Cachée",
+   "d": "S",
+   "nom": "Moʻo de la Source",
+   "clan": "Nalu"
+  },
+  {
+   "id": 686,
+   "type": "U",
+   "cout": 4,
+   "race": "Esprits",
+   "avant": "Navigatrice aux Cent Étoiles",
+   "d": "C",
+   "nom": "Navigatrice Hōkū",
+   "clan": "Hōkū"
+  },
+  {
+   "id": 2922,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Tambour de la Pile Haute",
+   "d": "C",
+   "nom": "Tambour Hekili",
+   "clan": "Hekili"
+  },
+  {
+   "id": 2930,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Dernier Porteur de Lehua",
+   "d": "C",
+   "nom": "Vétéran Lehua",
+   "clan": "Lehua"
+  },
+  {
+   "id": 2931,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Forgeron de Pierre-Noire",
+   "d": "C",
+   "nom": "Forgeron Kaimana",
+   "clan": "Kaimana"
+  },
+  {
+   "id": 2928,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Psalmodieur des Galeries Closes",
+   "d": "C",
+   "nom": "Psalmodieur Mahina",
+   "clan": "Mahina"
+  },
+  {
+   "id": 2929,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Sonneur de Conque Fendue",
+   "d": "C",
+   "nom": "Sonneur Hekili",
+   "clan": "Hekili"
+  },
+  {
+   "id": 2926,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Veilleuse des Strates Basses",
+   "d": "C",
+   "nom": "Veilleuse Uila",
+   "clan": "Uila"
+  },
+  {
+   "id": 2932,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Porteur du Kapa Cendré",
+   "d": "C",
+   "nom": "Gardien Uila",
+   "clan": "Uila",
+   "avant_illustration": "Porte-étendard Uila"
+  },
+  {
+   "id": 2925,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Bouclier du Cratère Ancien",
+   "d": "C",
+   "nom": "Bouclier Pōhaku",
+   "clan": "Pōhaku"
+  },
+  {
+   "id": 2927,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Rameuse du Chant Orageux",
+   "d": "C",
+   "nom": "Maîtresse-rameuse Nalu",
+   "clan": "Nalu"
+  },
+  {
+   "id": 702,
+   "type": "U",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Héritière du Chant Premier",
+   "d": "C",
+   "nom": "Héritière Makani",
+   "clan": "Makani"
+  },
+  {
+   "id": 703,
+   "type": "U",
+   "cout": 8,
+   "race": "Esprits",
+   "avant": "L’Ancêtre aux Mille Dents",
+   "d": "S",
+   "nom": "Ancêtre-Requin",
+   "clan": "Manō"
+  },
+  {
+   "id": 694,
+   "type": "U",
+   "cout": 8,
+   "race": "Élémentaire",
+   "avant": "Sentinelle de Basalte",
+   "d": "G",
+   "nom": "Sentinelle de Basalte",
+   "clan": "Pōhaku"
+  },
+  {
+   "id": 692,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Chant des Fleurs Rouges",
+   "d": "C",
+   "nom": "Chant Lehua",
+   "clan": "Lehua"
+  },
+  {
+   "id": 680,
+   "type": "A",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Étincelle du Cratère",
+   "d": "G",
+   "nom": "Étincelle du Cratère",
+   "clan": null
+  },
+  {
+   "id": 696,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Chant des esprits oubliés",
+   "d": "S",
+   "nom": "Chant des Esprits",
+   "clan": null
+  },
+  {
+   "id": 697,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Le Chant des Eaux Affamées",
+   "d": "S",
+   "nom": "Marée dévorante",
+   "clan": null
+  },
+  {
+   "id": 700,
+   "type": "A",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Voix des Fleurs Lehua",
+   "d": "S",
+   "nom": "Voix des Fleurs",
+   "clan": null
+  },
+  {
+   "id": 687,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Chant des Terres Nouvelles",
+   "d": "S",
+   "nom": "Naissance d’une île",
+   "clan": null
+  },
+  {
+   "id": 691,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Chant du Rivage Noir",
+   "d": "G",
+   "nom": "Chant du Rivage Noir",
+   "clan": null
+  },
+  {
+   "id": 690,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Épreuve du Cratère",
+   "d": "G",
+   "nom": "Épreuve du Cratère",
+   "clan": null
+  },
+  {
+   "id": 695,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Chant des Deux Pirogues",
+   "d": "S",
+   "nom": "Départ des Pirogues",
+   "clan": null
+  },
+  {
+   "id": 684,
+   "type": "A",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Appel des Ancêtres-Requins",
+   "d": "G",
+   "nom": "Appel des Ancêtres-Requins",
+   "clan": null
+  }
+ ],
+ "illustrations": 2
+}

@@ -1,0 +1,935 @@
+{
+ "faction": "Les Seigneurs Fauves",
+ "alliance": "Hommes-Bêtes",
+ "clans": [
+  {
+   "nom": "Vyaghra",
+   "couleur": "Le clan du tigre : guerriers-tigres, grands fauves de combat et leurs dresseurs."
+  },
+  {
+   "nom": "Ratnamahal",
+   "couleur": "Le palais des joyaux : marchands, caravaniers, scribes et percepteurs."
+  },
+  {
+   "nom": "Chitrak",
+   "couleur": "Le clan tacheté : chasseurs, éclaireurs et coureurs, léopards et guépards."
+  },
+  {
+   "nom": "Swarnagarh",
+   "couleur": "La forteresse d'or : garnison, sentinelles, archers et engins de siège."
+  },
+  {
+   "nom": "Simharaj",
+   "couleur": "La lignée du roi-lion : souverains, matriarches, hérauts et dignitaires de la cour."
+  },
+  {
+   "nom": "Raktamani",
+   "couleur": "Le rubis de sang : caste funéraire, veilleurs des morts et pillards nocturnes."
+  },
+  {
+   "nom": "Ranajit",
+   "couleur": "Les vainqueurs : soldats de métier, lanciers et troupes en formation."
+  },
+  {
+   "nom": "Kesari",
+   "couleur": "L'ordre safran : novices, guérisseuses, gardiens du temple et inquisiteurs."
+  },
+  {
+   "nom": "Mayurasana",
+   "couleur": "Le trône du paon : danseuses, brodeurs et tisseurs."
+  },
+  {
+   "nom": "Vajranakha",
+   "couleur": "La griffe de foudre : oracles, maîtres de la mousson et guerriers de l'orage."
+  }
+ ],
+ "cartes": [
+  {
+   "id": 2970,
+   "type": "U",
+   "cout": 1,
+   "race": "Hommes-Félins",
+   "avant": "Brodeur des Fils Défaits",
+   "d": "C",
+   "nom": "Brodeur Mayurasana",
+   "clan": "Mayurasana"
+  },
+  {
+   "id": 343,
+   "type": "U",
+   "cout": 1,
+   "race": "Hommes-Félins",
+   "avant": "Chaton du Bengale",
+   "d": "G",
+   "nom": "Chaton du Bengale",
+   "clan": "Vyaghra"
+  },
+  {
+   "id": 337,
+   "type": "U",
+   "cout": 1,
+   "race": "Hommes-Félins",
+   "avant": "Danseuse des jungles",
+   "d": "G",
+   "nom": "Danseuse des jungles",
+   "clan": "Mayurasana"
+  },
+  {
+   "id": 2985,
+   "type": "U",
+   "cout": 1,
+   "race": "Hommes-Félins",
+   "avant": "Gardienne du Seuil Fendu",
+   "d": "C",
+   "nom": "Gardienne Swarnagarh",
+   "clan": "Swarnagarh"
+  },
+  {
+   "id": 2978,
+   "type": "U",
+   "cout": 1,
+   "race": "Hommes-Félins",
+   "avant": "Novice des Jarres d'Encens",
+   "d": "C",
+   "nom": "Novice Kesari",
+   "clan": "Kesari"
+  },
+  {
+   "id": 2983,
+   "type": "U",
+   "cout": 1,
+   "race": "Hommes-Félins",
+   "avant": "Porteurs de Linceuls Blancs",
+   "d": "C",
+   "nom": "Porteurs Raktamani",
+   "clan": "Raktamani",
+   "avant_illustration": "Fossoyeurs Raktamani"
+  },
+  {
+   "id": 2977,
+   "type": "U",
+   "cout": 1,
+   "race": "Hommes-Félins",
+   "avant": "Porteuse d'eau du Bassin",
+   "d": "C",
+   "nom": "Porteuse d’eau Mayurasana",
+   "clan": "Mayurasana",
+   "avant_illustration": "Puisatière Mayurasana"
+  },
+  {
+   "id": 344,
+   "type": "U",
+   "cout": 2,
+   "race": "Hommes-Félins",
+   "avant": "Apprentie Chasseuse",
+   "d": "G",
+   "nom": "Apprentie Chasseuse",
+   "clan": "Chitrak"
+  },
+  {
+   "id": 2981,
+   "type": "U",
+   "cout": 2,
+   "race": "Hommes-Félins",
+   "avant": "Colporteur des Pistes ",
+   "d": "C",
+   "nom": "Colporteur Ratnamahal",
+   "clan": "Ratnamahal"
+  },
+  {
+   "id": 2963,
+   "type": "U",
+   "cout": 2,
+   "race": "Hommes-Félins",
+   "avant": "Éclaireuse des Rizières",
+   "d": "C",
+   "nom": "Éclaireuse Chitrak",
+   "clan": "Chitrak"
+  },
+  {
+   "id": 2986,
+   "type": "U",
+   "cout": 2,
+   "race": "Hommes-Félins",
+   "avant": "Écouteuse des Stèles",
+   "d": "C",
+   "nom": "Mystique Raktamani",
+   "clan": "Raktamani",
+   "avant_illustration": "Embaumeuse Raktamani"
+  },
+  {
+   "id": 2980,
+   "type": "U",
+   "cout": 2,
+   "race": "Hommes-Félins",
+   "avant": "Guérisseuse des Torches",
+   "d": "C",
+   "nom": "Guérisseuse Kesari",
+   "clan": "Kesari"
+  },
+  {
+   "id": 2972,
+   "type": "U",
+   "cout": 2,
+   "race": "Hommes-Félins",
+   "avant": "Pleureur des Pas Légers",
+   "d": "C",
+   "nom": "Pleureur Raktamani",
+   "clan": "Raktamani"
+  },
+  {
+   "id": 2975,
+   "type": "U",
+   "cout": 2,
+   "race": "Hommes-Félins",
+   "avant": "Tisseur de Bannières",
+   "d": "G",
+   "nom": "Tisseur de Bannières",
+   "clan": "Mayurasana"
+  },
+  {
+   "id": 336,
+   "type": "U",
+   "cout": 2,
+   "race": "Hommes-Félins",
+   "avant": "Traqueur Léopard",
+   "d": "G",
+   "nom": "Traqueur Léopard",
+   "clan": "Chitrak"
+  },
+  {
+   "id": 2960,
+   "type": "U",
+   "cout": 3,
+   "race": "Hommes-Félins",
+   "avant": "Acheteur des Étals Dorés",
+   "d": "C",
+   "nom": "Négociant Ratnamahal",
+   "clan": "Ratnamahal"
+  },
+  {
+   "id": 2958,
+   "type": "U",
+   "cout": 3,
+   "race": "Hommes-Félins",
+   "avant": "Colporteur des Sables",
+   "d": "C",
+   "nom": "Caravanier Ratnamahal",
+   "clan": "Ratnamahal"
+  },
+  {
+   "id": 516,
+   "type": "U",
+   "cout": 3,
+   "race": "Hommes-Félins",
+   "avant": "Danseuse aux Neuf Vies",
+   "d": "C",
+   "nom": "Danseuse Mayurasana",
+   "clan": "Mayurasana"
+  },
+  {
+   "id": 2955,
+   "type": "U",
+   "cout": 3,
+   "race": "Hommes-Félins",
+   "avant": "Escouade des Vents de Grès",
+   "d": "C",
+   "nom": "Escouade Ranajit",
+   "clan": "Ranajit"
+  },
+  {
+   "id": 334,
+   "type": "U",
+   "cout": 3,
+   "race": "Hommes-Félins",
+   "avant": "Guerrier Tigre du Bengale",
+   "d": "S",
+   "nom": "Guerrier Tigre",
+   "clan": "Vyaghra"
+  },
+  {
+   "id": 345,
+   "type": "U",
+   "cout": 3,
+   "race": "Hommes-Félins",
+   "avant": "Porte Etendard Sacré",
+   "d": "C",
+   "nom": "Porte-étendard Simharaj",
+   "clan": "Simharaj"
+  },
+  {
+   "id": 2913,
+   "type": "U",
+   "cout": 3,
+   "race": "Hommes-Félins",
+   "avant": "Sentinelle du col",
+   "d": "G",
+   "nom": "Sentinelle du col",
+   "clan": "Swarnagarh"
+  },
+  {
+   "id": 2957,
+   "type": "U",
+   "cout": 3,
+   "race": "Hommes-Félins",
+   "avant": "Veilleur des Cendres Closes",
+   "d": "C",
+   "nom": "Veilleur Raktamani",
+   "clan": "Raktamani"
+  },
+  {
+   "id": 2961,
+   "type": "U",
+   "cout": 3,
+   "race": "Hommes-Félins",
+   "avant": "Veilleuse des Lampes Renaissantes",
+   "d": "C",
+   "nom": "Veilleuse Kesari",
+   "clan": "Kesari",
+   "avant_illustration": "Préceptrice Kesari"
+  },
+  {
+   "id": 2962,
+   "type": "U",
+   "cout": 4,
+   "race": "Hommes-Félins",
+   "avant": "Archère des Galeries Closes",
+   "d": "C",
+   "nom": "Archère Swarnagarh",
+   "clan": "Swarnagarh"
+  },
+  {
+   "id": 2911,
+   "type": "U",
+   "cout": 4,
+   "race": "Hommes-Félins",
+   "avant": "Baliste jumelée d'éléphant",
+   "d": "S",
+   "nom": "Éléphant à baliste",
+   "clan": "Swarnagarh"
+  },
+  {
+   "id": 338,
+   "type": "U",
+   "cout": 4,
+   "race": "Hommes-Félins",
+   "avant": "Commandant des Griffes",
+   "d": "C",
+   "nom": "Commandant Vyaghra",
+   "clan": "Vyaghra"
+  },
+  {
+   "id": 2912,
+   "type": "U",
+   "cout": 4,
+   "race": "Hommes-Félins",
+   "avant": "Coureur des piliers",
+   "d": "C",
+   "nom": "Coureur Chitrak",
+   "clan": "Chitrak"
+  },
+  {
+   "id": 2951,
+   "type": "U",
+   "cout": 4,
+   "race": "Hommes-Félins",
+   "avant": "Gardien des Braises d'Encens",
+   "d": "C",
+   "nom": "Gardien Kesari",
+   "clan": "Kesari"
+  },
+  {
+   "id": 2956,
+   "type": "U",
+   "cout": 4,
+   "race": "Hommes-Félins",
+   "avant": "Héraut des Brumes Cramoisies",
+   "d": "C",
+   "nom": "Héraute Simharaj",
+   "clan": "Simharaj",
+   "avant_illustration": "Héraut Simharaj"
+  },
+  {
+   "id": 19,
+   "type": "U",
+   "cout": 4,
+   "race": "Hommes-Félins",
+   "avant": "Jungle Panther",
+   "d": "S",
+   "nom": "Panthère de Jungle",
+   "clan": "Chitrak"
+  },
+  {
+   "id": 2948,
+   "type": "U",
+   "cout": 4,
+   "race": "Hommes-Félins",
+   "avant": "Les Tisseurs de Lumière",
+   "d": "S",
+   "nom": "Tisseurs de Lumière",
+   "clan": "Mayurasana"
+  },
+  {
+   "id": 346,
+   "type": "U",
+   "cout": 4,
+   "race": "Hommes-Félins",
+   "avant": "Tigre enragé",
+   "d": "G",
+   "nom": "Tigre enragé",
+   "clan": "Vyaghra"
+  },
+  {
+   "id": 2952,
+   "type": "U",
+   "cout": 5,
+   "race": "Hommes-Félins",
+   "avant": "Cortège des Faucheurs de Rizière",
+   "d": "C",
+   "nom": "Faucheurs Ranajit",
+   "clan": "Ranajit"
+  },
+  {
+   "id": 2916,
+   "type": "U",
+   "cout": 5,
+   "race": "Hommes-Félins",
+   "avant": "Lanceuse de chakrams",
+   "d": "G",
+   "nom": "Lanceuse de chakrams",
+   "clan": "Vajranakha"
+  },
+  {
+   "id": 2914,
+   "type": "U",
+   "cout": 5,
+   "race": "Hommes-Félins",
+   "avant": "Lancier-guépard",
+   "d": "G",
+   "nom": "Lancier-guépard",
+   "clan": "Chitrak"
+  },
+  {
+   "id": 2915,
+   "type": "U",
+   "cout": 5,
+   "race": "Hommes-Félins",
+   "avant": "Maître de la lance patiente",
+   "d": "C",
+   "nom": "Maître-lancier Ranajit",
+   "clan": "Ranajit"
+  },
+  {
+   "id": 339,
+   "type": "U",
+   "cout": 5,
+   "race": "Hommes-Félins",
+   "avant": "Panthère des neiges",
+   "d": "G",
+   "nom": "Panthère des neiges",
+   "clan": "Vyaghra"
+  },
+  {
+   "id": 347,
+   "type": "U",
+   "cout": 6,
+   "race": "Hommes-Félins",
+   "avant": "Dresseuse de Fauves",
+   "d": "G",
+   "nom": "Dresseuse de Fauves",
+   "clan": "Vyaghra"
+  },
+  {
+   "id": 2988,
+   "type": "U",
+   "cout": 6,
+   "race": "Hommes-Félins",
+   "avant": "Les Tisseurs du Gués",
+   "d": "C",
+   "nom": "Passeurs Vajranakha",
+   "clan": "Vajranakha"
+  },
+  {
+   "id": 2965,
+   "type": "U",
+   "cout": 6,
+   "race": "Hommes-Félins",
+   "avant": "Marchand des Routes Froides",
+   "d": "C",
+   "nom": "Marchand Ratnamahal",
+   "clan": "Ratnamahal"
+  },
+  {
+   "id": 2971,
+   "type": "U",
+   "cout": 6,
+   "race": "Hommes-Félins",
+   "avant": "Oracle des Pluies",
+   "d": "G",
+   "nom": "Oracle des Pluies",
+   "clan": "Vajranakha"
+  },
+  {
+   "id": 2984,
+   "type": "U",
+   "cout": 7,
+   "race": "Hommes-Félins",
+   "avant": "Conclave des Augures",
+   "d": "G",
+   "nom": "Conclave des Augures",
+   "clan": "Vajranakha"
+  },
+  {
+   "id": 517,
+   "type": "U",
+   "cout": 7,
+   "race": "Hommes-Félins",
+   "avant": "Fauve couronné",
+   "d": "G",
+   "nom": "Fauve couronné",
+   "clan": "Simharaj"
+  },
+  {
+   "id": 2979,
+   "type": "U",
+   "cout": 7,
+   "race": "Hommes-Félins",
+   "avant": "Légion des Percepteurs",
+   "d": "C",
+   "nom": "Percepteurs Ratnamahal",
+   "clan": "Ratnamahal"
+  },
+  {
+   "id": 2976,
+   "type": "U",
+   "cout": 7,
+   "race": "Hommes-Félins",
+   "avant": "Matriarche des Lampes Jumelles",
+   "d": "C",
+   "nom": "Matriarche Simharaj",
+   "clan": "Simharaj"
+  },
+  {
+   "id": 2968,
+   "type": "U",
+   "cout": 7,
+   "race": "Hommes-Félins",
+   "avant": "Sonneuse de Cor Ancestral",
+   "d": "S",
+   "nom": "Sonneuse de Cor",
+   "clan": "Ranajit"
+  },
+  {
+   "id": 2982,
+   "type": "U",
+   "cout": 8,
+   "race": "Hommes-Félins",
+   "avant": "Les Pilleuses de Nuit",
+   "d": "S",
+   "nom": "Pilleuses de Nuit",
+   "clan": "Raktamani"
+  },
+  {
+   "id": 2967,
+   "type": "U",
+   "cout": 8,
+   "race": "Hommes-Félins",
+   "avant": "Maître des Moussons",
+   "d": "G",
+   "nom": "Maître des Moussons",
+   "clan": "Vajranakha"
+  },
+  {
+   "id": 2969,
+   "type": "U",
+   "cout": 8,
+   "race": "Hommes-Félins",
+   "avant": "Scribe des Dettes Closes",
+   "d": "C",
+   "nom": "Maître-scribe Ratnamahal",
+   "clan": "Ratnamahal"
+  },
+  {
+   "id": 2973,
+   "type": "U",
+   "cout": 9,
+   "race": "Hommes-Félins",
+   "avant": "Cortège des Cryptes d'Ambre",
+   "d": "C",
+   "nom": "Cortège Raktamani",
+   "clan": "Raktamani"
+  },
+  {
+   "id": 2974,
+   "type": "U",
+   "cout": 9,
+   "race": "Hommes-Félins",
+   "avant": "Ost des Orages Sacrés",
+   "d": "C",
+   "nom": "Ost Vajranakha",
+   "clan": "Vajranakha"
+  },
+  {
+   "id": 2987,
+   "type": "U",
+   "cout": 9,
+   "race": "Hommes-Félins",
+   "avant": "Phalange des Dons Consumés",
+   "d": "C",
+   "nom": "Procession Ranajit",
+   "clan": "Ranajit",
+   "avant_illustration": "Phalange Ranajit"
+  },
+  {
+   "id": 2966,
+   "type": "U",
+   "cout": 10,
+   "race": "Hommes-Félins",
+   "avant": "Grand Inquisiteur du Zénith",
+   "d": "C",
+   "nom": "Grand Inquisiteur Kesari",
+   "clan": "Kesari"
+  },
+  {
+   "id": 2964,
+   "type": "U",
+   "cout": 10,
+   "race": "Hommes-Félins",
+   "avant": "Intendant des Marbres Sacrés",
+   "d": "C",
+   "nom": "Grand Intendant Swarnagarh",
+   "clan": "Swarnagarh"
+  },
+  {
+   "id": 518,
+   "type": "U",
+   "cout": 10,
+   "race": "Hommes-Félins",
+   "avant": "Roi sans couronne",
+   "d": "G",
+   "nom": "Roi sans couronne",
+   "clan": "Simharaj"
+  },
+  {
+   "id": 3598,
+   "type": "A",
+   "cout": 1,
+   "race": "Hommes-Félins",
+   "avant": "Cairn des Étoiles de Route",
+   "d": "S",
+   "nom": "Cairn du Voyageur",
+   "clan": null
+  },
+  {
+   "id": 340,
+   "type": "A",
+   "cout": 1,
+   "race": "Hommes-Félins",
+   "avant": "Frappe du Félin",
+   "d": "G",
+   "nom": "Frappe du Félin",
+   "clan": null
+  },
+  {
+   "id": 3716,
+   "type": "A",
+   "cout": 1,
+   "race": "Hommes-Félins",
+   "avant": "Ondée des teinturiers",
+   "d": "S",
+   "nom": "Ondée colorée",
+   "clan": null
+  },
+  {
+   "id": 3717,
+   "type": "A",
+   "cout": 1,
+   "race": "Hommes-Félins",
+   "avant": "Rayon des pénitents",
+   "d": "S",
+   "nom": "Rayon ardent",
+   "clan": null
+  },
+  {
+   "id": 2949,
+   "type": "A",
+   "cout": 2,
+   "race": "Hommes-Félins",
+   "avant": "Battue de l'aube",
+   "d": "G",
+   "nom": "Battue de l’aube",
+   "clan": null
+  },
+  {
+   "id": 341,
+   "type": "A",
+   "cout": 2,
+   "race": "Hommes-Félins",
+   "avant": "Bénédiction du lotus",
+   "d": "G",
+   "nom": "Bénédiction du lotus",
+   "clan": null
+  },
+  {
+   "id": 2954,
+   "type": "A",
+   "cout": 2,
+   "race": "Hommes-Félins",
+   "avant": "Jarres de la Saison Sèche",
+   "d": "S",
+   "nom": "Réserves d’eau",
+   "clan": null
+  },
+  {
+   "id": 2950,
+   "type": "A",
+   "cout": 2,
+   "race": "Hommes-Félins",
+   "avant": "Récolte des Greniers Sacrés",
+   "d": "S",
+   "nom": "Récolte abondante",
+   "clan": null
+  },
+  {
+   "id": 459,
+   "type": "A",
+   "cout": 2,
+   "race": "Hommes-Félins",
+   "avant": "Rugissement des Dieux",
+   "d": "G",
+   "nom": "Rugissement des Dieux",
+   "clan": null
+  },
+  {
+   "id": 456,
+   "type": "A",
+   "cout": 3,
+   "race": "Hommes-Félins",
+   "avant": "Les Neuf Vies",
+   "d": "G",
+   "nom": "Les Neuf Vies",
+   "clan": null
+  },
+  {
+   "id": 342,
+   "type": "A",
+   "cout": 3,
+   "race": "Hommes-Félins",
+   "avant": "Messagère du Lotus",
+   "d": "S",
+   "nom": "Message du Lotus",
+   "clan": null
+  },
+  {
+   "id": 2953,
+   "type": "A",
+   "cout": 3,
+   "race": "Hommes-Félins",
+   "avant": "Razzia des Aiguières Voilées",
+   "d": "C",
+   "nom": "Razzia Raktamani",
+   "clan": "Raktamani"
+  },
+  {
+   "id": 2959,
+   "type": "A",
+   "cout": 3,
+   "race": "Hommes-Félins",
+   "avant": "Rite des Pas",
+   "d": "C",
+   "nom": "Danse Mayurasana",
+   "clan": "Mayurasana"
+  },
+  {
+   "id": 520,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Rugissement Vital",
+   "d": "G",
+   "nom": "Rugissement Vital",
+   "clan": null
+  },
+  {
+   "id": 458,
+   "type": "A",
+   "cout": 4,
+   "race": "Hommes-Félins",
+   "avant": "Décret du Maharaja",
+   "d": "G",
+   "nom": "Décret du Maharaja",
+   "clan": null
+  },
+  {
+   "id": 3583,
+   "type": "A",
+   "cout": 4,
+   "race": "Hommes-Félins",
+   "avant": "Fureur du Tigre en Mousson",
+   "d": "S",
+   "nom": "Fureur du Tigre",
+   "clan": null
+  },
+  {
+   "id": 3584,
+   "type": "A",
+   "cout": 4,
+   "race": "Hommes-Félins",
+   "avant": "Verdict des Loyautés Retournées",
+   "d": "S",
+   "nom": "Serment trahi",
+   "clan": null
+  },
+  {
+   "id": 457,
+   "type": "A",
+   "cout": 5,
+   "race": "Hommes-Félins",
+   "avant": "Courroux du Soleil",
+   "d": "G",
+   "nom": "Courroux du Soleil",
+   "clan": null
+  },
+  {
+   "id": 3596,
+   "type": "A",
+   "cout": 5,
+   "race": "Hommes-Félins",
+   "avant": "L'Appel du Camp de Midi",
+   "d": "C",
+   "nom": "Appel Simharaj",
+   "clan": "Simharaj"
+  },
+  {
+   "id": 3587,
+   "type": "A",
+   "cout": 5,
+   "race": "Hommes-Félins",
+   "avant": "Tremblement des Rayonnages",
+   "d": "S",
+   "nom": "Tremblement de terre",
+   "clan": null
+  },
+  {
+   "id": 3589,
+   "type": "A",
+   "cout": 6,
+   "race": "Hommes-Félins",
+   "avant": "Embuscade au Défilé",
+   "d": "G",
+   "nom": "Embuscade au Défilé",
+   "clan": null
+  },
+  {
+   "id": 3593,
+   "type": "A",
+   "cout": 6,
+   "race": "Hommes-Félins",
+   "avant": "Marche des Pénitents du Fleuve",
+   "d": "S",
+   "nom": "Marche des Pénitents",
+   "clan": null
+  },
+  {
+   "id": 3592,
+   "type": "A",
+   "cout": 6,
+   "race": "Hommes-Félins",
+   "avant": "Razzia de l'Étal Doré",
+   "d": "S",
+   "nom": "Pillage du Marché",
+   "clan": null
+  },
+  {
+   "id": 460,
+   "type": "A",
+   "cout": 7,
+   "race": "Hommes-Félins",
+   "avant": "Cycle Éternel",
+   "d": "G",
+   "nom": "Cycle Éternel",
+   "clan": null
+  },
+  {
+   "id": 3585,
+   "type": "A",
+   "cout": 7,
+   "race": "Hommes-Félins",
+   "avant": "Jugement des Étoiles Immobiles",
+   "d": "S",
+   "nom": "Jugement des Étoiles",
+   "clan": null
+  },
+  {
+   "id": 3595,
+   "type": "A",
+   "cout": 7,
+   "race": "Hommes-Félins",
+   "avant": "Rite des Armures Neuves",
+   "d": "S",
+   "nom": "Bénédiction des Armures",
+   "clan": null
+  },
+  {
+   "id": 3594,
+   "type": "A",
+   "cout": 8,
+   "race": "Hommes-Félins",
+   "avant": "Le Sceau des Sept Coffres",
+   "d": "C",
+   "nom": "Sceau Ratnamahal",
+   "clan": "Ratnamahal"
+  },
+  {
+   "id": 3590,
+   "type": "A",
+   "cout": 8,
+   "race": "Hommes-Félins",
+   "avant": "Veillée des Marteaux Guérisseurs",
+   "d": "S",
+   "nom": "Veillée des Guérisseurs",
+   "clan": null
+  },
+  {
+   "id": 3599,
+   "type": "A",
+   "cout": 9,
+   "race": "Hommes-Félins",
+   "avant": "Éveil du Tigre de Marbre",
+   "d": "S",
+   "nom": "Éveil du Tigre",
+   "clan": null
+  },
+  {
+   "id": 3597,
+   "type": "A",
+   "cout": 9,
+   "race": "Hommes-Félins",
+   "avant": "Retour des Cendres Blanches",
+   "d": "S",
+   "nom": "Retour des Cendres",
+   "clan": null
+  },
+  {
+   "id": 3588,
+   "type": "A",
+   "cout": 10,
+   "race": "Hommes-Félins",
+   "avant": "Le Mendiant qui ferma la route",
+   "d": "S",
+   "nom": "Route barrée",
+   "clan": null
+  },
+  {
+   "id": 3600,
+   "type": "A",
+   "cout": 10,
+   "race": "Hommes-Félins",
+   "avant": "Vague des Chakrams Spectraux",
+   "d": "S",
+   "nom": "Volée de Chakrams",
+   "clan": null
+  }
+ ],
+ "illustrations": 6
+}

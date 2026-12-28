@@ -1,0 +1,945 @@
+{
+ "faction": "Le Voile Hurlant",
+ "alliance": "Morts-Vivants",
+ "clans": [
+  {
+   "nom": "Tornveil",
+   "couleur": "La haute noblesse spectrale, maîtresse du Voile déchiré : seigneurs, reines et archispectres"
+  },
+  {
+   "nom": "Greybride",
+   "couleur": "Les dames blanches, veuves et religieuses des chapelles hantées"
+  },
+  {
+   "nom": "Wintersob",
+   "couleur": "Les pleureuses et chanteuses de deuil, dont les sanglots glacent les vivants"
+  },
+  {
+   "nom": "Deadmoor",
+   "couleur": "Les Dullahans des landes mortes : cavaliers sans tête, bourreaux et fossoyeurs"
+  },
+  {
+   "nom": "Seventhwail",
+   "couleur": "Les hurleuses : grandes Banshees et voix qui tuent"
+  },
+  {
+   "nom": "Palemist",
+   "couleur": "Les éclaireurs, porte-lanternes, hérauts et rôdeurs de la brume"
+  },
+  {
+   "nom": "Ghostmere",
+   "couleur": "Les noyés, captifs et reflets des eaux mortes, sous la loi de leur souverain"
+  },
+  {
+   "nom": "Whitewraith",
+   "couleur": "Les chevaliers et gardiens spectraux, avec leurs armes et armures hantées"
+  },
+  {
+   "nom": "Coldwhisper",
+   "couleur": "Les Poltergeists et esprits murmurants qui hantent les maisons"
+  },
+  {
+   "nom": "Sorrowmist",
+   "couleur": "Les nuées de Sluaghs, morts sans repos qui obscurcissent le ciel"
+  }
+ ],
+ "cartes": [
+  {
+   "id": 1362,
+   "type": "U",
+   "cout": 1,
+   "race": "Spectres",
+   "avant": "Âme enchaînée",
+   "d": "G",
+   "nom": "Âme enchaînée",
+   "clan": "Ghostmere"
+  },
+  {
+   "id": 3389,
+   "type": "U",
+   "cout": 1,
+   "race": "Spectres",
+   "avant": "Desservante de la nef noyée",
+   "d": "C",
+   "nom": "Desservante Greybride",
+   "clan": "Greybride"
+  },
+  {
+   "id": 1360,
+   "type": "U",
+   "cout": 1,
+   "race": "Dullahans",
+   "avant": "Éclaireur sans tête",
+   "d": "G",
+   "nom": "Éclaireur sans tête",
+   "clan": "Palemist"
+  },
+  {
+   "id": 1359,
+   "type": "U",
+   "cout": 1,
+   "race": "Poltergeists",
+   "avant": "Esprit du chandelier",
+   "d": "G",
+   "nom": "Esprit du chandelier",
+   "clan": "Greybride"
+  },
+  {
+   "id": 3387,
+   "type": "U",
+   "cout": 1,
+   "race": "Dullahans",
+   "avant": "Fossoyeur à la Tête-Lanterne",
+   "d": "C",
+   "nom": "Fossoyeur Deadmoor",
+   "clan": "Deadmoor"
+  },
+  {
+   "id": 1361,
+   "type": "U",
+   "cout": 1,
+   "race": "Sluaghs",
+   "avant": "Lambeau du Sluagh",
+   "d": "S",
+   "nom": "Sluagh Furtif",
+   "clan": "Sorrowmist"
+  },
+  {
+   "id": 1358,
+   "type": "U",
+   "cout": 1,
+   "race": "Banshees",
+   "avant": "Pleureuse des landes",
+   "d": "C",
+   "nom": "Pleureuse Wintersob",
+   "clan": "Wintersob"
+  },
+  {
+   "id": 1368,
+   "type": "U",
+   "cout": 2,
+   "race": "Spectres",
+   "avant": "Dame blanche du gué",
+   "d": "S",
+   "nom": "Dame Blanche",
+   "clan": "Greybride"
+  },
+  {
+   "id": 1357,
+   "type": "U",
+   "cout": 2,
+   "race": "Spectres",
+   "avant": "Murmure du seuil",
+   "d": "S",
+   "nom": "Spectre Murmurant",
+   "clan": "Coldwhisper"
+  },
+  {
+   "id": 1364,
+   "type": "U",
+   "cout": 2,
+   "race": "Banshees",
+   "avant": "Novice lamentatrice",
+   "d": "G",
+   "nom": "Novice lamentatrice",
+   "clan": "Wintersob"
+  },
+  {
+   "id": 1365,
+   "type": "U",
+   "cout": 2,
+   "race": "Poltergeists",
+   "avant": "Poltergeist aux mille clefs",
+   "d": "S",
+   "nom": "Poltergeist aux Clefs",
+   "clan": "Coldwhisper"
+  },
+  {
+   "id": 1366,
+   "type": "U",
+   "cout": 2,
+   "race": "Dullahans",
+   "avant": "Porte-lanterne dullahan",
+   "d": "C",
+   "nom": "Porte-lanterne Palemist",
+   "clan": "Palemist"
+  },
+  {
+   "id": 14,
+   "type": "U",
+   "cout": 2,
+   "race": "Spectres",
+   "avant": "Silver Knight",
+   "d": "S",
+   "nom": "Chevalier d’Argent",
+   "clan": "Whitewraith"
+  },
+  {
+   "id": 1367,
+   "type": "U",
+   "cout": 2,
+   "race": "Sluaghs",
+   "avant": "Sluagh des toits",
+   "d": "G",
+   "nom": "Sluagh des toits",
+   "clan": "Palemist"
+  },
+  {
+   "id": 130,
+   "type": "U",
+   "cout": 2,
+   "race": "Spectres",
+   "avant": "Spectre glaçant",
+   "d": "G",
+   "nom": "Spectre glaçant",
+   "clan": "Wintersob"
+  },
+  {
+   "id": 1363,
+   "type": "U",
+   "cout": 2,
+   "race": "Spectres",
+   "avant": "Veilleur du cloître noyé",
+   "d": "C",
+   "nom": "Veilleur Ghostmere",
+   "clan": "Ghostmere"
+  },
+  {
+   "id": 1370,
+   "type": "U",
+   "cout": 3,
+   "race": "Banshees",
+   "avant": "Banshee au cri brisé",
+   "d": "S",
+   "nom": "Banshee Stridente",
+   "clan": "Seventhwail"
+  },
+  {
+   "id": 1369,
+   "type": "U",
+   "cout": 3,
+   "race": "Spectres",
+   "avant": "Chevalier des remparts noyés",
+   "d": "C",
+   "nom": "Chevalier Whitewraith",
+   "clan": "Whitewraith"
+  },
+  {
+   "id": 3390,
+   "type": "U",
+   "cout": 3,
+   "race": "Banshees",
+   "avant": "Chœur des lamentateurs",
+   "d": "C",
+   "nom": "Chœur Wintersob",
+   "clan": "Wintersob"
+  },
+  {
+   "id": 1372,
+   "type": "U",
+   "cout": 3,
+   "race": "Dullahans",
+   "avant": "Dullahan perce-brume",
+   "d": "G",
+   "nom": "Dullahan perce-brume",
+   "clan": "Palemist"
+  },
+  {
+   "id": 1374,
+   "type": "U",
+   "cout": 3,
+   "race": "Spectres",
+   "avant": "Enfant du miroir terni",
+   "d": "S",
+   "nom": "Enfant au Miroir",
+   "clan": "Ghostmere"
+  },
+  {
+   "id": 3388,
+   "type": "U",
+   "cout": 3,
+   "race": "Poltergeists",
+   "avant": "Furie des râteliers",
+   "d": "C",
+   "nom": "Furie Whitewraith",
+   "clan": "Whitewraith",
+   "avant_illustration": "Lame Dansante"
+  },
+  {
+   "id": 1371,
+   "type": "U",
+   "cout": 3,
+   "race": "Poltergeists",
+   "avant": "Poltergeist du grand hall",
+   "d": "S",
+   "nom": "Esprit Frappeur",
+   "clan": "Coldwhisper"
+  },
+  {
+   "id": 1373,
+   "type": "U",
+   "cout": 3,
+   "race": "Sluaghs",
+   "avant": "Sluagh des corbeaux blêmes",
+   "d": "S",
+   "nom": "Sluagh aux Corbeaux",
+   "clan": "Sorrowmist"
+  },
+  {
+   "id": 1378,
+   "type": "U",
+   "cout": 4,
+   "race": "Dullahans",
+   "avant": "Cavalier du dernier glas",
+   "d": "C",
+   "nom": "Cavalier Deadmoor",
+   "clan": "Deadmoor"
+  },
+  {
+   "id": 1375,
+   "type": "U",
+   "cout": 4,
+   "race": "Spectres",
+   "avant": "Châtelaine derrière le voile",
+   "d": "C",
+   "nom": "Châtelaine Tornveil",
+   "clan": "Tornveil"
+  },
+  {
+   "id": 1380,
+   "type": "U",
+   "cout": 4,
+   "race": "Spectres",
+   "avant": "Gardien de la porte grise",
+   "d": "C",
+   "nom": "Gardien Whitewraith",
+   "clan": "Whitewraith"
+  },
+  {
+   "id": 1376,
+   "type": "U",
+   "cout": 4,
+   "race": "Banshees",
+   "avant": "Hurleuse de la tour fendue",
+   "d": "C",
+   "nom": "Hurleuse Seventhwail",
+   "clan": "Seventhwail"
+  },
+  {
+   "id": 1377,
+   "type": "U",
+   "cout": 4,
+   "race": "Poltergeists",
+   "avant": "Poltergeist des armures creuses",
+   "d": "S",
+   "nom": "Armures Hantées",
+   "clan": "Whitewraith",
+   "avant_illustration": "Armure Hantée"
+  },
+  {
+   "id": 1379,
+   "type": "U",
+   "cout": 4,
+   "race": "Sluaghs",
+   "avant": "Sluagh des chemins perdus",
+   "d": "S",
+   "nom": "Sluagh Errant",
+   "clan": "Palemist"
+  },
+  {
+   "id": 1382,
+   "type": "U",
+   "cout": 5,
+   "race": "Banshees",
+   "avant": "Banshee du deuil royal",
+   "d": "C",
+   "nom": "Veuve Greybride",
+   "clan": "Greybride"
+  },
+  {
+   "id": 1384,
+   "type": "U",
+   "cout": 5,
+   "race": "Dullahans",
+   "avant": "Dullahan collecteur de têtes",
+   "d": "S",
+   "nom": "Collecteur de Têtes",
+   "clan": "Deadmoor"
+  },
+  {
+   "id": 1383,
+   "type": "U",
+   "cout": 5,
+   "race": "Poltergeists",
+   "avant": "Poltergeist de la salle scellée",
+   "d": "S",
+   "nom": "Poltergeist Furieux",
+   "clan": "Coldwhisper",
+   "avant_illustration": "Poltergeist Geôlier"
+  },
+  {
+   "id": 1386,
+   "type": "U",
+   "cout": 5,
+   "race": "Spectres",
+   "avant": "Procession des condamnés",
+   "d": "G",
+   "nom": "Procession des condamnés",
+   "clan": "Ghostmere"
+  },
+  {
+   "id": 1381,
+   "type": "U",
+   "cout": 5,
+   "race": "Spectres",
+   "avant": "Reine blanche sans royaume",
+   "d": "S",
+   "nom": "Reine Blanche",
+   "clan": "Tornveil"
+  },
+  {
+   "id": 1385,
+   "type": "U",
+   "cout": 5,
+   "race": "Sluaghs",
+   "avant": "Sluagh du ciel sans lune",
+   "d": "S",
+   "nom": "Sluagh Nocturne",
+   "clan": "Sorrowmist"
+  },
+  {
+   "id": 1392,
+   "type": "U",
+   "cout": 6,
+   "race": "Spectres",
+   "avant": "Abbesse derrière le voile",
+   "d": "C",
+   "nom": "Abbesse Greybride",
+   "clan": "Greybride"
+  },
+  {
+   "id": 1387,
+   "type": "U",
+   "cout": 6,
+   "race": "Spectres",
+   "avant": "Archispectre des ruines",
+   "d": "S",
+   "nom": "Archispectre",
+   "clan": "Tornveil"
+  },
+  {
+   "id": 1390,
+   "type": "U",
+   "cout": 6,
+   "race": "Dullahans",
+   "avant": "Dullahan au fouet d’osselets",
+   "d": "S",
+   "nom": "Dullahan au Fouet",
+   "clan": "Deadmoor"
+  },
+  {
+   "id": 1391,
+   "type": "U",
+   "cout": 6,
+   "race": "Sluaghs",
+   "avant": "Grande nuée du Sluagh",
+   "d": "S",
+   "nom": "Grande Nuée",
+   "clan": "Sorrowmist"
+  },
+  {
+   "id": 1389,
+   "type": "U",
+   "cout": 6,
+   "race": "Poltergeists",
+   "avant": "Maître des choses agitées",
+   "d": "C",
+   "nom": "Maître Coldwhisper",
+   "clan": "Coldwhisper",
+   "avant_illustration": "Marionnettiste Coldwhisper"
+  },
+  {
+   "id": 1388,
+   "type": "U",
+   "cout": 6,
+   "race": "Banshees",
+   "avant": "Matriarche des neuf plaintes",
+   "d": "C",
+   "nom": "Matriarche Seventhwail",
+   "clan": "Seventhwail"
+  },
+  {
+   "id": 1394,
+   "type": "U",
+   "cout": 7,
+   "race": "Banshees",
+   "avant": "Banshee aux cent sanglots",
+   "d": "S",
+   "nom": "Banshee aux Sanglots",
+   "clan": "Wintersob",
+   "avant_illustration": "Cantatrice Wintersob"
+  },
+  {
+   "id": 1395,
+   "type": "U",
+   "cout": 7,
+   "race": "Dullahans",
+   "avant": "Dullahan de la route noire",
+   "d": "C",
+   "nom": "Chevaucheur Deadmoor",
+   "clan": "Deadmoor",
+   "avant_illustration": "Capitaine Deadmoor"
+  },
+  {
+   "id": 1393,
+   "type": "U",
+   "cout": 7,
+   "race": "Spectres",
+   "avant": "Seigneur de la forteresse brumeuse",
+   "d": "C",
+   "nom": "Seigneur Tornveil",
+   "clan": "Tornveil"
+  },
+  {
+   "id": 1396,
+   "type": "U",
+   "cout": 7,
+   "race": "Sluaghs",
+   "avant": "Sluagh des mille voix",
+   "d": "S",
+   "nom": "Sluagh Hurlant",
+   "clan": "Seventhwail"
+  },
+  {
+   "id": 1398,
+   "type": "U",
+   "cout": 8,
+   "race": "Banshees",
+   "avant": "Banshee des mille tombeaux",
+   "d": "S",
+   "nom": "Banshee des Tombeaux",
+   "clan": "Seventhwail"
+  },
+  {
+   "id": 1399,
+   "type": "U",
+   "cout": 8,
+   "race": "Dullahans",
+   "avant": "Chasse des cavaliers sans tête",
+   "d": "S",
+   "nom": "Cavaliers sans Tête",
+   "clan": "Deadmoor"
+  },
+  {
+   "id": 1397,
+   "type": "U",
+   "cout": 8,
+   "race": "Poltergeists",
+   "avant": "Poltergeist du palais abandonné",
+   "d": "S",
+   "nom": "Grand Poltergeist",
+   "clan": "Coldwhisper"
+  },
+  {
+   "id": 1400,
+   "type": "U",
+   "cout": 8,
+   "race": "Sluaghs",
+   "avant": "Tempête noire du Sluagh",
+   "d": "S",
+   "nom": "Sluagh des Tempêtes",
+   "clan": "Sorrowmist"
+  },
+  {
+   "id": 1403,
+   "type": "U",
+   "cout": 9,
+   "race": "Dullahans",
+   "avant": "Héraut de la dernière route",
+   "d": "C",
+   "nom": "Grand Héraut Palemist",
+   "clan": "Palemist"
+  },
+  {
+   "id": 1402,
+   "type": "U",
+   "cout": 9,
+   "race": "Banshees",
+   "avant": "Mère du premier hurlement",
+   "d": "S",
+   "nom": "Mère des Banshees",
+   "clan": "Seventhwail"
+  },
+  {
+   "id": 1404,
+   "type": "U",
+   "cout": 9,
+   "race": "Sluaghs",
+   "avant": "Sluagh de la nuit éternelle",
+   "d": "S",
+   "nom": "Sluagh Colossal",
+   "clan": "Sorrowmist"
+  },
+  {
+   "id": 1401,
+   "type": "U",
+   "cout": 9,
+   "race": "Spectres",
+   "avant": "Souverain de l’autre rive",
+   "d": "C",
+   "nom": "Souverain Ghostmere",
+   "clan": "Ghostmere"
+  },
+  {
+   "id": 1408,
+   "type": "U",
+   "cout": 10,
+   "race": "Sluaghs",
+   "avant": "Le Sluagh, Ciel des damnés",
+   "d": "S",
+   "nom": "Sluagh des Damnés",
+   "clan": "Sorrowmist"
+  },
+  {
+   "id": 1405,
+   "type": "U",
+   "cout": 10,
+   "race": "Spectres",
+   "avant": "Le Voile incarné",
+   "d": "G",
+   "nom": "Le Voile incarné",
+   "clan": "Tornveil"
+  },
+  {
+   "id": 1410,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Courant d’air funèbre",
+   "d": "G",
+   "nom": "Courant d’air funèbre",
+   "clan": null
+  },
+  {
+   "id": 1411,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Heurt invisible",
+   "d": "G",
+   "nom": "Heurt invisible",
+   "clan": null
+  },
+  {
+   "id": 1409,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Murmure sous la porte",
+   "d": "G",
+   "nom": "Murmure sous la porte",
+   "clan": null
+  },
+  {
+   "id": 1412,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Premier coup de cloche",
+   "d": "S",
+   "nom": "Coup de cloche",
+   "clan": null
+  },
+  {
+   "id": 1416,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Appel des âmes errantes",
+   "d": "S",
+   "nom": "Appel des âmes",
+   "clan": null
+  },
+  {
+   "id": 1414,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Chaînes de la demeure",
+   "d": "S",
+   "nom": "Chaînes spectrales",
+   "clan": null
+  },
+  {
+   "id": 1413,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Cri dans la nuit",
+   "d": "G",
+   "nom": "Cri dans la nuit",
+   "clan": null
+  },
+  {
+   "id": 1415,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Marque du cavalier",
+   "d": "G",
+   "nom": "Marque du cavalier",
+   "clan": null
+  },
+  {
+   "id": 1419,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Chevauchée dans la brume",
+   "d": "C",
+   "nom": "Chevauchée Palemist",
+   "clan": "Palemist"
+  },
+  {
+   "id": 1417,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Complainte du gué",
+   "d": "C",
+   "nom": "Complainte Wintersob",
+   "clan": "Wintersob"
+  },
+  {
+   "id": 1420,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Entre les deux mondes",
+   "d": "S",
+   "nom": "Entre deux mondes",
+   "clan": null
+  },
+  {
+   "id": 1418,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "La maison se réveille",
+   "d": "S",
+   "nom": "Réveil de la maison",
+   "clan": null
+  },
+  {
+   "id": 1421,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Hurlement à travers les murs",
+   "d": "C",
+   "nom": "Hurlement Seventhwail",
+   "clan": "Seventhwail"
+  },
+  {
+   "id": 1424,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Nom gravé sur la cloche",
+   "d": "S",
+   "nom": "Gravure de la cloche",
+   "clan": null
+  },
+  {
+   "id": 1423,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Portes qui claquent",
+   "d": "G",
+   "nom": "Portes qui claquent",
+   "clan": null
+  },
+  {
+   "id": 1422,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Procession nocturne",
+   "d": "G",
+   "nom": "Procession nocturne",
+   "clan": null
+  },
+  {
+   "id": 1428,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Clameur des mille voix",
+   "d": "S",
+   "nom": "Clameur d’outre-tombe",
+   "clan": null
+  },
+  {
+   "id": 1427,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Déchirement du Voile",
+   "d": "G",
+   "nom": "Déchirement du Voile",
+   "clan": null
+  },
+  {
+   "id": 1426,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "La chasse sans tête",
+   "d": "G",
+   "nom": "La chasse sans tête",
+   "clan": null
+  },
+  {
+   "id": 1425,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Le palais prend vie",
+   "d": "G",
+   "nom": "Le palais prend vie",
+   "clan": null
+  },
+  {
+   "id": 1431,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Descente du Sluagh",
+   "d": "G",
+   "nom": "Descente du Sluagh",
+   "clan": null
+  },
+  {
+   "id": 1430,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Grande Hantise",
+   "d": "G",
+   "nom": "Grande Hantise",
+   "clan": null
+  },
+  {
+   "id": 1432,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Le dernier glas",
+   "d": "G",
+   "nom": "Le dernier glas",
+   "clan": null
+  },
+  {
+   "id": 1429,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Nuit des lamentations",
+   "d": "G",
+   "nom": "Nuit des lamentations",
+   "clan": null
+  },
+  {
+   "id": 1434,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Chevauchée de la route noire",
+   "d": "S",
+   "nom": "Charge des Dullahans",
+   "clan": null
+  },
+  {
+   "id": 1433,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "La demeure se déchaîne",
+   "d": "S",
+   "nom": "Demeure déchaînée",
+   "clan": null
+  },
+  {
+   "id": 3391,
+   "type": "A",
+   "cout": 7,
+   "race": "Spectres",
+   "avant": "Razzia des cryptes",
+   "d": "G",
+   "nom": "Razzia des cryptes",
+   "clan": null
+  },
+  {
+   "id": 1435,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Chœur des cent Banshees",
+   "d": "S",
+   "nom": "Chœur des Banshees",
+   "clan": null
+  },
+  {
+   "id": 1436,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Le ciel vole les morts",
+   "d": "S",
+   "nom": "Rapt des morts",
+   "clan": null
+  },
+  {
+   "id": 1437,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Le Voile se déchire",
+   "d": "S",
+   "nom": "Chute du Voile",
+   "clan": null
+  },
+  {
+   "id": 1438,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Tous les noms sont prononcés",
+   "d": "S",
+   "nom": "Litanie des noms",
+   "clan": null
+  },
+  {
+   "id": 1439,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "La Grande Traversée",
+   "d": "G",
+   "nom": "La Grande Traversée",
+   "clan": null
+  },
+  {
+   "id": 1440,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "Quand toute lumière s’éteint",
+   "d": "S",
+   "nom": "Ténèbres totales",
+   "clan": null
+  }
+ ],
+ "illustrations": 6
+}

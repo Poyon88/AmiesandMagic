@@ -1,0 +1,1135 @@
+{
+ "faction": "Les Cohortes Sanglantes",
+ "alliance": "LegionsDechues",
+ "clans": [
+  {
+   "nom": "Gorzakh",
+   "couleur": "Les chefs de guerre orcs, leurs stratèges et leur garde d'élite"
+  },
+  {
+   "nom": "Snikkit",
+   "couleur": "Les gobelins éclaireurs, espions, messagers et chapardeurs"
+  },
+  {
+   "nom": "Oggmur",
+   "couleur": "Les trolls sauvages des montagnes, des cavernes et des brumes"
+  },
+  {
+   "nom": "Rhazgar",
+   "couleur": "Les vargs, leurs cavaliers, leurs pisteurs et leurs dresseurs"
+  },
+  {
+   "nom": "Vorgrash",
+   "couleur": "Les pillards et ravageurs qui mènent les raids"
+  },
+  {
+   "nom": "Urzkar",
+   "couleur": "Les instructeurs, les recrues et les musiciens de marche"
+  },
+  {
+   "nom": "Grakhul",
+   "couleur": "Les fossoyeurs, pleureurs et profanateurs qui vivent des morts"
+  },
+  {
+   "nom": "Grubnak",
+   "couleur": "Les cuisiniers, colporteurs et gros mangeurs de l'intendance"
+  },
+  {
+   "nom": "Throbgul",
+   "couleur": "Les briseurs de murs, sapeurs et troupes de siège"
+  },
+  {
+   "nom": "Morgruk",
+   "couleur": "Les geôliers, bourreaux et monstres des fosses"
+  }
+ ],
+ "cartes": [
+  {
+   "id": 3266,
+   "type": "U",
+   "cout": 1,
+   "race": "Gobelins",
+   "avant": "Fifre des Recrues",
+   "d": "C",
+   "nom": "Fifre Urzkar",
+   "clan": "Urzkar"
+  },
+  {
+   "id": 3264,
+   "type": "U",
+   "cout": 1,
+   "race": "Gobelins",
+   "avant": "Fouineur de Cache-Butin",
+   "d": "C",
+   "nom": "Fouineur Snikkit",
+   "clan": "Snikkit"
+  },
+  {
+   "id": 190,
+   "type": "U",
+   "cout": 1,
+   "race": "Gobelins",
+   "avant": "Fraterie Gobelins",
+   "d": "C",
+   "nom": "Rôdeur Snikkit",
+   "clan": "Snikkit",
+   "avant_illustration": "Fratrie Gobeline"
+  },
+  {
+   "id": 3239,
+   "type": "U",
+   "cout": 1,
+   "race": "Gobelins",
+   "avant": "Gamin des Marmites",
+   "d": "C",
+   "nom": "Marmiton Grubnak",
+   "clan": "Grubnak"
+  },
+  {
+   "id": 75,
+   "type": "U",
+   "cout": 1,
+   "race": "Gobelins",
+   "avant": "Gobelin Ravageur",
+   "d": "G",
+   "nom": "Gobelin Ravageur",
+   "clan": "Vorgrash"
+  },
+  {
+   "id": 189,
+   "type": "U",
+   "cout": 1,
+   "race": "Gobelins",
+   "avant": "Jeune guerrier gobelin",
+   "d": "G",
+   "nom": "Jeune guerrier gobelin",
+   "clan": "Urzkar"
+  },
+  {
+   "id": 2276,
+   "type": "U",
+   "cout": 1,
+   "race": "Gobelins",
+   "avant": "Jumeau Gobelin",
+   "d": "G",
+   "nom": "Jumeau Gobelin",
+   "clan": "Snikkit"
+  },
+  {
+   "id": 3293,
+   "type": "U",
+   "cout": 1,
+   "race": "Gobelins",
+   "avant": "Messager Boiteux des Cohortes",
+   "d": "S",
+   "nom": "Messager Boiteux",
+   "clan": "Snikkit"
+  },
+  {
+   "id": 3223,
+   "type": "U",
+   "cout": 1,
+   "race": "Gobelins",
+   "avant": "Rampant des Latrines",
+   "d": "C",
+   "nom": "Espion Snikkit",
+   "clan": "Snikkit"
+  },
+  {
+   "id": 3262,
+   "type": "U",
+   "cout": 2,
+   "race": "Gobelins",
+   "avant": "Colporteur de Reliques Tordues",
+   "d": "C",
+   "nom": "Colporteur Grubnak",
+   "clan": "Grubnak"
+  },
+  {
+   "id": 3710,
+   "type": "U",
+   "cout": 2,
+   "race": "Trolls",
+   "avant": "Détourneur de coups",
+   "d": "G",
+   "nom": "Détourneur de coups",
+   "clan": "Oggmur"
+  },
+  {
+   "id": 3246,
+   "type": "U",
+   "cout": 2,
+   "race": "Gobelins",
+   "avant": "Écorcheur de Rats Fous",
+   "d": "S",
+   "nom": "Écorcheur de Rats",
+   "clan": "Grubnak"
+  },
+  {
+   "id": 3241,
+   "type": "U",
+   "cout": 2,
+   "race": "Gobelins",
+   "avant": "Fanfaron de la Cohorte",
+   "d": "C",
+   "nom": "Crieur Urzkar",
+   "clan": "Urzkar"
+  },
+  {
+   "id": 188,
+   "type": "U",
+   "cout": 2,
+   "race": "Gobelins",
+   "avant": "Gobelin Kamikaze",
+   "d": "G",
+   "nom": "Gobelin Kamikaze",
+   "clan": "Throbgul"
+  },
+  {
+   "id": 1,
+   "type": "U",
+   "cout": 2,
+   "race": "Gobelins",
+   "avant": "Goblin Scout",
+   "d": "S",
+   "nom": "Éclaireur Gobelin",
+   "clan": "Snikkit"
+  },
+  {
+   "id": 450,
+   "type": "U",
+   "cout": 2,
+   "race": "Orcs",
+   "avant": "Instructeur de la Horde",
+   "d": "C",
+   "nom": "Instructeur Urzkar",
+   "clan": "Urzkar"
+  },
+  {
+   "id": 13,
+   "type": "U",
+   "cout": 2,
+   "race": "Orcs",
+   "avant": "Orc Berserker",
+   "d": "G",
+   "nom": "Orc Berserker",
+   "clan": "Vorgrash"
+  },
+  {
+   "id": 594,
+   "type": "U",
+   "cout": 2,
+   "race": "Vargs",
+   "avant": "Varg Affamé",
+   "d": "G",
+   "nom": "Varg Affamé",
+   "clan": "Rhazgar"
+  },
+  {
+   "id": 186,
+   "type": "U",
+   "cout": 3,
+   "race": "Orcs",
+   "avant": "Chef de Guerre Orc",
+   "d": "G",
+   "nom": "Chef de Guerre Orc",
+   "clan": "Gorzakh"
+  },
+  {
+   "id": 191,
+   "type": "U",
+   "cout": 3,
+   "race": "Gobelins",
+   "avant": "Chef des Gobelins",
+   "d": "G",
+   "nom": "Chef des Gobelins",
+   "clan": "Snikkit"
+  },
+  {
+   "id": 3235,
+   "type": "U",
+   "cout": 3,
+   "race": "Orcs",
+   "avant": "Écumeurs des Fossés",
+   "d": "C",
+   "nom": "Écumeurs Vorgrash",
+   "clan": "Vorgrash"
+  },
+  {
+   "id": 478,
+   "type": "U",
+   "cout": 3,
+   "race": "Orcs",
+   "avant": "Frêres de guerre",
+   "d": "S",
+   "nom": "Frères de guerre",
+   "clan": "Gorzakh"
+  },
+  {
+   "id": 451,
+   "type": "U",
+   "cout": 3,
+   "race": "Orcs",
+   "avant": "Maître d'Armes Orc",
+   "d": "G",
+   "nom": "Maître d’Armes Orc",
+   "clan": "Urzkar"
+  },
+  {
+   "id": 3222,
+   "type": "U",
+   "cout": 3,
+   "race": "Orcs",
+   "avant": "Orc Apprenti Fossoyeur",
+   "d": "S",
+   "nom": "Apprenti Fossoyeur",
+   "clan": "Grakhul"
+  },
+  {
+   "id": 596,
+   "type": "U",
+   "cout": 3,
+   "race": "Orcs",
+   "avant": "Orc Brise-Crâne",
+   "d": "G",
+   "nom": "Orc Brise-Crâne",
+   "clan": "Gorzakh"
+  },
+  {
+   "id": 76,
+   "type": "U",
+   "cout": 3,
+   "race": "Orcs",
+   "avant": "Pillard Orc",
+   "d": "G",
+   "nom": "Pillard Orc",
+   "clan": "Vorgrash"
+  },
+  {
+   "id": 18,
+   "type": "U",
+   "cout": 3,
+   "race": "Orcs",
+   "avant": "Varg Rider",
+   "d": "S",
+   "nom": "Chevaucheur de Varg",
+   "clan": "Rhazgar"
+  },
+  {
+   "id": 452,
+   "type": "U",
+   "cout": 4,
+   "race": "Orcs",
+   "avant": "Capitaine Instructeur",
+   "d": "G",
+   "nom": "Capitaine Instructeur",
+   "clan": "Urzkar"
+  },
+  {
+   "id": 3238,
+   "type": "U",
+   "cout": 4,
+   "race": "Gobelins",
+   "avant": "Dresseur de Meute Cérémoniel",
+   "d": "C",
+   "nom": "Dresseur Rhazgar",
+   "clan": "Rhazgar"
+  },
+  {
+   "id": 3259,
+   "type": "U",
+   "cout": 4,
+   "race": "Orcs",
+   "avant": "Fouilleur de Charniers",
+   "d": "G",
+   "nom": "Fouilleur de Charniers",
+   "clan": "Grakhul"
+  },
+  {
+   "id": 3292,
+   "type": "U",
+   "cout": 4,
+   "race": "Vargs",
+   "avant": "Pisteur des Vents Rouges",
+   "d": "C",
+   "nom": "Pisteur Rhazgar",
+   "clan": "Rhazgar"
+  },
+  {
+   "id": 3245,
+   "type": "U",
+   "cout": 4,
+   "race": "Orcs",
+   "avant": "Pleureur de la Cohorte",
+   "d": "C",
+   "nom": "Pleureur Grakhul",
+   "clan": "Grakhul"
+  },
+  {
+   "id": 161,
+   "type": "U",
+   "cout": 4,
+   "race": "Trolls",
+   "avant": "Troll des cavernes",
+   "d": "G",
+   "nom": "Troll des cavernes",
+   "clan": "Oggmur"
+  },
+  {
+   "id": 192,
+   "type": "U",
+   "cout": 4,
+   "race": "Vargs",
+   "avant": "Varg Nécrophage",
+   "d": "G",
+   "nom": "Varg Nécrophage",
+   "clan": "Grakhul"
+  },
+  {
+   "id": 3227,
+   "type": "U",
+   "cout": 4,
+   "race": "Orcs",
+   "avant": "Veilleur des Cendres",
+   "d": "C",
+   "nom": "Veilleur Gorzakh",
+   "clan": "Gorzakh",
+   "avant_illustration": "Vétéran Gorzakh"
+  },
+  {
+   "id": 3254,
+   "type": "U",
+   "cout": 5,
+   "race": "Orcs",
+   "avant": "Apprenti Rôdeur des Geôles",
+   "d": "C",
+   "nom": "Rôdeur Morgruk",
+   "clan": "Morgruk"
+  },
+  {
+   "id": 3289,
+   "type": "U",
+   "cout": 5,
+   "race": "Orcs",
+   "avant": "Guetteur des Gouttières Noires",
+   "d": "C",
+   "nom": "Guetteur Vorgrash",
+   "clan": "Vorgrash"
+  },
+  {
+   "id": 453,
+   "type": "U",
+   "cout": 5,
+   "race": "Orcs",
+   "avant": "Maître Stratège",
+   "d": "G",
+   "nom": "Maître Stratège",
+   "clan": "Gorzakh"
+  },
+  {
+   "id": 3290,
+   "type": "U",
+   "cout": 5,
+   "race": "Vargs",
+   "avant": "Meute des Forges Rugissantes",
+   "d": "S",
+   "nom": "Meute Rugissante",
+   "clan": "Rhazgar"
+  },
+  {
+   "id": 3225,
+   "type": "U",
+   "cout": 5,
+   "race": "Vargs",
+   "avant": "Porte-Étendard des Meutes",
+   "d": "C",
+   "nom": "Porte-Étendard Rhazgar",
+   "clan": "Rhazgar"
+  },
+  {
+   "id": 3233,
+   "type": "U",
+   "cout": 5,
+   "race": "Orcs",
+   "avant": "Tablée des Cohortes",
+   "d": "S",
+   "nom": "Tablée Orque",
+   "clan": "Grubnak"
+  },
+  {
+   "id": 3243,
+   "type": "U",
+   "cout": 5,
+   "race": "Orcs",
+   "avant": "Tambour de Marche",
+   "d": "G",
+   "nom": "Tambour de Marche",
+   "clan": "Urzkar"
+  },
+  {
+   "id": 602,
+   "type": "U",
+   "cout": 5,
+   "race": "Trolls",
+   "avant": "Troll des Fosses Sanglantes",
+   "d": "S",
+   "nom": "Troll des Fosses",
+   "clan": "Morgruk"
+  },
+  {
+   "id": 187,
+   "type": "U",
+   "cout": 5,
+   "race": "Trolls",
+   "avant": "Trolls des montagnes",
+   "d": "G",
+   "nom": "Trolls des montagnes",
+   "clan": "Oggmur"
+  },
+  {
+   "id": 3242,
+   "type": "U",
+   "cout": 6,
+   "race": "Trolls",
+   "avant": "Briseur de Geôles",
+   "d": "G",
+   "nom": "Briseur de Geôles",
+   "clan": "Throbgul"
+  },
+  {
+   "id": 479,
+   "type": "U",
+   "cout": 6,
+   "race": "Orcs",
+   "avant": "Combattants d'Élite Orcs",
+   "d": "C",
+   "nom": "Gardes d’élite Gorzakh",
+   "clan": "Gorzakh"
+  },
+  {
+   "id": 3237,
+   "type": "U",
+   "cout": 6,
+   "race": "Trolls",
+   "avant": "Éventreur de Convois",
+   "d": "G",
+   "nom": "Éventreur de Convois",
+   "clan": "Vorgrash"
+  },
+  {
+   "id": 3224,
+   "type": "U",
+   "cout": 6,
+   "race": "Trolls",
+   "avant": "Pillard des brumes",
+   "d": "C",
+   "nom": "Pillard Vorgrash",
+   "clan": "Vorgrash"
+  },
+  {
+   "id": 3251,
+   "type": "U",
+   "cout": 6,
+   "race": "Trolls",
+   "avant": "Porte-Deuil des Cohortes",
+   "d": "C",
+   "nom": "Porte-Deuil Grakhul",
+   "clan": "Grakhul",
+   "avant_illustration": "Profanateur Grakhul"
+  },
+  {
+   "id": 608,
+   "type": "U",
+   "cout": 6,
+   "race": "Vargs",
+   "avant": "Seigneur Varg des Terres Brûlées",
+   "d": "S",
+   "nom": "Seigneur Varg",
+   "clan": "Rhazgar"
+  },
+  {
+   "id": 3275,
+   "type": "U",
+   "cout": 6,
+   "race": "Trolls",
+   "avant": "Vieux Troll Rancunier",
+   "d": "G",
+   "nom": "Vieux Troll Rancunier",
+   "clan": "Oggmur"
+  },
+  {
+   "id": 3250,
+   "type": "U",
+   "cout": 7,
+   "race": "Trolls",
+   "avant": "Cuisinier des Cohortes",
+   "d": "C",
+   "nom": "Cuisinier Grubnak",
+   "clan": "Grubnak"
+  },
+  {
+   "id": 3226,
+   "type": "U",
+   "cout": 7,
+   "race": "Trolls",
+   "avant": "Dresseur de Rabatteurs",
+   "d": "C",
+   "nom": "Meneur Rhazgar",
+   "clan": "Rhazgar"
+  },
+  {
+   "id": 3232,
+   "type": "U",
+   "cout": 7,
+   "race": "Trolls",
+   "avant": "Fracasseur des Palissades",
+   "d": "C",
+   "nom": "Fracasseur Throbgul",
+   "clan": "Throbgul"
+  },
+  {
+   "id": 3283,
+   "type": "U",
+   "cout": 7,
+   "race": "Trolls",
+   "avant": "Tâcheron des Gués Noyés",
+   "d": "C",
+   "nom": "Tâcheron Oggmur",
+   "clan": "Oggmur"
+  },
+  {
+   "id": 3257,
+   "type": "U",
+   "cout": 7,
+   "race": "Trolls",
+   "avant": "Tâteur de Remparts",
+   "d": "C",
+   "nom": "Sapeur Throbgul",
+   "clan": "Throbgul"
+  },
+  {
+   "id": 3249,
+   "type": "U",
+   "cout": 7,
+   "race": "Trolls",
+   "avant": "Veuf des Cohortes Sanglantes",
+   "d": "C",
+   "nom": "Veuf Grakhul",
+   "clan": "Grakhul",
+   "avant_illustration": "Sacrificateur Grakhul"
+  },
+  {
+   "id": 3258,
+   "type": "U",
+   "cout": 8,
+   "race": "Trolls",
+   "avant": "Brise-Bât Affamé",
+   "d": "S",
+   "nom": "Troll Vorace",
+   "clan": "Grubnak"
+  },
+  {
+   "id": 3273,
+   "type": "U",
+   "cout": 8,
+   "race": "Trolls",
+   "avant": "Équarisseur du Crépuscule",
+   "d": "C",
+   "nom": "Équarrisseur Morgruk",
+   "clan": "Morgruk"
+  },
+  {
+   "id": 3229,
+   "type": "U",
+   "cout": 8,
+   "race": "Trolls",
+   "avant": "Garde-Chiourme des Fosses",
+   "d": "C",
+   "nom": "Garde-Chiourme Morgruk",
+   "clan": "Morgruk"
+  },
+  {
+   "id": 3281,
+   "type": "U",
+   "cout": 8,
+   "race": "Trolls",
+   "avant": "Rabatteur des Aubes Froides",
+   "d": "C",
+   "nom": "Rabatteur Morgruk",
+   "clan": "Morgruk"
+  },
+  {
+   "id": 3265,
+   "type": "U",
+   "cout": 8,
+   "race": "Trolls",
+   "avant": "Ravageur Rapiéceur",
+   "d": "C",
+   "nom": "Rebouteux Oggmur",
+   "clan": "Oggmur"
+  },
+  {
+   "id": 3236,
+   "type": "U",
+   "cout": 8,
+   "race": "Trolls",
+   "avant": "Rôdeur des Cendres Hurlantes",
+   "d": "C",
+   "nom": "Maraudeur Morgruk",
+   "clan": "Morgruk",
+   "avant_illustration": "Geôlier Morgruk"
+  },
+  {
+   "id": 3234,
+   "type": "U",
+   "cout": 9,
+   "race": "Trolls",
+   "avant": "Colosse des Orages Rouges",
+   "d": "S",
+   "nom": "Colosse Rouge",
+   "clan": "Oggmur"
+  },
+  {
+   "id": 3230,
+   "type": "U",
+   "cout": 9,
+   "race": "Trolls",
+   "avant": "Écraseur des Noces Sanglantes",
+   "d": "C",
+   "nom": "Écraseur Throbgul",
+   "clan": "Throbgul"
+  },
+  {
+   "id": 3286,
+   "type": "U",
+   "cout": 9,
+   "race": "Trolls",
+   "avant": "Fossoyeur des Sillons Gorgés",
+   "d": "C",
+   "nom": "Fossoyeur Grakhul",
+   "clan": "Grakhul"
+  },
+  {
+   "id": 3285,
+   "type": "U",
+   "cout": 9,
+   "race": "Trolls",
+   "avant": "Pleure-Lard des Réfectoires",
+   "d": "C",
+   "nom": "Pleure-Lard Grubnak",
+   "clan": "Grubnak",
+   "avant_illustration": "Maître-queux Grubnak"
+  },
+  {
+   "id": 3240,
+   "type": "U",
+   "cout": 10,
+   "race": "Trolls",
+   "avant": "Brise-Rempart Écorcheur",
+   "d": "C",
+   "nom": "Brise-Rempart Throbgul",
+   "clan": "Throbgul"
+  },
+  {
+   "id": 3228,
+   "type": "U",
+   "cout": 10,
+   "race": "Trolls",
+   "avant": "Briseur des Brumes Rouges",
+   "d": "S",
+   "nom": "Troll des Brumes",
+   "clan": "Oggmur"
+  },
+  {
+   "id": 3263,
+   "type": "U",
+   "cout": 10,
+   "race": "Trolls",
+   "avant": "Escouade des Traîne-Massues",
+   "d": "C",
+   "nom": "Escouade Throbgul",
+   "clan": "Throbgul"
+  },
+  {
+   "id": 3277,
+   "type": "U",
+   "cout": 10,
+   "race": "Trolls",
+   "avant": "Mâcheur de Rancœurs",
+   "d": "S",
+   "nom": "Mâcheur d’Os",
+   "clan": "Morgruk"
+  },
+  {
+   "id": 454,
+   "type": "A",
+   "cout": 1,
+   "race": "Orcs",
+   "avant": "Drill de la Horde",
+   "d": "C",
+   "nom": "Exercice Urzkar",
+   "clan": "Urzkar"
+  },
+  {
+   "id": 194,
+   "type": "A",
+   "cout": 1,
+   "race": "Gobelins",
+   "avant": "Javelot Gobelin",
+   "d": "G",
+   "nom": "Javelot Gobelin",
+   "clan": null
+  },
+  {
+   "id": 3268,
+   "type": "A",
+   "cout": 1,
+   "race": "Gobelins",
+   "avant": "Rappel des Maraudeurs en Brume",
+   "d": "S",
+   "nom": "Rappel des Maraudeurs",
+   "clan": null
+  },
+  {
+   "id": 3287,
+   "type": "A",
+   "cout": 1,
+   "race": "Gobelins",
+   "avant": "Sifflet des Recrues Cachées",
+   "d": "S",
+   "nom": "Coup de Sifflet",
+   "clan": null
+  },
+  {
+   "id": 3248,
+   "type": "A",
+   "cout": 1,
+   "race": "Gobelins",
+   "avant": "Vol de Cible",
+   "d": "G",
+   "nom": "Vol de Cible",
+   "clan": null
+  },
+  {
+   "id": 592,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Chair à Canon",
+   "d": "G",
+   "nom": "Chair à Canon",
+   "clan": null
+  },
+  {
+   "id": 3270,
+   "type": "A",
+   "cout": 2,
+   "race": "Gobelins",
+   "avant": "Filet des Marais Détrempés",
+   "d": "S",
+   "nom": "Jet de Filet",
+   "clan": null
+  },
+  {
+   "id": 3269,
+   "type": "A",
+   "cout": 2,
+   "race": "Gobelins",
+   "avant": "Gamelles Gorgées de Pluie",
+   "d": "S",
+   "nom": "Corvée de Gamelles",
+   "clan": null
+  },
+  {
+   "id": 3278,
+   "type": "A",
+   "cout": 2,
+   "race": "Gobelins",
+   "avant": "Pillage des Poches Trempées",
+   "d": "S",
+   "nom": "Pillage des Poches",
+   "clan": null
+  },
+  {
+   "id": 195,
+   "type": "A",
+   "cout": 2,
+   "race": "Gobelins",
+   "avant": "Rage Gobeline",
+   "d": "G",
+   "nom": "Rage Gobeline",
+   "clan": null
+  },
+  {
+   "id": 3252,
+   "type": "A",
+   "cout": 2,
+   "race": "Gobelins",
+   "avant": "Ruée sur le Butin",
+   "d": "G",
+   "nom": "Ruée sur le Butin",
+   "clan": null
+  },
+  {
+   "id": 3267,
+   "type": "A",
+   "cout": 3,
+   "race": "Orcs",
+   "avant": "Battue au Clair d'Étoiles",
+   "d": "S",
+   "nom": "Battue Nocturne",
+   "clan": null
+  },
+  {
+   "id": 3296,
+   "type": "A",
+   "cout": 3,
+   "race": "Orcs",
+   "avant": "Ondée des Marcheurs Fourbus",
+   "d": "S",
+   "nom": "Ondée Soudaine",
+   "clan": null
+  },
+  {
+   "id": 193,
+   "type": "A",
+   "cout": 3,
+   "race": "Orcs",
+   "avant": "Renforts Gobelins",
+   "d": "G",
+   "nom": "Renforts Gobelins",
+   "clan": null
+  },
+  {
+   "id": 3274,
+   "type": "A",
+   "cout": 3,
+   "race": "Orcs",
+   "avant": "Salve des Poternes Basses",
+   "d": "S",
+   "nom": "Salve Meurtrière",
+   "clan": null
+  },
+  {
+   "id": 198,
+   "type": "A",
+   "cout": 3,
+   "race": "Orcs",
+   "avant": "Tempète de Feu",
+   "d": "C",
+   "nom": "Brasier Throbgul",
+   "clan": "Throbgul"
+  },
+  {
+   "id": 3276,
+   "type": "A",
+   "cout": 4,
+   "race": "Orcs",
+   "avant": "Fournaise des Recrues Impatientes",
+   "d": "S",
+   "nom": "Fournaise Ardente",
+   "clan": null
+  },
+  {
+   "id": 3280,
+   "type": "A",
+   "cout": 4,
+   "race": "Orcs",
+   "avant": "Serment des Braises Endeuillées",
+   "d": "C",
+   "nom": "Serment Gorzakh",
+   "clan": "Gorzakh"
+  },
+  {
+   "id": 3564,
+   "type": "A",
+   "cout": 4,
+   "race": "Gobelins",
+   "avant": "Veillée de tri",
+   "d": "C",
+   "nom": "Partage Snikkit",
+   "clan": "Snikkit"
+  },
+  {
+   "id": 3295,
+   "type": "A",
+   "cout": 5,
+   "race": "Vargs",
+   "avant": "Hurlée des Crocs Veufs",
+   "d": "C",
+   "nom": "Hurlement Rhazgar",
+   "clan": "Rhazgar"
+  },
+  {
+   "id": 599,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Lâchez les Vargs !",
+   "d": "G",
+   "nom": "Lâchez les Vargs !",
+   "clan": null
+  },
+  {
+   "id": 3256,
+   "type": "A",
+   "cout": 5,
+   "race": "Orcs",
+   "avant": "Levée des Hordes ",
+   "d": "G",
+   "nom": "Levée des Hordes",
+   "clan": null
+  },
+  {
+   "id": 3561,
+   "type": "A",
+   "cout": 5,
+   "race": "Orcs",
+   "avant": "Pacte de la Tourbe",
+   "d": "S",
+   "nom": "Pacte de Sang",
+   "clan": null
+  },
+  {
+   "id": 3260,
+   "type": "A",
+   "cout": 6,
+   "race": "Trolls",
+   "avant": "Averse des Fosses Hurlantes",
+   "d": "S",
+   "nom": "Averse de Sang",
+   "clan": null
+  },
+  {
+   "id": 3244,
+   "type": "A",
+   "cout": 6,
+   "race": "Trolls",
+   "avant": "Lamentation des Fosses Veuves",
+   "d": "C",
+   "nom": "Lamentation Grakhul",
+   "clan": "Grakhul"
+  },
+  {
+   "id": 3284,
+   "type": "A",
+   "cout": 6,
+   "race": "Trolls",
+   "avant": "Razzia des Mâchoires Froides",
+   "d": "C",
+   "nom": "Razzia Vorgrash",
+   "clan": "Vorgrash"
+  },
+  {
+   "id": 3282,
+   "type": "A",
+   "cout": 7,
+   "race": "Trolls",
+   "avant": "Festin des Cuves Rouges",
+   "d": "C",
+   "nom": "Festin Grubnak",
+   "clan": "Grubnak"
+  },
+  {
+   "id": 3279,
+   "type": "A",
+   "cout": 7,
+   "race": "Trolls",
+   "avant": "Hurlement des Braises Affamées",
+   "d": "S",
+   "nom": "Hurlement Affamé",
+   "clan": null
+  },
+  {
+   "id": 609,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Moisson des Faibles",
+   "d": "G",
+   "nom": "Moisson des Faibles",
+   "clan": null
+  },
+  {
+   "id": 3563,
+   "type": "A",
+   "cout": 7,
+   "race": "Trolls",
+   "avant": "Rite de l'aube grasse",
+   "d": "S",
+   "nom": "Rite de l’Aube",
+   "clan": null
+  },
+  {
+   "id": 3294,
+   "type": "A",
+   "cout": 8,
+   "race": "Trolls",
+   "avant": "Piétinement des Éclaircies",
+   "d": "S",
+   "nom": "Piétinement Furieux",
+   "clan": null
+  },
+  {
+   "id": 3562,
+   "type": "A",
+   "cout": 8,
+   "race": "Trolls",
+   "avant": "Relevage des fosses",
+   "d": "C",
+   "nom": "Exhumation Grakhul",
+   "clan": "Grakhul"
+  },
+  {
+   "id": 3247,
+   "type": "A",
+   "cout": 9,
+   "race": "Trolls",
+   "avant": "Débâcle dans la Brume",
+   "d": "G",
+   "nom": "Débâcle dans la Brume",
+   "clan": null
+  },
+  {
+   "id": 3271,
+   "type": "A",
+   "cout": 9,
+   "race": "Trolls",
+   "avant": "Fièvre des Fosses Gorgées",
+   "d": "S",
+   "nom": "Fièvre des Fosses",
+   "clan": null
+  },
+  {
+   "id": 3255,
+   "type": "A",
+   "cout": 9,
+   "race": "Trolls",
+   "avant": "Veillée des Mangeurs de Morts",
+   "d": "C",
+   "nom": "Veillée Grakhul",
+   "clan": "Grakhul"
+  },
+  {
+   "id": 3291,
+   "type": "A",
+   "cout": 10,
+   "race": "Trolls",
+   "avant": "Curée des Trolls Affamés",
+   "d": "S",
+   "nom": "Curée des Trolls",
+   "clan": null
+  },
+  {
+   "id": 3288,
+   "type": "A",
+   "cout": 10,
+   "race": "Trolls",
+   "avant": "Rempart de Grognements",
+   "d": "S",
+   "nom": "Rempart de Trolls",
+   "clan": null
+  }
+ ],
+ "illustrations": 6
+}

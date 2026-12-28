@@ -1,0 +1,1083 @@
+{
+ "faction": "Les Princes des Abîmes",
+ "alliance": "LegionsDechues",
+ "clans": [
+  {
+   "nom": "Brimthrone",
+   "couleur": "Démons du feu et du soufre : diablotins de braise, invocateurs et ravageurs"
+  },
+  {
+   "nom": "Seventhpit",
+   "couleur": "Peuple des fosses : fossoyeurs, terrassiers, écorcheurs et gardiens des profondeurs"
+  },
+  {
+   "nom": "Everhunger",
+   "couleur": "Dévoreurs insatiables : larves, voraces, mangeurs d'âmes et d'os"
+  },
+  {
+   "nom": "Craveheart",
+   "couleur": "Tentateurs et marchands de pactes, avec leurs débiteurs et leurs serviteurs"
+  },
+  {
+   "nom": "Redabyss",
+   "couleur": "Bêtes abyssales de chasse et de sang, avec leurs piqueurs et leurs sonneurs"
+  },
+  {
+   "nom": "Ashcrown",
+   "couleur": "Cour des cendres et des morts : hérauts, nécromanciens et cortèges funèbres"
+  },
+  {
+   "nom": "Nightthrone",
+   "couleur": "Puissances de l'ombre et de la terreur : guetteurs, spectres et cauchemars"
+  },
+  {
+   "nom": "Thornscepter",
+   "couleur": "Caste militaire et punitive : sergents, commandants, tourmenteurs et bourreaux"
+  },
+  {
+   "nom": "Blackhalo",
+   "couleur": "Clergé déchu : cultistes, pèlerins, oracles et anges maudits"
+  },
+  {
+   "nom": "Sinmantle",
+   "couleur": "Maîtres du masque et du double : mimes, illusionnistes et usurpateurs"
+  }
+ ],
+ "cartes": [
+  {
+   "id": 3342,
+   "type": "U",
+   "cout": 1,
+   "race": "Démons",
+   "avant": "Colporteur des Dettes Fumantes",
+   "d": "C",
+   "nom": "Colporteur Craveheart",
+   "clan": "Craveheart"
+  },
+  {
+   "id": 206,
+   "type": "U",
+   "cout": 1,
+   "race": "Démons",
+   "avant": "Démon des Ombres",
+   "d": "G",
+   "nom": "Démon des Ombres",
+   "clan": "Nightthrone"
+  },
+  {
+   "id": 590,
+   "type": "U",
+   "cout": 1,
+   "race": "Démons",
+   "avant": "Diablotin Ricanant",
+   "d": "G",
+   "nom": "Diablotin Ricanant",
+   "clan": "Brimthrone"
+  },
+  {
+   "id": 3329,
+   "type": "U",
+   "cout": 1,
+   "race": "Démons",
+   "avant": "Glaneur des Cendres Tardives",
+   "d": "C",
+   "nom": "Glaneur Ashcrown",
+   "clan": "Ashcrown"
+  },
+  {
+   "id": 3304,
+   "type": "U",
+   "cout": 1,
+   "race": "Rejetons du Néant",
+   "avant": "Héraut des Cendres Muettes",
+   "d": "C",
+   "nom": "Messager Ashcrown",
+   "clan": "Ashcrown"
+  },
+  {
+   "id": 73,
+   "type": "U",
+   "cout": 1,
+   "race": "Démons",
+   "avant": "Larve Démoniaque",
+   "d": "G",
+   "nom": "Larve Démoniaque",
+   "clan": "Everhunger"
+  },
+  {
+   "id": 3313,
+   "type": "U",
+   "cout": 1,
+   "race": "Bêtes Abyssales",
+   "avant": "Meneur des Braises Sourdes",
+   "d": "C",
+   "nom": "Meneur Redabyss",
+   "clan": "Redabyss",
+   "avant_illustration": "Piqueur Redabyss"
+  },
+  {
+   "id": 392,
+   "type": "U",
+   "cout": 1,
+   "race": "Démons",
+   "avant": "Rejeton des Abysses",
+   "d": "G",
+   "nom": "Rejeton des Abysses",
+   "clan": "Redabyss"
+  },
+  {
+   "id": 3351,
+   "type": "U",
+   "cout": 1,
+   "race": "Rejetons du Néant",
+   "avant": "Sillage des Noms Rongés",
+   "d": "S",
+   "nom": "Spectre Rongeur",
+   "clan": "Nightthrone"
+  },
+  {
+   "id": 3327,
+   "type": "U",
+   "cout": 1,
+   "race": "Rejetons du Néant",
+   "avant": "Veilleur des Linceuls Poreux",
+   "d": "C",
+   "nom": "Veilleur Seventhpit",
+   "clan": "Seventhpit"
+  },
+  {
+   "id": 3320,
+   "type": "U",
+   "cout": 2,
+   "race": "Bêtes Abyssales",
+   "avant": "Bondisseur des Gorges Fumantes",
+   "d": "S",
+   "nom": "Bondisseur Abyssal",
+   "clan": "Redabyss"
+  },
+  {
+   "id": 3571,
+   "type": "U",
+   "cout": 2,
+   "race": "Bêtes Abyssales",
+   "avant": "Broyeur de caveau",
+   "d": "G",
+   "nom": "Broyeur de caveau",
+   "clan": "Seventhpit"
+  },
+  {
+   "id": 393,
+   "type": "U",
+   "cout": 2,
+   "race": "Démons",
+   "avant": "Diablotin Malicieux",
+   "d": "G",
+   "nom": "Diablotin Malicieux",
+   "clan": "Craveheart"
+  },
+  {
+   "id": 4,
+   "type": "U",
+   "cout": 2,
+   "race": "Démons",
+   "avant": "Ember Imp",
+   "d": "S",
+   "nom": "Diablotin de Braise",
+   "clan": "Brimthrone"
+  },
+  {
+   "id": 3314,
+   "type": "U",
+   "cout": 2,
+   "race": "Rejetons du Néant",
+   "avant": "Guetteur des Veilles Éteintes",
+   "d": "C",
+   "nom": "Guetteur Nightthrone",
+   "clan": "Nightthrone"
+  },
+  {
+   "id": 3713,
+   "type": "U",
+   "cout": 2,
+   "race": "Démons",
+   "avant": "Sergent du Cordeau Noir",
+   "d": "C",
+   "nom": "Sergent Thornscepter",
+   "clan": "Thornscepter"
+  },
+  {
+   "id": 3300,
+   "type": "U",
+   "cout": 2,
+   "race": "Démons",
+   "avant": "Singe-Miroir des Failles",
+   "d": "S",
+   "nom": "Singe-Miroir",
+   "clan": "Sinmantle"
+  },
+  {
+   "id": 3350,
+   "type": "U",
+   "cout": 2,
+   "race": "Rejetons du Néant",
+   "avant": "Vorace des Tombes Rouvertes",
+   "d": "S",
+   "nom": "Vorace des Tombes",
+   "clan": "Everhunger"
+  },
+  {
+   "id": 595,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Cultiste des Profondeurs",
+   "d": "G",
+   "nom": "Cultiste des Profondeurs",
+   "clan": "Blackhalo"
+  },
+  {
+   "id": 3321,
+   "type": "U",
+   "cout": 3,
+   "race": "Démons",
+   "avant": "Escouade des Voiles Calqués",
+   "d": "C",
+   "nom": "Escouade Sinmantle",
+   "clan": "Sinmantle"
+  },
+  {
+   "id": 3572,
+   "type": "U",
+   "cout": 3,
+   "race": "Démons",
+   "avant": "Flagellante des registres",
+   "d": "C",
+   "nom": "Flagellante Thornscepter",
+   "clan": "Thornscepter"
+  },
+  {
+   "id": 3355,
+   "type": "U",
+   "cout": 3,
+   "race": "Rejetons du Néant",
+   "avant": "Lige des Sutures Rompues",
+   "d": "C",
+   "nom": "Lige Thornscepter",
+   "clan": "Thornscepter"
+  },
+  {
+   "id": 3575,
+   "type": "U",
+   "cout": 3,
+   "race": "Rejetons du Néant",
+   "avant": "Maître de cérémonie du Néant",
+   "d": "C",
+   "nom": "Cérémoniaire Blackhalo",
+   "clan": "Blackhalo"
+  },
+  {
+   "id": 3358,
+   "type": "U",
+   "cout": 3,
+   "race": "Bêtes Abyssales",
+   "avant": "Pèlerin des Gorges Parées",
+   "d": "S",
+   "nom": "Bête Sacrificielle",
+   "clan": "Redabyss"
+  },
+  {
+   "id": 401,
+   "type": "U",
+   "cout": 3,
+   "race": "Démons",
+   "avant": "Serviteur de l'Archidémon",
+   "d": "G",
+   "nom": "Serviteur de l’Archidémon",
+   "clan": "Craveheart"
+  },
+  {
+   "id": 3573,
+   "type": "U",
+   "cout": 3,
+   "race": "Démons",
+   "avant": "Tuteur des racines",
+   "d": "C",
+   "nom": "Tuteur Craveheart",
+   "clan": "Craveheart"
+  },
+  {
+   "id": 3303,
+   "type": "U",
+   "cout": 3,
+   "race": "Démons",
+   "avant": "Veilleur des Cendres Mortes",
+   "d": "C",
+   "nom": "Veilleur Brimthrone",
+   "clan": "Brimthrone",
+   "avant_illustration": "Invocateur Brimthrone"
+  },
+  {
+   "id": 396,
+   "type": "U",
+   "cout": 4,
+   "race": "Démons",
+   "avant": "Commandant Infernal",
+   "d": "G",
+   "nom": "Commandant Infernal",
+   "clan": "Thornscepter"
+  },
+  {
+   "id": 600,
+   "type": "U",
+   "cout": 4,
+   "race": "Démons",
+   "avant": "Démon Mange-Âmes",
+   "d": "G",
+   "nom": "Démon Mange-Âmes",
+   "clan": "Everhunger"
+  },
+  {
+   "id": 3298,
+   "type": "U",
+   "cout": 4,
+   "race": "Démons",
+   "avant": "Fossoyeur des Braises",
+   "d": "C",
+   "nom": "Fossoyeur Seventhpit",
+   "clan": "Seventhpit"
+  },
+  {
+   "id": 3330,
+   "type": "U",
+   "cout": 4,
+   "race": "Bêtes Abyssales",
+   "avant": "Lacérateur des Pistes Lavées",
+   "d": "C",
+   "nom": "Lacérateur Redabyss",
+   "clan": "Redabyss"
+  },
+  {
+   "id": 3340,
+   "type": "U",
+   "cout": 4,
+   "race": "Rejetons du Néant",
+   "avant": "Mime des Gouffres Voraces",
+   "d": "C",
+   "nom": "Mime Sinmantle",
+   "clan": "Sinmantle"
+  },
+  {
+   "id": 3576,
+   "type": "U",
+   "cout": 4,
+   "race": "Rejetons du Néant",
+   "avant": "Ost des terrassiers du Néant",
+   "d": "C",
+   "nom": "Terrassiers Seventhpit",
+   "clan": "Seventhpit"
+  },
+  {
+   "id": 3319,
+   "type": "U",
+   "cout": 4,
+   "race": "Rejetons du Néant",
+   "avant": "Vessie des Gouffres Rassasiés",
+   "d": "S",
+   "nom": "Vessie Putride",
+   "clan": "Everhunger"
+  },
+  {
+   "id": 3317,
+   "type": "U",
+   "cout": 5,
+   "race": "Démons",
+   "avant": "Crieur des Dettes Brûlées",
+   "d": "C",
+   "nom": "Crieur Craveheart",
+   "clan": "Craveheart"
+  },
+  {
+   "id": 3332,
+   "type": "U",
+   "cout": 5,
+   "race": "Démons",
+   "avant": "Hérault des Cendres Déliées",
+   "d": "C",
+   "nom": "Héraut Ashcrown",
+   "clan": "Ashcrown"
+  },
+  {
+   "id": 3299,
+   "type": "U",
+   "cout": 5,
+   "race": "Rejetons du Néant",
+   "avant": "Pèlerin des Abysses Creux",
+   "d": "C",
+   "nom": "Pèlerin Blackhalo",
+   "clan": "Blackhalo"
+  },
+  {
+   "id": 3348,
+   "type": "U",
+   "cout": 5,
+   "race": "Rejetons du Néant",
+   "avant": "Rabatteur des Orages Noirs",
+   "d": "C",
+   "nom": "Rabatteur Nightthrone",
+   "clan": "Nightthrone"
+  },
+  {
+   "id": 3346,
+   "type": "U",
+   "cout": 5,
+   "race": "Bêtes Abyssales",
+   "avant": "Sonneur des Mâchoires Closes",
+   "d": "C",
+   "nom": "Sonneur Redabyss",
+   "clan": "Redabyss"
+  },
+  {
+   "id": 640,
+   "type": "U",
+   "cout": 5,
+   "race": "Démons",
+   "avant": "Tourmenteur des Failles",
+   "d": "C",
+   "nom": "Tourmenteur Thornscepter",
+   "clan": "Thornscepter"
+  },
+  {
+   "id": 613,
+   "type": "U",
+   "cout": 6,
+   "race": "Démons",
+   "avant": "Avatar du Chaos Éternel",
+   "d": "S",
+   "nom": "Avatar du Chaos",
+   "clan": "Nightthrone"
+  },
+  {
+   "id": 39,
+   "type": "U",
+   "cout": 6,
+   "race": "Démons",
+   "avant": "Inferno Demon",
+   "d": "S",
+   "nom": "Démon du Brasier",
+   "clan": "Brimthrone"
+  },
+  {
+   "id": 3310,
+   "type": "U",
+   "cout": 6,
+   "race": "Démons",
+   "avant": "Nécromancien des Cendres Closes",
+   "d": "C",
+   "nom": "Nécromancien Ashcrown",
+   "clan": "Ashcrown"
+  },
+  {
+   "id": 3343,
+   "type": "U",
+   "cout": 6,
+   "race": "Démons",
+   "avant": "Oracle des Entrailles Lues",
+   "d": "C",
+   "nom": "Oracle Blackhalo",
+   "clan": "Blackhalo"
+  },
+  {
+   "id": 3305,
+   "type": "U",
+   "cout": 6,
+   "race": "Bêtes Abyssales",
+   "avant": "Rampant des Cendres Natales",
+   "d": "S",
+   "nom": "Rampant de Cendre",
+   "clan": "Ashcrown",
+   "avant_illustration": "Reptile de Cendre"
+  },
+  {
+   "id": 3341,
+   "type": "U",
+   "cout": 7,
+   "race": "Rejetons du Néant",
+   "avant": "Calqueur des Aubes Siphonnées",
+   "d": "C",
+   "nom": "Illusionniste Sinmantle",
+   "clan": "Sinmantle"
+  },
+  {
+   "id": 3306,
+   "type": "U",
+   "cout": 7,
+   "race": "Rejetons du Néant",
+   "avant": "Cortège des Vœux Dévorés",
+   "d": "S",
+   "nom": "Cortège Affamé",
+   "clan": "Everhunger"
+  },
+  {
+   "id": 3349,
+   "type": "U",
+   "cout": 7,
+   "race": "Bêtes Abyssales",
+   "avant": "Fendeur des Os Remâchés",
+   "d": "S",
+   "nom": "Fendeur d’Os",
+   "clan": "Everhunger"
+  },
+  {
+   "id": 3357,
+   "type": "U",
+   "cout": 7,
+   "race": "Démons",
+   "avant": "Usurpateur des Tombes Sourdes",
+   "d": "C",
+   "nom": "Usurpateur Sinmantle",
+   "clan": "Sinmantle"
+  },
+  {
+   "id": 3352,
+   "type": "U",
+   "cout": 8,
+   "race": "Démons",
+   "avant": "Arpenteur des Brèches Cendrées",
+   "d": "C",
+   "nom": "Arpenteur Brimthrone",
+   "clan": "Brimthrone",
+   "avant_illustration": "Ravageur Brimthrone"
+  },
+  {
+   "id": 3301,
+   "type": "U",
+   "cout": 8,
+   "race": "Démons",
+   "avant": "Bourreau des Offrandes",
+   "d": "C",
+   "nom": "Bourreau Thornscepter",
+   "clan": "Thornscepter"
+  },
+  {
+   "id": 3335,
+   "type": "U",
+   "cout": 8,
+   "race": "Rejetons du Néant",
+   "avant": "Cortège des Linceuls Tombants",
+   "d": "C",
+   "nom": "Cortège Nightthrone",
+   "clan": "Nightthrone"
+  },
+  {
+   "id": 3297,
+   "type": "U",
+   "cout": 8,
+   "race": "Bêtes Abyssales",
+   "avant": "Écorcheur des Fosses",
+   "d": "G",
+   "nom": "Écorcheur des Fosses",
+   "clan": "Seventhpit"
+  },
+  {
+   "id": 615,
+   "type": "U",
+   "cout": 8,
+   "race": "Bâtiments",
+   "avant": "La Porte des Abysses",
+   "d": "G",
+   "nom": "La Porte des Abysses",
+   "clan": "Seventhpit"
+  },
+  {
+   "id": 3315,
+   "type": "U",
+   "cout": 9,
+   "race": "Rejetons du Néant",
+   "avant": "Fossoyeur des Échos Rongés",
+   "d": "C",
+   "nom": "Exhumeur Seventhpit",
+   "clan": "Seventhpit"
+  },
+  {
+   "id": 3312,
+   "type": "U",
+   "cout": 9,
+   "race": "Bêtes Abyssales",
+   "avant": "Fouleur des Brèches Affamées",
+   "d": "S",
+   "nom": "Béhémoth Abyssal",
+   "clan": "Redabyss"
+  },
+  {
+   "id": 3316,
+   "type": "U",
+   "cout": 9,
+   "race": "Démons",
+   "avant": "Pénitent des Doubles Sentences",
+   "d": "C",
+   "nom": "Pénitent Blackhalo",
+   "clan": "Blackhalo"
+  },
+  {
+   "id": 3338,
+   "type": "U",
+   "cout": 9,
+   "race": "Rejetons du Néant",
+   "avant": "Réceptacle des Murmures Vidés",
+   "d": "S",
+   "nom": "Réceptacle d’Âmes",
+   "clan": "Craveheart"
+  },
+  {
+   "id": 3302,
+   "type": "U",
+   "cout": 10,
+   "race": "Bêtes Abyssales",
+   "avant": "Ancien des Ossuaires Ardents",
+   "d": "S",
+   "nom": "Ancien des Ossuaires",
+   "clan": "Ashcrown"
+  },
+  {
+   "id": 3618,
+   "type": "U",
+   "cout": 10,
+   "race": "Anges",
+   "avant": "Archange maudit",
+   "d": "G",
+   "nom": "Archange maudit",
+   "clan": "Blackhalo"
+  },
+  {
+   "id": 395,
+   "type": "U",
+   "cout": 10,
+   "race": "Démons",
+   "avant": "Archidémon",
+   "d": "G",
+   "nom": "Archidémon",
+   "clan": "Brimthrone"
+  },
+  {
+   "id": 400,
+   "type": "U",
+   "cout": 10,
+   "race": "Démons",
+   "avant": "Seigneur des Cauchemars",
+   "d": "G",
+   "nom": "Seigneur des Cauchemars",
+   "clan": "Nightthrone"
+  },
+  {
+   "id": 402,
+   "type": "A",
+   "cout": 1,
+   "race": "Démons",
+   "avant": "Appel Abyssal",
+   "d": "G",
+   "nom": "Appel Abyssal",
+   "clan": null
+  },
+  {
+   "id": 46,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Fireball",
+   "d": "S",
+   "nom": "Boule de Feu",
+   "clan": null
+  },
+  {
+   "id": 3577,
+   "type": "A",
+   "cout": 1,
+   "race": "Démons",
+   "avant": "Pelletée de brume",
+   "d": "G",
+   "nom": "Pelletée de brume",
+   "clan": null
+  },
+  {
+   "id": 3318,
+   "type": "A",
+   "cout": 1,
+   "race": "Démons",
+   "avant": "Rite des Tombes Siphonnées",
+   "d": "S",
+   "nom": "Rite Funéraire",
+   "clan": null
+  },
+  {
+   "id": 3578,
+   "type": "A",
+   "cout": 1,
+   "race": "Rejetons du Néant",
+   "avant": "Ruée sous la pluie",
+   "d": "G",
+   "nom": "Ruée sous la pluie",
+   "clan": null
+  },
+  {
+   "id": 3328,
+   "type": "A",
+   "cout": 2,
+   "race": "Bêtes Abyssales",
+   "avant": "Brame des Fosses Voilées",
+   "d": "S",
+   "nom": "Brame des Fosses",
+   "clan": null
+  },
+  {
+   "id": 3326,
+   "type": "A",
+   "cout": 2,
+   "race": "Rejetons du Néant",
+   "avant": "Convocation des Ténèbres Choisies",
+   "d": "S",
+   "nom": "Convocation des Ténèbres",
+   "clan": null
+  },
+  {
+   "id": 3353,
+   "type": "A",
+   "cout": 2,
+   "race": "Démons",
+   "avant": "Débâcle des Fosses Ouvertes",
+   "d": "S",
+   "nom": "Débâcle Générale",
+   "clan": null
+  },
+  {
+   "id": 399,
+   "type": "A",
+   "cout": 2,
+   "race": "Démons",
+   "avant": "Invocation impie",
+   "d": "G",
+   "nom": "Invocation impie",
+   "clan": null
+  },
+  {
+   "id": 3309,
+   "type": "A",
+   "cout": 2,
+   "race": "Démons",
+   "avant": "Pacte du Sceau Rogné",
+   "d": "C",
+   "nom": "Pacte Craveheart",
+   "clan": "Craveheart"
+  },
+  {
+   "id": 3323,
+   "type": "A",
+   "cout": 2,
+   "race": "Démons",
+   "avant": "Pluie des Chaînes Muettes",
+   "d": "S",
+   "nom": "Pluie de Chaînes",
+   "clan": null
+  },
+  {
+   "id": 3322,
+   "type": "A",
+   "cout": 3,
+   "race": "Bêtes Abyssales",
+   "avant": "Éboulement des Gueules Creuses",
+   "d": "C",
+   "nom": "Éboulement Seventhpit",
+   "clan": "Seventhpit"
+  },
+  {
+   "id": 3339,
+   "type": "A",
+   "cout": 3,
+   "race": "Bêtes Abyssales",
+   "avant": "Effondrement des Cavernes Fumantes",
+   "d": "S",
+   "nom": "Effondrement de Caverne",
+   "clan": null
+  },
+  {
+   "id": 3307,
+   "type": "A",
+   "cout": 3,
+   "race": "Bêtes Abyssales",
+   "avant": "Flairage des Charniers Profonds",
+   "d": "S",
+   "nom": "Flairage du Charnier",
+   "clan": null
+  },
+  {
+   "id": 3336,
+   "type": "A",
+   "cout": 3,
+   "race": "Bêtes Abyssales",
+   "avant": "Mue des Entrailles Fendues",
+   "d": "S",
+   "nom": "Mue Sanglante",
+   "clan": null
+  },
+  {
+   "id": 394,
+   "type": "A",
+   "cout": 3,
+   "race": "Démons",
+   "avant": "Nuée de diablotins",
+   "d": "G",
+   "nom": "Nuée de diablotins",
+   "clan": null
+  },
+  {
+   "id": 597,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Offrande Impie",
+   "d": "G",
+   "nom": "Offrande Impie",
+   "clan": null
+  },
+  {
+   "id": 3337,
+   "type": "A",
+   "cout": 3,
+   "race": "Bêtes Abyssales",
+   "avant": "Reflux des Hordes Vomies",
+   "d": "S",
+   "nom": "Reflux de la Horde",
+   "clan": null
+  },
+  {
+   "id": 3311,
+   "type": "A",
+   "cout": 3,
+   "race": "Bêtes Abyssales",
+   "avant": "Rugissement des Cryptes Closes",
+   "d": "C",
+   "nom": "Rugissement Redabyss",
+   "clan": "Redabyss"
+  },
+  {
+   "id": 397,
+   "type": "A",
+   "cout": 4,
+   "race": "Démons",
+   "avant": "Dîme de sang",
+   "d": "G",
+   "nom": "Dîme de sang",
+   "clan": null
+  },
+  {
+   "id": 3333,
+   "type": "A",
+   "cout": 4,
+   "race": "Démons",
+   "avant": "Fouille des Coffres Fondus",
+   "d": "S",
+   "nom": "Fouille des Coffres",
+   "clan": null
+  },
+  {
+   "id": 604,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Pacte avec les Abysses",
+   "d": "G",
+   "nom": "Pacte avec les Abysses",
+   "clan": null
+  },
+  {
+   "id": 3344,
+   "type": "A",
+   "cout": 4,
+   "race": "Rejetons du Néant",
+   "avant": "Remous des Marées Rappelées",
+   "d": "S",
+   "nom": "Remous du Néant",
+   "clan": null
+  },
+  {
+   "id": 403,
+   "type": "A",
+   "cout": 4,
+   "race": "Démons",
+   "avant": "Tribut de Sang",
+   "d": "G",
+   "nom": "Tribut de Sang",
+   "clan": null
+  },
+  {
+   "id": 398,
+   "type": "A",
+   "cout": 5,
+   "race": "Démons",
+   "avant": "Curée Infernale",
+   "d": "G",
+   "nom": "Curée Infernale",
+   "clan": null
+  },
+  {
+   "id": 3334,
+   "type": "A",
+   "cout": 5,
+   "race": "Bêtes Abyssales",
+   "avant": "Hécatombe des Gorges Lavées",
+   "d": "S",
+   "nom": "Hécatombe Bestiale",
+   "clan": null
+  },
+  {
+   "id": 35,
+   "type": "A",
+   "cout": 5,
+   "race": "Démons",
+   "avant": "Invocation Démonique supérieure",
+   "d": "S",
+   "nom": "Grande Invocation Démoniaque",
+   "clan": null
+  },
+  {
+   "id": 3325,
+   "type": "A",
+   "cout": 6,
+   "race": "Rejetons du Néant",
+   "avant": "Dîme des Ombres Absentes",
+   "d": "S",
+   "nom": "Dîme des Ombres",
+   "clan": null
+  },
+  {
+   "id": 3582,
+   "type": "A",
+   "cout": 6,
+   "race": "Démons",
+   "avant": "Garde des sceaux voilés",
+   "d": "S",
+   "nom": "Protection des Sceaux",
+   "clan": null
+  },
+  {
+   "id": 3331,
+   "type": "A",
+   "cout": 6,
+   "race": "Rejetons du Néant",
+   "avant": "Rapt des Gorges Voilées",
+   "d": "S",
+   "nom": "Rapt Nocturne",
+   "clan": null
+  },
+  {
+   "id": 3354,
+   "type": "A",
+   "cout": 7,
+   "race": "Rejetons du Néant",
+   "avant": "Levée des Ventres Offerts",
+   "d": "S",
+   "nom": "Levée en Masse",
+   "clan": null
+  },
+  {
+   "id": 3308,
+   "type": "A",
+   "cout": 7,
+   "race": "Démons",
+   "avant": "Marche des Hérauts Cendrés",
+   "d": "C",
+   "nom": "Marche Ashcrown",
+   "clan": "Ashcrown"
+  },
+  {
+   "id": 3347,
+   "type": "A",
+   "cout": 7,
+   "race": "Bêtes Abyssales",
+   "avant": "Ruée des Mâchoires Repues",
+   "d": "S",
+   "nom": "Ruée Vorace",
+   "clan": null
+  },
+  {
+   "id": 3580,
+   "type": "A",
+   "cout": 8,
+   "race": "Démons",
+   "avant": "Revue des élus",
+   "d": "G",
+   "nom": "Revue des élus",
+   "clan": null
+  },
+  {
+   "id": 3579,
+   "type": "A",
+   "cout": 8,
+   "race": "Bêtes Abyssales",
+   "avant": "Veillée du souffle expiatoire",
+   "d": "S",
+   "nom": "Veillée Expiatoire",
+   "clan": null
+  },
+  {
+   "id": 3581,
+   "type": "A",
+   "cout": 9,
+   "race": "Rejetons du Néant",
+   "avant": "Éclipse du Concile",
+   "d": "S",
+   "nom": "Éclipse Totale",
+   "clan": null
+  },
+  {
+   "id": 3356,
+   "type": "A",
+   "cout": 9,
+   "race": "Bêtes Abyssales",
+   "avant": "Mise bas des Voûtes Rougies",
+   "d": "S",
+   "nom": "Mise bas Monstrueuse",
+   "clan": null
+  },
+  {
+   "id": 612,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Pluie de Sang Noir",
+   "d": "G",
+   "nom": "Pluie de Sang Noir",
+   "clan": null
+  },
+  {
+   "id": 616,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "Apocalypse du Chaos",
+   "d": "G",
+   "nom": "Apocalypse du Chaos",
+   "clan": null
+  },
+  {
+   "id": 3324,
+   "type": "A",
+   "cout": 10,
+   "race": "Démons",
+   "avant": "Averse des Fournaises Closes",
+   "d": "S",
+   "nom": "Averse de Feu",
+   "clan": null
+  },
+  {
+   "id": 3345,
+   "type": "A",
+   "cout": 10,
+   "race": "Démons",
+   "avant": "Cataracte des Cendres Promises",
+   "d": "S",
+   "nom": "Cataracte de Cendres",
+   "clan": null
+  }
+ ],
+ "illustrations": 4
+}

@@ -1,0 +1,1130 @@
+{
+ "faction": "Les Inventeurs du Sous-Monde",
+ "alliance": "Nains",
+ "clans": [
+  {
+   "nom": "Tickwell",
+   "couleur": "Les horlogers : cadrans, cadence des ateliers et grands automates à mouvement d'horlogerie"
+  },
+  {
+   "nom": "Pendlewick",
+   "couleur": "Les lampistes et chimistes : mèches, vapeurs, brumes, réactifs et plantes luminescentes"
+  },
+  {
+   "nom": "Brasscompass",
+   "couleur": "Les explorateurs du sous-sol : éclaireurs, arpenteurs, prospecteurs et engins de forage"
+  },
+  {
+   "nom": "Steamwright",
+   "couleur": "Les gens de la vapeur : chaudières, réacteurs, graisseurs et lourds prototypes"
+  },
+  {
+   "nom": "Finetooth",
+   "couleur": "Les petites mains du rouage : ajusteurs, monteurs, bricoleurs et récupérateurs"
+  },
+  {
+   "nom": "Silverspanner",
+   "couleur": "Les bâtisseurs et patrons d'atelier : riveteurs, contremaîtres, architectes et régisseurs"
+  },
+  {
+   "nom": "Quillgear",
+   "couleur": "Les gens de plume : commis, greffiers, archivistes, brevets, plans et catalogues"
+  },
+  {
+   "nom": "Copperwick",
+   "couleur": "Les électriciens : voltomanciens, bobines, moteurs et créatures sous tension"
+  },
+  {
+   "nom": "Lenswright",
+   "couleur": "Les opticiens et tireurs : lentilles de visée, artillerie et machines de tir"
+  },
+  {
+   "nom": "Leverly",
+   "couleur": "La troupe mécanisée : soldats, pilotes, sentinelles et forteresses mobiles à leviers"
+  }
+ ],
+ "cartes": [
+  {
+   "id": 890,
+   "type": "U",
+   "cout": 1,
+   "race": "Gnomes",
+   "avant": "Apprenti Voltomancien",
+   "d": "G",
+   "nom": "Apprenti Voltomancien",
+   "clan": "Copperwick"
+  },
+  {
+   "id": 893,
+   "type": "U",
+   "cout": 1,
+   "race": "Gnomes",
+   "avant": "Commis aux Petits Brevets",
+   "d": "C",
+   "nom": "Commis Quillgear",
+   "clan": "Quillgear"
+  },
+  {
+   "id": 891,
+   "type": "U",
+   "cout": 1,
+   "race": "Gnomes",
+   "avant": "Éclaireuse des Conduits",
+   "d": "C",
+   "nom": "Éclaireuse Brasscompass",
+   "clan": "Brasscompass"
+  },
+  {
+   "id": 618,
+   "type": "U",
+   "cout": 1,
+   "race": "Gnomes",
+   "avant": "Géomètre des Galeries",
+   "d": "C",
+   "nom": "Géomètre Brasscompass",
+   "clan": "Brasscompass"
+  },
+  {
+   "id": 889,
+   "type": "U",
+   "cout": 1,
+   "race": "Gnomes",
+   "avant": "Graisseur des Petits Pistons",
+   "d": "C",
+   "nom": "Graisseur Steamwright",
+   "clan": "Steamwright"
+  },
+  {
+   "id": 892,
+   "type": "U",
+   "cout": 1,
+   "race": "Machines",
+   "avant": "Luciole Mécanique",
+   "d": "G",
+   "nom": "Luciole Mécanique",
+   "clan": "Pendlewick"
+  },
+  {
+   "id": 3381,
+   "type": "U",
+   "cout": 1,
+   "race": "Gnomes",
+   "avant": "Piégeur des brumes",
+   "d": "G",
+   "nom": "Piégeur des brumes",
+   "clan": "Pendlewick"
+  },
+  {
+   "id": 888,
+   "type": "U",
+   "cout": 1,
+   "race": "Gnomes",
+   "avant": "Ramasseuse de Rouages",
+   "d": "G",
+   "nom": "Ramasseuse de Rouages",
+   "clan": "Finetooth"
+  },
+  {
+   "id": 894,
+   "type": "U",
+   "cout": 2,
+   "race": "Gnomes",
+   "avant": "Ajusteuse aux Trois Clefs",
+   "d": "C",
+   "nom": "Ajusteuse Finetooth",
+   "clan": "Finetooth"
+  },
+  {
+   "id": 617,
+   "type": "U",
+   "cout": 2,
+   "race": "Gnomes",
+   "avant": "Apprentie Riveteuse",
+   "d": "G",
+   "nom": "Apprentie Riveteuse",
+   "clan": "Silverspanner"
+  },
+  {
+   "id": 904,
+   "type": "U",
+   "cout": 2,
+   "race": "Gnomes",
+   "avant": "Chimiste du Double Mélange",
+   "d": "C",
+   "nom": "Chimiste Pendlewick",
+   "clan": "Pendlewick"
+  },
+  {
+   "id": 898,
+   "type": "U",
+   "cout": 2,
+   "race": "Gnomes",
+   "avant": "Distillateur de Vapeurs Vertes",
+   "d": "C",
+   "nom": "Distillateur Pendlewick",
+   "clan": "Pendlewick"
+  },
+  {
+   "id": 3385,
+   "type": "U",
+   "cout": 2,
+   "race": "Gnomes",
+   "avant": "Gardienne du cadran",
+   "d": "G",
+   "nom": "Gardienne du cadran",
+   "clan": "Tickwell"
+  },
+  {
+   "id": 899,
+   "type": "U",
+   "cout": 2,
+   "race": "Gnomes",
+   "avant": "Greffière des Plans Neufs",
+   "d": "C",
+   "nom": "Greffière Quillgear",
+   "clan": "Quillgear"
+  },
+  {
+   "id": 3384,
+   "type": "U",
+   "cout": 2,
+   "race": "Gnomes",
+   "avant": "Peloton de Heaumes Rivetés",
+   "d": "C",
+   "nom": "Peloton Leverly",
+   "clan": "Leverly"
+  },
+  {
+   "id": 895,
+   "type": "U",
+   "cout": 2,
+   "race": "Machines",
+   "avant": "Scarabée Bobineur",
+   "d": "G",
+   "nom": "Scarabée Bobineur",
+   "clan": "Copperwick"
+  },
+  {
+   "id": 897,
+   "type": "U",
+   "cout": 2,
+   "race": "Gnomes",
+   "avant": "Tireuse au Pistolet-Ressort",
+   "d": "C",
+   "nom": "Tireuse Lenswright",
+   "clan": "Lenswright"
+  },
+  {
+   "id": 903,
+   "type": "U",
+   "cout": 3,
+   "race": "Gnomes",
+   "avant": "Accordeur de Bobines Jumelles",
+   "d": "C",
+   "nom": "Accordeur Copperwick",
+   "clan": "Copperwick"
+  },
+  {
+   "id": 3383,
+   "type": "U",
+   "cout": 3,
+   "race": "Gnomes",
+   "avant": "Arpenteuse de puits",
+   "d": "G",
+   "nom": "Arpenteuse de puits",
+   "clan": "Brasscompass"
+  },
+  {
+   "id": 901,
+   "type": "U",
+   "cout": 3,
+   "race": "Gnomes",
+   "avant": "Contremaître des Micro-Ateliers",
+   "d": "C",
+   "nom": "Contremaître Silverspanner",
+   "clan": "Silverspanner"
+  },
+  {
+   "id": 905,
+   "type": "U",
+   "cout": 3,
+   "race": "Gnomes",
+   "avant": "Courrière du Grand Catalogue",
+   "d": "C",
+   "nom": "Courrière Quillgear",
+   "clan": "Quillgear"
+  },
+  {
+   "id": 3382,
+   "type": "U",
+   "cout": 3,
+   "race": "Gnomes",
+   "avant": "Escouade de récupérateurs",
+   "d": "G",
+   "nom": "Escouade de récupérateurs",
+   "clan": "Finetooth"
+  },
+  {
+   "id": 896,
+   "type": "U",
+   "cout": 3,
+   "race": "Gnomes",
+   "avant": "Monteurs en Tandem",
+   "d": "G",
+   "nom": "Monteurs en Tandem",
+   "clan": "Finetooth"
+  },
+  {
+   "id": 900,
+   "type": "U",
+   "cout": 3,
+   "race": "Gnomes",
+   "avant": "Pilote du Gyrocycle Éclair",
+   "d": "C",
+   "nom": "Pilote Leverly",
+   "clan": "Leverly"
+  },
+  {
+   "id": 902,
+   "type": "U",
+   "cout": 3,
+   "race": "Machines",
+   "avant": "Taupe-Foreuse, Modèle III",
+   "d": "S",
+   "nom": "Taupe-Foreuse",
+   "clan": "Brasscompass"
+  },
+  {
+   "id": 480,
+   "type": "U",
+   "cout": 4,
+   "race": "Machines",
+   "avant": "Baliste à Répétition",
+   "d": "G",
+   "nom": "Baliste à Répétition",
+   "clan": "Lenswright"
+  },
+  {
+   "id": 909,
+   "type": "U",
+   "cout": 4,
+   "race": "Gnomes",
+   "avant": "Canonnière de l’Araignée-Laiton",
+   "d": "C",
+   "nom": "Canonnière Lenswright",
+   "clan": "Lenswright"
+  },
+  {
+   "id": 911,
+   "type": "U",
+   "cout": 4,
+   "race": "Gnomes",
+   "avant": "Directeur de la Chaîne Nocturne",
+   "d": "C",
+   "nom": "Directeur Tickwell",
+   "clan": "Tickwell"
+  },
+  {
+   "id": 627,
+   "type": "U",
+   "cout": 4,
+   "race": "Machines",
+   "avant": "Foreuse de Siège Autonome",
+   "d": "S",
+   "nom": "Foreuse de Siège",
+   "clan": "Steamwright"
+  },
+  {
+   "id": 908,
+   "type": "U",
+   "cout": 4,
+   "race": "Gnomes",
+   "avant": "Inventrice du Moteur à Échos",
+   "d": "C",
+   "nom": "Inventrice Copperwick",
+   "clan": "Copperwick"
+  },
+  {
+   "id": 906,
+   "type": "U",
+   "cout": 4,
+   "race": "Gnomes",
+   "avant": "Maître Bricoleur des Quatre Étaux",
+   "d": "C",
+   "nom": "Maître-bricoleur Finetooth",
+   "clan": "Finetooth"
+  },
+  {
+   "id": 910,
+   "type": "U",
+   "cout": 4,
+   "race": "Gnomes",
+   "avant": "Prospectrice des Failles Turquoises",
+   "d": "C",
+   "nom": "Prospectrice Brasscompass",
+   "clan": "Brasscompass"
+  },
+  {
+   "id": 907,
+   "type": "U",
+   "cout": 4,
+   "race": "Machines",
+   "avant": "Sentinelle aux Quatre Bras",
+   "d": "S",
+   "nom": "Sentinelle Blindée",
+   "clan": "Leverly"
+  },
+  {
+   "id": 917,
+   "type": "U",
+   "cout": 5,
+   "race": "Gnomes",
+   "avant": "Botaniste des Jardins Luminescents",
+   "d": "C",
+   "nom": "Botaniste Pendlewick",
+   "clan": "Pendlewick"
+  },
+  {
+   "id": 914,
+   "type": "U",
+   "cout": 5,
+   "race": "Machines",
+   "avant": "Brise-Roche à Vapeur",
+   "d": "G",
+   "nom": "Brise-Roche à Vapeur",
+   "clan": "Steamwright"
+  },
+  {
+   "id": 912,
+   "type": "U",
+   "cout": 5,
+   "race": "Machines",
+   "avant": "Colosse à Gyroscope",
+   "d": "G",
+   "nom": "Colosse à Gyroscope",
+   "clan": "Tickwell"
+  },
+  {
+   "id": 916,
+   "type": "U",
+   "cout": 5,
+   "race": "Gnomes",
+   "avant": "Commandant de la Cohorte Mécanique",
+   "d": "C",
+   "nom": "Commandant Leverly",
+   "clan": "Leverly"
+  },
+  {
+   "id": 629,
+   "type": "U",
+   "cout": 5,
+   "race": "Golems",
+   "avant": "Golem en Surcharge",
+   "d": "G",
+   "nom": "Golem en Surcharge",
+   "clan": "Copperwick"
+  },
+  {
+   "id": 913,
+   "type": "U",
+   "cout": 5,
+   "race": "Gnomes",
+   "avant": "Grande Archiviste des Brevets",
+   "d": "C",
+   "nom": "Archiviste Quillgear",
+   "clan": "Quillgear"
+  },
+  {
+   "id": 915,
+   "type": "U",
+   "cout": 5,
+   "race": "Gnomes",
+   "avant": "Maîtresse du Réacteur Instable",
+   "d": "C",
+   "nom": "Ingénieure Steamwright",
+   "clan": "Steamwright"
+  },
+  {
+   "id": 951,
+   "type": "U",
+   "cout": 5,
+   "race": "Machines",
+   "avant": "Prototype Mammouth",
+   "d": "G",
+   "nom": "Prototype Mammouth",
+   "clan": "Steamwright"
+  },
+  {
+   "id": 958,
+   "type": "U",
+   "cout": 6,
+   "race": "Machines",
+   "avant": "Activation du Prototype Oméga",
+   "d": "S",
+   "nom": "Prototype Oméga",
+   "clan": "Steamwright"
+  },
+  {
+   "id": 920,
+   "type": "U",
+   "cout": 6,
+   "race": "Gnomes",
+   "avant": "Architecte des Mille Plans",
+   "d": "C",
+   "nom": "Architecte Silverspanner",
+   "clan": "Silverspanner"
+  },
+  {
+   "id": 919,
+   "type": "U",
+   "cout": 6,
+   "race": "Machines",
+   "avant": "Dragon Mécanique Céruléen",
+   "d": "S",
+   "nom": "Dragon Mécanique",
+   "clan": "Lenswright"
+  },
+  {
+   "id": 922,
+   "type": "U",
+   "cout": 6,
+   "race": "Gnomes",
+   "avant": "Matriarche des Ateliers Unifiés",
+   "d": "C",
+   "nom": "Matriarche Silverspanner",
+   "clan": "Silverspanner"
+  },
+  {
+   "id": 921,
+   "type": "U",
+   "cout": 6,
+   "race": "Machines",
+   "avant": "Méga-Foreuse du Premier Filon",
+   "d": "S",
+   "nom": "Méga-Foreuse",
+   "clan": "Brasscompass"
+  },
+  {
+   "id": 923,
+   "type": "U",
+   "cout": 6,
+   "race": "Gnomes",
+   "avant": "Professeur Omniboulon, Grand Inventeur",
+   "d": "C",
+   "nom": "Professeur Lenswright",
+   "clan": "Lenswright"
+  },
+  {
+   "id": 918,
+   "type": "U",
+   "cout": 6,
+   "race": "Machines",
+   "avant": "Titan-Horloge du Grand Noyau",
+   "d": "S",
+   "nom": "Titan-Horloge",
+   "clan": "Tickwell"
+  },
+  {
+   "id": 2678,
+   "type": "U",
+   "cout": 7,
+   "race": "Machines",
+   "avant": "Crabe-Forteresse Mk IV",
+   "d": "S",
+   "nom": "Crabe-Forteresse",
+   "clan": "Leverly"
+  },
+  {
+   "id": 2679,
+   "type": "U",
+   "cout": 7,
+   "race": "Gnomes",
+   "avant": "Inventrice des Plans Impossibles",
+   "d": "C",
+   "nom": "Inventrice Quillgear",
+   "clan": "Quillgear",
+   "avant_illustration": "Doyenne Quillgear"
+  },
+  {
+   "id": 3380,
+   "type": "U",
+   "cout": 7,
+   "race": "Gnomes",
+   "avant": "Juge des Salves",
+   "d": "S",
+   "nom": "Juge de Tir",
+   "clan": "Lenswright"
+  },
+  {
+   "id": 2677,
+   "type": "U",
+   "cout": 7,
+   "race": "Gnomes",
+   "avant": "Maître Horloger du Noyau",
+   "d": "C",
+   "nom": "Maître Horloger Tickwell",
+   "clan": "Tickwell"
+  },
+  {
+   "id": 2682,
+   "type": "U",
+   "cout": 8,
+   "race": "Machines",
+   "avant": "Canonnière Gyrostatique",
+   "d": "S",
+   "nom": "Canonnière Volante",
+   "clan": "Lenswright"
+  },
+  {
+   "id": 2684,
+   "type": "U",
+   "cout": 8,
+   "race": "Machines",
+   "avant": "Gardien du Réacteur Bleu",
+   "d": "S",
+   "nom": "Gardien du Réacteur",
+   "clan": "Steamwright"
+  },
+  {
+   "id": 2683,
+   "type": "U",
+   "cout": 8,
+   "race": "Gnomes",
+   "avant": "Régisseur des Ateliers Infinis",
+   "d": "C",
+   "nom": "Régisseur Silverspanner",
+   "clan": "Silverspanner"
+  },
+  {
+   "id": 2687,
+   "type": "U",
+   "cout": 9,
+   "race": "Gnomes",
+   "avant": "Grand Constructeur de la Cité-Basse",
+   "d": "S",
+   "nom": "Grand Constructeur",
+   "clan": "Silverspanner"
+  },
+  {
+   "id": 2688,
+   "type": "U",
+   "cout": 9,
+   "race": "Machines",
+   "avant": "Léviathan Perce-Caverne",
+   "d": "G",
+   "nom": "Léviathan Perce-Caverne",
+   "clan": "Brasscompass"
+  },
+  {
+   "id": 2689,
+   "type": "U",
+   "cout": 9,
+   "race": "Gnomes",
+   "avant": "Maîtresse du Catalogue Perpétuel",
+   "d": "S",
+   "nom": "Maîtresse du Catalogue",
+   "clan": "Quillgear"
+  },
+  {
+   "id": 2693,
+   "type": "U",
+   "cout": 10,
+   "race": "Gnomes",
+   "avant": "Archigénie Turlin Vireboulon",
+   "d": "C",
+   "nom": "Archigénie Copperwick",
+   "clan": "Copperwick"
+  },
+  {
+   "id": 2694,
+   "type": "U",
+   "cout": 10,
+   "race": "Machines",
+   "avant": "Cité-Marcheuse de Cuivre",
+   "d": "S",
+   "nom": "Cité-Marcheuse",
+   "clan": "Leverly"
+  },
+  {
+   "id": 2692,
+   "type": "U",
+   "cout": 10,
+   "race": "Machines",
+   "avant": "Grand Automate des Mille Engrenages",
+   "d": "S",
+   "nom": "Grand Automate",
+   "clan": "Tickwell"
+  },
+  {
+   "id": 927,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Capsule de Déploiement",
+   "d": "G",
+   "nom": "Capsule de Déploiement",
+   "clan": null
+  },
+  {
+   "id": 926,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Court-Circuit de Poche",
+   "d": "S",
+   "nom": "Court-Circuit",
+   "clan": null
+  },
+  {
+   "id": 924,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Croquis sur le Vif",
+   "d": "G",
+   "nom": "Croquis sur le Vif",
+   "clan": null
+  },
+  {
+   "id": 928,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Dépôt de Brevet Express",
+   "d": "S",
+   "nom": "Brevet Express",
+   "clan": null
+  },
+  {
+   "id": 929,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Récupération de Comptoir",
+   "d": "S",
+   "nom": "Récupération de Ferraille",
+   "clan": null
+  },
+  {
+   "id": 619,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Réparation de Fortune",
+   "d": "G",
+   "nom": "Réparation de Fortune",
+   "clan": null
+  },
+  {
+   "id": 925,
+   "type": "A",
+   "cout": 1,
+   "race": null,
+   "avant": "Vis de Sécurité",
+   "d": "G",
+   "nom": "Vis de Sécurité",
+   "clan": null
+  },
+  {
+   "id": 934,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Cage de Polarité",
+   "d": "S",
+   "nom": "Cage Aimantée",
+   "clan": null
+  },
+  {
+   "id": 930,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Calibrage à Trois Tours",
+   "d": "C",
+   "nom": "Calibrage Lenswright",
+   "clan": "Lenswright"
+  },
+  {
+   "id": 933,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Commande de Pièces Détachées",
+   "d": "S",
+   "nom": "Commande de Pièces",
+   "clan": null
+  },
+  {
+   "id": 935,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Ordre d’Assemblage",
+   "d": "G",
+   "nom": "Ordre d’Assemblage",
+   "clan": null
+  },
+  {
+   "id": 932,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Réactif à Double Phase",
+   "d": "C",
+   "nom": "Réactif Pendlewick",
+   "clan": "Pendlewick"
+  },
+  {
+   "id": 931,
+   "type": "A",
+   "cout": 2,
+   "race": null,
+   "avant": "Retour par Tube Pneumatique",
+   "d": "S",
+   "nom": "Retour Pneumatique",
+   "clan": null
+  },
+  {
+   "id": 937,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Atelier Déployable",
+   "d": "G",
+   "nom": "Atelier Déployable",
+   "clan": null
+  },
+  {
+   "id": 940,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Brouillard de Spores Conductrices",
+   "d": "S",
+   "nom": "Nuage de Spores",
+   "clan": null
+  },
+  {
+   "id": 621,
+   "type": "A",
+   "cout": 3,
+   "race": "Machines",
+   "avant": "Détonateur Instable",
+   "d": "G",
+   "nom": "Détonateur Instable",
+   "clan": null
+  },
+  {
+   "id": 936,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Prototype Hors Normes",
+   "d": "G",
+   "nom": "Prototype Hors Normes",
+   "clan": null
+  },
+  {
+   "id": 941,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Reconfiguration Express",
+   "d": "G",
+   "nom": "Reconfiguration Express",
+   "clan": null
+  },
+  {
+   "id": 939,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Révision des Plans Directeurs",
+   "d": "S",
+   "nom": "Révision des Plans",
+   "clan": null
+  },
+  {
+   "id": 938,
+   "type": "A",
+   "cout": 3,
+   "race": null,
+   "avant": "Tir à Ricochets Magnétiques",
+   "d": "S",
+   "nom": "Tir à Ricochet",
+   "clan": null
+  },
+  {
+   "id": 624,
+   "type": "A",
+   "cout": 4,
+   "race": "Machines",
+   "avant": "Chaîne d’Assemblage",
+   "d": "G",
+   "nom": "Chaîne d’Assemblage",
+   "clan": null
+  },
+  {
+   "id": 942,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Chaîne d’Assemblage Accélérée",
+   "d": "C",
+   "nom": "Cadence Tickwell",
+   "clan": "Tickwell"
+  },
+  {
+   "id": 946,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Copie Certifiée Conforme",
+   "d": "S",
+   "nom": "Copie Conforme",
+   "clan": null
+  },
+  {
+   "id": 947,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Démonstration Statistiquement Sûre",
+   "d": "S",
+   "nom": "Démonstration Publique",
+   "clan": null
+  },
+  {
+   "id": 945,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Dôme Gyromagnétique",
+   "d": "S",
+   "nom": "Dôme Magnétique",
+   "clan": null
+  },
+  {
+   "id": 944,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Maintenance de Secteur",
+   "d": "S",
+   "nom": "Maintenance Générale",
+   "clan": null
+  },
+  {
+   "id": 943,
+   "type": "A",
+   "cout": 4,
+   "race": null,
+   "avant": "Pluie de Rivets Incandescents",
+   "d": "S",
+   "nom": "Pluie de Rivets",
+   "clan": null
+  },
+  {
+   "id": 628,
+   "type": "A",
+   "cout": 5,
+   "race": "Machines",
+   "avant": "Activation du Protocole Titan",
+   "d": "S",
+   "nom": "Protocole Titan",
+   "clan": null
+  },
+  {
+   "id": 953,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Conversion des Châssis",
+   "d": "G",
+   "nom": "Conversion des Châssis",
+   "clan": null
+  },
+  {
+   "id": 952,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Inspection du Grand Catalogue",
+   "d": "S",
+   "nom": "Inspection du Catalogue",
+   "clan": null
+  },
+  {
+   "id": 949,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Manufacture en Série",
+   "d": "G",
+   "nom": "Manufacture en Série",
+   "clan": null
+  },
+  {
+   "id": 950,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Réacteur de Secours",
+   "d": "G",
+   "nom": "Réacteur de Secours",
+   "clan": null
+  },
+  {
+   "id": 948,
+   "type": "A",
+   "cout": 5,
+   "race": null,
+   "avant": "Tempête de Condensateurs",
+   "d": "S",
+   "nom": "Décharge en Chaîne",
+   "clan": null
+  },
+  {
+   "id": 956,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Cataclysme Galvanique",
+   "d": "G",
+   "nom": "Cataclysme Galvanique",
+   "clan": null
+  },
+  {
+   "id": 959,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Consensus des Mille Ateliers",
+   "d": "S",
+   "nom": "Vote des Ateliers",
+   "clan": null
+  },
+  {
+   "id": 955,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Grand Brevet Universel",
+   "d": "C",
+   "nom": "Grand Brevet Quillgear",
+   "clan": "Quillgear"
+  },
+  {
+   "id": 957,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Reconstruction Intégrale",
+   "d": "G",
+   "nom": "Reconstruction Intégrale",
+   "clan": null
+  },
+  {
+   "id": 954,
+   "type": "A",
+   "cout": 6,
+   "race": null,
+   "avant": "Réveil de la Cité des Automates",
+   "d": "S",
+   "nom": "Réveil des Automates",
+   "clan": null
+  },
+  {
+   "id": 2681,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Atelier de Secours",
+   "d": "G",
+   "nom": "Atelier de Secours",
+   "clan": null
+  },
+  {
+   "id": 3386,
+   "type": "A",
+   "cout": 7,
+   "race": "Gnomes",
+   "avant": "Résonance de démantèlement",
+   "d": "S",
+   "nom": "Onde de Démantèlement",
+   "clan": null
+  },
+  {
+   "id": 2680,
+   "type": "A",
+   "cout": 7,
+   "race": null,
+   "avant": "Surtension Coordonnée",
+   "d": "G",
+   "nom": "Surtension Coordonnée",
+   "clan": null
+  },
+  {
+   "id": 2685,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Réplication Industrielle",
+   "d": "G",
+   "nom": "Réplication Industrielle",
+   "clan": null
+  },
+  {
+   "id": 2686,
+   "type": "A",
+   "cout": 8,
+   "race": null,
+   "avant": "Tempête de Tesla Gnome",
+   "d": "C",
+   "nom": "Tempête Copperwick",
+   "clan": "Copperwick"
+  },
+  {
+   "id": 2690,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Démontage Total",
+   "d": "G",
+   "nom": "Démontage Total",
+   "clan": null
+  },
+  {
+   "id": 2691,
+   "type": "A",
+   "cout": 9,
+   "race": null,
+   "avant": "Transmission des Plans Maîtres",
+   "d": "S",
+   "nom": "Transmission des Plans",
+   "clan": null
+  },
+  {
+   "id": 2695,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "Le Grand Jour des Inventions",
+   "d": "S",
+   "nom": "Grand Jour des Inventions",
+   "clan": null
+  },
+  {
+   "id": 2696,
+   "type": "A",
+   "cout": 10,
+   "race": null,
+   "avant": "Révolution Mécanique",
+   "d": "G",
+   "nom": "Révolution Mécanique",
+   "clan": null
+  }
+ ],
+ "illustrations": 1
+}

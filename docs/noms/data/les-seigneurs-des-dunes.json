@@ -1,0 +1,850 @@
+{
+ "faction": "Les Seigneurs des Dunes",
+ "alliance": "RoyaumesDuSoleil",
+ "clans": [
+  {
+   "nom": "Amanar",
+   "couleur": "Les guides de la constellation : éclaireurs, cartographes, courriers, fauconniers et chasseurs de piste."
+  },
+  {
+   "nom": "Azalaï",
+   "couleur": "Les gens de la grande caravane du sel : marchands au long cours, convoyeurs et maîtres-caravaniers."
+  },
+  {
+   "nom": "Assouf",
+   "couleur": "Les solitaires du désert : exilés, vétérans déchus et mercenaires sans patrie."
+  },
+  {
+   "nom": "Aman",
+   "couleur": "Le peuple de l'eau et des oasis : puits, jarres, jaugeage et petits marchés."
+  },
+  {
+   "nom": "Ténéré",
+   "couleur": "Les pillards du grand vide : bandits, voleurs de caravanes et pilleurs de tombes."
+  },
+  {
+   "nom": "Itran",
+   "couleur": "La cour des étoiles : cheikhs, princes, hérauts, intendants et dévots."
+  },
+  {
+   "nom": "Imzad",
+   "couleur": "Les gardiens du chant et du deuil : pleureuses, fossoyeurs, doyens et confréries funéraires."
+  },
+  {
+   "nom": "Takouba",
+   "couleur": "La caste de l'épée : forgerons, fondeuses, lames et troupes de guerre."
+  },
+  {
+   "nom": "Tilelli",
+   "couleur": "Les insoumis de l'ombre : contrebandiers, receleurs, coupe-bourses et combattants invisibles."
+  },
+  {
+   "nom": "Adrar",
+   "couleur": "Les maîtres de la montagne aux coffres : banquiers, trésoriers, péagers et leurs frondeurs."
+  }
+ ],
+ "cartes": [
+  {
+   "id": 3479,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Éclaireur des Puits Clairs",
+   "d": "C",
+   "nom": "Éclaireur Amanar",
+   "clan": "Amanar"
+  },
+  {
+   "id": 380,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Epée du plus offrant",
+   "d": "S",
+   "nom": "Épée à louer",
+   "clan": "Takouba"
+  },
+  {
+   "id": 3490,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Frondeur des Toits Mouillés",
+   "d": "C",
+   "nom": "Frondeur Adrar",
+   "clan": "Adrar"
+  },
+  {
+   "id": 3486,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Héraut des Premières Ventes",
+   "d": "C",
+   "nom": "Héraut Itran",
+   "clan": "Itran"
+  },
+  {
+   "id": 3446,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Porteuse de la Jarre Scellée",
+   "d": "C",
+   "nom": "Porteuse Aman",
+   "clan": "Aman"
+  },
+  {
+   "id": 376,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Soldat exilé",
+   "d": "G",
+   "nom": "Soldat exilé",
+   "clan": "Assouf"
+  },
+  {
+   "id": 386,
+   "type": "U",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Vendeur d’épices",
+   "d": "G",
+   "nom": "Vendeur d’épices",
+   "clan": "Aman"
+  },
+  {
+   "id": 3444,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Apprenti Forgeron des Sables",
+   "d": "S",
+   "nom": "Apprenti Forgeron",
+   "clan": "Takouba"
+  },
+  {
+   "id": 3491,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Brocanteur des Dunes Mortes",
+   "d": "C",
+   "nom": "Brocanteur Aman",
+   "clan": "Aman"
+  },
+  {
+   "id": 3470,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Escouade des Mains Lestes",
+   "d": "C",
+   "nom": "Coupe-bourses Tilelli",
+   "clan": "Tilelli"
+  },
+  {
+   "id": 3494,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Fauconnier des Bourses Légères",
+   "d": "C",
+   "nom": "Fauconnier Amanar",
+   "clan": "Amanar"
+  },
+  {
+   "id": 3468,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Fondeuse des Sables Brisés",
+   "d": "C",
+   "nom": "Fondeuse Takouba",
+   "clan": "Takouba"
+  },
+  {
+   "id": 387,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Marchand des Mille Routes",
+   "d": "C",
+   "nom": "Marchand Azalaï",
+   "clan": "Azalaï"
+  },
+  {
+   "id": 381,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Mercenaire des Mille Dinars",
+   "d": "C",
+   "nom": "Mercenaire Assouf",
+   "clan": "Assouf"
+  },
+  {
+   "id": 3461,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Pleureuses du Marché Éteint",
+   "d": "C",
+   "nom": "Pleureuses Imzad",
+   "clan": "Imzad"
+  },
+  {
+   "id": 377,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Vétéran sans bannière",
+   "d": "G",
+   "nom": "Vétéran sans bannière",
+   "clan": "Assouf"
+  },
+  {
+   "id": 372,
+   "type": "U",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Voleur de Caravanes",
+   "d": "G",
+   "nom": "Voleur de Caravanes",
+   "clan": "Ténéré"
+  },
+  {
+   "id": 373,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Bandit du Ténéré",
+   "d": "C",
+   "nom": "Bandit Ténéré",
+   "clan": "Ténéré"
+  },
+  {
+   "id": 388,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Banquier du désert",
+   "d": "G",
+   "nom": "Banquier du désert",
+   "clan": "Adrar"
+  },
+  {
+   "id": 3451,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Contrebandière des Cryptes",
+   "d": "C",
+   "nom": "Contrebandière Tilelli",
+   "clan": "Tilelli"
+  },
+  {
+   "id": 378,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Dernier Légionnaire",
+   "d": "G",
+   "nom": "Dernier Légionnaire",
+   "clan": "Assouf"
+  },
+  {
+   "id": 3465,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Intendant des Coffres Voilés",
+   "d": "C",
+   "nom": "Intendant Itran",
+   "clan": "Itran"
+  },
+  {
+   "id": 382,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Prince des caravanes",
+   "d": "G",
+   "nom": "Prince des caravanes",
+   "clan": "Azalaï"
+  },
+  {
+   "id": 3441,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Receleur des Caravanes Noyées",
+   "d": "C",
+   "nom": "Receleur Tilelli",
+   "clan": "Tilelli"
+  },
+  {
+   "id": 3445,
+   "type": "U",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Voileurs des Nuits Sablées",
+   "d": "C",
+   "nom": "Rôdeurs Tilelli",
+   "clan": "Tilelli"
+  },
+  {
+   "id": 379,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Capitaine des exilés",
+   "d": "G",
+   "nom": "Capitaine des exilés",
+   "clan": "Assouf"
+  },
+  {
+   "id": 3453,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Cartographe du Relais Ensablé",
+   "d": "C",
+   "nom": "Cartographe Amanar",
+   "clan": "Amanar"
+  },
+  {
+   "id": 389,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Maître des contrats",
+   "d": "G",
+   "nom": "Maître des contrats",
+   "clan": "Adrar"
+  },
+  {
+   "id": 374,
+   "type": "U",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Pilleur de tombes",
+   "d": "G",
+   "nom": "Pilleur de tombes",
+   "clan": "Ténéré"
+  },
+  {
+   "id": 3442,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Chasseurs de la Piste Close",
+   "d": "C",
+   "nom": "Chasseurs Amanar",
+   "clan": "Amanar"
+  },
+  {
+   "id": 375,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Chefs des pillards",
+   "d": "G",
+   "nom": "Chefs des pillards",
+   "clan": "Ténéré"
+  },
+  {
+   "id": 3471,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Convoi des Trois Étals",
+   "d": "C",
+   "nom": "Convoi Azalaï",
+   "clan": "Azalaï"
+  },
+  {
+   "id": 3452,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Courrière des Pistes Nocturnes",
+   "d": "C",
+   "nom": "Courrière Amanar",
+   "clan": "Amanar"
+  },
+  {
+   "id": 3469,
+   "type": "U",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Rabatteuses des Puits Taris",
+   "d": "C",
+   "nom": "Rabatteuses Aman",
+   "clan": "Aman"
+  },
+  {
+   "id": 3493,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Brigade des Coffres Éventrés",
+   "d": "C",
+   "nom": "Brigade Ténéré",
+   "clan": "Ténéré"
+  },
+  {
+   "id": 3458,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Cortège des Prières du Soir",
+   "d": "C",
+   "nom": "Cortège Itran",
+   "clan": "Itran"
+  },
+  {
+   "id": 3443,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Jaugeuse des Dunes Pourpres",
+   "d": "C",
+   "nom": "Jaugeuse Aman",
+   "clan": "Aman"
+  },
+  {
+   "id": 3459,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Maître des Ballots Rapiécés",
+   "d": "C",
+   "nom": "Maître-caravanier Azalaï",
+   "clan": "Azalaï"
+  },
+  {
+   "id": 390,
+   "type": "U",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Prince héritier du désert",
+   "d": "C",
+   "nom": "Prince héritier Itran",
+   "clan": "Itran"
+  },
+  {
+   "id": 3488,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Fossoyeurs des Dunes Closes",
+   "d": "C",
+   "nom": "Fossoyeurs Imzad",
+   "clan": "Imzad"
+  },
+  {
+   "id": 3462,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Fratrie des Cendres Voilées",
+   "d": "C",
+   "nom": "Fratrie Imzad",
+   "clan": "Imzad"
+  },
+  {
+   "id": 3448,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Ost des Sables Rompus",
+   "d": "C",
+   "nom": "Ost Takouba",
+   "clan": "Takouba"
+  },
+  {
+   "id": 3487,
+   "type": "U",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Veuf des Dunes Endeuillées",
+   "d": "C",
+   "nom": "Veuf Imzad",
+   "clan": "Imzad",
+   "avant_illustration": "Doyen Imzad"
+  },
+  {
+   "id": 3463,
+   "type": "U",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Compteurs de la Caravane Pillée",
+   "d": "C",
+   "nom": "Maîtres-compteurs Adrar",
+   "clan": "Adrar"
+  },
+  {
+   "id": 3492,
+   "type": "U",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Légion des Lames Sans Ombre",
+   "d": "C",
+   "nom": "Légion Tilelli",
+   "clan": "Tilelli"
+  },
+  {
+   "id": 3447,
+   "type": "U",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Maréchale des Tempêtes Closes",
+   "d": "C",
+   "nom": "Maréchale Takouba",
+   "clan": "Takouba"
+  },
+  {
+   "id": 3439,
+   "type": "U",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Péager des Dunes d'Or",
+   "d": "C",
+   "nom": "Péager Adrar",
+   "clan": "Adrar"
+  },
+  {
+   "id": 3489,
+   "type": "U",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Caravane des Mille Ballots",
+   "d": "C",
+   "nom": "Caravane Azalaï",
+   "clan": "Azalaï"
+  },
+  {
+   "id": 3456,
+   "type": "U",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Trésorière des Sables Gardés",
+   "d": "C",
+   "nom": "Trésorière Adrar",
+   "clan": "Adrar"
+  },
+  {
+   "id": 3483,
+   "type": "U",
+   "cout": 10,
+   "race": "Humains",
+   "avant": "Cheikh des Sables Muets",
+   "d": "C",
+   "nom": "Cheikh Itran",
+   "clan": "Itran"
+  },
+  {
+   "id": 383,
+   "type": "A",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Attaque de caravane",
+   "d": "G",
+   "nom": "Attaque de caravane",
+   "clan": null
+  },
+  {
+   "id": 3460,
+   "type": "A",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Grêle des Toits de Cuivre",
+   "d": "S",
+   "nom": "Grêle de Cuivre",
+   "clan": null
+  },
+  {
+   "id": 3477,
+   "type": "A",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Mise en perce des Jarres Hâtives",
+   "d": "S",
+   "nom": "Mise en perce",
+   "clan": null
+  },
+  {
+   "id": 3472,
+   "type": "A",
+   "cout": 1,
+   "race": "Humains",
+   "avant": "Tri des Ballots Éventrés",
+   "d": "S",
+   "nom": "Tri du butin",
+   "clan": null
+  },
+  {
+   "id": 3495,
+   "type": "A",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Repli des Veilleurs Souterrains",
+   "d": "S",
+   "nom": "Repli souterrain",
+   "clan": null
+  },
+  {
+   "id": 3449,
+   "type": "A",
+   "cout": 2,
+   "race": "Humains",
+   "avant": "Sépulture des Mauvais Comptes",
+   "d": "S",
+   "nom": "Dette enterrée",
+   "clan": null
+  },
+  {
+   "id": 385,
+   "type": "A",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Impôt du désert",
+   "d": "G",
+   "nom": "Impôt du désert",
+   "clan": null
+  },
+  {
+   "id": 3457,
+   "type": "A",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Levée des Réserves Murées",
+   "d": "S",
+   "nom": "Levée des réserves",
+   "clan": null
+  },
+  {
+   "id": 3473,
+   "type": "A",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Ralliement des Vents de Sable",
+   "d": "C",
+   "nom": "Ralliement Amanar",
+   "clan": "Amanar"
+  },
+  {
+   "id": 391,
+   "type": "A",
+   "cout": 3,
+   "race": "Humains",
+   "avant": "Taxe de sang",
+   "d": "G",
+   "nom": "Taxe de sang",
+   "clan": null
+  },
+  {
+   "id": 3481,
+   "type": "A",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Alignement des Étoiles Caravanières",
+   "d": "S",
+   "nom": "Alignement des Étoiles",
+   "clan": null
+  },
+  {
+   "id": 3476,
+   "type": "A",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Averse des Poids Perdus",
+   "d": "S",
+   "nom": "Averse de pierres",
+   "clan": null
+  },
+  {
+   "id": 3496,
+   "type": "A",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Débauchage au Brasero",
+   "d": "S",
+   "nom": "Débauchage nocturne",
+   "clan": null
+  },
+  {
+   "id": 3464,
+   "type": "A",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Rafale des Comptes Soldés",
+   "d": "S",
+   "nom": "Rafale de sable",
+   "clan": null
+  },
+  {
+   "id": 3450,
+   "type": "A",
+   "cout": 4,
+   "race": "Humains",
+   "avant": "Veillée des Sables Muets",
+   "d": "C",
+   "nom": "Veillée Imzad",
+   "clan": "Imzad"
+  },
+  {
+   "id": 3480,
+   "type": "A",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Battue des Faucons Ralliés",
+   "d": "S",
+   "nom": "Battue aux faucons",
+   "clan": null
+  },
+  {
+   "id": 384,
+   "type": "A",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Colère du vizir",
+   "d": "G",
+   "nom": "Colère du vizir",
+   "clan": null
+  },
+  {
+   "id": 3484,
+   "type": "A",
+   "cout": 5,
+   "race": "Humains",
+   "avant": "Ruée des Mercenaires Embrumés",
+   "d": "S",
+   "nom": "Ruée des mercenaires",
+   "clan": null
+  },
+  {
+   "id": 3467,
+   "type": "A",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Lecture des Vents Marchands",
+   "d": "S",
+   "nom": "Lecture des vents",
+   "clan": null
+  },
+  {
+   "id": 3474,
+   "type": "A",
+   "cout": 6,
+   "race": "Humains",
+   "avant": "Onction des Cuves de Cuivre",
+   "d": "S",
+   "nom": "Onction sacrée",
+   "clan": null
+  },
+  {
+   "id": 3478,
+   "type": "A",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Éclaircie des Veuves Marchandes",
+   "d": "C",
+   "nom": "Trêve Azalaï",
+   "clan": "Azalaï"
+  },
+  {
+   "id": 3454,
+   "type": "A",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Grand Partage des Sables",
+   "d": "S",
+   "nom": "Grand Partage",
+   "clan": null
+  },
+  {
+   "id": 3438,
+   "type": "A",
+   "cout": 7,
+   "race": "Humains",
+   "avant": "Rite des Greniers Renversés",
+   "d": "S",
+   "nom": "Rite des Greniers",
+   "clan": null
+  },
+  {
+   "id": 3455,
+   "type": "A",
+   "cout": 8,
+   "race": "Humains",
+   "avant": "Razzia des Sables Rouges",
+   "d": "C",
+   "nom": "Razzia Ténéré",
+   "clan": "Ténéré"
+  },
+  {
+   "id": 3440,
+   "type": "A",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Pacte des Ombres Pesées",
+   "d": "S",
+   "nom": "Pacte des Ombres",
+   "clan": null
+  },
+  {
+   "id": 3485,
+   "type": "A",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Sillage des Présages Fanés",
+   "d": "S",
+   "nom": "Mauvais présage",
+   "clan": null
+  },
+  {
+   "id": 3497,
+   "type": "A",
+   "cout": 9,
+   "race": "Humains",
+   "avant": "Vente à la Criée du Zénith",
+   "d": "S",
+   "nom": "Vente à la criée",
+   "clan": null
+  },
+  {
+   "id": 3482,
+   "type": "A",
+   "cout": 10,
+   "race": "Humains",
+   "avant": "Éboulement des Greniers Hauts",
+   "d": "S",
+   "nom": "Éboulement rocheux",
+   "clan": null
+  },
+  {
+   "id": 3466,
+   "type": "A",
+   "cout": 10,
+   "race": "Humains",
+   "avant": "Édit des Poids Faussés",
+   "d": "C",
+   "nom": "Édit Itran",
+   "clan": "Itran"
+  },
+  {
+   "id": 3475,
+   "type": "A",
+   "cout": 10,
+   "race": "Humains",
+   "avant": "Effondrement du Puits Marchand",
+   "d": "S",
+   "nom": "Effondrement du puits",
+   "clan": null
+  }
+ ],
+ "illustrations": 1
+}
