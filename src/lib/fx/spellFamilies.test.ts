@@ -15,7 +15,7 @@ describe("familleDuSort", () => {
     expect(familleDuSort(sort({ name: "Projection de Lave", alliance: "Nains" }))).toBe("feu");
     expect(familleDuSort(sort({ name: "Morsure du Givre", alliance: "Elfes" }))).toBe("givre");
     expect(familleDuSort(sort({ name: "Tempête de Serres et de Crocs" }))).toBe("foudre");
-    expect(familleDuSort(sort({ name: "Lame Empoisonnée", alliance: "Elfes Noirs" }))).toBe("poison");
+    expect(familleDuSort(sort({ name: "Lame Empoisonnée", alliance: "LegionsDechues" }))).toBe("poison");
     expect(familleDuSort(sort({ name: "Déluge de Flèches", alliance: "EmpireDuMilieu" }))).toBe("acier");
     expect(familleDuSort(sort({ name: "Racines soudaines" }))).toBe("nature");
   });

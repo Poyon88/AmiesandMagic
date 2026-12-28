@@ -966,7 +966,7 @@ export const ALLIANCES: Record<string, {
       "Le Cénacle Nécromant": { likelyKeywords: { "Héritage du cimetière": 0.55, "Résurrection": 0.50, "Ombre du passé": 0.50, "Domination X": 0.40 } },
     },
   },
-  "Elfes Noirs": {
+  "LegionsDechues": {
     displayName: "Les Légions Déchues",
     color: "#4A0E4E", accent: "#9B59B6", emoji: "🔮", bg: "#150520", alignment: "maléfique",
     races: ["Elfes Corrompus", "Araignées Géantes", "Démons", "Rejetons du Néant", "Bêtes Abyssales", "Orcs", "Gobelins", "Trolls", "Wargs", "Humains"],

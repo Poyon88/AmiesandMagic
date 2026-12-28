@@ -191,7 +191,7 @@ export const ALLIANCE_FORMS_FR: Record<string, string> = {
   "Mercenaires": "des Mercenaires",
   "Universel": "du réservoir Universel",
   "Morts-Vivants": "de la Nécropole",
-  "Elfes Noirs": "des Légions Déchues",
+  "LegionsDechues": "des Légions Déchues",
 };
 
 export type RaceForm = keyof Inflected | "pl";

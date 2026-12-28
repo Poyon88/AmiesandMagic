@@ -16,7 +16,7 @@ const W: Poids = { ...POIDS_DEFAUT, anticipation: 2, prudence: 1, balayage: 0.7 
 
 it("pouvoir de héros (une unité de plus en main) avant l'Entrainement, puis l'unité renforcée", () => {
   const s = mkState();
-  const F = "Elfes Noirs";
+  const F = "LegionsDechues";
   const jumeau = mkCard({ id: 2276, name: "Jumeau", alliance: F, attack: 1, health: 1, mana_cost: 1, keywords: ["dedoublement"] as never,
     capabilities: [{ uid: "cw_0", targets: [], trigger: "on_play", abilityId: "dedoublement", effectKind: "immediate" }] as never });
   const ondee = mkCard({ id: 3296, name: "Ondée", alliance: F, card_type: "spell", mana_cost: 3,

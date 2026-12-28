@@ -1344,7 +1344,7 @@
         "displayName": "La Necropoli",
         "description": "Insaziabili e corrotti: resurrezione, drenaggio vitale e magia del cimitero."
       },
-      "Elfes Noirs": {
+      "LegionsDechues": {
         "displayName": "Le Legioni Cadute",
         "description": "Tutte le forze del Caos unite: orda organizzata, corte demoniaca, corrotti del veleno ed élite caduta."
       }
@@ -2232,7 +2232,7 @@
       "Mercenaires": "dei Mercenari",
       "Universel": "del bacino Universale",
       "Morts-Vivants": "della Necropoli",
-      "Elfes Noirs": "delle Legioni Cadute"
+      "LegionsDechues": "delle Legioni Cadute"
     },
     "markers": {
       "position": "al suo posto",
@@ -2527,7 +2527,7 @@
       "Élémentaires": {
         "tagline": "Gli elementi si risvegliano"
       },
-      "Elfes Noirs": {
+      "LegionsDechues": {
         "tagline": "Le ombre hanno un nome"
       },
       "Morts-Vivants": {

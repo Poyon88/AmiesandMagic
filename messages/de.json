@@ -1344,7 +1344,7 @@
         "displayName": "Die Nekropole",
         "description": "Unersättlich und verdorben: Auferstehung, Lebensraub und Friedhofsmagie."
       },
-      "Elfes Noirs": {
+      "LegionsDechues": {
         "displayName": "Die Gefallenen Legionen",
         "description": "Alle Mächte des Chaos vereint: geordnete Horde, dämonischer Hof, Giftverseuchte und gefallene Elite."
       }
@@ -2232,7 +2232,7 @@
       "Mercenaires": "der Söldner",
       "Universel": "des universellen Reservoirs",
       "Morts-Vivants": "der Nekropole",
-      "Elfes Noirs": "der Gefallenen Legionen"
+      "LegionsDechues": "der Gefallenen Legionen"
     },
     "markers": {
       "position": "an ihrem Platz",
@@ -2527,7 +2527,7 @@
       "Élémentaires": {
         "tagline": "Die Elemente erwachen"
       },
-      "Elfes Noirs": {
+      "LegionsDechues": {
         "tagline": "Die Schatten haben einen Namen"
       },
       "Morts-Vivants": {

@@ -1,5 +1,5 @@
 // Races « Rejetons du Néant » et « Bêtes Abyssales », ajoutées aux **Princes
-// des Abîmes** (alliance d'id `Elfes Noirs`, « Les Légions Déchues ») le
+// des Abîmes** (alliance d'id `LegionsDechues`, « Les Légions Déchues ») le
 // 2026-12-01. La faction passe de 1 à 3 races.
 //
 // Même arbitrage que les Yétis : la faction GARDE son corps 1.35/0.80 et les deux
@@ -17,7 +17,7 @@ import { RACE_FORMS_FR } from "@/lib/card-engine/race-forms";
 import { RACE_ABILITY_RULES } from "@/lib/card-engine/race-abilities";
 import { validateRace } from "./alliance-faction";
 
-const ALLIANCE = "Elfes Noirs";
+const ALLIANCE = "LegionsDechues";
 const FACTION = "Les Princes des Abîmes";
 const RACES = ["Rejetons du Néant", "Bêtes Abyssales"] as const;
 

@@ -24,7 +24,7 @@ const ALLIANCES_HERITEES: Record<string, string> = {
   elves: "Elfes",
   dwarves: "Nains",
   beastmen: "Hommes-Bêtes",
-  dark_elves: "Elfes Noirs",
+  dark_elves: "LegionsDechues",
   undead: "Morts-Vivants",
   elementals: "Élémentaires",
   Elementaires: "Élémentaires",
@@ -33,9 +33,9 @@ const ALLIANCES_HERITEES: Record<string, string> = {
   // Orcs Les Légions Déchues.
   Hobbits: "Elfes",
   halflings: "Elfes",
-  Orcs: "Elfes Noirs",
-  "Orcs et Gobelins": "Elfes Noirs",
-  orcs_goblins: "Elfes Noirs",
+  Orcs: "LegionsDechues",
+  "Orcs et Gobelins": "LegionsDechues",
+  orcs_goblins: "LegionsDechues",
 };
 
 /** Alliance canonique d'une ligne `heroes`, par son champ alliance puis sa race. */

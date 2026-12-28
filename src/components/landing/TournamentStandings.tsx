@@ -22,7 +22,7 @@ import { nombre } from "@/components/tournaments/RewardParts";
 /** Huit joueurs de démonstration, du 1er au 8e. */
 const JOUEURS: Array<{ pseudo: string; alliance: string }> = [
   { pseudo: "Sylvanor", alliance: "Elfes" },
-  { pseudo: "Nyx_Abyssale", alliance: "Elfes Noirs" },
+  { pseudo: "Nyx_Abyssale", alliance: "LegionsDechues" },
   { pseudo: "LameDeJade", alliance: "EmpireDuMilieu" },
   { pseudo: "Kragmar", alliance: "Nains" },
   { pseudo: "SoleilNoir", alliance: "RoyaumesDuSoleil" },

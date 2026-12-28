@@ -1344,7 +1344,7 @@
         "displayName": "亡靈死域",
         "description": "貪得無厭,墮落腐化:復活、汲取生命與墓地魔法。"
       },
-      "Elfes Noirs": {
+      "LegionsDechues": {
         "displayName": "墮落軍團",
         "description": "混沌勢力齊聚一堂:組織嚴密的獸群、惡魔宮廷、被毒液腐化者與墮落菁英。"
       }
@@ -2232,7 +2232,7 @@
       "Mercenaires": "傭兵",
       "Universel": "通用卡池的",
       "Morts-Vivants": "亡靈墓城",
-      "Elfes Noirs": "墮落軍團"
+      "LegionsDechues": "墮落軍團"
     },
     "markers": {
       "position": "原位",
@@ -2527,7 +2527,7 @@
       "Élémentaires": {
         "tagline": "元素甦醒"
       },
-      "Elfes Noirs": {
+      "LegionsDechues": {
         "tagline": "暗影自有其名"
       },
       "Morts-Vivants": {

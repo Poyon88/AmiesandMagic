@@ -24,8 +24,10 @@ describe("Adresses", () => {
     // être un choix, pas un effet de bord d'un renommage d'id.
     expect(Object.keys(ALLIANCES).map(allianceSlug)).toEqual([
       "elfes", "nains", "empire-du-milieu", "royaumes-du-soleil", "humains",
-      "hommes-betes", "elementaires", "mercenaires", "universel", "morts-vivants", "elfes-noirs",
+      "hommes-betes", "elementaires", "mercenaires", "universel", "morts-vivants", "legions-dechues",
     ]);
+    // « legions-dechues » remplace « elfes-noirs » depuis le 2026-12-28 (choix de
+    // Fab, avec l'id de l'alliance) ; l'ancienne adresse redirige (next.config.ts).
   });
 
   it("sont uniques — deux alliances ne peuvent pas partager une page", () => {

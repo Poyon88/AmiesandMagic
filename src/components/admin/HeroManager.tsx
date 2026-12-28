@@ -32,7 +32,7 @@ const RACE_LABELS: Record<Race, string> = {
   halflings: "Halflings",
   beastmen: "Hommes-bêtes",
   giants: "Géants",
-  dark_elves: "Elfes noirs",
+  dark_elves: "Elfes corrompus",
   orcs_goblins: "Orcs & Gobelins",
   undead: "Morts-vivants",
 };

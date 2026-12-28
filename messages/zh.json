@@ -1344,7 +1344,7 @@
         "displayName": "亡者之城",
         "description": "贪婪腐化：复活、生命汲取与墓园魔法。"
       },
-      "Elfes Noirs": {
+      "LegionsDechues": {
         "displayName": "堕落军团",
         "description": "混沌诸力合而为一：组织化的兽群、恶魔宫廷、毒化堕落者与堕落精英。"
       }
@@ -2232,7 +2232,7 @@
       "Mercenaires": "佣兵团",
       "Universel": "通用牌池的",
       "Morts-Vivants": "死城",
-      "Elfes Noirs": "堕落军团"
+      "LegionsDechues": "堕落军团"
     },
     "markers": {
       "position": "在其所在位置",
@@ -2527,7 +2527,7 @@
       "Élémentaires": {
         "tagline": "元素觉醒"
       },
-      "Elfes Noirs": {
+      "LegionsDechues": {
         "tagline": "暗影自有其名"
       },
       "Morts-Vivants": {

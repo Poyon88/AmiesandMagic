@@ -45,6 +45,8 @@ const IDS: Record<string, string> = {
   ["La Guilde des " + "Ingénieurs"]: "Les Inventeurs du Sous-Monde",
   // Race fondue dans « Humains » le 2026-12-28.
   ["Guerriers du " + "Chaos"]: "Humains",
+  // Identifiant d'alliance renommé le 2026-12-28.
+  ["Elfes " + "Noirs"]: "LegionsDechues",
 };
 
 function casse(modele: string, mot: string): string {

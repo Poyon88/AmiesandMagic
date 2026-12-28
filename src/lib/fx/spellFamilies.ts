@@ -75,7 +75,7 @@ const PAR_ALLIANCE: Record<string, FamilleSort> = {
   Humains: "acier",
   EmpireDuMilieu: "acier",
   "Morts-Vivants": "ombre",
-  "Elfes Noirs": "ombre",
+  "LegionsDechues": "ombre",
   RoyaumesDuSoleil: "sacre",
 };
 

@@ -1344,7 +1344,7 @@
         "displayName": "死都",
         "description": "飽くなき腐敗：復活、生命吸収、そして墓場の魔法。"
       },
-      "Elfes Noirs": {
+      "LegionsDechues": {
         "displayName": "堕ちた軍団",
         "description": "混沌のあらゆる力が結集：組織化された大群、悪魔の宮廷、毒に侵された者、そして堕落したエリート。"
       }
@@ -2232,7 +2232,7 @@
       "Mercenaires": "傭兵団",
       "Universel": "ユニバーサルのプール",
       "Morts-Vivants": "ネクロポリス",
-      "Elfes Noirs": "堕ちた軍団の"
+      "LegionsDechues": "堕ちた軍団の"
     },
     "markers": {
       "position": "その位置",
@@ -2527,7 +2527,7 @@
       "Élémentaires": {
         "tagline": "目覚める元素"
       },
-      "Elfes Noirs": {
+      "LegionsDechues": {
         "tagline": "影には名がある"
       },
       "Morts-Vivants": {

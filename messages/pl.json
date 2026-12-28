@@ -1344,7 +1344,7 @@
         "displayName": "Nekropolia",
         "description": "Nienasyceni i skażeni: wskrzeszanie, wysysanie życia i magia cmentarza."
       },
-      "Elfes Noirs": {
+      "LegionsDechues": {
         "displayName": "Upadłe Legiony",
         "description": "Wszystkie siły Chaosu w jedności: zorganizowana horda, demoniczny dwór, skażeni trucizną i upadła elita."
       }
@@ -2232,7 +2232,7 @@
       "Mercenaires": "Najemników",
       "Universel": "z puli uniwersalnej",
       "Morts-Vivants": "Nekropolii",
-      "Elfes Noirs": "Upadłych Legionów"
+      "LegionsDechues": "Upadłych Legionów"
     },
     "markers": {
       "position": "na swoim miejscu",
@@ -2527,7 +2527,7 @@
       "Élémentaires": {
         "tagline": "Żywioły się budzą"
       },
-      "Elfes Noirs": {
+      "LegionsDechues": {
         "tagline": "Cienie mają imię"
       },
       "Morts-Vivants": {

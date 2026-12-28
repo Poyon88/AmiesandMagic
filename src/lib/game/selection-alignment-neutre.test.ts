@@ -22,7 +22,7 @@ function commune(alliance: string, mana = 1): Card {
 }
 
 /** Alignements réels du registre : bon = Elfes/Nains, neutre = 5 alliances,
- *  maléfique = Morts-Vivants/Elfes Noirs. */
+ *  maléfique = Morts-Vivants/LegionsDechues. */
 const BON = "Nains";
 const AUTRE_BON = "Elfes";
 const NEUTRE = "Humains";

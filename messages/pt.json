@@ -1344,7 +1344,7 @@
         "displayName": "A Necrópole",
         "description": "Insaciáveis e corrompidos: ressurreição, dreno de vida e magia do cemitério."
       },
-      "Elfes Noirs": {
+      "LegionsDechues": {
         "displayName": "As Legiões Caídas",
         "description": "Todas as forças do Caos unidas: horda organizada, corte demoníaca, corrompidos pelo veneno e elite decaída."
       }
@@ -2232,7 +2232,7 @@
       "Mercenaires": "dos Mercenários",
       "Universel": "do reservatório Universal",
       "Morts-Vivants": "da Necrópole",
-      "Elfes Noirs": "das Legiões Caídas"
+      "LegionsDechues": "das Legiões Caídas"
     },
     "markers": {
       "position": "no seu lugar",
@@ -2527,7 +2527,7 @@
       "Élémentaires": {
         "tagline": "Os elementos despertam"
       },
-      "Elfes Noirs": {
+      "LegionsDechues": {
         "tagline": "As sombras têm um nome"
       },
       "Morts-Vivants": {

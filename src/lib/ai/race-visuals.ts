@@ -68,7 +68,7 @@ export const RACE_VISUALS: Record<string, string> = {
   "Vampires": "elegant vampire, pale skin, red eyes, fangs, nocturnal predator",
   "Lich": "skeletal undead sorcerer in ornate robes, glowing phylactery, crown of dark magic, necromantic aura",
   "Banshees": "wailing ghostly female spirit, flowing spectral hair, mouth open in eternal scream, translucent and terrifying",
-  // Elfes Noirs
+  // LegionsDechues
   "Elfes Corrompus": "dark elf with ashen/obsidian skin, white hair, cruel features, malevolent aura",
   "Araignées Géantes": "enormous spider with dark chitin, multiple glowing eyes, venomous dripping fangs, web-covered",
   "Démons": "demonic creature with horns, cloven hooves, infernal flames, corrupted and terrifying; only some demons bear bat-like wings",

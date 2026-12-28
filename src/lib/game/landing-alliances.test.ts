@@ -4,7 +4,7 @@
 // traduits. Elle a dérivé sans bruit : après la refonte, Le Pacte des Bois et
 // La Horde y accueillaient toujours les visiteurs — Hobbits et Orcs avaient
 // pourtant été absorbés — pendant que L'Empire du Milieu et Les Royaumes du
-// Soleil, ajoutés depuis, n'y figuraient pas. Le nom des Elfes Noirs y était
+// Soleil, ajoutés depuis, n'y figuraient pas. Le nom des LegionsDechues y était
 // resté « L'Engeance du Chaos », et la version anglaise affichait encore des
 // noms français.
 //
@@ -31,7 +31,7 @@ describe("Les alliances présentées", () => {
   it("sont exactement celles du jeu, Mercenaires excepté", () => {
     expect(PRESENTEES).toEqual([
       "Elfes", "Nains", "EmpireDuMilieu", "RoyaumesDuSoleil", "Humains",
-      "Hommes-Bêtes", "Élémentaires", "Morts-Vivants", "Elfes Noirs",
+      "Hommes-Bêtes", "Élémentaires", "Morts-Vivants", "LegionsDechues",
     ]);
   });
 

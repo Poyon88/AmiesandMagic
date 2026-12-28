@@ -1344,7 +1344,7 @@
         "displayName": "المقبرة الكبرى",
         "description": "نهمون وفاسدون: بعث الموتى، وامتصاص الحياة، وسحر المقابر."
       },
-      "Elfes Noirs": {
+      "LegionsDechues": {
         "displayName": "الفيالق الساقطة",
         "description": "كل قوى الفوضى متحدة: جحافل منظمة، وبلاط شيطاني، ومفسدون بالسم، ونخبة ساقطة."
       }
@@ -2232,7 +2232,7 @@
       "Mercenaires": "المرتزقة",
       "Universel": "من الخزان العالمي",
       "Morts-Vivants": "المقبرة الكبرى",
-      "Elfes Noirs": "الفيالق الساقطة"
+      "LegionsDechues": "الفيالق الساقطة"
     },
     "markers": {
       "position": "في مكانها",
@@ -2527,7 +2527,7 @@
       "Élémentaires": {
         "tagline": "العناصر تستيقظ"
       },
-      "Elfes Noirs": {
+      "LegionsDechues": {
         "tagline": "للظلال اسم"
       },
       "Morts-Vivants": {

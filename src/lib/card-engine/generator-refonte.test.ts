@@ -58,16 +58,16 @@ describe("cohérence des données ALLIANCES", () => {
 
 describe("deriveRaceForFaction — race persistée par le mana", () => {
   it("Cohortes Sanglantes : Gobelins < 3, Trolls >= 6", () => {
-    expect(deriveRaceForFaction("Elfes Noirs", "Les Cohortes Sanglantes", 1)).toBe("Gobelins");
-    expect(deriveRaceForFaction("Elfes Noirs", "Les Cohortes Sanglantes", 2)).toBe("Gobelins");
-    expect(deriveRaceForFaction("Elfes Noirs", "Les Cohortes Sanglantes", 6)).toBe("Trolls");
-    expect(deriveRaceForFaction("Elfes Noirs", "Les Cohortes Sanglantes", 9)).toBe("Trolls");
+    expect(deriveRaceForFaction("LegionsDechues", "Les Cohortes Sanglantes", 1)).toBe("Gobelins");
+    expect(deriveRaceForFaction("LegionsDechues", "Les Cohortes Sanglantes", 2)).toBe("Gobelins");
+    expect(deriveRaceForFaction("LegionsDechues", "Les Cohortes Sanglantes", 6)).toBe("Trolls");
+    expect(deriveRaceForFaction("LegionsDechues", "Les Cohortes Sanglantes", 9)).toBe("Trolls");
   });
 
   it("Cohortes 3–5 mana : Orcs OU Wargs, pondéré (~70/30 sur un échantillon)", () => {
     const counts: Record<string, number> = { Orcs: 0, Wargs: 0 };
     for (let i = 0; i < 400; i++) {
-      const r = deriveRaceForFaction("Elfes Noirs", "Les Cohortes Sanglantes", 4)!;
+      const r = deriveRaceForFaction("LegionsDechues", "Les Cohortes Sanglantes", 4)!;
       expect(["Orcs", "Wargs"]).toContain(r);
       counts[r]++;
     }
@@ -89,9 +89,9 @@ describe("deriveRaceForFaction — race persistée par le mana", () => {
   });
 
   it("le générateur persiste la race dérivée du mana", () => {
-    const troll = generateCardStats("Elfes Noirs", "Unité", "Commune", 7, undefined, "Les Cohortes Sanglantes");
+    const troll = generateCardStats("LegionsDechues", "Unité", "Commune", 7, undefined, "Les Cohortes Sanglantes");
     expect(troll.race).toBe("Trolls");
-    const gob = generateCardStats("Elfes Noirs", "Unité", "Commune", 2, undefined, "Les Cohortes Sanglantes");
+    const gob = generateCardStats("LegionsDechues", "Unité", "Commune", 2, undefined, "Les Cohortes Sanglantes");
     expect(gob.race).toBe("Gobelins");
     // Hors faction à bandes : la race passée est conservée.
     const elfe = generateCardStats("Elfes", "Unité", "Commune", 3, "Elfes", "Les Sylvains");
@@ -106,10 +106,10 @@ describe("interdits assouplis", () => {
   });
 
   it("Légions Déchues autorise désormais Provocation et Régénération", () => {
-    expect(ALLIANCES["Elfes Noirs"].forbiddenKeywords).not.toContain("Provocation");
-    expect(ALLIANCES["Elfes Noirs"].forbiddenKeywords).not.toContain("Régénération X");
+    expect(ALLIANCES["LegionsDechues"].forbiddenKeywords).not.toContain("Provocation");
+    expect(ALLIANCES["LegionsDechues"].forbiddenKeywords).not.toContain("Régénération X");
     // Interdits finaux inchangés.
-    expect(ALLIANCES["Elfes Noirs"].forbiddenKeywords).toEqual(
+    expect(ALLIANCES["LegionsDechues"].forbiddenKeywords).toEqual(
       expect.arrayContaining(["Loyauté", "Commandement X", "Bouclier", "Bénédiction", "Bravoure"]),
     );
   });

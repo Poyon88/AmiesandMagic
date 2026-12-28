@@ -13,7 +13,7 @@ let nextId = 1000;
 function commune(cout: number, atk: number, pv: number, extra: Partial<Card> = {}): Card {
   return mkCard({
     id: nextId++, name: `Commune ${nextId}`, mana_cost: cout, attack: atk, health: pv,
-    rarity: "Commune", card_type: "creature", alliance: "Elfes Noirs",
+    rarity: "Commune", card_type: "creature", alliance: "LegionsDechues",
     keywords: ["ranged"] as never,
     ...extra,
   } as Partial<Card>);

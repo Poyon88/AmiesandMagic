@@ -153,7 +153,7 @@ export const GRANULAR_RACE_DESCRIPTORS: Record<string, string> = {
     'A humanoid lich warrior — bipedal humanoid silhouette, gaunt undead face under a dark hood, glowing necrotic eyes, skeletal hands clutching a dark relic.',
   'Banshees':
     'A humanoid banshee warrior — translucent ghostly female bipedal silhouette, mournful glowing eyes, tattered flowing robes, wisps of pale hair.',
-  // Elfes Noirs alliance
+  // LegionsDechues alliance
   'Elfes Corrompus':
     'A humanoid corrupted dark-elf warrior — bipedal silhouette, ashen-grey or onyx skin, pointed ears, sharp predatory features, glowing crimson or violet eyes, long pale hair.',
   'Araignées Géantes':
@@ -307,7 +307,7 @@ export const ALLIANCE_DESCRIPTORS: Record<string, AllianceDescriptor> = {
     emblem: 'a grinning skull crowned in thorns on a violet disc',
     armor: 'tattered shroud over rusted blackened plate, glowing necrotic runes',
   },
-  'Elfes Noirs': {
+  'LegionsDechues': {
     palette: 'deep violet, obsidian black, and venom green accents',
     mood: 'cunning, predatory, shadow-touched',
     emblem: 'a silver spider sigil on a violet disc',
@@ -356,14 +356,14 @@ export const FACTION_ACCENTS: Record<string, string> = {
   Rivièrains:
     'a fishing-net scarf, river-blue cloak, small water-lily pendant',
   Landes: 'a heather-purple hood, peat-stained leather jerkin, twisted bramble bracelet',
-  // Hommes-Bêtes / Orcs / Elfes Noirs (shared faction names)
+  // Hommes-Bêtes / Orcs / LegionsDechues (shared faction names)
   Forêt: 'moss-and-leaf camouflage, antler headpiece, bark-textured skin patches',
   Toundra: 'thick frost-covered fur cloak, ice-blue eye color, frost crystals on the brow',
   Savane: 'sun-bleached lion-mane mantle, ochre warpaint stripes',
   Marais: 'algae-stained leather, swamp-green skin tone, a bone-and-reed necklace',
   'La Forêt Enchantée':
     'big round innocent eyes, soft fluffy oversized ears, pastel-toned downy fur, a tiny flower tucked behind the ear, an endearingly cute and harmless expression',
-  // Elfes Noirs
+  // LegionsDechues
   'Abysses souterrains':
     'glowing violet eyes, obsidian crown, faintly luminescent skin veins',
   'Forêt maudite':

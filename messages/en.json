@@ -1344,7 +1344,7 @@
         "displayName": "The Necropolis",
         "description": "Insatiable and corrupted: resurrection, life drain, and graveyard magic."
       },
-      "Elfes Noirs": {
+      "LegionsDechues": {
         "displayName": "The Fallen Legions",
         "description": "All the forces of Chaos united: organized horde, demonic court, poison-corrupted, and fallen elite."
       }
@@ -2232,7 +2232,7 @@
       "Mercenaires": "of the Mercenaries",
       "Universel": "of the Universal pool",
       "Morts-Vivants": "of the Necropolis",
-      "Elfes Noirs": "of the Fallen Legions"
+      "LegionsDechues": "of the Fallen Legions"
     },
     "markers": {
       "position": "in its spot",
@@ -2527,7 +2527,7 @@
       "Élémentaires": {
         "tagline": "The elements awaken"
       },
-      "Elfes Noirs": {
+      "LegionsDechues": {
         "tagline": "The shadows bear a name"
       },
       "Morts-Vivants": {

@@ -53,7 +53,7 @@ const PAR_ALLIANCE: Record<string, Genre> = {
   "Morts-Vivants": "ames",
   EmpireDuMilieu: "petales",
   "Hommes-Bêtes": "pollen",
-  "Elfes Noirs": "cendres",
+  "LegionsDechues": "cendres",
   RoyaumesDuSoleil: "poussiere",
 };
 

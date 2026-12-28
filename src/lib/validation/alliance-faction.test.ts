@@ -79,7 +79,7 @@ describe("refonte alliances & factions", () => {
 
   it("accepte les nouvelles factions des alliances refondues", () => {
     expect(validateAllianceFaction("Elfes", "La Combe Verte").ok).toBe(true);
-    expect(validateAllianceFaction("Elfes Noirs", "Les Cohortes Sanglantes").ok).toBe(true);
+    expect(validateAllianceFaction("LegionsDechues", "Les Cohortes Sanglantes").ok).toBe(true);
     expect(validateAllianceFaction("Nains", "Les Inventeurs du Sous-Monde").ok).toBe(true);
   });
 
@@ -89,10 +89,10 @@ describe("refonte alliances & factions", () => {
   });
 
   it("rattache les races absorbées et les nouvelles races à leur alliance", () => {
-    expect(validateRace("Orcs", "Elfes Noirs")).toEqual({ ok: true, race: "Orcs" });
+    expect(validateRace("Orcs", "LegionsDechues")).toEqual({ ok: true, race: "Orcs" });
     expect(validateRace("Hobbits", "Elfes")).toEqual({ ok: true, race: "Hobbits" });
     expect(validateRace("Gnomes", "Nains")).toEqual({ ok: true, race: "Gnomes" });
-    expect(validateRace("Humains", "Elfes Noirs")).toEqual({ ok: true, race: "Humains" });
+    expect(validateRace("Humains", "LegionsDechues")).toEqual({ ok: true, race: "Humains" });
   });
 
   it("rattache les races ailées Griffons et Faucons aux Royaumes Libres", () => {

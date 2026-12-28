@@ -1344,7 +1344,7 @@
         "displayName": "네크로폴리스",
         "description": "끝없는 갈망과 타락: 부활, 생명력 흡수, 묘지의 마법."
       },
-      "Elfes Noirs": {
+      "LegionsDechues": {
         "displayName": "타락한 군단",
         "description": "혼돈의 모든 세력이 하나로: 조직된 무리, 악마의 궁정, 독에 타락한 자들, 몰락한 정예."
       }
@@ -2232,7 +2232,7 @@
       "Mercenaires": "용병",
       "Universel": "범용 풀의",
       "Morts-Vivants": "네크로폴리스",
-      "Elfes Noirs": "타락한 군단의"
+      "LegionsDechues": "타락한 군단의"
     },
     "markers": {
       "position": "제자리에",
@@ -2527,7 +2527,7 @@
       "Élémentaires": {
         "tagline": "원소가 깨어난다"
       },
-      "Elfes Noirs": {
+      "LegionsDechues": {
         "tagline": "그림자에게도 이름이 있다"
       },
       "Morts-Vivants": {

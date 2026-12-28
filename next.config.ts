@@ -31,6 +31,9 @@ const nextConfig: NextConfig = {
   // liens partagés, favoris et e-mails continuent d'aboutir.
   async redirects() {
     return [
+      // L'alliance d'id `LegionsDechues` s'appelait `Elfes Noirs` jusqu'au 2026-12-28.
+      { source: "/alliances/elfes-noirs", destination: "/alliances/legions-dechues", permanent: true },
+      { source: "/factions/elfes-noirs", destination: "/alliances/legions-dechues", permanent: true },
       { source: "/factions/:slug*", destination: "/alliances/:slug*", permanent: true },
       { source: "/onboarding/faction", destination: "/onboarding/alliance", permanent: true },
     ];

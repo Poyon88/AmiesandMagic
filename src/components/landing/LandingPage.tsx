@@ -83,7 +83,7 @@ const SHOWCASE_ALLIANCES: string[] = Object.entries(ALLIANCES)
  *  assets pour ça. */
 const BANNIERE_DE_REPLI: Record<string, string> = {
   Humains: "humans", Elfes: "elves", Nains: "dwarves", "Hommes-Bêtes": "beastmen",
-  "Élémentaires": "giants", "Elfes Noirs": "dark_elves", "Morts-Vivants": "undead",
+  "Élémentaires": "giants", "LegionsDechues": "dark_elves", "Morts-Vivants": "undead",
 };
 
 interface LandingPageProps {

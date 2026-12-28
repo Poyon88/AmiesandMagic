@@ -1344,7 +1344,7 @@
         "displayName": "Некрополь",
         "description": "Ненасытные и порочные: воскрешение, похищение жизни и магия кладбища."
       },
-      "Elfes Noirs": {
+      "LegionsDechues": {
         "displayName": "Павшие Легионы",
         "description": "Все силы Хаоса едины: организованная орда, демонический двор, отравленные порчей и падшая элита."
       }
@@ -2232,7 +2232,7 @@
       "Mercenaires": "Наёмников",
       "Universel": "из универсального пула",
       "Morts-Vivants": "Некрополя",
-      "Elfes Noirs": "Павших Легионов"
+      "LegionsDechues": "Павших Легионов"
     },
     "markers": {
       "position": "на своём месте",
@@ -2527,7 +2527,7 @@
       "Élémentaires": {
         "tagline": "Стихии пробуждаются"
       },
-      "Elfes Noirs": {
+      "LegionsDechues": {
         "tagline": "У теней есть имя"
       },
       "Morts-Vivants": {

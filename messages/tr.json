@@ -1344,7 +1344,7 @@
         "displayName": "Nekropol",
         "description": "Doymak bilmez ve yozlaşmış: diriliş, yaşam emme ve mezarlık büyüsü."
       },
-      "Elfes Noirs": {
+      "LegionsDechues": {
         "displayName": "Düşmüş Lejyonlar",
         "description": "Kaosun tüm güçleri birleşti: örgütlü ordu, iblis sarayı, zehirle yozlaşmışlar ve düşmüş seçkinler."
       }
@@ -2232,7 +2232,7 @@
       "Mercenaires": "Paralı Askerlerin",
       "Universel": "Evrensel havuzun",
       "Morts-Vivants": "Nekropolün",
-      "Elfes Noirs": "Düşmüş Lejyonların"
+      "LegionsDechues": "Düşmüş Lejyonların"
     },
     "markers": {
       "position": "yerinde",
@@ -2527,7 +2527,7 @@
       "Élémentaires": {
         "tagline": "Elementler uyanıyor"
       },
-      "Elfes Noirs": {
+      "LegionsDechues": {
         "tagline": "Gölgelerin bir adı var"
       },
       "Morts-Vivants": {

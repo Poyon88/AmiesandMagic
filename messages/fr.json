@@ -1344,7 +1344,7 @@
         "displayName": "La Nécropole",
         "description": "Insatiables et corrompus : résurrection, drain de vie et magie du cimetière."
       },
-      "Elfes Noirs": {
+      "LegionsDechues": {
         "displayName": "Les Légions Déchues",
         "description": "Toutes les forces du Chaos unies : horde organisée, cour démoniaque, corrompus du poison et élite déchue."
       }
@@ -2232,7 +2232,7 @@
       "Mercenaires": "des Mercenaires",
       "Universel": "du réservoir Universel",
       "Morts-Vivants": "de la Nécropole",
-      "Elfes Noirs": "des Légions Déchues"
+      "LegionsDechues": "des Légions Déchues"
     },
     "markers": {
       "position": "à sa place",
@@ -2527,7 +2527,7 @@
       "Élémentaires": {
         "tagline": "Les éléments s'éveillent"
       },
-      "Elfes Noirs": {
+      "LegionsDechues": {
         "tagline": "Les ombres ont un nom"
       },
       "Morts-Vivants": {
