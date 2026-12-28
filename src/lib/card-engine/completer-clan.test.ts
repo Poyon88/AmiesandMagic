@@ -10,7 +10,7 @@ const carte = (p: Partial<CarteDuClan>): CarteDuClan => ({
   card_type: "creature", mana_cost: 1, rarity: "Commune", status: "playable", race: "Humains", gender: "homme",
   set_type: "base", capabilities: [{ abilityId: "raid", trigger: "automatic" }], ...p,
 });
-const base = { faction: "EmpireDuMilieu", clan: "Les Hordes des Steppes", setId: 1 };
+const base = { alliance: "EmpireDuMilieu", clan: "Les Hordes des Steppes", setId: 1 };
 
 describe("cases manquantes", () => {
   it("compte les Communes du Set de Base, brouillons compris, et ignore le reste", () => {

@@ -25,7 +25,7 @@ import type { Capability, Card, CardInstance, GameAction, GameState } from "./ty
 /** Objet portant un ou plusieurs effets composés. */
 function objet(name: string, caps: Partial<Capability>[], over: Partial<Card> = {}): CardInstance {
   return mkInstance(mkCard({
-    name, card_type: "item", mana_cost: 0, attack: 0, health: 0, faction: "Humains",
+    name, card_type: "item", mana_cost: 0, attack: 0, health: 0, alliance: "Humains",
     capabilities: caps.map((c, i) => ({
       uid: `cx_${i}`, abilityId: "_composed", effectKind: "immediate", targets: [], ...c,
     })) as unknown as Capability[],
@@ -34,7 +34,7 @@ function objet(name: string, caps: Partial<Capability>[], over: Partial<Card> = 
 }
 
 const creature = (name: string, atk = 1, pv = 3): CardInstance =>
-  mkInstance(mkCard({ name, mana_cost: 0, attack: atk, health: pv, faction: "Humains" }));
+  mkInstance(mkCard({ name, mana_cost: 0, attack: atk, health: pv, alliance: "Humains" }));
 
 /** Inflige X dégâts au héros adverse — effet OBSERVABLE sans ambiguïté. */
 const degatsAuHeros = (x: number) => ({

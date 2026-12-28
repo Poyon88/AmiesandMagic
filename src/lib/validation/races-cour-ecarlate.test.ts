@@ -1,25 +1,25 @@
-// Les quatre races ajoutées à « La Cour Écarlate » (faction d'id `Morts-Vivants`,
+// Les quatre races ajoutées à « La Cour Écarlate » (alliance d'id `Morts-Vivants`,
 // affichée « La Nécropole ») le 2026-08-27 : Homuncules de Sang, Gargouilles,
 // Dhampirs, Chiroptères. Le clan passe de UNE à CINQ races — le plus peuplé du
 // jeu — et devient le second à céder ses `statWeights` à ses races.
 //
-// Le fichier est nommé d'après le CLAN, pas la faction : c'est le clan qui porte
+// Le fichier est nommé d'après le CLAN, pas l'alliance : c'est le clan qui porte
 // l'arbitrage, et les six autres races de la Nécropole n'y touchent pas.
 import { describe, expect, it } from "vitest";
 import {
-  FACTIONS,
+  ALLIANCES,
   getAllClanNames,
   getClanNamesForRace,
-  getFactionForRace,
+  getAllianceForRace,
   getRacesForClan,
 } from "@/lib/card-engine/constants";
 import { generateCardStats } from "@/lib/card-engine/generator";
 import { RACE_FORMS_FR } from "@/lib/card-engine/race-forms";
-import { validateRace, validateFactionClan } from "./faction-clan";
+import { validateRace, validateAllianceClan } from "./alliance-clan";
 
 const NOUVELLES = ["Homuncules de Sang", "Gargouilles", "Dhampirs", "Chiroptères"] as const;
 const TOUTES = ["Vampires", ...NOUVELLES] as const;
-const def = () => FACTIONS["Morts-Vivants"];
+const def = () => ALLIANCES["Morts-Vivants"];
 const cour = () => def().clanProfiles?.["La Cour Écarlate"] ?? {};
 const prof = (r: string) => def().raceProfiles?.[r] ?? {};
 
@@ -27,7 +27,7 @@ describe("rattachement des quatre races", () => {
   it("chacune appartient à la Nécropole", () => {
     for (const r of NOUVELLES) {
       expect(def().races, r).toContain(r);
-      expect(getFactionForRace(r), r).toBe("Morts-Vivants");
+      expect(getAllianceForRace(r), r).toBe("Morts-Vivants");
     }
   });
 
@@ -55,9 +55,9 @@ describe("rattachement des quatre races", () => {
   it("passe la validation serveur, race et clan", () => {
     for (const r of NOUVELLES) {
       expect(validateRace(r, "Morts-Vivants"), r).toEqual({ ok: true, race: r });
-      // La validation du clan reste au niveau de la FACTION (getAllClanNames) :
+      // La validation du clan reste au niveau de la ALLIANCE (getAllClanNames) :
       // comportement préexistant, déjà signalé pour les Nagas.
-      expect(validateFactionClan("Morts-Vivants", "La Cour Écarlate").ok, r).toBe(true);
+      expect(validateAllianceClan("Morts-Vivants", "La Cour Écarlate").ok, r).toBe(true);
     }
   });
 
@@ -69,7 +69,7 @@ describe("rattachement des quatre races", () => {
 });
 
 describe("La Cour Écarlate CÈDE ses stats à ses cinq races", () => {
-  // La cascade du générateur est `clanStatW ?? raceStatW ?? faction` : un choix
+  // La cascade du générateur est `clanStatW ?? raceStatW ?? alliance` : un choix
   // d'OBJET ENTIER. Tant que le clan déclarait des `statWeights`, les quatre
   // nouvelles races auraient reçu le corps du Vampire — sans le moindre
   // avertissement. L'omission est donc load-bearing.

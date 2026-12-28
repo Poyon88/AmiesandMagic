@@ -79,7 +79,7 @@ export interface EntreeJournal {
 }
 
 export interface ViviersSim {
-  factionCardPool: Card[];
+  allianceCardPool: Card[];
   allSpellsPool: Card[];
   /** Vivier de Mutation X ; absent ⇒ aucune mutation possible. */
   mutationPool?: Card[];
@@ -102,10 +102,10 @@ export interface OptionsPartie {
 /** Bilan des DÉCOUVERTES d'un camp (variante un tour sur deux). */
 export interface UsageDecouverte {
   offres: number;
-  /** Carte retenue d'un autre clan de la faction du joueur. */
+  /** Carte retenue d'un autre clan de l'alliance du joueur. */
   autreClan: number;
-  /** Carte retenue d'une AUTRE faction (variante 2). */
-  autreFaction: number;
+  /** Carte retenue d'une AUTRE alliance (variante 2). */
+  autreAlliance: number;
   /** Offre « morte » : aucune des cartes jouable dans les 3 tours qui suivent. */
   mortes: number;
 }
@@ -201,20 +201,20 @@ export function simulerPartie(
   const etincelle: ResultatPartie["etincelle"] = [
     { recue: false, joueeAuTour: null, manaPerdu: null }, { recue: false, joueeAuTour: null, manaPerdu: null },
   ];
-  const decouvertes: ResultatPartie["decouvertes"] = [{ offres: 0, autreClan: 0, autreFaction: 0, mortes: 0 }, { offres: 0, autreClan: 0, autreFaction: 0, mortes: 0 }];
+  const decouvertes: ResultatPartie["decouvertes"] = [{ offres: 0, autreClan: 0, autreAlliance: 0, mortes: 0 }, { offres: 0, autreClan: 0, autreAlliance: 0, mortes: 0 }];
   const suivre = (avant: GameState, apres: GameState, act: GameAction) => {
     const actif = avant.currentPlayerIndex;
     const tete = avant.pendingTriggers?.[0];
     if (tete?.selectionType === "decouverte" && (act.type === "resolve_pending_trigger" || act.type === "auto_resolve_pending_triggers")) {
       const i = avant.players.findIndex((p) => p.id === tete.controllerId);
       const p = avant.players[i];
-      const parId = new Map((avant.factionCardPool ?? []).map((c) => [c.id, c]));
+      const parId = new Map((avant.allianceCardPool ?? []).map((c) => [c.id, c]));
       const offre = (tete.selectionOptionIds ?? []).map((id) => parId.get(id)).filter((c): c is Card => !!c);
       const choisie = parId.get(act.type === "resolve_pending_trigger" && act.selectionCardId != null
         ? act.selectionCardId : apres.players[i].hand.at(-1)?.card.id ?? -1);
       const d = decouvertes[i];
       d.offres++;
-      if (choisie?.faction && p.identite && choisie.faction !== p.identite.faction) d.autreFaction++;
+      if (choisie?.alliance && p.identite && choisie.alliance !== p.identite.alliance) d.autreAlliance++;
       else if (choisie?.clan && p.identite?.clan && choisie.clan !== p.identite.clan) d.autreClan++;
       if (offre.length && Math.min(...offre.map((c) => c.mana_cost)) > Math.min(10, p.maxMana + 3)) d.mortes++;
     }
@@ -258,7 +258,7 @@ export function simulerPartie(
   };
   let fin: ResultatPartie["fin"] = "limite_actions";
   try {
-    state = initializeGame("p1", "p2", a.cards, b.cards, premier, seed, a.hero, b.hero, pools.factionCardPool, pools.allSpellsPool, pools.formatCode ?? null, options.regles);
+    state = initializeGame("p1", "p2", a.cards, b.cards, premier, seed, a.hero, b.hero, pools.allianceCardPool, pools.allSpellsPool, pools.formatCode ?? null, options.regles);
     state.tokenTemplates = pools.tokens;
     state.machineTemplates = pools.machines ?? [];
     state.mutationPool = pools.mutationPool ?? [];

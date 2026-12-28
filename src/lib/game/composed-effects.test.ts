@@ -82,22 +82,22 @@ describe("interpréteur composé — contenus d'effet", () => {
 
   it("token invoqué : faction EXPLICITE du template prioritaire (choix libre race↔faction)", () => {
     const s0 = mkState();
-    // Token de race « Fauves » mais faction explicite « Hommes-Bêtes ».
-    s0.tokenTemplates = [{ id: 99, race: "Fauves", faction: "Hommes-Bêtes", clan: null, name: "Tigre", attack: 3, health: 3, image_url: null, keywords: [] }];
-    const creature = mkCard({ faction: "Mercenaires", capabilities: [composedCap("on_play", { content: "summon_token", magnitude: { x: 1 }, tokenId: 99 })] });
+    // Token de race « Fauves » mais alliance explicite « Hommes-Bêtes ».
+    s0.tokenTemplates = [{ id: 99, race: "Fauves", alliance: "Hommes-Bêtes", clan: null, name: "Tigre", attack: 3, health: 3, image_url: null, keywords: [] }];
+    const creature = mkCard({ alliance: "Mercenaires", capabilities: [composedCap("on_play", { content: "summon_token", magnitude: { x: 1 }, tokenId: 99 })] });
     const s = play(s0, mkInstance(creature));
     const token = s.players[0].board.find(c => c.card.race === "Fauves")!;
-    expect(token.card.faction).toBe("Hommes-Bêtes"); // pas la faction de l'invocateur
+    expect(token.card.alliance).toBe("Hommes-Bêtes"); // pas l'alliance de l'invocateur
   });
 
   it("token invoqué legacy (sans faction) : repli sur la faction de l'invocateur", () => {
     const s0 = mkState();
-    // Template sans faction (token créé avant la colonne).
+    // Template sans alliance (token créé avant la colonne).
     s0.tokenTemplates = [{ id: 98, race: "Fauves", clan: null, name: "Tigre", attack: 3, health: 3, image_url: null, keywords: [] }];
-    const creature = mkCard({ faction: "Mercenaires", capabilities: [composedCap("on_play", { content: "summon_token", magnitude: { x: 1 }, tokenId: 98 })] });
+    const creature = mkCard({ alliance: "Mercenaires", capabilities: [composedCap("on_play", { content: "summon_token", magnitude: { x: 1 }, tokenId: 98 })] });
     const s = play(s0, mkInstance(creature));
     const token = s.players[0].board.find(c => c.card.race === "Fauves")!;
-    expect(token.card.faction).toBe("Mercenaires"); // repli inchangé
+    expect(token.card.alliance).toBe("Mercenaires"); // repli inchangé
   });
 
   it("deal_damage à toutes les unités ennemies", () => {
@@ -671,16 +671,16 @@ describe("silence retire toutes les sources de capacités (modèle unifié)", ()
 });
 
 describe("déterminisme des pools de sélection (tri canonique par id)", () => {
-  it("initializeGame trie factionCardPool et allSpellsPool par id, quel que soit l'ordre d'entrée", () => {
-    const faction = [mkCard({ id: 30 }), mkCard({ id: 10 }), mkCard({ id: 20 })];
+  it("initializeGame trie allianceCardPool et allSpellsPool par id, quel que soit l'ordre d'entrée", () => {
+    const alliance = [mkCard({ id: 30 }), mkCard({ id: 10 }), mkCard({ id: 20 })];
     const spells = [
       mkCard({ id: 5, card_type: "spell", attack: null, health: null }),
       mkCard({ id: 1, card_type: "spell", attack: null, health: null }),
       mkCard({ id: 3, card_type: "spell", attack: null, health: null }),
     ];
-    const g = initializeGame("P1", "P2", [], [], 0, 42, null, null, faction, spells);
+    const g = initializeGame("P1", "P2", [], [], 0, 42, null, null, alliance, spells);
     // Ordre canonique → les deux clients indexent le même pool par RNG partagé.
-    expect(g.factionCardPool?.map((c) => c.id)).toEqual([10, 20, 30]);
+    expect(g.allianceCardPool?.map((c) => c.id)).toEqual([10, 20, 30]);
     expect(g.allSpellsPool?.map((c) => c.id)).toEqual([1, 3, 5]);
   });
 });

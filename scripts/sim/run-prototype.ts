@@ -8,7 +8,7 @@ import type { Card, HeroDefinition, Race, TokenTemplate } from "@/lib/game/types
 import { seededRand, pick } from "@/lib/sim/random-bot";
 import { simulerPartie, type DeckSim, type ResultatPartie } from "@/lib/sim/simulate";
 
-interface HeroRow { id: number; name: string; race: string; faction?: string | null; clan?: string | null; power_name: string; power_cost: number; power_effect: HeroDefinition["powerEffect"]; power_description: string; power_usage_limit?: number | null }
+interface HeroRow { id: number; name: string; race: string; alliance?: string | null; clan?: string | null; power_name: string; power_cost: number; power_effect: HeroDefinition["powerEffect"]; power_description: string; power_usage_limit?: number | null }
 
 const [, , fichier, nArg] = process.argv;
 const N = Number(nArg ?? 100);
@@ -18,18 +18,18 @@ const cartes = cat.cards.filter((c) => !c.set_id || !speciaux.has(c.set_id));
 const jouables = cartes.filter((c) => c.card_type !== "item");
 
 const hero = (r: HeroRow): HeroDefinition => ({
-  id: r.id, name: r.name, race: r.race as Race, faction: r.faction ?? null, clan: r.clan ?? null,
+  id: r.id, name: r.name, race: r.race as Race, alliance: r.alliance ?? null, clan: r.clan ?? null,
   powerName: r.power_name, powerCost: r.power_cost, powerEffect: r.power_effect, powerDescription: r.power_description,
   powerUsageLimit: r.power_usage_limit ?? null, glbUrl: null, thumbnailUrl: null, powerImageUrl: null, powerSfxUrl: null,
 });
 
-// Decks mono-clan : cartes du clan + cartes sans clan de la faction, 2 ex. max,
-// tirées au hasard jusqu'à DECK_SIZE. Le héros est pris dans la faction.
-const candidats: { faction: string; clan: string; pool: Card[] }[] = [];
-for (const f of [...new Set(jouables.map((c) => c.faction).filter(Boolean))] as string[]) {
+// Decks mono-clan : cartes du clan + cartes sans clan de l'alliance, 2 ex. max,
+// tirées au hasard jusqu'à DECK_SIZE. Le héros est pris dans l'alliance.
+const candidats: { alliance: string; clan: string; pool: Card[] }[] = [];
+for (const f of [...new Set(jouables.map((c) => c.alliance).filter(Boolean))] as string[]) {
   for (const clan of getAllClanNames(f)) {
-    const pool = jouables.filter((c) => c.faction === f && (c.clan === clan || !c.clan));
-    if (pool.length >= DECK_SIZE / 2) candidats.push({ faction: f, clan, pool });
+    const pool = jouables.filter((c) => c.alliance === f && (c.clan === clan || !c.clan));
+    if (pool.length >= DECK_SIZE / 2) candidats.push({ alliance: f, clan, pool });
   }
 }
 
@@ -41,9 +41,9 @@ function deck(rand: () => number): DeckSim {
   for (let tour = 0; total < DECK_SIZE && tour < 2; tour++) {
     for (const card of ordre) { if (total >= DECK_SIZE) break; qte.set(card.id, (qte.get(card.id) ?? 0) + 1); total++; }
   }
-  const h = cat.heroes.filter((x) => x.faction === c.faction && (!x.clan || x.clan === c.clan));
+  const h = cat.heroes.filter((x) => x.alliance === c.alliance && (!x.clan || x.clan === c.clan));
   return {
-    label: `${c.faction} / ${c.clan}`,
+    label: `${c.alliance} / ${c.clan}`,
     cards: [...qte].map(([id, quantity]) => ({ card: c.pool.find((x) => x.id === id)!, quantity })),
     hero: h.length ? hero(pick(rand, h)!) : null,
   };
@@ -55,7 +55,7 @@ console.log = () => {};
 console.warn = () => {};
 console.info = () => {};
 
-const pools = { factionCardPool: cartes, allSpellsPool: cartes.filter((c) => c.card_type === "spell"), tokens: cat.tokens };
+const pools = { allianceCardPool: cartes, allSpellsPool: cartes.filter((c) => c.card_type === "spell"), tokens: cat.tokens };
 const rand = seededRand(20261013);
 const resultats: (ResultatPartie & { a: string; b: string; heros: number })[] = [];
 const t0 = Date.now();
@@ -67,7 +67,7 @@ for (let i = 0; i < N; i++) {
     resultats.push({ ...simulerPartie(a, b, 1000 + i, pools), a: a.label, b: b.label, heros: (a.hero ? 1 : 0) + (b.hero ? 1 : 0) });
   } catch (e) {
     resultats.push({ seed: 1000 + i, winner: null, fin: "blocage", tours: 0, actions: 0, ms: 0, a: a.label, b: b.label, heros: 0,
-      parType: {}, compteurs: [{}, {}], objets: [{ recus: 0, poses: 0, equipes: 0, inutilises: 0 }, { recus: 0, poses: 0, equipes: 0, inutilises: 0 }], etincelle: [{ recue: false, joueeAuTour: null, manaPerdu: null }, { recue: false, joueeAuTour: null, manaPerdu: null }], cartes: [{ piochees: [], jouees: {} }, { piochees: [], jouees: {} }], decouvertes: [{ offres: 0, autreClan: 0, autreFaction: 0, mortes: 0 }, { offres: 0, autreClan: 0, autreFaction: 0, mortes: 0 }], fatigue: [0, 0], premier: 0, incidents: [{ kind: "exception", action: "hors boucle", detail: e instanceof Error ? e.message : String(e) }] });
+      parType: {}, compteurs: [{}, {}], objets: [{ recus: 0, poses: 0, equipes: 0, inutilises: 0 }, { recus: 0, poses: 0, equipes: 0, inutilises: 0 }], etincelle: [{ recue: false, joueeAuTour: null, manaPerdu: null }, { recue: false, joueeAuTour: null, manaPerdu: null }], cartes: [{ piochees: [], jouees: {} }, { piochees: [], jouees: {} }], decouvertes: [{ offres: 0, autreClan: 0, autreAlliance: 0, mortes: 0 }, { offres: 0, autreClan: 0, autreAlliance: 0, mortes: 0 }], fatigue: [0, 0], premier: 0, incidents: [{ kind: "exception", action: "hors boucle", detail: e instanceof Error ? e.message : String(e) }] });
   }
 }
 

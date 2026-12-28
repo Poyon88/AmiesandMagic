@@ -1,5 +1,5 @@
 // A/B/C — règle actuelle contre DÉCOUVERTE un tour sur deux, offre variante 1
-// (2 du clan + 1 autre clan) et variante 2 (clan + autre clan + autre faction),
+// (2 du clan + 1 autre clan) et variante 2 (clan + autre clan + autre alliance),
 // cf. src/lib/game/decouverte.ts. Mêmes graines, mêmes decks, mêmes bots
 // heuristiques partout : seule la règle de pioche change.
 //
@@ -48,7 +48,7 @@ function campagne(regles?: ReglesPartie) {
     ecartClans: ecart,
     offres,
     autreClan: offres ? dec.reduce((a, d) => a + d.autreClan, 0) / offres : 0,
-    autreFaction: offres ? dec.reduce((a, d) => a + d.autreFaction, 0) / offres : 0,
+    autreAlliance: offres ? dec.reduce((a, d) => a + d.autreAlliance, 0) / offres : 0,
     mortes: offres ? dec.reduce((a, d) => a + d.mortes, 0) / offres : 0,
     incidents: res.reduce((a, r) => a + r.incidents.filter((x) => x.kind !== "refus").length, 0),
   };
@@ -71,7 +71,7 @@ console.log(`| Mesure | Règle actuelle | Découverte v1 | Découverte v2 |
 | Écart-type des taux de victoire par clan | ${pct(A.ecartClans)} | ${pct(B.ecartClans)} | ${pct(C.ecartClans)} |
 | Découvertes proposées | — | ${B.offres} | ${C.offres} |
 | Carte « autre clan » retenue | — | ${pct(B.autreClan)} | ${pct(C.autreClan)} |
-| Carte « autre faction » retenue | — | — | ${pct(C.autreFaction)} |
+| Carte « autre faction » retenue | — | — | ${pct(C.autreAlliance)} |
 | Offres mortes (rien de jouable sous 3 tours) | — | ${pct(B.mortes)} | ${pct(C.mortes)} |
 | Incidents moteur (hors refus) | ${A.incidents} | ${B.incidents} | ${C.incidents} |`);
 console.log(`\n${N} parties par règle, ${((Date.now() - t0) / 1000).toFixed(0)} s, bots heuristiques en miroir.`);

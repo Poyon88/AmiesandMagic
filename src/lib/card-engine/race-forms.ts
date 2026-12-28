@@ -1,7 +1,7 @@
 import type { SafeT } from "@/i18n/config";
-import { getClanName, getFactionDisplayName, getRaceName } from "./constants";
+import { getClanName, getAllianceDisplayName, getRaceName } from "./constants";
 
-// Formes fléchies des races / clans / factions, pour que les descriptions de
+// Formes fléchies des races / clans / alliances, pour que les descriptions de
 // capacités nomment la valeur concrète de la carte plutôt qu'une périphrase
 // (« Ajoute en main le Démon… » au lieu de « …la créature de la race choisie »).
 //
@@ -49,7 +49,7 @@ export const RACE_FORMS_FR: Record<string, Inflected> = {
   "Hommes-Arbres": { def: "l'Homme-Arbre", bare: "Homme-Arbre", de: "de l'Homme-Arbre", one: "un Homme-Arbre", all: "tous les Hommes-Arbres", upto: "jusqu'à {n} Hommes-Arbres" },
   "Nains": { def: "le Nain", bare: "Nain", de: "du Nain", one: "un Nain", all: "tous les Nains", upto: "jusqu'à {n} Nains" },
   "Golems": { def: "le Golem", bare: "Golem", de: "du Golem", one: "un Golem", all: "tous les Golems", upto: "jusqu'à {n} Golems" },
-  // Race sans faction (cf. RACES_SANS_FACTION) : portes, murailles, tours…
+  // Race sans alliance (cf. RACES_SANS_ALLIANCE) : portes, murailles, tours…
   "Bâtiments": { def: "le Bâtiment", bare: "Bâtiment", de: "du Bâtiment", one: "un Bâtiment", all: "tous les Bâtiments", upto: "jusqu'à {n} Bâtiments" },
   "Gnomes": { def: "le Gnome", bare: "Gnome", de: "du Gnome", one: "un Gnome", all: "tous les Gnomes", upto: "jusqu'à {n} Gnomes" },
   "Machines": { def: "la Machine", bare: "Machine", de: "de la Machine", one: "une Machine", all: "toutes les Machines", upto: "jusqu'à {n} Machines" },
@@ -179,9 +179,9 @@ export const CLAN_FORMS_FR: Record<string, string> = {
   "La Garde Noire": "de la Garde Noire",
 };
 
-// Factions : clé = id stable (« Elfes »), valeur = complément du nom
+// Alliances : clé = id stable (« Elfes »), valeur = complément du nom
 // d'affichage (« L'Alliance Céleste » → « de L'Alliance Céleste »).
-export const FACTION_FORMS_FR: Record<string, string> = {
+export const ALLIANCE_FORMS_FR: Record<string, string> = {
   "Elfes": "de l'Alliance Céleste",
   "Nains": "des Armées des Montagnes",
   "EmpireDuMilieu": "de l'Empire du Milieu",
@@ -243,15 +243,15 @@ export function getClanForm(clan: string | null | undefined, t?: SafeT): string 
   return t?.(`vocab.clans_forms.${clan}`) ?? CLAN_FORMS_FR[clan] ?? getClanName(clan, t);
 }
 
-/** Complément du nom d'une faction. Repli : le nom d'affichage. */
-export function getFactionForm(
-  faction: string | null | undefined,
+/** Complément du nom d'une alliance. Repli : le nom d'affichage. */
+export function getAllianceForm(
+  alliance: string | null | undefined,
   t?: SafeT,
 ): string | null {
-  if (!faction) return null;
+  if (!alliance) return null;
   return (
-    t?.(`vocab.factions_forms.${faction}`) ??
-    FACTION_FORMS_FR[faction] ??
-    getFactionDisplayName(faction, t)
+    t?.(`vocab.alliances_forms.${alliance}`) ??
+    ALLIANCE_FORMS_FR[alliance] ??
+    getAllianceDisplayName(alliance, t)
   );
 }

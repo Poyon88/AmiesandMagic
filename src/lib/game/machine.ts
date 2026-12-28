@@ -114,7 +114,7 @@ export function modeleDeMachine(modeles: readonly Card[] | null | undefined, cou
  *  capacités restent celles construites par les Inventions : celles du modèle
  *  sont ignorées. L'id reste -1 (la machine n'est pas une carte du catalogue) ;
  *  `machineTemplateId` sert à traduire le nom du modèle. */
-export function buildMachineCard(machine: MachineState, faction: string | null, modeles?: readonly Card[] | null): Card {
+export function buildMachineCard(machine: MachineState, alliance: string | null, modeles?: readonly Card[] | null): Card {
   const modele = modeleDeMachine(modeles, machine.inventions);
   return {
     id: -1,
@@ -133,7 +133,7 @@ export function buildMachineCard(machine: MachineState, faction: string | null, 
     image_url: modele?.image_url ?? null,
     race: modele?.race ?? "Machines",
     rarity: modele?.rarity ?? "Commune",
-    faction,
+    alliance,
     machine: true,
     ...(modele ? {
       machineTemplateId: modele.id,

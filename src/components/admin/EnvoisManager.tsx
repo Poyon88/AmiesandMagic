@@ -8,7 +8,7 @@
 // (/api/admin/envois/selection), qui renvoie aussi les critères EN CLAIR ; ce
 // sont eux qu'il faut lire avant d'envoyer, pas la phrase tapée.
 import { Fragment, useCallback, useEffect, useMemo, useState, type CSSProperties } from "react";
-import { FACTIONS } from "@/lib/card-engine/constants";
+import { ALLIANCES } from "@/lib/card-engine/constants";
 import { LOCALE_LABELS, type Locale } from "@/i18n/config";
 import { DEFINITIONS } from "@/lib/envois/criteres";
 import {
@@ -86,12 +86,12 @@ function EditeurCondition({ onAjouter }: { onAjouter: (c: Condition) => void }) 
   return (
     <div style={{ ...S.ligne, marginTop: 10, paddingTop: 10, borderTop: "1px dashed #ddd" }}>
       <select style={S.input} value={c.critere}
-        onChange={(e) => setC({ ...CONDITION_NEUVE, critere: e.target.value as CritereId, valeur: e.target.value === "faction_depart" ? Object.keys(FACTIONS)[0] : null })}>
+        onChange={(e) => setC({ ...CONDITION_NEUVE, critere: e.target.value as CritereId, valeur: e.target.value === "alliance_depart" ? Object.keys(ALLIANCES)[0] : null })}>
         {CRITERES.map((id) => <option key={id} value={id}>{DEFINITIONS[id].quantite}</option>)}
       </select>
-      {c.critere === "faction_depart" && (
+      {c.critere === "alliance_depart" && (
         <select style={S.input} value={c.valeur ?? ""} onChange={(e) => setC({ ...c, valeur: e.target.value })}>
-          {Object.entries(FACTIONS).map(([id, f]) => <option key={id} value={id}>{f.displayName}</option>)}
+          {Object.entries(ALLIANCES).map(([id, f]) => <option key={id} value={id}>{f.displayName}</option>)}
         </select>
       )}
       {def.bornes && (

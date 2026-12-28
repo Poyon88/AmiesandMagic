@@ -3,7 +3,7 @@ import { positionValide } from "./position";
 import { LOW_HP_TRIGGER_THRESHOLD } from "./constants";
 import type { SafeT } from "@/i18n/config";
 import { getAlignmentLabel, getClanName, getEffectiveAlignment } from "@/lib/card-engine/constants";
-import { getClanForm, getFactionForm, getRaceForm, type RaceForm } from "@/lib/card-engine/race-forms";
+import { getClanForm, getAllianceForm, getRaceForm, type RaceForm } from "@/lib/card-engine/race-forms";
 import { cardRaces } from "./races";
 import { getKeywordDisplayLabel } from "./keyword-labels";
 import { AUTOMATIC_ABILITY_IDS, KEYWORD_DEFAULT_X } from "./abilities";
@@ -21,11 +21,11 @@ import { AUTOMATIC_ABILITY_IDS, KEYWORD_DEFAULT_X } from "./abilities";
 export interface MarkerCtx {
   card?: Pick<
     Card,
-    | "race" | "race2" | "clan" | "faction" | "card_alignment" | "entraide_race"
+    | "race" | "race2" | "clan" | "alliance" | "card_alignment" | "entraide_race"
     | "convocation_token_id" | "convocation_tokens" | "lycanthropie_token_id"
   > | null;
   /** Instance : porte la race/clan CIBLÉS et la capacité conférée. */
-  instance?: Pick<KeywordInstance, "race" | "clan" | "grantScope" | "grantAbilityId" | "grantX" | "grantY" | "grantMode" | "targetScope" | "recipient" | "y" | "costs" | "faction" | "mode" | "singulier" | "randomX" | "randomY" | "minX" | "position"> | null;
+  instance?: Pick<KeywordInstance, "race" | "clan" | "grantScope" | "grantAbilityId" | "grantX" | "grantY" | "grantMode" | "targetScope" | "recipient" | "y" | "costs" | "alliance" | "mode" | "singulier" | "randomX" | "randomY" | "minX" | "position"> | null;
   /** Esprit de corps : combien de points cette carte gagnerait si elle
    *  déclenchait maintenant (cf. `espritDeCorpsPoints`). Le SEUL champ de ce
    *  contexte qui dépende de l'état de la PARTIE et non de la carte — il n'est
@@ -80,8 +80,8 @@ export const MARKERS_FR: Record<string, string> = {
   "race_pl": "unités de même race",
   "clan": "votre faction",
   "clan_de": "de même faction",
-  "faction": "votre alliance",
-  "faction_de": "de même alliance",
+  "alliance": "votre alliance",
+  "alliance_de": "de même alliance",
   "alignment": "du même alignement",
   // Gabarit de l'alignement concret : localisable, contrairement à une
   // préposition recollée dans le résolveur.
@@ -102,7 +102,7 @@ export const MARKERS_FR: Record<string, string> = {
   "invocations_join": " et ",
   "race_or": " ou ",
   "invocations_of_race": " (parmi les {v})",
-  "invocations_of_faction": " (parmi l'alliance {v})",
+  "invocations_of_alliance": " (parmi l'alliance {v})",
   "lycanthrope": "un token X/X",
   "ability": "une capacité",
   "scope": "à une unité alliée (ou à toutes)",
@@ -210,17 +210,17 @@ export const BASE_RESOLVERS: Record<string, Resolver> = {
     return c ? getClanName(c, t) : null;
   },
   clan_de: (_kw, ctx, t) => getClanForm(targetClan(ctx), t),
-  faction: (_kw, ctx, t) => {
-    const f = ctx.card?.faction;
-    return f ? getFactionForm(f, t) : null;
+  alliance: (_kw, ctx, t) => {
+    const f = ctx.card?.alliance;
+    return f ? getAllianceForm(f, t) : null;
   },
-  faction_de: (_kw, ctx, t) => getFactionForm(ctx.card?.faction, t),
+  alliance_de: (_kw, ctx, t) => getAllianceForm(ctx.card?.alliance, t),
   alignment: (kw, ctx, t) => {
     if (!ctx.card) return null;
     const a = getEffectiveAlignment(ctx.card);
     if (!a) return null;
     // Le moteur puise dans l'alignement de la carte ET dans le neutre
-    // (selectionFactionBuckets) : annoncer le seul alignement propre faisait
+    // (selectionAllianceBuckets) : annoncer le seul alignement propre faisait
     // passer pour un bug chaque carte neutre reçue. Trésor le dit déjà dans
     // son gabarit (« … ou neutres »), une source neutre n'a rien à ajouter.
     if (a !== "neutre" && kw !== "tresor") {
@@ -300,13 +300,13 @@ export const BASE_RESOLVERS: Record<string, Resolver> = {
       ? parts[0]
       : `${parts.slice(0, -1).join(", ")}${marker("invocations_join", t) ?? " et "}${parts[parts.length - 1]}`;
 
-    // Restriction de pool : race ou faction, sinon l'alignement (implicite, non dit).
+    // Restriction de pool : race ou alliance, sinon l'alignement (implicite, non dit).
     const race = ctx.instance?.race;
-    const faction = ctx.instance?.faction;
+    const alliance = ctx.instance?.alliance;
     const suffix = race
       ? (marker("invocations_of_race", t) ?? "").replace(/\{v\}/g, race)
-      : faction
-        ? (marker("invocations_of_faction", t) ?? "").replace(/\{v\}/g, faction)
+      : alliance
+        ? (marker("invocations_of_alliance", t) ?? "").replace(/\{v\}/g, alliance)
         : "";
     return joined + suffix;
   },

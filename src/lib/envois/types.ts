@@ -19,7 +19,7 @@ export const CRITERES = [
   "achat_or", "achat_tickets", "achat_abonnement", "depense_euros", "abonne_en_cours",
   "matchs_joues", "matchs_gagnes", "possede_deck",
   "inscription", "derniere_connexion",
-  "solde_or", "solde_essence", "or_recu", "a_encheri", "inscrit_tournoi", "taille_collection", "faction_depart",
+  "solde_or", "solde_essence", "or_recu", "a_encheri", "inscrit_tournoi", "taille_collection", "alliance_depart",
 ] as const;
 export type CritereId = (typeof CRITERES)[number];
 
@@ -31,7 +31,7 @@ export interface Condition {
   periode: Periode;
   min: number | null;
   max: number | null;
-  /** Faction de départ (identifiant interne), pour `faction_depart`. */
+  /** Alliance de départ (identifiant interne), pour `alliance_depart`. */
   valeur: string | null;
   inverse: boolean;
 }

@@ -39,7 +39,7 @@ export const LOCALE_LABELS: Record<Locale, string> = {
 
 // Traducteur « sûr » : renvoie la chaîne traduite si la clé existe, sinon
 // `undefined` (jamais d'erreur / warning MISSING_MESSAGE). Les helpers de
-// vocabulaire (getKeywordDisplayLabel, getFactionDisplayName, …) l'acceptent
+// vocabulaire (getKeywordDisplayLabel, getAllianceDisplayName, …) l'acceptent
 // en paramètre OPTIONNEL : sans traducteur (code moteur / SSR sans provider)
 // ils retombent sur le français source. Le hook client `useVocab` fabrique
 // un SafeT à partir de next-intl (`t.has` + `t.raw` — chaîne brute, pas de

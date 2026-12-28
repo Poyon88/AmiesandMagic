@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { FACTIONS, RACES_ACTIONS_SEULEMENT } from '@/lib/card-engine/constants';
+import { ALLIANCES, RACES_ACTIONS_SEULEMENT } from '@/lib/card-engine/constants';
 import { volParMonture } from '@/lib/card-engine/race-abilities';
 import { requireAdmin } from '@/lib/admin/requireAdmin';
 import { formatStyleGuideForPrompt, loadStyleGuide } from '@/lib/ai/style-guide';
@@ -16,7 +16,7 @@ export async function POST(request: Request) {
   if (auth.error) return auth.error;
 
   const body = await request.json();
-  const { factionId, type, rarityId, stats, existingName, existingAbility, clanId, extraContext, styleGuideId } = body;
+  const { allianceId, type, rarityId, stats, existingName, existingAbility, clanId, extraContext, styleGuideId } = body;
   const extra = typeof extraContext === 'string' ? extraContext.trim() : '';
   // raceId can arrive as "undefined" string from JSON — normalize to real undefined
   const raceId = body.raceId && body.raceId !== 'undefined' ? body.raceId : undefined;
@@ -25,7 +25,7 @@ export async function POST(request: Request) {
   const statsDesc = stats.attack != null
     ? `ATK ${stats.attack} / DEF ${stats.defense}. `
     : `Puissance ${stats.power}. `;
-  const fac = FACTIONS[factionId];
+  const fac = ALLIANCES[allianceId];
   const facDesc = fac?.description || '';
 
   // Determine sub-type for prompt
@@ -33,12 +33,12 @@ export async function POST(request: Request) {
   if (fac?.subType && stats.mana) {
     const st = fac.subType;
     if (stats.mana >= st.threshold) {
-      const name = st.name || factionId;
+      const name = st.name || allianceId;
       subTypeHint = st.descOverride
         ? `\n- Sous-type: ${name}. ${st.descOverride}`
         : `\n- Sous-type: ${name}`;
     } else if (st.lowName) {
-      subTypeHint = `\n- Sous-type: ${st.lowName} (petite créature rapide et sacrifiable de la faction ${factionId})`;
+      subTypeHint = `\n- Sous-type: ${st.lowName} (petite créature rapide et sacrifiable de la faction ${allianceId})`;
     }
   }
 
@@ -49,7 +49,7 @@ export async function POST(request: Request) {
     ? '\n- IMPORTANT: La carte a le mot-clé Vol mais sa race n\'a pas d\'ailes → elle CHEVAUCHE une créature volante (griffon, pégase, aigle géant, wyverne… cohérente avec la faction), en vol ou prête à décoller, bien visible dans l\'illustration ; le nom et le texte peuvent évoquer le cavalier ou la monture.'
     : hasVol ? '\n- IMPORTANT: La carte a le mot-clé Vol → la créature DOIT être volante (dragon, wyverne, aigle, faucon, griffon, chauve-souris, spectre ailé, démon ailé, etc. selon la race)' : '';
   const raceVisualDescriptions = RACE_VISUALS;
-  // For factions whose visual identity lives on the clan (Élémentaires: race
+  // For alliances whose visual identity lives on the clan (Élémentaires: race
   // "Élémentaire", clan = element), prefer the clan-keyed descriptor.
   const visualKey = (clanId && raceVisualDescriptions[clanId]) ? clanId : raceId;
   // CHARTE GRAPHIQUE du clan : celle demandée, sinon la charte par défaut.
@@ -156,16 +156,16 @@ export async function POST(request: Request) {
 
   // Build prompt with race as the PRIMARY subject when specified
   const creatureSubject = raceObjet
-    ? `Cette carte est une ${raceId === 'Potions' ? 'potion magique' : raceId} (apparence : ${raceVisualDesc}). Son nom désigne la potion, son texte et son illustration montrent la fiole et l'effet qu'elle produit. La faction ${factionId} donne le thème/ambiance.`
+    ? `Cette carte est une ${raceId === 'Potions' ? 'potion magique' : raceId} (apparence : ${raceVisualDesc}). Son nom désigne la potion, son texte et son illustration montrent la fiole et l'effet qu'elle produit. La faction ${allianceId} donne le thème/ambiance.`
     : raceId
-    ? `Cette carte appartient à la race ${raceId} (apparence : ${raceVisualDesc}). La faction ${factionId} donne le thème/ambiance mais tout personnage montré est un(e) ${raceId}, PAS un(e) ${fac?.races?.[0] || factionId}.`
-    : `Cette carte appartient à la faction ${factionId} (${facDesc}).`;
+    ? `Cette carte appartient à la race ${raceId} (apparence : ${raceVisualDesc}). La faction ${allianceId} donne le thème/ambiance mais tout personnage montré est un(e) ${raceId}, PAS un(e) ${fac?.races?.[0] || allianceId}.`
+    : `Cette carte appartient à la faction ${allianceId} (${facDesc}).`;
 
   const prompt = `Tu es un game designer expert pour "Armies of Legends", un CCG médiéval-fantastique.
 Génère les textes pour cette carte :
 
 SUJET PRINCIPAL — ${creatureSubject}
-- Faction: ${factionId} (thème/ambiance uniquement)${clanHint}${subTypeHint}${volHint}${existingHint}${extraHint}${assistHint}${sansPhotoHint}
+- Faction: ${allianceId} (thème/ambiance uniquement)${clanHint}${subTypeHint}${volHint}${existingHint}${extraHint}${assistHint}${sansPhotoHint}
 - Type: ${type} | Rareté: ${rarityId} | Coût mana: ${stats.mana}
 - ${statsDesc}${kws}
 ${existingName ? `Le nom "${existingName}" est déjà choisi — garde-le tel quel.` : ''}
@@ -173,7 +173,7 @@ ${existingAbility ? `La capacité est déjà définie — garde-la telle quelle.
 Pour le champ "illustrationPrompt" :
 ${raceObjet ? `- Le SUJET est la potion et son effet (${raceVisualDesc}) : la fiole est toujours visible ; un personnage qui la boit, la lance ou en subit l'effet est permis, de n'importe quelle race.` : raceId ? `- La race est NON NÉGOCIABLE : tout personnage montré est un(e) ${raceId} (${raceVisualDesc}) ; ne dessine JAMAIS un membre d'une autre race (pas de hobbit si la race est Hommes-Arbres, pas d'elfe si la race est Aigles Géants).
 - En revanche le RÔLE, la tenue, l'âge, l'attitude et l'équipement sont LIBRES : une race n'est pas « un guerrier en armure ». ${gear ? `Équipement habituel (une piste parmi d'autres, pas une obligation) : ${gear}.` : ''}${racePrefixee && (subjectKind === 'membre' || subjectKind === 'groupe') ? `
-- NE RECOPIE PAS la description d'apparence de la race : elle est ajoutée automatiquement en tête du prompt. Commence directement par ${subjectKind === 'membre' ? 'le sujet précis, la pose, l\'action et la scène' : 'la scène, ses sujets et ce qui s\'y passe'}.` : ''}` : `- Base l'apparence sur la faction ${factionId} : ${facDesc}.`}
+- NE RECOPIE PAS la description d'apparence de la race : elle est ajoutée automatiquement en tête du prompt. Commence directement par ${subjectKind === 'membre' ? 'le sujet précis, la pose, l\'action et la scène' : 'la scène, ses sujets et ce qui s\'y passe'}.` : ''}` : `- Base l'apparence sur la faction ${allianceId} : ${facDesc}.`}
 - ${consigneEchelle(echelle)} Écris cette échelle explicitement en tête du prompt, en anglais. Si la charte demande un « sujet principal » ou une « silhouette » nets et lisibles, cela vaut aussi pour un groupe, une foule ou un lieu : l'échelle imposée prime.
 - MOMENT, LUMIÈRE ET MÉTÉO : ${moment}. La lumière et les couleurs dominantes de l'image en découlent (les couleurs du clan n'y sont que des accents) ; sous terre ou en intérieur, transpose-le. Écris-le explicitement dans le prompt.
 - TENUE : ${tenue} — prise dans les matériaux de la charte ou inventée dans le même esprit, pas la tenue type du clan ; pour une bête, une machine, un esprit ou un lieu, un harnais, des parures, un ornement ou rien.
@@ -195,7 +195,7 @@ Réponds UNIQUEMENT en JSON valide sans backticks :
       ? `Specific subject, pose, action, scene, framing, lighting… (English, cinematic dark fantasy, detailed, no text in image; do NOT restate the race's appearance)`
       : `Subject, scene, framing, lighting… (English, cinematic dark fantasy, detailed, no text in image)`)
     : raceId
-      ? `A ${raceVisualDesc} — this is a ${raceId}, NOT a ${fac?.races?.[0] || factionId}. Cinematic dark fantasy, detailed, no text in image.`
+      ? `A ${raceVisualDesc} — this is a ${raceId}, NOT a ${fac?.races?.[0] || allianceId}. Cinematic dark fantasy, detailed, no text in image.`
       : 'Midjourney prompt (English, cinematic dark fantasy, detailed, no text in image)'}"
 }`;
 
@@ -255,7 +255,7 @@ Réponds UNIQUEMENT en JSON valide sans backticks :
       const parsed = JSON.parse(jsonStr);
 
       // Force race visual into illustrationPrompt — LLM instructions alone are unreliable.
-      // visualKey resolves to the clan element for clan-tuned factions (Élémentaires).
+      // visualKey resolves to the clan element for clan-tuned alliances (Élémentaires).
       if (visualKey && raceVisualDescriptions[visualKey] && parsed.illustrationPrompt) {
         const raceDesc = physiquePourGenre(raceVisualDescriptions[visualKey], type === 'Unité' ? gender : null);
         // Mapping of wrong race terms (French + English) to remove from the prompt
@@ -338,8 +338,8 @@ Réponds UNIQUEMENT en JSON valide sans backticks :
           "Sylphes": ["sylph", "sylphe", "air spirit"],
           "Néphélides": ["nephelid", "néphélide", "cloud nymph"],
         };
-        // Get all wrong terms: other races in the faction, plus — for clan-tuned
-        // factions (Élémentaires) — the sibling clans' terms so a Feu card doesn't
+        // Get all wrong terms: other races in the alliance, plus — for clan-tuned
+        // alliances (Élémentaires) — the sibling clans' terms so a Feu card doesn't
         // describe a "water elemental". Only element clans appear in wrongRaceTerms,
         // so non-element clans (Sylvains, …) contribute nothing here.
         const otherRaces = fac?.races?.filter((r: string) => r !== raceId) || [];
@@ -353,7 +353,7 @@ Réponds UNIQUEMENT en JSON valide sans backticks :
           if (wrongRaceTerms[otherClan]) termsToRemove.push(...wrongRaceTerms[otherClan]);
         }
         // Build the fixed prompt: prepend race description, strip wrong mentions.
-        // Replace with the resolved visual key (the element for clan-tuned factions).
+        // Replace with the resolved visual key (the element for clan-tuned alliances).
         let fixedPrompt = parsed.illustrationPrompt;
         for (const term of termsToRemove) {
           const regex = new RegExp(`\\b${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}s?\\b`, 'gi');

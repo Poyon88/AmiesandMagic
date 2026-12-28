@@ -24,21 +24,21 @@ describe("le régime de coût de l'offre", () => {
   /** Vivier de communes à coût 1, 2 et 3. */
   function etat() {
     const s = mkState();
-    s.factionCardPool = [1, 2, 3].flatMap((cost) => [0, 1].map((n) => mkCard({
-      id: 600 + cost * 10 + n, name: `C${cost}-${n}`, faction: "Mercenaires",
+    s.allianceCardPool = [1, 2, 3].flatMap((cost) => [0, 1].map((n) => mkCard({
+      id: 600 + cost * 10 + n, name: `C${cost}-${n}`, alliance: "Mercenaires",
       rarity: "Commune", mana_cost: cost,
     })));
     return s;
   }
 
   it("sans la case : QUE des cartes du coût exact", () => {
-    const offre = getSelectionCards(etat(), 2, { faction: "Mercenaires" });
+    const offre = getSelectionCards(etat(), 2, { alliance: "Mercenaires" });
     expect(offre.length).toBeGreaterThan(0);
     expect(offre.every((c) => c.mana_cost === 2)).toBe(true);
   });
 
   it("aucune carte à ce coût : offre VIDE, aucun repli sur moins cher", () => {
-    expect(getSelectionCards(etat(), 7, { faction: "Mercenaires" })).toEqual([]);
+    expect(getSelectionCards(etat(), 7, { alliance: "Mercenaires" })).toEqual([]);
   });
 
   it("avec la case : des coûts PANACHÉS, jamais au-dessus du plafond", () => {
@@ -48,7 +48,7 @@ describe("le régime de coût de l'offre", () => {
     for (let i = 0; i < 20 && !panachee; i++) {
       const s = etat();
       s.players[0].mana = i; // fait varier le germe, comme en partie
-      const offre = getSelectionCards(s, 3, { faction: "Mercenaires" }, undefined, true);
+      const offre = getSelectionCards(s, 3, { alliance: "Mercenaires" }, undefined, true);
       expect(offre.every((c) => c.mana_cost >= 1 && c.mana_cost <= 3)).toBe(true);
       if (new Set(offre.map((c) => c.mana_cost)).size > 1) panachee = true;
     }
@@ -57,15 +57,15 @@ describe("le régime de coût de l'offre", () => {
 
   it("même état ⇒ même offre : les deux clients voient la même chose", () => {
     const s = etat();
-    const a = getSelectionCards(s, 3, { faction: "Mercenaires" }, undefined, true);
-    const b = getSelectionCards(s, 3, { faction: "Mercenaires" }, undefined, true);
+    const a = getSelectionCards(s, 3, { alliance: "Mercenaires" }, undefined, true);
+    const b = getSelectionCards(s, 3, { alliance: "Mercenaires" }, undefined, true);
     expect(a.map((c) => c.id)).toEqual(b.map((c) => c.id));
   });
 
   it("ne consomme pas le flux RNG partagé", () => {
     const s = etat();
     const avant = s.rngState;
-    getSelectionCards(s, 3, { faction: "Mercenaires" }, undefined, true);
+    getSelectionCards(s, 3, { alliance: "Mercenaires" }, undefined, true);
     expect(s.rngState).toBe(avant);
   });
 });
@@ -139,12 +139,12 @@ describe("moteur : Sélection curée « ? » en fin de tour", () => {
   /** Plateau prêt à finir le tour, avec une Sélection 3 au hasard. */
   function table(seed: number) {
     const s = mkState();
-    s.factionCardPool = [1, 2, 3].flatMap((cost) => [0, 1].map((n) => mkCard({
-      id: 700 + cost * 10 + n, name: `C${cost}-${n}`, faction: "Mercenaires",
+    s.allianceCardPool = [1, 2, 3].flatMap((cost) => [0, 1].map((n) => mkCard({
+      id: 700 + cost * 10 + n, name: `C${cost}-${n}`, alliance: "Mercenaires",
       rarity: "Commune", mana_cost: cost,
     })));
     const src = mkInstance(mkCard({
-      attack: 1, health: 3, faction: undefined,
+      attack: 1, health: 3, alliance: undefined,
       keywords: ["selection"] as unknown as Card["keywords"],
       keyword_instances: [{ id: "selection" as Keyword, mode: "end_of_turn", x: 3, randomX: true }],
     }));

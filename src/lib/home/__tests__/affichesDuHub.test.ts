@@ -2,13 +2,13 @@ import { describe, expect, it } from "vitest";
 import { choisirAffiches, jourCourant, type LigneIllustration } from "../affichesDuHub";
 
 const lignes: LigneIllustration[] = [
-  { id: 1, faction: "A", image_url: "a1" },
-  { id: 2, faction: "A", image_url: "a2" },
-  { id: 3, faction: "B", image_url: "b1" },
-  { id: 4, faction: "C", image_url: "c1" },
-  { id: 5, faction: "X", image_url: "x1" },
-  { id: 6, faction: null, image_url: "n1" },
-  { id: 7, faction: "B", image_url: null },
+  { id: 1, alliance: "A", image_url: "a1" },
+  { id: 2, alliance: "A", image_url: "a2" },
+  { id: 3, alliance: "B", image_url: "b1" },
+  { id: 4, alliance: "C", image_url: "c1" },
+  { id: 5, alliance: "X", image_url: "x1" },
+  { id: 6, alliance: null, image_url: "n1" },
+  { id: 7, alliance: "B", image_url: null },
 ];
 const admises = (f: string) => f !== "X";
 
@@ -27,7 +27,7 @@ describe("choisirAffiches", () => {
   it("change d'un jour à l'autre et reste stable dans la journée", () => {
     expect(choisirAffiches(lignes, admises, 1, 2)).toEqual(["b1", "c1"]);
     expect(choisirAffiches(lignes, admises, 1, 2)).toEqual(choisirAffiches(lignes, admises, 1, 2));
-    // La faction A revient au jour 3 avec sa seconde carte.
+    // L'alliance A revient au jour 3 avec sa seconde carte.
     expect(choisirAffiches(lignes, admises, 3, 1)).toEqual(["a2"]);
   });
 

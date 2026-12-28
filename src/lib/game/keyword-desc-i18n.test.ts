@@ -55,14 +55,14 @@ describe("catalogues traduits — formes fléchies", () => {
     for (const c of Object.keys(fr.vocab.clans_forms)) {
       if (typeof cat.vocab.clans_forms?.[c] !== "string") gaps.push(`clan ${c}`);
     }
-    for (const f of Object.keys(fr.vocab.factions_forms)) {
-      if (typeof cat.vocab.factions_forms?.[f] !== "string") gaps.push(`faction ${f}`);
+    for (const f of Object.keys(fr.vocab.alliances_forms)) {
+      if (typeof cat.vocab.alliances_forms?.[f] !== "string") gaps.push(`alliance ${f}`);
     }
     expect(gaps).toEqual([]);
   });
 });
 
-// Les marqueurs {race}/{clan}/{faction} portent DÉJÀ leur déterminant (« le
+// Les marqueurs {race}/{clan}/{alliance} portent DÉJÀ leur déterminant (« le
 // Démon » / « the Demon »). Un article devant le marqueur le doublerait —
 // c'est l'erreur qu'a produite le premier passage de traduction anglais.
 const DETERMINERS: Record<string, string[]> = {
@@ -82,7 +82,7 @@ describe("catalogues traduits — pas de déterminant dupliqué", () => {
     // Frontière via \p{L} et non \b : en regex JS, « ã » n'est pas un caractère
     // \w, donc \b coupe à l'intérieur de « mão » et « …mão {race} » passait
     // pour un « o {race} » fautif.
-    const re = new RegExp(`(?<!\\p{L})(${dets})\\s+\\{(race|clan|faction|alignment)\\}`, "giu");
+    const re = new RegExp(`(?<!\\p{L})(${dets})\\s+\\{(race|clan|alliance|alignment)\\}`, "giu");
     const offenders: string[] = [];
     for (const section of ["keywords", "spell_keywords"] as const) {
       for (const [id, entry] of Object.entries(cat.vocab[section]) as [string, { desc?: string }][]) {

@@ -16,15 +16,15 @@ if (typeof globalThis.document === "undefined") {
 }
 
 const commune = (id: number) =>
-  mkCard({ id, name: `Commune-${id}`, faction: "Mercenaires", rarity: "Commune", card_type: "creature", attack: 1, health: 1 });
+  mkCard({ id, name: `Commune-${id}`, alliance: "Mercenaires", rarity: "Commune", card_type: "creature", attack: 1, health: 1 });
 
 describe("Sélection à l'attaque — store", () => {
   it("le choix passe pendant la suspension, puis la reprise joue le combat", async () => {
     vi.useFakeTimers();
     const s = mkState();
-    s.factionCardPool = [commune(911), commune(912)];
+    s.allianceCardPool = [commune(911), commune(912)];
     const acheteur = mkInstance(mkCard({
-      name: "Acheteur", attack: 4, health: 2, mana_cost: 0, faction: undefined,
+      name: "Acheteur", attack: 4, health: 2, mana_cost: 0, alliance: undefined,
       keywords: ["selection"] as unknown as Card["keywords"],
       keyword_instances: [{ id: "selection" as Keyword, mode: "attack", x: 0 }],
     }));

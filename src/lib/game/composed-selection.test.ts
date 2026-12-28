@@ -1,5 +1,5 @@
 // Sélection / Sélection Royale en effet COMPOSÉ : mêmes règles de pool que les
-// mots-clés curés homonymes, PLUS un filtre paramétrable (race / faction / clan /
+// mots-clés curés homonymes, PLUS un filtre paramétrable (race / alliance / clan /
 // mot-clé porté) cumulatif avec les règles de base (Commune, coût ≤ X,
 // alignement de la carte source).
 //
@@ -30,7 +30,7 @@ function selectionCreature(
 
 function poolCard(name: string, over: Partial<Card> = {}): Card {
   return mkCard({
-    name, faction: "Mercenaires", rarity: "Commune", mana_cost: 1,
+    name, alliance: "Mercenaires", rarity: "Commune", mana_cost: 1,
     attack: 1, health: 1, ...over,
   });
 }
@@ -38,7 +38,7 @@ function poolCard(name: string, over: Partial<Card> = {}): Card {
 /** Options proposées par le déclencheur de sélection produit par l'action. */
 function offeredNames(next: GameState): string[] {
   const trig = (next.pendingTriggers ?? []).find((t) => t.selectionType);
-  const byId = new Map((next.factionCardPool ?? []).map((c) => [c.id, c.name] as const));
+  const byId = new Map((next.allianceCardPool ?? []).map((c) => [c.id, c.name] as const));
   return (trig?.selectionOptionIds ?? []).map((id) => byId.get(id) ?? String(id)).sort();
 }
 
@@ -50,7 +50,7 @@ function playHeraut(s: GameState, heraut: ReturnType<typeof selectionCreature>):
 describe("Sélection composée — filtre de pool", () => {
   it("filtre par race", () => {
     const s = mkState();
-    s.factionCardPool = [
+    s.allianceCardPool = [
       poolCard("Loup", { race: "Hommes-Bêtes" }),
       poolCard("Chat", { race: "Hommes-Bêtes" }),
       poolCard("Nain", { race: "Nains" }),
@@ -61,7 +61,7 @@ describe("Sélection composée — filtre de pool", () => {
 
   it("filtre par clan et par faction", () => {
     const s = mkState();
-    s.factionCardPool = [
+    s.allianceCardPool = [
       poolCard("Fauve", { clan: "Les Seigneurs Fauves" }),
       poolCard("Autre", { clan: "Un Autre Clan" }),
     ];
@@ -71,7 +71,7 @@ describe("Sélection composée — filtre de pool", () => {
 
   it("filtre par mot-clé porté", () => {
     const s = mkState();
-    s.factionCardPool = [
+    s.allianceCardPool = [
       poolCard("Rapide", { keywords: ["charge"] as never }),
       poolCard("Lente", { keywords: [] as never }),
     ];
@@ -81,7 +81,7 @@ describe("Sélection composée — filtre de pool", () => {
 
   it("filtre par type de carte : objets seulement", () => {
     const s = mkState();
-    s.factionCardPool = [
+    s.allianceCardPool = [
       poolCard("Épée", { card_type: "item" }),
       poolCard("Bouclier", { card_type: "item" }),
       poolCard("Soldat", { card_type: "creature" }),
@@ -92,7 +92,7 @@ describe("Sélection composée — filtre de pool", () => {
 
     // L'objet choisi arrive en main comme n'importe quelle carte sélectionnée.
     const trig = next.pendingTriggers![0];
-    const epee = s.factionCardPool.find((c) => c.name === "Épée")!;
+    const epee = s.allianceCardPool.find((c) => c.name === "Épée")!;
     const after = applyAction(next, {
       type: "resolve_pending_trigger", triggerId: trig.id, selectionCardId: epee.id,
     });
@@ -102,7 +102,7 @@ describe("Sélection composée — filtre de pool", () => {
 
   it("type de carte cumulé avec les autres filtres (ET logique)", () => {
     const s = mkState();
-    s.factionCardPool = [
+    s.allianceCardPool = [
       poolCard("Épée naine", { card_type: "item", race: "Nains" }),
       poolCard("Épée elfe", { card_type: "item", race: "Elfes" }),
       poolCard("Guerrier nain", { card_type: "creature", race: "Nains" }),
@@ -113,7 +113,7 @@ describe("Sélection composée — filtre de pool", () => {
 
   it("s'ajoute aux règles de base : seul le coût EXACTEMENT X est offert", () => {
     const s = mkState();
-    s.factionCardPool = [
+    s.allianceCardPool = [
       poolCard("Au bon prix", { race: "Hommes-Bêtes", mana_cost: 2 }),
       poolCard("Trop chère", { race: "Hommes-Bêtes", mana_cost: 5 }),
       // Moins chère : ÉCARTÉE elle aussi depuis que X désigne un coût exact.
@@ -126,7 +126,7 @@ describe("Sélection composée — filtre de pool", () => {
 
   it("pool vide après filtrage : aucun déclencheur, aucune carte en main", () => {
     const s = mkState();
-    s.factionCardPool = [poolCard("Nain", { race: "Nains" })];
+    s.allianceCardPool = [poolCard("Nain", { race: "Nains" })];
     const next = playHeraut(s, selectionCreature({ race: "Hommes-Bêtes" }));
     expect(next.pendingTriggers ?? []).toHaveLength(0);
     expect(next.players[0].hand).toHaveLength(0);
@@ -136,7 +136,7 @@ describe("Sélection composée — filtre de pool", () => {
 describe("Sélection composée — suspension du choix", () => {
   it("sur le tour du contrôleur : déclencheur interactif SANS capUid", () => {
     const s = mkState();
-    s.factionCardPool = [poolCard("Loup"), poolCard("Chat")];
+    s.allianceCardPool = [poolCard("Loup"), poolCard("Chat")];
     const next = playHeraut(s, selectionCreature(undefined));
 
     const trig = (next.pendingTriggers ?? [])[0];
@@ -152,7 +152,7 @@ describe("Sélection composée — suspension du choix", () => {
 
   it("déclencheur « à l'attaque » : modale posée AVANT le combat, qui reprend ensuite", () => {
     const s = mkState();
-    s.factionCardPool = [poolCard("Loup"), poolCard("Chat")];
+    s.allianceCardPool = [poolCard("Loup"), poolCard("Chat")];
     const attacker = selectionCreature(undefined, 1, "on_attack");
     attacker.hasSummoningSickness = false;
     s.players[0].board.push(attacker);
@@ -178,7 +178,7 @@ describe("Sélection composée — suspension du choix", () => {
 describe("Sélection Royale composée", () => {
   it("retombe sur le pool des communes sous le seuil de possession", () => {
     const s = mkState();
-    s.factionCardPool = [
+    s.allianceCardPool = [
       poolCard("Loup", { race: "Hommes-Bêtes" }),
       poolCard("Nain", { race: "Nains" }),
     ];
@@ -201,7 +201,7 @@ describe("Sélection composée portée par un SORT", () => {
     // une créature (cf. composed-selection-spell.test.ts pour le cas à deux
     // effets d'« Héritage des Ancêtres »).
     const s = mkState();
-    s.factionCardPool = [poolCard("Loup"), poolCard("Chat")];
+    s.allianceCardPool = [poolCard("Loup"), poolCard("Chat")];
     const spell = mkInstance(mkCard({
       name: "Appel des Ombres", card_type: "spell", attack: null, health: null,
       capabilities: [{

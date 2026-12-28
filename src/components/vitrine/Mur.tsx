@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { factionSlug } from "@/lib/game/faction-slug";
+import { allianceSlug } from "@/lib/game/alliance-slug";
 import type { Affiche, RangeeDuMur } from "./types";
 
 /** Durée d'exposition de l'affiche visée quand le mur tourne tout seul. */
@@ -14,7 +14,7 @@ interface Vocab {
   races?: Record<string, string>;
   clans?: Record<string, string>;
   alignments?: Record<string, string>;
-  factions?: Record<string, { displayName?: string }>;
+  alliances?: Record<string, { displayName?: string }>;
 }
 
 interface MurProps {
@@ -22,7 +22,7 @@ interface MurProps {
   /** Les cartes que le mur met en avant quand personne ne vise. */
   vedettes: Affiche[];
   vocab: Vocab;
-  labels: { pause: string; play: string; voirFaction: string };
+  labels: { pause: string; play: string; voirAlliance: string };
 }
 
 /**
@@ -206,8 +206,8 @@ export default function Mur({ rangees, vedettes, vocab, labels }: MurProps) {
           </div>
           <Link
             className="vt-visee-lien"
-            href={`/factions/${factionSlug(visee.faction)}`}
-            aria-label={`${labels.voirFaction} — ${vocab.factions?.[visee.faction]?.displayName ?? visee.faction}`}
+            href={`/alliances/${allianceSlug(visee.alliance)}`}
+            aria-label={`${labels.voirAlliance} — ${vocab.alliances?.[visee.alliance]?.displayName ?? visee.alliance}`}
           />
         </aside>
       )}

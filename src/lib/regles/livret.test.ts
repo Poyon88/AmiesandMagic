@@ -70,7 +70,7 @@ describe("livret de règles", () => {
   it("les montants réglables viennent du contexte, jamais du texte", () => {
     const sans = livret({ decouverte: "doc" });
     expect(sans).toContain("Prix d'une alliance : affiché dans la boutique");
-    const avec = livret({ decouverte: "doc", economie: { prixFaction: 777, prixForfait: 1555, surenchereMin: 3, prolongationSecondes: 45, marcheOuvert: true } });
+    const avec = livret({ decouverte: "doc", economie: { prixAlliance: 777, prixForfait: 1555, surenchereMin: 3, prolongationSecondes: 45, marcheOuvert: true } });
     expect(avec).toContain("Prix d'une alliance : 777 pièces d'or");
     expect(avec).toContain("« Toutes les alliances » : 1555 pièces d'or");
     expect(avec).toContain("Surenchère minimale : 3 ");
@@ -110,7 +110,7 @@ describe("livret de règles", () => {
   // aucun identifiant du moteur.
   it("n'emploie ni l'ancien vocabulaire ni les mots du moteur", () => {
     const prose = CHAPITRES
-      .filter((c) => c.id !== "lexique" && c.id !== "factions")
+      .filter((c) => c.id !== "lexique" && c.id !== "alliances")
       .map((c) => c.texte({ decouverte: "doc" }))
       .join("\n");
     const interdits = [/\bsorts?\b(?! »)/i, /\bmots?-clés?\b/i, /\bkeyword/i, /\binstanceId\b/, /\bdivine_shield\b/, /\bon_[a-z_]+\b/];

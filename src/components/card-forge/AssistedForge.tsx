@@ -15,7 +15,7 @@
 //      et les cartes créées par chaque lancement.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ABILITIES } from "@/lib/game/abilities";
-import { FACTIONS, getAllClanNames, getFactionDisplayName, getRarityLabel } from "@/lib/card-engine/constants";
+import { ALLIANCES, getAllClanNames, getAllianceDisplayName, getRarityLabel } from "@/lib/card-engine/constants";
 import type { ResumeComplement } from "@/lib/card-engine/completer-clan";
 import {
   BRIEF_COST_LABELS, BRIEF_MAX_CARDS, BRIEF_TRIGGER_LABELS, COST_FREQ_SHARE, emptyBrief, type CardBrief,
@@ -154,7 +154,7 @@ function Recap({ b }: { b: CardBrief }) {
   return (
     <div>
       {ligne("Lot", `${b.count} carte${b.count > 1 ? "s" : ""}${b.title ? ` — ${b.title}` : ""}`)}
-      {ligne("Alliance", b.faction ? getFactionDisplayName(b.faction) : "—")}
+      {ligne("Alliance", b.alliance ? getAllianceDisplayName(b.alliance) : "—")}
       {ligne("Races", b.races.join(", ") || "toutes celles de l'alliance")}
       {ligne("Factions", b.clans.join(", ") || "au hasard")}
       {ligne("Types", parts(b.types))}
@@ -443,8 +443,8 @@ export default function AssistedForge() {
           <div style={S.etiq}>COMPLÉTER UNE FACTION</div>
           <select data-complement-clan value={clanACompleter} onChange={(e) => { setClanACompleter(e.target.value); setLotsComplement(null); }} disabled={enCours} style={{ width: "100%", fontSize: 10, marginBottom: 6 }}>
             <option value="">Choisir une faction…</option>
-            {Object.keys(FACTIONS).map((f) => getAllClanNames(f).length > 0 && (
-              <optgroup key={f} label={getFactionDisplayName(f)}>
+            {Object.keys(ALLIANCES).map((f) => getAllClanNames(f).length > 0 && (
+              <optgroup key={f} label={getAllianceDisplayName(f)}>
                 {getAllClanNames(f).map((c) => <option key={c} value={c}>{c}</option>)}
               </optgroup>
             ))}
@@ -543,10 +543,10 @@ export default function AssistedForge() {
         <Recap b={brief} />
         {warnings.length > 0 && <div style={{ fontSize: 10, color: "#e08a00", marginTop: 8 }}>{warnings.map((w, i) => <div key={i}>⚠ {w}</div>)}</div>}
         <div style={{ display: "flex", gap: 8, marginTop: 12, flexWrap: "wrap" }}>
-          <button onClick={proposerConcepts} disabled={!done || enCours || !brief.faction || !!conceptsAttente} style={S.bouton(done && !enCours && !!brief.faction && !conceptsAttente)}>
+          <button onClick={proposerConcepts} disabled={!done || enCours || !brief.alliance || !!conceptsAttente} style={S.bouton(done && !enCours && !!brief.alliance && !conceptsAttente)}>
             {conceptsAttente === "tout" ? "Concepts en cours…" : plan ? "Tout régénérer" : "Proposer les concepts"}
           </button>
-          <button onClick={lancer} disabled={!done || enCours || !brief.faction || !!conceptsAttente} style={plan ? S.bouton(done && !enCours && !!brief.faction && !conceptsAttente) : S.secondaire}>
+          <button onClick={lancer} disabled={!done || enCours || !brief.alliance || !!conceptsAttente} style={plan ? S.bouton(done && !enCours && !!brief.alliance && !conceptsAttente) : S.secondaire}>
             Lancer {brief.count} carte{brief.count > 1 ? "s" : ""}{plan ? "" : " sans concepts"}
           </button>
           <label style={{ fontSize: 10, color: "#555", display: "flex", alignItems: "center", gap: 4 }}>

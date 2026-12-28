@@ -3,17 +3,17 @@ import { enforceAiQuota } from '@/lib/ai/rate-limit';
 import { buildHeroPortraitPrompt } from '@/lib/ai/hero-portrait-prompt';
 import { loadStyleGuide } from '@/lib/ai/style-guide';
 import { getAdminClient, requireAdmin } from '@/lib/admin/requireAdmin';
-import { FACTIONS, getAllClanNames } from '@/lib/card-engine/constants';
+import { ALLIANCES, getAllClanNames } from '@/lib/card-engine/constants';
 
 const LEGACY_SIMPLIFIED_RACES = new Set([
   'humans', 'elves', 'dwarves', 'halflings', 'beastmen',
   'giants', 'dark_elves', 'orcs_goblins', 'undead',
 ]);
-const FACTION_GRANULAR_RACES = new Set(
-  Object.values(FACTIONS).flatMap((f) => f.races),
+const ALLIANCE_GRANULAR_RACES = new Set(
+  Object.values(ALLIANCES).flatMap((f) => f.races),
 );
 function isAllowedRace(race: string): boolean {
-  return LEGACY_SIMPLIFIED_RACES.has(race) || FACTION_GRANULAR_RACES.has(race);
+  return LEGACY_SIMPLIFIED_RACES.has(race) || ALLIANCE_GRANULAR_RACES.has(race);
 }
 
 // Asks Claude to weave the user-provided extra context into the deterministic
@@ -83,21 +83,21 @@ export async function POST(request: Request) {
   const body = await request.json().catch(() => ({})) as {
     name?: string;
     race?: string;
-    faction?: string | null;
+    alliance?: string | null;
     clan?: string | null;
     extraContext?: string | null;
   };
 
-  const { name, race, faction, clan, extraContext } = body;
+  const { name, race, alliance, clan, extraContext } = body;
 
   if (typeof race !== 'string' || !isAllowedRace(race)) {
     return NextResponse.json({ error: 'Race invalide' }, { status: 400 });
   }
-  if (faction != null && faction !== '' && !(faction in FACTIONS)) {
+  if (alliance != null && alliance !== '' && !(alliance in ALLIANCES)) {
     return NextResponse.json({ error: 'Faction invalide' }, { status: 400 });
   }
-  if (clan != null && clan !== '' && faction && faction in FACTIONS) {
-    const validClans = getAllClanNames(faction);
+  if (clan != null && clan !== '' && alliance && alliance in ALLIANCES) {
+    const validClans = getAllClanNames(alliance);
     if (validClans.length > 0 && !validClans.includes(clan)) {
       return NextResponse.json({ error: 'Clan invalide pour cette faction' }, { status: 400 });
     }
@@ -108,7 +108,7 @@ export async function POST(request: Request) {
   const basePrompt = buildHeroPortraitPrompt({
     name: name ?? null,
     race,
-    faction: faction ?? null,
+    alliance: alliance ?? null,
     clan: clan ?? null,
     clanStyle,
     extraContext: null, // we'll let the LLM weave it in instead of brute-concat
@@ -127,7 +127,7 @@ export async function POST(request: Request) {
     const withExtra = buildHeroPortraitPrompt({
       name: name ?? null,
       race,
-      faction: faction ?? null,
+      alliance: alliance ?? null,
       clan: clan ?? null,
       clanStyle,
       extraContext: trimmedExtra,

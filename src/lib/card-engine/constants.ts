@@ -184,9 +184,9 @@ export const CURATED_KEYWORD_MODES: Record<string, ReadonlySet<CuratedMode>> = {
   "Héritage du cimetière": ONBOARD_MODES,
 };
 
-// ─── FACTIONS ────────────────────────────────────────────────────────────────
+// ─── ALLIANCES ────────────────────────────────────────────────────────────────
 
-export interface FactionSubType {
+export interface AllianceSubType {
   threshold: number;       // mana >= threshold → sous-type haut
   name?: string;           // nom du sous-type haut (ex: "Homme-arbre", "Orc")
   emoji?: string;          // emoji du sous-type haut
@@ -197,7 +197,7 @@ export interface FactionSubType {
 
 export type Alignment = "bon" | "neutre" | "maléfique" | "spéciale";
 
-export interface FactionClan {
+export interface AllianceClan {
   names: string[];
   appliesTo: string | "all"; // race name or "all" for transversal clans
 }
@@ -212,17 +212,17 @@ export interface RaceBand {
   races: { race: string; weight: number }[];
 }
 
-// A faction can declare several clan groups, each targeting a different race
+// A alliance can declare several clan groups, each targeting a different race
 // (or "all"). E.g. the Elfes have race-specific clans for Elfes, Fées and
 // Aigles Géants. Resolve with getClanNamesForRace / getAllClanNames below.
 
-export const FACTIONS: Record<string, {
+export const ALLIANCES: Record<string, {
   displayName: string;
   color: string; accent: string; emoji: string; bg: string;
   alignment: Alignment;
   races: string[];
-  clans?: FactionClan[];
-  // Races « libres » : disponibles dans TOUS les clans de la faction, quelle que
+  clans?: AllianceClan[];
+  // Races « libres » : disponibles dans TOUS les clans de l'alliance, quelle que
   // soit la contrainte `appliesTo` (ex. Aigles Géants chez les Elfes).
   freeRaces?: string[];
   statWeights: { atk: number; def: number };
@@ -230,7 +230,7 @@ export const FACTIONS: Record<string, {
   likelyKeywords: Record<string, number>;
   forbiddenKeywords: string[];
   description: string;
-  subType?: FactionSubType;
+  subType?: AllianceSubType;
   // `statWeights` y est OPTIONNEL, pour la raison exacte qui l'a rendu optionnel
   // sur les clans : la cascade choisit un OBJET ENTIER (`clanStatW ?? raceStatW`).
   // Une race logée dans un clan qui déclare les siens ne peut donc pas peser sur
@@ -239,14 +239,14 @@ export const FACTIONS: Record<string, {
   //
   // `actionKeywords` : poids des capacités de SORT pour les Actions de cette
   // race, par libellé (comme `likelyKeywords`). `likelyKeywords` ne pèse que sur
-  // les Unités ; une Action ne voyait jusqu'ici que l'ombrelle de faction. Seules
+  // les Unités ; une Action ne voyait jusqu'ici que l'ombrelle d'alliance. Seules
   // les races qui le déclarent changent de tirage (les Potions, 2026-12-19).
   raceProfiles?: Record<string, { statWeights?: { atk: number; def: number }; likelyKeywords?: Record<string, number>; actionKeywords?: Record<string, number> }>;
-  // Per-clan tuning, same shape as raceProfiles. Used by factions whose
+  // Per-clan tuning, same shape as raceProfiles. Used by alliances whose
   // playstyle differentiation lives on the clan rather than the race (the
   // Élémentaires: one race "Élémentaire", four elemental clans). The
   // generator prefers a matching raceProfile, then a clanProfile, then the
-  // faction-level weights.
+  // alliance-level weights.
   //
   // `statWeights` est OPTIONNEL : un clan qui héberge PLUSIEURS races ne peut
   // pas leur imposer une statline commune sans effacer ce qui les distingue.
@@ -288,7 +288,7 @@ export const FACTIONS: Record<string, {
       // frappe, d'où une part d'attaque sous les 50 %.
       // Esquive (0.50) et Traque (0.50)
       // doivent DÉPASSER l'ombrelle pour valoir quelque chose. Pillage X, le
-      // registre évident du voleur d'or, est INTERDIT dans cette faction :
+      // registre évident du voleur d'or, est INTERDIT dans cette alliance :
       // Richesse X en tient lieu.
       "Farfadets": { statWeights: { atk: 0.80, def: 0.85 }, likelyKeywords: { "Esquive": 0.60, "Mimique": 0.55, "Traque": 0.55, "Richesse X": 0.50, "Permutation": 0.45, "Métamorphose": 0.35 } },
       // Korrigans : le petit peuple qui s'entête. Seul corps DÉFENSIF du clan —
@@ -304,7 +304,7 @@ export const FACTIONS: Record<string, {
       // Dryades : l'arbre plutôt que l'esprit — corps le plus DÉFENSIF du clan
       // (part d'attaque 41,7 %, sous le korrigan), et registre de croissance et
       // de lien. Armure, la lecture évidente de l'écorce, est INTERDITE dans
-      // cette faction : Ancré et Régénération en tiennent lieu.
+      // cette alliance : Ancré et Régénération en tiennent lieu.
       "Dryades": { statWeights: { atk: 0.75, def: 1.05 }, likelyKeywords: { "Régénération X": 0.60, "Bénédiction": 0.50, "Liaison de vie": 0.45, "Solidarité X": 0.40, "Ancré": 0.35, "Provocation": 0.30 } },
     },
     clanProfiles: {
@@ -335,7 +335,7 @@ export const FACTIONS: Record<string, {
     races: ["Nains", "Golems", "Gnomes", "Machines", "Kobolds", "Géants", "Mammouths"],
     // Un clan par race « peuple ». Les constructs (Golems, Machines) n'ont pas
     // de clan propre : déclarés `freeRaces`, ils sont accueillis par TOUS les
-    // clans de la faction — même mécanisme que les Aigles Géants chez les Elfes.
+    // clans de l'alliance — même mécanisme que les Aigles Géants chez les Elfes.
     clans: [
       { names: ["La Forge Ardente"], appliesTo: "Nains" },
       { names: ["La Guilde des Ingénieurs"], appliesTo: "Gnomes" },
@@ -348,7 +348,7 @@ export const FACTIONS: Record<string, {
       //
       // Pourquoi ce rattachement plutôt qu'une race libre : les Mammouths ne
       // sont pas des constructs d'atelier comme les Golems et les Machines,
-      // qu'on trouve partout dans la faction. Ce sont les bêtes des colosses
+      // qu'on trouve partout dans l'alliance. Ce sont les bêtes des colosses
       // des cimes, et elles n'ont rien à faire dans une forge naine ou un
       // atelier gnome.
       { names: ["Clan des Premiers Géants"], appliesTo: "Mammouths" },
@@ -362,25 +362,25 @@ export const FACTIONS: Record<string, {
     raceProfiles: {
       "Golems": { statWeights: { atk: 0.90, def: 1.60 }, likelyKeywords: { "Ancré": 0.80, "Armure": 0.75, "Provocation": 0.60, "Indestructible": 0.30, "Riposte X": 0.45 } },
       // Machines : constructs d'atelier, plus offensifs et mobiles que les
-      // Golems (qui restent les murs de la faction), plus robustes que les
-      // Gnomes. Aucun mot-clé interdit de la faction n'est sollicité.
+      // Golems (qui restent les murs de l'alliance), plus robustes que les
+      // Gnomes. Aucun mot-clé interdit de l'alliance n'est sollicité.
       "Machines": { statWeights: { atk: 1.05, def: 1.25 }, likelyKeywords: { "Armure": 0.70, "Riposte X": 0.50, "Résistance X": 0.45, "Convocation X": 0.45, "Catalyse": 0.40, "Ancré": 0.35, "Indestructible": 0.25 } },
-      // Kobolds : l'exception fragile d'une faction bâtie sur la défense. Ils
+      // Kobolds : l'exception fragile d'une alliance bâtie sur la défense. Ils
       // ne tiennent pas seuls (def sous la moyenne) et compensent par le
       // nombre — d'où les mots-clés de groupe plutôt que de blindage.
       "Kobolds": { statWeights: { atk: 0.95, def: 0.85 }, likelyKeywords: { "Rassemblement X": 0.60, "Solidarité X": 0.55, "Instinct de meute X": 0.50, "Convocation X": 0.45, "Bravoure": 0.40, "Fureur": 0.35, "Combustion": 0.30 } },
       // Géants : profil repris tel quel des Mercenaires, qu'ils quittent. Aucun
-      // de ses mots-clés ne figure dans les interdits de la faction.
+      // de ses mots-clés ne figure dans les interdits de l'alliance.
       "Géants": { statWeights: { atk: 1.15, def: 1.30 }, likelyKeywords: { "Provocation": 0.65, "Résistance X": 0.60, "Armure": 0.55, "Indestructible": 0.45, "Terreur X": 0.40, "Carnage X": 0.30 } },
       // Mammouths : le CONTRE-POIDS des Géants dans leur propre clan. Les
       // Géants tiennent le terrain (Provocation, Résistance, Indestructible) ;
       // les Mammouths le traversent — plus d'attaque, moins de défense, et des
       // mots-clés de percée plutôt que d'ancrage. Deux races d'un même clan qui
       // se doubleraient n'apporteraient rien : celle-ci ouvre au clan le seul
-      // registre que sa faction, toute en blindage, ne joue jamais.
+      // registre que son alliance, toute en blindage, ne joue jamais.
       //
-      // Reste sous la moyenne d'attaque des factions offensives : c'est une
-      // charge lourde, pas un assassin. Aucun mot-clé interdit de la faction
+      // Reste sous la moyenne d'attaque des alliances offensives : c'est une
+      // charge lourde, pas un assassin. Aucun mot-clé interdit de l'alliance
       // (Vol, Invisible, Esquive, Ombre, Traque, Pillage) n'est sollicité.
       "Mammouths": { statWeights: { atk: 1.35, def: 1.10 }, likelyKeywords: { "Piétinement": 0.70, "Bravoure": 0.55, "Carnage X": 0.50, "Fureur": 0.45, "Terreur X": 0.35, "Armure": 0.30 } },
     },
@@ -407,10 +407,10 @@ export const FACTIONS: Record<string, {
     // des Royaumes du Soleil.
     //
     // Le groupe transversal DEVAIT disparaître : `appliesTo: "all"` se résout
-    // sur `faction.races`, si bien que déclarer la race sans toucher aux clans
+    // sur `alliance.races`, si bien que déclarer la race sans toucher aux clans
     // l'aurait ouverte aux quatre d'un coup. Conséquence voulue, la même que
     // dans les Royaumes du Soleil : sans race choisie, le sélecteur de clan de
-    // cette faction reste vide jusqu'à ce qu'on en désigne une.
+    // cette alliance reste vide jusqu'à ce qu'on en désigne une.
     clans: [
       { names: ["Les Hordes des Steppes", "L'Empire de Jade", "Les Lames de l'Ombre", "Les Défenseurs d'Ivoire"], appliesTo: "Humains" },
       { names: ["Les Défenseurs d'Ivoire"], appliesTo: "Nagas" },
@@ -437,9 +437,9 @@ export const FACTIONS: Record<string, {
       // ici serait donc mort-né en silence (leçon des Mammouths, qui avaient
       // exigé que LEUR clan cède les siens). Ce clan les garde : les céder aurait
       // rendu leur statline aux Humains d'Ivoire, qui n'ont pas de profil de race
-      // — ils seraient retombés sur l'ombrelle de faction (0.95/1.10), et leur
+      // — ils seraient retombés sur l'ombrelle d'alliance (0.95/1.10), et leur
       // donner ce profil aurait déplacé du même coup toutes les cartes de la
-      // faction SANS clan. Les Nagas partagent donc le corps équilibré du clan
+      // alliance SANS clan. Les Nagas partagent donc le corps équilibré du clan
       // (1.15/1.15) et se distinguent par les MOTS-CLÉS, qui cascadent eux mot
       // par mot et comblent tout ce que le clan ne dit pas.
       //
@@ -448,14 +448,14 @@ export const FACTIONS: Record<string, {
       // Résistance) ; les nagas veillent, esquivent et contre-lancent. Aucun
       // mot-clé de cette table ne figure dans celle du clan — sinon le clan
       // gagnerait et la race n'ajouterait rien. Poison, l'évidence pour un
-      // serpent, est INTERDIT dans cette faction : la magie des eaux en tient
-      // lieu. Les poids dépassent ceux de l'ombrelle de faction là où ils la
+      // serpent, est INTERDIT dans cette alliance : la magie des eaux en tient
+      // lieu. Les poids dépassent ceux de l'ombrelle d'alliance là où ils la
       // recoupent (Divination 0.50 contre 0.45, Contresort 0.55 contre 0.40),
       // sans quoi la ligne serait inerte.
       // Tengu et Oni : les yōkai des Lames de l'Ombre, qui passe de une à trois
       // races. MÊME arbitrage que les Nagas, et pour la même raison, ici plus
       // nette encore : « Humains » est partagée par les QUATRE clans de la
-      // faction, et une race partagée interdit à son clan de céder ses
+      // alliance, et une race partagée interdit à son clan de céder ses
       // `statWeights` (règle des Primordiaux) — les ninjas humains retomberaient
       // sur l'ombrelle 0.95/1.10 et cesseraient d'être des lames. Les deux yōkai
       // prennent donc le corps du clan (1.20/0.80) sans en déclarer aucun, et
@@ -475,20 +475,20 @@ export const FACTIONS: Record<string, {
       //    du tengu instruisant Yoshitsune), il rend coup pour coup (Riposte X),
       //    lève le vent de son éventail de plumes (Tempête X) et égare les
       //    voyageurs (Permutation, Mimique). Tactique X recoupe l'ombrelle de
-      //    faction (0.50) et la dépasse donc (0.55).
+      //    alliance (0.50) et la dépasse donc (0.55).
       //  • ONI — l'ogre au kanabō : il TERRIFIE, s'enrage (Fureur), enfonce
       //    (Piétinement), grandit de chaque combat auquel il survit (Gloire),
       //    s'acharne (Persécution X), se referme (Régénération X) et ravage en
       //    tombant (Carnage X). Rien de furtif : c'est le contrepoint du clan.
       // QILINS — la bête de bon augure de L'Empire de Jade, qui passe de une à
       // deux races. Même arbitrage, même raison : le clan GARDE son corps
-      // (0.90/1.20, le plus défensif de la faction — il sied à une créature qui
+      // (0.90/1.20, le plus défensif de l'alliance — il sied à une créature qui
       // ne foule ni l'herbe ni l'insecte) et la race n'en déclare aucun.
       //
       // Le clan COMMANDE et CALCULE (Tactique, Divination, Contresort,
       // Commandement) ; le qilin, lui, BÉNIT. Aucun des sept mots-clés du clan ne
       // reparaît ici, aucun de ceux de l'ombrelle non plus — le registre est
-      // entièrement neuf dans la faction, y compris face aux Nagas, l'autre
+      // entièrement neuf dans l'alliance, y compris face aux Nagas, l'autre
       // race mystique (eux veillent et contre-lancent ; lui soigne et protège).
       //
       // Il guérit (Bénédiction), porte une protection sacrée (Bouclier), reste
@@ -512,7 +512,7 @@ export const FACTIONS: Record<string, {
       "Les Lames de l'Ombre": { statWeights: { atk: 1.20, def: 0.80 }, likelyKeywords: { "Ombre": 0.60, "Invisible": 0.55, "Traque": 0.55, "Esquive": 0.50, "Double Attaque": 0.45, "Première Frappe": 0.45, "Précision": 0.40, "Remontée X": 0.35 } },
       // GARDE ses statWeights, à l'inverse du Clan des Premiers Géants : ce clan
       // héberge lui aussi deux races (Humains, Nagas), mais les céder ici aurait
-      // fait retomber les Humains sur l'ombrelle de faction — voir le profil des
+      // fait retomber les Humains sur l'ombrelle d'alliance — voir le profil des
       // Nagas ci-dessus, où l'arbitrage est détaillé. Les deux races partagent
       // donc ce corps, et se séparent par les mots-clés.
       "Les Défenseurs d'Ivoire": { statWeights: { atk: 1.15, def: 1.15 }, likelyKeywords: { "Piétinement": 0.60, "Provocation": 0.55, "Armure": 0.50, "Résistance X": 0.50, "Bravoure": 0.40, "Riposte X": 0.40, "Commandement X": 0.35, "Indestructible": 0.25 } },
@@ -527,7 +527,7 @@ export const FACTIONS: Record<string, {
     // — le Royaume des Masques et les Fils du Volcan. Même patron que les Elfes
     // (clans par race). Conséquence voulue : sans race choisie, le sélecteur de
     // clan reste vide jusqu'à ce qu'on en désigne une — il n'y a plus de clan
-    // transversal dans cette faction.
+    // transversal dans cette alliance.
     clans: [
       { names: ["Les Enfants du Soleil", "Les Seigneurs des Dunes", "Le Royaume des Masques", "Les Fils du Volcan"], appliesTo: "Humains" },
       { names: ["Le Royaume des Masques", "Les Fils du Volcan"], appliesTo: "Esprits" },
@@ -538,7 +538,7 @@ export const FACTIONS: Record<string, {
     forbiddenKeywords: ["Poison", "Corruption X", "Maléfice", "Pacte de sang", "Nécrophagie"],
     description: "Soleil, désert et esprits : brasier rituel, nomades pilleurs et invocateurs.",
     // Les Esprits COMPLÈTENT le profil du clan, ils ne le remplacent pas : la
-    // cascade des mots-clés est clan > race > faction, comblée MOT-CLÉ PAR
+    // cascade des mots-clés est clan > race > alliance, comblée MOT-CLÉ PAR
     // MOT-CLÉ. Le Royaume des Masques garde donc la main sur Convocation,
     // Divination, Prescience, Augure, Totem et Régénération ; les Fils du
     // Volcan sur Combustion, Fureur et Souffle de feu ; la race ajoute
@@ -566,14 +566,14 @@ export const FACTIONS: Record<string, {
     races: ["Humains", "Griffons", "Faucons", "Pégases", "Sphinx", "Yétis"],
     // Groupe transversal SCINDÉ le 2026-09-20, à l'arrivée des Pégases et des
     // Sphinx : tant qu'il portait `appliesTo: "all"` — qui se résout sur
-    // `faction.races` — déclarer ces deux races les aurait ouvertes aux QUATRE
+    // `alliance.races` — déclarer ces deux races les aurait ouvertes aux QUATRE
     // clans d'un coup, en silence (le piège des Nagas). `appliesTo` ne prend
     // qu'une race, d'où une entrée par race : Humains, Griffons et Faucons
     // gardent exactement les quatre clans qu'ils avaient ; les deux créatures du
     // mythe grec n'ouvrent que Les Guerrières du Vent (ex-Amazones).
     //
     // Conséquence, la même que dans l'Empire du Milieu et les Royaumes du
-    // Soleil : sans race choisie, le sélecteur de clan de cette faction reste
+    // Soleil : sans race choisie, le sélecteur de clan de cette alliance reste
     // vide jusqu'à ce qu'on en désigne une.
     clans: [
       { names: ["Le Royaume du Nord", "L'Ordre de l'Aube", "Les Guerrières du Vent", "La Sublime Porte"], appliesTo: "Humains" },
@@ -605,7 +605,7 @@ export const FACTIONS: Record<string, {
       //
       // Le clan est une cavalerie légère d'archères — il vise, esquive, frappe le
       // premier. Aucun de ses six mots-clés ne reparaît ici (le clan gagnerait,
-      // la ligne serait morte), et tout poids qui recoupe l'ombrelle de faction
+      // la ligne serait morte), et tout poids qui recoupe l'ombrelle d'alliance
       // la DÉPASSE (Loyauté 0.60 > 0.55, Bénédiction 0.50 > 0.45, Provocation
       // 0.40 > 0.30).
       //
@@ -629,7 +629,7 @@ export const FACTIONS: Record<string, {
       // glace sa proie (Paralysie), épouvante (Terreur — l'abominable homme
       // des neiges), écrase (Piétinement), s'enrage (Fureur), cicatrise sous sa
       // fourrure (Régénération X) et encaisse le froid (Résistance X). Aucun
-      // mot-clé du clan, et aucun recoupement avec l'ombrelle de faction.
+      // mot-clé du clan, et aucun recoupement avec l'ombrelle d'alliance.
       "Yétis": { likelyKeywords: { "Paralysie": 0.55, "Terreur X": 0.50, "Piétinement": 0.50, "Fureur": 0.45, "Régénération X": 0.40, "Résistance X": 0.35 } },
     },
     clanProfiles: {
@@ -668,13 +668,13 @@ export const FACTIONS: Record<string, {
     likelyKeywords: { "Traque": 0.65, "Fureur": 0.55, "Première Frappe": 0.45, "Régénération X": 0.40, "Bravoure": 0.40, "Combustion": 0.35, "Esquive": 0.35, "Persécution X": 0.30, "Augure": 0.30, "Vol": 0.20 },
     forbiddenKeywords: ["Armure", "Commandement X", "Invisible", "Ancré", "Canalisation", "Contresort X"],
     description: "Sauvages et féroces : attaquent vite, régénèrent, entrent en rage.",
-    // Première (et seule) race de la Meute à porter un profil : la faction et
+    // Première (et seule) race de la Meute à porter un profil : l'alliance et
     // ses clans suffisaient jusqu'ici aux hommes-bêtes, qui partagent un corps.
     // L'insecte, lui, ne mord pas comme un loup : il empoisonne, pullule,
     // vole et se dérobe. AUCUN statWeights (le clan les garde) ; aucun pouvoir
     // du clan n'est repris (le poids de clan gagne pouvoir par pouvoir, un
     // doublon serait une ligne morte) ; Vol et Esquive, présents à l'ombrelle
-    // de faction, y sont DÉPASSÉS (0.20 → 0.45, 0.35 → 0.40), sinon la ligne
+    // d'alliance, y sont DÉPASSÉS (0.20 → 0.45, 0.35 → 0.40), sinon la ligne
     // ne vaudrait rien.
     raceProfiles: {
       "Insectes": { likelyKeywords: { "Poison": 0.55, "Convocations multiples": 0.50, "Double Attaque": 0.45, "Vol": 0.45, "Esquive": 0.40, "Paralysie": 0.35 } },
@@ -692,12 +692,12 @@ export const FACTIONS: Record<string, {
     color: "#E67E22", accent: "#F39C12", emoji: "🌀", bg: "#1a1008", alignment: "neutre",
     races: ["Élémentaire", "Ondins", "Sirènes", "Léviathans", "Cristallins", "Troglodytes", "Bêtes Chtoniennes", "Salamandres", "Sylphes", "Néphélides"],
     // Groupe transversal SCINDÉ le 2026-08-28 : tant qu'il portait `appliesTo:
-    // "all"`, `getRacesForClan` rendait TOUTES les races de la faction pour
+    // "all"`, `getRacesForClan` rendait TOUTES les races de l'alliance pour
     // CHAQUE clan — les trois races d'eau se seraient ouvertes au feu, à la terre
     // et à l'air en silence (le piège des Nagas). « Élémentaire » garde ses quatre
     // clans, les trois nouvelles n'ouvrent que l'eau. Contrepartie assumée et
     // identique à l'Empire du Milieu : sans race choisie, le sélecteur de clan de
-    // cette faction reste vide.
+    // cette alliance reste vide.
     clans: [
       { names: ["La Colère des Flammes", "Le Socle du Monde", "La Vague Sans Fin", "Le Souffle des Cimes"], appliesTo: "Élémentaire" },
       { names: ["La Vague Sans Fin"], appliesTo: "Ondins" },
@@ -724,7 +724,7 @@ export const FACTIONS: Record<string, {
     // ses `statWeights`, et les trois races d'eau n'en déclarent aucun.
     //
     // La raison est plus forte que le critère des Ghoules, et elle est propre à
-    // cette faction : « Élémentaire » appartient aux QUATRE clans, donc son corps
+    // cette alliance : « Élémentaire » appartient aux QUATRE clans, donc son corps
     // dépend légitimement du clan choisi. Un profil de race ne sait pas exprimer
     // ça — il vaudrait pour les quatre à la fois. Céder aurait donc cassé quelque
     // chose des deux côtés : donner 0.90/1.10 à « Élémentaire » aurait attribué le
@@ -763,7 +763,7 @@ export const FACTIONS: Record<string, {
       // déclare aucun. Son registre est celui de ce qui SURVIT au feu là où le
       // clan est celui de ce qui brûle : elle repousse, elle file, et elle brûle
       // qui la saisit. Régénération (0.35) et Esquive (0.35) doivent dépasser
-      // l'ombrelle de faction pour valoir quelque chose.
+      // l'ombrelle d'alliance pour valoir quelque chose.
       "Salamandres": { likelyKeywords: { "Régénération X": 0.55, "Double Attaque": 0.50, "Esquive": 0.45, "Riposte X": 0.40, "Première Frappe": 0.35, "Traque": 0.30 } },
       // Le Souffle des Cimes complète les quatre éléments, sur la même règle : il
       // héberge « Élémentaire », donc il garde son corps 1.15/0.85.
@@ -807,12 +807,12 @@ export const FACTIONS: Record<string, {
       "Fauves": { statWeights: { atk: 1.20, def: 0.95 }, likelyKeywords: { "Traque": 0.65, "Esquive": 0.55, "Première Frappe": 0.50, "Précision": 0.45, "Bravoure": 0.40, "Raid": 0.30, "Invisible": 0.25 } },
     },
   },
-  // UNIVERSEL (2026-12-24) : pas une faction mais un RÉSERVOIR sans faction —
+  // UNIVERSEL (2026-12-24) : pas une alliance mais un RÉSERVOIR sans alliance —
   // actions et objets seulement, jamais d'unité — que tout deck peut utiliser,
-  // sans quota ni alignement (cf. FACTION_UNIVERSELLE, estFactionTransverse).
-  // Entrée de FACTIONS pour hériter de la forge, de la validation, des viviers
+  // sans quota ni alignement (cf. ALLIANCE_UNIVERSELLE, estAllianceTransverse).
+  // Entrée de ALLIANCES pour hériter de la forge, de la validation, des viviers
   // et de l'affichage ; alignement « spéciale » pour rester hors des pages de
-  // factions, de l'inscription et de la boutique, comme les Mercenaires.
+  // alliances, de l'inscription et de la boutique, comme les Mercenaires.
   Universel: {
     displayName: "Universel",
     color: "#5d6d7e", accent: "#d5dde5", emoji: "⚗️", bg: "#12161b", alignment: "spéciale",
@@ -895,7 +895,7 @@ export const FACTIONS: Record<string, {
       "Chiroptères": { statWeights: { atk: 1.15, def: 0.70 }, likelyKeywords: { "Vol": 0.90, "Esquive": 0.55, "Traque": 0.50, "Convocation X": 0.50, "Instinct de meute X": 0.45, "Double Attaque": 0.40 } },
       // Lich : reprise EXACTE de ce que le Cénacle a cédé, pour qu'une liche du
       // clan se génère à l'identique. Seule dérive assumée, la même que pour les
-      // Vampires : une liche SANS clan quitte l'ombrelle de faction (1.05/0.95)
+      // Vampires : une liche SANS clan quitte l'ombrelle d'alliance (1.05/0.95)
       // pour son vrai corps de nécromancienne.
       "Lich": { statWeights: { atk: 0.85, def: 1.00 }, likelyKeywords: { "Savant": 0.45, "Canalisation": 0.45, "Divination": 0.35 } },
       // Momies : le corps le plus dur de la Nécropole après la gargouille, mais
@@ -994,7 +994,7 @@ export const FACTIONS: Record<string, {
       // REJETONS DU NÉANT et BÊTES ABYSSALES (2026-12-01) — les deux autres
       // peuples des Princes des Abîmes, qui passe de 1 à 3 races. Même arbitrage
       // que les Yétis : SANS statWeights, le clan garde son corps (1.35/0.80).
-      // Aucun pouvoir du clan ni de l'ombrelle de faction : c'est la table qui
+      // Aucun pouvoir du clan ni de l'ombrelle d'alliance : c'est la table qui
       // les distingue du Démon (fureur, sacrifice, terreur).
       //   · Rejeton du Néant — un lambeau de vide : insaisissable (Éthérée,
       //     Esquive), il se scinde (Dédoublement), efface ce qu'il touche
@@ -1022,46 +1022,46 @@ export const FACTIONS: Record<string, {
   },
 };
 
-// Reverse map race → faction id, derived from FACTIONS. Each race lives in
-// exactly one faction so the lookup is unambiguous. Used for tokens, where
-// the canonical faction is implied by the chosen race rather than carried
+// Reverse map race → alliance id, derived from ALLIANCES. Each race lives in
+// exactly one alliance so the lookup is unambiguous. Used for tokens, where
+// the canonical alliance is implied by the chosen race rather than carried
 // as a separate stored field.
-const RACE_TO_FACTION: Record<string, string> = (() => {
+const RACE_TO_ALLIANCE: Record<string, string> = (() => {
   const out: Record<string, string> = {};
-  for (const [factionId, def] of Object.entries(FACTIONS)) {
-    for (const race of def.races) out[race] = factionId;
+  for (const [allianceId, def] of Object.entries(ALLIANCES)) {
+    for (const race of def.races) out[race] = allianceId;
   }
   return out;
 })();
 
-export function getFactionForRace(race: string | null | undefined): string | null {
+export function getAllianceForRace(race: string | null | undefined): string | null {
   if (!race) return null;
-  return RACE_TO_FACTION[race] ?? null;
+  return RACE_TO_ALLIANCE[race] ?? null;
 }
 
-// Every clan name a faction declares, across all of its clan groups (hence
+// Every clan name a alliance declares, across all of its clan groups (hence
 // across all races). Use for validation and "show every clan" surfaces.
-export function getAllClanNames(factionId: string | null | undefined): string[] {
-  if (!factionId) return [];
-  const groups = FACTIONS[factionId]?.clans;
+export function getAllClanNames(allianceId: string | null | undefined): string[] {
+  if (!allianceId) return [];
+  const groups = ALLIANCES[allianceId]?.clans;
   if (!groups) return [];
   return [...new Set(groups.flatMap((g) => g.names))];
 }
 
-// Clan names applicable to a given race within a faction. A clan group applies
+// Clan names applicable to a given race within a alliance. A clan group applies
 // when its `appliesTo` is "all" (or empty), or matches the race. With a
 // null/empty race, only the transversal ("all") groups apply.
 export function getClanNamesForRace(
-  factionId: string | null | undefined,
+  allianceId: string | null | undefined,
   race: string | null | undefined,
 ): string[] {
-  if (!factionId) return [];
-  const def = FACTIONS[factionId];
+  if (!allianceId) return [];
+  const def = ALLIANCES[allianceId];
   const groups = def?.clans;
   if (!groups) return [];
-  // Race libre (ex. Aigles Géants) : accède à TOUS les clans de la faction,
+  // Race libre (ex. Aigles Géants) : accède à TOUS les clans de l'alliance,
   // quelle que soit la contrainte `appliesTo`.
-  if (race && (def?.freeRaces?.includes(race) || RACES_SANS_FACTION.includes(race))) return getAllClanNames(factionId);
+  if (race && (def?.freeRaces?.includes(race) || RACES_SANS_ALLIANCE.includes(race))) return getAllClanNames(allianceId);
   const out = new Set<string>();
   for (const g of groups) {
     if (g.appliesTo === "all" || !g.appliesTo || (race && g.appliesTo === race)) {
@@ -1071,34 +1071,34 @@ export function getClanNamesForRace(
   return [...out];
 }
 
-// Races déclarées d'une faction, dans l'ordre (principales d'abord). Pour
-// l'affichage : libellés de filtre « Faction (Race1, Race2…) ».
-export function getRacesForFaction(factionId: string | null | undefined): string[] {
-  if (!factionId) return [];
-  return FACTIONS[factionId]?.races ?? [];
+// Races déclarées d'une alliance, dans l'ordre (principales d'abord). Pour
+// l'affichage : libellés de filtre « Alliance (Race1, Race2…) ».
+export function getRacesForAlliance(allianceId: string | null | undefined): string[] {
+  if (!allianceId) return [];
+  return ALLIANCES[allianceId]?.races ?? [];
 }
 
-/** Races ASSIGNABLES à une carte de cette faction : les siennes, plus le pool
+/** Races ASSIGNABLES à une carte de cette alliance : les siennes, plus le pool
  *  NEUTRE des Mercenaires (Géants, Ogres, Dragons, Chiens, Phoenix, Anges,
  *  Ours, Loups, Fauves) — des races d'usage transverse, déjà employées hors
  *  Mercenaires (ex. Fauves sur une carte de l'Empire du Milieu).
  *
- *  Sans ce pool, une race d'une AUTRE faction n'était proposée que si une carte
+ *  Sans ce pool, une race d'une AUTRE alliance n'était proposée que si une carte
  *  l'utilisait déjà : la toute première carte d'une telle race ne pouvait donc
  *  jamais être créée depuis l'éditeur (« Chiens », déclarée mais portée par
- *  zéro carte, restait invisible). Sans faction, on retombe sur toutes les races. */
-export function getAssignableRaces(factionId: string | null | undefined): string[] {
-  const neutral = FACTIONS_TRANSVERSES.flatMap((f) => FACTIONS[f]?.races ?? []);
-  if (!factionId || !FACTIONS[factionId]) return getAllRaces();
-  return [...new Set([...(FACTIONS[factionId]?.races ?? []), ...neutral, ...RACES_TRANSVERSES, ...RACES_SANS_FACTION])];
+ *  zéro carte, restait invisible). Sans alliance, on retombe sur toutes les races. */
+export function getAssignableRaces(allianceId: string | null | undefined): string[] {
+  const neutral = ALLIANCES_TRANSVERSES.flatMap((f) => ALLIANCES[f]?.races ?? []);
+  if (!allianceId || !ALLIANCES[allianceId]) return getAllRaces();
+  return [...new Set([...(ALLIANCES[allianceId]?.races ?? []), ...neutral, ...RACES_TRANSVERSES, ...RACES_SANS_ALLIANCE])];
 }
 
-/** Races SANS FACTION d'origine : assignables à une carte de N'IMPORTE quelle
- *  faction et accueillies par tous ses clans (comme une race libre), mais
- *  absentes de `FACTIONS[*].races` — le générateur, qui tire dans ces listes,
+/** Races SANS ALLIANCE d'origine : assignables à une carte de N'IMPORTE quelle
+ *  alliance et accueillies par tous ses clans (comme une race libre), mais
+ *  absentes de `ALLIANCES[*].races` — le générateur, qui tire dans ces listes,
  *  ne les produit donc jamais : elles ne s'attribuent qu'à la main (forge,
  *  éditeur). Bâtiments (2026-09-27) : portes, murailles, tours… */
-export const RACES_SANS_FACTION: readonly string[] = ["Bâtiments"];
+export const RACES_SANS_ALLIANCE: readonly string[] = ["Bâtiments"];
 
 /** Races dont le générateur ne fait QUE des Actions (jamais d'Unité). Potions
  *  (2026-12-19) : chaque carte symbolise l'effet d'une potion magique. La forge
@@ -1106,55 +1106,55 @@ export const RACES_SANS_FACTION: readonly string[] = ["Bâtiments"];
 export const RACES_ACTIONS_SEULEMENT: readonly string[] = ["Potions"];
 
 /** La carte compte-t-elle dans la limite de Mercenaires du deck ? */
-export function compteCommeMercenaire(card: { faction?: string | null }): boolean {
-  return card.faction === "Mercenaires";
+export function compteCommeMercenaire(card: { alliance?: string | null }): boolean {
+  return card.alliance === "Mercenaires";
 }
 
-/** UNIVERSEL : le réservoir sans faction (actions et objets), jouable par tout
+/** UNIVERSEL : le réservoir sans alliance (actions et objets), jouable par tout
  *  deck sans quota ni alignement. */
-export const FACTION_UNIVERSELLE = "Universel";
+export const ALLIANCE_UNIVERSELLE = "Universel";
 
-/** Factions TRANSVERSES : elles ne sont la faction d'aucun deck ni d'aucun
+/** Alliances TRANSVERSES : elles ne sont l'alliance d'aucun deck ni d'aucun
  *  héros, ne s'achètent pas, et leurs cartes s'ajoutent à n'importe quel deck.
  *  Mercenaires (4 par deck, alignement par carte) et Universel (sans limite ni
  *  alignement). */
-export const FACTIONS_TRANSVERSES: readonly string[] = ["Mercenaires", FACTION_UNIVERSELLE];
-export function estFactionTransverse(faction: string | null | undefined): boolean {
-  return !!faction && FACTIONS_TRANSVERSES.includes(faction);
+export const ALLIANCES_TRANSVERSES: readonly string[] = ["Mercenaires", ALLIANCE_UNIVERSELLE];
+export function estAllianceTransverse(alliance: string | null | undefined): boolean {
+  return !!alliance && ALLIANCES_TRANSVERSES.includes(alliance);
 }
 
-/** TOUTES les races connues : celles des factions, plus les races sans faction.
+/** TOUTES les races connues : celles des alliances, plus les races sans alliance.
  *  Source unique des listes « toutes les races » (filtres, sélecteurs). */
 export function getAllRaces(): string[] {
-  return [...new Set([...Object.values(FACTIONS).flatMap((f) => f.races), ...RACES_SANS_FACTION])];
+  return [...new Set([...Object.values(ALLIANCES).flatMap((f) => f.races), ...RACES_SANS_ALLIANCE])];
 }
 
-/** Races TRANSVERSES : déclarées dans UNE faction d'origine (profil, clans,
- *  icône), mais assignables à une carte de N'IMPORTE quelle faction depuis
+/** Races TRANSVERSES : déclarées dans UNE alliance d'origine (profil, clans,
+ *  icône), mais assignables à une carte de N'IMPORTE quelle alliance depuis
  *  l'éditeur — comme le pool neutre des Mercenaires, sans en être. Insectes
- *  (2026-09-13) : un essaim n'a pas de patrie, une faction morte-vivante ou
- *  chaotique doit pouvoir en aligner. Hors de sa faction d'origine, la race
- *  n'ouvre que les clans `appliesTo: "all"` de la faction hôte, et son profil
+ *  (2026-09-13) : un essaim n'a pas de patrie, une alliance morte-vivante ou
+ *  chaotique doit pouvoir en aligner. Hors de son alliance d'origine, la race
+ *  n'ouvre que les clans `appliesTo: "all"` de l'alliance hôte, et son profil
  *  de pouvoirs est repris via RACE_PROFILES_TRANSVERSES (cf. generator). */
 export const RACES_TRANSVERSES: readonly string[] = ["Insectes"];
 
 /** Profil de pouvoirs d'une race transverse, servi par le générateur quand la
- *  faction hôte n'en déclare pas pour elle (toutes sauf la faction d'origine).
- *  Source unique : la table de la faction d'origine. */
+ *  alliance hôte n'en déclare pas pour elle (toutes sauf l'alliance d'origine).
+ *  Source unique : la table de l'alliance d'origine. */
 export function getTransverseRaceProfile(race: string | null | undefined): { statWeights?: { atk: number; def: number }; likelyKeywords?: Record<string, number> } | undefined {
   if (!race || !RACES_TRANSVERSES.includes(race)) return undefined;
-  const home = getFactionForRace(race);
-  return home ? FACTIONS[home]?.raceProfiles?.[race] : undefined;
+  const home = getAllianceForRace(race);
+  return home ? ALLIANCES[home]?.raceProfiles?.[race] : undefined;
 }
 
 // Races « principales » d'un clan, pour l'affichage. Les noms de clan étant
-// uniques, on cherche le clan dans toutes les factions :
+// uniques, on cherche le clan dans toutes les alliances :
 //   - clan à bandes de mana (clanRaceBands) → les races de ses bandes ;
-//   - groupe `appliesTo: "all"` (clan transversal) → toutes les races de la faction ;
+//   - groupe `appliesTo: "all"` (clan transversal) → toutes les races de l'alliance ;
 //   - sinon → la/les race(s) ciblée(s) par les `appliesTo` correspondants.
 export function getRacesForClan(clanId: string | null | undefined): string[] {
   if (!clanId) return [];
-  for (const def of Object.values(FACTIONS)) {
+  for (const def of Object.values(ALLIANCES)) {
     const bands = def.clanRaceBands?.[clanId];
     if (bands && bands.length) {
       return [...new Set(bands.flatMap((b) => b.races.map((r) => r.race)))];
@@ -1172,17 +1172,17 @@ export function getRacesForClan(clanId: string | null | undefined): string[] {
 }
 
 // Race RÉELLEMENT stockée d'une carte de `clan` selon son coût en `mana`, pour
-// les clans « à sous-races » (cf. FACTIONS[].clanRaceBands). Les bandes sont
+// les clans « à sous-races » (cf. ALLIANCES[].clanRaceBands). Les bandes sont
 // évaluées par mana croissant ; la race est tirée de façon pondérée dans la
 // bande retenue (Math.random — la génération de cartes n'est pas semée).
 // Renvoie null si le clan n'a pas de bandes (race choisie normalement ailleurs).
 export function deriveRaceForClan(
-  factionId: string | null | undefined,
+  allianceId: string | null | undefined,
   clanId: string | null | undefined,
   mana: number,
 ): string | null {
-  if (!factionId || !clanId) return null;
-  const bands = FACTIONS[factionId]?.clanRaceBands?.[clanId];
+  if (!allianceId || !clanId) return null;
+  const bands = ALLIANCES[allianceId]?.clanRaceBands?.[clanId];
   if (!bands || bands.length === 0) return null;
   const band =
     bands.find((b) => b.maxMana === null || mana <= b.maxMana) ?? bands[bands.length - 1];
@@ -1197,22 +1197,22 @@ export function deriveRaceForClan(
   return band.races[band.races.length - 1].race;
 }
 
-// Human-readable faction label. Internal ids (e.g. "Elfes") stay stable in code
+// Human-readable alliance label. Internal ids (e.g. "Elfes") stay stable in code
 // and DB; this maps them to the player-facing name (e.g. "L'Alliance Céleste").
-// Falls back to the raw value for ids not in FACTIONS.
+// Falls back to the raw value for ids not in ALLIANCES.
 //
-// i18n : avec un traducteur `t` (SafeT), tente `vocab.factions.{id}.displayName`
+// i18n : avec un traducteur `t` (SafeT), tente `vocab.alliances.{id}.displayName`
 // puis retombe sur le `displayName` FR source. Sans `t` (moteur / SSR sans
 // provider), renvoie le FR — tout le code existant compile inchangé.
-export function getFactionDisplayName(
-  faction: string | null | undefined,
+export function getAllianceDisplayName(
+  alliance: string | null | undefined,
   t?: SafeT,
 ): string {
-  if (!faction) return "";
+  if (!alliance) return "";
   return (
-    t?.(`vocab.factions.${faction}.displayName`) ??
-    FACTIONS[faction]?.displayName ??
-    faction
+    t?.(`vocab.alliances.${alliance}.displayName`) ??
+    ALLIANCES[alliance]?.displayName ??
+    alliance
   );
 }
 
@@ -1227,7 +1227,7 @@ export function getRarityLabel(
 }
 
 /** Noms AFFICHÉS qui diffèrent de l'id stocké. Depuis le 2026-12-28 ce niveau
- *  s'affiche « faction » (et « clan » désignera un niveau en dessous) : un nom
+ *  s'affiche « alliance » (et « clan » désignera un niveau en dessous) : un nom
  *  commençant par « Clan » y serait trompeur. L'id en base et dans le code
  *  reste l'ancien ; seul l'affichage change. Source du repli FR ci-dessous et
  *  de `vocab.clans.*` (scripts/generate-vocab-fr.mjs). */
@@ -1295,21 +1295,21 @@ export const ALIGNMENTS: { id: Alignment; label: string; emoji: string; color: s
 ];
 
 // Résout l'alignement effectif d'une carte pour l'affichage du descriptif.
-// L'alignement vient TOUJOURS de la faction sauf pour Mercenaires (faction
+// L'alignement vient TOUJOURS de l'alliance sauf pour Mercenaires (alliance
 // "spéciale") où le champ override `card_alignment` sert à choisir parmi
 // bon/neutre/maléfique à la création de la carte.
 //
 // Note : on ignore volontairement `card_alignment` pour les cartes non-
 // Mercenaires — le CardEditor remplit ce champ par défaut à "neutre" même
-// pour des factions clairement bonnes ou maléfiques, donc s'y fier
+// pour des alliances clairement bonnes ou maléfiques, donc s'y fier
 // donnerait des badges incohérents (Orc affiché Neutre, etc.).
 export function getEffectiveAlignment(
-  card: { faction?: string | null; card_alignment?: string | null },
+  card: { alliance?: string | null; card_alignment?: string | null },
 ): Exclude<Alignment, "spéciale"> | null {
-  if (!card.faction) return null;
-  const fac = FACTIONS[card.faction];
+  if (!card.alliance) return null;
+  const fac = ALLIANCES[card.alliance];
   if (!fac) return null;
-  if (card.faction === FACTION_UNIVERSELLE) return null;
+  if (card.alliance === ALLIANCE_UNIVERSELLE) return null;
   if (fac.alignment === "spéciale") {
     // Mercenaires : l'alignement effectif est porté par le champ card.
     if (card.card_alignment && card.card_alignment !== "spéciale") {
@@ -1320,21 +1320,21 @@ export function getEffectiveAlignment(
   return fac.alignment;
 }
 
-/** Valeur de `card_alignment` à ENREGISTRER. L'alignement suit la faction —
+/** Valeur de `card_alignment` à ENREGISTRER. L'alignement suit l'alliance —
  *  c'est elle qui fait autorité (cf. getEffectiveAlignment) — sauf pour les
- *  Mercenaires (faction « spéciale ») où l'auteur le choisit carte par carte,
- *  `neutre` par défaut. Faction inconnue : le choix est conservé tel quel.
+ *  Mercenaires (alliance « spéciale ») où l'auteur le choisit carte par carte,
+ *  `neutre` par défaut. Alliance inconnue : le choix est conservé tel quel.
  *
  *  Sans cette règle, l'éditeur enregistrait `neutre` par défaut (Elfes et Nains
  *  « neutres » en base) et la forge `null` (331 cartes vides, corrigées le
  *  2026-09-27). */
 export function alignementAEnregistrer(
-  faction: string | null | undefined,
+  alliance: string | null | undefined,
   choisi: string | null | undefined,
 ): string | null {
   // Universel : jamais d'alignement — ses cartes entrent dans tout deck.
-  if (faction === FACTION_UNIVERSELLE) return null;
-  const fac = faction ? FACTIONS[faction] : undefined;
+  if (alliance === ALLIANCE_UNIVERSELLE) return null;
+  const fac = alliance ? ALLIANCES[alliance] : undefined;
   if (fac && fac.alignment !== "spéciale") return fac.alignment;
   const valide = choisi === "bon" || choisi === "neutre" || choisi === "maléfique";
   if (fac) return valide ? choisi! : "neutre";

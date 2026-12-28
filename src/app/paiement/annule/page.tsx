@@ -6,7 +6,7 @@ import { AmLinkButton } from "@/components/ui/AmButton";
 export const metadata = { title: "Paiement annulé — Armies of Legends" };
 
 // `?retour=tickets` est posé par le paiement d'un carnet de tickets : on
-// renvoie alors vers /tickets, la boutique ne vendant que l'or et les factions.
+// renvoie alors vers /tickets, la boutique ne vendant que l'or et les alliances.
 export default async function PaiementAnnulePage({
   searchParams,
 }: {

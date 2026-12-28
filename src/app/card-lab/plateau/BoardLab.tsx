@@ -35,7 +35,7 @@ import { recalculateAuras } from "@/lib/game/engine";
 const unite = (i: number, cout: number) =>
   mkInstance(mkCard({
     name: `Unité d'essai ${i}`, mana_cost: cout, attack: 1 + (i % 5), health: 2 + (i % 4),
-    faction: "Mercenaires", rarity: "Commune", card_type: "creature",
+    alliance: "Mercenaires", rarity: "Commune", card_type: "creature",
   }));
 
 export default function BoardLab() {
@@ -78,7 +78,7 @@ export default function BoardLab() {
       const objet = (name: string, atk: number, pv: number, image?: string) =>
         mkInstance(mkCard({
           name, card_type: "item", mana_cost: 2, attack: atk, health: pv, equip_cost: 1,
-          faction: "Mercenaires", rarity: "Commune", image_url: image ?? null,
+          alliance: "Mercenaires", rarity: "Commune", image_url: image ?? null,
         } as unknown as Parameters<typeof mkCard>[0]));
       for (const joueur of [moi, adversaire]) {
         const [a] = joueur.board;
@@ -99,7 +99,7 @@ export default function BoardLab() {
     if (q.get("position") && moi.board.length > 0) {
       const porteuse = (position: "gauche" | "centre" | "droite") => mkInstance(mkCard({
         name: `Garde ${position}`, mana_cost: 2, attack: 2, health: 2,
-        faction: "Mercenaires", rarity: "Commune", card_type: "creature",
+        alliance: "Mercenaires", rarity: "Commune", card_type: "creature",
         keywords: ["positionnement"] as never,
         keyword_instances: [{ id: "positionnement", x: 2, y: 1, position }] as never,
       }));
@@ -124,7 +124,7 @@ export default function BoardLab() {
     let renvoi: string | null = null;
     if (q.get("renvoi")) {
       const carte = mkInstance(mkCard({
-        name: "Tempête d'essai", mana_cost: 1, attack: 5, health: 5, faction: "Mercenaires", rarity: "Commune", card_type: "creature",
+        name: "Tempête d'essai", mana_cost: 1, attack: 5, health: 5, alliance: "Mercenaires", rarity: "Commune", card_type: "creature",
         capabilities: [{ uid: "cx_0", trigger: "on_play", abilityId: "_composed", effectKind: "immediate", position: 0,
           composed: { target: { side: "any", count: "all", entity: "unit", location: "board", designation: "automatic" }, content: "bounce", magnitude: { x: 1 } } }],
       } as unknown as Parameters<typeof mkCard>[0]));
@@ -145,7 +145,7 @@ export default function BoardLab() {
     let poseAuCimetiere: string | null = null;
     if (modale === "cimetiere") {
       const fossoyeur = mkInstance(mkCard({
-        name: "Héritière des tombes", mana_cost: 4, attack: 3, health: 3, faction: "Mercenaires", rarity: "Commune",
+        name: "Héritière des tombes", mana_cost: 4, attack: 3, health: 3, alliance: "Mercenaires", rarity: "Commune",
         keywords: ["rappel", "exhumation"], keyword_instances: [{ id: "rappel", x: 2 }, { id: "exhumation", x: 3 }],
       } as unknown as Parameters<typeof mkCard>[0]));
       moi.hand.push(fossoyeur);
@@ -176,7 +176,7 @@ export default function BoardLab() {
               // Annonce d'une ACTION à capacité d'action + effet composé : les
               // deux doivent se lire sur la carte montrée.
               ? { spellCastEvent: { spellName: "Conseil d'essai", effectText: "", timestamp: Date.now(), card: mkCard({
-                  name: "Conseil d'essai", mana_cost: 8, faction: "Elfes", rarity: "Commune", card_type: "spell", keywords: [],
+                  name: "Conseil d'essai", mana_cost: 8, alliance: "Elfes", rarity: "Commune", card_type: "spell", keywords: [],
                   spell_keywords: [{ id: "afflux", amount: 8 }],
                   capabilities: [
                     { uid: "sk_0", params: { x: 8 }, targets: [], trigger: "spell_resolution", abilityId: "afflux", effectKind: "immediate" },

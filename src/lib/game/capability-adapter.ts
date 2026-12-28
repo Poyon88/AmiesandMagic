@@ -205,7 +205,7 @@ function deriveSpellCapabilities(card: Card): Capability[] {
       // invocations_multiples : liste des coûts + restriction de pool, portées
       // par l'instance de sort.
       costs: sk.costs,
-      faction: sk.faction,
+      alliance: sk.alliance,
       // compagnons : cartes liées mélangées dans le deck du lanceur.
       linkedCardIds: sk.linkedCardIds,
       // invention : la capacité ajoutée à la machine.
@@ -302,7 +302,7 @@ function deriveCreatureCapabilities(card: Card): Capability[] {
       // voyagent avec la capacité (elles vivent dans keyword_instances /
       // spell_keywords, pas dans une colonne dédiée).
       costs: inst.costs,
-      faction: inst.faction,
+      alliance: inst.alliance,
       // compagnons : ids des cartes liées, même logement JSONB.
       linkedCardIds: inst.linkedCardIds,
       tokenId,

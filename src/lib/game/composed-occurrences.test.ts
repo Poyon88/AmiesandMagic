@@ -93,18 +93,18 @@ describe("Appel Suprême — les N plus chères", () => {
 
 describe("Tuteur et Invocation désignée — la LISTE entière se rejoue", () => {
   const poolCard = (id: number, name: string): Card =>
-    mkCard({ id, name, faction: "Mercenaires", rarity: "Commune", mana_cost: 2, attack: 1, health: 1 });
+    mkCard({ id, name, alliance: "Mercenaires", rarity: "Commune", mana_cost: 2, attack: 1, health: 1 });
 
   it("Tuteur [A, B] × 3 ⇒ A B A B A B", () => {
     const s = mkState();
-    s.factionCardPool = [poolCard(7001, "A"), poolCard(7002, "B")];
+    s.allianceCardPool = [poolCard(7001, "A"), poolCard(7002, "B")];
     const apres = jouer(s, porteuse({ content: "tuteur", cardIds: [7001, 7002], occurrences: 3 }));
     expect(main(apres)).toEqual(["A", "B", "A", "B", "A", "B"]);
   });
 
   it("Invocation désignée [A] × 2 ⇒ deux exemplaires sur le plateau", () => {
     const s = mkState();
-    s.factionCardPool = [poolCard(7001, "A")];
+    s.allianceCardPool = [poolCard(7001, "A")];
     const apres = jouer(s, porteuse({ content: "invocation", cardIds: [7001], occurrences: 2 }));
     expect(plateau(apres)).toEqual(["Héraut", "A", "A"]);
   });
@@ -115,12 +115,12 @@ describe("Sélections — N fenêtres SUCCESSIVES", () => {
    *  cartes. Toutes à coût 1 : l'offre d'une Sélection vise un coût EXACT. */
   function collection(n = 30): Card[] {
     return Array.from({ length: n }, (_, i) =>
-      mkCard({ id: 8000 + i, name: `C${i}`, faction: "Mercenaires", rarity: "Commune", mana_cost: 1, attack: 1, health: 1 }));
+      mkCard({ id: 8000 + i, name: `C${i}`, alliance: "Mercenaires", rarity: "Commune", mana_cost: 1, attack: 1, health: 1 }));
   }
 
   it("3 occurrences mettent en file 3 déclencheurs, aux ids DISTINCTS", () => {
     const s = mkState();
-    s.factionCardPool = collection();
+    s.allianceCardPool = collection();
     const apres = jouer(s, porteuse({ content: "selection", magnitude: { x: 1 }, occurrences: 3 }));
     const file = apres.pendingTriggers ?? [];
     expect(file).toHaveLength(3);
@@ -132,7 +132,7 @@ describe("Sélections — N fenêtres SUCCESSIVES", () => {
 
   it("chaque passe tire son PROPRE triplet (germe distinct)", () => {
     const s = mkState();
-    s.factionCardPool = collection();
+    s.allianceCardPool = collection();
     const file = (jouer(s, porteuse({ content: "selection", magnitude: { x: 1 }, occurrences: 3 })).pendingTriggers ?? []);
     const triplets = file.map((t) => (t.selectionOptionIds ?? []).join(","));
     // Trois passes au même germe auraient proposé trois fois les mêmes cartes.
@@ -148,7 +148,7 @@ describe("Sélections — N fenêtres SUCCESSIVES", () => {
       { content: "selection" as const, magnitude: { x: 1 } },
       { content: "selection" as const, magnitude: { x: 1 }, occurrences: 1 },
     ]) {
-      const s = mkState(); s.factionCardPool = collection();
+      const s = mkState(); s.allianceCardPool = collection();
       const inst = porteuse(composed);
       const file = jouer(s, inst).pendingTriggers ?? [];
       expect(file).toHaveLength(1);
@@ -157,7 +157,7 @@ describe("Sélections — N fenêtres SUCCESSIVES", () => {
   });
 
   it("les passes suivantes portent le suffixe d'occurrence", () => {
-    const s = mkState(); s.factionCardPool = collection();
+    const s = mkState(); s.allianceCardPool = collection();
     const inst = porteuse({ content: "selection", magnitude: { x: 1 }, occurrences: 3 });
     const ids = (jouer(s, inst).pendingTriggers ?? []).map((t) => t.id);
     expect(ids).toEqual([

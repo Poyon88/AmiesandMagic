@@ -26,14 +26,14 @@ function creature(name: string, attack: number, health: number, extra: Partial<C
 }
 
 const commune = (id: number) =>
-  mkCard({ id, name: `Commune-${id}`, faction: "Mercenaires", rarity: "Commune", card_type: "creature", attack: 1, health: 1 });
+  mkCard({ id, name: `Commune-${id}`, alliance: "Mercenaires", rarity: "Commune", card_type: "creature", attack: 1, health: 1 });
 
 describe("Sélection à l'attaque (cas de l'Acheteur des Étals Dorés)", () => {
   function scene() {
     const s = mkState();
-    s.factionCardPool = [commune(911), commune(912)];
+    s.allianceCardPool = [commune(911), commune(912)];
     const acheteur = mkInstance(creature("Acheteur", 4, 2, {
-      faction: undefined,
+      alliance: undefined,
       keywords: ["selection"] as unknown as Card["keywords"],
       keyword_instances: [{ id: "selection" as Keyword, mode: "attack", x: 0 }],
     }));
@@ -170,7 +170,7 @@ describe("repli à l'expiration — un joueur à la fois", () => {
     // File mixte fabriquée à la main : un choix de P1 (tour adverse) en tête,
     // puis un choix de P0.
     const s = mkState();
-    s.factionCardPool = [commune(921), commune(922)];
+    s.allianceCardPool = [commune(921), commune(922)];
     s.pendingTriggers = [
       { id: "a#selection", controllerId: s.players[1].id, sourceInstanceId: null, selectionType: "selection", selectionOptionIds: [921] },
       { id: "b#selection", controllerId: s.players[0].id, sourceInstanceId: null, selectionType: "selection", selectionOptionIds: [922] },
@@ -196,7 +196,7 @@ describe("repli à l'expiration — un joueur à la fois", () => {
 describe("la fenêtre de choix suspend le chrono de tour", () => {
   it("le temps passé à choisir est rendu au tour quand la fenêtre se ferme", () => {
     const s = mkState();
-    s.factionCardPool = [commune(931)];
+    s.allianceCardPool = [commune(931)];
     // Choix de P1 pendant le tour de P0, ouvert depuis 10 s.
     s.pendingTriggers = [{ id: "x#selection", controllerId: s.players[1].id, sourceInstanceId: null, selectionType: "selection", selectionOptionIds: [931] }];
     s.turnStartedAt = 1_000_000;

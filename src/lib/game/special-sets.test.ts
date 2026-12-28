@@ -1,7 +1,7 @@
 // Sets « spéciaux » : leurs cartes sont écartées des tirages aléatoires et
 // semi-aléatoires de la COLLECTION.
 //
-// Le filtre est appliqué à la CONSTRUCTION des pools (`factionCardPool` /
+// Le filtre est appliqué à la CONSTRUCTION des pools (`allianceCardPool` /
 // `allSpellsPool`, au chargement du match) plutôt qu'aux résolveurs qui y
 // puisent — ils sont huit (Sélection ×3, Invocation X, Invocations multiples,
 // Déchainement, Concentration, Épargne) et un neuvième ajouté demain hériterait
@@ -20,7 +20,7 @@ import type { Card, SpellKeywordInstance } from "./types";
 const commune = (name: string, setId: number | null) =>
   mkCard({
     name, card_type: "creature", mana_cost: 1, attack: 1, health: 1,
-    faction: "Mercenaires", rarity: "Commune", set_id: setId,
+    alliance: "Mercenaires", rarity: "Commune", set_id: setId,
   } as Partial<Card>);
 
 describe("excludeSpecialSets", () => {
@@ -46,7 +46,7 @@ describe("effet sur les tirages", () => {
   it("une Sélection ne propose que ce qui reste dans le pool filtré", () => {
     const s = mkState();
     // Le pool est déjà filtré à la construction — on reproduit ici son état.
-    s.factionCardPool = excludeSpecialSets(
+    s.allianceCardPool = excludeSpecialSets(
       [commune("Base1", 1), commune("Base2", 1), commune("Spé1", 2), commune("Spé2", 2)],
       new Set([2]),
     );
@@ -56,7 +56,7 @@ describe("effet sur les tirages", () => {
 
   it("pool entièrement spécial ⇒ offre vide, pas de repli élargi", () => {
     const s = mkState();
-    s.factionCardPool = excludeSpecialSets([commune("Spé1", 2)], new Set([2]));
+    s.allianceCardPool = excludeSpecialSets([commune("Spé1", 2)], new Set([2]));
     expect(getSelectionCards(s, 1)).toEqual([]);
   });
 });

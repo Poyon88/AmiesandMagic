@@ -21,9 +21,9 @@ interface DeckWithCount {
   formatName?: string | null;
   /** Format fermé : le deck se modifie, mais ne se joue pas pour l'instant. */
   formatFerme?: boolean;
-  /** Factions à racheter pour rendre le deck jouable. Vide = rien à faire.
-   *  Non vide seulement après une reprise de faction (remboursement Stripe). */
-  missingFactions?: string[];
+  /** Alliances à racheter pour rendre le deck jouable. Vide = rien à faire.
+   *  Non vide seulement après une reprise d'alliance (remboursement Stripe). */
+  missingAlliances?: string[];
   /** Cartes du deck que le joueur ne possède plus. */
   missingCount?: number;
   /** Exemplaires d'objets encore dans le deck (enregistré avant la règle) :
@@ -198,7 +198,7 @@ export default function DeckList({ decks }: { decks: DeckWithCount[] }) {
               // possession sont deux conditions distinctes, et les confondre
               // afficherait un deck « valide » que le joueur ne peut pas lancer.
               const missing = deck.missingCount ?? 0;
-              const aRacheter = deck.missingFactions ?? [];
+              const aRacheter = deck.missingAlliances ?? [];
               return (
                 <div
                   key={deck.id}
@@ -270,7 +270,7 @@ export default function DeckList({ decks }: { decks: DeckWithCount[] }) {
                   {aRacheter.length > 0 && (
                     <div className="mb-4 rounded-lg border border-red-500/30 bg-red-500/5 p-3">
                       <p className="text-xs text-am-ink-2">
-                        {t("unplayable_reason", { factions: aRacheter.join(", ") })}
+                        {t("unplayable_reason", { alliances: aRacheter.join(", ") })}
                       </p>
                       <button
                         onClick={() => router.push("/boutique")}

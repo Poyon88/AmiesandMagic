@@ -31,10 +31,10 @@ export default function SubscriptionTeaser({ offer, subscribed }: { offer: Subsc
           <p className="font-display text-xs uppercase tracking-[0.28em] text-am-arcane-bright/80">{t("sub_eyebrow")}</p>
           <p className="mt-1 font-display text-lg font-bold text-am-ink">
             {mois ? t("sub_edition", { month: mois }) : t("sub_title")}
-            {offer.faction && (
+            {offer.alliance && (
               <>
                 <span className="text-am-ink-faint"> · </span>
-                <span className="text-am-ember">{vocab.factionName(offer.faction)}</span>
+                <span className="text-am-ember">{vocab.allianceName(offer.alliance)}</span>
               </>
             )}
           </p>

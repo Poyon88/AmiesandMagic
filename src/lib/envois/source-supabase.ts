@@ -27,8 +27,8 @@ export function sourceSupabase(db: SupabaseClient): SourceDonnees {
   return {
     joueurs() {
       cacheJoueurs ??= (async () => {
-        const profils = await lire<{ id: string; username: string; role: string | null; created_at: string | null; starter_faction: string | null }>(
-          "profiles", "id, username, role, created_at, starter_faction", null, null, null);
+        const profils = await lire<{ id: string; username: string; role: string | null; created_at: string | null; starter_alliance: string | null }>(
+          "profiles", "id, username, role, created_at, starter_alliance", null, null, null);
         const comptes = new Map<string, { created_at: string; last_sign_in_at: string | null; suspendu: boolean }>();
         for (let page = 1; ; page++) {
           const { data, error } = await db.auth.admin.listUsers({ page, perPage: 1000 });
@@ -49,7 +49,7 @@ export function sourceSupabase(db: SupabaseClient): SourceDonnees {
           return c ? [{
             id: p.id, username: p.username, role: p.role ?? "player",
             created_at: c.created_at ?? p.created_at, last_sign_in_at: c.last_sign_in_at,
-            suspendu: c.suspendu, starter_faction: p.starter_faction,
+            suspendu: c.suspendu, starter_alliance: p.starter_alliance,
           }] : [];
         });
       })();

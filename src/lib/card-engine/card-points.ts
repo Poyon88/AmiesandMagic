@@ -87,10 +87,10 @@ function partListe(b: Bareme, prefixe: string, valeurs: (string | undefined | nu
 /** Multiplicateur d'un filtre : `a + (1 − a) × part`, la part combinant les
  *  critères CUMULÉS par produit. Aucun filtre ⇒ 1. */
 function multFiltre(b: Bareme, f: {
-  race?: (string | undefined | null)[]; clan?: (string | undefined | null)[]; faction?: (string | undefined | null)[];
+  race?: (string | undefined | null)[]; clan?: (string | undefined | null)[]; alliance?: (string | undefined | null)[];
   keywordId?: string; maxCost?: number;
 }): number {
-  let part = partListe(b, "race", f.race) * partListe(b, "clan", f.clan) * partListe(b, "faction", f.faction);
+  let part = partListe(b, "race", f.race) * partListe(b, "clan", f.clan) * partListe(b, "alliance", f.alliance);
   if (f.keywordId) part *= b.parts[`kw:${f.keywordId}`] ?? 1;
   if (f.maxCost !== undefined) part *= b.parts[`cout<=${Math.max(0, Math.min(10, f.maxCost))}`] ?? 1;
   if (part >= 1) return 1;
@@ -155,7 +155,7 @@ function termesNommes(b: Bareme, cap: Capability, ligneForcee?: string, multExte
     * (cap.effectKind === "grant" && cap.grantTrigger ? multDeclencheur(b, cap.grantTrigger) : 1)
     * (scope ? b.portee[scope] : 1)
     * multPosition(b, id, cap.place)
-    * multFiltre(b, { race: [cap.race], clan: [cap.clan], faction: [cap.faction] })
+    * multFiltre(b, { race: [cap.race], clan: [cap.clan], alliance: [cap.alliance] })
     * (cap.singulier ? b.singulier : 1)
     * multRetard(b, cap.delay)
     * (random ? b.hasard : 1);
@@ -188,7 +188,7 @@ function termesComposes(b: Bareme, cap: Capability, c: ComposedEffect): Terme[] 
     * multFiltre(b, {
       race: [...(t?.membership?.race ?? []), pool?.race],
       clan: [...(t?.membership?.clan ?? []), pool?.clan],
-      faction: [...(t?.membership?.faction ?? []), pool?.faction],
+      alliance: [...(t?.membership?.alliance ?? []), pool?.alliance],
       keywordId: t?.keywordId ?? pool?.keywordId,
       maxCost: t?.maxCost,
     })

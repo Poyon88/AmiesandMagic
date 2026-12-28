@@ -1,11 +1,11 @@
 import type { Card } from "./types";
-import { estFactionTransverse } from "@/lib/card-engine/constants";
+import { estAllianceTransverse } from "@/lib/card-engine/constants";
 
-/** Faction neutre : ses cartes échappent déjà à la règle mono-faction du deck
+/** Alliance neutre : ses cartes échappent déjà à la règle mono-alliance du deck
  *  builder (`DeckBuilder.tsx`), elles servent de liant à tous les decks. Les
  *  exclure du socle gratuit rendrait la construction d'un premier deck
  *  nettement plus dure sans rien rapporter. */
-export const NEUTRAL_FACTION = "Mercenaires";
+export const NEUTRAL_ALLIANCE = "Mercenaires";
 
 /** Rareté du socle gratuit. Une carte sans rareté est traitée comme Commune,
  *  cohérent avec le reste du code (`DeckBuilder` autorise 3 exemplaires quand
@@ -26,29 +26,29 @@ export interface OwnershipContext {
   /** Cartes acquises personnellement : `user_collections` (dons admin) et
    *  `card_prints` (enchères, exemplaires numérotés). */
   collectedCardIds: ReadonlySet<number>;
-  /** Compte créé AVANT le passage au modèle « une faction offerte ». Conserve
+  /** Compte créé AVANT le passage au modèle « une alliance offerte ». Conserve
    *  la règle d'origine — toute carte de set est à lui — pour qu'aucun deck
    *  existant ne devienne injouable. */
   legacyFullAccess: boolean;
-  /** Faction choisie à l'inscription. `null` tant qu'elle ne l'est pas : le
+  /** Alliance choisie à l'inscription. `null` tant qu'elle ne l'est pas : le
    *  joueur ne possède alors que sa collection personnelle et le neutre.
    *
-   *  ⚠️ CONSERVÉ mais plus autoritaire : depuis la boutique de factions, c'est
-   *  `unlockedFactions` qui fait foi, et la faction offerte n'y est qu'une
+   *  ⚠️ CONSERVÉ mais plus autoritaire : depuis la boutique d'alliances, c'est
+   *  `unlockedAlliances` qui fait foi, et l'alliance offerte n'y est qu'une
    *  entrée parmi d'autres. Ce champ reste pour l'onboarding, qui écrit encore
-   *  `profiles.starter_faction`, et pour les profils dont la migration de la
+   *  `profiles.starter_alliance`, et pour les profils dont la migration de la
    *  table n'a pas encore été jouée. */
-  starterFaction: string | null;
-  /** TOUTES les factions dont le joueur détient les communes : celle offerte à
+  starterAlliance: string | null;
+  /** TOUTES les alliances dont le joueur détient les communes : celle offerte à
    *  l'inscription ET celles achetées en boutique, lues dans
-   *  `user_faction_unlocks`.
+   *  `user_alliance_unlocks`.
    *
    *  OPTIONNELLE à dessein : un appelant qui ne l'a pas encore branchée retombe
-   *  sur `starterFaction`, et ne retire donc aucune carte. Un champ obligatoire
+   *  sur `starterAlliance`, et ne retire donc aucune carte. Un champ obligatoire
    *  aurait forcé chaque site de construction à écrire `new Set()`, c'est-à-dire
-   *  exactement le contraire — plus aucune faction. */
-  unlockedFactions?: ReadonlySet<string>;
-  /** Option payante : les communes de TOUTES les factions, définitivement. */
+   *  exactement le contraire — plus aucune alliance. */
+  unlockedAlliances?: ReadonlySet<string>;
+  /** Option payante : les communes de TOUTES les alliances, définitivement. */
   allCommonsUnlocked: boolean;
 }
 
@@ -57,7 +57,7 @@ export interface OwnershipContext {
  *  collection sont déjà passés séparément par les deux surfaces. */
 export type Entitlements = Pick<
   OwnershipContext,
-  "legacyFullAccess" | "starterFaction" | "allCommonsUnlocked" | "unlockedFactions"
+  "legacyFullAccess" | "starterAlliance" | "allCommonsUnlocked" | "unlockedAlliances"
 >;
 
 /** Profil PRÉSENT mais sans les colonnes du nouveau modèle : la migration n'est
@@ -65,9 +65,9 @@ export type Entitlements = Pick<
  *  code sans la migration ne retire aucune carte à personne. */
 export const LEGACY_ENTITLEMENTS: Entitlements = {
   legacyFullAccess: true,
-  starterFaction: null,
+  starterAlliance: null,
   allCommonsUnlocked: false,
-  unlockedFactions: new Set(),
+  unlockedAlliances: new Set(),
 };
 
 /** Profil ABSENT — état anormal : le compte existe dans `auth.users` mais sa
@@ -80,9 +80,9 @@ export const LEGACY_ENTITLEMENTS: Entitlements = {
  *  se voyait d'autant moins qu'elle était généreuse. */
 export const NO_PROFILE_ENTITLEMENTS: Entitlements = {
   legacyFullAccess: false,
-  starterFaction: null,
+  starterAlliance: null,
   allCommonsUnlocked: false,
-  unlockedFactions: new Set(),
+  unlockedAlliances: new Set(),
 };
 
 /** Lit les droits depuis une ligne `profiles`.
@@ -93,40 +93,40 @@ export const NO_PROFILE_ENTITLEMENTS: Entitlements = {
 export function entitlementsFromProfile(
   profile: {
     legacy_full_access?: boolean | null;
-    starter_faction?: string | null;
+    starter_alliance?: string | null;
     all_commons_unlocked?: boolean | null;
   } | null | undefined,
-  /** Factions débloquées, lues dans `user_faction_unlocks`. Omise ⇒ on retombe
-   *  sur la seule faction de départ : c'est le cas d'un appelant qui n'a pas
+  /** Alliances débloquées, lues dans `user_alliance_unlocks`. Omise ⇒ on retombe
+   *  sur la seule alliance de départ : c'est le cas d'un appelant qui n'a pas
    *  encore été branché sur la table, et il ne doit RIEN perdre pour autant. */
-  unlockedFactions?: Iterable<string>,
+  unlockedAlliances?: Iterable<string>,
 ): Entitlements {
   if (!profile) return NO_PROFILE_ENTITLEMENTS;
   if (profile.legacy_full_access == null) return LEGACY_ENTITLEMENTS;
-  const starter = profile.starter_faction ?? null;
-  // La faction de départ est TOUJOURS incluse, même si la table ne la contient
+  const starter = profile.starter_alliance ?? null;
+  // L'alliance de départ est TOUJOURS incluse, même si la table ne la contient
   // pas encore : déployer le code avant la migration ne doit retirer aucune
   // carte à personne.
-  const unlocked = new Set(unlockedFactions ?? []);
+  const unlocked = new Set(unlockedAlliances ?? []);
   if (starter) unlocked.add(starter);
   return {
     legacyFullAccess: profile.legacy_full_access,
-    starterFaction: starter,
+    starterAlliance: starter,
     allCommonsUnlocked: profile.all_commons_unlocked ?? false,
-    unlockedFactions: unlocked,
+    unlockedAlliances: unlocked,
   };
 }
 
 /**
  * Une carte est-elle utilisable par ce joueur ?
  *
- * Modèle : à l'inscription le joueur choisit une faction et en reçoit les
- * communes ; une option payante ouvre les communes de toutes les factions. Les
+ * Modèle : à l'inscription le joueur choisit une alliance et en reçoit les
+ * communes ; une option payante ouvre les communes de toutes les alliances. Les
  * raretés supérieures ne s'obtiennent que par la collection personnelle.
  *
  * Évaluation du plus permissif au plus restrictif. L'ordre est load-bearing :
  * la collection personnelle est testée AVANT toute restriction de rareté ou de
- * faction, sinon une Légendaire remportée aux enchères deviendrait inutilisable.
+ * alliance, sinon une Légendaire remportée aux enchères deviendrait inutilisable.
  */
 export function isCardOwned(card: Card, ctx: OwnershipContext): boolean {
   // Carte HORS DECK : elle ne se possède pas — pour aucun compte, admin et
@@ -135,7 +135,7 @@ export function isCardOwned(card: Card, ctx: OwnershipContext): boolean {
   if (ctx.ownsEverything) return true;
 
   // Acquisition personnelle : enchères, dons admin, futurs boosters. Ce chemin
-  // ignore délibérément rareté et faction — il ne doit jamais se rétrécir.
+  // ignore délibérément rareté et alliance — il ne doit jamais se rétrécir.
   if (ctx.collectedCardIds.has(card.id)) return true;
 
   // Hors set : jamais distribuée, uniquement acquise (test ci-dessus).
@@ -148,16 +148,16 @@ export function isCardOwned(card: Card, ctx: OwnershipContext): boolean {
 
   if (ctx.allCommonsUnlocked) return true;
 
-  const faction = card.faction ?? null;
+  const alliance = card.alliance ?? null;
   // Mercenaires et Universel : leurs communes appartiennent à tout le monde.
-  if (estFactionTransverse(faction)) return true;
-  if (faction == null) return false;
-  // `unlockedFactions` contient la faction offerte ET les factions achetées.
-  // Le repli sur `starterFaction` couvre les appelants pas encore branchés sur
-  // la table : sans lui, un déploiement partiel retirerait sa faction au
+  if (estAllianceTransverse(alliance)) return true;
+  if (alliance == null) return false;
+  // `unlockedAlliances` contient l'alliance offerte ET les alliances achetées.
+  // Le repli sur `starterAlliance` couvre les appelants pas encore branchés sur
+  // la table : sans lui, un déploiement partiel retirerait son alliance au
   // joueur.
-  if (ctx.unlockedFactions?.has(faction)) return true;
-  return ctx.starterFaction != null && faction === ctx.starterFaction;
+  if (ctx.unlockedAlliances?.has(alliance)) return true;
+  return ctx.starterAlliance != null && alliance === ctx.starterAlliance;
 }
 
 export function filterOwnedCards(cards: Card[], ctx: OwnershipContext): Card[] {

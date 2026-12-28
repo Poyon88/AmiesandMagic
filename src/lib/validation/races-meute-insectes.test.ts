@@ -1,35 +1,35 @@
-// Race « Insectes », ajoutée à **La Forêt Enchantée** (faction d'id
+// Race « Insectes », ajoutée à **La Forêt Enchantée** (alliance d'id
 // `Hommes-Bêtes`, « La Meute ») le 2026-09-13 — le clan passe des seuls Mimis à
 // deux races.
 //
 // Arbitrage des Ghoules : le clan GARDE ses `statWeights`, la race n'en déclare
 // aucun. Les Mimis n'ont aucun profil de race — la Meute n'en avait aucun avant
 // celui-ci — et céder le gabarit du clan les aurait renvoyés à l'ombrelle de
-// faction (1.20/1.00 au lieu de 0.85/0.90). C'est la table de pouvoirs, qui se
+// alliance (1.20/1.00 au lieu de 0.85/0.90). C'est la table de pouvoirs, qui se
 // comble pouvoir par pouvoir, qui fait l'insecte.
 import { describe, expect, it } from "vitest";
 import {
-  FACTIONS,
+  ALLIANCES,
   RACES_TRANSVERSES,
   getAllClanNames,
   getAssignableRaces,
   getClanNamesForRace,
-  getFactionForRace,
+  getAllianceForRace,
   getRacesForClan,
   getTransverseRaceProfile,
 } from "@/lib/card-engine/constants";
 import { generateCardStats } from "@/lib/card-engine/generator";
 import { RACE_FORMS_FR } from "@/lib/card-engine/race-forms";
-import { validateRace } from "./faction-clan";
+import { validateRace } from "./alliance-clan";
 
-const def = () => FACTIONS["Hommes-Bêtes"];
+const def = () => ALLIANCES["Hommes-Bêtes"];
 const clan = () => def().clanProfiles?.["La Forêt Enchantée"] ?? {};
 const insectes = () => def().raceProfiles?.["Insectes"] ?? {};
 
 describe("rattachement", () => {
   it("appartient à la Meute, sans ambiguïté", () => {
     expect(def().races).toContain("Insectes");
-    expect(getFactionForRace("Insectes")).toBe("Hommes-Bêtes");
+    expect(getAllianceForRace("Insectes")).toBe("Hommes-Bêtes");
   });
 
   it("ouvre La Forêt Enchantée ET le Pacte des Griffes (transversal), rien d'autre", () => {
@@ -48,16 +48,16 @@ describe("rattachement", () => {
 });
 
 // Race TRANSVERSE (demande de l'auteur du 2026-09-13) : assignable à une carte
-// de n'importe quelle faction depuis l'éditeur, comme le pool neutre des
-// Mercenaires — la Meute reste sa faction d'ORIGINE (profil, clans, icône).
+// de n'importe quelle alliance depuis l'éditeur, comme le pool neutre des
+// Mercenaires — la Meute reste son alliance d'ORIGINE (profil, clans, icône).
 describe("transversalité", () => {
   it("est déclarée transverse, et la Meute reste sa faction d'origine", () => {
     expect(RACES_TRANSVERSES).toContain("Insectes");
-    expect(getFactionForRace("Insectes")).toBe("Hommes-Bêtes");
+    expect(getAllianceForRace("Insectes")).toBe("Hommes-Bêtes");
   });
 
   it("est assignable depuis l'éditeur dans TOUTES les factions", () => {
-    for (const f of Object.keys(FACTIONS)) {
+    for (const f of Object.keys(ALLIANCES)) {
       expect(getAssignableRaces(f), f).toContain("Insectes");
     }
   });
@@ -76,9 +76,9 @@ describe("transversalité", () => {
   });
 
   it("garde son profil de pouvoirs hors de sa faction d'origine", () => {
-    expect(getTransverseRaceProfile("Insectes")).toBe(FACTIONS["Hommes-Bêtes"].raceProfiles?.["Insectes"]);
+    expect(getTransverseRaceProfile("Insectes")).toBe(ALLIANCES["Hommes-Bêtes"].raceProfiles?.["Insectes"]);
     expect(getTransverseRaceProfile("Ghoules")).toBeUndefined();
-    // Génération dans une faction hôte : la race est conservée et la carte sort.
+    // Génération dans une alliance hôte : la race est conservée et la carte sort.
     const c = generateCardStats("Elfes", "Unité", "Rare", 4, "Insectes");
     expect(c.race).toBe("Insectes");
     expect((c.attack ?? 0) + (c.defense ?? 0)).toBeGreaterThan(0);
@@ -127,10 +127,10 @@ describe("table de pouvoirs — c'est elle qui fait l'insecte", () => {
   });
 
   it("dépasse l'ombrelle de faction partout où elle la recoupe (Vol, Esquive)", () => {
-    const faction = def().likelyKeywords;
+    const alliance = def().likelyKeywords;
     const recoupes: string[] = [];
     for (const [kw, poids] of Object.entries(insectes().likelyKeywords ?? {})) {
-      if (faction[kw] !== undefined) { recoupes.push(kw); expect(poids, kw).toBeGreaterThan(faction[kw]); }
+      if (alliance[kw] !== undefined) { recoupes.push(kw); expect(poids, kw).toBeGreaterThan(alliance[kw]); }
     }
     expect(recoupes.sort()).toEqual(["Esquive", "Vol"]);
   });

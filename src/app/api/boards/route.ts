@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
 import { createClient } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
-import { validateFactionClan, validateRace } from '@/lib/validation/faction-clan';
+import { validateAllianceClan, validateRace } from '@/lib/validation/alliance-clan';
 import { requireAdmin } from '@/lib/admin/requireAdmin';
 import sharp from 'sharp';
 import { deplierLarge, estLarge } from '@/lib/boards/wide';
@@ -62,13 +62,13 @@ export async function POST(request: Request) {
       // `layout` and `graveyard_image_url` columns added by migration.
       layout,
       graveyardImageBase64, graveyardImageMimeType,
-      faction, race, clan,
+      alliance, race, clan,
     } = await request.json();
     if (!name) return NextResponse.json({ error: 'Nom requis' }, { status: 400 });
 
-    const fc = validateFactionClan(faction ?? null, clan ?? null);
+    const fc = validateAllianceClan(alliance ?? null, clan ?? null);
     if (!fc.ok) return NextResponse.json({ error: fc.error }, { status: 400 });
-    const rc = validateRace(race ?? null, fc.faction);
+    const rc = validateRace(race ?? null, fc.alliance);
     if (!rc.ok) return NextResponse.json({ error: rc.error }, { status: 400 });
 
     // Image source: either base64 upload (legacy) OR an already-hosted public
@@ -158,7 +158,7 @@ export async function POST(request: Request) {
       delete insertData.max_prints;
       insertData.subscription_only = true;
     }
-    if (fc.faction) insertData.faction = fc.faction;
+    if (fc.alliance) insertData.alliance = fc.alliance;
     if (rc.race) insertData.race = rc.race;
     if (fc.clan) insertData.clan = fc.clan;
     if (is_default === true && !duMois) {
@@ -204,29 +204,29 @@ export async function PUT(request: Request) {
   const supabase = auth.supabase;
 
   try {
-    const { id, name, is_active, music_track_id, music_track_ids, tense_track_id, victory_track_id, defeat_track_id, imageBase64, imageMimeType, rarity, max_prints, is_default, faction, race, clan, subscription_month } = await request.json();
+    const { id, name, is_active, music_track_id, music_track_ids, tense_track_id, victory_track_id, defeat_track_id, imageBase64, imageMimeType, rarity, max_prints, is_default, alliance, race, clan, subscription_month } = await request.json();
     if (!id) return NextResponse.json({ error: 'ID requis' }, { status: 400 });
 
     const updates: Record<string, unknown> = {};
     if (name !== undefined) updates.name = name;
     if (is_active !== undefined) updates.is_active = is_active;
 
-    // Faction / clan / race (assignation depuis l'admin). Validés contre la
-    // liste FACTIONS. Une faction nulle efface l'affectation.
-    if (faction !== undefined || clan !== undefined) {
-      // Clan envoyé seul : validé contre la faction ACTUELLE du plateau.
-      let factionDeReference = faction ?? null;
-      if (faction === undefined) {
-        const { data: actuel } = await supabase.from('game_boards').select('faction').eq('id', id).single();
-        factionDeReference = actuel?.faction ?? null;
+    // Alliance / clan / race (assignation depuis l'admin). Validés contre la
+    // liste ALLIANCES. Une alliance nulle efface l'affectation.
+    if (alliance !== undefined || clan !== undefined) {
+      // Clan envoyé seul : validé contre l'alliance ACTUELLE du plateau.
+      let allianceDeReference = alliance ?? null;
+      if (alliance === undefined) {
+        const { data: actuel } = await supabase.from('game_boards').select('alliance').eq('id', id).single();
+        allianceDeReference = actuel?.alliance ?? null;
       }
-      const fc = validateFactionClan(factionDeReference, clan ?? null);
+      const fc = validateAllianceClan(allianceDeReference, clan ?? null);
       if (!fc.ok) return NextResponse.json({ error: fc.error }, { status: 400 });
-      if (faction !== undefined) updates.faction = fc.faction;
+      if (alliance !== undefined) updates.alliance = fc.alliance;
       if (clan !== undefined) updates.clan = fc.clan;
     }
     if (race !== undefined) {
-      const rc = validateRace(race ?? null, faction ?? null);
+      const rc = validateRace(race ?? null, alliance ?? null);
       if (!rc.ok) return NextResponse.json({ error: rc.error }, { status: 400 });
       updates.race = rc.race;
     }
@@ -264,16 +264,16 @@ export async function PUT(request: Request) {
       updates.image_url_tall = null;
     }
 
-    // Élément du mois : sa faction est celle de l'édition, elle ne change plus
+    // Élément du mois : son alliance est celle de l'édition, elle ne change plus
     // tant qu'il y est rattaché.
-    if (faction !== undefined && subscription_month === undefined && await dansUneEdition(supabase, 'board_id', id)) {
+    if (alliance !== undefined && subscription_month === undefined && await dansUneEdition(supabase, 'board_id', id)) {
       return NextResponse.json(
         { error: "Ce plateau appartient à une édition d'abonnement : retirez-le de l'édition avant de changer son alliance." },
         { status: 409 },
       );
     }
     // Idem pour son clan : le plateau du mois est celui d'un clan.
-    if (clan !== undefined && faction === undefined && subscription_month === undefined && await dansUneEdition(supabase, 'board_id', id)) {
+    if (clan !== undefined && alliance === undefined && subscription_month === undefined && await dansUneEdition(supabase, 'board_id', id)) {
       return NextResponse.json(
         { error: "Ce plateau appartient à une édition d'abonnement : retirez-le de l'édition avant de changer sa faction." },
         { status: 409 },

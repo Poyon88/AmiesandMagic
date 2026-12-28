@@ -6,7 +6,7 @@ import { badgeAleatoire } from "@/lib/game/random-range";
 import { CostShield, EquipToken, StatShields } from "@/components/card/CardCounters";
 import { RightSlots, additionalCostOf, awakenOf } from "@/components/card/CardTokens";
 import { useTranslations } from 'next-intl';
-import { FACTIONS, RARITY_MAP } from '@/lib/card-engine/constants';
+import { ALLIANCES, RARITY_MAP } from '@/lib/card-engine/constants';
 import KeywordIcon from '@/components/shared/KeywordIcon';
 import { SPELL_KEYWORDS, SPELL_KEYWORD_SYMBOLS, getSpellKeywordBadgeValue, getSpellKeywordDesc, getSpellKeywordLabel } from '@/lib/game/spell-keywords';
 import { isCreatureKwShadowedBySpell, CREATURE_LABEL_TO_ENGINE_ID } from '@/lib/game/abilities';
@@ -149,7 +149,7 @@ export const KEYWORD_SYMBOLS: Record<string, string> = {
 
 interface CardData {
   name: string;
-  faction: string;
+  alliance: string;
   race?: string;
   race2?: string;
   clan?: string;
@@ -230,7 +230,7 @@ export default function CardVisual({ card, loading, compact = false, imageUrl, o
       race: card?.race,
       race2: card?.race2,
       clan: card?.clan,
-      faction: card?.faction,
+      alliance: card?.alliance,
       card_alignment: card?.cardAlignment,
       entraide_race: card?.entraideRace,
       convocation_token_id: card?.convocationTokenId,
@@ -337,7 +337,7 @@ export default function CardVisual({ card, loading, compact = false, imageUrl, o
     </div>
   );
 
-  const fac = FACTIONS[card!.faction] || FACTIONS.Humains;
+  const fac = ALLIANCES[card!.alliance] || ALLIANCES.Humains;
   const rar = RARITY_MAP[card!.rarity];
 
   return (
@@ -571,7 +571,7 @@ export default function CardVisual({ card, loading, compact = false, imageUrl, o
 
         {/* Stats + rarity row */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          {/* Faction · Type */}
+          {/* Alliance · Type */}
           <div style={{ display: "flex", alignItems: "center", gap: 6 * s }}>
             <span style={{ fontSize: 7.5 * s, color: `${fac.accent}aa` }}>{fac.displayName}</span>
             {card!.cardAlignment && card!.cardAlignment !== "spéciale" && fac.alignment === "spéciale" && (() => {
@@ -777,7 +777,7 @@ export default function CardVisual({ card, loading, compact = false, imageUrl, o
           fontSize: 13 * s, color: "#ccc",
           borderTop: `1px solid ${fac.color}33`, paddingTop: 7 * s,
         }}>
-          {card!.faction && <span style={{ color: fac.accent, fontWeight: 600 }}>{fac.displayName}</span>}
+          {card!.alliance && <span style={{ color: fac.accent, fontWeight: 600 }}>{fac.displayName}</span>}
           <span style={{ color: "#74b9ff" }}>💧{card!.mana}</span>
           {card!.attack != null && <span style={{ color: "#e74c3c" }}>⚔{card!.attack}</span>}
           {card!.defense != null && <span style={{ color: "#f1c40f" }}>❤{card!.defense}</span>}

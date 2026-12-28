@@ -14,7 +14,7 @@ import { getAdminClient } from "@/lib/admin/requireAdmin";
  *
  *  Un compte sans profil est bloqué de toutes les façons possibles : aucun
  *  aiguillage vers l'onboarding (les gardes exigent une ligne), aucune carte
- *  hors collection personnelle, et un enregistrement de faction qui ne modifie
+ *  hors collection personnelle, et un enregistrement d'alliance qui ne modifie
  *  rien. Mieux vaut réparer que constater.
  *
  *  Idempotent et sans effet quand tout va bien : la seule écriture possible est

@@ -89,7 +89,7 @@ describe("Appel Suprême (curé, sans race)", () => {
   });
 });
 
-// Forme COMPOSÉE : filtre de pool (race / faction / clan / mot-clé) + plafond X.
+// Forme COMPOSÉE : filtre de pool (race / alliance / clan / mot-clé) + plafond X.
 describe("Appel Suprême (composé, filtrable)", () => {
   const sortCompose = (pool?: Record<string, string>, x = 0) => mkInstance(mkCard({
     name: "Convocation", card_type: "spell", attack: null, health: null,

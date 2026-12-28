@@ -2,7 +2,7 @@ import type { Card } from "./types";
 
 // Carte de compensation donnée au joueur qui commence en deuxième (l'équivalent
 // de la « pièce »). Elle n'est pas seedée par le repo : c'est une ligne `cards`
-// créée à la main dans la forge (faction Humains), donc son libellé exact
+// créée à la main dans la forge (alliance Humains), donc son libellé exact
 // dépend de la saisie admin — en prod : « Etincelle de Mana ».
 //
 // Le lien code ↔ base se faisait par la chaîne littérale "Mana Spark",

@@ -26,15 +26,15 @@ const PORTRAIT = s(2.7);
 const OFFRE = s(3.4);
 const FIN = s(3.6);
 
-interface Personnage { fichier: string; nom: string; ligne: string; faction: string; cadrage: string }
+interface Personnage { fichier: string; nom: string; ligne: string; alliance: string; cadrage: string }
 
-/** Cinq cartes Uniques, cinq factions. */
+/** Cinq cartes Uniques, cinq alliances. */
 const PERSONNAGES: Personnage[] = [
-  { fichier: "hippolyte", nom: "Hippolyte, Couronne de l’Aurore", ligne: "Humains · Les Guerrières du Vent", faction: "Les Royaumes Libres", cadrage: "50% 22%" },
-  { fichier: "eleonara", nom: "Éléonara, Reine de la Cour Écarlate", ligne: "Vampires · La Cour Écarlate", faction: "La Nécropole", cadrage: "50% 20%" },
-  { fichier: "bourin", nom: "Bourin I", ligne: "Nains · La Forge Ardente", faction: "Les Armées des Montagnes", cadrage: "50% 28%" },
-  { fichier: "samourai", nom: "Maître Samouraï Légendaire", ligne: "Les Lames de l’Ombre", faction: "L’Empire du Milieu", cadrage: "50% 55%" },
-  { fichier: "nusta", nom: "Nusta Wirina", ligne: "Humains · Les Enfants du Soleil", faction: "Les Royaumes du Soleil", cadrage: "50% 30%" },
+  { fichier: "hippolyte", nom: "Hippolyte, Couronne de l’Aurore", ligne: "Humains · Les Guerrières du Vent", alliance: "Les Royaumes Libres", cadrage: "50% 22%" },
+  { fichier: "eleonara", nom: "Éléonara, Reine de la Cour Écarlate", ligne: "Vampires · La Cour Écarlate", alliance: "La Nécropole", cadrage: "50% 20%" },
+  { fichier: "bourin", nom: "Bourin I", ligne: "Nains · La Forge Ardente", alliance: "Les Armées des Montagnes", cadrage: "50% 28%" },
+  { fichier: "samourai", nom: "Maître Samouraï Légendaire", ligne: "Les Lames de l’Ombre", alliance: "L’Empire du Milieu", cadrage: "50% 55%" },
+  { fichier: "nusta", nom: "Nusta Wirina", ligne: "Humains · Les Enfants du Soleil", alliance: "Les Royaumes du Soleil", cadrage: "50% 30%" },
 ];
 
 export const DUREE = OUVERTURE + PERSONNAGES.length * PORTRAIT + OFFRE + FIN;
@@ -135,7 +135,7 @@ const Portrait: React.FC<{ p: Personnage; aGauche: boolean }> = ({ p, aGauche })
           <span style={{ background: ENCRE, color: FOND, fontWeight: 800, padding: "8px 22px", borderRadius: 100, fontSize: 30 }}>Unique</span>
           <span>{p.ligne}</span>
         </div>
-        <div style={{ marginTop: 18, opacity: ficheO, fontFamily, fontSize: 34, fontWeight: 400, color: ENCRE_2 }}>{p.faction}</div>
+        <div style={{ marginTop: 18, opacity: ficheO, fontFamily, fontSize: 34, fontWeight: 400, color: ENCRE_2 }}>{p.alliance}</div>
       </div>
     </AbsoluteFill>
   );
@@ -149,7 +149,7 @@ const Offre: React.FC = () => {
       <Mur vitesse={3.2} lumiere={lumiere} />
       <AbsoluteFill style={{ background: "rgba(16,17,20,0.55)" }} />
       <AbsoluteFill style={{ justifyContent: "center", padding: "0 110px" }}>
-        <Mots texte="Une faction entière, offerte." depart={s(0.3)} pas={5} style={{ ...titre, fontSize: 164, maxWidth: 1500 }} />
+        <Mots texte="Une alliance entière, offerte." depart={s(0.3)} pas={5} style={{ ...titre, fontSize: 164, maxWidth: 1500 }} />
         <Mots texte="Plus de 300 cartes dès l’inscription." depart={s(1.4)} style={{ fontFamily, fontWeight: 400, fontSize: 52, color: ENCRE, marginTop: 34 }} />
       </AbsoluteFill>
     </AbsoluteFill>
@@ -165,7 +165,7 @@ const Fin: React.FC = () => {
       <Mots texte="Aucun deck Expert ne ressemble au tien." depart={s(0.2)} pas={4} style={{ ...titre, fontSize: 132, maxWidth: 1500 }} />
       <div style={{ display: "flex", alignItems: "center", gap: 36, marginTop: 64, opacity: bouton, transform: `translateY(${(1 - bouton) * 24}px)` }}>
         <span style={{ fontFamily, fontWeight: 800, fontSize: 40, color: "#fff", background: ACCENT, padding: "26px 48px", borderRadius: 100 }}>
-          Choisis ta faction offerte
+          Choisis ton alliance offerte
         </span>
         <span style={{ fontFamily, fontWeight: 600, fontSize: 40, color: ENCRE }}>armiesoflegends.com</span>
       </div>

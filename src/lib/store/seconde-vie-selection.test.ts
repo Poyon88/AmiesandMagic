@@ -8,7 +8,7 @@ import { mkCard, mkInstance, mkState } from "@/lib/game/test-harness";
 import type { Card } from "@/lib/game/types";
 
 const action = (name: string, cout: number): Card =>
-  mkCard({ name, card_type: "spell", faction: "Mercenaires", rarity: "Commune", mana_cost: cout, attack: null, health: null });
+  mkCard({ name, card_type: "spell", alliance: "Mercenaires", rarity: "Commune", mana_cost: cout, attack: null, health: null });
 
 describe("Seconde vie d'un sort à Sélection", () => {
   beforeEach(() => {
@@ -24,7 +24,7 @@ describe("Seconde vie d'un sort à Sélection", () => {
     const s = mkState();
     s.allSpellsPool = [action("S1", 1), action("S2", 2), action("S3", 1), action("S4", 2)];
     const souvenir = mkInstance(mkCard({
-      name: "Souvenir", card_type: "spell", attack: null, health: null, mana_cost: 1, faction: "Mercenaires",
+      name: "Souvenir", card_type: "spell", attack: null, health: null, mana_cost: 1, alliance: "Mercenaires",
       spell_keywords: [{ id: "selection_magique", amount: 2, randomX: true }, { id: "seconde_vie", amount: 1 }] as never,
       // Capacités telles qu'en base (id 1000).
       capabilities: [

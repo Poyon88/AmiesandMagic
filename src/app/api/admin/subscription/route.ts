@@ -1,13 +1,13 @@
 // Abonnement — administration des éditions du mois.
 //
 // GET  : éditions, éléments candidats, chiffres (abonnés, lots dus).
-// PUT  : compose l'édition d'un mois { month, faction, hero_id, board_id, card_back_id }.
+// PUT  : compose l'édition d'un mois { month, alliance, hero_id, board_id, card_back_id }.
 // POST : publie l'édition d'un mois { month } et la livre à ceux à qui elle est due.
 //
 // Une édition publiée ne se modifie plus.
 import { NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/admin/requireAdmin";
-import { FACTIONS } from "@/lib/card-engine/constants";
+import { ALLIANCES } from "@/lib/card-engine/constants";
 import { SUBSCRIPTION_LIVE_STATUSES } from "@/lib/payments/config";
 import { EDITION_ITEMS, liberer, refusClanEdition, refusElement, reserver } from "@/lib/payments/subscription-editions";
 
@@ -20,9 +20,9 @@ export async function GET() {
 
   const [editions, heroes, boards, backs, abonnements, dus] = await Promise.all([
     db.from("subscription_editions").select("*").order("month", { ascending: false }),
-    db.from("heroes").select("id, name, faction, rarity, subscription_only").neq("rarity", "Commune").order("name"),
-    db.from("game_boards").select("id, name, faction, rarity, subscription_only").neq("rarity", "Commune").order("name"),
-    db.from("card_backs").select("id, name, faction, rarity, subscription_only").neq("rarity", "Commune").order("name"),
+    db.from("heroes").select("id, name, alliance, rarity, subscription_only").neq("rarity", "Commune").order("name"),
+    db.from("game_boards").select("id, name, alliance, rarity, subscription_only").neq("rarity", "Commune").order("name"),
+    db.from("card_backs").select("id, name, alliance, rarity, subscription_only").neq("rarity", "Commune").order("name"),
     db.from("subscriptions").select("status").is("ended_at", null),
     db.from("subscription_deliveries").select("edition_month")
       .not("edition_month", "is", null).is("edition_delivered_at", null).is("revoked_at", null),
@@ -52,9 +52,9 @@ export async function PUT(request: Request) {
 
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
   const month = typeof body?.month === "string" ? body.month : "";
-  const faction = typeof body?.faction === "string" ? body.faction : "";
+  const alliance = typeof body?.alliance === "string" ? body.alliance : "";
   if (!MOIS.test(month)) return NextResponse.json({ error: "Mois invalide (AAAA-MM-01)" }, { status: 400 });
-  if (!FACTIONS[faction]) return NextResponse.json({ error: "Alliance inconnue" }, { status: 400 });
+  if (!ALLIANCES[alliance]) return NextResponse.json({ error: "Alliance inconnue" }, { status: 400 });
 
   const { data: actuelle, error: lecture } = await db
     .from("subscription_editions").select("*").eq("month", month).maybeSingle();
@@ -70,7 +70,7 @@ export async function PUT(request: Request) {
     if (typeof v !== "number" || !Number.isInteger(v)) {
       return NextResponse.json({ error: `Identifiant de ${item.nom} invalide` }, { status: 400 });
     }
-    const refus = await refusElement(db, item, v, faction, month);
+    const refus = await refusElement(db, item, v, alliance, month);
     if (refus) return NextResponse.json({ error: `Édition refusée : ${refus}.` }, { status: 400 });
     choix[item.key] = v;
   }
@@ -79,7 +79,7 @@ export async function PUT(request: Request) {
 
   const { data: saved, error } = await db
     .from("subscription_editions")
-    .upsert({ month, faction, ...choix }, { onConflict: "month" })
+    .upsert({ month, alliance, ...choix }, { onConflict: "month" })
     .select("*").single();
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
 

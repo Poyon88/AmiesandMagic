@@ -116,8 +116,8 @@ describe("pouvoir de héros composé — cible héros + gardes", () => {
 describe("pouvoir de héros composé — Tuteur", () => {
   it("ajoute la carte désignée à la main du contrôleur, sans cible", () => {
     const s = mkState();
-    const manuel = mkCard({ id: 9201, name: "Manuel du Précepteur", faction: "Mercenaires", rarity: "Rare", mana_cost: 4, attack: 2, health: 2 });
-    s.factionCardPool = [manuel];
+    const manuel = mkCard({ id: 9201, name: "Manuel du Précepteur", alliance: "Mercenaires", rarity: "Rare", mana_cost: 4, attack: 2, health: 2 });
+    s.allianceCardPool = [manuel];
     setHero(s, { content: "tuteur", cardId: 9201 });
     s.players[0].mana = 5;
 

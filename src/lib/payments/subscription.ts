@@ -47,7 +47,7 @@ export async function liveSubscription(supabase: SupabaseClient, userId: string)
 
 export interface EditionRow {
   month: string;
-  faction: string | null;
+  alliance: string | null;
   hero_id: number | null;
   board_id: number | null;
   card_back_id: number | null;
@@ -58,7 +58,7 @@ export interface EditionRow {
 export async function publishedEdition(supabase: SupabaseClient, month: string): Promise<EditionRow | null> {
   const { data } = await supabase
     .from("subscription_editions")
-    .select("month, faction, hero_id, board_id, card_back_id, published_at")
+    .select("month, alliance, hero_id, board_id, card_back_id, published_at")
     .eq("month", month)
     .not("published_at", "is", null)
     .maybeSingle();

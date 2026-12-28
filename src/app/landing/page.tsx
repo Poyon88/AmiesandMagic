@@ -4,7 +4,7 @@ import LandingPage from "@/components/landing/LandingPage";
 import { localizeCardsInPlace } from "@/lib/cards/localizeCard";
 import { normalizeLocale } from "@/i18n/config";
 import type { Card } from "@/lib/game/types";
-import { FACTIONS, getFactionForRace } from "@/lib/card-engine/constants";
+import { ALLIANCES, getAllianceForRace } from "@/lib/card-engine/constants";
 import type { Affiche, RangeeDuMur } from "@/components/vitrine/types";
 import { MIN_AFFICHES_PAR_RANGEE, textesPourLocale, type LigneTexte } from "@/lib/vitrine/config";
 
@@ -13,13 +13,13 @@ export const metadata = {
   description: "Neuf alliances, la première offerte en entier : plus de 300 cartes dès l'inscription. Les éditions limitées rendent chaque deck Expert unique.",
 };
 
-/** Factions HISTORIQUES encore inscrites sur des lignes `heroes` : la table
- *  garde des valeurs d'avant la refonte (slugs anglais, et des factions
- *  absorbées depuis). On les rattache à leur faction actuelle pour que leur
+/** Alliances HISTORIQUES encore inscrites sur des lignes `heroes` : la table
+ *  garde des valeurs d'avant la refonte (slugs anglais, et des alliances
+ *  absorbées depuis). On les rattache à leur alliance actuelle pour que leur
  *  portrait continue de servir plutôt que de disparaître.
  *
- *  Tout le reste — race → faction — est DÉRIVÉ de `FACTIONS`, pas recopié. */
-const FACTIONS_HERITEES: Record<string, string> = {
+ *  Tout le reste — race → alliance — est DÉRIVÉ de `ALLIANCES`, pas recopié. */
+const ALLIANCES_HERITEES: Record<string, string> = {
   humans: "Humains",
   elves: "Elfes",
   dwarves: "Nains",
@@ -38,13 +38,13 @@ const FACTIONS_HERITEES: Record<string, string> = {
   orcs_goblins: "Elfes Noirs",
 };
 
-/** Faction canonique d'une ligne `heroes`, par son champ faction puis sa race. */
-function factionDuHeros(faction: string | null, race: string | null): string | null {
-  for (const v of [faction, race]) {
+/** Alliance canonique d'une ligne `heroes`, par son champ alliance puis sa race. */
+function allianceDuHeros(alliance: string | null, race: string | null): string | null {
+  for (const v of [alliance, race]) {
     if (!v) continue;
-    if (FACTIONS[v]) return v;
-    if (FACTIONS_HERITEES[v]) return FACTIONS_HERITEES[v];
-    const parRace = getFactionForRace(v);
+    if (ALLIANCES[v]) return v;
+    if (ALLIANCES_HERITEES[v]) return ALLIANCES_HERITEES[v];
+    const parRace = getAllianceForRace(v);
     if (parRace) return parRace;
   }
   return null;
@@ -62,7 +62,7 @@ const AFFICHES_PAR_RANGEE = 14;
 const RANG_RARETE: Record<string, number> = { "Légendaire": 0, "Épique": 1, "Rare": 2 };
 
 type LigneAffiche = {
-  id: number; name: string | null; flavor_text: string | null; faction: string | null;
+  id: number; name: string | null; flavor_text: string | null; alliance: string | null;
   race: string | null; clan: string | null; rarity: string | null; card_type: string | null;
   image_url: string | null;
 };
@@ -72,14 +72,14 @@ type LigneAffiche = {
 const AFFICHES_CHOISIES_MAX = 24;
 
 /** Une ligne `cards` devient une affiche si elle est présentable : illustrée,
- *  nommée, d'une faction que la page montre. */
+ *  nommée, d'une alliance que la page montre. */
 function versAffiche(c: LigneAffiche): Affiche | null {
-  if (!c.faction || !c.image_url || !c.name || !c.rarity) return null;
-  if (!FACTIONS[c.faction] || FACTIONS[c.faction].alignment === "spéciale") return null;
-  return { id: c.id, name: c.name, faction: c.faction, race: c.race, clan: c.clan, rarity: c.rarity, image: c.image_url, flavor: c.flavor_text };
+  if (!c.alliance || !c.image_url || !c.name || !c.rarity) return null;
+  if (!ALLIANCES[c.alliance] || ALLIANCES[c.alliance].alignment === "spéciale") return null;
+  return { id: c.id, name: c.name, alliance: c.alliance, race: c.race, clan: c.clan, rarity: c.rarity, image: c.image_url, flavor: c.flavor_text };
 }
 
-/** Tour de table : une carte de chaque faction à la fois, pour qu'une rangée
+/** Tour de table : une carte de chaque alliance à la fois, pour qu'une rangée
  *  ne soit pas un bloc de Humains suivi d'un bloc de Nains. */
 function entrelacer<T>(groupes: T[][], max: number): T[] {
   const out: T[] = [];
@@ -109,9 +109,9 @@ export default async function Landing() {
       // PAS de filtre : on PRÉFÈRE, mais on se rabat. L'Empire du Milieu a
       // trois héros et aucun par défaut — la vignette manquait, et la carte
       // tombait sur le blason générique alors que l'illustration existait.
-      .select("race, faction, thumbnail_url, is_default, is_default_faction")
+      .select("race, alliance, thumbnail_url, is_default, is_default_alliance")
       .not("thumbnail_url", "is", null)
-      // Ordre EXPLICITE : deux factions ont plusieurs héros par défaut (Les
+      // Ordre EXPLICITE : deux alliances ont plusieurs héros par défaut (Les
       // Légions du Chaos en ont deux). Sans tri, laquelle s'affiche dépend de
       // l'ordre que rend la base — la page de garde changerait de visage sans
       // qu'on y touche.
@@ -122,7 +122,7 @@ export default async function Landing() {
     // effets) ne sert à rien ici et pèserait dans la page.
     supabase
       .from("cards")
-      .select("id, name, flavor_text, faction, race, clan, rarity, card_type, image_url")
+      .select("id, name, flavor_text, alliance, race, clan, rarity, card_type, image_url")
       .eq("status", "playable")
       .eq("card_type", "creature")
       .in("rarity", ["Légendaire", "Épique", "Rare"])
@@ -149,8 +149,8 @@ export default async function Landing() {
     // automatique : la page ne dépend pas de la migration.
     supabase
       .from("vitrine_cards")
-      .select("section, card:cards(id, name, flavor_text, faction, race, clan, rarity, card_type, image_url, status)")
-      .in("section", ["mur", "faction", "frise"])
+      .select("section, card:cards(id, name, flavor_text, alliance, race, clan, rarity, card_type, image_url, status)")
+      .in("section", ["mur", "alliance", "frise"])
       .order("sort_order")
       .order("id"),
     supabase
@@ -175,39 +175,39 @@ export default async function Landing() {
     ? await localizeCardsInPlace(supabase, [carteLisibilite as unknown as Card], locale)
     : [null];
 
-  // Portrait par faction, par ordre de préférence :
-  //   1. le héros désigné DÉFAUT DE FACTION — c'est exactement ce que la case
+  // Portrait par alliance, par ordre de préférence :
+  //   1. le héros désigné DÉFAUT DE ALLIANCE — c'est exactement ce que la case
   //      de l'admin veut dire, et elle prime sur tout ;
   //   2. sinon le défaut de sa race, faute de mieux ;
   //   3. sinon le premier héros venu, pour ne pas retomber sur le blason.
   // Trois passes plutôt qu'un tri, pour que l'ordre renvoyé par la base reste
   // sans importance.
-  const factionHeroUrls: Record<string, string> = {};
+  const allianceHeroUrls: Record<string, string> = {};
   const rangs = [
-    (h: { is_default: boolean; is_default_faction: boolean }) => !!h.is_default_faction,
-    (h: { is_default: boolean; is_default_faction: boolean }) => !h.is_default_faction && !!h.is_default,
-    (h: { is_default: boolean; is_default_faction: boolean }) => !h.is_default_faction && !h.is_default,
+    (h: { is_default: boolean; is_default_alliance: boolean }) => !!h.is_default_alliance,
+    (h: { is_default: boolean; is_default_alliance: boolean }) => !h.is_default_alliance && !!h.is_default,
+    (h: { is_default: boolean; is_default_alliance: boolean }) => !h.is_default_alliance && !h.is_default,
   ];
   for (const retient of rangs) {
     for (const h of heroesData ?? []) {
       if (!retient(h) || !h.thumbnail_url) continue;
-      const id = factionDuHeros(h.faction, h.race);
-      if (!id || factionHeroUrls[id]) continue;
-      factionHeroUrls[id] = h.thumbnail_url;
+      const id = allianceDuHeros(h.alliance, h.race);
+      if (!id || allianceHeroUrls[id]) continue;
+      allianceHeroUrls[id] = h.thumbnail_url;
     }
   }
 
   // ── Le mur ────────────────────────────────────────────────────────────
   const lignesMur = await localizeCardsInPlace(supabase, (murData ?? []) as LigneAffiche[], locale);
-  const parFaction = new Map<string, Affiche[]>();
+  const parAlliance = new Map<string, Affiche[]>();
   for (const c of lignesMur) {
     const a = versAffiche(c);
     if (!a) continue;
-    const liste = parFaction.get(a.faction) ?? [];
+    const liste = parAlliance.get(a.alliance) ?? [];
     liste.push(a);
-    parFaction.set(a.faction, liste);
+    parAlliance.set(a.alliance, liste);
   }
-  for (const liste of parFaction.values()) {
+  for (const liste of parAlliance.values()) {
     liste.sort((a, b) => (RANG_RARETE[a.rarity] ?? 9) - (RANG_RARETE[b.rarity] ?? 9) || a.id - b.id);
   }
 
@@ -215,22 +215,22 @@ export default async function Landing() {
   type LigneChoix = { section: string; card: (LigneAffiche & { status: string | null }) | null };
   const lignesChoix = ((choixData ?? []) as unknown as LigneChoix[]).filter((l) => l.card && l.card.status === "playable");
   const cartesChoisies = await localizeCardsInPlace(supabase, lignesChoix.map((l) => l.card!), locale);
-  const choisies: Record<"mur" | "faction" | "frise", Affiche[]> = { mur: [], faction: [], frise: [] };
+  const choisies: Record<"mur" | "alliance" | "frise", Affiche[]> = { mur: [], alliance: [], frise: [] };
   lignesChoix.forEach((l, i) => {
     const a = versAffiche(cartesChoisies[i]);
-    if (a && (l.section === "mur" || l.section === "faction" || l.section === "frise")) choisies[l.section].push(a);
+    if (a && (l.section === "mur" || l.section === "alliance" || l.section === "frise")) choisies[l.section].push(a);
   });
 
   // Une rangée choisie à la main remplace l'automatique dès qu'elle a de quoi
   // boucler ; sinon cette rangée-là reste automatique, sans toucher les autres.
   const rangees: RangeeDuMur[] = RANGEES_DU_MUR.map((alignement) => {
-    const main = choisies.mur.filter((a) => FACTIONS[a.faction].alignment === alignement);
+    const main = choisies.mur.filter((a) => ALLIANCES[a.alliance].alignment === alignement);
     return {
       id: alignement,
       affiches: main.length >= MIN_AFFICHES_PAR_RANGEE
         ? main.slice(0, AFFICHES_CHOISIES_MAX)
         : entrelacer(
-            [...parFaction.entries()].filter(([f]) => FACTIONS[f].alignment === alignement).map(([, l]) => l),
+            [...parAlliance.entries()].filter(([f]) => ALLIANCES[f].alignment === alignement).map(([, l]) => l),
             AFFICHES_PAR_RANGEE,
           ),
     };
@@ -243,22 +243,22 @@ export default async function Landing() {
   const affichesDuMur = rangees.flatMap((r) => r.affiches);
   const surLeMur = new Set(affichesDuMur.map((a) => a.id));
   const vedettes: Affiche[] = entrelacer(rangees.map((r) => r.affiches), affichesDuMur.length);
-  const factionArt: Record<string, string> = {};
+  const allianceArt: Record<string, string> = {};
   // Ce que le mur ne montre pas sert ailleurs : la page promet un catalogue,
   // elle ne doit pas resservir les mêmes quarante images à chaque section.
   const horsMur: Affiche[][] = [];
-  for (const [faction, liste] of parFaction) {
+  for (const [alliance, liste] of parAlliance) {
     const reste = liste.filter((a) => !surLeMur.has(a.id));
-    factionArt[faction] = (reste[0] ?? liste[0]).image;
+    allianceArt[alliance] = (reste[0] ?? liste[0]).image;
     horsMur.push(reste.slice(1));
   }
-  // L'affiche de faction choisie par l'admin prime : la première de sa liste
-  // pour chaque faction.
-  const factionsChoisies = new Set<string>();
-  for (const a of choisies.faction) {
-    if (factionsChoisies.has(a.faction)) continue;
-    factionsChoisies.add(a.faction);
-    factionArt[a.faction] = a.image;
+  // L'affiche d'alliance choisie par l'admin prime : la première de sa liste
+  // pour chaque alliance.
+  const alliancesChoisies = new Set<string>();
+  for (const a of choisies.alliance) {
+    if (alliancesChoisies.has(a.alliance)) continue;
+    alliancesChoisies.add(a.alliance);
+    allianceArt[a.alliance] = a.image;
   }
   const frise = choisies.frise.length >= MIN_AFFICHES_PAR_RANGEE
     ? choisies.frise.slice(0, AFFICHES_CHOISIES_MAX)
@@ -281,11 +281,11 @@ export default async function Landing() {
   return (
     <LandingPage
       showcaseCards={showcaseCards}
-      factionHeroUrls={factionHeroUrls}
+      allianceHeroUrls={allianceHeroUrls}
       iconCard={iconCard}
       rangees={rangees}
       vedettes={vedettes}
-      factionArt={factionArt}
+      allianceArt={allianceArt}
       frise={frise}
       cartesLimitees={cartesLimitees}
       textes={textesPourLocale((textesData ?? []) as LigneTexte[], locale)}

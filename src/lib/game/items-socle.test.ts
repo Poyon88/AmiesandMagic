@@ -22,10 +22,10 @@ import type { Card, CardInstance, GameAction, GameState } from "./types";
 
 /** Un objet : type `item`, et ses stats portent le bonus qu'il conférera. */
 const objet = (name: string, over: Partial<Card> = {}): CardInstance =>
-  mkInstance(mkCard({ name, card_type: "item", mana_cost: 0, attack: 2, health: 1, faction: "Humains", ...over }));
+  mkInstance(mkCard({ name, card_type: "item", mana_cost: 0, attack: 2, health: 1, alliance: "Humains", ...over }));
 
 const creature = (name: string, over: Partial<Card> = {}): CardInstance =>
-  mkInstance(mkCard({ name, mana_cost: 0, attack: 1, health: 1, faction: "Humains", ...over }));
+  mkInstance(mkCard({ name, mana_cost: 0, attack: 1, health: 1, alliance: "Humains", ...over }));
 
 const poser = (s: GameState, inst: CardInstance): GameState => {
   s.players[0].hand.push(inst);
@@ -131,7 +131,7 @@ describe("Objets — l'inertie", () => {
     const s = mkState();
     s.players[0].board.push(creature("Soldat"));
     s.players[0].hand.push(mkInstance(mkCard({
-      name: "Capitaine", mana_cost: 0, attack: 2, health: 3, faction: "Humains",
+      name: "Capitaine", mana_cost: 0, attack: 2, health: 3, alliance: "Humains",
       keywords: ["commandement"] as never,
       capabilities: [{ uid: "cw_0", targets: [], trigger: "automatic", effectKind: "immediate", abilityId: "commandement", params: { x: 2 } }] as never,
     })));

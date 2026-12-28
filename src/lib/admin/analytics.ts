@@ -2,7 +2,7 @@ import { SupabaseClient } from '@supabase/supabase-js';
 import { didPlayerStart } from "@/lib/game/first-player";
 import { fetchAllRows } from '@/lib/supabase/fetchAllRows';
 import { cardRaces } from '@/lib/game/races';
-import { FACTION_UNIVERSELLE } from '@/lib/card-engine/constants';
+import { ALLIANCE_UNIVERSELLE } from '@/lib/card-engine/constants';
 
 export type Period = '7d' | '30d' | '90d' | 'all';
 
@@ -42,7 +42,7 @@ export interface DeckSnapshot {
   hero_id: string | null;
   is_winner: boolean;
   cards: Array<{ card_id: number; copies: number }>;
-  primary_faction: string | null;
+  primary_alliance: string | null;
   created_at: string;
   /** Parties simulées seulement : ce camp a-t-il commencé ? */
   went_first?: boolean;
@@ -51,7 +51,7 @@ export interface DeckSnapshot {
 export interface CardRow {
   id: number;
   name: string;
-  faction: string | null;
+  alliance: string | null;
   race: string | null;
   /** Seconde race (unité bi-race) : la carte compte pour ses DEUX races. */
   race2?: string | null;
@@ -67,7 +67,7 @@ export interface CardRow {
 export interface HeroRow {
   id: string;
   name: string;
-  faction: string | null;
+  alliance: string | null;
   race: string | null;
   clan: string | null;
   thumbnail_url?: string | null;
@@ -109,7 +109,7 @@ export async function fetchSnapshots(
   const rows = await fetchAllRows<DeckSnapshot>(
     (from, to) => {
       const colonnes: string = source === 'sim'
-        ? 'id, match_id, player_id, deck_id, hero_id, is_winner, cards, primary_faction, created_at, went_first'
+        ? 'id, match_id, player_id, deck_id, hero_id, is_winner, cards, primary_alliance, created_at, went_first'
         : '*';
       let q = supabase.from(table).select(colonnes);
       if (start) q = q.gte('created_at', start);
@@ -131,7 +131,7 @@ export async function fetchCards(supabase: SupabaseClient): Promise<Map<number, 
     (from, to) =>
       supabase
         .from('cards')
-        .select('id, name, faction, race, race2, clan, keywords, spell_keywords, image_url')
+        .select('id, name, alliance, race, race2, clan, keywords, spell_keywords, image_url')
         .order('id')
         .range(from, to),
     { label: 'Lecture du catalogue' },
@@ -146,7 +146,7 @@ export async function fetchHeroes(supabase: SupabaseClient): Promise<Map<string,
     (from, to) =>
       supabase
         .from('heroes')
-        .select('id, name, faction, race, clan, thumbnail_url')
+        .select('id, name, alliance, race, clan, thumbnail_url')
         .order('id')
         .range(from, to),
     { label: 'Lecture des héros' },
@@ -165,11 +165,11 @@ function finalize(map: Map<string, EntityStat>, minGames: number): EntityStat[] 
   return arr.sort((a, b) => b.winrate - a.winrate);
 }
 
-/** Bucket cards by faction / race / clan and compute weighted winrates. */
+/** Bucket cards by alliance / race / clan and compute weighted winrates. */
 export function aggregateByCardAttribute(
   snapshots: DeckSnapshot[],
   cards: Map<number, CardRow>,
-  attribute: 'faction' | 'race' | 'clan',
+  attribute: 'alliance' | 'race' | 'clan',
   minGames: number
 ): EntityStat[] {
   const map = new Map<string, EntityStat>();
@@ -302,29 +302,29 @@ export function aggregateByAbility(
 }
 
 export interface MatchupCell {
-  faction_a: string;
-  faction_b: string;
+  alliance_a: string;
+  alliance_b: string;
   wins_a: number;
   total: number;
   winrate_a: number;
 }
 
 /**
- * Clé principale (faction/race/clan le plus représenté en copies) d'un snapshot,
- * dérivée de ses cartes. Reproduit la logique SQL de `primary_faction`
+ * Clé principale (alliance/race/clan le plus représenté en copies) d'un snapshot,
+ * dérivée de ses cartes. Reproduit la logique SQL de `primary_alliance`
  * (somme des quantités, on garde le plus présent) pour les attributs non stockés.
  */
 export function primaryAttributeOf(
   snap: DeckSnapshot,
   cards: Map<number, CardRow>,
-  attribute: 'faction' | 'race' | 'clan'
+  attribute: 'alliance' | 'race' | 'clan'
 ): string | null {
   const counts = new Map<string, number>();
   for (const e of snap.cards) {
     const value = cards.get(e.card_id)?.[attribute];
     if (!value) continue;
-    // Universel n'est pas une faction : jamais la faction principale d'un deck.
-    if (attribute === 'faction' && value === FACTION_UNIVERSELLE) continue;
+    // Universel n'est pas une alliance : jamais l'alliance principale d'un deck.
+    if (attribute === 'alliance' && value === ALLIANCE_UNIVERSELLE) continue;
     counts.set(value, (counts.get(value) ?? 0) + e.copies);
   }
   let best: string | null = null;
@@ -337,12 +337,12 @@ export function primaryAttributeOf(
 
 /**
  * Heatmap : pour chaque paire (clé A, clé B), winrate de A face à B.
- * `keyOf` extrait la clé de regroupement d'un snapshot (faction stockée par défaut,
+ * `keyOf` extrait la clé de regroupement d'un snapshot (alliance stockée par défaut,
  * ou clan/race dérivés via {@link primaryAttributeOf}).
  */
 export function aggregateMatchups(
   snapshots: DeckSnapshot[],
-  keyOf: (s: DeckSnapshot) => string | null = (s) => s.primary_faction
+  keyOf: (s: DeckSnapshot) => string | null = (s) => s.primary_alliance
 ): MatchupCell[] {
   const byMatch = new Map<string, DeckSnapshot[]>();
   for (const s of snapshots) {
@@ -363,14 +363,14 @@ export function aggregateMatchups(
     // Cell (fa, fb) : fa a gagné
     const k1 = key(fa, fb);
     let c1 = map.get(k1);
-    if (!c1) { c1 = { faction_a: fa, faction_b: fb, wins_a: 0, total: 0, winrate_a: 0 }; map.set(k1, c1); }
+    if (!c1) { c1 = { alliance_a: fa, alliance_b: fb, wins_a: 0, total: 0, winrate_a: 0 }; map.set(k1, c1); }
     c1.wins_a += 1;
     c1.total += 1;
     // Cell symétrique (fb, fa) : fb a perdu (donc 0 win sur 1 game)
     if (fa !== fb) {
       const k2 = key(fb, fa);
       let c2 = map.get(k2);
-      if (!c2) { c2 = { faction_a: fb, faction_b: fa, wins_a: 0, total: 0, winrate_a: 0 }; map.set(k2, c2); }
+      if (!c2) { c2 = { alliance_a: fb, alliance_b: fa, wins_a: 0, total: 0, winrate_a: 0 }; map.set(k2, c2); }
       c2.total += 1;
     }
   }
@@ -384,7 +384,7 @@ export function evolutionFor(
   snapshots: DeckSnapshot[],
   cards: Map<number, CardRow>,
   heroes: Map<string, HeroRow>,
-  entityType: 'card' | 'hero' | 'faction' | 'race' | 'clan' | 'ability',
+  entityType: 'card' | 'hero' | 'alliance' | 'race' | 'clan' | 'ability',
   entityKey: string
 ): Array<{ week: string; wins: number; losses: number; winrate: number; games: number }> {
   const buckets = new Map<string, { wins: number; losses: number; games: number }>();
@@ -399,7 +399,7 @@ export function evolutionFor(
       }
     } else if (entityType === 'hero') {
       if (snap.hero_id === entityKey) { contribution = 1; appears = true; }
-    } else if (entityType === 'faction' || entityType === 'race' || entityType === 'clan') {
+    } else if (entityType === 'alliance' || entityType === 'race' || entityType === 'clan') {
       for (const e of snap.cards) {
         const card = cards.get(e.card_id);
         if (card && card[entityType] === entityKey) {

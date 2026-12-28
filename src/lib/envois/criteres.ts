@@ -6,7 +6,7 @@
 //
 // L'évaluation ne connaît pas Supabase : elle lit une `SourceDonnees`. Les
 // tests lui en donnent une fausse, la production la vraie (source-supabase.ts).
-import { FACTIONS } from "@/lib/card-engine/constants";
+import { ALLIANCES } from "@/lib/card-engine/constants";
 import { bornes, dansLaPeriode, libellePeriode } from "./periodes";
 import type { Condition, CritereId, Periode, Selection } from "./types";
 
@@ -17,7 +17,7 @@ export interface Joueur {
   created_at: string | null;
   last_sign_in_at: string | null;
   suspendu: boolean;
-  starter_faction: string | null;
+  starter_alliance: string | null;
 }
 
 type Borne = Date | null;
@@ -156,9 +156,9 @@ export const DEFINITIONS: Record<CritereId, Definition> = {
     quantite: "cartes en collection", periode: false, bornes: true,
     mesure: async (_c, src) => compter(await src.collection()),
   },
-  faction_depart: {
+  alliance_depart: {
     quantite: "alliance de départ", periode: false, bornes: false,
-    mesure: async (c, _s, joueurs) => oui(joueurs.filter((j) => j.starter_faction === c.valeur).map((j) => j.id)),
+    mesure: async (c, _s, joueurs) => oui(joueurs.filter((j) => j.starter_alliance === c.valeur).map((j) => j.id)),
   },
 };
 
@@ -268,8 +268,8 @@ export function assainirCondition(brut: unknown): Condition | null {
   if (min != null && max != null && min > max) [min, max] = [max, min];
 
   let valeur: string | null = null;
-  if (critere === "faction_depart") {
-    if (typeof o.valeur !== "string" || !Object.hasOwn(FACTIONS, o.valeur)) return null;
+  if (critere === "alliance_depart") {
+    if (typeof o.valeur !== "string" || !Object.hasOwn(ALLIANCES, o.valeur)) return null;
     valeur = o.valeur;
   }
   return { critere, periode, min, max, valeur, inverse: o.inverse === true };
@@ -321,7 +321,7 @@ export function libelleCondition(c: Condition): string {
       case "a_encheri": return `${non ? "n'a pas placé" : "a placé"} ${fourchette(c.min, c.max, "enchère(s)")}${quand}`;
       case "inscrit_tournoi": return `${non ? "ne s'est pas inscrit à" : "s'est inscrit à"} ${fourchette(c.min, c.max, "tournoi(s)")}${quand}`;
       case "taille_collection": return `${non ? "n'a pas" : "a"} ${fourchette(c.min, c.max, "carte(s)")} en collection`;
-      case "faction_depart": return `${non ? "n'a pas" : "a"} pour alliance de départ ${FACTIONS[c.valeur ?? ""]?.displayName ?? c.valeur}`;
+      case "alliance_depart": return `${non ? "n'a pas" : "a"} pour alliance de départ ${ALLIANCES[c.valeur ?? ""]?.displayName ?? c.valeur}`;
     }
   })();
   return phrase.replace(/\s+,/g, ",").replace(/\s+/g, " ").trim();

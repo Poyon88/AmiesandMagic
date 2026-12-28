@@ -103,7 +103,7 @@ describe("Déchainement composé", () => {
   function collectionDeSorts(cout: number, n = 6): Card[] {
     return Array.from({ length: n }, (_, i) => mkCard({
       id: 9500 + i, name: `Éclair${i}`, card_type: "spell", attack: null, health: null,
-      mana_cost: cout, faction: "Mercenaires", rarity: "Commune",
+      mana_cost: cout, alliance: "Mercenaires", rarity: "Commune",
       spell_keywords: [{ id: "pillage", amount: 1 }] as never,
     }));
   }

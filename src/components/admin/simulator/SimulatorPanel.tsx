@@ -50,17 +50,17 @@ async function api<T>(url: string, init?: RequestInit): Promise<T> {
   return j as T;
 }
 
-/** Sélecteur de deck groupé par faction. */
+/** Sélecteur de deck groupé par alliance. */
 function ChoixDeck({ decks, valeur, onChange }: { decks: DeckFige[]; valeur: number | null; onChange: (id: number) => void }) {
-  const parFaction = useMemo(() => {
+  const parAlliance = useMemo(() => {
     const m = new Map<string, DeckFige[]>();
-    for (const d of decks) { const f = d.faction ?? "—"; m.set(f, [...(m.get(f) ?? []), d]); }
+    for (const d of decks) { const f = d.alliance ?? "—"; m.set(f, [...(m.get(f) ?? []), d]); }
     return [...m];
   }, [decks]);
   return (
     <select value={valeur ?? ""} onChange={(e) => onChange(Number(e.target.value))} style={{ ...S.select, minWidth: 360 }}>
       <option value="" disabled>— Deck à tester —</option>
-      {parFaction.map(([f, ds]) => (
+      {parAlliance.map(([f, ds]) => (
         <optgroup key={f} label={f}>{ds.map((d) => <option key={d.id} value={d.id}>{libelleDeck(d)}</option>)}</optgroup>
       ))}
     </select>
@@ -377,15 +377,15 @@ export default function SimulatorPanel() {
               <span style={{ fontSize: 12, color: C.doux }}>Adversaires ({adversaires.size}) :</span>
               <button style={S.secondaire} onClick={() => choisirAdv(candidats.map((d) => d.id))}>Tous</button>
               <button style={S.secondaire} onClick={() => choisirAdv([])}>Aucun</button>
-              {deckTeste && <button style={S.secondaire} onClick={() => choisirAdv(candidats.filter((d) => d.faction === deckTeste.faction).map((d) => d.id))}>Même alliance</button>}
-              {deckTeste && <button style={S.secondaire} onClick={() => choisirAdv(candidats.filter((d) => d.faction !== deckTeste.faction).map((d) => d.id))}>Autres alliances</button>}
+              {deckTeste && <button style={S.secondaire} onClick={() => choisirAdv(candidats.filter((d) => d.alliance === deckTeste.alliance).map((d) => d.id))}>Même alliance</button>}
+              {deckTeste && <button style={S.secondaire} onClick={() => choisirAdv(candidats.filter((d) => d.alliance !== deckTeste.alliance).map((d) => d.id))}>Autres alliances</button>}
               <input value={filtre} onChange={(e) => setFiltre(e.target.value)} placeholder="Filtrer (nom, faction, propriétaire)" style={{ ...S.select, minWidth: 220 }} />
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 4, maxHeight: 260, overflow: "auto" }}>
               {candidats.map((d) => (
                 <label key={d.id} style={{ fontSize: 12, display: "flex", gap: 6, alignItems: "center", cursor: "pointer", color: adversaires.has(d.id) ? "#fff" : C.doux }}>
                   <input type="checkbox" checked={adversaires.has(d.id)} onChange={() => basculer(d.id)} />
-                  <span><b>{d.name}</b> · {d.faction} · {d.clans.join(" / ") || "sans faction"} <span style={{ color: "#666" }}>({d.owner})</span></span>
+                  <span><b>{d.name}</b> · {d.alliance} · {d.clans.join(" / ") || "sans faction"} <span style={{ color: "#666" }}>({d.owner})</span></span>
                 </label>
               ))}
             </div>

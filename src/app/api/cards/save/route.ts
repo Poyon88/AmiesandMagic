@@ -4,7 +4,7 @@ import { createServerClient } from '@supabase/ssr';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
 import { LIMITED_PRINT_COUNTS, alignementAEnregistrer } from '@/lib/card-engine/constants';
-import { refusUniteUniverselle, validateRace, validateRace2 } from '@/lib/validation/faction-clan';
+import { refusUniteUniverselle, validateRace, validateRace2 } from '@/lib/validation/alliance-clan';
 import { deriveCapabilities } from '@/lib/game/capability-adapter';
 import type { Capability, Card, CardStatus } from '@/lib/game/types';
 import { requireAdmin } from '@/lib/admin/requireAdmin';
@@ -85,7 +85,7 @@ export async function GET() {
   // nous-mêmes les BROUILLONS pour qui n'est ni admin ni testeur.
   const { data: profil } = await supabaseAdmin.from('profiles').select('role').eq('id', user.id).maybeSingle();
   const voitBrouillons = profil?.role === 'admin' || profil?.role === 'testeur';
-  const COLONNES = 'id, name, mana_cost, card_type, attack, health, effect_text, flavor_text, keywords, keyword_instances, spell_keywords, spell_effects, capabilities, image_url, illustration_prompt, faction, race, race2, clan, rarity, card_alignment, convocation_token_id, convocation_tokens, lycanthropie_token_id, entraide_race, set_id, card_year, card_month, sfx_play_url, sfx_death_url, sfx_exile_url, life_cost, discard_cost, sacrifice_cost, exile_cost, topdeck_cost, retreat_cost, eveil_cost, equip_cost, discoverable, deckable, status, status_reason, status_changed_at, style_guide_id, created_at';
+  const COLONNES = 'id, name, mana_cost, card_type, attack, health, effect_text, flavor_text, keywords, keyword_instances, spell_keywords, spell_effects, capabilities, image_url, illustration_prompt, alliance, race, race2, clan, rarity, card_alignment, convocation_token_id, convocation_tokens, lycanthropie_token_id, entraide_race, set_id, card_year, card_month, sfx_play_url, sfx_death_url, sfx_exile_url, life_cost, discard_cost, sacrifice_cost, exile_cost, topdeck_cost, retreat_cost, eveil_cost, equip_cost, discoverable, deckable, status, status_reason, status_changed_at, style_guide_id, created_at';
 
   // Lecture PAGINÉE : c'est la liste que charge l'éditeur de cartes. Sans
   // `.range()`, PostgREST plafonnait la réponse à 1 000 lignes sur les 1 713 de
@@ -149,7 +149,7 @@ export async function POST(request: Request) {
         'name', 'mana_cost', 'card_type', 'attack', 'health',
         'effect_text', 'flavor_text', 'illustration_prompt',
         'keywords', 'keyword_instances', 'spell_keywords', 'spell_effects',
-        'faction', 'race', 'race2', 'clan', 'rarity', 'card_alignment',
+        'alliance', 'race', 'race2', 'clan', 'rarity', 'card_alignment',
         'convocation_token_id', 'convocation_tokens',
         'lycanthropie_token_id', 'entraide_race',
         'set_id', 'card_year', 'card_month',
@@ -216,31 +216,31 @@ export async function POST(request: Request) {
         const refus = await refusTransition(supabaseAdmin, updateId, patch.status);
         if (refus) return NextResponse.json({ error: refus }, { status: 409 });
       }
-      // Universel : jamais d'unité — contrôlé dès que la faction OU le type change.
-      if ('faction' in patch || 'card_type' in patch) {
-        let faction = patch.faction;
+      // Universel : jamais d'unité — contrôlé dès que l'alliance OU le type change.
+      if ('alliance' in patch || 'card_type' in patch) {
+        let alliance = patch.alliance;
         let type = patch.card_type;
-        if (!('faction' in patch) || !('card_type' in patch)) {
+        if (!('alliance' in patch) || !('card_type' in patch)) {
           const { data: courante } = await supabaseAdmin
-            .from('cards').select('faction, card_type').eq('id', updateId).single();
-          if (!('faction' in patch)) faction = courante?.faction;
+            .from('cards').select('alliance, card_type').eq('id', updateId).single();
+          if (!('alliance' in patch)) alliance = courante?.alliance;
           if (!('card_type' in patch)) type = courante?.card_type;
         }
-        const refus = refusUniteUniverselle(faction, type);
+        const refus = refusUniteUniverselle(alliance, type);
         if (refus) return NextResponse.json({ error: refus }, { status: 400 });
       }
-      // Alignement : recalculé dès que la faction OU l'alignement change, pour
-      // qu'il reste celui de la faction (choix libre pour les Mercenaires).
-      if ('faction' in patch || 'card_alignment' in patch) {
-        let faction = patch.faction as string | null | undefined;
+      // Alignement : recalculé dès que l'alliance OU l'alignement change, pour
+      // qu'il reste celui de l'alliance (choix libre pour les Mercenaires).
+      if ('alliance' in patch || 'card_alignment' in patch) {
+        let alliance = patch.alliance as string | null | undefined;
         let choisi = patch.card_alignment as string | null | undefined;
-        if (!('faction' in patch) || !('card_alignment' in patch)) {
+        if (!('alliance' in patch) || !('card_alignment' in patch)) {
           const { data: courante } = await supabaseAdmin
-            .from('cards').select('faction, card_alignment').eq('id', updateId).single();
-          if (!('faction' in patch)) faction = courante?.faction;
+            .from('cards').select('alliance, card_alignment').eq('id', updateId).single();
+          if (!('alliance' in patch)) alliance = courante?.alliance;
           if (!('card_alignment' in patch)) choisi = courante?.card_alignment;
         }
-        patch.card_alignment = alignementAEnregistrer(faction, choisi);
+        patch.card_alignment = alignementAEnregistrer(alliance, choisi);
       }
       // Un renommage partiel peut lui aussi créer un homonyme.
       if ('name' in patch && !allowDuplicateName) {
@@ -278,13 +278,13 @@ export async function POST(request: Request) {
     }
 
     // Entraide: when the keyword is present, the targeted race must be set
-    // and must be a known race. Other constraints (card.race / faction)
+    // and must be a known race. Other constraints (card.race / alliance)
     // don't apply — Entraide can target any race, regardless of the host
     // card's own race.
     const race2 = validateRace2(card?.race2 ?? null, card?.race || null);
     if (!race2.ok) return NextResponse.json({ error: race2.error }, { status: 400 });
 
-    const refusUniversel = refusUniteUniverselle(card?.faction, card?.card_type);
+    const refusUniversel = refusUniteUniverselle(card?.alliance, card?.card_type);
     if (refusUniversel) return NextResponse.json({ error: refusUniversel }, { status: 400 });
 
     const carriesEntraide = Array.isArray(card?.keywords) && card.keywords.includes('entraide');
@@ -352,7 +352,7 @@ export async function POST(request: Request) {
       keyword_instances: card.keyword_instances ?? null,
       spell_keywords: card.spell_keywords || null,
       spell_effects: card.spell_effects || null,
-      faction: card.faction || null,
+      alliance: card.alliance || null,
       race: card.race || null,
       race2: race2.race,
       clan: card.clan || null,
@@ -370,8 +370,8 @@ export async function POST(request: Request) {
       card_year: card.card_year || null,
       card_month: card.card_month || null,
       rarity: card.rarity || null,
-      // Alignement de la faction (choix libre pour les seuls Mercenaires).
-      card_alignment: alignementAEnregistrer(card.faction, card.card_alignment),
+      // Alignement de l'alliance (choix libre pour les seuls Mercenaires).
+      card_alignment: alignementAEnregistrer(card.alliance, card.card_alignment),
       life_cost: card.life_cost ?? null,
       discard_cost: card.discard_cost ?? null,
       sacrifice_cost: card.sacrifice_cost ?? null,

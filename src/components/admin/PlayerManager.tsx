@@ -1,6 +1,6 @@
 "use client";
 
-import { STARTER_FACTION_IDS } from "@/lib/auth/starterFaction";
+import { STARTER_ALLIANCE_IDS } from "@/lib/auth/starterAlliance";
 
 import { useState, useEffect, useCallback } from "react";
 
@@ -18,7 +18,7 @@ interface Player {
   created_at: string;
   /** Modèle de droits. `legacy_full_access === null` ⇒ migration non appliquée :
    *  le bloc correspondant reste masqué plutôt que d'afficher des faux zéros. */
-  starter_faction: string | null;
+  starter_alliance: string | null;
   all_commons_unlocked: boolean;
   legacy_full_access: boolean | null;
 }
@@ -268,13 +268,13 @@ export default function PlayerManager() {
                       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                         <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
                           <select
-                            value={selectedPlayer.starter_faction ?? ""}
-                            onChange={(e) => performAction("change_starter_faction", e.target.value)}
+                            value={selectedPlayer.starter_alliance ?? ""}
+                            onChange={(e) => performAction("change_starter_alliance", e.target.value)}
                             disabled={actionLoading}
                             style={{ ...inputStyle, flex: 1, marginBottom: 0 }}
                           >
                             <option value="" disabled>— Alliance offerte —</option>
-                            {STARTER_FACTION_IDS.map((id) => (
+                            {STARTER_ALLIANCE_IDS.map((id) => (
                               <option key={id} value={id}>{id}</option>
                             ))}
                           </select>

@@ -1,28 +1,28 @@
-// Races « Tengu » et « Oni », ajoutées aux **Lames de l'Ombre** (faction
+// Races « Tengu » et « Oni », ajoutées aux **Lames de l'Ombre** (alliance
 // `EmpireDuMilieu`) le 2026-09-20 — le clan passe de une à trois races.
 //
 // Arbitrage des Nagas, et pour une raison plus nette encore : « Humains » est
-// partagée par les QUATRE clans de la faction, et une race partagée interdit à
+// partagée par les QUATRE clans de l'alliance, et une race partagée interdit à
 // son clan de céder ses `statWeights` (règle des Primordiaux). Le clan GARDE
 // donc son corps 1.20/0.80, les deux yōkai n'en déclarent aucun, et c'est la
 // table de pouvoirs — qui se comble pouvoir par pouvoir — qui porte toute la
 // différence : le tengu vole et enseigne, l'oni terrifie et enfonce.
 import { describe, expect, it } from "vitest";
 import {
-  FACTIONS,
+  ALLIANCES,
   KEYWORDS,
   getClanNamesForRace,
-  getFactionForRace,
+  getAllianceForRace,
   getRacesForClan,
 } from "@/lib/card-engine/constants";
 import { generateCardStats } from "@/lib/card-engine/generator";
 import { RACE_FORMS_FR } from "@/lib/card-engine/race-forms";
-import { validateRace } from "./faction-clan";
+import { validateRace } from "./alliance-clan";
 
 const CLAN = "Les Lames de l'Ombre";
 const YOKAI = ["Tengu", "Oni"] as const;
 
-const def = () => FACTIONS["EmpireDuMilieu"];
+const def = () => ALLIANCES["EmpireDuMilieu"];
 const clan = () => def().clanProfiles?.[CLAN] ?? {};
 const profil = (race: string) => def().raceProfiles?.[race] ?? {};
 const pouvoirs = (race: string) => Object.keys(profil(race).likelyKeywords ?? {});
@@ -30,7 +30,7 @@ const pouvoirs = (race: string) => Object.keys(profil(race).likelyKeywords ?? {}
 describe("rattachement", () => {
   it.each(YOKAI)("%s appartient à l'Empire du Milieu, sans ambiguïté", (race) => {
     expect(def().races).toContain(race);
-    expect(getFactionForRace(race)).toBe("EmpireDuMilieu");
+    expect(getAllianceForRace(race)).toBe("EmpireDuMilieu");
   });
 
   it.each(YOKAI)("%s n'ouvre QUE Les Lames de l'Ombre", (race) => {
@@ -67,7 +67,7 @@ describe("le clan GARDE ses stats — les yōkai n'en déclarent aucune", () => 
   });
 
   it("le clan, lui, garde bien les siens", () => {
-    // Les céder aurait renvoyé les ninjas humains à l'ombrelle de faction
+    // Les céder aurait renvoyé les ninjas humains à l'ombrelle d'alliance
     // (0.95/1.10) : ils auraient cessé d'être des lames.
     expect(clan().statWeights).toEqual({ atk: 1.20, def: 0.80 });
     expect(def().raceProfiles?.["Humains"]).toBeUndefined();
@@ -104,10 +104,10 @@ describe("tables de pouvoirs — c'est elles qui distinguent les deux yōkai", (
   });
 
   it.each(YOKAI)("%s dépasse l'ombrelle de faction là où il la recoupe", (race) => {
-    // Un poids égal ou inférieur à celui de la faction n'ajouterait rien.
-    const faction = def().likelyKeywords;
+    // Un poids égal ou inférieur à celui de l'alliance n'ajouterait rien.
+    const alliance = def().likelyKeywords;
     for (const [kw, poids] of Object.entries(profil(race).likelyKeywords ?? {})) {
-      if (faction[kw] !== undefined) expect(poids, kw).toBeGreaterThan(faction[kw]);
+      if (alliance[kw] !== undefined) expect(poids, kw).toBeGreaterThan(alliance[kw]);
     }
   });
 

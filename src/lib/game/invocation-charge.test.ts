@@ -17,7 +17,7 @@ function invocationSpell(x = 1) {
 
 function poolCreature(name: string, keywords: string[]) {
   return mkCard({
-    name, faction: "Mercenaires", rarity: "Commune", mana_cost: 1,
+    name, alliance: "Mercenaires", rarity: "Commune", mana_cost: 1,
     attack: 1, health: 1, keywords: keywords as never,
   });
 }
@@ -26,7 +26,7 @@ describe("Invocation X — la créature invoquée garde sa Traque", () => {
   it("une créature avec Traque peut attaquer le tour de son invocation", () => {
     const s = mkState();
     s.rngState = 3;
-    s.factionCardPool = [poolCreature("Chaton du Bengale", ["poison", "charge"])];
+    s.allianceCardPool = [poolCreature("Chaton du Bengale", ["poison", "charge"])];
 
     const spell = invocationSpell(1);
     s.players[0].hand.push(spell);
@@ -75,7 +75,7 @@ describe("Invocation X — la créature invoquée garde sa Traque", () => {
   it("sans Traque, le mal d'invocation reste appliqué", () => {
     const s = mkState();
     s.rngState = 3;
-    s.factionCardPool = [poolCreature("Recrue", [])];
+    s.allianceCardPool = [poolCreature("Recrue", [])];
 
     const spell = invocationSpell(1);
     s.players[0].hand.push(spell);

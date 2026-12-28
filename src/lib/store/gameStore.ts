@@ -318,7 +318,7 @@ function pendingTriggerOverlay(
   // Variante « Sélection en fin de tour » : ouvre la modale « 1 parmi 3 » (les
   // cartes offertes sont portées par le trigger sous forme d'ids).
   if (t.selectionType) {
-    const byId = new Map([...(gs!.factionCardPool ?? []), ...(gs!.allSpellsPool ?? [])].map(c => [c.id, c] as const));
+    const byId = new Map([...(gs!.allianceCardPool ?? []), ...(gs!.allSpellsPool ?? [])].map(c => [c.id, c] as const));
     const ordered = (t.selectionOptionIds ?? []).map(id => byId.get(id)).filter((c): c is Card => !!c);
     if (ordered.length === 0) return none;
     return { targetingMode: "selection" as const, validTargets: [], pendingTriggerId: t.id, pendingTriggerPrompt: null, pendingTriggerNeeded: 1, pendingTriggerPicked: [], selectionCards: ordered, alternativeOptions: [] };
@@ -930,7 +930,7 @@ interface GameStore {
     seed?: number,
     player1Hero?: HeroDefinition | null,
     player2Hero?: HeroDefinition | null,
-    factionCardPool?: Card[],
+    allianceCardPool?: Card[],
     allSpellsPool?: Card[],
     formatCode?: import("@/lib/game/types").FormatCode | null,
     /** Règles figées par le serveur pour CETTE partie. À défaut : celles de la build. */
@@ -1912,8 +1912,8 @@ export const useGameStore = create<GameStore>((set, get) => {
         // Sélection et famille : modale de cartes avant résolution.
         const x = effect.params?.amount ?? 0;
         // Pour Sélection / Sélection magique, l'alignement est dérivé de la
-        // faction du héros (les heroes définitions portent un faction id).
-        const heroSource = { faction: heroDef.faction ?? null };
+        // alliance du héros (les heroes définitions portent un alliance id).
+        const heroSource = { alliance: heroDef.alliance ?? null };
         let choices: Card[] | null = null;
         if (effect.keywordId === "selection") choices = getSelectionCards(gs, x, heroSource);
         else if (effect.keywordId === "renfort_royal") choices = getRenfortRoyalCards(gs, x, heroSource);
@@ -2211,7 +2211,7 @@ export const useGameStore = create<GameStore>((set, get) => {
   boardDefeatMusicUrl: null,
   lastSfxEvents: [],
 
-  initGame: (player1Id, player2Id, player1Cards, player2Cards, firstPlayerIndex, seed, player1Hero, player2Hero, factionCardPool, allSpellsPool, formatCode, regles) => {
+  initGame: (player1Id, player2Id, player1Cards, player2Cards, firstPlayerIndex, seed, player1Hero, player2Hero, allianceCardPool, allSpellsPool, formatCode, regles) => {
     const state = initializeGame(
       player1Id,
       player2Id,
@@ -2221,7 +2221,7 @@ export const useGameStore = create<GameStore>((set, get) => {
       seed,
       player1Hero,
       player2Hero,
-      factionCardPool,
+      allianceCardPool,
       allSpellsPool,
       formatCode,
       // Règles de découverte : celles que le SERVEUR a figées pour la partie,
@@ -3738,11 +3738,11 @@ export const useGameStore = create<GameStore>((set, get) => {
     // mouvement du mécanisme n'aurait jamais d'animation.
     const hasAnything = frontieres.length > 0 || hasOverlay || hasImpacts || hasDeaths || hasSummons || hasDraws || isAttack || !!graveyardAffectEvent || !!graveyardBuffEvent || !!maledictionEvent || !!discardFromHandEvent || !!costDiscardEvent || !!tempeteEvent || !!powerArrowEvent || !!manaReductionEvent || !!epargneGainEvent || !!foiGainEvent || !!conqueteGainEvent || !!inventionGainEvent || !!explorationGainEvent || !!emblemFireEvent || !!exileCostEvent || !!topdeckCostEvent || !!deckEffectEvent || !!cycleEvent || !!compagnonsEvent || !!enterrementEvent || !!eclosionEvent || !!eveilEvent || drawTriggerSpells.length > 0 || faveurSpells.length > 0 || devorationSpells.length > 0;
 
-    // Deep clone helper — factionCardPool / allSpellsPool carry non-serialisable refs, keep them aside.
+    // Deep clone helper — allianceCardPool / allSpellsPool carry non-serialisable refs, keep them aside.
     const cloneState = (state: GameState): GameState => {
-      const { factionCardPool, allSpellsPool, mutationPool, linkedCardPool, ...rest } = state;
+      const { allianceCardPool, allSpellsPool, mutationPool, linkedCardPool, ...rest } = state;
       const cloned = JSON.parse(JSON.stringify(rest)) as GameState;
-      cloned.factionCardPool = factionCardPool;
+      cloned.allianceCardPool = allianceCardPool;
       cloned.allSpellsPool = allSpellsPool;
       cloned.mutationPool = mutationPool;
       cloned.linkedCardPool = linkedCardPool;
@@ -4696,7 +4696,7 @@ export const useGameStore = create<GameStore>((set, get) => {
       cursor += SUMMON_MS;
     } else if (!hasDraws) {
       // No summons and no draws — commit the pre-draw state (= final state)
-      // so faction pool and buff deltas land.
+      // so alliance pool and buff deltas land.
       schedule(phaseFinalize, cursor);
       cursor += 50;
     } else {
@@ -6288,11 +6288,11 @@ export const useGameStore = create<GameStore>((set, get) => {
     if (level < 1) return null;
     if (me.hand.length >= MAX_HAND_SIZE) return null;
 
-    // Alignement dérivé de la faction du héros, comme pour un pouvoir de héros
+    // Alignement dérivé de l'alliance du héros, comme pour un pouvoir de héros
     // à sélection. Le coût EXACT est désormais le régime par défaut des offres
     // (cf. offreSelection) : on ne révèle que des cartes valant précisément ce
     // qui a été mis de côté, sans rien avoir à demander.
-    const heroSource = { faction: me.hero.heroDefinition?.faction ?? null };
+    const heroSource = { alliance: me.hero.heroDefinition?.alliance ?? null };
     const choices = getSelectionCards(gameState, level, heroSource);
     // Aucune carte à ce coût : le clic ne fait rien et l'épargne est conservée.
     // On ne dispatche pas, donc rien ne part sur le réseau.
@@ -6639,14 +6639,14 @@ export const useGameStore = create<GameStore>((set, get) => {
 //
 // On retient donc les derniers viviers vus et on les ré-attache, par référence,
 // à tout état qui arrive sans — en le signalant, pour trouver la fuite.
-type Viviers = Pick<GameState, "factionCardPool" | "allSpellsPool" | "tokenTemplates" | "machineTemplates" | "mutationPool" | "linkedCardPool">;
+type Viviers = Pick<GameState, "allianceCardPool" | "allSpellsPool" | "tokenTemplates" | "machineTemplates" | "mutationPool" | "linkedCardPool">;
 let viviersRetenus: Viviers | null = null;
 useGameStore.subscribe((s) => {
   const gs = s.gameState;
   if (!gs) return;
-  if (gs.factionCardPool?.length || gs.allSpellsPool?.length) {
+  if (gs.allianceCardPool?.length || gs.allSpellsPool?.length) {
     viviersRetenus = {
-      factionCardPool: gs.factionCardPool,
+      allianceCardPool: gs.allianceCardPool,
       allSpellsPool: gs.allSpellsPool,
       tokenTemplates: gs.tokenTemplates ?? viviersRetenus?.tokenTemplates,
       machineTemplates: gs.machineTemplates ?? viviersRetenus?.machineTemplates,
@@ -6659,7 +6659,7 @@ useGameStore.subscribe((s) => {
   console.warn("[viviers] état sans viviers — ré-attachés", { tour: gs.turnNumber, derniereAction: gs.lastAction?.type });
   // Mutation EN PLACE : les viviers sont statiques, hors empreinte de synchro
   // (stateHash), et le prochain applyAction lit cet objet-là.
-  gs.factionCardPool = viviersRetenus.factionCardPool;
+  gs.allianceCardPool = viviersRetenus.allianceCardPool;
   gs.allSpellsPool = viviersRetenus.allSpellsPool;
   gs.tokenTemplates ??= viviersRetenus.tokenTemplates;
   gs.machineTemplates ??= viviersRetenus.machineTemplates;

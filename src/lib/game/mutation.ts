@@ -1,7 +1,7 @@
 // MUTATION X — capacité de créature activée EN MAIN, à son tour, gratuitement.
 //
 // Deux Découvertes successives de 3 créatures communes de coût EXACTEMENT X,
-// toutes factions (vivier `GameState.mutationPool`), puis une capacité choisie
+// toutes alliances (vivier `GameState.mutationPool`), puis une capacité choisie
 // sur chacune des deux élues. La carte en main est réécrite : elle garde son
 // identité (coût, nom, race, clan, illustration) et ses autres capacités, prend
 // l'ATK la plus haute et les PV les plus hauts des deux élues, et AJOUTE les

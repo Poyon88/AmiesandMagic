@@ -77,9 +77,9 @@ describe("Lycanthropie sous une aura de PV", () => {
     const s = mkState();
     s.currentPlayerIndex = 1; // P2 finit son tour ⇒ début de tour de P1, qui transforme.
     const capitaine = unite("Capitaine", 2, 3, ["commandement"]);
-    capitaine.card.faction = "Humains";
+    capitaine.card.alliance = "Humains";
     const garou = unite("Garou", 1, 1, ["lycanthropie"]);
-    garou.card.faction = "Humains";
+    garou.card.alliance = "Humains";
     garou.card.mana_cost = 4; // X = 2
     garou.currentAttack = 2; garou.currentHealth = 2; garou.maxHealth = 2; garou.auraHealthBonus = 1;
     s.players[0].board.push(capitaine, garou);

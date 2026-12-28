@@ -1,13 +1,13 @@
 // Renfort NEUTRE des alignements tranchés.
 //
-// Bon et maléfique ne comptent que 2 factions chacun quand le neutre en compte
+// Bon et maléfique ne comptent que 2 alliances chacun quand le neutre en compte
 // 5 : en communes, 169 et 115 contre 306. Les camps tranchés étaient donc les
 // plus pauvres, au point qu'une Invocation X pouvait ne rien trouver au coût
 // demandé. Ils reçoivent désormais le pool neutre EN RENFORT.
 //
 // Mais en tirage PONDÉRÉ : une carte de l'alignement propre pèse deux fois une
 // neutre. Fondus à égalité, une Découverte maléfique afficherait ~73 % de
-// neutre et cesserait de « sentir » la faction.
+// neutre et cesserait de « sentir » l'alliance.
 //
 // Le neutre, lui, ne gagne rien — c'est le terrain commun, pas un camp.
 // L'asymétrie qui en résulte est un choix, et ce fichier la verrouille.
@@ -17,11 +17,11 @@ import { mkCard, mkInstance, mkState } from "./test-harness";
 import type { Card, GameState } from "./types";
 
 let seq = 1;
-function commune(faction: string, mana = 1): Card {
-  return mkCard({ id: 9000 + seq++, name: `${faction}-${seq}`, faction, rarity: "Commune", mana_cost: mana });
+function commune(alliance: string, mana = 1): Card {
+  return mkCard({ id: 9000 + seq++, name: `${alliance}-${seq}`, alliance, rarity: "Commune", mana_cost: mana });
 }
 
-/** Alignements réels du registre : bon = Elfes/Nains, neutre = 5 factions,
+/** Alignements réels du registre : bon = Elfes/Nains, neutre = 5 alliances,
  *  maléfique = Morts-Vivants/Elfes Noirs. */
 const BON = "Nains";
 const AUTRE_BON = "Elfes";
@@ -30,12 +30,12 @@ const MALEFIQUE = "Morts-Vivants";
 
 function etatAvecPool(cards: Card[]): GameState {
   const s = mkState();
-  s.factionCardPool = cards;
+  s.allianceCardPool = cards;
   return s;
 }
 
-const factionsDe = (offre: Card[]) => offre.map(c => c.faction);
-const compteNeutre = (offre: Card[]) => offre.filter(c => c.faction === NEUTRE).length;
+const alliancesDe = (offre: Card[]) => offre.map(c => c.alliance);
+const compteNeutre = (offre: Card[]) => offre.filter(c => c.alliance === NEUTRE).length;
 
 describe("Découverte — le neutre renforce les alignements tranchés", () => {
   it("une source BONNE se voit proposer du neutre, mais au plus 1 sur 3", () => {
@@ -44,12 +44,12 @@ describe("Découverte — le neutre renforce les alignements tranchés", () => {
       ...Array.from({ length: 10 }, () => commune(AUTRE_BON)),
       ...Array.from({ length: 40 }, () => commune(NEUTRE)),
     ]);
-    const offre = getSelectionCards(s, 0, { faction: BON, card_alignment: "bon" });
+    const offre = getSelectionCards(s, 0, { alliance: BON, card_alignment: "bon" });
 
     expect(offre.length).toBe(3);
-    expect(compteNeutre(offre), `offre : ${factionsDe(offre).join(", ")}`).toBeLessThanOrEqual(1);
+    expect(compteNeutre(offre), `offre : ${alliancesDe(offre).join(", ")}`).toBeLessThanOrEqual(1);
     // …et au moins 2 de l'alignement propre, malgré un pool neutre 2× plus gros.
-    expect(offre.filter(c => c.faction === BON || c.faction === AUTRE_BON).length).toBeGreaterThanOrEqual(2);
+    expect(offre.filter(c => c.alliance === BON || c.alliance === AUTRE_BON).length).toBeGreaterThanOrEqual(2);
   });
 
   it("idem pour une source MALÉFIQUE", () => {
@@ -57,11 +57,11 @@ describe("Découverte — le neutre renforce les alignements tranchés", () => {
       ...Array.from({ length: 10 }, () => commune(MALEFIQUE)),
       ...Array.from({ length: 40 }, () => commune(NEUTRE)),
     ]);
-    const offre = getSelectionCards(s, 0, { faction: MALEFIQUE, card_alignment: "maléfique" });
+    const offre = getSelectionCards(s, 0, { alliance: MALEFIQUE, card_alignment: "maléfique" });
 
     expect(offre.length).toBe(3);
     expect(compteNeutre(offre)).toBeLessThanOrEqual(1);
-    expect(offre.filter(c => c.faction === MALEFIQUE).length).toBeGreaterThanOrEqual(2);
+    expect(offre.filter(c => c.alliance === MALEFIQUE).length).toBeGreaterThanOrEqual(2);
   });
 
   it("l'ouverture ne franchit JAMAIS la frontière du camp adverse", () => {
@@ -70,8 +70,8 @@ describe("Découverte — le neutre renforce les alignements tranchés", () => {
       ...Array.from({ length: 5 }, () => commune(NEUTRE)),
       ...Array.from({ length: 20 }, () => commune(MALEFIQUE)),
     ]);
-    const offre = getSelectionCards(s, 0, { faction: BON, card_alignment: "bon" });
-    expect(factionsDe(offre)).not.toContain(MALEFIQUE);
+    const offre = getSelectionCards(s, 0, { alliance: BON, card_alignment: "bon" });
+    expect(alliancesDe(offre)).not.toContain(MALEFIQUE);
   });
 
   it("alignement propre PAUVRE : le neutre comble, l'offre reste à 3", () => {
@@ -80,7 +80,7 @@ describe("Découverte — le neutre renforce les alignements tranchés", () => {
       commune(BON),
       ...Array.from({ length: 20 }, () => commune(NEUTRE)),
     ]);
-    const offre = getSelectionCards(s, 0, { faction: BON, card_alignment: "bon" });
+    const offre = getSelectionCards(s, 0, { alliance: BON, card_alignment: "bon" });
 
     expect(offre.length).toBe(3);
     expect(compteNeutre(offre)).toBe(2); // le quota est dépassé faute de mieux
@@ -94,35 +94,35 @@ describe("Découverte — le neutre renforce les alignements tranchés", () => {
       ...Array.from({ length: 10 }, () => commune(BON)),
       ...Array.from({ length: 10 }, () => commune(MALEFIQUE)),
     ]);
-    const offre = getSelectionCards(s, 0, { faction: NEUTRE, card_alignment: "neutre" });
+    const offre = getSelectionCards(s, 0, { alliance: NEUTRE, card_alignment: "neutre" });
 
     expect(offre.length).toBe(3);
-    expect(offre.every(c => c.faction === NEUTRE), `offre : ${factionsDe(offre).join(", ")}`).toBe(true);
+    expect(offre.every(c => c.alliance === NEUTRE), `offre : ${alliancesDe(offre).join(", ")}`).toBe(true);
   });
 
   it("même germe ⇒ même offre (les deux clients voient la même chose)", () => {
     const construire = () => etatAvecPool([
-      ...Array.from({ length: 10 }, (_, i) => mkCard({ id: 100 + i, name: `B${i}`, faction: BON, rarity: "Commune", mana_cost: 1 })),
-      ...Array.from({ length: 20 }, (_, i) => mkCard({ id: 200 + i, name: `N${i}`, faction: NEUTRE, rarity: "Commune", mana_cost: 1 })),
+      ...Array.from({ length: 10 }, (_, i) => mkCard({ id: 100 + i, name: `B${i}`, alliance: BON, rarity: "Commune", mana_cost: 1 })),
+      ...Array.from({ length: 20 }, (_, i) => mkCard({ id: 200 + i, name: `N${i}`, alliance: NEUTRE, rarity: "Commune", mana_cost: 1 })),
     ]);
-    const src = { faction: BON, card_alignment: "bon" };
+    const src = { alliance: BON, card_alignment: "bon" };
     expect(getSelectionCards(construire(), 0, src).map(c => c.id))
       .toEqual(getSelectionCards(construire(), 0, src).map(c => c.id));
   });
 });
 
 describe("Invocation X — tirage pondéré 2:1", () => {
-  /** Sort « Invocation X » de la faction/alignement donnés. */
-  function sortInvocation(x: number, faction: string) {
+  /** Sort « Invocation X » de l'alliance/alignement donnés. */
+  function sortInvocation(x: number, alliance: string) {
     return mkInstance(mkCard({
       mana_cost: 0, card_type: "spell", attack: null as unknown as number, health: null as unknown as number,
-      faction, spell_keywords: [{ id: "invocation", amount: x }],
+      alliance, spell_keywords: [{ id: "invocation", amount: x }],
     }));
   }
 
-  function creaturePool(faction: string, race: string, n: number, mana = 2): Card[] {
+  function creaturePool(alliance: string, race: string, n: number, mana = 2): Card[] {
     return Array.from({ length: n }, () => mkCard({
-      id: 3000 + seq++, name: `${faction}-c`, faction, race,
+      id: 3000 + seq++, name: `${alliance}-c`, alliance, race,
       rarity: "Commune", mana_cost: mana, card_type: "creature", attack: 2, health: 2,
     }));
   }
@@ -140,7 +140,7 @@ describe("Invocation X — tirage pondéré 2:1", () => {
       const sort = sortInvocation(2, BON);
       s.players[0].hand.push(sort);
       const next = playCard(s, { type: "play_card", cardInstanceId: sort.instanceId });
-      if (next.players[0].board[0]?.card.faction === BON) propre++;
+      if (next.players[0].board[0]?.card.alliance === BON) propre++;
     }
     const part = propre / n;
     expect(part, `part de l'alignement propre : ${(part * 100).toFixed(1)} %`).toBeGreaterThan(0.58);
@@ -158,7 +158,7 @@ describe("Invocation X — tirage pondéré 2:1", () => {
     const next = playCard(s, { type: "play_card", cardInstanceId: sort.instanceId });
 
     expect(next.players[0].board.length).toBe(1);
-    expect(next.players[0].board[0].card.faction).toBe(NEUTRE);
+    expect(next.players[0].board[0].card.alliance).toBe(NEUTRE);
   });
 
   it("l'alignement OPPOSÉ reste hors de portée", () => {

@@ -56,17 +56,17 @@ describe("textesPourLocale", () => {
 });
 
 describe("appliquerTextes", () => {
-  const dict = { hero_sub: "défaut", factions: { Humains: { tagline: "Unis" } } };
+  const dict = { hero_sub: "défaut", alliances: { Humains: { tagline: "Unis" } } };
 
   it("substitue une clé simple et une clé pointée sans toucher l'original", () => {
-    const out = appliquerTextes(dict, { hero_sub: "neuf", "factions.Humains.tagline": "Ensemble" });
-    expect(out).toEqual({ hero_sub: "neuf", factions: { Humains: { tagline: "Ensemble" } } });
+    const out = appliquerTextes(dict, { hero_sub: "neuf", "alliances.Humains.tagline": "Ensemble" });
+    expect(out).toEqual({ hero_sub: "neuf", alliances: { Humains: { tagline: "Ensemble" } } });
     expect(dict.hero_sub).toBe("défaut");
-    expect(dict.factions.Humains.tagline).toBe("Unis");
+    expect(dict.alliances.Humains.tagline).toBe("Unis");
   });
 
   it("ignore une clé qui ne mène pas à un texte existant", () => {
-    const out = appliquerTextes(dict, { inconnue: "x", "factions.Nains.tagline": "y", factions: "z" });
+    const out = appliquerTextes(dict, { inconnue: "x", "alliances.Nains.tagline": "y", alliances: "z" });
     expect(out).toEqual(dict);
   });
 

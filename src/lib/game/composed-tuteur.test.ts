@@ -23,7 +23,7 @@ function tuteurCreature(cardId: number): CardInstance {
   return mkInstance(mkCard({ name: "Précepteur", attack: 1, health: 3, capabilities: caps as never }));
 }
 const poolCard = (name: string, over: Partial<Card> = {}): Card =>
-  mkCard({ name, faction: "Mercenaires", rarity: "Commune", mana_cost: 2, attack: 1, health: 1, ...over });
+  mkCard({ name, alliance: "Mercenaires", rarity: "Commune", mana_cost: 2, attack: 1, health: 1, ...over });
 
 function jouer(s: GameState, inst: CardInstance): GameState {
   s.players[0].hand.push(inst);
@@ -37,7 +37,7 @@ describe("Tuteur (composé)", () => {
   it("un sort ajoute la créature désignée à la main, depuis le pool des factions", () => {
     const s = mkState();
     const elue = poolCard("Élue", { id: 9101, rarity: "Rare", mana_cost: 7 });
-    s.factionCardPool = [poolCard("Autre", { id: 9100 }), elue];
+    s.allianceCardPool = [poolCard("Autre", { id: 9100 }), elue];
 
     const apres = jouer(s, tuteurSpell(9101));
 
@@ -47,8 +47,8 @@ describe("Tuteur (composé)", () => {
 
   it("la carte désignée peut être un SORT, trouvé dans le pool des sorts", () => {
     const s = mkState();
-    s.factionCardPool = [poolCard("Autre", { id: 9100 })];
-    s.allSpellsPool = [mkCard({ id: 9102, name: "Sortilège", card_type: "spell", attack: null, health: null, faction: "Mercenaires" })];
+    s.allianceCardPool = [poolCard("Autre", { id: 9100 })];
+    s.allSpellsPool = [mkCard({ id: 9102, name: "Sortilège", card_type: "spell", attack: null, health: null, alliance: "Mercenaires" })];
 
     const apres = jouer(s, tuteurSpell(9102));
 
@@ -57,7 +57,7 @@ describe("Tuteur (composé)", () => {
 
   it("une créature à l'entrée en jeu : elle se pose ET la carte désignée arrive en main", () => {
     const s = mkState();
-    s.factionCardPool = [poolCard("Manuel", { id: 9103 })];
+    s.allianceCardPool = [poolCard("Manuel", { id: 9103 })];
 
     const apres = jouer(s, tuteurCreature(9103));
 
@@ -68,7 +68,7 @@ describe("Tuteur (composé)", () => {
   it("id introuvable ou absent : rien n'est ajouté, et un warn le dit", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     const s = mkState();
-    s.factionCardPool = [poolCard("Autre", { id: 9100 })];
+    s.allianceCardPool = [poolCard("Autre", { id: 9100 })];
 
     expect(main(jouer(s, tuteurSpell(4242)))).toEqual([]);
     expect(main(jouer(mkState(), tuteurSpell(null)))).toEqual([]);
@@ -78,7 +78,7 @@ describe("Tuteur (composé)", () => {
 
   it("main pleine : rien n'est ajouté", () => {
     const s = mkState();
-    s.factionCardPool = [poolCard("Manuel", { id: 9103 })];
+    s.allianceCardPool = [poolCard("Manuel", { id: 9103 })];
     for (let i = 0; i < 10; i++) s.players[0].hand.push(mkInstance(mkCard({ name: `Bourre ${i}` })));
     const tailleAvant = s.players[0].hand.length;
 
@@ -92,7 +92,7 @@ describe("Tuteur (composé)", () => {
 describe("Tuteur — plusieurs cartes, doublons compris", () => {
   it("ajoute chaque carte désignée, dans l'ordre, une instance NEUVE par entrée", () => {
     const s = mkState();
-    s.factionCardPool = [poolCard("Alpha", { id: 9301 }), poolCard("Bêta", { id: 9302 })];
+    s.allianceCardPool = [poolCard("Alpha", { id: 9301 }), poolCard("Bêta", { id: 9302 })];
 
     const apres = jouer(s, tuteurSpell(null, [9302, 9301, 9302]));
 
@@ -104,7 +104,7 @@ describe("Tuteur — plusieurs cartes, doublons compris", () => {
   it("`cardIds` prime sur le `cardId` legacy ; un id inconnu au milieu est sauté, pas bloquant", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     const s = mkState();
-    s.factionCardPool = [poolCard("Alpha", { id: 9301 }), poolCard("Bêta", { id: 9302 })];
+    s.allianceCardPool = [poolCard("Alpha", { id: 9301 }), poolCard("Bêta", { id: 9302 })];
 
     const apres = jouer(s, tuteurSpell(9301, [9302, 4242, 9302]));
 
@@ -114,7 +114,7 @@ describe("Tuteur — plusieurs cartes, doublons compris", () => {
 
   it("s'arrête à la main pleine : les entrées suivantes sont perdues", () => {
     const s = mkState();
-    s.factionCardPool = [poolCard("Alpha", { id: 9301 })];
+    s.allianceCardPool = [poolCard("Alpha", { id: 9301 })];
     for (let i = 0; i < 6; i++) s.players[0].hand.push(mkInstance(mkCard({ name: `Bourre ${i}` })));
 
     const apres = jouer(s, tuteurSpell(null, [9301, 9301, 9301, 9301, 9301]));

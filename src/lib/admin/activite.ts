@@ -20,7 +20,7 @@ export interface ProfilLu {
   id: string;
   role: string | null;
   username_confirmed: boolean | null;
-  starter_faction: string | null;
+  starter_alliance: string | null;
 }
 
 export interface PartieLue {
@@ -109,9 +109,9 @@ export function calculerActivite(entree: {
       garde: (c) => profilParId.get(c.id)?.username_confirmed === true,
     },
     {
-      cle: "faction",
+      cle: "alliance",
       libelle: "Alliance choisie",
-      garde: (c) => !!profilParId.get(c.id)?.starter_faction,
+      garde: (c) => !!profilParId.get(c.id)?.starter_alliance,
     },
     { cle: "deck", libelle: "Deck créé", garde: (c) => avecDeck.has(c.id) },
     { cle: "partie", libelle: "Au moins une partie", garde: (c) => aJoue.has(c.id) },

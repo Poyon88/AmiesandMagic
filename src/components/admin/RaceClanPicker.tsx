@@ -1,12 +1,12 @@
 "use client";
 
-import { getAllRaces, FACTIONS, getFactionForRace, getClanNamesForRace, getAllClanNames, getFactionDisplayName } from "@/lib/card-engine/constants";
+import { getAllRaces, ALLIANCES, getAllianceForRace, getClanNamesForRace, getAllClanNames, getAllianceDisplayName } from "@/lib/card-engine/constants";
 
 const ALL_RACES = getAllRaces().sort();
 
-/** Tous les clans du jeu, groupés par faction — pour le cas « clan seul ». */
-const CLANS_BY_FACTION: { faction: string; clans: string[] }[] = Object.keys(FACTIONS)
-  .map((f) => ({ faction: f, clans: getAllClanNames(f).sort() }))
+/** Tous les clans du jeu, groupés par alliance — pour le cas « clan seul ». */
+const CLANS_BY_ALLIANCE: { alliance: string; clans: string[] }[] = Object.keys(ALLIANCES)
+  .map((f) => ({ alliance: f, clans: getAllClanNames(f).sort() }))
   .filter((g) => g.clans.length > 0);
 
 /** Sélecteur Race + Clan, chacun optionnel et choisissable SEUL.
@@ -14,7 +14,7 @@ const CLANS_BY_FACTION: { faction: string; clans: string[] }[] = Object.keys(FAC
  *  d'une cible dans les deux forges. Le clan prime sur la race côté moteur.
  *
  *  - race choisie ⇒ la liste des clans se restreint à ceux de cette race ;
- *  - race vide   ⇒ TOUS les clans du jeu, groupés par faction. Auparavant le
+ *  - race vide   ⇒ TOUS les clans du jeu, groupés par alliance. Auparavant le
  *    sélecteur de clan restait verrouillé tant qu'aucune race n'était choisie,
  *    alors que le moteur accepte un clan sans race sur tous ces chemins. */
 export default function RaceClanPicker({
@@ -26,8 +26,8 @@ export default function RaceClanPicker({
   clan: string;
   onChange: (race: string, clan: string) => void;
 }) {
-  const faction = getFactionForRace(race);
-  const clansForRace = race ? getClanNamesForRace(faction, race) : [];
+  const alliance = getAllianceForRace(race);
+  const clansForRace = race ? getClanNamesForRace(alliance, race) : [];
   const sel: React.CSSProperties = {
     padding: "4px 8px", borderRadius: 5, border: "1px solid #e0e0e0", fontSize: 11, background: "#fff",
   };
@@ -38,7 +38,7 @@ export default function RaceClanPicker({
         onChange={(e) => {
           const r = e.target.value;
           // Le clan ne survit au changement de race que s'il reste compatible.
-          const keep = r ? getClanNamesForRace(getFactionForRace(r), r).includes(clan) : true;
+          const keep = r ? getClanNamesForRace(getAllianceForRace(r), r).includes(clan) : true;
           onChange(r, keep ? clan : "");
         }}
         style={sel}
@@ -56,8 +56,8 @@ export default function RaceClanPicker({
         <option value="">{race ? (clansForRace.length === 0 ? "aucune faction" : "(faction optionnelle)") : "— Faction ciblée —"}</option>
         {race
           ? clansForRace.map((c) => <option key={c} value={c}>{c}</option>)
-          : CLANS_BY_FACTION.map((g) => (
-              <optgroup key={g.faction} label={getFactionDisplayName(g.faction)}>
+          : CLANS_BY_ALLIANCE.map((g) => (
+              <optgroup key={g.alliance} label={getAllianceDisplayName(g.alliance)}>
                 {g.clans.map((c) => <option key={c} value={c}>{c}</option>)}
               </optgroup>
             ))}

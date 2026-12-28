@@ -46,7 +46,7 @@ const RECETTES: Record<Genre, Recette> = {
   embruns:   { rgb: [120, 210, 255], nombre: 24, vy: [-36, -12], vx: [-8, 8],   taille: [3, 7],  alpha: 0.4,  balance: 14, clignote: 0.4 },
 };
 
-const PAR_FACTION: Record<string, Genre> = {
+const PAR_ALLIANCE: Record<string, Genre> = {
   Elfes: "lucioles",
   Nains: "braises",
   Humains: "poussiere",
@@ -57,7 +57,7 @@ const PAR_FACTION: Record<string, Genre> = {
   RoyaumesDuSoleil: "poussiere",
 };
 
-// Les Élémentaires se distinguent par leur clan, pas par leur faction.
+// Les Élémentaires se distinguent par leur clan, pas par leur alliance.
 const PAR_CLAN: Record<string, Genre> = {
   "La Colère des Flammes": "braises",
   "La Vague Sans Fin": "embruns",
@@ -65,8 +65,8 @@ const PAR_CLAN: Record<string, Genre> = {
   "Le Socle du Monde": "poussiere",
 };
 
-export function genreAmbiance(faction?: string | null, clan?: string | null): Genre {
-  return (clan && PAR_CLAN[clan]) || (faction && PAR_FACTION[faction]) || "poussiere";
+export function genreAmbiance(alliance?: string | null, clan?: string | null): Genre {
+  return (clan && PAR_CLAN[clan]) || (alliance && PAR_ALLIANCE[alliance]) || "poussiere";
 }
 
 interface Grain {

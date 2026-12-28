@@ -46,7 +46,7 @@ describe("Le type « Objet » dans la forge", () => {
     expect(TYPES_ALEATOIRES).toContain("Unité");
     // La Création assistée (ex-onglet Masse) ne connaît que Unité et Action :
     // un « Objet » demandé dans le brief est écarté et signalé.
-    const { brief, warnings } = sanitizeBrief({ faction: "Nains", types: { "Objet": 1, "Unité": 1 } });
+    const { brief, warnings } = sanitizeBrief({ alliance: "Nains", types: { "Objet": 1, "Unité": 1 } });
     expect(brief.types).toEqual({ "Unité": 1 });
     expect(warnings.join(" ")).toContain("Objet");
   });

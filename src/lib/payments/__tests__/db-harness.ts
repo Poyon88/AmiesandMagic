@@ -77,7 +77,7 @@ export type WebhookResult = {
 export async function createPaymentsDb(): Promise<PaymentsDb> {
   const db = new PGlite();
   // Chaîne COMPLÈTE (cf. sql-chain.ts) : les fonctions du webhook sont
-  // redéfinies par les tickets puis par la boutique de factions.
+  // redéfinies par les tickets puis par la boutique d'alliances.
   await loadPaymentsSqlChain(db);
 
   const one = async <T>(sql: string, params: unknown[] = []): Promise<T> => {

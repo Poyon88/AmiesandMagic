@@ -140,17 +140,17 @@ describe("frontière de pioche — c'est un indice, pas une vérité de jeu", ()
     // Un instantané qui recopierait un pool complet (ou un autre état entier)
     // ferait grossir chaque action d'un facteur déraisonnable.
     const s = mkState();
-    s.factionCardPool = [mkCard({ name: "Pool" })];
+    s.allianceCardPool = [mkCard({ name: "Pool" })];
     s.players[1].deck = [lancesDuZenith()];
     s.players[0].board = [mkInstance(mkCard({ name: "Cible", attack: 1, health: 5 }))];
 
     const st = applyAction(s, { type: "end_turn" });
     const inst = frontiere(st)!.state;
 
-    expect(inst.factionCardPool).toBeUndefined();
+    expect(inst.allianceCardPool).toBeUndefined();
     expect(inst.onAttackWave).toBeUndefined();
     // …et l'état RÉEL garde bien son pool.
-    expect(st.factionCardPool).toBeDefined();
+    expect(st.allianceCardPool).toBeDefined();
   });
 
   it("un instantané n'embarque JAMAIS les instantanés de l'action précédente", () => {

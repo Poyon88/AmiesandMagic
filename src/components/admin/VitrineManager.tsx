@@ -4,10 +4,10 @@
 // Une section laissée vide garde sa sélection automatique ; un texte non
 // réécrit garde celui de messages/*.json.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { FACTIONS, getFactionDisplayName, getRarityLabel } from "@/lib/card-engine/constants";
+import { ALLIANCES, getAllianceDisplayName, getRarityLabel } from "@/lib/card-engine/constants";
 import { SUPPORTED_LOCALES } from "@/i18n/config";
 import {
-  CLE_IMAGE_JOUER, FACTIONS_VITRINE, IMAGE_JOUER_DEFAUT, LONGUEUR_MAX_TEXTE, MIN_AFFICHES_PAR_RANGEE,
+  CLE_IMAGE_JOUER, ALLIANCES_VITRINE, IMAGE_JOUER_DEFAUT, LONGUEUR_MAX_TEXTE, MIN_AFFICHES_PAR_RANGEE,
   POIDS_MAX_IMAGE_JOUER, TEXTES_EDITABLES,
   type SectionVitrine,
 } from "@/lib/vitrine/config";
@@ -16,7 +16,7 @@ export interface CarteCatalogue {
   id: number;
   name: string;
   rarity: string;
-  faction: string | null;
+  alliance: string | null;
   card_type: string;
   image_url: string | null;
   set_id: number | null;
@@ -43,7 +43,7 @@ const ONGLETS: { id: Onglet; nom: string; aide: string }[] = [
     aide: `Le premier visuel : trois rangées, une par alignement. Chaque carte va dans la rangée de l'alignement de son alliance. Une rangée a besoin d'au moins ${MIN_AFFICHES_PAR_RANGEE} cartes ; en dessous, elle reste en sélection automatique.`,
   },
   {
-    id: "faction",
+    id: "alliance",
     nom: "2. Affiches d'alliance",
     aide: "La carte qui illustre chaque alliance. Une carte par alliance : si tu en mets plusieurs de la même alliance, la première de la liste l'emporte. Une alliance sans carte garde son illustration automatique.",
   },
@@ -73,8 +73,8 @@ const RARITY_COLORS: Record<string, string> = {
   "Commune": "#777", "Peu Commune": "#2e7d32", "Rare": "#0277bd", "Épique": "#8e24aa", "Légendaire": "#b8860b",
 };
 
-const alignementDe = (c: CarteCatalogue) => (c.faction ? FACTIONS[c.faction]?.alignment : undefined);
-const estPresentable = (c: CarteCatalogue) => !!c.faction && FACTIONS_VITRINE.includes(c.faction);
+const alignementDe = (c: CarteCatalogue) => (c.alliance ? ALLIANCES[c.alliance]?.alignment : undefined);
+const estPresentable = (c: CarteCatalogue) => !!c.alliance && ALLIANCES_VITRINE.includes(c.alliance);
 
 export default function VitrineManager({ cartes, defauts }: { cartes: CarteCatalogue[]; defauts: Record<string, string> }) {
   const [onglet, setOnglet] = useState<Onglet>("mur");
@@ -188,7 +188,7 @@ function SectionCartes({
   setMessage: (m: Message | null) => void;
 }) {
   const [recherche, setRecherche] = useState("");
-  const [faction, setFaction] = useState("");
+  const [alliance, setAlliance] = useState("");
   const [occupe, setOccupe] = useState(false);
 
   const choisies = choix.map((c) => parId.get(c.card_id)).filter((c): c is CarteCatalogue => !!c);
@@ -230,12 +230,12 @@ function SectionCartes({
     // sur le tirage limité cachait les communes et jusqu'à la carte du bloc
     // « lisibilité », qui n'a ni set ni millésime.
     (section === "tirages" || estPresentable(c))
-    && (!faction || c.faction === faction)
+    && (!alliance || c.alliance === alliance)
     && (!recherche || c.name.toLowerCase().includes(recherche.toLowerCase())),
   );
 
-  // Faction déjà illustrée par une carte placée plus haut dans la liste.
-  const factionsVues = new Set<string>();
+  // Alliance déjà illustrée par une carte placée plus haut dans la liste.
+  const alliancesVues = new Set<string>();
 
   return (
     <>
@@ -252,13 +252,13 @@ function SectionCartes({
           })}
         </div>
       )}
-      {section === "faction" && (
+      {section === "alliance" && (
         <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 16 }}>
-          {FACTIONS_VITRINE.map((f) => {
-            const choisie = choisies.some((c) => c.faction === f);
+          {ALLIANCES_VITRINE.map((f) => {
+            const choisie = choisies.some((c) => c.alliance === f);
             return (
               <span key={f} style={{ ...pastille, background: choisie ? "#d4edda" : "#eee", color: choisie ? "#155724" : "#555" }}>
-                {getFactionDisplayName(f)} — {choisie ? "ta carte" : "automatique"}
+                {getAllianceDisplayName(f)} — {choisie ? "ta carte" : "automatique"}
               </span>
             );
           })}
@@ -283,8 +283,8 @@ function SectionCartes({
             {choix.map((ch, idx) => {
               const c = parId.get(ch.card_id);
               if (!c) return null;
-              const doublon = section === "faction" && !!c.faction && factionsVues.has(c.faction);
-              if (c.faction) factionsVues.add(c.faction);
+              const doublon = section === "alliance" && !!c.alliance && alliancesVues.has(c.alliance);
+              if (c.alliance) alliancesVues.add(c.alliance);
               return (
                 <div key={c.id} style={{ ...ligne, opacity: doublon ? 0.55 : 1 }}>
                   <span style={{ fontSize: 12, color: "#777", width: 24 }}>#{idx + 1}</span>
@@ -331,10 +331,10 @@ function SectionCartes({
             onChange={(e) => setRecherche(e.target.value)}
             style={{ ...champ, flex: "1 1 260px" }}
           />
-          <select value={faction} onChange={(e) => setFaction(e.target.value)} aria-label="Filtrer par alliance" style={{ ...champ, flex: "0 1 260px" }}>
+          <select value={alliance} onChange={(e) => setAlliance(e.target.value)} aria-label="Filtrer par alliance" style={{ ...champ, flex: "0 1 260px" }}>
             <option value="">Toutes les alliances</option>
-            {(section === "tirages" ? Object.keys(FACTIONS) : FACTIONS_VITRINE).map((f) => (
-              <option key={f} value={f}>{getFactionDisplayName(f)}</option>
+            {(section === "tirages" ? Object.keys(ALLIANCES) : ALLIANCES_VITRINE).map((f) => (
+              <option key={f} value={f}>{getAllianceDisplayName(f)}</option>
             ))}
           </select>
         </div>
@@ -376,7 +376,7 @@ function Identite({ carte }: { carte: CarteCatalogue }) {
     <>
       <span style={{ fontWeight: 600, color: "#333", fontSize: 14 }}>{carte.name}</span>
       <span style={{ marginLeft: 8, fontSize: 11, color: RARITY_COLORS[carte.rarity] ?? "#777" }}>{getRarityLabel(carte.rarity)}</span>
-      {carte.faction && <span style={{ marginLeft: 6, fontSize: 11, color: "#666" }}>{getFactionDisplayName(carte.faction)}</span>}
+      {carte.alliance && <span style={{ marginLeft: 6, fontSize: 11, color: "#666" }}>{getAllianceDisplayName(carte.alliance)}</span>}
     </>
   );
 }

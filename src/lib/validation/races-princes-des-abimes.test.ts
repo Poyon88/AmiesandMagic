@@ -1,27 +1,27 @@
 // Races « Rejetons du Néant » et « Bêtes Abyssales », ajoutées aux **Princes
-// des Abîmes** (faction d'id `Elfes Noirs`, « Les Légions du Chaos ») le
+// des Abîmes** (alliance d'id `Elfes Noirs`, « Les Légions du Chaos ») le
 // 2026-12-01. Le clan passe de 1 à 3 races.
 //
 // Même arbitrage que les Yétis : le clan GARDE son corps 1.35/0.80 et les deux
 // races n'en déclarent aucun — c'est la table de pouvoirs qui les distingue.
 import { describe, expect, it } from "vitest";
 import {
-  FACTIONS,
+  ALLIANCES,
   KEYWORDS,
   getClanNamesForRace,
-  getFactionForRace,
+  getAllianceForRace,
   getRacesForClan,
 } from "@/lib/card-engine/constants";
 import { generateCardStats } from "@/lib/card-engine/generator";
 import { RACE_FORMS_FR } from "@/lib/card-engine/race-forms";
 import { RACE_ABILITY_RULES } from "@/lib/card-engine/race-abilities";
-import { validateRace } from "./faction-clan";
+import { validateRace } from "./alliance-clan";
 
-const FACTION = "Elfes Noirs";
+const ALLIANCE = "Elfes Noirs";
 const CLAN = "Les Princes des Abîmes";
 const RACES = ["Rejetons du Néant", "Bêtes Abyssales"] as const;
 
-const def = () => FACTIONS[FACTION];
+const def = () => ALLIANCES[ALLIANCE];
 const clan = () => def().clanProfiles?.[CLAN] ?? {};
 const pouvoirs = (race: string) => Object.keys(def().raceProfiles?.[race]?.likelyKeywords ?? {});
 
@@ -32,18 +32,18 @@ describe("rattachement", () => {
 
   it.each(RACES)("%s appartient aux Légions du Chaos et n'ouvre QUE Les Princes des Abîmes", (race) => {
     expect(def().races).toContain(race);
-    expect(getFactionForRace(race)).toBe(FACTION);
-    expect(getClanNamesForRace(FACTION, race)).toEqual([CLAN]);
+    expect(getAllianceForRace(race)).toBe(ALLIANCE);
+    expect(getClanNamesForRace(ALLIANCE, race)).toEqual([CLAN]);
   });
 
   it.each(RACES)("%s passe la validation serveur, et seulement dans sa faction", (race) => {
-    expect(validateRace(race, FACTION)).toEqual({ ok: true, race });
+    expect(validateRace(race, ALLIANCE)).toEqual({ ok: true, race });
     expect(validateRace(race, "Nains").ok).toBe(false);
   });
 
   it("les autres clans de la faction ne bougent pas", () => {
-    expect(getClanNamesForRace(FACTION, "Orcs")).toEqual(["Les Cohortes Sanglantes"]);
-    expect(getClanNamesForRace(FACTION, "Démons")).toEqual([CLAN]);
+    expect(getClanNamesForRace(ALLIANCE, "Orcs")).toEqual(["Les Cohortes Sanglantes"]);
+    expect(getClanNamesForRace(ALLIANCE, "Démons")).toEqual([CLAN]);
   });
 });
 
@@ -79,14 +79,14 @@ describe("tables de pouvoirs", () => {
   it.each(RACES)("%s ne vole jamais, malgré le Vol du clan", (race) => {
     expect(RACE_ABILITY_RULES[race]?.interdits).toContain("Vol");
     for (let i = 0; i < 60; i++) {
-      expect(generateCardStats(FACTION, "Unité", "Commune", 5, race, CLAN).keywords).not.toContain("Vol");
+      expect(generateCardStats(ALLIANCE, "Unité", "Commune", 5, race, CLAN).keywords).not.toContain("Vol");
     }
   });
 });
 
 describe("génération et formes", () => {
   it.each(RACES)("%s : la génération renvoie la race et des stats non nulles", (race) => {
-    const c = generateCardStats(FACTION, "Unité", "Rare", 4, race, CLAN);
+    const c = generateCardStats(ALLIANCE, "Unité", "Rare", 4, race, CLAN);
     expect(c.race).toBe(race);
     expect((c.attack ?? 0) + (c.defense ?? 0)).toBeGreaterThan(0);
   });

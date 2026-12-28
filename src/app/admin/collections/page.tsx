@@ -21,7 +21,7 @@ export default async function CollectionsPage() {
       (from, to) =>
         supabase
           .from("cards")
-          .select("id, name, mana_cost, rarity, faction, race, card_type, set_id, card_year, card_month")
+          .select("id, name, mana_cost, rarity, alliance, race, card_type, set_id, card_year, card_month")
           .order("name")
           .order("id")
           .range(from, to),

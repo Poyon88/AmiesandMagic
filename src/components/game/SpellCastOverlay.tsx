@@ -355,9 +355,9 @@ export default function SpellCastOverlay({ event, onComplete }: SpellCastOverlay
 
             {card && (
               <>
-                {/* Mana + Faction */}
+                {/* Mana + Alliance */}
                 <div style={{ display: "flex", justifyContent: "center", gap: 10, fontSize: "0.7rem", color: "#ccc", textShadow: "0 1px 2px rgba(0,0,0,0.9)" }}>
-                  {card.faction && <span style={{ color: accentColor, fontWeight: 600 }}>{vocab.factionName(card.faction)}</span>}
+                  {card.alliance && <span style={{ color: accentColor, fontWeight: 600 }}>{vocab.allianceName(card.alliance)}</span>}
                   <span style={{ color: "#74b9ff", fontWeight: 700 }}>💧 {card.mana_cost}</span>
                   {card.rarity && <span style={{ color: "#bbb", fontStyle: "italic" }}>{vocab.rarityLabel(card.rarity)}</span>}
                 </div>

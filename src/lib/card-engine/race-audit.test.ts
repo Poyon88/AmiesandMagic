@@ -4,25 +4,25 @@ import { FORGE_TO_GAME_KEYWORD } from "@/lib/card-forge/keyword-instances";
 
 const id = (label: string) => FORGE_TO_GAME_KEYWORD[label];
 const unite = (over: Record<string, unknown>) => ({
-  card_type: "creature", faction: "Nains", race: "Nains", clan: null, rarity: "Commune", keywords: [] as string[], ...over,
+  card_type: "creature", alliance: "Nains", race: "Nains", clan: null, rarity: "Commune", keywords: [] as string[], ...over,
 });
 
 describe("auditCoherence", () => {
   it("Fée qui piétine : rouge (interdit)", () => {
-    const a = auditCoherence(unite({ faction: "Elfes", race: "Fées", keywords: [id("Vol"), id("Piétinement")] }))!;
+    const a = auditCoherence(unite({ alliance: "Elfes", race: "Fées", keywords: [id("Vol"), id("Piétinement")] }))!;
     expect(a.niveau).toBe("rouge");
     expect(a.interdits).toEqual(["Piétinement"]);
   });
 
   it("Gargouille sans Vol : rouge (manquant)", () => {
-    const a = auditCoherence(unite({ faction: "Morts-Vivants", race: "Gargouilles", clan: "La Cour Écarlate", keywords: [id("Armure")] }))!;
+    const a = auditCoherence(unite({ alliance: "Morts-Vivants", race: "Gargouilles", clan: "La Cour Écarlate", keywords: [id("Armure")] }))!;
     expect(a.niveau).toBe("rouge");
     expect(a.manquants).toEqual(["Vol"]);
   });
 
   it("l'alias historique ranged compte comme Vol", () => {
     expect(labelsDeCarte({ keywords: ["ranged"] })).toEqual(["Vol"]);
-    const a = auditCoherence(unite({ faction: "Morts-Vivants", race: "Gargouilles", keywords: ["ranged", id("Armure")] }))!;
+    const a = auditCoherence(unite({ alliance: "Morts-Vivants", race: "Gargouilles", keywords: ["ranged", id("Armure")] }))!;
     expect(a.manquants).toEqual([]);
   });
 
@@ -46,7 +46,7 @@ describe("auditCoherence", () => {
   it("Action, Objet ou faction inconnue : pas de note", () => {
     expect(auditCoherence(unite({ card_type: "spell" }))).toBeNull();
     expect(auditCoherence(unite({ card_type: "item" }))).toBeNull();
-    expect(auditCoherence(unite({ faction: "Inconnue" }))).toBeNull();
-    expect(auditCoherence(unite({ faction: null }))).toBeNull();
+    expect(auditCoherence(unite({ alliance: "Inconnue" }))).toBeNull();
+    expect(auditCoherence(unite({ alliance: null }))).toBeNull();
   });
 });

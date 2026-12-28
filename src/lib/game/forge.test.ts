@@ -7,27 +7,27 @@ import { mkCard, mkInstance, mkState } from "./test-harness";
 import type { Capability, Card, CardInstance, GameAction, GameState, Keyword, KeywordInstance, SpellKeywordInstance } from "./types";
 
 const objet = (id: number, name: string, cout: number, alignement: string) =>
-  mkCard({ id, name, card_type: "item", mana_cost: cout, attack: 1, health: 0, faction: "Humains", card_alignment: alignement } as Partial<Card>);
+  mkCard({ id, name, card_type: "item", mana_cost: cout, attack: 1, health: 0, alliance: "Humains", card_alignment: alignement } as Partial<Card>);
 
 const POOL = [
   objet(9101, "Neutre2", 2, "neutre"),
   objet(9102, "Bon3", 3, "bon"),
   objet(9103, "Bon5", 5, "bon"),
   objet(9104, "Mal1", 1, "maléfique"),
-  mkCard({ id: 9105, name: "Créature", mana_cost: 1, faction: "Humains", card_alignment: "neutre" } as Partial<Card>),
+  mkCard({ id: 9105, name: "Créature", mana_cost: 1, alliance: "Humains", card_alignment: "neutre" } as Partial<Card>),
 ];
 
 function table(graine = 1): GameState {
   const s = mkState();
-  s.factionCardPool = POOL;
+  s.allianceCardPool = POOL;
   s.rngState = graine;
   s.players[0].deck = [mkInstance(mkCard({ name: "D1" })), mkInstance(mkCard({ name: "D2" }))];
   return s;
 }
 
 /** Sort Forge d'une carte NAINE (alignement bon). */
-const sort = (sk: Partial<SpellKeywordInstance>, faction = "Nains"): CardInstance => mkInstance(mkCard({
-  name: "Forge", card_type: "spell", attack: null, health: null, mana_cost: 0, faction,
+const sort = (sk: Partial<SpellKeywordInstance>, alliance = "Nains"): CardInstance => mkInstance(mkCard({
+  name: "Forge", card_type: "spell", attack: null, health: null, mana_cost: 0, alliance,
   spell_keywords: [{ id: "forge", ...sk }] as SpellKeywordInstance[],
 }));
 
@@ -39,9 +39,9 @@ function lancer(s: GameState, c: CardInstance): GameState {
 const forges = (s: GameState) => s.players[0].deck.filter(c => c.card.card_type === "item").map(c => c.card.name);
 
 /** Objets forgés sur plusieurs graines : l'ensemble de ce que la règle permet. */
-function possibles(sk: Partial<SpellKeywordInstance>, faction = "Nains"): Set<string> {
+function possibles(sk: Partial<SpellKeywordInstance>, alliance = "Nains"): Set<string> {
   const out = new Set<string>();
-  for (let g = 1; g <= 40; g++) for (const n of forges(lancer(table(g), sort(sk, faction)))) out.add(n);
+  for (let g = 1; g <= 40; g++) for (const n of forges(lancer(table(g), sort(sk, alliance)))) out.add(n);
   return out;
 }
 
@@ -91,7 +91,7 @@ describe("Forge X — vivier", () => {
 
 describe("Forge X — créature et effet composé", () => {
   const creature = (inst: Partial<KeywordInstance>) => mkInstance(mkCard({
-    name: "Forgeron", faction: "Nains", mana_cost: 0,
+    name: "Forgeron", alliance: "Nains", mana_cost: 0,
     keywords: ["forge"] as unknown as Keyword[],
     keyword_instances: [{ id: "forge" as Keyword, ...inst }] as KeywordInstance[],
   }));
@@ -115,7 +115,7 @@ describe("Forge X — créature et effet composé", () => {
       uid: "cx_0", trigger: "spell_resolution", effectKind: "immediate", abilityId: "_composed",
       composed: { content: "forge", magnitude: { x: 5, minX: 3 }, occurrences: 2 } as Capability["composed"],
     }];
-    const c = mkInstance(mkCard({ name: "Double forge", card_type: "spell", attack: null, health: null, mana_cost: 0, faction: "Nains", capabilities: caps as never }));
+    const c = mkInstance(mkCard({ name: "Double forge", card_type: "spell", attack: null, health: null, mana_cost: 0, alliance: "Nains", capabilities: caps as never }));
     const n = lancer(table(3), c);
     const f = forges(n);
     expect(f).toHaveLength(2);
@@ -126,9 +126,9 @@ describe("Forge X — créature et effet composé", () => {
 describe("Forge X — texte", () => {
   it("dit le plafond, la fourchette et l'alignement", async () => {
     const { getSpellKeywordDesc } = await import("./spell-keywords");
-    const nain = { faction: "Nains" } as Card;
+    const nain = { alliance: "Nains" } as Card;
     expect(getSpellKeywordDesc({ id: "forge", amount: 3 }, nain)).toBe("Mélange dans votre deck un objet neutre ou d'alignement Bon de coût 3 au plus, au hasard");
     expect(getSpellKeywordDesc({ id: "forge", amount: 5, minX: 2 }, nain)).toContain("de coût 2 à 5");
-    expect(getSpellKeywordDesc({ id: "forge", amount: 3 }, { faction: "Humains" } as Card)).toBe("Mélange dans votre deck un objet neutre de coût 3 au plus, au hasard");
+    expect(getSpellKeywordDesc({ id: "forge", amount: 3 }, { alliance: "Humains" } as Card)).toBe("Mélange dans votre deck un objet neutre de coût 3 au plus, au hasard");
   });
 });

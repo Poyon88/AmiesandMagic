@@ -1,26 +1,26 @@
-// Les trois races ajoutées au « Cénacle Nécromant » (faction d'id `Morts-Vivants`,
+// Les trois races ajoutées au « Cénacle Nécromant » (alliance d'id `Morts-Vivants`,
 // affichée « La Nécropole ») le 2026-08-27 : Momies, Chimères nécrotiques,
 // Vermines mortuaires. Le clan passe de UNE à QUATRE races et devient le
 // TROISIÈME du jeu à céder ses `statWeights`, après le Clan des Premiers Géants
 // et La Cour Écarlate.
 //
-// Le fichier est nommé d'après le CLAN, pas la faction : c'est lui qui porte
+// Le fichier est nommé d'après le CLAN, pas l'alliance : c'est lui qui porte
 // l'arbitrage, et les dix autres races de la Nécropole n'y touchent pas.
 import { describe, expect, it } from "vitest";
 import {
-  FACTIONS,
+  ALLIANCES,
   getAllClanNames,
   getClanNamesForRace,
-  getFactionForRace,
+  getAllianceForRace,
   getRacesForClan,
 } from "@/lib/card-engine/constants";
 import { generateCardStats } from "@/lib/card-engine/generator";
 import { RACE_FORMS_FR } from "@/lib/card-engine/race-forms";
-import { validateRace, validateFactionClan } from "./faction-clan";
+import { validateRace, validateAllianceClan } from "./alliance-clan";
 
 const NOUVELLES = ["Momies", "Chimères nécrotiques", "Vermines mortuaires"] as const;
 const TOUTES = ["Lich", ...NOUVELLES] as const;
-const def = () => FACTIONS["Morts-Vivants"];
+const def = () => ALLIANCES["Morts-Vivants"];
 const clan = () => def().clanProfiles?.["Le Cénacle Nécromant"] ?? {};
 const prof = (r: string) => def().raceProfiles?.[r] ?? {};
 
@@ -28,7 +28,7 @@ describe("rattachement des trois races", () => {
   it("chacune appartient à la Nécropole", () => {
     for (const r of NOUVELLES) {
       expect(def().races, r).toContain(r);
-      expect(getFactionForRace(r), r).toBe("Morts-Vivants");
+      expect(getAllianceForRace(r), r).toBe("Morts-Vivants");
     }
   });
 
@@ -57,9 +57,9 @@ describe("rattachement des trois races", () => {
     for (const r of NOUVELLES) {
       expect(validateRace(r, "Morts-Vivants"), r).toEqual({ ok: true, race: r });
       expect(validateRace(r, "Elfes").ok, r).toBe(false);
-      // La validation du clan reste au niveau de la FACTION (getAllClanNames) :
+      // La validation du clan reste au niveau de la ALLIANCE (getAllClanNames) :
       // comportement préexistant, déjà signalé pour les Nagas.
-      expect(validateFactionClan("Morts-Vivants", "Le Cénacle Nécromant").ok, r).toBe(true);
+      expect(validateAllianceClan("Morts-Vivants", "Le Cénacle Nécromant").ok, r).toBe(true);
     }
   });
 
@@ -86,7 +86,7 @@ describe("le clan CÈDE ses stats — chaque race porte son corps", () => {
 
   it("Lich reprend au bit près ce que le clan portait", () => {
     // C'est la contrepartie du don : sans ce report, la liche serait retombée
-    // sur l'ombrelle de faction (1.05/0.95) — la régression silencieuse que le
+    // sur l'ombrelle d'alliance (1.05/0.95) — la régression silencieuse que le
     // critère des Ghoules cherche à éviter.
     expect(prof("Lich").statWeights).toEqual({ atk: 0.85, def: 1.00 });
     expect(prof("Lich").likelyKeywords).toEqual({
@@ -146,13 +146,13 @@ describe("tables de pouvoirs — ce qui distingue les trois", () => {
   });
 
   it("dépasse l'ombrelle de faction partout où elle la recoupe", () => {
-    // Un poids égal à celui de la faction n'ajouterait rien : la ligne serait
+    // Un poids égal à celui de l'alliance n'ajouterait rien : la ligne serait
     // morte. C'est ce qui monte Poison à 0.70, Nécrophagie à 0.60,
     // Convocation X à 0.55 et Régénération à 0.55.
-    const faction = def().likelyKeywords;
+    const alliance = def().likelyKeywords;
     for (const r of TOUTES) {
       for (const [kw, poids] of Object.entries(prof(r).likelyKeywords ?? {})) {
-        if (faction[kw] !== undefined) expect(poids, `${r} / ${kw}`).toBeGreaterThan(faction[kw]);
+        if (alliance[kw] !== undefined) expect(poids, `${r} / ${kw}`).toBeGreaterThan(alliance[kw]);
       }
     }
   });

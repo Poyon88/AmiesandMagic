@@ -57,7 +57,7 @@ describe("appel depuis le deck", () => {
   it("filtre aussi par clan, faction et mot-clé porté", () => {
     expect(surPlateau(lancer([unite("A", 1, { clan: "X" }), unite("B", 1, { clan: "Y" })], 3, { clan: "Y" })))
       .toEqual(["B"]);
-    expect(surPlateau(lancer([unite("A", 1, { faction: "Elfes" }), unite("B", 1, { faction: "Nains" })], 3, { faction: "Nains" })))
+    expect(surPlateau(lancer([unite("A", 1, { alliance: "Elfes" }), unite("B", 1, { alliance: "Nains" })], 3, { alliance: "Nains" })))
       .toEqual(["B"]);
     expect(surPlateau(lancer([
       unite("Sans", 1),

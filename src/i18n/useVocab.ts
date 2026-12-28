@@ -11,9 +11,9 @@ import { usurpationNote } from "@/lib/game/desc-markers";
 import {
   getAlignmentLabel,
   getClanName,
-  getFactionDisplayName,
+  getAllianceDisplayName,
   getRacesForClan,
-  getRacesForFaction,
+  getRacesForAlliance,
   getRarityLabel,
   getRaceName,
   KEYWORDS,
@@ -22,11 +22,11 @@ import {
 import type { SafeT } from "./config";
 
 // Vocabulaire de jeu localisé, lié à la langue active. Un seul import pour
-// couvrir mots-clés / factions / raretés / clans, avec fallback FR intégré.
+// couvrir mots-clés / alliances / raretés / clans, avec fallback FR intégré.
 //
 //   const v = useVocab();
 //   v.keywordLabel(kw);   // "Provocation" | "Taunt" | …
-//   v.factionName(id);    // "L'Alliance Céleste" | "The Celestial Alliance" | …
+//   v.allianceName(id);    // "L'Alliance Céleste" | "The Celestial Alliance" | …
 //
 export interface Vocab {
   keywordLabel: (kw: Keyword) => string;
@@ -59,11 +59,11 @@ export interface Vocab {
   // phrase paramétrique décrivant l'effet. Localisés, repli FR intégré.
   composedName: (cap: Capability) => string;
   composedDesc: (cap: Capability, tokens?: TokenTemplate[]) => string;
-  factionName: (faction: string | null | undefined) => string;
-  // Comme `factionName`, mais suffixé de ses principales races entre
+  allianceName: (alliance: string | null | undefined) => string;
+  // Comme `allianceName`, mais suffixé de ses principales races entre
   // parenthèses (ex. « L'Alliance Céleste (Elfes, Fées, Aigles Géants…) »),
   // pour faciliter la navigation dans les sélecteurs. Cap à 3 races + « … ».
-  factionNameWithRaces: (faction: string | null | undefined) => string;
+  allianceNameWithRaces: (alliance: string | null | undefined) => string;
   rarityLabel: (rarity: string | null | undefined) => string;
   clanName: (clan: string | null | undefined) => string;
   // Comme `clanName`, mais suffixé des races du clan entre parenthèses
@@ -97,7 +97,7 @@ export interface Vocab {
 const MAX_RACES_LABEL = 3;
 
 // « Base (Race1, Race2, Race3…) » — races localisées, tronquées à
-// MAX_RACES_LABEL avec « … » si la faction/le clan en compte davantage.
+// MAX_RACES_LABEL avec « … » si l'alliance/le clan en compte davantage.
 function labelWithRaces(base: string, raceIds: string[], safe: SafeT): string {
   if (!base || raceIds.length === 0) return base;
   const shown = raceIds.slice(0, MAX_RACES_LABEL).map((r) => getRaceName(r, safe));
@@ -165,10 +165,10 @@ export function useVocab(): Vocab {
       composedName: (cap: Capability) => composedKeywordName(cap, safe),
       composedDesc: (cap: Capability, tokens?: TokenTemplate[]) =>
         describeComposedCap(cap, tokens, safe),
-      factionName: (faction: string | null | undefined) =>
-        getFactionDisplayName(faction, safe),
-      factionNameWithRaces: (faction: string | null | undefined) =>
-        labelWithRaces(getFactionDisplayName(faction, safe), getRacesForFaction(faction), safe),
+      allianceName: (alliance: string | null | undefined) =>
+        getAllianceDisplayName(alliance, safe),
+      allianceNameWithRaces: (alliance: string | null | undefined) =>
+        labelWithRaces(getAllianceDisplayName(alliance, safe), getRacesForAlliance(alliance), safe),
       rarityLabel: (rarity: string | null | undefined) =>
         getRarityLabel(rarity, safe),
       clanName: (clan: string | null | undefined) => getClanName(clan, safe),

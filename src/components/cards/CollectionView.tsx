@@ -23,7 +23,7 @@ import { AmButton } from "@/components/ui/AmButton";
 const NO_CLAN_KEY = "__no_clan__";
 
 // Alignements filtrables. L'alignement n'est PAS une colonne : il est dérivé de
-// la faction par getEffectiveAlignment (sauf Mercenaires, qui portent l'override
+// l'alliance par getEffectiveAlignment (sauf Mercenaires, qui portent l'override
 // `card_alignment`). « spéciale » est donc exclu — la fonction ne le renvoie
 // jamais.
 const ALIGNMENTS = ["bon", "neutre", "maléfique"] as const;
@@ -41,7 +41,7 @@ interface CollectionViewProps {
   formats: GameFormat[];
   collectedCardIds: number[];
   isTester: boolean;
-  /** Droits issus de `profiles` : socle de faction et option payante. */
+  /** Droits issus de `profiles` : socle d'alliance et option payante. */
   entitlements: Entitlements;
   ownedPrints?: OwnedPrint[];
 }
@@ -92,7 +92,7 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
   const [manaCostFilter, setManaCostFilter] = useState<number | null>(null);
   const [typeFilter, setTypeFilter] = useState<"creature" | "spell" | "item" | null>(null);
   const [keywordFilter, setKeywordFilter] = useState<string | null>(null);
-  const [factionFilter, setFactionFilter] = useState<string | null>(null);
+  const [allianceFilter, setAllianceFilter] = useState<string | null>(null);
   const [rarityFilter, setRarityFilter] = useState<string | null>(null);
   const [expertOnly, setExpertOnly] = useState(false);
   const [raceFilter, setRaceFilter] = useState<string | null>(null);
@@ -102,11 +102,11 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
   const [filterYear, setFilterYear] = useState("");
   const [formatFilter, setFormatFilter] = useState<string>("");
 
-  // Extract unique factions, races, clans from cards
-  const factions = useMemo(() => {
+  // Extract unique alliances, races, clans from cards
+  const alliances = useMemo(() => {
     const set = new Set<string>();
-    cards.forEach(c => { if (c.faction) set.add(c.faction); });
-    return trier(Array.from(set), vocab.factionNameWithRaces);
+    cards.forEach(c => { if (c.alliance) set.add(c.alliance); });
+    return trier(Array.from(set), vocab.allianceNameWithRaces);
   }, [cards, trier, vocab]);
 
   const races = useMemo(() => {
@@ -115,26 +115,26 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
     return trier(Array.from(set), vocab.raceName);
   }, [cards, trier, vocab]);
 
-  // Clans restreints à la faction sélectionnée : seuls les clans réellement
-  // portés par des cartes de cette faction sont proposés. Sans faction, on
+  // Clans restreints à l'alliance sélectionnée : seuls les clans réellement
+  // portés par des cartes de cette alliance sont proposés. Sans alliance, on
   // offre tous les clans présents. Même principe que HeroesPage.
   const clans = useMemo(() => {
     const set = new Set<string>();
     cards.forEach(c => {
       if (!c.clan) return;
-      if (factionFilter !== null && c.faction !== factionFilter) return;
+      if (allianceFilter !== null && c.alliance !== allianceFilter) return;
       set.add(c.clan);
     });
     return trier(Array.from(set), vocab.clanNameWithRaces);
-  }, [cards, factionFilter, trier, vocab]);
+  }, [cards, allianceFilter, trier, vocab]);
 
-  // Changer de faction remet le clan à zéro : le clan précédent appartient
-  // rarement à la nouvelle faction, et la grille se viderait sans que le
+  // Changer d'alliance remet le clan à zéro : le clan précédent appartient
+  // rarement à la nouvelle alliance, et la grille se viderait sans que le
   // sélecteur (qui ne propose plus ce clan) n'explique pourquoi. Piloté par
   // l'événement et non par un effet — la règle `set-state-in-effect` du lint
   // interdit le second, et un effet provoquerait un rendu en cascade.
-  const selectFaction = (next: string | null) => {
-    setFactionFilter(next);
+  const selectAlliance = (next: string | null) => {
+    setAllianceFilter(next);
     setClanFilter(null);
   };
 
@@ -180,7 +180,7 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
         // …et les effets COMPOSÉS qui en affichent l'icône (cf. ability-filter.ts).
         if (!cardHasAbility(card as never, keywordFilter)) return false;
       }
-      if (factionFilter !== null && card.faction !== factionFilter)
+      if (allianceFilter !== null && card.alliance !== allianceFilter)
         return false;
       if (rarityFilter !== null && card.rarity !== rarityFilter)
         return false;
@@ -200,7 +200,7 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
         return false;
       return true;
     });
-  }, [cards, formatPredicate, search, manaCostFilter, typeFilter, keywordFilter, factionFilter, rarityFilter, expertOnly, raceFilter, clanFilter, alignmentFilter, filterSet, filterYear]);
+  }, [cards, formatPredicate, search, manaCostFilter, typeFilter, keywordFilter, allianceFilter, rarityFilter, expertOnly, raceFilter, clanFilter, alignmentFilter, filterSet, filterYear]);
 
   // For normal players: expand cards to show each print separately
   type DisplayItem = {
@@ -254,7 +254,7 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
     setManaCostFilter(null);
     setTypeFilter(null);
     setKeywordFilter(null);
-    setFactionFilter(null);
+    setAllianceFilter(null);
     setRarityFilter(null);
     setExpertOnly(false);
     setRaceFilter(null);
@@ -266,7 +266,7 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
   }
 
   const hasActiveFilters =
-    search || manaCostFilter !== null || typeFilter !== null || keywordFilter !== null || factionFilter !== null || rarityFilter !== null || expertOnly || raceFilter !== null || clanFilter !== null || alignmentFilter !== null || filterSet !== "" || filterYear !== "" || formatFilter !== "";
+    search || manaCostFilter !== null || typeFilter !== null || keywordFilter !== null || allianceFilter !== null || rarityFilter !== null || expertOnly || raceFilter !== null || clanFilter !== null || alignmentFilter !== null || filterSet !== "" || filterYear !== "" || formatFilter !== "";
 
   return (
     <div className="relative min-h-screen bg-am-bg-0 px-5 py-8 sm:px-8 sm:py-10">
@@ -385,19 +385,19 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
             )}
           </div>
 
-          {/* Second row: Faction, Rarity, Keyword */}
+          {/* Second row: Alliance, Rarity, Keyword */}
           <div className="mt-4 flex flex-wrap items-center gap-4 border-t border-am-gold/15 pt-4">
-            {/* Faction filter */}
+            {/* Alliance filter */}
             <div className="flex flex-wrap items-center gap-1">
-              <span className={FILTER_LABEL_CLS}>{t("faction_label")}</span>
+              <span className={FILTER_LABEL_CLS}>{t("alliance_label")}</span>
               <select
-                value={factionFilter ?? ""}
-                onChange={(e) => selectFaction(e.target.value || null)}
+                value={allianceFilter ?? ""}
+                onChange={(e) => selectAlliance(e.target.value || null)}
                 className={SELECT_CLS}
               >
                 <option value="">{t("all_fem")}</option>
-                {factions.map((f) => (
-                  <option key={f} value={f}>{vocab.factionNameWithRaces(f)}</option>
+                {alliances.map((f) => (
+                  <option key={f} value={f}>{vocab.allianceNameWithRaces(f)}</option>
                 ))}
               </select>
             </div>
@@ -490,7 +490,7 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
               </select>
             </div>
 
-            {/* Alignment filter — dérivé de la faction, pas d'une colonne. */}
+            {/* Alignment filter — dérivé de l'alliance, pas d'une colonne. */}
             <div className="flex flex-wrap items-center gap-1">
               <span className={FILTER_LABEL_CLS}>{t("alignment_label")}</span>
               <select

@@ -5,7 +5,7 @@
 //   - cases à combler : Communes du Set de Base, par type et par coût, jusqu'à
 //     la cible du clan (50 Unités, 30 Actions) ; un brouillon occupe sa case ;
 //   - capacités : la moitié reprend celles du clan, dans ses proportions ;
-//     l'autre moitié est tirée par le générateur (profil clan > race > faction) ;
+//     l'autre moitié est tirée par le générateur (profil clan > race > alliance) ;
 //   - effets composés : même part des cartes que dans le clan, ses contenus ;
 //   - races, déclencheurs, coûts additionnels : proportions du clan ;
 //   - genre : 70 % masculin / 30 % féminin, sauf race jouée au féminin dans le
@@ -170,7 +170,7 @@ function modeleDuClan(cartes: readonly CarteDuClan[], type: BriefType) {
 
 /** Brief qui comble les cases manquantes d'un type, ou null s'il n'en manque pas. */
 export function briefDeComplement(
-  p: { faction: string; clan: string; setId: number; type: BriefType; cartes: readonly CarteDuClan[] },
+  p: { alliance: string; clan: string; setId: number; type: BriefType; cartes: readonly CarteDuClan[] },
 ): { brief: CardBrief; resume: ResumeComplement } | null {
   const { cartes, type } = p;
   const manaCurve = casesManquantes(cartes, type);
@@ -182,7 +182,7 @@ export function briefDeComplement(
     ...emptyBrief(),
     title: `Compléter ${p.clan} — ${type === "Unité" ? "Unités" : "Actions"}`,
     count: aCreer,
-    faction: p.faction,
+    alliance: p.alliance,
     clans: [p.clan],
     races: Object.keys(modele.races ?? {}),
     types: { [type]: 1 },
@@ -203,7 +203,7 @@ export const estBrouillonVide = (c: CarteDuClan) =>
 /** Brief qui donne des capacités aux brouillons vides d'un type : la carte i
  *  du lot est le brouillon `vides[i]`. Null s'il n'y en a aucun. */
 export function briefDeRemplissage(
-  p: { faction: string; clan: string; type: BriefType; cartes: readonly CarteDuClan[] },
+  p: { alliance: string; clan: string; type: BriefType; cartes: readonly CarteDuClan[] },
 ): { brief: CardBrief; resume: ResumeComplement; vides: CarteDuClan[] } | null {
   const { cartes, type } = p;
   const vides = cartes.filter((c) => estBrouillonVide(c) && TYPE_DE[c.card_type] === type)
@@ -219,7 +219,7 @@ export function briefDeRemplissage(
     ...emptyBrief(),
     title: `Remplir ${p.clan} — ${type === "Unité" ? "Unités" : "Actions"}`,
     count: vides.length,
-    faction: p.faction,
+    alliance: p.alliance,
     clans: [p.clan],
     types: { [type]: 1 },
     rarities: { Commune: 1 },

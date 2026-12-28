@@ -46,7 +46,7 @@ import { ABILITIES, GRANT_COMPOSED_ID, CAPACITES_A_COUT_MAX_CIBLE, CAPACITES_SYN
 import { bonusDesObjetsPortes, estUnObjet, getEquipCost, MAX_OBJETS_PAR_UNITE, objetsDe, objetsPortesPar, peutRecevoirObjet, placeLibreObjet, placeLibrePour, placeLibreUnite, uidCapaciteObjet } from "./items";
 import { isManaSpark, MANA_SPARK_FALLBACK } from "./mana-spark";
 import { pvDeDepart } from "./hero-hp";
-import { coutAutreClan, coutAutreFaction, coutValideLePlusProche, estTourDeDecouverte, identiteDuDeck, rangDeDecouverte, tirerCoutDecouverte } from "./decouverte";
+import { coutAutreClan, coutAutreAlliance, coutValideLePlusProche, estTourDeDecouverte, identiteDuDeck, rangDeDecouverte, tirerCoutDecouverte } from "./decouverte";
 import { getCapabilities, isEmblemCadence, modeForCreatureTrigger } from "./capability-adapter";
 import { armRetards, clampRetard, delayedSpellParts, hasDelayedParts, immediateSpellView, resolveRetardKey, tickRetards } from "./retard";
 import { designatedCardIds, tuteurCardIds } from "./tuteur";
@@ -71,16 +71,16 @@ import { displayCardOf, isSingletonDeck, syncSingulier, syncSingulierPlayer } fr
 import { ciblesDePortee, creatureScopes, creaturesDePortee, kwInstanceSoi, porteeValide, spellScopes, zonesDeCible } from "./target-scope";
 import { estNeutralisee, leverNeutralisations, poserNeutralisations } from "./neutralisation";
 import { composedIcon } from "./composed-display";
-import { getFactionForRace, getEffectiveAlignment, FACTIONS, FACTION_UNIVERSELLE } from "@/lib/card-engine/constants";
+import { getAllianceForRace, getEffectiveAlignment, ALLIANCES, ALLIANCE_UNIVERSELLE } from "@/lib/card-engine/constants";
 
-/** Faction d'un JETON : celle de sa race, sinon celle de la carte qui le crée —
- *  sauf Universel, qui n'est pas une faction : le jeton reste alors sans
- *  faction (sinon Commandement ou Instinct de meute lieraient entre eux des
+/** Alliance d'un JETON : celle de sa race, sinon celle de la carte qui le crée —
+ *  sauf Universel, qui n'est pas une alliance : le jeton reste alors sans
+ *  alliance (sinon Commandement ou Instinct de meute lieraient entre eux des
  *  jetons sans rapport, nés de deux potions). */
-function factionDeJeton(race: string | null | undefined, factionSource: string | null | undefined): string | undefined {
-  const deRace = getFactionForRace(race);
-  if (deRace && deRace !== FACTION_UNIVERSELLE) return deRace;
-  return factionSource && factionSource !== FACTION_UNIVERSELLE ? factionSource : undefined;
+function allianceDeJeton(race: string | null | undefined, allianceSource: string | null | undefined): string | undefined {
+  const deRace = getAllianceForRace(race);
+  if (deRace && deRace !== ALLIANCE_UNIVERSELLE) return deRace;
+  return allianceSource && allianceSource !== ALLIANCE_UNIVERSELLE ? allianceSource : undefined;
 }
 import { coutsDuPouvoir, effetsDuPouvoir, uidEffetPouvoir, cibleEffetPouvoir, selectionEffetPouvoir, choixDeckEffetPouvoir } from "./hero-power";
 import { cardRaces, hasRace, sharesRace } from "./races";
@@ -389,10 +389,10 @@ function markAnimationCheckpoint(label: import("./types").AnimationCheckpointLab
   // « pioche » garde son rôle de borne même sans changement visible préalable
   // (le store sépare avant / depuis la pioche par sa POSITION).
   if (!derniere && label !== "pioche" && empreinteDepart === empreinteVisible(live)) return;
-  const fp = live.factionCardPool, ap = live.allSpellsPool, mp = live.mutationPool, wave = live.onAttackWave;
+  const fp = live.allianceCardPool, ap = live.allSpellsPool, mp = live.mutationPool, wave = live.onAttackWave;
   // Un instantané ne porte JAMAIS d'autres instantanés (cf. cloneStateForAction).
   const file = live.animationCheckpoints;
-  live.factionCardPool = undefined; live.allSpellsPool = undefined; live.mutationPool = undefined; live.onAttackWave = undefined;
+  live.allianceCardPool = undefined; live.allSpellsPool = undefined; live.mutationPool = undefined; live.onAttackWave = undefined;
   live.animationCheckpoints = undefined;
   animationCheckpointSink.push({
     label,
@@ -411,7 +411,7 @@ function markAnimationCheckpoint(label: import("./types").AnimationCheckpointLab
     powerStrikesBefore: powerStrikeSink.length,
     abilitySfxBefore: abilitySfxSink.length,
   });
-  live.factionCardPool = fp; live.allSpellsPool = ap; live.mutationPool = mp; live.onAttackWave = wave;
+  live.allianceCardPool = fp; live.allSpellsPool = ap; live.mutationPool = mp; live.onAttackWave = wave;
   live.animationCheckpoints = file;
 }
 // Pools de cartes de l'action en cours (set dans applyAction). Permet aux
@@ -419,16 +419,16 @@ function markAnimationCheckpoint(label: import("./types").AnimationCheckpointLab
 // des options de Sélection ou de remplacer des sorts (Concentration). Même
 // patron que currentTokenTemplates. Absent (test appelant un handler en
 // direct) ⇒ les effets concernés fizzlent proprement (aucune option).
-let currentCardPools: { factionCardPool?: Card[]; allSpellsPool?: Card[]; mutationPool?: Card[]; linkedCardPool?: Card[] } = {};
+let currentCardPools: { allianceCardPool?: Card[]; allSpellsPool?: Card[]; mutationPool?: Card[]; linkedCardPool?: Card[] } = {};
 
 /** Carte DÉSIGNÉE par id (Compagnons, Tuteur, Transformation, Invocation
  *  désignée) : cherchée dans les viviers du match, puis dans les cartes liées
  *  rangées à part (`linkedCardPool`). C'est le SEUL lecteur de ce dernier — un
  *  tirage au hasard n'y a pas accès, donc une carte hors deck ne peut arriver
  *  que nommée. */
-function viviersParId(factionPool: Card[] | undefined, spellsPool: Card[] | undefined): Map<number, Card> {
+function viviersParId(alliancePool: Card[] | undefined, spellsPool: Card[] | undefined): Map<number, Card> {
   const byId = new Map<number, Card>();
-  for (const c of [...(factionPool ?? []), ...(spellsPool ?? []), ...(currentCardPools.linkedCardPool ?? [])]) {
+  for (const c of [...(alliancePool ?? []), ...(spellsPool ?? []), ...(currentCardPools.linkedCardPool ?? [])]) {
     if (!byId.has(c.id)) byId.set(c.id, c);
   }
   return byId;
@@ -1883,9 +1883,9 @@ function composedTargetPool(
   // le clan. Croiser deux catégories était donc impossible — ajouter un critère
   // ÉLARGISSAIT le pool au lieu de le restreindre.
   const m = spec.membership;
-  if (m && (m.faction?.length || m.race?.length || m.clan?.length)) {
+  if (m && (m.alliance?.length || m.race?.length || m.clan?.length)) {
     pool = pool.filter((c) =>
-      (!m.faction?.length || m.faction.includes(c.card.faction ?? "")) &&
+      (!m.alliance?.length || m.alliance.includes(c.card.alliance ?? "")) &&
       (!m.race?.length || cardRaces(c.card).some(r => m.race!.includes(r))) &&
       (!m.clan?.length || m.clan.includes(c.card.clan ?? "")));
   }
@@ -2578,7 +2578,7 @@ function resolveComposedEffect(
   // Effets sur le contrôleur (sans ciblage d'entité)
   switch (composed.content) {
     case "draw_cards": {
-      // PIOCHE FILTRÉE (type, race, faction, clan, mot-clé — cf.
+      // PIOCHE FILTRÉE (type, race, alliance, clan, mot-clé — cf.
       // matchesPoolFilter) : les X PREMIÈRES cartes du deck qui correspondent,
       // dans l'ordre du deck ; les autres restent en place. Chacune est
       // remontée au sommet puis piochée par `drawCard`, pour en garder toute la
@@ -2586,7 +2586,7 @@ function resolveComposedEffect(
       // Cycle éternel. Plus de carte qui corresponde : on s'arrête, sans fatigue
       // — ce n'est pas le deck qui est vide.
       const p = composed.pool;
-      if (p && (p.cardType || p.race || p.faction || p.clan || p.keywordId)) {
+      if (p && (p.cardType || p.race || p.alliance || p.clan || p.keywordId)) {
         for (let i = 0; i < x; i++) {
           const idx = owner.deck.findIndex(c => matchesPoolFilter(c.card, p));
           if (idx < 0) break;
@@ -2653,7 +2653,7 @@ function resolveComposedEffect(
       const ids = tuteurCardIds(composed);
       const n = nombreDOccurrences(composed);
       const repete = n > 1 ? Array.from({ length: n }, () => ids).flat() : ids;
-      resolveTuteur(owner, repete, currentCardPools.factionCardPool, currentCardPools.allSpellsPool,
+      resolveTuteur(owner, repete, currentCardPools.allianceCardPool, currentCardPools.allSpellsPool,
         source?.card.name ?? opts?.sourceCard?.name ?? "?");
       return;
     }
@@ -2781,7 +2781,7 @@ function resolveComposedEffect(
           id: -1, name: tmpl?.name ?? "Token", mana_cost: 0, card_type: "creature",
           attack: tmpl?.attack ?? 1, health: tmpl?.health ?? 1, effect_text: "",
           keywords: [], spell_keywords: null, spell_effects: null, image_url: null,
-          faction: source?.card.faction,
+          alliance: source?.card.alliance,
         };
         base = applyTokenTemplate(base, tmpl);
         const tok = createCardInstance(base);
@@ -2901,7 +2901,7 @@ function resolveComposedEffect(
           ? Array.from({ length: occurrences }, () => designees).flat()
           : designees;
         for (const id of aInvoquer) {
-          resolveDesignatedSummon(owner, id, currentCardPools.factionCardPool, currentCardPools.allSpellsPool,
+          resolveDesignatedSummon(owner, id, currentCardPools.allianceCardPool, currentCardPools.allSpellsPool,
             source?.card.name ?? opts?.sourceCard?.name ?? "?");
         }
         return;
@@ -2926,7 +2926,7 @@ function resolveComposedEffect(
         if (!placeLibreUnite(owner)) break;
         resolveInvocationSummon(
           owner, invocCard, x,
-          currentCardPools.factionCardPool, currentFormatCode,
+          currentCardPools.allianceCardPool, currentFormatCode,
           composed.pool,
           // « X au hasard » ⇒ X est un plafond de coût (cf. figerAmplitudeAleatoire).
           composed.magnitude?.randomX === true,
@@ -2970,7 +2970,7 @@ function resolveComposedEffect(
       const selCard = source?.card ?? opts?.sourceCard;
       if (!selCard) return;
       const selState = {
-        factionCardPool: currentCardPools.factionCardPool,
+        allianceCardPool: currentCardPools.allianceCardPool,
         allSpellsPool: currentCardPools.allSpellsPool,
         players: [owner, opponent],
         currentPlayerIndex: 0,
@@ -4023,11 +4023,11 @@ function applyTokenTemplate(tokenCard: Card, tmpl: TokenTemplate | null): Card {
       ? tmpl.capabilities
       : tokenCard.capabilities,
     race: tmpl.race,
-    // Faction explicite du template prioritaire ; sinon on conserve celle déjà
-    // posée par l'appelant (déduite de la race via getFactionForRace, avec repli
-    // sur la faction de l'invocateur). Centralisé ici → couvre tous les sites
+    // Alliance explicite du template prioritaire ; sinon on conserve celle déjà
+    // posée par l'appelant (déduite de la race via getAllianceForRace, avec repli
+    // sur l'alliance de l'invocateur). Centralisé ici → couvre tous les sites
     // d'invocation sans toucher leur logique de repli.
-    faction: tmpl.faction ?? tokenCard.faction,
+    alliance: tmpl.alliance ?? tokenCard.alliance,
     clan: tmpl.clan ?? tokenCard.clan,
     token_id: tmpl.id,
   };
@@ -4061,7 +4061,7 @@ export function initializeGame(
   seed?: number,
   player1Hero?: HeroDefinition | null,
   player2Hero?: HeroDefinition | null,
-  factionCardPool?: Card[],
+  allianceCardPool?: Card[],
   allSpellsPool?: Card[],
   formatCode?: FormatCode | null,
   regles?: import("./types").ReglesPartie,
@@ -4132,7 +4132,7 @@ export function initializeGame(
     // with the shared seeded RNG, so a divergent fetch order between the two
     // clients would select different cards → desync. Sorting at the engine
     // boundary makes the order independent of the caller's DB fetch order.
-    factionCardPool: factionCardPool ? [...factionCardPool].sort((a, b) => a.id - b.id) : undefined,
+    allianceCardPool: allianceCardPool ? [...allianceCardPool].sort((a, b) => a.id - b.id) : undefined,
     allSpellsPool: allSpellsPool ? [...allSpellsPool].sort((a, b) => a.id - b.id) : undefined,
     formatCode: formatCode ?? null,
     ...(regles && Object.values(regles).some(Boolean) ? { regles } : {}),
@@ -4394,7 +4394,7 @@ function placeEmblemsForCard(
     // Provenance figée à la pose : c'est le dernier instant où la carte est
     // encore là. Sans elle, une Sélection portée par un emblème abandonne en
     // silence (cf. `selCard` dans resolveComposedEffect).
-    const provenance = { sourceFaction: card.faction ?? null, sourceAlignment: card.card_alignment ?? null };
+    const provenance = { sourceAlliance: card.alliance ?? null, sourceAlignment: card.card_alignment ?? null };
     // Malédiction : posé chez l'adversaire. Vérité de jeu (hashée), lue par
     // l'orbite pour le liseré rouge — le porteur ne peut pas la déduire seul.
     const malediction = cible === opponent ? { malediction: true as const } : {};
@@ -4764,11 +4764,11 @@ export function recalculateAuras(player: PlayerState, opponent: PlayerState) {
     if (hasKw(c, "pauvrete")) c.currentAttack = Math.max(0, c.currentAttack - playerHandSize);
   }
 
-  // COMMANDEMENT X : les alliés de même faction gagnent +X/+X par unité
+  // COMMANDEMENT X : les alliés de même alliance gagnent +X/+X par unité
   // Commandement en jeu, plus les piles d'emblème du héros.
   //
   // X se lit sur CHAQUE porteur, pas une fois pour le plateau : deux capitaines
-  // de la même faction, l'un Commandement 1 et l'autre Commandement 3, donnent
+  // de la même alliance, l'un Commandement 1 et l'autre Commandement 3, donnent
   // +4/+4 — la somme, comme deux Commandements forfaitaires donnaient +2/+2.
   //
   // Ordre de lecture calqué sur Régénération X : le X de la carte d'abord, celui
@@ -4779,24 +4779,24 @@ export function recalculateAuras(player: PlayerState, opponent: PlayerState) {
     const propre = getKwX(c, "commandement", undefined, 0);
     return propre > 0 ? propre : (c.grantedKeywordX["commandement"] ?? KEYWORD_DEFAULT_X.commandement);
   };
-  const playerHeroFaction = player.hero.heroDefinition?.faction ?? null;
-  const opponentHeroFaction = opponent.hero.heroDefinition?.faction ?? null;
+  const playerHeroAlliance = player.hero.heroDefinition?.alliance ?? null;
+  const opponentHeroAlliance = opponent.hero.heroDefinition?.alliance ?? null;
   for (const board of [player.board, opponent.board]) {
     const owner = board === player.board ? player : opponent;
-    const ownerHeroFaction = owner === player ? playerHeroFaction : opponentHeroFaction;
+    const ownerHeroAlliance = owner === player ? playerHeroAlliance : opponentHeroAlliance;
     const ownerHeroCmdStacks = owner === player ? playerCommandementStacks : opponentCommandementStacks;
     for (const ally of board) {
       let newAuraHP = 0;
       for (const c of board) {
-        if (c !== ally && hasKw(c, "commandement") && c.card.faction && ally.card.faction === c.card.faction) {
+        if (c !== ally && hasKw(c, "commandement") && c.card.alliance && ally.card.alliance === c.card.alliance) {
           const bonus = commandementX(c);
           ally.currentAttack += bonus;
           newAuraHP += bonus;
         }
       }
       // Hero aura "commandement" — stacks add +stacks/+stacks to allies of
-      // the SAME faction as the hero (matches Commandement's native scope).
-      if (ownerHeroCmdStacks > 0 && ownerHeroFaction && ally.card.faction === ownerHeroFaction) {
+      // the SAME alliance as the hero (matches Commandement's native scope).
+      if (ownerHeroCmdStacks > 0 && ownerHeroAlliance && ally.card.alliance === ownerHeroAlliance) {
         ally.currentAttack += ownerHeroCmdStacks;
         newAuraHP += ownerHeroCmdStacks;
       }
@@ -4955,10 +4955,10 @@ export function recalculateAuras(player: PlayerState, opponent: PlayerState) {
 // ============================================================
 
 export function startTurn(state: GameState): GameState {
-  const pool = state.factionCardPool;
+  const pool = state.allianceCardPool;
   const allPool = state.allSpellsPool;
   const newState = cloneStateForAction(state);
-  newState.factionCardPool = pool;
+  newState.allianceCardPool = pool;
   newState.allSpellsPool = allPool;
   const player = newState.players[newState.currentPlayerIndex];
   const opponent = newState.players[newState.currentPlayerIndex === 0 ? 1 : 0];
@@ -5010,7 +5010,7 @@ export function startTurn(state: GameState): GameState {
   // DÉCOUVERTE (variante) : un tour sur deux, le joueur choisit 1 carte parmi 3
   // au lieu de piocher. Le choix est déposé dans le puits : la séquence de
   // début de tour se met en pause dessus (rapatrierLePuits) et reprend une fois
-  // la carte choisie. Offre vide (vivier sans Communes de sa faction) ⇒ pioche.
+  // la carte choisie. Offre vide (vivier sans Communes de son alliance) ⇒ pioche.
   if (!(estTourDeDecouverte(newState) && poserDecouverte(newState, player))) {
     drawCard(player);
     // Frontière pour l'ÉCRAN : la pioche du tour. Le store place sa phase de
@@ -5121,7 +5121,7 @@ export function startTurn(state: GameState): GameState {
         spell_effects: null,
         image_url: null,
         race: fallbackRace,
-        faction: creature.card.faction,
+        alliance: creature.card.alliance,
         clan: creature.card.clan,
       };
       tokenCard = applyTokenTemplate(tokenCard, tmpl);
@@ -5381,10 +5381,10 @@ export function endTurn(state: GameState): GameState {
     state = advanceStartOfTurn(cloneStateForAction(state));
     if (state.startOfTurnQueue !== undefined || (state.pendingTriggers?.length ?? 0) > 0) return state;
   }
-  const pool = state.factionCardPool;
+  const pool = state.allianceCardPool;
   const allPool = state.allSpellsPool;
   const newState = cloneStateForAction(state);
-  newState.factionCardPool = pool;
+  newState.allianceCardPool = pool;
   newState.allSpellsPool = allPool;
 
   // Option B : un effet composé « au choix » resté EN SUSPENS à la fin du tour
@@ -5672,7 +5672,7 @@ function advanceTurnPhase(newState: GameState, phase: TurnPhase): GameState {
             trigger: spec.trigger,
             emblemIndex: step.emblemIndex!,
             sourceCard: {
-              faction: emblem.sourceFaction ?? null,
+              alliance: emblem.sourceAlliance ?? null,
               card_alignment: emblem.sourceAlignment ?? null,
               id: emblem.sourceCardId ?? -1,
             } as Card,
@@ -5869,7 +5869,7 @@ function triggerIsResolvable(state: GameState, trigger: import("./types").Pendin
   }
   if (trigger.selectionType) {
     const ids = new Set([
-      ...(state.factionCardPool ?? []).map(c => c.id),
+      ...(state.allianceCardPool ?? []).map(c => c.id),
       ...(state.allSpellsPool ?? []).map(c => c.id),
     ]);
     return (trigger.selectionOptionIds ?? []).some(id => ids.has(id));
@@ -6030,11 +6030,11 @@ function finishEndTurn(newState: GameState): GameState {
 // ============================================================
 
 export function playCard(state: GameState, action: PlayCardAction): GameState {
-  // Exclude factionCardPool and allSpellsPool from deep clone for performance — both are read-only
-  const pool = state.factionCardPool;
+  // Exclude allianceCardPool and allSpellsPool from deep clone for performance — both are read-only
+  const pool = state.allianceCardPool;
   const allPool = state.allSpellsPool;
   const newState = cloneStateForAction(state);
-  newState.factionCardPool = pool;
+  newState.allianceCardPool = pool;
   newState.allSpellsPool = allPool;
   const player = newState.players[newState.currentPlayerIndex];
   const opponent = newState.players[newState.currentPlayerIndex === 0 ? 1 : 0];
@@ -6536,7 +6536,7 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
     }
 
     // Concentration X: remplace chaque sort en main par un sort aléatoire
-    // (toutes factions) de coût supérieur de X ; le nouveau sort est marqué
+    // (toutes alliances) de coût supérieur de X ; le nouveau sort est marqué
     // d'une réduction permanente de coût égale à X.
     if (hasKwOnPlay(cardInstance, "concentration")) {
       const concXVals = parseXValuesFromEffectText(cardInstance.card.effect_text);
@@ -6698,9 +6698,9 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
       resolveEspritDeCorps(cardInstance, player);
     }
 
-    // Entrainement X (invocation) : +X/+X aux créatures en main de même faction.
+    // Entrainement X (invocation) : +X/+X aux créatures en main de même alliance.
     if (hasKwOnPlay(cardInstance, "entrainement")) {
-      applyEntrainement(player, cardInstance.card.faction, getKwX(cardInstance, "entrainement", undefined, 1), cardInstance.instanceId);
+      applyEntrainement(player, cardInstance.card.alliance, getKwX(cardInstance, "entrainement", undefined, 1), cardInstance.instanceId);
     }
 
     // Fortifier +X/+Y (invocation) : buff permanent de la 1re créature du deck.
@@ -6759,10 +6759,10 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
           effect_text: "",
           keywords: [], spell_keywords: null, spell_effects: null, image_url: null,
           race: tmpl.race,
-          // Token faction follows its race (each race lives in exactly one
-          // faction). Falls back to the caster's faction only when the
-          // race isn't known to FACTIONS — keeps custom races working.
-          faction: factionDeJeton(tmpl.race, cardInstance.card.faction),
+          // Token alliance follows its race (each race lives in exactly one
+          // alliance). Falls back to the caster's alliance only when the
+          // race isn't known to ALLIANCES — keeps custom races working.
+          alliance: allianceDeJeton(tmpl.race, cardInstance.card.alliance),
           clan: cardInstance.card.clan,
         };
         tokenCard = applyTokenTemplate(tokenCard, tmpl);
@@ -6778,12 +6778,12 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
     // Polymorphe : même mot-clé disponible côté sort dans resolveSpellKeywords.
     if (hasKwOnPlay(cardInstance, "invocation")) {
       const x = getKwX(cardInstance, "invocation", undefined, 0);
-      resolveInvocationSummon(player, cardInstance.card, x, newState.factionCardPool, newState.formatCode ?? null);
+      resolveInvocationSummon(player, cardInstance.card, x, newState.allianceCardPool, newState.formatCode ?? null);
     }
 
     // Invocations multiples : une Invocation par coût listé, dans l'ordre.
     if (hasKwOnPlay(cardInstance, "invocations_multiples")) {
-      resolveMultipleInvocations(player, cardInstance.card, newState.factionCardPool, newState.formatCode ?? null);
+      resolveMultipleInvocations(player, cardInstance.card, newState.allianceCardPool, newState.formatCode ?? null);
     }
 
     // Compagnons : mélange les cartes liées (choisies à la création) dans le
@@ -6791,14 +6791,14 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
     // instance (garde compagnonsFired, jamais réarmée).
     if (hasKwOnPlay(cardInstance, "compagnons") && !cardInstance.compagnonsFired) {
       cardInstance.compagnonsFired = true;
-      resolveCompagnons(player, cardInstance.card, newState.factionCardPool, newState.allSpellsPool);
+      resolveCompagnons(player, cardInstance.card, newState.allianceCardPool, newState.allSpellsPool);
     }
 
     // Tuteur (forme curée) : les cartes liées arrivent en MAIN. Pas de garde
     // « une seule fois » : à la différence de Compagnons, rejouer l'effet
     // (retour en main puis nouvelle pose) est un choix d'auteur légitime.
     if (hasKwOnPlay(cardInstance, "tuteur")) {
-      resolveTuteurLie(player, cardInstance.card, newState.factionCardPool, newState.allSpellsPool);
+      resolveTuteurLie(player, cardInstance.card, newState.allianceCardPool, newState.allSpellsPool);
     }
 
     // Déchainement X/Y : lance X sorts aléatoires de coût exactement Y issus de
@@ -6833,7 +6833,7 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
           effect_text: "",
           keywords: [], spell_keywords: null, spell_effects: null, image_url: null,
           race: tmpl.race,
-          faction: factionDeJeton(tmpl.race, cardInstance.card.faction),
+          alliance: allianceDeJeton(tmpl.race, cardInstance.card.alliance),
         };
         tokenCard = applyTokenTemplate(tokenCard, tmpl);
         const token = createCardInstance(tokenCard);
@@ -6868,7 +6868,7 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
           effect_text: "",
           keywords: [], spell_keywords: null, spell_effects: null, image_url: null,
           race: tmpl.race,
-          faction: factionDeJeton(tmpl.race, cardInstance.card.faction),
+          alliance: allianceDeJeton(tmpl.race, cardInstance.card.alliance),
         };
         tokenCard = applyTokenTemplate(tokenCard, tmpl);
         const token = createCardInstance(tokenCard);
@@ -7137,7 +7137,7 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
     }
 
     // Sélection X / Renfort Royal X / Sélection magique X : same picker
-    // flow. Lookup tries the factionCardPool first (Sélection / Renfort Royal)
+    // flow. Lookup tries the allianceCardPool first (Sélection / Renfort Royal)
     // and falls back to allSpellsPool (Sélection magique sources its choices
     // there).
     //
@@ -7164,7 +7164,7 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
         const amp = selectionAmplitudeOnPlay(cardInstance.card, kw);
         const offre = selectionCardsForKeyword(kw, state, amp.x, cardInstance.card, undefined, undefined, amp.randomX, amp.minX);
         if (!offre.some(c => c.id === id)) continue;
-        const chosenCard = newState.factionCardPool?.find(c => c.id === id)
+        const chosenCard = newState.allianceCardPool?.find(c => c.id === id)
           ?? newState.allSpellsPool?.find(c => c.id === id);
         if (chosenCard && player.hand.length < MAX_HAND_SIZE) {
           player.hand.push(createCardInstance(chosenCard));
@@ -7343,7 +7343,7 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
       }
     }
 
-    // Instinct de meute X — on-play, fires once if any same-faction ally
+    // Instinct de meute X — on-play, fires once if any same-alliance ally
     // (owned by this player) joined the graveyard during the CURRENT
     // turn. Single +X/+X grant; does not stack with the number of dead
     // allies. Reads `diedOnTurn` stamped by cleanDeadCreatures.
@@ -7351,14 +7351,14 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
       const imXVals = parseXValuesFromEffectText(cardInstance.card.effect_text);
       const x = imXVals["instinct_de_meute"] || Math.max(1, Math.floor(cardInstance.card.mana_cost / 3));
       cardInstance.instinctDeMeuteX = x;
-      const sameFactionDiedThisTurn = cardInstance.card.faction
+      const sameAllianceDiedThisTurn = cardInstance.card.alliance
         ? player.graveyard.some(
             (g) =>
               g.diedOnTurn === currentTurnNumber &&
-              g.card.faction === cardInstance.card.faction,
-          ) || allieDevoreCeTour(player, cardInstance.card.faction)
+              g.card.alliance === cardInstance.card.alliance,
+          ) || allieDevoreCeTour(player, cardInstance.card.alliance)
         : false;
-      if (sameFactionDiedThisTurn) {
+      if (sameAllianceDiedThisTurn) {
         cardInstance.instinctDeMeuteATKBonus = x;
         cardInstance.currentAttack += x;
         cardInstance.currentHealth += x;
@@ -8140,7 +8140,7 @@ function appelSupreme(player: PlayerState, cands: CardInstance[] = player.deck):
  *  déclencheur curé, sort, composé). Un OBJET de la collection est mélangé dans
  *  le deck du contrôleur, SANS révélation (arbitrage auteur, 2026-09-27) :
  *    - alignement : neutre, ou celui de la carte source (lu comme Trésor, sur
- *      `card_alignment` puis la faction) ; une source neutre ne forge que du neutre ;
+ *      `card_alignment` puis l'alliance) ; une source neutre ne forge que du neutre ;
  *    - coût : X au plus (vide ou ≤ 0 ⇒ tout coût), A au moins si la borne
  *      basse est posée (`minX` > 1) ;
  *    - filtre de pool optionnel (forme composée) ;
@@ -8154,7 +8154,7 @@ function resolveForge(
   sourceCard: Card | null | undefined,
   filter?: ComposedPoolFilter,
 ): void {
-  const pool = currentCardPools.factionCardPool ?? [];
+  const pool = currentCardPools.allianceCardPool ?? [];
   const aligne = sourceCard ? alignementDeLaCarte(sourceCard) : null;
   const plafond = x != null && x > 0 ? x : Number.POSITIVE_INFINITY;
   const plancher = minX != null && minX > 1 ? minX : 0;
@@ -8183,7 +8183,7 @@ function resolveForge(
  *  de Sélection.
  *
  *  `sourceCard` porte l'alignement ; absente, `getFaveurCard` retombe sur les
- *  factions du deck (même repli que les Sélections). */
+ *  alliances du deck (même repli que les Sélections). */
 function resolveFaveur(
   owner: PlayerState,
   x: number,
@@ -8195,7 +8195,7 @@ function resolveFaveur(
 ): void {
   if (owner.hand.length >= MAX_HAND_SIZE) return;
   const faveurState = {
-    factionCardPool: currentCardPools.factionCardPool,
+    allianceCardPool: currentCardPools.allianceCardPool,
     allSpellsPool: currentCardPools.allSpellsPool,
     players: [owner],
     currentPlayerIndex: 0,
@@ -8604,8 +8604,8 @@ function resolveSpellKeywords(
         break;
       }
       case "entrainement": {
-        // +X/+X aux créatures en main du lanceur de la même faction que le sort.
-        applyEntrainement(ctx.caster, ctx.card.faction, kw.amount ?? 0);
+        // +X/+X aux créatures en main du lanceur de la même alliance que le sort.
+        applyEntrainement(ctx.caster, ctx.card.alliance, kw.amount ?? 0);
         break;
       }
       case "fortifier": {
@@ -8631,25 +8631,25 @@ function resolveSpellKeywords(
         // n'ont pas de `amount` — leur ancienne ATK devient le coût X.
         // Ni amount ni ancienne ATK ⇒ n'importe quel coût.
         const x = kw.amount ?? kw.attack ?? 0;
-        resolveInvocationSummon(ctx.caster, ctx.card, x, ctx.state.factionCardPool, ctx.state.formatCode ?? null);
+        resolveInvocationSummon(ctx.caster, ctx.card, x, ctx.state.allianceCardPool, ctx.state.formatCode ?? null);
         break;
       }
       case "invocations_multiples": {
         // Une Invocation par coût listé (les coûts vivent sur l'instance de sort).
-        resolveMultipleInvocations(ctx.caster, ctx.card, ctx.state.factionCardPool, ctx.state.formatCode ?? null, chantBonus + tempoBonus);
+        resolveMultipleInvocations(ctx.caster, ctx.card, ctx.state.allianceCardPool, ctx.state.formatCode ?? null, chantBonus + tempoBonus);
         break;
       }
       case "compagnons": {
         // Mélange les cartes liées dans le deck du LANCEUR, puis remélange le
         // deck. Les ids vivent sur la capacité (lus via getCapabilities), pas
         // sur l'instance de résolution — comme les coûts d'Invocations multiples.
-        resolveCompagnons(ctx.caster, ctx.card, ctx.state.factionCardPool, ctx.state.allSpellsPool);
+        resolveCompagnons(ctx.caster, ctx.card, ctx.state.allianceCardPool, ctx.state.allSpellsPool);
         break;
       }
       case "tuteur": {
         // Les cartes liées arrivent dans la main du LANCEUR (même lecture des
         // ids que Compagnons : sur la capacité, via getCapabilities).
-        resolveTuteurLie(ctx.caster, ctx.card, ctx.state.factionCardPool, ctx.state.allSpellsPool);
+        resolveTuteurLie(ctx.caster, ctx.card, ctx.state.allianceCardPool, ctx.state.allSpellsPool);
         break;
       }
       case "dechainement": {
@@ -8679,7 +8679,7 @@ function resolveSpellKeywords(
           effect_text: "",
           keywords: [], spell_keywords: null, spell_effects: null, image_url: null,
           race: tmpl.race,
-          faction: factionDeJeton(tmpl.race, ctx.card.faction),
+          alliance: allianceDeJeton(tmpl.race, ctx.card.alliance),
         };
         tokenCard = applyTokenTemplate(tokenCard, tmpl);
         const token = createCardInstance(tokenCard);
@@ -8712,7 +8712,7 @@ function resolveSpellKeywords(
             effect_text: "",
             keywords: [], spell_keywords: null, spell_effects: null, image_url: null,
             race: tmpl.race,
-            faction: factionDeJeton(tmpl.race, ctx.card.faction),
+            alliance: allianceDeJeton(tmpl.race, ctx.card.alliance),
           };
           tokenCard = applyTokenTemplate(tokenCard, tmpl);
           const token = createCardInstance(tokenCard);
@@ -8844,7 +8844,7 @@ function resolveSpellKeywords(
       case "selection_magique":
       case "tresor": {
         // All three routes look up the chosen card by id. Sélection /
-        // Renfort Royal source from factionCardPool ; Sélection magique
+        // Renfort Royal source from allianceCardPool ; Sélection magique
         // sources from allSpellsPool. We try both pools so any of the
         // three keywords can resolve regardless of their source.
         //
@@ -8861,7 +8861,7 @@ function resolveSpellKeywords(
             .find((v) => v != null);
         const selCardId = slotVal ? parseInt(slotVal) : null;
         if (selCardId != null) {
-          const chosenCard = ctx.state.factionCardPool?.find(c => c.id === selCardId)
+          const chosenCard = ctx.state.allianceCardPool?.find(c => c.id === selCardId)
             ?? ctx.state.allSpellsPool?.find(c => c.id === selCardId);
           if (chosenCard && ctx.caster.hand.length < MAX_HAND_SIZE) {
             const chosen = createCardInstance(chosenCard);
@@ -9058,12 +9058,12 @@ function evaluateCondition(ctx: SpellResolutionContext, cond: SpellCondition): b
       const target = findCreatureOnBoard(ctx.caster, targetId) ?? findCreatureOnBoard(ctx.opponent, targetId);
       return hasRace(target?.card, simple.value as string);
     }
-    case "faction_match": {
+    case "alliance_match": {
       if (!simple.target_slot) return false;
       const targetId = ctx.targetMap[simple.target_slot];
       if (!targetId) return false;
       const target = findCreatureOnBoard(ctx.caster, targetId) ?? findCreatureOnBoard(ctx.opponent, targetId);
-      return target?.card.faction === (simple.value as string);
+      return target?.card.alliance === (simple.value as string);
     }
     case "graveyard_count": {
       const side = simple.side === "enemy" ? ctx.opponent : ctx.caster;
@@ -9433,10 +9433,10 @@ function composedSlotType(t: import("./types").TargetSpec, content?: import("./t
 // ============================================================
 
 export function attack(state: GameState, action: AttackAction): GameState {
-  const pool = state.factionCardPool;
+  const pool = state.allianceCardPool;
   const allPool = state.allSpellsPool;
   const newState = cloneStateForAction(state);
-  newState.factionCardPool = pool;
+  newState.allianceCardPool = pool;
   newState.allSpellsPool = allPool;
   const player = newState.players[newState.currentPlayerIndex];
   const opponent = newState.players[newState.currentPlayerIndex === 0 ? 1 : 0];
@@ -9588,8 +9588,8 @@ export function attack(state: GameState, action: AttackAction): GameState {
     }
 
     // Snapshot for wave 1 — pools stripped (the store diffs boards only).
-    const fp = newState.factionCardPool, ap = newState.allSpellsPool, mp = newState.mutationPool;
-    newState.factionCardPool = undefined; newState.allSpellsPool = undefined; newState.mutationPool = undefined;
+    const fp = newState.allianceCardPool, ap = newState.allSpellsPool, mp = newState.mutationPool;
+    newState.allianceCardPool = undefined; newState.allSpellsPool = undefined; newState.mutationPool = undefined;
     newState.onAttackWave = {
       intermediate: deepClone(newState),
       // Frontières posées PENDANT le pouvoir d'attaque : elles appartiennent à
@@ -9598,7 +9598,7 @@ export function attack(state: GameState, action: AttackAction): GameState {
       // vers une frontière ANTÉRIEURE (faux soin, dégâts montrés deux fois).
       checkpointsBefore: animationCheckpointSink.length,
     };
-    newState.factionCardPool = fp; newState.allSpellsPool = ap; newState.mutationPool = mp;
+    newState.allianceCardPool = fp; newState.allSpellsPool = ap; newState.mutationPool = mp;
     // Power could have killed the attacker itself (e.g. an AoE it's caught in)
     // → no combat, finalize.
     if (!player.board.find(c => c.instanceId === attacker.instanceId)) {
@@ -9960,7 +9960,7 @@ function sacrificeItem(state: GameState, action: import("./types").SacrificeItem
  *  forme B ne porte plus la Transformation de A. */
 function transformer(source: CardInstance, owner: PlayerState, opponent: PlayerState, cibleId: number | undefined): void {
   if (cibleId == null) return;
-  const cible = viviersParId(currentCardPools.factionCardPool, currentCardPools.allSpellsPool).get(cibleId);
+  const cible = viviersParId(currentCardPools.allianceCardPool, currentCardPools.allSpellsPool).get(cibleId);
   if (!cible || cible.card_type !== "creature") {
     console.warn(`[engine] Transformation : carte cible ${cibleId} introuvable ou non-créature pour « ${source.card.name} ».`);
     return;
@@ -10057,7 +10057,7 @@ function resolveInvocationObjet(
   const aligne = alignementDeLaCarte(sourceCard);
   const tranche = aligne === "bon" || aligne === "maléfique";
   const plancher = plancherAleatoire(minX, x);
-  const candidats = (currentCardPools.factionCardPool ?? []).filter(c =>
+  const candidats = (currentCardPools.allianceCardPool ?? []).filter(c =>
     c.card_type === "item"
     && c.rarity === "Commune"
     && (libre || (plafond ? c.mana_cost >= plancher && c.mana_cost <= x : c.mana_cost === x))
@@ -10178,7 +10178,7 @@ function cloneStateForAction(state: GameState): GameState {
   // emboîtaient alors ceux d'avant, eux-mêmes porteurs des leurs… L'état
   // doublait à chaque action à deux frontières, jusqu'à ne plus pouvoir être
   // cloné (« Invalid string length » en fin de tour, vu en simulation).
-  const next = deepClone({ ...state, factionCardPool: undefined, allSpellsPool: undefined, mutationPool: undefined, linkedCardPool: undefined, animationCheckpoints: undefined } as GameState);
+  const next = deepClone({ ...state, allianceCardPool: undefined, allSpellsPool: undefined, mutationPool: undefined, linkedCardPool: undefined, animationCheckpoints: undefined } as GameState);
   // Les VIVIERS sont écartés du clonage — ils pèsent des milliers de cartes et
   // ne changent jamais — puis RÉ-ATTACHÉS ICI, par référence.
   //
@@ -10193,7 +10193,7 @@ function cloneStateForAction(state: GameState): GameState {
   // Le faire ici plutôt que chez l'appelant rend l'oubli IMPOSSIBLE. Les
   // ré-attachements explicites qui subsistent chez les appelants historiques
   // sont désormais redondants, et inoffensifs.
-  next.factionCardPool = state.factionCardPool;
+  next.allianceCardPool = state.allianceCardPool;
   next.allSpellsPool = state.allSpellsPool;
   next.mutationPool = state.mutationPool;
   next.linkedCardPool = state.linkedCardPool;
@@ -11003,10 +11003,10 @@ function dealDamageToCreature(
 // DEATH PROCESSING
 // ============================================================
 
-/** Une unité de `faction` de ce joueur est-elle morte DÉVORÉE ce tour ? Elle
+/** Une unité de `alliance` de ce joueur est-elle morte DÉVORÉE ce tour ? Elle
  *  n'est pas au cimetière : c'est la seule trace de sa mort. */
-function allieDevoreCeTour(player: PlayerState, faction: string): boolean {
-  return (player.mortsHorsCimetiere ?? []).some(m => m.turn === currentTurnNumber && m.faction === faction);
+function allieDevoreCeTour(player: PlayerState, alliance: string): boolean {
+  return (player.mortsHorsCimetiere ?? []).some(m => m.turn === currentTurnNumber && m.alliance === alliance);
 }
 
 function cleanDeadCreatures(player: PlayerState): CardInstance[] {
@@ -11016,7 +11016,7 @@ function cleanDeadCreatures(player: PlayerState): CardInstance[] {
   for (const c of player.board) {
     if (c.currentHealth <= 0) {
       // Stamp the death turn so on-play triggers like Instinct de meute
-      // can ask "did any same-faction ally die during the current turn?".
+      // can ask "did any same-alliance ally die during the current turn?".
       c.diedOnTurn = currentTurnNumber;
       // APPRENTISSAGE : le sort mémorisé est PERDU avec elle. Effacé ici plutôt
       // que laissé traîner sur l'instance du cimetière — sinon la carte y
@@ -11039,7 +11039,7 @@ function cleanDeadCreatures(player: PlayerState): CardInstance[] {
   if (devorees.length > 0) {
     player.mortsHorsCimetiere = [
       ...(player.mortsHorsCimetiere ?? []).filter(m => m.turn === currentTurnNumber),
-      ...devorees.map(d => ({ turn: currentTurnNumber, faction: d.card.faction ?? null })),
+      ...devorees.map(d => ({ turn: currentTurnNumber, alliance: d.card.alliance ?? null })),
     ];
   }
   player.graveyard.push(...dead.filter(d => !d.devoree));
@@ -11685,7 +11685,7 @@ function buildComposedFrames(
       // ce snapshot, la résolution aussi — un seul nombre pour les deux.
       composed: figerAmplitudeAleatoire(cap.composed!),
       capUid: cap.uid,
-      sourceCardRef: { id: card.id, name: card.name, faction: card.faction ?? null, card_alignment: card.card_alignment ?? null },
+      sourceCardRef: { id: card.id, name: card.name, alliance: card.alliance ?? null, card_alignment: card.card_alignment ?? null },
       // « OU » : branche du choix de la carte. Les frames d'un même appel
       // partagent `originTag` + `trigger`, ce qui SUFFIT à identifier le
       // groupe — pas besoin d'un identifiant de groupe en base.
@@ -11866,7 +11866,7 @@ function getDeclenchementTriggers(card: Card): import("./types").CapabilityTrigg
 /** Déclenchement : à l'entrée du porteur, rejoue UNE FOIS les capacités COMPOSÉES
  *  des AUTRES alliés (hors autres porteurs de Déclenchement) pour chaque
  *  déclencheur du sous-ensemble figé. Frames source = l'allié A (self/scatter/
- *  buff-self ciblent A ; invocation à la faction de A) ; mode valeur pour
+ *  buff-self ciblent A ; invocation à l'alliance de A) ; mode valeur pour
  *  mort/retour (payoff sortant sans auto-suppression) ; ciblage déterministe
  *  (noSuspend). La garde de pile (depth/originTag) borne la récursion. */
 function runDeclenchement(
@@ -12050,7 +12050,7 @@ function resolveCreatureDeath(c: CardInstance, owner: PlayerState, enemy: Player
           attack: 1, health: 1,
           effect_text: "",
           keywords: [], spell_keywords: null, spell_effects: null, image_url: null,
-          race: c.card.race, faction: c.card.faction,
+          race: c.card.race, alliance: c.card.alliance,
         };
         tokenCard = applyTokenTemplate(tokenCard, findTokenTemplateByRace(c.card.race));
         const token = createCardInstance(tokenCard);
@@ -12126,7 +12126,7 @@ function resolveCreatureDeath(c: CardInstance, owner: PlayerState, enemy: Player
     if (transformationALaMort) transformer(c, owner, enemy, transformationALaMort.linkedCardIds?.[0]);
 
     // (Instinct de meute is now an on-play trigger — see playCard,
-    // resolved once at summon based on whether any same-faction ally has
+    // resolved once at summon based on whether any same-alliance ally has
     // died this turn. The death side no longer mutates other creatures.)
 
     // Nécrophagie: toutes les unités avec Nécrophagie gagnent +1/+1 quand une unité meurt
@@ -12449,21 +12449,21 @@ function resolveEspritDeCorps(source: CardInstance, owner: PlayerState): void {
 }
 
 /** Entrainement X : +X/+X à toutes les créatures EN MAIN du contrôleur de la
- *  même faction que la source (snapshot au moment du déclenchement). Buff cuit
+ *  même alliance que la source (snapshot au moment du déclenchement). Buff cuit
  *  dans `card.attack/health` (patron permanent, cf. applyRenforcementSelf)
  *  → il persiste ensuite quand la carte est jouée. Les cartes en main sont des
  *  CardInstance affichés avec current*, d'où la mise à jour de current/max. */
 function applyEntrainement(
   controller: PlayerState,
-  faction: string | null | undefined,
+  alliance: string | null | undefined,
   x: number,
   sourceInstanceId?: string | null,
 ): void {
-  if (!faction || x <= 0) return;
+  if (!alliance || x <= 0) return;
   for (const c of controller.hand) {
     if (sourceInstanceId && c.instanceId === sourceInstanceId) continue;
     if (c.card.card_type !== "creature") continue;
-    if (c.card.faction !== faction) continue;
+    if (c.card.alliance !== alliance) continue;
     c.card = { ...c.card, attack: (c.card.attack ?? 0) + x, health: (c.card.health ?? 0) + x };
     c.currentAttack += x;
     c.currentHealth += x;
@@ -12659,10 +12659,10 @@ function resolveCuratedKeywordEffect(
     }
     case "entrainement": {
       // Mort / tap / retour / fin-de-tour : +X/+X aux créatures en main de même
-      // faction que la source (snapshot). La source est exclue (utile en mode
+      // alliance que la source (snapshot). La source est exclue (utile en mode
       // retour, où elle vient de rejoindre la main).
       withComposedMode(inst?.mode, () =>
-        applyEntrainement(owner, source.card.faction, inst?.x ?? x, source.instanceId));
+        applyEntrainement(owner, source.card.alliance, inst?.x ?? x, source.instanceId));
       return;
     }
     case "fortifier": {
@@ -12734,7 +12734,7 @@ function resolveCuratedKeywordEffect(
         effect_text: "",
         keywords: [], spell_keywords: null, spell_effects: null, image_url: null,
         race: tmpl.race,
-        faction: factionDeJeton(tmpl.race, source.card.faction),
+        alliance: allianceDeJeton(tmpl.race, source.card.alliance),
         clan: source.card.clan,
       };
       tokenCard = applyTokenTemplate(tokenCard, tmpl);
@@ -12759,7 +12759,7 @@ function resolveCuratedKeywordEffect(
       // Mort / attaque / retour / fin de tour / activation : rejoue la série
       // d'invocations. Pool et format viennent des vars module (ce résolveur
       // n'a pas accès au GameState), comme pour "invocation".
-      resolveMultipleInvocations(owner, source.card, currentCardPools.factionCardPool, currentFormatCode);
+      resolveMultipleInvocations(owner, source.card, currentCardPools.allianceCardPool, currentFormatCode);
       break;
     }
     case "compagnons": {
@@ -12768,13 +12768,13 @@ function resolveCuratedKeywordEffect(
       // instance (même patron que lowHpTriggerFired — jamais réarmé).
       if (source.compagnonsFired) return;
       source.compagnonsFired = true;
-      resolveCompagnons(owner, source.card, currentCardPools.factionCardPool, currentCardPools.allSpellsPool);
+      resolveCompagnons(owner, source.card, currentCardPools.allianceCardPool, currentCardPools.allSpellsPool);
       break;
     }
     case "tuteur": {
       // Mort / attaque / retour / fin de tour / activation / pioche : les cartes
       // liées arrivent en main. Rejoue à chaque déclenchement (pas de garde).
-      resolveTuteurLie(owner, source.card, currentCardPools.factionCardPool, currentCardPools.allSpellsPool);
+      resolveTuteurLie(owner, source.card, currentCardPools.allianceCardPool, currentCardPools.allSpellsPool);
       break;
     }
     case "convocations_multiples": {
@@ -12793,7 +12793,7 @@ function resolveCuratedKeywordEffect(
           effect_text: "",
           keywords: [], spell_keywords: null, spell_effects: null, image_url: null,
           race: tmpl.race,
-          faction: factionDeJeton(tmpl.race, source.card.faction),
+          alliance: allianceDeJeton(tmpl.race, source.card.alliance),
         };
         tokenCard = applyTokenTemplate(tokenCard, tmpl);
         const token = createCardInstance(tokenCard);
@@ -13031,7 +13031,7 @@ function resolveCuratedKeywordEffect(
       // (même alignement que la source, format du match). Le pool et le
       // format viennent des vars module — ce résolveur n'a pas accès au
       // GameState (même patron que Sélection / Concentration).
-      resolveInvocationSummon(owner, source.card, x, currentCardPools.factionCardPool, currentFormatCode);
+      resolveInvocationSummon(owner, source.card, x, currentCardPools.allianceCardPool, currentFormatCode);
       break;
     }
     // ─── Chantier « tous déclencheurs » : effets d'invocation rejoués depuis
@@ -13133,9 +13133,9 @@ function resolveCuratedKeywordEffect(
     case "instinct_de_meute": {
       const xI = inst?.x ?? (parseXValuesFromEffectText(source.card.effect_text)["instinct_de_meute"] || Math.max(1, Math.floor(source.card.mana_cost / 3)));
       source.instinctDeMeuteX = xI;
-      const died = source.card.faction
-        ? owner.graveyard.some(g => g.instanceId !== source.instanceId && g.diedOnTurn === currentTurnNumber && g.card.faction === source.card.faction)
-          || allieDevoreCeTour(owner, source.card.faction)
+      const died = source.card.alliance
+        ? owner.graveyard.some(g => g.instanceId !== source.instanceId && g.diedOnTurn === currentTurnNumber && g.card.alliance === source.card.alliance)
+          || allieDevoreCeTour(owner, source.card.alliance)
         : false;
       if (died) {
         source.instinctDeMeuteATKBonus += xI;
@@ -13156,7 +13156,7 @@ function resolveCuratedKeywordEffect(
         effect_text: "",
         keywords: [], spell_keywords: null, spell_effects: null, image_url: null,
         race: tmplS.race,
-        faction: factionDeJeton(tmplS.race, source.card.faction),
+        alliance: allianceDeJeton(tmplS.race, source.card.alliance),
         clan: source.card.clan,
       };
       tokenCardS = applyTokenTemplate(tokenCardS, tmplS);
@@ -13274,7 +13274,7 @@ function resolveCuratedKeywordEffect(
       // en cours, la carte part simplement en main. À l'expiration du chrono,
       // autoResolvePendingTriggers tire parmi ces mêmes options.
       const selState = {
-        factionCardPool: currentCardPools.factionCardPool,
+        allianceCardPool: currentCardPools.allianceCardPool,
         allSpellsPool: currentCardPools.allSpellsPool,
         players: [owner, opponent],
         currentPlayerIndex: 0,
@@ -13512,10 +13512,10 @@ function deferOrRandomTarget(
 // ============================================================
 
 export function tapActivate(state: GameState, action: TapActivateAction): GameState {
-  const pool = state.factionCardPool;
+  const pool = state.allianceCardPool;
   const allPool = state.allSpellsPool;
   const newState = cloneStateForAction(state);
-  newState.factionCardPool = pool;
+  newState.allianceCardPool = pool;
   newState.allSpellsPool = allPool;
 
   const player = newState.players[newState.currentPlayerIndex];
@@ -13630,7 +13630,7 @@ export function spendEpargne(state: GameState, action: SpendEpargneAction): Game
   // fumée pour une carte que le joueur ne recevrait pas.
   if (player.hand.length >= MAX_HAND_SIZE) return state;
 
-  const pool = state.factionCardPool;
+  const pool = state.allianceCardPool;
   if (!pool || pool.length === 0) return state;
   const card = pool.find(c => c.id === action.selectionCardId);
   if (!card) return state;
@@ -13640,11 +13640,11 @@ export function spendEpargne(state: GameState, action: SpendEpargneAction): Game
   // alignement, et coût exactement égal au compteur.
   if (card.rarity !== "Commune") return state;
   if (card.mana_cost !== level) return state;
-  const heroSource = { faction: player.hero.heroDefinition?.faction ?? null };
-  if (!card.faction || !factionsForSelectionAlignment(heroSource, player).has(card.faction)) return state;
+  const heroSource = { alliance: player.hero.heroDefinition?.alliance ?? null };
+  if (!card.alliance || !alliancesForSelectionAlignment(heroSource, player).has(card.alliance)) return state;
 
   const newState = cloneStateForAction(state);
-  newState.factionCardPool = pool;
+  newState.allianceCardPool = pool;
   newState.allSpellsPool = state.allSpellsPool;
 
   const me = newState.players[newState.currentPlayerIndex];
@@ -13719,7 +13719,7 @@ export function spendFoi(state: GameState, action: SpendFoiAction): GameState {
   if (cout > foi) return state;
 
   const newState = cloneStateForAction(state);
-  newState.factionCardPool = state.factionCardPool;
+  newState.allianceCardPool = state.allianceCardPool;
   newState.allSpellsPool = state.allSpellsPool;
 
   const me = newState.players[newState.currentPlayerIndex];
@@ -13788,7 +13788,7 @@ export function spendConquete(state: GameState, action: SpendConqueteAction): Ga
   if (!choisie) return state;
 
   const newState = cloneStateForAction(state);
-  newState.factionCardPool = state.factionCardPool;
+  newState.allianceCardPool = state.allianceCardPool;
   newState.allSpellsPool = state.allSpellsPool;
 
   const me = newState.players[newState.currentPlayerIndex];
@@ -13819,11 +13819,11 @@ export function takeMachine(state: GameState, action: TakeMachineAction): GameSt
   if (player.hand.length >= MAX_HAND_SIZE) return state;
 
   const newState = cloneStateForAction(state);
-  newState.factionCardPool = state.factionCardPool;
+  newState.allianceCardPool = state.allianceCardPool;
   newState.allSpellsPool = state.allSpellsPool;
 
   const me = newState.players[newState.currentPlayerIndex];
-  const carte = buildMachineCard(me.machine!, me.hero.heroDefinition?.faction ?? null, newState.machineTemplates);
+  const carte = buildMachineCard(me.machine!, me.hero.heroDefinition?.alliance ?? null, newState.machineTemplates);
   me.hand.push(createCardInstance(carte));
   me.machine = machineVierge();
   newState.lastAction = action;
@@ -13850,10 +13850,10 @@ export function suspendEveil(state: GameState, action: SuspendEveilAction): Game
   const cout = getEveilCost(carte.card);
   if (cout < 1) return state;
 
-  const pool = state.factionCardPool;
+  const pool = state.allianceCardPool;
   const allPool = state.allSpellsPool;
   const newState = cloneStateForAction(state);
-  newState.factionCardPool = pool;
+  newState.allianceCardPool = pool;
   newState.allSpellsPool = allPool;
 
   const me = newState.players[newState.currentPlayerIndex];
@@ -13901,10 +13901,10 @@ export function payEveil(state: GameState, action: PayEveilAction): GameState {
   if (!Number.isInteger(montant) || montant < 1) return state;
   if (montant > maxEveilPayment(state, action.cardInstanceId)) return state;
 
-  const pool = state.factionCardPool;
+  const pool = state.allianceCardPool;
   const allPool = state.allSpellsPool;
   const newState = cloneStateForAction(state);
-  newState.factionCardPool = pool;
+  newState.allianceCardPool = pool;
   newState.allSpellsPool = allPool;
 
   const me = newState.players[newState.currentPlayerIndex];
@@ -13918,10 +13918,10 @@ export function payEveil(state: GameState, action: PayEveilAction): GameState {
 }
 
 export function resolvePendingTrigger(state: GameState, action: ResolvePendingTriggerAction): GameState {
-  const pool = state.factionCardPool;
+  const pool = state.allianceCardPool;
   const allPool = state.allSpellsPool;
   const newState = cloneStateForAction(state);
-  newState.factionCardPool = pool;
+  newState.allianceCardPool = pool;
   newState.allSpellsPool = allPool;
 
   const queue = newState.pendingTriggers ?? [];
@@ -14125,7 +14125,7 @@ function applyOnePendingTrigger(
   } else if (trigger.selectionType) {
     // Variante « Sélection en fin de tour » : la carte choisie va en main.
     if (controller && choice.selectionCardId != null && controller.hand.length < MAX_HAND_SIZE) {
-      const chosenCard = newState.factionCardPool?.find(c => c.id === choice.selectionCardId)
+      const chosenCard = newState.allianceCardPool?.find(c => c.id === choice.selectionCardId)
         ?? newState.allSpellsPool?.find(c => c.id === choice.selectionCardId);
       if (chosenCard) controller.hand.push(createCardInstance(chosenCard));
     }
@@ -14173,10 +14173,10 @@ export function autoResolvePendingTriggers(state: GameState, action?: AutoResolv
   // déjà appliqué par l'autre client) ⇒ rien à faire.
   if (action?.headTriggerId && state.pendingTriggers?.[0]?.id !== action.headTriggerId) return state;
 
-  const pool = state.factionCardPool;
+  const pool = state.allianceCardPool;
   const allPool = state.allSpellsPool;
   const newState = cloneStateForAction(state);
-  newState.factionCardPool = pool;
+  newState.allianceCardPool = pool;
   newState.allSpellsPool = allPool;
 
   newState.lastAction = { type: "auto_resolve_pending_triggers", ...(action?.headTriggerId ? { headTriggerId: action.headTriggerId } : {}) };
@@ -14470,7 +14470,7 @@ function resoudreEffetPouvoir(
               effect_text: "",
               keywords: [], spell_keywords: null, spell_effects: null, image_url: null,
               race: tmpl.race,
-              faction: getFactionForRace(tmpl.race) ?? undefined,
+              alliance: getAllianceForRace(tmpl.race) ?? undefined,
             };
             tokenCard = applyTokenTemplate(tokenCard, tmpl);
             const token = createCardInstance(tokenCard);
@@ -14594,10 +14594,10 @@ function resoudreEffetPouvoir(
 }
 
 export function useHeroPower(state: GameState, action: HeroPowerAction): GameState {
-  const pool = state.factionCardPool;
+  const pool = state.allianceCardPool;
   const allPool = state.allSpellsPool;
   const newState = cloneStateForAction(state);
-  newState.factionCardPool = pool;
+  newState.allianceCardPool = pool;
   newState.allSpellsPool = allPool;
   const player = newState.players[newState.currentPlayerIndex];
   const opponent = newState.players[newState.currentPlayerIndex === 0 ? 1 : 0];
@@ -14823,10 +14823,10 @@ export function getHeroPowerTargets(state: GameState, heroDef: HeroDefinition): 
 // ============================================================
 
 export function applyMulligan(state: GameState, action: MulliganAction): GameState {
-  const pool = state.factionCardPool;
+  const pool = state.allianceCardPool;
   const allPool = state.allSpellsPool;
   const newState = cloneStateForAction(state);
-  newState.factionCardPool = pool;
+  newState.allianceCardPool = pool;
   newState.allSpellsPool = allPool;
   const playerIndex = newState.players.findIndex(p => p.id === action.playerId);
   if (playerIndex === -1) return state;
@@ -14850,7 +14850,7 @@ export function applyMulligan(state: GameState, action: MulliganAction): GameSta
     // Étincelle de Mana depuis le pool (porte l'illustration et le nom FR de la
     // base) ; sinon repli dégradé. Voir mana-spark.ts pour la tolérance aux
     // variantes d'écriture — une égalité stricte sur "Mana Spark" échouait.
-    const poolManaSpark = newState.factionCardPool?.find(isManaSpark);
+    const poolManaSpark = newState.allianceCardPool?.find(isManaSpark);
     const manaSpark: Card = poolManaSpark ?? MANA_SPARK_FALLBACK;
     newState.players[secondPlayerIndex].hand.push(createCardInstance(manaSpark));
     newState.phase = "playing";
@@ -14877,7 +14877,7 @@ export function applyAction(state: GameState, action: GameAction): GameState {
   // qui jetterait en plein enchaînement laisserait sinon le compteur en l'air
   // et brûlerait la marge de la SUIVANTE.
   drawTriggerDepth = 0;
-  currentCardPools = { factionCardPool: state.factionCardPool, allSpellsPool: state.allSpellsPool, mutationPool: state.mutationPool, linkedCardPool: state.linkedCardPool };
+  currentCardPools = { allianceCardPool: state.allianceCardPool, allSpellsPool: state.allSpellsPool, mutationPool: state.mutationPool, linkedCardPool: state.linkedCardPool };
   currentFormatCode = state.formatCode ?? null;
   pendingTriggerSink = [];
   frameSink = [];
@@ -16183,12 +16183,12 @@ function saltDeSource(seedSalt: string | undefined): number {
 // now a mana-cost ceiling on the offered pool — see getSelectionCards.
 const SELECTION_OFFER_COUNT = 3;
 
-/** Factions éligibles à un tirage d'alignement, réparties en DEUX paniers.
+/** Alliances éligibles à un tirage d'alignement, réparties en DEUX paniers.
  *
- *  `propre` = les factions du même alignement que la source ; `neutre` = les
- *  factions neutres, ouvertes en RENFORT aux alignements tranchés.
+ *  `propre` = les alliances du même alignement que la source ; `neutre` = les
+ *  alliances neutres, ouvertes en RENFORT aux alignements tranchés.
  *
- *  Pourquoi ce renfort : bon et maléfique ne comptent que 2 factions chacun
+ *  Pourquoi ce renfort : bon et maléfique ne comptent que 2 alliances chacun
  *  quand le neutre en compte 5 — les camps tranchés étaient de loin les plus
  *  pauvres, au point qu'une Invocation X pouvait ne rien trouver au coût
  *  demandé. Le neutre, lui, ne gagne rien : c'est le terrain commun, pas un
@@ -16197,39 +16197,39 @@ const SELECTION_OFFER_COUNT = 3;
  *  Les deux paniers restent SÉPARÉS parce que le tirage est pondéré : une carte
  *  de l'alignement propre pèse deux fois une neutre. Fondus en un seul pool, la
  *  Découverte d'une carte maléfique afficherait ~73 % de neutre et cesserait de
- *  « sentir » la faction.
+ *  « sentir » l'alliance.
  *
  *  Mercenaires (alignement « spéciale ») n'entre dans AUCUN panier : il reste
  *  atteignable par le seul repli hors-alignement. Choix assumé, pas un oubli.
  *
- *  Repli (source sans alignement déterminable) : factions du deck +
+ *  Repli (source sans alignement déterminable) : alliances du deck +
  *  Mercenaires, comportement historique — tout va dans `propre`, la pondération
  *  n'a alors aucun effet. */
-function selectionFactionBuckets(
-  source: { faction?: string | null; card_alignment?: string | null } | null,
+function selectionAllianceBuckets(
+  source: { alliance?: string | null; card_alignment?: string | null } | null,
   player: PlayerState,
 ): { propre: Set<string>; neutre: Set<string> } {
   const alignment = source ? getEffectiveAlignment(source) : null;
   if (alignment) {
     const propre = new Set<string>();
     const neutre = new Set<string>();
-    for (const [factionId, def] of Object.entries(FACTIONS)) {
-      if (def.alignment === alignment) propre.add(factionId);
+    for (const [allianceId, def] of Object.entries(ALLIANCES)) {
+      if (def.alignment === alignment) propre.add(allianceId);
       // Le neutre n'est un renfort que pour les alignements TRANCHÉS : pour une
-      // source neutre, ses factions sont déjà dans `propre`.
-      else if (def.alignment === "neutre") neutre.add(factionId);
+      // source neutre, ses alliances sont déjà dans `propre`.
+      else if (def.alignment === "neutre") neutre.add(allianceId);
     }
     // Universel : proposé à TOUS, quel que soit l'alignement — dans le panier
     // de renfort (poids simple), pour que l'alignement propre reste dominant.
-    neutre.add(FACTION_UNIVERSELLE);
+    neutre.add(ALLIANCE_UNIVERSELLE);
     return { propre, neutre };
   }
-  // Fallback : deck factions + Mercenaires
+  // Fallback : deck alliances + Mercenaires
   const propre = new Set<string>();
   propre.add("Mercenaires");
-  propre.add(FACTION_UNIVERSELLE);
+  propre.add(ALLIANCE_UNIVERSELLE);
   for (const c of [...player.hand, ...player.board, ...player.deck, ...player.graveyard]) {
-    if (c.card.faction && c.card.faction !== "Mercenaires") propre.add(c.card.faction);
+    if (c.card.alliance && c.card.alliance !== "Mercenaires") propre.add(c.card.alliance);
   }
   return { propre, neutre: new Set<string>() };
 }
@@ -16237,16 +16237,16 @@ function selectionFactionBuckets(
 /** Union des deux paniers — pour les simples tests d'APPARTENANCE (« cette
  *  carte est-elle atteignable ? »), qui n'ont pas à connaître la pondération.
  *  Seul consommateur aujourd'hui : la validation de `spendEpargne`. */
-function factionsForSelectionAlignment(
-  source: { faction?: string | null; card_alignment?: string | null } | null,
+function alliancesForSelectionAlignment(
+  source: { alliance?: string | null; card_alignment?: string | null } | null,
   player: PlayerState,
 ): Set<string> {
-  const { propre, neutre } = selectionFactionBuckets(source, player);
+  const { propre, neutre } = selectionAllianceBuckets(source, player);
   return new Set([...propre, ...neutre]);
 }
 
 /** Répartit des candidats déjà filtrés selon les deux paniers d'alignement. */
-function partitionParAlignement<T extends { faction?: string | null }>(
+function partitionParAlignement<T extends { alliance?: string | null }>(
   candidats: T[],
   buckets: PaniersAlignement,
 ): { propre: T[]; neutre: T[] } {
@@ -16255,17 +16255,17 @@ function partitionParAlignement<T extends { faction?: string | null }>(
   for (const c of candidats) {
     const estNeutre = buckets.estNeutre
       ? buckets.estNeutre(c as unknown as Card)
-      : !!c.faction && buckets.neutre.has(c.faction);
+      : !!c.alliance && buckets.neutre.has(c.alliance);
     if (estNeutre) neutre.push(c);
     else propre.push(c);
   }
   return { propre, neutre };
 }
 
-/** Paniers d'alignement d'une offre. Par défaut, le tri se fait par FACTION
- *  (`neutre` = factions neutres). `estNeutre`, quand il est fourni, trie carte
+/** Paniers d'alignement d'une offre. Par défaut, le tri se fait par ALLIANCE
+ *  (`neutre` = alliances neutres). `estNeutre`, quand il est fourni, trie carte
  *  par carte — Trésor en a besoin : ses objets portent leur PROPRE alignement,
- *  distinct de celui de leur faction (des objets « neutres » de la faction
+ *  distinct de celui de leur alliance (des objets « neutres » de l'alliance
  *  Elfes, par exemple). */
 type PaniersAlignement = { propre: Set<string>; neutre: Set<string>; estNeutre?: (c: Card) => boolean };
 
@@ -16284,7 +16284,7 @@ function quotaNeutre(n: number): number {
  *  `melanger` est injecté : les appelants tirent avec le pseudo-RNG semé sur
  *  l'état, PAS avec `rng()`. C'est ce qui permet aux deux clients de voir la
  *  même offre sans consommer la RNG partagée. */
-function offrePonderee<T extends { faction?: string | null }>(
+function offrePonderee<T extends { alliance?: string | null }>(
   candidats: T[],
   buckets: PaniersAlignement,
   n: number,
@@ -16315,7 +16315,7 @@ function offrePonderee<T extends { faction?: string | null }>(
  *  Consomme EXACTEMENT un `rng()`, quel que soit le contenu des paniers : le
  *  nombre d'appels doit être identique chez les deux clients, sinon leurs flux
  *  aléatoires se décalent pour tout le reste de la partie. */
-function tirageUniquePondere<T extends { faction?: string | null }>(
+function tirageUniquePondere<T extends { alliance?: string | null }>(
   candidats: T[],
   buckets: { propre: Set<string>; neutre: Set<string> },
 ): T | undefined {
@@ -16334,8 +16334,8 @@ function tirageUniquePondere<T extends { faction?: string | null }>(
 /** Invocation X : invoque une créature aléatoire de coût EXACTEMENT X issue de
  *  la « collection » du joueur — toutes les communes + les éditions limitées
  *  qu'il possède réellement (ownedLimitedCardIds, même définition que Renfort
- *  Royal : carte datée hors set) — restreinte aux factions du même alignement
- *  que la carte source (repli : factions du deck + Mercenaires, comme
+ *  Royal : carte datée hors set) — restreinte aux alliances du même alignement
+ *  que la carte source (repli : alliances du deck + Mercenaires, comme
  *  Sélection) et aux cartes légales dans le format du match. Tirage via le RNG
  *  seedé partagé : la résolution a lieu dans applyAction, donc les deux clients
  *  tirent la même carte. La créature arrive avec le mal d'invocation et SANS
@@ -16344,7 +16344,7 @@ function tirageUniquePondere<T extends { faction?: string | null }>(
 /** Invocations multiples : liste des coûts portée par la carte (keyword_instances
  *  côté créature, spell_keywords côté sort) — lue via le modèle unifié pour ne
  *  pas dupliquer les deux chemins. Vide si la capacité n'est pas sur la carte. */
-function invocationSetupOf(card: Card, costBonus = 0): { costs: number[]; race?: string; faction?: string } {
+function invocationSetupOf(card: Card, costBonus = 0): { costs: number[]; race?: string; alliance?: string } {
   const cap = getCapabilities(card).find((c) => c.abilityId === "invocations_multiples");
   return {
     // `costs` est le SEUL X de sort qui ne transite pas par
@@ -16356,7 +16356,7 @@ function invocationSetupOf(card: Card, costBonus = 0): { costs: number[]; race?:
       .filter((n) => typeof n === "number" && n > 0)
       .map((n) => n + costBonus),
     race: cap?.race || undefined,
-    faction: cap?.faction || undefined,
+    alliance: cap?.alliance || undefined,
   };
 }
 
@@ -16364,7 +16364,7 @@ function invocationSetupOf(card: Card, costBonus = 0): { costs: number[]; race?:
  *  à la création dans la forge), les ajoute au deck du contrôleur puis
  *  REMÉLANGE tout le deck (shuffleArray semé — les deux clients tirent le même
  *  ordre). Les cartes liées sont résolues par id dans les pools du match
- *  (factionCardPool + allSpellsPool, complétés au chargement du match par les
+ *  (allianceCardPool + allSpellsPool, complétés au chargement du match par les
  *  cartes liées hors pool — cf. page du match) ; un id introuvable est sauté
  *  avec un warn, sans bloquer les autres. La garde « une seule fois »
  *  (compagnonsFired) appartient aux APPELANTS : côté sort il n'y a pas
@@ -16372,7 +16372,7 @@ function invocationSetupOf(card: Card, costBonus = 0): { costs: number[]; race?:
 function resolveCompagnons(
   owner: PlayerState,
   sourceCard: Card,
-  factionPool: Card[] | undefined,
+  alliancePool: Card[] | undefined,
   spellsPool: Card[] | undefined,
 ): void {
   const cap = getCapabilities(sourceCard).find((c) => c.abilityId === "compagnons");
@@ -16383,7 +16383,7 @@ function resolveCompagnons(
     );
     return;
   }
-  const byId = viviersParId(factionPool, spellsPool);
+  const byId = viviersParId(alliancePool, spellsPool);
   const added: CardInstance[] = [];
   for (const id of ids) {
     const def = byId.get(id);
@@ -16444,7 +16444,7 @@ function resolveMultipleInvocations(
   // dans les `costs[]` de sa propre carte.
   costBonus = 0,
 ): void {
-  const { costs, race, faction } = invocationSetupOf(sourceCard, costBonus);
+  const { costs, race, alliance } = invocationSetupOf(sourceCard, costBonus);
   if (costs.length === 0) {
     console.warn(
       `[engine] Invocations multiples : aucun coût configuré pour « ${sourceCard.name} » — vérifiez l'onglet Capacités.`,
@@ -16453,7 +16453,7 @@ function resolveMultipleInvocations(
   }
   for (const cost of costs) {
     if (!placeLibreUnite(owner)) break;
-    resolveInvocationSummon(owner, sourceCard, cost, pool, formatCode, { race, faction });
+    resolveInvocationSummon(owner, sourceCard, cost, pool, formatCode, { race, alliance });
   }
 }
 
@@ -16466,7 +16466,7 @@ function resolveInvocationSummon(
   // Restriction explicite du pool (Invocations multiples, Invocation composée).
   // Renseignée, elle REMPLACE le filtre d'alignement : « race Loups » doit
   // pouvoir piocher hors de l'alignement de la carte source. Vide ⇒ comportement
-  // historique d'Invocation X (factions du même alignement).
+  // historique d'Invocation X (alliances du même alignement).
   restrict?: ComposedPoolFilter,
   // Invocation composée « X au hasard » : X devient un PLAFOND (coût 1 à X)
   // au lieu d'un coût exact, et le hasard porte sur la créature tirée.
@@ -16479,9 +16479,9 @@ function resolveInvocationSummon(
   // X absent / ≤ 0 ⇒ n'importe quel coût (chaque carte à chances égales).
   const libre = coutLibre(x);
   const plancher = plancherAleatoire(minX, x);
-  const restricted = !!(restrict?.race || restrict?.faction || restrict?.clan || restrict?.keywordId);
-  const buckets = selectionFactionBuckets(sourceCard, owner);
-  const allowedFactions = new Set([...buckets.propre, ...buckets.neutre]);
+  const restricted = !!(restrict?.race || restrict?.alliance || restrict?.clan || restrict?.keywordId);
+  const buckets = selectionAllianceBuckets(sourceCard, owner);
+  const allowedAlliances = new Set([...buckets.propre, ...buckets.neutre]);
   const legal = formatCode ? getFormatFilterByCode(formatCode) : null;
   const ownedLimited = new Set(owner.ownedLimitedCardIds ?? []);
   const candidates = pool.filter(c =>
@@ -16491,7 +16491,7 @@ function resolveInvocationSummon(
       // matchesPoolFilter : même prédicat que les Sélections composées, donc
       // clan et « mot-clé porté » deviennent utilisables ici aussi.
       ? matchesPoolFilter(c, restrict)
-      : (!!c.faction && allowedFactions.has(c.faction)))
+      : (!!c.alliance && allowedAlliances.has(c.alliance)))
     && ((c.rarity ?? "Commune") === "Commune"
       || (c.card_year != null && c.set_id == null && ownedLimited.has(c.id)))
     && (!legal || legal(c)),
@@ -16538,11 +16538,11 @@ function mettreEnJeuInvoquee(owner: PlayerState, card: Card): void {
 function resolveDesignatedSummon(
   owner: PlayerState,
   cardId: number,
-  factionPool: Card[] | undefined,
+  alliancePool: Card[] | undefined,
   spellsPool: Card[] | undefined,
   sourceName: string,
 ): void {
-  const def = viviersParId(factionPool, spellsPool).get(cardId);
+  const def = viviersParId(alliancePool, spellsPool).get(cardId);
   if (!def) {
     console.warn(`[engine] Invocation désignée : carte id=${cardId} introuvable dans les pools du match pour « ${sourceName} » — no-op.`);
     return;
@@ -16571,7 +16571,7 @@ function resolveDesignatedSummon(
 function resolveTuteur(
   owner: PlayerState,
   cardIds: number[],
-  factionPool: Card[] | undefined,
+  alliancePool: Card[] | undefined,
   spellsPool: Card[] | undefined,
   sourceName: string,
 ): void {
@@ -16579,7 +16579,7 @@ function resolveTuteur(
     console.warn(`[engine] Tuteur : aucune carte désignée sur « ${sourceName} » — no-op.`);
     return;
   }
-  const byId = viviersParId(factionPool, spellsPool);
+  const byId = viviersParId(alliancePool, spellsPool);
   // Dans l'ORDRE d'auteur, une instance NEUVE par entrée (deux fois le même id
   // = deux exemplaires) ; on s'arrête à la main pleine, les suivantes sont
   // perdues comme une pioche sur main pleine.
@@ -16600,19 +16600,19 @@ function resolveTuteur(
 function resolveTuteurLie(
   owner: PlayerState,
   sourceCard: Card,
-  factionPool: Card[] | undefined,
+  alliancePool: Card[] | undefined,
   spellsPool: Card[] | undefined,
 ): void {
   const cap = getCapabilities(sourceCard).find((c) => c.abilityId === "tuteur");
   const ids = (cap?.linkedCardIds ?? []).filter((n) => typeof n === "number" && n > 0);
-  resolveTuteur(owner, ids, factionPool, spellsPool, sourceCard.name);
+  resolveTuteur(owner, ids, alliancePool, spellsPool, sourceCard.name);
 }
 
 /** Déchainement X/Y : lance X sorts aléatoires de coût EXACTEMENT Y issus de
  *  la « collection » du joueur — mêmes règles de pool qu'Invocation X (toutes
- *  les communes + les éditions limitées possédées, factions du même alignement
+ *  les communes + les éditions limitées possédées, alliances du même alignement
  *  que la carte source, cartes légales dans le format du match) mais sur
- *  `allSpellsPool` (sorts, toutes factions — le pool de Concentration /
+ *  `allSpellsPool` (sorts, toutes alliances — le pool de Concentration /
  *  Sélection magique). Chaque sort est lancé avec des cibles aléatoires via la
  *  machinerie de Relancer X (castSpellWithRandomTargets) ; tirages AVEC remise
  *  via le RNG semé partagé → déterministe sur les deux clients. Les sorts
@@ -16635,14 +16635,14 @@ function resolveDechainement(
   if (!pool || pool.length === 0 || x <= 0) return;
   // Y absent / ≤ 0 ⇒ actions de n'importe quel coût (un coût tiré par action).
   const libre = coutLibre(y);
-  const buckets = selectionFactionBuckets(sourceCard, player);
-  const allowedFactions = new Set([...buckets.propre, ...buckets.neutre]);
+  const buckets = selectionAllianceBuckets(sourceCard, player);
+  const allowedAlliances = new Set([...buckets.propre, ...buckets.neutre]);
   const legal = state.formatCode ? getFormatFilterByCode(state.formatCode) : null;
   const ownedLimited = new Set(player.ownedLimitedCardIds ?? []);
   const candidates = pool.filter(c =>
     c.card_type === "spell"
     && (libre || (randomY ? (c.mana_cost >= 1 && c.mana_cost <= y) : c.mana_cost === y))
-    && !!c.faction && allowedFactions.has(c.faction)
+    && !!c.alliance && allowedAlliances.has(c.alliance)
     && ((c.rarity ?? "Commune") === "Commune"
       || (c.card_year != null && c.set_id == null && ownedLimited.has(c.id)))
     && (!legal || legal(c))
@@ -16662,7 +16662,7 @@ function resolveDechainement(
   }
 }
 
-/** Filtre de pool d'une Sélection COMPOSÉE (race / faction / clan / type de
+/** Filtre de pool d'une Sélection COMPOSÉE (race / alliance / clan / type de
  *  carte / mot-clé porté). Cumulatif avec les règles de base (rareté, coût, alignement) : un
  *  champ absent ne filtre rien, un champ présent restreint. Le mot-clé est lu
  *  via le modèle unifié, donc une ability portée par `keyword_instances` ou
@@ -16670,7 +16670,7 @@ function resolveDechainement(
 function matchesPoolFilter(card: Card, filter?: ComposedPoolFilter): boolean {
   if (!filter) return true;
   if (filter.race && !hasRace(card, filter.race)) return false;
-  if (filter.faction && card.faction !== filter.faction) return false;
+  if (filter.alliance && card.alliance !== filter.alliance) return false;
   if (filter.clan && card.clan !== filter.clan) return false;
   if (filter.cardType && card.card_type !== filter.cardType) return false;
   if (filter.minCost && card.mana_cost < filter.minCost) return false;
@@ -16749,62 +16749,62 @@ function offreSelection(
   return retenus;
 }
 
-/** Sous-viviers de découverte d'un joueur : Communes de sa faction de
+/** Sous-viviers de découverte d'un joueur : Communes de son alliance de
  *  référence (objets exclus), celles de son clan et celles des AUTRES clans.
- *  Clan trop maigre : il se complète par les cartes sans clan de la faction. */
+ *  Clan trop maigre : il se complète par les cartes sans clan de l'alliance. */
 type ViviersDecouverte = {
   duClan: Card[];
   autreClan: Card[];
-  /** Variante 2 seulement : Communes des AUTRES factions, en deux paniers. Deck
+  /** Variante 2 seulement : Communes des AUTRES alliances, en deux paniers. Deck
    *  neutre : tout est dans `neutre`, `memeAlignement` reste vide. */
-  autreFaction?: { memeAlignement: Card[]; neutre: Card[] };
+  autreAlliance?: { memeAlignement: Card[]; neutre: Card[] };
 };
 
 function viviersDecouverte(state: GameState, player: PlayerState): ViviersDecouverte | null {
   const id = player.identite;
-  const pool = state.factionCardPool;
+  const pool = state.allianceCardPool;
   if (!id || !pool?.length) return null;
-  const communes = pool.filter(c => c.rarity === "Commune" && c.faction === id.faction && c.card_type !== "item");
+  const communes = pool.filter(c => c.rarity === "Commune" && c.alliance === id.alliance && c.card_type !== "item");
   let duClan = id.clan ? communes.filter(c => c.clan === id.clan) : communes;
   if (duClan.length < 2) duClan = communes.filter(c => !id.clan || c.clan === id.clan || !c.clan);
   const autreClan = id.clan ? communes.filter(c => c.clan && c.clan !== id.clan) : [];
   if (state.regles?.decouverteVariante !== 2) return { duClan, autreClan };
 
-  // VARIANTE 2 — autres factions : même alignement que le deck, ou neutres
-  // (deck neutre : autres neutres seulement). Jamais de Mercenaires (faction
-  // « spéciale »), jamais la faction du deck. Le pool du match contient déjà
-  // ces factions (cf. selectionFactions, page de match).
-  const alignementDeck = FACTIONS[id.faction]?.alignment;
+  // VARIANTE 2 — autres alliances : même alignement que le deck, ou neutres
+  // (deck neutre : autres neutres seulement). Jamais de Mercenaires (alliance
+  // « spéciale »), jamais l'alliance du deck. Le pool du match contient déjà
+  // ces alliances (cf. selectionAlliances, page de match).
+  const alignementDeck = ALLIANCES[id.alliance]?.alignment;
   const memeAlignement: Card[] = [];
   const neutre: Card[] = [];
   for (const c of pool) {
-    if (c.rarity !== "Commune" || c.card_type === "item" || !c.faction || c.faction === id.faction) continue;
-    const al = FACTIONS[c.faction]?.alignment;
+    if (c.rarity !== "Commune" || c.card_type === "item" || !c.alliance || c.alliance === id.alliance) continue;
+    const al = ALLIANCES[c.alliance]?.alignment;
     // Universel : proposé à tous, dans le panier neutre.
-    if (al === "neutre" || c.faction === FACTION_UNIVERSELLE) neutre.push(c);
+    if (al === "neutre" || c.alliance === ALLIANCE_UNIVERSELLE) neutre.push(c);
     else if (al && al !== "spéciale" && al === alignementDeck) memeAlignement.push(c);
   }
-  return { duClan, autreClan, autreFaction: { memeAlignement, neutre } };
+  return { duClan, autreClan, autreAlliance: { memeAlignement, neutre } };
 }
 
 /** Le coût C tient-il pour ces viviers ?
  *  Variante 1 : 2 cartes du clan à C, et 1 d'un autre clan à C+1 — sauf
- *  faction sans autre clan, où le clan fournit tout.
+ *  alliance sans autre clan, où le clan fournit tout.
  *  Variante 2 : 1 du clan à C et 1 d'un autre clan à C (sans autre clan : 2 du
- *  clan à C), plus 1 d'une autre faction à C+1 dans l'un des deux paniers —
- *  sauf si aucune autre faction n'est disponible du tout. */
+ *  clan à C), plus 1 d'une autre alliance à C+1 dans l'un des deux paniers —
+ *  sauf si aucune autre alliance n'est disponible du tout. */
 function coutDecouverteValide(v: ViviersDecouverte, c: number): boolean {
   const duClanAC = v.duClan.filter(x => x.mana_cost === c).length;
-  if (!v.autreFaction) {
+  if (!v.autreAlliance) {
     if (duClanAC < 2) return false;
     return v.autreClan.length === 0 || v.autreClan.some(x => x.mana_cost === coutAutreClan(c));
   }
   if (v.autreClan.length > 0) {
     if (duClanAC < 1 || !v.autreClan.some(x => x.mana_cost === c)) return false;
   } else if (duClanAC < 2) return false;
-  const { memeAlignement, neutre } = v.autreFaction;
+  const { memeAlignement, neutre } = v.autreAlliance;
   if (memeAlignement.length === 0 && neutre.length === 0) return true;
-  const cf = coutAutreFaction(c);
+  const cf = coutAutreAlliance(c);
   return memeAlignement.some(x => x.mana_cost === cf) || neutre.some(x => x.mana_cost === cf);
 }
 
@@ -16825,8 +16825,8 @@ export function coutDeDecouverte(state: GameState, player: PlayerState): number 
 }
 
 /** OFFRE DE DÉCOUVERTE (variante, cf. decouverte.ts) : 2 Communes du clan de
- *  référence au coût C, 1 Commune d'un AUTRE clan de la faction au coût C+1
- *  (cf. coutDeDecouverte). Faction sans autre clan : 3 cartes du clan à C.
+ *  référence au coût C, 1 Commune d'un AUTRE clan de l'alliance au coût C+1
+ *  (cf. coutDeDecouverte). Alliance sans autre clan : 3 cartes du clan à C.
  *
  *  Aucun coût ne tient (vivier presque vide) : tirage libre d'avant la refonte,
  *  chaque carte uniformément dans son sous-vivier.
@@ -16857,7 +16857,7 @@ export function offreDecouverte(state: GameState, player: PlayerState): Card[] {
   };
 
   const c = coutDeDecouverte(state, player);
-  if (v.autreFaction) return offreDecouverteVariante2(v, c, pseudoRng, melanger);
+  if (v.autreAlliance) return offreDecouverteVariante2(v, c, pseudoRng, melanger);
   if (c != null) {
     const autre = melanger(autreClan.filter(x => x.mana_cost === coutAutreClan(c))).slice(0, 1);
     const clan = melanger(duClan.filter(x => x.mana_cost === c)).slice(0, SELECTION_OFFER_COUNT - autre.length);
@@ -16870,11 +16870,11 @@ export function offreDecouverte(state: GameState, player: PlayerState): Card[] {
 }
 
 /** OFFRE DE DÉCOUVERTE — VARIANTE 2 (cf. decouverte.ts), dans l'ordre
- *  [clan, autre clan de la faction, autre faction] :
+ *  [clan, autre clan de l'alliance, autre alliance] :
  *    • 1 Commune du clan au coût C ;
- *    • 1 Commune d'un AUTRE clan de la faction au coût C (faction sans autre
+ *    • 1 Commune d'un AUTRE clan de l'alliance au coût C (alliance sans autre
  *      clan : une 2e carte du clan) ;
- *    • 1 Commune d'une AUTRE faction au coût C+1 : panier « même alignement »
+ *    • 1 Commune d'une AUTRE alliance au coût C+1 : panier « même alignement »
  *      ou « neutre » tiré à pile ou face (l'autre si celui-ci est vide).
  *  Aucun coût ne tient (`c` null) : tirage libre dans chaque sous-vivier.
  *  Même germe semé que la variante 1 : la RNG partagée n'est pas consommée. */
@@ -16884,7 +16884,7 @@ function offreDecouverteVariante2(
   pseudoRng: () => number,
   melanger: (arr: Card[]) => Card[],
 ): Card[] {
-  const paniers = v.autreFaction!;
+  const paniers = v.autreAlliance!;
   const auCout = (arr: Card[], cout: number | null) => cout == null ? arr : arr.filter(x => x.mana_cost === cout);
   const tirer = (arr: Card[], cout: number | null, n: number): Card[] => {
     if (n <= 0) return [];
@@ -16895,17 +16895,17 @@ function offreDecouverteVariante2(
 
   // Case 3 : le panier d'abord, puis la carte. Pile ou face seulement si les
   // deux paniers ont une carte au coût visé — sinon l'autre, sans tirage.
-  const coutAutre = c == null ? null : coutAutreFaction(c);
+  const coutAutre = c == null ? null : coutAutreAlliance(c);
   const meme = auCout(paniers.memeAlignement, coutAutre);
   const neutre = auCout(paniers.neutre, coutAutre);
   const panier = meme.length > 0 && neutre.length > 0
     ? (pseudoRng() < 0.5 ? paniers.memeAlignement : paniers.neutre)
     : (meme.length > 0 ? paniers.memeAlignement : paniers.neutre);
-  const autreFaction = tirer(panier, coutAutre, 1);
+  const autreAlliance = tirer(panier, coutAutre, 1);
 
-  const faction = v.autreClan.length > 0 ? tirer(v.autreClan, c, 1) : [];
-  const clan = tirer(v.duClan, c, SELECTION_OFFER_COUNT - faction.length - autreFaction.length);
-  return [...clan, ...faction, ...autreFaction];
+  const alliance = v.autreClan.length > 0 ? tirer(v.autreClan, c, 1) : [];
+  const clan = tirer(v.duClan, c, SELECTION_OFFER_COUNT - alliance.length - autreAlliance.length);
+  return [...clan, ...alliance, ...autreAlliance];
 }
 
 /** Dépose la découverte du joueur actif dans le puits. Faux si l'offre est vide
@@ -16926,21 +16926,21 @@ function poserDecouverte(state: GameState, player: PlayerState): boolean {
 /** Poids d'une carte NON commune dans le tirage de la Sélection Royale. */
 export const POIDS_ROYAL_NON_COMMUNE = 3;
 
-/** Sélection Royale : jusqu'à 3 cartes de la FACTION de la source, parmi
+/** Sélection Royale : jusqu'à 3 cartes de la ALLIANCE de la source, parmi
  *  celles que le joueur possède — toutes les Communes, plus ses éditions
  *  limitées (même définition que Déchainement et Invocation). Chaque carte non
  *  commune a 3 fois plus de chances de sortir qu'une Commune (arbitrage de
  *  l'auteur, 2026-12-26 ; auparavant : limitées possédées seules, à partir de
  *  30, sinon une Sélection ordinaire).
  *
- *  Faction : celle du filtre de pool s'il en impose une, sinon celle de la
- *  source. Source sans faction (rien à quoi rattacher l'offre) : Sélection
+ *  Alliance : celle du filtre de pool s'il en impose une, sinon celle de la
+ *  source. Source sans alliance (rien à quoi rattacher l'offre) : Sélection
  *  ordinaire. Coût : exactement X, ou tiré entre A et X avec « ? », comme les
  *  autres Sélections. */
 export function getRenfortRoyalCards(
   state: GameState,
   maxManaCost: number,
-  source?: { faction?: string | null; card_alignment?: string | null } | null,
+  source?: { alliance?: string | null; card_alignment?: string | null } | null,
   filter?: ComposedPoolFilter,
   // Identifiant de la source : distingue deux exemplaires de la MÊME carte
   // résolus au même instant (cf. saltDeSource).
@@ -16949,10 +16949,10 @@ export function getRenfortRoyalCards(
   randomX = false,
   minX = 1,
 ): Card[] {
-  const pool = state.factionCardPool;
+  const pool = state.allianceCardPool;
   if (!pool || pool.length === 0) return [];
-  const faction = filter?.faction ?? source?.faction ?? null;
-  if (!faction) return getSelectionCards(state, maxManaCost, source, filter, randomX, seedSalt, minX);
+  const alliance = filter?.alliance ?? source?.alliance ?? null;
+  if (!alliance) return getSelectionCards(state, maxManaCost, source, filter, randomX, seedSalt, minX);
   const player = state.players[state.currentPlayerIndex];
   const possedees = new Set(player.ownedLimitedCardIds ?? []);
   const commune = (c: Card) => (c.rarity ?? "Commune") === "Commune";
@@ -16960,7 +16960,7 @@ export function getRenfortRoyalCards(
   const plafond = Math.max(1, maxManaCost);
   const plancher = plancherAleatoire(minX, plafond);
   const candidats = pool
-    .filter(c => c.faction === faction
+    .filter(c => c.alliance === alliance
       && (commune(c) || (c.card_year != null && c.set_id == null && possedees.has(c.id)))
       && (libre || (randomX ? c.mana_cost >= plancher && c.mana_cost <= plafond : c.mana_cost === maxManaCost))
       && matchesPoolFilter(c, filter))
@@ -16989,9 +16989,9 @@ export function getRenfortRoyalCards(
 
 /** Sélection : propose jusqu'à 3 cartes communes partageant l'alignement de
  *  la carte source (bon/neutre/maléfique) — pool élargi à toutes les
- *  factions du même alignement pour augmenter la variété. Si `source` n'est
+ *  alliances du même alignement pour augmenter la variété. Si `source` n'est
  *  pas fourni ou son alignement est indéterminable, on retombe sur les
- *  factions présentes dans le deck du joueur (comportement historique).
+ *  alliances présentes dans le deck du joueur (comportement historique).
  *  X agit comme un plafond sur le coût en mana (mana_cost ≤ X) ; si X ≤ 0,
  *  aucun filtre mana. Le tirage est déterministe (seed basé sur l'état
  *  visible) pour que les deux clients voient la même proposition.
@@ -16999,7 +16999,7 @@ export function getRenfortRoyalCards(
 export function getSelectionCards(
   state: GameState,
   maxManaCost: number,
-  source?: { faction?: string | null; card_alignment?: string | null } | null,
+  source?: { alliance?: string | null; card_alignment?: string | null } | null,
   filter?: ComposedPoolFilter,
   // « ? » : chaque carte tire son propre coût entre 1 et X (cf. offreSelection).
   // Absent ⇒ coût EXACTEMENT X — la règle commune depuis qu'Épargne et les
@@ -17011,15 +17011,15 @@ export function getSelectionCards(
   // Plancher A du « ? » (coûts tirés entre A et X).
   minX = 1,
 ): Card[] {
-  const pool = state.factionCardPool;
+  const pool = state.allianceCardPool;
   if (!pool || pool.length === 0) return [];
 
   const player = state.players[state.currentPlayerIndex];
-  const buckets = selectionFactionBuckets(source ?? null, player);
-  const allowedFactions = new Set([...buckets.propre, ...buckets.neutre]);
+  const buckets = selectionAllianceBuckets(source ?? null, player);
+  const allowedAlliances = new Set([...buckets.propre, ...buckets.neutre]);
   const filtered = pool.filter(c =>
-    c.faction
-    && allowedFactions.has(c.faction)
+    c.alliance
+    && allowedAlliances.has(c.alliance)
     && c.rarity === "Commune"
     && matchesPoolFilter(c, filter),
   );
@@ -17048,7 +17048,7 @@ export function getSelectionCards(
 }
 
 /** FAVEUR X : UNE carte commune, tirée au hasard, de l'alignement de la source
- *  (ou neutre). Même vivier exactement que Sélection X — `selectionFactionBuckets`
+ *  (ou neutre). Même vivier exactement que Sélection X — `selectionAllianceBuckets`
  *  puis rareté Commune et `matchesPoolFilter` — et le même régime de coût :
  *  X EXACT par défaut, « 1 à X » quand `randomX` est levé.
  *
@@ -17072,7 +17072,7 @@ export function getSelectionCards(
 export function getFaveurCard(
   state: GameState,
   x: number,
-  source?: { faction?: string | null; card_alignment?: string | null } | null,
+  source?: { alliance?: string | null; card_alignment?: string | null } | null,
   filter?: ComposedPoolFilter,
   // « ? » : le coût est tiré entre 1 et X au lieu de valoir exactement X.
   randomX = false,
@@ -17082,15 +17082,15 @@ export function getFaveurCard(
   // Plancher A du « ? » (coût tiré entre A et X).
   minX = 1,
 ): Card | null {
-  const pool = state.factionCardPool;
+  const pool = state.allianceCardPool;
   if (!pool || pool.length === 0) return null;
 
   const player = state.players[state.currentPlayerIndex];
-  const buckets = selectionFactionBuckets(source ?? null, player);
-  const allowedFactions = new Set([...buckets.propre, ...buckets.neutre]);
+  const buckets = selectionAllianceBuckets(source ?? null, player);
+  const allowedAlliances = new Set([...buckets.propre, ...buckets.neutre]);
   const vivier = pool.filter(c =>
-    c.faction
-    && allowedFactions.has(c.faction)
+    c.alliance
+    && allowedAlliances.has(c.alliance)
     && c.rarity === "Commune"
     && matchesPoolFilter(c, filter),
   );
@@ -17122,12 +17122,12 @@ export function getFaveurCard(
 }
 
 /** Alignement PROPRE d'une carte : son `card_alignment` s'il en déclare un,
- *  sinon celui de sa faction. Un objet peut être « neutre » tout en appartenant
- *  à une faction tranchée — c'est le cas des objets de la faction Elfes. */
-function alignementDeLaCarte(c: { faction?: string | null; card_alignment?: string | null }): string | null {
+ *  sinon celui de son alliance. Un objet peut être « neutre » tout en appartenant
+ *  à une alliance tranchée — c'est le cas des objets de l'alliance Elfes. */
+function alignementDeLaCarte(c: { alliance?: string | null; card_alignment?: string | null }): string | null {
   // Universel : sans alignement, donc compatible avec tous — lu comme neutre
   // par les viviers d'objets (Trésor, Forge, Invocation d'objet).
-  if (c.faction === FACTION_UNIVERSELLE) return "neutre";
+  if (c.alliance === ALLIANCE_UNIVERSELLE) return "neutre";
   if (c.card_alignment && c.card_alignment !== "spéciale") return c.card_alignment;
   return getEffectiveAlignment(c);
 }
@@ -17135,25 +17135,25 @@ function alignementDeLaCarte(c: { faction?: string | null; card_alignment?: stri
 /** TRÉSOR X : 3 OBJETS communs de l'alignement de la source + objets neutres.
  *
  *  Vivier distinct de la Sélection parce que l'alignement s'y lit sur l'OBJET
- *  lui-même et non sur sa faction (cf. alignementDeLaCarte) : trier par faction
- *  rangeait les objets neutres de la faction Elfes dans le camp « bon », et une
+ *  lui-même et non sur son alliance (cf. alignementDeLaCarte) : trier par alliance
+ *  rangeait les objets neutres de l'alliance Elfes dans le camp « bon », et une
  *  carte maléfique n'en trouvait jamais aucun.
  *
- *  Toutes les factions sont éligibles — seul l'alignement compte. Le reste suit
+ *  Toutes les alliances sont éligibles — seul l'alignement compte. Le reste suit
  *  la Sélection : rareté Commune, filtre de pool composé (le type « objet » est
  *  imposé PAR-DESSUS, il ne s'élargit pas), coût exact / « ? » / plancher A,
  *  au plus un neutre sur trois quand l'alignement propre a de quoi remplir.
- *  Source sans alignement (héros neutre sans faction…) : tous les objets. */
+ *  Source sans alignement (héros neutre sans alliance…) : tous les objets. */
 export function getTresorCards(
   state: GameState,
   maxManaCost: number,
-  source?: { faction?: string | null; card_alignment?: string | null } | null,
+  source?: { alliance?: string | null; card_alignment?: string | null } | null,
   filter?: ComposedPoolFilter,
   randomX = false,
   seedSalt?: string,
   minX = 1,
 ): Card[] {
-  const pool = state.factionCardPool;
+  const pool = state.allianceCardPool;
   if (!pool || pool.length === 0) return [];
   const player = state.players[state.currentPlayerIndex];
   const aligne = source ? alignementDeLaCarte(source) : null;
@@ -17196,13 +17196,13 @@ export function getTresorCards(
  *  l'alignement de la carte source (bon/neutre/maléfique). Le pool est lu
  *  dans state.allSpellsPool (chargé une fois au démarrage du match). Si la
  *  source ou son alignement est indéterminable, on retombe sur les
- *  factions du deck + Mercenaires. X agit comme un plafond sur le coût en
+ *  alliances du deck + Mercenaires. X agit comme un plafond sur le coût en
  *  mana (mana_cost ≤ X) ; si X ≤ 0, aucun filtre mana. Le shuffle est
  *  déterministe (entropy +1999 pour différencier des autres tirages). */
 export function getMagicalSelectionCards(
   state: GameState,
   maxManaCost: number,
-  source?: { faction?: string | null; card_alignment?: string | null } | null,
+  source?: { alliance?: string | null; card_alignment?: string | null } | null,
   filter?: ComposedPoolFilter,
   // Identifiant de la source : distingue deux exemplaires de la MÊME carte
   // résolus au même instant (cf. saltDeSource).
@@ -17215,12 +17215,12 @@ export function getMagicalSelectionCards(
   if (!pool || pool.length === 0) return [];
 
   const player = state.players[state.currentPlayerIndex];
-  const buckets = selectionFactionBuckets(source ?? null, player);
-  const allowedFactions = new Set([...buckets.propre, ...buckets.neutre]);
+  const buckets = selectionAllianceBuckets(source ?? null, player);
+  const allowedAlliances = new Set([...buckets.propre, ...buckets.neutre]);
   const filtered = pool.filter(c =>
     c.card_type === "spell"
-    && c.faction
-    && allowedFactions.has(c.faction)
+    && c.alliance
+    && allowedAlliances.has(c.alliance)
     && c.rarity === "Commune"
     && matchesPoolFilter(c, filter),
   );
@@ -17266,7 +17266,7 @@ export function selectionCardsForKeyword(
   id: import("./types").SelectionFamilyId,
   state: GameState,
   maxManaCost: number,
-  source?: { faction?: string | null; card_alignment?: string | null } | null,
+  source?: { alliance?: string | null; card_alignment?: string | null } | null,
   filter?: ComposedPoolFilter,
   seedSalt?: string,
   // « ? » : un coût tiré PAR CARTE, entre 1 et X. Le drapeau descend jusqu'aux
@@ -17331,7 +17331,7 @@ function restreindreCreneauCompose(
   if (!t) return base;
   const memb = t.membership;
   const restreint = t.maxCost != null || visesObjets(t.entity) || !!t.keywordId
-    || !!(memb && (memb.faction?.length || memb.race?.length || memb.clan?.length));
+    || !!(memb && (memb.alliance?.length || memb.race?.length || memb.clan?.length));
   if (!restreint) return base;
   const player = state.players[state.currentPlayerIndex];
   const opponent = state.players[state.currentPlayerIndex === 0 ? 1 : 0];

@@ -1,9 +1,9 @@
-// Races « Pégases » et « Sphinx », ajoutées aux **Guerrières du Vent** (faction
+// Races « Pégases » et « Sphinx », ajoutées aux **Guerrières du Vent** (alliance
 // d'id `Humains`, « Les Royaumes Libres ») le 2026-09-20 — le bestiaire du mythe
 // grec pour l'ancien clan des Amazones.
 //
 // Deux faits verrouillés ici :
-//   1. le groupe de clans transversal de la faction a dû être SCINDÉ (une entrée
+//   1. le groupe de clans transversal de l'alliance a dû être SCINDÉ (une entrée
 //      par race) : avec `appliesTo: "all"`, déclarer ces deux races les aurait
 //      ouvertes aux quatre clans en silence. Humains, Griffons et Faucons
 //      gardent EXACTEMENT ce qu'ils avaient ;
@@ -12,21 +12,21 @@
 //      c'est la table de pouvoirs qui les distingue.
 import { describe, expect, it } from "vitest";
 import {
-  FACTIONS,
+  ALLIANCES,
   KEYWORDS,
   getAllClanNames,
   getClanNamesForRace,
-  getFactionForRace,
+  getAllianceForRace,
   getRacesForClan,
 } from "@/lib/card-engine/constants";
 import { generateCardStats } from "@/lib/card-engine/generator";
 import { RACE_FORMS_FR } from "@/lib/card-engine/race-forms";
-import { validateRace } from "./faction-clan";
+import { validateRace } from "./alliance-clan";
 
 const CLAN = "Les Guerrières du Vent";
 const NOUVELLES = ["Pégases", "Sphinx"] as const;
 
-const def = () => FACTIONS["Humains"];
+const def = () => ALLIANCES["Humains"];
 const clan = () => def().clanProfiles?.[CLAN] ?? {};
 const profil = (race: string) => def().raceProfiles?.[race] ?? {};
 const pouvoirs = (race: string) => Object.keys(profil(race).likelyKeywords ?? {});
@@ -34,7 +34,7 @@ const pouvoirs = (race: string) => Object.keys(profil(race).likelyKeywords ?? {}
 describe("rattachement", () => {
   it.each(NOUVELLES)("%s appartient aux Royaumes Libres, sans ambiguïté", (race) => {
     expect(def().races).toContain(race);
-    expect(getFactionForRace(race)).toBe("Humains");
+    expect(getAllianceForRace(race)).toBe("Humains");
   });
 
   it.each(NOUVELLES)("%s n'ouvre QUE Les Guerrières du Vent", (race) => {
@@ -115,9 +115,9 @@ describe("tables de pouvoirs", () => {
   });
 
   it.each(NOUVELLES)("%s dépasse l'ombrelle de faction là où il la recoupe", (race) => {
-    const faction = def().likelyKeywords;
+    const alliance = def().likelyKeywords;
     for (const [kw, poids] of Object.entries(profil(race).likelyKeywords ?? {})) {
-      if (faction[kw] !== undefined) expect(poids, kw).toBeGreaterThan(faction[kw]);
+      if (alliance[kw] !== undefined) expect(poids, kw).toBeGreaterThan(alliance[kw]);
     }
   });
 

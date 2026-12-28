@@ -1,13 +1,13 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { getFactionDisplayName, getRarityLabel } from "@/lib/card-engine/constants";
+import { getAllianceDisplayName, getRarityLabel } from "@/lib/card-engine/constants";
 
 interface CardRow {
   id: number;
   name: string;
   rarity: string;
-  faction: string;
+  alliance: string;
   card_type: string;
   mana_cost: number;
   image_url: string | null;
@@ -184,7 +184,7 @@ export default function ShowcaseManager({ cards }: ShowcaseManagerProps) {
                   >
                     {getRarityLabel(sc.card.rarity)}
                   </span>
-                  <span style={{ marginLeft: 6, fontSize: 11, color: "#999" }}>{getFactionDisplayName(sc.card.faction)}</span>
+                  <span style={{ marginLeft: 6, fontSize: 11, color: "#999" }}>{getAllianceDisplayName(sc.card.alliance)}</span>
                 </div>
                 <div style={{ display: "flex", gap: 4 }}>
                   <button
@@ -279,7 +279,7 @@ export default function ShowcaseManager({ cards }: ShowcaseManagerProps) {
                 >
                   {getRarityLabel(card.rarity)}
                 </span>
-                <span style={{ marginLeft: 6, fontSize: 11, color: "#999" }}>{getFactionDisplayName(card.faction)}</span>
+                <span style={{ marginLeft: 6, fontSize: 11, color: "#999" }}>{getAllianceDisplayName(card.alliance)}</span>
               </div>
               <button
                 onClick={() => handleAdd(card.id)}

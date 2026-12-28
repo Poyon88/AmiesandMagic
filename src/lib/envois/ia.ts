@@ -4,7 +4,7 @@
 // est envoyée, et elle n'exécute rien. Elle rend des conditions ; le serveur
 // les assainit (criteres.ts), les exécute, et l'écran les réaffiche en clair
 // pour que l'admin vérifie ce qui a été compris avant d'envoyer.
-import { FACTIONS } from "@/lib/card-engine/constants";
+import { ALLIANCES } from "@/lib/card-engine/constants";
 import { appelerClaudeJson } from "./claude";
 import { DEFINITIONS, assainirCondition } from "./criteres";
 import { CRITERES, type Condition, type Selection } from "./types";
@@ -46,10 +46,10 @@ export const SCHEMA_SELECTION = {
 export function consignesSelection(): string {
   const catalogue = CRITERES.map((id) => {
     const d = DEFINITIONS[id];
-    const params = [d.periode ? "période" : "", d.bornes ? "min/max" : "", id === "faction_depart" ? "valeur" : ""].filter(Boolean).join(", ");
+    const params = [d.periode ? "période" : "", d.bornes ? "min/max" : "", id === "alliance_depart" ? "valeur" : ""].filter(Boolean).join(", ");
     return `- ${id} : ${d.quantite}${params ? ` [${params}]` : ""}`;
   }).join("\n");
-  const factions = Object.entries(FACTIONS).map(([id, f]) => `"${id}" (${f.displayName})`).join(", ");
+  const alliances = Object.entries(ALLIANCES).map(([id, f]) => `"${id}" (${f.displayName})`).join(", ");
 
   return `Tu aides l'administrateur d'« Armies of Legends », un jeu de cartes en ligne, à choisir les joueurs qui recevront une récompense. Il décrit un groupe de joueurs en une phrase ; tu la traduis en CONDITIONS prises dans le catalogue ci-dessous. Tu ne vois aucune donnée de joueur et tu n'exécutes rien : le serveur applique tes conditions.
 
@@ -60,7 +60,7 @@ Chaque critère mesure une quantité par joueur. Une condition garde les joueurs
 - min et max : -1 = pas de borne. Sans aucune borne, la condition signifie « au moins 1 ». Pour les critères sans [min/max], mets -1 aux deux.
 - depense_euros se compte en euros entiers ; solde_or, solde_essence et or_recu en unités.
 - inverse = true retourne la condition (« ceux qui n'ont PAS… »).
-- valeur : seulement pour faction_depart, un identifiant parmi ${factions}. Sinon "".
+- valeur : seulement pour alliance_depart, un identifiant parmi ${alliances}. Sinon "".
 
 PÉRIODES (seulement pour les critères marqués [période] ; sinon "toujours")
 - toujours : sans limite de temps.

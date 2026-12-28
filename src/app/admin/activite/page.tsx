@@ -39,7 +39,7 @@ export default async function AdminActivitePage() {
       (from, to) =>
         supabase
           .from("profiles")
-          .select("id, role, username_confirmed, starter_faction")
+          .select("id, role, username_confirmed, starter_alliance")
           .order("id")
           .range(from, to),
       { label: "Lecture des profils" },

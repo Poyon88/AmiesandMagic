@@ -12,7 +12,7 @@ const profil = (id: string, o: Partial<ProfilLu> = {}): ProfilLu => ({
   id,
   role: "player",
   username_confirmed: true,
-  starter_faction: "Elfes",
+  starter_alliance: "Elfes",
   ...o,
 });
 const partie = (a: string, b: string, jour: string, status = "finished"): PartieLue => ({
@@ -35,7 +35,7 @@ describe("calculerActivite", () => {
     profil("admin", { role: "admin" }),
     profil("a"),
     profil("b"),
-    profil("c", { starter_faction: null }),
+    profil("c", { starter_alliance: null }),
     profil("d"),
   ];
   const parties = [
@@ -61,7 +61,7 @@ describe("calculerActivite", () => {
 
   it("l'entonnoir est cumulatif et ne remonte jamais", () => {
     expect(r.entonnoir.map((e) => e.n)).toEqual([5, 4, 3, 3, 2, 2, 2]);
-    // « c » a un deck mais pas de faction : il ne réapparaît pas à l'étape deck.
+    // « c » a un deck mais pas d'alliance : il ne réapparaît pas à l'étape deck.
     expect(r.entonnoir.find((e) => e.cle === "deck")?.n).toBe(2);
   });
 

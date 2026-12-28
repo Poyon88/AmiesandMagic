@@ -15,7 +15,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useGameStore } from "@/lib/store/gameStore";
 import { emitImpact } from "@/lib/fx/impactFx";
 import { findInstanceEl, overlayRect, hashRandom, lent } from "@/lib/fx/overlayMotion";
-import { FACTIONS, RARITY_MAP } from "@/lib/card-engine/constants";
+import { ALLIANCES, RARITY_MAP } from "@/lib/card-engine/constants";
 
 /** Identifiant interne de la rareté affichée « Unique ». */
 const RARETE_UNIQUE = "Légendaire";
@@ -61,10 +61,10 @@ interface Entree {
  * LE POIDS D'UNE ENTRÉE EN JEU CROÎT AVEC LA RARETÉ. Jouée une seule fois par
  * instance, qu'elle soit posée depuis la main ou invoquée par un effet.
  *  • TOUTES : poussière chassée au pied de la carte, teintée à la couleur de
- *    sa faction — plus dense à chaque palier de rareté.
+ *    son alliance — plus dense à chaque palier de rareté.
  *  • RARE : une onde bleue au sol et quelques motes.
  *  • UNIQUE : le plateau s'assombrit autour de la carte, un faisceau à la
- *    couleur de sa faction s'abat, deux ondes partent au sol, le plateau
+ *    couleur de son alliance s'abat, deux ondes partent au sol, le plateau
  *    tressaille.
  *  • ÉPIQUE : un trait de lumière mauve et une onde au sol — visible, mais
  *    nettement en dessous de l'Unique.
@@ -99,9 +99,9 @@ export function EntreeUniqueOverlay() {
       const palier = RARITY_MAP[creature.card.rarity ?? ""]?.tier ?? 0;
       const unique = palier >= 4;
       const rare = palier === 2;
-      const faction = creature.card.faction ? FACTIONS[creature.card.faction] : undefined;
-      const teinteFaction = faction ? hexVersRgb(faction.accent) ?? undefined : undefined;
-      const couleur = unique ? faction?.accent ?? OR_UNIQUE : rare ? BLEU_RARE : MAUVE_EPIQUE;
+      const alliance = creature.card.alliance ? ALLIANCES[creature.card.alliance] : undefined;
+      const teinteAlliance = alliance ? hexVersRgb(alliance.accent) ?? undefined : undefined;
+      const couleur = unique ? alliance?.accent ?? OR_UNIQUE : rare ? BLEU_RARE : MAUVE_EPIQUE;
 
       timersRef.current.push(setTimeout(() => {
         const el = findInstanceEl(id);
@@ -121,7 +121,7 @@ export function EntreeUniqueOverlay() {
         timersRef.current.push(setTimeout(() => {
           emitImpact({
             x: entree.x, y: entree.bas, amount: 3 + palier * 2.2, type: "poussiere",
-            dirX: 0, dirY: 0, big: false, teinte: teinteFaction, lenteur: LENTEUR_ENTREE,
+            dirX: 0, dirY: 0, big: false, teinte: teinteAlliance, lenteur: LENTEUR_ENTREE,
           });
         }, palier >= 3 ? lentE(220) : lent(160)));
         if (palier < 2) return;

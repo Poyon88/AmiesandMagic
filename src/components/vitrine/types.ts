@@ -3,7 +3,7 @@
 export interface Affiche {
   id: number;
   name: string;
-  faction: string;
+  alliance: string;
   race: string | null;
   clan: string | null;
   rarity: string;

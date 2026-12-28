@@ -10,7 +10,7 @@ import { mkCard, mkState } from "./test-harness";
 import type { Card } from "./types";
 
 const commune = (id: number, cout: number, over: Partial<Card> = {}) =>
-  mkCard({ id, name: `C${id}`, mana_cost: cout, attack: 1, health: 1, rarity: "Commune", faction: "Mercenaires", ...over });
+  mkCard({ id, name: `C${id}`, mana_cost: cout, attack: 1, health: 1, rarity: "Commune", alliance: "Mercenaires", ...over });
 
 /** 10 cartes à 2, 2 cartes à 8 : une carte à 8 sur six. */
 const vivier = (over: Partial<Card> = {}) => [
@@ -29,8 +29,8 @@ describe("Découverte — repli sur un vivier où aucun coût ne tient", () => {
       const s = mkState();
       s.rngState = 11 + i * 7919;
       s.turnNumber = 3 + (i % 5) * 2;
-      s.factionCardPool = [commune(9700, 2, { faction: "Humains", clan: "Aube" }), commune(9701, 5, { faction: "Humains", clan: "Aube" }), commune(9702, 8, { faction: "Humains", clan: "Aube" })];
-      s.players[0].identite = { faction: "Humains", clan: "Aube" };
+      s.allianceCardPool = [commune(9700, 2, { alliance: "Humains", clan: "Aube" }), commune(9701, 5, { alliance: "Humains", clan: "Aube" }), commune(9702, 8, { alliance: "Humains", clan: "Aube" })];
+      s.players[0].identite = { alliance: "Humains", clan: "Aube" };
       const offre = offreDecouverte(s, s.players[0]);
       expect(offre.length).toBeGreaterThan(0);
       expect(new Set(offre.map(c => c.id)).size).toBe(offre.length);
@@ -45,8 +45,8 @@ describe("Sélection « ? » — chaque carte à chances égales entre A et X", 
       const s = mkState();
       s.rngState = 5 + i * 104729;
       s.players[0].mana = i % 10;
-      s.factionCardPool = vivier();
-      for (const c of getSelectionCards(s, 8, { faction: "Mercenaires" }, undefined, true)) {
+      s.allianceCardPool = vivier();
+      for (const c of getSelectionCards(s, 8, { alliance: "Mercenaires" }, undefined, true)) {
         total++; if (c.mana_cost === 8) hauts++;
       }
     }
@@ -62,8 +62,8 @@ describe("Faveur — chaque carte à chances égales", () => {
       const s = mkState();
       s.rngState = 3 + i * 15485863;
       s.players[0].mana = i % 10;
-      s.factionCardPool = vivier();
-      const c = getFaveurCard(s, 0, { faction: "Mercenaires" });
+      s.allianceCardPool = vivier();
+      const c = getFaveurCard(s, 0, { alliance: "Mercenaires" });
       expect(c).not.toBeNull();
       if (c!.mana_cost === 8) hauts++;
     }

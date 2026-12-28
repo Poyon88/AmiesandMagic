@@ -32,7 +32,7 @@ const heur: Politique = (s, r) => coupsHeuristiques(s, r);
 
 /** N parties du héros contre des clans adverses ; mêmes graines pour un même héros. */
 function mesurer(h: HeroDefinition) {
-  const sien = clans.find((c) => c.faction === h.faction && c.clan === h.clan);
+  const sien = clans.find((c) => c.alliance === h.alliance && c.clan === h.clan);
   if (!sien) return null;
   const autres = clans.filter((c) => c !== sien);
   let v = 0, n = 0, tours = 0;

@@ -25,7 +25,7 @@ import type { Capability, GameAction, GameState, Keyword, SpellKeywordInstance }
 function nuitDeLaChasse(position: number | undefined) {
   return mkInstance(mkCard({
     name: "Nuit de la Chasse", mana_cost: 0, card_type: "spell", attack: null, health: null,
-    faction: "Elfes",
+    alliance: "Elfes",
     keywords: ["raid"] as unknown as Keyword[],
     keyword_instances: [{ id: "raid" as Keyword, grantScope: "all_allies" }],
     capabilities: [
@@ -48,8 +48,8 @@ function nuitDeLaChasse(position: number | undefined) {
 function table(): GameState {
   const s = mkState();
   s.rngState = 7;
-  s.factionCardPool = [
-    mkCard({ name: "Lutin", faction: "Elfes", rarity: "Commune", mana_cost: 1, attack: 1, health: 1 }),
+  s.allianceCardPool = [
+    mkCard({ name: "Lutin", alliance: "Elfes", rarity: "Commune", mana_cost: 1, attack: 1, health: 1 }),
   ];
   s.allSpellsPool = [];
   return s;
@@ -80,7 +80,7 @@ describe("Composé placé AVANT un don", () => {
   it("les alliés DÉJÀ en jeu le reçoivent aussi", () => {
     // Le don ne doit pas se restreindre à l'invoquée en changeant d'ordre.
     const s = table();
-    s.players[0].board.push(mkInstance(mkCard({ name: "Vétéran", mana_cost: 0, attack: 2, health: 2, faction: "Elfes" })));
+    s.players[0].board.push(mkInstance(mkCard({ name: "Vétéran", mana_cost: 0, attack: 2, health: 2, alliance: "Elfes" })));
 
     const next = lancer(s, nuitDeLaChasse(0));
     expect(aRaid(next.players[0].board.find(c => c.card.name === "Vétéran")!)).toBe(true);

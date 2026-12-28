@@ -483,9 +483,9 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
     const clan = identite?.clan;
     const badges: Record<number, string> = {};
     for (const c of selectionCards) {
-      // Variante 2 : la 3e carte vient d'une AUTRE FACTION — badge propre, qui
+      // Variante 2 : la 3e carte vient d'une AUTRE ALLIANCE — badge propre, qui
       // prime sur « Autre clan » (une carte d'ailleurs a forcément un autre clan).
-      if (identite && c.faction && c.faction !== identite.faction) badges[c.id] = t("discovery_other_faction");
+      if (identite && c.alliance && c.alliance !== identite.alliance) badges[c.id] = t("discovery_other_alliance");
       else if (clan && c.clan && c.clan !== clan) badges[c.id] = t("discovery_other_clan");
     }
     return { title: t("discovery_title"), subtitle: t("discovery_subtitle"), badges };
@@ -1225,7 +1225,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
     foi: myPlayer.foi, canSpendFoi, onSpendFoi: handleSpendFoi,
     conquete: myPlayer.conquete, canSpendConquete, onSpendConquete: handleSpendConquete,
     exploration: myPlayer.exploration,
-    machine: myPlayer.machine ?? null, machineFaction: myPlayer.hero.heroDefinition?.faction ?? null,
+    machine: myPlayer.machine ?? null, machineAlliance: myPlayer.hero.heroDefinition?.alliance ?? null,
     canTakeMachine, onTakeMachine: handleTakeMachine,
     contresort: myPlayer.contresort, exclusion: myPlayer.exclusion,
     singleton: myPlayer.singleton === true,
@@ -1237,7 +1237,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
     firedEmblems: emblemFireEvent?.bySide.theirs, fireKey: emblemFireEvent?.timestamp,
     epargne: opponent.epargne, foi: opponent.foi, conquete: opponent.conquete,
     exploration: opponent.exploration,
-    machine: opponent.machine ?? null, machineFaction: opponent.hero.heroDefinition?.faction ?? null,
+    machine: opponent.machine ?? null, machineAlliance: opponent.hero.heroDefinition?.alliance ?? null,
     contresort: opponent.contresort, exclusion: opponent.exclusion,
     singleton: opponent.singletonRevealed ? true : null,
   };
@@ -1692,8 +1692,8 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
         <AmbianceLayer
           largeur={boardWidth}
           hauteur={designH}
-          haut={genreAmbiance(oppHeroDef?.faction, oppHeroDef?.clan)}
-          bas={genreAmbiance(myHeroDef?.faction, myHeroDef?.clan)}
+          haut={genreAmbiance(oppHeroDef?.alliance, oppHeroDef?.clan)}
+          bas={genreAmbiance(myHeroDef?.alliance, myHeroDef?.clan)}
         />
 
         {/* Subtle overlay for readability — kept light (/5) so it doesn't fight

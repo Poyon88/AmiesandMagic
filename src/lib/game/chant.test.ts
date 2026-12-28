@@ -243,13 +243,13 @@ describe("Chant X — Invocations multiples : le coût de CHAQUE invocation", ()
   function pool(): Card[] {
     return [3, 4, 5].flatMap((c) => [
       mkCard({ name: `C${c}`, card_type: "creature", mana_cost: c, attack: 1, health: 1,
-        faction: "Mercenaires", rarity: "Commune" }),
+        alliance: "Mercenaires", rarity: "Commune" }),
     ]);
   }
 
   function pirogues(avecChanteuse: boolean) {
     const s = mkState();
-    s.factionCardPool = pool();
+    s.allianceCardPool = pool();
     if (avecChanteuse) s.players[0].board.push(chanteuse());
     const spell = mkInstance(mkCard({
       name: "Chant des Deux Pirogues", card_type: "spell", attack: null, health: null,
@@ -278,7 +278,7 @@ describe("Chant X — Invocations multiples : le coût de CHAQUE invocation", ()
     // Le même résolveur sert les créatures. Une créature qui entre en jeu
     // pendant un sort Chant ne doit pas voir ses propres coûts majorés.
     const s = mkState();
-    s.factionCardPool = pool();
+    s.allianceCardPool = pool();
     s.players[0].board.push(chanteuse());
     const porteuse = mkInstance(mkCard({
       name: "Porteuse", mana_cost: 2, attack: 1, health: 1,

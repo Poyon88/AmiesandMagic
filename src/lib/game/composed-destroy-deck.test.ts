@@ -16,7 +16,7 @@ import type { Capability, CardInstance, TargetSpec } from "./types";
 function jugement(target: Partial<TargetSpec>): CardInstance {
   return mkInstance(mkCard({
     name: "Jugement", card_type: "spell", attack: null as unknown as number, health: null as unknown as number,
-    mana_cost: 0, faction: "Elfes",
+    mana_cost: 0, alliance: "Elfes",
     capabilities: [{
       uid: "cx_0", trigger: "spell_resolution", effectKind: "immediate", abilityId: "_composed",
       composed: {

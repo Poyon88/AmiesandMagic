@@ -16,7 +16,7 @@ export interface DeckFige {
   id: number;
   name: string;
   owner: string;
-  faction: string | null;
+  alliance: string | null;
   clans: string[];
   hero: HeroDefinition | null;
   formatCode: FormatCode | null;

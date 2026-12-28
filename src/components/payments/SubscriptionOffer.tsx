@@ -82,10 +82,10 @@ export default function SubscriptionOffer({
       <AmPanel corners className="mt-10 p-6 md:p-8">
         <p className="text-center font-display text-lg font-bold uppercase tracking-[0.12em] text-am-ink md:text-xl">
           {mois ? t("sub_edition", { month: mois }) : t("sub_soon_title")}
-          {offer.faction && (
+          {offer.alliance && (
             <>
               <span className="text-am-ink-faint"> · </span>
-              <span className="text-am-ember">{vocab.factionName(offer.faction)}</span>
+              <span className="text-am-ember">{vocab.allianceName(offer.alliance)}</span>
             </>
           )}
         </p>

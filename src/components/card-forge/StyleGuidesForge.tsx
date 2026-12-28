@@ -6,7 +6,7 @@
 // cartes, jetons, plateaux et héros. Un clan peut en avoir plusieurs, dont une
 // par défaut (utilisée par la génération aléatoire et le lot).
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { FACTIONS, getAllClanNames, getFactionDisplayName } from "@/lib/card-engine/constants";
+import { ALLIANCES, getAllClanNames, getAllianceDisplayName } from "@/lib/card-engine/constants";
 import { STYLE_GUIDE_FIELDS, formatStyleGuideForPrompt, type StyleGuide, type StyleGuideField } from "@/lib/ai/style-guide";
 import { invalidateStyleGuides } from "@/components/card-forge/StyleGuidePicker";
 
@@ -39,9 +39,9 @@ export default function StyleGuidesForge() {
   const [message, setMessage] = useState<{ ok: boolean; texte: string } | null>(null);
   const [occupe, setOccupe] = useState(false);
 
-  // Clans regroupés par faction, dans l'ordre du code.
-  const clansParFaction = useMemo(
-    () => Object.keys(FACTIONS).map((f) => ({ faction: f, clans: getAllClanNames(f) })).filter((g) => g.clans.length > 0),
+  // Clans regroupés par alliance, dans l'ordre du code.
+  const clansParAlliance = useMemo(
+    () => Object.keys(ALLIANCES).map((f) => ({ alliance: f, clans: getAllClanNames(f) })).filter((g) => g.clans.length > 0),
     [],
   );
 
@@ -128,9 +128,9 @@ export default function StyleGuidesForge() {
       {/* Clans */}
       <div style={{ ...S.carte, width: 260, flexShrink: 0, maxHeight: "80vh", overflowY: "auto" }}>
         <div style={{ ...S.etiq, marginBottom: 10 }}>CHARTES GRAPHIQUES PAR FACTION</div>
-        {clansParFaction.map(({ faction, clans }) => (
-          <div key={faction} style={{ marginBottom: 10 }}>
-            <div style={{ fontSize: 9, color: "#aaa", textTransform: "uppercase", marginBottom: 3 }}>{getFactionDisplayName(faction)}</div>
+        {clansParAlliance.map(({ alliance, clans }) => (
+          <div key={alliance} style={{ marginBottom: 10 }}>
+            <div style={{ fontSize: 9, color: "#aaa", textTransform: "uppercase", marginBottom: 3 }}>{getAllianceDisplayName(alliance)}</div>
             {clans.map((c) => (
               <button
                 key={c}

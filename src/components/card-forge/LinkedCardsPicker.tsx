@@ -11,14 +11,14 @@
 // pour « Invocations multiples ».
 
 import { useEffect, useMemo, useState } from "react";
-import { getFactionDisplayName } from "@/lib/card-engine/constants";
+import { getAllianceDisplayName } from "@/lib/card-engine/constants";
 
 interface PickableCard {
   id: number;
   name: string;
   mana_cost: number;
   card_type: "creature" | "spell" | "item";
-  faction: string | null;
+  alliance: string | null;
   attack: number | null;
   health: number | null;
 }
@@ -49,7 +49,7 @@ async function loadCatalog(): Promise<PickableCard[]> {
         catalogCache = Array.isArray(data)
           ? (data as PickableCard[]).map((c) => ({
               id: c.id, name: c.name, mana_cost: c.mana_cost,
-              card_type: c.card_type, faction: c.faction,
+              card_type: c.card_type, alliance: c.alliance,
               attack: c.attack, health: c.health,
             }))
           : [];
@@ -111,7 +111,7 @@ export default function LinkedCardsPicker({
   const cardLabel = (c: PickableCard) => {
     const stats = c.card_type === "creature" ? ` ${c.attack ?? 0}/${c.health ?? 0}`
       : c.card_type === "item" ? ` +${c.attack ?? 0}/+${c.health ?? 0} (objet)` : " (action)";
-    const fac = c.faction ? ` · ${getFactionDisplayName(c.faction)}` : "";
+    const fac = c.alliance ? ` · ${getAllianceDisplayName(c.alliance)}` : "";
     return `${c.name} — ${c.mana_cost}💧${stats}${fac}`;
   };
 

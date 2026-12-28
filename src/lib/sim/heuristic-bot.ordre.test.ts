@@ -17,16 +17,16 @@ const W: Poids = { ...POIDS_DEFAUT, anticipation: 2, prudence: 1, balayage: 0.7 
 it("pouvoir de héros (une unité de plus en main) avant l'Entrainement, puis l'unité renforcée", () => {
   const s = mkState();
   const F = "Elfes Noirs";
-  const jumeau = mkCard({ id: 2276, name: "Jumeau", faction: F, attack: 1, health: 1, mana_cost: 1, keywords: ["dedoublement"] as never,
+  const jumeau = mkCard({ id: 2276, name: "Jumeau", alliance: F, attack: 1, health: 1, mana_cost: 1, keywords: ["dedoublement"] as never,
     capabilities: [{ uid: "cw_0", targets: [], trigger: "on_play", abilityId: "dedoublement", effectKind: "immediate" }] as never });
-  const ondee = mkCard({ id: 3296, name: "Ondée", faction: F, card_type: "spell", mana_cost: 3,
+  const ondee = mkCard({ id: 3296, name: "Ondée", alliance: F, card_type: "spell", mana_cost: 3,
     spell_keywords: [{ id: "entrainement", amount: 1 }, { id: "cataclysme", amount: 1 }] as never,
     capabilities: [{ uid: "sk_0", params: { x: 1 }, targets: [], trigger: "spell_resolution", abilityId: "entrainement", effectKind: "immediate" },
       { uid: "sk_1", params: { x: 1 }, targets: [], trigger: "spell_resolution", abilityId: "cataclysme", effectKind: "immediate" }] as never });
-  s.factionCardPool = [jumeau, ondee];
+  s.allianceCardPool = [jumeau, ondee];
   s.players[0].hero.heroDefinition = { id: 66, name: "Orc", race: "Orcs", powerName: "Recrutement", powerCost: 2,
     powerEffect: { mode: "composed", keywordId: "_composed", composed: { content: "tuteur", cardId: 2276, magnitude: { x: 1 } } }, powerDescription: "" } as never;
-  s.players[0].hand = [mkInstance(ondee), mkInstance(mkCard({ id: 950, name: "Orc", faction: F, attack: 3, health: 3, mana_cost: 6 }))];
+  s.players[0].hand = [mkInstance(ondee), mkInstance(mkCard({ id: 950, name: "Orc", alliance: F, attack: 3, health: 3, mana_cost: 6 }))];
   s.players[1].board = [mkInstance(mkCard({ id: 1, name: "Crieur", attack: 4, health: 3 })), mkInstance(mkCard({ id: 2, name: "Diablotin", attack: 2, health: 1 })), mkInstance(mkCard({ id: 3, name: "Colporteur", attack: 2, health: 1 }))];
   s.players[0].hero.hp = 23; s.players[1].hero.hp = 21;
   s.players[0].mana = 7; s.players[0].maxMana = 7;
@@ -50,9 +50,9 @@ it("pouvoir de héros (une unité de plus en main) avant l'Entrainement, puis l'
 it("l'attaque qui coûte une unité passe avant la pose de l'Instinct de meute", () => {
   const s = mkState();
   const F = "Démons";
-  const glaneur = mkInstance(mkCard({ id: 3329, name: "Glaneur", faction: F, attack: 1, health: 1, mana_cost: 1 }));
+  const glaneur = mkInstance(mkCard({ id: 3329, name: "Glaneur", alliance: F, attack: 1, health: 1, mana_cost: 1 }));
   glaneur.hasSummoningSickness = false;
-  const warg = mkInstance(mkCard({ id: 192, name: "Warg", faction: F, attack: 3, health: 3, mana_cost: 4, effect_text: "[Instinct de meute 3]", keywords: ["instinct_de_meute"] as never,
+  const warg = mkInstance(mkCard({ id: 192, name: "Warg", alliance: F, attack: 3, health: 3, mana_cost: 4, effect_text: "[Instinct de meute 3]", keywords: ["instinct_de_meute"] as never,
     keyword_instances: [{ id: "instinct_de_meute", x: 3 }] as never,
     capabilities: [{ uid: "cw_0", params: { x: 3 }, targets: [], trigger: "on_play", abilityId: "instinct_de_meute", effectKind: "immediate" }] as never }));
   s.players[0].board = [glaneur];

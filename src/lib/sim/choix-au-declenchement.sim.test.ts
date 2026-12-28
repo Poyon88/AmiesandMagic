@@ -12,7 +12,7 @@ let id = 70_000;
 const carte = (mana: number, attack: number, health: number, extra: Partial<Card> = {}): Card => ({
   id: id++, name: `X${id}`, mana_cost: mana, card_type: "creature", attack, health, effect_text: "",
   keywords: [], keyword_instances: null, spell_keywords: null, spell_effects: null, image_url: null,
-  faction: "Mercenaires", rarity: "Commune", ...extra,
+  alliance: "Mercenaires", rarity: "Commune", ...extra,
 } as unknown as Card);
 const kw = (id: string, mode: string, x = 1, y?: number) => ({
   keywords: [id] as unknown as Card["keywords"],
@@ -38,7 +38,7 @@ const lib: Card[] = [
   carte(5, 5, 5),
 ];
 const deck = (label: string): DeckSim => ({ label, hero: null, cards: lib.map((card) => ({ card, quantity: 5 })) });
-const pools = { factionCardPool: lib, allSpellsPool: [], tokens: [] };
+const pools = { allianceCardPool: lib, allSpellsPool: [], tokens: [] };
 const heur: Politique = (s, r) => coupsHeuristiques(s, r);
 
 const N = Number(process.env.SIM_CHOIX_PARTIES ?? 12);

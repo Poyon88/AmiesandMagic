@@ -5,7 +5,7 @@ import "@/components/vitrine/vitrine.css";
 import Marque from "@/components/shared/Marque";
 
 // Habillage commun des pages d'authentification hors jeu (/login,
-// /auth/reset-password, choix du pseudo et de la faction). Même monde que la
+// /auth/reset-password, choix du pseudo et de l'alliance). Même monde que la
 // page d'accueil : le formulaire à droite, trois affiches du mur à gauche.
 // Les pages ne fournissent que leur formulaire via `children`.
 //

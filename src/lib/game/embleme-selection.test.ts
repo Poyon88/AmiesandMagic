@@ -26,18 +26,18 @@ function sortEmblemeSelection(): ReturnType<typeof mkInstance> {
   }] as unknown as Capability[];
   return mkInstance(mkCard({
     name: "Œil dans les feuillages", card_type: "spell", attack: null, health: null,
-    faction: "Elfes", card_alignment: "bon",
+    alliance: "Elfes", card_alignment: "bon",
     capabilities: caps as never,
   }));
 }
 
 const commune = (id: number, cout: number): Card =>
-  mkCard({ id, name: `Commune ${id}`, mana_cost: cout, rarity: "Commune", faction: "Elfes", card_alignment: "bon", attack: 1, health: 1 });
+  mkCard({ id, name: `Commune ${id}`, mana_cost: cout, rarity: "Commune", alliance: "Elfes", card_alignment: "bon", attack: 1, health: 1 });
 
 function poser(): GameState {
   const s = mkState();
   // Pool de collection : c'est là que la Sélection puise.
-  s.factionCardPool = [commune(901, 1), commune(902, 1), commune(903, 1), commune(904, 1)];
+  s.allianceCardPool = [commune(901, 1), commune(902, 1), commune(903, 1), commune(904, 1)];
   const sort = sortEmblemeSelection();
   s.players[0].hand.push(sort);
   return applyAction(s, { type: "play_card", cardInstanceId: sort.instanceId });
@@ -49,7 +49,7 @@ describe("emblème + Sélection", () => {
     // plus sa carte, elle est au cimetière.
     const s = poser();
     expect(s.players[0].emblems).toHaveLength(1);
-    expect(s.players[0].emblems[0].sourceFaction).toBe("Elfes");
+    expect(s.players[0].emblems[0].sourceAlliance).toBe("Elfes");
     expect(s.players[0].emblems[0].sourceAlignment).toBe("bon");
   });
 

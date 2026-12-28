@@ -94,7 +94,7 @@ describe("déclencheur ORPHELIN : le moteur le purge au lieu de bloquer", () => 
     s.players[0].id = "MOI";
     s.players[1].id = "LUI";
     // Coût EXACTEMENT 3 : c'est l'amplitude de la Sélection du barde.
-    s.factionCardPool = [mkCard({ name: "Offerte", faction: "Mercenaires", rarity: "Commune", mana_cost: 3 })];
+    s.allianceCardPool = [mkCard({ name: "Offerte", alliance: "Mercenaires", rarity: "Commune", mana_cost: 3 })];
     const barde = mkInstance(mkCard({
       name: "Barde", attack: 1, health: 3,
       keywords: ["selection"] as never,
@@ -107,7 +107,7 @@ describe("déclencheur ORPHELIN : le moteur le purge au lieu de bloquer", () => 
 
     // Le pool devient introuvable (cas réel : ids offerts absents des pools
     // rattachés côté client après un resync).
-    enPause.factionCardPool = [];
+    enPause.allianceCardPool = [];
     enPause.allSpellsPool = [];
 
     const apres = applyAction(enPause, { type: "auto_resolve_pending_triggers" });

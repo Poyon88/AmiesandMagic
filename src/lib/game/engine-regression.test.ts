@@ -79,7 +79,7 @@ function creature(
     spell_effects: null,
     image_url: null,
     race: opts.race,
-    faction: opts.faction ?? "neutre",
+    alliance: opts.alliance ?? "neutre",
     clan: opts.clan,
     ...opts,
   } as Card;
@@ -98,7 +98,7 @@ function spell(name: string, mana: number, opts: Partial<Card>): Card {
     spell_keywords: opts.spell_keywords ?? null,
     spell_effects: null,
     image_url: null,
-    faction: opts.faction ?? "neutre",
+    alliance: opts.alliance ?? "neutre",
     ...opts,
   } as Card;
 }
@@ -115,7 +115,7 @@ function buildLibrary() {
     gloire: creature("Glorieux", 4, 4, 5, {
       race: "orcs",
     }),
-    command: creature("Capitaine", 4, 2, 4, { keywords: ["commandement"], race: "humains", faction: "ordre" }),
+    command: creature("Capitaine", 4, 2, 4, { keywords: ["commandement"], race: "humains", alliance: "ordre" }),
     terror: creature("Spectre", 3, 2, 2, { keywords: ["terreur"], race: "morts_vivants" }),
     fureur: creature("Enragé", 4, 3, 4, { keywords: ["fureur"], race: "orcs" }),
     riposte: creature("Épineux", 3, 2, 4, {

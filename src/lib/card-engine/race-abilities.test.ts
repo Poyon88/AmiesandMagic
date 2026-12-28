@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FACTIONS, getAllClanNames, getAllRaces, KEYWORDS } from "./constants";
+import { ALLIANCES, getAllClanNames, getAllRaces, KEYWORDS } from "./constants";
 import { RACE_VISUALS } from "../ai/race-visuals";
 import { AILES_FACULTATIVES, CAVALIERS_VOLANTS, CLAN_ABILITY_RULES, RACE_ABILITY_RULES, volParMonture, regleRace, THEME_ABILITY_RULES } from "./race-abilities";
 
@@ -26,7 +26,7 @@ describe("RACE_ABILITY_RULES", () => {
   });
 
   it("règles de clan : seul l'Air vole parmi les Élémentaires", () => {
-    const clans = new Set(Object.keys(FACTIONS).flatMap((f) => getAllClanNames(f)));
+    const clans = new Set(Object.keys(ALLIANCES).flatMap((f) => getAllClanNames(f)));
     for (const c of Object.keys(CLAN_ABILITY_RULES)) expect(clans.has(c), c).toBe(true);
     expect(regleRace("Élémentaire", "Le Souffle des Cimes").obligatoires).toContain("Vol");
     expect(regleRace("Élémentaire", "Le Socle du Monde").interdits).toContain("Vol");
@@ -66,7 +66,7 @@ describe("THEME_ABILITY_RULES", () => {
 
   it("n'interdisent aucune capacité typique du profil de la race", () => {
     const conflits: string[] = [];
-    for (const f of Object.values(FACTIONS)) {
+    for (const f of Object.values(ALLIANCES)) {
       for (const [race, prof] of Object.entries(f.raceProfiles ?? {})) {
         const themes = (THEME_ABILITY_RULES[race] ?? []).flatMap((r) => r.interdits ?? []);
         for (const l of Object.keys(prof.likelyKeywords ?? {})) if (themes.includes(l)) conflits.push(`${race} : ${l}`);
@@ -79,7 +79,7 @@ describe("THEME_ABILITY_RULES", () => {
 describe("profils et interdits", () => {
   it("aucune capacité typique d'un profil de race n'est interdite à cette race", () => {
     const conflits: string[] = [];
-    for (const f of Object.values(FACTIONS)) {
+    for (const f of Object.values(ALLIANCES)) {
       for (const [race, prof] of Object.entries(f.raceProfiles ?? {})) {
         const interdits = regleRace(race).interdits;
         for (const l of Object.keys(prof.likelyKeywords ?? {})) if (interdits.includes(l)) conflits.push(`${race} : ${l}`);

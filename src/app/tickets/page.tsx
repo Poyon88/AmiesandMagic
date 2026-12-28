@@ -12,7 +12,7 @@ export async function generateMetadata() {
 
 // Les tickets de tournoi ont LEUR page, distincte de la boutique : on y vient
 // depuis les tournois ou depuis le compteur de tickets de l'en-tête, avec une
-// seule intention. La boutique garde l'or et les factions.
+// seule intention. La boutique garde l'or et les alliances.
 //
 // Le catalogue est servi SANS `price_id` ni nom de variable d'environnement :
 // le navigateur voit ce qu'il y a à vendre, jamais la configuration de

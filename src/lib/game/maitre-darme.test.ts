@@ -9,9 +9,9 @@ import { mkCard, mkInstance, mkState } from "./test-harness";
 import type { Card, CardInstance, GameAction, GameState, Keyword, KeywordInstance } from "./types";
 
 const objet = (name: string, atk: number, pv: number, over: Partial<Card> = {}): CardInstance =>
-  mkInstance(mkCard({ name, card_type: "item", mana_cost: 0, attack: atk, health: pv, faction: "Humains", equip_cost: 3, ...over }));
+  mkInstance(mkCard({ name, card_type: "item", mana_cost: 0, attack: atk, health: pv, alliance: "Humains", equip_cost: 3, ...over }));
 const creature = (name: string, atk = 1, pv = 3, over: Partial<Card> = {}): CardInstance =>
-  mkInstance(mkCard({ name, mana_cost: 0, attack: atk, health: pv, faction: "Humains", ...over }));
+  mkInstance(mkCard({ name, mana_cost: 0, attack: atk, health: pv, alliance: "Humains", ...over }));
 const maitre = (mode?: "end_of_turn") => creature("Maître", 2, 4, {
   keywords: ["maitre_darme"] as unknown as Card["keywords"],
   ...(mode ? { keyword_instances: [{ id: "maitre_darme" as Keyword, mode }] as KeywordInstance[] } : {}),

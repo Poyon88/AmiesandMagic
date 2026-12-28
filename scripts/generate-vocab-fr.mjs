@@ -1,12 +1,12 @@
 // Génère le namespace `vocab.*` du catalogue FR (messages/fr.json) À PARTIR des
-// sources moteur (KEYWORD_LABELS, FACTIONS, RARITIES). Ainsi le FR affiché reste
+// sources moteur (KEYWORD_LABELS, ALLIANCES, RARITIES). Ainsi le FR affiché reste
 // dérivé d'une seule source de vérité ; le pipeline translate-messages.mjs
 // remplit ensuite EN/ES/DE/IT/PT.
 //
 //   vocab.keywords.{id}.label   ← KEYWORD_LABELS[id]
-//   vocab.factions.{id}.displayName / .description ← FACTIONS[id]
+//   vocab.alliances.{id}.displayName / .description ← ALLIANCES[id]
 //   vocab.rarities.{id}         ← RARITIES (id = label FR)
-//   vocab.clans.{nom}           ← noms de clans déclarés par les factions (identité FR)
+//   vocab.clans.{nom}           ← noms de clans déclarés par les alliances (identité FR)
 //
 // Fusion NON destructive : préserve les autres namespaces déjà dans fr.json.
 
@@ -26,8 +26,8 @@ export { KEYWORD_LABELS } from "@/lib/game/keyword-labels";
 export { DESC_COUT_LIBRE, DESC_EMBLEME_TEMPORAIRE } from "@/lib/game/abilities";
 export { SPELL_KEYWORDS } from "@/lib/game/spell-keywords";
 export { COMPOSED_FR } from "@/lib/game/composed-display";
-export { FACTIONS, RARITIES, KEYWORDS, KEYWORD_DESC_BY_ID, ALIGNMENTS, RACES_SANS_FACTION, CLAN_DISPLAY_FR } from "@/lib/card-engine/constants";
-export { RACE_FORMS_FR, CLAN_FORMS_FR, FACTION_FORMS_FR } from "@/lib/card-engine/race-forms";
+export { ALLIANCES, RARITIES, KEYWORDS, KEYWORD_DESC_BY_ID, ALIGNMENTS, RACES_SANS_ALLIANCE, CLAN_DISPLAY_FR } from "@/lib/card-engine/constants";
+export { RACE_FORMS_FR, CLAN_FORMS_FR, ALLIANCE_FORMS_FR } from "@/lib/card-engine/race-forms";
 export { MARKERS_FR } from "@/lib/game/desc-markers";
 export { SPELL_SCOPE_DESC_FR, CREATURE_SCOPE_DESC_FR, TARGET_SCOPE_CIBLES_FR } from "@/lib/game/target-scope";
 `;
@@ -44,11 +44,11 @@ const built = await esbuild.build({
 
 const tmp = path.join(ROOT, "scripts", ".vocab-bundle.mjs");
 fs.writeFileSync(tmp, built.outputFiles[0].text);
-let DESC_COUT_LIBRE, DESC_EMBLEME_TEMPORAIRE, KEYWORD_LABELS, SPELL_KEYWORDS, COMPOSED_FR, FACTIONS, RARITIES, KEYWORDS, KEYWORD_DESC_BY_ID, ALIGNMENTS, RACES_SANS_FACTION, CLAN_DISPLAY_FR;
-let RACE_FORMS_FR, CLAN_FORMS_FR, FACTION_FORMS_FR, MARKERS_FR, SPELL_SCOPE_DESC_FR, CREATURE_SCOPE_DESC_FR, TARGET_SCOPE_CIBLES_FR;
+let DESC_COUT_LIBRE, DESC_EMBLEME_TEMPORAIRE, KEYWORD_LABELS, SPELL_KEYWORDS, COMPOSED_FR, ALLIANCES, RARITIES, KEYWORDS, KEYWORD_DESC_BY_ID, ALIGNMENTS, RACES_SANS_ALLIANCE, CLAN_DISPLAY_FR;
+let RACE_FORMS_FR, CLAN_FORMS_FR, ALLIANCE_FORMS_FR, MARKERS_FR, SPELL_SCOPE_DESC_FR, CREATURE_SCOPE_DESC_FR, TARGET_SCOPE_CIBLES_FR;
 try {
-  ({ DESC_COUT_LIBRE, DESC_EMBLEME_TEMPORAIRE, KEYWORD_LABELS, SPELL_KEYWORDS, COMPOSED_FR, FACTIONS, RARITIES, KEYWORDS, KEYWORD_DESC_BY_ID, ALIGNMENTS, RACES_SANS_FACTION, CLAN_DISPLAY_FR,
-     RACE_FORMS_FR, CLAN_FORMS_FR, FACTION_FORMS_FR, MARKERS_FR, SPELL_SCOPE_DESC_FR, CREATURE_SCOPE_DESC_FR, TARGET_SCOPE_CIBLES_FR } = await import(`file://${tmp}?t=${Date.now()}`));
+  ({ DESC_COUT_LIBRE, DESC_EMBLEME_TEMPORAIRE, KEYWORD_LABELS, SPELL_KEYWORDS, COMPOSED_FR, ALLIANCES, RARITIES, KEYWORDS, KEYWORD_DESC_BY_ID, ALIGNMENTS, RACES_SANS_ALLIANCE, CLAN_DISPLAY_FR,
+     RACE_FORMS_FR, CLAN_FORMS_FR, ALLIANCE_FORMS_FR, MARKERS_FR, SPELL_SCOPE_DESC_FR, CREATURE_SCOPE_DESC_FR, TARGET_SCOPE_CIBLES_FR } = await import(`file://${tmp}?t=${Date.now()}`));
 } finally {
   fs.rmSync(tmp, { force: true });
 }
@@ -66,8 +66,8 @@ function unflatten(flatMap) {
 }
 
 // ─── construit vocab.* ──────────────────────────────────────────────────────
-const vocab = { keywords: {}, spell_keywords: {}, composed: {}, factions: {}, rarities: {}, clans: {}, races: {}, alignments: {},
-  races_forms: {}, clans_forms: {}, factions_forms: {}, markers: {} };
+const vocab = { keywords: {}, spell_keywords: {}, composed: {}, alliances: {}, rarities: {}, clans: {}, races: {}, alignments: {},
+  races_forms: {}, clans_forms: {}, alliances_forms: {}, markers: {} };
 
 for (const [id, label] of Object.entries(KEYWORD_LABELS)) {
   vocab.keywords[id] = { label };
@@ -98,25 +98,25 @@ for (const [id, def] of Object.entries(SPELL_KEYWORDS ?? {})) {
 // imbriqués pour que next-intl résolve `vocab.composed.trigger.on_play`, etc.
 vocab.composed = unflatten(COMPOSED_FR ?? {});
 
-for (const [id, def] of Object.entries(FACTIONS)) {
-  vocab.factions[id] = { displayName: def.displayName };
-  if (def.description) vocab.factions[id].description = def.description;
+for (const [id, def] of Object.entries(ALLIANCES)) {
+  vocab.alliances[id] = { displayName: def.displayName };
+  if (def.description) vocab.alliances[id].description = def.description;
   // Noms de clans (identité FR → traduits par le pipeline).
   for (const group of def.clans ?? []) {
     for (const name of group.names ?? []) vocab.clans[name] = CLAN_DISPLAY_FR?.[name] ?? name;
   }
-  // Races déclarées par la faction (identité FR → traduite par le pipeline).
+  // Races déclarées par l'alliance (identité FR → traduite par le pipeline).
   for (const race of def.races ?? []) vocab.races[race] = race;
 }
-// Races sans faction d'origine (Bâtiments…) : absentes de `def.races`.
-for (const race of RACES_SANS_FACTION ?? []) vocab.races[race] = race;
+// Races sans alliance d'origine (Bâtiments…) : absentes de `def.races`.
+for (const race of RACES_SANS_ALLIANCE ?? []) vocab.races[race] = race;
 
 // Formes fléchies (singulier défini / nu / complément du nom) pour que les
 // descriptions nomment la valeur concrète de la carte — cf. race-forms.ts.
 // Traduites par le pipeline : le genre est implicite dans la chaîne.
 vocab.races_forms = { ...(RACE_FORMS_FR ?? {}) };
 for (const [clan, de] of Object.entries(CLAN_FORMS_FR ?? {})) vocab.clans_forms[clan] = de;
-for (const [id, de] of Object.entries(FACTION_FORMS_FR ?? {})) vocab.factions_forms[id] = de;
+for (const [id, de] of Object.entries(ALLIANCE_FORMS_FR ?? {})) vocab.alliances_forms[id] = de;
 
 // Replis génériques des marqueurs de description (« de même race »…). Sans ça
 // les locales non-FR afficheraient le repli EN FRANÇAIS.
@@ -180,10 +180,10 @@ const counts = {
   races_forms: Object.keys(vocab.races_forms).length,
   markers: Object.keys(vocab.markers).length,
   clans_forms: Object.keys(vocab.clans_forms).length,
-  factions_forms: Object.keys(vocab.factions_forms).length,
+  alliances_forms: Object.keys(vocab.alliances_forms).length,
   spell_keywords: Object.keys(vocab.spell_keywords).length,
   spell_keyword_descs: Object.values(vocab.spell_keywords).filter((k) => k.desc).length,
-  factions: Object.keys(vocab.factions).length,
+  alliances: Object.keys(vocab.alliances).length,
   rarities: Object.keys(vocab.rarities).length,
   clans: Object.keys(vocab.clans).length,
   races: Object.keys(vocab.races).length,

@@ -1,4 +1,4 @@
-// Les deux races ajoutées à « Le Souffle des Cimes » (faction `Élémentaires`,
+// Les deux races ajoutées à « Le Souffle des Cimes » (alliance `Élémentaires`,
 // affichée « Les Primordiaux ») le 2026-08-28 : Sylphes, Néphélides. Elles
 // achèvent de peupler les quatre éléments.
 //
@@ -7,18 +7,18 @@
 // ses `statWeights`.
 import { describe, expect, it } from "vitest";
 import {
-  FACTIONS,
+  ALLIANCES,
   getAllClanNames,
   getClanNamesForRace,
-  getFactionForRace,
+  getAllianceForRace,
   getRacesForClan,
 } from "@/lib/card-engine/constants";
 import { generateCardStats } from "@/lib/card-engine/generator";
 import { RACE_FORMS_FR } from "@/lib/card-engine/race-forms";
-import { validateRace } from "./faction-clan";
+import { validateRace } from "./alliance-clan";
 
 const NOUVELLES = ["Sylphes", "Néphélides"] as const;
-const def = () => FACTIONS["Élémentaires"];
+const def = () => ALLIANCES["Élémentaires"];
 const clan = () => def().clanProfiles?.["Le Souffle des Cimes"] ?? {};
 const prof = (r: string) => def().raceProfiles?.[r] ?? {};
 
@@ -26,7 +26,7 @@ describe("rattachement des deux races d'air", () => {
   it("chacune appartient aux Primordiaux", () => {
     for (const r of NOUVELLES) {
       expect(def().races, r).toContain(r);
-      expect(getFactionForRace(r), r).toBe("Élémentaires");
+      expect(getAllianceForRace(r), r).toBe("Élémentaires");
     }
   });
 
@@ -132,10 +132,10 @@ describe("tables de pouvoirs — le farceur et l'orage", () => {
   });
 
   it("dépasse l'ombrelle de faction partout où elle la recoupe", () => {
-    const faction = def().likelyKeywords;
+    const alliance = def().likelyKeywords;
     for (const r of NOUVELLES) {
       for (const [kw, poids] of Object.entries(prof(r).likelyKeywords ?? {})) {
-        if (faction[kw] !== undefined) expect(poids, `${r} / ${kw}`).toBeGreaterThan(faction[kw]);
+        if (alliance[kw] !== undefined) expect(poids, `${r} / ${kw}`).toBeGreaterThan(alliance[kw]);
       }
     }
   });

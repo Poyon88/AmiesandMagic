@@ -17,9 +17,10 @@ import { MANA_SPARK_NAMES } from "@/lib/game/mana-spark";
 import { INVENTION_SET_NAME } from "@/lib/game/constants";
 import { fetchAllRows } from "@/lib/supabase/fetchAllRows";
 import { useTranslations } from "next-intl";
-import { GAME_CARD_COLUMNS, mapHeroRow, selectionFactionsFor, buildPools, buildMutationPool, fetchMutationPoolRows, missingLinkedCardIds, type HeroRow } from "@/lib/game/match-setup";
+import { GAME_CARD_COLUMNS, mapHeroRow, selectionAlliancesFor, buildPools, buildMutationPool, fetchMutationPoolRows, missingLinkedCardIds, type HeroRow } from "@/lib/game/match-setup";
 import { vainqueurTransition } from "@/lib/game/match-result";
 import { lireRegles, reglesDeCetteBuild, type ReglesDecouverte } from "@/lib/game/decouverte";
+import { lireHistorique } from "@/lib/game/historique-vocabulaire";
 
 interface MatchData {
   player1_id: string;
@@ -99,7 +100,7 @@ export default function GamePage() {
     p2Cards: { card: Card; quantity: number }[];
     p1Hero: HeroDefinition | null;
     p2Hero: HeroDefinition | null;
-    factionCards: Card[];
+    allianceCards: Card[];
     allSpells: Card[];
     p1OwnedLimitedIds: number[];
     p2OwnedLimitedIds: number[];
@@ -288,30 +289,30 @@ export default function GamePage() {
           (p2DeckData.data?.heroes as unknown as HeroRow) ?? null
         );
 
-        // Factions du pool de Sélection & co : règle partagée avec le rejeu
-        // serveur (selectionFactionsFor) — deux copies divergeraient en silence.
-        const selectionFactions = new Set(selectionFactionsFor([...p1Cards, ...p2Cards]));
+        // Alliances du pool de Sélection & co : règle partagée avec le rejeu
+        // serveur (selectionAlliancesFor) — deux copies divergeraient en silence.
+        const selectionAlliances = new Set(selectionAlliancesFor([...p1Cards, ...p2Cards]));
         // `.returns<Card[]>()` : la projection est une string dynamique, donc
         // supabase-js ne peut pas inférer la forme des lignes — on la fournit.
         //
         // PAGINÉ (fetchAllRows) : PostgREST plafonne à 1 000 lignes EN SILENCE.
-        // Un deck Elfes charge toutes les factions bonnes ET neutres — plus de
+        // Un deck Elfes charge toutes les alliances bonnes ET neutres — plus de
         // 1 700 cartes en septembre 2026 — et le pool s'arrêtait à un
         // sous-ensemble arbitraire : le Phénix du Dernier Crépuscule n'y était
         // pas, et « Renaissance de l'Aube Immémoriale » (Invocation race Phoenix,
         // coût 6) n'invoquait jamais rien, sans la moindre erreur. Ordre TOTAL
         // par `id`, exigé par le helper — et c'est aussi ce qui garantit aux
         // deux clients un pool identique.
-        const [factionCardsData, manaSparkRes, allSpellsData, specialSetsRes, machineTemplates, mutationRows] = await Promise.all([
+        const [allianceCardsData, manaSparkRes, allSpellsData, specialSetsRes, machineTemplates, mutationRows] = await Promise.all([
           fetchAllRows<Card>(
-            (from, to) => supabase.from("cards").select(GAME_CARD_COLUMNS).in("faction", Array.from(selectionFactions)).order("id").range(from, to).returns<Card[]>(),
+            (from, to) => supabase.from("cards").select(GAME_CARD_COLUMNS).in("alliance", Array.from(selectionAlliances)).order("id").range(from, to).returns<Card[]>(),
             { label: "Pool des alliances du match" },
           ),
           // `.in(...)` et non `.eq(...)` : le nom exact de la ligne dépend de la
           // saisie admin dans la forge (cf. MANA_SPARK_NAMES).
           supabase.from("cards").select(GAME_CARD_COLUMNS).in("name", MANA_SPARK_NAMES as unknown as string[]).eq("card_type", "spell").limit(1).returns<Card[]>(),
-          // Concentration X: needs every spell across every faction/set, not
-          // just the deck-faction subset that factionCardPool covers.
+          // Concentration X: needs every spell across every alliance/set, not
+          // just the deck-alliance subset that allianceCardPool covers.
           fetchAllRows<Card>(
             (from, to) => supabase.from("cards").select(GAME_CARD_COLUMNS).eq("card_type", "spell").order("id").range(from, to).returns<Card[]>(),
             { label: "Pool des sorts du match" },
@@ -331,7 +332,7 @@ export default function GamePage() {
             if (error) throw new Error(`[match] modèles de machine : ${error.message}`);
             return data ?? [];
           })(),
-          // MUTATION X : toutes les créatures communes, toutes factions (helper
+          // MUTATION X : toutes les créatures communes, toutes alliances (helper
           // partagé avec le rejeu serveur — même requête, même tri).
           fetchMutationPoolRows(supabase),
         ]);
@@ -353,17 +354,17 @@ export default function GamePage() {
             "[match] Étincelle de Mana introuvable en base — repli dégradé servi au 2e joueur.",
           );
         }
-        const { factionCards, allSpells } = buildPools(factionCardsData, allSpellsData, manaSpark, specialSetIds);
+        const { allianceCards, allSpells } = buildPools(allianceCardsData, allSpellsData, manaSpark, specialSetIds);
         useGameStore.getState().setMutationPool(buildMutationPool(mutationRows, specialSetIds));
 
         // Compagnons : les cartes LIÉES (linkedCardIds) doivent être résolvables
         // par id au déclenchement, or elles peuvent tomber hors des pools déjà
-        // chargés (autre faction / alignement, set spécial). On balaie tout ce
-        // qui est en mémoire (decks + pools) et on complète factionCardPool avec
+        // chargés (autre alliance / alignement, set spécial). On balaie tout ce
+        // qui est en mémoire (decks + pools) et on complète allianceCardPool avec
         // les manquantes — une seule passe : une carte liée qui porterait
         // elle-même des Compagnons hors pool resterait irrésolue (warn moteur).
         // Requête et tri déterministes : les deux clients bâtissent le même pool.
-        const missingLinkedIds = missingLinkedCardIds([...p1Cards, ...p2Cards], factionCards, allSpells, [p1Hero, p2Hero]);
+        const missingLinkedIds = missingLinkedCardIds([...p1Cards, ...p2Cards], allianceCards, allSpells, [p1Hero, p2Hero]);
         if (missingLinkedIds.length > 0) {
           // Route service role, par lots de 50 (sa limite) : une carte liée
           // suit sa mère QUEL QUE SOIT SON STATUT, or la RLS cacherait au
@@ -379,7 +380,7 @@ export default function GamePage() {
           // Aucun filtre ici : une carte liée est une désignation EXPLICITE de
           // l'auteur, pas un tirage — elle doit se résoudre même hors des
           // viviers. Mais elle est rangée À PART (linkedCardPool) et non dans
-          // factionCards, où Sélection, Faveur ou Invocation X pourraient la
+          // allianceCards, où Sélection, Faveur ou Invocation X pourraient la
           // tirer — une carte hors deck ne doit arriver que désignée.
           useGameStore.getState().setLinkedCardPool(linkedRows);
         } else {
@@ -469,7 +470,7 @@ export default function GamePage() {
         // Store match data for later initialization
         const p1OwnedLimitedIds = Array.isArray(p1CollectionsJson?.limitedCardIds) ? p1CollectionsJson.limitedCardIds : [];
         const p2OwnedLimitedIds = Array.isArray(p2CollectionsJson?.limitedCardIds) ? p2CollectionsJson.limitedCardIds : [];
-        matchDataRef.current = { match, p1Cards, p2Cards, p1Hero, p2Hero, factionCards: (factionCards ?? []) as unknown as Card[], allSpells, p1OwnedLimitedIds, p2OwnedLimitedIds, formatCode: matchFormatCode };
+        matchDataRef.current = { match, p1Cards, p2Cards, p1Hero, p2Hero, allianceCards: (allianceCards ?? []) as unknown as Card[], allSpells, p1OwnedLimitedIds, p2OwnedLimitedIds, formatCode: matchFormatCode };
         // Le SERVEUR fige sa propre copie de la configuration (decks, pools,
         // héros…) pour pouvoir rejouer la partie à la fin et en décider l'issue.
         // Idempotent : la première capture fait foi.
@@ -545,8 +546,8 @@ export default function GamePage() {
                   // Ré-attache les pools statiques retirés du snapshot (chaque
                   // client les a déjà en mémoire depuis l'init du match).
                   useGameStore.getState().setGameState({
-                    ...(snap.state as GameState),
-                    factionCardPool: local.factionCardPool,
+                    ...lireHistorique(snap.state as GameState),
+                    allianceCardPool: local.allianceCardPool,
                     allSpellsPool: local.allSpellsPool,
                     tokenTemplates: local.tokenTemplates,
                     machineTemplates: local.machineTemplates,
@@ -568,7 +569,7 @@ export default function GamePage() {
               console.error("[match] resync failed", error);
               return;
             }
-            for (const row of missing ?? []) {
+            for (const row of lireHistorique(missing ?? [])) {
               applyOne(row.action as GameAction);
               lastSeqRef.current = row.seq as number;
             }
@@ -628,8 +629,8 @@ export default function GamePage() {
               const local = s.gameState;
               if (local && !s.isAnimating && lastSeqRef.current === cur.seq) {
                 useGameStore.getState().setGameState({
-                  ...(snap.state as GameState),
-                  factionCardPool: local.factionCardPool,
+                  ...lireHistorique(snap.state as GameState),
+                  allianceCardPool: local.allianceCardPool,
                   allSpellsPool: local.allSpellsPool,
                   tokenTemplates: local.tokenTemplates,
                   machineTemplates: local.machineTemplates,
@@ -699,7 +700,7 @@ export default function GamePage() {
                 console.error("[match] gap fetch failed", missingErr);
                 return;
               }
-              for (const row of missing ?? []) {
+              for (const row of lireHistorique(missing ?? [])) {
                 applyOne(row.action as GameAction);
                 lastSeqRef.current = row.seq as number;
               }
@@ -776,10 +777,10 @@ export default function GamePage() {
           const playerCount = Object.keys(state).length;
           if (playerCount < 2) return;
           gameInitializedRef.current = true;
-          const { match: m, p1Cards: p1, p2Cards: p2, p1Hero, p2Hero, factionCards, allSpells, p1OwnedLimitedIds, p2OwnedLimitedIds, formatCode } = matchDataRef.current;
+          const { match: m, p1Cards: p1, p2Cards: p2, p1Hero, p2Hero, allianceCards, allSpells, p1OwnedLimitedIds, p2OwnedLimitedIds, formatCode } = matchDataRef.current;
           const seed = seedForMatch(matchId);
           const firstPlayer = firstPlayerIndexForMatch(matchId);
-          initGame(m.player1_id, m.player2_id, p1, p2, firstPlayer, seed, p1Hero, p2Hero, factionCards, allSpells, formatCode, regles);
+          initGame(m.player1_id, m.player2_id, p1, p2, firstPlayer, seed, p1Hero, p2Hero, allianceCards, allSpells, formatCode, regles);
           setOwnedLimitedCardIds(p1OwnedLimitedIds, p2OwnedLimitedIds);
           setPhase("playing");
           if (presencePollRef.current) {
@@ -871,7 +872,7 @@ export default function GamePage() {
     (seq: number) => {
       const gs = useGameStore.getState().gameState;
       if (!gs) return;
-      const { factionCardPool: _f, allSpellsPool: _a, tokenTemplates: _t, machineTemplates: _m, mutationPool: _mu, linkedCardPool: _l, ...lean } = gs;
+      const { allianceCardPool: _f, allSpellsPool: _a, tokenTemplates: _t, machineTemplates: _m, mutationPool: _mu, linkedCardPool: _l, ...lean } = gs;
       void _f; void _a; void _t; void _m; void _mu; void _l;
       supabase
         .from("match_state")

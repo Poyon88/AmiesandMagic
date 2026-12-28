@@ -8,15 +8,15 @@ import { mkCard, mkInstance, mkState } from "./test-harness";
 import type { Capability, Card, CardInstance, ComposedEffect, GameAction, GameState, SpellKeywordInstance, TargetSpec } from "./types";
 
 const objet = (name: string, atk: number, pv: number, over: Partial<Card> = {}): CardInstance =>
-  mkInstance(mkCard({ name, card_type: "item", mana_cost: 2, attack: atk, health: pv, faction: "Humains", equip_cost: 0, rarity: "Commune", ...over }));
+  mkInstance(mkCard({ name, card_type: "item", mana_cost: 2, attack: atk, health: pv, alliance: "Humains", equip_cost: 0, rarity: "Commune", ...over }));
 const creature = (name: string, atk = 1, pv = 3): CardInstance =>
-  mkInstance(mkCard({ name, mana_cost: 1, attack: atk, health: pv, faction: "Humains" }));
+  mkInstance(mkCard({ name, mana_cost: 1, attack: atk, health: pv, alliance: "Humains" }));
 const cible = (over: Partial<TargetSpec>): TargetSpec =>
   ({ entity: "item", count: "all", side: "ally", location: "board", designation: "automatic", ...over }) as TargetSpec;
 
 function sortCompose(composed: ComposedEffect): CardInstance {
   const cap = { uid: "cx_0", trigger: "spell_resolution", effectKind: "immediate", abilityId: "_composed", composed } as Capability;
-  return mkInstance(mkCard({ name: "Sort", card_type: "spell", attack: null, health: null, mana_cost: 0, faction: "Humains", capabilities: [cap] as never }));
+  return mkInstance(mkCard({ name: "Sort", card_type: "spell", attack: null, health: null, mana_cost: 0, alliance: "Humains", capabilities: [cap] as never }));
 }
 function jouer(s: GameState, sort: CardInstance, targetMap?: Record<string, string>): GameState {
   s.players[0].hand.push(sort);
@@ -105,9 +105,9 @@ describe("Piocher et Invocation : option objet", () => {
   });
   it("invocation « objet » : pose un objet aléatoire du coût demandé", () => {
     const s = table();
-    s.factionCardPool = [
-      mkCard({ id: 8801, name: "Talisman", card_type: "item", mana_cost: 2, attack: 1, health: 1, faction: "Humains", rarity: "Commune" }),
-      mkCard({ id: 8802, name: "Géant", mana_cost: 2, attack: 5, health: 5, faction: "Humains", rarity: "Commune" }),
+    s.allianceCardPool = [
+      mkCard({ id: 8801, name: "Talisman", card_type: "item", mana_cost: 2, attack: 1, health: 1, alliance: "Humains", rarity: "Commune" }),
+      mkCard({ id: 8802, name: "Géant", mana_cost: 2, attack: 5, health: 5, alliance: "Humains", rarity: "Commune" }),
     ];
     const apres = jouer(s, sortCompose({ content: "invocation", magnitude: { x: 2 }, pool: { cardType: "item" } }));
     expect(objetsDe(apres.players[0]).map(o => o.card.name)).toContain("Talisman");
@@ -150,7 +150,7 @@ describe("texte de carte", () => {
 describe("Invocation d'un OBJET désigné", () => {
   it("l'objet désigné est posé sur la table, non équipé ; le texte dit « pose »", () => {
     const s = table();
-    s.factionCardPool = [mkCard({ id: 8850, name: "Marteau du Roi", card_type: "item", mana_cost: 3, attack: 2, health: 0, faction: "Humains" })];
+    s.allianceCardPool = [mkCard({ id: 8850, name: "Marteau du Roi", card_type: "item", mana_cost: 3, attack: 2, health: 0, alliance: "Humains" })];
     const composed = { content: "invocation", cardIds: [8850], pool: { cardType: "item" } } as ComposedEffect;
     const apres = jouer(s, sortCompose(composed));
     const marteau = objetsDe(apres.players[0]).find(o => o.card.name === "Marteau du Roi");

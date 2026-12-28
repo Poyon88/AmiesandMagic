@@ -1,4 +1,4 @@
-// Les trois races de terre ajoutées à « Le Socle du Monde » (faction
+// Les trois races de terre ajoutées à « Le Socle du Monde » (alliance
 // `Élémentaires`, affichée « Les Primordiaux ») le 2026-08-28 : Cristallins,
 // Troglodytes, Bêtes Chtoniennes.
 //
@@ -7,18 +7,18 @@
 // peut pas céder ses `statWeights`. Voir races-vague-sans-fin.test.ts.
 import { describe, expect, it } from "vitest";
 import {
-  FACTIONS,
+  ALLIANCES,
   getAllClanNames,
   getClanNamesForRace,
-  getFactionForRace,
+  getAllianceForRace,
   getRacesForClan,
 } from "@/lib/card-engine/constants";
 import { generateCardStats } from "@/lib/card-engine/generator";
 import { RACE_FORMS_FR } from "@/lib/card-engine/race-forms";
-import { validateRace } from "./faction-clan";
+import { validateRace } from "./alliance-clan";
 
 const NOUVELLES = ["Cristallins", "Troglodytes", "Bêtes Chtoniennes"] as const;
-const def = () => FACTIONS["Élémentaires"];
+const def = () => ALLIANCES["Élémentaires"];
 const clan = () => def().clanProfiles?.["Le Socle du Monde"] ?? {};
 const prof = (r: string) => def().raceProfiles?.[r] ?? {};
 
@@ -26,7 +26,7 @@ describe("rattachement des trois races de terre", () => {
   it("chacune appartient aux Primordiaux", () => {
     for (const r of NOUVELLES) {
       expect(def().races, r).toContain(r);
-      expect(getFactionForRace(r), r).toBe("Élémentaires");
+      expect(getAllianceForRace(r), r).toBe("Élémentaires");
     }
   });
 
@@ -41,7 +41,7 @@ describe("rattachement des trois races de terre", () => {
   });
 
   it("l'eau et la terre ne se mélangent pas", () => {
-    // Les deux clans peuplés de la faction doivent rester étanches — c'est ce que
+    // Les deux clans peuplés de l'alliance doivent rester étanches — c'est ce que
     // la scission du groupe transversal garantit.
     const eau = getRacesForClan("La Vague Sans Fin");
     for (const r of NOUVELLES) expect(eau, r).not.toContain(r);
@@ -148,10 +148,10 @@ describe("tables de pouvoirs — c'est elles qui séparent les trois", () => {
   });
 
   it("dépasse l'ombrelle de faction partout où elle la recoupe", () => {
-    const faction = def().likelyKeywords;
+    const alliance = def().likelyKeywords;
     for (const r of NOUVELLES) {
       for (const [kw, poids] of Object.entries(prof(r).likelyKeywords ?? {})) {
-        if (faction[kw] !== undefined) expect(poids, `${r} / ${kw}`).toBeGreaterThan(faction[kw]);
+        if (alliance[kw] !== undefined) expect(poids, `${r} / ${kw}`).toBeGreaterThan(alliance[kw]);
       }
     }
   });

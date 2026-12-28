@@ -50,7 +50,7 @@ function mkState(): GameState {
 // Sélections de ce fichier portent toutes X = 5. Sans ce coût, le vivier
 // n'aurait aucun candidat et les tests de DÉCLENCHEUR ne testeraient plus rien.
 const commune = (id: number, type: Card["card_type"] = "creature") =>
-  mkCard({ id, faction: "Mercenaires", rarity: "Commune", mana_cost: 5, card_type: type, attack: type === "spell" ? null : 1, health: type === "spell" ? null : 1 });
+  mkCard({ id, alliance: "Mercenaires", rarity: "Commune", mana_cost: 5, card_type: type, attack: type === "spell" ? null : 1, health: type === "spell" ? null : 1 });
 
 describe("gating forge — modes des capacités Sélection", () => {
   it("propose les 5 modes (chantier multi-déclencheurs : mort/retour → modale sur le tour du contrôleur, hasard sinon)", () => {
@@ -69,8 +69,8 @@ describe("gating forge — modes des capacités Sélection", () => {
 describe("Sélection au tap (on_activation)", () => {
   it("ajoute la carte choisie en main et engage la créature", () => {
     const s0 = mkState();
-    s0.factionCardPool = [commune(901)];
-    const src = mkInstance(mkCard({ attack: 1, health: 3, faction: undefined,
+    s0.allianceCardPool = [commune(901)];
+    const src = mkInstance(mkCard({ attack: 1, health: 3, alliance: undefined,
       keywords: ["selection"] as unknown as Card["keywords"],
       keyword_instances: [{ id: "selection" as Keyword, mode: "tap" }] }));
     src.hasSummoningSickness = false;
@@ -84,7 +84,7 @@ describe("Sélection au tap (on_activation)", () => {
   it("selection_magique au tap puise dans allSpellsPool", () => {
     const s0 = mkState();
     s0.allSpellsPool = [commune(950, "spell")];
-    const src = mkInstance(mkCard({ attack: 1, health: 3, faction: undefined,
+    const src = mkInstance(mkCard({ attack: 1, health: 3, alliance: undefined,
       keywords: ["selection_magique"] as unknown as Card["keywords"],
       keyword_instances: [{ id: "selection_magique" as Keyword, mode: "tap" }] }));
     src.hasSummoningSickness = false;
@@ -98,8 +98,8 @@ describe("Sélection au tap (on_activation)", () => {
 describe("Sélection en fin de tour (on_end_of_turn)", () => {
   it("crée un pending trigger interactif, résolu en main, puis bascule le tour", () => {
     const s0 = mkState();
-    s0.factionCardPool = [commune(902)];
-    const src = mkInstance(mkCard({ attack: 1, health: 3, faction: undefined,
+    s0.allianceCardPool = [commune(902)];
+    const src = mkInstance(mkCard({ attack: 1, health: 3, alliance: undefined,
       keywords: ["selection"] as unknown as Card["keywords"],
       keyword_instances: [{ id: "selection" as Keyword, mode: "end_of_turn" }] }));
     s0.players[0].board = [src];
@@ -120,8 +120,8 @@ describe("Sélection en fin de tour (on_end_of_turn)", () => {
 
   it("RÉGRESSION : une Sélection en fin de tour ne se déclenche PAS à l'invocation", () => {
     const s0 = mkState();
-    s0.factionCardPool = [commune(903)];
-    const ci = mkInstance(mkCard({ attack: 1, health: 1, faction: undefined,
+    s0.allianceCardPool = [commune(903)];
+    const ci = mkInstance(mkCard({ attack: 1, health: 1, alliance: undefined,
       keywords: ["selection"] as unknown as Card["keywords"],
       keyword_instances: [{ id: "selection" as Keyword, mode: "end_of_turn" }] }));
     s0.players[0].hand.push(ci);
@@ -138,8 +138,8 @@ describe("Sélection en fin de tour (on_end_of_turn)", () => {
     // doit rester autoritaire — sinon la Sélection se déclenche à l'entrée EN
     // PLUS de la fin de tour.
     const s0 = mkState();
-    s0.factionCardPool = [commune(904)];
-    const card = mkCard({ attack: 1, health: 1, faction: undefined,
+    s0.allianceCardPool = [commune(904)];
+    const card = mkCard({ attack: 1, health: 1, alliance: undefined,
       keywords: ["selection"] as unknown as Card["keywords"],
       keyword_instances: [{ id: "selection" as Keyword, x: 5, mode: "end_of_turn" }],
       capabilities: [{ uid: "cw_0", trigger: "on_play", effectKind: "immediate", abilityId: "selection", params: { x: 5 }, targets: [] }] });
@@ -159,8 +159,8 @@ describe("Sélection en fin de tour (on_end_of_turn)", () => {
 
   it("aucune carte éligible (pool vide) → pas de pending trigger, le tour bascule", () => {
     const s0 = mkState();
-    s0.factionCardPool = [];
-    const src = mkInstance(mkCard({ attack: 1, health: 3, faction: undefined,
+    s0.allianceCardPool = [];
+    const src = mkInstance(mkCard({ attack: 1, health: 3, alliance: undefined,
       keywords: ["selection"] as unknown as Card["keywords"],
       keyword_instances: [{ id: "selection" as Keyword, mode: "end_of_turn" }] }));
     s0.players[0].board = [src];
@@ -175,9 +175,9 @@ describe("Repli automatique à l'expiration du chrono (auto_resolve_pending_trig
   // Construit un état où la file contient une Sélection fin de tour non résolue.
   function stateWithPendingSelection(poolIds: number[]) {
     const s0 = mkState();
-    s0.factionCardPool = poolIds.map(id => commune(id));
+    s0.allianceCardPool = poolIds.map(id => commune(id));
     s0.players[1].deck = [mkInstance(mkCard({}))]; // évite la fatigue au startTurn suivant
-    const src = mkInstance(mkCard({ attack: 1, health: 3, faction: undefined,
+    const src = mkInstance(mkCard({ attack: 1, health: 3, alliance: undefined,
       keywords: ["selection"] as unknown as Card["keywords"],
       keyword_instances: [{ id: "selection" as Keyword, mode: "end_of_turn" }] }));
     s0.players[0].board = [src];
@@ -211,13 +211,13 @@ describe("Repli automatique à l'expiration du chrono (auto_resolve_pending_trig
 
   it("draine PLUSIEURS effets en attente (2 créatures Sélection)", () => {
     const s0 = mkState();
-    s0.factionCardPool = [commune(901), commune(902), commune(903)];
+    s0.allianceCardPool = [commune(901), commune(902), commune(903)];
     s0.players[1].deck = [mkInstance(mkCard({}))];
     s0.players[0].board = [
-      mkInstance(mkCard({ attack: 1, health: 3, faction: undefined,
+      mkInstance(mkCard({ attack: 1, health: 3, alliance: undefined,
         keywords: ["selection"] as unknown as Card["keywords"],
         keyword_instances: [{ id: "selection" as Keyword, mode: "end_of_turn" }] })),
-      mkInstance(mkCard({ attack: 1, health: 3, faction: undefined,
+      mkInstance(mkCard({ attack: 1, health: 3, alliance: undefined,
         keywords: ["selection"] as unknown as Card["keywords"],
         keyword_instances: [{ id: "selection" as Keyword, mode: "end_of_turn" }] })),
     ];
@@ -240,7 +240,7 @@ describe("RÉGRESSION remontee : capabilities[] backfillé en mode fin de tour",
     const s0 = mkState();
     const enemy = mkInstance(mkCard({ id: 7777, name: "Cible", attack: 2, health: 2 }));
     s0.players[1].board = [enemy];
-    const card = mkCard({ attack: 1, health: 1, faction: undefined,
+    const card = mkCard({ attack: 1, health: 1, alliance: undefined,
       keywords: ["remontee"] as unknown as Card["keywords"],
       keyword_instances: [{ id: "remontee" as Keyword, mode: "end_of_turn" }],
       capabilities: [{ uid: "cw_0", trigger: "on_play", effectKind: "immediate", abilityId: "remontee", targets: [] }] });

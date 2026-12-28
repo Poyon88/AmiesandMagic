@@ -3,12 +3,12 @@
 // aucune policy RLS : ces routes sont le seul chemin d'accès.
 import { NextResponse } from 'next/server';
 import { requireAdmin } from '@/lib/admin/requireAdmin';
-import { FACTIONS, getAllClanNames } from '@/lib/card-engine/constants';
+import { ALLIANCES, getAllClanNames } from '@/lib/card-engine/constants';
 import { STYLE_GUIDE_FIELDS } from '@/lib/ai/style-guide';
 
 /** Tous les clans déclarés en code (leur nom EST leur identifiant). */
 function clansConnus(): Set<string> {
-  return new Set(Object.keys(FACTIONS).flatMap((f) => getAllClanNames(f)));
+  return new Set(Object.keys(ALLIANCES).flatMap((f) => getAllClanNames(f)));
 }
 
 /** Champs texte d'une charte, nettoyés : chaînes vides ⇒ null. */

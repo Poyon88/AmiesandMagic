@@ -21,7 +21,7 @@ export default async function AdminVitrinePage() {
     (from, to) =>
       supabase
         .from("cards")
-        .select("id, name, rarity, faction, card_type, image_url, set_id, card_year")
+        .select("id, name, rarity, alliance, card_type, image_url, set_id, card_year")
         .eq("status", "playable")
         .not("image_url", "is", null)
         .order("name")

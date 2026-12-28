@@ -1,4 +1,4 @@
-// Race « Yétis », ajoutée au **Royaume du Nord** (faction d'id `Humains`, « Les
+// Race « Yétis », ajoutée au **Royaume du Nord** (alliance d'id `Humains`, « Les
 // Royaumes Libres ») le 2026-10-31 — le géant des neiges du clan nordique.
 //
 // Même arbitrage que Pégases et Sphinx : « Humains » est partagée par les
@@ -6,22 +6,22 @@
 // aucun — c'est la table de pouvoirs qui la distingue.
 import { describe, expect, it } from "vitest";
 import {
-  FACTIONS,
+  ALLIANCES,
   KEYWORDS,
   getAllClanNames,
   getClanNamesForRace,
-  getFactionForRace,
+  getAllianceForRace,
   getRacesForClan,
 } from "@/lib/card-engine/constants";
 import { generateCardStats } from "@/lib/card-engine/generator";
 import { RACE_FORMS_FR } from "@/lib/card-engine/race-forms";
 import { RACE_ABILITY_RULES } from "@/lib/card-engine/race-abilities";
-import { validateRace } from "./faction-clan";
+import { validateRace } from "./alliance-clan";
 
 const CLAN = "Le Royaume du Nord";
 const RACE = "Yétis";
 
-const def = () => FACTIONS["Humains"];
+const def = () => ALLIANCES["Humains"];
 const clan = () => def().clanProfiles?.[CLAN] ?? {};
 const profil = () => def().raceProfiles?.[RACE] ?? {};
 const pouvoirs = () => Object.keys(profil().likelyKeywords ?? {});
@@ -29,7 +29,7 @@ const pouvoirs = () => Object.keys(profil().likelyKeywords ?? {});
 describe("rattachement", () => {
   it("appartient aux Royaumes Libres, sans ambiguïté", () => {
     expect(def().races).toContain(RACE);
-    expect(getFactionForRace(RACE)).toBe("Humains");
+    expect(getAllianceForRace(RACE)).toBe("Humains");
   });
 
   it("n'ouvre QUE Le Royaume du Nord", () => {

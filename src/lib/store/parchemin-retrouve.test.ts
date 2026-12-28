@@ -7,7 +7,7 @@ import { mkCard, mkInstance, mkState } from "@/lib/game/test-harness";
 import type { Card } from "@/lib/game/types";
 
 const action = (name: string, cout: number): Card =>
-  mkCard({ name, card_type: "spell", faction: "Mercenaires", rarity: "Commune", mana_cost: cout, attack: null, health: null });
+  mkCard({ name, card_type: "spell", alliance: "Mercenaires", rarity: "Commune", mana_cost: cout, attack: null, health: null });
 
 describe("Parchemin Retrouvé depuis la main", () => {
   beforeEach(() => {
@@ -23,7 +23,7 @@ describe("Parchemin Retrouvé depuis la main", () => {
     const s = mkState();
     s.allSpellsPool = [action("S1", 1), action("S2", 2), action("S3", 3), action("S4", 4), action("S5", 5)];
     const parchemin = mkInstance(mkCard({
-      id: 1010, name: "Parchemin Retrouvé", card_type: "spell", attack: null, health: null, mana_cost: 3, faction: "Mercenaires",
+      id: 1010, name: "Parchemin Retrouvé", card_type: "spell", attack: null, health: null, mana_cost: 3, alliance: "Mercenaires",
       spell_keywords: [{ id: "selection_magique", amount: 5, randomX: true }, { id: "afflux", amount: 3 }, { id: "seconde_vie", amount: 3 }] as never,
       capabilities: [
         { uid: "sk_0", params: { x: 5, randomX: true }, targets: [], trigger: "spell_resolution", abilityId: "selection_magique", effectKind: "immediate" },

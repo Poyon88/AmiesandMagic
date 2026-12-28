@@ -2,7 +2,7 @@
 // coût EXACT X (pas un plafond), mêmes règles que le mot-clé curé — alignement
 // de la carte source, format du match, communes + limitées possédées.
 //
-// Comme les Sélections composées, il se restreint par `pool` : race, faction,
+// Comme les Sélections composées, il se restreint par `pool` : race, alliance,
 // clan ou mot-clé porté. Une restriction REMPLACE le filtre d'alignement, sans
 // quoi « race Loups » sur une carte neutre ne trouverait jamais rien.
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -21,7 +21,7 @@ function invocationSpell(x: number, pool?: ComposedPoolFilter, randomX = false):
 }
 
 function poolCard(name: string, mana: number, over: Partial<Card> = {}): Card {
-  return mkCard({ name, faction: "Mercenaires", rarity: "Commune", mana_cost: mana, attack: 1, health: 1, ...over });
+  return mkCard({ name, alliance: "Mercenaires", rarity: "Commune", mana_cost: mana, attack: 1, health: 1, ...over });
 }
 
 const summoned = (s: GameState) => s.players[0].board.map((c) => c.card.name).sort();
@@ -36,7 +36,7 @@ afterEach(() => vi.restoreAllMocks());
 describe("Invocation composée", () => {
   it("invoque une créature au coût EXACT, pas « au plus »", () => {
     const s = mkState();
-    s.factionCardPool = [poolCard("Pile", 3), poolCard("Trop bas", 2), poolCard("Trop haut", 4)];
+    s.allianceCardPool = [poolCard("Pile", 3), poolCard("Trop bas", 2), poolCard("Trop haut", 4)];
 
     const next = cast(s, invocationSpell(3));
 
@@ -45,7 +45,7 @@ describe("Invocation composée", () => {
 
   it("aucun candidat au coût demandé : rien n'est invoqué", () => {
     const s = mkState();
-    s.factionCardPool = [poolCard("Recrue", 1)];
+    s.allianceCardPool = [poolCard("Recrue", 1)];
 
     const next = cast(s, invocationSpell(5));
 
@@ -54,9 +54,9 @@ describe("Invocation composée", () => {
 
   it("restreint par race, hors alignement de la carte", () => {
     const s = mkState();
-    s.factionCardPool = [
-      poolCard("Loup", 2, { race: "Loups", faction: "La Meute" }),
-      poolCard("Nain", 2, { race: "Nains", faction: "Mercenaires" }),
+    s.allianceCardPool = [
+      poolCard("Loup", 2, { race: "Loups", alliance: "La Meute" }),
+      poolCard("Nain", 2, { race: "Nains", alliance: "Mercenaires" }),
     ];
 
     const next = cast(s, invocationSpell(2, { race: "Loups" }));
@@ -66,7 +66,7 @@ describe("Invocation composée", () => {
 
   it("restreint par mot-clé porté", () => {
     const s = mkState();
-    s.factionCardPool = [
+    s.allianceCardPool = [
       poolCard("Rapide", 2, { keywords: ["charge"] as never }),
       poolCard("Lente", 2, { keywords: [] as never }),
     ];
@@ -79,7 +79,7 @@ describe("Invocation composée", () => {
   it("tirage vide : un warn console, pour que le silence se voie", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     const s = mkState();
-    s.factionCardPool = [poolCard("Elfe", 6, { race: "Elfes" })];
+    s.allianceCardPool = [poolCard("Elfe", 6, { race: "Elfes" })];
 
     cast(s, invocationSpell(6, { race: "Phoenix" }));
 
@@ -95,7 +95,7 @@ describe("Invocation composée", () => {
       for (let seed = 0; seed < 12; seed++) {
         const s = mkState();
         s.rngState = 1000 + seed;
-        s.factionCardPool = [
+        s.allianceCardPool = [
           poolCard("Jeune Dragon", 4, { race: "Dragons" }),
           poolCard("Nain", 2, { race: "Nains" }),
         ];
@@ -111,7 +111,7 @@ describe("Invocation composée", () => {
       for (let seed = 0; seed < 30; seed++) {
         const s = mkState();
         s.rngState = 2000 + seed;
-        s.factionCardPool = [
+        s.allianceCardPool = [
           poolCard("Dragonnet", 2, { race: "Dragons" }),
           poolCard("Jeune Dragon", 4, { race: "Dragons" }),
           poolCard("Grand Dragon", 9, { race: "Dragons" }),
@@ -129,9 +129,9 @@ describe("Invocation composée", () => {
 
   it("sans restriction : repli sur l'alignement de la carte source", () => {
     const s = mkState();
-    s.factionCardPool = [
-      poolCard("Merco", 2, { faction: "Mercenaires" }),
-      poolCard("Meutard", 2, { faction: "La Meute" }),
+    s.allianceCardPool = [
+      poolCard("Merco", 2, { alliance: "Mercenaires" }),
+      poolCard("Meutard", 2, { alliance: "La Meute" }),
     ];
 
     const next = cast(s, invocationSpell(2));
@@ -157,7 +157,7 @@ describe("Invocation composée — carte DÉSIGNÉE", () => {
   it("invoque la carte désignée, quel que soit son coût ou X", () => {
     const s = mkState();
     const elue = poolCard("Élue", 7, { id: 9001, rarity: "Rare" });
-    s.factionCardPool = [poolCard("Autre", 1), elue];
+    s.allianceCardPool = [poolCard("Autre", 1), elue];
     const next = cast(s, designatedSpell(9001, 1));
     expect(summoned(next)).toEqual(["Élue"]);
     expect(next.players[0].board[0].hasSummoningSickness).toBe(true);
@@ -165,27 +165,27 @@ describe("Invocation composée — carte DÉSIGNÉE", () => {
 
   it("la trouve aussi dans le pool des sorts, mais n'invoque pas un sort", () => {
     const s = mkState();
-    s.factionCardPool = [poolCard("Autre", 1)];
+    s.allianceCardPool = [poolCard("Autre", 1)];
     s.allSpellsPool = [
       poolCard("Créature égarée", 2, { id: 9002 }),
       mkCard({ id: 9003, name: "Sortilège", card_type: "spell", attack: null, health: null }),
     ];
     expect(summoned(cast(s, designatedSpell(9002)))).toEqual(["Créature égarée"]);
     const t = mkState();
-    t.factionCardPool = [poolCard("Autre", 1)];
+    t.allianceCardPool = [poolCard("Autre", 1)];
     t.allSpellsPool = [mkCard({ id: 9003, name: "Sortilège", card_type: "spell", attack: null, health: null })];
     expect(summoned(cast(t, designatedSpell(9003)))).toEqual([]);
   });
 
   it("id introuvable : rien n'est invoqué, et surtout pas un tirage aléatoire de repli", () => {
     const s = mkState();
-    s.factionCardPool = [poolCard("Tentante", 1)];
+    s.allianceCardPool = [poolCard("Tentante", 1)];
     expect(summoned(cast(s, designatedSpell(4242, 1)))).toEqual([]);
   });
 
   it("plateau plein : no-op", () => {
     const s = mkState();
-    s.factionCardPool = [poolCard("Élue", 3, { id: 9004 })];
+    s.allianceCardPool = [poolCard("Élue", 3, { id: 9004 })];
     for (let i = 0; i < 7; i++) s.players[0].board.push(mkInstance(poolCard(`Occupant${i}`, 1)));
     expect(cast(s, designatedSpell(9004)).players[0].board).toHaveLength(7);
   });
@@ -204,7 +204,7 @@ describe("Invocation composée — PLUSIEURS cartes désignées", () => {
 
   it("invoque chaque désignée dans l'ordre, doublons compris, instances distinctes", () => {
     const s = mkState();
-    s.factionCardPool = [poolCard("Alpha", 1, { id: 9501 }), poolCard("Bêta", 7, { id: 9502, rarity: "Rare" })];
+    s.allianceCardPool = [poolCard("Alpha", 1, { id: 9501 }), poolCard("Bêta", 7, { id: 9502, rarity: "Rare" })];
 
     const next = cast(s, designatedManySpell([9502, 9501, 9502]));
 
@@ -214,7 +214,7 @@ describe("Invocation composée — PLUSIEURS cartes désignées", () => {
 
   it("`cardIds` prime sur le `cardId` legacy, et un id inconnu est sauté", () => {
     const s = mkState();
-    s.factionCardPool = [poolCard("Alpha", 1, { id: 9501 })];
+    s.allianceCardPool = [poolCard("Alpha", 1, { id: 9501 })];
     const spell = designatedManySpell([9501, 4242, 9501]);
     (spell.card.capabilities![0].composed as { cardId?: number }).cardId = 9999;
 
@@ -225,7 +225,7 @@ describe("Invocation composée — PLUSIEURS cartes désignées", () => {
 
   it("s'arrête au plateau plein", () => {
     const s = mkState();
-    s.factionCardPool = [poolCard("Alpha", 1, { id: 9501 })];
+    s.allianceCardPool = [poolCard("Alpha", 1, { id: 9501 })];
     for (let i = 0; i < 5; i++) s.players[0].board.push(mkInstance(mkCard({ name: `Occupant ${i}` })));
 
     const next = cast(s, designatedManySpell([9501, 9501, 9501, 9501]));

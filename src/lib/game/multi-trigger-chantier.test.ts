@@ -20,7 +20,7 @@ function creature(name: string, attack: number, health: number, extra: Partial<C
 
 // Carte commune éligible aux Sélections (pool Mercenaires, sans alignement).
 const commune = (id: number) =>
-  mkCard({ id, name: `Commune-${id}`, faction: "Mercenaires", rarity: "Commune", card_type: "creature", attack: 1, health: 1 });
+  mkCard({ id, name: `Commune-${id}`, alliance: "Mercenaires", rarity: "Commune", card_type: "creature", attack: 1, health: 1 });
 
 describe("Chantier multi-déclencheurs — effets sans ciblage", () => {
   it("Solidarité à la MORT : pioche X si 2+ alliés de même race", () => {
@@ -331,11 +331,11 @@ describe("Chantier multi-déclencheurs — pouvoirs ciblés (hasard tour adverse
 describe("Chantier multi-déclencheurs — Sélections interactives", () => {
   it("Sélection à la MORT pendant le tour ADVERSE : modale chez le propriétaire", () => {
     const s = mkState();
-    s.factionCardPool = [commune(901)];
+    s.allianceCardPool = [commune(901)];
     const attacker = mkInstance(creature("Brute", 5, 5));
     s.players[0].board.push(attacker);
     const defender = mkInstance(creature("Émissaire", 1, 1, {
-      faction: undefined,
+      alliance: undefined,
       keywords: ["selection"] as unknown as Card["keywords"],
       keyword_instances: [{ id: "selection" as Keyword, mode: "death", x: 0 }],
     }));
@@ -354,9 +354,9 @@ describe("Chantier multi-déclencheurs — Sélections interactives", () => {
 
   it("Sélection à la MORT pendant le tour du CONTRÔLEUR : modale différée puis choix", () => {
     const s = mkState();
-    s.factionCardPool = [commune(902)];
+    s.allianceCardPool = [commune(902)];
     const kamikaze = mkInstance(creature("Kamikaze", 1, 1, {
-      faction: undefined,
+      alliance: undefined,
       keywords: ["selection"] as unknown as Card["keywords"],
       keyword_instances: [{ id: "selection" as Keyword, mode: "death", x: 0 }],
     }));

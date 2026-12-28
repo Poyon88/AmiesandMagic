@@ -108,7 +108,7 @@ export async function creerCarte(
   const texte = await json(await fetch("/api/cards/generate-text", {
     method: "POST", headers: { "Content-Type": "application/json" }, signal,
     body: JSON.stringify({
-      factionId: p.faction, type: p.type, rarityId: p.rarity,
+      allianceId: p.alliance, type: p.type, rarityId: p.rarity,
       stats: { mana: p.mana, attack: b.attack, defense: b.health, power: null, keywords: labels },
       raceId: p.race ?? undefined, clanId: p.clan ?? undefined,
       gender: p.gender, nameRule: regleNom(p.rarity), notes: brief.notes,
@@ -149,8 +149,8 @@ export async function creerCarte(
         flavor_text: texte.flavorText ?? null,
         illustration_prompt: texte.illustrationPrompt ?? null,
         style_guide_id: texte.styleGuideId ?? null,
-        faction: p.faction, race: p.race, clan: p.clan,
-        card_alignment: alignementAEnregistrer(p.faction, null),
+        alliance: p.alliance, race: p.race, clan: p.clan,
+        card_alignment: alignementAEnregistrer(p.alliance, null),
         convocation_token_id: null, convocation_tokens: null, lycanthropie_token_id: null, entraide_race: null,
         set_id: ed.kind === "set" ? ed.setId : null,
         card_year: ed.kind === "limited" ? ed.year : null,

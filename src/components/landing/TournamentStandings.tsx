@@ -7,11 +7,11 @@
 // essence), traduit, et à jour dès qu'un chiffre change dans
 // src/lib/tournaments/config.ts.
 //
-// Les JOUEURS sont fictifs — c'est une vitrine. Chacun porte une faction, dont
+// Les JOUEURS sont fictifs — c'est une vitrine. Chacun porte une alliance, dont
 // le portrait de héros sert d'avatar.
 import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { FACTIONS } from "@/lib/card-engine/constants";
+import { ALLIANCES } from "@/lib/card-engine/constants";
 import { GRAND_DEFAULT_SIZE } from "@/lib/tournaments/config";
 import { prizePool, rewardTable, type RewardRow } from "@/lib/tournaments/rewards";
 import { useCashPrizes } from "@/components/shared/GeoProvider";
@@ -20,15 +20,15 @@ import { CreditIcon } from "@/components/tournaments/RewardIcons";
 import { nombre } from "@/components/tournaments/RewardParts";
 
 /** Huit joueurs de démonstration, du 1er au 8e. */
-const JOUEURS: Array<{ pseudo: string; faction: string }> = [
-  { pseudo: "Sylvanor", faction: "Elfes" },
-  { pseudo: "Nyx_Abyssale", faction: "Elfes Noirs" },
-  { pseudo: "LameDeJade", faction: "EmpireDuMilieu" },
-  { pseudo: "Kragmar", faction: "Nains" },
-  { pseudo: "SoleilNoir", faction: "RoyaumesDuSoleil" },
-  { pseudo: "Morgrath", faction: "Morts-Vivants" },
-  { pseudo: "Aube_Ardente", faction: "Humains" },
-  { pseudo: "Crocsauvage", faction: "Hommes-Bêtes" },
+const JOUEURS: Array<{ pseudo: string; alliance: string }> = [
+  { pseudo: "Sylvanor", alliance: "Elfes" },
+  { pseudo: "Nyx_Abyssale", alliance: "Elfes Noirs" },
+  { pseudo: "LameDeJade", alliance: "EmpireDuMilieu" },
+  { pseudo: "Kragmar", alliance: "Nains" },
+  { pseudo: "SoleilNoir", alliance: "RoyaumesDuSoleil" },
+  { pseudo: "Morgrath", alliance: "Morts-Vivants" },
+  { pseudo: "Aube_Ardente", alliance: "Humains" },
+  { pseudo: "Crocsauvage", alliance: "Hommes-Bêtes" },
 ];
 
 /** Dimensions de dessin ; le tout est mis à l'échelle du cadre. */
@@ -70,11 +70,11 @@ function Avatar({ url, couleur, taille }: { url?: string; couleur: string; taill
 }
 
 export default function TournamentStandings({
-  factionHeroUrls,
-  factionNames,
+  allianceHeroUrls,
+  allianceNames,
 }: {
-  factionHeroUrls?: Record<string, string>;
-  factionNames?: Record<string, { displayName?: string }>;
+  allianceHeroUrls?: Record<string, string>;
+  allianceNames?: Record<string, { displayName?: string }>;
 }) {
   const t = useTranslations("tournaments");
   const tl = useTranslations("landing");
@@ -82,17 +82,17 @@ export default function TournamentStandings({
   const rows = rewardTable("grand", GRAND_DEFAULT_SIZE);
   const pool = prizePool("grand", GRAND_DEFAULT_SIZE);
   const places = JOUEURS.map((j, i) => {
-    const def = FACTIONS[j.faction];
+    const def = ALLIANCES[j.alliance];
     return {
       ...j,
       place: i + 1,
       reward: recompensePourPlace(rows, i + 1),
       couleur: def?.color ?? "#c8a84e",
       // Teinte d'ACCENT pour le texte : la couleur de base de certaines
-      // factions (Légions du Chaos) est illisible sur ce fond sombre.
+      // alliances (Légions du Chaos) est illisible sur ce fond sombre.
       teinte: def?.accent ?? def?.color ?? "#c8a84e",
-      nomFaction: factionNames?.[j.faction]?.displayName ?? def?.displayName ?? j.faction,
-      avatar: factionHeroUrls?.[j.faction],
+      nomAlliance: allianceNames?.[j.alliance]?.displayName ?? def?.displayName ?? j.alliance,
+      avatar: allianceHeroUrls?.[j.alliance],
     };
   });
   const [premier, second, troisieme] = places;
@@ -167,7 +167,7 @@ export default function TournamentStandings({
                 <Avatar url={j.avatar} couleur={j.couleur} taille={place === 1 ? 40 : 32} />
                 <div className="mt-1 max-w-full truncate font-display text-[13px] font-bold text-am-ink">{j.pseudo}</div>
                 <div className="max-w-full truncate text-[9px] uppercase tracking-wider" style={{ color: j.teinte }}>
-                  {j.nomFaction}
+                  {j.nomAlliance}
                 </div>
                 <div
                   className={`mt-1 whitespace-nowrap font-display font-bold leading-tight tabular-nums text-am-gold-bright ${
@@ -204,7 +204,7 @@ export default function TournamentStandings({
                   <Avatar url={j.avatar} couleur={j.couleur} taille={18} />
                   <span className="truncate font-semibold text-am-ink">{j.pseudo}</span>
                   <span className="hidden truncate text-[9px] uppercase tracking-wider sm:inline" style={{ color: j.teinte }}>
-                    {j.nomFaction}
+                    {j.nomAlliance}
                   </span>
                 </span>
                 <span className="text-right font-semibold text-am-gold-bright">

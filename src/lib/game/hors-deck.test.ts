@@ -7,7 +7,7 @@
 //   4. aucune exception pour les comptes admin ou testeur.
 //
 // Le point délicat : une carte hors deck est, par nature, une carte LIÉE. Or
-// les cartes liées étaient ajoutées au vivier de faction, où Sélection, Faveur
+// les cartes liées étaient ajoutées au vivier d'alliance, où Sélection, Faveur
 // ou Invocation X pouvaient les tirer. Elles vivent désormais dans un vivier à
 // part (`linkedCardPool`), lu par les seules recherches par id.
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -22,7 +22,7 @@ import { mkCard, mkInstance, mkState } from "./test-harness";
 import type { Capability, Card, CardInstance, GameState } from "./types";
 
 const carte = (name: string, over: Partial<Card> = {}): Card =>
-  mkCard({ name, card_type: "creature", faction: "Mercenaires", rarity: "Commune", mana_cost: 1, attack: 1, health: 1, set_id: 1, ...over } as Partial<Card>);
+  mkCard({ name, card_type: "creature", alliance: "Mercenaires", rarity: "Commune", mana_cost: 1, attack: 1, health: 1, set_id: 1, ...over } as Partial<Card>);
 const horsDeck = (name: string, over: Partial<Card> = {}): Card => carte(name, { deckable: false, ...over });
 
 afterEach(() => vi.restoreAllMocks());
@@ -48,7 +48,7 @@ describe("construction de deck", () => {
 describe("possession", () => {
   const ctx = (over: Partial<OwnershipContext> = {}): OwnershipContext => ({
     ownsEverything: false, collectedCardIds: new Set<number>(), legacyFullAccess: false,
-    allCommonsUnlocked: true, unlockedFactions: new Set<string>(), starterFaction: null, ...over,
+    allCommonsUnlocked: true, unlockedAlliances: new Set<string>(), starterAlliance: null, ...over,
   } as OwnershipContext);
 
   it("jamais possédée : ni par les communes de faction, ni acquise, ni par un compte qui voit tout", () => {
@@ -69,12 +69,12 @@ describe("viviers de tirage", () => {
 
   it("buildPools : absente du vivier de faction et du vivier des sorts", () => {
     const sort = (name: string, over: Partial<Card> = {}) => carte(name, { card_type: "spell", attack: null, health: null, ...over });
-    const { factionCards, allSpells } = buildPools(
+    const { allianceCards, allSpells } = buildPools(
       [carte("Soldat"), horsDeck("Spectre")],
       [sort("Éclair"), sort("Rite caché", { deckable: false })],
       undefined, new Set(),
     );
-    expect(factionCards.map((c) => c.name)).toEqual(["Soldat"]);
+    expect(allianceCards.map((c) => c.name)).toEqual(["Soldat"]);
     expect(allSpells.map((c) => c.name)).toEqual(["Éclair"]);
   });
 
@@ -84,7 +84,7 @@ describe("viviers de tirage", () => {
 
   it("une Sélection ne la propose pas, même quand une autre carte la désigne", () => {
     const s = mkState();
-    s.factionCardPool = tirables([carte("Base1"), carte("Base2")], new Set());
+    s.allianceCardPool = tirables([carte("Base1"), carte("Base2")], new Set());
     s.linkedCardPool = [horsDeck("Spectre", { id: 9301 })];
     expect(getSelectionCards(s, 1).map((c) => c.name).sort()).toEqual(["Base1", "Base2"]);
   });
@@ -105,21 +105,21 @@ describe("arrivée en partie : désignée seulement", () => {
 
   it("Tuteur : la carte hors deck rejoint la main depuis le vivier des cartes liées", () => {
     const s = mkState();
-    s.factionCardPool = [carte("Autre", { id: 9300 })];
+    s.allianceCardPool = [carte("Autre", { id: 9300 })];
     s.linkedCardPool = [horsDeck("Spectre", { id: 9301 })];
     expect(jouer(s, composee("tuteur", 9301)).players[0].hand.map((c) => c.card.name)).toEqual(["Spectre"]);
   });
 
   it("Invocation désignée : elle arrive sur le plateau", () => {
     const s = mkState();
-    s.factionCardPool = [carte("Autre", { id: 9300 })];
+    s.allianceCardPool = [carte("Autre", { id: 9300 })];
     s.linkedCardPool = [horsDeck("Spectre", { id: 9301 })];
     expect(jouer(s, composee("invocation", 9301)).players[0].board.map((c) => c.card.name)).toEqual(["Spectre"]);
   });
 
   it("partie lancée AVANT le vivier à part : la carte liée restée dans le vivier de faction se résout toujours", () => {
     const s = mkState();
-    s.factionCardPool = [carte("Autre", { id: 9300 }), carte("Liée d'avant", { id: 9302 })];
+    s.allianceCardPool = [carte("Autre", { id: 9300 }), carte("Liée d'avant", { id: 9302 })];
     // Pas de linkedCardPool : état d'une partie en cours au déploiement.
     expect(jouer(s, composee("tuteur", 9302)).players[0].hand.map((c) => c.card.name)).toEqual(["Liée d'avant"]);
   });
@@ -133,7 +133,7 @@ describe("simulation : mêmes viviers qu'en partie", () => {
       capabilities: [{ uid: "cx_0", trigger: "on_play", effectKind: "immediate", abilityId: "_composed", composed: { content: "invocation", cardId: 9301 } }] as never,
     });
     const v = viviersDuMatch([carte("Soldat", { id: 9304 }), invocateur, spectre], new Set(), [[{ card: invocateur, quantity: 1 }], []], [null, null]);
-    expect(v.factionCardPool.some((c) => c.id === 9301)).toBe(false);
+    expect(v.allianceCardPool.some((c) => c.id === 9301)).toBe(false);
     expect(v.linkedCardPool.map((c) => c.id)).toEqual([9301]);
   });
 });

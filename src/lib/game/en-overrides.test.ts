@@ -6,7 +6,7 @@
 // catalogue, et ne sera plus jamais retraduite.
 //
 // Il avait donc pris du retard sans que rien ne le signale — il gardait « 400
-// cartes », l'ancien bloc de vitrine, et la liste de factions d'avant la
+// cartes », l'ancien bloc de vitrine, et la liste d'alliances d'avant la
 // refonte (Le Pacte des Bois, La Horde, L'Engeance du Chaos, et des noms restés
 // en français). Au prochain passage du pipeline, tout serait revenu.
 //
@@ -51,7 +51,7 @@ describe("Surcharges anglaises", () => {
 
   it("aucune ne porte sur une clé disparue du catalogue", () => {
     // Une clé morte réinjecterait une entrée qu'on a justement retirée — les
-    // slugs de factions absorbées, par exemple.
+    // slugs d'alliances absorbées, par exemple.
     const orphelines = Object.keys(plates).filter((k) => catalogue[k] === undefined);
     expect(orphelines).toEqual([]);
   });
@@ -64,10 +64,10 @@ describe("Surcharges anglaises", () => {
   });
 
   it("ne redouble plus le NOM des factions", () => {
-    // Il vient de `vocab.factions`, traduit et partagé avec le jeu. Le
+    // Il vient de `vocab.alliances`, traduit et partagé avec le jeu. Le
     // redoubler ici, c'était la source de la dérive d'origine.
-    for (const [id, v] of Object.entries<Record<string, unknown>>(SURCHARGES.landing.factions)) {
-      expect(Object.keys(v), `landing.factions.${id}`).toEqual(["tagline"]);
+    for (const [id, v] of Object.entries<Record<string, unknown>>(SURCHARGES.landing.alliances)) {
+      expect(Object.keys(v), `landing.alliances.${id}`).toEqual(["tagline"]);
     }
   });
 });

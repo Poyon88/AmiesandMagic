@@ -1,9 +1,9 @@
 // En mode MANUEL, la forge propose TOUTES les capacités de créature.
 //
 // La liste était filtrée par le palier de rareté (`minTier`) et par les
-// interdits de la faction. Ces deux garde-fous appartiennent au GÉNÉRATEUR :
+// interdits de l'alliance. Ces deux garde-fous appartiennent au GÉNÉRATEUR :
 // ils existent pour qu'un tirage aléatoire reste cohérent avec le profil d'une
-// faction. Appliqués à la main, ils retiraient des capacités de l'écran sans
+// alliance. Appliqués à la main, ils retiraient des capacités de l'écran sans
 // dire lesquelles ni pourquoi — sur une carte Commune, 10 sur 117 restaient.
 //
 // Un auteur qui pose délibérément une carte n'a pas à être protégé de son
@@ -11,7 +11,7 @@
 import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import { KEYWORDS, FACTIONS, RARITY_MAP } from "@/lib/card-engine/constants";
+import { KEYWORDS, ALLIANCES, RARITY_MAP } from "@/lib/card-engine/constants";
 
 const SRC = fs.readFileSync(
   path.join(process.cwd(), "src/components/card-forge/CardForge.tsx"),
@@ -38,7 +38,7 @@ describe("Palette manuelle", () => {
 
   it("le SEUL filtre toléré est l'authorabilité sur un OBJET", () => {
     // Nuance, et elle est de fond. Ce fichier interdit les filtres de GOÛT —
-    // palier, faction — parce qu'un auteur n'a pas à être protégé de son propre
+    // palier, alliance — parce qu'un auteur n'a pas à être protégé de son propre
     // choix. Le filtre des objets est d'une autre nature : il retire les
     // capacités qui ne peuvent PAS PARTIR sur un objet (déclencheur naturel =
     // l'invocation, or le porteur est déjà en jeu). Les proposer serait les
@@ -75,10 +75,10 @@ describe("Ce que le filtre coûtait", () => {
   });
 
   it("retirait en plus les interdits de CHAQUE faction", () => {
-    const avecInterdits = Object.values(FACTIONS).filter(
+    const avecInterdits = Object.values(ALLIANCES).filter(
       (f) => (f.forbiddenKeywords ?? []).length > 0,
     );
-    expect(avecInterdits.length).toBe(Object.keys(FACTIONS).length);
+    expect(avecInterdits.length).toBe(Object.keys(ALLIANCES).length);
   });
 });
 

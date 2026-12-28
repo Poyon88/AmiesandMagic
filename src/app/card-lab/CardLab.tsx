@@ -17,7 +17,7 @@ function carte(over: Partial<Card>): Card {
   return {
     id: 900000 + seq++, name: "Haut Elfe", mana_cost: 3, card_type: "creature", attack: 3, health: 2,
     effect_text: "", keywords: ["ranged", "taunt", "charge"] as never, spell_keywords: null, spell_effects: null,
-    image_url: ART, faction: "Elfes", rarity: "Commune", set_id: 1,
+    image_url: ART, alliance: "Elfes", rarity: "Commune", set_id: 1,
     life_cost: 0, discard_cost: 0, sacrifice_cost: 0, exile_cost: 0, topdeck_cost: 0, retreat_cost: 0, eveil_cost: 0,
     ...over,
   } as Card;

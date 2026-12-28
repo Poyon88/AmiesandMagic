@@ -2,17 +2,17 @@ import { NextResponse } from 'next/server';
 import { enforceAiQuota } from '@/lib/ai/rate-limit';
 import { requireAdmin } from '@/lib/admin/requireAdmin';
 import { buildHeroPowerPrompt } from '@/lib/ai/hero-power-prompt';
-import { FACTIONS, getAllClanNames } from '@/lib/card-engine/constants';
+import { ALLIANCES, getAllClanNames } from '@/lib/card-engine/constants';
 
 const LEGACY_SIMPLIFIED_RACES = new Set([
   'humans', 'elves', 'dwarves', 'halflings', 'beastmen',
   'giants', 'dark_elves', 'orcs_goblins', 'undead',
 ]);
-const FACTION_GRANULAR_RACES = new Set(
-  Object.values(FACTIONS).flatMap((f) => f.races),
+const ALLIANCE_GRANULAR_RACES = new Set(
+  Object.values(ALLIANCES).flatMap((f) => f.races),
 );
 function isAllowedRace(race: string): boolean {
-  return LEGACY_SIMPLIFIED_RACES.has(race) || FACTION_GRANULAR_RACES.has(race);
+  return LEGACY_SIMPLIFIED_RACES.has(race) || ALLIANCE_GRANULAR_RACES.has(race);
 }
 
 async function enrichWithLLM(basePrompt: string, actionContext: string): Promise<string> {
@@ -81,23 +81,23 @@ export async function POST(request: Request) {
   const body = await request.json().catch(() => ({})) as {
     name?: string;
     race?: string;
-    faction?: string | null;
+    alliance?: string | null;
     clan?: string | null;
     powerName?: string | null;
     powerDescription?: string | null;
     actionContext?: string | null;
   };
 
-  const { name, race, faction, clan, powerName, powerDescription, actionContext } = body;
+  const { name, race, alliance, clan, powerName, powerDescription, actionContext } = body;
 
   if (typeof race !== 'string' || !isAllowedRace(race)) {
     return NextResponse.json({ error: 'Race invalide' }, { status: 400 });
   }
-  if (faction != null && faction !== '' && !(faction in FACTIONS)) {
+  if (alliance != null && alliance !== '' && !(alliance in ALLIANCES)) {
     return NextResponse.json({ error: 'Faction invalide' }, { status: 400 });
   }
-  if (clan != null && clan !== '' && faction && faction in FACTIONS) {
-    const validClans = getAllClanNames(faction);
+  if (clan != null && clan !== '' && alliance && alliance in ALLIANCES) {
+    const validClans = getAllClanNames(alliance);
     if (validClans.length > 0 && !validClans.includes(clan)) {
       return NextResponse.json({ error: 'Clan invalide pour cette faction' }, { status: 400 });
     }
@@ -106,7 +106,7 @@ export async function POST(request: Request) {
   const basePrompt = buildHeroPowerPrompt({
     name: name ?? null,
     race,
-    faction: faction ?? null,
+    alliance: alliance ?? null,
     clan: clan ?? null,
     powerName: powerName ?? null,
     powerDescription: powerDescription ?? null,
@@ -124,7 +124,7 @@ export async function POST(request: Request) {
     const withAction = buildHeroPowerPrompt({
       name: name ?? null,
       race,
-      faction: faction ?? null,
+      alliance: alliance ?? null,
       clan: clan ?? null,
       powerName: powerName ?? null,
       powerDescription: powerDescription ?? null,

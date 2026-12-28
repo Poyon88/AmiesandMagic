@@ -22,7 +22,7 @@ function composedCap(trigger: CapabilityTrigger, composed: ComposedEffect): Capa
 /** Créature dont l'entrée en jeu invoque un exemplaire du token `tokenId`. */
 function invocateur(tokenId: number) {
   return mkCard({
-    name: "Invocateur", faction: "Mercenaires",
+    name: "Invocateur", alliance: "Mercenaires",
     capabilities: [composedCap("on_play", { content: "summon_token", magnitude: { x: 1 }, tokenId })],
   });
 }
@@ -33,7 +33,7 @@ function play(state: GameState, ci: ReturnType<typeof mkInstance>): GameState {
 }
 
 const BASE_TMPL: TokenTemplate = {
-  id: 77, race: "Fauves", faction: "Hommes-Bêtes", clan: null,
+  id: 77, race: "Fauves", alliance: "Hommes-Bêtes", clan: null,
   name: "Tigre", attack: 2, health: 3, image_url: null, keywords: [],
 };
 

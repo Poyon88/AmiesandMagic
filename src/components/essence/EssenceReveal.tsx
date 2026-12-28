@@ -1,7 +1,7 @@
 "use client";
 
 // Révélation d'une forge d'essence, en CINQ temps, dans l'ordre des tirages :
-// type (carte ou héros) → rareté → faction → clan → l'objet. Inspiré du reveal Sorare, sans indices.
+// type (carte ou héros) → rareté → alliance → clan → l'objet. Inspiré du reveal Sorare, sans indices.
 //
 // Le résultat est déjà acquis côté serveur quand ce composant s'ouvre : il ne
 // fait que DÉVOILER. Chaque étape avance seule (~1,6 s) ou au clic ; « Passer »
@@ -38,7 +38,7 @@ const TEINTE_TYPE = { card: "#c4b5fd", hero: "#ffd54f" } as const;
 const SON = "/sfx/essence";
 const SON_OUVERTURE = `${SON}/ouverture.mp3`;
 const SON_FRAPPE = `${SON}/frappe.mp3`;
-/** Hauteur de la frappe aux étapes rareté / faction / clan (≈ +2 demi-tons). */
+/** Hauteur de la frappe aux étapes rareté / alliance / clan (≈ +2 demi-tons). */
 const TON_FRAPPE = [1, 1.12, 1.26];
 
 /** Garde-fou de la reprise : un jingle dont `ended` ne part jamais ne doit pas
@@ -148,7 +148,7 @@ export default function EssenceReveal({
   const indices: { label: string; valeur: string }[] = [
     { label: t("reveal_kind"), valeur: estHeros ? t("kind_hero") : t("kind_card") },
     { label: t("reveal_rarity"), valeur: vocab.rarityLabel(result.rarity) },
-    { label: t("reveal_faction"), valeur: result.faction ? vocab.factionName(result.faction) : t("reveal_no_faction") },
+    { label: t("reveal_alliance"), valeur: result.alliance ? vocab.allianceName(result.alliance) : t("reveal_no_alliance") },
     { label: t("reveal_clan"), valeur: result.clan ? vocab.clanName(result.clan) : t("reveal_no_clan") },
   ];
 

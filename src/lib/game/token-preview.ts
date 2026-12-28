@@ -41,7 +41,7 @@ export function tokenTemplateToCard(
     spell_effects: null,
     image_url: tmpl.image_url,
     race: tmpl.race,
-    faction: tmpl.faction ?? null,
+    alliance: tmpl.alliance ?? null,
     clan: tmpl.clan,
     token_id: tmpl.id,
   } as unknown as Card;

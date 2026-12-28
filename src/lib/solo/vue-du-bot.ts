@@ -8,7 +8,7 @@
 //
 //   · main adverse : chaque carte non révélée (cf. Espionnage,
 //     `CardInstance.revelee`) devient une carte tirée dans le vivier PUBLIC de
-//     l'adversaire (sa faction, son clan) ;
+//     l'adversaire (son alliance, son clan) ;
 //   · deck adverse : même traitement, carte par carte ;
 //   · deck du bot  : même contenu (il connaît sa liste), ordre remélangé ;
 //   · RNG          : graine privée — l'issue d'un tirage est un échantillon.
@@ -21,7 +21,7 @@
 import type { Card, CardInstance, GameState, PlayerState } from "@/lib/game/types";
 import { mkInstance } from "@/lib/game/test-harness";
 import type { Rand } from "@/lib/sim/random-bot";
-import { FACTION_UNIVERSELLE } from "@/lib/card-engine/constants";
+import { ALLIANCE_UNIVERSELLE } from "@/lib/card-engine/constants";
 
 /** Carte de repli quand aucun vivier n'est chargé (tests, partie sans pool). */
 const CARTE_INCONNUE = {
@@ -36,15 +36,15 @@ function trie(pool: Card[]): Card[] {
   return t;
 }
 
-/** Cartes que l'adversaire PEUT avoir, d'après ce qui est public : sa faction
+/** Cartes que l'adversaire PEUT avoir, d'après ce qui est public : son alliance
  *  et son clan (ceux de son deck, affichés par son héros). */
 export function vivierPublic(state: GameState, adversaire: PlayerState): Card[] {
-  const pool = trie(state.factionCardPool ?? []).filter((c) => c.card_type === "creature" || c.card_type === "spell");
-  const faction = adversaire.identite?.faction ?? adversaire.hero.heroDefinition?.faction ?? null;
+  const pool = trie(state.allianceCardPool ?? []).filter((c) => c.card_type === "creature" || c.card_type === "spell");
+  const alliance = adversaire.identite?.alliance ?? adversaire.hero.heroDefinition?.alliance ?? null;
   const clan = adversaire.identite?.clan ?? adversaire.hero.heroDefinition?.clan ?? null;
-  // Universel : tout deck peut en contenir, quelle que soit sa faction.
-  const deFaction = faction ? pool.filter((c) => c.faction === FACTION_UNIVERSELLE || (c.faction === faction && (!clan || !c.clan || c.clan === clan))) : [];
-  if (deFaction.length) return deFaction;
+  // Universel : tout deck peut en contenir, quelle que soit son alliance.
+  const deAlliance = alliance ? pool.filter((c) => c.alliance === ALLIANCE_UNIVERSELLE || (c.alliance === alliance && (!clan || !c.clan || c.clan === clan))) : [];
+  if (deAlliance.length) return deAlliance;
   return pool.length ? pool : [CARTE_INCONNUE];
 }
 

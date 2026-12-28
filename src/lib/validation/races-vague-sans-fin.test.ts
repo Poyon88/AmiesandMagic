@@ -1,20 +1,20 @@
-// Les trois races d'eau ajoutées à « La Vague Sans Fin » (faction `Élémentaires`,
+// Les trois races d'eau ajoutées à « La Vague Sans Fin » (alliance `Élémentaires`,
 // affichée « Les Primordiaux ») le 2026-08-28 : Ondins, Sirènes, Léviathans.
 //
 // Ce lot prend l'arbitrage INVERSE des trois lots de la Nécropole : le clan
-// GARDE ses `statWeights`. La raison est structurelle et propre à cette faction
+// GARDE ses `statWeights`. La raison est structurelle et propre à cette alliance
 // — voir le describe dédié, qui la verrouille.
 import { describe, expect, it } from "vitest";
 import {
-  FACTIONS,
+  ALLIANCES,
   getAllClanNames,
   getClanNamesForRace,
-  getFactionForRace,
+  getAllianceForRace,
   getRacesForClan,
 } from "@/lib/card-engine/constants";
 import { generateCardStats } from "@/lib/card-engine/generator";
 import { RACE_FORMS_FR } from "@/lib/card-engine/race-forms";
-import { validateRace } from "./faction-clan";
+import { validateRace } from "./alliance-clan";
 
 const NOUVELLES = ["Ondins", "Sirènes", "Léviathans"] as const;
 const TOUS_LES_CLANS = [
@@ -23,7 +23,7 @@ const TOUS_LES_CLANS = [
   "La Vague Sans Fin",
   "Le Souffle des Cimes",
 ] as const;
-const def = () => FACTIONS["Élémentaires"];
+const def = () => ALLIANCES["Élémentaires"];
 const clan = () => def().clanProfiles?.["La Vague Sans Fin"] ?? {};
 const prof = (r: string) => def().raceProfiles?.[r] ?? {};
 
@@ -31,7 +31,7 @@ describe("rattachement — le groupe transversal a dû être scindé", () => {
   it("chacune appartient aux Primordiaux", () => {
     for (const r of NOUVELLES) {
       expect(def().races, r).toContain(r);
-      expect(getFactionForRace(r), r).toBe("Élémentaires");
+      expect(getAllianceForRace(r), r).toBe("Élémentaires");
     }
   });
 
@@ -44,7 +44,7 @@ describe("rattachement — le groupe transversal a dû être scindé", () => {
   it("la faction ne déclare plus AUCUN groupe transversal", () => {
     // C'est ce qui rend le rattachement effectif : un seul `appliesTo: "all"`
     // résiduel rouvrirait les quatre clans aux trois races d'eau, en silence —
-    // `getRacesForClan` traitant "all" comme « toutes les races de la faction ».
+    // `getRacesForClan` traitant "all" comme « toutes les races de l'alliance ».
     expect((def().clans ?? []).filter((g) => g.appliesTo === "all")).toEqual([]);
   });
 
@@ -56,7 +56,7 @@ describe("rattachement — le groupe transversal a dû être scindé", () => {
   it("le feu, la terre et l'air ne reçoivent aucune race d'eau", () => {
     // Formulé en « aucune FUITE d'eau » plutôt qu'en « ces clans n'ont qu'une
     // race » : Le Socle du Monde a reçu ses propres races le même jour, et une
-    // liste close aurait cassé à chaque ajout ailleurs dans la faction.
+    // liste close aurait cassé à chaque ajout ailleurs dans l'alliance.
     for (const c of ["La Colère des Flammes", "Le Socle du Monde", "Le Souffle des Cimes"]) {
       for (const r of NOUVELLES) expect(getRacesForClan(c), `${c} / ${r}`).not.toContain(r);
       expect(getRacesForClan(c), c).toContain("Élémentaire");
@@ -152,10 +152,10 @@ describe("tables de pouvoirs — c'est elles qui séparent les trois", () => {
   });
 
   it("dépasse l'ombrelle de faction partout où elle la recoupe", () => {
-    const faction = def().likelyKeywords;
+    const alliance = def().likelyKeywords;
     for (const r of NOUVELLES) {
       for (const [kw, poids] of Object.entries(prof(r).likelyKeywords ?? {})) {
-        if (faction[kw] !== undefined) expect(poids, `${r} / ${kw}`).toBeGreaterThan(faction[kw]);
+        if (alliance[kw] !== undefined) expect(poids, `${r} / ${kw}`).toBeGreaterThan(alliance[kw]);
       }
     }
   });

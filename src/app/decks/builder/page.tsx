@@ -1,6 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { entitlementsFromProfile } from "@/lib/game/collection";
-import { readFactionUnlocks } from "@/lib/game/factionUnlocks";
+import { readAllianceUnlocks } from "@/lib/game/allianceUnlocks";
 import { redirect } from "next/navigation";
 import { getLocale } from "next-intl/server";
 import DeckBuilder from "@/components/deck/DeckBuilder";
@@ -65,7 +65,7 @@ export default async function DeckBuilderPage({
       .eq("owner_id", user.id),
     supabase
       .from("game_boards")
-      .select("id, name, image_url, rarity, max_prints, is_default, faction, clan")
+      .select("id, name, image_url, rarity, max_prints, is_default, alliance, clan")
       .eq("is_active", true),
     supabase
       .from("user_board_prints")
@@ -73,7 +73,7 @@ export default async function DeckBuilderPage({
       .eq("owner_id", user.id),
     supabase
       .from("card_backs")
-      .select("id, name, image_url, rarity, max_prints, is_default, faction, clan")
+      .select("id, name, image_url, rarity, max_prints, is_default, alliance, clan")
       .eq("is_active", true),
     supabase
       .from("user_card_back_prints")
@@ -86,10 +86,10 @@ export default async function DeckBuilderPage({
   const locale = normalizeLocale(await getLocale());
   const localizedCards = await localizeCardsInPlace(supabase, cards ?? [], locale);
 
-  // Les factions achetées en boutique, en plus de celle offerte. Même lecture
+  // Les alliances achetées en boutique, en plus de celle offerte. Même lecture
   // que la collection : les deux écrans doivent voir exactement les mêmes
   // cartes possédées, sinon une carte visible ici serait refusée à la sauvegarde.
-  const factionUnlocks = await readFactionUnlocks(supabase, user.id);
+  const allianceUnlocks = await readAllianceUnlocks(supabase, user.id);
 
   // Même règle que la collection et la liste des decks : admin et testeur
   // disposent de tout le catalogue pour monter des decks de test.
@@ -150,7 +150,7 @@ export default async function DeckBuilderPage({
       collectedCardIds={collectedCardIds}
       isTester={isTester}
       canUseDrafts={profile?.role === "admin" || profile?.role === "testeur"}
-      entitlements={entitlementsFromProfile(profile, factionUnlocks)}
+      entitlements={entitlementsFromProfile(profile, allianceUnlocks)}
       boards={allBoards ?? []}
       ownedBoardPrints={ownedBoardPrints ?? []}
       cardBacks={allCardBacks ?? []}

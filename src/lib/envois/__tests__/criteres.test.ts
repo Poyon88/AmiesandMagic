@@ -10,11 +10,11 @@ const id = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")
 const [A, B, C, ADMIN, BANNI] = [1, 2, 3, 4, 5].map(id);
 
 const JOUEURS: Joueur[] = [
-  { id: A, username: "alba", role: "player", created_at: "2026-01-10T00:00:00Z", last_sign_in_at: "2026-12-08T10:00:00Z", suspendu: false, starter_faction: "Elfes" },
-  { id: B, username: "boris", role: "player", created_at: "2026-11-20T00:00:00Z", last_sign_in_at: "2026-10-01T10:00:00Z", suspendu: false, starter_faction: "Nains" },
-  { id: C, username: "cleo", role: "player", created_at: "2026-12-02T00:00:00Z", last_sign_in_at: null, suspendu: false, starter_faction: null },
-  { id: ADMIN, username: "zed", role: "admin", created_at: "2025-01-01T00:00:00Z", last_sign_in_at: "2026-12-09T10:00:00Z", suspendu: false, starter_faction: "Elfes" },
-  { id: BANNI, username: "yann", role: "player", created_at: "2026-01-01T00:00:00Z", last_sign_in_at: "2026-12-09T10:00:00Z", suspendu: true, starter_faction: "Elfes" },
+  { id: A, username: "alba", role: "player", created_at: "2026-01-10T00:00:00Z", last_sign_in_at: "2026-12-08T10:00:00Z", suspendu: false, starter_alliance: "Elfes" },
+  { id: B, username: "boris", role: "player", created_at: "2026-11-20T00:00:00Z", last_sign_in_at: "2026-10-01T10:00:00Z", suspendu: false, starter_alliance: "Nains" },
+  { id: C, username: "cleo", role: "player", created_at: "2026-12-02T00:00:00Z", last_sign_in_at: null, suspendu: false, starter_alliance: null },
+  { id: ADMIN, username: "zed", role: "admin", created_at: "2025-01-01T00:00:00Z", last_sign_in_at: "2026-12-09T10:00:00Z", suspendu: false, starter_alliance: "Elfes" },
+  { id: BANNI, username: "yann", role: "player", created_at: "2026-01-01T00:00:00Z", last_sign_in_at: "2026-12-09T10:00:00Z", suspendu: true, starter_alliance: "Elfes" },
 ];
 
 type Date_ = Date | null;
@@ -95,7 +95,7 @@ describe("critères", () => {
     expect(await pseudos(sel({ conditions: [cond({ critere: "depense_euros", min: 20 })] }))).toEqual(["alba"]);
     expect(await pseudos(sel({ conditions: [cond({ critere: "solde_essence", min: 2000 })] }))).toEqual(["boris"]);
     expect(await pseudos(sel({ conditions: [cond({ critere: "taille_collection", min: 2 })] }))).toEqual(["alba"]);
-    expect(await pseudos(sel({ conditions: [cond({ critere: "faction_depart", valeur: "Nains" })] }))).toEqual(["boris"]);
+    expect(await pseudos(sel({ conditions: [cond({ critere: "alliance_depart", valeur: "Nains" })] }))).toEqual(["boris"]);
   });
 });
 
@@ -133,7 +133,7 @@ describe("assainissement", () => {
   it("une période illisible retombe sur « depuis toujours », une alliance inconnue annule la condition", () => {
     expect(assainirCondition({ critere: "achat_or", periode: { type: "absolue", debut: "hier", fin: "2026-12-01" } })?.periode)
       .toEqual({ type: "toujours" });
-    expect(assainirCondition({ critere: "faction_depart", valeur: "Atlantes" })).toBeNull();
+    expect(assainirCondition({ critere: "alliance_depart", valeur: "Atlantes" })).toBeNull();
   });
   it("ne garde que des identifiants de joueur bien formés", () => {
     const s = assainirSelection({ mode: "n'importe", ajoutes: [A, "'; DROP", 3, A], conditions: [{ critere: "tous" }, { critere: "?" }] });
@@ -148,7 +148,7 @@ describe("lecture en clair", () => {
     [cond({ critere: "matchs_joues", periode: { type: "semaine_en_cours" }, min: 3 }), "a joué au moins 3 match(s) cette semaine (depuis lundi)"],
     [cond({ critere: "derniere_connexion", periode: { type: "derniers_jours", jours: 30 }, inverse: true }), "ne s'est pas connecté sur les 30 derniers jours"],
     [cond({ critere: "depense_euros", min: 10, max: 50, periode: { type: "absolue", debut: "2026-11-01", fin: "2026-11-30" } }), "a dépensé entre 10 et 50 € du 01/11/2026 au 30/11/2026"],
-    [cond({ critere: "faction_depart", valeur: "Elfes" }), "a pour alliance de départ L'Alliance Céleste"],
+    [cond({ critere: "alliance_depart", valeur: "Elfes" }), "a pour alliance de départ L'Alliance Céleste"],
   ])("%#", (c, attendu) => {
     expect(libelleCondition(c)).toBe(attendu);
   });

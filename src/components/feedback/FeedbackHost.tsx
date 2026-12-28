@@ -18,7 +18,7 @@ const SANS_BOUTON = [
   // « /solo/partie » : la partie contre l'ordinateur est une partie comme une
   // autre — le bouton y recouvrait les points de mana.
   "/game", "/solo/partie", "/admin", "/card-lab", "/figurine-test",
-  "/login", "/auth", "/landing", "/legal", "/news", "/factions",
+  "/login", "/auth", "/landing", "/legal", "/news", "/alliances",
   // La page des retours a son propre bouton « Nouveau retour ».
   "/compte/retours",
 ];

@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import type { TokenTemplate } from "@/lib/game/types";
-import { getFactionForRace, FACTIONS } from "@/lib/card-engine/constants";
+import { getAllianceForRace, ALLIANCES } from "@/lib/card-engine/constants";
 
 interface TokenCascadePickerProps {
   /** Currently selected token id (null = nothing picked yet). */
@@ -118,11 +118,11 @@ export default function TokenCascadePicker({
     fontFamily: "'Cinzel',serif",
   };
 
-  // Faction : explicite sur le token si renseignée (choix libre race↔faction),
+  // Alliance : explicite sur le token si renseignée (choix libre race↔alliance),
   // sinon déduite de la race. Surface read-only pour montrer la bannière sous
   // laquelle le token invoqué apparaîtra.
-  const factionId = selected?.faction ?? getFactionForRace(currentRace);
-  const factionDef = factionId ? FACTIONS[factionId] : null;
+  const allianceId = selected?.alliance ?? getAllianceForRace(currentRace);
+  const allianceDef = allianceId ? ALLIANCES[allianceId] : null;
 
   return (
     <div>
@@ -177,14 +177,14 @@ export default function TokenCascadePicker({
     {currentRace && (
       <div style={{
         marginTop: 4, fontSize: 9, fontFamily: "'Crimson Text', serif",
-        color: factionDef ? factionDef.accent : "#999",
+        color: allianceDef ? allianceDef.accent : "#999",
         display: "flex", alignItems: "center", gap: 4,
       }}>
         <span style={{ ...labelStyle }}>ALLIANCE :</span>
-        {factionDef ? (
+        {allianceDef ? (
           <>
-            <span>{factionDef.emoji}</span>
-            <strong style={{ fontFamily: "'Cinzel', serif", letterSpacing: 0.5 }}>{factionDef.displayName}</strong>
+            <span>{allianceDef.emoji}</span>
+            <strong style={{ fontFamily: "'Cinzel', serif", letterSpacing: 0.5 }}>{allianceDef.displayName}</strong>
           </>
         ) : (
           <em>aucune (race hors registre — héritera de l'alliance du lanceur)</em>

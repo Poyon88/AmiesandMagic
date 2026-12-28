@@ -140,7 +140,7 @@ interface GameCardProps {
    *  cost instead of the on-board 0. Omit to show `card.mana_cost`. */
   effectiveManaCost?: number;
   /** Descriptif EN PARTIE : état courant (statuts, stats, X conférés) en plus,
-   *  et sans les lignes de catalogue (set, date, faction, tirage). */
+   *  et sans les lignes de catalogue (set, date, alliance, tirage). */
   enJeu?: CarteEnJeu;
   /** Main en partie : l'écu d'Éveil devient le bouton « mettre en éveil »
    *  (le descriptif recouvre la carte de main, dont l'écu est alors caché). */
@@ -810,7 +810,7 @@ export default function GameCard({
           // visibles par-dessus — on lui retire leur largeur à droite.
           ...(cadreDroit ? { paddingRight: `${statShieldsReserve(bonusAtk, bonusPv, isItem)}cqw` } : null),
         }}>
-          {card.faction && !enJeu && <span style={{ color: accentColor, fontWeight: 600 }}>{vocab.factionName(card.faction)}</span>}
+          {card.alliance && !enJeu && <span style={{ color: accentColor, fontWeight: 600 }}>{vocab.allianceName(card.alliance)}</span>}
           {(() => {
             const align = getEffectiveAlignment(card);
             if (!align) return null;

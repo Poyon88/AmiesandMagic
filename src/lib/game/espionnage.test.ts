@@ -146,7 +146,7 @@ describe("Espionnage — générateur", () => {
     let vues = 0;
     for (const seed of [1, 2, 3, 4, 5, 6]) {
       const brief = sanitizeBrief({
-        count: 80, faction: "Mercenaires", races: [], types: { "Action": 1 },
+        count: 80, alliance: "Mercenaires", races: [], types: { "Action": 1 },
         rarities: { Commune: 1 }, abilities: ["espionnage"], triggers: [], additionalCosts: [],
         gender: { M: 50, F: 50, O: 0 },
       }).brief;

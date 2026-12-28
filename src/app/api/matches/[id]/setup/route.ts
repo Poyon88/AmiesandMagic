@@ -10,11 +10,12 @@ import { NextResponse } from "next/server";
 import { matchContext } from "@/lib/game/server/match-auth";
 import { loadMatchSetup, reglesDuSnapshot, snapshotSetup, type MatchSetupSnapshot } from "@/lib/game/match-setup";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { lireHistorique } from "@/lib/game/historique-vocabulaire";
 
 /** Règles de la capture qui fait foi (la nôtre, ou celle de l'autre joueur). */
 async function reglesFigees(db: SupabaseClient, id: string) {
   const { data } = await db.from("match_setups").select("setup").eq("match_id", id).maybeSingle();
-  return data?.setup ? reglesDuSnapshot(data.setup as MatchSetupSnapshot) : null;
+  return data?.setup ? reglesDuSnapshot(lireHistorique(data.setup as MatchSetupSnapshot)) : null;
 }
 
 export async function POST(_request: Request, { params }: { params: Promise<{ id: string }> }) {
@@ -28,7 +29,7 @@ export async function POST(_request: Request, { params }: { params: Promise<{ id
   // continue (résultat « client », comme avant).
   if (readErr) return NextResponse.json({ captured: false, reason: "unavailable" }, { status: 200 });
   if (existing) {
-    return NextResponse.json({ captured: true, already: true, regles: reglesDuSnapshot(existing.setup as MatchSetupSnapshot) });
+    return NextResponse.json({ captured: true, already: true, regles: reglesDuSnapshot(lireHistorique(existing.setup as MatchSetupSnapshot)) });
   }
   if (match.status === "finished") return NextResponse.json({ captured: false, reason: "finished" });
 

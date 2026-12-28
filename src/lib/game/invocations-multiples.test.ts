@@ -11,11 +11,11 @@ import { mkCard, mkInstance, mkState } from "./test-harness";
 import type { Card, CardInstance, GameState } from "./types";
 
 function poolCreature(name: string, mana: number, over: Partial<Card> = {}): Card {
-  return mkCard({ name, faction: "Mercenaires", rarity: "Commune", mana_cost: mana, attack: 1, health: 1, ...over });
+  return mkCard({ name, alliance: "Mercenaires", rarity: "Commune", mana_cost: mana, attack: 1, health: 1, ...over });
 }
 
 /** Sort porteur du mot-clé, tel que la forge l'enregistre. */
-function spell(costs: number[], restrict: { race?: string; faction?: string } = {}): CardInstance {
+function spell(costs: number[], restrict: { race?: string; alliance?: string } = {}): CardInstance {
   return mkInstance(mkCard({
     name: "Grand Appel", card_type: "spell", attack: null, health: null,
     spell_keywords: [{ id: "invocations_multiples", costs, ...restrict }] as never,
@@ -42,7 +42,7 @@ const summonedNames = (s: GameState, exclude: string) =>
 describe("Invocations multiples", () => {
   it("invoque une créature par coût listé, au coût EXACT", () => {
     const s = mkState();
-    s.factionCardPool = [poolCreature("Recrue", 1), poolCreature("Vétéran", 3), poolCreature("Champion", 5)];
+    s.allianceCardPool = [poolCreature("Recrue", 1), poolCreature("Vétéran", 3), poolCreature("Champion", 5)];
 
     const next = play(s, spell([1, 3]));
 
@@ -51,7 +51,7 @@ describe("Invocations multiples", () => {
 
   it("un coût sans candidat est sauté sans bloquer les suivants", () => {
     const s = mkState();
-    s.factionCardPool = [poolCreature("Recrue", 1)];
+    s.allianceCardPool = [poolCreature("Recrue", 1)];
 
     const next = play(s, spell([9, 1]));
 
@@ -60,7 +60,7 @@ describe("Invocations multiples", () => {
 
   it("le même coût listé deux fois invoque deux créatures", () => {
     const s = mkState();
-    s.factionCardPool = [poolCreature("Recrue", 2)];
+    s.allianceCardPool = [poolCreature("Recrue", 2)];
 
     const next = play(s, spell([2, 2]));
 
@@ -69,7 +69,7 @@ describe("Invocations multiples", () => {
 
   it("fonctionne aussi à l'entrée en jeu d'une créature", () => {
     const s = mkState();
-    s.factionCardPool = [poolCreature("Recrue", 1), poolCreature("Vétéran", 4)];
+    s.allianceCardPool = [poolCreature("Recrue", 1), poolCreature("Vétéran", 4)];
 
     const next = play(s, creature([1, 4]));
 
@@ -78,9 +78,9 @@ describe("Invocations multiples", () => {
 
   it("restreint le pool à une RACE, hors alignement de la carte", () => {
     const s = mkState();
-    s.factionCardPool = [
-      poolCreature("Loup", 2, { race: "Loups", faction: "La Meute" }),
-      poolCreature("Nain", 2, { race: "Nains", faction: "Mercenaires" }),
+    s.allianceCardPool = [
+      poolCreature("Loup", 2, { race: "Loups", alliance: "La Meute" }),
+      poolCreature("Nain", 2, { race: "Nains", alliance: "Mercenaires" }),
     ];
 
     const next = play(s, spell([2, 2], { race: "Loups" }));
@@ -90,22 +90,22 @@ describe("Invocations multiples", () => {
 
   it("restreint le pool à une FACTION", () => {
     const s = mkState();
-    s.factionCardPool = [
-      poolCreature("Meutard", 2, { faction: "La Meute" }),
-      poolCreature("Merco", 2, { faction: "Mercenaires" }),
+    s.allianceCardPool = [
+      poolCreature("Meutard", 2, { alliance: "La Meute" }),
+      poolCreature("Merco", 2, { alliance: "Mercenaires" }),
     ];
 
-    const next = play(s, spell([2], { faction: "La Meute" }));
+    const next = play(s, spell([2], { alliance: "La Meute" }));
 
     expect(summonedNames(next, "Grand Appel")).toEqual(["Meutard"]);
   });
 
   it("sans race ni faction : repli sur l'alignement (comportement d'Invocation X)", () => {
     const s = mkState();
-    s.factionCardPool = [
-      poolCreature("Merco", 2, { faction: "Mercenaires" }),
-      // Faction hors du repli d'alignement (deck vide + Mercenaires) → exclue.
-      poolCreature("Meutard", 2, { faction: "La Meute" }),
+    s.allianceCardPool = [
+      poolCreature("Merco", 2, { alliance: "Mercenaires" }),
+      // Alliance hors du repli d'alignement (deck vide + Mercenaires) → exclue.
+      poolCreature("Meutard", 2, { alliance: "La Meute" }),
     ];
 
     const next = play(s, spell([2]));
@@ -115,7 +115,7 @@ describe("Invocations multiples", () => {
 
   it("sans coût configuré : aucune invocation, aucune erreur", () => {
     const s = mkState();
-    s.factionCardPool = [poolCreature("Recrue", 1)];
+    s.allianceCardPool = [poolCreature("Recrue", 1)];
 
     const next = play(s, spell([]));
 

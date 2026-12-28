@@ -57,11 +57,11 @@ export interface Bareme {
      *  1 + zoneSupp × (n − 1)). Posé à la main : aucune carte pour le calibrer. */
     zoneSupp: number;
   };
-  /** Filtre race/clan/faction/mot-clé/coût : mult = a + (1 − a) × part du
+  /** Filtre race/clan/alliance/mot-clé/coût : mult = a + (1 − a) × part du
    *  catalogue visée. `a` = valeur résiduelle d'un groupe minuscule. */
   filtre: { a: number };
   /** Part du catalogue Jouable de chaque groupe (« race:Elfes », « clan:… »,
-   *  « faction:… », « kw:vol », « cout<=3 »). Absent ⇒ 1 (aucun rabais). */
+   *  « alliance:… », « kw:vol », « cout<=3 »). Absent ⇒ 1 (aucun rabais). */
   parts: Record<string, number>;
   /** POSITIONNEMENT : multiplicateur selon la place exigée. Gauche se tient
    *  presque seule (les arrivées se rangent à droite), droite saute au moindre

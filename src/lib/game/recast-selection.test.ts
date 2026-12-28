@@ -27,10 +27,10 @@ describe("Relancer — un sort relancé résout aussi sa Sélection", () => {
   it("ajoute une carte du pool en main (option tirée au hasard)", () => {
     const s = mkState();
     s.rngState = 7;
-    // Pool d'options : commune, faction autorisée par le repli (Mercenaires),
+    // Pool d'options : commune, alliance autorisée par le repli (Mercenaires),
     // coût EXACTEMENT 2 — c'est l'amplitude de la Sélection du sort rejoué.
-    s.factionCardPool = [
-      mkCard({ name: "Recrue", faction: "Mercenaires", rarity: "Commune", mana_cost: 2 }),
+    s.allianceCardPool = [
+      mkCard({ name: "Recrue", alliance: "Mercenaires", rarity: "Commune", mana_cost: 2 }),
     ];
     s.players[0].spellHistory = [{ card: selectionSpellCard(), targetMap: {} }];
 
@@ -46,8 +46,8 @@ describe("Relancer — un sort relancé résout aussi sa Sélection", () => {
     s.rngState = 7;
     // Coût 5 ≠ Sélection 2 → aucune option : le sort relancé se résout sans
     // rien ajouter, et surtout sans lever d'erreur.
-    s.factionCardPool = [
-      mkCard({ name: "Trop chère", faction: "Mercenaires", rarity: "Commune", mana_cost: 5 }),
+    s.allianceCardPool = [
+      mkCard({ name: "Trop chère", alliance: "Mercenaires", rarity: "Commune", mana_cost: 5 }),
     ];
     s.players[0].spellHistory = [{ card: selectionSpellCard(), targetMap: {} }];
 

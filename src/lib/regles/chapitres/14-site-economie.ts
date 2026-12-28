@@ -23,7 +23,7 @@ function montantsRegles(ctx: ContexteLivret): string {
   const ou = (valeur: number | null | undefined, suffixe: string, repli: string) =>
     typeof valeur === "number" ? `${valeur} ${suffixe}` : repli;
   return [
-    `- Prix d'une alliance : ${ou(e?.prixFaction, "pièces d'or", "affiché dans la boutique (réglé par l'équipe du jeu)")}.`,
+    `- Prix d'une alliance : ${ou(e?.prixAlliance, "pièces d'or", "affiché dans la boutique (réglé par l'équipe du jeu)")}.`,
     `- Prix du forfait « Toutes les alliances » : ${ou(e?.prixForfait, "pièces d'or", "affiché dans la boutique (réglé par l'équipe du jeu)")}.`,
     `- Surenchère minimale : ${ou(e?.surenchereMin, "pièce(s) d'or au-dessus de la mise en cours", "indiquée sur la page de la vente (réglée par l'équipe du jeu)")}.`,
     `- Prolongation d'une vente quand une mise arrive dans les dernières secondes : ${

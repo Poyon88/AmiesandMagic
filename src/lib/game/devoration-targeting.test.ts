@@ -120,10 +120,10 @@ describe("Dévoration — la victime quitte la partie", () => {
 
   it("un allié dévoré compte comme mort ce tour (Instinct de meute)", () => {
     const s = mkState();
-    const allie = mkInstance(mkCard({ name: "Allié", attack: 2, health: 3, faction: "Meute" as never }));
+    const allie = mkInstance(mkCard({ name: "Allié", attack: 2, health: 3, alliance: "Meute" as never }));
     s.players[0].board.push(allie);
     const a = ancetre();
-    const loup = mkInstance(mkCard({ name: "Loup", mana_cost: 1, attack: 1, health: 1, faction: "Meute" as never,
+    const loup = mkInstance(mkCard({ name: "Loup", mana_cost: 1, attack: 1, health: 1, alliance: "Meute" as never,
       keywords: ["instinct_de_meute"] as never, effect_text: "Instinct de meute 2" }));
     s.players[0].hand.push(a, loup);
     s.players[0].mana = 20;

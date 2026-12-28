@@ -13,21 +13,21 @@ import type { Card, CardInstance, GameState } from "@/lib/game/types";
 
 function voyante(): CardInstance {
   return mkInstance(mkCard({
-    name: "Voyante des Quatre Horizons", mana_cost: 0, attack: 2, health: 4, faction: "Mercenaires",
+    name: "Voyante des Quatre Horizons", mana_cost: 0, attack: 2, health: 4, alliance: "Mercenaires",
     keywords: ["selection", "selection_magique", "renfort_royal"] as never,
     keyword_instances: [{ id: "selection", x: 3 }, { id: "selection_magique", x: 3 }, { id: "renfort_royal", x: 5 }] as never,
   }));
 }
 const commune = (name: string, mana: number, over: Partial<Card> = {}): Card =>
-  mkCard({ name, faction: "Mercenaires", rarity: "Commune", mana_cost: mana, attack: 1, health: 1, ...over });
+  mkCard({ name, alliance: "Mercenaires", rarity: "Commune", mana_cost: mana, attack: 1, health: 1, ...over });
 const sortCommun = (name: string, mana: number): Card =>
-  mkCard({ name, faction: "Mercenaires", rarity: "Commune", mana_cost: mana, card_type: "spell", attack: null, health: null });
+  mkCard({ name, alliance: "Mercenaires", rarity: "Commune", mana_cost: mana, card_type: "spell", attack: null, health: null });
 
 function table(): GameState {
   const s = mkState();
   // Coût EXACT : chaque amplitude de la Voyante (3, 3, 5) doit trouver son
   // compte dans le vivier, sinon le sélecteur ne s'ouvre pas.
-  s.factionCardPool = [commune("Recrue", 1), commune("Garde", 2), commune("Vétéran", 3), commune("Sage", 3), commune("Champion", 5)];
+  s.allianceCardPool = [commune("Recrue", 1), commune("Garde", 2), commune("Vétéran", 3), commune("Sage", 3), commune("Champion", 5)];
   s.allSpellsPool = [sortCommun("Étincelle", 1), sortCommun("Éclair", 3), sortCommun("Brume", 3), sortCommun("Orage", 5)];
   return s;
 }
@@ -92,7 +92,7 @@ describe("créature à trois Sélections", () => {
     s.players[0].hand.push(c);
     // Une carte de l'OFFRE de la première Sélection (coût exact 3) : le moteur
     // refuse désormais toute carte hors offre.
-    const offerte = s.factionCardPool!.find(k => k.name === "Vétéran")!;
+    const offerte = s.allianceCardPool!.find(k => k.name === "Vétéran")!;
     const apres = applyAction(s, { type: "play_card", cardInstanceId: c.instanceId, selectionCardId: offerte.id });
     expect(apres.players[0].hand.map(k => k.card.name)).toEqual(["Vétéran"]);
   });
@@ -101,7 +101,7 @@ describe("créature à trois Sélections", () => {
     const s = table();
     const c = voyante();
     s.players[0].hand.push(c);
-    const horsOffre = s.factionCardPool!.find(k => k.name === "Champion")!; // coût 5, Sélection 3
+    const horsOffre = s.allianceCardPool!.find(k => k.name === "Champion")!; // coût 5, Sélection 3
     const apres = applyAction(s, { type: "play_card", cardInstanceId: c.instanceId, selectionCardIds: { selection: horsOffre.id } });
     expect(apres.players[0].board.map(k => k.card.name)).toEqual(["Voyante des Quatre Horizons"]);
     expect(apres.players[0].hand).toHaveLength(0);

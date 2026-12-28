@@ -11,12 +11,12 @@ import { vueDuBot } from "./vue-du-bot";
 let id = 1;
 const creature = (mana: number, attack: number, health: number, keywords: string[] = []): Card => ({
   id: id++, name: `C${id}`, mana_cost: mana, card_type: "creature", attack, health, effect_text: "",
-  keywords, keyword_instances: null, spell_keywords: null, spell_effects: null, image_url: null, faction: "neutre",
+  keywords, keyword_instances: null, spell_keywords: null, spell_effects: null, image_url: null, alliance: "neutre",
 } as unknown as Card);
 
 const lib = [creature(1, 1, 2), creature(2, 2, 3), creature(3, 3, 3, ["taunt"]), creature(4, 4, 5), creature(5, 5, 5, ["charge"]), creature(2, 3, 1), creature(6, 6, 6), creature(1, 2, 1)];
 const deck = (label: string): DeckSim => ({ label, hero: null, cards: lib.map((card) => ({ card, quantity: 6 })) });
-const pools = { factionCardPool: lib, allSpellsPool: [], tokens: [] };
+const pools = { allianceCardPool: lib, allSpellsPool: [], tokens: [] };
 
 /** Politique de simulation : le bot équitable, pour le joueur qui doit décider. */
 const solo: Politique = (s, r) => {

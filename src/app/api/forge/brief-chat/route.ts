@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { requireAdmin } from '@/lib/admin/requireAdmin';
 import { ABILITIES } from '@/lib/game/abilities';
-import { FACTIONS, RARITIES, getClanNamesForRace, getFactionDisplayName } from '@/lib/card-engine/constants';
+import { ALLIANCES, RARITIES, getClanNamesForRace, getAllianceDisplayName } from '@/lib/card-engine/constants';
 import {
   BRIEF_COST_LABELS, BRIEF_MAX_CARDS, BRIEF_TRIGGER_LABELS, briefManquants, emptyBrief, sanitizeBrief,
 } from '@/lib/card-engine/brief';
@@ -20,7 +20,7 @@ import { labelUnite, sortGenerable } from '@/lib/card-engine/brief-generator';
 // affiche et que Claude relit au tour suivant.
 
 const QUESTIONS = `Pose les questions UNE PAR UNE (tu peux regrouper des sous-points d'une même question), dans cet ordre :
-1. PÉRIMÈTRE : nombre de cartes (${BRIEF_MAX_CARDS} au plus), faction, race(s), clan(s) éventuels, types (Unité / Action, en parts), répartition des raretés, courbe de mana (optionnelle), et édition : « édition limitée » (année, mois optionnel) ou « set » (un set ne contient QUE des Communes) ou aucune.
+1. PÉRIMÈTRE : nombre de cartes (${BRIEF_MAX_CARDS} au plus), alliance, race(s), faction(s) éventuelles, types (Unité / Action, en parts), répartition des raretés, courbe de mana (optionnelle), et édition : « édition limitée » (année, mois optionnel) ou « set » (un set ne contient QUE des Communes) ou aucune.
 2. CAPACITÉS À PRIVILÉGIER, avec un pourcentage indicatif = part de TOUTES les capacités posées sur le lot. Si le total est inférieur à 100 %, le reste est tiré au hasard en cohérence avec la race (dis-le).
 3. DÉCLENCHEURS favorisés, chacun avec une fréquence léger / moyen / fort.
 4. COÛTS ADDITIONNELS favorisés, chacun avec une fréquence léger (5 % des cartes) / moyen (15 %) / fort (30 %). Un seul coût par carte ; les coûts non cités ne sont jamais tirés.
@@ -30,12 +30,12 @@ Dans tes messages, n'affiche JAMAIS les identifiants techniques (« death », «
 Quand tout est répondu, présente un RÉCAPITULATIF clair et mets "done": true. Si l'auteur corrige ensuite, mets le brief à jour et garde "done": true.`;
 
 function listes(sets: { id: number; name: string; type: string | null }[]): string {
-  const factions = Object.entries(FACTIONS).map(([id, f]) => {
+  const alliances = Object.entries(ALLIANCES).map(([id, f]) => {
     const races = (f.races ?? []).map((r) => {
       const clans = getClanNamesForRace(id, r);
       return clans.length ? `${r} (clans : ${clans.join(', ')})` : r;
     });
-    return `- "${id}" (${getFactionDisplayName(id)}) : ${races.join(' ; ')}`;
+    return `- "${id}" (${getAllianceDisplayName(id)}) : ${races.join(' ; ')}`;
   }).join('\n');
   const capacites = Object.values(ABILITIES)
     .map((a) => ({ a, u: labelUnite(a.id) != null, s: sortGenerable(a.id) }))
@@ -45,8 +45,8 @@ function listes(sets: { id: number; name: string; type: string | null }[]): stri
   const declencheurs = Object.entries(BRIEF_TRIGGER_LABELS).map(([k, v]) => `"${k}" = ${v}`).join(', ');
   const couts = Object.entries(BRIEF_COST_LABELS).map(([k, v]) => `"${k}" = ${v}`).join(', ');
   const setsTxt = sets.length ? sets.map((s) => `${s.id} = ${s.name}${s.type ? ` (${s.type})` : ''}`).join(' ; ') : 'aucun';
-  return `FACTIONS (id exact) et leurs races (clans) :
-${factions}
+  return `ALLIANCES (id exact) et leurs races (clans) :
+${alliances}
 
 RARETÉS : ${RARITIES.map((r) => `"${r.id}"`).join(', ')}
 TYPES : "Unité", "Action"
@@ -65,8 +65,8 @@ const FORMAT = `Réponds UNIQUEMENT par un objet JSON valide, sans backticks :
   "brief": {
     "title": "titre court du lot",
     "count": 10,
-    "faction": "id de faction",
-    "races": ["id de race"], "clans": ["nom de clan"],
+    "alliance": "id d'alliance",
+    "races": ["id de race"], "clans": ["nom de faction"],
     "types": {"Unité": 3, "Action": 1},
     "rarities": {"Commune": 6, "Peu Commune": 3, "Rare": 1},
     "manaCurve": {"2": 3, "3": 4},

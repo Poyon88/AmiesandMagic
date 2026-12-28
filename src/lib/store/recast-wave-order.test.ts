@@ -32,13 +32,13 @@ function partie(): { s: GameState; sort: string; encaisse: string } {
   const s = mkState();
   const vague = mkCard({
     name: "Vague", card_type: "spell", attack: null as unknown as number, health: null as unknown as number,
-    faction: "Elfes", rarity: "Commune", mana_cost: 1,
+    alliance: "Elfes", rarity: "Commune", mana_cost: 1,
     spell_keywords: [{ id: "deferlement", amount: 1 }],
   });
   s.allSpellsPool = [vague];
   const convergence = mkInstance(mkCard({
     name: "Convergence test", card_type: "spell", attack: null as unknown as number, health: null as unknown as number,
-    faction: "Elfes", mana_cost: 0,
+    alliance: "Elfes", mana_cost: 0,
     spell_keywords: [{ id: "dechainement", amount: 3, health: 1 }],
   }));
   s.players[0].hand.push(convergence);

@@ -12,7 +12,7 @@ function preparer(spellKeywords: { id: string; amount?: number }[]) {
   initRNG(7);
   const creature = mkCard({ id: 501, name: "Créature offerte", mana_cost: 2 });
   const action = mkCard({ id: 502, name: "Action offerte", card_type: "spell", mana_cost: 2 });
-  s.factionCardPool = [creature];
+  s.allianceCardPool = [creature];
   s.allSpellsPool = [action];
   const sort = mkInstance(mkCard({
     id: 900, name: "Sort test", card_type: "spell", mana_cost: 1,

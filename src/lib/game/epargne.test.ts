@@ -80,20 +80,20 @@ describe("Épargne — alimentation du compteur", () => {
 
 const commune = (id: number, cost: number, name: string): Card => mkCard({
   id, name, mana_cost: cost, attack: 1, health: 1,
-  rarity: "Commune", faction: "Nains", card_alignment: "bon",
+  rarity: "Commune", alliance: "Nains", card_alignment: "bon",
 });
 
 /** État avec un compteur chargé et un pool de collection exploitable.
  *
- *  Le héros de test n'a pas de définition, donc pas de faction : l'alignement
- *  retombe sur les factions présentes dans les zones du joueur (comportement
- *  historique de factionsForSelectionAlignment). D'où la carte naine glissée
+ *  Le héros de test n'a pas de définition, donc pas d'alliance : l'alignement
+ *  retombe sur les alliances présentes dans les zones du joueur (comportement
+ *  historique de alliancesForSelectionAlignment). D'où la carte naine glissée
  *  dans le deck — sans elle, seuls les Mercenaires seraient éligibles. */
 function stateAvecEpargne(niveau: number): GameState {
   const s = mkState();
   s.players[0].epargne = niveau;
   s.players[0].deck.push(mkInstance(commune(999, 1, "Graine naine")));
-  s.factionCardPool = [
+  s.allianceCardPool = [
     commune(101, 1, "Bricole"), commune(102, 3, "Hache naine"),
     commune(103, 3, "Marteau"), commune(104, 3, "Enclume"),
     commune(105, 3, "Soufflet"), commune(106, 7, "Colosse"),
@@ -104,26 +104,26 @@ function stateAvecEpargne(niveau: number): GameState {
 describe("Épargne — construction de l'offre", () => {
   it("ne propose QUE des cartes au coût exact, jamais en dessous", () => {
     const s = stateAvecEpargne(3);
-    const offre = getSelectionCards(s, 3, { faction: "Nains" });
+    const offre = getSelectionCards(s, 3, { alliance: "Nains" });
     expect(offre.length).toBeGreaterThan(0);
     expect(offre.every((c) => c.mana_cost === 3)).toBe(true);
   });
 
   it("plafonne l'offre à 3 cartes", () => {
-    const offre = getSelectionCards(stateAvecEpargne(3), 3, { faction: "Nains" });
+    const offre = getSelectionCards(stateAvecEpargne(3), 3, { alliance: "Nains" });
     expect(offre).toHaveLength(3);
   });
 
   it("renvoie une offre VIDE si aucune carte n'a ce coût exact", () => {
-    const offre = getSelectionCards(stateAvecEpargne(5), 5, { faction: "Nains" });
+    const offre = getSelectionCards(stateAvecEpargne(5), 5, { alliance: "Nains" });
     expect(offre).toEqual([]);
   });
 
   it("ne consomme pas le flux RNG partagé (déterminisme réseau)", () => {
     const s = stateAvecEpargne(3);
     const avant = s.rngState;
-    const a = getSelectionCards(s, 3, { faction: "Nains" });
-    const b = getSelectionCards(s, 3, { faction: "Nains" });
+    const a = getSelectionCards(s, 3, { alliance: "Nains" });
+    const b = getSelectionCards(s, 3, { alliance: "Nains" });
     expect(s.rngState).toBe(avant);
     expect(a.map((c) => c.id)).toEqual(b.map((c) => c.id)); // même état ⇒ même offre
   });
@@ -133,10 +133,10 @@ describe("Épargne — construction de l'offre", () => {
     // le changement de règle — auparavant une Sélection 3 proposait les cartes
     // à 1 et 2, si bien que le X saisi ne se lisait plus dans l'offre.
     const s = stateAvecEpargne(3);
-    s.factionCardPool = [commune(201, 1, "Clou"), commune(202, 2, "Vis")];
-    expect(getSelectionCards(s, 3, { faction: "Nains" })).toEqual([]);
+    s.allianceCardPool = [commune(201, 1, "Clou"), commune(202, 2, "Vis")];
+    expect(getSelectionCards(s, 3, { alliance: "Nains" })).toEqual([]);
     // Avec « ? », le coût se tire PAR CARTE sous le plafond : là, ça propose.
-    expect(getSelectionCards(s, 3, { faction: "Nains" }, undefined, true).length).toBeGreaterThan(0);
+    expect(getSelectionCards(s, 3, { alliance: "Nains" }, undefined, true).length).toBeGreaterThan(0);
   });
 });
 
@@ -172,9 +172,9 @@ describe("Épargne — gardes anti-triche (le moteur rejoue chez l'adversaire)",
 
   it("refuse une carte non Commune", () => {
     const s = stateAvecEpargne(3);
-    s.factionCardPool = [...s.factionCardPool!, mkCard({
+    s.allianceCardPool = [...s.allianceCardPool!, mkCard({
       id: 200, name: "Relique", mana_cost: 3, rarity: "Légendaire",
-      faction: "Nains", card_alignment: "bon",
+      alliance: "Nains", card_alignment: "bon",
     })];
     rejete(s, 200);
   });

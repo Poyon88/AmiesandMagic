@@ -11,33 +11,33 @@
 //
 // Module pur : aucune requête, aucun DOM. C'est ce qui le rend testable.
 
-import { FACTIONS } from "@/lib/card-engine/constants";
+import { ALLIANCES } from "@/lib/card-engine/constants";
 
 export interface ClanProfile {
   /** Nom canonique FR — c'est la clé de `vocab.clans` ET la valeur stockée
    *  dans `cards.clan`. */
   nom: string;
   /** Races que le clan accueille, dédoublonnées, dans l'ordre de déclaration.
-   *  Un clan « transversal » (`appliesTo: "all"`) hérite de toute la faction. */
+   *  Un clan « transversal » (`appliesTo: "all"`) hérite de toute l'alliance. */
   races: string[];
 }
 
-/** Les clans d'une faction, dans l'ordre de déclaration.
+/** Les clans d'une alliance, dans l'ordre de déclaration.
  *
  *  Un même clan est déclaré une fois PAR RACE qu'il accueille (La Combe Verte
  *  apparaît pour les Hobbits et pour les Hommes-Arbres). On le rend une seule
  *  fois, en réunissant ses races — sinon la page afficherait deux sections
  *  identiques. */
-export function clansOfFaction(factionId: string): ClanProfile[] {
-  const faction = FACTIONS[factionId];
-  if (!faction) return [];
+export function clansOfAlliance(allianceId: string): ClanProfile[] {
+  const alliance = ALLIANCES[allianceId];
+  if (!alliance) return [];
 
   const parNom = new Map<string, { races: string[] }>();
-  for (const groupe of faction.clans ?? []) {
+  for (const groupe of alliance.clans ?? []) {
     for (const nom of groupe.names) {
       const entree = parNom.get(nom) ?? { races: [] };
-      // « all » : le clan est transversal, il accueille toute la faction.
-      const races = groupe.appliesTo === "all" ? faction.races : [groupe.appliesTo];
+      // « all » : le clan est transversal, il accueille toute l'alliance.
+      const races = groupe.appliesTo === "all" ? alliance.races : [groupe.appliesTo];
       for (const r of races) if (!entree.races.includes(r)) entree.races.push(r);
       parNom.set(nom, entree);
     }

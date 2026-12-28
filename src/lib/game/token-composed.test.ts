@@ -18,12 +18,12 @@ function composedCap(trigger: CapabilityTrigger, composed: ComposedEffect, uid =
 }
 
 const invocateur = (tokenId: number) => mkCard({
-  name: "Invocateur", faction: "Mercenaires",
+  name: "Invocateur", alliance: "Mercenaires",
   capabilities: [composedCap("on_play", { content: "summon_token", magnitude: { x: 1 }, tokenId }, "c0")],
 });
 
 const BASE_TMPL: TokenTemplate = {
-  id: 77, race: "Fauves", faction: "Hommes-Bêtes", clan: null,
+  id: 77, race: "Fauves", alliance: "Hommes-Bêtes", clan: null,
   name: "Tigre", attack: 2, health: 3, image_url: null, keywords: [],
 };
 

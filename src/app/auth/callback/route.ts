@@ -23,7 +23,7 @@ function safeNext(raw: string | null): string {
  *  appliquées, les colonnes sont absentes et personne ne doit être détourné
  *  vers un écran incapable d'enregistrer quoi que ce soit.
  *
- *  `legacy_full_access` court-circuite le choix de faction : un compte
+ *  `legacy_full_access` court-circuite le choix d'alliance : un compte
  *  grand-père a déjà accès à tout, lui en faire choisir une lui retirerait
  *  des cartes. */
 async function nextOnboardingStep(
@@ -37,8 +37,8 @@ async function nextOnboardingStep(
     .single();
   if (!data) return null;
   if (data.username_confirmed === false) return "/onboarding/pseudo";
-  if (data.legacy_full_access === false && data.starter_faction == null) {
-    return "/onboarding/faction";
+  if (data.legacy_full_access === false && data.starter_alliance == null) {
+    return "/onboarding/alliance";
   }
   return null;
 }

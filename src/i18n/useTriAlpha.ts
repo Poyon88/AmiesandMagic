@@ -6,7 +6,7 @@ import { useLocale } from "next-intl";
 /** Tri alphabétique d'une liste selon la LANGUE ACTIVE et sur le libellé
  *  AFFICHÉ.
  *
- *  Les listes du jeu (factions, clans, races, capacités) sont indexées par
+ *  Les listes du jeu (alliances, clans, races, capacités) sont indexées par
  *  leur nom français, qui sert de clé. Les trier sur cette clé — ou avec la
  *  collation "fr" — donne un ordre alphabétique français sous des libellés
  *  traduits : en anglais, « Dwarves » se retrouvait à la place de « Nains ».

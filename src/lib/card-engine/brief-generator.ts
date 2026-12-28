@@ -14,8 +14,8 @@ import { ABILITIES, AUTOMATIC_ABILITY_IDS } from "@/lib/game/abilities";
 import { deriveCapabilities } from "@/lib/game/capability-adapter";
 import { buildKeywordInstances, FORGE_TO_GAME_KEYWORD } from "@/lib/card-forge/keyword-instances";
 import {
-  CURATED_KEYWORD_MODES, FACTIONS, KEYWORDS, MANA_WEIGHTS, MANA_WEIGHTS_BY_RARITY,
-  RACES_ACTIONS_SEULEMENT, deriveRaceForClan, getClanNamesForRace, getFactionForRace, getRacesForClan,
+  CURATED_KEYWORD_MODES, ALLIANCES, KEYWORDS, MANA_WEIGHTS, MANA_WEIGHTS_BY_RARITY,
+  RACES_ACTIONS_SEULEMENT, deriveRaceForClan, getClanNamesForRace, getAllianceForRace, getRacesForClan,
 } from "./constants";
 import { getAvailableKeywords, getStatWeights, POIDS_HORS_PROFIL, resserrerProfil } from "./generator";
 import { regleRace } from "./race-abilities";
@@ -141,7 +141,7 @@ export interface PlannedCard {
   type: BriefType;
   rarity: string;
   mana: number;
-  faction: string;
+  alliance: string;
   race: string | null;
   clan: string | null;
   gender: CardGender;
@@ -218,8 +218,8 @@ function valeurCout(kind: BriefCost, mana: number): number {
 export function planBatch(brief: CardBrief, rng: Rng): BatchPlan {
   const warnings: string[] = [];
   const n = brief.count;
-  const fac = FACTIONS[brief.faction];
-  if (!fac) return { cards: [], quotas: [], warnings: ["Faction inconnue"] };
+  const fac = ALLIANCES[brief.alliance];
+  if (!fac) return { cards: [], quotas: [], warnings: ["Alliance inconnue"] };
 
   const types = expand(largestRemainder<BriefType>(Object.keys(brief.types).length ? brief.types : { "Unité": 1 }, n), rng);
   const rarities = expand(largestRemainder<string>(Object.keys(brief.rarities).length ? brief.rarities : { "Commune": 1 }, n), rng);
@@ -230,7 +230,7 @@ export function planBatch(brief: CardBrief, rng: Rng): BatchPlan {
   const genres = expand(largestRemainder<"M" | "F" | "O">(brief.gender, nbUnites), rng);
   let iGenre = 0;
 
-  // Races : celles du brief, sinon celles de la faction (hors Bâtiments, jamais générés).
+  // Races : celles du brief, sinon celles de l'alliance (hors Bâtiments, jamais générés).
   const racesPossibles = (brief.races.length ? brief.races : fac.races).filter((r) => r !== "Bâtiments");
   const racesLot = racesPossibles.length ? shuffle(Array.from({ length: n }, (_, i) => racesPossibles[i % racesPossibles.length]), rng) : [];
   // Races d'actions (Potions) : jamais sur une Unité. L'Unité tombée sur l'une
@@ -250,14 +250,14 @@ export function planBatch(brief: CardBrief, rng: Rng): BatchPlan {
     }
     let clan: string | null = null;
     // Clan : parmi ceux du brief compatibles avec la race, sinon au hasard parmi ceux de la race.
-    const clansRace = race ? getClanNamesForRace(brief.faction, race) : [];
+    const clansRace = race ? getClanNamesForRace(brief.alliance, race) : [];
     const voulus = brief.clans.length ? brief.clans.filter((c) => clansRace.includes(c) || getRacesForClan(c).includes(race ?? "")) : [];
     if (voulus.length) clan = voulus[Math.floor(rng() * voulus.length)];
     else if (brief.clans.length && !race) clan = brief.clans[Math.floor(rng() * brief.clans.length)];
     else if (!brief.clans.length && clansRace.length) clan = clansRace[Math.floor(rng() * clansRace.length)];
-    race = deriveRaceForClan(brief.faction, clan, mana) ?? race;
+    race = deriveRaceForClan(brief.alliance, clan, mana) ?? race;
     cards.push({
-      index: i, type, rarity, mana, faction: brief.faction, race, clan,
+      index: i, type, rarity, mana, alliance: brief.alliance, race, clan,
       gender: type === "Unité" ? GENRE[genres[iGenre++] ?? "O"] : "neutre", abilities: [], locked: [], modes: {}, cost: null, composes: [],
     });
   }
@@ -433,9 +433,9 @@ export function planBatch(brief: CardBrief, rng: Rng): BatchPlan {
     if (aChoix(c)) continue;
     const interdits = regleRace(c.race, c.clan).interdits;
     const options = [...CAPACITES_A_CHOIX].filter((id) => capaciteCompatible(id, c.type) && !exclues.has(id)
-      && !interdits.includes(labelUnite(id) ?? "") && !FACTIONS[c.faction]?.forbiddenKeywords.includes(ABILITIES[id]?.creature?.label ?? ABILITIES[id]?.label ?? ""));
+      && !interdits.includes(labelUnite(id) ?? "") && !ALLIANCES[c.alliance]?.forbiddenKeywords.includes(ABILITIES[id]?.creature?.label ?? ABILITIES[id]?.label ?? ""));
     // Affinité de race + socle commun : les capacités typiques passent devant
-    // sans éclipser les Sélections, présentes dans toutes les factions.
+    // sans éclipser les Sélections, présentes dans toutes les alliances.
     const id = pickWeighted(options, (x) => affinite(c, x) + 0.3, rng);
     if (!id) continue;
     const cedee = complementCedable(c);
@@ -596,8 +596,8 @@ const CONTENUS_A_CHOIX: ReadonlySet<string> = new Set(["selection", "selection_m
  *  interdits et exclusions, et PASSIVES seulement — conférée à une unité déjà
  *  en jeu, une capacité d'entrée en jeu (Domination…) ne partirait jamais. */
 function donnables(c: PlannedCard, exclues: Set<string>): string[] {
-  if (!c.faction || !FACTIONS[c.faction]) return [];
-  return getAvailableKeywords(c.faction, c.rarity, c.race ?? undefined, c.clan ?? undefined)
+  if (!c.alliance || !ALLIANCES[c.alliance]) return [];
+  return getAvailableKeywords(c.alliance, c.rarity, c.race ?? undefined, c.clan ?? undefined)
     .filter((k) => k.profiled && AUTOMATIC_ABILITY_IDS.has(FORGE_TO_GAME_KEYWORD[k.id] ?? ""))
     .map((k) => idDeLabel(k.id))
     .filter((id): id is string => !!id && !!labelUnite(id) && !exclues.has(id));
@@ -630,15 +630,15 @@ function garantirEffetPrincipal(c: PlannedCard, exclues: Set<string>, rng: Rng):
 }
 
 /** Poids d'une capacité de sort pour une Action : profil d'actions de la race
- *  (`actionKeywords`, ex. Potions), puis ombrelle de faction — qui ne compte
+ *  (`actionKeywords`, ex. Potions), puis ombrelle d'alliance — qui ne compte
  *  qu'à moitié quand la race a son propre profil, comme pour les Unités. Sans
  *  profil d'actions de race, c'est exactement l'ombrelle d'avant. */
-export function poidsAction(c: Pick<PlannedCard, "faction" | "race">, label: string): number | undefined {
-  const fac = FACTIONS[c.faction];
-  // Le profil d'actions suit la race hors de sa faction (une Potion posée dans
-  // un lot elfe reste une potion) : faction de la carte, sinon faction d'origine.
+export function poidsAction(c: Pick<PlannedCard, "alliance" | "race">, label: string): number | undefined {
+  const fac = ALLIANCES[c.alliance];
+  // Le profil d'actions suit la race hors de son alliance (une Potion posée dans
+  // un lot elfe reste une potion) : alliance de la carte, sinon alliance d'origine.
   const propre = c.race
-    ? fac?.raceProfiles?.[c.race]?.actionKeywords ?? FACTIONS[getFactionForRace(c.race) ?? ""]?.raceProfiles?.[c.race]?.actionKeywords
+    ? fac?.raceProfiles?.[c.race]?.actionKeywords ?? ALLIANCES[getAllianceForRace(c.race) ?? ""]?.raceProfiles?.[c.race]?.actionKeywords
     : undefined;
   const ombrelle = fac?.likelyKeywords[label];
   return propre?.[label] ?? (ombrelle !== undefined && propre ? ombrelle * 0.5 : ombrelle);
@@ -648,13 +648,13 @@ export function poidsAction(c: Pick<PlannedCard, "faction" | "race">, label: str
 function complementsPossibles(c: PlannedCard, exclues: Set<string>): { id: string; w: number }[] {
   const interdits = new Set(regleRace(c.race, c.clan).interdits);
   if (c.type === "Unité") {
-    return getAvailableKeywords(c.faction, c.rarity, c.race ?? undefined, c.clan ?? undefined)
+    return getAvailableKeywords(c.alliance, c.rarity, c.race ?? undefined, c.clan ?? undefined)
       .map((k) => ({ id: idDeLabel(k.id), label: k.id, weight: k.weight }))
       .filter((k): k is { id: string; label: string; weight: number } => !!k.id && labelUnite(k.id) === k.label)
       .filter((k) => !exclues.has(k.id) && !interdits.has(k.label) && !c.abilities.includes(k.id))
       .map((k) => ({ id: k.id, w: k.weight }));
   }
-  const fac = FACTIONS[c.faction];
+  const fac = ALLIANCES[c.alliance];
   const aDegats = c.abilities.some((id) => SORTS_DE_DEGATS.has(id));
   const dispo = Object.values(ABILITIES)
     .filter((a) => sortGenerable(a.id) && !exclues.has(a.id) && !c.abilities.includes(a.id))
@@ -693,7 +693,7 @@ export function echangeables(c: PlannedCard): string[] {
 export function candidatsEchange(c: PlannedCard, exclues: readonly string[] = []): { id: string; label: string; cout: number }[] {
   const couts = echangeables(c).map((id) => KEYWORDS[labelUnite(id)!]?.cost ?? 0);
   if (!couts.length) return [];
-  return getAvailableKeywords(c.faction, c.rarity, c.race ?? undefined, c.clan ?? undefined)
+  return getAvailableKeywords(c.alliance, c.rarity, c.race ?? undefined, c.clan ?? undefined)
     .filter((k) => k.profiled)
     .map((k) => ({ id: idDeLabel(k.id), label: k.id, cout: k.cost, poids: k.weight }))
     .filter((k): k is { id: string; label: string; cout: number; poids: number } => !!k.id && labelUnite(k.id) === k.label)
@@ -716,12 +716,12 @@ export function appliquerEchange(c: PlannedCard, e: Pick<EchangeCapacite, "de" |
 }
 
 /** Affinité d'une carte pour une capacité : son poids de tirage selon le
- *  profil clan > race > faction (0 si la capacité ne lui est pas tirable). */
+ *  profil clan > race > alliance (0 si la capacité ne lui est pas tirable). */
 export function affinite(c: PlannedCard, id: string): number {
   if (c.type === "Unité") {
     const label = labelUnite(id);
     if (!label) return 0;
-    const k = getAvailableKeywords(c.faction, c.rarity, c.race ?? undefined, c.clan ?? undefined).find((k) => k.id === label);
+    const k = getAvailableKeywords(c.alliance, c.rarity, c.race ?? undefined, c.clan ?? undefined).find((k) => k.id === label);
     // Poids BRUT (non resserré) : comparable à celui d'une Action.
     return !k ? 0 : k.profiled ? k.weight : POIDS_HORS_PROFIL;
   }
@@ -833,14 +833,14 @@ export function bornesEquilibrage(brief: CardBrief, c: PlannedCard): { minMana?:
 /** Remplaçantes envisagées par la retouche : les plus typiques de la carte. */
 function candidatsRetouche(c: PlannedCard, n = 10): string[] {
   if (c.type === "Unité") {
-    if (!FACTIONS[c.faction]) return [];
-    return getAvailableKeywords(c.faction, c.rarity, c.race ?? undefined, c.clan ?? undefined)
+    if (!ALLIANCES[c.alliance]) return [];
+    return getAvailableKeywords(c.alliance, c.rarity, c.race ?? undefined, c.clan ?? undefined)
       .sort((a, b) => b.weight - a.weight)
       .map((k) => idDeLabel(k.id))
       .filter((id): id is string => !!id && labelUnite(id) != null && !c.abilities.includes(id))
       .slice(0, n);
   }
-  const fac = FACTIONS[c.faction];
+  const fac = ALLIANCES[c.alliance];
   return Object.values(ABILITIES)
     .filter((a) => sortGenerable(a.id) && !c.abilities.includes(a.id) && !MODIFICATEURS_DE_DEGATS.has(a.id) && !META_DE_SORT.has(a.id))
     .filter((a) => !fac?.forbiddenKeywords.includes(a.creature?.label ?? a.label))
@@ -952,7 +952,7 @@ function equilibrerAMana(plan: PlannedCard, bareme: Bareme): BalancedCard {
   const xs: Record<string, number> = {};
   for (const k of scalables()) xs[k] = Math.max(1, Math.floor(plan.mana / 3));
 
-  const w = isUnit ? getStatWeights(plan.faction, plan.race, plan.clan) : { atk: 1, def: 1 };
+  const w = isUnit ? getStatWeights(plan.alliance, plan.race, plan.clan) : { atk: 1, def: 1 };
   const maxRatio = w.atk > 1.3 || w.def > 1.3 ? 3.0 : 2.5;
   const statsDe = (total: number): [number, number] => {
     let atk = Math.max(1, Math.round(total * (w.atk / (w.atk + w.def))));

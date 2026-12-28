@@ -16,7 +16,7 @@ import { useTranslations } from "next-intl";
 import { useGameStore } from "@/lib/store/gameStore";
 import { emitImpact } from "@/lib/fx/impactFx";
 import { overlayRect } from "@/lib/fx/overlayMotion";
-import { FACTIONS } from "@/lib/card-engine/constants";
+import { ALLIANCES } from "@/lib/card-engine/constants";
 import { MAX_CONQUETE, MAX_EPARGNE, MAX_FOI, MAX_INVENTIONS_MACHINE } from "@/lib/game/constants";
 import type { HeroDefinition } from "@/lib/game/types";
 import { useVocab } from "@/i18n/useVocab";
@@ -33,9 +33,9 @@ const VERSUS_MS = 3000;
 function Combattant({ heros, cote }: { heros: HeroDefinition | null; cote: "gauche" | "droite" }) {
   const vocab = useVocab();
   const { heroName } = useHeroText();
-  const faction = heros?.faction ? FACTIONS[heros.faction] : undefined;
-  const teinte = faction?.color ?? "#3b3355";
-  const accent = faction?.accent ?? "#e8d9a8";
+  const alliance = heros?.alliance ? ALLIANCES[heros.alliance] : undefined;
+  const teinte = alliance?.color ?? "#3b3355";
+  const accent = alliance?.accent ?? "#e8d9a8";
   const gauche = cote === "gauche";
   // Même repli que le portrait du plateau : l'image du héros, sinon celle de sa race.
   const portrait = heros?.thumbnailUrl || (heros?.race ? HERO_IMAGES[heros.race] : undefined);
@@ -45,7 +45,7 @@ function Combattant({ heros, cote }: { heros: HeroDefinition | null; cote: "gauc
         position: "absolute", top: 0, bottom: 0, [gauche ? "left" : "right"]: 0, width: "58%",
         // Coupe en biais : les deux panneaux s'emboîtent sur une diagonale.
         clipPath: gauche ? "polygon(0 0, 100% 0, 72% 100%, 0 100%)" : "polygon(28% 0, 100% 0, 100% 100%, 0 100%)",
-        background: `linear-gradient(${gauche ? 110 : 250}deg, ${faction?.bg ?? "#0b0a14"} 0%, ${teinte} 135%)`,
+        background: `linear-gradient(${gauche ? 110 : 250}deg, ${alliance?.bg ?? "#0b0a14"} 0%, ${teinte} 135%)`,
         display: "flex", alignItems: "center", justifyContent: "center",
       }}
       initial={{ x: gauche ? "-100%" : "100%" }}
@@ -85,9 +85,9 @@ function Combattant({ heros, cote }: { heros: HeroDefinition | null; cote: "gauc
           >
             {heros ? heroName(heros) : ""}
           </div>
-          {heros?.faction && (
+          {heros?.alliance && (
             <div style={{ fontFamily: CINZEL, fontSize: "clamp(0.8rem, 1.3vw, 1.1rem)", color: accent, letterSpacing: "0.16em", marginTop: 6, textTransform: "uppercase" }}>
-              {vocab.factionName(heros.faction)}
+              {vocab.allianceName(heros.alliance)}
             </div>
           )}
         </div>

@@ -6,6 +6,7 @@ import { initialStateFromSetup, reglesDuSnapshot, setupFromSnapshot, type MatchS
 import { replayMatch, type ActionRow, type MulliganRow } from "@/lib/game/replay";
 import { decideResult, type ResultDecision } from "@/lib/game/match-result";
 import { ESSENCE_DAILY_WIN } from "@/lib/economy/constants";
+import { lireHistorique } from "@/lib/game/historique-vocabulaire";
 
 type Db = ReturnType<typeof getAdminClient>;
 
@@ -30,7 +31,7 @@ export async function cloturerPartie(
       changedCardIds: [], missingCardIds: [], claimedWinner, players,
     });
   } else {
-    const snap = setupRow.setup as MatchSetupSnapshot;
+    const snap = lireHistorique(setupRow.setup as MatchSetupSnapshot);
     const [{ setup, changedCardIds, missingCardIds }, actionsRes, mulligansRes] = await Promise.all([
       setupFromSnapshot(db, snap),
       db.from("match_actions").select("seq, action, author_id").eq("match_id", id).order("seq", { ascending: true }),
@@ -45,8 +46,8 @@ export async function cloturerPartie(
     try {
       replay = replayMatch(
         initialStateFromSetup(setup, reglesDuSnapshot(snap)),
-        (mulligansRes.data ?? []) as MulliganRow[],
-        (actionsRes.data ?? []) as ActionRow[],
+        lireHistorique((mulligansRes.data ?? []) as MulliganRow[]),
+        lireHistorique((actionsRes.data ?? []) as ActionRow[]),
       );
     } catch (e) {
       replay = null;

@@ -64,8 +64,8 @@ describe("buildKeywordInstances — données annexes", () => {
   });
 
   it("Invocations multiples porte ses coûts et sa restriction de pool", () => {
-    expect(buildKeywordInstances({ labels: ["Invocations multiples"], extras: { invocCosts: [3, 5], invocFaction: "Elfes" } }))
-      .toEqual([{ id: "invocations_multiples", costs: [3, 5], faction: "Elfes" }]);
+    expect(buildKeywordInstances({ labels: ["Invocations multiples"], extras: { invocCosts: [3, 5], invocAlliance: "Elfes" } }))
+      .toEqual([{ id: "invocations_multiples", costs: [3, 5], alliance: "Elfes" }]);
   });
 });
 

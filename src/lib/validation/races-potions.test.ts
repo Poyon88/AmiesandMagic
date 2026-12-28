@@ -1,14 +1,14 @@
 // Race Potions (2026-12-19) : une race faite d'ACTIONS — chaque carte symbolise
 // l'effet d'une potion magique. D'abord rangée chez les Mercenaires (hors
 // quota), elle appartient depuis le 2026-12-24 au réservoir UNIVERSEL : sans
-// faction, sans clan, générée seulement en Action.
+// alliance, sans clan, générée seulement en Action.
 import { describe, expect, it } from "vitest";
 import {
-  FACTIONS,
+  ALLIANCES,
   RACES_ACTIONS_SEULEMENT,
   compteCommeMercenaire,
   getClanNamesForRace,
-  getFactionForRace,
+  getAllianceForRace,
 } from "@/lib/card-engine/constants";
 import { sanitizeBrief, type CardBrief } from "@/lib/card-engine/brief";
 import { affinite, planBatch, poidsAction, seededRng } from "@/lib/card-engine/brief-generator";
@@ -17,16 +17,16 @@ import { RACE_FORMS_FR } from "@/lib/card-engine/race-forms";
 import { RACE_VISUALS } from "@/lib/ai/race-visuals";
 import { decksEtFormats } from "@/lib/regles/chapitres/10-decks-formats";
 import { contexteCourant } from "@/lib/regles/livret";
-import { validateRace } from "./faction-clan";
+import { validateRace } from "./alliance-clan";
 import fr from "../../../messages/fr.json";
 import en from "../../../messages/en.json";
 
-const merc = () => FACTIONS["Universel"];
+const merc = () => ALLIANCES["Universel"];
 const profil = () => merc().raceProfiles?.["Potions"] ?? {};
 const nom = (id: string) => ABILITIES[id]?.creature?.label ?? ABILITIES[id]?.label ?? "";
 
 const lot = (over: Partial<CardBrief> = {}) => sanitizeBrief({
-  count: 120, faction: "Universel", races: ["Potions"], types: { "Unité": 1, "Action": 1 },
+  count: 120, alliance: "Universel", races: ["Potions"], types: { "Unité": 1, "Action": 1 },
   rarities: { Commune: 2, "Peu Commune": 1, Rare: 1, "Épique": 1 }, abilities: [], triggers: [], additionalCosts: [],
   gender: { M: 50, F: 50, O: 0 }, ...over,
 }).brief;
@@ -34,8 +34,8 @@ const lot = (over: Partial<CardBrief> = {}) => sanitizeBrief({
 describe("rattachement", () => {
   it("appartient à Universel, sans clan, et plus aux Mercenaires", () => {
     expect(merc().races).toContain("Potions");
-    expect(FACTIONS["Mercenaires"].races).not.toContain("Potions");
-    expect(getFactionForRace("Potions")).toBe("Universel");
+    expect(ALLIANCES["Mercenaires"].races).not.toContain("Potions");
+    expect(getAllianceForRace("Potions")).toBe("Universel");
     expect(getClanNamesForRace("Universel", "Potions")).toEqual([]);
   });
 
@@ -102,25 +102,25 @@ describe("une race d'actions", () => {
   });
 
   it("le profil d'actions suit la race hors de sa faction", () => {
-    expect(poidsAction({ faction: "Elfes", race: "Potions" }, "Guérison X")).toBe(0.6);
+    expect(poidsAction({ alliance: "Elfes", race: "Potions" }, "Guérison X")).toBe(0.6);
   });
 
   it("sans profil d'actions de race, rien ne change : l'ombrelle de faction", () => {
-    for (const [faction, race] of [["Nains", "Nains"], ["Elfes", "Fées"], ["Mercenaires", "Dragons"], ["Mercenaires", null]] as const) {
-      for (const [label, w] of Object.entries(FACTIONS[faction].likelyKeywords)) {
-        expect(poidsAction({ faction, race }, label), `${faction}/${race}/${label}`).toBe(w);
+    for (const [alliance, race] of [["Nains", "Nains"], ["Elfes", "Fées"], ["Mercenaires", "Dragons"], ["Mercenaires", null]] as const) {
+      for (const [label, w] of Object.entries(ALLIANCES[alliance].likelyKeywords)) {
+        expect(poidsAction({ alliance, race }, label), `${alliance}/${race}/${label}`).toBe(w);
       }
     }
-    const c = { index: 0, type: "Action" as const, rarity: "Rare", mana: 3, faction: "Nains", race: "Nains", clan: null, gender: "neutre", abilities: [], locked: [], modes: {}, cost: null, composes: [] };
-    expect(affinite(c as never, "impact")).toBe(FACTIONS["Nains"].likelyKeywords["Impact X"] ?? 0.12);
+    const c = { index: 0, type: "Action" as const, rarity: "Rare", mana: 3, alliance: "Nains", race: "Nains", clan: null, gender: "neutre", abilities: [], locked: [], modes: {}, cost: null, composes: [] };
+    expect(affinite(c as never, "impact")).toBe(ALLIANCES["Nains"].likelyKeywords["Impact X"] ?? 0.12);
   });
 });
 
 describe("quota Mercenaires", () => {
   it("une Potion Universel ne compte pas ; tout Mercenaire compte, sans exception de race", () => {
-    expect(compteCommeMercenaire({ faction: "Universel" })).toBe(false);
-    expect(compteCommeMercenaire({ faction: "Mercenaires" })).toBe(true);
-    expect(compteCommeMercenaire({ faction: "Elfes" })).toBe(false);
+    expect(compteCommeMercenaire({ alliance: "Universel" })).toBe(false);
+    expect(compteCommeMercenaire({ alliance: "Mercenaires" })).toBe(true);
+    expect(compteCommeMercenaire({ alliance: "Elfes" })).toBe(false);
   });
 
   it("le livret range les Potions dans Universel, sans limite de nombre", () => {

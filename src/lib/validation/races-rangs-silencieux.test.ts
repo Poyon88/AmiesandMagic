@@ -1,31 +1,31 @@
-// Race « Ghoules », ajoutée aux **Rangs Silencieux** (faction d'id `Morts-Vivants`,
+// Race « Ghoules », ajoutée aux **Rangs Silencieux** (alliance d'id `Morts-Vivants`,
 // « La Nécropole ») le 2026-08-27 — le clan passe de deux à trois races.
 //
 // Arbitrage INVERSE de celui de La Cour Écarlate, prise le même jour, et
 // identique à celui des Nagas : le clan GARDE ses `statWeights`, la race n'en
 // déclare aucun. Raison : Squelettes et Zombies n'ont aucun profil de race, et
-// leur céder le gabarit du clan les aurait renvoyés à l'ombrelle de faction.
+// leur céder le gabarit du clan les aurait renvoyés à l'ombrelle d'alliance.
 // C'est donc la table de pouvoirs — qui se comble pouvoir par pouvoir — qui
 // porte toute la différence.
 import { describe, expect, it } from "vitest";
 import {
-  FACTIONS,
+  ALLIANCES,
   getClanNamesForRace,
-  getFactionForRace,
+  getAllianceForRace,
   getRacesForClan,
 } from "@/lib/card-engine/constants";
 import { generateCardStats } from "@/lib/card-engine/generator";
 import { RACE_FORMS_FR } from "@/lib/card-engine/race-forms";
-import { validateRace } from "./faction-clan";
+import { validateRace } from "./alliance-clan";
 
-const def = () => FACTIONS["Morts-Vivants"];
+const def = () => ALLIANCES["Morts-Vivants"];
 const clan = () => def().clanProfiles?.["Les Rangs Silencieux"] ?? {};
 const ghoules = () => def().raceProfiles?.["Ghoules"] ?? {};
 
 describe("rattachement", () => {
   it("appartient à la Nécropole, sans ambiguïté", () => {
     expect(def().races).toContain("Ghoules");
-    expect(getFactionForRace("Ghoules")).toBe("Morts-Vivants");
+    expect(getAllianceForRace("Ghoules")).toBe("Morts-Vivants");
   });
 
   it("n'ouvre QUE Les Rangs Silencieux", () => {
@@ -55,7 +55,7 @@ describe("le clan GARDE ses stats — la race n'en déclare aucune", () => {
 
   it("le clan, lui, garde bien les siens", () => {
     // Les céder aurait renvoyé Squelettes et Zombies — qui n'ont aucun profil de
-    // race — à l'ombrelle de faction (1.05/0.95 au lieu de 1.00/0.90).
+    // race — à l'ombrelle d'alliance (1.05/0.95 au lieu de 1.00/0.90).
     expect(clan().statWeights).toEqual({ atk: 1.00, def: 0.90 });
   });
 
@@ -105,9 +105,9 @@ describe("table de pouvoirs — c'est elle qui distingue la goule", () => {
     // Là où elle la recouperait, le poids devrait la DÉPASSER pour valoir
     // quelque chose ; ici le registre est entièrement neuf, donc la question ne
     // se pose pas — et ce test le verrouille.
-    const faction = def().likelyKeywords;
+    const alliance = def().likelyKeywords;
     for (const [kw, poids] of Object.entries(ghoules().likelyKeywords ?? {})) {
-      if (faction[kw] !== undefined) expect(poids, kw).toBeGreaterThan(faction[kw]);
+      if (alliance[kw] !== undefined) expect(poids, kw).toBeGreaterThan(alliance[kw]);
     }
   });
 

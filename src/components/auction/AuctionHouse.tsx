@@ -7,7 +7,7 @@ import { useTriAlpha } from "@/i18n/useTriAlpha";
 import { KEYWORD_LABELS } from "@/lib/game/keyword-labels";
 import { SPELL_KEYWORD_LABELS } from "@/lib/game/spell-keywords";
 import type { Keyword, SpellKeywordId, SpellKeywordInstance } from "@/lib/game/types";
-import { FACTIONS } from "@/lib/card-engine/constants";
+import { ALLIANCES } from "@/lib/card-engine/constants";
 import type { AuctionWithDetails, AuctionFilters, AuctionSettings } from "@/lib/auction/types";
 import AuctionCard from "./AuctionCard";
 import CreateAuctionModal from "./CreateAuctionModal";
@@ -52,7 +52,7 @@ export default function AuctionHouse({ userId }: AuctionHouseProps) {
   });
 
   const [search, setSearch] = useState("");
-  const [faction, setFaction] = useState("");
+  const [alliance, setAlliance] = useState("");
   const [rarity, setRarity] = useState("");
   const [cardType, setCardType] = useState("");
   const [clan, setClan] = useState("");
@@ -77,7 +77,7 @@ export default function AuctionHouse({ userId }: AuctionHouseProps) {
     if (filters.page) params.set("page", String(filters.page));
     if (filters.limit) params.set("limit", String(filters.limit));
     if (search) params.set("search", search);
-    if (faction) params.set("faction", faction);
+    if (alliance) params.set("alliance", alliance);
     if (rarity) params.set("rarity", rarity);
     if (cardType) params.set("cardType", cardType);
     if (clan) params.set("clan", clan);
@@ -92,7 +92,7 @@ export default function AuctionHouse({ userId }: AuctionHouseProps) {
       setTotal(data.total);
     }
     setLoading(false);
-  }, [filters, search, faction, rarity, cardType, clan, ability, printNumber, manaCost]);
+  }, [filters, search, alliance, rarity, cardType, clan, ability, printNumber, manaCost]);
 
   useEffect(() => {
     fetch("/api/auctions/filters")
@@ -181,16 +181,16 @@ export default function AuctionHouse({ userId }: AuctionHouseProps) {
               className="am-gild-border bg-am-bg-2 text-am-ink rounded-[var(--am-r-sm)] px-3 min-h-[44px] text-base outline-none placeholder:text-am-ink-faint flex-[1_1_200px] min-w-[150px] focus-visible:shadow-[0_0_0_2px_var(--am-bg-0),0_0_0_4px_var(--am-gold)]"
             />
             <select
-              value={faction}
+              value={alliance}
               onChange={(e) => {
-                setFaction(e.target.value);
+                setAlliance(e.target.value);
                 setFilters((f) => ({ ...f, page: 1 }));
               }}
               className={SELECT_CLASS}
             >
-              <option value="">{t("all_factions")}</option>
-              {Object.keys(FACTIONS).map((f) => (
-                <option key={f} value={f}>{vocab.factionName(f)}</option>
+              <option value="">{t("all_alliances")}</option>
+              {Object.keys(ALLIANCES).map((f) => (
+                <option key={f} value={f}>{vocab.allianceName(f)}</option>
               ))}
             </select>
 

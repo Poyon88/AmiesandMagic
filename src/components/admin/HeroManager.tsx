@@ -8,7 +8,7 @@ import { OrbitControls, Stage, useGLTF } from "@react-three/drei";
 import type { TokenTemplate, Capability, ComposedEffect, HeroPowerEffect } from "@/lib/game/types";
 import TokenCascadePicker from "@/components/admin/TokenCascadePicker";
 import ComposedEffectsEditor from "@/components/card-forge/ComposedEffectsEditor";
-import { FACTIONS, FACTION_UNIVERSELLE, getFactionDisplayName, getClanNamesForRace, getRarityLabel } from "@/lib/card-engine/constants";
+import { ALLIANCES, ALLIANCE_UNIVERSELLE, getAllianceDisplayName, getClanNamesForRace, getRarityLabel } from "@/lib/card-engine/constants";
 import { ABILITIES, XY_ABILITY_IDS } from "@/lib/game/abilities";
 import { CLES_COUTS_POUVOIR, MAX_COUT_POUVOIR, coutsDuPouvoir, coutsPouvoirStockes, pouvoirDeclenchable, type CleCoutPouvoir } from "@/lib/game/hero-power";
 import { decrireCoutsPouvoir } from "@/lib/game/hero-power-text";
@@ -37,17 +37,17 @@ const RACE_LABELS: Record<Race, string> = {
   undead: "Morts-vivants",
 };
 
-// Sensible initial values for the form. Faction is picked first, then the
-// race dropdown shows only the races registered in FACTIONS[faction].races.
-const INITIAL_FACTION = "Humains";
+// Sensible initial values for the form. Alliance is picked first, then the
+// race dropdown shows only the races registered in ALLIANCES[alliance].races.
+const INITIAL_ALLIANCE = "Humains";
 const INITIAL_RACE = "Humains";
 
-// Universel (réservoir sans faction) n'a pas de héros.
-const FACTION_IDS = Object.keys(FACTIONS).filter((f) => f !== FACTION_UNIVERSELLE);
+// Universel (réservoir sans alliance) n'a pas de héros.
+const ALLIANCE_IDS = Object.keys(ALLIANCES).filter((f) => f !== ALLIANCE_UNIVERSELLE);
 
 // Map a race string (granular like "Aigles Géants" or legacy simplified like
 // "elves") to the user-facing label. Granular races already are the label.
-/** Une case « par défaut ». Trois usages identiques : race, clan, faction. */
+/** Une case « par défaut ». Trois usages identiques : race, clan, alliance. */
 function CaseDefaut({
   cochee, libelle, onChange,
 }: {
@@ -151,7 +151,7 @@ interface HeroRow {
   id: number;
   name: string;
   race: string;
-  faction: string | null;
+  alliance: string | null;
   clan: string | null;
   power_name: string | null;
   power_type: "active" | "passive" | null;
@@ -177,7 +177,7 @@ interface HeroRow {
    *  sont indépendants, un héros peut porter les trois. */
   is_default: boolean;
   is_default_clan: boolean;
-  is_default_faction: boolean;
+  is_default_alliance: boolean;
   created_at: string;
 }
 
@@ -207,7 +207,7 @@ export default function HeroManager() {
   const [heroes, setHeroes] = useState<HeroRow[]>([]);
   // Filtres de la LISTE des héros (sans effet sur le formulaire au-dessus).
   const [filtreNom, setFiltreNom] = useState("");
-  const [filtreFaction, setFiltreFaction] = useState("");
+  const [filtreAlliance, setFiltreAlliance] = useState("");
   const [filtreClan, setFiltreClan] = useState("");
   const [filtreRace, setFiltreRace] = useState("");
   const [filtreRarete, setFiltreRarete] = useState("");
@@ -219,7 +219,7 @@ export default function HeroManager() {
   // Form state
   const [name, setName] = useState("");
   const [race, setRace] = useState<string>(INITIAL_RACE);
-  const [faction, setFaction] = useState<string>(INITIAL_FACTION);
+  const [alliance, setAlliance] = useState<string>(INITIAL_ALLIANCE);
   const [clan, setClan] = useState<string>("");
   const [generatingPortrait, setGeneratingPortrait] = useState(false);
   const [portraitError, setPortraitError] = useState<string | null>(null);
@@ -329,26 +329,26 @@ export default function HeroManager() {
     };
   }, [glbPreviewUrl]);
 
-  // Available races derived from the selected faction. Faction is the parent
+  // Available races derived from the selected alliance. Alliance is the parent
   // category (Elfes, Hommes-Bêtes, …); race is the granular kind within it
-  // (Elfes / Aigles Géants / Fées for the Elfes faction, etc.).
+  // (Elfes / Aigles Géants / Fées for the Elfes alliance, etc.).
   const availableRaces = useMemo<string[]>(() => {
-    if (!faction) return [];
-    return FACTIONS[faction]?.races ?? [];
-  }, [faction]);
+    if (!alliance) return [];
+    return ALLIANCES[alliance]?.races ?? [];
+  }, [alliance]);
 
-  // Available clans for the selected faction AND race. Race-specific clan
+  // Available clans for the selected alliance AND race. Race-specific clan
   // groups (e.g. Émeraudes for Fées, Cimes Éternelles for Aigles Géants) only
   // surface for the matching race; transversal ("all") clans always apply.
-  // Factions without clans (Mercenaires) → empty list disables the dropdown.
+  // Alliances without clans (Mercenaires) → empty list disables the dropdown.
   const availableClans = useMemo<string[]>(() => {
-    if (!faction) return [];
-    return getClanNamesForRace(faction, race);
-  }, [faction, race]);
+    if (!alliance) return [];
+    return getClanNamesForRace(alliance, race);
+  }, [alliance, race]);
 
-  // When the faction changes, snap the race onto a valid value for the new
-  // faction (or empty if the user picked "Aucune"). En édition la race est
-  // verrouillée — on n'écrase jamais la valeur originale, même si la faction
+  // When the alliance changes, snap the race onto a valid value for the new
+  // alliance (or empty if the user picked "Aucune"). En édition la race est
+  // verrouillée — on n'écrase jamais la valeur originale, même si l'alliance
   // change pour une qui ne la contient pas dans sa liste.
   useEffect(() => {
     if (isEditing) return;
@@ -361,16 +361,16 @@ export default function HeroManager() {
     }
   }, [availableRaces, race, isEditing]);
 
-  // La faction et la race sont-elles connues du moteur ? Une valeur héritée —
-  // slug anglais (`elves`), faction absorbée par la refonte (`Hobbits`) — ne
+  // L'alliance et la race sont-elles connues du moteur ? Une valeur héritée —
+  // slug anglais (`elves`), alliance absorbée par la refonte (`Hobbits`) — ne
   // correspond à aucun groupe de clans, et le menu reste vide sans que rien ne
   // dise pourquoi. Le champ Race étant verrouillé en édition, l'écran n'offrait
   // aucune issue.
-  const factionInconnue = !!faction && !FACTIONS[faction];
-  const raceInconnue = !!faction && !!race && !factionInconnue
-    && !FACTIONS[faction].races.includes(race);
+  const allianceInconnue = !!alliance && !ALLIANCES[alliance];
+  const raceInconnue = !!alliance && !!race && !allianceInconnue
+    && !ALLIANCES[alliance].races.includes(race);
 
-  // Remise à zéro du clan quand il n'est plus valide POUR UNE FACTION QUI EN
+  // Remise à zéro du clan quand il n'est plus valide POUR UNE ALLIANCE QUI EN
   // DÉCLARE. Sans cette condition, ouvrir la fiche d'un héros à la race
   // héritée effaçait son clan en silence — la liste était vide, donc tout clan
   // en était « absent ». Elendil a perdu « Hauts-Elfes » ainsi.
@@ -426,7 +426,7 @@ export default function HeroManager() {
 
   const resetForm = () => {
     setName("");
-    setFaction(INITIAL_FACTION);
+    setAlliance(INITIAL_ALLIANCE);
     setRace(INITIAL_RACE);
     setClan("");
     setPortraitError(null);
@@ -504,7 +504,7 @@ export default function HeroManager() {
 
   const loadHeroIntoForm = (hero: HeroRow) => {
     setName(hero.name ?? "");
-    setFaction(hero.faction ?? "");
+    setAlliance(hero.alliance ?? "");
     setRace(hero.race ?? "");
     setClan(hero.clan ?? "");
 
@@ -604,7 +604,7 @@ export default function HeroManager() {
         body: JSON.stringify({
           name: name.trim() || null,
           race,
-          faction: faction || null,
+          alliance: alliance || null,
           clan: clan || null,
           extraContext: extraContext.trim() || null,
         }),
@@ -708,7 +708,7 @@ export default function HeroManager() {
         body: JSON.stringify({
           name: name.trim() || null,
           race,
-          faction: faction || null,
+          alliance: alliance || null,
           clan: clan || null,
           powerName: powerName.trim() || null,
           // Le texte GÉNÉRÉ depuis les effets : c'est lui que le joueur lira.
@@ -957,7 +957,7 @@ export default function HeroManager() {
       const body: Record<string, unknown> = {
         name: name.trim(),
         race,
-        faction: faction || null,
+        alliance: alliance || null,
         clan: clan || null,
         power_name: powerName || null,
         power_cost: powerCost,
@@ -1066,7 +1066,7 @@ export default function HeroManager() {
   const nomCherche = sansAccent(filtreNom.trim());
   const herosFiltres = heroes.filter((h) =>
     (!nomCherche || sansAccent(h.name).includes(nomCherche))
-    && (!filtreFaction || h.faction === filtreFaction)
+    && (!filtreAlliance || h.alliance === filtreAlliance)
     && (!filtreClan || h.clan === filtreClan)
     && (!filtreRace || h.race === filtreRace)
     // Un héros du mois ne répond qu'à « du mois », comme dans son sélecteur.
@@ -1100,10 +1100,10 @@ export default function HeroManager() {
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
               <div>
                 <label style={STYLE.label}>Alliance</label>
-                <select value={faction} onChange={(e) => setFaction(e.target.value)}
+                <select value={alliance} onChange={(e) => setAlliance(e.target.value)}
                   style={STYLE.input}>
                   <option value="">— Aucune —</option>
-                  {FACTION_IDS.map(f => <option key={f} value={f}>{getFactionDisplayName(f)}</option>)}
+                  {ALLIANCE_IDS.map(f => <option key={f} value={f}>{getAllianceDisplayName(f)}</option>)}
                 </select>
               </div>
               <div>
@@ -1156,11 +1156,11 @@ export default function HeroManager() {
                     <option value={clan}>{clan} (valeur actuelle)</option>
                   )}
                 </select>
-                {(factionInconnue || raceInconnue) && (
+                {(allianceInconnue || raceInconnue) && (
                   <div style={{ fontSize: 10, color: "#a05000", marginTop: 4, fontFamily: "'Crimson Text',serif" }}>
-                    {factionInconnue
-                      ? `Alliance « ${faction} » inconnue du moteur — absorbée par la refonte. Aucune faction ne peut être proposée.`
-                      : `Race « ${race} » inconnue de ${getFactionDisplayName(faction)} — valeur héritée. Aucune faction ne peut être proposée.`}
+                    {allianceInconnue
+                      ? `Alliance « ${alliance} » inconnue du moteur — absorbée par la refonte. Aucune faction ne peut être proposée.`
+                      : `Race « ${race} » inconnue de ${getAllianceDisplayName(alliance)} — valeur héritée. Aucune faction ne peut être proposée.`}
                   </div>
                 )}
               </div>
@@ -1919,18 +1919,18 @@ export default function HeroManager() {
       {/* Filtres de la liste */}
       {heroes.length > 0 && (() => {
         // Options tirées des héros EXISTANTS : on ne propose que ce qui filtre
-        // quelque chose. Les clans se restreignent à la faction choisie.
+        // quelque chose. Les clans se restreignent à l'alliance choisie.
         const uniques = (vals: (string | null | undefined)[]) =>
           [...new Set(vals.filter((v): v is string => !!v))].sort((a, b) => a.localeCompare(b, "fr"));
-        const factions = uniques(heroes.map((h) => h.faction));
-        const clans = uniques(heroes.filter((h) => !filtreFaction || h.faction === filtreFaction).map((h) => h.clan));
+        const alliances = uniques(heroes.map((h) => h.alliance));
+        const clans = uniques(heroes.filter((h) => !filtreAlliance || h.alliance === filtreAlliance).map((h) => h.clan));
         const races = uniques(heroes.map((h) => h.race));
         const raretes = RARITIES.filter((r) => heroes.some((h) => !editionDuHeros(h.id) && (h.rarity ?? "Commune") === r));
         const optionsRarete = [
           ...raretes.map((r) => ({ v: r, l: getRarityLabel(r) })),
           ...(heroes.some((h) => editionDuHeros(h.id)) ? [{ v: DU_MOIS, l: "Héros du mois (abonnement)" }] : []),
         ];
-        const actif = filtreNom || filtreFaction || filtreClan || filtreRace || filtreRarete;
+        const actif = filtreNom || filtreAlliance || filtreClan || filtreRace || filtreRarete;
         const champ = (label: string, valeur: string, set: (v: string) => void, options: { v: string; l: string }[]) => (
           <div style={{ flex: "1 1 150px", minWidth: 0 }}>
             <label style={STYLE.label}>{label}</label>
@@ -1948,8 +1948,8 @@ export default function HeroManager() {
                 <input style={STYLE.input} type="search" placeholder="Rechercher un héros…" value={filtreNom}
                   onChange={(e) => setFiltreNom(e.target.value)} />
               </div>
-              {champ("Alliance", filtreFaction, (v) => { setFiltreFaction(v); setFiltreClan(""); },
-                factions.map((f) => ({ v: f, l: getFactionDisplayName(f) })))}
+              {champ("Alliance", filtreAlliance, (v) => { setFiltreAlliance(v); setFiltreClan(""); },
+                alliances.map((f) => ({ v: f, l: getAllianceDisplayName(f) })))}
               {champ("Faction", filtreClan, setFiltreClan, clans.map((c) => ({ v: c, l: c })))}
               {champ("Race", filtreRace, setFiltreRace, races.map((r) => ({ v: r, l: r })))}
               {champ("Rareté", filtreRarete, setFiltreRarete, optionsRarete)}
@@ -1957,7 +1957,7 @@ export default function HeroManager() {
                 <span style={{ fontSize: 11, color: "#777", whiteSpace: "nowrap" }}>{herosFiltres.length} / {heroes.length}</span>
                 {actif && (
                   <button type="button" style={{ ...STYLE.button, background: "#eee", color: "#333" }}
-                    onClick={() => { setFiltreNom(""); setFiltreFaction(""); setFiltreClan(""); setFiltreRace(""); setFiltreRarete(""); }}>
+                    onClick={() => { setFiltreNom(""); setFiltreAlliance(""); setFiltreClan(""); setFiltreRace(""); setFiltreRarete(""); }}>
                     Effacer
                   </button>
                 )}
@@ -2008,7 +2008,7 @@ export default function HeroManager() {
                     Défaut faction
                   </span>
                 )}
-                {hero.is_default_faction && (
+                {hero.is_default_alliance && (
                   <span style={{ ...STYLE.badge, background: "#f2ecfa", color: "#5b3a8e", border: "1px solid #cfbde8" }}>
                     Défaut alliance
                   </span>
@@ -2053,10 +2053,10 @@ export default function HeroManager() {
                   </div>
                 )}
                 {/* Trois niveaux indépendants. Un héros peut représenter sa
-                    race, sa faction et son alliance à la fois — c'est le cas quand
-                    une alliance n'a qu'une faction pourvue. Les cases n'apparaissent
+                    race, son alliance et son alliance à la fois — c'est le cas quand
+                    une alliance n'a qu'une alliance pourvue. Les cases n'apparaissent
                     que là où le héros a la valeur correspondante : cocher
-                    « défaut de faction » sur un héros sans faction ne voudrait rien
+                    « défaut d'alliance » sur un héros sans alliance ne voudrait rien
                     dire, et l'index d'unicité l'ignorerait. */}
                 {(hero.rarity ?? "Commune") === "Commune" && (
                   <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
@@ -2072,11 +2072,11 @@ export default function HeroManager() {
                         onChange={(v) => handleUpdateField(hero, { is_default_clan: v })}
                       />
                     )}
-                    {hero.faction && (
+                    {hero.alliance && (
                       <CaseDefaut
-                        cochee={hero.is_default_faction}
-                        libelle={`Défaut pour l'alliance ${getFactionDisplayName(hero.faction)}`}
-                        onChange={(v) => handleUpdateField(hero, { is_default_faction: v })}
+                        cochee={hero.is_default_alliance}
+                        libelle={`Défaut pour l'alliance ${getAllianceDisplayName(hero.alliance)}`}
+                        onChange={(v) => handleUpdateField(hero, { is_default_alliance: v })}
                       />
                     )}
                   </div>

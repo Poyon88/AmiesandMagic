@@ -18,7 +18,7 @@
 // Règle de tri d'une entrée : elle n'est `composed` que si la sémantique legacy
 // est reproduite À L'IDENTIQUE. Tout ce qui demanderait une décomposition en
 // plusieurs lignes ou porte une contrainte
-// implicite non exprimable par un TargetSpec (Entrainement = « même faction que
+// implicite non exprimable par un TargetSpec (Entrainement = « même alliance que
 // le sort ») reste `curated` : mieux vaut une mécanique intacte qu'un preset
 // qui ment.
 
@@ -106,7 +106,7 @@ export const GRANT_ENTRY: SpellEffectCatalogEntry = {
  *  Le mot-clé « Appel de la faction X » reste dans la liste, mais il vise le clan de
  *  SA PROPRE carte (`ctx.card.clan`) — un sort sans clan n'appelle donc rien, et
  *  un sort elfe ne peut pas appeler un nain. Cette entrée-ci déclare sa cible :
- *  race, faction, clan ou mot-clé porté, cumulables, réglés dans la ligne.
+ *  race, alliance, clan ou mot-clé porté, cumulables, réglés dans la ligne.
  *
  *  Sans elle, le contenu composé « appel » n'était atteignable qu'en ajoutant
  *  une autre ligne puis en changeant son CONTENU — possible, mais introuvable. */

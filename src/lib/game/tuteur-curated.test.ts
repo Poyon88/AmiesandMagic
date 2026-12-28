@@ -12,7 +12,7 @@ import { buildKeywordInstances } from "@/lib/card-forge/keyword-instances";
 import type { Card, CardInstance, GameState } from "./types";
 
 const poolCard = (name: string, id: number): Card =>
-  mkCard({ id, name, faction: "Mercenaires", rarity: "Commune", mana_cost: 2, attack: 1, health: 1 });
+  mkCard({ id, name, alliance: "Mercenaires", rarity: "Commune", mana_cost: 2, attack: 1, health: 1 });
 
 function precepteur(linked: number[], mode?: string): CardInstance {
   return mkInstance(mkCard({
@@ -38,7 +38,7 @@ afterEach(() => vi.restoreAllMocks());
 describe("Tuteur curé — créature", () => {
   it("à l'entrée en jeu, ajoute les cartes liées en main, dans l'ordre, doublons compris", () => {
     const s = mkState();
-    s.factionCardPool = [poolCard("Alpha", 9401), poolCard("Bêta", 9402)];
+    s.allianceCardPool = [poolCard("Alpha", 9401), poolCard("Bêta", 9402)];
 
     const apres = jouer(s, precepteur([9402, 9401, 9402]));
 
@@ -50,7 +50,7 @@ describe("Tuteur curé — créature", () => {
   it("sans carte liée : rien, et un warn le dit", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     const s = mkState();
-    s.factionCardPool = [poolCard("Alpha", 9401)];
+    s.allianceCardPool = [poolCard("Alpha", 9401)];
     expect(main(jouer(s, precepteur([])))).toEqual([]);
     expect(warn).toHaveBeenCalledWith(expect.stringContaining("aucune carte désignée"));
   });
@@ -59,8 +59,8 @@ describe("Tuteur curé — créature", () => {
 describe("Tuteur curé — sort", () => {
   it("à la résolution, ajoute les cartes liées en main (sorts compris)", () => {
     const s = mkState();
-    s.factionCardPool = [poolCard("Alpha", 9401)];
-    s.allSpellsPool = [mkCard({ id: 9403, name: "Sortilège", card_type: "spell", attack: null, health: null, faction: "Mercenaires" })];
+    s.allianceCardPool = [poolCard("Alpha", 9401)];
+    s.allSpellsPool = [mkCard({ id: 9403, name: "Sortilège", card_type: "spell", attack: null, health: null, alliance: "Mercenaires" })];
 
     const apres = jouer(s, lecon([9403, 9401]));
 

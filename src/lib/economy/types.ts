@@ -55,7 +55,7 @@ export interface EssenceTransaction {
 export interface CraftResult {
   kind: 'card' | 'hero';
   rarity: string;
-  faction: string | null;
+  alliance: string | null;
   clan: string | null;
   id: number;
   print_number: number;

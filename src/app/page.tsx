@@ -5,7 +5,7 @@ import MainMenu from "@/components/MainMenu";
 import { normalizeLocale } from "@/i18n/config";
 import { resolveNewsLocale, type NewsItem } from "@/lib/news/types";
 import type { BannerNews } from "@/components/NewsBanner";
-import { FACTIONS } from "@/lib/card-engine/constants";
+import { ALLIANCES } from "@/lib/card-engine/constants";
 import { choisirAffiches, jourCourant } from "@/lib/home/affichesDuHub";
 import { CLE_IMAGE_JOUER } from "@/lib/vitrine/config";
 
@@ -34,7 +34,7 @@ export default async function HomePage() {
     // Trois colonnes seulement — la carte entière ne sert à rien ici.
     supabase
       .from("cards")
-      .select("id, faction, image_url")
+      .select("id, alliance, image_url")
       .eq("status", "playable")
       .eq("deckable", true)
       .eq("card_type", "creature")
@@ -50,7 +50,7 @@ export default async function HomePage() {
 
   // Filet : un compte sans profil est bloqué partout — aucun aiguillage vers
   // l'onboarding (les gardes ci-dessous exigent une ligne), aucune carte, et un
-  // choix de faction qui ne modifierait rien. Le trigger a été vu en échec en
+  // choix d'alliance qui ne modifierait rien. Le trigger a été vu en échec en
   // production, on ne dépend donc pas de sa réussite. Sans effet dans le cas
   // normal : `ensureProfile` n'écrit que si la ligne manque.
   if (!profile) {
@@ -72,18 +72,18 @@ export default async function HomePage() {
     redirect("/onboarding/pseudo");
   }
 
-  // Choix de la faction offerte. Deux gardes indispensables :
+  // Choix de l'alliance offerte. Deux gardes indispensables :
   //   • `legacy_full_access` — un compte grand-père a déjà accès à tout ;
-  //     l'envoyer choisir une faction lui RETIRERAIT des cartes ;
+  //     l'envoyer choisir une alliance lui RETIRERAIT des cartes ;
   //   • `=== false` explicite — tant que la migration des droits n'est pas
   //     appliquée la colonne est absente, et TOUS les joueurs seraient
   //     détournés vers un écran qui ne peut rien enregistrer.
   if (
     profile &&
     profile.legacy_full_access === false &&
-    profile.starter_faction == null
+    profile.starter_alliance == null
   ) {
-    redirect("/onboarding/faction");
+    redirect("/onboarding/alliance");
   }
 
   // Le portefeuille est créé paresseusement à la première transaction
@@ -104,7 +104,7 @@ export default async function HomePage() {
       imageJouer={visuelJouer?.fr || undefined}
       affiches={choisirAffiches(
         illustrations ?? [],
-        (f) => !!FACTIONS[f] && FACTIONS[f].alignment !== "spéciale",
+        (f) => !!ALLIANCES[f] && ALLIANCES[f].alignment !== "spéciale",
         jourCourant(),
         5,
       )}

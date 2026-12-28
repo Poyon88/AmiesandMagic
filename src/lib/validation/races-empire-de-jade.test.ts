@@ -1,25 +1,25 @@
-// Race « Qilins », ajoutée à **L'Empire de Jade** (faction `EmpireDuMilieu`) le
+// Race « Qilins », ajoutée à **L'Empire de Jade** (alliance `EmpireDuMilieu`) le
 // 2026-09-20 — le clan passe de une à deux races.
 //
 // Quatrième application, le même jour, de l'arbitrage des Nagas : « Humains »
-// est partagée par les quatre clans de la faction, donc le clan GARDE son corps
+// est partagée par les quatre clans de l'alliance, donc le clan GARDE son corps
 // (0.90/1.20) et la race n'en déclare aucun. C'est la table de pouvoirs qui
 // fait le qilin : le clan commande et calcule, lui bénit et protège.
 import { describe, expect, it } from "vitest";
 import {
-  FACTIONS,
+  ALLIANCES,
   KEYWORDS,
   getClanNamesForRace,
-  getFactionForRace,
+  getAllianceForRace,
   getRacesForClan,
 } from "@/lib/card-engine/constants";
 import { generateCardStats } from "@/lib/card-engine/generator";
 import { RACE_FORMS_FR } from "@/lib/card-engine/race-forms";
-import { validateRace } from "./faction-clan";
+import { validateRace } from "./alliance-clan";
 
 const CLAN = "L'Empire de Jade";
 
-const def = () => FACTIONS["EmpireDuMilieu"];
+const def = () => ALLIANCES["EmpireDuMilieu"];
 const clan = () => def().clanProfiles?.[CLAN] ?? {};
 const qilins = () => def().raceProfiles?.["Qilins"] ?? {};
 const pouvoirs = () => Object.keys(qilins().likelyKeywords ?? {});
@@ -27,7 +27,7 @@ const pouvoirs = () => Object.keys(qilins().likelyKeywords ?? {});
 describe("rattachement", () => {
   it("appartient à l'Empire du Milieu, sans ambiguïté", () => {
     expect(def().races).toContain("Qilins");
-    expect(getFactionForRace("Qilins")).toBe("EmpireDuMilieu");
+    expect(getAllianceForRace("Qilins")).toBe("EmpireDuMilieu");
   });
 
   it("n'ouvre QUE L'Empire de Jade", () => {
@@ -42,7 +42,7 @@ describe("rattachement", () => {
   });
 
   it("chaque race de la faction a son groupe — aucune n'est orpheline de clan", () => {
-    // La faction n'a plus de groupe « all » : une race déclarée sans entrée dans
+    // L'alliance n'a plus de groupe « all » : une race déclarée sans entrée dans
     // `clans` n'ouvrirait AUCUN clan, en silence.
     for (const race of def().races) {
       expect(getClanNamesForRace("EmpireDuMilieu", race).length, race).toBeGreaterThan(0);
@@ -86,8 +86,8 @@ describe("table de pouvoirs — le clan calcule, le qilin bénit", () => {
   it("ne recoupe l'ombrelle de faction sur aucun pouvoir", () => {
     // Registre entièrement neuf : la question du dépassement ne se pose pas, et
     // ce test le verrouille (là où il la recouperait, il devrait la dépasser).
-    const faction = def().likelyKeywords;
-    expect(pouvoirs().filter((k) => faction[k] !== undefined)).toEqual([]);
+    const alliance = def().likelyKeywords;
+    expect(pouvoirs().filter((k) => alliance[k] !== undefined)).toEqual([]);
   });
 
   it("ne marche sur aucune autre race de la faction", () => {

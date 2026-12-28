@@ -2,7 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import DeckList from "@/components/deck/DeckList";
 import { entitlementsFromProfile } from "@/lib/game/collection";
-import { readFactionUnlocks } from "@/lib/game/factionUnlocks";
+import { readAllianceUnlocks } from "@/lib/game/allianceUnlocks";
 import { deckPlayability } from "@/lib/game/deckPlayability";
 import { objetsParDeck } from "@/lib/decks/objetsParDeck";
 import { indisponiblesParDeck } from "@/lib/decks/indisponiblesParDeck";
@@ -33,7 +33,7 @@ export default async function DecksPage() {
     .order("updated_at", { ascending: false });
 
   // JOUABILITÉ — un deck n'est construit qu'avec des cartes possédées, mais une
-  // faction reprise après remboursement peut le rendre injouable APRÈS coup. On
+  // alliance reprise après remboursement peut le rendre injouable APRÈS coup. On
   // le garde, on le signale, et on dit quoi racheter.
   //
   // Le rôle spécial (testeur/admin) possède tout par construction : inutile de
@@ -62,12 +62,12 @@ export default async function DecksPage() {
     ];
 
     if (deckCardIds.length > 0) {
-      const [{ data: deckCards }, { data: userCollection }, { data: ownedPrints }, factionUnlocks] =
+      const [{ data: deckCards }, { data: userCollection }, { data: ownedPrints }, allianceUnlocks] =
         await Promise.all([
-          supabase.from("cards").select("id, faction, rarity, set_id").in("id", deckCardIds),
+          supabase.from("cards").select("id, alliance, rarity, set_id").in("id", deckCardIds),
           supabase.from("user_collections").select("card_id").eq("user_id", user.id),
           supabase.from("card_prints").select("card_id").eq("owner_id", user.id),
-          readFactionUnlocks(supabase, user.id),
+          readAllianceUnlocks(supabase, user.id),
         ]);
 
       const cardById = new Map(
@@ -79,7 +79,7 @@ export default async function DecksPage() {
           ...(userCollection ?? []).map((r) => r.card_id as number),
           ...(ownedPrints ?? []).map((r) => r.card_id as number),
         ]),
-        ...entitlementsFromProfile(profile, factionUnlocks),
+        ...entitlementsFromProfile(profile, allianceUnlocks),
       };
 
       for (const deck of decks ?? []) {
@@ -150,7 +150,7 @@ export default async function DecksPage() {
       formatFerme: formatEstFerme(formatId, tousFormats, false),
       // Absent de la table ⇒ jouable : c'est le cas de l'immense majorité, et
       // le défaut ne doit jamais être « injouable ».
-      missingFactions: playabilityByDeck.get(deck.id as number)?.missingFactions ?? [],
+      missingAlliances: playabilityByDeck.get(deck.id as number)?.missingAlliances ?? [],
       missingCount: playabilityByDeck.get(deck.id as number)?.missingCount ?? 0,
       itemCount: objetsDesDecks.get(deck.id as number) ?? 0,
       unavailableCount: indisponiblesDesDecks.get(deck.id as number) ?? 0,

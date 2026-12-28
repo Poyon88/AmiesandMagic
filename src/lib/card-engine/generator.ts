@@ -1,5 +1,5 @@
 import { getTransverseRaceProfile,
-  RARITIES, RARITY_MAP, KEYWORDS, FACTIONS, deriveRaceForClan,
+  RARITIES, RARITY_MAP, KEYWORDS, ALLIANCES, deriveRaceForClan,
   STAT_COST, BUDGET,
   MANA_WEIGHTS, MANA_WEIGHTS_BY_RARITY, RARITY_WEIGHTS_BY_MANA,
   RARITY_WEIGHTS_GLOBAL,
@@ -61,36 +61,36 @@ function computeBudget(mana: number, rarityId: string) {
 
 // ─── KEYWORDS ────────────────────────────────────────────────────────────────
 
-export function getAvailableKeywords(factionId: string, _rarityId: string, raceId?: string, clanId?: string) {
-  const faction = FACTIONS[factionId];
+export function getAvailableKeywords(allianceId: string, _rarityId: string, raceId?: string, clanId?: string) {
+  const alliance = ALLIANCES[allianceId];
   // Plus de palier de rareté (`minTier`) depuis le 2026-10-17 : toutes les
   // capacités sont ouvertes à toutes les raretés, le barème en fait payer le
   // prix. La rareté reste dans la signature pour les appelants.
-  // Poids des mots-clés : cascade CLAN > RACE > FACTION, comblée PAR MOT-CLÉ.
+  // Poids des mots-clés : cascade CLAN > RACE > ALLIANCE, comblée PAR MOT-CLÉ.
   // Le profil de clan prime ; un mot-clé absent de sa table retombe sur le
   // profil de race (ex. l'Aigle Géant garde son poids de Vol dans un clan elfe),
-  // puis sur l'ombrelle de faction, puis sur le défaut 0.12.
-  const clanKws = clanId ? faction.clanProfiles?.[clanId]?.likelyKeywords : undefined;
-  // Race transverse (Insectes) hors de sa faction d'origine : son profil de
+  // puis sur l'ombrelle d'alliance, puis sur le défaut 0.12.
+  const clanKws = clanId ? alliance.clanProfiles?.[clanId]?.likelyKeywords : undefined;
+  // Race transverse (Insectes) hors de son alliance d'origine : son profil de
   // pouvoirs la suit, sinon un insecte elfe ne serait qu'un elfe.
-  const raceKws = raceId ? (faction.raceProfiles?.[raceId] ?? getTransverseRaceProfile(raceId))?.likelyKeywords : undefined;
+  const raceKws = raceId ? (alliance.raceProfiles?.[raceId] ?? getTransverseRaceProfile(raceId))?.likelyKeywords : undefined;
   // Cohérence de race/clan (race-abilities.ts) : un interdit n'est jamais tiré.
   const { interdits } = regleRace(raceId, clanId);
   const dispo = Object.entries(KEYWORDS)
-    .filter(([id]) => !faction.forbiddenKeywords.includes(id) && !interdits.includes(id))
+    .filter(([id]) => !alliance.forbiddenKeywords.includes(id) && !interdits.includes(id))
     .map(([id, kw]) => {
-      // L'ombrelle de faction ne compte qu'à moitié quand la race ou le clan
+      // L'ombrelle d'alliance ne compte qu'à moitié quand la race ou le clan
       // a son propre profil : sinon le Poison des Morts-Vivants passait
       // devant l'Armure d'une Gargouille.
       const propre = clanKws?.[id] ?? raceKws?.[id];
-      const fac = faction.likelyKeywords[id];
+      const fac = alliance.likelyKeywords[id];
       const profil = propre ?? (fac !== undefined && (clanKws || raceKws) ? fac * 0.5 : fac);
       return { id, ...kw, weight: profil ?? POIDS_HORS_PROFIL, profiled: profil !== undefined };
     });
   return resserrerProfil(dispo, (k) => k.weight, (k) => k.profiled, (k, w) => ({ ...k, weight: w }));
 }
 
-/** Poids d'une capacité absente de tout profil (clan, race, faction). */
+/** Poids d'une capacité absente de tout profil (clan, race, alliance). */
 export const POIDS_HORS_PROFIL = 0.12;
 /** Part MAXIMALE du tirage laissée aux capacités hors profil. Avec un poids
  *  fixe de 0,12 sur ~85 capacités, le hors-profil pesait ~80 % du tirage et
@@ -128,18 +128,18 @@ function pickWeightedKeyword(available: ReturnType<typeof getAvailableKeywords>,
   return pool[pool.length - 1];
 }
 
-/** Poids ATK/DEF : cascade d'OBJET entier CLAN > RACE > FACTION. */
-export function getStatWeights(factionId: string, raceId?: string | null, clanId?: string | null): { atk: number; def: number } {
-  const faction = FACTIONS[factionId];
-  const clanStatW = clanId ? faction.clanProfiles?.[clanId]?.statWeights : undefined;
-  const raceStatW = raceId ? faction.raceProfiles?.[raceId]?.statWeights : undefined;
-  return { ...(clanStatW ?? raceStatW ?? faction.statWeights) };
+/** Poids ATK/DEF : cascade d'OBJET entier CLAN > RACE > ALLIANCE. */
+export function getStatWeights(allianceId: string, raceId?: string | null, clanId?: string | null): { atk: number; def: number } {
+  const alliance = ALLIANCES[allianceId];
+  const clanStatW = clanId ? alliance.clanProfiles?.[clanId]?.statWeights : undefined;
+  const raceStatW = raceId ? alliance.raceProfiles?.[raceId]?.statWeights : undefined;
+  return { ...(clanStatW ?? raceStatW ?? alliance.statWeights) };
 }
 
 // ─── MAIN GENERATOR ──────────────────────────────────────────────────────────
 
-export function generateCardStats(factionId: string, type: string, rarityId: string, fixedMana: number | null = null, raceId?: string, clanId?: string) {
-  const faction = FACTIONS[factionId];
+export function generateCardStats(allianceId: string, type: string, rarityId: string, fixedMana: number | null = null, raceId?: string, clanId?: string) {
+  const alliance = ALLIANCES[allianceId];
   const isUnit = type === 'Unité';
   const mana = fixedMana ?? pickMana(rarityId);
 
@@ -147,11 +147,11 @@ export function generateCardStats(factionId: string, type: string, rarityId: str
   // Sanglantes, clan Hobbits). Sinon on conserve la race passée. `effectiveRace`
   // pilote le profil de race, la garantie Vol, et la valeur renvoyée (stockée
   // telle quelle sur la carte).
-  const effectiveRace = deriveRaceForClan(factionId, clanId, mana) ?? raceId;
+  const effectiveRace = deriveRaceForClan(allianceId, clanId, mana) ?? raceId;
 
-  // Poids de stats : cascade CLAN > RACE > FACTION (le profil de clan prime,
-  // le profil de race comble, sinon l'ombrelle de faction).
-  const statWeights = getStatWeights(factionId, effectiveRace, clanId);
+  // Poids de stats : cascade CLAN > RACE > ALLIANCE (le profil de clan prime,
+  // le profil de race comble, sinon l'ombrelle d'alliance).
+  const statWeights = getStatWeights(allianceId, effectiveRace, clanId);
   let budget = computeBudget(mana, rarityId);
   const totalBudget = budget;
 
@@ -167,8 +167,8 @@ export function generateCardStats(factionId: string, type: string, rarityId: str
     // qu'une fois sur quatre-vingts (mesuré sur le Tengu).
     for (const l of regleRace(effectiveRace, clanId).obligatoires) keywords.push(l);
 
-    // Faction guaranteed keywords → fréquents à 40%
-    for (const kid of faction.guaranteedKeywords) {
+    // Alliance guaranteed keywords → fréquents à 40%
+    for (const kid of alliance.guaranteedKeywords) {
       if (keywords.includes(kid)) continue; // déjà ajouté (ex: Vol Dragons)
       const kw = KEYWORDS[kid];
       if (kw && Math.random() < FREQUENT_CHANCE) {
@@ -227,7 +227,7 @@ export function generateCardStats(factionId: string, type: string, rarityId: str
       'Légendaire':  { max: 3, probs: [0.85, 0.55, 0.25] },
     };
     const kwConfig = KW_CONFIG[rarityId] || { max: 2, probs: [0.50, 0.25] };
-    const available = getAvailableKeywords(factionId, rarityId, effectiveRace, clanId);
+    const available = getAvailableKeywords(allianceId, rarityId, effectiveRace, clanId);
     let attempts = 0;
     while (keywords.length < kwConfig.max && attempts < 15) {
       const slotProb = kwConfig.probs[keywords.length] ?? 0;

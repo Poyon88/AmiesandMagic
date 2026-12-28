@@ -27,7 +27,7 @@ function snap(matchId: string, playerId: string, isWinner: boolean): DeckSnapsho
   return {
     id: Math.random(), match_id: matchId, player_id: playerId,
     deck_id: null, hero_id: null, is_winner: isWinner,
-    cards: [], primary_faction: null, created_at: new Date(0).toISOString(),
+    cards: [], primary_alliance: null, created_at: new Date(0).toISOString(),
   };
 }
 

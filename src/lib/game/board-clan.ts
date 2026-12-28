@@ -1,6 +1,6 @@
 // Plateaux et dos de carte de clan : rattachés à un clan, ils ne s'utilisent
 // que dans un deck de ce clan. Sans clan, ils restent ouverts à toute leur
-// faction. `plateauPermis` vaut pour les deux.
+// alliance. `plateauPermis` vaut pour les deux.
 //
 // Helpers purs, partagés par le sélecteur de plateau et la validation
 // d'enregistrement du DeckBuilder.

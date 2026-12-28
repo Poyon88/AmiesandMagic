@@ -255,52 +255,52 @@
 .vt-corps { margin-top: clamp(14px, 2vh, 22px) !important; max-width: 38em; font-size: clamp(1.02rem, 1.25vw, 1.25rem); line-height: 1.5; color: var(--vt-ink-2); }
 .vt-h3 { font-weight: 800; font-size: clamp(1.25rem, 1.8vw, 1.75rem); line-height: 1.1; letter-spacing: -0.02em; }
 
-/* Les neuf factions : une rangée d'affiches, celle qu'on vise s'élargit. */
-.vt-factions { display: flex; gap: clamp(6px, 0.7vw, 12px); margin-top: clamp(28px, 5vh, 56px); height: clamp(380px, 56vh, 620px); }
-.vt-faction {
+/* Les neuf alliances : une rangée d'affiches, celle qu'on vise s'élargit. */
+.vt-alliances { display: flex; gap: clamp(6px, 0.7vw, 12px); margin-top: clamp(28px, 5vh, 56px); height: clamp(380px, 56vh, 620px); }
+.vt-alliance {
   position: relative; flex: 1 1 0; min-width: 0; overflow: hidden;
   border-radius: var(--vt-r-lg); background: var(--vt-bg-3); text-decoration: none; isolation: isolate;
   transition: flex-grow 0.55s var(--vt-out);
 }
-.vt-faction img { object-fit: cover; object-position: 50% 20%; filter: brightness(0.6) saturate(0.9); transition: filter 0.4s, transform 0.7s var(--vt-out); }
-.vt-faction[data-ouverte="true"] { flex-grow: 3.6; }
-.vt-faction[data-ouverte="true"] img { filter: none; transform: scale(1.03); }
-.vt-faction::after {
+.vt-alliance img { object-fit: cover; object-position: 50% 20%; filter: brightness(0.6) saturate(0.9); transition: filter 0.4s, transform 0.7s var(--vt-out); }
+.vt-alliance[data-ouverte="true"] { flex-grow: 3.6; }
+.vt-alliance[data-ouverte="true"] img { filter: none; transform: scale(1.03); }
+.vt-alliance::after {
   content: ""; position: absolute; inset: 0; z-index: 1;
   background: linear-gradient(180deg, rgba(16,17,20,0) 40%, rgba(16,17,20,0.94) 100%);
 }
-.vt-faction-texte { position: absolute; z-index: 2; inset: auto 0 0 0; padding: clamp(12px, 1.3vw, 20px); }
-.vt-faction-nom { font-weight: 800; font-size: clamp(1.15rem, 1.7vw, 1.75rem); line-height: 1.08; letter-spacing: -0.02em; }
-.vt-faction-dos {
+.vt-alliance-texte { position: absolute; z-index: 2; inset: auto 0 0 0; padding: clamp(12px, 1.3vw, 20px); }
+.vt-alliance-nom { font-weight: 800; font-size: clamp(1.15rem, 1.7vw, 1.75rem); line-height: 1.08; letter-spacing: -0.02em; }
+.vt-alliance-dos {
   position: absolute; left: clamp(12px, 1.3vw, 20px); bottom: clamp(12px, 1.3vw, 20px);
   writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap;
   font-weight: 800; font-size: clamp(0.95rem, 1.2vw, 1.3rem); letter-spacing: -0.01em;
   transition: opacity 0.25s;
 }
-.vt-faction[data-ouverte="true"] .vt-faction-dos { opacity: 0; }
-.vt-faction-plus {
+.vt-alliance[data-ouverte="true"] .vt-alliance-dos { opacity: 0; }
+.vt-alliance-plus {
   display: grid; grid-template-rows: 0fr; opacity: 0;
   transition: grid-template-rows 0.55s var(--vt-out), opacity 0.3s;
 }
-.vt-faction-plus > div { overflow: hidden; }
-.vt-faction[data-ouverte="true"] .vt-faction-plus { grid-template-rows: 1fr; opacity: 1; transition-delay: 0s, 0.15s; }
-.vt-faction-accroche { padding-top: 8px; font-size: clamp(0.92rem, 1.05vw, 1.08rem); line-height: 1.4; color: var(--vt-ink-2); max-width: 26em; }
-.vt-faction-voir { display: inline-flex; align-items: center; gap: 0.5em; margin-top: 12px; font-weight: 800; font-size: 0.95rem; }
-.vt-faction-voir svg { transition: transform 0.25s var(--vt-out); }
-.vt-faction:hover .vt-faction-voir svg { transform: translateX(4px); }
-.vt-faction-badge { position: absolute; z-index: 2; top: 12px; left: 12px; }
+.vt-alliance-plus > div { overflow: hidden; }
+.vt-alliance[data-ouverte="true"] .vt-alliance-plus { grid-template-rows: 1fr; opacity: 1; transition-delay: 0s, 0.15s; }
+.vt-alliance-accroche { padding-top: 8px; font-size: clamp(0.92rem, 1.05vw, 1.08rem); line-height: 1.4; color: var(--vt-ink-2); max-width: 26em; }
+.vt-alliance-voir { display: inline-flex; align-items: center; gap: 0.5em; margin-top: 12px; font-weight: 800; font-size: 0.95rem; }
+.vt-alliance-voir svg { transition: transform 0.25s var(--vt-out); }
+.vt-alliance:hover .vt-alliance-voir svg { transform: translateX(4px); }
+.vt-alliance-badge { position: absolute; z-index: 2; top: 12px; left: 12px; }
 
 @media (max-width: 899px) {
-  .vt-factions {
+  .vt-alliances {
     height: auto; margin-inline: calc(var(--vt-gutter) * -1); padding-inline: var(--vt-gutter);
     overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
   }
-  .vt-factions::-webkit-scrollbar { display: none; }
-  .vt-faction { flex: none; width: min(72vw, 320px); aspect-ratio: 2 / 3; scroll-snap-align: center; }
-  .vt-faction img { filter: none; }
-  .vt-faction-nom { font-size: 1.3rem; }
-  .vt-faction-dos { display: none; }
-  .vt-faction-plus { grid-template-rows: 1fr; opacity: 1; }
+  .vt-alliances::-webkit-scrollbar { display: none; }
+  .vt-alliance { flex: none; width: min(72vw, 320px); aspect-ratio: 2 / 3; scroll-snap-align: center; }
+  .vt-alliance img { filter: none; }
+  .vt-alliance-nom { font-size: 1.3rem; }
+  .vt-alliance-dos { display: none; }
+  .vt-alliance-plus { grid-template-rows: 1fr; opacity: 1; }
 }
 
 /* Tirages limités : de vraies cartes du jeu, rendues par le jeu. */
@@ -388,14 +388,14 @@
 @media (prefers-reduced-motion: reduce) {
   .vt-rail, .vt-rangee, .vt-propos, .vt-visee-texte, .vt-visee-plan { animation: none !important; }
   .vt-pause { display: none; }
-  .vt-faction, .vt-faction img, .vt-faction-plus, .vt-affiche, .vt-btn { transition: none !important; }
+  .vt-alliance, .vt-alliance img, .vt-alliance-plus, .vt-affiche, .vt-btn { transition: none !important; }
   .vt-tuile, .vt-tuile img, .vt-tuile-fleche { transition: none !important; }
 }
 
 /* ─────────────────────────────────────────────────────────────────────────
    Pont avec l'ancien système `--am-*`
 
-   Connexion, pages de faction, actualités et pages légales sont écrites avec
+   Connexion, pages de alliance, actualités et pages légales sont écrites avec
    les utilitaires `am-*` du jeu. Plutôt que de réécrire ces écrans, on
    redéfinit ICI, sous `.vt` seulement, les jetons qu'ils lisent : le même
    code prend les couleurs et la police du mur dès qu'il est rendu dans la
@@ -581,20 +581,20 @@
   .vt-auth-mur { display: none; }
 }
 
-/* ── Page de faction ───────────────────────────────────────────────────── */
-.vt-faction-tete { padding: clamp(36px, 7vh, 84px) var(--vt-gutter) clamp(28px, 5vh, 56px); }
-.vt-faction-tete-texte { max-width: 78rem; }
+/* ── Page de alliance ───────────────────────────────────────────────────── */
+.vt-alliance-tete { padding: clamp(36px, 7vh, 84px) var(--vt-gutter) clamp(28px, 5vh, 56px); }
+.vt-alliance-tete-texte { max-width: 78rem; }
 /* Grand écran : titre à gauche, décision + sommaire à droite, sur toute la largeur. */
 @media (min-width: 1280px) {
-  .vt-faction-tete { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: clamp(40px, 5vw, 120px); align-items: end; }
-  .vt-faction-tete-cote { justify-self: end; width: 100%; max-width: 46rem; }
-  .vt-faction-tete-cote .vt-faction-action { max-width: none; }
+  .vt-alliance-tete { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: clamp(40px, 5vw, 120px); align-items: end; }
+  .vt-alliance-tete-cote { justify-self: end; width: 100%; max-width: 46rem; }
+  .vt-alliance-tete-cote .vt-alliance-action { max-width: none; }
 }
-.vt-faction-tete .vt-lecture-titre { font-size: clamp(2.4rem, 6vw, 5.4rem); }
-.vt-faction-tete .vt-lecture-chapo { max-width: 40em; color: var(--vt-ink-2); }
-.vt-faction-action { max-width: 40rem; }
-.vt-faction-sommaire { display: flex; flex-wrap: wrap; gap: 8px; margin-top: clamp(24px, 4vh, 40px); }
-.vt-faction-sommaire a { text-decoration: none; }
+.vt-alliance-tete .vt-lecture-titre { font-size: clamp(2.4rem, 6vw, 5.4rem); }
+.vt-alliance-tete .vt-lecture-chapo { max-width: 40em; color: var(--vt-ink-2); }
+.vt-alliance-action { max-width: 40rem; }
+.vt-alliance-sommaire { display: flex; flex-wrap: wrap; gap: 8px; margin-top: clamp(24px, 4vh, 40px); }
+.vt-alliance-sommaire a { text-decoration: none; }
 .vt-clan { padding: clamp(40px, 7vh, 80px) var(--vt-gutter); scroll-margin-top: 24px; }
 .vt-clan[data-alterne] { background: color-mix(in srgb, var(--vt-ink) 2.5%, transparent); }
 .vt-clan-corps { max-width: none; }

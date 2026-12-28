@@ -19,7 +19,7 @@ import type { Capability, Card, ComposedEffect, GameState } from "./types";
 function poolCommunes(n: number): Card[] {
   return Array.from({ length: n }, (_, i) => mkCard({
     id: 5000 + i, name: `Pool${i}`, mana_cost: (i % 3) + 1,
-    rarity: "Commune", faction: "Nains", card_type: "creature",
+    rarity: "Commune", alliance: "Nains", card_type: "creature",
   }));
 }
 
@@ -31,11 +31,11 @@ function capSelection(x: number): Capability {
 /** P0 contrôle un porteur de « Sélection 3 » déclenchée en fin de tour. */
 function etat(): GameState {
   const s = mkState();
-  s.factionCardPool = poolCommunes(60);
+  s.allianceCardPool = poolCommunes(60);
   s.allSpellsPool = [];
   s.players[0].board.push(mkInstance(mkCard({
     name: "Esprit aux Mille Perles", attack: 2, health: 3,
-    faction: "Nains", capabilities: [capSelection(3)],
+    alliance: "Nains", capabilities: [capSelection(3)],
   })));
   s.players[0].deck = Array.from({ length: 10 }, (_, i) => mkInstance(mkCard({ name: `D${i}` })));
   s.players[1].deck = Array.from({ length: 10 }, (_, i) => mkInstance(mkCard({ name: `E${i}` })));
@@ -107,10 +107,10 @@ describe("getSelectionCards — le germe dépend bien du tour", () => {
     const base = mkState();
     base.players[0].hand = [mkInstance(mkCard({ name: "H" }))];
     const synth = (turnNumber: number) => ({
-      factionCardPool: poolCommunes(60), allSpellsPool: [],
+      allianceCardPool: poolCommunes(60), allSpellsPool: [],
       players: base.players, currentPlayerIndex: 0, turnNumber,
     } as unknown as GameState);
-    const src = { faction: "Nains", card_alignment: null };
+    const src = { alliance: "Nains", card_alignment: null };
 
     const a = getSelectionCards(synth(3), 3, src).map(c => c.id);
     const b = getSelectionCards(synth(4), 3, src).map(c => c.id);
@@ -122,10 +122,10 @@ describe("getSelectionCards — le germe dépend bien du tour", () => {
     // est reproductible — les deux clients doivent voir les mêmes 3 cartes.
     const base = mkState();
     const synth = () => ({
-      factionCardPool: poolCommunes(60), allSpellsPool: [],
+      allianceCardPool: poolCommunes(60), allSpellsPool: [],
       players: base.players, currentPlayerIndex: 0, turnNumber: 7,
     } as unknown as GameState);
-    const src = { faction: "Nains", card_alignment: null };
+    const src = { alliance: "Nains", card_alignment: null };
 
     expect(getSelectionCards(synth(), 3, src).map(c => c.id))
       .toEqual(getSelectionCards(synth(), 3, src).map(c => c.id));
@@ -146,14 +146,14 @@ describe("getSelectionCards — le germe dépend bien du tour", () => {
 describe("Sélection — deux sources distinctes, deux offres distinctes", () => {
   function espritSelection(nom: string) {
     return mkInstance(mkCard({
-      name: nom, attack: 2, health: 3, faction: "Nains",
+      name: nom, attack: 2, health: 3, alliance: "Nains",
       capabilities: [capSelection(3)],
     }));
   }
 
   function plateauDeuxEsprits(): GameState {
     const s = mkState();
-    s.factionCardPool = poolCommunes(60);
+    s.allianceCardPool = poolCommunes(60);
     s.allSpellsPool = [];
     s.players[0].board.push(espritSelection("Perles1"), espritSelection("Perles2"));
     s.players[0].deck = [mkInstance(mkCard({ name: "D" }))];

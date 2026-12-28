@@ -124,7 +124,7 @@ export default function HeroPortrait({
             (GameBoard, disposition MTGO) se cale sur cette largeur — à garder
             en phase si elle change.
             Hero portrait — admin-uploaded 2D image (`thumbnailUrl`) wins
-            over the faction-default fallback so per-hero artwork shows up
+            over the alliance-default fallback so per-hero artwork shows up
             for 2D-only heroes. The race-default keeps the legacy 3D
             heroes' portraits looking right when they're shown in a
             non-3D context (deck builder, mulligan thumbnail). */}

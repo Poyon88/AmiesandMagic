@@ -8,18 +8,18 @@ import { mkCard, mkInstance, mkState } from "./test-harness";
 import type { Card, CardInstance, GameAction, GameState, Keyword, KeywordInstance, SpellKeywordInstance } from "./types";
 
 const DRAGON_ID = 7701;
-const dragon = mkCard({ id: DRAGON_ID, name: "Dragon Éveillé", mana_cost: 6, attack: 5, health: 6, faction: "Humains" });
+const dragon = mkCard({ id: DRAGON_ID, name: "Dragon Éveillé", mana_cost: 6, attack: 5, health: 6, alliance: "Humains" });
 
 function larve(mode: KeywordInstance["mode"], cible = DRAGON_ID): CardInstance {
   return mkInstance(mkCard({
-    name: "Larve", mana_cost: 2, attack: 1, health: 2, faction: "Humains",
+    name: "Larve", mana_cost: 2, attack: 1, health: 2, alliance: "Humains",
     keywords: ["transformation"] as unknown as Card["keywords"],
     keyword_instances: [{ id: "transformation" as Keyword, mode, linkedCardIds: [cible] }] as KeywordInstance[],
   }));
 }
 function table(): GameState {
   const s = mkState();
-  s.factionCardPool = [dragon];
+  s.allianceCardPool = [dragon];
   return s;
 }
 const surPlateau = (s: GameState, i = 0) => s.players[i].board;

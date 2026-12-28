@@ -39,13 +39,13 @@ async function joueur(balance = 0) {
 /** Édition d'un mois : un héros, un plateau et un dos réservés à l'abonnement. */
 async function edition(mois: string, publier = true) {
   const { id: hero } = await one<{ id: number }>(
-    "INSERT INTO heroes (name, rarity, subscription_only, faction) VALUES ('H', 'Peu Commune', true, 'Elfes') RETURNING id");
+    "INSERT INTO heroes (name, rarity, subscription_only, alliance) VALUES ('H', 'Peu Commune', true, 'Elfes') RETURNING id");
   const { id: board } = await one<{ id: number }>(
-    "INSERT INTO game_boards (name, rarity, subscription_only, faction) VALUES ('P', 'Peu Commune', true, 'Elfes') RETURNING id");
+    "INSERT INTO game_boards (name, rarity, subscription_only, alliance) VALUES ('P', 'Peu Commune', true, 'Elfes') RETURNING id");
   const { id: back } = await one<{ id: number }>(
-    "INSERT INTO card_backs (name, rarity, subscription_only, faction) VALUES ('D', 'Peu Commune', true, 'Elfes') RETURNING id");
+    "INSERT INTO card_backs (name, rarity, subscription_only, alliance) VALUES ('D', 'Peu Commune', true, 'Elfes') RETURNING id");
   await db.query(
-    "INSERT INTO subscription_editions (month, faction, hero_id, board_id, card_back_id) VALUES ($1, 'Elfes', $2, $3, $4)",
+    "INSERT INTO subscription_editions (month, alliance, hero_id, board_id, card_back_id) VALUES ($1, 'Elfes', $2, $3, $4)",
     [mois, hero, board, back]);
   if (publier) await db.query("SELECT publish_subscription_edition($1)", [mois]);
   return { hero, board, back };
@@ -170,7 +170,7 @@ describe("édition", () => {
   });
 
   it("une édition incomplète ne se publie pas", async () => {
-    await db.query("INSERT INTO subscription_editions (month, faction) VALUES ('2027-03-01', 'Nains')");
+    await db.query("INSERT INTO subscription_editions (month, alliance) VALUES ('2027-03-01', 'Nains')");
     const { r } = await one<{ r: { status: string } }>("SELECT publish_subscription_edition('2027-03-01') AS r");
     expect(r.status).toBe("incomplete");
   });

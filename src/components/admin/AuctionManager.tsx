@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import type { AuctionSettings, AuctionWithDetails } from "@/lib/auction/types";
-import { getFactionDisplayName, getRarityLabel, RARITIES } from "@/lib/card-engine/constants";
+import { getAllianceDisplayName, getRarityLabel, RARITIES } from "@/lib/card-engine/constants";
 
 import { minStartingBidForLot, isAuctionableRarity } from "@/lib/auction/pricing";
 const STATUS_LABELS: Record<string, { label: string; color: string }> = {
@@ -25,7 +25,7 @@ interface CardRow {
   id: number;
   name: string;
   rarity: string;
-  faction: string;
+  alliance: string;
   clan: string | null;
   status: string | null;
   card_type: string;
@@ -77,7 +77,7 @@ export default function AuctionManager({ cards, firstAvailablePrint }: AuctionMa
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [cardSearch, setCardSearch] = useState("");
   const [rarityFilter, setRarityFilter] = useState("");
-  const [factionFilter, setFactionFilter] = useState("");
+  const [allianceFilter, setAllianceFilter] = useState("");
   // "" = tous les clans ; SANS_CLAN = les cartes dont le clan est vide.
   const [clanFilter, setClanFilter] = useState("");
   const [selectedCardIds, setSelectedCardIds] = useState<Set<number>>(new Set());
@@ -204,21 +204,21 @@ export default function AuctionManager({ cards, firstAvailablePrint }: AuctionMa
   // serveur les refuse de toute manière.
   const auctionableCards = cards.filter((c) => isAuctionableRarity(c.rarity) && c.status !== "draft");
   // Les trois listes ne proposent que des valeurs réellement présentes parmi
-  // les cartes vendables ; celle des clans se resserre sur la faction choisie.
+  // les cartes vendables ; celle des clans se resserre sur l'alliance choisie.
   const rarityOptions = RARITIES.filter((r) => auctionableCards.some((c) => c.rarity === r.id));
-  const factionOptions = [...new Set(auctionableCards.map((c) => c.faction).filter(Boolean))]
-    .sort((a, b) => getFactionDisplayName(a).localeCompare(getFactionDisplayName(b), "fr"));
-  const cartesDeLaFaction = factionFilter
-    ? auctionableCards.filter((c) => c.faction === factionFilter)
+  const allianceOptions = [...new Set(auctionableCards.map((c) => c.alliance).filter(Boolean))]
+    .sort((a, b) => getAllianceDisplayName(a).localeCompare(getAllianceDisplayName(b), "fr"));
+  const cartesDeLaAlliance = allianceFilter
+    ? auctionableCards.filter((c) => c.alliance === allianceFilter)
     : auctionableCards;
-  const clanOptions = [...new Set(cartesDeLaFaction.map((c) => c.clan).filter((c): c is string => !!c))]
+  const clanOptions = [...new Set(cartesDeLaAlliance.map((c) => c.clan).filter((c): c is string => !!c))]
     .sort((a, b) => a.localeCompare(b, "fr"));
-  const aDesSansClan = cartesDeLaFaction.some((c) => !c.clan);
+  const aDesSansClan = cartesDeLaAlliance.some((c) => !c.clan);
   const recherche = cardSearch.trim().toLowerCase();
   const filteredCards = auctionableCards.filter((c) =>
     (!recherche || c.name.toLowerCase().includes(recherche)) &&
     (!rarityFilter || c.rarity === rarityFilter) &&
-    (!factionFilter || c.faction === factionFilter) &&
+    (!allianceFilter || c.alliance === allianceFilter) &&
     (!clanFilter || (clanFilter === SANS_CLAN ? !c.clan : c.clan === clanFilter)),
   );
 
@@ -475,18 +475,18 @@ export default function AuctionManager({ cards, firstAvailablePrint }: AuctionMa
                 </select>
                 <select
                   aria-label="Filtrer par alliance"
-                  value={factionFilter}
+                  value={allianceFilter}
                   onChange={(e) => {
-                    // Un clan appartient à une faction : changer celle-ci
+                    // Un clan appartient à une alliance : changer celle-ci
                     // laisserait un clan sans aucune carte.
-                    setFactionFilter(e.target.value);
+                    setAllianceFilter(e.target.value);
                     setClanFilter("");
                   }}
                   style={adminInputStyle}
                 >
                   <option value="">Toutes les alliances</option>
-                  {factionOptions.map((f) => (
-                    <option key={f} value={f}>{getFactionDisplayName(f)}</option>
+                  {allianceOptions.map((f) => (
+                    <option key={f} value={f}>{getAllianceDisplayName(f)}</option>
                   ))}
                 </select>
                 <select
@@ -530,7 +530,7 @@ export default function AuctionManager({ cards, firstAvailablePrint }: AuctionMa
                           <span style={{ color: "#bbb", fontSize: 11, marginRight: 6 }}>#{card.id}</span>
                           <span style={{ fontWeight: 500, color: "#333" }}>{card.name}</span>
                           <span style={{ color: "#999", marginLeft: 8, fontSize: 11 }}>
-                            {getRarityLabel(card.rarity)} — {getFactionDisplayName(card.faction)}{card.clan ? ` — ${card.clan}` : ""} — {card.card_type === "creature" ? "Créature" : card.card_type === "item" ? "Objet" : "Action"} — Mana: {card.mana_cost}
+                            {getRarityLabel(card.rarity)} — {getAllianceDisplayName(card.alliance)}{card.clan ? ` — ${card.clan}` : ""} — {card.card_type === "creature" ? "Créature" : card.card_type === "item" ? "Objet" : "Action"} — Mana: {card.mana_cost}
                           </span>
                           {invendable ? (
                             <span style={{ color: "#e74c3c", marginLeft: 8, fontSize: 11, fontWeight: 600 }}>

@@ -10,12 +10,12 @@ import { politiqueAleatoire, simulerPartie, type DeckSim, type Politique } from 
 let id = 1;
 const creature = (mana: number, attack: number, health: number, keywords: string[] = []): Card => ({
   id: id++, name: `C${id}`, mana_cost: mana, card_type: "creature", attack, health, effect_text: "",
-  keywords, keyword_instances: null, spell_keywords: null, spell_effects: null, image_url: null, faction: "neutre",
+  keywords, keyword_instances: null, spell_keywords: null, spell_effects: null, image_url: null, alliance: "neutre",
 } as unknown as Card);
 
 const lib = [creature(1, 1, 2), creature(2, 2, 3), creature(3, 3, 3, ["taunt"]), creature(4, 4, 5), creature(5, 5, 5, ["charge"]), creature(2, 3, 1)];
 const deck = (label: string): DeckSim => ({ label, hero: null, cards: lib.map((card) => ({ card, quantity: 8 })) });
-const pools = { factionCardPool: lib, allSpellsPool: [], tokens: [] };
+const pools = { allianceCardPool: lib, allSpellsPool: [], tokens: [] };
 const heur: Politique = (s, r) => coupsHeuristiques(s, r);
 
 describe("simulation de parties", () => {
@@ -45,7 +45,7 @@ describe("simulation de parties", () => {
 
   it("l'heuristique pose puis équipe un objet quand il en a les moyens", () => {
     const epee = { id: 9001, name: "Épée", mana_cost: 1, card_type: "item", attack: 3, health: 1, equip_cost: 1, effect_text: "",
-      keywords: [], keyword_instances: null, spell_keywords: null, spell_effects: null, image_url: null, faction: "neutre" } as unknown as Card;
+      keywords: [], keyword_instances: null, spell_keywords: null, spell_effects: null, image_url: null, alliance: "neutre" } as unknown as Card;
     const soldat = creature(1, 1, 3);
     const d = (): { card: Card; quantity: number }[] => [{ card: soldat, quantity: 20 }];
     let s = initializeGame("p1", "p2", d(), d(), 0, 3, null, null, [soldat, epee], [], null);

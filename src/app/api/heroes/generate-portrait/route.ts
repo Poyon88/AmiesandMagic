@@ -5,17 +5,17 @@ import { buildHeroPortraitPrompt } from '@/lib/ai/hero-portrait-prompt';
 import { loadStyleGuide } from '@/lib/ai/style-guide';
 import { getAdminClient, requireAdmin } from '@/lib/admin/requireAdmin';
 import { chromaKeyToPng } from '@/lib/ai/chroma-key';
-import { FACTIONS, getAllClanNames } from '@/lib/card-engine/constants';
+import { ALLIANCES, getAllClanNames } from '@/lib/card-engine/constants';
 
 const LEGACY_SIMPLIFIED_RACES = new Set([
   'humans', 'elves', 'dwarves', 'halflings', 'beastmen',
   'giants', 'dark_elves', 'orcs_goblins', 'undead',
 ]);
-const FACTION_GRANULAR_RACES = new Set(
-  Object.values(FACTIONS).flatMap((f) => f.races),
+const ALLIANCE_GRANULAR_RACES = new Set(
+  Object.values(ALLIANCES).flatMap((f) => f.races),
 );
 function isAllowedRace(race: string): boolean {
-  return LEGACY_SIMPLIFIED_RACES.has(race) || FACTION_GRANULAR_RACES.has(race);
+  return LEGACY_SIMPLIFIED_RACES.has(race) || ALLIANCE_GRANULAR_RACES.has(race);
 }
 
 export async function POST(request: Request) {
@@ -29,7 +29,7 @@ export async function POST(request: Request) {
     prompt?: string;
     name?: string;
     race?: string;
-    faction?: string | null;
+    alliance?: string | null;
     clan?: string | null;
     extraContext?: string | null;
     useReference?: boolean;
@@ -39,11 +39,11 @@ export async function POST(request: Request) {
 
   const {
     prompt: providedPrompt,
-    name, race, faction, clan, extraContext,
+    name, race, alliance, clan, extraContext,
     useReference, referenceImageBase64, referenceImageMimeType,
   } = body;
 
-  // race + faction + clan validation only matters when we still have to
+  // race + alliance + clan validation only matters when we still have to
   // build the prompt server-side. With a caller-provided prompt we trust it
   // (the V2 flow composes via /compose-prompt which validates upstream).
   let prompt: string;
@@ -53,11 +53,11 @@ export async function POST(request: Request) {
     if (typeof race !== 'string' || !isAllowedRace(race)) {
       return NextResponse.json({ error: 'Race invalide' }, { status: 400 });
     }
-    if (faction != null && faction !== '' && !(faction in FACTIONS)) {
+    if (alliance != null && alliance !== '' && !(alliance in ALLIANCES)) {
       return NextResponse.json({ error: 'Faction invalide' }, { status: 400 });
     }
-    if (clan != null && clan !== '' && faction && faction in FACTIONS) {
-      const validClans = getAllClanNames(faction);
+    if (clan != null && clan !== '' && alliance && alliance in ALLIANCES) {
+      const validClans = getAllClanNames(alliance);
       if (validClans.length > 0 && !validClans.includes(clan)) {
         return NextResponse.json({ error: 'Clan invalide pour cette faction' }, { status: 400 });
       }
@@ -67,7 +67,7 @@ export async function POST(request: Request) {
     prompt = buildHeroPortraitPrompt({
       name: name ?? null,
       race,
-      faction: faction ?? null,
+      alliance: alliance ?? null,
       clan: clan ?? null,
       clanStyle,
       extraContext: extraContext ?? null,

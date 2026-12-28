@@ -15,7 +15,7 @@ import AmPanel from "@/components/ui/AmPanel";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { ABILITIES, CREATURE_ABILITIES, SPELL_ABILITIES } from "@/lib/game/abilities";
-import { FACTIONS, getAllClanNames, getClanName } from "@/lib/card-engine/constants";
+import { ALLIANCES, getAllClanNames, getClanName } from "@/lib/card-engine/constants";
 import {
   HERO_MAX_HP,
   DECK_SIZE,
@@ -50,7 +50,7 @@ import EmblemDiamond from "@/components/game/orbite/EmblemDiamond";
 
 // ── Design tokens (Arcane War-Codex design system) ────────────────────────────
 
-/** Carte « vitrine » illustrant un clan ou une faction, choisie côté serveur. */
+/** Carte « vitrine » illustrant un clan ou une alliance, choisie côté serveur. */
 export interface ClanVisual {
   id: number;
   name: string;
@@ -62,10 +62,10 @@ interface TutorialViewProps {
   username: string;
   goldBalance: number;
   clanVisuals?: Record<string, ClanVisual>;
-  factionVisuals?: Record<string, ClanVisual[]>;
+  allianceVisuals?: Record<string, ClanVisual[]>;
 }
 
-type Track = "beginner" | "tcg" | "factions";
+type Track = "beginner" | "tcg" | "alliances";
 
 /** « Chant : 24 » — liste lisible des capacités qui dérogent au plafond commun.
  *  DÉRIVÉE de CAPABILITY_LIMIT_OVERRIDES, jamais recopiée : une dérogation
@@ -75,7 +75,7 @@ const DEROGATIONS_PLAFOND = [...CAPABILITY_LIMIT_OVERRIDES]
   .join(", ");
 
 export default function TutorialView({
-  username, goldBalance, clanVisuals = {}, factionVisuals = {},
+  username, goldBalance, clanVisuals = {}, allianceVisuals = {},
 }: TutorialViewProps) {
   const t = useTranslations("home");
   const tt = useTranslations("tutorial");
@@ -111,19 +111,19 @@ export default function TutorialView({
         <div className="flex justify-center gap-3 mb-10 am-animate-fade" style={{ animationDelay: "120ms" }}>
           <TrackButton active={track === "beginner"} onClick={() => setTrack("beginner")} label={tt('track_beginner')} />
           <TrackButton active={track === "tcg"} onClick={() => setTrack("tcg")} label={tt('track_tcg')} />
-          <TrackButton active={track === "factions"} onClick={() => setTrack("factions")} label={tt('track_factions')} />
+          <TrackButton active={track === "alliances"} onClick={() => setTrack("alliances")} label={tt('track_alliances')} />
         </div>
 
         <div className="max-w-4xl mx-auto">
           {track === "beginner" && <BeginnerGuide />}
           {track === "tcg" && <TcgGuide />}
-          {track === "factions" && (
-            <FactionsGuide clanVisuals={clanVisuals} factionVisuals={factionVisuals} />
+          {track === "alliances" && (
+            <AlliancesGuide clanVisuals={clanVisuals} allianceVisuals={allianceVisuals} />
           )}
 
           {/* Keyword reference — auto-generated from the ability registry. Hors
-              de l'onglet Factions, qui décrit des camps et non des mots-clés. */}
-          {track !== "factions" && <KeywordReference />}
+              de l'onglet Alliances, qui décrit des camps et non des mots-clés. */}
+          {track !== "alliances" && <KeywordReference />}
         </div>
       </main>
     </div>
@@ -663,8 +663,8 @@ function TcgGuide() {
   );
 }
 
-// ── Factions & clans ──────────────────────────────────────────────────────────
-// Les factions, leurs races et leurs clans viennent du REGISTRE (FACTIONS) :
+// ── Alliances & clans ──────────────────────────────────────────────────────────
+// Les alliances, leurs races et leurs clans viennent du REGISTRE (ALLIANCES) :
 // renommer un clan dans le moteur le renomme ici. Seules les phrases de
 // caractérisation sont écrites à la main — elles décrivent le profil réel de
 // chaque clan (poids de stats + mots-clés les plus probables du générateur),
@@ -729,10 +729,10 @@ const ALIGN_LABEL: Record<string, string> = {
 /** Ordre de présentation : les camps tranchés encadrent les neutres. */
 const ORDRE_ALIGNEMENT = ["bon", "neutre", "maléfique", "spéciale"];
 
-function FactionsGuide({
-  clanVisuals, factionVisuals,
-}: { clanVisuals: Record<string, ClanVisual>; factionVisuals: Record<string, ClanVisual[]> }) {
-  const factions = Object.entries(FACTIONS).sort(
+function AlliancesGuide({
+  clanVisuals, allianceVisuals,
+}: { clanVisuals: Record<string, ClanVisual>; allianceVisuals: Record<string, ClanVisual[]> }) {
+  const alliances = Object.entries(ALLIANCES).sort(
     (a, b) => ORDRE_ALIGNEMENT.indexOf(a[1].alignment) - ORDRE_ALIGNEMENT.indexOf(b[1].alignment),
   );
 
@@ -750,9 +750,9 @@ function FactionsGuide({
         </P>
       </Section>
 
-      {factions.map(([id, f]) => {
+      {alliances.map(([id, f]) => {
         const clans = getAllClanNames(id).filter((c) => !CLANS_CACHES.has(c));
-        const vitrines = factionVisuals[id] ?? [];
+        const vitrines = allianceVisuals[id] ?? [];
         return (
           <Section key={id} title={`${f.emoji} ${f.displayName}`}>
             <div className="flex flex-wrap items-center gap-2 mb-4">

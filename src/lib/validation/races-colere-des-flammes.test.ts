@@ -1,4 +1,4 @@
-// La race ajoutée à « La Colère des Flammes » (faction `Élémentaires`, affichée
+// La race ajoutée à « La Colère des Flammes » (alliance `Élémentaires`, affichée
 // « Les Primordiaux ») le 2026-08-28 : Salamandres.
 //
 // Troisième clan élémentaire peuplé, sur le même arbitrage que l'Eau et la
@@ -6,24 +6,24 @@
 // il ne peut pas céder ses `statWeights`.
 import { describe, expect, it } from "vitest";
 import {
-  FACTIONS,
+  ALLIANCES,
   getAllClanNames,
   getClanNamesForRace,
-  getFactionForRace,
+  getAllianceForRace,
   getRacesForClan,
 } from "@/lib/card-engine/constants";
 import { generateCardStats } from "@/lib/card-engine/generator";
 import { RACE_FORMS_FR } from "@/lib/card-engine/race-forms";
-import { validateRace } from "./faction-clan";
+import { validateRace } from "./alliance-clan";
 
-const def = () => FACTIONS["Élémentaires"];
+const def = () => ALLIANCES["Élémentaires"];
 const clan = () => def().clanProfiles?.["La Colère des Flammes"] ?? {};
 const prof = () => def().raceProfiles?.["Salamandres"] ?? {};
 
 describe("rattachement de la Salamandre", () => {
   it("elle appartient aux Primordiaux", () => {
     expect(def().races).toContain("Salamandres");
-    expect(getFactionForRace("Salamandres")).toBe("Élémentaires");
+    expect(getAllianceForRace("Salamandres")).toBe("Élémentaires");
   });
 
   it("elle n'ouvre QUE La Colère des Flammes", () => {
@@ -122,11 +122,11 @@ describe("table de pouvoirs — ce qui SURVIT au feu", () => {
   it("dépasse l'ombrelle de faction là où elle la recoupe", () => {
     // Régénération (0.35) et Esquive (0.35) y figurent : sans dépassement, les
     // deux lignes ne diraient rien.
-    const faction = def().likelyKeywords;
+    const alliance = def().likelyKeywords;
     for (const [kw, poids] of Object.entries(prof().likelyKeywords ?? {})) {
-      if (faction[kw] !== undefined) expect(poids, kw).toBeGreaterThan(faction[kw]);
+      if (alliance[kw] !== undefined) expect(poids, kw).toBeGreaterThan(alliance[kw]);
     }
-    expect(prof().likelyKeywords?.["Régénération X"]).toBeGreaterThan(faction["Régénération X"]);
+    expect(prof().likelyKeywords?.["Régénération X"]).toBeGreaterThan(alliance["Régénération X"]);
   });
 
   it("ne sollicite aucun pouvoir interdit de la faction", () => {

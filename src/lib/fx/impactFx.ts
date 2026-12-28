@@ -113,7 +113,7 @@ export interface ImpactEmit {
   /** Amplitude (px) d'une secousse du plateau à jouer avec cet effet. Lue par
    *  `useScreenShake` ; absente ⇒ le plateau ne bouge pas. */
   secousse?: number;
-  /** Couleur imposée au corps de l'effet (ex. teinte de faction d'une Unique). */
+  /** Couleur imposée au corps de l'effet (ex. teinte d'alliance d'une Unique). */
   teinte?: [number, number, number];
   /** Ralenti des particules de CET effet (1,5 = 50 % plus lent). Absent ⇒ 1. */
   lenteur?: number;
@@ -563,7 +563,7 @@ export function ondesMultiples(
 
 /** Poussière chassée au ras du sol, de part et d'autre du pied d'une carte qui
  *  se pose. `intensite` (≈ 4 à 12) règle la densité et la portée ; `teinte`
- *  colore la poussière à la couleur de la faction, mêlée à un ocre neutre. */
+ *  colore la poussière à la couleur de l'alliance, mêlée à un ocre neutre. */
 export function poussiereAuSol(
   acquire: Acquire,
   x: number,
@@ -572,7 +572,7 @@ export function poussiereAuSol(
   teinte: RGB | undefined,
 ): void {
   const OCRE: RGB = [196, 176, 146];
-  const m = teinte ? 0.45 : 0; // part de la couleur de faction
+  const m = teinte ? 0.45 : 0; // part de la couleur d'alliance
   const r = Math.round(OCRE[0] * (1 - m) + (teinte?.[0] ?? 0) * m);
   const g = Math.round(OCRE[1] * (1 - m) + (teinte?.[1] ?? 0) * m);
   const b = Math.round(OCRE[2] * (1 - m) + (teinte?.[2] ?? 0) * m);

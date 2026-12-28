@@ -38,7 +38,7 @@ describe("formatStyleGuideForPrompt", () => {
 
 describe("portrait de héros", () => {
   it("n'injecte de la charte que le costume (pas le décor), à la place de l'accent de clan", () => {
-    const p = buildHeroPortraitPrompt({ race: "Nains", faction: "Nains", clan: "La Forge Ardente", clanStyle: charte });
+    const p = buildHeroPortraitPrompt({ race: "Nains", alliance: "Nains", clan: "La Forge Ardente", clanStyle: charte });
     expect(p).toContain("Clan art direction (La Forge Ardente");
     expect(p).toContain("Plates sombres");
     expect(p).not.toContain("Lueur de forge");

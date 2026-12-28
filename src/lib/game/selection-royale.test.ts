@@ -1,4 +1,4 @@
-// SÉLECTION ROYALE X (règle du 2026-12-26) : jusqu'à 3 cartes de la FACTION de
+// SÉLECTION ROYALE X (règle du 2026-12-26) : jusqu'à 3 cartes de la ALLIANCE de
 // la source, parmi celles que le joueur possède — toutes les Communes, plus ses
 // éditions limitées — chaque carte non commune ayant 3 fois plus de chances de
 // sortir. Coût exactement X, ou tiré entre A et X avec « ? ».
@@ -7,13 +7,13 @@ import { getRenfortRoyalCards, POIDS_ROYAL_NON_COMMUNE } from "./engine";
 import { mkCard, mkState } from "./test-harness";
 import type { Card } from "./types";
 
-const commune = (id: number, p: Partial<Card> = {}) => mkCard({ id, name: `C${id}`, faction: "Nains", rarity: "Commune", mana_cost: 3, set_id: 1, ...p });
-const limitee = (id: number, p: Partial<Card> = {}) => mkCard({ id, name: `L${id}`, faction: "Nains", rarity: "Rare", mana_cost: 3, card_year: 2026, set_id: null, ...p });
-const source = { faction: "Nains" };
+const commune = (id: number, p: Partial<Card> = {}) => mkCard({ id, name: `C${id}`, alliance: "Nains", rarity: "Commune", mana_cost: 3, set_id: 1, ...p });
+const limitee = (id: number, p: Partial<Card> = {}) => mkCard({ id, name: `L${id}`, alliance: "Nains", rarity: "Rare", mana_cost: 3, card_year: 2026, set_id: null, ...p });
+const source = { alliance: "Nains" };
 
 function etat(pool: Card[], possedees: number[] = []) {
   const s = mkState();
-  s.factionCardPool = pool;
+  s.allianceCardPool = pool;
   s.players[s.currentPlayerIndex].ownedLimitedCardIds = possedees;
   return s;
 }
@@ -28,7 +28,7 @@ function offres(pool: Card[], possedees: number[], n = 600): Card[][] {
 
 describe("Sélection Royale X — vivier", () => {
   it("faction de la source seule : ni autre faction du même alignement, ni neutre", () => {
-    const s = etat([commune(1), commune(2), commune(3, { faction: "Humains" }), commune(4, { faction: "Mercenaires" })]);
+    const s = etat([commune(1), commune(2), commune(3, { alliance: "Humains" }), commune(4, { alliance: "Mercenaires" })]);
     expect(getRenfortRoyalCards(s, 3, source).map((c) => c.id).sort()).toEqual([1, 2]);
   });
 
@@ -60,9 +60,9 @@ describe("Sélection Royale X — vivier", () => {
   });
 
   it("le filtre de la carte se cumule, et une faction imposée par le filtre remplace celle de la source", () => {
-    const pool = [commune(1, { race: "Nains" }), commune(2, { race: "Golems" }), commune(3, { faction: "Elfes" })];
+    const pool = [commune(1, { race: "Nains" }), commune(2, { race: "Golems" }), commune(3, { alliance: "Elfes" })];
     expect(getRenfortRoyalCards(etat(pool), 3, source, { race: "Golems" }).map((c) => c.id)).toEqual([2]);
-    expect(getRenfortRoyalCards(etat(pool), 3, source, { faction: "Elfes" }).map((c) => c.id)).toEqual([3]);
+    expect(getRenfortRoyalCards(etat(pool), 3, source, { alliance: "Elfes" }).map((c) => c.id)).toEqual([3]);
   });
 
   it("jamais deux fois la même carte, au plus 3", () => {

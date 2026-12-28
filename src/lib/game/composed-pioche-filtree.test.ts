@@ -1,4 +1,4 @@
-// Piocher composé avec filtre de pool complet (type, race, faction, clan,
+// Piocher composé avec filtre de pool complet (type, race, alliance, clan,
 // mot-clé) : les X premières cartes du deck qui correspondent, dans l'ordre.
 import { describe, expect, it } from "vitest";
 import { applyAction } from "./engine";

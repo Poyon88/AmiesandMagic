@@ -62,7 +62,7 @@ export async function GET(request: Request) {
       *,
       items:auction_items(
         *,
-        card:cards(id, name, rarity, faction),
+        card:cards(id, name, rarity, alliance),
         board:game_boards(id, name, image_url, rarity),
         card_back:card_backs(id, name, image_url, rarity)
       )

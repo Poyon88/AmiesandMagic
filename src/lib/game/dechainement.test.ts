@@ -9,12 +9,12 @@ import { applyAction, playCard } from "./engine";
 import { mkCard, mkInstance, mkState } from "./test-harness";
 import type { Card } from "./types";
 
-// Elfes = alignement « bon », Humains = « neutre » (cf. FACTIONS).
+// Elfes = alignement « bon », Humains = « neutre » (cf. ALLIANCES).
 // Sort observable : Inspiration 1 → chaque lancement fait piocher 1 carte.
 function poolSpell(partial: Partial<Card>): Card {
   return mkCard({
     card_type: "spell", attack: null as unknown as number, health: null as unknown as number,
-    faction: "Elfes", rarity: "Commune",
+    alliance: "Elfes", rarity: "Commune",
     spell_keywords: [{ id: "inspiration", amount: 1 }],
     ...partial,
   });
@@ -23,7 +23,7 @@ function poolSpell(partial: Partial<Card>): Card {
 function mkDechainementSpell(x: number, y: number) {
   return mkInstance(mkCard({
     mana_cost: 0, card_type: "spell", attack: null as unknown as number, health: null as unknown as number,
-    faction: "Elfes",
+    alliance: "Elfes",
     spell_keywords: [{ id: "dechainement", amount: x, health: y }],
   }));
 }
@@ -43,7 +43,7 @@ describe("Déchainement X/Y — sort", () => {
     const s = withSpellPool([
       poolSpell({ name: "Pioche3", mana_cost: 3 }),
       poolSpell({ name: "Cout2", mana_cost: 2 }),           // mauvais coût → exclu
-      poolSpell({ name: "Neutre3", mana_cost: 3, faction: "Humains" }), // autre alignement → exclu
+      poolSpell({ name: "Neutre3", mana_cost: 3, alliance: "Humains" }), // autre alignement → exclu
     ]);
     fillDeck(s, 5);
     const spell = mkDechainementSpell(2, 3);
@@ -119,7 +119,7 @@ describe("Déchainement X/Y — créature (à l'invocation)", () => {
     const s = withSpellPool([poolSpell({ name: "Pioche2", mana_cost: 2 })]);
     fillDeck(s, 4);
     const inst = mkInstance(mkCard({
-      mana_cost: 0, faction: "Elfes",
+      mana_cost: 0, alliance: "Elfes",
       keywords: ["dechainement"],
       keyword_instances: [{ id: "dechainement", x: 3, y: 2 }],
     }));
@@ -139,7 +139,7 @@ describe("Déchainement X/Y — créature (à l'invocation)", () => {
     const s = withSpellPool([
       mkCard({
         card_type: "spell", attack: null as unknown as number, health: null as unknown as number,
-        faction: "Elfes", rarity: "Commune", name: "Frappe2", mana_cost: 2,
+        alliance: "Elfes", rarity: "Commune", name: "Frappe2", mana_cost: 2,
         spell_keywords: [{ id: "impact", amount: 2 }],
       }),
     ]);
@@ -243,7 +243,7 @@ describe("Déchainement X/Y — coût au hasard (randomY)", () => {
   function mkAlea(x: number, y: number) {
     return mkInstance(mkCard({
       mana_cost: 0, card_type: "spell", attack: null as unknown as number, health: null as unknown as number,
-      faction: "Elfes",
+      alliance: "Elfes",
       spell_keywords: [{ id: "dechainement", amount: x, health: y, randomY: true }],
     }));
   }

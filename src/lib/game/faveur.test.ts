@@ -17,15 +17,15 @@ import type { Card, GameAction, GameState } from "./types";
 
 /** Communes ELFES (alignement « bon »), le vivier propre de nos sources. */
 const elfe = (name: string, mana: number, over: Partial<Card> = {}): Card =>
-  mkCard({ name, faction: "Elfes", rarity: "Commune", mana_cost: mana, attack: 1, health: 1, ...over });
-/** Commune HUMAINE — faction NEUTRE, donc atteignable depuis n'importe quel
+  mkCard({ name, alliance: "Elfes", rarity: "Commune", mana_cost: mana, attack: 1, health: 1, ...over });
+/** Commune HUMAINE — alliance NEUTRE, donc atteignable depuis n'importe quel
  *  alignement tranché. C'est la moitié « ou d'alignement neutre » de la règle. */
 const neutre = (name: string, mana: number, over: Partial<Card> = {}): Card =>
-  mkCard({ name, faction: "Humains", rarity: "Commune", mana_cost: mana, attack: 1, health: 1, ...over });
+  mkCard({ name, alliance: "Humains", rarity: "Commune", mana_cost: mana, attack: 1, health: 1, ...over });
 /** Commune MORTE-VIVANTE — alignement « maléfique », donc HORS de portée d'une
  *  source bonne. La carte témoin de la barrière d'alignement. */
 const malefique = (name: string, mana: number): Card =>
-  mkCard({ name, faction: "Morts-Vivants", rarity: "Commune", mana_cost: mana, attack: 1, health: 1 });
+  mkCard({ name, alliance: "Morts-Vivants", rarity: "Commune", mana_cost: mana, attack: 1, health: 1 });
 
 /** Vivier de référence : des communes bonnes et neutres à plusieurs coûts. */
 function table(pool: Card[] = [
@@ -34,7 +34,7 @@ function table(pool: Card[] = [
 ]): GameState {
   const s = mkState();
   s.rngState = 7;
-  s.factionCardPool = pool;
+  s.allianceCardPool = pool;
   s.allSpellsPool = [];
   return s;
 }
@@ -42,7 +42,7 @@ function table(pool: Card[] = [
 /** Créature elfe porteuse d'une Faveur, prête à être posée. */
 function porteuse(x: number, opts: { randomX?: boolean } = {}) {
   return mkInstance(mkCard({
-    name: "Doyenne", mana_cost: 0, attack: 1, health: 1, faction: "Elfes",
+    name: "Doyenne", mana_cost: 0, attack: 1, health: 1, alliance: "Elfes",
     keywords: ["faveur"] as never,
     keyword_instances: [{ id: "faveur", x, ...(opts.randomX ? { randomX: true } : {}) }] as never,
   }));
@@ -156,7 +156,7 @@ describe("Faveur X — sort", () => {
     const s = table();
     const sort = mkInstance(mkCard({
       name: "Faveur des Anciens", mana_cost: 0, card_type: "spell", attack: null, health: null,
-      faction: "Elfes", spell_keywords: [{ id: "faveur", amount: 3 }] as never,
+      alliance: "Elfes", spell_keywords: [{ id: "faveur", amount: 3 }] as never,
     }));
     s.players[0].hand.push(sort);
 
@@ -193,7 +193,7 @@ describe("Faveur composée", () => {
   it("N occurrences offrent N cartes", () => {
     const s = table();
     const c = mkInstance(mkCard({
-      name: "Corne d'abondance", mana_cost: 0, attack: 1, health: 1, faction: "Elfes",
+      name: "Corne d'abondance", mana_cost: 0, attack: 1, health: 1, alliance: "Elfes",
       capabilities: [{
         uid: "cx_0", trigger: "on_play", effectKind: "immediate", abilityId: "_composed",
         composed: { content: "faveur", magnitude: { x: 3 }, occurrences: 3 },
@@ -205,14 +205,14 @@ describe("Faveur composée", () => {
   });
 
   it("le filtre de pool restreint le vivier", () => {
-    // Seule la faction Humains est autorisée : la Faveur doit rendre le Milicien
+    // Seule l'alliance Humains est autorisée : la Faveur doit rendre le Milicien
     // et jamais l'Archer ni le Veilleur, pourtant au même coût.
     const s = table();
     const c = mkInstance(mkCard({
-      name: "Pacte humain", mana_cost: 0, attack: 1, health: 1, faction: "Elfes",
+      name: "Pacte humain", mana_cost: 0, attack: 1, health: 1, alliance: "Elfes",
       capabilities: [{
         uid: "cx_0", trigger: "on_play", effectKind: "immediate", abilityId: "_composed",
-        composed: { content: "faveur", magnitude: { x: 3 }, pool: { faction: "Humains" } },
+        composed: { content: "faveur", magnitude: { x: 3 }, pool: { alliance: "Humains" } },
       }] as never,
     }));
     s.players[0].hand.push(c);
@@ -226,22 +226,22 @@ describe("Faveur composée", () => {
 describe("getFaveurCard — le constructeur de vivier", () => {
   const etat = (pool: Card[]): GameState => {
     const s = mkState();
-    s.factionCardPool = pool;
+    s.allianceCardPool = pool;
     return s;
   };
 
   it("rend null sur un vivier vide plutôt que de jeter", () => {
-    expect(getFaveurCard(etat([]), 3, { faction: "Elfes" })).toBeNull();
+    expect(getFaveurCard(etat([]), 3, { alliance: "Elfes" })).toBeNull();
   });
 
   it("X ≤ 0 : aucun filtre de coût (repli des cartes sans amplitude saisie)", () => {
-    const carte = getFaveurCard(etat([elfe("Champion", 5)]), 0, { faction: "Elfes" });
+    const carte = getFaveurCard(etat([elfe("Champion", 5)]), 0, { alliance: "Elfes" });
     expect(carte?.name).toBe("Champion");
   });
 
   it("sans source, retombe sur les factions du deck", () => {
-    // Aucun alignement déductible ⇒ le vivier se limite aux factions présentes
-    // chez le joueur (plus Mercenaires). Deck vide ⇒ aucune faction ⇒ null,
+    // Aucun alignement déductible ⇒ le vivier se limite aux alliances présentes
+    // chez le joueur (plus Mercenaires). Deck vide ⇒ aucune alliance ⇒ null,
     // même si le pool global déborde de cartes.
     expect(getFaveurCard(etat([elfe("Archer", 3)]), 3, null)).toBeNull();
   });

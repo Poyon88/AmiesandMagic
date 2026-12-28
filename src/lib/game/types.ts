@@ -42,9 +42,9 @@ export type Keyword =
   | "selection"
   // Tier 1 — Collection, SANS choix : une commune de coût X rejoint la main.
   | "faveur"
-  // Tier 2 — Collection (spells of every faction)
+  // Tier 2 — Collection (spells of every alliance)
   | "selection_magique"
-  // Tier 3 — Collection : Communes de la faction + éditions limitées possédées (×3)
+  // Tier 3 — Collection : Communes de l'alliance + éditions limitées possédées (×3)
   | "renfort_royal"
   // Trésor X : Sélection limitée aux OBJETS
   | "tresor"
@@ -181,7 +181,7 @@ export type Keyword =
   // héros (ses cartes, coût en vie, Lien du sang, fatigue) — plateau seulement.
   | "serment_du_sang"
   | "pacte_du_demon"
-  // +X/+X aux créatures en main de la même faction que la source (multi-trigger)
+  // +X/+X aux créatures en main de la même alliance que la source (multi-trigger)
   | "entrainement"
   // Polymorphic — +X/+Y PERMANENT à la 1re créature du DECK du propriétaire en
   // partant du dessus (multi-trigger, silencieux — aucune révélation)
@@ -422,10 +422,10 @@ export interface KeywordInstance {
    *  l'ordre (ex. [3, 5] = une créature à 3 puis une à 5). Stocké dans la
    *  colonne JSONB existante — aucune migration. */
   costs?: number[];
-  /** Restriction de pool d'"invocations_multiples" : faction imposée. `race`
-   *  (ci-dessus) joue le même rôle. Les deux vides ⇒ repli sur les factions de
+  /** Restriction de pool d'"invocations_multiples" : alliance imposée. `race`
+   *  (ci-dessus) joue le même rôle. Les deux vides ⇒ repli sur les alliances de
    *  l'ALIGNEMENT de la carte source (comportement d'Invocation X). */
-  faction?: string;
+  alliance?: string;
   /** Mot-clé "declenchement" : sous-ensemble FIGÉ (à la création) de déclencheurs
    *  dont les capacités composées des AUTRES alliés sont rejouées une fois à
    *  l'entrée en jeu du porteur. ⊆ {on_play, on_death, on_end_of_turn, on_return}. */
@@ -460,8 +460,8 @@ export interface SpellKeywordInstance {
   token_id?: number | null; // legacy invocation — ancien id token_templates (ignoré depuis la refonte)
   /** invocations_multiples : coût en mana de CHAQUE invocation, dans l'ordre. */
   costs?: number[];
-  /** invocations_multiples : faction imposée au pool (voir `race`). */
-  faction?: string;
+  /** invocations_multiples : alliance imposée au pool (voir `race`). */
+  alliance?: string;
   /** compagnons : ids des cartes liées mélangées dans le deck du lanceur. */
   linkedCardIds?: number[];
   /** SINGULIER : même contrat que `KeywordInstance.singulier`. */
@@ -503,10 +503,10 @@ export interface ConvocationTokenDef {
 export interface TokenTemplate {
   id: number;
   race: string;
-  // Faction explicite (optionnelle). Quand null/absente, la faction du token
-  // invoqué est déduite de la race (getFactionForRace) — rétro-compat tokens
+  // Alliance explicite (optionnelle). Quand null/absente, l'alliance du token
+  // invoqué est déduite de la race (getAllianceForRace) — rétro-compat tokens
   // créés avant l'ajout de la colonne.
-  faction?: string | null;
+  alliance?: string | null;
   clan: string | null;
   name: string;
   attack: number;
@@ -647,8 +647,8 @@ export interface Capability {
   tokens?: ConvocationTokenDef[];
   /** invocations_multiples : coût en mana de chaque invocation, dans l'ordre. */
   costs?: number[];
-  /** invocations_multiples : faction imposée au pool (`race` joue le même rôle). */
-  faction?: string;
+  /** invocations_multiples : alliance imposée au pool (`race` joue le même rôle). */
+  alliance?: string;
   /** GRANT uniquement : destinataires de la capacité conférée. */
   grantScope?: "target" | "all_allies";
   /** effectKind "grant" : déclencheur que la capacité conférée portera chez
@@ -742,7 +742,7 @@ export type ComposedEffectContent =
   // revient dès que l'unité quitte le plateau.
   | "transformation"
   // APPEL : met en jeu gratuitement, depuis le DECK du contrôleur, la première
-  // unité de coût ≤ X qui satisfait le filtre de pool (race / faction / clan /
+  // unité de coût ≤ X qui satisfait le filtre de pool (race / alliance / clan /
   // mot-clé porté). Généralise « Appel de la faction », dont le résolveur curé ne sait
   // viser que le clan de sa PROPRE carte : ici la cible se déclare, ce qui rend
   // possible « un sort qui appelle une unité d'une autre race ».
@@ -769,10 +769,10 @@ export type ComposedEffectContent =
   // que les unités ou que les sorts. X n'a aucun rôle.
   | "rappel"
   // Invoque une créature aléatoire de la collection au coût EXACT X. Comme les
-  // Sélections, elle se paramètre par `pool` (race / faction / clan / mot-clé).
+  // Sélections, elle se paramètre par `pool` (race / alliance / clan / mot-clé).
   | "invocation"
   // APPEL SUPRÊME composé : cherche dans le DECK du contrôleur la carte au coût
-  // le plus élevé qui satisfait le filtre de pool (race / faction / clan /
+  // le plus élevé qui satisfait le filtre de pool (race / alliance / clan /
   // mot-clé porté) et le plafond X (0 = sans plafond), et la met en MAIN (au
   // hasard si égalité). Le mot-clé curé, lui, prend simplement la plus chère.
   | "appel_supreme"
@@ -834,7 +834,7 @@ export type ComposedEffectContent =
   // la carte source, comme pour la forme curée.
   | "dechainement"
   | "selection"
-  // Même mécanique, pool restreint aux SORTS. Le filtre `pool` (race / faction
+  // Même mécanique, pool restreint aux SORTS. Le filtre `pool` (race / alliance
   // / clan / mot-clé) ne sait pas exprimer un type de carte : c'est donc un
   // contenu distinct, comme `renfort_royal` l'est de `selection`.
   | "selection_magique"
@@ -877,7 +877,7 @@ export interface TargetSpec {
    *   • dans une même liste, les valeurs sont ALTERNATIVES (race Elfes OU Nains) ;
    *   • entre les listes, elles se CUMULENT (race Elfes ET clan Les Sylvains).
    *  Une liste absente ou vide ne filtre rien. Cumulatif aussi avec `maxCost`. */
-  membership?: { faction?: string[]; race?: string[]; clan?: string[] };
+  membership?: { alliance?: string[]; race?: string[]; clan?: string[] };
   /** Coût maximum de la carte visée : ne gardent le pool que les cartes dont le
    *  `mana_cost` IMPRIMÉ est ≤ à cette valeur. Cumulatif avec `membership` (ET
    *  logique), et sans effet sur les héros — un héros n'a pas de coût.
@@ -1014,7 +1014,7 @@ export interface ComposedEffect {
    *  Prime sur `cardId` quand renseignée ; lecture unique dans `tuteur.ts`. */
   cardIds?: number[];
   /** content === "selection" / "renfort_royal" : restriction du POOL de cartes
-   *  révélées, EN PLUS des règles de base (rareté Commune, coût ≤ X, factions de
+   *  révélées, EN PLUS des règles de base (rareté Commune, coût ≤ X, alliances de
    *  l'alignement de la carte source). Volontairement distinct de `target` : on
    *  ne désigne pas une entité en jeu mais on filtre des cartes candidates hors
    *  jeu — un `TargetSpec` ferait suspendre la pile d'effets sur un choix de
@@ -1034,7 +1034,7 @@ export type DiscardVictim = "opponent" | "self" | "active" | "both";
  *  cumulatifs (ET logique) ; un champ absent ne filtre rien. */
 export interface ComposedPoolFilter {
   race?: string;
-  faction?: string;
+  alliance?: string;
   clan?: string;
   /** Id moteur d'une ability : ne garde que les cartes qui la portent. */
   keywordId?: string;
@@ -1087,7 +1087,7 @@ export type ConditionType =
   | "hand_count"
   | "hero_hp_below"
   | "race_match"
-  | "faction_match"
+  | "alliance_match"
   | "graveyard_count"
   | "mana_remaining"
   | "has_keyword";
@@ -1180,10 +1180,10 @@ export interface Card {
   capabilities?: Capability[] | null;
   image_url: string | null;
   illustration_prompt?: string | null;
-  faction?: string;
+  alliance?: string;
   race?: string;
   /** Seconde race facultative (unité bi-race, ex. Elfes + Aigles Géants pour un
-   *  elfe chevauchant un aigle). Peut venir d'une autre faction que la carte.
+   *  elfe chevauchant un aigle). Peut venir d'une autre alliance que la carte.
    *  Toute mécanique de race la compte comme la première : lire les races via
    *  `cardRaces` / `hasRace` (races.ts), jamais `card.race` seul. */
   race2?: string | null;
@@ -1567,7 +1567,7 @@ export interface CardInstance {
   // Sacrifice démoniaque X: # of -1 cost reductions distributed to hand Démons on death
   sacrificeDemoniaqueX: number;
   // Instinct de meute X: X value resolved at summon (how much the on-play
-  // trigger grants if a same-faction ally has died this turn).
+  // trigger grants if a same-alliance ally has died this turn).
   instinctDeMeuteX: number;
   // Permanent ATK bonus once the on-play trigger fires. Tracked
   // separately so recalculateAuras() doesn't erase it on its next pass.
@@ -1758,10 +1758,10 @@ export interface HeroDefinition {
   name: string;
   // Race is a free-form string: either a legacy simplified ID ("humans",
   // "elves", …) for existing heroes, or a granular race name pulled from
-  // FACTIONS[faction].races ("Aigles Géants", "Hommes-Loups", …) for new
+  // ALLIANCES[alliance].races ("Aigles Géants", "Hommes-Loups", …) for new
   // heroes.
   race: string;
-  faction?: string | null;
+  alliance?: string | null;
   clan?: string | null;
   powerName: string;
   // Activation cost in mana. Paid every activation (mode 3 included — each
@@ -1810,14 +1810,14 @@ export interface Emblem {
   /** Poses cumulées du MÊME emblème. Un emblème composé à N piles se résout N
    *  fois ; un emblème de registre compte pour N exemplaires. */
   stacks: number;
-  /** Faction et alignement de la carte qui a POSÉ l'emblème.
+  /** Alliance et alignement de la carte qui a POSÉ l'emblème.
    *
    *  Les contenus qui piochent dans la COLLECTION (Sélection, Sélection magique,
    *  Renfort Royal, Invocation) construisent leur pool à partir de ces deux
    *  champs. Un emblème n'a plus sa carte sous la main — c'était un sort, parti
    *  au cimetière — et sa Sélection abandonnait donc en silence, faute de source.
    *  On les fige à la pose, seul moment où la carte est encore là. */
-  sourceFaction?: string | null;
+  sourceAlliance?: string | null;
   sourceAlignment?: string | null;
   /** Clan de la carte qui a posé l'emblème, pour les emblèmes qui en dépendent
    *  (Fierté de la faction X : seules les unités de CE clan arrivent renforcées).
@@ -1877,8 +1877,8 @@ export interface HeroState {
   heroPowerActivationsUsed: number;
 }
 
-/** Faction et clan de RÉFÉRENCE d'un joueur (cf. identiteDuDeck, decouverte.ts). */
-export interface IdentiteDeck { faction: string; clan: string | null }
+/** Alliance et clan de RÉFÉRENCE d'un joueur (cf. identiteDuDeck, decouverte.ts). */
+export interface IdentiteDeck { alliance: string; clan: string | null }
 
 /** Variantes de règles d'une partie, fixées à l'initialisation. Absent ⇒ règles
  *  standard. Dans le hash : les deux clients doivent jouer les mêmes règles. */
@@ -1891,14 +1891,14 @@ export interface ReglesPartie {
   graineDecouverte?: number;
   /** Variante de l'OFFRE de découverte (cf. decouverte.ts). Absente ⇒ variante 1
    *  (2 du clan à C + 1 d'un autre clan à C+1). 2 ⇒ 1 du clan à C, 1 d'un autre
-   *  clan de la faction à C, 1 d'une autre faction à C+1. */
+   *  clan de l'alliance à C, 1 d'une autre alliance à C+1. */
   decouverteVariante?: 2;
 }
 
 export interface PlayerState {
   id: string;
   hero: HeroState;
-  /** Faction et clan de référence, figés à l'initialisation. Ne sert qu'aux
+  /** Alliance et clan de référence, figés à l'initialisation. Ne sert qu'aux
    *  variantes qui en dépendent (découverte) ; absent sinon. */
   identite?: IdentiteDeck | null;
   /** Emblèmes actifs de CE joueur — posés par son héros, ses cartes, ou par une
@@ -2011,7 +2011,7 @@ export interface PlayerState {
   /** Unités de ce joueur mortes SANS rejoindre le cimetière (dévorées), pour
    *  « un allié est mort ce tour » (Instinct de meute). Seul le tour courant
    *  est conservé. Optionnel : absent des snapshots antérieurs. */
-  mortsHorsCimetiere?: Array<{ turn: number; faction: string | null }>;
+  mortsHorsCimetiere?: Array<{ turn: number; alliance: string | null }>;
   /** @deprecated Ancien compteur (créatures jouées par clan), plus lu ni écrit :
    *  gardé pour les snapshots `match_state` qui le portent encore. */
   espritDeCorpsPlayed?: Record<string, number>;
@@ -2162,23 +2162,23 @@ export interface GameState {
    *  Statique, chargé au démarrage du match comme les viviers. */
   machineTemplates?: Card[];
   /** MUTATION X : toutes les créatures communes jouables et découvrables, toutes
-   *  factions (cf. buildMutationPool). Statique, hors clonage, hash et snapshot
+   *  alliances (cf. buildMutationPool). Statique, hors clonage, hash et snapshot
    *  comme les autres viviers. */
   mutationPool?: Card[];
   /** Cartes LIÉES hors des viviers : désignées par id par une autre carte
    *  (Compagnons, Tuteur, Transformation, Invocation désignée, pouvoir de héros)
-   *  mais absentes de `factionCardPool` / `allSpellsPool` — autre faction,
+   *  mais absentes de `allianceCardPool` / `allSpellsPool` — autre alliance,
    *  brouillon, set spécial, non découvrable, HORS DECK. Lu par les seules
    *  recherches PAR ID (cf. `carteDesignee`) : rangées à part, elles ne peuvent
    *  sortir d'aucun tirage. Statique, comme les autres viviers. Absent des
    *  parties lancées avant le 2026-12-08, dont les cartes liées sont restées
-   *  dans `factionCardPool`. */
+   *  dans `allianceCardPool`. */
   linkedCardPool?: Card[];
-  factionCardPool?: Card[];  // cards from deck factions + Mercenaires for Sélection X
-  // Global pool of all spell cards (every faction, every set). Loaded once
+  allianceCardPool?: Card[];  // cards from deck alliances + Mercenaires for Sélection X
+  // Global pool of all spell cards (every alliance, every set). Loaded once
   // at match start and used by Concentration X to draw a random replacement
-  // spell of higher cost. Kept separate from factionCardPool because
-  // Concentration must reach beyond the deck-faction subset.
+  // spell of higher cost. Kept separate from allianceCardPool because
+  // Concentration must reach beyond the deck-alliance subset.
   allSpellsPool?: Card[];
   // Format du match (code du format des decks, ex. "expert-standard"). Sert à
   // restreindre le pool d'Invocation X aux cartes légales dans le format en
@@ -2493,7 +2493,7 @@ export interface PlayCardAction {
    *  (rejeu, resync) se relisent à l'identique. */
   deckChoiceIndices?: Partial<Record<"divination" | "creuser" | "presage", number>>;
   convocationRace?: string;  // chosen race for token
-  selectionCardId?: number;  // chosen card ID from faction pool
+  selectionCardId?: number;  // chosen card ID from alliance pool
   /** Carte choisie PAR mot-clé de Sélection, quand la créature en porte
    *  PLUSIEURS à l'entrée en jeu (« Voyante des Quatre Horizons » : Sélection 3
    *  + Sélection magique 3 + Sélection Royale 5). `selectionCardId` est un
@@ -2563,7 +2563,7 @@ export interface HeroPowerAction {
   targetMap?: Record<string, string>;
   // Card chosen via the selection / renfort_royal / selection_magique
   // overlay when the hero power's keyword routes through a picker. The
-  // engine looks the card up in factionCardPool / allSpellsPool and adds
+  // engine looks the card up in allianceCardPool / allSpellsPool and adds
   // it to the caster's hand inside resolveSpellKeywords.
   selectionCardId?: number;
   /** Pouvoir à PLUSIEURS effets — une réponse par effet, clé = index de
@@ -2597,7 +2597,7 @@ export interface TapActivateAction {
   composedUid?: string;
   /** Carte choisie dans la modale « 1 parmi 3 » quand le keyword tap est une
    *  capacité Sélection (selection / selection_magique / renfort_royal). Le
-   *  moteur la cherche dans factionCardPool / allSpellsPool et l'ajoute en main. */
+   *  moteur la cherche dans allianceCardPool / allSpellsPool et l'ajoute en main. */
   selectionCardId?: number;
   /** APPRENTISSAGE au tap : sort de la main désigné par le joueur. Voir
    *  `PlayCardAction.learnSpellInstanceId` pour le choix d'un instanceId. */
@@ -2909,11 +2909,11 @@ export interface StackFrame {
    *
    *  Une frame re-localise sa source par `sourceInstanceId` — mais un SORT n'a
    *  plus d'instance en jeu quand il se résout, et c'est justement sa carte que
-   *  lisent l'Invocation (alignement, faction) et les Sélections (pool). Sans
+   *  lisent l'Invocation (alignement, alliance) et les Sélections (pool). Sans
    *  cette référence, un sort résolu par la pile abandonnait en silence.
    *  Réduction et non `Card` entière : la pile est sérialisée, hashée et
    *  transportée à chaque action. */
-  sourceCardRef?: { id: number; name: string; faction?: string | null; card_alignment?: string | null };
+  sourceCardRef?: { id: number; name: string; alliance?: string | null; card_alignment?: string | null };
   /** Cibles choisies (pré-connues via targetMap, ou fixées après choix joueur). */
   chosenTargetIds?: string[];
   /** true ⇒ frame suspendue au sommet, en attente d'un choix de cible. */

@@ -6,7 +6,7 @@
 //   2. ce qu'il FAIT quand la mécanique impose une lecture (poison, soin) ;
 //   3. le clan élémentaire (les quatre clans des Élémentaires) ;
 //   4. les mécaniques d'outre-tombe (malédiction, exhumation…) ;
-//   5. la FACTION, qui donne une signature par défaut à tout le reste.
+//   5. la ALLIANCE, qui donne une signature par défaut à tout le reste.
 //
 // Module pur (aucune dépendance au DOM) : purement cosmétique, il ne lit que la
 // carte et ne touche jamais à l'état de partie.
@@ -68,7 +68,7 @@ const CLANS_ELEMENTAIRES: Record<string, FamilleSort> = {
   "Le Socle du Monde": "terre",
 };
 
-const PAR_FACTION: Record<string, FamilleSort> = {
+const PAR_ALLIANCE: Record<string, FamilleSort> = {
   Elfes: "nature",
   "Hommes-Bêtes": "nature",
   Nains: "acier",
@@ -107,5 +107,5 @@ export function familleDuSort(card: Card | null | undefined): FamilleSort {
   if (elementaire) return elementaire;
 
   if (porte(MECANIQUES_OMBRE)) return "ombre";
-  return (card.faction && PAR_FACTION[card.faction]) || "arcane";
+  return (card.alliance && PAR_ALLIANCE[card.alliance]) || "arcane";
 }

@@ -26,7 +26,7 @@ interface HeroRow {
   id: number;
   name: string;
   race: string | null;
-  faction: string | null;
+  alliance: string | null;
   clan: string | null;
   rarity: string | null;
   thumbnail_url: string | null;
@@ -44,7 +44,7 @@ export default function HeroesPage({ username, goldBalance }: HeroesPageProps) {
 
   const [heroes, setHeroes] = useState<HeroRow[] | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [selectedFaction, setSelectedFaction] = useState<string>("__all__");
+  const [selectedAlliance, setSelectedAlliance] = useState<string>("__all__");
   const [selectedClan, setSelectedClan] = useState<string>("__all__");
   const [selectedRarity, setSelectedRarity] = useState<string>("__all__");
   // Right-click on a hero card opens a popover next to it showing the power
@@ -74,35 +74,35 @@ export default function HeroesPage({ username, goldBalance }: HeroesPageProps) {
     };
   }, [t('heroes_load_error')]);
 
-  const factions = useMemo(() => {
+  const alliances = useMemo(() => {
     if (!heroes) return [];
     const set = new Set<string>();
     for (const h of heroes) {
-      const key = h.faction ?? h.race;
+      const key = h.alliance ?? h.race;
       if (key) set.add(key);
     }
-    return trier(Array.from(set), vocab.factionName);
+    return trier(Array.from(set), vocab.allianceName);
   }, [heroes, trier, vocab]);
 
-  // Clans restricted to the selected faction: only clans borne by heroes of
-  // that faction appear, so the clan row stays relevant. With no faction
+  // Clans restricted to the selected alliance: only clans borne by heroes of
+  // that alliance appear, so the clan row stays relevant. With no alliance
   // selected, every clan present is offered.
   const clans = useMemo(() => {
     if (!heroes) return [];
     const set = new Set<string>();
     for (const h of heroes) {
       if (!h.clan) continue;
-      if (selectedFaction !== "__all__" && (h.faction ?? h.race) !== selectedFaction) continue;
+      if (selectedAlliance !== "__all__" && (h.alliance ?? h.race) !== selectedAlliance) continue;
       set.add(h.clan);
     }
     return trier(Array.from(set), vocab.clanName);
-  }, [heroes, selectedFaction, trier, vocab]);
+  }, [heroes, selectedAlliance, trier, vocab]);
 
-  // Selecting a faction resets the clan: the previous clan may not belong to
-  // the new faction, which would silently empty the grid. Event-driven (not an
+  // Selecting a alliance resets the clan: the previous clan may not belong to
+  // the new alliance, which would silently empty the grid. Event-driven (not an
   // effect) so there's no cascading re-render.
-  const handleSelectFaction = (faction: string) => {
-    setSelectedFaction(faction);
+  const handleSelectAlliance = (alliance: string) => {
+    setSelectedAlliance(alliance);
     setSelectedClan("__all__");
   };
 
@@ -117,12 +117,12 @@ export default function HeroesPage({ username, goldBalance }: HeroesPageProps) {
   const visibleHeroes = useMemo(() => {
     if (!heroes) return [];
     return heroes.filter((h) => {
-      if (selectedFaction !== "__all__" && (h.faction ?? h.race) !== selectedFaction) return false;
+      if (selectedAlliance !== "__all__" && (h.alliance ?? h.race) !== selectedAlliance) return false;
       if (selectedClan !== "__all__" && h.clan !== selectedClan) return false;
       if (selectedRarity !== "__all__" && (h.rarity ?? "Commune") !== selectedRarity) return false;
       return true;
     });
-  }, [heroes, selectedFaction, selectedClan, selectedRarity]);
+  }, [heroes, selectedAlliance, selectedClan, selectedRarity]);
 
   const handleShowPower = (hero: HeroRow, rect: DOMRect) => {
     if (!hero.power_name && !hero.power_image_url) return;
@@ -175,20 +175,20 @@ export default function HeroesPage({ username, goldBalance }: HeroesPageProps) {
           </AmHeading>
         </div>
 
-        {/* Filters: faction / clan / rarity */}
-        {heroes && heroes.length > 0 && (factions.length > 1 || clans.length > 0 || rarities.length > 1) && (
+        {/* Filters: alliance / clan / rarity */}
+        {heroes && heroes.length > 0 && (alliances.length > 1 || clans.length > 0 || rarities.length > 1) && (
           <div
             className="am-animate-fade max-w-5xl mx-auto mb-10 md:mb-12 flex flex-col items-center gap-3"
             style={{ animationDelay: "0.1s" }}
           >
-            {factions.length > 1 && (
+            {alliances.length > 1 && (
               <FilterPills
-                label={t('heroes_label_faction')}
+                label={t('heroes_label_alliance')}
                 allLabel={t('heroes_filter_all')}
-                value={selectedFaction}
-                options={factions}
-                onSelect={handleSelectFaction}
-                display={vocab.factionName}
+                value={selectedAlliance}
+                options={alliances}
+                onSelect={handleSelectAlliance}
+                display={vocab.allianceName}
               />
             )}
             {clans.length > 0 && (
@@ -382,9 +382,9 @@ function HeroCard({
           {heroText.heroName(hero)}
         </h2>
 
-        {(hero.faction || hero.race || hero.clan) && (
+        {(hero.alliance || hero.race || hero.clan) && (
           <p className="font-serif italic text-am-arcane-bright/80 text-sm tracking-wide">
-            {[hero.faction ? vocab.factionName(hero.faction) : hero.race, hero.clan ? vocab.clanName(hero.clan) : null]
+            {[hero.alliance ? vocab.allianceName(hero.alliance) : hero.race, hero.clan ? vocab.clanName(hero.clan) : null]
               .filter(Boolean)
               .join(" · ")}
           </p>

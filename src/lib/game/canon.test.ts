@@ -139,10 +139,10 @@ describe("forme OBJET — transférée au porteur", () => {
 
   it("le porteur équipé tire à l'attaque", () => {
     const s = mkState();
-    const porteur = mkInstance(mkCard({ name: "Porteur", mana_cost: 0, attack: 1, health: 5, faction: "Humains" }));
+    const porteur = mkInstance(mkCard({ name: "Porteur", mana_cost: 0, attack: 1, health: 5, alliance: "Humains" }));
     porteur.hasSummoningSickness = false;
     const objet = mkInstance(mkCard({
-      name: "Couleuvrine", card_type: "item", mana_cost: 0, attack: 0, health: 0, faction: "Humains",
+      name: "Couleuvrine", card_type: "item", mana_cost: 0, attack: 0, health: 0, alliance: "Humains",
       keywords: ["canon"], keyword_instances: [{ id: "canon", x: 2, mode: "attack" } as KeywordInstance],
     }));
     s.players[0].board.push(porteur);

@@ -1,14 +1,14 @@
 // Un héros peut être le visage par défaut de sa RACE, de son CLAN, de sa
-// FACTION — les trois indépendamment.
+// ALLIANCE — les trois indépendamment.
 //
 // Un seul drapeau existait, `is_default`, unique par race. Il ne permettait pas
-// de dire « c'est LUI qui représente Les Légions du Chaos » : la faction en
+// de dire « c'est LUI qui représente Les Légions du Chaos » : l'alliance en
 // comptait deux marqués par défaut (Démons et Elfes Corrompus), et la vitrine
 // devait trancher par un tri alphabétique — un arbitrage arbitraire qui n'était
 // écrit nulle part.
 //
 // Trois colonnes plutôt qu'une colonne « portée » : un héros peut être à la
-// fois le visage de sa race ET de sa faction, ce qu'une valeur unique
+// fois le visage de sa race ET de son alliance, ce qu'une valeur unique
 // interdirait.
 import { describe, expect, it } from "vitest";
 import fs from "node:fs";
@@ -24,13 +24,13 @@ const VITRINE = lire("src/app/landing/page.tsx");
 const NIVEAUX = [
   { champ: "is_default", colonne: "race" },
   { champ: "is_default_clan", colonne: "clan" },
-  { champ: "is_default_faction", colonne: "faction" },
+  { champ: "is_default_alliance", colonne: "alliance" },
 ];
 
 describe("La migration", () => {
   it("ajoute les deux colonnes sans toucher à l'existante", () => {
     expect(MIGRATION).toContain("add column if not exists is_default_clan");
-    expect(MIGRATION).toContain("add column if not exists is_default_faction");
+    expect(MIGRATION).toContain("add column if not exists is_default_faction"); // nom d'époque, renommé depuis
     // `is_default` reste : le renommer casserait l'index partiel en place et
     // la pastille de l'admin.
     expect(MIGRATION).not.toContain("drop column");
@@ -38,10 +38,10 @@ describe("La migration", () => {
   });
 
   it("pose un index d'unicité par niveau", () => {
-    // Sans lui, deux héros pourraient se dire tous deux visage de la faction —
+    // Sans lui, deux héros pourraient se dire tous deux visage de l'alliance —
     // et la vitrine retomberait sur un arbitrage arbitraire.
     expect(MIGRATION).toContain("heroes_one_default_per_clan");
-    expect(MIGRATION).toContain("heroes_one_default_per_faction");
+    expect(MIGRATION).toContain("heroes_one_default_per_faction"); // nom d'époque, renommé depuis
     expect(MIGRATION).toMatch(/create unique index if not exists/g);
   });
 
@@ -68,7 +68,7 @@ describe("Le serveur tient l'unicité", () => {
   it("relit la faction et l'alliance en base plutôt que de croire la requête", () => {
     // Le corps d'un PATCH ne porte pas forcément le clan du héros : s'y fier
     // laisserait l'ancien titulaire en place et ferait échouer l'écriture.
-    expect(ROUTE).toContain("select('race, clan, faction')");
+    expect(ROUTE).toContain("select('race, clan, alliance')");
   });
 
   it.each(NIVEAUX)("$champ franchit la liste blanche des champs acceptés", ({ champ }) => {
@@ -88,7 +88,7 @@ describe("L'écran d'administration", () => {
     // Cocher « défaut de clan » sur un héros sans clan ne voudrait rien dire,
     // et l'index d'unicité l'ignorerait — la case mentirait.
     expect(ADMIN).toContain("{hero.clan && (");
-    expect(ADMIN).toContain("{hero.faction && (");
+    expect(ADMIN).toContain("{hero.alliance && (");
   });
 
   it("distingue les trois pastilles du bandeau", () => {
@@ -117,9 +117,9 @@ describe("Le menu des factions ne détruit plus rien", () => {
     // Le champ Race est verrouillé en édition : sans message, l'écran n'offre
     // aucune issue et le diagnostic prend une enquête.
     expect(ADMIN_).toContain("const raceInconnue");
-    expect(ADMIN_).toContain("const factionInconnue");
+    expect(ADMIN_).toContain("const allianceInconnue");
     expect(ADMIN_).toContain("inconnue du moteur");
-    expect(ADMIN_).toMatch(/inconnue de \$\{getFactionDisplayName\(faction\)\}/);
+    expect(ADMIN_).toMatch(/inconnue de \$\{getAllianceDisplayName\(alliance\)\}/);
   });
 });
 
@@ -127,26 +127,26 @@ describe("La vitrine s'en sert", () => {
   it("préfère le défaut d'alliance au défaut de race", () => {
     // Sans ça, le nouveau drapeau serait inerte : on pourrait le cocher sans
     // que rien ne change à l'écran.
-    expect(VITRINE).toContain("is_default_faction");
-    // `!!h.is_default` est un préfixe de `!!h.is_default_faction` : on compare
+    expect(VITRINE).toContain("is_default_alliance");
+    // `!!h.is_default` est un préfixe de `!!h.is_default_alliance` : on compare
     // donc les rangs ligne à ligne, pas par position de sous-chaîne.
     const rangs = VITRINE
       .slice(VITRINE.indexOf("const rangs"), VITRINE.indexOf("for (const retient"))
       .split("\n")
       .filter((l) => l.includes("=>"));
     expect(rangs).toHaveLength(3);
-    expect(rangs[0]).toContain("!!h.is_default_faction");
+    expect(rangs[0]).toContain("!!h.is_default_alliance");
     expect(rangs[1]).toContain("!!h.is_default");
-    expect(rangs[1]).not.toContain("!!h.is_default_faction");
+    expect(rangs[1]).not.toContain("!!h.is_default_alliance");
   });
 
   it("garde un repli jusqu'au premier héros venu", () => {
     // L'Empire du Milieu n'a aucun héros par défaut : sans ce troisième rang,
     // sa carte retomberait sur le blason générique.
-    expect(VITRINE).toContain("!h.is_default_faction && !h.is_default");
+    expect(VITRINE).toContain("!h.is_default_alliance && !h.is_default");
   });
 
   it("ramène la colonne, sinon le rang de tête serait toujours vide", () => {
-    expect(VITRINE).toContain("is_default, is_default_faction");
+    expect(VITRINE).toContain("is_default, is_default_alliance");
   });
 });

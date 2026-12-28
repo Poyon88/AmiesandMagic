@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { useTranslations } from "next-intl";
 import type { AuctionSettings } from "@/lib/auction/types";
-import { getFactionDisplayName } from "@/lib/card-engine/constants";
+import { getAllianceDisplayName } from "@/lib/card-engine/constants";
 import { useVocab } from "@/i18n/useVocab";
 
 import { minStartingBidForLot, isAuctionableRarity } from "@/lib/auction/pricing";
@@ -12,7 +12,7 @@ interface CardOption {
   id: number; // card_id | board_id | card_back_id
   name: string;
   rarity: string;
-  faction: string | null;
+  alliance: string | null;
   card_type: string | null;
   mana_cost: number | null;
   source_type: "collection" | "print" | "board_print" | "card_back_print";
@@ -70,7 +70,7 @@ export default function CreateAuctionModal({ userId, settings, onClose, onCreate
           id,
           name: item.name as string,
           rarity: item.rarity as string,
-          faction: (item.faction as string | null) ?? null,
+          alliance: (item.alliance as string | null) ?? null,
           card_type: (item.card_type as string | null) ?? null,
           mana_cost: (item.mana_cost as number | null) ?? null,
           source_type: item.source_type as CardOption["source_type"],
@@ -289,7 +289,7 @@ export default function CreateAuctionModal({ userId, settings, onClose, onCreate
                           {vocab.rarityLabel(card.rarity)}
                           {card.kind === "board" ? ` · ${t("board")}`
                             : card.kind === "card_back" ? ` · ${t("card_back")}`
-                            : card.faction ? ` — ${getFactionDisplayName(card.faction)}` : ""}
+                            : card.alliance ? ` — ${getAllianceDisplayName(card.alliance)}` : ""}
                         </span>
                         {(card.source_type === "print" || card.source_type === "board_print" || card.source_type === "card_back_print") && (
                           <span style={{ color: "#c8a84e", marginLeft: 6, fontSize: 11 }}>

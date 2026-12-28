@@ -47,19 +47,19 @@ const edition = (month: string) => tables.subscription_editions.find((e) => e.mo
 beforeEach(() => {
   tables = {
     heroes: [
-      { id: 1, rarity: "Peu Commune", faction: "Elfes", subscription_only: false },
-      { id: 2, rarity: "Peu Commune", faction: "Elfes", subscription_only: false },
-      { id: 3, rarity: "Peu Commune", faction: "Nains", subscription_only: false },
-      { id: 4, rarity: "Rare", faction: "Elfes", subscription_only: false },
+      { id: 1, rarity: "Peu Commune", alliance: "Elfes", subscription_only: false },
+      { id: 2, rarity: "Peu Commune", alliance: "Elfes", subscription_only: false },
+      { id: 3, rarity: "Peu Commune", alliance: "Nains", subscription_only: false },
+      { id: 4, rarity: "Rare", alliance: "Elfes", subscription_only: false },
     ],
     game_boards: [
-      { id: 10, rarity: "Peu Commune", faction: "Elfes", clan: "Sylvains", subscription_only: false },
-      { id: 11, rarity: "Peu Commune", faction: "Elfes", clan: null, subscription_only: false },
+      { id: 10, rarity: "Peu Commune", alliance: "Elfes", clan: "Sylvains", subscription_only: false },
+      { id: 11, rarity: "Peu Commune", alliance: "Elfes", clan: null, subscription_only: false },
     ],
     card_backs: [
-      { id: 20, rarity: "Peu Commune", faction: "Elfes", clan: "Sylvains", subscription_only: false },
-      { id: 21, rarity: "Peu Commune", faction: "Elfes", clan: null, subscription_only: false },
-      { id: 22, rarity: "Peu Commune", faction: "Elfes", clan: "Les Hauts-Elfes", subscription_only: false },
+      { id: 20, rarity: "Peu Commune", alliance: "Elfes", clan: "Sylvains", subscription_only: false },
+      { id: 21, rarity: "Peu Commune", alliance: "Elfes", clan: null, subscription_only: false },
+      { id: 22, rarity: "Peu Commune", alliance: "Elfes", clan: "Les Hauts-Elfes", subscription_only: false },
     ],
     user_card_back_prints: [],
     hero_prints: [],
@@ -71,7 +71,7 @@ beforeEach(() => {
 describe("affecter un héros au mois", () => {
   it("crée l'édition à l'alliance du héros et le réserve à l'abonnement", async () => {
     expect(await affecterEdition(db, "hero_id", 1, "2027-01-01")).toBeNull();
-    expect(edition("2027-01-01")).toMatchObject({ hero_id: 1, faction: "Elfes" });
+    expect(edition("2027-01-01")).toMatchObject({ hero_id: 1, alliance: "Elfes" });
     expect(heros(1).subscription_only).toBe(true);
   });
 
@@ -129,7 +129,7 @@ describe("plateaux et dos du mois", () => {
   it("un plateau se rattache comme un héros, et perd ses exemplaires libres", async () => {
     tables.user_board_prints.push({ id: 1, board_id: 10, owner_id: null }, { id: 2, board_id: 10, owner_id: null });
     expect(await affecterEdition(db, "board_id", 10, "2027-01-01")).toBeNull();
-    expect(edition("2027-01-01")).toMatchObject({ board_id: 10, faction: "Elfes" });
+    expect(edition("2027-01-01")).toMatchObject({ board_id: 10, alliance: "Elfes" });
     expect(tables.game_boards[0].subscription_only).toBe(true);
     // Aucun exemplaire ne doit rester attribuable ou vendable hors abonnement.
     expect(tables.user_board_prints).toEqual([]);
@@ -138,11 +138,11 @@ describe("plateaux et dos du mois", () => {
   it("héros puis plateau de la même alliance : une seule édition, complète à deux tiers", async () => {
     await affecterEdition(db, "hero_id", 1, "2027-01-01");
     expect(await affecterEdition(db, "board_id", 10, "2027-01-01")).toBeNull();
-    expect(edition("2027-01-01")).toMatchObject({ hero_id: 1, board_id: 10, faction: "Elfes" });
+    expect(edition("2027-01-01")).toMatchObject({ hero_id: 1, board_id: 10, alliance: "Elfes" });
   });
 
   it("un plateau sans alliance n'entre pas dans une édition", async () => {
-    tables.game_boards[0].faction = null;
+    tables.game_boards[0].alliance = null;
     expect(await affecterEdition(db, "board_id", 10, "2027-01-01")).toMatch(/doit avoir une alliance/);
   });
 });

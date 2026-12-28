@@ -1,6 +1,6 @@
-// COMMANDEMENT X — l'aura de faction, jusqu'ici forfaitaire à +1/+1, devient
+// COMMANDEMENT X — l'aura d'alliance, jusqu'ici forfaitaire à +1/+1, devient
 // scalable. X est un SEUL nombre, ajouté à la fois à l'attaque et à la défense
-// des alliés de même faction.
+// des alliés de même alliance.
 //
 // Le risque propre à ce genre de conversion est la RÉTROCOMPATIBILITÉ : les 50
 // cartes déjà en base ne déclarent aucun X. Elles doivent continuer à donner
@@ -17,7 +17,7 @@ import type { Card, CardInstance, GameAction, GameState } from "./types";
 /** Capitaine porteur de Commandement, avec ou sans X déclaré. */
 function capitaine(x?: number, over: Partial<Card> = {}): CardInstance {
   return mkInstance(mkCard({
-    name: "Capitaine", mana_cost: 0, attack: 2, health: 3, faction: "Humains",
+    name: "Capitaine", mana_cost: 0, attack: 2, health: 3, alliance: "Humains",
     keywords: ["commandement"] as never,
     ...(x != null
       ? { capabilities: [{ uid: "cw_0", targets: [], trigger: "automatic", effectKind: "immediate", abilityId: "commandement", params: { x } }] as never }
@@ -26,8 +26,8 @@ function capitaine(x?: number, over: Partial<Card> = {}): CardInstance {
   }));
 }
 
-const soldat = (faction = "Humains") =>
-  mkInstance(mkCard({ name: `Soldat-${faction}`, mana_cost: 0, attack: 1, health: 1, faction }));
+const soldat = (alliance = "Humains") =>
+  mkInstance(mkCard({ name: `Soldat-${alliance}`, mana_cost: 0, attack: 1, health: 1, alliance }));
 
 /** Pose le capitaine depuis la main : c'est `playCard` qui déclenche le
  *  recalcul d'auras, pas une écriture directe sur le plateau. */
@@ -116,7 +116,7 @@ describe("Commandement X — les cartes d'AVANT la conversion", () => {
   });
 
   it("la DESCRIPTION affiche « +1/+1 », jamais « +X/+X »", () => {
-    const carte = mkCard({ faction: "Humains" });
+    const carte = mkCard({ alliance: "Humains" });
     expect(describeKeyword("commandement", { card: carte })).toContain("+1/+1");
     expect(describeKeyword("commandement", { card: carte })).not.toContain("+X/+X");
     expect(describeKeyword("commandement", { card: carte, x: 3 })).toContain("+3/+3");

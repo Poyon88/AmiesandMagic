@@ -21,7 +21,7 @@ export default async function AdminShowcasePage() {
     (from, to) =>
       supabase
         .from("cards")
-        .select("id, name, rarity, faction, card_type, mana_cost, image_url")
+        .select("id, name, rarity, alliance, card_type, mana_cost, image_url")
         .order("name")
         .order("id")
         .range(from, to),

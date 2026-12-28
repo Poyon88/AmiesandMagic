@@ -15,14 +15,14 @@ import type { Capability, Card, Keyword, SpellKeywordInstance } from "./types";
 function etat(type: Card["card_type"] = "creature") {
   const s = mkState();
   const cartes = [1, 2, 3, 4, 5, 6, 7, 8].flatMap((cost) => [0, 1].map((n) => mkCard({
-    id: 700 + cost * 10 + n, name: `C${cost}-${n}`, faction: "Mercenaires",
+    id: 700 + cost * 10 + n, name: `C${cost}-${n}`, alliance: "Mercenaires",
     rarity: "Commune", mana_cost: cost, card_type: type,
     ...(type === "spell" ? { attack: null, health: null } : {}),
   })));
-  if (type === "spell") s.allSpellsPool = cartes; else s.factionCardPool = cartes;
+  if (type === "spell") s.allSpellsPool = cartes; else s.allianceCardPool = cartes;
   return s;
 }
-const src = { faction: "Mercenaires" };
+const src = { alliance: "Mercenaires" };
 
 describe("plancherAleatoire", () => {
   it("borne A à [1, X]", () => {
@@ -94,7 +94,7 @@ describe("Invocation composée A/X", () => {
       const s = etat();
       s.rngState = 1000 + i * 7919;
       const sort = mkInstance(mkCard({
-        name: "Portail", card_type: "spell", attack: null, health: null, faction: "Mercenaires",
+        name: "Portail", card_type: "spell", attack: null, health: null, alliance: "Mercenaires",
         capabilities: [{
           uid: "cx_0", trigger: "spell_resolution", effectKind: "immediate", abilityId: "_composed",
           composed: { content: "invocation", magnitude: { x: 7, randomX: true, minX: 6 } },

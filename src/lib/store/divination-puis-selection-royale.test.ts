@@ -15,13 +15,13 @@ import type { Card, CardInstance, GameState } from "@/lib/game/types";
 function carrefour(): CardInstance {
   return mkInstance(mkCard({
     name: "Carrefour des Destins", card_type: "spell", attack: null, health: null, mana_cost: 3,
-    faction: "Mercenaires",
+    alliance: "Mercenaires",
     spell_keywords: [{ id: "divination" }, { id: "presage" }, { id: "renfort_royal", amount: 5 }] as never,
     capabilities: null,
   }));
 }
 function commune(name: string, mana: number): Card {
-  return mkCard({ name, faction: "Mercenaires", rarity: "Commune", mana_cost: mana, attack: 1, health: 1 });
+  return mkCard({ name, alliance: "Mercenaires", rarity: "Commune", mana_cost: mana, attack: 1, health: 1 });
 }
 function table(noms: string[]): GameState {
   const s = mkState();
@@ -29,7 +29,7 @@ function table(noms: string[]): GameState {
   // Aucune édition limitée possédée ⇒ Sélection Royale retombe sur 3 communes.
   // Coût EXACT : l'offre ne retient que les communes à 5, et il en faut trois
   // pour que le sélecteur en présente trois.
-  s.factionCardPool = [
+  s.allianceCardPool = [
     commune("Recrue", 1), commune("Garde", 2),
     commune("Champion", 5), commune("Colosse", 5), commune("Titan", 5),
   ];

@@ -1,20 +1,20 @@
 // Contrôle ce qu'un joueur peut utiliser : un bug fuite des cartes non possédées
 // ou masque des cartes possédées. Fonctions pures.
 //
-// Depuis le passage au modèle « une faction offerte », ce fichier couvre DEUX
+// Depuis le passage au modèle « une alliance offerte », ce fichier couvre DEUX
 // régimes qui coexistent en base :
 //   • grand-père — comptes créés avant le changement, règle d'origine
 //     (toute carte de set est à eux). Les tests correspondants sont des
 //     NON-RÉGRESSIONS : si l'un tombe, des joueurs installés perdent des cartes
 //     et leurs decks deviennent injouables ;
-//   • nouveau modèle — communes de la faction choisie, option payante pour les
-//     communes de toutes les factions.
+//   • nouveau modèle — communes de l'alliance choisie, option payante pour les
+//     communes de toutes les alliances.
 import { describe, expect, it } from "vitest";
 import {
   isCardOwned,
   filterOwnedCards,
   entitlementsFromProfile,
-  NEUTRAL_FACTION,
+  NEUTRAL_ALLIANCE,
   type OwnershipContext,
 } from "./collection";
 import type { Card } from "./types";
@@ -23,9 +23,9 @@ function card(
   id: number,
   setId: number | null,
   rarity: string | null = "Commune",
-  faction: string | null = "Elfes",
+  alliance: string | null = "Elfes",
 ): Card {
-  return { id, set_id: setId, rarity, faction } as unknown as Card;
+  return { id, set_id: setId, rarity, alliance } as unknown as Card;
 }
 
 function ctx(over: Partial<OwnershipContext> = {}): OwnershipContext {
@@ -33,7 +33,7 @@ function ctx(over: Partial<OwnershipContext> = {}): OwnershipContext {
     ownsEverything: false,
     collectedCardIds: new Set<number>(),
     legacyFullAccess: false,
-    starterFaction: null,
+    starterAlliance: null,
     allCommonsUnlocked: false,
     ...over,
   };
@@ -50,7 +50,7 @@ describe("isCardOwned — collection personnelle", () => {
   it("une carte acquise est possédée QUELLE QUE SOIT sa rareté", () => {
     // Garantit que les enchères et les dons admin survivent au changement de
     // modèle : une Légendaire remportée doit rester utilisable.
-    const c = ctx({ collectedCardIds: new Set([7]), starterFaction: "Elfes" });
+    const c = ctx({ collectedCardIds: new Set([7]), starterAlliance: "Elfes" });
     expect(isCardOwned(card(7, 3, "Légendaire", "Nains"), c)).toBe(true);
   });
 
@@ -60,7 +60,7 @@ describe("isCardOwned — collection personnelle", () => {
   });
 
   it("hors set et non acquise : pas possédée", () => {
-    expect(isCardOwned(card(9, null), ctx({ starterFaction: "Elfes" }))).toBe(false);
+    expect(isCardOwned(card(9, null), ctx({ starterAlliance: "Elfes" }))).toBe(false);
   });
 });
 
@@ -78,7 +78,7 @@ describe("isCardOwned — comptes grand-père (non-régression)", () => {
 });
 
 describe("isCardOwned — nouveau modèle", () => {
-  const elfe = ctx({ starterFaction: "Elfes" });
+  const elfe = ctx({ starterAlliance: "Elfes" });
 
   it("possède les communes de SA faction", () => {
     expect(isCardOwned(card(1, 2, "Commune", "Elfes"), elfe)).toBe(true);
@@ -95,7 +95,7 @@ describe("isCardOwned — nouveau modèle", () => {
   });
 
   it("possède les cartes neutres : elles échappent déjà à la règle mono-faction", () => {
-    expect(isCardOwned(card(4, 2, "Commune", NEUTRAL_FACTION), elfe)).toBe(true);
+    expect(isCardOwned(card(4, 2, "Commune", NEUTRAL_ALLIANCE), elfe)).toBe(true);
   });
 
   it("une carte sans rareté compte comme Commune (repli du reste du code)", () => {
@@ -105,12 +105,12 @@ describe("isCardOwned — nouveau modèle", () => {
   it("sans faction choisie : rien hormis le neutre", () => {
     const aucune = ctx();
     expect(isCardOwned(card(6, 2, "Commune", "Elfes"), aucune)).toBe(false);
-    expect(isCardOwned(card(7, 2, "Commune", NEUTRAL_FACTION), aucune)).toBe(true);
+    expect(isCardOwned(card(7, 2, "Commune", NEUTRAL_ALLIANCE), aucune)).toBe(true);
   });
 });
 
 describe("isCardOwned — option « toutes les communes »", () => {
-  const debloque = ctx({ starterFaction: "Elfes", allCommonsUnlocked: true });
+  const debloque = ctx({ starterAlliance: "Elfes", allCommonsUnlocked: true });
 
   it("ouvre les communes de toutes les factions", () => {
     expect(isCardOwned(card(1, 2, "Commune", "Nains"), debloque)).toBe(true);
@@ -130,16 +130,16 @@ describe("isCardOwned — option « toutes les communes »", () => {
 describe("filterOwnedCards", () => {
   it("ne garde que le possédé, en combinant socle de faction et acquisitions", () => {
     const cards = [
-      card(1, 2, "Commune", "Elfes"),       // socle : sa faction
-      card(2, 2, "Commune", "Nains"),       // autre faction → non
+      card(1, 2, "Commune", "Elfes"),       // socle : son alliance
+      card(2, 2, "Commune", "Nains"),       // autre alliance → non
       card(3, 2, "Rare", "Elfes"),          // rareté supérieure → non
       card(4, 2, "Légendaire", "Nains"),    // mais acquise → oui
       card(5, null, "Commune", "Elfes"),    // hors set → non
-      card(6, 2, "Commune", NEUTRAL_FACTION), // neutre → oui
+      card(6, 2, "Commune", NEUTRAL_ALLIANCE), // neutre → oui
     ];
     const owned = filterOwnedCards(
       cards,
-      ctx({ starterFaction: "Elfes", collectedCardIds: new Set([4]) }),
+      ctx({ starterAlliance: "Elfes", collectedCardIds: new Set([4]) }),
     );
     expect(owned.map((c) => c.id)).toEqual([1, 4, 6]);
   });
@@ -153,7 +153,7 @@ describe("entitlementsFromProfile — les deux absences ne se valent pas", () =>
     for (const vide of [null, undefined]) {
       const e = entitlementsFromProfile(vide);
       expect(e.legacyFullAccess).toBe(false);
-      expect(e.starterFaction).toBeNull();
+      expect(e.starterAlliance).toBeNull();
       expect(e.allCommonsUnlocked).toBe(false);
     }
   });
@@ -166,36 +166,36 @@ describe("entitlementsFromProfile — les deux absences ne se valent pas", () =>
     expect(
       entitlementsFromProfile({
         legacy_full_access: false,
-        starter_faction: "Nains",
+        starter_alliance: "Nains",
         all_commons_unlocked: true,
       }),
     ).toEqual({
       legacyFullAccess: false,
-      starterFaction: "Nains",
+      starterAlliance: "Nains",
       allCommonsUnlocked: true,
-      // La faction de départ figure TOUJOURS parmi les débloquées, même sans
+      // L'alliance de départ figure TOUJOURS parmi les débloquées, même sans
       // que la table soit fournie : déployer le code avant la migration ne doit
       // retirer aucune carte.
-      unlockedFactions: new Set(["Nains"]),
+      unlockedAlliances: new Set(["Nains"]),
     });
   });
 
   it("les factions ACHETÉES s'ajoutent à celle de départ", () => {
     const e = entitlementsFromProfile(
-      { legacy_full_access: false, starter_faction: "Nains", all_commons_unlocked: false },
+      { legacy_full_access: false, starter_alliance: "Nains", all_commons_unlocked: false },
       ["Elfes", "Humains"],
     );
-    expect(e.unlockedFactions).toEqual(new Set(["Nains", "Elfes", "Humains"]));
+    expect(e.unlockedAlliances).toEqual(new Set(["Nains", "Elfes", "Humains"]));
   });
 
   it("la faction de départ n'est pas perdue si la table ne la contient pas encore", () => {
     // Cas du déploiement partiel : le code lit la table, la migration n'a pas
-    // encore recopié les factions de départ.
+    // encore recopié les alliances de départ.
     const e = entitlementsFromProfile(
-      { legacy_full_access: false, starter_faction: "Nains", all_commons_unlocked: false },
+      { legacy_full_access: false, starter_alliance: "Nains", all_commons_unlocked: false },
       [],
     );
-    expect(e.unlockedFactions).toEqual(new Set(["Nains"]));
+    expect(e.unlockedAlliances).toEqual(new Set(["Nains"]));
   });
 
   it("un profil sans ligne ne donne accès qu'à la collection personnelle", () => {

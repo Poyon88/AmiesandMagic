@@ -7,8 +7,8 @@ import { applyAction } from "./engine";
 import { mkCard, mkInstance, mkState } from "./test-harness";
 import type { Capability, CardInstance, GameAction, GameState, TargetSpec } from "./types";
 
-const DRAGON = mkCard({ id: 8801, name: "Dragon", mana_cost: 6, attack: 5, health: 6, faction: "Humains" });
-const MOUTON = mkCard({ id: 8802, name: "Mouton", mana_cost: 1, attack: 0, health: 1, faction: "Humains" });
+const DRAGON = mkCard({ id: 8801, name: "Dragon", mana_cost: 6, attack: 5, health: 6, alliance: "Humains" });
+const MOUTON = mkCard({ id: 8802, name: "Mouton", mana_cost: 1, attack: 0, health: 1, alliance: "Humains" });
 
 const cible = (over: Partial<TargetSpec>): TargetSpec => ({
   entity: "unit", count: 1, side: "enemy", location: "board", designation: "choice", ...over,
@@ -24,8 +24,8 @@ function sort(cardIds: number[], target: TargetSpec): CardInstance {
 
 function table(): GameState {
   const s = mkState();
-  s.factionCardPool = [DRAGON, MOUTON];
-  const unite = (name: string) => { const u = mkInstance(mkCard({ name, attack: 3, health: 4, faction: "Humains" })); u.hasSummoningSickness = false; return u; };
+  s.allianceCardPool = [DRAGON, MOUTON];
+  const unite = (name: string) => { const u = mkInstance(mkCard({ name, attack: 3, health: 4, alliance: "Humains" })); u.hasSummoningSickness = false; return u; };
   s.players[0].board.push(unite("Alliée"));
   s.players[1].board.push(unite("E1"), unite("E2"));
   return s;

@@ -20,7 +20,7 @@ export default async function FigurineTestPage() {
 
   const { data: cards } = await supabase
     .from("cards")
-    .select("id, name, image_url, card_type, faction, race, rarity")
+    .select("id, name, image_url, card_type, alliance, race, rarity")
     .eq("card_type", "creature")
     .not("image_url", "is", null)
     .order("name");

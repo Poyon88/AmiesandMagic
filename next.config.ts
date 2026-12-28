@@ -27,6 +27,14 @@ const nextConfig: NextConfig = {
   // Durcissement HTTP de base (hors CSP, laissée à part car elle nécessite des
   // tests sur les origines Supabase/3D/framer). Ces en-têtes sont sûrs par
   // défaut : anti-clickjacking, anti-MIME-sniffing, HSTS, politique de referrer.
+  // Anciennes adresses d'avant le renommage faction → alliance (2026-12) :
+  // liens partagés, favoris et e-mails continuent d'aboutir.
+  async redirects() {
+    return [
+      { source: "/factions/:slug*", destination: "/alliances/:slug*", permanent: true },
+      { source: "/onboarding/faction", destination: "/onboarding/alliance", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

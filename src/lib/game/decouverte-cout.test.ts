@@ -1,5 +1,5 @@
 // DÉCOUVERTE — le coût C (refonte du 2026-11-01, arbitrages de l'auteur) :
-//   • 2 cartes du clan au coût C, 1 d'un autre clan de la faction à C+1 ;
+//   • 2 cartes du clan au coût C, 1 d'un autre clan de l'alliance à C+1 ;
 //   • C identique pour les deux joueurs à la même découverte, tiré au hasard
 //     dans la table du rang (tous les coûts 1-10 possibles, milieu dominant,
 //     coûts bas favorisés en début de partie) ;
@@ -16,7 +16,7 @@ import type { Card, GameState } from "./types";
 const F = "Humains", CLAN = "Aube", AUTRE = "Nord";
 let id = 20000;
 const commune = (clan: string, cout: number) =>
-  mkCard({ id: id++, name: `${clan}-${cout}-${id}`, faction: F, clan, rarity: "Commune", mana_cost: cout, attack: 1, health: 1 } as Partial<Card>);
+  mkCard({ id: id++, name: `${clan}-${cout}-${id}`, alliance: F, clan, rarity: "Commune", mana_cost: cout, attack: 1, health: 1 } as Partial<Card>);
 
 /** Vivier complet : 3 cartes par coût 1-10 dans chacun des deux clans. */
 function vivierComplet(sauf: { clan?: string; cout?: number }[] = []): Card[] {
@@ -32,9 +32,9 @@ function etat(turnNumber: number, graine: number, pool = vivierComplet()): GameS
   const s = mkState();
   s.turnNumber = turnNumber;
   s.regles = { decouverteAlternee: true, graineDecouverte: graine };
-  s.factionCardPool = pool;
-  s.players[0].identite = { faction: F, clan: CLAN };
-  s.players[1].identite = { faction: F, clan: AUTRE };
+  s.allianceCardPool = pool;
+  s.players[0].identite = { alliance: F, clan: CLAN };
+  s.players[1].identite = { alliance: F, clan: AUTRE };
   return s;
 }
 

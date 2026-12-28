@@ -17,7 +17,7 @@ import type { GameState } from "./types";
  */
 
 // Fields excluded from the hash:
-//  - factionCardPool / allSpellsPool / tokenTemplates / machineTemplates / mutationPool : static, stripped from
+//  - allianceCardPool / allSpellsPool / tokenTemplates / machineTemplates / mutationPool : static, stripped from
 //    the snapshot too; each client re-attaches its own copy.
 //  - turnStartedAt / choiceStartedAt : wall-clock Date.now() stamped per client;
 //    legitimately differs between clients and never affects gameplay.
@@ -29,7 +29,7 @@ import type { GameState } from "./types";
 //    NB: `effectStack` is intentionally NOT volatile — a suspended stack is
 //    durable game truth and must be hashed so a divergence is detected.
 const VOLATILE_KEYS = new Set([
-  "factionCardPool",
+  "allianceCardPool",
   "allSpellsPool",
   "tokenTemplates",
   "machineTemplates",

@@ -120,7 +120,7 @@ export interface Notification {
 
 export interface AuctionFilters {
   search?: string;
-  faction?: string;
+  alliance?: string;
   rarity?: string;
   card_type?: string;
   min_price?: number;

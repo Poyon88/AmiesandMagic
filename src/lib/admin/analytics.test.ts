@@ -11,7 +11,7 @@ import type { CardRow, DeckSnapshot } from "./analytics";
 
 function card(id: number, over: Partial<CardRow> = {}): CardRow {
   return {
-    id, name: `Carte ${id}`, faction: null, race: null, clan: null,
+    id, name: `Carte ${id}`, alliance: null, race: null, clan: null,
     keywords: null, spell_keywords: null, image_url: null, ...over,
   };
 }
@@ -19,7 +19,7 @@ function card(id: number, over: Partial<CardRow> = {}): CardRow {
 function snapshot(id: number, isWinner: boolean, cards: Array<{ card_id: number; copies: number }>): DeckSnapshot {
   return {
     id, match_id: `m${id}`, player_id: `p${id}`, deck_id: null, hero_id: null,
-    is_winner: isWinner, cards, primary_faction: null, created_at: "2026-07-28T00:00:00Z",
+    is_winner: isWinner, cards, primary_alliance: null, created_at: "2026-07-28T00:00:00Z",
   };
 }
 

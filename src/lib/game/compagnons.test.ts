@@ -3,7 +3,7 @@
 // permis), puis remélange tout le deck. Une seule fois par instance
 // (compagnonsFired). Utilisable par unités (tous déclencheurs) et par sorts
 // (une fois à la résolution). Les cartes liées sont résolues par id dans les
-// pools du match (factionCardPool + allSpellsPool).
+// pools du match (allianceCardPool + allSpellsPool).
 import { describe, expect, it } from "vitest";
 import { playCard, applyAction } from "./engine";
 import type { Card } from "./types";
@@ -32,7 +32,7 @@ describe("Compagnons — invocation (on_play)", () => {
     const s = mkState();
     const loup = creature("Loup", 2, 1);
     const sortilege = spellCard("Sortilège");
-    s.factionCardPool = [loup];
+    s.allianceCardPool = [loup];
     s.allSpellsPool = [sortilege];
     s.players[0].deck = [mkInstance(creature("Fond de deck", 1, 1))];
 
@@ -53,7 +53,7 @@ describe("Compagnons — invocation (on_play)", () => {
   it("un id introuvable dans les pools est sauté sans bloquer les autres", () => {
     const s = mkState();
     const loup = creature("Loup", 2, 1);
-    s.factionCardPool = [loup];
+    s.allianceCardPool = [loup];
     s.players[0].deck = [];
 
     const src = meneur([9999, loup.id]);
@@ -65,7 +65,7 @@ describe("Compagnons — invocation (on_play)", () => {
 
   it("sans carte liée configurée : no-op (deck intact)", () => {
     const s = mkState();
-    s.factionCardPool = [];
+    s.allianceCardPool = [];
     s.players[0].deck = [mkInstance(creature("Seul", 1, 1))];
     const src = meneur([]);
     s.players[0].hand.push(src);
@@ -80,7 +80,7 @@ describe("Compagnons — autres déclencheurs", () => {
   it("mode death : mélange dans le deck du CONTRÔLEUR de la créature qui meurt", () => {
     const s = mkState();
     const loup = creature("Loup", 2, 1);
-    s.factionCardPool = [loup];
+    s.allianceCardPool = [loup];
     const attaquant = mkInstance(creature("Attaquant", 5, 5));
     attaquant.hasSummoningSickness = false;
     s.players[0].board.push(attaquant);
@@ -99,7 +99,7 @@ describe("Compagnons — autres déclencheurs", () => {
   it("mode end_of_turn : UNE SEULE fois par instance, même sur plusieurs tours", () => {
     const s = mkState();
     const loup = creature("Loup", 2, 1);
-    s.factionCardPool = [loup];
+    s.allianceCardPool = [loup];
     s.players[0].board.push(meneur([loup.id], "end_of_turn"));
     s.players[0].deck = [];
     s.players[1].deck = [];
@@ -121,7 +121,7 @@ describe("Compagnons — sort (spell_resolution)", () => {
   it("mélange les cartes liées dans le deck du LANCEUR, sans cible", () => {
     const s = mkState();
     const loup = creature("Loup", 2, 1);
-    s.factionCardPool = [loup];
+    s.allianceCardPool = [loup];
     s.players[0].deck = [mkInstance(creature("Fond de deck", 1, 1))];
     const sort = mkInstance(spellCard("Appel des compagnons", {
       spell_keywords: [{ id: "compagnons", linkedCardIds: [loup.id, loup.id] }] as never,

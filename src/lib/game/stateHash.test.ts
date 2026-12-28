@@ -44,7 +44,7 @@ describe("syncHash", () => {
 
   it("ignores the static card pools and transient animation hints", () => {
     const withNoise = baseState({
-      factionCardPool: [{ id: 1 }, { id: 2 }] as unknown as GameState["factionCardPool"],
+      allianceCardPool: [{ id: 1 }, { id: 2 }] as unknown as GameState["allianceCardPool"],
       allSpellsPool: [{ id: 9 }] as unknown as GameState["allSpellsPool"],
       tokenTemplates: [{ id: 5 }] as unknown as GameState["tokenTemplates"],
       fureurStrikes: [{ attackerInstanceId: "a", victimInstanceId: "b" }],

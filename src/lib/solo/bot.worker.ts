@@ -5,7 +5,7 @@ import type { Card, GameAction, GameState, TokenTemplate } from "@/lib/game/type
 import { BUDGET_REFLEXION_MS, coupsSolo } from "./politique-solo";
 
 export interface ViviersBot {
-  factionCardPool: Card[]; allSpellsPool: Card[]; mutationPool: Card[]; linkedCardPool: Card[];
+  allianceCardPool: Card[]; allSpellsPool: Card[]; mutationPool: Card[]; linkedCardPool: Card[];
   tokenTemplates: TokenTemplate[]; machineTemplates: Card[];
 }
 export type DemandeBot =

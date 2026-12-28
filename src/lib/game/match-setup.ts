@@ -5,12 +5,12 @@
 //
 // Le rejeu n'est fidèle que si les entrées sont strictement les mêmes que chez
 // les clients : mêmes decks, mêmes héros, MÊMES POOLS dans le même ordre. Les
-// règles de construction des pools (factions par alignement, renfort neutre,
+// règles de construction des pools (alliances par alignement, renfort neutre,
 // cartes liées, filtres) sont donc ici, en fonctions pures, et la page de
 // match les appelle aussi — deux copies divergeraient en silence.
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Card, CoutsPouvoir, FormatCode, GameState, HeroDefinition, HeroPowerEffect, Race, TokenTemplate } from "./types";
-import { FACTIONS, FACTION_UNIVERSELLE } from "@/lib/card-engine/constants";
+import { ALLIANCES, ALLIANCE_UNIVERSELLE } from "@/lib/card-engine/constants";
 import { MANA_SPARK_NAMES } from "./mana-spark";
 import { INVENTION_SET_NAME } from "./constants";
 import { tirables } from "./deck-rules";
@@ -23,13 +23,13 @@ import { lireRegles, reglesDeCetteBuild, reglesInitiales, type ReglesDecouverte 
 
 // Colonnes de `cards` réellement consommées par le moteur en partie. Projection
 // explicite (au lieu de select("*")) pour réduire l'egress : le pool de sorts +
-// cartes de faction est chargé par match ET par client. On écarte
+// cartes d'alliance est chargé par match ET par client. On écarte
 // `illustration_prompt` (long prompt de génération, jamais lu en jeu) et
 // `created_at`. Miroir de la liste de api/cards/save (moins illustration_prompt).
 export const GAME_CARD_COLUMNS =
   "id, name, mana_cost, card_type, attack, health, effect_text, flavor_text, " +
   "keywords, keyword_instances, spell_keywords, spell_effects, capabilities, " +
-  "image_url, faction, race, race2, clan, rarity, card_alignment, convocation_token_id, " +
+  "image_url, alliance, race, race2, clan, rarity, card_alignment, convocation_token_id, " +
   "convocation_tokens, lycanthropie_token_id, entraide_race, set_id, card_year, " +
   "card_month, sfx_play_url, sfx_death_url, sfx_exile_url, life_cost, discard_cost, sacrifice_cost, exile_cost, topdeck_cost, retreat_cost, eveil_cost, equip_cost, discoverable, deckable, status";
 
@@ -42,7 +42,7 @@ export interface HeroRow {
   id: number;
   name: string;
   race: string;
-  faction?: string | null;
+  alliance?: string | null;
   clan?: string | null;
   power_name: string;
   power_cost: number;
@@ -64,7 +64,7 @@ export function mapHeroRow(row: HeroRow | null): HeroDefinition | null {
     id: row.id,
     name: row.name,
     race: row.race as Race,
-    faction: row.faction ?? null,
+    alliance: row.alliance ?? null,
     clan: row.clan ?? null,
     powerName: row.power_name,
     powerCost: row.power_cost,
@@ -91,27 +91,27 @@ export function toDeckEntries(rows: { card_id: number; quantity: number; cards: 
     .map((dc) => ({ card: dc.cards as Card, quantity: dc.quantity }));
 }
 
-/** Factions dont les cartes alimentent le pool de Sélection & co.
+/** Alliances dont les cartes alimentent le pool de Sélection & co.
  *
- *  Sélection X propose des communes de TOUTES les factions du même ALIGNEMENT
+ *  Sélection X propose des communes de TOUTES les alliances du même ALIGNEMENT
  *  que les decks ; les alignements tranchés (bon, maléfique) reçoivent en
- *  renfort le pool NEUTRE. Sans cet élargissement, un joueur mono-faction ne se
- *  verrait proposer que sa propre faction. */
-export function selectionFactionsFor(decks: DeckEntry[]): string[] {
-  const deckFactions = new Set(decks.map((c) => c.card.faction).filter(Boolean) as string[]);
-  deckFactions.add("Mercenaires");
+ *  renfort le pool NEUTRE. Sans cet élargissement, un joueur mono-alliance ne se
+ *  verrait proposer que sa propre alliance. */
+export function selectionAlliancesFor(decks: DeckEntry[]): string[] {
+  const deckAlliances = new Set(decks.map((c) => c.card.alliance).filter(Boolean) as string[]);
+  deckAlliances.add("Mercenaires");
   // Universel : chargé pour tous les matchs, ses cartes sont proposées à chacun.
-  deckFactions.add(FACTION_UNIVERSELLE);
+  deckAlliances.add(ALLIANCE_UNIVERSELLE);
   const deckAlignments = new Set<string>();
-  for (const f of deckFactions) {
-    const al = FACTIONS[f]?.alignment;
+  for (const f of deckAlliances) {
+    const al = ALLIANCES[f]?.alignment;
     if (al && al !== "spéciale") deckAlignments.add(al);
   }
   const renfortNeutre = deckAlignments.has("bon") || deckAlignments.has("maléfique");
-  const out = new Set(deckFactions);
-  for (const [factionId, def] of Object.entries(FACTIONS)) {
+  const out = new Set(deckAlliances);
+  for (const [allianceId, def] of Object.entries(ALLIANCES)) {
     if (def.alignment === "spéciale") continue;
-    if (deckAlignments.has(def.alignment) || (renfortNeutre && def.alignment === "neutre")) out.add(factionId);
+    if (deckAlignments.has(def.alignment) || (renfortNeutre && def.alignment === "neutre")) out.add(allianceId);
   }
   return Array.from(out);
 }
@@ -121,7 +121,7 @@ export function selectionFactionsFor(decks: DeckEntry[]): string[] {
  *  triés, pour un chargement déterministe. */
 export function missingLinkedCardIds(
   decks: DeckEntry[],
-  factionCards: Card[],
+  allianceCards: Card[],
   allSpells: Card[],
   heroes: (HeroDefinition | null)[],
 ): number[] {
@@ -139,19 +139,19 @@ export function missingLinkedCardIds(
     }
   };
   decks.forEach(({ card }) => collect(card));
-  factionCards.forEach(collect);
+  allianceCards.forEach(collect);
   allSpells.forEach(collect);
   for (const h of heroes) {
     for (const e of effetsDuPouvoir(h)) {
       if (e.mode === "composed") for (const id of designatedCardIds(e.composed)) linkedIds.add(id);
     }
   }
-  const loaded = new Set([...factionCards, ...allSpells].map((c) => c.id));
+  const loaded = new Set([...allianceCards, ...allSpells].map((c) => c.id));
   return Array.from(linkedIds).filter((id) => !loaded.has(id)).sort((a, b) => a - b);
 }
 
-/** MUTATION X — vivier de TOUTES les créatures communes, toutes factions et
- *  tous alignements (le pool de faction, lui, s'arrête à l'alignement des
+/** MUTATION X — vivier de TOUTES les créatures communes, toutes alliances et
+ *  tous alignements (le pool d'alliance, lui, s'arrête à l'alignement des
  *  decks). Chargé à CHAQUE partie : une carte à Mutation peut arriver en cours
  *  de partie par Sélection, Découverte, vol… Filtré côté base (créature,
  *  commune, jouable, découvrable) pour limiter l'egress, puis par les mêmes
@@ -172,17 +172,17 @@ export function buildMutationPool(rows: Card[], specialSetIds: ReadonlySet<numbe
     .sort((a, b) => a.id - b.id);
 }
 
-/** Pools de tirage filtrés, Étincelle de Mana garantie dans le pool de faction. */
+/** Pools de tirage filtrés, Étincelle de Mana garantie dans le pool d'alliance. */
 export function buildPools(
-  factionCardsData: Card[],
+  allianceCardsData: Card[],
   allSpellsData: Card[],
   manaSpark: Card | undefined,
   specialSetIds: Set<number>,
-): { factionCards: Card[]; allSpells: Card[] } {
-  const factionCards = tirables(factionCardsData, specialSetIds);
-  if (manaSpark && !factionCards.find((c) => c.id === manaSpark.id)) factionCards.push(manaSpark);
+): { allianceCards: Card[]; allSpells: Card[] } {
+  const allianceCards = tirables(allianceCardsData, specialSetIds);
+  if (manaSpark && !allianceCards.find((c) => c.id === manaSpark.id)) allianceCards.push(manaSpark);
   const allSpells = tirables(allSpellsData, specialSetIds);
-  return { factionCards, allSpells };
+  return { allianceCards, allSpells };
 }
 
 export interface MatchRow {
@@ -200,7 +200,7 @@ export interface MatchSetup {
   p2Cards: DeckEntry[];
   p1Hero: HeroDefinition | null;
   p2Hero: HeroDefinition | null;
-  factionCards: Card[];
+  allianceCards: Card[];
   allSpells: Card[];
   /** Vivier de Mutation X (cf. buildMutationPool). */
   mutationPool: Card[];
@@ -213,7 +213,7 @@ export interface MatchSetup {
   linkedCardIds: number[];
   /** Ces mêmes cartes, rangées À PART des viviers de tirage (cf.
    *  `GameState.linkedCardPool`). Vide pour une capture d'avant le 2026-12-08,
-   *  où elles sont restées dans `factionCards`. */
+   *  où elles sont restées dans `allianceCards`. */
   linkedCards: Card[];
 }
 
@@ -250,10 +250,10 @@ export async function loadMatchSetup(db: SupabaseClient, match: MatchRow): Promi
   const p1Hero = mapHeroRow((p1DeckData.data?.heroes as unknown as HeroRow) ?? null);
   const p2Hero = mapHeroRow((p2DeckData.data?.heroes as unknown as HeroRow) ?? null);
 
-  const factions = selectionFactionsFor([...p1Cards, ...p2Cards]);
-  const [factionCardsData, manaSparkRes, allSpellsData, specialSetsRes, machineTemplates, mutationRows] = await Promise.all([
+  const alliances = selectionAlliancesFor([...p1Cards, ...p2Cards]);
+  const [allianceCardsData, manaSparkRes, allSpellsData, specialSetsRes, machineTemplates, mutationRows] = await Promise.all([
     fetchAllRows<Card>(
-      (from, to) => db.from("cards").select(GAME_CARD_COLUMNS).in("faction", factions).order("id").range(from, to).returns<Card[]>(),
+      (from, to) => db.from("cards").select(GAME_CARD_COLUMNS).in("alliance", alliances).order("id").range(from, to).returns<Card[]>(),
       { label: "Pool des alliances du match (serveur)" },
     ),
     db.from("cards").select(GAME_CARD_COLUMNS).in("name", MANA_SPARK_NAMES as unknown as string[]).eq("card_type", "spell").limit(1).returns<Card[]>(),
@@ -272,12 +272,12 @@ export async function loadMatchSetup(db: SupabaseClient, match: MatchRow): Promi
   ]);
 
   const specialSetIds = new Set((specialSetsRes.data ?? []).map((r) => r.id));
-  const { factionCards, allSpells } = buildPools(factionCardsData, allSpellsData, manaSparkRes.data?.[0], specialSetIds);
+  const { allianceCards, allSpells } = buildPools(allianceCardsData, allSpellsData, manaSparkRes.data?.[0], specialSetIds);
   const mutationPool = buildMutationPool(mutationRows, specialSetIds);
 
-  const missing = missingLinkedCardIds([...p1Cards, ...p2Cards], factionCards, allSpells, [p1Hero, p2Hero]);
+  const missing = missingLinkedCardIds([...p1Cards, ...p2Cards], allianceCards, allSpells, [p1Hero, p2Hero]);
   // Cartes liées hors des viviers : rangées À PART (`linkedCards`), jamais dans
-  // `factionCards` — elles y seraient tirables par Sélection, Faveur ou
+  // `allianceCards` — elles y seraient tirables par Sélection, Faveur ou
   // Invocation X, alors qu'une carte hors deck ne doit arriver que désignée.
   const linkedCardIds: number[] = [];
   const linkedCards: Card[] = [];
@@ -296,7 +296,7 @@ export async function loadMatchSetup(db: SupabaseClient, match: MatchRow): Promi
     p2Cards,
     p1Hero,
     p2Hero,
-    factionCards,
+    allianceCards,
     allSpells,
     mutationPool,
     tokenTemplates: (tokenRes.data ?? []) as TokenTemplate[],
@@ -322,7 +322,7 @@ export function initialStateFromSetup(setup: MatchSetup, regles: ReglesDecouvert
     seedForMatch(match.id),
     setup.p1Hero,
     setup.p2Hero,
-    setup.factionCards,
+    setup.allianceCards,
     setup.allSpells,
     setup.formatCode,
     reglesInitiales(regles),
@@ -353,7 +353,7 @@ export interface MatchSetupSnapshot {
   p1Hero: HeroDefinition | null;
   p2Hero: HeroDefinition | null;
   tokenTemplates: TokenTemplate[];
-  factionCardIds: number[];
+  allianceCardIds: number[];
   allSpellIds: number[];
   /** Absent des captures d'avant Mutation X : vivier vide au rejeu. */
   mutationCardIds?: number[];
@@ -383,7 +383,7 @@ export function snapshotSetup(setup: MatchSetup, capturedAt = new Date()): Match
     p1Hero: setup.p1Hero,
     p2Hero: setup.p2Hero,
     tokenTemplates: setup.tokenTemplates,
-    factionCardIds: setup.factionCards.map((c) => c.id),
+    allianceCardIds: setup.allianceCards.map((c) => c.id),
     allSpellIds: setup.allSpells.map((c) => c.id),
     mutationCardIds: setup.mutationPool.map((c) => c.id),
     machineTemplateIds: setup.machineTemplates.map((c) => c.id),
@@ -401,7 +401,7 @@ export async function setupFromSnapshot(
   db: SupabaseClient,
   snap: MatchSetupSnapshot,
 ): Promise<{ setup: MatchSetup; changedCardIds: number[]; missingCardIds: number[] }> {
-  const ids = Array.from(new Set([...snap.factionCardIds, ...snap.allSpellIds, ...(snap.mutationCardIds ?? []), ...snap.machineTemplateIds, ...(snap.linkedCardIds ?? [])]));
+  const ids = Array.from(new Set([...snap.allianceCardIds, ...snap.allSpellIds, ...(snap.mutationCardIds ?? []), ...snap.machineTemplateIds, ...(snap.linkedCardIds ?? [])]));
   const byId = new Map<number, Card & { updated_at?: string | null }>();
   for (let i = 0; i < ids.length; i += 300) {
     const lot = ids.slice(i, i + 300);
@@ -429,7 +429,7 @@ export async function setupFromSnapshot(
     return (linked.has(c.id) ? { ...rest, status_reason } : rest) as Card;
   };
   const pick = (list: number[]) => list.map((id) => byId.get(id)).filter(Boolean).map((c) => strip(c!));
-  const dansLesViviers = new Set([...snap.factionCardIds, ...snap.allSpellIds]);
+  const dansLesViviers = new Set([...snap.allianceCardIds, ...snap.allSpellIds]);
   return {
     setup: {
       match: snap.match,
@@ -437,7 +437,7 @@ export async function setupFromSnapshot(
       p2Cards: snap.p2Cards,
       p1Hero: snap.p1Hero,
       p2Hero: snap.p2Hero,
-      factionCards: pick(snap.factionCardIds),
+      allianceCards: pick(snap.allianceCardIds),
       allSpells: pick(snap.allSpellIds),
       mutationPool: pick(snap.mutationCardIds ?? []),
       tokenTemplates: snap.tokenTemplates,
@@ -447,7 +447,7 @@ export async function setupFromSnapshot(
       formatCode: snap.formatCode,
       linkedCardIds: snap.linkedCardIds ?? [],
       // Captures d'avant le 2026-12-08 : les cartes liées y sont DANS
-      // `factionCardIds` (elles étaient ajoutées au vivier de faction) et y
+      // `allianceCardIds` (elles étaient ajoutées au vivier d'alliance) et y
       // restent, pour rejouer la partie telle qu'elle s'est jouée. Depuis,
       // elles n'y sont plus : on ne range à part que celles-là.
       linkedCards: pick((snap.linkedCardIds ?? []).filter((id) => !dansLesViviers.has(id))),

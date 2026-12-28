@@ -2,10 +2,10 @@
 // et les textes. Partagé par la page serveur, les routes d'API et l'écran
 // d'admin, pour qu'une clé ou une section ne puisse pas exister d'un seul côté.
 
-import { FACTIONS } from "@/lib/card-engine/constants";
+import { ALLIANCES } from "@/lib/card-engine/constants";
 import { DEFAULT_LOCALE, type Locale } from "@/i18n/config";
 
-export const SECTIONS_VITRINE = ["mur", "faction", "tirages", "frise"] as const;
+export const SECTIONS_VITRINE = ["mur", "alliance", "tirages", "frise"] as const;
 export type SectionVitrine = (typeof SECTIONS_VITRINE)[number];
 
 export function estSectionVitrine(v: unknown): v is SectionVitrine {
@@ -27,8 +27,8 @@ export const POIDS_MAX_IMAGE_JOUER = 20 * 1024 * 1024;
  *  sélection à la main est ignorée et l'automatique reprend la main. */
 export const MIN_AFFICHES_PAR_RANGEE = 6;
 
-/** Factions présentées sur la page : toutes sauf le vivier partagé. */
-export const FACTIONS_VITRINE: string[] = Object.entries(FACTIONS)
+/** Alliances présentées sur la page : toutes sauf le vivier partagé. */
+export const ALLIANCES_VITRINE: string[] = Object.entries(ALLIANCES)
   .filter(([, def]) => def.alignment !== "spéciale")
   .map(([id]) => id);
 
@@ -51,11 +51,11 @@ export const TEXTES_EDITABLES: TexteEditable[] = [
   { key: "hero_sub", label: "Sous-titre", groupe: "Premier écran", long: true },
   { key: "hero_cta", label: "Bouton principal", groupe: "Premier écran" },
   { key: "hero_cta_secondary", label: "Lien secondaire", groupe: "Premier écran" },
-  { key: "factions_title", label: "Titre", groupe: "Alliances" },
-  { key: "factions_sub", label: "Texte", groupe: "Alliances", long: true },
-  ...FACTIONS_VITRINE.map((id) => ({
-    key: `factions.${id}.tagline`,
-    label: `Accroche — ${FACTIONS[id].displayName ?? id}`,
+  { key: "alliances_title", label: "Titre", groupe: "Alliances" },
+  { key: "alliances_sub", label: "Texte", groupe: "Alliances", long: true },
+  ...ALLIANCES_VITRINE.map((id) => ({
+    key: `alliances.${id}.tagline`,
+    label: `Accroche — ${ALLIANCES[id].displayName ?? id}`,
     groupe: "Alliances",
   })),
   { key: "limited_title", label: "Titre", groupe: "Éditions limitées (decks Expert)" },

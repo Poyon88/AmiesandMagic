@@ -1,4 +1,4 @@
-// Les trois races ajoutées au « Voile Hurlant » (faction d'id `Morts-Vivants`,
+// Les trois races ajoutées au « Voile Hurlant » (alliance d'id `Morts-Vivants`,
 // affichée « La Nécropole ») le 2026-08-27 : Poltergeists, Dullahans, Sluaghs.
 // Le clan passe de DEUX à CINQ races et devient le QUATRIÈME du jeu à céder ses
 // `statWeights`.
@@ -8,20 +8,20 @@
 // quatre traits du présage de mort restent au clan (cf. le describe dédié).
 import { describe, expect, it } from "vitest";
 import {
-  FACTIONS,
+  ALLIANCES,
   getAllClanNames,
   getClanNamesForRace,
-  getFactionForRace,
+  getAllianceForRace,
   getRacesForClan,
 } from "@/lib/card-engine/constants";
 import { generateCardStats } from "@/lib/card-engine/generator";
 import { RACE_FORMS_FR } from "@/lib/card-engine/race-forms";
-import { validateRace, validateFactionClan } from "./faction-clan";
+import { validateRace, validateAllianceClan } from "./alliance-clan";
 
 const NOUVELLES = ["Poltergeists", "Dullahans", "Sluaghs"] as const;
 const ANCIENNES = ["Spectres", "Banshees"] as const;
 const TOUTES = [...ANCIENNES, ...NOUVELLES] as const;
-const def = () => FACTIONS["Morts-Vivants"];
+const def = () => ALLIANCES["Morts-Vivants"];
 const clan = () => def().clanProfiles?.["Le Voile Hurlant"] ?? {};
 const prof = (r: string) => def().raceProfiles?.[r] ?? {};
 
@@ -29,7 +29,7 @@ describe("rattachement des trois races", () => {
   it("chacune appartient à la Nécropole", () => {
     for (const r of NOUVELLES) {
       expect(def().races, r).toContain(r);
-      expect(getFactionForRace(r), r).toBe("Morts-Vivants");
+      expect(getAllianceForRace(r), r).toBe("Morts-Vivants");
     }
   });
 
@@ -56,7 +56,7 @@ describe("rattachement des trois races", () => {
     for (const r of NOUVELLES) {
       expect(validateRace(r, "Morts-Vivants"), r).toEqual({ ok: true, race: r });
       expect(validateRace(r, "Elfes").ok, r).toBe(false);
-      expect(validateFactionClan("Morts-Vivants", "Le Voile Hurlant").ok, r).toBe(true);
+      expect(validateAllianceClan("Morts-Vivants", "Le Voile Hurlant").ok, r).toBe(true);
     }
   });
 
@@ -78,7 +78,7 @@ describe("le clan CÈDE ses stats — le Dullahan en est la raison", () => {
 
   it("Spectres et Banshees reprennent au bit près le gabarit cédé", () => {
     // Sans ce report, les deux races seraient retombées sur l'ombrelle de
-    // faction (1.05/0.95) — la régression silencieuse que le critère des
+    // alliance (1.05/0.95) — la régression silencieuse que le critère des
     // Ghoules cherche à éviter.
     for (const r of ANCIENNES) {
       expect(prof(r).statWeights, r).toEqual({ atk: 1.05, def: 0.75 });
@@ -196,10 +196,10 @@ describe("tables de pouvoirs des trois nouvelles", () => {
   it("dépasse l'ombrelle de faction partout où elle la recoupe", () => {
     // C'est ce qui monte le Vol du sluagh à 0.80 (ombrelle 0.15), son Rappel à
     // 0.60 (0.55) et sa Convocation X à 0.55 (0.40).
-    const faction = def().likelyKeywords;
+    const alliance = def().likelyKeywords;
     for (const r of TOUTES) {
       for (const [kw, poids] of Object.entries(prof(r).likelyKeywords ?? {})) {
-        if (faction[kw] !== undefined) expect(poids, `${r} / ${kw}`).toBeGreaterThan(faction[kw]);
+        if (alliance[kw] !== undefined) expect(poids, `${r} / ${kw}`).toBeGreaterThan(alliance[kw]);
       }
     }
   });

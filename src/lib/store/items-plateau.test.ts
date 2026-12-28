@@ -29,11 +29,11 @@ if (typeof globalThis.document === "undefined") {
 const objet = (name: string, equipCost = 0, over: Partial<Card> = {}): CardInstance =>
   mkInstance(mkCard({
     name, card_type: "item", mana_cost: 0, attack: 2, health: 1,
-    faction: "Humains", equip_cost: equipCost, ...over,
+    alliance: "Humains", equip_cost: equipCost, ...over,
   }));
 
 const creature = (name: string): CardInstance =>
-  mkInstance(mkCard({ name, mana_cost: 0, attack: 1, health: 3, faction: "Humains" }));
+  mkInstance(mkCard({ name, mana_cost: 0, attack: 1, health: 3, alliance: "Humains" }));
 
 /** Installe une partie où c'est à P1 de jouer, avec ses objets et ses unités. */
 function table(items: CardInstance[], board: CardInstance[], mana = 10): GameState {

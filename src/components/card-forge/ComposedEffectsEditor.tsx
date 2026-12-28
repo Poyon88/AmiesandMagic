@@ -26,7 +26,7 @@ import { OCCURRENCE_CONTENTS, MAX_OCCURRENCES } from "@/lib/game/composed-occurr
 import { DEFAULT_EMBLEM_CADENCE, isEmblemCadence, isItemFiringTrigger, isTokenFiringTrigger } from "@/lib/game/capability-adapter";
 import { ALL_SPELL_KEYWORDS, SPELL_KEYWORDS, SPELL_KEYWORD_LABELS, SPELL_KEYWORD_SYMBOLS } from "@/lib/game/spell-keywords";
 import { buildSpellEffectCatalog, instantiatePreset } from "@/lib/card-forge/spell-effect-catalog";
-import { getAllRaces, FACTIONS, getFactionDisplayName } from "@/lib/card-engine/constants";
+import { getAllRaces, ALLIANCES, getAllianceDisplayName } from "@/lib/card-engine/constants";
 import { MAX_MANA } from "@/lib/game/constants";
 import type { CardType, Capability, ComposedEffect, ComposedEffectContent, ComposedPoolFilter, CapabilityTrigger, DiscardVictim, SpellKeywordId, SpellKeywordInstance, TargetSpec, TokenTemplate } from "@/lib/game/types";
 import { BENEFICIAIRE_REGLABLE, porteeValide, spellScopes, zonesDeCible } from "@/lib/game/target-scope";
@@ -59,7 +59,7 @@ const COMPOSED_CONTENTS: { v: ComposedEffectContent; l: string; target: "none" |
   // pool ci-dessous (POOL_CONTENTS).
   { v: "appel", l: "Appel depuis le deck", target: "none" },
   // Appel Suprême filtrable : la carte la plus chère du deck qui satisfait le
-  // pool (race / faction / clan / mot-clé) et le plafond X (0 = sans) → main.
+  // pool (race / alliance / clan / mot-clé) et le plafond X (0 = sans) → main.
   { v: "appel_supreme", l: "Appel Suprême (deck → main, la plus chère, filtres)", target: "none" },
   { v: "draw_cards", l: "Piocher", target: "none" },
   { v: "discard", l: "Défausser (Pillage)", target: "none" },
@@ -110,7 +110,7 @@ const COMPOSED_CONTENTS: { v: ComposedEffectContent; l: string; target: "none" |
   { v: "forge", l: "Forge (1 objet mélangé dans le deck)", target: "none" },
 ];
 
-/** Contenus paramétrés par un filtre de pool (race / faction / clan / mot-clé).
+/** Contenus paramétrés par un filtre de pool (race / alliance / clan / mot-clé).
  *  Pour eux, X est un PLAFOND DE COÛT des cartes révélées (comme exhumation),
  *  pas une amplitude. */
 const POOL_CONTENTS = new Set<ComposedEffectContent>(["draw_cards", "invocation", "selection", "selection_magique", "renfort_royal", "appel", "appel_supreme", "faveur", "tresor", "forge", "enterrement", "discard"]);
@@ -186,7 +186,7 @@ function scatterIsPointwise(content: ComposedEffectContent): boolean {
   return content === "deal_damage" || content === "siphon" || content === "heal";
 }
 
-const FACTION_OPTIONS = Object.keys(FACTIONS).sort((a, b) => a.localeCompare(b, "fr"));
+const ALLIANCE_OPTIONS = Object.keys(ALLIANCES).sort((a, b) => a.localeCompare(b, "fr"));
 
 const RACE_OPTIONS = getAllRaces().sort((a, b) => a.localeCompare(b, "fr"));
 
@@ -612,8 +612,8 @@ export default function ComposedEffectsEditor({
                   <span style={labelStyle}>{tr('invocation_costs_label')}</span>
                   <CostListEditor
                     value={kw.costs ?? []} onChange={(costs) => patchCurated(idx, { costs })}
-                    race={kw.race ?? ""} faction={kw.faction ?? ""}
-                    onRestrictChange={(r) => patchCurated(idx, { race: r.race, faction: r.faction })}
+                    race={kw.race ?? ""} alliance={kw.alliance ?? ""}
+                    onRestrictChange={(r) => patchCurated(idx, { race: r.race, alliance: r.alliance })}
                   />
                 </>
               )}
@@ -1123,9 +1123,9 @@ export default function ComposedEffectsEditor({
                     onChange={(r, c) => patchPool(idx, { race: r || undefined, clan: c || undefined })}
                   />
 
-                  <span style={labelStyle}>{tr('label_pool_faction')}</span>
-                  {sel(eff.pool?.faction ?? "", [{ v: "", l: tr('pool_any') }, ...FACTION_OPTIONS.map((f) => ({ v: f, l: getFactionDisplayName(f) }))],
-                    (v) => patchPool(idx, { faction: v || undefined }))}
+                  <span style={labelStyle}>{tr('label_pool_alliance')}</span>
+                  {sel(eff.pool?.alliance ?? "", [{ v: "", l: tr('pool_any') }, ...ALLIANCE_OPTIONS.map((f) => ({ v: f, l: getAllianceDisplayName(f) }))],
+                    (v) => patchPool(idx, { alliance: v || undefined }))}
 
                   {CARD_TYPE_POOL_CONTENTS.has(eff.content) && (
                     <>

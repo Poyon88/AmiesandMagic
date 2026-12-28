@@ -8,7 +8,7 @@
 // donc unique QU'AU SEIN D'UNE RACE. C'est une simple réserve : rien en jeu ne
 // la lit, le son d'une carte reste `cards.sfx_play_url`.
 import { RACE_FORMS_FR } from "@/lib/card-engine/race-forms";
-import { FACTIONS, getClanNamesForRace } from "@/lib/card-engine/constants";
+import { ALLIANCES, getClanNamesForRace } from "@/lib/card-engine/constants";
 
 export const VOICE_GENDERS = ["M", "F", "N"] as const;
 export type VoiceGender = (typeof VOICE_GENDERS)[number];
@@ -84,14 +84,14 @@ export function nomVoix(race: string, clan: string | null, gender: VoiceGender, 
   return `${prefixe}${base}_${gender}`;
 }
 
-/** Clans DÉCLARÉS pour la race, toutes factions confondues (tri alphabétique).
+/** Clans DÉCLARÉS pour la race, toutes alliances confondues (tri alphabétique).
  *  Des cartes existent hors de ces clans (Humains de la Cour Écarlate, du
  *  Cénacle Nécromant…) : l'import propose aussi `tousLesClans()`. */
 export function clansPourRace(race: string): string[] {
   if (!race) return [];
   const tous = new Set<string>();
-  for (const f of Object.keys(FACTIONS)) {
-    if (!FACTIONS[f].races?.includes(race)) continue;
+  for (const f of Object.keys(ALLIANCES)) {
+    if (!ALLIANCES[f].races?.includes(race)) continue;
     for (const c of getClanNamesForRace(f, race)) tous.add(c);
   }
   return [...tous].sort((a, b) => a.localeCompare(b, "fr"));
@@ -100,7 +100,7 @@ export function clansPourRace(race: string): string[] {
 /** Tous les clans du jeu (tri alphabétique) : ce qu'accepte l'API. */
 export function tousLesClans(): string[] {
   const tous = new Set<string>();
-  for (const f of Object.keys(FACTIONS)) for (const g of FACTIONS[f].clans ?? []) for (const n of g.names) tous.add(n);
+  for (const f of Object.keys(ALLIANCES)) for (const g of ALLIANCES[f].clans ?? []) for (const n of g.names) tous.add(n);
   return [...tous].sort((a, b) => a.localeCompare(b, "fr"));
 }
 

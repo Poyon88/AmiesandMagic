@@ -8,7 +8,7 @@ import type { Card } from "./types";
 import { mkCard, mkInstance, mkState } from "./test-harness";
 
 function creature(name: string, attack = 3, health = 4, extra: Partial<Card> = {}): Card {
-  return mkCard({ name, faction: "Elfes", attack, health, mana_cost: 0, ...extra });
+  return mkCard({ name, alliance: "Elfes", attack, health, mana_cost: 0, ...extra });
 }
 
 describe("Dédoublement — invocation (on_play)", () => {

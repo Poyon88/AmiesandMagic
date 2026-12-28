@@ -2,9 +2,9 @@
 
 // Paramètres du mot-clé « Invocations multiples » : une liste ordonnée de COÛTS
 // (une invocation par entrée, créature tirée au hasard dans la collection à ce
-// coût exact) et, optionnellement, une restriction de pool par race ou faction.
+// coût exact) et, optionnellement, une restriction de pool par race ou alliance.
 //
-// Sans race ni faction, le pool suit l'ALIGNEMENT de la carte source — le
+// Sans race ni alliance, le pool suit l'ALIGNEMENT de la carte source — le
 // comportement d'Invocation X. Renseigner l'un des deux le REMPLACE : « race
 // Loups » doit pouvoir piocher hors de l'alignement de la carte.
 //
@@ -12,22 +12,22 @@
 // que les écrans se comportent à l'identique.
 
 import { useTranslations } from "next-intl";
-import { getAllRaces, FACTIONS, getFactionDisplayName } from "@/lib/card-engine/constants";
+import { getAllRaces, ALLIANCES, getAllianceDisplayName } from "@/lib/card-engine/constants";
 
-const FACTION_OPTIONS = Object.keys(FACTIONS).sort((a, b) => a.localeCompare(b, "fr"));
+const ALLIANCE_OPTIONS = Object.keys(ALLIANCES).sort((a, b) => a.localeCompare(b, "fr"));
 const RACE_OPTIONS = getAllRaces()
   .sort((a, b) => a.localeCompare(b, "fr"));
 
 export default function CostListEditor({
-  value, onChange, accent = "#9b59b6", race = "", faction = "", onRestrictChange,
+  value, onChange, accent = "#9b59b6", race = "", alliance = "", onRestrictChange,
 }: {
   value: number[];
   onChange: (v: number[]) => void;
   accent?: string;
   race?: string;
-  faction?: string;
+  alliance?: string;
   /** Absent ⇒ les sélecteurs de restriction ne sont pas proposés. */
-  onRestrictChange?: (r: { race?: string; faction?: string }) => void;
+  onRestrictChange?: (r: { race?: string; alliance?: string }) => void;
 }) {
   const tf = useTranslations("forge");
   const costs = value ?? [];
@@ -70,13 +70,13 @@ export default function CostListEditor({
             {tf('invocation_pool_label')}
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center" }}>
-            <select value={race} onChange={(e) => onRestrictChange({ race: e.target.value || undefined, faction })} style={selectStyle}>
+            <select value={race} onChange={(e) => onRestrictChange({ race: e.target.value || undefined, alliance })} style={selectStyle}>
               <option value="">{tf('invocation_pool_any_race')}</option>
               {RACE_OPTIONS.map((r) => <option key={r} value={r}>{r}</option>)}
             </select>
-            <select value={faction} onChange={(e) => onRestrictChange({ race, faction: e.target.value || undefined })} style={selectStyle}>
-              <option value="">{tf('invocation_pool_any_faction')}</option>
-              {FACTION_OPTIONS.map((f) => <option key={f} value={f} title={f}>{getFactionDisplayName(f)}</option>)}
+            <select value={alliance} onChange={(e) => onRestrictChange({ race, alliance: e.target.value || undefined })} style={selectStyle}>
+              <option value="">{tf('invocation_pool_any_alliance')}</option>
+              {ALLIANCE_OPTIONS.map((f) => <option key={f} value={f} title={f}>{getAllianceDisplayName(f)}</option>)}
             </select>
           </div>
         </div>

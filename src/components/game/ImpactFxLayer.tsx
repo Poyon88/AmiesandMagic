@@ -229,7 +229,7 @@ export default function ImpactFxLayer() {
       }
       if (e.type === "summon_unique") {
         // Entrée d'une Unique — l'énergie converge, une colonne jaillit, deux
-        // ondes partent au sol. Corps teinté à la couleur de la faction.
+        // ondes partent au sol. Corps teinté à la couleur de l'alliance.
         // Ralenti propre à l'effet : on note les particules prises, puis on
         // étire leur vie et on freine leur mouvement d'autant (vitesse ÷ k,
         // gravité ÷ k², frottement ÷ k ⇒ même trajectoire, parcourue k× plus

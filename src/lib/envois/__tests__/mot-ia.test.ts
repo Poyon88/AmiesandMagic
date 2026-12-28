@@ -46,7 +46,7 @@ describe("lecture de la sortie de l'IA", () => {
   });
   it("une seule condition illisible invalide toute la demande, plutôt que d'élargir le groupe", () => {
     const r = lireInterpretation({ comprise: true, hors_catalogue: "", explication: "x", mode: "tous",
-      conditions: [cond({}), cond({ critere: "faction_depart", valeur: "Atlantes" })] });
+      conditions: [cond({}), cond({ critere: "alliance_depart", valeur: "Atlantes" })] });
     expect(r.comprise).toBe(false);
     expect(r.conditions).toEqual([]);
     expect(r.horsCatalogue).not.toBe("");

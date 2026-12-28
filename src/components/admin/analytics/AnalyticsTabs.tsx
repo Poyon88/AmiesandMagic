@@ -8,10 +8,10 @@ import MatchupHeatmap from "./MatchupHeatmap";
 import BackfillButton from "./BackfillButton";
 import TurnOrderPanel, { type TurnOrderReport } from "./TurnOrderPanel";
 
-type EntityKind = "factions" | "races" | "clans" | "cards" | "heroes" | "abilities" | "matchups" | "matchupsClan" | "turnOrder";
+type EntityKind = "alliances" | "races" | "clans" | "cards" | "heroes" | "abilities" | "matchups" | "matchupsClan" | "turnOrder";
 
 const TABS: Array<{ id: EntityKind; label: string; icon: string }> = [
-  { id: "factions", label: "Alliances", icon: "🏛️" },
+  { id: "alliances", label: "Alliances", icon: "🏛️" },
   { id: "races", label: "Races", icon: "🧬" },
   { id: "clans", label: "Factions", icon: "🛡️" },
   { id: "cards", label: "Cartes", icon: "🃏" },
@@ -39,8 +39,8 @@ type Period = typeof PERIODS[number]["id"];
 
 // L'onglet Initiative ne porte pas d'entité : il n'a ni tableau, ni courbe
 // d'évolution, donc rien à mapper ici.
-const ENTITY_MAP: Record<Exclude<EntityKind, "matchups" | "matchupsClan" | "turnOrder">, "card" | "hero" | "faction" | "race" | "clan" | "ability"> = {
-  factions: "faction",
+const ENTITY_MAP: Record<Exclude<EntityKind, "matchups" | "matchupsClan" | "turnOrder">, "card" | "hero" | "alliance" | "race" | "clan" | "ability"> = {
+  alliances: "alliance",
   races: "race",
   clans: "clan",
   cards: "card",
@@ -49,7 +49,7 @@ const ENTITY_MAP: Record<Exclude<EntityKind, "matchups" | "matchupsClan" | "turn
 };
 
 export default function AnalyticsTabs() {
-  const [tab, setTab] = useState<EntityKind>("factions");
+  const [tab, setTab] = useState<EntityKind>("alliances");
   const [period, setPeriod] = useState<Period>("all");
   // Parties réelles ou simulées par les bots : jamais mélangées.
   const [source, setSource] = useState<"real" | "sim">("real");
@@ -60,7 +60,7 @@ export default function AnalyticsTabs() {
   const [turnOrder, setTurnOrder] = useState<TurnOrderReport | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [selected, setSelected] = useState<EntityStat | null>(null);
-  const [matchups, setMatchups] = useState<{ factions: string[]; cells: Parameters<typeof MatchupHeatmap>[0]["cells"] } | null>(null);
+  const [matchups, setMatchups] = useState<{ alliances: string[]; cells: Parameters<typeof MatchupHeatmap>[0]["cells"] } | null>(null);
 
   const fetchData = useCallback(async () => {
     setStats(null);
@@ -77,7 +77,7 @@ export default function AnalyticsTabs() {
         setTurnOrder(j as TurnOrderReport);
         setTotalMatches(j.total_matches ?? 0);
       } else if (MATCHUP_TABS.includes(tab)) {
-        const by = tab === "matchupsClan" ? "clan" : "faction";
+        const by = tab === "matchupsClan" ? "clan" : "alliance";
         const r = await fetch(`/api/admin/analytics/matchups?period=${period}&by=${by}&source=${source}`);
         const j = await r.json();
         if (!r.ok) throw new Error(j.error ?? `HTTP ${r.status}`);
@@ -206,7 +206,7 @@ export default function AnalyticsTabs() {
       ) : MATCHUP_TABS.includes(tab) ? (
         matchups ? (
           <MatchupHeatmap
-            factions={matchups.factions}
+            alliances={matchups.alliances}
             cells={matchups.cells}
             labelFor={tab === "matchupsClan" ? (k) => k : undefined}
             legend={

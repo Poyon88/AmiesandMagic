@@ -13,11 +13,11 @@
 import {
   RACE_DESCRIPTORS,
   GRANULAR_RACE_DESCRIPTORS,
-  FACTION_DESCRIPTORS,
-  DEFAULT_FACTION_DESCRIPTOR,
+  ALLIANCE_DESCRIPTORS,
+  DEFAULT_ALLIANCE_DESCRIPTOR,
   CLAN_ACCENTS,
 } from '@/lib/ai/hero-portrait-prompt';
-import { FACTIONS } from '@/lib/card-engine/constants';
+import { ALLIANCES } from '@/lib/card-engine/constants';
 
 const STYLE_PREAMBLE =
   'Dynamic full-body fantasy hero action illustration, painterly matte concept-art style, ' +
@@ -37,9 +37,9 @@ const STYLE_PREAMBLE =
 
 export function buildHeroPowerPrompt(input: {
   name?: string | null;
-  // Accepts both legacy simplified IDs and granular FACTIONS races.
+  // Accepts both legacy simplified IDs and granular ALLIANCES races.
   race: string;
-  faction?: string | null;
+  alliance?: string | null;
   clan?: string | null;
   powerName?: string | null;
   powerDescription?: string | null;
@@ -50,10 +50,10 @@ export function buildHeroPowerPrompt(input: {
     ?? (RACE_DESCRIPTORS as Record<string, string>)[input.race]
     ?? `A clearly humanoid ${input.race} fantasy hero in dynamic action.`;
 
-  const factionDef = input.faction ? FACTION_DESCRIPTORS[input.faction] : null;
-  const fd = factionDef ?? DEFAULT_FACTION_DESCRIPTOR;
+  const allianceDef = input.alliance ? ALLIANCE_DESCRIPTORS[input.alliance] : null;
+  const fd = allianceDef ?? DEFAULT_ALLIANCE_DESCRIPTOR;
 
-  const alignment = input.faction ? FACTIONS[input.faction]?.alignment : null;
+  const alignment = input.alliance ? ALLIANCES[input.alliance]?.alignment : null;
   const moodCue =
     alignment === 'maléfique' ? 'sinister, dark, oppressive atmosphere with cold rim lighting' :
     alignment === 'bon' ? 'noble, sacred atmosphere with warm golden light' :
@@ -62,7 +62,7 @@ export function buildHeroPowerPrompt(input: {
 
   const clanAccent = input.clan ? CLAN_ACCENTS[input.clan] : null;
 
-  const factionPart =
+  const alliancePart =
     `Faction look: ${fd.mood}, color palette of ${fd.palette}. ` +
     `Wearing ${fd.armor}. ` +
     (clanAccent ? `Clan accent (${input.clan}): ${clanAccent}. ` : '');
@@ -79,7 +79,7 @@ export function buildHeroPowerPrompt(input: {
   return [
     STYLE_PREAMBLE,
     racePart,
-    factionPart,
+    alliancePart,
     powerPart,
     `Mood: ${moodCue}.`,
   ].filter(Boolean).join(' ');

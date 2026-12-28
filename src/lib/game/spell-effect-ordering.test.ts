@@ -151,7 +151,7 @@ describe("Détonateur Instable — Tempête 3 puis Déchainement 2/1", () => {
     // ennemi). S'il voyait les cadavres de la Tempête, il les frapperait.
     s.allSpellsPool = [mkCard({
       name: "Vague", mana_cost: 1, card_type: "spell", attack: null, health: null,
-      faction: "Elfes", rarity: "Commune",
+      alliance: "Elfes", rarity: "Commune",
       spell_keywords: [{ id: "deferlement", amount: 5 }],
     }) as Card];
 
@@ -164,7 +164,7 @@ describe("Détonateur Instable — Tempête 3 puis Déchainement 2/1", () => {
 
     const detonateur = mkInstance(mkCard({
       name: "Détonateur Instable", card_type: "spell", attack: null, health: null,
-      mana_cost: 3, faction: "Elfes",
+      mana_cost: 3, alliance: "Elfes",
       spell_keywords: [
         { id: "tempete", amount: 3 },
         { id: "dechainement", amount: 2, health: 1 },

@@ -21,11 +21,11 @@ import type { Card, CardInstance, GameAction, GameState } from "./types";
 const objet = (name: string, atk: number, pv: number, equipCost = 0, over: Partial<Card> = {}): CardInstance =>
   mkInstance(mkCard({
     name, card_type: "item", mana_cost: 0, attack: atk, health: pv,
-    faction: "Humains", equip_cost: equipCost, ...over,
+    alliance: "Humains", equip_cost: equipCost, ...over,
   }));
 
 const creature = (name: string, atk = 1, pv = 3): CardInstance =>
-  mkInstance(mkCard({ name, mana_cost: 0, attack: atk, health: pv, faction: "Humains" }));
+  mkInstance(mkCard({ name, mana_cost: 0, attack: atk, health: pv, alliance: "Humains" }));
 
 /** Table : une créature sur le plateau, un objet posé, mana à volonté. */
 function table(item = objet("Épée", 2, 1), unite = creature("Soldat")): {

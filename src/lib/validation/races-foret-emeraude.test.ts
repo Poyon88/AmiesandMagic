@@ -1,4 +1,4 @@
-// Les trois races du petit peuple ajoutées à « La Forêt d'Émeraude » (faction
+// Les trois races du petit peuple ajoutées à « La Forêt d'Émeraude » (alliance
 // Elfes, « L'Alliance Céleste ») le 2026-08-29 : Farfadets, Korrigans, Faunes.
 //
 // Particularité de ce lot : le critère des Ghoules était satisfait SANS RIEN
@@ -6,19 +6,19 @@
 // dans ce clan — le don le rend simplement effectif.
 import { describe, expect, it } from "vitest";
 import {
-  FACTIONS,
+  ALLIANCES,
   getAllClanNames,
   getClanNamesForRace,
-  getFactionForRace,
+  getAllianceForRace,
   getRacesForClan,
 } from "@/lib/card-engine/constants";
 import { generateCardStats } from "@/lib/card-engine/generator";
 import { RACE_FORMS_FR } from "@/lib/card-engine/race-forms";
-import { validateRace } from "./faction-clan";
+import { validateRace } from "./alliance-clan";
 
 const NOUVELLES = ["Farfadets", "Korrigans", "Faunes", "Dryades"] as const;
 const TOUTES = ["Fées", ...NOUVELLES] as const;
-const def = () => FACTIONS["Elfes"];
+const def = () => ALLIANCES["Elfes"];
 const clan = () => def().clanProfiles?.["La Forêt d'Émeraude"] ?? {};
 const prof = (r: string) => def().raceProfiles?.[r] ?? {};
 
@@ -26,7 +26,7 @@ describe("rattachement des trois races", () => {
   it("chacune appartient à l'Alliance Céleste", () => {
     for (const r of NOUVELLES) {
       expect(def().races, r).toContain(r);
-      expect(getFactionForRace(r), r).toBe("Elfes");
+      expect(getAllianceForRace(r), r).toBe("Elfes");
     }
   });
 
@@ -78,7 +78,7 @@ describe("le clan CÈDE ses stats — et les Fées y gagnent leur propre corps",
 
   it("le gabarit des Fées était DÉJÀ là — le don le rend effectif", () => {
     // C'est ce qui rendait le critère des Ghoules satisfait d'avance : aucune
-    // race du clan ne retombe sur l'ombrelle de faction.
+    // race du clan ne retombe sur l'ombrelle d'alliance.
     expect(prof("Fées").statWeights).toEqual({ atk: 0.75, def: 0.65 });
   });
 
@@ -148,17 +148,17 @@ describe("tables de pouvoirs", () => {
   });
 
   it("dépasse l'ombrelle de faction partout où elle la recoupe", () => {
-    const faction = def().likelyKeywords;
+    const alliance = def().likelyKeywords;
     for (const r of NOUVELLES) {
       for (const [kw, poids] of Object.entries(prof(r).likelyKeywords ?? {})) {
-        if (faction[kw] !== undefined) expect(poids, `${r} / ${kw}`).toBeGreaterThan(faction[kw]);
+        if (alliance[kw] !== undefined) expect(poids, `${r} / ${kw}`).toBeGreaterThan(alliance[kw]);
       }
     }
   });
 
   it("aucune ne sollicite un pouvoir interdit — Pillage X en fait partie", () => {
     // Le registre évident du farfadet voleur d'or est INTERDIT dans cette
-    // faction : Richesse X en tient lieu.
+    // alliance : Richesse X en tient lieu.
     const interdits = new Set(def().forbiddenKeywords);
     expect(interdits.has("Pillage X")).toBe(true);
     // Armure, la lecture évidente de l'écorce d'une dryade, l'est aussi.

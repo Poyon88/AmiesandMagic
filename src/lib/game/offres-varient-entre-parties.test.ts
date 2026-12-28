@@ -8,16 +8,16 @@ import type { GameState } from "./types";
 function etat(rng: number): GameState {
   const s = mkState();
   const pool = Array.from({ length: 30 }, (_, i) =>
-    mkCard({ id: 1000 + i, name: `C${i}`, faction: "Mercenaires", rarity: "Commune", mana_cost: 3 }));
+    mkCard({ id: 1000 + i, name: `C${i}`, alliance: "Mercenaires", rarity: "Commune", mana_cost: 3 }));
   const sorts = Array.from({ length: 30 }, (_, i) =>
-    mkCard({ id: 2000 + i, name: `S${i}`, faction: "Mercenaires", rarity: "Commune", mana_cost: 3, card_type: "spell", attack: null, health: null }));
-  s.factionCardPool = pool;
+    mkCard({ id: 2000 + i, name: `S${i}`, alliance: "Mercenaires", rarity: "Commune", mana_cost: 3, card_type: "spell", attack: null, health: null }));
+  s.allianceCardPool = pool;
   s.allSpellsPool = sorts;
   s.rngState = rng;
   return s;
 }
 const ids = (l: { id: number }[]) => l.map(c => c.id).join(",");
-const src = { faction: "Mercenaires" };
+const src = { alliance: "Mercenaires" };
 
 describe("offres de Sélection d'une partie à l'autre", () => {
   it("même état visible, partie différente ⇒ offres différentes", () => {

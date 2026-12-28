@@ -56,7 +56,7 @@ export default function ChoixSolo({ userId, decks, adversaires, mesAdversaires }
     <button key={d.id} data-solo-adversaire={d.id} onClick={() => setBotDeckId(d.id)} className={tuile(botDeckId === d.id)}>
       <div className="font-display font-semibold text-am-ink tracking-wide">{d.name}</div>
       <div className="text-xs text-am-jade mt-0.5">
-        {[d.hero, d.faction ? vocab.factionName(d.faction) : null, d.clan ? vocab.clanName(d.clan) : null].filter(Boolean).join(" · ")}
+        {[d.hero, d.alliance ? vocab.allianceName(d.alliance) : null, d.clan ? vocab.clanName(d.clan) : null].filter(Boolean).join(" · ")}
       </div>
     </button>
   );

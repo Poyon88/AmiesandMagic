@@ -34,7 +34,7 @@ function table(pool: Card[]): GameState {
   s.players[0].id = "MOI";
   s.players[1].id = "LUI";
   s.players[0].mana = 10;
-  s.factionCardPool = pool;
+  s.allianceCardPool = pool;
   return s;
 }
 

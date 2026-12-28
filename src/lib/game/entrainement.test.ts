@@ -1,5 +1,5 @@
 // Entrainement X : au déclenchement, +X/+X aux créatures EN MAIN du contrôleur
-// de la même faction que la source (snapshot). Buff permanent cuit dans les
+// de la même alliance que la source (snapshot). Buff permanent cuit dans les
 // stats → persiste quand la carte est ensuite jouée. Utilisable par unités
 // (tous les déclencheurs habituels) et par sorts (une fois à la résolution).
 import { describe, expect, it } from "vitest";
@@ -7,9 +7,9 @@ import { playCard, attack, applyAction } from "./engine";
 import type { Card } from "./types";
 import { mkCard, mkInstance, mkState } from "./test-harness";
 
-/** Créature d'une faction donnée. */
-function creature(name: string, faction: string, attack = 2, health = 2, extra: Partial<Card> = {}): Card {
-  return mkCard({ name, faction, attack, health, mana_cost: 0, ...extra });
+/** Créature d'une alliance donnée. */
+function creature(name: string, alliance: string, attack = 2, health = 2, extra: Partial<Card> = {}): Card {
+  return mkCard({ name, alliance, attack, health, mana_cost: 0, ...extra });
 }
 
 describe("Entrainement X — unité à l'invocation (on_play)", () => {
@@ -19,7 +19,7 @@ describe("Entrainement X — unité à l'invocation (on_play)", () => {
     const elfeA = mkInstance(creature("Elfe A", "Elfes", 2, 2));
     const elfeB = mkInstance(creature("Elfe B", "Elfes", 3, 1));
     const orc = mkInstance(creature("Orc", "Orcs", 4, 4));
-    const spell = mkInstance(mkCard({ name: "Sort Elfe", faction: "Elfes", card_type: "spell", attack: null, health: null }));
+    const spell = mkInstance(mkCard({ name: "Sort Elfe", alliance: "Elfes", card_type: "spell", attack: null, health: null }));
     s.players[0].hand.push(elfeA, elfeB, orc, spell);
 
     const src = mkInstance(creature("Formateur", "Elfes", 1, 1, { keywords: ["entrainement"], effect_text: "[Entrainement 2]" }));
@@ -34,7 +34,7 @@ describe("Entrainement X — unité à l'invocation (on_play)", () => {
 
     expect(a.currentAttack).toBe(4); expect(a.maxHealth).toBe(4); expect(a.currentHealth).toBe(4);
     expect(b.currentAttack).toBe(5); expect(b.maxHealth).toBe(3);
-    expect(o.currentAttack).toBe(4); expect(o.maxHealth).toBe(4);  // autre faction → inchangé
+    expect(o.currentAttack).toBe(4); expect(o.maxHealth).toBe(4);  // autre alliance → inchangé
     expect(sp.card.attack ?? null).toBeNull();                     // sort → ignoré
   });
 
@@ -65,7 +65,7 @@ describe("Entrainement X — sort (spell_resolution, one-shot)", () => {
     s.players[0].hand.push(elfe, orc);
 
     const spell = mkInstance(mkCard({
-      name: "Entrainement d'élite", faction: "Elfes", card_type: "spell", attack: null, health: null,
+      name: "Entrainement d'élite", alliance: "Elfes", card_type: "spell", attack: null, health: null,
       spell_keywords: [{ id: "entrainement", amount: 3 }],
     }));
     s.players[0].hand.push(spell);
@@ -74,7 +74,7 @@ describe("Entrainement X — sort (spell_resolution, one-shot)", () => {
     const e = next.players[0].hand.find((c) => c.card.name === "Elfe")!;
     const o = next.players[0].hand.find((c) => c.card.name === "Orc")!;
     expect(e.currentAttack).toBe(5); expect(e.maxHealth).toBe(5);
-    expect(o.currentAttack).toBe(2);  // autre faction → inchangé
+    expect(o.currentAttack).toBe(2);  // autre alliance → inchangé
   });
 });
 

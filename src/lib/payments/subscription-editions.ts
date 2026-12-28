@@ -1,7 +1,7 @@
 // Éditions de l'abonnement — règles de composition, côté administration.
 //
-// Une édition réunit un héros, un plateau et un dos de la faction du mois.
-// Le plateau et le dos sont ceux d'un CLAN de cette faction (ils ne sont
+// Une édition réunit un héros, un plateau et un dos de l'alliance du mois.
+// Le plateau et le dos sont ceux d'un CLAN de cette alliance (ils ne sont
 // utilisables que dans un deck de ce clan) ; le héros, s'il a un clan, est du
 // même.
 // Ces trois éléments deviennent RÉSERVÉS à l'abonnement dès qu'ils sont
@@ -24,16 +24,16 @@ export async function refusElement(
   supabase: SupabaseClient,
   item: (typeof EDITION_ITEMS)[number],
   id: number,
-  faction: string,
+  alliance: string,
   month: string,
 ): Promise<string | null> {
   const { data: row } = await supabase
-    .from(item.table).select("id, rarity, faction").eq("id", id).maybeSingle();
+    .from(item.table).select("id, rarity, alliance").eq("id", id).maybeSingle();
   if (!row) return `${item.nom} introuvable`;
   // Un élément Commun est accessible à tous : il ne peut pas être réservé.
   if (!row.rarity || row.rarity === "Commune") return `le ${item.nom} doit être au-dessus de Commune`;
   if (item.key === "hero_id" && row.rarity !== "Peu Commune") return "le héros doit être Peu Commun";
-  if (row.faction !== faction) return `le ${item.nom} n'est pas de l'alliance ${faction}`;
+  if (row.alliance !== alliance) return `le ${item.nom} n'est pas de l'alliance ${alliance}`;
 
   const { data: ailleurs } = await supabase
     .from("subscription_editions").select("month").eq(item.key, id).neq("month", month).limit(1);
@@ -79,17 +79,17 @@ export async function affecterEdition(
   if (!MOIS.test(month)) return "mois invalide (AAAA-MM-01)";
   const item = itemDe(key);
 
-  const { data: row } = await supabase.from(item.table).select("faction").eq("id", id).maybeSingle();
-  if (!row?.faction) return `le ${item.nom} doit avoir une alliance`;
+  const { data: row } = await supabase.from(item.table).select("alliance").eq("id", id).maybeSingle();
+  if (!row?.alliance) return `le ${item.nom} doit avoir une alliance`;
 
   const { data: cible } = await supabase.from("subscription_editions").select("*").eq("month", month).maybeSingle();
   if (cible?.published_at) return "cette édition est publiée : elle ne se modifie plus";
   if (cible?.[key] === id) return null;
 
-  // Une édition est thématique : ses trois éléments sont de la même faction.
+  // Une édition est thématique : ses trois éléments sont de la même alliance.
   const autres = EDITION_ITEMS.filter((i) => i.key !== key && cible?.[i.key] != null);
-  if (cible && autres.length > 0 && cible.faction !== row.faction) {
-    return `l'édition de ${month.slice(0, 7)} est à l'alliance ${cible.faction}`;
+  if (cible && autres.length > 0 && cible.alliance !== row.alliance) {
+    return `l'édition de ${month.slice(0, 7)} est à l'alliance ${cible.alliance}`;
   }
 
   // Le plateau et le dos du mois sont ceux d'un clan, et le héros du mois doit
@@ -103,13 +103,13 @@ export async function affecterEdition(
   if (ancienne?.published_at) return `le ${item.nom} appartient à une édition déjà publiée`;
   if (ancienne) await supabase.from("subscription_editions").update({ [key]: null }).eq("month", ancienne.month);
 
-  const refus = await refusElement(supabase, item, id, row.faction, month);
+  const refus = await refusElement(supabase, item, id, row.alliance, month);
   if (refus) return refus;
 
   const remplace = (cible?.[key] as number | null | undefined) ?? null;
   const { error } = await supabase
     .from("subscription_editions")
-    .upsert({ month, faction: row.faction, [key]: id }, { onConflict: "month" });
+    .upsert({ month, alliance: row.alliance, [key]: id }, { onConflict: "month" });
   if (error) return error.message;
 
   if (remplace != null) await liberer(supabase, item, remplace);
@@ -176,7 +176,7 @@ export async function desaffecterEdition(
  *  exemplaires ne naissent qu'à la livraison), jamais élément par défaut. */
 export const CHAMPS_DU_MOIS = { rarity: "Peu Commune", max_prints: null, is_default: false } as const;
 
-/** L'élément appartient-il à une édition ? (Sa faction ne doit alors plus
+/** L'élément appartient-il à une édition ? (Son alliance ne doit alors plus
  *  changer : l'édition est thématique.) */
 export async function dansUneEdition(supabase: SupabaseClient, key: EditionItemKey, id: number): Promise<boolean> {
   const { data } = await supabase.from("subscription_editions").select("month").eq(key, id).limit(1);

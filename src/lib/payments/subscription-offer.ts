@@ -18,7 +18,7 @@ export interface SubscriptionOfferData {
    *  encore sortie (y compris tant que la migration n'est pas appliquée — la
    *  lecture échoue et rend null). */
   month: string | null;
-  faction: string | null;
+  alliance: string | null;
   /** `hero` : la définition complète du héros de l'édition, pour montrer son
    *  pouvoir au clic droit (ou au toucher) sur sa vignette. */
   items: { kind: "hero" | "board" | "card_back"; name: string; image: string | null; hero?: HeroDefinition }[];
@@ -48,7 +48,7 @@ export async function offreAbonnement(supabase: SupabaseClient): Promise<Subscri
     goldStep: SUBSCRIPTION.goldStep,
     forSale: !!edition && !!process.env[SUBSCRIPTION.priceEnvVar],
     month: edition?.month ?? null,
-    faction: edition?.faction ?? null,
+    alliance: edition?.alliance ?? null,
     items,
   };
 }

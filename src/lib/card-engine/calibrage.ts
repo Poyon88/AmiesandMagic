@@ -19,7 +19,7 @@ import { ADDITIONAL_COST_POINTS, STAT_COST } from "./constants";
 import { appliquerLiaisons, RARETE_FIXEE, type Bareme, type CoutLineaire } from "./bareme";
 import { budgetCarte, facteurBudget, POSITION_A_PRIORI, RETARD_A_PRIORI, termesCarte, valeurParametre, type CarteNotee } from "./card-points";
 
-export type CarteCalibree = CarteNotee & Pick<Card, "id" | "name"> & Partial<Pick<Card, "race" | "clan" | "faction">>;
+export type CarteCalibree = CarteNotee & Pick<Card, "id" | "name"> & Partial<Pick<Card, "race" | "clan" | "alliance">>;
 
 /** Contenus composés rattachés à la capacité nommée équivalente (a priori). */
 const EQUIVALENCE_COMPOSE: Record<string, string> = {
@@ -90,7 +90,7 @@ export function calculerParts(cartes: CarteCalibree[]): Record<string, number> {
   for (const c of cartes) {
     if (c.race) inc(`race:${c.race}`);
     if (c.clan) inc(`clan:${c.clan}`);
-    if (c.faction) inc(`faction:${c.faction}`);
+    if (c.alliance) inc(`alliance:${c.alliance}`);
     let ids: Set<string>;
     try { ids = new Set(getCapabilities(c as Card).map((k) => k.abilityId)); } catch { ids = new Set(); }
     for (const id of ids) inc(`kw:${id}`);

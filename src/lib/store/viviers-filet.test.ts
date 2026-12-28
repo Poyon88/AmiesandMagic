@@ -10,13 +10,13 @@ describe("viviers perdus en cours de partie", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     const avec = mkState();
     const garde = mkCard({ id: 7001, name: "Garde", attack: 1, health: 3, mana_cost: 2, rarity: "Commune", keywords: ["taunt"] });
-    avec.factionCardPool = [garde];
+    avec.allianceCardPool = [garde];
     avec.allSpellsPool = [];
     useGameStore.setState({ gameState: avec });
 
-    const sans = structuredClone({ ...avec, factionCardPool: undefined, allSpellsPool: undefined });
+    const sans = structuredClone({ ...avec, allianceCardPool: undefined, allSpellsPool: undefined });
     useGameStore.setState({ gameState: sans });
-    expect(useGameStore.getState().gameState!.factionCardPool).toEqual([garde]);
+    expect(useGameStore.getState().gameState!.allianceCardPool).toEqual([garde]);
     expect(warn).toHaveBeenCalled();
 
     // Le prochain sort d'invocation tire bien dans le vivier ré-attaché.

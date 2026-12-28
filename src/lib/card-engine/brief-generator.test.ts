@@ -7,7 +7,7 @@ import { getBareme } from "./bareme";
 import { KEYWORDS } from "./constants";
 
 const brief = (over: Partial<CardBrief> = {}): CardBrief => sanitizeBrief({
-  count: 20, faction: "Nains", races: ["Nains"], types: { "Unité": 1 },
+  count: 20, alliance: "Nains", races: ["Nains"], types: { "Unité": 1 },
   rarities: { Commune: 2, "Peu Commune": 1, Rare: 1 },
   abilities: [{ id: "resistance", pct: 40 }, { id: "provocation", pct: 0 }, { id: "taunt", pct: 20 }],
   triggers: [{ trigger: "death", freq: "fort" }], additionalCosts: [{ cost: "sacrifice", freq: "leger" }],
@@ -41,7 +41,7 @@ describe("planBatch", () => {
   });
 
   it("aucune capacité interdite, obligatoires posés, un coût additionnel au plus", () => {
-    const p = planBatch(brief({ races: ["Fées", "Géants"], faction: "Elfes", count: 60 } as Partial<CardBrief>), seededRng(7));
+    const p = planBatch(brief({ races: ["Fées", "Géants"], alliance: "Elfes", count: 60 } as Partial<CardBrief>), seededRng(7));
     for (const c of p.cards) {
       const { interdits, obligatoires } = regleRace(c.race, c.clan);
       const labels = c.abilities.map(labelUnite);
@@ -76,9 +76,9 @@ describe("planBatch", () => {
 describe("equilibrer", () => {
   it("≥ 85 % des cartes à ±5 % du barème sur 500 tirages", () => {
     let ok = 0, n = 0;
-    for (const [faction, races, types] of [["Nains", ["Nains"], { "Unité": 3, "Action": 1 }], ["Elfes", ["Elfes", "Fées"], { "Unité": 1 }]] as const) {
-      const p = planBatch(brief({ faction, races: [...races], types, count: 100, rarities: { Commune: 1, "Peu Commune": 1, Rare: 1, "Épique": 1, "Légendaire": 1 } } as Partial<CardBrief>), seededRng(11));
-      for (const c of p.cards.concat(planBatch(brief({ faction, races: [...races], count: 100 } as Partial<CardBrief>), seededRng(12)).cards).slice(0, 250)) {
+    for (const [alliance, races, types] of [["Nains", ["Nains"], { "Unité": 3, "Action": 1 }], ["Elfes", ["Elfes", "Fées"], { "Unité": 1 }]] as const) {
+      const p = planBatch(brief({ alliance, races: [...races], types, count: 100, rarities: { Commune: 1, "Peu Commune": 1, Rare: 1, "Épique": 1, "Légendaire": 1 } } as Partial<CardBrief>), seededRng(11));
+      for (const c of p.cards.concat(planBatch(brief({ alliance, races: [...races], count: 100 } as Partial<CardBrief>), seededRng(12)).cards).slice(0, 250)) {
         const b = equilibrer(c);
         n++;
         if (Math.abs(b.score.ratio - 1) <= 0.05) ok++;
@@ -113,7 +113,7 @@ describe("capacités en lien avec la race", () => {
   });
 
   it("une capacité du brief va d'abord à la race qui la porte le mieux", () => {
-    const b = brief({ faction: "Morts-Vivants", races: ["Gargouilles", "Homuncules de Sang"], clans: [], count: 10, abilities: [{ id: "armure", pct: 10 }], triggers: [], additionalCosts: [] });
+    const b = brief({ alliance: "Morts-Vivants", races: ["Gargouilles", "Homuncules de Sang"], clans: [], count: 10, abilities: [{ id: "armure", pct: 10 }], triggers: [], additionalCosts: [] });
     for (let seed = 1; seed <= 5; seed++) {
       const p = planBatch(b, seededRng(seed));
       const porteurs = p.cards.filter((c) => c.abilities.includes("armure") && c.locked.includes("armure"));
@@ -125,7 +125,7 @@ describe("capacités en lien avec la race", () => {
 });
 
 describe("échange de capacité au concept", () => {
-  const lot = () => planBatch(brief({ faction: "Morts-Vivants", races: ["Gargouilles", "Homuncules de Sang"], clans: [], count: 30, types: { "Unité": 3, "Action": 1 }, abilities: [{ id: "armure", pct: 10 }], triggers: [{ trigger: "death", freq: "moyen" }], additionalCosts: [] }), seededRng(7)).cards;
+  const lot = () => planBatch(brief({ alliance: "Morts-Vivants", races: ["Gargouilles", "Homuncules de Sang"], clans: [], count: 30, types: { "Unité": 3, "Action": 1 }, abilities: [{ id: "armure", pct: 10 }], triggers: [{ trigger: "death", freq: "moyen" }], additionalCosts: [] }), seededRng(7)).cards;
 
   it("seules les capacités libres et sans déclencheur d'une Unité sont échangeables", () => {
     for (const c of lot()) {
@@ -141,7 +141,7 @@ describe("échange de capacité au concept", () => {
 
   it("les candidates sont du profil, absentes de la carte, de coût proche, au plus 6", () => {
     for (const c of lot().filter((c) => echangeables(c).length)) {
-      const profil = new Set(getAvailableKeywords(c.faction, c.rarity, c.race ?? undefined, c.clan ?? undefined).filter((k) => k.profiled).map((k) => k.id));
+      const profil = new Set(getAvailableKeywords(c.alliance, c.rarity, c.race ?? undefined, c.clan ?? undefined).filter((k) => k.profiled).map((k) => k.id));
       const couts = echangeables(c).map((id) => KEYWORDS[labelUnite(id)!].cost);
       const cands = candidatsEchange(c);
       expect(cands.length).toBeLessThanOrEqual(6);
@@ -191,7 +191,7 @@ describe("cartes à choix", () => {
 
 describe("équilibrage à coût fixe (courbe imposée)", () => {
   const courbe = (types: Partial<Record<"Unité" | "Action", number>>, manaCurve: Record<string, number>) => brief({
-    count: 26, faction: "Hommes-Bêtes", races: ["Hommes-Félins"], clans: ["Les Seigneurs Fauves"], types, rarities: { Commune: 1 }, manaCurve,
+    count: 26, alliance: "Hommes-Bêtes", races: ["Hommes-Félins"], clans: ["Les Seigneurs Fauves"], types, rarities: { Commune: 1 }, manaCurve,
     abilities: [], triggers: [{ trigger: "entry", freq: "moyen" }], additionalCosts: [],
   } as Partial<CardBrief>);
 

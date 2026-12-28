@@ -30,7 +30,7 @@
     "heroes_title": "My Heroes",
     "heroes_empty": "No heroes unlocked yet.",
     "heroes_filter_all": "All",
-    "heroes_label_faction": "Alliance",
+    "heroes_label_alliance": "Alliance",
     "heroes_label_clan": "Faction",
     "heroes_label_rarity": "Rarity",
     "heroes_loading": "Loading…",
@@ -59,15 +59,15 @@
     "f3_desc": "Limited-edition cards make every Expert deck unique. A shared edition ensures only your strategy decides.",
     "f4_title": "Mobile, at last worthy of the stakes.",
     "f4_desc": "Tournaments rewarded with rare cards and cash prizes — a level of stakes once reserved for desktop TCGs.",
-    "factions_title": "Nine alliances. The first one is yours.",
-    "factions_sub": "Pick your alliance when you sign up: all of its classic cards, more than 300, are yours at no cost. The other alliances can be added later for a fraction of what a classic TCG costs.",
+    "alliances_title": "Nine alliances. The first one is yours.",
+    "alliances_sub": "Pick your alliance when you sign up: all of its classic cards, more than 300, are yours at no cost. The other alliances can be added later for a fraction of what a classic TCG costs.",
     "showcase_title": "A bestiary. Thousands of combinations.",
     "showcase_sub": "From the humblest creature to mythic heroes, every card matters.",
     "cta_title": "The arena awaits.",
     "cta_sub": "Join the summoners on the battlefield.",
     "cta_btn": "Begin the adventure",
     "footer": "Armies of Legends — All rights reserved",
-    "factions": {
+    "alliances": {
       "Humains": {
         "tagline": "United under the banner"
       },

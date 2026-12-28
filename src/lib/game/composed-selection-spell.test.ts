@@ -22,7 +22,7 @@ function selectionCap(uid: string, x = 1): Capability {
 
 function poolCard(name: string, over: Partial<Card> = {}): Card {
   return mkCard({
-    name, faction: "Mercenaires", rarity: "Commune", mana_cost: 1,
+    name, alliance: "Mercenaires", rarity: "Commune", mana_cost: 1,
     attack: 1, health: 1, race: "Kobolds", ...over,
   });
 }
@@ -41,7 +41,7 @@ function jouer(s: GameState, spell: ReturnType<typeof heritage>): GameState {
 }
 
 function offres(next: GameState): string[][] {
-  const byId = new Map((next.factionCardPool ?? []).map((c) => [c.id, c.name] as const));
+  const byId = new Map((next.allianceCardPool ?? []).map((c) => [c.id, c.name] as const));
   return (next.pendingTriggers ?? []).map((t) =>
     (t.selectionOptionIds ?? []).map((id) => byId.get(id) ?? String(id)));
 }
@@ -49,7 +49,7 @@ function offres(next: GameState): string[][] {
 describe("Sélection composée — porteuse SORT", () => {
   it("ouvre un déclencheur par effet au lieu de servir les cartes d'office", () => {
     const s = mkState();
-    s.factionCardPool = ["A", "B", "C", "D", "E", "F", "G", "H"].map((n) => poolCard(n));
+    s.allianceCardPool = ["A", "B", "C", "D", "E", "F", "G", "H"].map((n) => poolCard(n));
 
     const next = jouer(s, heritage([selectionCap("c0"), selectionCap("c1")]));
 
@@ -67,7 +67,7 @@ describe("Sélection composée — porteuse SORT", () => {
 
   it("les deux Sélections d'une même carte proposent des offres DISTINCTES", () => {
     const s = mkState();
-    s.factionCardPool = ["A", "B", "C", "D", "E", "F", "G", "H"].map((n) => poolCard(n));
+    s.allianceCardPool = ["A", "B", "C", "D", "E", "F", "G", "H"].map((n) => poolCard(n));
 
     const next = jouer(s, heritage([selectionCap("c0"), selectionCap("c1")]));
 
@@ -81,7 +81,7 @@ describe("Sélection composée — porteuse SORT", () => {
 
   it("chaque choix est servi séparément, dans l'ordre des déclencheurs", () => {
     const s = mkState();
-    s.factionCardPool = ["A", "B", "C", "D", "E", "F", "G", "H"].map((n) => poolCard(n));
+    s.allianceCardPool = ["A", "B", "C", "D", "E", "F", "G", "H"].map((n) => poolCard(n));
 
     let st = jouer(s, heritage([selectionCap("c0"), selectionCap("c1")]));
     const premier = st.pendingTriggers![0];
@@ -107,7 +107,7 @@ describe("Sélection composée — porteuse SORT", () => {
 
   it("pool vide après filtrage → aucun déclencheur (no-op, pas de repli élargi)", () => {
     const s = mkState();
-    s.factionCardPool = [poolCard("Nain", { race: "Nains" })];
+    s.allianceCardPool = [poolCard("Nain", { race: "Nains" })];
 
     const next = jouer(s, heritage([selectionCap("c0")]));
 

@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
 import { createClient } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
-import { isValidStarterFaction } from '@/lib/auth/starterFaction';
+import { isValidStarterAlliance } from '@/lib/auth/starterAlliance';
 
 async function getAuthUser() {
   const cookieStore = await cookies();
@@ -104,7 +104,7 @@ export async function GET() {
       prints_owned: printCounts.get(p.id) ?? 0,
       last_sign_in: authUser?.last_sign_in_at ?? null,
       created_at: p.created_at,
-      starter_faction: p.starter_faction ?? null,
+      starter_alliance: p.starter_alliance ?? null,
       all_commons_unlocked: p.all_commons_unlocked ?? false,
       legacy_full_access: p.legacy_full_access ?? null,
     };
@@ -170,17 +170,17 @@ export async function POST(request: Request) {
       });
     }
 
-    // Changement de faction — réservé à l'admin. Le joueur, lui, ne peut la
-    // choisir qu'UNE fois (/api/profile/faction refuse ensuite) : c'est ce qui
+    // Changement d'alliance — réservé à l'admin. Le joueur, lui, ne peut la
+    // choisir qu'UNE fois (/api/profile/alliance refuse ensuite) : c'est ce qui
     // donne sa valeur à l'offre payante. Cette porte de sortie existe pour les
     // erreurs de manipulation et le support.
-    case 'change_starter_faction': {
-      if (!value || !isValidStarterFaction(value)) {
+    case 'change_starter_alliance': {
+      if (!value || !isValidStarterAlliance(value)) {
         return NextResponse.json({ error: 'Alliance invalide' }, { status: 400 });
       }
       const { error } = await supabase
         .from('profiles')
-        .update({ starter_faction: value })
+        .update({ starter_alliance: value })
         .eq('id', userId);
       if (error) return NextResponse.json({ error: error.message }, { status: 500 });
       return NextResponse.json({ success: true, message: `Alliance changée en ${value}` });

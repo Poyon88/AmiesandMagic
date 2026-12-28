@@ -212,7 +212,7 @@ describe("Invention — modèles du set « Inventions »", () => {
     const c = buildMachineCard(m, "Mercenaires", modeles);
     // Deux modèles au coût 2 : le plus ancien (id 11).
     expect([c.name, c.race, c.image_url, c.rarity, c.set_id, c.machineTemplateId]).toEqual(["Doublon", "Automates", "https://img/Doublon.png", "Rare", 77, 11]);
-    expect([c.id, c.mana_cost, c.attack, c.health, c.faction]).toEqual([-1, 2, 3, 2, "Mercenaires"]);
+    expect([c.id, c.mana_cost, c.attack, c.health, c.alliance]).toEqual([-1, 2, 3, 2, "Mercenaires"]);
     expect(c.keywords).toEqual(["impact"]);
   });
 

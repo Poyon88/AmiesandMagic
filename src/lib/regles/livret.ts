@@ -6,7 +6,7 @@
 // POURQUOI DU CODE ET NON UN DOCUMENT. Un livret écrit à part finit par mentir :
 // la taille du deck change dans le moteur, pas dans le texte. Ici chaque
 // chiffre est lu dans les constantes du jeu, le lexique des capacités et les
-// factions sont tirés du registre — ils ne peuvent pas dériver. Seule la prose
+// alliances sont tirés du registre — ils ne peuvent pas dériver. Seule la prose
 // est écrite à la main, et c'est elle qu'il faut tenir à jour.
 //
 // COMMENT LE COMPLÉTER (à chaque évolution du jeu qu'un joueur peut constater) :
@@ -38,7 +38,7 @@ import { couts } from "./chapitres/09-couts";
 import { decksEtFormats } from "./chapitres/10-decks-formats";
 import { lexique } from "./chapitres/11-lexique";
 import { precisionsParCapacite } from "./chapitres/12-precisions";
-import { factions } from "./chapitres/13-factions";
+import { alliances } from "./chapitres/13-alliances";
 import { siteEtEconomie } from "./chapitres/14-site-economie";
 
 /** Ce qui varie selon le déploiement. `doc` : le document de référence, qui
@@ -52,7 +52,7 @@ export interface ContexteLivret {
 
 /** Ce que l'équipe du jeu règle sans redéployer (boutique, enchères). */
 export interface MontantsRegles {
-  prixFaction?: number | null;
+  prixAlliance?: number | null;
   prixForfait?: number | null;
   surenchereMin?: number | null;
   prolongationSecondes?: number | null;
@@ -80,7 +80,7 @@ export const CHAPITRES: readonly Chapitre[] = [
   decksEtFormats,
   lexique,
   precisionsParCapacite,
-  factions,
+  alliances,
   siteEtEconomie,
 ];
 

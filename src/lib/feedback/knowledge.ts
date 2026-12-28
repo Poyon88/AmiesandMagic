@@ -17,13 +17,13 @@ const CONSIGNE_SITE = `HORS DU LIVRET. Tu ne connais PAS : le solde, les achats 
  *  bloque rien : le livret renvoie alors le joueur à l'écran concerné. */
 async function montantsRegles(supabase: SupabaseClient): Promise<MontantsRegles> {
   const [boutique, encheres] = await Promise.all([
-    supabase.from("faction_shop_settings").select("faction_price, bundle_price").limit(1).maybeSingle(),
+    supabase.from("alliance_shop_settings").select("alliance_price, bundle_price").limit(1).maybeSingle(),
     supabase.from("auction_settings").select("min_bid_increment, anti_snipe_seconds, is_marketplace_open").limit(1).maybeSingle(),
   ]);
   if (boutique.error) console.warn("[feedback] prix de la boutique illisibles :", boutique.error.message);
   if (encheres.error) console.warn("[feedback] réglages des enchères illisibles :", encheres.error.message);
   return {
-    prixFaction: boutique.data?.faction_price ?? null,
+    prixAlliance: boutique.data?.alliance_price ?? null,
     prixForfait: boutique.data?.bundle_price ?? null,
     surenchereMin: encheres.data?.min_bid_increment ?? null,
     prolongationSecondes: encheres.data?.anti_snipe_seconds ?? null,

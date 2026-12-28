@@ -40,7 +40,7 @@ export async function GET(request: Request) {
 
   const { searchParams } = new URL(request.url);
   const status = searchParams.get('status') ?? 'active';
-  const faction = searchParams.get('faction');
+  const alliance = searchParams.get('alliance');
   const rarity = searchParams.get('rarity');
   const cardType = searchParams.get('cardType');
   const clan = searchParams.get('clan');
@@ -93,12 +93,12 @@ export async function GET(request: Request) {
   // même table (la carte pour les uns, le tirage pour le numéro d'exemplaire).
   const ensembles: string[][] = [];
 
-  if (faction || rarity || cardType || search || clan || manaCost) {
+  if (alliance || rarity || cardType || search || clan || manaCost) {
     let cardQuery = supabase
       .from('auction_items')
-      .select('auction_id, card:cards!inner(name, faction, rarity, card_type, clan, mana_cost)');
+      .select('auction_id, card:cards!inner(name, alliance, rarity, card_type, clan, mana_cost)');
 
-    if (faction) cardQuery = cardQuery.eq('card.faction', faction);
+    if (alliance) cardQuery = cardQuery.eq('card.alliance', alliance);
     if (rarity) cardQuery = cardQuery.eq('card.rarity', rarity);
     if (cardType) cardQuery = cardQuery.eq('card.card_type', cardType);
     if (clan) cardQuery = cardQuery.eq('card.clan', clan);

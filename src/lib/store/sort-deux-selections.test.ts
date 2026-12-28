@@ -9,9 +9,9 @@ import { mkCard, mkInstance, mkState } from "@/lib/game/test-harness";
 import type { Card } from "@/lib/game/types";
 
 const unite = (name: string): Card =>
-  mkCard({ name, faction: "Mercenaires", rarity: "Commune", mana_cost: 3, attack: 1, health: 1 });
+  mkCard({ name, alliance: "Mercenaires", rarity: "Commune", mana_cost: 3, attack: 1, health: 1 });
 const action = (name: string): Card =>
-  mkCard({ name, card_type: "spell", faction: "Mercenaires", rarity: "Commune", mana_cost: 3, attack: null, health: null });
+  mkCard({ name, card_type: "spell", alliance: "Mercenaires", rarity: "Commune", mana_cost: 3, attack: null, health: null });
 
 describe("sort à deux Sélections", () => {
   beforeEach(() => {
@@ -25,10 +25,10 @@ describe("sort à deux Sélections", () => {
 
   it("ouvre Sélection puis Sélection magique, et donne une carte de chaque", () => {
     const s = mkState();
-    s.factionCardPool = [unite("U1"), unite("U2"), unite("U3")];
+    s.allianceCardPool = [unite("U1"), unite("U2"), unite("U3")];
     s.allSpellsPool = [action("S1"), action("S2"), action("S3")];
     const sort = mkInstance(mkCard({
-      name: "Sentence", card_type: "spell", attack: null, health: null, mana_cost: 2, faction: "Mercenaires",
+      name: "Sentence", card_type: "spell", attack: null, health: null, mana_cost: 2, alliance: "Mercenaires",
       spell_keywords: [{ id: "selection", amount: 3 }, { id: "selection_magique", amount: 3 }] as never,
       capabilities: null,
     }));

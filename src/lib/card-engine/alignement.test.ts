@@ -1,4 +1,4 @@
-// Alignement ENREGISTRÉ : celui de la faction, libre pour les seuls Mercenaires.
+// Alignement ENREGISTRÉ : celui de l'alliance, libre pour les seuls Mercenaires.
 import { describe, expect, it } from "vitest";
 import { alignementAEnregistrer } from "./constants";
 

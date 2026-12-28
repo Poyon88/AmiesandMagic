@@ -10,13 +10,13 @@ import { mkCard, mkInstance, mkState } from "@/lib/game/test-harness";
 import type { Card, GameState } from "@/lib/game/types";
 
 const objet = (id: number, name: string, mana: number): Card =>
-  mkCard({ id, name, card_type: "item", faction: "Nains", card_alignment: "bon", rarity: "Commune", mana_cost: mana, attack: 1, health: 0 });
+  mkCard({ id, name, card_type: "item", alliance: "Nains", card_alignment: "bon", rarity: "Commune", mana_cost: mana, attack: 1, health: 0 });
 
 function table(): GameState {
   const s = mkState();
-  s.factionCardPool = [
+  s.allianceCardPool = [
     objet(9101, "Bague", 1), objet(9102, "Gantelet", 2), objet(9103, "Heaume", 2), objet(9104, "Égide", 3),
-    mkCard({ id: 9105, name: "Garde", faction: "Nains", rarity: "Commune", mana_cost: 2, attack: 1, health: 1 }),
+    mkCard({ id: 9105, name: "Garde", alliance: "Nains", rarity: "Commune", mana_cost: 2, attack: 1, health: 1 }),
   ];
   s.allSpellsPool = [];
   return s;
@@ -36,7 +36,7 @@ describe("action Trésor jouée directement", () => {
     const s = table();
     const etincelle = mkInstance(mkCard({
       name: "Étincelle Captive", card_type: "spell", attack: null, health: null, mana_cost: 1,
-      faction: "Nains", card_alignment: "bon", spell_keywords: [{ id: "tresor", amount: 2, randomX: true }] as never,
+      alliance: "Nains", card_alignment: "bon", spell_keywords: [{ id: "tresor", amount: 2, randomX: true }] as never,
     }));
     s.players[0].hand.push(etincelle);
     s.players[0].mana = 5;

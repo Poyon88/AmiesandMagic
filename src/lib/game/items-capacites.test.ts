@@ -24,14 +24,14 @@ import type { Card, CardInstance, GameAction, GameState, Keyword, KeywordInstanc
 
 const objet = (name: string, kws: string[], instances?: KeywordInstance[], over: Partial<Card> = {}): CardInstance =>
   mkInstance(mkCard({
-    name, card_type: "item", mana_cost: 0, attack: 0, health: 0, faction: "Humains",
+    name, card_type: "item", mana_cost: 0, attack: 0, health: 0, alliance: "Humains",
     keywords: kws as unknown as Keyword[],
     ...(instances ? { keyword_instances: instances } : {}),
     ...over,
   }));
 
 const creature = (name: string, over: Partial<Card> = {}): CardInstance =>
-  mkInstance(mkCard({ name, mana_cost: 0, attack: 1, health: 3, faction: "Humains", ...over }));
+  mkInstance(mkCard({ name, mana_cost: 0, attack: 1, health: 3, alliance: "Humains", ...over }));
 
 function table(item: CardInstance, unite = creature("Soldat")) {
   const s = mkState();

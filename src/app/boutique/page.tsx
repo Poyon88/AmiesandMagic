@@ -1,7 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import GoldShop from "@/components/payments/GoldShop";
-import FactionShop from "@/components/payments/FactionShop";
+import AllianceShop from "@/components/payments/AllianceShop";
 import SubscriptionTeaser from "@/components/payments/SubscriptionTeaser";
 import { publicGoldPacks } from "@/lib/payments/config";
 import { liveSubscription } from "@/lib/payments/subscription";
@@ -19,9 +19,9 @@ export default async function BoutiquePage() {
   // d'environnement : le navigateur voit ce qu'il y a à vendre, jamais la
   // configuration de facturation.
   //
-  // L'or D'ABORD (bourses et coffre), les factions ensuite : les factions se
+  // L'or D'ABORD (bourses et coffre), les alliances ensuite : les alliances se
   // paient en or, on présente donc la monnaie avant ce qu'elle achète. La
-  // section des factions se charge côté client et disparaît d'elle-même tant
+  // section des alliances se charge côté client et disparaît d'elle-même tant
   // que la migration n'est pas appliquée.
   //
   // Ne sont PAS ici, chacun ayant sa propre page : la forge d'essence
@@ -41,7 +41,7 @@ export default async function BoutiquePage() {
       <div className="mx-auto max-w-5xl px-4">
         <div className="am-rule-diamond mx-auto w-40" aria-hidden="true" />
       </div>
-      <FactionShop />
+      <AllianceShop />
     </PageChrome>
   );
 }

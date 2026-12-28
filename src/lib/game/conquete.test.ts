@@ -89,7 +89,7 @@ describe("Conquête — alimentation du compteur", () => {
 // ── Découverte ─────────────────────────────────────────────────────────────
 
 const carte = (id: number, cost: number, name: string): CardInstance =>
-  mkInstance(mkCard({ id, name, mana_cost: cost, attack: 1, health: 1, faction: "Elfes" }));
+  mkInstance(mkCard({ id, name, mana_cost: cost, attack: 1, health: 1, alliance: "Elfes" }));
 
 /** État avec un compteur donné et un deck ADVERSE de 6 cartes. */
 function stateAvecConquete(niveau: number | null): GameState {

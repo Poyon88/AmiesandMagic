@@ -7,9 +7,9 @@ import { mkCard, mkInstance, mkState } from "./test-harness";
 import type { Card, CardInstance, GameAction, GameState, SpellKeywordInstance } from "./types";
 
 const objet = (name: string, atk: number, pv: number): CardInstance =>
-  mkInstance(mkCard({ name, card_type: "item", mana_cost: 0, attack: atk, health: pv, faction: "Humains", equip_cost: 0 }));
+  mkInstance(mkCard({ name, card_type: "item", mana_cost: 0, attack: atk, health: pv, alliance: "Humains", equip_cost: 0 }));
 const creature = (name: string, atk = 1, pv = 3): CardInstance =>
-  mkInstance(mkCard({ name, mana_cost: 0, attack: atk, health: pv, faction: "Humains" }));
+  mkInstance(mkCard({ name, mana_cost: 0, attack: atk, health: pv, alliance: "Humains" }));
 const execution = () => mkInstance(mkCard({
   name: "Couperet", card_type: "spell", attack: null, health: null, mana_cost: 1,
   spell_keywords: [{ id: "execution" } as SpellKeywordInstance],

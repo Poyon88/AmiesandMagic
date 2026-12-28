@@ -10,26 +10,26 @@ import { playCard } from "./engine";
 import { mkCard, mkInstance, mkState } from "./test-harness";
 import type { Card, FormatCode } from "./types";
 
-// Elfes = alignement « bon », Morts-Vivants = « maléfique » (cf. FACTIONS).
+// Elfes = alignement « bon », Morts-Vivants = « maléfique » (cf. ALLIANCES).
 // NB : depuis l'ouverture du pool neutre en renfort des alignements tranchés,
-// une faction NEUTRE n'est plus un bon témoin d'exclusion — elle est désormais
+// une alliance NEUTRE n'est plus un bon témoin d'exclusion — elle est désormais
 // invocable par une source bonne. Les témoins ci-dessous sont donc pris dans
 // l'alignement OPPOSÉ, qui reste hors de portée.
 function poolCreature(partial: Partial<Card>): Card {
-  return mkCard({ card_type: "creature", faction: "Elfes", rarity: "Commune", attack: 2, health: 2, ...partial });
+  return mkCard({ card_type: "creature", alliance: "Elfes", rarity: "Commune", attack: 2, health: 2, ...partial });
 }
 
 function mkInvocationSpell(x: number) {
   return mkInstance(mkCard({
     mana_cost: 0, card_type: "spell", attack: null as unknown as number, health: null as unknown as number,
-    faction: "Elfes",
+    alliance: "Elfes",
     spell_keywords: [{ id: "invocation", amount: x }],
   }));
 }
 
 function withPool(pool: Card[], formatCode: FormatCode | null = null) {
   const s = mkState();
-  s.factionCardPool = pool;
+  s.allianceCardPool = pool;
   s.formatCode = formatCode;
   return s;
 }
@@ -40,7 +40,7 @@ describe("Invocation X — sort", () => {
     const s = withPool([
       c4,
       poolCreature({ name: "Cout3", mana_cost: 3 }),
-      poolCreature({ name: "Malefique4", mana_cost: 4, faction: "Morts-Vivants" }), // alignement opposé
+      poolCreature({ name: "Malefique4", mana_cost: 4, alliance: "Morts-Vivants" }), // alignement opposé
     ]);
     const spell = mkInvocationSpell(4);
     s.players[0].hand.push(spell);
@@ -115,7 +115,7 @@ describe("Invocation X — sort", () => {
     const s = withPool([c3]);
     const spell = mkInstance(mkCard({
       mana_cost: 0, card_type: "spell", attack: null as unknown as number, health: null as unknown as number,
-      faction: "Elfes",
+      alliance: "Elfes",
       // Sort sauvé avant la refonte : attack/health de token, pas de amount.
       spell_keywords: [{ id: "invocation", attack: 3, health: 5, token_id: 7 }],
     }));
@@ -133,7 +133,7 @@ describe("Invocation X — créature (à l'invocation)", () => {
     const c2 = poolCreature({ name: "Cible2", mana_cost: 2 });
     const s = withPool([c2]);
     const inst = mkInstance(mkCard({
-      mana_cost: 0, faction: "Elfes",
+      mana_cost: 0, alliance: "Elfes",
       keywords: ["invocation"],
       keyword_instances: [{ id: "invocation", x: 2 }],
     }));

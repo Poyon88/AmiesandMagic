@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 import type { Card } from "@/lib/game/types";
 import { agregerTest, planDuLot, planDuTest, preparer, relire, stocker, wilson, type DeckFige, type PartieJouee } from "./deck-test";
-import { factionsDuMatch, viviersDuMatch } from "./match-pools";
+import { alliancesDuMatch, viviersDuMatch } from "./match-pools";
 
 let id = 1;
 const carte = (o: Partial<Card>): Card => ({
   id: id++, name: `C${id}`, mana_cost: 2, card_type: "creature", attack: 2, health: 2, effect_text: "", keywords: [],
-  keyword_instances: null, spell_keywords: null, spell_effects: null, image_url: null, faction: "Elfes", rarity: "Commune", status: "playable", ...o,
+  keyword_instances: null, spell_keywords: null, spell_effects: null, image_url: null, alliance: "Elfes", rarity: "Commune", status: "playable", ...o,
 } as unknown as Card);
 
 describe("plans de parties", () => {
@@ -58,24 +58,24 @@ describe("agrégation", () => {
 
 describe("viviers du match", () => {
   it("alignement du deck + renfort neutre + Mercenaires, Étincelle ajoutée", () => {
-    const elfe = carte({ faction: "Elfes" });
-    const f = factionsDuMatch([[{ card: elfe }]]);
+    const elfe = carte({ alliance: "Elfes" });
+    const f = alliancesDuMatch([[{ card: elfe }]]);
     expect(f.has("Elfes")).toBe(true);
     expect(f.has("Nains")).toBe(true);          // même alignement (bon)
     expect(f.has("EmpireDuMilieu")).toBe(true); // renfort neutre
     expect(f.has("Morts-Vivants")).toBe(false); // maléfique
-    const etincelle = carte({ name: "Etincelle de Mana", card_type: "spell", faction: "Humains", mana_cost: 0 });
-    const brouillon = carte({ faction: "Elfes", status: "draft" });
+    const etincelle = carte({ name: "Etincelle de Mana", card_type: "spell", alliance: "Humains", mana_cost: 0 });
+    const brouillon = carte({ alliance: "Elfes", status: "draft" });
     const v = viviersDuMatch([elfe, etincelle, brouillon], new Set(), [[{ card: elfe, quantity: 2 }]], [null]);
-    expect(v.factionCardPool.some((c) => c.id === etincelle.id)).toBe(true);
-    expect(v.factionCardPool.some((c) => c.id === brouillon.id)).toBe(false);
+    expect(v.allianceCardPool.some((c) => c.id === etincelle.id)).toBe(true);
+    expect(v.allianceCardPool.some((c) => c.id === brouillon.id)).toBe(false);
   });
 });
 
 describe("partie sur decks figés", () => {
   it("se rejoue à l'identique, journal compris", () => {
     const cs = [carte({ mana_cost: 1, attack: 1, health: 2 }), carte({ mana_cost: 2, attack: 2, health: 3 }), carte({ mana_cost: 3, attack: 3, health: 3, keywords: ["taunt"] })];
-    const deck = (n: number): DeckFige => ({ id: n, name: `D${n}`, owner: "t", faction: "Elfes", clans: [], hero: null, formatCode: null, cards: cs.map((c) => ({ card_id: c.id, quantity: 10 })) });
+    const deck = (n: number): DeckFige => ({ id: n, name: `D${n}`, owner: "t", alliance: "Elfes", clans: [], hero: null, formatCode: null, cards: cs.map((c) => ({ card_id: c.id, quantity: 10 })) });
     const { jouer } = preparer({ cards: cs, tokens: [], machines: [], specialSetIds: [] }, [deck(1), deck(2)]);
     const p = planDuTest(1, [2], 1, 42)[0];
     const a = jouer(p, true), b = jouer(p, true);

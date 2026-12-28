@@ -282,7 +282,7 @@ Nom de la capacité, type de carte qui peut la porter, effet. X et Y sont les va
 - **Pauvreté X** (unité) — Perd autant d'ATK que de cartes en main adverse (dynamique).
 - **Richesse X** (unité) — Chaque fois qu'un joueur défausse une carte de sa main, cette unité gagne +X/+X (permanent).
 - **Armure** (unité) — Réduit de moitié les dégâts de combat reçus (arrondi au supérieur) ; les dégâts des actions ne sont pas réduits.
-- **Commandement X** (unité) — +X/+X à vos alliés {faction_de}.
+- **Commandement X** (unité) — +X/+X à vos alliés {alliance_de}.
 - **Fureur** (unité) — Après avoir subi des dégâts, attaque une unité adverse au hasard (le héros à défaut). 1 fois par tour.
 - **Dégâts doublés** (unité) — En phase offensive uniquement : inflige deux fois son ATK lors de l'attaque. L'unité ciblée riposte normalement.
 - **Invisible** (unité) — Ne peut pas être ciblé par des actions ni par des capacités d'unités adverses.
@@ -346,7 +346,7 @@ Nom de la capacité, type de carte qui peut la porter, effet. X et Y sont les va
 - **Traque du destin X** (unité) — Révèle les X premières cartes du deck ; gardez-en une en main, replacez les autres dessous au hasard.
 - **Cycle éternel** (unité) — Ajoutez une copie de cette carte dans votre deck ; si elle est piochée, mettez-la directement en jeu.
 - **Sang mêlé** (unité) — Gagne +1 ATK et +1 PV pour chaque type de race différent parmi vos alliés en jeu.
-- **Instinct de meute X** (unité) — +X/+X si un allié {faction_de} est mort ce tour.
+- **Instinct de meute X** (unité) — +X/+X si un allié {alliance_de} est mort ce tour.
 - **Totem** (unité) — Gagne les capacités de vos {race_pl} en jeu.
 - **Fierté de la faction X** (unité et action) — Tant qu'elle est en jeu, vos unités {clan_de} invoquées arrivent avec +X/+X.
   - sur une action : Pose un emblème permanent : vos unités {clan_de} invoquées arrivent avec +X/+X.
@@ -422,7 +422,7 @@ Nom de la capacité, type de carte qui peut la porter, effet. X et Y sont les va
   - sur une action : Piochez X cartes
 - **Remontée X** (unité et action) — Renvoie X unité(s) ciblée(s) dans la main de leur propriétaire d'origine.
   - sur une action : Renvoie X unité(s) ou objet(s) ciblé(s) dans la main de leur propriétaire d'origine.
-- **Entrainement X** (unité et action) — +X/+X à vos créatures {faction_de} en main.
+- **Entrainement X** (unité et action) — +X/+X à vos créatures {alliance_de} en main.
 - **Fortifier +X/+Y** (unité et action) — La première créature de votre deck en partant du dessus gagne +X ATK et +Y PV de façon permanente.
 - **Préincanter X** (unité et action) — La première action de votre deck en partant du dessus coûte X mana de moins (minimum 1), de façon permanente.
 - **Concentration X** (unité et action) — Chaque action en main devient une action au hasard de coût +X, réduite de X (toutes alliances).

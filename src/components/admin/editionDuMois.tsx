@@ -7,7 +7,7 @@
 // à l'abonnement et rattaché à une édition. Le sélecteur de rareté le propose
 // comme une catégorie à part, et un second sélecteur choisit le mois.
 import { useCallback, useEffect, useState } from "react";
-import { getFactionDisplayName } from "@/lib/card-engine/constants";
+import { getAllianceDisplayName } from "@/lib/card-engine/constants";
 import { editionMonth, nextEditionMonth } from "@/lib/payments/subscription";
 
 /** Valeur du sélecteur de rareté pour un élément du mois. */
@@ -17,7 +17,7 @@ export type CleEdition = "hero_id" | "board_id" | "card_back_id";
 
 export interface EditionAdmin {
   month: string;
-  faction: string | null;
+  alliance: string | null;
   hero_id: number | null;
   board_id: number | null;
   card_back_id: number | null;
@@ -65,7 +65,7 @@ export function useEditions(cle: CleEdition) {
   };
 }
 
-/** Options d'un sélecteur de mois : le nom du mois, la faction déjà fixée par
+/** Options d'un sélecteur de mois : le nom du mois, l'alliance déjà fixée par
  *  l'édition, et l'avertissement si un autre élément occupe déjà la place. */
 export function OptionsMois({
   mois, editions, cle, idCourant, moisCourant,
@@ -87,7 +87,7 @@ export function OptionsMois({
         return (
           <option key={m} value={m}>
             {nomDuMois(m)}
-            {ed?.faction ? ` — ${getFactionDisplayName(ed.faction)}` : ""}
+            {ed?.alliance ? ` — ${getAllianceDisplayName(ed.alliance)}` : ""}
             {occupe ? " (remplace l'élément déjà choisi)" : ""}
           </option>
         );

@@ -1,12 +1,12 @@
 // Hero portrait prompt builder.
 //
-// Composes a stable style preamble + race descriptors + faction/clan
+// Composes a stable style preamble + race descriptors + alliance/clan
 // descriptors into a single prompt fed to Imagen 4 Ultra (2K, 1:1). The style
 // preamble freezes the visual identity (round metallic frame, halo, stained
 // glass arch, bottom emblem cartouche) so every generated portrait shares the
 // same overall composition and only the character + cultural cues vary.
 
-import { FACTIONS } from '@/lib/card-engine/constants';
+import { ALLIANCES } from '@/lib/card-engine/constants';
 
 export type HeroRaceId =
   | 'humans'
@@ -21,7 +21,7 @@ export type HeroRaceId =
 
 // Background fill color used as a chroma key. The post-processing step in
 // src/lib/ai/chroma-key.ts removes pixels close to this color. Pure neon cyan
-// is chosen because no hero faction descriptor uses anywhere near pure
+// is chosen because no hero alliance descriptor uses anywhere near pure
 // (0, 255, 255), so chroma-keying it out won't bleed into the subject.
 const CHROMA_KEY_DESCRIPTION =
   'a perfectly flat solid uniform pure neon cyan color, exact RGB(0, 255, 255), ' +
@@ -48,13 +48,13 @@ const STYLE_PREAMBLE =
   'The character, frame, and emblem must NOT use any neon cyan in their colors. ' +
   'Cinematic lighting on the character only, fine brushwork, ArtStation fantasy game art quality, 1:1 square composition.';
 
-// Descriptors for granular FACTIONS races that aren't covered by the legacy
+// Descriptors for granular ALLIANCES races that aren't covered by the legacy
 // simplified set. Without these, abstract races (Fées, Feu, Phoenix…) make
 // Imagen drift into decorative-only patterns instead of producing a clear
 // humanoid hero. Each entry MUST start with "A humanoid …" so the model
 // keeps the character anchored as a person, not a motif.
 export const GRANULAR_RACE_DESCRIPTORS: Record<string, string> = {
-  // Elfes faction
+  // Elfes alliance
   'Elfes':
     'A humanoid elven warrior, tall and slender, long pointed ears, sharp angular features, almond-shaped luminous eyes, flowing long hair.',
   'Aigles Géants':
@@ -69,17 +69,17 @@ export const GRANULAR_RACE_DESCRIPTORS: Record<string, string> = {
     'A humanoid faun — human torso and arms above shaggy goat legs ending in cloven hooves, curling ram horns, pointed ears, ivy woven into the hair, reed panpipes held at the chest.',
   'Dryades':
     'A humanoid dryad — feminine tree spirit, skin of smooth living bark streaked with sap, hair of leaves and blossom, slender rooted limbs, calm green eyes, bearing herself with the unhurried patience of an old oak.',
-  // Nains faction
+  // Nains alliance
   'Nains':
     'A humanoid dwarf, stocky and broad-shouldered, weathered face, thick braided beard adorned with metal rings, deep-set piercing eyes.',
   'Golems':
     'A humanoid stone or metal golem warrior — rocky carved torso, glowing runic seams on the chest and forehead, broad rugged shoulders, expressionless but determined face.',
-  // Hobbits faction
+  // Hobbits alliance
   'Hobbits':
     'A humanoid halfling, youthful, rounded cheeks, curly hair, gentle but determined expression, small stature emphasized in framing.',
   'Hommes-Arbres':
     'A humanoid treant warrior — bark-textured skin, mossy beard, leafy hair, branch-like arms but clearly bipedal humanoid posture, kind weathered eyes glowing softly.',
-  // Humains faction
+  // Humains alliance
   'Humains':
     'A human warrior, expressive eyes, defined cheekbones, short trimmed beard, scar or mark of experience.',
   'Griffons':
@@ -92,7 +92,7 @@ export const GRANULAR_RACE_DESCRIPTORS: Record<string, string> = {
     'A humanoid sphinx oracle — clearly bipedal humanoid silhouette, the stern beautiful face and bust of a woman framed by a striped Greek headcloth, tawny leonine fur on the arms and shoulders, clawed hands, great eagle wings folded behind, inscrutable knowing gaze, seated composure of one who asks the question.',
   'Yétis':
     'A humanoid yeti chieftain — clearly bipedal humanoid silhouette, shaggy white fur rimed with frost, broad ape-like face with pale blue-grey skin and deep-set icy eyes, massive shoulders, rough furs and a crude bronze torc of the northern kingdoms, breath steaming in the cold.',
-  // Hommes-Bêtes faction
+  // Hommes-Bêtes alliance
   'Hommes-Loups':
     'A humanoid werewolf warrior — bipedal humanoid silhouette, lupine head with snout, fangs, pointed ears, thick fur over the shoulders, intelligent amber eyes.',
   'Hommes-Ours':
@@ -105,7 +105,7 @@ export const GRANULAR_RACE_DESCRIPTORS: Record<string, string> = {
     'An adorable little beast-folk — small rounded humanoid silhouette, oversized soft fur, big innocent eyes, tiny twitching nose, stubby paws, an endearingly cute and harmless expression that belies a brave little warrior.',
   'Insectes':
     'A humanoid insectoid warrior — bipedal humanoid silhouette, chitinous carapace plates in iridescent dark greens and bronze, faceted compound eyes, twitching antennae, small mandibles, translucent wing-cases folded at the shoulders, poised and predatory.',
-  // Élémentaires faction
+  // Élémentaires alliance
   'La Colère des Flammes':
     'A humanoid fire elemental warrior — clearly bipedal humanoid silhouette, skin of glowing embers and flowing flame, hair made of living fire, eyes like burning coals.',
   'Le Socle du Monde':
@@ -114,7 +114,7 @@ export const GRANULAR_RACE_DESCRIPTORS: Record<string, string> = {
     'A humanoid water elemental warrior — bipedal humanoid silhouette, translucent flowing skin like rippling water, hair of cascading water droplets, calm deep-blue eyes.',
   'Le Souffle des Cimes':
     'A humanoid storm elemental warrior — bipedal humanoid silhouette, windswept wispy form with cloud-like hair, faint lightning veins crackling across the skin, fierce sky-blue eyes.',
-  // Mercenaires faction
+  // Mercenaires alliance
   'Géants':
     'A humanoid giant warrior — towering bipedal silhouette filling the frame, massive shoulders, rugged stone-like skin, weathered noble face, deep-set eyes.',
   'Ogres':
@@ -131,7 +131,7 @@ export const GRANULAR_RACE_DESCRIPTORS: Record<string, string> = {
     'A humanoid bear warrior — bipedal humanoid silhouette, ursine head with broad muzzle, thick brown fur, massive shoulders, calm but fierce eyes.',
   'Loups':
     'A humanoid wolf warrior — bipedal humanoid silhouette, lupine head with snout, fangs, pointed ears, thick grey fur over the shoulders, intelligent amber eyes.',
-  // Orcs faction
+  // Orcs alliance
   'Orcs':
     'A humanoid orc warrior — bipedal humanoid silhouette, green-skinned, prominent tusks, heavy brow ridge, fierce yellow eyes, scarred skin, wild dark hair.',
   'Gobelins':
@@ -140,7 +140,7 @@ export const GRANULAR_RACE_DESCRIPTORS: Record<string, string> = {
     'A humanoid troll warrior — towering bipedal silhouette, mossy stone-grey skin, hunched broad shoulders, prominent jaw with tusks, deep-set yellow eyes.',
   'Wargs':
     'A humanoid warg warrior — bipedal humanoid silhouette, wolf-like predatory head with fangs, dark fur over the shoulders, intelligent malevolent eyes.',
-  // Morts-Vivants faction
+  // Morts-Vivants alliance
   'Squelettes':
     'A humanoid skeletal warrior — bipedal humanoid silhouette of bare bone, skull-faced head with hollow glowing sockets, fragments of armor and tattered cloth.',
   'Zombies':
@@ -153,7 +153,7 @@ export const GRANULAR_RACE_DESCRIPTORS: Record<string, string> = {
     'A humanoid lich warrior — bipedal humanoid silhouette, gaunt undead face under a dark hood, glowing necrotic eyes, skeletal hands clutching a dark relic.',
   'Banshees':
     'A humanoid banshee warrior — translucent ghostly female bipedal silhouette, mournful glowing eyes, tattered flowing robes, wisps of pale hair.',
-  // Elfes Noirs faction
+  // Elfes Noirs alliance
   'Elfes Corrompus':
     'A humanoid corrupted dark-elf warrior — bipedal silhouette, ashen-grey or onyx skin, pointed ears, sharp predatory features, glowing crimson or violet eyes, long pale hair.',
   'Araignées Géantes':
@@ -222,7 +222,7 @@ export const GRANULAR_RACE_DESCRIPTORS: Record<string, string> = {
     'A humanoid nephelid — cloud nymph with a clear humanoid silhouette formed of dense storm vapour, lightning flickering within the body, rain falling from a trailing lower half, eyes like breaks of clear sky.',
 };
 
-// Physical features per race. Kept short so it doesn't drown the faction layer.
+// Physical features per race. Kept short so it doesn't drown the alliance layer.
 export const RACE_DESCRIPTORS: Record<HeroRaceId, string> = {
   humans:
     'A human warrior, expressive eyes, defined cheekbones, short trimmed beard, scar or mark of experience.',
@@ -244,17 +244,17 @@ export const RACE_DESCRIPTORS: Record<HeroRaceId, string> = {
     'An undead figure with ghostly pale or grey skin, hollow glowing eyes, gaunt features, faint spectral mist drifting around the head.',
 };
 
-// Per-faction palette, mood, and heraldic emblem. Falls back to a generic
-// silver shield if a faction is missing here. The emblem name is mentioned
+// Per-alliance palette, mood, and heraldic emblem. Falls back to a generic
+// silver shield if a alliance is missing here. The emblem name is mentioned
 // explicitly so Imagen places it in the bottom medallion.
-export type FactionDescriptor = {
+export type AllianceDescriptor = {
   palette: string;
   mood: string;
   emblem: string;
   armor: string;
 };
 
-export const FACTION_DESCRIPTORS: Record<string, FactionDescriptor> = {
+export const ALLIANCE_DESCRIPTORS: Record<string, AllianceDescriptor> = {
   Elfes: {
     palette: 'emerald green and silver with soft turquoise glow accents',
     mood: 'serene, wise, in harmony with nature',
@@ -317,16 +317,16 @@ export const FACTION_DESCRIPTORS: Record<string, FactionDescriptor> = {
   },
 };
 
-export const DEFAULT_FACTION_DESCRIPTOR: FactionDescriptor = {
+export const DEFAULT_ALLIANCE_DESCRIPTOR: AllianceDescriptor = {
   palette: 'silver and steel-blue with subdued gold accents',
   mood: 'mysterious, neutral, reserved',
   emblem: 'a blank silver shield on a dark disc',
   armor: 'plain steel plate armor without specific heraldry',
 };
 
-// Per-clan accent layer. Adds a small distinctive touch on top of the faction
+// Per-clan accent layer. Adds a small distinctive touch on top of the alliance
 // look (specific hood color, fabric pattern, accessory). Optional — falls back
-// to the faction look only when the clan isn't mapped.
+// to the alliance look only when the clan isn't mapped.
 export const CLAN_ACCENTS: Record<string, string> = {
   // Humains
   Templiers:
@@ -393,9 +393,9 @@ function clanStyleText(
 export function buildHeroPortraitPrompt(input: {
   name?: string | null;
   // Accepts both legacy simplified IDs ("humans", "elves", …) and the
-  // granular FACTIONS races ("Aigles Géants", "Hommes-Loups", …).
+  // granular ALLIANCES races ("Aigles Géants", "Hommes-Loups", …).
   race: string;
-  faction?: string | null;
+  alliance?: string | null;
   clan?: string | null;
   /** Charte graphique du clan (style_guides). Seule la partie COSTUME est
    *  retenue — palette, matériaux, motifs, interdits : le portrait est détouré
@@ -404,12 +404,12 @@ export function buildHeroPortraitPrompt(input: {
   extraContext?: string | null;
 }): string {
   // Lookup order:
-  // 1. Granular FACTIONS race descriptor (humanoid-anchored, prevents the
+  // 1. Granular ALLIANCES race descriptor (humanoid-anchored, prevents the
   //    model from drifting into abstract patterns for races like Fées, Feu,
   //    Phoenix, …).
   // 2. Legacy simplified-ID descriptor (existing 9-race system).
   // 3. Generic humanoid fallback.
-  // For factions whose physical look lives on the clan (Élémentaires: race
+  // For alliances whose physical look lives on the clan (Élémentaires: race
   // "Élémentaire", clan = element), fall back to the clan-keyed descriptor so
   // the elemental body still anchors the portrait.
   const racePart =
@@ -418,12 +418,12 @@ export function buildHeroPortraitPrompt(input: {
     ?? (RACE_DESCRIPTORS as Record<string, string>)[input.race]
     ?? `A clearly humanoid ${input.race} fantasy hero — visible head, face, and shoulders — fitting the iconic look of that race.`;
 
-  const factionDef = input.faction ? FACTION_DESCRIPTORS[input.faction] : null;
-  const fd = factionDef ?? DEFAULT_FACTION_DESCRIPTOR;
+  const allianceDef = input.alliance ? ALLIANCE_DESCRIPTORS[input.alliance] : null;
+  const fd = allianceDef ?? DEFAULT_ALLIANCE_DESCRIPTOR;
 
-  // Alignment cue from the FACTIONS table to bias the lighting/mood (good →
+  // Alignment cue from the ALLIANCES table to bias the lighting/mood (good →
   // warm gold, maléfique → cold/sinister, neutre → balanced).
-  const alignment = input.faction ? FACTIONS[input.faction]?.alignment : null;
+  const alignment = input.alliance ? ALLIANCES[input.alliance]?.alignment : null;
   const alignmentCue =
     alignment === 'maléfique' ? 'cold sinister rim light cast on the character only, dark mood on the subject (background remains pure neon cyan)' :
     alignment === 'bon' ? 'warm golden noble lighting on the character only (background remains pure neon cyan)' :
@@ -432,7 +432,7 @@ export function buildHeroPortraitPrompt(input: {
 
   const clanAccent = input.clan ? CLAN_ACCENTS[input.clan] : null;
 
-  const factionPart =
+  const alliancePart =
     `Faction look: ${fd.mood}, color palette of ${fd.palette}. ` +
     `Wearing ${fd.armor}. ` +
     (clanStyleText(input.clan, input.clanStyle)
@@ -446,7 +446,7 @@ export function buildHeroPortraitPrompt(input: {
   return [
     STYLE_PREAMBLE,
     racePart,
-    factionPart,
+    alliancePart,
     extraPart,
     alignmentCue + '.',
   ].filter(Boolean).join(' ');

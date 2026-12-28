@@ -1,6 +1,6 @@
 // Variante « découverte un tour sur deux » : aux tours pairs du joueur, la
 // pioche est remplacée par 1 carte à choisir parmi 3 Communes — 2 de son clan,
-// 1 de sa faction mais d'un autre clan.
+// 1 de son alliance mais d'un autre clan.
 import { describe, expect, it } from "vitest";
 import { applyAction, initializeGame } from "./engine";
 import { identiteDuDeck } from "./decouverte";
@@ -9,13 +9,13 @@ import type { Card, GameState, PendingTrigger } from "./types";
 
 const F = "Elfes", CLAN = "Les Sylvains", AUTRE = "Les Hauts-Elfes";
 const commune = (clan: string | null, cout: number, extra: Partial<Card> = {}) =>
-  mkCard({ faction: F, clan: clan ?? undefined, rarity: "Commune", mana_cost: cout, attack: 1, health: 1, ...extra } as Partial<Card>);
+  mkCard({ alliance: F, clan: clan ?? undefined, rarity: "Commune", mana_cost: cout, attack: 1, health: 1, ...extra } as Partial<Card>);
 
 function vivier(): Card[] {
   const out: Card[] = [];
   for (let c = 1; c <= 6; c++) out.push(commune(CLAN, c), commune(CLAN, c), commune(AUTRE, c));
   out.push(commune(CLAN, 3, { rarity: "Rare" }), commune(AUTRE, 2, { rarity: "Légendaire" }));
-  out.push(mkCard({ faction: "Nains", clan: "Autre faction", rarity: "Commune", mana_cost: 2 } as Partial<Card>));
+  out.push(mkCard({ alliance: "Nains", clan: "Autre faction", rarity: "Commune", mana_cost: 2 } as Partial<Card>));
   return out;
 }
 
@@ -39,9 +39,9 @@ describe("découverte un tour sur deux", () => {
     const deck = [
       { card: commune(CLAN, 1), quantity: 10 },
       { card: commune(AUTRE, 1), quantity: 4 },
-      { card: mkCard({ faction: "Mercenaires", mana_cost: 1 } as Partial<Card>), quantity: 20 },
+      { card: mkCard({ alliance: "Mercenaires", mana_cost: 1 } as Partial<Card>), quantity: 20 },
     ];
-    expect(identiteDuDeck(deck)).toEqual({ faction: F, clan: CLAN });
+    expect(identiteDuDeck(deck)).toEqual({ alliance: F, clan: CLAN });
   });
 
   it("1er tour : pioche ; 2e tour de chaque joueur : découverte, sans entamer le deck", () => {
@@ -59,10 +59,10 @@ describe("découverte un tour sur deux", () => {
 
   it("l'offre : 3 Communes distinctes, 2 du clan et 1 d'un autre clan de la faction", () => {
     const { offre, s } = finDeTour(finDeTour(partie()).s);
-    const parId = new Map((s.factionCardPool ?? []).map(c => [c.id, c]));
+    const parId = new Map((s.allianceCardPool ?? []).map(c => [c.id, c]));
     const cartes = offre!.selectionOptionIds!.map(id => parId.get(id)!);
     expect(new Set(cartes.map(c => c.id)).size).toBe(3);
-    expect(cartes.every(c => c.rarity === "Commune" && c.faction === F)).toBe(true);
+    expect(cartes.every(c => c.rarity === "Commune" && c.alliance === F)).toBe(true);
     expect(cartes.filter(c => c.clan === CLAN)).toHaveLength(2);
     expect(cartes.filter(c => c.clan === AUTRE)).toHaveLength(1);
   });
@@ -70,7 +70,7 @@ describe("découverte un tour sur deux", () => {
   it("la carte choisie arrive en main ; une carte hors offre est refusée", () => {
     const { offre, s } = finDeTour(finDeTour(partie()).s);
     const main = s.players[0].hand.length;
-    const intrus = (s.factionCardPool ?? []).find(c => !offre!.selectionOptionIds!.includes(c.id))!;
+    const intrus = (s.allianceCardPool ?? []).find(c => !offre!.selectionOptionIds!.includes(c.id))!;
     expect(applyAction(s, { type: "resolve_pending_trigger", triggerId: offre!.id, selectionCardId: intrus.id })).toBe(s);
     const choisie = offre!.selectionOptionIds![2];
     const n = applyAction(s, { type: "resolve_pending_trigger", triggerId: offre!.id, selectionCardId: choisie });

@@ -5,12 +5,12 @@
 // les cartes à reprendre à la main, sans rien écrire :
 //   - interdites : capacités que la race ou le clan exclut (une Fée qui piétine) ;
 //   - manquantes : obligatoires absentes (une Gargouille sans Vol) ;
-//   - hors profil : ni dans le profil de clan, de race, ni de faction ; signalé
+//   - hors profil : ni dans le profil de clan, de race, ni d'alliance ; signalé
 //     seulement quand AUCUNE capacité de la carte n'est typique (≥ 3).
 import type { Card } from "@/lib/game/types";
 import { composedAbilityIds } from "@/lib/game/ability-filter";
 import { GAME_TO_FORGE_KEYWORD } from "@/lib/card-forge/keyword-instances";
-import { FACTIONS } from "./constants";
+import { ALLIANCES } from "./constants";
 import { getAvailableKeywords } from "./generator";
 import { regleRace } from "./race-abilities";
 
@@ -29,7 +29,7 @@ export interface AuditCoherence {
 
 export interface CarteAuditable {
   card_type: string;
-  faction: string | null;
+  alliance: string | null;
   race: string | null;
   clan: string | null;
   rarity: string | null;
@@ -43,13 +43,13 @@ export function labelsDeCarte(c: Pick<CarteAuditable, "keywords" | "capabilities
   return [...new Set(ids.map((id) => GAME_TO_FORGE_KEYWORD[id]).filter((l): l is string => !!l))];
 }
 
-/** Audit d'une Unité ; null pour une Action, un Objet ou une faction inconnue. */
+/** Audit d'une Unité ; null pour une Action, un Objet ou une alliance inconnue. */
 export function auditCoherence(c: CarteAuditable): AuditCoherence | null {
-  if (c.card_type !== "creature" || !c.faction || !FACTIONS[c.faction]) return null;
+  if (c.card_type !== "creature" || !c.alliance || !ALLIANCES[c.alliance]) return null;
   const labels = labelsDeCarte(c);
   const regle = regleRace(c.race, c.clan);
   const profil = new Set(
-    getAvailableKeywords(c.faction, c.rarity ?? "Commune", c.race ?? undefined, c.clan ?? undefined)
+    getAvailableKeywords(c.alliance, c.rarity ?? "Commune", c.race ?? undefined, c.clan ?? undefined)
       .filter((k) => k.profiled).map((k) => k.id),
   );
   const interdits = labels.filter((l) => regle.interdits.includes(l));
@@ -69,9 +69,9 @@ export function auditCoherence(c: CarteAuditable): AuditCoherence | null {
 
 /** Les capacités les plus typiques du profil, pour guider la correction. */
 export function capacitesTypiques(c: CarteAuditable, n = 5): string[] {
-  if (!c.faction || !FACTIONS[c.faction]) return [];
+  if (!c.alliance || !ALLIANCES[c.alliance]) return [];
   const interdits = regleRace(c.race, c.clan).interdits;
-  return getAvailableKeywords(c.faction, c.rarity ?? "Commune", c.race ?? undefined, c.clan ?? undefined)
+  return getAvailableKeywords(c.alliance, c.rarity ?? "Commune", c.race ?? undefined, c.clan ?? undefined)
     .filter((k) => k.profiled && !interdits.includes(k.id))
     .sort((a, b) => b.weight - a.weight)
     .slice(0, n)

@@ -11,7 +11,7 @@ import { AUTOMATIC_ABILITY_IDS } from "@/lib/game/abilities";
 import { FORGE_TO_GAME_KEYWORD } from "@/lib/card-forge/keyword-instances";
 
 const lot = (over: Partial<CardBrief> = {}) => sanitizeBrief({
-  count: 300, faction: "Nains", races: ["Nains"], types: { "Unité": 2, "Action": 1 },
+  count: 300, alliance: "Nains", races: ["Nains"], types: { "Unité": 2, "Action": 1 },
   rarities: { Commune: 2, "Peu Commune": 1, Rare: 1, "Épique": 1 }, abilities: [], triggers: [], additionalCosts: [],
   gender: { M: 50, F: 50, O: 0 }, ...over,
 }).brief;
@@ -46,7 +46,7 @@ describe("effets composés générés", () => {
 
   it("grant_keyword ne confère qu'une capacité passive, jamais interdite à la race", () => {
     for (const s of [1, 2, 3, 4]) {
-      for (const c of planBatch(lot({ faction: "Elfes", races: ["Fées", "Géants"] } as Partial<CardBrief>), seededRng(s)).cards) {
+      for (const c of planBatch(lot({ alliance: "Elfes", races: ["Fées", "Géants"] } as Partial<CardBrief>), seededRng(s)).cards) {
         for (const cap of c.composes) {
           if (cap.composed?.content !== "grant_keyword") continue;
           expect(regleRace(c.race, c.clan).interdits).not.toContain(labelUnite(cap.composed.grantAbilityId!));

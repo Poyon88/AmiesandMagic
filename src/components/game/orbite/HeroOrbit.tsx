@@ -38,7 +38,7 @@ export interface HeroOrbitProps {
   conquete?: number | null;
   exploration?: number | null;
   machine?: MachineState | null;
-  machineFaction?: string | null;
+  machineAlliance?: string | null;
   contresort?: number | null;
   exclusion?: number | null;
   /** SINGULIER : vrai = deck singulier actif (le mien, ou celui révélé d'en face). */
@@ -80,8 +80,8 @@ export default function HeroOrbit(props: HeroOrbitProps) {
 
   const machineTemplates = useGameStore((s) => s.machineTemplates);
   const machineCard = useMemo(
-    () => (props.machine ? buildMachineCard(props.machine, props.machineFaction ?? null, machineTemplates) : null),
-    [props.machine, props.machineFaction, machineTemplates],
+    () => (props.machine ? buildMachineCard(props.machine, props.machineAlliance ?? null, machineTemplates) : null),
+    [props.machine, props.machineAlliance, machineTemplates],
   );
 
   // ── Emblèmes ──────────────────────────────────────────────────────────────
@@ -309,7 +309,7 @@ function carteSource(state: GameState | null, id: number | undefined): Card | nu
     }
   }
   return state.allSpellsPool?.find((c) => c.id === id)
-    ?? state.factionCardPool?.find((c) => c.id === id)
+    ?? state.allianceCardPool?.find((c) => c.id === id)
     ?? state.linkedCardPool?.find((c) => c.id === id)
     ?? null;
 }

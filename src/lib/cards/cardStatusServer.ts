@@ -29,7 +29,7 @@ export async function impactStatut(admin: SupabaseClient, cardId: number): Promi
 /** Refus éventuel d'un passage de statut, ou null. Seule règle dure : une carte
  *  que des joueurs détiennent (exemplaire, don) ou ont mise en deck ne redevient
  *  pas brouillon — elle disparaîtrait de leur collection (RLS). La possession
- *  IMPLICITE des communes de faction ne compte pas : elle bloquerait toute
+ *  IMPLICITE des communes d'alliance ne compte pas : elle bloquerait toute
  *  commune à vie. Tout le reste est libre, l'exclusion étant confirmée côté
  *  forge. */
 export async function refusTransition(

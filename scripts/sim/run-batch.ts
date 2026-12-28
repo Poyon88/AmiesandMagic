@@ -45,10 +45,10 @@ async function vider() {
   if (error) throw new Error(`insert : ${error.message}`);
   tampon = [];
 }
-const ligne = (d: DeckSim, clan: string, faction: string, matchId: string, gagne: boolean, premier: boolean, tours: number, counters: unknown): Ligne => ({
+const ligne = (d: DeckSim, clan: string, alliance: string, matchId: string, gagne: boolean, premier: boolean, tours: number, counters: unknown): Ligne => ({
   run_id: runId, match_id: matchId, player_id: randomUUID(), deck_id: null, hero_id: d.hero?.id ?? null,
   is_winner: gagne, went_first: premier, cards: d.cards.map((c) => ({ card_id: c.card.id, copies: c.quantity })),
-  primary_faction: faction, clan, policy: POLICY, turns: tours, counters,
+  primary_alliance: alliance, clan, policy: POLICY, turns: tours, counters,
 });
 
 const retablir = silence();
@@ -66,8 +66,8 @@ for (const p of miennes) {
   if (r.fin !== "victoire" || r.winner === null) { ratees++; continue; }
   const premier = seed % 2; // firstPlayerIndex du simulateur
   const matchId = randomUUID();
-  tampon.push(ligne(da, clans[ia].clan, clans[ia].faction, matchId, r.winner === 0, premier === 0, r.tours, { ...r.compteurs[0], objets: r.objets[0], etincelle: r.etincelle[0] }));
-  tampon.push(ligne(db, clans[ib].clan, clans[ib].faction, matchId, r.winner === 1, premier === 1, r.tours, { ...r.compteurs[1], objets: r.objets[1], etincelle: r.etincelle[1] }));
+  tampon.push(ligne(da, clans[ia].clan, clans[ia].alliance, matchId, r.winner === 0, premier === 0, r.tours, { ...r.compteurs[0], objets: r.objets[0], etincelle: r.etincelle[0] }));
+  tampon.push(ligne(db, clans[ib].clan, clans[ib].alliance, matchId, r.winner === 1, premier === 1, r.tours, { ...r.compteurs[1], objets: r.objets[1], etincelle: r.etincelle[1] }));
   ecrites++;
   if (tampon.length >= 200) await vider();
   if (ecrites % 50 === 0) process.stderr.write(`[shard ${shard}] ${ecrites}/${miennes.length} parties (${((Date.now() - t0) / 1000).toFixed(0)} s)\n`);

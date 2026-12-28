@@ -1,5 +1,5 @@
 // Le tri des listes suit la LANGUE ACTIVE et le libellé AFFICHÉ, pas la clé
-// française qui indexe factions, clans, races et capacités.
+// française qui indexe alliances, clans, races et capacités.
 import { describe, expect, it } from "vitest";
 import { triAlpha } from "./useTriAlpha";
 

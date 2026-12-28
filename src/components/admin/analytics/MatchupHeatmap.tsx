@@ -1,35 +1,35 @@
 "use client";
 
-import { getFactionDisplayName } from "@/lib/card-engine/constants";
+import { getAllianceDisplayName } from "@/lib/card-engine/constants";
 
 interface Cell {
-  faction_a: string;
-  faction_b: string;
+  alliance_a: string;
+  alliance_b: string;
   wins_a: number;
   total: number;
   winrate_a: number;
 }
 
 interface Props {
-  factions: string[];
+  alliances: string[];
   cells: Cell[];
-  /** Transforme une clé en libellé affiché (par défaut : nom de faction). */
+  /** Transforme une clé en libellé affiché (par défaut : nom d'alliance). */
   labelFor?: (key: string) => string;
   /** Phrase d'explication au-dessus de la grille. */
   legend?: string;
 }
 
 export default function MatchupHeatmap({
-  factions,
+  alliances,
   cells,
-  labelFor = getFactionDisplayName,
+  labelFor = getAllianceDisplayName,
   legend = "Lecture : la ligne = alliance du gagnant potentiel, la colonne = alliance adverse. Cellule colorée = winrate de la ligne contre la colonne.",
 }: Props) {
-  if (factions.length === 0) {
+  if (alliances.length === 0) {
     return <div style={{ color: "#888", padding: 20, textAlign: "center" }}>Aucun matchup enregistré.</div>;
   }
   const map = new Map<string, Cell>();
-  for (const c of cells) map.set(`${c.faction_a}__${c.faction_b}`, c);
+  for (const c of cells) map.set(`${c.alliance_a}__${c.alliance_b}`, c);
 
   const colorFor = (wr: number, total: number) => {
     if (total === 0) return "#1a1a2e";
@@ -49,21 +49,21 @@ export default function MatchupHeatmap({
       </div>
       <div style={{
         display: "grid",
-        gridTemplateColumns: `120px repeat(${factions.length}, ${cellSize}px)`,
+        gridTemplateColumns: `120px repeat(${alliances.length}, ${cellSize}px)`,
         gap: 2,
       }}>
         <div />
-        {factions.map((f) => (
+        {alliances.map((f) => (
           <div key={`col-${f}`} style={{
             color: "#c8a84e", fontSize: 11, textAlign: "center", padding: "4px 2px",
             transform: "rotate(-30deg)", transformOrigin: "center", whiteSpace: "nowrap",
           }}>{labelFor(f)}</div>
         ))}
-        {factions.flatMap((row) => [
+        {alliances.flatMap((row) => [
           <div key={`row-${row}`} style={{
             color: "#c8a84e", fontSize: 12, padding: "4px 8px", textAlign: "right", alignSelf: "center",
           }}>{labelFor(row)}</div>,
-          ...factions.map((col) => {
+          ...alliances.map((col) => {
             const c = map.get(`${row}__${col}`);
             const wr = c?.winrate_a ?? 0;
             const total = c?.total ?? 0;

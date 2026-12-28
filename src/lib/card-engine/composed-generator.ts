@@ -4,7 +4,7 @@
 // 2 dégâts à toutes les unités ennemies »). Le moteur, le barème
 // (`termesComposes`) et l'affichage (`describeComposedCap`) savent déjà les
 // traiter ; il ne manquait que leur TIRAGE. Ici, uniquement des contenus qui
-// n'exigent aucune donnée annexe (token, carte désignée, compteur de faction) :
+// n'exigent aucune donnée annexe (token, carte désignée, compteur d'alliance) :
 // tout effet produit est jouable tel quel. L'amplitude de départ est grossière,
 // `equilibrer` l'ajuste au barème.
 import type { Capability, CapabilityTrigger, ComposedEffect, ComposedEffectContent, TargetSpec } from "@/lib/game/types";

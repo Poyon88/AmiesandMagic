@@ -69,7 +69,7 @@ export default function PartieSoloPage() {
       store.setOpponentCardBackUrl(decor.dosOrdinateur);
 
       const viviers = {
-        factionCardPool: setup.factionCards, allSpellsPool: setup.allSpells, tokenTemplates: setup.tokenTemplates,
+        allianceCardPool: setup.allianceCards, allSpellsPool: setup.allSpells, tokenTemplates: setup.tokenTemplates,
         machineTemplates: setup.machineTemplates, mutationPool: setup.mutationPool, linkedCardPool: setup.linkedCards,
       };
       if (partie.etat && partie.etat.phase !== "finished") {
@@ -79,7 +79,7 @@ export default function PartieSoloPage() {
         store.initGame(
           user.id, BOT_ID, setup.p1Cards, setup.p2Cards,
           firstPlayerIndexForMatch(inst.partieId), seedForMatch(inst.partieId),
-          setup.p1Hero, setup.p2Hero, setup.factionCards, setup.allSpells, setup.formatCode, inst.regles,
+          setup.p1Hero, setup.p2Hero, setup.allianceCards, setup.allSpells, setup.formatCode, inst.regles,
         );
         store.setOwnedLimitedCardIds(setup.p1OwnedLimitedIds, setup.p2OwnedLimitedIds);
       }

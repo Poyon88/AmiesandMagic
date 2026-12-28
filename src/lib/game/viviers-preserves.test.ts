@@ -1,7 +1,7 @@
 // LES VIVIERS DE CARTES SURVIVENT À TOUTE ACTION.
 //
 // Défaut signalé en partie : « sélection magique ne fonctionne plus », puis
-// « les invocations non plus ». Les deux lisent `factionCardPool` /
+// « les invocations non plus ». Les deux lisent `allianceCardPool` /
 // `allSpellsPool`, et les deux avaient cessé de produire quoi que ce soit —
 // sans une erreur, sans un message.
 //
@@ -21,25 +21,25 @@ import { mkCard, mkInstance, mkState } from "./test-harness";
 import type { Capability, Card, CardInstance, GameAction, GameState } from "./types";
 
 const commune = (name: string, mana: number): Card =>
-  mkCard({ name, faction: "Humains", rarity: "Commune", mana_cost: mana, attack: 1, health: 1 });
+  mkCard({ name, alliance: "Humains", rarity: "Commune", mana_cost: mana, attack: 1, health: 1 });
 
 function table(): GameState {
   const s = mkState();
   s.rngState = 7;
-  s.factionCardPool = [commune("Recrue", 1), commune("Garde", 2)];
+  s.allianceCardPool = [commune("Recrue", 1), commune("Garde", 2)];
   s.allSpellsPool = [
-    mkCard({ name: "Étincelle", faction: "Humains", rarity: "Commune", mana_cost: 1, card_type: "spell", attack: null, health: null }),
+    mkCard({ name: "Étincelle", alliance: "Humains", rarity: "Commune", mana_cost: 1, card_type: "spell", attack: null, health: null }),
   ];
   return s;
 }
 
 const objet = (name: string): CardInstance =>
   mkInstance(mkCard({
-    name, card_type: "item", mana_cost: 0, attack: 1, health: 1, faction: "Humains",
+    name, card_type: "item", mana_cost: 0, attack: 1, health: 1, alliance: "Humains",
   }));
 
 const creature = (name: string): CardInstance =>
-  mkInstance(mkCard({ name, mana_cost: 0, attack: 1, health: 3, faction: "Humains" }));
+  mkInstance(mkCard({ name, mana_cost: 0, attack: 1, health: 3, alliance: "Humains" }));
 
 /** Chaque action du jeu, jouée sur une table où elle a un sens. */
 function actionsAVerifier(): { nom: string; monter: () => { s: GameState; a: GameAction } }[] {
@@ -78,13 +78,13 @@ function actionsAVerifier(): { nom: string; monter: () => { s: GameState; a: Gam
 describe("Aucune action ne perd les viviers", () => {
   it.each(actionsAVerifier())("$nom rend un état qui les porte encore", ({ monter }) => {
     const { s, a } = monter();
-    expect(s.factionCardPool, "garde-fou de montage").toHaveLength(2);
+    expect(s.allianceCardPool, "garde-fou de montage").toHaveLength(2);
 
     const next = applyAction(s, a);
 
     // `toBe` et non `toEqual` : les viviers sont ré-attachés PAR RÉFÉRENCE,
     // jamais clonés — c'est tout l'intérêt de les écarter du clonage.
-    expect(next.factionCardPool).toBe(s.factionCardPool);
+    expect(next.allianceCardPool).toBe(s.allianceCardPool);
     expect(next.allSpellsPool).toBe(s.allSpellsPool);
   });
 });
@@ -95,7 +95,7 @@ describe("Le défaut exact qui a été signalé", () => {
     // elle lit le vivier ET se résout sans modale, là où une Sélection attend
     // que le MAGASIN ouvre son sélecteur — invisible depuis un test moteur.
     //
-    // Sans le correctif, ce test voit `factionCardPool` à `undefined` et un
+    // Sans le correctif, ce test voit `allianceCardPool` à `undefined` et un
     // plateau où seul l'invocateur a été posé.
     const s = table();
     const o = objet("Épée");
@@ -103,10 +103,10 @@ describe("Le défaut exact qui a été signalé", () => {
 
     const apresSacrifice = applyAction(s,
       { type: "sacrifice_item", itemInstanceId: o.instanceId } as GameAction);
-    expect(apresSacrifice.factionCardPool, "le vivier survit au sacrifice").toBe(s.factionCardPool);
+    expect(apresSacrifice.allianceCardPool, "le vivier survit au sacrifice").toBe(s.allianceCardPool);
 
     const invocateur = mkInstance(mkCard({
-      name: "Invocateur", mana_cost: 0, attack: 1, health: 1, faction: "Humains",
+      name: "Invocateur", mana_cost: 0, attack: 1, health: 1, alliance: "Humains",
       capabilities: [{
         uid: "cx_0", abilityId: "_composed", effectKind: "immediate", targets: [],
         trigger: "on_play", composed: { content: "invocation", magnitude: { x: 1 } },
@@ -127,7 +127,7 @@ describe("Le défaut exact qui a été signalé", () => {
     const apres = applyAction(s,
       { type: "equip_item", itemInstanceId: o.instanceId, targetInstanceId: c.instanceId } as GameAction);
 
-    expect(apres.factionCardPool).toBe(s.factionCardPool);
+    expect(apres.allianceCardPool).toBe(s.allianceCardPool);
     expect(apres.allSpellsPool).toBe(s.allSpellsPool);
   });
 });

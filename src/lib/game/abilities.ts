@@ -323,7 +323,7 @@ export const ABILITIES: Record<string, AbilityDef> = {
     applicable_to: ["creature"],
     creature: { cost: 11, costPerX: 0, se: 2.5, minTier: 2, scalable: false, zone: "Terrain" },
   },
-  // COMMANDEMENT X — aura de faction, désormais scalable. `cost` reste à 13 :
+  // COMMANDEMENT X — aura d'alliance, désormais scalable. `cost` reste à 13 :
   // la formule de la forge est `cost + costPerX * (X - 1)`, donc X = 1 vaut
   // exactement l'ancien forfait et les 50 cartes déjà en base gardent leur prix
   // au point près.
@@ -337,7 +337,7 @@ export const ABILITIES: Record<string, AbilityDef> = {
   // que l'habituel.
   commandement: {
     id: "commandement", label: "Commandement X", symbol: "👑",
-    desc: "+X/+X à vos alliés {faction_de}.",
+    desc: "+X/+X à vos alliés {alliance_de}.",
     applicable_to: ["creature"],
     creature: { cost: 13, costPerX: 11, se: 3.0, minTier: 2, scalable: true, zone: "Terrain" },
   },
@@ -872,7 +872,7 @@ export const ABILITIES: Record<string, AbilityDef> = {
   },
   instinct_de_meute: {
     id: "instinct_de_meute", label: "Instinct de meute X", symbol: "🐺",
-    desc: "+X/+X si un allié {faction_de} est mort ce tour.",
+    desc: "+X/+X si un allié {alliance_de} est mort ce tour.",
     applicable_to: ["creature"],
     creature: { cost: 14, costPerX: 5, se: 4.0, minTier: 3, scalable: true, zone: "Race" },
   },
@@ -986,7 +986,7 @@ export const ABILITIES: Record<string, AbilityDef> = {
     },
   },
   // FAVEUR X — la petite sœur SANS CHOIX des Sélections. Même vivier exactement
-  // (communes de l'alignement propre ou neutre, cf. selectionFactionBuckets),
+  // (communes de l'alignement propre ou neutre, cf. selectionAllianceBuckets),
   // même régime de coût (X exact, ou « 1 à X » avec le drapeau randomX), mais
   // UNE carte, tirée au hasard, qui rejoint la main directement.
   //
@@ -1334,7 +1334,7 @@ export const ABILITIES: Record<string, AbilityDef> = {
   },
   // MUTATION X — activée EN MAIN, à son tour, gratuitement (cf.
   // lib/game/mutation.ts). Deux Découvertes de créatures communes de coût X,
-  // toutes factions, puis une capacité choisie sur chacune : la carte garde son
+  // toutes alliances, puis une capacité choisie sur chacune : la carte garde son
   // identité et ses autres capacités, prend l'ATK et les PV les plus hauts des
   // deux élues, et ajoute les deux capacités. Une seule mutation par carte.
   //
@@ -1636,14 +1636,14 @@ export const ABILITIES: Record<string, AbilityDef> = {
   },
   entrainement: {
     id: "entrainement", label: "Entrainement X", symbol: "🏋️",
-    desc: "+X/+X à vos créatures {faction_de} en main.",
+    desc: "+X/+X à vos créatures {alliance_de} en main.",
     applicable_to: ["creature", "spell"],
     creature: {
       cost: 18, costPerX: 8, se: 4.0, minTier: 3, scalable: true, zone: "Main",
-      desc: "+X/+X à vos créatures {faction_de} en main.",
+      desc: "+X/+X à vos créatures {alliance_de} en main.",
     },
     spell: {
-      desc: "+X/+X à vos créatures {faction_de} en main.",
+      desc: "+X/+X à vos créatures {alliance_de} en main.",
       params: ["amount"], needsTarget: false,
     },
   },
@@ -1928,7 +1928,7 @@ export interface DerivedSpellKeywordDef {
  *  Conséquence voulue : aucune migration de données n'est nécessaire pour
  *  rendre une capacité scalable. Renseigner l'ancien forfait ici suffit. */
 export const KEYWORD_DEFAULT_X: Readonly<Record<string, number>> = {
-  // Aura de faction, forfaitaire à +1/+1 jusqu'au 2026-09-19.
+  // Aura d'alliance, forfaitaire à +1/+1 jusqu'au 2026-09-19.
   commandement: 1,
   // Malus d'ATK de l'aura, forfaitaire à 1 jusqu'au 2026-11-07.
   terreur: 1,

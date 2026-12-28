@@ -97,12 +97,12 @@ describe("Silence — retour aux stats d'origine", () => {
     const s = mkState();
     // Trois races distinctes chez l'adversaire → Sang mêlé +2/+2 sur la cible.
     const cible = mkInstance(mkCard({
-      name: "Métis", attack: 2, health: 4, faction: "Elfes", race: "elves",
+      name: "Métis", attack: 2, health: 4, alliance: "Elfes", race: "elves",
       keywords: ["sang_mele", "commandement"] as never,
     }));
-    const allie1 = mkInstance(mkCard({ name: "Nain", attack: 1, health: 1, faction: "Elfes", race: "dwarves" }));
+    const allie1 = mkInstance(mkCard({ name: "Nain", attack: 1, health: 1, alliance: "Elfes", race: "dwarves" }));
     const allie2 = mkInstance(mkCard({
-      name: "Chef", attack: 1, health: 1, faction: "Elfes", race: "humans",
+      name: "Chef", attack: 1, health: 1, alliance: "Elfes", race: "humans",
       keywords: ["commandement"] as never,
     }));
     s.players[1].board.push(cible, allie1, allie2);

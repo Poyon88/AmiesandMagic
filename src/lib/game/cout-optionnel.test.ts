@@ -9,7 +9,7 @@ import { mkCard, mkInstance, mkState } from "./test-harness";
 import type { Capability, Card, CardInstance, GameAction, GameState, Keyword, KeywordInstance, SpellKeywordInstance } from "./types";
 
 const creature = (name: string, cost: number, over: Partial<Card> = {}) =>
-  mkCard({ name, mana_cost: cost, attack: 1, health: 1, faction: "Mercenaires", rarity: "Commune", ...over });
+  mkCard({ name, mana_cost: cost, attack: 1, health: 1, alliance: "Mercenaires", rarity: "Commune", ...over });
 const rappel = (amount?: number) => mkInstance(mkCard({
   name: "Souvenir", card_type: "spell", attack: null, health: null, mana_cost: 0,
   spell_keywords: [{ id: "rappel", ...(amount != null ? { amount } : {}) } as SpellKeywordInstance],
@@ -57,12 +57,12 @@ describe("Exhumation / Invocation sans coût", () => {
       const s = mkState();
       s.rngState = 7 + i * 7919;
       // Beaucoup de créatures à 1, une seule à chaque autre coût.
-      s.factionCardPool = [
+      s.allianceCardPool = [
         ...Array.from({ length: 20 }, (_, k) => creature(`Petite${k}`, 1, { id: 9100 + k })),
         ...[2, 3, 4, 5, 6].map((c) => creature(`C${c}`, c, { id: 9200 + c })),
       ];
       const porteur = mkInstance(mkCard({
-        name: "Mage", mana_cost: 1, attack: 1, health: 1, faction: "Mercenaires",
+        name: "Mage", mana_cost: 1, attack: 1, health: 1, alliance: "Mercenaires",
         keywords: ["invocation"] as unknown as Card["keywords"],
         keyword_instances: [{ id: "invocation" as Keyword }] as KeywordInstance[],
       }));
@@ -84,11 +84,11 @@ describe("Sélection sans coût : chaque carte à chances égales", () => {
     for (let i = 0; i < 60; i++) {
       const s = mkState();
       s.players[0].mana = i;
-      s.factionCardPool = [
+      s.allianceCardPool = [
         ...Array.from({ length: 30 }, (_, k) => creature(`Petite${k}`, 1, { id: 9300 + k })),
         creature("Chère", 8, { id: 9399 }),
       ];
-      for (const c of getSelectionCards(s, 0, { faction: "Mercenaires" })) { total++; if (c.mana_cost === 8) hauts++; }
+      for (const c of getSelectionCards(s, 0, { alliance: "Mercenaires" })) { total++; if (c.mana_cost === 8) hauts++; }
     }
     // Une carte sur 31 (l'ancien tirage par coût en donnait environ une sur deux).
     expect(hauts / total).toBeLessThan(0.1);

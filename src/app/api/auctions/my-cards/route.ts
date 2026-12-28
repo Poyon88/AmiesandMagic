@@ -53,7 +53,7 @@ export async function GET() {
   // Fetch owned prints with card details
   const { data: prints } = await supabase
     .from('card_prints')
-    .select('id, card_id, print_number, max_prints, is_tradeable, cards(id, name, rarity, faction, card_type, mana_cost)')
+    .select('id, card_id, print_number, max_prints, is_tradeable, cards(id, name, rarity, alliance, card_type, mana_cost)')
     .eq('owner_id', user.id)
     .eq('is_tradeable', true)
     .order('print_number');
@@ -87,7 +87,7 @@ export async function GET() {
   if (collectionCardIds.length > 0) {
     const { data } = await supabase
       .from('cards')
-      .select('id, name, rarity, faction, card_type, mana_cost')
+      .select('id, name, rarity, alliance, card_type, mana_cost')
       .in('id', collectionCardIds)
       .neq('rarity', 'Commune')
       .order('name');
@@ -105,7 +105,7 @@ export async function GET() {
       card_id: p.card_id,
       name: card.name,
       rarity: card.rarity,
-      faction: card.faction,
+      alliance: card.alliance,
       card_type: card.card_type,
       mana_cost: card.mana_cost,
       source_type: 'print',
@@ -121,7 +121,7 @@ export async function GET() {
       card_id: card.id,
       name: card.name,
       rarity: card.rarity,
-      faction: card.faction,
+      alliance: card.alliance,
       card_type: card.card_type,
       mana_cost: card.mana_cost,
       source_type: 'collection',

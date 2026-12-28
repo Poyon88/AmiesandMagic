@@ -2,23 +2,23 @@
 
 // Abonnement — composition et publication des éditions du mois.
 //
-// Une édition = un héros Peu Commun, un plateau et un dos de la faction du
+// Une édition = un héros Peu Commun, un plateau et un dos de l'alliance du
 // mois. Les retenir ici les RÉSERVE à l'abonnement. Publier livre l'édition à
 // ceux qui l'attendent ; une édition publiée ne se modifie plus.
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { FACTIONS, estFactionTransverse, getFactionDisplayName } from "@/lib/card-engine/constants";
+import { ALLIANCES, estAllianceTransverse, getAllianceDisplayName } from "@/lib/card-engine/constants";
 import { SUBSCRIPTION, subscriptionGoldFor } from "@/lib/payments/config";
 import { editionMonth, nextEditionMonth } from "@/lib/payments/subscription";
 
 interface Edition {
   month: string;
-  faction: string | null;
+  alliance: string | null;
   hero_id: number | null;
   board_id: number | null;
   card_back_id: number | null;
   published_at: string | null;
 }
-interface Candidate { id: number; name: string; faction: string | null; rarity: string; subscription_only: boolean }
+interface Candidate { id: number; name: string; alliance: string | null; rarity: string; subscription_only: boolean }
 interface Payload {
   editions: Edition[];
   candidates: { heroes: Candidate[]; boards: Candidate[]; card_backs: Candidate[] };
@@ -32,7 +32,7 @@ const S = {
   btn: { padding: "6px 14px", fontSize: 12, fontWeight: 700, borderRadius: 4, border: "1px solid #999", background: "#fff", color: "#222", cursor: "pointer" } as React.CSSProperties,
 };
 
-const FACTION_NAMES = Object.keys(FACTIONS).filter((f) => !estFactionTransverse(f));
+const ALLIANCE_NAMES = Object.keys(ALLIANCES).filter((f) => !estAllianceTransverse(f));
 const nomDuMois = (month: string) =>
   new Date(`${month}T12:00:00Z`).toLocaleDateString("fr-FR", { month: "long", year: "numeric", timeZone: "UTC" });
 
@@ -85,7 +85,7 @@ export default function SubscriptionManager() {
 
   const editionDe = (month: string): Edition =>
     drafts[month] ?? data.editions.find((e) => e.month === month)
-    ?? { month, faction: null, hero_id: null, board_id: null, card_back_id: null, published_at: null };
+    ?? { month, alliance: null, hero_id: null, board_id: null, card_back_id: null, published_at: null };
 
   const modifier = (month: string, patch: Partial<Edition>) =>
     setDrafts((d) => ({ ...d, [month]: { ...editionDe(month), ...patch } }));
@@ -136,7 +136,7 @@ export default function SubscriptionManager() {
         const complete = e.hero_id != null && e.board_id != null && e.card_back_id != null;
         const dues = data.stats.editionsDues[month] ?? 0;
         const options = (list: Candidate[], actuel: number | null) =>
-          list.filter((c) => c.id === actuel || (c.faction === e.faction && (!c.subscription_only || c.id === actuel)));
+          list.filter((c) => c.id === actuel || (c.alliance === e.alliance && (!c.subscription_only || c.id === actuel)));
         const urgent = !publiee && month === courant;
 
         return (
@@ -160,11 +160,11 @@ export default function SubscriptionManager() {
               <div>
                 <label style={S.label}>ALLIANCE</label>
                 <select
-                  style={S.select} disabled={publiee} value={e.faction ?? ""}
-                  onChange={(ev) => modifier(month, { faction: ev.target.value || null, hero_id: null, board_id: null, card_back_id: null })}
+                  style={S.select} disabled={publiee} value={e.alliance ?? ""}
+                  onChange={(ev) => modifier(month, { alliance: ev.target.value || null, hero_id: null, board_id: null, card_back_id: null })}
                 >
                   <option value="">—</option>
-                  {FACTION_NAMES.map((f) => <option key={f} value={f}>{getFactionDisplayName(f)}</option>)}
+                  {ALLIANCE_NAMES.map((f) => <option key={f} value={f}>{getAllianceDisplayName(f)}</option>)}
                 </select>
               </div>
               {([
@@ -175,7 +175,7 @@ export default function SubscriptionManager() {
                 <div key={key}>
                   <label style={S.label}>{label}</label>
                   <select
-                    style={S.select} disabled={publiee || !e.faction} value={e[key] ?? ""}
+                    style={S.select} disabled={publiee || !e.alliance} value={e[key] ?? ""}
                     onChange={(ev) => modifier(month, { [key]: ev.target.value ? Number(ev.target.value) : null })}
                   >
                     <option value="">—</option>
@@ -188,10 +188,10 @@ export default function SubscriptionManager() {
             {!publiee && (
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 12 }}>
                 <button
-                  style={{ ...S.btn, opacity: !modifiee || !e.faction || busy === month ? 0.5 : 1 }}
-                  disabled={!modifiee || !e.faction || busy === month}
+                  style={{ ...S.btn, opacity: !modifiee || !e.alliance || busy === month ? 0.5 : 1 }}
+                  disabled={!modifiee || !e.alliance || busy === month}
                   onClick={() => appeler(month, "PUT",
-                    { month, faction: e.faction, hero_id: e.hero_id, board_id: e.board_id, card_back_id: e.card_back_id },
+                    { month, alliance: e.alliance, hero_id: e.hero_id, board_id: e.board_id, card_back_id: e.card_back_id },
                     () => "Édition enregistrée, ses éléments sont réservés à l'abonnement.")}
                 >
                   Enregistrer

@@ -218,7 +218,7 @@ export function candidateActions(state: GameState, rand: Rand, variantes = 1): G
       if (cp.sacrifice) a.sacrificeInstanceIds = melange(me.board.map((c) => c.instanceId).filter((id) => !retraites.includes(id))).slice(0, cp.sacrifice);
       effets.forEach((e, i) => {
         if (e.mode === "spell_trigger" && (SELECTIONS_SORT as readonly string[]).includes(e.keywordId)) {
-          const choisie = pick(rand, selectionCardsForKeyword(e.keywordId as SelectionFamilyId, state, e.params?.amount ?? 0, { faction: hero.faction ?? null } as never));
+          const choisie = pick(rand, selectionCardsForKeyword(e.keywordId as SelectionFamilyId, state, e.params?.amount ?? 0, { alliance: hero.alliance ?? null } as never));
           if (choisie) a.selectionsEffets = { ...a.selectionsEffets, [i]: choisie.id };
         }
         if (e.mode === "spell_trigger" && ["divination", "presage", "creuser"].includes(e.keywordId)) {
@@ -257,7 +257,7 @@ export function coupsDeRessources(state: GameState, rand: Rand, variantes = 1): 
 
   const epargne = me.epargne ?? 0;
   if (epargne >= 1 && !mainPleine) {
-    const offre = getSelectionCards(state, epargne, { faction: me.hero.heroDefinition?.faction ?? null });
+    const offre = getSelectionCards(state, epargne, { alliance: me.hero.heroDefinition?.alliance ?? null });
     for (const c of plusieurs(rand, offre, variantes)) out.push({ type: "spend_epargne", selectionCardId: c.id });
   }
   if ((me.foi ?? 0) >= 1 && !mainPleine) {

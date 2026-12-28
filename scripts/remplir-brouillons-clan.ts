@@ -34,7 +34,7 @@ interface LignePlan {
   patch: Record<string, unknown>; composes: Capability[];
   mecaniques: string[]; ratio: number; origine: string;
 }
-interface Plan { clan: string; faction: string; seed: number; cree: string; avertissements: string[]; cartes: LignePlan[] }
+interface Plan { clan: string; alliance: string; seed: number; cree: string; avertissements: string[]; cartes: LignePlan[] }
 
 async function claude(system: string, user: string): Promise<Record<string, unknown>> {
   let derniere = "Erreur inconnue";
@@ -72,7 +72,7 @@ const fiche = (v: BrouillonVide) => ({
 async function planifier(clan: string, sortie: string, seed: number) {
   const r = await remplissageDuClan(admin, clan);
   if ("error" in r) throw new Error(r.error);
-  const plan: Plan = { clan, faction: r.faction, seed, cree: new Date().toISOString(), avertissements: [], cartes: [] };
+  const plan: Plan = { clan, alliance: r.alliance, seed, cree: new Date().toISOString(), avertissements: [], cartes: [] };
   for (const { brief, resume, vides } of r.lots) {
     console.log(`\n=== ${brief.title} — ${vides.length} brouillons vides (cartes dotées du clan : ${resume.dotees}, du type : ${resume.doteesDuType}, modèle du clan : ${resume.modeleCapacites ? "oui" : "non, profil de la forge"})`);
     const signatures = brief.modele?.signatures ?? [];

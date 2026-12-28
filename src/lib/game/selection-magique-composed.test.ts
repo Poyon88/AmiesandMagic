@@ -60,22 +60,22 @@ describe("Sélection magique — description", () => {
 
   it("reprend le filtre de pool dans le texte, sous le NOM de la faction", () => {
     // « Nains » est l'id, stable en code et en base ; le joueur lit « Les Armées
-    // des Montagnes ». Imprimer l'id faisait dire à une carte « de la faction
-    // Nains » juste au-dessus de son propre bandeau de faction.
-    const txt = describeComposedCap(cap({ pool: { faction: "Nains" } }));
+    // des Montagnes ». Imprimer l'id faisait dire à une carte « de l'alliance
+    // Nains » juste au-dessus de son propre bandeau d'alliance.
+    const txt = describeComposedCap(cap({ pool: { alliance: "Nains" } }));
     expect(txt).toContain("Les Armées des Montagnes");
-    expect(txt).not.toContain("faction Nains");
+    expect(txt).not.toContain("alliance Nains");
   });
 });
 
 describe("Sélection magique composée — résolution moteur", () => {
   const mkSpell = (name: string, mana: number): Card => mkCard({
     name, card_type: "spell", attack: null, health: null, mana_cost: mana,
-    rarity: "Commune", faction: "Nains", card_alignment: "neutre",
+    rarity: "Commune", alliance: "Nains", card_alignment: "neutre",
   });
   const mkCreature = (name: string, mana: number): Card => mkCard({
     name, card_type: "creature", attack: 2, health: 2, mana_cost: mana,
-    rarity: "Commune", faction: "Nains", card_alignment: "neutre",
+    rarity: "Commune", alliance: "Nains", card_alignment: "neutre",
   });
 
   function stateAvecPool(): GameState {
@@ -93,7 +93,7 @@ describe("Sélection magique composée — résolution moteur", () => {
     const s = stateAvecPool();
     const porteur = mkInstance(mkCard({
       name: "Grimoire", card_type: "spell", attack: null, health: null,
-      mana_cost: 2, faction: "Nains", card_alignment: "neutre",
+      mana_cost: 2, alliance: "Nains", card_alignment: "neutre",
       capabilities: [{
         uid: "cx_0", abilityId: "_composed", effectKind: "immediate",
         trigger: "spell_resolution",

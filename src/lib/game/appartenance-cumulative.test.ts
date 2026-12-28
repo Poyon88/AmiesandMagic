@@ -66,10 +66,10 @@ describe("Appartenance : les catégories se CUMULENT", () => {
 
   it("race + clan + faction : les trois doivent tomber juste", () => {
     const porteurs = porteursDEsquive(
-      brume({ race: ["Elfes"], clan: ["Les Sylvains"], faction: ["Elfes"] }),
+      brume({ race: ["Elfes"], clan: ["Les Sylvains"], alliance: ["Elfes"] }),
       [
-        mkInstance(mkCard({ name: "Complète", attack: 1, health: 1, race: "Elfes", clan: "Les Sylvains", faction: "Elfes" } as never)),
-        mkInstance(mkCard({ name: "Mauvaise faction", attack: 1, health: 1, race: "Elfes", clan: "Les Sylvains", faction: "Nains" } as never)),
+        mkInstance(mkCard({ name: "Complète", attack: 1, health: 1, race: "Elfes", clan: "Les Sylvains", alliance: "Elfes" } as never)),
+        mkInstance(mkCard({ name: "Mauvaise alliance", attack: 1, health: 1, race: "Elfes", clan: "Les Sylvains", alliance: "Nains" } as never)),
       ],
     );
     expect(porteurs).toEqual(new Set(["Complète"]));

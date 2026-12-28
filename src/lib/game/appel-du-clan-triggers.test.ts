@@ -11,7 +11,7 @@ import { mkCard, mkInstance, mkState } from "./test-harness";
 const CLAN = "Cohortes Sanglantes";
 
 function creature(name: string, extra: Partial<Card> = {}): Card {
-  return mkCard({ name, faction: "Orcs", clan: CLAN, attack: 3, health: 4, mana_cost: 0, ...extra });
+  return mkCard({ name, alliance: "Orcs", clan: CLAN, attack: 3, health: 4, mana_cost: 0, ...extra });
 }
 
 /** Un renfort de même clan (coût 2) posé au sommet du deck du joueur 0. */
@@ -49,7 +49,7 @@ describe("Appel de la faction X — modes non-play (multi-mode curé)", () => {
 
   it("se déclenche À LA MORT (mode death)", () => {
     const s = mkState();
-    const attacker = mkInstance(creature("Bourreau", { faction: "Humains", clan: "Autre Clan", attack: 5, health: 5 }));
+    const attacker = mkInstance(creature("Bourreau", { alliance: "Humains", clan: "Autre Clan", attack: 5, health: 5 }));
     s.players[0].board.push(attacker);
 
     // Défenseur de P1 qui meurt au combat → Appel de la faction à la mort.

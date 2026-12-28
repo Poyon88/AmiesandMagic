@@ -11,10 +11,10 @@ import { NextResponse, type NextRequest } from "next/server";
 // pour exactement le public qu'elle vise, et le lien rebondissait en boucle.
 //
 // Toute nouvelle page publique (mentions légales, CGU…) doit être ajoutée ici.
-// `/factions` prolonge `/landing` : on y arrive en cliquant une faction de la
+// `/alliances` prolonge `/landing` : on y arrive en cliquant une alliance de la
 // vitrine. L'oublier ici renverrait vers /login au premier clic — précisément
 // le rebond décrit plus haut.
-const PUBLIC_PATH_PREFIXES = ["/login", "/auth", "/api", "/landing", "/legal", "/news", "/factions"];
+const PUBLIC_PATH_PREFIXES = ["/login", "/auth", "/api", "/landing", "/legal", "/news", "/alliances"];
 
 function isPublicPath(pathname: string): boolean {
   return PUBLIC_PATH_PREFIXES.some(

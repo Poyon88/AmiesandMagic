@@ -1,6 +1,6 @@
 // CHAÎNE SQL des paiements, telle qu'elle est appliquée en production — une
 // seule liste, partagée par tous les bancs d'essai PGlite qui touchent aux
-// paiements (webhook Stripe, tickets de tournoi, boutique de factions).
+// paiements (webhook Stripe, tickets de tournoi, boutique d'alliances).
 //
 // Pourquoi une liste unique : `apply_checkout_completed` et
 // `apply_charge_refunded` sont définies par la migration Stripe, puis
@@ -14,11 +14,12 @@
 //   2026-08-16  supabase-migration-tournament-tickets.sql   (09:44)
 //   2026-08-16  supabase-migration-faction-shop.sql         (18:20)
 //   2026-12-06  supabase-migration-abonnement.sql
+//   2026-12-28  supabase-migration-renommage-alliance.sql
 //
 // Volontairement HORS de la chaîne — ces fichiers retouchent les mêmes objets
 // sans en changer le comportement, et ne se chargent pas hors Supabase :
 //   - supabase-migration-faction-shop-durcissement.sql : rattrapage déjà
-//     intégré à faction-shop.sql ; REVOKE sur des rôles absents de PGlite.
+//     intégré à alliance-shop.sql ; REVOKE sur des rôles absents de PGlite.
 //   - supabase-migration-or-divise-par-10.sql : données seules (tarifs de la
 //     boutique, pas d'enchère) ; réclame `auction_settings`.
 //   - supabase-migration-security-advisors-2026-10-b.sql : `SET search_path`
@@ -35,10 +36,13 @@ export const PAYMENTS_SQL_CHAIN = [
   "supabase-migration-tournament-tickets.sql",
   "supabase-migration-faction-shop.sql",
   "supabase-migration-abonnement.sql",
+  // Renommage faction → alliance (colonnes, tables, fonctions). En dernier :
+  // les migrations ci-dessus créent le schéma sous ses anciens noms.
+  "supabase-migration-renommage-alliance.sql",
 ] as const;
 
 // Objets Supabase attendus par les migrations mais définis ailleurs. `profiles`
-// est réclamée par la boutique de factions (déclencheur de faction de départ).
+// est réclamée par la boutique d'alliances (déclencheur d'alliance de départ).
 export const PAYMENTS_SQL_PREAMBLE = `
   CREATE SCHEMA IF NOT EXISTS auth;
   CREATE TABLE auth.users (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), email text);

@@ -177,9 +177,9 @@ function getSpellKeywordDescBase(
     // resolveMarkers y remplace « X » par ce défaut dès qu'on ne lui dit rien —
     // une « Remontée 2 » décrivait « Renvoie 1 unité(s) ».
     ...(KEYWORD_DEFAULT_X[kw.id] != null && kw.amount != null ? { x: kw.amount } : {}),
-    // `costs`/`faction` : Invocations multiples compose sa phrase à partir de la
+    // `costs`/`alliance` : Invocations multiples compose sa phrase à partir de la
     // liste saisie — sans eux, la version SORT affichait le repli générique.
-    instance: { race: kw.race, clan: kw.clan, costs: kw.costs, faction: kw.faction, minX: kw.minX, grantAbilityId: kw.grantAbilityId, grantX: kw.grantX, grantY: kw.grantY, grantMode: kw.grantMode },
+    instance: { race: kw.race, clan: kw.clan, costs: kw.costs, alliance: kw.alliance, minX: kw.minX, grantAbilityId: kw.grantAbilityId, grantX: kw.grantX, grantY: kw.grantY, grantMode: kw.grantMode },
   }, t);
 
   // Replace X/Y from params

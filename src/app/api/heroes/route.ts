@@ -4,9 +4,9 @@ import type { CoutsPouvoir } from "@/lib/game/types";
 import { createServerClient } from '@supabase/ssr';
 import { createClient } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
-import { FACTIONS } from '@/lib/card-engine/constants';
+import { ALLIANCES } from '@/lib/card-engine/constants';
 import { ABILITIES } from '@/lib/game/abilities';
-import { validateFactionClan } from '@/lib/validation/faction-clan';
+import { validateAllianceClan } from '@/lib/validation/alliance-clan';
 import { requireAdmin } from '@/lib/admin/requireAdmin';
 import { HERO_HP_MAX, HERO_HP_MIN, pvDeDepartValides } from '@/lib/game/hero-hp';
 import { MAX_EFFETS_POUVOIR } from '@/lib/game/hero-power';
@@ -172,22 +172,22 @@ function getAdminClient() {
 }
 
 // Legacy simplified race IDs from the original 9-race hero system. Still
-// accepted so existing rows survive, and so heroes that don't pick a faction
+// accepted so existing rows survive, and so heroes that don't pick a alliance
 // can still default to one of these.
 const LEGACY_SIMPLIFIED_RACES = new Set([
   'elves', 'dwarves', 'halflings', 'humans', 'beastmen',
   'giants', 'dark_elves', 'orcs_goblins', 'undead',
 ]);
 
-// Set of every race string that exists anywhere in FACTIONS[*].races. The
-// HeroManager UI cascades faction → race using these values, so any race the
+// Set of every race string that exists anywhere in ALLIANCES[*].races. The
+// HeroManager UI cascades alliance → race using these values, so any race the
 // user can pick from the dropdown lives in this set.
-const FACTION_GRANULAR_RACES = new Set(
-  Object.values(FACTIONS).flatMap((f) => f.races),
+const ALLIANCE_GRANULAR_RACES = new Set(
+  Object.values(ALLIANCES).flatMap((f) => f.races),
 );
 
 function isAllowedRace(race: string): boolean {
-  return LEGACY_SIMPLIFIED_RACES.has(race) || FACTION_GRANULAR_RACES.has(race);
+  return LEGACY_SIMPLIFIED_RACES.has(race) || ALLIANCE_GRANULAR_RACES.has(race);
 }
 
 const ALLOWED_RARITIES = new Set(['Commune', 'Peu Commune', 'Rare', 'Épique', 'Légendaire']);
@@ -234,7 +234,7 @@ export async function POST(request: Request) {
   try {
     const body = await request.json();
     const {
-      name, race, faction, clan,
+      name, race, alliance, clan,
       power_name, power_cost, power_effect, power_description,
       power_usage_limit, starting_hp, power_extra_costs,
       glbBase64, glbMimeType, glbUrl,
@@ -253,7 +253,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Race invalide' }, { status: 400 });
     }
 
-    const fc = validateFactionClan(faction, clan);
+    const fc = validateAllianceClan(alliance, clan);
     if (!fc.ok) return NextResponse.json({ error: fc.error }, { status: 400 });
 
     const peVal = validatePowerEffects(power_effect);
@@ -310,7 +310,7 @@ export async function POST(request: Request) {
     const insert: Record<string, unknown> = {
       name: name.trim(),
       race,
-      faction: fc.faction,
+      alliance: fc.alliance,
       clan: fc.clan,
       glb_url: finalGlbUrl,
       thumbnail_url: finalThumbnailUrl,
@@ -343,13 +343,13 @@ export async function POST(request: Request) {
       insert.subscription_only = true;
     }
 
-    // Trois niveaux de « défaut », indépendants : race, clan, faction. Chacun a
+    // Trois niveaux de « défaut », indépendants : race, clan, alliance. Chacun a
     // son index partiel d'unicité — on libère donc le titulaire précédent avant
     // de poser le drapeau, sinon l'insertion est rejetée par la base.
     for (const [champ, colonne, valeur] of [
       ['is_default', 'race', race],
       ['is_default_clan', 'clan', clan],
-      ['is_default_faction', 'faction', faction],
+      ['is_default_alliance', 'alliance', alliance],
     ] as const) {
       if (body[champ] !== true || !valeur) continue;
       await supabase.from('heroes').update({ [champ]: false })
@@ -394,7 +394,7 @@ export async function PUT(request: Request) {
   try {
     const body = await request.json();
     const {
-      id, name, faction, clan,
+      id, name, alliance, clan,
       power_name, power_cost, power_effect, power_description,
       power_usage_limit, starting_hp, power_extra_costs,
       glbBase64, glbMimeType, glbUrl,
@@ -412,10 +412,10 @@ export async function PUT(request: Request) {
 
     const updates: Record<string, unknown> = {};
     if (typeof name === 'string') updates.name = name;
-    if (faction !== undefined || clan !== undefined) {
-      const fc = validateFactionClan(faction, clan);
+    if (alliance !== undefined || clan !== undefined) {
+      const fc = validateAllianceClan(alliance, clan);
       if (!fc.ok) return NextResponse.json({ error: fc.error }, { status: 400 });
-      if (faction !== undefined) updates.faction = fc.faction;
+      if (alliance !== undefined) updates.alliance = fc.alliance;
       if (clan !== undefined) updates.clan = fc.clan;
     }
     if (typeof power_name === 'string') updates.power_name = power_name;
@@ -473,16 +473,16 @@ export async function PUT(request: Request) {
 
     // Même règle qu'à la création, pour les trois niveaux. On relit la ligne
     // plutôt que de faire confiance au corps de la requête : le clan ou la
-    // faction d'un héros peuvent ne pas y figurer.
-    const veutUnDefaut = ([ 'is_default', 'is_default_clan', 'is_default_faction' ] as const)
+    // alliance d'un héros peuvent ne pas y figurer.
+    const veutUnDefaut = ([ 'is_default', 'is_default_clan', 'is_default_alliance' ] as const)
       .some((champ) => typeof body[champ] === 'boolean');
     if (veutUnDefaut) {
       const { data: row } = await supabase
-        .from('heroes').select('race, clan, faction').eq('id', id).single();
+        .from('heroes').select('race, clan, alliance').eq('id', id).single();
       for (const [champ, colonne] of [
         ['is_default', 'race'],
         ['is_default_clan', 'clan'],
-        ['is_default_faction', 'faction'],
+        ['is_default_alliance', 'alliance'],
       ] as const) {
         if (body[champ] === true) {
           const valeur = (row as Record<string, string | null> | null)?.[colonne];
@@ -500,8 +500,8 @@ export async function PUT(request: Request) {
     // Héros du mois : une chaîne rattache le héros à l'édition de ce mois,
     // `null` l'en retire. Absent du corps : on n'y touche pas.
     const moisEdition = body.subscription_month as unknown;
-    // Sa faction est celle de l'édition : elle ne change plus tant qu'il y est.
-    if (updates.faction !== undefined && moisEdition === undefined && await dansUneEdition(supabase, 'hero_id', id)) {
+    // Son alliance est celle de l'édition : elle ne change plus tant qu'il y est.
+    if (updates.alliance !== undefined && moisEdition === undefined && await dansUneEdition(supabase, 'hero_id', id)) {
       return NextResponse.json(
         { error: "Ce héros appartient à une édition d'abonnement : retirez-le de l'édition avant de changer son alliance." },
         { status: 409 },

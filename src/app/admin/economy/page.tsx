@@ -2,7 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import { requireAdminPage } from "@/lib/admin/requireAdminPage";
 import EconomyManager from "@/components/admin/EconomyManager";
-import FactionShopSettings from "@/components/admin/FactionShopSettings";
+import AllianceShopSettings from "@/components/admin/AllianceShopSettings";
 
 export const metadata = { title: "Économie — Admin | Armies of Legends" };
 
@@ -24,11 +24,11 @@ export default async function EconomyPage() {
 
   return (
     <div style={{ height: "100%", overflow: "auto", background: "#f5f5f5" }}>
-      {/* Les tarifs de la boutique de factions vivent ici plutôt que dans un
+      {/* Les tarifs de la boutique d'alliances vivent ici plutôt que dans un
           onglet à eux : ce sont deux nombres, et c'est l'écran où l'on regarde
           déjà l'or circuler. */}
       <div style={{ padding: 16, paddingBottom: 0 }}>
-        <FactionShopSettings />
+        <AllianceShopSettings />
       </div>
       <EconomyManager profiles={profiles ?? []} />
     </div>

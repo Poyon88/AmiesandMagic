@@ -38,12 +38,12 @@ describe("describeKeyword — valeurs concrètes", () => {
   });
 
   it("nomme la faction", () => {
-    expect(describeKeyword("commandement", { card: card({ faction: "Humains" }) }))
+    expect(describeKeyword("commandement", { card: card({ alliance: "Humains" }) }))
       .toBe("+1/+1 à vos alliés des Royaumes Libres.");
   });
 
   it("nomme l'alignement effectif", () => {
-    const d = describeKeyword("selection", { card: card({ faction: "Elfes" }), x: 2 });
+    const d = describeKeyword("selection", { card: card({ alliance: "Elfes" }), x: 2 });
     expect(d).toContain("d'alignement");
     expect(d).not.toContain("{alignment}");
   });
@@ -140,7 +140,7 @@ describe("contrat des descriptions", () => {
 
   it("aucune description ne dépasse 120 caractères une fois substituée", () => {
     const ctx = {
-      card: card({ race: "Guerriers du Chaos", clan: "Les Gardiens de la Montagne", faction: "Humains" }),
+      card: card({ race: "Guerriers du Chaos", clan: "Les Gardiens de la Montagne", alliance: "Humains" }),
       x: 3,
     };
     const long = Object.keys(KEYWORD_DESC_BY_ID)
@@ -154,7 +154,7 @@ describe("contrat des descriptions", () => {
   // marqueurs — la carte sort affichait « {alignment} » brut au joueur.
   it("le chemin SORT résout aussi les marqueurs", () => {
     const card = {
-      faction: "Elfes", race: "Démons", clan: "Les Sylvains",
+      alliance: "Elfes", race: "Démons", clan: "Les Sylvains",
     } as unknown as Card;
     const leaked: string[] = [];
     for (const id of Object.keys(SPELL_KEYWORDS)) {
@@ -165,7 +165,7 @@ describe("contrat des descriptions", () => {
   });
 
   it("sort — Sélection nomme l'alignement au lieu du marqueur", () => {
-    const card = { faction: "Morts-Vivants" } as unknown as Card;
+    const card = { alliance: "Morts-Vivants" } as unknown as Card;
     const out = getSpellKeywordDesc({ id: "selection", amount: 3 } as never, card, []);
     expect(out).toContain("d'alignement");
     expect(out).not.toContain("{alignment}");

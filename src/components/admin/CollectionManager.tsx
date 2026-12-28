@@ -15,7 +15,7 @@ interface CardRow {
   name: string;
   mana_cost: number;
   rarity: string | null;
-  faction: string | null;
+  alliance: string | null;
   race: string | null;
   card_type: string;
   set_id: number | null;

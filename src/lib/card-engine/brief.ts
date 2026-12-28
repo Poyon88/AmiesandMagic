@@ -7,7 +7,7 @@
 // « vol », « impact ») : le même id vaut pour une Unité (libellé de forge) et
 // pour une Action (capacité de sort).
 import { ABILITIES } from "@/lib/game/abilities";
-import { FACTIONS, getAllClanNames, getAllRaces, RARITIES } from "./constants";
+import { ALLIANCES, getAllClanNames, getAllRaces, RARITIES } from "./constants";
 
 export const BRIEF_MAX_CARDS = 100;
 
@@ -71,8 +71,8 @@ export function signatureMecanique(type: BriefType, mana: number, ids: readonly 
 export interface CardBrief {
   title: string;
   count: number;
-  faction: string;
-  /** Races retenues ; vide = celles de la faction. */
+  alliance: string;
+  /** Races retenues ; vide = celles de l'alliance. */
   races: string[];
   /** Clans retenus ; vide = au hasard parmi ceux de la race. */
   clans: string[];
@@ -169,7 +169,7 @@ function sanitizeModele(brut: unknown): BriefModele | null {
 
 export function emptyBrief(): CardBrief {
   return {
-    title: "", count: 10, faction: "", races: [], clans: [], types: {}, rarities: {}, manaCurve: {},
+    title: "", count: 10, alliance: "", races: [], clans: [], types: {}, rarities: {}, manaCurve: {},
     edition: { kind: "none" }, abilities: [], triggers: [], additionalCosts: [], gender: { M: 50, F: 50, O: 0 },
     constraints: {}, notes: "",
   };
@@ -183,13 +183,13 @@ export function sanitizeBrief(brut: unknown): SanitizeResult {
   out.count = clamp(Math.round(num(b.count, 10)), 1, BRIEF_MAX_CARDS);
   if (num(b.count, 0) > BRIEF_MAX_CARDS) w.push(`Lot plafonné à ${BRIEF_MAX_CARDS} cartes.`);
 
-  if (typeof b.faction === "string" && FACTIONS[b.faction]) out.faction = b.faction;
-  else if (b.faction) w.push(`Faction inconnue : ${String(b.faction)}`);
+  if (typeof b.alliance === "string" && ALLIANCES[b.alliance]) out.alliance = b.alliance;
+  else if (b.alliance) w.push(`Alliance inconnue : ${String(b.alliance)}`);
 
   const races = new Set(getAllRaces());
   out.races = arr(b.races).filter((r): r is string => typeof r === "string").filter((r) => races.has(r) || (w.push(`Race inconnue ignorée : ${r}`), false));
-  const clans = new Set(Object.keys(FACTIONS).flatMap((f) => getAllClanNames(f)));
-  out.clans = arr(b.clans).filter((c): c is string => typeof c === "string").filter((c) => clans.has(c) || (w.push(`Clan inconnu ignoré : ${c}`), false));
+  const clans = new Set(Object.keys(ALLIANCES).flatMap((f) => getAllClanNames(f)));
+  out.clans = arr(b.clans).filter((c): c is string => typeof c === "string").filter((c) => clans.has(c) || (w.push(`Faction inconnue ignorée : ${c}`), false));
 
   out.types = parts(b.types, ["Unité", "Action"], "Type", w);
   out.rarities = parts(b.rarities, RARITIES.map((r) => r.id), "Rareté", w);
@@ -262,6 +262,6 @@ export function sanitizeBrief(brut: unknown): SanitizeResult {
 /** Ce qui manque encore pour lancer le lot. */
 export function briefManquants(b: CardBrief): string[] {
   const m: string[] = [];
-  if (!b.faction) m.push("faction");
+  if (!b.alliance) m.push("alliance");
   return m;
 }

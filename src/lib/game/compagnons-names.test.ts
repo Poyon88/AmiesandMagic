@@ -97,7 +97,7 @@ describe("Le résolveur par id", () => {
   const SRC = lire("src/components/cards/useLinkedCards.ts");
 
   it("privilégie les pools du match — gratuit en partie", () => {
-    expect(SRC).toContain("factionCardPool");
+    expect(SRC).toContain("allianceCardPool");
     expect(SRC).toContain("allSpellsPool");
   });
 
