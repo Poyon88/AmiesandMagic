@@ -1,7 +1,7 @@
 // GÉNÉRATEUR PILOTÉ PAR BRIEF (Création assistée) — fonctions PURES.
 //
 //   planBatch(brief, rng)  → la répartition du lot, carte par carte : type,
-//                            rareté, mana, race/clan, genre, capacités,
+//                            rareté, mana, race/faction, genre, capacités,
 //                            déclencheurs, coût additionnel. Quotas EXACTS
 //                            (méthode du plus fort reste), pas un tirage libre.
 //   equilibrer(plan)       → ATK/DEF et X ajustés pour que la carte tombe sur
@@ -15,7 +15,7 @@ import { deriveCapabilities } from "@/lib/game/capability-adapter";
 import { buildKeywordInstances, FORGE_TO_GAME_KEYWORD } from "@/lib/card-forge/keyword-instances";
 import {
   CURATED_KEYWORD_MODES, ALLIANCES, KEYWORDS, MANA_WEIGHTS, MANA_WEIGHTS_BY_RARITY,
-  RACES_ACTIONS_SEULEMENT, deriveRaceForClan, getClanNamesForRace, getAllianceForRace, getRacesForClan,
+  RACES_ACTIONS_SEULEMENT, deriveRaceForFaction, getFactionNamesForRace, getAllianceForRace, getRacesForFaction,
 } from "./constants";
 import { getAvailableKeywords, getStatWeights, POIDS_HORS_PROFIL, resserrerProfil } from "./generator";
 import { regleRace } from "./race-abilities";
@@ -143,7 +143,7 @@ export interface PlannedCard {
   mana: number;
   alliance: string;
   race: string | null;
-  clan: string | null;
+  faction: string | null;
   gender: CardGender;
   /** Capacités, par id de registre, dans l'ordre de pose. */
   abilities: string[];
@@ -196,7 +196,7 @@ export function pickTrigger(label: string, brief: CardBrief, rng: Rng): KeywordM
   const options: BriefTrigger[] = ["entry", ...(Object.keys(TRIGGER_TO_MODE) as BriefTrigger[])
     .filter((t) => t !== "entry" && autorises.has(TRIGGER_TO_MODE[t] as never))];
   const poids = (t: BriefTrigger) => {
-    // Modèle d'un clan : ses proportions, telles quelles (absent = jamais).
+    // Modèle d'une faction : ses proportions, telles quelles (absent = jamais).
     if (exact) return exact[t] ?? 0;
     const cite = brief.triggers.find((x) => x.trigger === t);
     if (cite) return TRIGGER_FREQ_WEIGHT[cite.freq];
@@ -248,16 +248,16 @@ export function planBatch(brief: CardBrief, rng: Rng): BatchPlan {
       race = racesUnites.length ? racesUnites[Math.floor(rng() * racesUnites.length)] : null;
       if (!race) unitesSansRace++;
     }
-    let clan: string | null = null;
-    // Clan : parmi ceux du brief compatibles avec la race, sinon au hasard parmi ceux de la race.
-    const clansRace = race ? getClanNamesForRace(brief.alliance, race) : [];
-    const voulus = brief.clans.length ? brief.clans.filter((c) => clansRace.includes(c) || getRacesForClan(c).includes(race ?? "")) : [];
-    if (voulus.length) clan = voulus[Math.floor(rng() * voulus.length)];
-    else if (brief.clans.length && !race) clan = brief.clans[Math.floor(rng() * brief.clans.length)];
-    else if (!brief.clans.length && clansRace.length) clan = clansRace[Math.floor(rng() * clansRace.length)];
-    race = deriveRaceForClan(brief.alliance, clan, mana) ?? race;
+    let faction: string | null = null;
+    // Faction : parmi ceux du brief compatibles avec la race, sinon au hasard parmi ceux de la race.
+    const factionsRace = race ? getFactionNamesForRace(brief.alliance, race) : [];
+    const voulus = brief.factions.length ? brief.factions.filter((c) => factionsRace.includes(c) || getRacesForFaction(c).includes(race ?? "")) : [];
+    if (voulus.length) faction = voulus[Math.floor(rng() * voulus.length)];
+    else if (brief.factions.length && !race) faction = brief.factions[Math.floor(rng() * brief.factions.length)];
+    else if (!brief.factions.length && factionsRace.length) faction = factionsRace[Math.floor(rng() * factionsRace.length)];
+    race = deriveRaceForFaction(brief.alliance, faction, mana) ?? race;
     cards.push({
-      index: i, type, rarity, mana, alliance: brief.alliance, race, clan,
+      index: i, type, rarity, mana, alliance: brief.alliance, race, faction,
       gender: type === "Unité" ? GENRE[genres[iGenre++] ?? "O"] : "neutre", abilities: [], locked: [], modes: {}, cost: null, composes: [],
     });
   }
@@ -269,13 +269,13 @@ export function planBatch(brief: CardBrief, rng: Rng): BatchPlan {
     cards.forEach((c, i) => {
       const e = emplacements[i];
       if (!e) return;
-      Object.assign(c, { type: e.type, mana: e.mana, race: e.race, clan: brief.clans[0] ?? c.clan });
+      Object.assign(c, { type: e.type, mana: e.mana, race: e.race, faction: brief.factions[0] ?? c.faction });
       if (e.type !== "Unité") c.gender = "neutre";
     });
   }
 
-  // Modèle d'un clan : la répartition de SES races (quota exact, par type),
-  // la race la plus rare servie d'abord, aux coûts où le clan la joue.
+  // Modèle d'une faction : la répartition de SES races (quota exact, par type),
+  // la race la plus rare servie d'abord, aux coûts où la faction la joue.
   const racesModele = emplacements ? undefined : brief.modele?.races;
   if (racesModele) {
     const proche = (r: string, mana: number) => [0, 1, 2].reduce((s, d) =>
@@ -288,15 +288,15 @@ export function planBatch(brief: CardBrief, rng: Rng): BatchPlan {
         for (let k = 0; k < nb && libres.length; k++) {
           const c = pickWeighted(libres, (x) => proche(race, x.mana) + 0.05, rng)!;
           c.race = race;
-          if (brief.clans.length === 1) c.clan = brief.clans[0];
+          if (brief.factions.length === 1) c.faction = brief.factions[0];
           libres = libres.filter((x) => x !== c);
         }
       }
     }
   }
 
-  // Modèle d'un clan : genre réparti PAR RACE (une race de bêtes reste neutre,
-  // un clan de guerrières reste féminin), quota exact dans chaque race.
+  // Modèle d'une faction : genre réparti PAR RACE (une race de bêtes reste neutre,
+  // une faction de guerrières reste féminin), quota exact dans chaque race.
   for (const [race, parts] of Object.entries(brief.modele?.genres ?? {})) {
     const groupe = cards.filter((c) => c.type === "Unité" && c.race === race);
     const tires = expand(largestRemainder<"M" | "F" | "O">(parts, groupe.length), rng);
@@ -310,7 +310,7 @@ export function planBatch(brief: CardBrief, rng: Rng): BatchPlan {
   const slots = cards.map((c) => nombreCapacites(c.type, c.rarity, brief.constraints.maxAbilitiesPerCard, rng));
   for (const c of cards) {
     if (c.type !== "Unité") continue;
-    for (const l of regleRace(c.race, c.clan).obligatoires) {
+    for (const l of regleRace(c.race, c.faction).obligatoires) {
       const id = idDeLabel(l);
       if (id && !c.abilities.includes(id)) { c.abilities.push(id); c.locked.push(id); }
     }
@@ -323,7 +323,7 @@ export function planBatch(brief: CardBrief, rng: Rng): BatchPlan {
   const resteP = Math.max(0, 100 - brief.abilities.reduce((s, a) => s + a.pct, 0));
   const quotasBruts = largestRemainder<string>({ ...pcts, ...(resteP > 0 ? { __hasard: resteP } : {}) }, totalSlots);
   const quotas: BatchPlan["quotas"] = [];
-  const compatibles = (id: string) => cards.filter((c, i) => capaciteCompatible(id, c.type) && !regleRace(c.race, c.clan).interdits.includes(labelUnite(id) ?? "") && !c.abilities.includes(id) && libre(i) > 0);
+  const compatibles = (id: string) => cards.filter((c, i) => capaciteCompatible(id, c.type) && !regleRace(c.race, c.faction).interdits.includes(labelUnite(id) ?? "") && !c.abilities.includes(id) && libre(i) > 0);
   // Les capacités les plus difficiles à placer d'abord.
   const ordre = brief.abilities.map((a) => a.id).sort((a, b) => compatibles(a).length - compatibles(b).length);
   for (const id of ordre) {
@@ -391,7 +391,7 @@ export function planBatch(brief: CardBrief, rng: Rng): BatchPlan {
   // Effets composés, tirés EN DERNIER : les tirages précédents (et donc les
   // lots déjà planifiés sous une seed) restent identiques. L'effet prend la
   // place d'une capacité de complément quand il y en a une à céder.
-  // Modèle d'un clan : la part de SES cartes à effet composé (nombre exact),
+  // Modèle d'une faction : la part de SES cartes à effet composé (nombre exact),
   // d'abord sur les cartes qui ont un complément à céder, et ses contenus.
   const modeleCompose = brief.modele?.composed;
   const elues = modeleCompose
@@ -431,7 +431,7 @@ export function planBatch(brief: CardBrief, rng: Rng): BatchPlan {
   for (const c of shuffle(cards, rng)) {
     if (manque <= 0) break;
     if (aChoix(c)) continue;
-    const interdits = regleRace(c.race, c.clan).interdits;
+    const interdits = regleRace(c.race, c.faction).interdits;
     const options = [...CAPACITES_A_CHOIX].filter((id) => capaciteCompatible(id, c.type) && !exclues.has(id)
       && !interdits.includes(labelUnite(id) ?? "") && !ALLIANCES[c.alliance]?.forbiddenKeywords.includes(ABILITIES[id]?.creature?.label ?? ABILITIES[id]?.label ?? ""));
     // Affinité de race + socle commun : les capacités typiques passent devant
@@ -453,8 +453,8 @@ export function planBatch(brief: CardBrief, rng: Rng): BatchPlan {
   }
   if (manque > 0) warnings.push(`Cartes à choix : ${manque} manquante(s) sur ${Math.round(n * PART_A_CHOIX)} (pas assez de capacités compatibles).`);
 
-  // Anti-doublon (modèle d'un clan) : jamais deux cartes de même type, de même
-  // coût et de mêmes capacités — ni dans le lot, ni face au clan. On retire
+  // Anti-doublon (modèle d'une faction) : jamais deux cartes de même type, de même
+  // coût et de mêmes capacités — ni dans le lot, ni face à la faction. On retire
   // d'abord un complément ; si tout est verrouillé (quota), la carte échange
   // ses capacités avec une carte d'un autre coût ; en dernier recours elle
   // reçoit une capacité de plus.
@@ -478,7 +478,7 @@ export function planBatch(brief: CardBrief, rng: Rng): BatchPlan {
     };
     const sig = (c: PlannedCard, mana = c.mana) => finale(c, mana).sig;
     const permis = (c: PlannedCard, ids: readonly string[]) => {
-      const interdits = regleRace(c.race, c.clan).interdits;
+      const interdits = regleRace(c.race, c.faction).interdits;
       return ids.every((id) => !interdits.includes(labelUnite(id) ?? ""));
     };
     const poserModes = (c: PlannedCard) => {
@@ -494,7 +494,7 @@ export function planBatch(brief: CardBrief, rng: Rng): BatchPlan {
     // son budget même aux plus petites valeurs (fréquent à 1 mana) en change.
     const plafond = (c: PlannedCard) => (c.mana <= 1 ? 1.25 : 1.12);
     const ratio = (c: PlannedCard) => finale(c).ratio;
-    const obligatoires = (c: PlannedCard) => new Set(regleRace(c.race, c.clan).obligatoires.map((l) => idDeLabel(l)));
+    const obligatoires = (c: PlannedCard) => new Set(regleRace(c.race, c.faction).obligatoires.map((l) => idDeLabel(l)));
     const retirer = (c: PlannedCard, id: string) => {
       const l = labelUnite(id);
       if (l) delete c.modes[l];
@@ -597,7 +597,7 @@ const CONTENUS_A_CHOIX: ReadonlySet<string> = new Set(["selection", "selection_m
  *  en jeu, une capacité d'entrée en jeu (Domination…) ne partirait jamais. */
 function donnables(c: PlannedCard, exclues: Set<string>): string[] {
   if (!c.alliance || !ALLIANCES[c.alliance]) return [];
-  return getAvailableKeywords(c.alliance, c.rarity, c.race ?? undefined, c.clan ?? undefined)
+  return getAvailableKeywords(c.alliance, c.rarity, c.race ?? undefined, c.faction ?? undefined)
     .filter((k) => k.profiled && AUTOMATIC_ABILITY_IDS.has(FORGE_TO_GAME_KEYWORD[k.id] ?? ""))
     .map((k) => idDeLabel(k.id))
     .filter((id): id is string => !!id && !!labelUnite(id) && !exclues.has(id));
@@ -646,9 +646,9 @@ export function poidsAction(c: Pick<PlannedCard, "alliance" | "race">, label: st
 
 /** Capacités de complément possibles pour cette carte, avec leur poids de tirage. */
 function complementsPossibles(c: PlannedCard, exclues: Set<string>): { id: string; w: number }[] {
-  const interdits = new Set(regleRace(c.race, c.clan).interdits);
+  const interdits = new Set(regleRace(c.race, c.faction).interdits);
   if (c.type === "Unité") {
-    return getAvailableKeywords(c.alliance, c.rarity, c.race ?? undefined, c.clan ?? undefined)
+    return getAvailableKeywords(c.alliance, c.rarity, c.race ?? undefined, c.faction ?? undefined)
       .map((k) => ({ id: idDeLabel(k.id), label: k.id, weight: k.weight }))
       .filter((k): k is { id: string; label: string; weight: number } => !!k.id && labelUnite(k.id) === k.label)
       .filter((k) => !exclues.has(k.id) && !interdits.has(k.label) && !c.abilities.includes(k.id))
@@ -688,12 +688,12 @@ export function echangeables(c: PlannedCard): string[] {
   });
 }
 
-/** Remplaçantes possibles : profil race/clan, tirables, absentes de la carte,
+/** Remplaçantes possibles : profil race/faction, tirables, absentes de la carte,
  *  de coût proche (±1) d'une capacité échangeable ; les 6 plus typiques. */
 export function candidatsEchange(c: PlannedCard, exclues: readonly string[] = []): { id: string; label: string; cout: number }[] {
   const couts = echangeables(c).map((id) => KEYWORDS[labelUnite(id)!]?.cost ?? 0);
   if (!couts.length) return [];
-  return getAvailableKeywords(c.alliance, c.rarity, c.race ?? undefined, c.clan ?? undefined)
+  return getAvailableKeywords(c.alliance, c.rarity, c.race ?? undefined, c.faction ?? undefined)
     .filter((k) => k.profiled)
     .map((k) => ({ id: idDeLabel(k.id), label: k.id, cout: k.cost, poids: k.weight }))
     .filter((k): k is { id: string; label: string; cout: number; poids: number } => !!k.id && labelUnite(k.id) === k.label)
@@ -716,12 +716,12 @@ export function appliquerEchange(c: PlannedCard, e: Pick<EchangeCapacite, "de" |
 }
 
 /** Affinité d'une carte pour une capacité : son poids de tirage selon le
- *  profil clan > race > alliance (0 si la capacité ne lui est pas tirable). */
+ *  profil faction > race > alliance (0 si la capacité ne lui est pas tirable). */
 export function affinite(c: PlannedCard, id: string): number {
   if (c.type === "Unité") {
     const label = labelUnite(id);
     if (!label) return 0;
-    const k = getAvailableKeywords(c.alliance, c.rarity, c.race ?? undefined, c.clan ?? undefined).find((k) => k.id === label);
+    const k = getAvailableKeywords(c.alliance, c.rarity, c.race ?? undefined, c.faction ?? undefined).find((k) => k.id === label);
     // Poids BRUT (non resserré) : comparable à celui d'une Action.
     return !k ? 0 : k.profiled ? k.weight : POIDS_HORS_PROFIL;
   }
@@ -834,7 +834,7 @@ export function bornesEquilibrage(brief: CardBrief, c: PlannedCard): { minMana?:
 function candidatsRetouche(c: PlannedCard, n = 10): string[] {
   if (c.type === "Unité") {
     if (!ALLIANCES[c.alliance]) return [];
-    return getAvailableKeywords(c.alliance, c.rarity, c.race ?? undefined, c.clan ?? undefined)
+    return getAvailableKeywords(c.alliance, c.rarity, c.race ?? undefined, c.faction ?? undefined)
       .sort((a, b) => b.weight - a.weight)
       .map((k) => idDeLabel(k.id))
       .filter((id): id is string => !!id && labelUnite(id) != null && !c.abilities.includes(id))
@@ -952,7 +952,7 @@ function equilibrerAMana(plan: PlannedCard, bareme: Bareme): BalancedCard {
   const xs: Record<string, number> = {};
   for (const k of scalables()) xs[k] = Math.max(1, Math.floor(plan.mana / 3));
 
-  const w = isUnit ? getStatWeights(plan.alliance, plan.race, plan.clan) : { atk: 1, def: 1 };
+  const w = isUnit ? getStatWeights(plan.alliance, plan.race, plan.faction) : { atk: 1, def: 1 };
   const maxRatio = w.atk > 1.3 || w.def > 1.3 ? 3.0 : 2.5;
   const statsDe = (total: number): [number, number] => {
     let atk = Math.max(1, Math.round(total * (w.atk / (w.atk + w.def))));

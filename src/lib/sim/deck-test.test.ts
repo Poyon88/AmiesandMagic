@@ -75,7 +75,7 @@ describe("viviers du match", () => {
 describe("partie sur decks figés", () => {
   it("se rejoue à l'identique, journal compris", () => {
     const cs = [carte({ mana_cost: 1, attack: 1, health: 2 }), carte({ mana_cost: 2, attack: 2, health: 3 }), carte({ mana_cost: 3, attack: 3, health: 3, keywords: ["taunt"] })];
-    const deck = (n: number): DeckFige => ({ id: n, name: `D${n}`, owner: "t", alliance: "Elfes", clans: [], hero: null, formatCode: null, cards: cs.map((c) => ({ card_id: c.id, quantity: 10 })) });
+    const deck = (n: number): DeckFige => ({ id: n, name: `D${n}`, owner: "t", alliance: "Elfes", factions: [], hero: null, formatCode: null, cards: cs.map((c) => ({ card_id: c.id, quantity: 10 })) });
     const { jouer } = preparer({ cards: cs, tokens: [], machines: [], specialSetIds: [] }, [deck(1), deck(2)]);
     const p = planDuTest(1, [2], 1, 42)[0];
     const a = jouer(p, true), b = jouer(p, true);

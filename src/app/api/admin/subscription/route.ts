@@ -9,7 +9,7 @@ import { NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/admin/requireAdmin";
 import { ALLIANCES } from "@/lib/card-engine/constants";
 import { SUBSCRIPTION_LIVE_STATUSES } from "@/lib/payments/config";
-import { EDITION_ITEMS, liberer, refusClanEdition, refusElement, reserver } from "@/lib/payments/subscription-editions";
+import { EDITION_ITEMS, liberer, refusFactionEdition, refusElement, reserver } from "@/lib/payments/subscription-editions";
 
 const MOIS = /^\d{4}-(0[1-9]|1[0-2])-01$/;
 
@@ -74,8 +74,8 @@ export async function PUT(request: Request) {
     if (refus) return NextResponse.json({ error: `Édition refusée : ${refus}.` }, { status: 400 });
     choix[item.key] = v;
   }
-  const refusClan = await refusClanEdition(db, choix);
-  if (refusClan) return NextResponse.json({ error: `Édition refusée : ${refusClan}.` }, { status: 400 });
+  const refusFaction = await refusFactionEdition(db, choix);
+  if (refusFaction) return NextResponse.json({ error: `Édition refusée : ${refusFaction}.` }, { status: 400 });
 
   const { data: saved, error } = await db
     .from("subscription_editions")

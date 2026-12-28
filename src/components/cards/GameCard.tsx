@@ -647,12 +647,12 @@ export default function GameCard({
           borderBottom: `1px solid ${accentColor}55`, paddingBottom: 7 * s,
         }}>{localizeName(card)}</div>
 
-        {/* Race / Clan */}
-        {(card.race || card.clan) && (
+        {/* Race / Faction */}
+        {(card.race || card.faction) && (
           <div style={{ display: "flex", justifyContent: "center", gap: 6 * s, fontSize: 13 * so, color: "#ddd", fontFamily: "'Crimson Text',serif" }}>
             {card.race && <span>{formatRaces(card, vocab.raceName)}</span>}
-            {card.race && card.clan && <span style={{ color: "#888" }}>·</span>}
-            {card.clan && <span style={{ fontStyle: "italic" }}>{vocab.clanName(card.clan)}</span>}
+            {card.race && card.faction && <span style={{ color: "#888" }}>·</span>}
+            {card.faction && <span style={{ fontStyle: "italic" }}>{vocab.factionName(card.faction)}</span>}
           </div>
         )}
 

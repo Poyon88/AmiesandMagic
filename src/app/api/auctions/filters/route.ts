@@ -1,9 +1,9 @@
 // GET /api/auctions/filters — les valeurs réellement PRÉSENTES dans les
 // enchères actives.
 //
-// Pourquoi ne pas servir les listes complètes du jeu : 36 clans et ~150
+// Pourquoi ne pas servir les listes complètes du jeu : 36 factions et ~150
 // capacités existent, mais l'hôtel des ventes n'en propose qu'une poignée à un
-// instant donné. Un menu qui offre 36 clans dont 35 ne rendent rien fait perdre
+// instant donné. Un menu qui offre 36 factions dont 35 ne rendent rien fait perdre
 // du temps à chaque essai — c'est la même leçon que la rareté « Commune »
 // retirée du filtre.
 //
@@ -22,7 +22,7 @@ function getAdminClient() {
 }
 
 interface CardBrief {
-  clan: string | null;
+  faction: string | null;
   mana_cost: number | null;
   keywords: string[] | null;
   spell_keywords: Array<{ id?: string }> | null;
@@ -35,7 +35,7 @@ export async function GET() {
   // marché ouvert — quelques dizaines de lignes, pas un catalogue.
   const { data, error } = await supabase
     .from('auction_items')
-    .select('auction:auctions!inner(status), card:cards(clan, mana_cost, keywords, spell_keywords), source_type, source_id')
+    .select('auction:auctions!inner(status), card:cards(faction, mana_cost, keywords, spell_keywords), source_type, source_id')
     .eq('auction.status', 'active');
 
   if (error) {
@@ -45,13 +45,13 @@ export async function GET() {
 
   const rows = (data ?? []) as unknown as Array<{ card: CardBrief | null; source_type: string; source_id: number | null }>;
 
-  const clans = new Set<string>();
+  const factions = new Set<string>();
   const abilities = new Set<string>();
   const manaCosts = new Set<number>();
   const printIds: number[] = [];
 
   for (const r of rows) {
-    if (r.card?.clan) clans.add(r.card.clan);
+    if (r.card?.faction) factions.add(r.card.faction);
     // 0 est un coût LÉGITIME (jetons) : tester la nullité, pas la vérité.
     if (r.card?.mana_cost != null) manaCosts.add(r.card.mana_cost);
     for (const k of r.card?.keywords ?? []) abilities.add(k);
@@ -71,7 +71,7 @@ export async function GET() {
   }
 
   return NextResponse.json({
-    clans: [...clans].sort((a, b) => a.localeCompare(b, 'fr')),
+    factions: [...factions].sort((a, b) => a.localeCompare(b, 'fr')),
     // Libellé résolu ici : le navigateur n'a pas à connaître le registre des
     // capacités, et l'ordre alphabétique porte sur ce qui est AFFICHÉ.
     abilities: [...abilities]

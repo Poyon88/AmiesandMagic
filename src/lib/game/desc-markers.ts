@@ -2,8 +2,8 @@ import type { Card, Keyword, KeywordInstance, KeywordMode, TokenTemplate } from 
 import { positionValide } from "./position";
 import { LOW_HP_TRIGGER_THRESHOLD } from "./constants";
 import type { SafeT } from "@/i18n/config";
-import { getAlignmentLabel, getClanName, getEffectiveAlignment } from "@/lib/card-engine/constants";
-import { getClanForm, getAllianceForm, getRaceForm, type RaceForm } from "@/lib/card-engine/race-forms";
+import { getAlignmentLabel, getFactionName, getEffectiveAlignment } from "@/lib/card-engine/constants";
+import { getFactionForm, getAllianceForm, getRaceForm, type RaceForm } from "@/lib/card-engine/race-forms";
 import { cardRaces } from "./races";
 import { getKeywordDisplayLabel } from "./keyword-labels";
 import { AUTOMATIC_ABILITY_IDS, KEYWORD_DEFAULT_X } from "./abilities";
@@ -21,11 +21,11 @@ import { AUTOMATIC_ABILITY_IDS, KEYWORD_DEFAULT_X } from "./abilities";
 export interface MarkerCtx {
   card?: Pick<
     Card,
-    | "race" | "race2" | "clan" | "alliance" | "card_alignment" | "entraide_race"
+    | "race" | "race2" | "faction" | "alliance" | "card_alignment" | "entraide_race"
     | "convocation_token_id" | "convocation_tokens" | "lycanthropie_token_id"
   > | null;
-  /** Instance : porte la race/clan CIBLÉS et la capacité conférée. */
-  instance?: Pick<KeywordInstance, "race" | "clan" | "grantScope" | "grantAbilityId" | "grantX" | "grantY" | "grantMode" | "targetScope" | "recipient" | "y" | "costs" | "alliance" | "mode" | "singulier" | "randomX" | "randomY" | "minX" | "position"> | null;
+  /** Instance : porte la race/faction CIBLÉS et la capacité conférée. */
+  instance?: Pick<KeywordInstance, "race" | "faction" | "grantScope" | "grantAbilityId" | "grantX" | "grantY" | "grantMode" | "targetScope" | "recipient" | "y" | "costs" | "alliance" | "mode" | "singulier" | "randomX" | "randomY" | "minX" | "position"> | null;
   /** Esprit de corps : combien de points cette carte gagnerait si elle
    *  déclenchait maintenant (cf. `espritDeCorpsPoints`). Le SEUL champ de ce
    *  contexte qui dépende de l'état de la PARTIE et non de la carte — il n'est
@@ -78,8 +78,8 @@ export const MARKERS_FR: Record<string, string> = {
   "race_de": "de même race",
   // Après déterminant — « vos {race_pl} ».
   "race_pl": "unités de même race",
-  "clan": "votre faction",
-  "clan_de": "de même faction",
+  "faction": "votre faction",
+  "faction_de": "de même faction",
   "alliance": "votre alliance",
   "alliance_de": "de même alliance",
   "alignment": "du même alignement",
@@ -110,7 +110,7 @@ export const MARKERS_FR: Record<string, string> = {
   // Esprit de corps EN PARTIE : phrase entièrement recomposée (et non un
   // fragment inséré), pour que le joueur lise le total sans avoir à le
   // calculer. Composée dans describeKeyword, comme Convocations multiples :
-  // resolveMarkers ne fait qu'UNE passe, un {clan_de} renvoyé par un résolveur
+  // resolveMarkers ne fait qu'UNE passe, un {faction_de} renvoyé par un résolveur
   // resterait littéral à l'écran.
   "edc_compte": "Gagne {n} fois +1 ATK ou +1 PV au hasard (1 par Esprit de corps que vous avez déjà déclenché).",
   "scope_all": "à toutes vos unités",
@@ -192,8 +192,8 @@ function raceForms(kw: string, ctx: MarkerCtx, form: RaceForm, t?: SafeT): strin
   return forms.join(marker("race_or", t) ?? " ou ");
 }
 
-function targetClan(ctx: MarkerCtx): string | null | undefined {
-  return ctx.instance?.clan ?? ctx.card?.clan;
+function targetFaction(ctx: MarkerCtx): string | null | undefined {
+  return ctx.instance?.faction ?? ctx.card?.faction;
 }
 
 export type Resolver = (kw: string, ctx: MarkerCtx, t?: SafeT) => string | null;
@@ -205,11 +205,11 @@ export const BASE_RESOLVERS: Record<string, Resolver> = {
   race_bare: (kw, ctx, t) => raceForms(kw, ctx, "bare", t),
   race_de: (kw, ctx, t) => raceForms(kw, ctx, "de", t),
   race_pl: (kw, ctx, t) => raceForms(kw, ctx, "pl", t),
-  clan: (_kw, ctx, t) => {
-    const c = targetClan(ctx);
-    return c ? getClanName(c, t) : null;
+  faction: (_kw, ctx, t) => {
+    const c = targetFaction(ctx);
+    return c ? getFactionName(c, t) : null;
   },
-  clan_de: (_kw, ctx, t) => getClanForm(targetClan(ctx), t),
+  faction_de: (_kw, ctx, t) => getFactionForm(targetFaction(ctx), t),
   alliance: (_kw, ctx, t) => {
     const f = ctx.card?.alliance;
     return f ? getAllianceForm(f, t) : null;

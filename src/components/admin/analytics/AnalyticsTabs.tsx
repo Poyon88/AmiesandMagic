@@ -8,25 +8,25 @@ import MatchupHeatmap from "./MatchupHeatmap";
 import BackfillButton from "./BackfillButton";
 import TurnOrderPanel, { type TurnOrderReport } from "./TurnOrderPanel";
 
-type EntityKind = "alliances" | "races" | "clans" | "cards" | "heroes" | "abilities" | "matchups" | "matchupsClan" | "turnOrder";
+type EntityKind = "alliances" | "races" | "factions" | "cards" | "heroes" | "abilities" | "matchups" | "matchupsFaction" | "turnOrder";
 
 const TABS: Array<{ id: EntityKind; label: string; icon: string }> = [
   { id: "alliances", label: "Alliances", icon: "🏛️" },
   { id: "races", label: "Races", icon: "🧬" },
-  { id: "clans", label: "Factions", icon: "🛡️" },
+  { id: "factions", label: "Factions", icon: "🛡️" },
   { id: "cards", label: "Cartes", icon: "🃏" },
   { id: "heroes", label: "Héros", icon: "🤴" },
   { id: "abilities", label: "Capacités", icon: "✨" },
-  { id: "matchups", label: "Matchups Factions", icon: "⚔️" },
-  { id: "matchupsClan", label: "Matchups Clans", icon: "🆚" },
+  { id: "matchups", label: "Matchups Alliances", icon: "⚔️" },
+  { id: "matchupsFaction", label: "Matchups Factions", icon: "🆚" },
   { id: "turnOrder", label: "Initiative", icon: "🎲" },
 ];
 
-const MATCHUP_TABS: EntityKind[] = ["matchups", "matchupsClan"];
+const MATCHUP_TABS: EntityKind[] = ["matchups", "matchupsFaction"];
 
 /** Onglets qui ne listent PAS des entités : ni seuil de parties, ni tableau, ni
  *  courbe d'évolution ne s'y appliquent. */
-const SPECIAL_TABS: EntityKind[] = ["matchups", "matchupsClan", "turnOrder"];
+const SPECIAL_TABS: EntityKind[] = ["matchups", "matchupsFaction", "turnOrder"];
 
 const PERIODS = [
   { id: "7d", label: "7 jours" },
@@ -39,10 +39,10 @@ type Period = typeof PERIODS[number]["id"];
 
 // L'onglet Initiative ne porte pas d'entité : il n'a ni tableau, ni courbe
 // d'évolution, donc rien à mapper ici.
-const ENTITY_MAP: Record<Exclude<EntityKind, "matchups" | "matchupsClan" | "turnOrder">, "card" | "hero" | "alliance" | "race" | "clan" | "ability"> = {
+const ENTITY_MAP: Record<Exclude<EntityKind, "matchups" | "matchupsFaction" | "turnOrder">, "card" | "hero" | "alliance" | "race" | "faction" | "ability"> = {
   alliances: "alliance",
   races: "race",
-  clans: "clan",
+  factions: "faction",
   cards: "card",
   heroes: "hero",
   abilities: "ability",
@@ -77,7 +77,7 @@ export default function AnalyticsTabs() {
         setTurnOrder(j as TurnOrderReport);
         setTotalMatches(j.total_matches ?? 0);
       } else if (MATCHUP_TABS.includes(tab)) {
-        const by = tab === "matchupsClan" ? "clan" : "alliance";
+        const by = tab === "matchupsFaction" ? "faction" : "alliance";
         const r = await fetch(`/api/admin/analytics/matchups?period=${period}&by=${by}&source=${source}`);
         const j = await r.json();
         if (!r.ok) throw new Error(j.error ?? `HTTP ${r.status}`);
@@ -208,9 +208,9 @@ export default function AnalyticsTabs() {
           <MatchupHeatmap
             alliances={matchups.alliances}
             cells={matchups.cells}
-            labelFor={tab === "matchupsClan" ? (k) => k : undefined}
+            labelFor={tab === "matchupsFaction" ? (k) => k : undefined}
             legend={
-              tab === "matchupsClan"
+              tab === "matchupsFaction"
                 ? "Lecture : la ligne = faction du gagnant potentiel, la colonne = faction adverse. Cellule colorée = winrate de la ligne contre la colonne."
                 : undefined
             }
@@ -230,7 +230,7 @@ export default function AnalyticsTabs() {
               />
               {selected && (
                 <EvolutionChart
-                  entity={ENTITY_MAP[tab as Exclude<EntityKind, "matchups" | "matchupsClan" | "turnOrder">]}
+                  entity={ENTITY_MAP[tab as Exclude<EntityKind, "matchups" | "matchupsFaction" | "turnOrder">]}
                   entityKey={selected.key}
                   entityLabel={selected.label}
                   period={period}

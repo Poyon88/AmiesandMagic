@@ -15,8 +15,8 @@
 //      et les cartes créées par chaque lancement.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ABILITIES } from "@/lib/game/abilities";
-import { ALLIANCES, getAllClanNames, getAllianceDisplayName, getRarityLabel } from "@/lib/card-engine/constants";
-import type { ResumeComplement } from "@/lib/card-engine/completer-clan";
+import { ALLIANCES, getAllFactionNames, getAllianceDisplayName, getRarityLabel } from "@/lib/card-engine/constants";
+import type { ResumeComplement } from "@/lib/card-engine/completer-faction";
 import {
   BRIEF_COST_LABELS, BRIEF_MAX_CARDS, BRIEF_TRIGGER_LABELS, COST_FREQ_SHARE, emptyBrief, type CardBrief,
 } from "@/lib/card-engine/brief";
@@ -156,7 +156,7 @@ function Recap({ b }: { b: CardBrief }) {
       {ligne("Lot", `${b.count} carte${b.count > 1 ? "s" : ""}${b.title ? ` — ${b.title}` : ""}`)}
       {ligne("Alliance", b.alliance ? getAllianceDisplayName(b.alliance) : "—")}
       {ligne("Races", b.races.join(", ") || "toutes celles de l'alliance")}
-      {ligne("Factions", b.clans.join(", ") || "au hasard")}
+      {ligne("Factions", b.factions.join(", ") || "au hasard")}
       {ligne("Types", parts(b.types))}
       {ligne("Raretés", parts(b.rarities))}
       {ligne("Courbe de mana", parts(b.manaCurve))}
@@ -228,13 +228,13 @@ export default function AssistedForge() {
     restantsRef.current = null;
   };
 
-  // « Compléter un clan » : briefs calculés depuis les cartes du clan (sans chat).
-  const [clanACompleter, setClanACompleter] = useState("");
+  // « Compléter une faction » : briefs calculés depuis les cartes de la faction (sans chat).
+  const [factionACompleter, setFactionACompleter] = useState("");
   const [lotsComplement, setLotsComplement] = useState<{ brief: CardBrief; resume: ResumeComplement }[] | null>(null);
   const calculerComplement = async () => {
-    if (!clanACompleter || enCours) return;
+    if (!factionACompleter || enCours) return;
     setErreur(null); setLotsComplement(null);
-    const res = await fetch(`/api/forge/complement?clan=${encodeURIComponent(clanACompleter)}`);
+    const res = await fetch(`/api/forge/complement?faction=${encodeURIComponent(factionACompleter)}`);
     const d = await res.json().catch(() => null);
     if (!res.ok || !Array.isArray(d?.lots)) { setErreur(d?.error ?? "Calcul du complément impossible"); return; }
     setLotsComplement(d.lots);
@@ -441,15 +441,15 @@ export default function AssistedForge() {
         <button onClick={nouveau} disabled={enCours} style={{ ...S.secondaire, width: "100%", marginBottom: 10 }}>+ Nouveau brief</button>
         <div style={{ borderTop: "1px solid #eee", borderBottom: "1px solid #eee", padding: "8px 0", marginBottom: 10 }}>
           <div style={S.etiq}>COMPLÉTER UNE FACTION</div>
-          <select data-complement-clan value={clanACompleter} onChange={(e) => { setClanACompleter(e.target.value); setLotsComplement(null); }} disabled={enCours} style={{ width: "100%", fontSize: 10, marginBottom: 6 }}>
+          <select data-complement-faction value={factionACompleter} onChange={(e) => { setFactionACompleter(e.target.value); setLotsComplement(null); }} disabled={enCours} style={{ width: "100%", fontSize: 10, marginBottom: 6 }}>
             <option value="">Choisir une faction…</option>
-            {Object.keys(ALLIANCES).map((f) => getAllClanNames(f).length > 0 && (
+            {Object.keys(ALLIANCES).map((f) => getAllFactionNames(f).length > 0 && (
               <optgroup key={f} label={getAllianceDisplayName(f)}>
-                {getAllClanNames(f).map((c) => <option key={c} value={c}>{c}</option>)}
+                {getAllFactionNames(f).map((c) => <option key={c} value={c}>{c}</option>)}
               </optgroup>
             ))}
           </select>
-          <button data-complement-calculer onClick={calculerComplement} disabled={enCours || !clanACompleter} style={{ ...S.secondaire, width: "100%" }}>Calculer les cartes manquantes</button>
+          <button data-complement-calculer onClick={calculerComplement} disabled={enCours || !factionACompleter} style={{ ...S.secondaire, width: "100%" }}>Calculer les cartes manquantes</button>
           {lotsComplement?.length === 0 && <div style={{ fontSize: 10, color: "#2e7d32", marginTop: 6 }}>Faction complète : aucune case vide.</div>}
           {lotsComplement?.map((lot) => (
             <button key={lot.resume.type} data-complement-lot={lot.resume.type} onClick={() => chargerComplement(lot)} disabled={enCours} title={lot.resume.modeleCapacites ? "Capacités : moitié reprises de la faction" : "Faction peu dotée : profil de la forge"} style={{ ...S.secondaire, width: "100%", marginTop: 6 }}>

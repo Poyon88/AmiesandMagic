@@ -12,7 +12,7 @@ interface Point {
 }
 
 interface Props {
-  entity: "card" | "hero" | "alliance" | "race" | "clan" | "ability";
+  entity: "card" | "hero" | "alliance" | "race" | "faction" | "ability";
   entityKey: string;
   entityLabel: string;
   period: string;

@@ -335,9 +335,9 @@
         "label": "혼혈",
         "desc": "전장에 있는 아군의 서로 다른 종족 종류마다 공격력 +1, 체력 +1을 얻습니다."
       },
-      "fierte_du_clan": {
+      "fierte_de_la_faction": {
         "label": "진영의 긍지 X",
-        "desc": "이 유닛이 전장에 있는 동안, 소환되는 {clan_de} 유닛은 +X/+X로 등장합니다."
+        "desc": "이 유닛이 전장에 있는 동안, 소환되는 {faction_de} 유닛은 +X/+X로 등장합니다."
       },
       "solidarite": {
         "label": "연대 X",
@@ -359,10 +359,10 @@
         "label": "토템",
         "desc": "전장에 있는 {race_pl}의 능력을 얻습니다."
       },
-      "appel_du_clan": {
+      "appel_de_la_faction": {
         "label": "진영의 부름 X",
-        "desc": "덱 맨 위에서 비용이 X 이하인 첫 번째 {clan_de} 유닛을 무료로 전장에 내보냅니다.",
-        "desc_any": "덱 맨 위에서 첫 번째 {clan_de} 유닛을 무료로 전장에 내보냅니다."
+        "desc": "덱 맨 위에서 비용이 X 이하인 첫 번째 {faction_de} 유닛을 무료로 전장에 내보냅니다.",
+        "desc_any": "덱 맨 위에서 첫 번째 {faction_de} 유닛을 무료로 전장에 내보냅니다."
       },
       "appel_supreme": {
         "label": "지고의 부름",
@@ -697,15 +697,15 @@
         "desc": "비용이 X 이하인 대상 적 유닛의 통제권을 얻습니다.",
         "desc_any": "대상 적 유닛의 통제권을 얻습니다."
       },
-      "fierte_du_clan": {
+      "fierte_de_la_faction": {
         "label": "진영의 긍지 X",
-        "desc": "영구 문장을 설치합니다: 소환되는 {clan_de} 아군 유닛이 +X/+X를 받고 등장합니다.",
-        "desc_timed": "{turns}턴 동안 지속되는 문장을 설치합니다: 소환되는 {clan_de} 아군 유닛이 +X/+X를 받고 등장합니다."
+        "desc": "영구 문장을 설치합니다: 소환되는 {faction_de} 아군 유닛이 +X/+X를 받고 등장합니다.",
+        "desc_timed": "{turns}턴 동안 지속되는 문장을 설치합니다: 소환되는 {faction_de} 아군 유닛이 +X/+X를 받고 등장합니다."
       },
-      "appel_du_clan": {
+      "appel_de_la_faction": {
         "label": "진영의 부름 X",
-        "desc": "덱에서 비용이 X 이하인 첫 번째 {clan_de} 유닛을 무료로 필드에 내보냅니다.",
-        "desc_any": "덱에서 첫 번째 {clan_de} 유닛을 무료로 필드에 내보냅니다."
+        "desc": "덱에서 비용이 X 이하인 첫 번째 {faction_de} 유닛을 무료로 필드에 내보냅니다.",
+        "desc_any": "덱에서 첫 번째 {faction_de} 유닛을 무료로 필드에 내보냅니다."
       },
       "appel_supreme": {
         "label": "지고의 부름",
@@ -1216,7 +1216,7 @@
       "pool": {
         "race": " 종족이 {v}인",
         "alliance": " {v} 동맹의",
-        "clan": " {v} 진영의",
+        "faction": " {v} 진영의",
         "keyword": " {v} 능력을 가진",
         "type_creature": " 유닛 유형의",
         "type_spell": " 액션 유형의",
@@ -1356,7 +1356,7 @@
       "Épique": "영웅",
       "Légendaire": "유일"
     },
-    "clans": {
+    "factions": {
       "Les Sylvains": "실반족",
       "Les Hauts-Elfes": "고위 엘프",
       "La Forêt d'Émeraude": "에메랄드 숲",
@@ -2189,7 +2189,7 @@
         "upto": "혼돈의 전사 최대 {n}명"
       }
     },
-    "clans_forms": {
+    "factions_forms": {
       "Les Sylvains": "실반",
       "Les Hauts-Elfes": "하이엘프",
       "La Forêt d'Émeraude": "에메랄드 숲",
@@ -2252,8 +2252,8 @@
       "race_bare": "같은 종족",
       "race_de": "같은 종족",
       "race_pl": "같은 종족의 유닛",
-      "clan": "당신의 진영",
-      "clan_de": "같은 진영의",
+      "faction": "당신의 진영",
+      "faction_de": "같은 진영의",
       "alliance": "당신의 동맹",
       "alliance_de": "같은 동맹의",
       "alignment": "같은 성향",
@@ -2483,7 +2483,7 @@
     "heroes_empty": "아직 잠금 해제한 영웅이 없습니다.",
     "heroes_filter_all": "전체",
     "heroes_label_alliance": "동맹",
-    "heroes_label_clan": "진영",
+    "heroes_label_faction": "진영",
     "heroes_label_rarity": "희귀도",
     "heroes_loading": "불러오는 중…",
     "heroes_load_error": "영웅을 불러올 수 없습니다.",
@@ -2965,7 +2965,7 @@
     "section_race2": "종족 2 (이중 종족 유닛)",
     "main_races": "주요 종족",
     "all_races": "모든 종족",
-    "section_clan": "진영",
+    "section_faction": "진영",
     "section_alignment": "성향",
     "section_type": "유형",
     "section_rarity": "희귀도",
@@ -3124,8 +3124,8 @@
     "alliance_optional": "동맹 (선택)",
     "deduced_from_race": "-- 종족에 따라 결정됨 --",
     "choose_dash_cap": "-- 선택 --",
-    "clan_optional": "진영 (선택)",
-    "no_clan_available": "사용 가능한 진영 없음",
+    "faction_optional": "진영 (선택)",
+    "no_faction_available": "사용 가능한 진영 없음",
     "none_dash": "-- 없음 --",
     "token_name_label": "토큰 이름",
     "token_name_placeholder": "예: 엘프 신병",
@@ -3151,7 +3151,7 @@
     "card_back_name_placeholder": "예: 고목숲의 수호자",
     "alliance_label": "동맹",
     "none_dash_f": "-- 없음 --",
-    "clan_label": "진영",
+    "faction_label": "진영",
     "rarity_label": "희귀도",
     "copies_label": "카드 수량",
     "default_checkbox": "기본값",
@@ -3383,7 +3383,7 @@
     "selection_subtitle": "손에 추가할 카드를 선택하세요",
     "discovery_title": "🔭 발견",
     "discovery_subtitle": "이번 턴의 드로우: 카드를 선택하세요",
-    "discovery_other_clan": "다른 진영",
+    "discovery_other_faction": "다른 진영",
     "discovery_other_alliance": "다른 동맹",
     "power_hero_activated": "영웅 능력 발동됨",
     "power_used_this_turn": "이번 턴에 사용함",
@@ -3636,7 +3636,7 @@
     "max_three_copies": "최대 3장",
     "alignment_conflict": "성향 충돌",
     "one_alliance_only": "동맹은 1개만 허용됩니다",
-    "one_clan_only": "진영은 1개만 허용됩니다",
+    "one_faction_only": "진영은 1개만 허용됩니다",
     "max_mercenaires": "용병 최대 {max}장",
     "no_slot_available": "남은 슬롯 없음",
     "max_capability": "「{label}」 능력 최대 {max}장",
@@ -3660,7 +3660,7 @@
     "items": "아이템",
     "all_capabilities": "능력",
     "all_races": "종족",
-    "all_clans": "진영",
+    "all_factions": "진영",
     "all_sets": "세트",
     "year": "연도",
     "rarity_abbr_uncommon": "비흔함",
@@ -3691,9 +3691,9 @@
     "card_back": "카드 뒷면",
     "choose_card_back": "카드 뒷면 선택",
     "mono_alliance": "단일 동맹",
-    "mono_clan": "단일 진영",
-    "clan_label": "진영:",
-    "no_clan": "진영 없음",
+    "mono_faction": "단일 진영",
+    "faction_label": "진영:",
+    "no_faction": "진영 없음",
     "alignment_label": "성향:",
     "deck": "덱",
     "mana_curve_tooltip": "마나 {label}: {count, plural, one {카드 #장} other {카드 #장}}",
@@ -3708,11 +3708,11 @@
     "passive": "패시브",
     "mana": "마나",
     "no_board_available": "사용 가능한 보드가 없습니다.",
-    "board_other_clan": "이 게임판은 {clan} 덱 전용입니다.",
-    "boards_other_clans": "덱의 진영과 다른 진영의 게임판은 제공되지 않습니다.",
+    "board_other_faction": "이 게임판은 {faction} 덱 전용입니다.",
+    "boards_other_factions": "덱의 진영과 다른 진영의 게임판은 제공되지 않습니다.",
     "no_card_back_available": "사용 가능한 카드 뒷면이 없습니다.",
-    "card_back_other_clan": "이 카드 뒷면은 {clan} 덱 전용입니다.",
-    "card_backs_other_clans": "덱의 진영과 다른 진영의 카드 뒷면은 제공되지 않습니다.",
+    "card_back_other_faction": "이 카드 뒷면은 {faction} 덱 전용입니다.",
+    "card_backs_other_factions": "덱의 진영과 다른 진영의 카드 뒷면은 제공되지 않습니다.",
     "format_number": "포맷 {id}",
     "no_format": "포맷 없음",
     "compose_your_army": "군대를 구성하라",
@@ -3823,9 +3823,9 @@
     "defense": "방어형",
     "commons": "{count, plural, one {일반 #장} other {일반 #장}}",
     "more_races": "+{count}",
-    "free_commons": "{count, plural, one {일반 카드 #장} other {일반 카드 #장}} · {clans, plural, one {진영 #개} other {진영 #개}} — 첫날부터 제공됩니다.",
-    "no_clan_title": "모든 진영에 열려 있음",
-    "no_clan_desc": "이 카드들은 어떤 진영에도 속하지 않습니다. 어떤 진영을 중심으로 덱을 구성하든 해당 동맹의 모든 덱에 넣을 수 있습니다.",
+    "free_commons": "{count, plural, one {일반 카드 #장} other {일반 카드 #장}} · {factions, plural, one {진영 #개} other {진영 #개}} — 첫날부터 제공됩니다.",
+    "no_faction_title": "모든 진영에 열려 있음",
+    "no_faction_desc": "이 카드들은 어떤 진영에도 속하지 않습니다. 어떤 진영을 중심으로 덱을 구성하든 해당 동맹의 모든 덱에 넣을 수 있습니다.",
     "other_alliances": "다른 동맹 보기",
     "costs": "추가 비용",
     "cost_life": "체력",
@@ -3840,7 +3840,7 @@
     "cost_sacrifice_desc": "이 카드들은 마나 비용 외에 자신이 조종하는 크리처를 희생해야 합니다.",
     "cost_exile_desc": "이 카드들은 마나 비용 외에 덱 맨 위의 카드를 추방합니다.",
     "cost_topdeck_desc": "이 카드들은 마나 비용 외에 손의 카드를 덱 맨 위에 되돌려놓아야 합니다.",
-    "commons_count": "{count, plural, one {공통 카드 #장} other {공통 카드 #장}} · {clans, plural, one {진영 #개} other {진영 #개}}"
+    "commons_count": "{count, plural, one {공통 카드 #장} other {공통 카드 #장}} · {factions, plural, one {진영 #개} other {진영 #개}}"
   },
   "alliance_action": {
     "visitor_pitch": "계정을 만들고 {alliance}(으)로 시작하세요. 모든 일반 카드가 지급됩니다.",
@@ -4062,9 +4062,9 @@
     "reveal_kind": "유형",
     "reveal_rarity": "희귀도",
     "reveal_alliance": "동맹",
-    "reveal_clan": "진영",
+    "reveal_faction": "진영",
     "reveal_no_alliance": "동맹 없음",
-    "reveal_no_clan": "진영 없음",
+    "reveal_no_faction": "진영 없음",
     "reveal_print": "사본 {n}번 / {max}",
     "reveal_fallback": "뽑힌 희귀도가 소진되어 한 단계 낮은 등급으로 제작되었습니다.",
     "reveal_skip": "건너뛰기",

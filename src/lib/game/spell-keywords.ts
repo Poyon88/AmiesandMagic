@@ -167,7 +167,7 @@ function getSpellKeywordDescBase(
   // d'une cible (cf. target-scope.ts).
   desc = scopedDescTemplate("spell", kw.id, kw.targetScope, t, libre) ?? desc;
 
-  // Marqueurs nommés ({race}, {clan_de}, {alignment}…). Une capacité comme
+  // Marqueurs nommés ({race}, {faction_de}, {alignment}…). Une capacité comme
   // Sélection ou Appel Suprême existe côté créature ET côté sort avec la même
   // description : sans ce passage, la version sort affichait « {alignment} »
   // brut au joueur.
@@ -179,7 +179,7 @@ function getSpellKeywordDescBase(
     ...(KEYWORD_DEFAULT_X[kw.id] != null && kw.amount != null ? { x: kw.amount } : {}),
     // `costs`/`alliance` : Invocations multiples compose sa phrase à partir de la
     // liste saisie — sans eux, la version SORT affichait le repli générique.
-    instance: { race: kw.race, clan: kw.clan, costs: kw.costs, alliance: kw.alliance, minX: kw.minX, grantAbilityId: kw.grantAbilityId, grantX: kw.grantX, grantY: kw.grantY, grantMode: kw.grantMode },
+    instance: { race: kw.race, faction: kw.faction, costs: kw.costs, alliance: kw.alliance, minX: kw.minX, grantAbilityId: kw.grantAbilityId, grantX: kw.grantX, grantY: kw.grantY, grantMode: kw.grantMode },
   }, t);
 
   // Replace X/Y from params

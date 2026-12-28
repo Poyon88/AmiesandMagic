@@ -12,8 +12,8 @@ const STATUS_LABELS: Record<string, { label: string; color: string }> = {
   cancelled: { label: "Annulée", color: "#999" },
 };
 
-/** Valeur du filtre « clan » pour les cartes qui n'en ont pas. */
-const SANS_CLAN = "__sans_clan__";
+/** Valeur du filtre « faction » pour les cartes qui n'en ont pas. */
+const SANS_FACTION = "__sans_faction__";
 
 /** Statuts que le serveur refuse à la mise en vente (voir /api/auctions) : une
  *  carte exclue ne reviendra pas, un brouillon n'est pas encore public. */
@@ -26,7 +26,7 @@ interface CardRow {
   name: string;
   rarity: string;
   alliance: string;
-  clan: string | null;
+  faction: string | null;
   status: string | null;
   card_type: string;
   mana_cost: number;
@@ -78,8 +78,8 @@ export default function AuctionManager({ cards, firstAvailablePrint }: AuctionMa
   const [cardSearch, setCardSearch] = useState("");
   const [rarityFilter, setRarityFilter] = useState("");
   const [allianceFilter, setAllianceFilter] = useState("");
-  // "" = tous les clans ; SANS_CLAN = les cartes dont le clan est vide.
-  const [clanFilter, setClanFilter] = useState("");
+  // "" = toutes les factions ; SANS_FACTION = les cartes dont la faction est vide.
+  const [factionFilter, setFactionFilter] = useState("");
   const [selectedCardIds, setSelectedCardIds] = useState<Set<number>>(new Set());
   const [createStartingBid, setCreateStartingBid] = useState("10");
   const [createBuyoutPrice, setCreateBuyoutPrice] = useState("");
@@ -204,22 +204,22 @@ export default function AuctionManager({ cards, firstAvailablePrint }: AuctionMa
   // serveur les refuse de toute manière.
   const auctionableCards = cards.filter((c) => isAuctionableRarity(c.rarity) && c.status !== "draft");
   // Les trois listes ne proposent que des valeurs réellement présentes parmi
-  // les cartes vendables ; celle des clans se resserre sur l'alliance choisie.
+  // les cartes vendables ; celle des factions se resserre sur l'alliance choisie.
   const rarityOptions = RARITIES.filter((r) => auctionableCards.some((c) => c.rarity === r.id));
   const allianceOptions = [...new Set(auctionableCards.map((c) => c.alliance).filter(Boolean))]
     .sort((a, b) => getAllianceDisplayName(a).localeCompare(getAllianceDisplayName(b), "fr"));
   const cartesDeLaAlliance = allianceFilter
     ? auctionableCards.filter((c) => c.alliance === allianceFilter)
     : auctionableCards;
-  const clanOptions = [...new Set(cartesDeLaAlliance.map((c) => c.clan).filter((c): c is string => !!c))]
+  const factionOptions = [...new Set(cartesDeLaAlliance.map((c) => c.faction).filter((c): c is string => !!c))]
     .sort((a, b) => a.localeCompare(b, "fr"));
-  const aDesSansClan = cartesDeLaAlliance.some((c) => !c.clan);
+  const aDesSansFaction = cartesDeLaAlliance.some((c) => !c.faction);
   const recherche = cardSearch.trim().toLowerCase();
   const filteredCards = auctionableCards.filter((c) =>
     (!recherche || c.name.toLowerCase().includes(recherche)) &&
     (!rarityFilter || c.rarity === rarityFilter) &&
     (!allianceFilter || c.alliance === allianceFilter) &&
-    (!clanFilter || (clanFilter === SANS_CLAN ? !c.clan : c.clan === clanFilter)),
+    (!factionFilter || (factionFilter === SANS_FACTION ? !c.faction : c.faction === factionFilter)),
   );
 
   // Plancher du lot en cours de composition : la rareté la plus élevée décide.
@@ -477,10 +477,10 @@ export default function AuctionManager({ cards, firstAvailablePrint }: AuctionMa
                   aria-label="Filtrer par alliance"
                   value={allianceFilter}
                   onChange={(e) => {
-                    // Un clan appartient à une alliance : changer celle-ci
-                    // laisserait un clan sans aucune carte.
+                    // Une faction appartient à une alliance : changer celle-ci
+                    // laisserait une faction sans aucune carte.
                     setAllianceFilter(e.target.value);
-                    setClanFilter("");
+                    setFactionFilter("");
                   }}
                   style={adminInputStyle}
                 >
@@ -491,15 +491,15 @@ export default function AuctionManager({ cards, firstAvailablePrint }: AuctionMa
                 </select>
                 <select
                   aria-label="Filtrer par faction"
-                  value={clanFilter}
-                  onChange={(e) => setClanFilter(e.target.value)}
+                  value={factionFilter}
+                  onChange={(e) => setFactionFilter(e.target.value)}
                   style={adminInputStyle}
                 >
                   <option value="">Toutes les factions</option>
-                  {clanOptions.map((c) => (
+                  {factionOptions.map((c) => (
                     <option key={c} value={c}>{c}</option>
                   ))}
-                  {aDesSansClan && <option value={SANS_CLAN}>Sans faction</option>}
+                  {aDesSansFaction && <option value={SANS_FACTION}>Sans faction</option>}
                 </select>
               </div>
               <div style={{ maxHeight: 250, overflow: "auto", border: "1px solid #eee", borderRadius: 6 }}>
@@ -530,7 +530,7 @@ export default function AuctionManager({ cards, firstAvailablePrint }: AuctionMa
                           <span style={{ color: "#bbb", fontSize: 11, marginRight: 6 }}>#{card.id}</span>
                           <span style={{ fontWeight: 500, color: "#333" }}>{card.name}</span>
                           <span style={{ color: "#999", marginLeft: 8, fontSize: 11 }}>
-                            {getRarityLabel(card.rarity)} — {getAllianceDisplayName(card.alliance)}{card.clan ? ` — ${card.clan}` : ""} — {card.card_type === "creature" ? "Créature" : card.card_type === "item" ? "Objet" : "Action"} — Mana: {card.mana_cost}
+                            {getRarityLabel(card.rarity)} — {getAllianceDisplayName(card.alliance)}{card.faction ? ` — ${card.faction}` : ""} — {card.card_type === "creature" ? "Créature" : card.card_type === "item" ? "Objet" : "Action"} — Mana: {card.mana_cost}
                           </span>
                           {invendable ? (
                             <span style={{ color: "#e74c3c", marginLeft: 8, fontSize: 11, fontWeight: 600 }}>

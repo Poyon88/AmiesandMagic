@@ -57,16 +57,16 @@ const PAR_ALLIANCE: Record<string, Genre> = {
   RoyaumesDuSoleil: "poussiere",
 };
 
-// Les Élémentaires se distinguent par leur clan, pas par leur alliance.
-const PAR_CLAN: Record<string, Genre> = {
+// Les Élémentaires se distinguent par leur faction, pas par leur alliance.
+const PAR_FACTION: Record<string, Genre> = {
   "La Colère des Flammes": "braises",
   "La Vague Sans Fin": "embruns",
   "Le Souffle des Cimes": "neige",
   "Le Socle du Monde": "poussiere",
 };
 
-export function genreAmbiance(alliance?: string | null, clan?: string | null): Genre {
-  return (clan && PAR_CLAN[clan]) || (alliance && PAR_ALLIANCE[alliance]) || "poussiere";
+export function genreAmbiance(alliance?: string | null, faction?: string | null): Genre {
+  return (faction && PAR_FACTION[faction]) || (alliance && PAR_ALLIANCE[alliance]) || "poussiere";
 }
 
 interface Grain {

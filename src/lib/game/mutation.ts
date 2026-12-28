@@ -3,7 +3,7 @@
 // Deux Découvertes successives de 3 créatures communes de coût EXACTEMENT X,
 // toutes alliances (vivier `GameState.mutationPool`), puis une capacité choisie
 // sur chacune des deux élues. La carte en main est réécrite : elle garde son
-// identité (coût, nom, race, clan, illustration) et ses autres capacités, prend
+// identité (coût, nom, race, faction, illustration) et ses autres capacités, prend
 // l'ATK la plus haute et les PV les plus hauts des deux élues, et AJOUTE les
 // deux capacités choisies. Mutation disparaît : une seule mutation par carte.
 //
@@ -220,7 +220,7 @@ const JAMAIS_LEGUEES = new Set<string>(["tactique", MUTATION_ID]);
 
 /** Clé de dédoublonnage : même capacité, même déclencheur, mêmes valeurs. */
 export function cleCapacite(cap: Capability): string {
-  return JSON.stringify([cap.abilityId, cap.trigger, cap.params ?? null, cap.composed ?? null, cap.race ?? null, cap.clan ?? null, cap.tokenId ?? null]);
+  return JSON.stringify([cap.abilityId, cap.trigger, cap.params ?? null, cap.composed ?? null, cap.race ?? null, cap.faction ?? null, cap.tokenId ?? null]);
 }
 
 /** Vivier de Tactique pour `recipient` : capacités DISTINCTES des communes de

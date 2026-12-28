@@ -89,7 +89,7 @@ describe("Appel Suprême (curé, sans race)", () => {
   });
 });
 
-// Forme COMPOSÉE : filtre de pool (race / alliance / clan / mot-clé) + plafond X.
+// Forme COMPOSÉE : filtre de pool (race / alliance / faction / mot-clé) + plafond X.
 describe("Appel Suprême (composé, filtrable)", () => {
   const sortCompose = (pool?: Record<string, string>, x = 0) => mkInstance(mkCard({
     name: "Convocation", card_type: "spell", attack: null, health: null,
@@ -128,7 +128,7 @@ describe("Appel Suprême (composé, filtrable)", () => {
 
   it("aucune carte ne satisfait le filtre : no-op", () => {
     const s = mkState(); seedDeck(s);
-    const sort = sortCompose({ clan: "Clan fantôme" });
+    const sort = sortCompose({ faction: "Clan fantôme" });
     s.players[0].hand.push(sort);
     const next = applyAction(s, { type: "play_card", cardInstanceId: sort.instanceId } as GameAction);
     expect(next.players[0].hand).toHaveLength(0);

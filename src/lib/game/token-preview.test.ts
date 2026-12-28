@@ -12,11 +12,11 @@ import path from "node:path";
 import type { Capability, Card, TokenTemplate } from "./types";
 
 const ARCHER: TokenTemplate = {
-  id: 9, race: "Elfes", alliance: "Elfes", clan: null, name: "Archer Sylvain",
+  id: 9, race: "Elfes", alliance: "Elfes", faction: null, name: "Archer Sylvain",
   attack: 1, health: 1, image_url: null, keywords: ["vol", "taunt"] as never,
 };
 const LOUP: TokenTemplate = {
-  id: 12, race: "Hommes-Loups", alliance: null, clan: null, name: "Loup",
+  id: 12, race: "Hommes-Loups", alliance: null, faction: null, name: "Loup",
   attack: 2, health: 2, image_url: null, keywords: [] as never,
 };
 const REGISTRE = [ARCHER, LOUP];

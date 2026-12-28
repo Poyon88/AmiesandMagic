@@ -1,6 +1,6 @@
 // Hero portrait prompt builder.
 //
-// Composes a stable style preamble + race descriptors + alliance/clan
+// Composes a stable style preamble + race descriptors + alliance/faction
 // descriptors into a single prompt fed to Imagen 4 Ultra (2K, 1:1). The style
 // preamble freezes the visual identity (round metallic frame, halo, stained
 // glass arch, bottom emblem cartouche) so every generated portrait shares the
@@ -324,10 +324,10 @@ export const DEFAULT_ALLIANCE_DESCRIPTOR: AllianceDescriptor = {
   armor: 'plain steel plate armor without specific heraldry',
 };
 
-// Per-clan accent layer. Adds a small distinctive touch on top of the alliance
+// Per-faction accent layer. Adds a small distinctive touch on top of the alliance
 // look (specific hood color, fabric pattern, accessory). Optional — falls back
-// to the alliance look only when the clan isn't mapped.
-export const CLAN_ACCENTS: Record<string, string> = {
+// to the alliance look only when the faction isn't mapped.
+export const FACTION_ACCENTS: Record<string, string> = {
   // Humains
   Templiers:
     'a deep crimson hood with gold-embroidered trim, white tabard bearing a vertical golden cross, gleaming gold pauldrons (the templar look)',
@@ -358,7 +358,7 @@ export const CLAN_ACCENTS: Record<string, string> = {
   Rivièrains:
     'a fishing-net scarf, river-blue cloak, small water-lily pendant',
   Landes: 'a heather-purple hood, peat-stained leather jerkin, twisted bramble bracelet',
-  // Hommes-Bêtes / Orcs / Elfes Noirs (shared clan names)
+  // Hommes-Bêtes / Orcs / Elfes Noirs (shared faction names)
   Forêt: 'moss-and-leaf camouflage, antler headpiece, bark-textured skin patches',
   Toundra: 'thick frost-covered fur cloak, ice-blue eye color, frost crystals on the brow',
   Savane: 'sun-bleached lion-mane mantle, ochre warpaint stripes',
@@ -374,12 +374,12 @@ export const CLAN_ACCENTS: Record<string, string> = {
     'soot-grey hood, cracked-ash skin texture, ember-red gem set in the brow',
 };
 
-/** Accent de clan tiré de la charte graphique (costume seulement), ou null. */
-function clanStyleText(
-  clan: string | null | undefined,
+/** Accent de faction tiré de la charte graphique (costume seulement), ou null. */
+function factionStyleText(
+  faction: string | null | undefined,
   sg: { palette?: string | null; materials?: string | null; motifs?: string | null; avoid?: string | null } | null | undefined,
 ): string | null {
-  if (!clan || !sg) return null;
+  if (!faction || !sg) return null;
   const morceaux = [
     sg.palette?.trim() && `palette ${sg.palette.trim()}`,
     sg.materials?.trim() && `costume and gear: ${sg.materials.trim()}`,
@@ -387,7 +387,7 @@ function clanStyleText(
     sg.avoid?.trim() && `avoid: ${sg.avoid.trim()}`,
   ].filter(Boolean);
   if (morceaux.length === 0) return null;
-  return `Clan art direction (${clan}, house style guide written in French — apply to costume and accents only, keep the plain background): ${morceaux.join('; ')}. `;
+  return `Clan art direction (${faction}, house style guide written in French — apply to costume and accents only, keep the plain background): ${morceaux.join('; ')}. `;
 }
 
 export function buildHeroPortraitPrompt(input: {
@@ -396,11 +396,11 @@ export function buildHeroPortraitPrompt(input: {
   // granular ALLIANCES races ("Aigles Géants", "Hommes-Loups", …).
   race: string;
   alliance?: string | null;
-  clan?: string | null;
-  /** Charte graphique du clan (style_guides). Seule la partie COSTUME est
+  faction?: string | null;
+  /** Charte graphique de la faction (style_guides). Seule la partie COSTUME est
    *  retenue — palette, matériaux, motifs, interdits : le portrait est détouré
    *  sur fond uni, décor et lumière de la charte le casseraient. */
-  clanStyle?: { palette?: string | null; materials?: string | null; motifs?: string | null; avoid?: string | null } | null;
+  factionStyle?: { palette?: string | null; materials?: string | null; motifs?: string | null; avoid?: string | null } | null;
   extraContext?: string | null;
 }): string {
   // Lookup order:
@@ -409,12 +409,12 @@ export function buildHeroPortraitPrompt(input: {
   //    Phoenix, …).
   // 2. Legacy simplified-ID descriptor (existing 9-race system).
   // 3. Generic humanoid fallback.
-  // For alliances whose physical look lives on the clan (Élémentaires: race
-  // "Élémentaire", clan = element), fall back to the clan-keyed descriptor so
+  // For alliances whose physical look lives on the faction (Élémentaires: race
+  // "Élémentaire", faction = element), fall back to the faction-keyed descriptor so
   // the elemental body still anchors the portrait.
   const racePart =
     GRANULAR_RACE_DESCRIPTORS[input.race]
-    ?? (input.clan ? GRANULAR_RACE_DESCRIPTORS[input.clan] : undefined)
+    ?? (input.faction ? GRANULAR_RACE_DESCRIPTORS[input.faction] : undefined)
     ?? (RACE_DESCRIPTORS as Record<string, string>)[input.race]
     ?? `A clearly humanoid ${input.race} fantasy hero — visible head, face, and shoulders — fitting the iconic look of that race.`;
 
@@ -430,13 +430,13 @@ export function buildHeroPortraitPrompt(input: {
     alignment === 'spéciale' ? 'mixed warm-and-cool enigmatic lighting on the character only (background remains pure neon cyan)' :
     'even balanced cinematic lighting on the character only (background remains pure neon cyan)';
 
-  const clanAccent = input.clan ? CLAN_ACCENTS[input.clan] : null;
+  const factionAccent = input.faction ? FACTION_ACCENTS[input.faction] : null;
 
   const alliancePart =
     `Faction look: ${fd.mood}, color palette of ${fd.palette}. ` +
     `Wearing ${fd.armor}. ` +
-    (clanStyleText(input.clan, input.clanStyle)
-      ?? (clanAccent ? `Clan accent (${input.clan}): ${clanAccent}. ` : '')) +
+    (factionStyleText(input.faction, input.factionStyle)
+      ?? (factionAccent ? `Clan accent (${input.faction}): ${factionAccent}. ` : '')) +
     `The bottom medallion of the frame must clearly display ${fd.emblem}.`;
 
   const extraPart = input.extraContext && input.extraContext.trim()

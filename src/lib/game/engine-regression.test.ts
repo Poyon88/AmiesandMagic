@@ -80,7 +80,7 @@ function creature(
     image_url: null,
     race: opts.race,
     alliance: opts.alliance ?? "neutre",
-    clan: opts.clan,
+    faction: opts.faction,
     ...opts,
   } as Card;
 }

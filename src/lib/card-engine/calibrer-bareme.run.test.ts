@@ -22,7 +22,7 @@ function env(): Record<string, string> {
   return out;
 }
 
-const COLONNES = "id, name, mana_cost, card_type, attack, health, rarity, race, clan, alliance, effect_text, " +
+const COLONNES = "id, name, mana_cost, card_type, attack, health, rarity, race, faction, alliance, effect_text, " +
   "keywords, keyword_instances, spell_keywords, spell_effects, capabilities, convocation_token_id, convocation_tokens, " +
   "lycanthropie_token_id, entraide_race, life_cost, discard_cost, sacrifice_cost, exile_cost, topdeck_cost, eveil_cost, equip_cost";
 

@@ -4,7 +4,7 @@ import { createServerClient } from '@supabase/ssr';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
 import { LIMITED_PRINT_COUNTS, alignementAEnregistrer } from '@/lib/card-engine/constants';
-import { refusUniteUniverselle, validateRace, validateRace2 } from '@/lib/validation/alliance-clan';
+import { refusUniteUniverselle, validateRace, validateRace2 } from '@/lib/validation/alliance-faction';
 import { deriveCapabilities } from '@/lib/game/capability-adapter';
 import type { Capability, Card, CardStatus } from '@/lib/game/types';
 import { requireAdmin } from '@/lib/admin/requireAdmin';
@@ -85,7 +85,7 @@ export async function GET() {
   // nous-mêmes les BROUILLONS pour qui n'est ni admin ni testeur.
   const { data: profil } = await supabaseAdmin.from('profiles').select('role').eq('id', user.id).maybeSingle();
   const voitBrouillons = profil?.role === 'admin' || profil?.role === 'testeur';
-  const COLONNES = 'id, name, mana_cost, card_type, attack, health, effect_text, flavor_text, keywords, keyword_instances, spell_keywords, spell_effects, capabilities, image_url, illustration_prompt, alliance, race, race2, clan, rarity, card_alignment, convocation_token_id, convocation_tokens, lycanthropie_token_id, entraide_race, set_id, card_year, card_month, sfx_play_url, sfx_death_url, sfx_exile_url, life_cost, discard_cost, sacrifice_cost, exile_cost, topdeck_cost, retreat_cost, eveil_cost, equip_cost, discoverable, deckable, status, status_reason, status_changed_at, style_guide_id, created_at';
+  const COLONNES = 'id, name, mana_cost, card_type, attack, health, effect_text, flavor_text, keywords, keyword_instances, spell_keywords, spell_effects, capabilities, image_url, illustration_prompt, alliance, race, race2, faction, rarity, card_alignment, convocation_token_id, convocation_tokens, lycanthropie_token_id, entraide_race, set_id, card_year, card_month, sfx_play_url, sfx_death_url, sfx_exile_url, life_cost, discard_cost, sacrifice_cost, exile_cost, topdeck_cost, retreat_cost, eveil_cost, equip_cost, discoverable, deckable, status, status_reason, status_changed_at, style_guide_id, created_at';
 
   // Lecture PAGINÉE : c'est la liste que charge l'éditeur de cartes. Sans
   // `.range()`, PostgREST plafonnait la réponse à 1 000 lignes sur les 1 713 de
@@ -149,7 +149,7 @@ export async function POST(request: Request) {
         'name', 'mana_cost', 'card_type', 'attack', 'health',
         'effect_text', 'flavor_text', 'illustration_prompt',
         'keywords', 'keyword_instances', 'spell_keywords', 'spell_effects',
-        'alliance', 'race', 'race2', 'clan', 'rarity', 'card_alignment',
+        'alliance', 'race', 'race2', 'faction', 'rarity', 'card_alignment',
         'convocation_token_id', 'convocation_tokens',
         'lycanthropie_token_id', 'entraide_race',
         'set_id', 'card_year', 'card_month',
@@ -355,7 +355,7 @@ export async function POST(request: Request) {
       alliance: card.alliance || null,
       race: card.race || null,
       race2: race2.race,
-      clan: card.clan || null,
+      faction: card.faction || null,
       convocation_token_id: card.convocation_token_id ?? null,
       convocation_tokens: card.convocation_tokens || null,
       lycanthropie_token_id: card.lycanthropie_token_id ?? null,

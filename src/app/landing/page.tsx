@@ -63,7 +63,7 @@ const RANG_RARETE: Record<string, number> = { "Légendaire": 0, "Épique": 1, "R
 
 type LigneAffiche = {
   id: number; name: string | null; flavor_text: string | null; alliance: string | null;
-  race: string | null; clan: string | null; rarity: string | null; card_type: string | null;
+  race: string | null; faction: string | null; rarity: string | null; card_type: string | null;
   image_url: string | null;
 };
 
@@ -76,7 +76,7 @@ const AFFICHES_CHOISIES_MAX = 24;
 function versAffiche(c: LigneAffiche): Affiche | null {
   if (!c.alliance || !c.image_url || !c.name || !c.rarity) return null;
   if (!ALLIANCES[c.alliance] || ALLIANCES[c.alliance].alignment === "spéciale") return null;
-  return { id: c.id, name: c.name, alliance: c.alliance, race: c.race, clan: c.clan, rarity: c.rarity, image: c.image_url, flavor: c.flavor_text };
+  return { id: c.id, name: c.name, alliance: c.alliance, race: c.race, faction: c.faction, rarity: c.rarity, image: c.image_url, flavor: c.flavor_text };
 }
 
 /** Tour de table : une carte de chaque alliance à la fois, pour qu'une rangée
@@ -122,7 +122,7 @@ export default async function Landing() {
     // effets) ne sert à rien ici et pèserait dans la page.
     supabase
       .from("cards")
-      .select("id, name, flavor_text, alliance, race, clan, rarity, card_type, image_url")
+      .select("id, name, flavor_text, alliance, race, faction, rarity, card_type, image_url")
       .eq("status", "playable")
       .eq("card_type", "creature")
       .in("rarity", ["Légendaire", "Épique", "Rare"])
@@ -149,7 +149,7 @@ export default async function Landing() {
     // automatique : la page ne dépend pas de la migration.
     supabase
       .from("vitrine_cards")
-      .select("section, card:cards(id, name, flavor_text, alliance, race, clan, rarity, card_type, image_url, status)")
+      .select("section, card:cards(id, name, flavor_text, alliance, race, faction, rarity, card_type, image_url, status)")
       .in("section", ["mur", "alliance", "frise"])
       .order("sort_order")
       .order("id"),

@@ -71,19 +71,19 @@ export const FORGE_TO_GAME_KEYWORD: Record<string, Keyword> = {
   "Pacte de sang": "pacte_de_sang", "Souffle de feu X": "souffle_de_feu",
   "Domination": "domination", "Résurrection": "resurrection", "Transcendance": "transcendance",
   "Vampirisme X": "vampirisme",
-  // Deck / Race / Clan
+  // Deck / Race / Faction
   "Traque du destin X": "traque_du_destin", "Sang mêlé": "sang_mele",
-  // Renommage du 2026-12-28 (clan → faction à l'affichage) : les anciens
-  // libellés « … du clan » restent des alias d'ENTRÉE (brouillons, JSON
+  // Renommage du 2026-12-28 (faction → faction à l'affichage) : les anciens
+  // libellés « … de la faction » restent des alias d'ENTRÉE (brouillons, JSON
   // exportés), sans gagner la réciproque.
-  "Fierté de la faction": "fierte_du_clan", "Fierté de la faction X": "fierte_du_clan",
-  "Fierté du clan": "fierte_du_clan", "Fierté du clan X": "fierte_du_clan",
-  "Appel du clan X": "appel_du_clan",
+  "Fierté de la faction": "fierte_de_la_faction", "Fierté de la faction X": "fierte_de_la_faction",
+  "Fierté du clan": "fierte_de_la_faction", "Fierté du clan X": "fierte_de_la_faction",
+  "Appel du clan X": "appel_de_la_faction",
   "Solidarité X": "solidarite",
   "Entraide (Race)": "entraide",
   "Cycle éternel": "cycle_eternel",
   "Instinct de meute X": "instinct_de_meute", "Totem": "totem",
-  "Appel de la faction X": "appel_du_clan", "Appel Suprême": "appel_supreme", "Rassemblement X": "rassemblement",
+  "Appel de la faction X": "appel_de_la_faction", "Appel Suprême": "appel_supreme", "Rassemblement X": "rassemblement",
   "Sélection X": "selection",
   "Lycanthropie X": "lycanthropie",
   "Tempête X": "tempete",
@@ -124,8 +124,8 @@ const LIBELLE_RETOUR_FORCE: Record<string, string> = {
   // décochant la case à la réédition d'un token — capacité perdue en silence.
   commandement: "Commandement X",
   terreur: "Terreur X",
-  fierte_du_clan: "Fierté de la faction X",
-  appel_du_clan: "Appel de la faction X",
+  fierte_de_la_faction: "Fierté de la faction X",
+  appel_de_la_faction: "Appel de la faction X",
   apprentissage: "Apprentissage X",
 };
 

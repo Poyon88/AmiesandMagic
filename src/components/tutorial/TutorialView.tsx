@@ -15,7 +15,7 @@ import AmPanel from "@/components/ui/AmPanel";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { ABILITIES, CREATURE_ABILITIES, SPELL_ABILITIES } from "@/lib/game/abilities";
-import { ALLIANCES, getAllClanNames, getClanName } from "@/lib/card-engine/constants";
+import { ALLIANCES, getAllFactionNames, getFactionName } from "@/lib/card-engine/constants";
 import {
   HERO_MAX_HP,
   DECK_SIZE,
@@ -50,8 +50,8 @@ import EmblemDiamond from "@/components/game/orbite/EmblemDiamond";
 
 // ── Design tokens (Arcane War-Codex design system) ────────────────────────────
 
-/** Carte « vitrine » illustrant un clan ou une alliance, choisie côté serveur. */
-export interface ClanVisual {
+/** Carte « vitrine » illustrant une faction ou une alliance, choisie côté serveur. */
+export interface FactionVisual {
   id: number;
   name: string;
   imageUrl: string;
@@ -61,8 +61,8 @@ export interface ClanVisual {
 interface TutorialViewProps {
   username: string;
   goldBalance: number;
-  clanVisuals?: Record<string, ClanVisual>;
-  allianceVisuals?: Record<string, ClanVisual[]>;
+  factionVisuals?: Record<string, FactionVisual>;
+  allianceVisuals?: Record<string, FactionVisual[]>;
 }
 
 type Track = "beginner" | "tcg" | "alliances";
@@ -75,7 +75,7 @@ const DEROGATIONS_PLAFOND = [...CAPABILITY_LIMIT_OVERRIDES]
   .join(", ");
 
 export default function TutorialView({
-  username, goldBalance, clanVisuals = {}, allianceVisuals = {},
+  username, goldBalance, factionVisuals = {}, allianceVisuals = {},
 }: TutorialViewProps) {
   const t = useTranslations("home");
   const tt = useTranslations("tutorial");
@@ -118,7 +118,7 @@ export default function TutorialView({
           {track === "beginner" && <BeginnerGuide />}
           {track === "tcg" && <TcgGuide />}
           {track === "alliances" && (
-            <AlliancesGuide clanVisuals={clanVisuals} allianceVisuals={allianceVisuals} />
+            <AlliancesGuide factionVisuals={factionVisuals} allianceVisuals={allianceVisuals} />
           )}
 
           {/* Keyword reference — auto-generated from the ability registry. Hors
@@ -663,18 +663,18 @@ function TcgGuide() {
   );
 }
 
-// ── Alliances & clans ──────────────────────────────────────────────────────────
-// Les alliances, leurs races et leurs clans viennent du REGISTRE (ALLIANCES) :
-// renommer un clan dans le moteur le renomme ici. Seules les phrases de
+// ── Alliances & factions ──────────────────────────────────────────────────────────
+// Les alliances, leurs races et leurs factions viennent du REGISTRE (ALLIANCES) :
+// renommer une faction dans le moteur le renomme ici. Seules les phrases de
 // caractérisation sont écrites à la main — elles décrivent le profil réel de
-// chaque clan (poids de stats + mots-clés les plus probables du générateur),
+// chaque faction (poids de stats + mots-clés les plus probables du générateur),
 // pas une intention littéraire.
 
-/** Clan volontairement ABSENT de cette page : il se découvre en jouant. */
-const CLANS_CACHES = new Set(["La Forêt Enchantée"]);
+/** Faction volontairement ABSENT de cette page : il se découvre en jouant. */
+const FACTIONS_CACHES = new Set(["La Forêt Enchantée"]);
 
-/** Une ligne par clan, fidèle à son `clanProfile` (statWeights + likelyKeywords). */
-const CLAN_BLURBS: Record<string, string> = {
+/** Une ligne par faction, fidèle à son `factionProfile` (statWeights + likelyKeywords). */
+const FACTION_BLURBS: Record<string, string> = {
   // L'Alliance Céleste
   "Les Sylvains": "Embuscade et précision : ils frappent les premiers, esquivent et restent introuvables.",
   "Les Hauts-Elfes": "Les mages du savoir : canalisation, divination et contresorts pour dicter le rythme.",
@@ -730,8 +730,8 @@ const ALIGN_LABEL: Record<string, string> = {
 const ORDRE_ALIGNEMENT = ["bon", "neutre", "maléfique", "spéciale"];
 
 function AlliancesGuide({
-  clanVisuals, allianceVisuals,
-}: { clanVisuals: Record<string, ClanVisual>; allianceVisuals: Record<string, ClanVisual[]> }) {
+  factionVisuals, allianceVisuals,
+}: { factionVisuals: Record<string, FactionVisual>; allianceVisuals: Record<string, FactionVisual[]> }) {
   const alliances = Object.entries(ALLIANCES).sort(
     (a, b) => ORDRE_ALIGNEMENT.indexOf(a[1].alignment) - ORDRE_ALIGNEMENT.indexOf(b[1].alignment),
   );
@@ -751,7 +751,7 @@ function AlliancesGuide({
       </Section>
 
       {alliances.map(([id, f]) => {
-        const clans = getAllClanNames(id).filter((c) => !CLANS_CACHES.has(c));
+        const factions = getAllFactionNames(id).filter((c) => !FACTIONS_CACHES.has(c));
         const vitrines = allianceVisuals[id] ?? [];
         return (
           <Section key={id} title={`${f.emoji} ${f.displayName}`}>
@@ -769,10 +769,10 @@ function AlliancesGuide({
 
             <P>{f.description}</P>
 
-            {clans.length > 0 ? (
+            {factions.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5">
-                {clans.map((clan) => (
-                  <ClanCard key={clan} clan={clan} blurb={CLAN_BLURBS[clan]} visual={clanVisuals[clan]} />
+                {factions.map((faction) => (
+                  <FactionCard key={faction} faction={faction} blurb={FACTION_BLURBS[faction]} visual={factionVisuals[faction]} />
                 ))}
               </div>
             ) : (
@@ -789,14 +789,14 @@ function AlliancesGuide({
   );
 }
 
-function ClanCard({ clan, blurb, visual }: { clan: string; blurb?: string; visual?: ClanVisual }) {
+function FactionCard({ faction, blurb, visual }: { faction: string; blurb?: string; visual?: FactionVisual }) {
   return (
     <div className="am-gild-border rounded-[var(--am-r-md)] bg-am-bg-1 p-3 flex gap-3">
       <div className="shrink-0 w-[76px]">
         {visual ? <Vignette visual={visual} /> : <VignetteVide />}
       </div>
       <div className="min-w-0">
-        <div className={`${cinzel} am-foil-text font-bold mb-1`} style={{ fontSize: 15 }}>{getClanName(clan)}</div>
+        <div className={`${cinzel} am-foil-text font-bold mb-1`} style={{ fontSize: 15 }}>{getFactionName(faction)}</div>
         <p className={`${crimson} text-am-ink/85 leading-[1.6]`} style={{ fontSize: 14 }}>
           {blurb ?? "Style de jeu à préciser."}
         </p>
@@ -805,7 +805,7 @@ function ClanCard({ clan, blurb, visual }: { clan: string; blurb?: string; visua
   );
 }
 
-function Vignette({ visual }: { visual: ClanVisual }) {
+function Vignette({ visual }: { visual: FactionVisual }) {
   return (
     <figure className="m-0">
       <div className="relative w-full aspect-[3/4] rounded-[var(--am-r-sm)] overflow-hidden am-gild-border">
@@ -825,7 +825,7 @@ function Vignette({ visual }: { visual: ClanVisual }) {
   );
 }
 
-/** Cadre en attente : ce clan n'a pas encore de carte illustrée. La place est
+/** Cadre en attente : cette faction n'a pas encore de carte illustrée. La place est
  *  réservée pour que la grille ne bouge pas le jour où l'illustration arrive. */
 function VignetteVide() {
   return (

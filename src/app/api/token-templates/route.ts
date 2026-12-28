@@ -92,7 +92,7 @@ export async function POST(request: Request) {
   const supabase = auth.supabase;
 
   try {
-    const { race, clan, alliance, name, attack, health, keywords, keyword_instances, capabilities, imageBase64, imageMimeType, updateId } = await request.json();
+    const { race, faction, alliance, name, attack, health, keywords, keyword_instances, capabilities, imageBase64, imageMimeType, updateId } = await request.json();
     if (!race || !name) return NextResponse.json({ error: 'Race et nom requis' }, { status: 400 });
 
     const capsNorm = normaliserCapacites(capabilities);
@@ -117,7 +117,7 @@ export async function POST(request: Request) {
     const templateData: Record<string, unknown> = {
       race,
       alliance: typeof alliance === 'string' && alliance.trim() ? alliance.trim() : null,
-      clan: typeof clan === 'string' && clan.trim() ? clan.trim() : null,
+      faction: typeof faction === 'string' && faction.trim() ? faction.trim() : null,
       name,
       attack: atk,
       health: hp,

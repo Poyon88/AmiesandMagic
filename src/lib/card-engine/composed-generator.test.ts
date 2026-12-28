@@ -49,7 +49,7 @@ describe("effets composés générés", () => {
       for (const c of planBatch(lot({ alliance: "Elfes", races: ["Fées", "Géants"] } as Partial<CardBrief>), seededRng(s)).cards) {
         for (const cap of c.composes) {
           if (cap.composed?.content !== "grant_keyword") continue;
-          expect(regleRace(c.race, c.clan).interdits).not.toContain(labelUnite(cap.composed.grantAbilityId!));
+          expect(regleRace(c.race, c.faction).interdits).not.toContain(labelUnite(cap.composed.grantAbilityId!));
           expect(AUTOMATIC_ABILITY_IDS.has(FORGE_TO_GAME_KEYWORD[labelUnite(cap.composed.grantAbilityId!)!])).toBe(true);
         }
       }

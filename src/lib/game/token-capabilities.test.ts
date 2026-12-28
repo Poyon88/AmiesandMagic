@@ -33,7 +33,7 @@ function play(state: GameState, ci: ReturnType<typeof mkInstance>): GameState {
 }
 
 const BASE_TMPL: TokenTemplate = {
-  id: 77, race: "Fauves", alliance: "Hommes-Bêtes", clan: null,
+  id: 77, race: "Fauves", alliance: "Hommes-Bêtes", faction: null,
   name: "Tigre", attack: 2, health: 3, image_url: null, keywords: [],
 };
 

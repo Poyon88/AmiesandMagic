@@ -80,7 +80,7 @@
 | afflux | -1,41 | 5,67 | 4 | 49 |
 | ombre | 6,18 | 0 | 0 | 42 |
 | charge | 10,69 | 0 | 0 | 41 |
-| appel_du_clan | 6,2 | 2,92 | 5 | 41 |
+| appel_de_la_faction | 6,2 | 2,92 | 5 | 41 |
 | renforcement | 2,13 | 2,61 | 2,06 | 40 |
 | inspiration | 4,6 | 7,14 | 5 | 39 |
 | selection_magique | 4,31 | 2,99 | 4 | 36 |
@@ -139,7 +139,7 @@
 | indestructible | 24,43 | 0 | 0 | 8 |
 | souffle_de_feu | 11,58 | 3,29 | 6 | 8 |
 | sang_mele | 8,35 | 0 | 0 | 8 |
-| fierte_du_clan | 9,14 | 0 | 0 | 8 |
+| fierte_de_la_faction | 9,14 | 0 | 0 | 8 |
 | rappel | 2,21 | 0,75 | 0,5 | 8 |
 | presage | 3,02 | 0 | 0 | 8 |
 | fureur | 5,83 | 0 | 0 | 7 |

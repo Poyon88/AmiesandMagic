@@ -16,7 +16,7 @@ export async function POST(request: Request) {
   if (auth.error) return auth.error;
 
   const body = await request.json();
-  const { allianceId, type, rarityId, stats, existingName, existingAbility, clanId, extraContext, styleGuideId } = body;
+  const { allianceId, type, rarityId, stats, existingName, existingAbility, factionId, extraContext, styleGuideId } = body;
   const extra = typeof extraContext === 'string' ? extraContext.trim() : '';
   // raceId can arrive as "undefined" string from JSON — normalize to real undefined
   const raceId = body.raceId && body.raceId !== 'undefined' ? body.raceId : undefined;
@@ -49,15 +49,15 @@ export async function POST(request: Request) {
     ? '\n- IMPORTANT: La carte a le mot-clé Vol mais sa race n\'a pas d\'ailes → elle CHEVAUCHE une créature volante (griffon, pégase, aigle géant, wyverne… cohérente avec la faction), en vol ou prête à décoller, bien visible dans l\'illustration ; le nom et le texte peuvent évoquer le cavalier ou la monture.'
     : hasVol ? '\n- IMPORTANT: La carte a le mot-clé Vol → la créature DOIT être volante (dragon, wyverne, aigle, faucon, griffon, chauve-souris, spectre ailé, démon ailé, etc. selon la race)' : '';
   const raceVisualDescriptions = RACE_VISUALS;
-  // For alliances whose visual identity lives on the clan (Élémentaires: race
-  // "Élémentaire", clan = element), prefer the clan-keyed descriptor.
-  const visualKey = (clanId && raceVisualDescriptions[clanId]) ? clanId : raceId;
-  // CHARTE GRAPHIQUE du clan : celle demandée, sinon la charte par défaut.
+  // For alliances whose visual identity lives on the faction (Élémentaires: race
+  // "Élémentaire", faction = element), prefer the faction-keyed descriptor.
+  const visualKey = (factionId && raceVisualDescriptions[factionId]) ? factionId : raceId;
+  // CHARTE GRAPHIQUE de la faction : celle demandée, sinon la charte par défaut.
   // Elle fixe l'UNIVERS (palette, lumière, décors, matériaux, motifs,
   // interdits) ; la race, plus bas, reste le sujet. Sans charte, l'ancienne
   // consigne générique.
-  const charte = clanId
-    ? await loadStyleGuide(auth.supabase, { id: typeof styleGuideId === 'number' ? styleGuideId : null, clan: clanId })
+  const charte = factionId
+    ? await loadStyleGuide(auth.supabase, { id: typeof styleGuideId === 'number' ? styleGuideId : null, faction: factionId })
     : null;
   // Concept décidé par le planificateur du lot (/api/forge/concepts) ; absent
   // dans la forge manuelle et le mode Auto, où Claude en invente un.
@@ -68,10 +68,10 @@ export async function POST(request: Request) {
   // quelques éléments tirés au hasard : une carte isolée ne voit plus toujours
   // les premiers de la liste.
   const blocCharte = formatStyleGuideForPrompt(charte, concept ? { mode: 'repertoire' } : { mode: 'repertoire', tirage: Math.random });
-  const clanHint = !clanId ? ''
+  const factionHint = !factionId ? ''
     : blocCharte
-      ? `\n- Clan: ${clanId}. Charte graphique du clan ci-dessous : le champ "illustrationPrompt" en applique TOUJOURS la partie MANDATORY (style, interdits) ; les couleurs du clan n'y sont que des ACCENTS ; du RÉPERTOIRE (lumière, décors, matériaux, motifs), il ne prend qu'un ou deux éléments au plus (ceux du concept s'il y en a un), ou en invente dans le même esprit.\n${blocCharte}`
-      : `\n- Clan: ${clanId}. Le style, l'environnement et l'ambiance doivent refléter ce clan.`;
+      ? `\n- Clan: ${factionId}. Charte graphique du clan ci-dessous : le champ "illustrationPrompt" en applique TOUJOURS la partie MANDATORY (style, interdits) ; les couleurs du clan n'y sont que des ACCENTS ; du RÉPERTOIRE (lumière, décors, matériaux, motifs), il ne prend qu'un ou deux éléments au plus (ceux du concept s'il y en a un), ou en invente dans le même esprit.\n${blocCharte}`
+      : `\n- Clan: ${factionId}. Le style, l'environnement et l'ambiance doivent refléter ce clan.`;
 
   // Build context from existing card data if provided
   const existingHint = existingName || existingAbility
@@ -110,10 +110,10 @@ export async function POST(request: Request) {
     ? `\n- Noms DÉJÀ PRIS (interdits ; ne commence pas non plus par le même premier mot que l'un d'eux) : ${forbiddenNames.slice(-60).join(' ; ')}`
     : '';
   // Sans concept : Claude invente le sien, en évitant les cartes déjà au
-  // catalogue pour cette race et ce clan.
+  // catalogue pour cette race et cette faction.
   let catalogueHint = '';
-  if (!concept && !existingName && (raceId || clanId)) {
-    const rows = await chargerCatalogue(auth.supabase, raceId ? [raceId] : [], clanId ? [clanId] : [], 120).catch(() => []);
+  if (!concept && !existingName && (raceId || factionId)) {
+    const rows = await chargerCatalogue(auth.supabase, raceId ? [raceId] : [], factionId ? [factionId] : [], 120).catch(() => []);
     const noms = rows.map((r) => r.name).filter(Boolean).slice(0, 80);
     if (noms.length) catalogueHint = `\n- Cartes DÉJÀ au catalogue pour cette race / ce clan (ne les imite pas, trouve un sujet qu'elles ne couvrent pas) : ${noms.join(' ; ')}`;
   }
@@ -129,7 +129,7 @@ export async function POST(request: Request) {
   // Échelle de la scène : celle du concept, sinon tirée au barème (forge à
   // l'unité, plans enregistrés avant l'échelle).
   const echelle = concept?.echelle
-    ?? echellePourCarte({ type: type === 'Action' ? 'Action' : 'Unité', rarity: String(rarityId ?? ''), mana: Number(stats.mana) || 0, race: raceId, clan: clanId });
+    ?? echellePourCarte({ type: type === 'Action' ? 'Action' : 'Unité', rarity: String(rarityId ?? ''), mana: Number(stats.mana) || 0, race: raceId, faction: factionId });
   // Cavalier volant seul ou entouré : la monture fait partie du sujet.
   const subjectKind = monteVolant && (echelle === 'seule' || echelle === 'entourage')
     ? 'monture'
@@ -165,7 +165,7 @@ export async function POST(request: Request) {
 Génère les textes pour cette carte :
 
 SUJET PRINCIPAL — ${creatureSubject}
-- Faction: ${allianceId} (thème/ambiance uniquement)${clanHint}${subTypeHint}${volHint}${existingHint}${extraHint}${assistHint}${sansPhotoHint}
+- Faction: ${allianceId} (thème/ambiance uniquement)${factionHint}${subTypeHint}${volHint}${existingHint}${extraHint}${assistHint}${sansPhotoHint}
 - Type: ${type} | Rareté: ${rarityId} | Coût mana: ${stats.mana}
 - ${statsDesc}${kws}
 ${existingName ? `Le nom "${existingName}" est déjà choisi — garde-le tel quel.` : ''}
@@ -255,7 +255,7 @@ Réponds UNIQUEMENT en JSON valide sans backticks :
       const parsed = JSON.parse(jsonStr);
 
       // Force race visual into illustrationPrompt — LLM instructions alone are unreliable.
-      // visualKey resolves to the clan element for clan-tuned alliances (Élémentaires).
+      // visualKey resolves to the faction element for faction-tuned alliances (Élémentaires).
       if (visualKey && raceVisualDescriptions[visualKey] && parsed.illustrationPrompt) {
         const raceDesc = physiquePourGenre(raceVisualDescriptions[visualKey], type === 'Unité' ? gender : null);
         // Mapping of wrong race terms (French + English) to remove from the prompt
@@ -338,22 +338,22 @@ Réponds UNIQUEMENT en JSON valide sans backticks :
           "Sylphes": ["sylph", "sylphe", "air spirit"],
           "Néphélides": ["nephelid", "néphélide", "cloud nymph"],
         };
-        // Get all wrong terms: other races in the alliance, plus — for clan-tuned
-        // alliances (Élémentaires) — the sibling clans' terms so a Feu card doesn't
-        // describe a "water elemental". Only element clans appear in wrongRaceTerms,
-        // so non-element clans (Sylvains, …) contribute nothing here.
+        // Get all wrong terms: other races in the alliance, plus — for faction-tuned
+        // alliances (Élémentaires) — the sibling factions' terms so a Feu card doesn't
+        // describe a "water elemental". Only element factions appear in wrongRaceTerms,
+        // so non-element factions (Sylvains, …) contribute nothing here.
         const otherRaces = fac?.races?.filter((r: string) => r !== raceId) || [];
-        const otherClans = (fac?.clans ?? []).flatMap((g) => g.names).filter((c: string) => c !== clanId);
+        const otherFactions = (fac?.factions ?? []).flatMap((g) => g.names).filter((c: string) => c !== factionId);
         const termsToRemove: string[] = [];
         for (const otherRace of otherRaces) {
           if (wrongRaceTerms[otherRace]) termsToRemove.push(...wrongRaceTerms[otherRace]);
           termsToRemove.push(otherRace.toLowerCase());
         }
-        for (const otherClan of otherClans) {
-          if (wrongRaceTerms[otherClan]) termsToRemove.push(...wrongRaceTerms[otherClan]);
+        for (const otherFaction of otherFactions) {
+          if (wrongRaceTerms[otherFaction]) termsToRemove.push(...wrongRaceTerms[otherFaction]);
         }
         // Build the fixed prompt: prepend race description, strip wrong mentions.
-        // Replace with the resolved visual key (the element for clan-tuned alliances).
+        // Replace with the resolved visual key (the element for faction-tuned alliances).
         let fixedPrompt = parsed.illustrationPrompt;
         for (const term of termsToRemove) {
           const regex = new RegExp(`\\b${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}s?\\b`, 'gi');

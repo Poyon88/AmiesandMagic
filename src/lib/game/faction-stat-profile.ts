@@ -1,9 +1,9 @@
-// Le PROFIL DE JEU d'un clan : penche-t-il vers l'attaque ou vers la défense ?
+// Le PROFIL DE JEU d'une faction : penche-t-il vers l'attaque ou vers la défense ?
 //
 // Il se lisait dans `statWeights`, deux multiplicateurs déclarés dans le
 // moteur. Deux défauts, relevés en comparant à la base :
 //
-//  1. C'était l'INTENTION du générateur, pas le contenu du clan. L'écart avec
+//  1. C'était l'INTENTION du générateur, pas le contenu de la faction. L'écart avec
 //     les cartes réelles atteint 11,6 points (Les Fils du Volcan : 59,5 %
 //     annoncé, 47,9 % mesuré), et il est systématiquement dans le même sens —
 //     le réel est plus proche de l'équilibre que l'intention. Arrondis, variance
@@ -27,7 +27,7 @@ export interface CarteAvecStats {
 }
 
 export interface StatProfile {
-  /** Part de l'attaque dans le total ATK+PV du clan, dans [0, 1]. */
+  /** Part de l'attaque dans le total ATK+PV de la faction, dans [0, 1]. */
   offensif: number;
   /** Son complément — les deux somment à 1. */
   defensif: number;
@@ -41,7 +41,7 @@ export const MIN_CREATURES_PROFIL = 3;
 
 /** Fenêtre d'affichage des jauges.
  *
- *  Les partages réels de tous les clans tiennent entre 39,6 % et 55,8 % : des
+ *  Les partages réels de toutes les factions tiennent entre 39,6 % et 55,8 % : des
  *  barres proportionnelles se ressembleraient toutes. On étire donc cette
  *  fourchette — élargie pour garder de la marge — sur toute la largeur. Le
  *  POURCENTAGE EXACT reste affiché à côté : c'est lui qui empêche la barre
@@ -58,7 +58,7 @@ export function jaugeDilatee(part: number): number {
 /** Le partage attaque / défense mesuré sur les créatures fournies.
  *
  *  On somme avant de diviser plutôt que de moyenner des rapports par carte :
- *  une 1/1 et une 8/8 ne pèsent pas pareil dans l'identité d'un clan, et une
+ *  une 1/1 et une 8/8 ne pèsent pas pareil dans l'identité d'une faction, et une
  *  moyenne de rapports leur donnerait le même poids.
  *
  *  `null` quand il n'y a pas assez de créatures — l'appelant n'affiche alors
@@ -72,7 +72,7 @@ export function statProfileFromCards(
   let creatures = 0;
 
   for (const c of cartes) {
-    // Un sort n'a ni attaque ni PV : il ne dit rien du penchant du clan.
+    // Un sort n'a ni attaque ni PV : il ne dit rien du penchant de la faction.
     if (c.card_type !== "creature") continue;
     if (typeof c.attack !== "number" || typeof c.health !== "number") continue;
     atk += c.attack;

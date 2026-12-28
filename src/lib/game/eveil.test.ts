@@ -23,7 +23,7 @@ import { mkCard, mkInstance, mkState } from "./test-harness";
 import { MAX_BOARD_SIZE, MAX_EVEIL } from "./constants";
 import type { Card, GameState, KeywordInstance, SpellKeywordInstance } from "./types";
 
-const CLAN = "Cénacle Nécromant";
+const FACTION = "Cénacle Nécromant";
 
 function creature(partial: Partial<Card> = {}) {
   return mkInstance(mkCard({
@@ -327,7 +327,7 @@ describe("arrivée en jeu", () => {
 
   it("l'arrivée par éveil déclenche Esprit de corps à l'entrée en jeu", () => {
     const { s, carte } = etat(creature({
-      eveil_cost: 1, clan: CLAN,
+      eveil_cost: 1, faction: FACTION,
       keywords: ["esprit_de_corps"] as never,
       keyword_instances: [{ id: "esprit_de_corps" }] as KeywordInstance[],
     }));

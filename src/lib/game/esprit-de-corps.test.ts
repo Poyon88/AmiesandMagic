@@ -16,28 +16,28 @@ import { describeKeyword } from "./keyword-display";
 import { mkCard, mkInstance, mkPlayer, mkState } from "./test-harness";
 import type { Card, GameAction, GameState, KeywordInstance } from "./types";
 
-const CLAN = "Cohortes Sanglantes";
-const AUTRE_CLAN = "Combe Verte";
+const FACTION = "Cohortes Sanglantes";
+const AUTRE_FACTION = "Combe Verte";
 
 type Mode = "death" | "attack" | "tap" | "end_of_turn" | "return" | "draw" | "low_hp";
 
 /** Une porteuse d'Esprit de corps. `mode` absent ⇒ entrée en jeu. */
 function porteuse(opts: {
-  name?: string; clan?: string | null; mode?: Mode;
+  name?: string; faction?: string | null; mode?: Mode;
   attack?: number; health?: number; mana_cost?: number;
 } = {}) {
-  const { name = "Légionnaire", clan = CLAN, mode, attack = 2, health = 2, mana_cost = 1 } = opts;
+  const { name = "Légionnaire", faction = FACTION, mode, attack = 2, health = 2, mana_cost = 1 } = opts;
   return mkInstance(mkCard({
     name, mana_cost, attack, health,
-    ...(clan ? { clan } : {}),
+    ...(faction ? { faction } : {}),
     keywords: ["esprit_de_corps"] as never,
     keyword_instances: [{ id: "esprit_de_corps", ...(mode ? { mode } : {}) }] as KeywordInstance[],
   } as Partial<Card>));
 }
 
 /** Une créature nue — elle ne doit rien nourrir. */
-function figurante(clan: string | null = CLAN, name = "Figurante") {
-  return mkInstance(mkCard({ name, mana_cost: 1, attack: 1, health: 1, ...(clan ? { clan } : {}) } as Partial<Card>));
+function figurante(faction: string | null = FACTION, name = "Figurante") {
+  return mkInstance(mkCard({ name, mana_cost: 1, attack: 1, health: 1, ...(faction ? { faction } : {}) } as Partial<Card>));
 }
 
 function play(state: GameState, ci: ReturnType<typeof mkInstance>, playerIdx = 0): GameAction {
@@ -93,8 +93,8 @@ describe("le compteur de déclenchements", () => {
 
   it("toutes porteuses confondues, clans et sans clan compris", () => {
     let s = mkState();
-    s = applyAction(s, play(s, porteuse({ name: "Errante", clan: null })));
-    s = applyAction(s, play(s, porteuse({ name: "Étrangère", clan: AUTRE_CLAN })));
+    s = applyAction(s, play(s, porteuse({ name: "Errante", faction: null })));
+    s = applyAction(s, play(s, porteuse({ name: "Étrangère", faction: AUTRE_FACTION })));
     s = applyAction(s, play(s, porteuse({ name: "Locale" })));
     expect(gain(surPlateau(s, "Locale"))).toBe(2);
   });
@@ -283,16 +283,16 @@ describe("espritDeCorpsPoints — la source unique du moteur ET de l'affichage",
 
   it("l'ancien compteur de créatures jouées n'est plus lu", () => {
     const p = mkPlayer("P1");
-    p.espritDeCorpsPlayed = { [CLAN]: 4 };
+    p.espritDeCorpsPlayed = { [FACTION]: 4 };
     expect(espritDeCorpsPoints(p)).toBe(0);
   });
 });
 
 describe("la description affichée", () => {
-  // Le clan doit être un clan RÉEL : `getClanForm` retombe sur son nom brut
-  // pour un clan inventé, ce qui masquerait une régression de fléchissement.
-  const CLAN_REEL = "Les Sylvains";
-  const carte = { clan: CLAN_REEL };
+  // La faction doit être une faction RÉEL : `getFactionForm` retombe sur son nom brut
+  // pour une faction inventé, ce qui masquerait une régression de fléchissement.
+  const FACTION_REEL = "Les Sylvains";
+  const carte = { faction: FACTION_REEL };
 
   it("hors partie (forge, collection) : la forme générique, sans compteur", () => {
     const d = describeKeyword("esprit_de_corps", { card: carte })!;
@@ -315,7 +315,7 @@ describe("la description affichée", () => {
   });
 
   it("sans clan, la description reste lisible", () => {
-    const d = describeKeyword("esprit_de_corps", { card: { clan: undefined }, espritCount: 3 })!;
+    const d = describeKeyword("esprit_de_corps", { card: { faction: undefined }, espritCount: 3 })!;
     expect(d).toContain("3 fois");
     expect(d).not.toContain("{");
   });

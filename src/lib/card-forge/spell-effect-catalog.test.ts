@@ -97,8 +97,8 @@ describe("entrée « Appel depuis le deck »", () => {
 
   it("ne remplace PAS le mot-clé « Appel de la faction », qui reste proposé", () => {
     // Les deux coexistent parce qu'ils ne font pas la même chose : le mot-clé
-    // hérite du clan de sa carte, l'entrée composée déclare sa cible.
-    expect(cat.some((e) => e.id === "appel_du_clan")).toBe(true);
+    // hérite de la faction de sa carte, l'entrée composée déclare sa cible.
+    expect(cat.some((e) => e.id === "appel_de_la_faction")).toBe(true);
   });
 
   it("chaque ajout est INDÉPENDANT — pas d'objet partagé entre deux lignes", () => {

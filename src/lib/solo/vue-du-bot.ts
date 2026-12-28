@@ -8,7 +8,7 @@
 //
 //   · main adverse : chaque carte non révélée (cf. Espionnage,
 //     `CardInstance.revelee`) devient une carte tirée dans le vivier PUBLIC de
-//     l'adversaire (son alliance, son clan) ;
+//     l'adversaire (son alliance, sa faction) ;
 //   · deck adverse : même traitement, carte par carte ;
 //   · deck du bot  : même contenu (il connaît sa liste), ordre remélangé ;
 //   · RNG          : graine privée — l'issue d'un tirage est un échantillon.
@@ -37,13 +37,13 @@ function trie(pool: Card[]): Card[] {
 }
 
 /** Cartes que l'adversaire PEUT avoir, d'après ce qui est public : son alliance
- *  et son clan (ceux de son deck, affichés par son héros). */
+ *  et sa faction (ceux de son deck, affichés par son héros). */
 export function vivierPublic(state: GameState, adversaire: PlayerState): Card[] {
   const pool = trie(state.allianceCardPool ?? []).filter((c) => c.card_type === "creature" || c.card_type === "spell");
   const alliance = adversaire.identite?.alliance ?? adversaire.hero.heroDefinition?.alliance ?? null;
-  const clan = adversaire.identite?.clan ?? adversaire.hero.heroDefinition?.clan ?? null;
+  const faction = adversaire.identite?.faction ?? adversaire.hero.heroDefinition?.faction ?? null;
   // Universel : tout deck peut en contenir, quelle que soit son alliance.
-  const deAlliance = alliance ? pool.filter((c) => c.alliance === ALLIANCE_UNIVERSELLE || (c.alliance === alliance && (!clan || !c.clan || c.clan === clan))) : [];
+  const deAlliance = alliance ? pool.filter((c) => c.alliance === ALLIANCE_UNIVERSELLE || (c.alliance === alliance && (!faction || !c.faction || c.faction === faction))) : [];
   if (deAlliance.length) return deAlliance;
   return pool.length ? pool : [CARTE_INCONNUE];
 }

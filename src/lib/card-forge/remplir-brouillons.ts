@@ -41,8 +41,8 @@ export function tirerRemplissage(brief: CardBrief, seed: number): { plan: BatchP
   return { plan, cartes: plan.cards.map((c) => equilibrer(c, bareme, fige(c))) };
 }
 
-const permis = (race: string | null, clan: string | null, abilities: readonly string[]) => {
-  const r = regleRace(race, clan);
+const permis = (race: string | null, faction: string | null, abilities: readonly string[]) => {
+  const r = regleRace(race, faction);
   const labels = abilities.map((id) => labelUnite(id) ?? "");
   return !labels.some((l) => r.interdits.includes(l)) && r.obligatoires.every((l) => labels.includes(l));
 };
@@ -52,7 +52,7 @@ export function tiragesPermis(cartes: readonly BalancedCard[], i: number): numbe
   const moi = cartes[i].plan;
   return cartes.map((b, j) => j).filter((j) => {
     const p = cartes[j].plan;
-    return j === i || (p.type === moi.type && p.mana === moi.mana && (p.type !== "Unité" || permis(moi.race, moi.clan, p.abilities)));
+    return j === i || (p.type === moi.type && p.mana === moi.mana && (p.type !== "Unité" || permis(moi.race, moi.faction, p.abilities)));
   });
 }
 
@@ -61,12 +61,12 @@ export function tiragesPermis(cartes: readonly BalancedCard[], i: number): numbe
  *  permutation permise, ou dont une carte sortirait morte, hors barème ou en
  *  doublon, garde son tirage d'origine. Renvoie les coûts refusés. */
 export function reaffecter(
-  cartes: readonly BalancedCard[], choix: Readonly<Record<number, number>>, signaturesClan: readonly string[],
+  cartes: readonly BalancedCard[], choix: Readonly<Record<number, number>>, signaturesFaction: readonly string[],
 ): { cartes: BalancedCard[]; refuses: number[] } {
   const bareme = getBareme();
   const out = [...cartes];
   const refuses: number[] = [];
-  const prises = new Set(signaturesClan);
+  const prises = new Set(signaturesFaction);
   for (const mana of [...new Set(cartes.map((b) => b.plan.mana))].sort((a, b) => a - b)) {
     const groupe = cartes.map((_, i) => i).filter((i) => cartes[i].plan.mana === mana);
     const cible = groupe.map((i) => choix[i] ?? i);
@@ -95,7 +95,7 @@ export function reaffecter(
  *  invalide, ou qui donnerait une carte morte, hors barème ou en doublon, est
  *  ignoré. Renvoie les indices réellement échangés. */
 export function echanger(
-  cartes: readonly BalancedCard[], echanges: Readonly<Record<number, { de: string; vers: string }>>, signaturesClan: readonly string[],
+  cartes: readonly BalancedCard[], echanges: Readonly<Record<number, { de: string; vers: string }>>, signaturesFaction: readonly string[],
 ): { cartes: BalancedCard[]; faits: number[] } {
   const bareme = getBareme();
   const out = [...cartes];
@@ -111,7 +111,7 @@ export function echanger(
     if (plan === base) continue;
     const apres = equilibrer(plan, bareme, fige(plan));
     if (estMorte(apres) || !idsDe(apres).includes(e.vers) || apres.score.ratio > Math.max(plafond(plan.mana), avant.score.ratio + 0.02)) continue;
-    const autres = new Set([...signaturesClan, ...out.filter((_, k) => k !== i).map(signatureDe)]);
+    const autres = new Set([...signaturesFaction, ...out.filter((_, k) => k !== i).map(signatureDe)]);
     if (autres.has(signatureDe(apres))) continue;
     out[i] = apres;
     faits.push(i);

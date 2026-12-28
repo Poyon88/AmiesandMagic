@@ -82,7 +82,7 @@ export function decrireEffetPouvoir(effect: HeroPowerEffect, i: number, tokens?:
         const inst = {
           id: effect.keywordId, amount: effect.params?.amount,
           attack: effect.params?.attack, health: effect.params?.health,
-          race: effect.race, clan: effect.clan,
+          race: effect.race, faction: effect.faction,
         } as SpellKeywordInstance;
         return phrase(getSpellKeywordDesc(inst, null, tokens, t));
       }

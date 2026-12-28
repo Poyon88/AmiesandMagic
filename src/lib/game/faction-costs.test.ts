@@ -1,12 +1,12 @@
-// Les COÛTS ADDITIONNELS d'un clan : ce qu'il demande en plus du mana.
+// Les COÛTS ADDITIONNELS d'une faction : ce qu'il demande en plus du mana.
 //
 // Une carte qui réclame le sacrifice d'une créature est une particularité.
 // Six communes qui le réclament, c'est une manière de jouer — celle des Enfants
 // du Soleil. Tout l'enjeu du module tient dans ce SEUIL : en dessous, la page
 // ne doit rien dire, sous peine de faire passer une carte isolée pour une
-// identité de clan.
+// identité de faction.
 import { describe, expect, it } from "vitest";
-import { additionalCostsFromCards, SEUIL_COUT_ADDITIONNEL } from "./clan-costs";
+import { additionalCostsFromCards, SEUIL_COUT_ADDITIONNEL } from "./faction-costs";
 
 const sacrifie = (n = 1) => ({ sacrifice_cost: n });
 const gratuite = () => ({ life_cost: 0, discard_cost: 0, sacrifice_cost: 0, exile_cost: 0 });
@@ -60,7 +60,7 @@ describe("Regroupement", () => {
 describe("Ce qui ne compte pas", () => {
   it("un coût à ZÉRO n'est pas un coût", () => {
     // La grande majorité des cartes portent 0 dans les quatre colonnes : les
-    // compter afficherait les quatre rubriques sur chaque clan.
+    // compter afficherait les quatre rubriques sur chaque faction.
     expect(additionalCostsFromCards([...Array(20)].map(gratuite))).toEqual([]);
   });
 

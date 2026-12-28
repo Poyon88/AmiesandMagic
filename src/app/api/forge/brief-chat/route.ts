@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { requireAdmin } from '@/lib/admin/requireAdmin';
 import { ABILITIES } from '@/lib/game/abilities';
-import { ALLIANCES, RARITIES, getClanNamesForRace, getAllianceDisplayName } from '@/lib/card-engine/constants';
+import { ALLIANCES, RARITIES, getFactionNamesForRace, getAllianceDisplayName } from '@/lib/card-engine/constants';
 import {
   BRIEF_COST_LABELS, BRIEF_MAX_CARDS, BRIEF_TRIGGER_LABELS, briefManquants, emptyBrief, sanitizeBrief,
 } from '@/lib/card-engine/brief';
@@ -32,8 +32,8 @@ Quand tout est répondu, présente un RÉCAPITULATIF clair et mets "done": true.
 function listes(sets: { id: number; name: string; type: string | null }[]): string {
   const alliances = Object.entries(ALLIANCES).map(([id, f]) => {
     const races = (f.races ?? []).map((r) => {
-      const clans = getClanNamesForRace(id, r);
-      return clans.length ? `${r} (clans : ${clans.join(', ')})` : r;
+      const factions = getFactionNamesForRace(id, r);
+      return factions.length ? `${r} (factions : ${factions.join(', ')})` : r;
     });
     return `- "${id}" (${getAllianceDisplayName(id)}) : ${races.join(' ; ')}`;
   }).join('\n');
@@ -45,7 +45,7 @@ function listes(sets: { id: number; name: string; type: string | null }[]): stri
   const declencheurs = Object.entries(BRIEF_TRIGGER_LABELS).map(([k, v]) => `"${k}" = ${v}`).join(', ');
   const couts = Object.entries(BRIEF_COST_LABELS).map(([k, v]) => `"${k}" = ${v}`).join(', ');
   const setsTxt = sets.length ? sets.map((s) => `${s.id} = ${s.name}${s.type ? ` (${s.type})` : ''}`).join(' ; ') : 'aucun';
-  return `ALLIANCES (id exact) et leurs races (clans) :
+  return `ALLIANCES (id exact) et leurs races (factions) :
 ${alliances}
 
 RARETÉS : ${RARITIES.map((r) => `"${r.id}"`).join(', ')}
@@ -66,7 +66,7 @@ const FORMAT = `Réponds UNIQUEMENT par un objet JSON valide, sans backticks :
     "title": "titre court du lot",
     "count": 10,
     "alliance": "id d'alliance",
-    "races": ["id de race"], "clans": ["nom de faction"],
+    "races": ["id de race"], "factions": ["nom de faction"],
     "types": {"Unité": 3, "Action": 1},
     "rarities": {"Commune": 6, "Peu Commune": 3, "Rare": 1},
     "manaCurve": {"2": 3, "3": 4},
@@ -80,7 +80,7 @@ const FORMAT = `Réponds UNIQUEMENT par un objet JSON valide, sans backticks :
   },
   "done": false
 }
-Le "brief" est TOUJOURS complet (reprends tout ce qui est déjà acquis, laisse vide ce qui n'est pas encore demandé). N'invente jamais d'id : si l'auteur cite une capacité, une race ou un clan absent des listes, propose l'équivalent le plus proche et demande confirmation.`;
+Le "brief" est TOUJOURS complet (reprends tout ce qui est déjà acquis, laisse vide ce qui n'est pas encore demandé). N'invente jamais d'id : si l'auteur cite une capacité, une race ou une faction absente des listes, propose l'équivalent le plus proche et demande confirmation.`;
 
 const MIMES_IMAGE = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif']);
 const IMAGES_PAR_MESSAGE = 4;

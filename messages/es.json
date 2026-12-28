@@ -335,9 +335,9 @@
         "label": "Sangre mezclada",
         "desc": "Gana +1 ATK y +1 PV por cada tipo de raza diferente entre tus aliados en juego."
       },
-      "fierte_du_clan": {
+      "fierte_de_la_faction": {
         "label": "Orgullo de la facción X",
-        "desc": "Mientras esté en juego, tus unidades {clan_de} invocadas llegan con +X/+X."
+        "desc": "Mientras esté en juego, tus unidades {faction_de} invocadas llegan con +X/+X."
       },
       "solidarite": {
         "label": "Solidaridad X",
@@ -359,10 +359,10 @@
         "label": "Tótem",
         "desc": "Obtiene las habilidades de tus {race_pl} en juego."
       },
-      "appel_du_clan": {
+      "appel_de_la_faction": {
         "label": "Llamada de la facción X",
-        "desc": "Pone en juego gratis la 1ª unidad {clan_de} de coste ≤ X de la parte superior de tu mazo.",
-        "desc_any": "Pone en juego gratis la 1ª unidad {clan_de} de la parte superior de tu mazo."
+        "desc": "Pone en juego gratis la 1ª unidad {faction_de} de coste ≤ X de la parte superior de tu mazo.",
+        "desc_any": "Pone en juego gratis la 1ª unidad {faction_de} de la parte superior de tu mazo."
       },
       "appel_supreme": {
         "label": "Llamada Suprema",
@@ -697,15 +697,15 @@
         "desc": "Toma el control de la unidad enemiga objetivo de coste ≤ X.",
         "desc_any": "Toma el control de la unidad enemiga seleccionada."
       },
-      "fierte_du_clan": {
+      "fierte_de_la_faction": {
         "label": "Orgullo de la facción X",
-        "desc": "Coloca un emblema permanente: tus unidades {clan_de} invocadas llegan con +X/+X.",
-        "desc_timed": "Coloca un emblema durante {turns} turno(s): tus unidades {clan_de} invocadas llegan con +X/+X."
+        "desc": "Coloca un emblema permanente: tus unidades {faction_de} invocadas llegan con +X/+X.",
+        "desc_timed": "Coloca un emblema durante {turns} turno(s): tus unidades {faction_de} invocadas llegan con +X/+X."
       },
-      "appel_du_clan": {
+      "appel_de_la_faction": {
         "label": "Llamada de la facción X",
-        "desc": "Pone en juego gratis la 1ª unidad {clan_de} de coste ≤ X de tu mazo.",
-        "desc_any": "Pone en juego gratis la 1ª unidad {clan_de} de tu mazo."
+        "desc": "Pone en juego gratis la 1ª unidad {faction_de} de coste ≤ X de tu mazo.",
+        "desc_any": "Pone en juego gratis la 1ª unidad {faction_de} de tu mazo."
       },
       "appel_supreme": {
         "label": "Llamada Suprema",
@@ -1216,7 +1216,7 @@
       "pool": {
         "race": " de raza {v}",
         "alliance": " de la alianza {v}",
-        "clan": " de la facción {v}",
+        "faction": " de la facción {v}",
         "keyword": " con la habilidad {v}",
         "type_creature": " de tipo unidad",
         "type_spell": " de tipo acción",
@@ -1356,7 +1356,7 @@
       "Épique": "Épica",
       "Légendaire": "Única"
     },
-    "clans": {
+    "factions": {
       "Les Sylvains": "Los Silvanos",
       "Les Hauts-Elfes": "Los Altos Elfos",
       "La Forêt d'Émeraude": "El Bosque de Esmeralda",
@@ -2189,7 +2189,7 @@
         "upto": "hasta {n} Guerreros del Caos"
       }
     },
-    "clans_forms": {
+    "factions_forms": {
       "Les Sylvains": "de los Silvanos",
       "Les Hauts-Elfes": "de los Altos Elfos",
       "La Forêt d'Émeraude": "del Bosque Esmeralda",
@@ -2252,8 +2252,8 @@
       "race_bare": "de la misma raza",
       "race_de": "de la misma raza",
       "race_pl": "unidades de la misma raza",
-      "clan": "tu facción",
-      "clan_de": "de la misma facción",
+      "faction": "tu facción",
+      "faction_de": "de la misma facción",
       "alliance": "tu alianza",
       "alliance_de": "de la misma alianza",
       "alignment": "de la misma alineación",
@@ -2483,7 +2483,7 @@
     "heroes_empty": "Ningún héroe desbloqueado de momento.",
     "heroes_filter_all": "Todos",
     "heroes_label_alliance": "Alianza",
-    "heroes_label_clan": "Facción",
+    "heroes_label_faction": "Facción",
     "heroes_label_rarity": "Rareza",
     "heroes_loading": "Cargando…",
     "heroes_load_error": "No se pueden cargar tus héroes.",
@@ -2965,7 +2965,7 @@
     "section_race2": "Raza 2 (unidad birracial)",
     "main_races": "Razas principales",
     "all_races": "Todas las razas",
-    "section_clan": "Facción",
+    "section_faction": "Facción",
     "section_alignment": "Alineamiento",
     "section_type": "Tipo",
     "section_rarity": "Rareza",
@@ -3124,8 +3124,8 @@
     "alliance_optional": "ALIANZA (opcional)",
     "deduced_from_race": "-- Deducida de la raza --",
     "choose_dash_cap": "-- Elegir --",
-    "clan_optional": "FACCIÓN (opcional)",
-    "no_clan_available": "Ninguna facción disponible",
+    "faction_optional": "FACCIÓN (opcional)",
+    "no_faction_available": "Ninguna facción disponible",
     "none_dash": "-- Ninguno --",
     "token_name_label": "NOMBRE DEL TOKEN",
     "token_name_placeholder": "Ej: Recluta Élfica",
@@ -3151,7 +3151,7 @@
     "card_back_name_placeholder": "Ej: Guardián de los Bosques Antiguos",
     "alliance_label": "ALIANZA",
     "none_dash_f": "-- Ninguna --",
-    "clan_label": "FACCIÓN",
+    "faction_label": "FACCIÓN",
     "rarity_label": "RAREZA",
     "copies_label": "COPIAS",
     "default_checkbox": "Por defecto",
@@ -3383,7 +3383,7 @@
     "selection_subtitle": "Elige una carta para añadir a tu mano",
     "discovery_title": "🔭 Descubrimiento",
     "discovery_subtitle": "Tu robo de este turno: elige una carta",
-    "discovery_other_clan": "Otra facción",
+    "discovery_other_faction": "Otra facción",
     "discovery_other_alliance": "Otra alianza",
     "power_hero_activated": "Poder heroico activado",
     "power_used_this_turn": "Usado este turno",
@@ -3636,7 +3636,7 @@
     "max_three_copies": "Máx 3 copias",
     "alignment_conflict": "Conflicto de alineamiento",
     "one_alliance_only": "Solo 1 alianza permitida",
-    "one_clan_only": "Solo 1 facción permitida",
+    "one_faction_only": "Solo 1 facción permitida",
     "max_mercenaires": "Máx {max} Mercenarios",
     "no_slot_available": "Sin ranuras disponibles",
     "max_capability": "Máx {max} × capacidad « {label} »",
@@ -3660,7 +3660,7 @@
     "items": "Objetos",
     "all_capabilities": "Capacidades",
     "all_races": "Razas",
-    "all_clans": "Facciones",
+    "all_factions": "Facciones",
     "all_sets": "Sets",
     "year": "Año",
     "rarity_abbr_uncommon": "PC",
@@ -3691,9 +3691,9 @@
     "card_back": "Reverso de carta",
     "choose_card_back": "Elegir un reverso",
     "mono_alliance": "Monoalianza",
-    "mono_clan": "Monofacción",
-    "clan_label": "Facción:",
-    "no_clan": "Sin facción",
+    "mono_faction": "Monofacción",
+    "faction_label": "Facción:",
+    "no_faction": "Sin facción",
     "alignment_label": "Alineación:",
     "deck": "Mazo",
     "mana_curve_tooltip": "{label} de maná: {count, plural, one {# carta} other {# cartas}}",
@@ -3708,11 +3708,11 @@
     "passive": "PASIVO",
     "mana": "MANA",
     "no_board_available": "Ningún tablero disponible.",
-    "board_other_clan": "Este tablero está reservado para los mazos de la facción {clan}.",
-    "boards_other_clans": "No se ofrecen los tableros de una facción distinta a la del mazo.",
+    "board_other_faction": "Este tablero está reservado para los mazos de la facción {faction}.",
+    "boards_other_factions": "No se ofrecen los tableros de una facción distinta a la del mazo.",
     "no_card_back_available": "Ningún dorso disponible.",
-    "card_back_other_clan": "Este reverso de carta está reservado para los mazos de la facción {clan}.",
-    "card_backs_other_clans": "No se ofrecen los reversos de una facción distinta a la del mazo.",
+    "card_back_other_faction": "Este reverso de carta está reservado para los mazos de la facción {faction}.",
+    "card_backs_other_factions": "No se ofrecen los reversos de una facción distinta a la del mazo.",
     "format_number": "Formato {id}",
     "no_format": "Sin formato",
     "compose_your_army": "Compone tu ejército",
@@ -3823,9 +3823,9 @@
     "defense": "Defensivo",
     "commons": "{count, plural, one {# común} other {# comunes}}",
     "more_races": "+{count}",
-    "free_commons": "{count, plural, one {# carta común} other {# cartas comunes}} · {clans, plural, one {# facción} other {# facciones}} — gratis desde el primer día.",
-    "no_clan_title": "Abiertas a todas las facciones",
-    "no_clan_desc": "Estas cartas no pertenecen a ninguna facción: se unen a cualquier mazo de la alianza, sea cual sea la facción en torno a la cual lo construyas.",
+    "free_commons": "{count, plural, one {# carta común} other {# cartas comunes}} · {factions, plural, one {# facción} other {# facciones}} — gratis desde el primer día.",
+    "no_faction_title": "Abiertas a todas las facciones",
+    "no_faction_desc": "Estas cartas no pertenecen a ninguna facción: se unen a cualquier mazo de la alianza, sea cual sea la facción en torno a la cual lo construyas.",
     "other_alliances": "Ver las demás alianzas",
     "costs": "Costes adicionales",
     "cost_life": "Puntos de vida",
@@ -3840,7 +3840,7 @@
     "cost_sacrifice_desc": "Estas cartas exigen sacrificar criaturas que controlas, además de su coste en maná.",
     "cost_exile_desc": "Estas cartas exilian cartas de la parte superior de tu deck, además de su coste en maná.",
     "cost_topdeck_desc": "Estas cartas exigen colocar cartas de tu mano de vuelta en la parte superior de tu deck, además de su coste en maná.",
-    "commons_count": "{count, plural, one {# carta común} other {# cartas comunes}} · {clans, plural, one {# facción} other {# facciones}}"
+    "commons_count": "{count, plural, one {# carta común} other {# cartas comunes}} · {factions, plural, one {# facción} other {# facciones}}"
   },
   "alliance_action": {
     "visitor_pitch": "Crea tu cuenta para comenzar con {alliance}: todas sus cartas comunes te serán regaladas.",
@@ -4062,9 +4062,9 @@
     "reveal_kind": "Tipo",
     "reveal_rarity": "Rareza",
     "reveal_alliance": "Alianza",
-    "reveal_clan": "Facción",
+    "reveal_faction": "Facción",
     "reveal_no_alliance": "Sin alianza",
-    "reveal_no_clan": "Sin facción",
+    "reveal_no_faction": "Sin facción",
     "reveal_print": "Ejemplar n.º {n} / {max}",
     "reveal_fallback": "La rareza sorteada estaba agotada: la forja ha bajado un nivel.",
     "reveal_skip": "Omitir",

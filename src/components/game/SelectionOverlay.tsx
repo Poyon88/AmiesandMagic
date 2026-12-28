@@ -13,7 +13,7 @@ interface SelectionOverlayProps {
   /** Titre et sous-titre propres (Découverte) ; absents ⇒ ceux de la Sélection. */
   title?: string;
   subtitle?: string;
-  /** Étiquette posée au-dessus de certaines cartes, par id (ex. « autre clan »). */
+  /** Étiquette posée au-dessus de certaines cartes, par id (ex. « autre faction »). */
   badges?: Record<number, string>;
 }
 

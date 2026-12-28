@@ -335,9 +335,9 @@
         "label": "Melez Kan",
         "desc": "Oyundaki müttefiklerin arasındaki her farklı ırk türü için +1 ATK ve +1 CP kazanır."
       },
-      "fierte_du_clan": {
+      "fierte_de_la_faction": {
         "label": "Hizip Gururu X",
-        "desc": "Oyundayken, çağrılan {clan_de} birimleriniz +X/+X ile gelir."
+        "desc": "Oyundayken, çağrılan {faction_de} birimleriniz +X/+X ile gelir."
       },
       "solidarite": {
         "label": "Dayanışma X",
@@ -359,10 +359,10 @@
         "label": "Totem",
         "desc": "Oyundaki {race_pl} birimlerinizin yeteneklerini kazanır."
       },
-      "appel_du_clan": {
+      "appel_de_la_faction": {
         "label": "Hizip Çağrısı X",
-        "desc": "Destenizin üstündeki maliyeti ≤ X olan ilk {clan_de} birimi ücretsiz oyuna sokar.",
-        "desc_any": "Destenizin üstündeki ilk {clan_de} birimi ücretsiz oyuna sokar."
+        "desc": "Destenizin üstündeki maliyeti ≤ X olan ilk {faction_de} birimi ücretsiz oyuna sokar.",
+        "desc_any": "Destenizin üstündeki ilk {faction_de} birimi ücretsiz oyuna sokar."
       },
       "appel_supreme": {
         "label": "Yüce Çağrı",
@@ -697,15 +697,15 @@
         "desc": "Maliyeti ≤ X olan hedef düşman biriminin kontrolünü ele geçirir.",
         "desc_any": "Hedef düşman biriminin kontrolünü ele geçirir."
       },
-      "fierte_du_clan": {
+      "fierte_de_la_faction": {
         "label": "Hizip Gururu X",
-        "desc": "Kalıcı bir amblem yerleştirir: çağırdığın {clan_de} birimleri +X/+X ile gelir.",
-        "desc_timed": "{turns} tur boyunca geçerli bir amblem yerleştirir: çağırdığın {clan_de} birimleri +X/+X ile gelir."
+        "desc": "Kalıcı bir amblem yerleştirir: çağırdığın {faction_de} birimleri +X/+X ile gelir.",
+        "desc_timed": "{turns} tur boyunca geçerli bir amblem yerleştirir: çağırdığın {faction_de} birimleri +X/+X ile gelir."
       },
-      "appel_du_clan": {
+      "appel_de_la_faction": {
         "label": "Hizip Çağrısı X",
-        "desc": "Destenizdeki maliyeti ≤ X olan ilk {clan_de} birimini ücretsiz oyuna sokar.",
-        "desc_any": "Destenizdeki ilk {clan_de} birimini ücretsiz oyuna sokar."
+        "desc": "Destenizdeki maliyeti ≤ X olan ilk {faction_de} birimini ücretsiz oyuna sokar.",
+        "desc_any": "Destenizdeki ilk {faction_de} birimini ücretsiz oyuna sokar."
       },
       "appel_supreme": {
         "label": "Yüce Çağrı",
@@ -1216,7 +1216,7 @@
       "pool": {
         "race": " {v} ırkından",
         "alliance": " {v} ittifakından",
-        "clan": " {v} hizbinden",
+        "faction": " {v} hizbinden",
         "keyword": " {v} yeteneğine sahip",
         "type_creature": " birim türünde",
         "type_spell": " aksiyon türünde",
@@ -1356,7 +1356,7 @@
       "Épique": "Destansı",
       "Légendaire": "Eşsiz"
     },
-    "clans": {
+    "factions": {
       "Les Sylvains": "Orman Halkı",
       "Les Hauts-Elfes": "Yüce Elfler",
       "La Forêt d'Émeraude": "Zümrüt Orman",
@@ -2189,7 +2189,7 @@
         "upto": "en fazla {n} Kaos Savaşçısı"
       }
     },
-    "clans_forms": {
+    "factions_forms": {
       "Les Sylvains": "Sylvain'ler",
       "Les Hauts-Elfes": "Yüce Elflerin",
       "La Forêt d'Émeraude": "Zümrüt Ormanı'nın",
@@ -2252,8 +2252,8 @@
       "race_bare": "aynı ırktan",
       "race_de": "aynı ırktan",
       "race_pl": "aynı ırktan birimler",
-      "clan": "hizbin",
-      "clan_de": "aynı hizipten",
+      "faction": "hizbin",
+      "faction_de": "aynı hizipten",
       "alliance": "ittifakın",
       "alliance_de": "aynı ittifaktan",
       "alignment": "aynı yönelimden",
@@ -2483,7 +2483,7 @@
     "heroes_empty": "Henüz kilidi açılmış kahraman yok.",
     "heroes_filter_all": "Tümü",
     "heroes_label_alliance": "İttifak",
-    "heroes_label_clan": "Hizip",
+    "heroes_label_faction": "Hizip",
     "heroes_label_rarity": "Nadirlik",
     "heroes_loading": "Yükleniyor…",
     "heroes_load_error": "Kahramanların yüklenemedi.",
@@ -2965,7 +2965,7 @@
     "section_race2": "Irk 2 (çift ırklı birim)",
     "main_races": "Ana ırklar",
     "all_races": "Tüm ırklar",
-    "section_clan": "Hizip",
+    "section_faction": "Hizip",
     "section_alignment": "Yönelim",
     "section_type": "Tür",
     "section_rarity": "Nadirlik",
@@ -3124,8 +3124,8 @@
     "alliance_optional": "İTTİFAK (isteğe bağlı)",
     "deduced_from_race": "-- Irktan çıkarılır --",
     "choose_dash_cap": "-- Seç --",
-    "clan_optional": "HİZİP (isteğe bağlı)",
-    "no_clan_available": "Uygun hizip yok",
+    "faction_optional": "HİZİP (isteğe bağlı)",
+    "no_faction_available": "Uygun hizip yok",
     "none_dash": "-- Yok --",
     "token_name_label": "TOKEN ADI",
     "token_name_placeholder": "Örn: Elf Acemisi",
@@ -3151,7 +3151,7 @@
     "card_back_name_placeholder": "Örn: Kadim Ormanların Muhafızı",
     "alliance_label": "İTTİFAK",
     "none_dash_f": "-- Yok --",
-    "clan_label": "HİZİP",
+    "faction_label": "HİZİP",
     "rarity_label": "NADİRLİK",
     "copies_label": "KOPYA SAYISI",
     "default_checkbox": "Varsayılan",
@@ -3383,7 +3383,7 @@
     "selection_subtitle": "Elinize eklemek için bir kart seçin",
     "discovery_title": "🔭 Keşif",
     "discovery_subtitle": "Bu turki çekişin: bir kart seç",
-    "discovery_other_clan": "Diğer hizip",
+    "discovery_other_faction": "Diğer hizip",
     "discovery_other_alliance": "Diğer ittifak",
     "power_hero_activated": "Kahraman gücü etkinleştirildi",
     "power_used_this_turn": "Bu tur kullanıldı",
@@ -3636,7 +3636,7 @@
     "max_three_copies": "En fazla 3 kopya",
     "alignment_conflict": "Yönelim çakışması",
     "one_alliance_only": "Yalnızca 1 ittifaka izin verilir",
-    "one_clan_only": "Yalnızca 1 hizbe izin verilir",
+    "one_faction_only": "Yalnızca 1 hizbe izin verilir",
     "max_mercenaires": "En fazla {max} Paralı Asker",
     "no_slot_available": "Boş yuva kalmadı",
     "max_capability": "En fazla {max} × « {label} » yeteneği",
@@ -3660,7 +3660,7 @@
     "items": "Eşyalar",
     "all_capabilities": "Yetenekler",
     "all_races": "Irklar",
-    "all_clans": "Hizipler",
+    "all_factions": "Hizipler",
     "all_sets": "Setler",
     "year": "Yıl",
     "rarity_abbr_uncommon": "NY",
@@ -3691,9 +3691,9 @@
     "card_back": "Kart arkası",
     "choose_card_back": "Kart arkası seç",
     "mono_alliance": "Tek ittifak",
-    "mono_clan": "Tek hizip",
-    "clan_label": "Hizip:",
-    "no_clan": "Hizipsiz",
+    "mono_faction": "Tek hizip",
+    "faction_label": "Hizip:",
+    "no_faction": "Hizipsiz",
     "alignment_label": "Yönelim:",
     "deck": "Deste",
     "mana_curve_tooltip": "{label} mana: {count, plural, one {# kart} other {# kart}}",
@@ -3708,11 +3708,11 @@
     "passive": "PASİF",
     "mana": "MANA",
     "no_board_available": "Kullanılabilir tahta yok.",
-    "board_other_clan": "Bu oyun tahtası yalnızca {clan} destelerine özeldir.",
-    "boards_other_clans": "Destenin hizbi dışındaki hizipların oyun tahtaları sunulmaz.",
+    "board_other_faction": "Bu oyun tahtası yalnızca {faction} destelerine özeldir.",
+    "boards_other_factions": "Destenin hizbi dışındaki hizipların oyun tahtaları sunulmaz.",
     "no_card_back_available": "Kullanılabilir kart arkası yok.",
-    "card_back_other_clan": "Bu kart arkası yalnızca {clan} destelerine özeldir.",
-    "card_backs_other_clans": "Destenin hizbi dışındaki hizipların kart arkaları sunulmaz.",
+    "card_back_other_faction": "Bu kart arkası yalnızca {faction} destelerine özeldir.",
+    "card_backs_other_factions": "Destenin hizbi dışındaki hizipların kart arkaları sunulmaz.",
     "format_number": "Format {id}",
     "no_format": "Formatsız",
     "compose_your_army": "Ordunu oluştur",
@@ -3823,9 +3823,9 @@
     "defense": "Savunma odaklı",
     "commons": "{count, plural, one {# sıradan} other {# sıradan}}",
     "more_races": "+{count}",
-    "free_commons": "{count, plural, one {# sıradan kart} other {# sıradan kart}} · {clans, plural, one {# hizip} other {# hizip}} — ilk günden itibaren hediye.",
-    "no_clan_title": "Tüm hizipler için açık",
-    "no_clan_desc": "Bu kartlar hiçbir hizbe ait değil: destenizi hangi hizip etrafında kurarsanız kurun, ittifakın herhangi bir destesine katılabilirler.",
+    "free_commons": "{count, plural, one {# sıradan kart} other {# sıradan kart}} · {factions, plural, one {# hizip} other {# hizip}} — ilk günden itibaren hediye.",
+    "no_faction_title": "Tüm hizipler için açık",
+    "no_faction_desc": "Bu kartlar hiçbir hizbe ait değil: destenizi hangi hizip etrafında kurarsanız kurun, ittifakın herhangi bir destesine katılabilirler.",
     "other_alliances": "Diğer ittifakları gör",
     "costs": "Ek maliyetler",
     "cost_life": "Can Puanı",
@@ -3840,7 +3840,7 @@
     "cost_sacrifice_desc": "Bu kartlar, mana bedeline ek olarak kontrol ettiğiniz yaratıkları kurban etmenizi gerektirir.",
     "cost_exile_desc": "Bu kartlar, mana bedeline ek olarak destenizin üstündeki kartları sürgüne gönderir.",
     "cost_topdeck_desc": "Bu kartlar, mana bedeline ek olarak elinizdeki kartları destenizin üstüne geri koymanızı gerektirir.",
-    "commons_count": "{count, plural, one {# ortak kart} other {# ortak kart}} · {clans, plural, one {# hizip} other {# hizip}}"
+    "commons_count": "{count, plural, one {# ortak kart} other {# ortak kart}} · {factions, plural, one {# hizip} other {# hizip}}"
   },
   "alliance_action": {
     "visitor_pitch": "{alliance} ile başlamak için hesabınızı oluşturun: tüm sıradan kartları size hediye edilecek.",
@@ -4062,9 +4062,9 @@
     "reveal_kind": "Tür",
     "reveal_rarity": "Nadirlik",
     "reveal_alliance": "İttifak",
-    "reveal_clan": "Hizip",
+    "reveal_faction": "Hizip",
     "reveal_no_alliance": "İttifaksız",
-    "reveal_no_clan": "Hizipsiz",
+    "reveal_no_faction": "Hizipsiz",
     "reveal_print": "Kopya no. {n} / {max}",
     "reveal_fallback": "Çekilen nadirlik tükenmişti: dövme bir kademe aşağı indi.",
     "reveal_skip": "Geç",

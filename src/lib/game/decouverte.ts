@@ -2,8 +2,8 @@
 //
 // Aux tours PAIRS d'un joueur (son 2e, 4e, 6e…), la pioche du tour est
 // remplacée par une DÉCOUVERTE : il choisit 1 carte parmi 3 Communes — 2 de
-// son clan au coût C, 1 de son alliance mais d'un AUTRE clan au coût C+1 (le +1
-// contrebalance les synergies de clan et pousse à regarder ailleurs). La carte
+// sa faction au coût C, 1 de son alliance mais d'un AUTRE faction au coût C+1 (le +1
+// contrebalance les synergies de faction et pousse à regarder ailleurs). La carte
 // est créée à partir du vivier : le deck n'est pas entamé (cf. offreDecouverte
 // et startTurn, engine.ts).
 //
@@ -19,12 +19,12 @@
 //     dans son deck (arbitrage de l'auteur).
 //
 // VARIANTE 2 (essai du 2026-11-02, `regles.decouverteVariante = 2`) : l'offre
-// s'ouvre davantage — 1 Commune du clan à C, 1 de l'alliance mais d'un AUTRE
-// clan à C, 1 d'une AUTRE ALLIANCE à C+1. Cette dernière vient des alliances de
+// s'ouvre davantage — 1 Commune de la faction à C, 1 de l'alliance mais d'un AUTRE
+// faction à C, 1 d'une AUTRE ALLIANCE à C+1. Cette dernière vient des alliances de
 // même alignement ou neutres (deck neutre : autres neutres seulement), panier
 // tiré à pile ou face entre « même alignement » et « neutre » ; jamais de
-// Mercenaires. Alliance à un seul clan : la case « autre clan » devient une 2e
-// carte du clan. Coût C et replis : inchangés (cf. engine.ts, offreDecouverte).
+// Mercenaires. Alliance à une seule faction : la case « autre faction » devient une 2e
+// carte de la faction. Coût C et replis : inchangés (cf. engine.ts, offreDecouverte).
 //
 // Activée par `GameState.regles.decouverteAlternee`, fixé à l'initialisation et
 // partagé par les deux clients (inclus dans le hash de synchro). Le drapeau de
@@ -100,10 +100,10 @@ export function estTourDeDecouverte(state: Pick<GameState, "regles" | "turnNumbe
   return !!state.regles?.decouverteAlternee && tourDuJoueur(state.turnNumber) % 2 === 0;
 }
 
-/** Alliance et clan de RÉFÉRENCE du joueur, figés à l'initialisation.
- *  Le héros d'abord (il porte alliance et clan) ; à défaut, l'alliance puis le
- *  clan les plus représentés dans le deck de départ, Mercenaires exclus. Un
- *  deck multi-clans prend donc son clan majoritaire. Égalité : ordre
+/** Alliance et faction de RÉFÉRENCE du joueur, figés à l'initialisation.
+ *  Le héros d'abord (il porte alliance et faction) ; à défaut, l'alliance puis le
+ *  faction les plus représentés dans le deck de départ, Mercenaires exclus. Un
+ *  deck multi-factions prend donc sa faction majoritaire. Égalité : ordre
  *  alphabétique, pour que les deux clients tranchent pareil. */
 export function identiteDuDeck(
   cards: { card: Card; quantity: number }[],
@@ -119,15 +119,15 @@ export function identiteDuDeck(
   for (const { card, quantity } of propres) parAlliance.set(card.alliance!, (parAlliance.get(card.alliance!) ?? 0) + quantity);
   const alliance = hero?.alliance || majoritaire(parAlliance);
   if (!alliance) return null;
-  if (hero?.alliance === alliance && hero.clan) return { alliance, clan: hero.clan };
-  const parClan = new Map<string, number>();
+  if (hero?.alliance === alliance && hero.faction) return { alliance, faction: hero.faction };
+  const parFaction = new Map<string, number>();
   for (const { card, quantity } of propres) {
-    if (card.alliance === alliance && card.clan) parClan.set(card.clan, (parClan.get(card.clan) ?? 0) + quantity);
+    if (card.alliance === alliance && card.faction) parFaction.set(card.faction, (parFaction.get(card.faction) ?? 0) + quantity);
   }
-  return { alliance, clan: majoritaire(parClan) };
+  return { alliance, faction: majoritaire(parFaction) };
 }
 
-/** Poids des coûts 1 → 10 de la carte du CLAN, par rang de découverte (1ʳᵉ,
+/** Poids des coûts 1 → 10 de la carte du FACTION, par rang de découverte (1ʳᵉ,
  *  2ᵉ… ; la dernière ligne vaut pour la 5ᵉ et au-delà). Chaque ligne fait 100.
  *
  *  Réglage du 2026-11-14 : les coûts 8-10 sortaient trop souvent (10 % au
@@ -150,8 +150,8 @@ export function rangDeDecouverte(turnNumber: number): number {
   return Math.max(1, Math.floor(tourDuJoueur(turnNumber) / 2));
 }
 
-/** Coût de l'AUTRE clan : C+1, plafonné à 10 (à C = 10, elle coûte 10 aussi). */
-export function coutAutreClan(c: number): number {
+/** Coût de l'AUTRE faction : C+1, plafonné à 10 (à C = 10, elle coûte 10 aussi). */
+export function coutAutreFaction(c: number): number {
   return Math.min(COUT_MAX_DECOUVERTE, c + 1);
 }
 
@@ -178,7 +178,7 @@ export function tirerCoutDecouverte(rang: number, graine: number): number {
   return ligne.length;
 }
 
-/** REPLI des clans incomplets : le coût valide le plus proche de `c`
+/** REPLI des factions incomplets : le coût valide le plus proche de `c`
  *  (à distance égale, le moins cher d'abord). `null` si aucun ne l'est. */
 export function coutValideLePlusProche(c: number, valide: (cout: number) => boolean): number | null {
   for (let d = 0; d < COUT_MAX_DECOUVERTE; d++) {

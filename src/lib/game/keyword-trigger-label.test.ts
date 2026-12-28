@@ -13,7 +13,7 @@
 // comme un qualificatif de DURÉE, le registre exact des emblèmes — lesquels
 // disent « Emblème (permanent) » pour tout autre chose : un effet posé sur un
 // joueur, qui survit à la carte. Le passif reste signalé par son icône blanche.
-// Le helper générique, lui, garde le mot pour la vitrine des clans.
+// Le helper générique, lui, garde le mot pour la vitrine des factions.
 import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -53,8 +53,8 @@ describe("Le mot du déclencheur", () => {
   });
 
   it("le helper GÉNÉRIQUE, lui, garde son « Permanent »", () => {
-    // La vitrine des clans s'en sert pour distinguer un profil dominant
-    // permanent d'une ÉGALITÉ entre déclencheurs (cf. clan-signature). Les deux
+    // La vitrine des factions s'en sert pour distinguer un profil dominant
+    // permanent d'une ÉGALITÉ entre déclencheurs (cf. faction-signature). Les deux
     // y sont blancs : le mot est le seul écart, le retirer les confondrait.
     expect(triggerBadge(undefined)).toEqual({ label: "Permanent", color: "#fff" });
   });

@@ -1,7 +1,7 @@
 import type { SafeT } from "@/i18n/config";
-import { getClanName, getAllianceDisplayName, getRaceName } from "./constants";
+import { getFactionName, getAllianceDisplayName, getRaceName } from "./constants";
 
-// Formes fléchies des races / clans / alliances, pour que les descriptions de
+// Formes fléchies des races / factions / alliances, pour que les descriptions de
 // capacités nomment la valeur concrète de la carte plutôt qu'une périphrase
 // (« Ajoute en main le Démon… » au lieu de « …la créature de la race choisie »).
 //
@@ -135,9 +135,9 @@ export const RACE_FORMS_FR: Record<string, Inflected> = {
   "Guerriers du Chaos": { def: "le Guerrier du Chaos", bare: "Guerrier du Chaos", de: "du Guerrier du Chaos", one: "un Guerrier du Chaos", all: "tous les Guerriers du Chaos", upto: "jusqu'à {n} Guerriers du Chaos" },
 };
 
-// Clans : l'id embarque DÉJÀ l'article (« Les Sylvains », « L'Empire de Jade »),
-// donc `def` serait une redite de getClanName — seul le complément manque.
-export const CLAN_FORMS_FR: Record<string, string> = {
+// Factions : l'id embarque DÉJÀ l'article (« Les Sylvains », « L'Empire de Jade »),
+// donc `def` serait une redite de getFactionName — seul le complément manque.
+export const FACTION_FORMS_FR: Record<string, string> = {
   "Clan des Mille Tunnels": "des Mille Tunnels",
   "Clan des Premiers Géants": "des Premiers Géants",
   "Les Sylvains": "des Sylvains",
@@ -237,10 +237,10 @@ export function getRaceCountForm(
   return RACE_FORMS_FR[race]?.[form] ?? null;
 }
 
-/** Complément du nom d'un clan (« des Sylvains »). Repli : le nom canonique. */
-export function getClanForm(clan: string | null | undefined, t?: SafeT): string | null {
-  if (!clan) return null;
-  return t?.(`vocab.clans_forms.${clan}`) ?? CLAN_FORMS_FR[clan] ?? getClanName(clan, t);
+/** Complément du nom d'une faction (« des Sylvains »). Repli : le nom canonique. */
+export function getFactionForm(faction: string | null | undefined, t?: SafeT): string | null {
+  if (!faction) return null;
+  return t?.(`vocab.factions_forms.${faction}`) ?? FACTION_FORMS_FR[faction] ?? getFactionName(faction, t);
 }
 
 /** Complément du nom d'une alliance. Repli : le nom d'affichage. */

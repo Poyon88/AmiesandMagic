@@ -50,8 +50,8 @@ export function EmblemBulle({ e, porteur, carte }: {
         // CADENCE — à quoi l'emblème réagit. Réservé aux composés : ceux du
         // registre sont des auras permanentes, ils n'ont rien à déclencher.
         e.composed && emblemCadence(e.trigger, porteur),
-        // Fierté de la faction : l'emblème ne vaut que pour le clan de l'action posée.
-        e.sourceClan && <span key="c">{e.sourceClan}</span>,
+        // Fierté de la faction : l'emblème ne vaut que pour la faction de l'action posée.
+        e.sourceFaction && <span key="c">{e.sourceFaction}</span>,
         e.stacks > 1 && `${e.stacks} exemplaires`,
         <span key="d" style={{ color: e.duration != null && e.duration <= 1 ? "#e08a3c" : undefined }}>
           {e.duration == null ? "Permanent" : e.duration === 1 ? "Dernier tour" : `Encore ${e.duration} tours`}

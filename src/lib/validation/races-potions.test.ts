@@ -1,13 +1,13 @@
 // Race Potions (2026-12-19) : une race faite d'ACTIONS — chaque carte symbolise
 // l'effet d'une potion magique. D'abord rangée chez les Mercenaires (hors
 // quota), elle appartient depuis le 2026-12-24 au réservoir UNIVERSEL : sans
-// alliance, sans clan, générée seulement en Action.
+// alliance, sans faction, générée seulement en Action.
 import { describe, expect, it } from "vitest";
 import {
   ALLIANCES,
   RACES_ACTIONS_SEULEMENT,
   compteCommeMercenaire,
-  getClanNamesForRace,
+  getFactionNamesForRace,
   getAllianceForRace,
 } from "@/lib/card-engine/constants";
 import { sanitizeBrief, type CardBrief } from "@/lib/card-engine/brief";
@@ -17,7 +17,7 @@ import { RACE_FORMS_FR } from "@/lib/card-engine/race-forms";
 import { RACE_VISUALS } from "@/lib/ai/race-visuals";
 import { decksEtFormats } from "@/lib/regles/chapitres/10-decks-formats";
 import { contexteCourant } from "@/lib/regles/livret";
-import { validateRace } from "./alliance-clan";
+import { validateRace } from "./alliance-faction";
 import fr from "../../../messages/fr.json";
 import en from "../../../messages/en.json";
 
@@ -36,7 +36,7 @@ describe("rattachement", () => {
     expect(merc().races).toContain("Potions");
     expect(ALLIANCES["Mercenaires"].races).not.toContain("Potions");
     expect(getAllianceForRace("Potions")).toBe("Universel");
-    expect(getClanNamesForRace("Universel", "Potions")).toEqual([]);
+    expect(getFactionNamesForRace("Universel", "Potions")).toEqual([]);
   });
 
   it("passe la validation serveur, y compris hors de sa faction (pool neutre)", () => {
@@ -111,7 +111,7 @@ describe("une race d'actions", () => {
         expect(poidsAction({ alliance, race }, label), `${alliance}/${race}/${label}`).toBe(w);
       }
     }
-    const c = { index: 0, type: "Action" as const, rarity: "Rare", mana: 3, alliance: "Nains", race: "Nains", clan: null, gender: "neutre", abilities: [], locked: [], modes: {}, cost: null, composes: [] };
+    const c = { index: 0, type: "Action" as const, rarity: "Rare", mana: 3, alliance: "Nains", race: "Nains", faction: null, gender: "neutre", abilities: [], locked: [], modes: {}, cost: null, composes: [] };
     expect(affinite(c as never, "impact")).toBe(ALLIANCES["Nains"].likelyKeywords["Impact X"] ?? 0.12);
   });
 });

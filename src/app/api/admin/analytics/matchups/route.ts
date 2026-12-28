@@ -8,13 +8,13 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const source = sourceOf(searchParams);
   const period = (searchParams.get('period') ?? 'all') as Period;
-  const by = searchParams.get('by') === 'clan' ? 'clan' : 'alliance';
+  const by = searchParams.get('by') === 'faction' ? 'faction' : 'alliance';
   try {
     const snapshots = await fetchSnapshots(auth.supabase, period, source);
     let cells;
-    if (by === 'clan') {
+    if (by === 'faction') {
       const cards = await fetchCards(auth.supabase);
-      cells = aggregateMatchups(snapshots, (s) => primaryAttributeOf(s, cards, 'clan'));
+      cells = aggregateMatchups(snapshots, (s) => primaryAttributeOf(s, cards, 'faction'));
     } else {
       cells = aggregateMatchups(snapshots);
     }

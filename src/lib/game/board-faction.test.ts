@@ -1,16 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { clanDuDeck, plateauPermis } from "./board-clan";
+import { factionDuDeck, plateauPermis } from "./board-faction";
 
 describe("clan d'un deck", () => {
   it("est celui du héros, même si les cartes en portent un autre", () => {
-    expect(clanDuDeck("Templiers", ["Nordiques"])).toBe("Templiers");
+    expect(factionDuDeck("Templiers", ["Nordiques"])).toBe("Templiers");
   });
   it("à défaut de héros de clan, l'unique clan des cartes", () => {
-    expect(clanDuDeck(null, ["Nordiques", "Nordiques"])).toBe("Nordiques");
+    expect(factionDuDeck(null, ["Nordiques", "Nordiques"])).toBe("Nordiques");
   });
   it("reste indéterminé sans héros de clan ni clan unique", () => {
-    expect(clanDuDeck(null, [])).toBeNull();
-    expect(clanDuDeck(undefined, ["Nordiques", "Templiers"])).toBeNull();
+    expect(factionDuDeck(null, [])).toBeNull();
+    expect(factionDuDeck(undefined, ["Nordiques", "Templiers"])).toBeNull();
   });
 });
 

@@ -1,5 +1,5 @@
 // Appel de la faction X — déclencheurs multi-mode. L'effet (mettre en jeu gratuitement
-// la 1re unité de même clan de coût ≤ X du deck) est désormais authorable en
+// la 1re unité de même faction de coût ≤ X du deck) est désormais authorable en
 // mort / attaque / retour / fin de tour / activation, en plus de l'invocation.
 // Miroir du câblage Dédoublement/Entrainement : la version on-play reste gatée
 // sur hasKwOnPlay, les autres modes passent par resolveCuratedKeywordEffect.
@@ -8,21 +8,21 @@ import { playCard, applyAction } from "./engine";
 import type { Card } from "./types";
 import { mkCard, mkInstance, mkState } from "./test-harness";
 
-const CLAN = "Cohortes Sanglantes";
+const FACTION = "Cohortes Sanglantes";
 
 function creature(name: string, extra: Partial<Card> = {}): Card {
-  return mkCard({ name, alliance: "Orcs", clan: CLAN, attack: 3, health: 4, mana_cost: 0, ...extra });
+  return mkCard({ name, alliance: "Orcs", faction: FACTION, attack: 3, health: 4, mana_cost: 0, ...extra });
 }
 
-/** Un renfort de même clan (coût 2) posé au sommet du deck du joueur 0. */
+/** Un renfort de même faction (coût 2) posé au sommet du deck du joueur 0. */
 function seedReinforcement(name = "Renfort") {
-  return mkInstance(creature(name, { mana_cost: 2, attack: 2, health: 2, keywords: [], clan: CLAN }));
+  return mkInstance(creature(name, { mana_cost: 2, attack: 2, health: 2, keywords: [], faction: FACTION }));
 }
 
 describe("Appel de la faction X — invocation (on_play, régression)", () => {
   it("met en jeu le 1er allié de même clan (coût ≤ X) à l'invocation", () => {
     const s = mkState();
-    const src = mkInstance(creature("Héraut", { mana_cost: 5, keywords: ["appel_du_clan"], effect_text: "Appel de la faction 3" }));
+    const src = mkInstance(creature("Héraut", { mana_cost: 5, keywords: ["appel_de_la_faction"], effect_text: "Appel de la faction 3" }));
     s.players[0].hand.push(src);
     s.players[0].deck.push(seedReinforcement());
 
@@ -36,8 +36,8 @@ describe("Appel de la faction X — modes non-play (multi-mode curé)", () => {
   it("se déclenche À L'ATTAQUE (mode attack) et NON à l'invocation", () => {
     const s = mkState();
     const src = mkInstance(creature("Cornemuseur", {
-      keywords: ["appel_du_clan"],
-      keyword_instances: [{ id: "appel_du_clan", mode: "attack", x: 3 }],
+      keywords: ["appel_de_la_faction"],
+      keyword_instances: [{ id: "appel_de_la_faction", mode: "attack", x: 3 }],
     }));
     s.players[0].board.push(src);
     s.players[0].deck.push(seedReinforcement());
@@ -49,14 +49,14 @@ describe("Appel de la faction X — modes non-play (multi-mode curé)", () => {
 
   it("se déclenche À LA MORT (mode death)", () => {
     const s = mkState();
-    const attacker = mkInstance(creature("Bourreau", { alliance: "Humains", clan: "Autre Clan", attack: 5, health: 5 }));
+    const attacker = mkInstance(creature("Bourreau", { alliance: "Humains", faction: "Autre Clan", attack: 5, health: 5 }));
     s.players[0].board.push(attacker);
 
     // Défenseur de P1 qui meurt au combat → Appel de la faction à la mort.
     const defender = mkInstance(creature("Sentinelle", {
       attack: 1, health: 2,
-      keywords: ["appel_du_clan"],
-      keyword_instances: [{ id: "appel_du_clan", mode: "death", x: 3 }],
+      keywords: ["appel_de_la_faction"],
+      keyword_instances: [{ id: "appel_de_la_faction", mode: "death", x: 3 }],
     }));
     s.players[1].board.push(defender);
     s.players[1].deck.push(seedReinforcement());
@@ -69,8 +69,8 @@ describe("Appel de la faction X — modes non-play (multi-mode curé)", () => {
   it("se déclenche EN FIN DE TOUR (mode end_of_turn)", () => {
     const s = mkState();
     const src = mkInstance(creature("Tambour", {
-      keywords: ["appel_du_clan"],
-      keyword_instances: [{ id: "appel_du_clan", mode: "end_of_turn", x: 3 }],
+      keywords: ["appel_de_la_faction"],
+      keyword_instances: [{ id: "appel_de_la_faction", mode: "end_of_turn", x: 3 }],
     }));
     s.players[0].board.push(src);
     s.players[0].deck.push(seedReinforcement());
@@ -83,8 +83,8 @@ describe("Appel de la faction X — modes non-play (multi-mode curé)", () => {
     const s = mkState();
     const src = mkInstance(creature("Éclaireur", {
       mana_cost: 5,
-      keywords: ["appel_du_clan"],
-      keyword_instances: [{ id: "appel_du_clan", mode: "death", x: 3 }],
+      keywords: ["appel_de_la_faction"],
+      keyword_instances: [{ id: "appel_de_la_faction", mode: "death", x: 3 }],
     }));
     s.players[0].hand.push(src);
     s.players[0].deck.push(seedReinforcement());
@@ -98,12 +98,12 @@ describe("Appel de la faction X — modes non-play (multi-mode curé)", () => {
   it("respecte le seuil de coût X : un allié trop cher n'est pas appelé", () => {
     const s = mkState();
     const src = mkInstance(creature("Veilleur", {
-      keywords: ["appel_du_clan"],
-      keyword_instances: [{ id: "appel_du_clan", mode: "end_of_turn", x: 2 }],
+      keywords: ["appel_de_la_faction"],
+      keyword_instances: [{ id: "appel_de_la_faction", mode: "end_of_turn", x: 2 }],
     }));
     s.players[0].board.push(src);
     // Renfort de coût 5 > X=2 → ignoré.
-    s.players[0].deck.push(mkInstance(creature("Colosse", { mana_cost: 5, clan: CLAN })));
+    s.players[0].deck.push(mkInstance(creature("Colosse", { mana_cost: 5, faction: FACTION })));
 
     const next = applyAction(s, { type: "end_turn" });
     expect(next.players[0].board.some((c) => c.card.name === "Colosse")).toBe(false);

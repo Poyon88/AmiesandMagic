@@ -1,6 +1,6 @@
 "use client";
 
-import { clanDuDeck, plateauPermis } from "@/lib/game/board-clan";
+import { factionDuDeck, plateauPermis } from "@/lib/game/board-faction";
 import { useState, useMemo, useRef, useEffect } from "react";
 import { pvDeDepart } from "@/lib/game/hero-hp";
 import { useTranslations } from "next-intl";
@@ -30,7 +30,7 @@ interface HeroRow {
   name: string;
   race: string;
   alliance: string | null;
-  clan?: string | null;
+  faction?: string | null;
   power_name: string;
   power_type: string;
   power_cost: number;
@@ -60,8 +60,8 @@ interface BoardRow {
   max_prints: number | null;
   is_default: boolean;
   alliance: string | null;
-  /** Plateau de clan : réservé aux decks de ce clan (null = toute l'alliance). */
-  clan?: string | null;
+  /** Plateau de faction : réservé aux decks de cette faction (null = toute l'alliance). */
+  faction?: string | null;
 }
 
 interface OwnedBoardPrint {
@@ -79,8 +79,8 @@ interface CardBackRow {
   max_prints: number | null;
   is_default: boolean;
   alliance: string | null;
-  /** Dos de clan : réservé aux decks de ce clan (null = toute l'alliance). */
-  clan?: string | null;
+  /** Dos de faction : réservé aux decks de cette faction (null = toute l'alliance). */
+  faction?: string | null;
 }
 
 interface OwnedCardBackPrint {
@@ -329,10 +329,10 @@ export default function DeckBuilder({
   // Changer d'alliance vide les cartes/héros/plateau/dos incompatibles.
   function changeAlliance(alliance: string | null) {
     setSelectedAlliance(alliance);
-    // Le clan retenu n'appartient presque jamais à la nouvelle alliance, et il
+    // La faction retenu n'appartient presque jamais à la nouvelle alliance, et il
     // ne figure plus dans le sélecteur : sans remise à zéro, la grille se vide
     // sans explication visible.
-    setClanFilter(null);
+    setFactionFilter(null);
     if (!alliance) return;
     setDeckCards((prev) => {
       const next = new Map<number, DeckEntry>();
@@ -370,7 +370,7 @@ export default function DeckBuilder({
   const [rarityFilter, setRarityFilter] = useState<string | null>(null);
   const [expertOnly, setExpertOnly] = useState(false);
   const [raceFilter, setRaceFilter] = useState<string | null>(null);
-  const [clanFilter, setClanFilter] = useState<string | null>(null);
+  const [factionFilter, setFactionFilter] = useState<string | null>(null);
   const [filterSet, setFilterSet] = useState("");
   const [filterYear, setFilterYear] = useState("");
 
@@ -380,18 +380,18 @@ export default function DeckBuilder({
     return trier(Array.from(set), vocab.raceName);
   }, [cards, trier, vocab]);
 
-  // Clans restreints au pool réellement constructible : l'alliance choisie plus
+  // Factions restreints au pool réellement constructible : l'alliance choisie plus
   // les Mercenaires (et les cartes sans alliance), exactement le prédicat du
-  // filtrage ci-dessous. Proposer un clan hors pool ne pouvait que vider la
+  // filtrage ci-dessous. Proposer une faction hors pool ne pouvait que vider la
   // grille.
-  const clans = useMemo(() => {
+  const factions = useMemo(() => {
     const set = new Set<string>();
     cards.forEach(c => {
-      if (!c.clan) return;
+      if (!c.faction) return;
       if (selectedAlliance && c.alliance && c.alliance !== selectedAlliance && !estAllianceTransverse(c.alliance)) return;
-      set.add(c.clan);
+      set.add(c.faction);
     });
-    return trier(Array.from(set), vocab.clanNameWithRaces);
+    return trier(Array.from(set), vocab.factionNameWithRaces);
   }, [cards, selectedAlliance, trier, vocab]);
 
   const years = useMemo(() => {
@@ -451,7 +451,7 @@ export default function DeckBuilder({
         return false;
       if (raceFilter !== null && !hasRace(card, raceFilter))
         return false;
-      if (clanFilter !== null && card.clan !== clanFilter)
+      if (factionFilter !== null && card.faction !== factionFilter)
         return false;
       if (filterSet && card.set_id !== parseInt(filterSet))
         return false;
@@ -459,7 +459,7 @@ export default function DeckBuilder({
         return false;
       return true;
     });
-  }, [cards, formatPredicate, search, manaCostFilter, typeFilter, keywordFilter, selectedAlliance, rarityFilter, expertOnly, raceFilter, clanFilter, filterSet, filterYear]);
+  }, [cards, formatPredicate, search, manaCostFilter, typeFilter, keywordFilter, selectedAlliance, rarityFilter, expertOnly, raceFilter, factionFilter, filterSet, filterYear]);
 
   // Mana curve : nombre de cartes par coût (0..7+). Tout ce qui coûte 7 ou
   // plus est agrégé dans la dernière colonne pour garder la courbe compacte
@@ -491,7 +491,7 @@ export default function DeckBuilder({
     [deckMode],
   );
   const MAX_MERCENAIRES = 4;
-  const MAX_CLANS = 1;
+  const MAX_FACTIONS = 1;
   const RARITY_COLORS: Record<string, string> = { "Légendaire": "#ffd54f", "Épique": "#ce93d8", "Rare": "#4fc3f7", "Peu Commune": "#4caf50", "Commune": "#aaaaaa" };
   const RARITY_EMOJI: Record<string, string> = { "Légendaire": "🟡", "Épique": "🟣", "Rare": "🔵", "Peu Commune": "🟢", "Commune": "⚪" };
 
@@ -499,17 +499,17 @@ export default function DeckBuilder({
     return RARITY_HIERARCHY.indexOf(r as typeof RARITY_HIERARCHY[number]);
   }
 
-  // Deck restrictions (alignment + alliance + clan + mercenaires).
-  // Règle : 1 seule alliance (hors Mercenaires) et 1 seul clan, plus les
-  // Mercenaires et les cartes sans clan de l'alliance (toujours autorisées).
-  // Les decks déjà enregistrés qui dépassent (2 alliances / 2 clans) sont
-  // conservés : le dépassement alliance/clan n'est pas listé dans `violations`
+  // Deck restrictions (alignment + alliance + faction + mercenaires).
+  // Règle : 1 seule alliance (hors Mercenaires) et 1 seul faction, plus les
+  // Mercenaires et les cartes sans faction de l'alliance (toujours autorisées).
+  // Les decks déjà enregistrés qui dépassent (2 alliances / 2 factions) sont
+  // conservés : le dépassement alliance/faction n'est pas listé dans `violations`
   // (qui bloque la sauvegarde), la limite est seulement appliquée à l'ajout de
   // nouvelles cartes (canAddCard).
   const deckStats = useMemo(() => {
     const allianceSet = new Set<string>();
     const allAlliances = new Set<string>();
-    const clanSet = new Set<string>();
+    const factionSet = new Set<string>();
     const alignmentSet = new Set<Alignment>();
     let mercenairesCount = 0;
     let universelCount = 0;
@@ -518,14 +518,14 @@ export default function DeckBuilder({
       if (card.alliance) {
         allAlliances.add(card.alliance);
         if (card.alliance === ALLIANCE_UNIVERSELLE) {
-          // Universel : ni quota, ni alignement, ni alliance/clan du deck.
+          // Universel : ni quota, ni alignement, ni alliance/faction du deck.
           universelCount += quantity;
         } else if (card.alliance === "Mercenaires") {
           if (compteCommeMercenaire(card)) mercenairesCount += quantity;
           if (card.card_alignment) alignmentSet.add(card.card_alignment as Alignment);
         } else {
           allianceSet.add(card.alliance);
-          if (card.clan) clanSet.add(card.clan);
+          if (card.faction) factionSet.add(card.faction);
           const fac = ALLIANCES[card.alliance];
           if (fac && fac.alignment !== "spéciale") alignmentSet.add(fac.alignment);
         }
@@ -555,16 +555,16 @@ export default function DeckBuilder({
       violations.push(t("max_capability_current", { max: v.max, label: v.label, count: v.count }));
     }
 
-    return { alliances: allianceSet, allAlliances, clans: clanSet, alignments: alignmentSet, violations, alignmentConflict, mercenairesCount, universelCount, maxMercenaires, capabilityCounts };
+    return { alliances: allianceSet, allAlliances, factions: factionSet, alignments: alignmentSet, violations, alignmentConflict, mercenairesCount, universelCount, maxMercenaires, capabilityCounts };
   }, [deckCards, canUseDrafts, tStatus]);
 
-  // Plateaux et dos de clan : seuls ceux du clan du deck (héros, à défaut cartes) sont
-  // proposés ; les plateaux sans clan restent ouverts à toute l'alliance.
-  const clanDeck = clanDuDeck(heroes.find((h) => h.id === selectedHeroId)?.clan, deckStats.clans);
-  const accessibleBoards = boardsDeLaAlliance.filter((b) => plateauPermis(b.clan, clanDeck));
+  // Plateaux et dos de faction : seuls ceux de la faction du deck (héros, à défaut cartes) sont
+  // proposés ; les plateaux sans faction restent ouverts à toute l'alliance.
+  const factionDeck = factionDuDeck(heroes.find((h) => h.id === selectedHeroId)?.faction, deckStats.factions);
+  const accessibleBoards = boardsDeLaAlliance.filter((b) => plateauPermis(b.faction, factionDeck));
   const plateauxEcartes = boardsDeLaAlliance.length - accessibleBoards.length;
   // Même règle pour les dos de carte.
-  const accessibleCardBacks = dosDeLaAlliance.filter((cb) => plateauPermis(cb.clan, clanDeck));
+  const accessibleCardBacks = dosDeLaAlliance.filter((cb) => plateauPermis(cb.faction, factionDeck));
   const dosEcartes = dosDeLaAlliance.length - accessibleCardBacks.length;
 
   // Récap des mots-clés (capacités nommées) du deck, trié pour un affichage
@@ -663,8 +663,8 @@ export default function DeckBuilder({
     // Alliance limit : une seule alliance (hors Mercenaires et Universel)
     if (card.alliance && !estAllianceTransverse(card.alliance) && !deckStats.alliances.has(card.alliance) && deckStats.alliances.size >= 1) return t("one_alliance_only");
 
-    // Clan limit : 1 seul clan (cartes sans clan + Mercenaires toujours autorisés)
-    if (card.clan && !estAllianceTransverse(card.alliance) && !deckStats.clans.has(card.clan) && deckStats.clans.size >= MAX_CLANS) return t("one_clan_only");
+    // Faction limit : 1 seul faction (cartes sans faction + Mercenaires toujours autorisés)
+    if (card.faction && !estAllianceTransverse(card.alliance) && !deckStats.factions.has(card.faction) && deckStats.factions.size >= MAX_FACTIONS) return t("one_faction_only");
 
     // Mercenaires limit
     if (compteCommeMercenaire(card) && deckStats.mercenairesCount >= deckStats.maxMercenaires) return t("max_mercenaires", { max: deckStats.maxMercenaires });
@@ -811,14 +811,14 @@ export default function DeckBuilder({
       }
     }
 
-    // Plateau de clan : réservé aux decks de ce clan. Un deck enregistré avant
+    // Plateau de faction : réservé aux decks de cette faction. Un deck enregistré avant
     // la règle garde son plateau tant qu'on ne le change pas.
-    if (selectedBoard && selectedBoardId !== existingDeck?.board_id && !plateauPermis(selectedBoard.clan, clanDeck)) {
-      setError(t("board_other_clan", { clan: selectedBoard.clan ?? "" }));
+    if (selectedBoard && selectedBoardId !== existingDeck?.board_id && !plateauPermis(selectedBoard.faction, factionDeck)) {
+      setError(t("board_other_faction", { faction: selectedBoard.faction ?? "" }));
       return;
     }
-    if (selectedCardBack && selectedCardBackId !== existingDeck?.card_back_id && !plateauPermis(selectedCardBack.clan, clanDeck)) {
-      setError(t("card_back_other_clan", { clan: selectedCardBack.clan ?? "" }));
+    if (selectedCardBack && selectedCardBackId !== existingDeck?.card_back_id && !plateauPermis(selectedCardBack.faction, factionDeck)) {
+      setError(t("card_back_other_faction", { faction: selectedCardBack.faction ?? "" }));
       return;
     }
 
@@ -831,7 +831,7 @@ export default function DeckBuilder({
       if (deckId) {
         // Update existing deck
         // L'erreur DOIT arrêter l'enregistrement : la base refuse un plateau
-        // ou un dos d'un autre clan, et continuer réécrirait les cartes d'un
+        // ou un dos d'une autre faction, et continuer réécrirait les cartes d'un
         // deck dont l'en-tête n'a pas été enregistré.
         const { error: majErr } = await supabase
           .from("decks")
@@ -994,13 +994,13 @@ export default function DeckBuilder({
             ))}
           </select>
           <select
-            value={clanFilter ?? ""}
-            onChange={(e) => setClanFilter(e.target.value || null)}
+            value={factionFilter ?? ""}
+            onChange={(e) => setFactionFilter(e.target.value || null)}
             className="am-gild-border px-2 py-1 bg-am-bg-2 rounded-md text-xs text-am-ink-soft focus:outline-none focus:ring-2 focus:ring-am-gold/60 focus:ring-offset-2 focus:ring-offset-am-bg-0"
           >
-            <option value="">{t("all_clans")}</option>
-            {clans.map((c) => (
-              <option key={c} value={c}>{vocab.clanNameWithRaces(c)}</option>
+            <option value="">{t("all_factions")}</option>
+            {factions.map((c) => (
+              <option key={c} value={c}>{vocab.factionNameWithRaces(c)}</option>
             ))}
           </select>
           <select
@@ -1193,15 +1193,15 @@ export default function DeckBuilder({
                 key={hero.id}
                 onClick={() => {
                   setSelectedHeroId(hero.id);
-                  // Le héros fixe le clan du deck : un plateau d'un autre clan tombe.
-                  const clan = clanDuDeck(hero.clan, deckStats.clans);
+                  // Le héros fixe la faction du deck : un plateau d'une autre faction tombe.
+                  const faction = factionDuDeck(hero.faction, deckStats.factions);
                   setSelectedBoardId((id) => {
                     const b = boards.find((x) => x.id === id);
-                    return b && plateauPermis(b.clan, clan) ? id : null;
+                    return b && plateauPermis(b.faction, faction) ? id : null;
                   });
                   setSelectedCardBackId((id) => {
                     const cb = cardBacks.find((x) => x.id === id);
-                    return cb && plateauPermis(cb.clan, clan) ? id : null;
+                    return cb && plateauPermis(cb.faction, faction) ? id : null;
                   });
                 }}
                 onContextMenu={(e) => { e.preventDefault(); setPowerPopup({ hero, x: e.clientX, y: e.clientY }); }}
@@ -1312,9 +1312,9 @@ export default function DeckBuilder({
               {t("mono_alliance")}
             </span>
             <span className="px-2 py-0.5 rounded-full font-bold border border-am-jade/40 bg-am-jade/10 text-am-jade">
-              {t("mono_clan")}
+              {t("mono_faction")}
             </span>
-            <span className="text-am-ink-faint">{t("clan_label")} {deckStats.clans.size}/{MAX_CLANS}</span>
+            <span className="text-am-ink-faint">{t("faction_label")} {deckStats.factions.size}/{MAX_FACTIONS}</span>
             {Array.from(deckStats.allAlliances).map(f => {
               const fac = ALLIANCES[f];
               const align = ALIGNMENTS.find(a => a.id === fac?.alignment);
@@ -1605,7 +1605,7 @@ export default function DeckBuilder({
               >×</button>
             </div>
             {plateauxEcartes > 0 && (
-              <p className="px-4 pt-3 text-[11px] text-am-ink-faint italic">{t("boards_other_clans")}</p>
+              <p className="px-4 pt-3 text-[11px] text-am-ink-faint italic">{t("boards_other_factions")}</p>
             )}
             <div className="overflow-y-auto p-4 grid grid-cols-2 md:grid-cols-3 gap-3">
               {accessibleBoards.length === 0 ? (
@@ -1639,7 +1639,7 @@ export default function DeckBuilder({
                       <div className="text-xs font-bold text-am-ink">{b.name}</div>
                       <div className="text-[10px] text-am-ink-soft flex items-center gap-2">
                         <span>{vocab.rarityLabel(b.rarity ?? "Commune")}</span>
-                        {b.clan && <span>{vocab.clanName(b.clan)}</span>}
+                        {b.faction && <span>{vocab.factionName(b.faction)}</span>}
                         {!isCommon && prints.length > 0 && (
                           <span className="text-am-gold">
                             {prints.map((p) => `${p.print_number}/${p.max_prints}`).join(", ")}
@@ -1673,7 +1673,7 @@ export default function DeckBuilder({
               >×</button>
             </div>
             {dosEcartes > 0 && (
-              <p className="px-4 pt-3 text-[11px] text-am-ink-faint italic">{t("card_backs_other_clans")}</p>
+              <p className="px-4 pt-3 text-[11px] text-am-ink-faint italic">{t("card_backs_other_factions")}</p>
             )}
             <div className="overflow-y-auto p-4 grid grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
               {accessibleCardBacks.length === 0 ? (
@@ -1707,7 +1707,7 @@ export default function DeckBuilder({
                       <div className="text-xs font-bold text-am-ink">{cb.name}</div>
                       <div className="text-[10px] text-am-ink-soft flex items-center gap-2">
                         <span>{vocab.rarityLabel(cb.rarity ?? "Commune")}</span>
-                        {cb.clan && <span>{vocab.clanName(cb.clan)}</span>}
+                        {cb.faction && <span>{vocab.factionName(cb.faction)}</span>}
                         {!isCommon && prints.length > 0 && (
                           <span className="text-am-gold">
                             {prints.map((p) => `${p.print_number}/${p.max_prints}`).join(", ")}

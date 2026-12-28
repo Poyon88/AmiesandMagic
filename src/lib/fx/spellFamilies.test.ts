@@ -32,8 +32,8 @@ describe("familleDuSort", () => {
   });
 
   it("donne aux Élémentaires la signature de leur clan", () => {
-    expect(familleDuSort(sort({ name: "Modelage primordial", alliance: "Élémentaires", clan: "Le Socle du Monde" }))).toBe("terre");
-    expect(familleDuSort(sort({ name: "Souffle contraire", alliance: "Élémentaires", clan: "Le Souffle des Cimes" }))).toBe("foudre");
+    expect(familleDuSort(sort({ name: "Modelage primordial", alliance: "Élémentaires", faction: "Le Socle du Monde" }))).toBe("terre");
+    expect(familleDuSort(sort({ name: "Souffle contraire", alliance: "Élémentaires", faction: "Le Souffle des Cimes" }))).toBe("foudre");
   });
 
   it("finit par la faction, puis l'arcane", () => {

@@ -5,7 +5,7 @@ export interface Affiche {
   name: string;
   alliance: string;
   race: string | null;
-  clan: string | null;
+  faction: string | null;
   rarity: string;
   image: string;
   /** Texte d'ambiance de la carte, s'il existe. */

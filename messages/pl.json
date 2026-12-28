@@ -335,9 +335,9 @@
         "label": "Mieszana krew",
         "desc": "Zyskuje +1 ATK i +1 PV za każdy różny typ rasy wśród twoich sojuszników w grze."
       },
-      "fierte_du_clan": {
+      "fierte_de_la_faction": {
         "label": "Duma frakcji X",
-        "desc": "Dopóki jest w grze, twoje przywołane jednostki {clan_de} pojawiają się z +X/+X."
+        "desc": "Dopóki jest w grze, twoje przywołane jednostki {faction_de} pojawiają się z +X/+X."
       },
       "solidarite": {
         "label": "Solidarność X",
@@ -359,10 +359,10 @@
         "label": "Totem",
         "desc": "Zyskuje zdolności twoich jednostek w grze: {race_pl}."
       },
-      "appel_du_clan": {
+      "appel_de_la_faction": {
         "label": "Zew frakcji X",
-        "desc": "Wprowadza do gry za darmo pierwszą jednostkę {clan_de} o koszcie ≤ X z wierzchu twojej talii.",
-        "desc_any": "Wprowadza do gry za darmo pierwszą jednostkę {clan_de} z wierzchu twojej talii."
+        "desc": "Wprowadza do gry za darmo pierwszą jednostkę {faction_de} o koszcie ≤ X z wierzchu twojej talii.",
+        "desc_any": "Wprowadza do gry za darmo pierwszą jednostkę {faction_de} z wierzchu twojej talii."
       },
       "appel_supreme": {
         "label": "Najwyższe wezwanie",
@@ -697,15 +697,15 @@
         "desc": "Przejmuje kontrolę nad wskazaną jednostką przeciwnika o koszcie ≤ X.",
         "desc_any": "Przejmuje kontrolę nad wskazaną jednostką przeciwnika."
       },
-      "fierte_du_clan": {
+      "fierte_de_la_faction": {
         "label": "Duma frakcji X",
-        "desc": "Umieszcza trwały emblemat: przyzwane jednostki {clan_de} otrzymują +X/+X na wejściu.",
-        "desc_timed": "Umieszcza emblemat na {turns} tur: przyzwane jednostki {clan_de} otrzymują +X/+X na wejściu."
+        "desc": "Umieszcza trwały emblemat: przyzwane jednostki {faction_de} otrzymują +X/+X na wejściu.",
+        "desc_timed": "Umieszcza emblemat na {turns} tur: przyzwane jednostki {faction_de} otrzymują +X/+X na wejściu."
       },
-      "appel_du_clan": {
+      "appel_de_la_faction": {
         "label": "Zew frakcji X",
-        "desc": "Wprowadza za darmo do gry pierwszą jednostkę {clan_de} o koszcie ≤ X z twojej talii.",
-        "desc_any": "Wprowadza za darmo do gry pierwszą jednostkę {clan_de} z twojej talii."
+        "desc": "Wprowadza za darmo do gry pierwszą jednostkę {faction_de} o koszcie ≤ X z twojej talii.",
+        "desc_any": "Wprowadza za darmo do gry pierwszą jednostkę {faction_de} z twojej talii."
       },
       "appel_supreme": {
         "label": "Zew Najwyższy",
@@ -1216,7 +1216,7 @@
       "pool": {
         "race": " rasy {v}",
         "alliance": " z przymierza {v}",
-        "clan": " z frakcji {v}",
+        "faction": " z frakcji {v}",
         "keyword": " ze zdolnością {v}",
         "type_creature": " typu jednostka",
         "type_spell": " typu akcja",
@@ -1356,7 +1356,7 @@
       "Épique": "Epicka",
       "Légendaire": "Unikatowa"
     },
-    "clans": {
+    "factions": {
       "Les Sylvains": "Sylwanie",
       "Les Hauts-Elfes": "Wysocy Elfowie",
       "La Forêt d'Émeraude": "Szmaragdowy Las",
@@ -2189,7 +2189,7 @@
         "upto": "do {n} Wojowników Chaosu"
       }
     },
-    "clans_forms": {
+    "factions_forms": {
       "Les Sylvains": "Leśnych",
       "Les Hauts-Elfes": "Wysokich Elfów",
       "La Forêt d'Émeraude": "Szmaragdowej Puszczy",
@@ -2252,8 +2252,8 @@
       "race_bare": "tej samej rasy",
       "race_de": "tej samej rasy",
       "race_pl": "jednostki tej samej rasy",
-      "clan": "twoja frakcja",
-      "clan_de": "z tej samej frakcji",
+      "faction": "twoja frakcja",
+      "faction_de": "z tej samej frakcji",
       "alliance": "twoje przymierze",
       "alliance_de": "z tego samego przymierza",
       "alignment": "o tym samym charakterze",
@@ -2483,7 +2483,7 @@
     "heroes_empty": "Nie odblokowano jeszcze żadnego bohatera.",
     "heroes_filter_all": "Wszyscy",
     "heroes_label_alliance": "Przymierze",
-    "heroes_label_clan": "Frakcja",
+    "heroes_label_faction": "Frakcja",
     "heroes_label_rarity": "Rzadkość",
     "heroes_loading": "Wczytywanie…",
     "heroes_load_error": "Nie udało się wczytać Twoich bohaterów.",
@@ -2965,7 +2965,7 @@
     "section_race2": "Rasa 2 (jednostka dwurasowa)",
     "main_races": "Główne rasy",
     "all_races": "Wszystkie rasy",
-    "section_clan": "Frakcja",
+    "section_faction": "Frakcja",
     "section_alignment": "Charakter",
     "section_type": "Typ",
     "section_rarity": "Rzadkość",
@@ -3124,8 +3124,8 @@
     "alliance_optional": "PRZYMIERZE (opcjonalnie)",
     "deduced_from_race": "-- Określana na podstawie rasy --",
     "choose_dash_cap": "-- Wybierz --",
-    "clan_optional": "FRAKCJA (opcjonalnie)",
-    "no_clan_available": "Brak dostępnych frakcji",
+    "faction_optional": "FRAKCJA (opcjonalnie)",
+    "no_faction_available": "Brak dostępnych frakcji",
     "none_dash": "-- Brak --",
     "token_name_label": "NAZWA ŻETONU",
     "token_name_placeholder": "Np. Elfi rekrut",
@@ -3151,7 +3151,7 @@
     "card_back_name_placeholder": "Np. Strażnik Prastarych Borów",
     "alliance_label": "PRZYMIERZE",
     "none_dash_f": "-- Brak --",
-    "clan_label": "FRAKCJA",
+    "faction_label": "FRAKCJA",
     "rarity_label": "RZADKOŚĆ",
     "copies_label": "EGZEMPLARZE",
     "default_checkbox": "Domyślne",
@@ -3383,7 +3383,7 @@
     "selection_subtitle": "Wybierz kartę, którą dodasz do ręki",
     "discovery_title": "🔭 Odkrycie",
     "discovery_subtitle": "Twój dobór w tej turze: wybierz kartę",
-    "discovery_other_clan": "Inna frakcja",
+    "discovery_other_faction": "Inna frakcja",
     "discovery_other_alliance": "Inne przymierze",
     "power_hero_activated": "Moc bohatera aktywowana",
     "power_used_this_turn": "Użyto w tej turze",
@@ -3636,7 +3636,7 @@
     "max_three_copies": "Maks. 3 kopie",
     "alignment_conflict": "Konflikt charakteru",
     "one_alliance_only": "Dozwolone tylko 1 przymierze",
-    "one_clan_only": "Dozwolona tylko 1 frakcja",
+    "one_faction_only": "Dozwolona tylko 1 frakcja",
     "max_mercenaires": "Maks. {max} Najemników",
     "no_slot_available": "Brak wolnych miejsc",
     "max_capability": "Maks. {max} × zdolność „{label}”",
@@ -3660,7 +3660,7 @@
     "items": "Przedmioty",
     "all_capabilities": "Zdolności",
     "all_races": "Rasy",
-    "all_clans": "Frakcje",
+    "all_factions": "Frakcje",
     "all_sets": "Zestawy",
     "year": "Rok",
     "rarity_abbr_uncommon": "NS",
@@ -3691,9 +3691,9 @@
     "card_back": "Rewers karty",
     "choose_card_back": "Wybierz rewers",
     "mono_alliance": "Jedno przymierze",
-    "mono_clan": "Jedna frakcja",
-    "clan_label": "Frakcja:",
-    "no_clan": "Bez frakcji",
+    "mono_faction": "Jedna frakcja",
+    "faction_label": "Frakcja:",
+    "no_faction": "Bez frakcji",
     "alignment_label": "Charakter:",
     "deck": "Talia",
     "mana_curve_tooltip": "{label} many: {count, plural, one {# karta} few {# karty} many {# kart} other {# karty}}",
@@ -3708,11 +3708,11 @@
     "passive": "PASYWNA",
     "mana": "MANA",
     "no_board_available": "Brak dostępnych plansz.",
-    "board_other_clan": "Ta plansza jest zarezerwowana dla talii frakcji {clan}.",
-    "boards_other_clans": "Plansze innej frakcji niż frakcja talii nie są dostępne.",
+    "board_other_faction": "Ta plansza jest zarezerwowana dla talii frakcji {faction}.",
+    "boards_other_factions": "Plansze innej frakcji niż frakcja talii nie są dostępne.",
     "no_card_back_available": "Brak dostępnych rewersów.",
-    "card_back_other_clan": "Ten rewers karty jest zarezerwowany dla talii frakcji {clan}.",
-    "card_backs_other_clans": "Rewersy innej frakcji niż frakcja talii nie są dostępne.",
+    "card_back_other_faction": "Ten rewers karty jest zarezerwowany dla talii frakcji {faction}.",
+    "card_backs_other_factions": "Rewersy innej frakcji niż frakcja talii nie są dostępne.",
     "format_number": "Format {id}",
     "no_format": "Bez formatu",
     "compose_your_army": "Skomponuj swoją armię",
@@ -3823,9 +3823,9 @@
     "defense": "Defensywny",
     "commons": "{count, plural, one {# zwykła} few {# zwykłe} many {# zwykłych} other {# zwykłej}}",
     "more_races": "+{count}",
-    "free_commons": "{count, plural, one {# karta pospolita} few {# karty pospolite} many {# kart pospolitych} other {# karty pospolitej}} · {clans, plural, one {# frakcja} few {# frakcje} many {# frakcji} other {# frakcji}} — w prezencie od pierwszego dnia.",
-    "no_clan_title": "Dostępne dla wszystkich frakcji",
-    "no_clan_desc": "Te karty nie należą do żadnej frakcji: pasują do każdej talii przymierza, niezależnie od frakcji, wokół której ją budujesz.",
+    "free_commons": "{count, plural, one {# karta pospolita} few {# karty pospolite} many {# kart pospolitych} other {# karty pospolitej}} · {factions, plural, one {# frakcja} few {# frakcje} many {# frakcji} other {# frakcji}} — w prezencie od pierwszego dnia.",
+    "no_faction_title": "Dostępne dla wszystkich frakcji",
+    "no_faction_desc": "Te karty nie należą do żadnej frakcji: pasują do każdej talii przymierza, niezależnie od frakcji, wokół której ją budujesz.",
     "other_alliances": "Zobacz inne przymierza",
     "costs": "Dodatkowe koszty",
     "cost_life": "Punkty życia",
@@ -3840,7 +3840,7 @@
     "cost_sacrifice_desc": "Te karty wymagają poświęcenia kontrolowanych przez ciebie stworzeń, oprócz kosztu many.",
     "cost_exile_desc": "Te karty wygnają karty z wierzchu twojej talii, oprócz kosztu many.",
     "cost_topdeck_desc": "Te karty wymagają odłożenia kart z ręki na wierzch talii, oprócz kosztu many.",
-    "commons_count": "{count, plural, one {# zwykła karta} few {# zwykłe karty} many {# zwykłych kart} other {# zwykłej karty}} · {clans, plural, one {# frakcja} few {# frakcje} many {# frakcji} other {# frakcji}}"
+    "commons_count": "{count, plural, one {# zwykła karta} few {# zwykłe karty} many {# zwykłych kart} other {# zwykłej karty}} · {factions, plural, one {# frakcja} few {# frakcje} many {# frakcji} other {# frakcji}}"
   },
   "alliance_action": {
     "visitor_pitch": "Załóż konto, aby zacząć z {alliance}: wszystkie jej karty pospolite otrzymasz w prezencie.",
@@ -4062,9 +4062,9 @@
     "reveal_kind": "Typ",
     "reveal_rarity": "Rzadkość",
     "reveal_alliance": "Przymierze",
-    "reveal_clan": "Frakcja",
+    "reveal_faction": "Frakcja",
     "reveal_no_alliance": "Bez przymierza",
-    "reveal_no_clan": "Bez frakcji",
+    "reveal_no_faction": "Bez frakcji",
     "reveal_print": "Egzemplarz nr {n} / {max}",
     "reveal_fallback": "Wylosowana rzadkość była wyczerpana: kuźnia zeszła o stopień niżej.",
     "reveal_skip": "Pomiń",

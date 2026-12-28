@@ -1,38 +1,38 @@
 // Tests des gardes d'entrée serveur (card save / boards / heroes). Fonctions
 // pures validées contre la constante ALLIANCES réelle.
 import { describe, expect, it } from "vitest";
-import { validateAllianceClan, validateRace } from "./alliance-clan";
+import { validateAllianceFaction, validateRace } from "./alliance-faction";
 
 // Valeurs stables de ALLIANCES (cf. card-engine/constants.ts, post-refonte) :
 //   Hommes-Bêtes — races: Hommes-Loups, Hommes-Ours, Hommes-Félins, Centaures,
 //                         Mimis, Hommes-Chiens, Hommes-Renards, Hommes-Cerfs
-//                  clans: Cour Pourpre, Enfants de la Lune, Pacte des Griffes,
+//                  factions: Cour Pourpre, Enfants de la Lune, Pacte des Griffes,
 //                         Harde Sauvage, La Forêt Enchantée (Mimis — ex-« Les
-//                         Mignons », clan bonus inerte réactivé et renommé)
-describe("validateAllianceClan", () => {
-  it("accepte alliance + clan valides", () => {
-    expect(validateAllianceClan("Hommes-Bêtes", "Le Pacte des Griffes")).toEqual({ ok: true, alliance: "Hommes-Bêtes", clan: "Le Pacte des Griffes" });
+//                         Mignons », faction bonus inerte réactivé et renommé)
+describe("validateAllianceFaction", () => {
+  it("accepte alliance + faction valides", () => {
+    expect(validateAllianceFaction("Hommes-Bêtes", "Le Pacte des Griffes")).toEqual({ ok: true, alliance: "Hommes-Bêtes", faction: "Le Pacte des Griffes" });
   });
 
   it("rejette une alliance inconnue", () => {
-    expect(validateAllianceClan("Atlantes", null)).toEqual({ ok: false, error: "Alliance invalide" });
+    expect(validateAllianceFaction("Atlantes", null)).toEqual({ ok: false, error: "Alliance invalide" });
   });
 
   it("rejette une faction sans alliance", () => {
-    expect(validateAllianceClan(null, "Forêt")).toEqual({ ok: false, error: "Faction sans alliance" });
+    expect(validateAllianceFaction(null, "Forêt")).toEqual({ ok: false, error: "Faction sans alliance" });
   });
 
   it("rejette une faction invalide pour l'alliance", () => {
-    expect(validateAllianceClan("Hommes-Bêtes", "ClanBidon")).toEqual({ ok: false, error: "Faction invalide pour cette alliance" });
+    expect(validateAllianceFaction("Hommes-Bêtes", "FactionBidon")).toEqual({ ok: false, error: "Faction invalide pour cette alliance" });
   });
 
-  it("traite alliance/clan null comme absence", () => {
-    expect(validateAllianceClan(null, null)).toEqual({ ok: true, alliance: null, clan: null });
+  it("traite alliance/faction null comme absence", () => {
+    expect(validateAllianceFaction(null, null)).toEqual({ ok: true, alliance: null, faction: null });
   });
 
   it("traite les chaînes vides / blanches comme absence", () => {
-    expect(validateAllianceClan("", "")).toEqual({ ok: true, alliance: null, clan: null });
-    expect(validateAllianceClan("   ", null)).toEqual({ ok: true, alliance: null, clan: null });
+    expect(validateAllianceFaction("", "")).toEqual({ ok: true, alliance: null, faction: null });
+    expect(validateAllianceFaction("   ", null)).toEqual({ ok: true, alliance: null, faction: null });
   });
 });
 
@@ -64,28 +64,28 @@ describe("validateRace", () => {
   });
 });
 
-// Refonte alliances & clans (Phase A) : nouvelles alliances, alliances absorbées,
+// Refonte alliances & factions (Phase A) : nouvelles alliances, alliances absorbées,
 // nouvelles races et race libre.
-describe("refonte alliances & clans", () => {
+describe("refonte alliances & factions", () => {
   it("les alliances absorbées ne sont plus valides", () => {
-    expect(validateAllianceClan("Orcs", null)).toEqual({ ok: false, error: "Alliance invalide" });
-    expect(validateAllianceClan("Hobbits", null)).toEqual({ ok: false, error: "Alliance invalide" });
+    expect(validateAllianceFaction("Orcs", null)).toEqual({ ok: false, error: "Alliance invalide" });
+    expect(validateAllianceFaction("Hobbits", null)).toEqual({ ok: false, error: "Alliance invalide" });
   });
 
   it("accepte les nouvelles alliances humaines et leurs factions", () => {
-    expect(validateAllianceClan("EmpireDuMilieu", "Les Lames de l'Ombre")).toEqual({ ok: true, alliance: "EmpireDuMilieu", clan: "Les Lames de l'Ombre" });
-    expect(validateAllianceClan("RoyaumesDuSoleil", "Les Enfants du Soleil")).toEqual({ ok: true, alliance: "RoyaumesDuSoleil", clan: "Les Enfants du Soleil" });
+    expect(validateAllianceFaction("EmpireDuMilieu", "Les Lames de l'Ombre")).toEqual({ ok: true, alliance: "EmpireDuMilieu", faction: "Les Lames de l'Ombre" });
+    expect(validateAllianceFaction("RoyaumesDuSoleil", "Les Enfants du Soleil")).toEqual({ ok: true, alliance: "RoyaumesDuSoleil", faction: "Les Enfants du Soleil" });
   });
 
   it("accepte les nouvelles factions des alliances refondues", () => {
-    expect(validateAllianceClan("Elfes", "La Combe Verte").ok).toBe(true);
-    expect(validateAllianceClan("Elfes Noirs", "Les Cohortes Sanglantes").ok).toBe(true);
-    expect(validateAllianceClan("Nains", "La Guilde des Ingénieurs").ok).toBe(true);
+    expect(validateAllianceFaction("Elfes", "La Combe Verte").ok).toBe(true);
+    expect(validateAllianceFaction("Elfes Noirs", "Les Cohortes Sanglantes").ok).toBe(true);
+    expect(validateAllianceFaction("Nains", "La Guilde des Ingénieurs").ok).toBe(true);
   });
 
   it("La Forêt Enchantée (faction des Mimis) est valide, son ancien nom ne l'est plus", () => {
-    expect(validateAllianceClan("Hommes-Bêtes", "La Forêt Enchantée")).toEqual({ ok: true, alliance: "Hommes-Bêtes", clan: "La Forêt Enchantée" });
-    expect(validateAllianceClan("Hommes-Bêtes", "Les Mignons")).toEqual({ ok: false, error: "Faction invalide pour cette alliance" });
+    expect(validateAllianceFaction("Hommes-Bêtes", "La Forêt Enchantée")).toEqual({ ok: true, alliance: "Hommes-Bêtes", faction: "La Forêt Enchantée" });
+    expect(validateAllianceFaction("Hommes-Bêtes", "Les Mignons")).toEqual({ ok: false, error: "Faction invalide pour cette alliance" });
   });
 
   it("rattache les races absorbées et les nouvelles races à leur alliance", () => {

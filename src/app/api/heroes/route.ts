@@ -6,7 +6,7 @@ import { createClient } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
 import { ALLIANCES } from '@/lib/card-engine/constants';
 import { ABILITIES } from '@/lib/game/abilities';
-import { validateAllianceClan } from '@/lib/validation/alliance-clan';
+import { validateAllianceFaction } from '@/lib/validation/alliance-faction';
 import { requireAdmin } from '@/lib/admin/requireAdmin';
 import { HERO_HP_MAX, HERO_HP_MIN, pvDeDepartValides } from '@/lib/game/hero-hp';
 import { MAX_EFFETS_POUVOIR } from '@/lib/game/hero-power';
@@ -20,7 +20,7 @@ type PowerEffectV2 = {
   params?: { amount?: number; amountY?: number; attack?: number; health?: number };
   tokenId?: number | null;
   race?: string;
-  clan?: string;
+  faction?: string;
   composed?: Record<string, unknown>;
 };
 
@@ -94,10 +94,10 @@ function validatePowerEffect(
     }
     validated.tokenId = obj.tokenId;
   }
-  // Race/clan ciblé (Appel Suprême…) — conservés tels
+  // Race/faction ciblé (Appel Suprême…) — conservés tels
   // quels pour que le moteur les reçoive via le SpellKeywordInstance synthétisé.
   if (typeof obj.race === 'string' && obj.race.trim()) validated.race = obj.race;
-  if (typeof obj.clan === 'string' && obj.clan.trim()) validated.clan = obj.clan;
+  if (typeof obj.faction === 'string' && obj.faction.trim()) validated.faction = obj.faction;
   return { ok: true, value: validated };
 }
 
@@ -234,7 +234,7 @@ export async function POST(request: Request) {
   try {
     const body = await request.json();
     const {
-      name, race, alliance, clan,
+      name, race, alliance, faction,
       power_name, power_cost, power_effect, power_description,
       power_usage_limit, starting_hp, power_extra_costs,
       glbBase64, glbMimeType, glbUrl,
@@ -253,7 +253,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Race invalide' }, { status: 400 });
     }
 
-    const fc = validateAllianceClan(alliance, clan);
+    const fc = validateAllianceFaction(alliance, faction);
     if (!fc.ok) return NextResponse.json({ error: fc.error }, { status: 400 });
 
     const peVal = validatePowerEffects(power_effect);
@@ -311,7 +311,7 @@ export async function POST(request: Request) {
       name: name.trim(),
       race,
       alliance: fc.alliance,
-      clan: fc.clan,
+      faction: fc.faction,
       glb_url: finalGlbUrl,
       thumbnail_url: finalThumbnailUrl,
       power_image_url: finalPowerImageUrl,
@@ -343,12 +343,12 @@ export async function POST(request: Request) {
       insert.subscription_only = true;
     }
 
-    // Trois niveaux de « défaut », indépendants : race, clan, alliance. Chacun a
+    // Trois niveaux de « défaut », indépendants : race, faction, alliance. Chacun a
     // son index partiel d'unicité — on libère donc le titulaire précédent avant
     // de poser le drapeau, sinon l'insertion est rejetée par la base.
     for (const [champ, colonne, valeur] of [
       ['is_default', 'race', race],
-      ['is_default_clan', 'clan', clan],
+      ['is_default_faction', 'faction', faction],
       ['is_default_alliance', 'alliance', alliance],
     ] as const) {
       if (body[champ] !== true || !valeur) continue;
@@ -394,7 +394,7 @@ export async function PUT(request: Request) {
   try {
     const body = await request.json();
     const {
-      id, name, alliance, clan,
+      id, name, alliance, faction,
       power_name, power_cost, power_effect, power_description,
       power_usage_limit, starting_hp, power_extra_costs,
       glbBase64, glbMimeType, glbUrl,
@@ -412,11 +412,11 @@ export async function PUT(request: Request) {
 
     const updates: Record<string, unknown> = {};
     if (typeof name === 'string') updates.name = name;
-    if (alliance !== undefined || clan !== undefined) {
-      const fc = validateAllianceClan(alliance, clan);
+    if (alliance !== undefined || faction !== undefined) {
+      const fc = validateAllianceFaction(alliance, faction);
       if (!fc.ok) return NextResponse.json({ error: fc.error }, { status: 400 });
       if (alliance !== undefined) updates.alliance = fc.alliance;
-      if (clan !== undefined) updates.clan = fc.clan;
+      if (faction !== undefined) updates.faction = fc.faction;
     }
     if (typeof power_name === 'string') updates.power_name = power_name;
     if (typeof power_cost === 'number') updates.power_cost = power_cost;
@@ -472,16 +472,16 @@ export async function PUT(request: Request) {
     }
 
     // Même règle qu'à la création, pour les trois niveaux. On relit la ligne
-    // plutôt que de faire confiance au corps de la requête : le clan ou la
+    // plutôt que de faire confiance au corps de la requête : la faction ou la
     // alliance d'un héros peuvent ne pas y figurer.
-    const veutUnDefaut = ([ 'is_default', 'is_default_clan', 'is_default_alliance' ] as const)
+    const veutUnDefaut = ([ 'is_default', 'is_default_faction', 'is_default_alliance' ] as const)
       .some((champ) => typeof body[champ] === 'boolean');
     if (veutUnDefaut) {
       const { data: row } = await supabase
-        .from('heroes').select('race, clan, alliance').eq('id', id).single();
+        .from('heroes').select('race, faction, alliance').eq('id', id).single();
       for (const [champ, colonne] of [
         ['is_default', 'race'],
-        ['is_default_clan', 'clan'],
+        ['is_default_faction', 'faction'],
         ['is_default_alliance', 'alliance'],
       ] as const) {
         if (body[champ] === true) {

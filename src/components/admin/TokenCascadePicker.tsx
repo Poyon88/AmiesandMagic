@@ -15,11 +15,11 @@ interface TokenCascadePickerProps {
   disabled?: boolean;
 }
 
-const NO_CLAN_KEY = "__no_clan__";
+const NO_FACTION_KEY = "__no_faction__";
 
-// Three cascading <select>s : Race → Clan → Token.
+// Three cascading <select>s : Race → Faction → Token.
 // Each next select is filtered by the previous one's value. Selecting a
-// token sets the parent state via onChange. Switching race/clan upstream
+// token sets the parent state via onChange. Switching race/faction upstream
 // resets the downstream value if it no longer matches.
 export default function TokenCascadePicker({
   value,
@@ -28,13 +28,13 @@ export default function TokenCascadePicker({
   compact = false,
   disabled = false,
 }: TokenCascadePickerProps) {
-  // Resolve current selection back into (race, clan, token_id) for the UI.
+  // Resolve current selection back into (race, faction, token_id) for the UI.
   const selected = useMemo(
     () => tokens.find((t) => t.id === value) ?? null,
     [tokens, value],
   );
   const currentRace = selected?.race ?? "";
-  const currentClanKey = selected ? (selected.clan ?? NO_CLAN_KEY) : "";
+  const currentFactionKey = selected ? (selected.faction ?? NO_FACTION_KEY) : "";
 
   // Distinct races that have at least one token, paired with the count of
   // templates for that race. Used to flag races with multiple variants in
@@ -47,46 +47,46 @@ export default function TokenCascadePicker({
       .sort((a, b) => a.name.localeCompare(b.name));
   }, [tokens]);
 
-  // Distinct clan keys (NULL clan represented by a sentinel) for the picked race.
-  const clans = useMemo(() => {
+  // Distinct faction keys (NULL faction represented by a sentinel) for the picked race.
+  const factions = useMemo(() => {
     if (!currentRace) return [] as { key: string; label: string }[];
     const out = new Map<string, string>();
     for (const t of tokens) {
       if (t.race !== currentRace) continue;
-      const key = t.clan ?? NO_CLAN_KEY;
-      const label = t.clan ?? "Sans faction";
+      const key = t.faction ?? NO_FACTION_KEY;
+      const label = t.faction ?? "Sans faction";
       if (!out.has(key)) out.set(key, label);
     }
     return Array.from(out.entries()).map(([key, label]) => ({ key, label }));
   }, [tokens, currentRace]);
 
-  // Tokens matching race + clan.
+  // Tokens matching race + faction.
   const matchingTokens = useMemo(() => {
-    if (!currentRace || !currentClanKey) return [] as TokenTemplate[];
+    if (!currentRace || !currentFactionKey) return [] as TokenTemplate[];
     return tokens.filter(
-      (t) => t.race === currentRace && (t.clan ?? NO_CLAN_KEY) === currentClanKey,
+      (t) => t.race === currentRace && (t.faction ?? NO_FACTION_KEY) === currentFactionKey,
     );
-  }, [tokens, currentRace, currentClanKey]);
+  }, [tokens, currentRace, currentFactionKey]);
 
   function handleRace(race: string) {
     if (!race) {
       onChange(null);
       return;
     }
-    // Pick the first matching token (any clan) when race changes — the user
-    // can refine via the clan select afterwards.
+    // Pick the first matching token (any faction) when race changes — the user
+    // can refine via the faction select afterwards.
     const candidates = tokens.filter((t) => t.race === race);
     onChange(candidates[0]?.id ?? null);
   }
 
-  function handleClan(clanKey: string) {
+  function handleFaction(factionKey: string) {
     if (!currentRace) return;
-    if (!clanKey) {
+    if (!factionKey) {
       onChange(null);
       return;
     }
     const candidates = tokens.filter(
-      (t) => t.race === currentRace && (t.clan ?? NO_CLAN_KEY) === clanKey,
+      (t) => t.race === currentRace && (t.faction ?? NO_FACTION_KEY) === factionKey,
     );
     onChange(candidates[0]?.id ?? null);
   }
@@ -146,13 +146,13 @@ export default function TokenCascadePicker({
       <div>
         <label style={labelStyle}>FACTION</label>
         <select
-          value={currentClanKey}
-          onChange={(e) => handleClan(e.target.value)}
+          value={currentFactionKey}
+          onChange={(e) => handleFaction(e.target.value)}
           style={fieldStyle}
-          disabled={disabled || !currentRace || clans.length === 0}
+          disabled={disabled || !currentRace || factions.length === 0}
         >
-          <option value="">{!currentRace ? "—" : clans.length === 0 ? "Aucune faction" : "-- Choisir --"}</option>
-          {clans.map((c) => (
+          <option value="">{!currentRace ? "—" : factions.length === 0 ? "Aucune faction" : "-- Choisir --"}</option>
+          {factions.map((c) => (
             <option key={c.key} value={c.key}>{c.label}</option>
           ))}
         </select>

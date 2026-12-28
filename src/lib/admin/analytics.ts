@@ -55,7 +55,7 @@ export interface CardRow {
   race: string | null;
   /** Seconde race (unité bi-race) : la carte compte pour ses DEUX races. */
   race2?: string | null;
-  clan: string | null;
+  faction: string | null;
   keywords: string[] | null;
   // Chaque entrée de la colonne `spell_keywords` est un SpellKeywordInstance :
   // la clé est `id`. Le type déclarait `keyword`, un champ qui n'existe pas —
@@ -69,7 +69,7 @@ export interface HeroRow {
   name: string;
   alliance: string | null;
   race: string | null;
-  clan: string | null;
+  faction: string | null;
   thumbnail_url?: string | null;
 }
 
@@ -131,7 +131,7 @@ export async function fetchCards(supabase: SupabaseClient): Promise<Map<number, 
     (from, to) =>
       supabase
         .from('cards')
-        .select('id, name, alliance, race, race2, clan, keywords, spell_keywords, image_url')
+        .select('id, name, alliance, race, race2, faction, keywords, spell_keywords, image_url')
         .order('id')
         .range(from, to),
     { label: 'Lecture du catalogue' },
@@ -146,7 +146,7 @@ export async function fetchHeroes(supabase: SupabaseClient): Promise<Map<string,
     (from, to) =>
       supabase
         .from('heroes')
-        .select('id, name, alliance, race, clan, thumbnail_url')
+        .select('id, name, alliance, race, faction, thumbnail_url')
         .order('id')
         .range(from, to),
     { label: 'Lecture des héros' },
@@ -165,11 +165,11 @@ function finalize(map: Map<string, EntityStat>, minGames: number): EntityStat[] 
   return arr.sort((a, b) => b.winrate - a.winrate);
 }
 
-/** Bucket cards by alliance / race / clan and compute weighted winrates. */
+/** Bucket cards by alliance / race / faction and compute weighted winrates. */
 export function aggregateByCardAttribute(
   snapshots: DeckSnapshot[],
   cards: Map<number, CardRow>,
-  attribute: 'alliance' | 'race' | 'clan',
+  attribute: 'alliance' | 'race' | 'faction',
   minGames: number
 ): EntityStat[] {
   const map = new Map<string, EntityStat>();
@@ -310,14 +310,14 @@ export interface MatchupCell {
 }
 
 /**
- * Clé principale (alliance/race/clan le plus représenté en copies) d'un snapshot,
+ * Clé principale (alliance/race/faction le plus représenté en copies) d'un snapshot,
  * dérivée de ses cartes. Reproduit la logique SQL de `primary_alliance`
  * (somme des quantités, on garde le plus présent) pour les attributs non stockés.
  */
 export function primaryAttributeOf(
   snap: DeckSnapshot,
   cards: Map<number, CardRow>,
-  attribute: 'alliance' | 'race' | 'clan'
+  attribute: 'alliance' | 'race' | 'faction'
 ): string | null {
   const counts = new Map<string, number>();
   for (const e of snap.cards) {
@@ -338,7 +338,7 @@ export function primaryAttributeOf(
 /**
  * Heatmap : pour chaque paire (clé A, clé B), winrate de A face à B.
  * `keyOf` extrait la clé de regroupement d'un snapshot (alliance stockée par défaut,
- * ou clan/race dérivés via {@link primaryAttributeOf}).
+ * ou faction/race dérivés via {@link primaryAttributeOf}).
  */
 export function aggregateMatchups(
   snapshots: DeckSnapshot[],
@@ -384,7 +384,7 @@ export function evolutionFor(
   snapshots: DeckSnapshot[],
   cards: Map<number, CardRow>,
   heroes: Map<string, HeroRow>,
-  entityType: 'card' | 'hero' | 'alliance' | 'race' | 'clan' | 'ability',
+  entityType: 'card' | 'hero' | 'alliance' | 'race' | 'faction' | 'ability',
   entityKey: string
 ): Array<{ week: string; wins: number; losses: number; winrate: number; games: number }> {
   const buckets = new Map<string, { wins: number; losses: number; games: number }>();
@@ -399,7 +399,7 @@ export function evolutionFor(
       }
     } else if (entityType === 'hero') {
       if (snap.hero_id === entityKey) { contribution = 1; appears = true; }
-    } else if (entityType === 'alliance' || entityType === 'race' || entityType === 'clan') {
+    } else if (entityType === 'alliance' || entityType === 'race' || entityType === 'faction') {
       for (const e of snap.cards) {
         const card = cards.get(e.card_id);
         if (card && card[entityType] === entityKey) {

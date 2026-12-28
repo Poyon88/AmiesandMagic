@@ -1,13 +1,13 @@
 "use client";
 
-// Présentation d'une alliance par ses CLANS.
+// Présentation d'une alliance par ses FACTIONS.
 //
-// Mise en page retenue : une seule page, un bloc par clan à la suite, chacun
-// ancrable. Les clans sont très inégalement fournis — de 1 à 31 communes — et
-// une section courte se lit bien, là où une page entière consacrée à un clan
+// Mise en page retenue : une seule page, un bloc par faction à la suite, chacun
+// ancrable. Les factions sont très inégalement fournis — de 1 à 31 communes — et
+// une section courte se lit bien, là où une page entière consacrée à une faction
 // d'une seule carte sonnerait creux.
 //
-// Le portrait d'un clan est DÉRIVÉ du moteur (cf. clan-profile.ts) : races,
+// Le portrait d'une faction est DÉRIVÉ du moteur (cf. faction-profile.ts) : races,
 // capacités emblématiques, penchant offensif/défensif. Aucune prose à écrire,
 // donc rien qui se désaccorde au premier rééquilibrage.
 
@@ -29,10 +29,10 @@ import { KEYWORD_SYMBOLS } from "@/lib/game/keyword-labels";
 import { SPELL_KEYWORD_SYMBOLS } from "@/lib/game/spell-keywords";
 import type { SpellKeywordId, KeywordMode } from "@/lib/game/types";
 import type { Keyword } from "@/lib/game/types";
-import type { ClanProfile } from "@/lib/game/clan-profile";
-import type { SignatureEntry } from "@/lib/game/clan-signature";
-import type { AdditionalCost, CoutKind } from "@/lib/game/clan-costs";
-import { jaugeDilatee, type StatProfile } from "@/lib/game/clan-stat-profile";
+import type { FactionProfile } from "@/lib/game/faction-profile";
+import type { SignatureEntry } from "@/lib/game/faction-signature";
+import type { AdditionalCost, CoutKind } from "@/lib/game/faction-costs";
+import { jaugeDilatee, type StatProfile } from "@/lib/game/faction-stat-profile";
 import { REPLI_TEINTE, REPLI_GLYPHE, RETRAITE_TEINTE, RETRAITE_GLYPHE } from "@/lib/game/repli-theme";
 import ExileGlyph from "@/components/cards/ExileGlyph";
 import type { Card } from "@/lib/game/types";
@@ -46,8 +46,8 @@ const OR = "#f3f2ee";
 /** Au-delà, la liste de races déborde : Le Pacte des Griffes en accueille onze. */
 const RACES_AFFICHEES = 4;
 
-/** Le héros qui représente un clan, tel que la page l'affiche. */
-export interface HeroDeClan {
+/** Le héros qui représente une faction, tel que la page l'affiche. */
+export interface HeroDeFaction {
   id: number;
   name: string;
   thumbnail_url: string | null;
@@ -67,18 +67,18 @@ export interface HeroDeClan {
 }
 
 interface Section {
-  profil: ClanProfile;
+  profil: FactionProfile;
   cartes: Card[];
-  /** Capacités les plus portées par les cartes du clan, toutes raretés. */
+  /** Capacités les plus portées par les cartes de la faction, toutes raretés. */
   signature: SignatureEntry[];
-  /** Coûts additionnels assez répandus pour caractériser le clan. Vide le plus
+  /** Coûts additionnels assez répandus pour caractériser la faction. Vide le plus
    *  souvent : la section n'apparaît alors pas. */
   couts: AdditionalCost[];
-  /** Penchant offensif / défensif MESURÉ sur les créatures du clan. `null`
+  /** Penchant offensif / défensif MESURÉ sur les créatures de la faction. `null`
    *  quand il y en a trop peu pour que le partage veuille dire quelque chose. */
   stats: StatProfile | null;
-  /** Visage du clan. `null` tant qu'aucun héros ne lui est rattaché. */
-  hero: HeroDeClan | null;
+  /** Visage de la faction. `null` tant qu'aucun héros ne lui est rattaché. */
+  hero: HeroDeFaction | null;
 }
 
 /** Glyphe d'un coût additionnel — les mêmes qu'en haut à gauche des cartes,
@@ -119,10 +119,10 @@ const modeDe = (e: SignatureEntry): KeywordMode | undefined =>
 const cle = (e: SignatureEntry) => `${e.spell ? "s" : "c"}:${e.id}`;
 
 /** L'icône d'une capacité, prise dans le bon registre et teintée par le
- *  déclencheur DOMINANT du clan.
+ *  déclencheur DOMINANT de la faction.
  *
  *  Une capacité n'a pas de couleur en soi : un Renforcement à l'attaque n'est
- *  pas un Renforcement à l'entrée, et c'est l'usage du clan qui tranche. En cas
+ *  pas un Renforcement à l'entrée, et c'est l'usage de la faction qui tranche. En cas
  *  d'égalité, `mode` est absent et l'icône reste blanche. */
 function Icone({ entree, size }: { entree: SignatureEntry; size: number }) {
   const symbole = entree.spell
@@ -140,32 +140,32 @@ function Icone({ entree, size }: { entree: SignatureEntry; size: number }) {
   );
 }
 
-/** Ancre d'une section, dérivée du nom canonique du clan. */
+/** Ancre d'une section, dérivée du nom canonique de la faction. */
 const ancre = (nom: string) =>
   nom.normalize("NFD").replace(/[̀-ͯ]/g, "")
     .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
-/** Ancre de la section « sans clan » — hors du jeu de noms de clans. */
-const ANCRE_SANS_CLAN = "toutes-clans";
+/** Ancre de la section « sans faction » — hors du jeu de noms de factions. */
+const ANCRE_SANS_FACTION = "toutes-factions";
 
-export default function AllianceClansPage({
+export default function AllianceFactionsPage({
   allianceId,
   sections,
-  sansClan,
+  sansFaction,
 }: {
   allianceId: string;
   sections: Section[];
-  /** Communes de l'alliance n'appartenant à aucun clan. Le constructeur ne les
-   *  compte pas dans la limite d'un clan par deck : elles vont partout. */
-  sansClan: Card[];
+  /** Communes de l'alliance n'appartenant à aucune faction. Le constructeur ne les
+   *  compte pas dans la limite d'une faction par deck : elles vont partout. */
+  sansFaction: Card[];
 }) {
   const t = useTranslations("alliances_page");
-  // Le catalogue partagé nomme alliances, clans, races et capacités dans la
+  // Le catalogue partagé nomme alliances, factions, races et capacités dans la
   // langue active — la page n'a aucun nom propre à traduire.
   const vocab = useMessages() as unknown as {
     vocab?: {
       alliances?: Record<string, { displayName?: string; description?: string }>;
-      clans?: Record<string, string>;
+      factions?: Record<string, string>;
       races?: Record<string, string>;
       keywords?: Record<string, { label?: string; desc?: string }>;
       spell_keywords?: Record<string, { label?: string; desc?: string }>;
@@ -175,7 +175,7 @@ export default function AllianceClansPage({
   const alliance = ALLIANCES[allianceId];
   const nomAlliance = vocab.vocab?.alliances?.[allianceId]?.displayName ?? alliance.displayName;
   const descAlliance = vocab.vocab?.alliances?.[allianceId]?.description ?? alliance.description;
-  const nomClan = (n: string) => vocab.vocab?.clans?.[n] ?? n;
+  const nomFaction = (n: string) => vocab.vocab?.factions?.[n] ?? n;
   const nomRace = (r: string) => vocab.vocab?.races?.[r] ?? r;
   // Deux registres, deux espaces de traduction : `incineration` existe des
   // deux côtés et n'y désigne pas la même chose.
@@ -184,7 +184,7 @@ export default function AllianceClansPage({
   const descCap = (e: SignatureEntry) =>
     (e.spell ? vocab.vocab?.spell_keywords?.[e.id]?.desc : vocab.vocab?.keywords?.[e.id]?.desc) ?? "";
 
-  const total = sections.reduce((n, s) => n + s.cartes.length, 0) + sansClan.length;
+  const total = sections.reduce((n, s) => n + s.cartes.length, 0) + sansFaction.length;
 
   return (
     <main className={`vt ${bricolage.variable}`}>
@@ -198,7 +198,7 @@ export default function AllianceClansPage({
         <div className="vt-alliance-tete-texte">
         <h1 className="vt-lecture-titre">{nomAlliance}</h1>
         <p className="vt-lecture-chapo">{descAlliance}</p>
-        <p className="vt-lecture-date">{t("commons_count", { count: total, clans: sections.length })}</p>
+        <p className="vt-lecture-date">{t("commons_count", { count: total, factions: sections.length })}</p>
         </div>
 
         {/* Sur grand écran, la décision et le sommaire passent à droite du
@@ -216,7 +216,7 @@ export default function AllianceClansPage({
           />
         </div>
 
-        {/* Sommaire des clans — la page est longue, on doit pouvoir sauter. */}
+        {/* Sommaire des factions — la page est longue, on doit pouvoir sauter. */}
         {sections.length > 1 && (
           <nav className="vt-alliance-sommaire">
             {sections.map((s) => (
@@ -234,12 +234,12 @@ export default function AllianceClansPage({
                   color: "#e0e0e0",
                 }}
               >
-                {nomClan(s.profil.nom)}
+                {nomFaction(s.profil.nom)}
               </a>
             ))}
-            {sansClan.length > 0 && (
+            {sansFaction.length > 0 && (
               <a
-                href={`#${ANCRE_SANS_CLAN}`}
+                href={`#${ANCRE_SANS_FACTION}`}
                 style={{
                   padding: "11px 16px",
                   borderRadius: 999,
@@ -250,7 +250,7 @@ export default function AllianceClansPage({
                   color: `${OR}ee`,
                 }}
               >
-                {t("no_clan_title")}
+                {t("no_faction_title")}
               </a>
             )}
           </nav>
@@ -258,15 +258,15 @@ export default function AllianceClansPage({
         </div>
       </header>
 
-      {/* ── Un bloc par clan ───────────────────────────────────────── */}
+      {/* ── Un bloc par faction ───────────────────────────────────────── */}
       {sections.map((s, i) => (
-        <ClanSection
+        <FactionSection
           key={s.profil.nom}
           section={s}
           index={i}
           couleur={alliance.color}
           accent={alliance.accent}
-          nomClan={nomClan}
+          nomFaction={nomFaction}
           nomRace={nomRace}
           nomCap={nomCap}
           descCap={descCap}
@@ -274,10 +274,10 @@ export default function AllianceClansPage({
         />
       ))}
 
-      {/* Après le dernier clan : ce qui n'appartient à aucun d'eux. */}
-      {sansClan.length > 0 && (
-        <SansClanSection
-          cartes={sansClan}
+      {/* Après le dernier faction : ce qui n'appartient à aucun d'eux. */}
+      {sansFaction.length > 0 && (
+        <SansFactionSection
+          cartes={sansFaction}
           index={sections.length}
           couleur={alliance.color}
           accent={alliance.accent}
@@ -285,7 +285,7 @@ export default function AllianceClansPage({
         />
       )}
 
-      <footer className="vt-clan flex flex-wrap items-center gap-3 md:gap-4">
+      <footer className="vt-faction flex flex-wrap items-center gap-3 md:gap-4">
         <BoutonPied href="/landing">{t("back")}</BoutonPied>
         {/* On sort d'une alliance : la suite naturelle est d'en voir une autre,
             pas de remonter à l'accueil. */}
@@ -295,14 +295,14 @@ export default function AllianceClansPage({
   );
 }
 
-function ClanSection({
-  section, index, couleur, accent, nomClan, nomRace, nomCap, descCap, t,
+function FactionSection({
+  section, index, couleur, accent, nomFaction, nomRace, nomCap, descCap, t,
 }: {
   section: Section;
   index: number;
   couleur: string;
   accent: string;
-  nomClan: (n: string) => string;
+  nomFaction: (n: string) => string;
   nomRace: (r: string) => string;
   nomCap: (e: SignatureEntry) => string;
   descCap: (e: SignatureEntry) => string;
@@ -316,21 +316,21 @@ function ClanSection({
   return (
     <section
       id={ancre(profil.nom)}
-      className="vt-clan"
+      className="vt-faction"
       // Alternance discrète : les blocs se distinguent sans bordure lourde.
       data-alterne={index % 2 === 1 || undefined}
     >
-      <div className="vt-clan-corps">
+      <div className="vt-faction-corps">
         <div>
-          {/* Titre du clan + décompte, précédés du visage du clan */}
+          {/* Titre de la faction + décompte, précédés du visage de la faction */}
           <div className="flex items-center gap-4 flex-wrap">
             {section.hero && <PortraitHero hero={section.hero} couleur={accent} />}
             <h2
-              className="vt-clan-titre"
+              className="vt-faction-titre"
             >
-              {nomClan(profil.nom)}
+              {nomFaction(profil.nom)}
             </h2>
-            <span className="vt-clan-compte">
+            <span className="vt-faction-compte">
               {t("commons", { count: cartes.length })}
             </span>
           </div>
@@ -339,8 +339,8 @@ function ClanSection({
             style={{ background: "#2a2c31" }}
           />
 
-          {/* Le portrait du clan : races, signature, penchant */}
-          <div className="vt-clan-portrait grid gap-6 md:gap-10 md:grid-cols-3 mb-9">
+          {/* Le portrait de la faction : races, signature, penchant */}
+          <div className="vt-faction-portrait grid gap-6 md:gap-10 md:grid-cols-3 mb-9">
             <Bloc titre={t("races")}>
               <div className="flex flex-wrap gap-1.5">
                 {racesVisibles.map((r) => (
@@ -356,7 +356,7 @@ function ClanSection({
               <Bloc titre={t("signature")}>
                 <Signature entrees={section.signature} nomCap={nomCap} descCap={descCap} couleur={couleur} />
               </Bloc>
-              {/* Sous les capacités, et seulement quand le clan en a vraiment
+              {/* Sous les capacités, et seulement quand la faction en a vraiment
                   l'habitude : un coût isolé n'est pas une identité. */}
               {section.couts.length > 0 && (
                 <div style={{ marginTop: 18 }}>
@@ -368,7 +368,7 @@ function ClanSection({
                         icone: <GlypheCout kind={c.kind} />,
                         // Pas de montant dans la liste : il varie d'une carte à
                         // l'autre, et « 2–3 » alourdit sans rien apprendre. Ce
-                        // qui compte est QUE le clan paie ainsi.
+                        // qui compte est QUE la faction paie ainsi.
                         libelle: t(`cost_${c.kind}`),
                         compte: c.count,
                         titre: t(`cost_${c.kind}`),
@@ -380,7 +380,7 @@ function ClanSection({
               )}
             </div>
 
-            {/* Rien à montrer quand le clan n'a pas assez de créatures : un
+            {/* Rien à montrer quand la faction n'a pas assez de créatures : un
                 partage tiré d'une ou deux cartes ne dit rien. */}
             {section.stats && (
               <Bloc titre={t("profile")}>
@@ -390,7 +390,7 @@ function ClanSection({
             )}
           </div>
 
-          {/* Toutes les communes du clan */}
+          {/* Toutes les communes de la faction */}
           <div className="flex flex-wrap gap-3 md:gap-4 justify-center sm:justify-start">
             {cartes.map((c) => (
               <GameCard key={c.id} card={c} size="sm" />
@@ -402,7 +402,7 @@ function ClanSection({
   );
 }
 
-/** Les communes de l'alliance qui n'ont pas de clan.
+/** Les communes de l'alliance qui n'ont pas de faction.
  *
  *  Elles ne sont pas un reliquat : elles représentent souvent un tiers à la
  *  moitié du commun d'une alliance, et ce sont les seules que TOUS ses decks
@@ -410,8 +410,8 @@ function ClanSection({
  *  de bas de page.
  *
  *  Pas de races, pas de signature, pas de jauges : ces repères décrivent un
- *  clan, et il n'y en a pas ici. Une phrase suffit, et elle dit la règle. */
-function SansClanSection({
+ *  faction, et il n'y en a pas ici. Une phrase suffit, et elle dit la règle. */
+function SansFactionSection({
   cartes, index, couleur: _couleur, accent: _accent, t,
 }: {
   cartes: Card[];
@@ -423,19 +423,19 @@ function SansClanSection({
 
   return (
     <section
-      id={ANCRE_SANS_CLAN}
-      className="vt-clan"
+      id={ANCRE_SANS_FACTION}
+      className="vt-faction"
       data-alterne={index % 2 === 1 || undefined}
     >
-      <div className="vt-clan-corps">
+      <div className="vt-faction-corps">
         <div>
           <div className="flex items-baseline gap-4 flex-wrap">
             <h2
-              className="vt-clan-titre"
+              className="vt-faction-titre"
             >
-              {t("no_clan_title")}
+              {t("no_faction_title")}
             </h2>
-            <span className="vt-clan-compte">
+            <span className="vt-faction-compte">
               {t("commons", { count: cartes.length })}
             </span>
           </div>
@@ -448,7 +448,7 @@ function SansClanSection({
             className="mb-9"
             style={{ fontSize: 17, color: "#cfcdc6", maxWidth: "44rem", lineHeight: 1.55 }}
           >
-            {t("no_clan_desc")}
+            {t("no_faction_desc")}
           </p>
 
           <div className="flex flex-wrap gap-3 md:gap-4 justify-center sm:justify-start">
@@ -509,7 +509,7 @@ function Pastille({ children }: { children: React.ReactNode; couleur?: string })
   );
 }
 
-/** Le VISAGE d'un clan : son héros, et son pouvoir au survol.
+/** Le VISAGE d'une faction : son héros, et son pouvoir au survol.
  *
  *  L'encart montre l'illustration du pouvoir — celle que le jeu peint à
  *  l'activation — parce qu'un nom de pouvoir seul ne dit rien à qui découvre la
@@ -517,7 +517,7 @@ function Pastille({ children }: { children: React.ReactNode; couleur?: string })
  *
  *  Portail, comme le reste de la page : la section est peinte dans un flux qui
  *  rognerait un encart débordant vers le haut. */
-function PortraitHero({ hero }: { hero: HeroDeClan; couleur?: string }) {
+function PortraitHero({ hero }: { hero: HeroDeFaction; couleur?: string }) {
   const { heroName, powerName, powerDesc } = useHeroText();
   const tJeu = useTranslations("game");
   // Marge haute plus large que pour les pastilles : cet encart porte une
@@ -622,7 +622,7 @@ function PortraitHero({ hero }: { hero: HeroDeClan; couleur?: string }) {
 
 /** Une part du profil de jeu.
  *
- *  La BARRE est dilatée : les partages réels de tous les clans tiennent entre
+ *  La BARRE est dilatée : les partages réels de toutes les factions tiennent entre
  *  39,6 % et 55,8 %, et des barres proportionnelles se ressembleraient toutes.
  *  Le POURCENTAGE EXACT est écrit à côté — c'est lui qui empêche la barre
  *  d'exagérer l'écart qu'elle rend lisible. */
@@ -647,7 +647,7 @@ function Jauge({ libelle, part }: { libelle: string; part: number; couleur?: str
   );
 }
 
-/** Les capacités emblématiques d'un clan, chacune dépliant son descriptif.
+/** Les capacités emblématiques d'une faction, chacune dépliant son descriptif.
  *
  *  Nommer une capacité ne suffit pas à qui découvre le jeu : « Persécution X »
  *  ou « Sang mêlé » ne disent rien hors contexte. Le texte vient de
@@ -757,7 +757,7 @@ function ListeSurvolable({
   );
 }
 
-/** Les capacités emblématiques d'un clan, chacune dépliant son descriptif.
+/** Les capacités emblématiques d'une faction, chacune dépliant son descriptif.
  *
  *  Nommer une capacité ne suffit pas à qui découvre le jeu : « Persécution X »
  *  ou « Sang mêlé » ne disent rien hors contexte. Le texte vient de

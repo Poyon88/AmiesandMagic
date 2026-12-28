@@ -1,27 +1,27 @@
 // Les trois races ajoutées au « Cénacle Nécromant » (alliance d'id `Morts-Vivants`,
 // affichée « La Nécropole ») le 2026-08-27 : Momies, Chimères nécrotiques,
-// Vermines mortuaires. Le clan passe de UNE à QUATRE races et devient le
+// Vermines mortuaires. La faction passe de UNE à QUATRE races et devient le
 // TROISIÈME du jeu à céder ses `statWeights`, après le Clan des Premiers Géants
 // et La Cour Écarlate.
 //
-// Le fichier est nommé d'après le CLAN, pas l'alliance : c'est lui qui porte
+// Le fichier est nommé d'après le FACTION, pas l'alliance : c'est lui qui porte
 // l'arbitrage, et les dix autres races de la Nécropole n'y touchent pas.
 import { describe, expect, it } from "vitest";
 import {
   ALLIANCES,
-  getAllClanNames,
-  getClanNamesForRace,
+  getAllFactionNames,
+  getFactionNamesForRace,
   getAllianceForRace,
-  getRacesForClan,
+  getRacesForFaction,
 } from "@/lib/card-engine/constants";
 import { generateCardStats } from "@/lib/card-engine/generator";
 import { RACE_FORMS_FR } from "@/lib/card-engine/race-forms";
-import { validateRace, validateAllianceClan } from "./alliance-clan";
+import { validateRace, validateAllianceFaction } from "./alliance-faction";
 
 const NOUVELLES = ["Momies", "Chimères nécrotiques", "Vermines mortuaires"] as const;
 const TOUTES = ["Lich", ...NOUVELLES] as const;
 const def = () => ALLIANCES["Morts-Vivants"];
-const clan = () => def().clanProfiles?.["Le Cénacle Nécromant"] ?? {};
+const faction = () => def().factionProfiles?.["Le Cénacle Nécromant"] ?? {};
 const prof = (r: string) => def().raceProfiles?.[r] ?? {};
 
 describe("rattachement des trois races", () => {
@@ -34,18 +34,18 @@ describe("rattachement des trois races", () => {
 
   it("chacune n'ouvre QUE Le Cénacle Nécromant", () => {
     // La Nécropole n'a aucun groupe `appliesTo: "all"` : sans ce contrôle, une
-    // race pourrait s'ouvrir en silence aux quatre clans (le piège des Nagas).
+    // race pourrait s'ouvrir en silence aux quatre factions (le piège des Nagas).
     for (const r of NOUVELLES) {
-      expect(getClanNamesForRace("Morts-Vivants", r), r).toEqual(["Le Cénacle Nécromant"]);
+      expect(getFactionNamesForRace("Morts-Vivants", r), r).toEqual(["Le Cénacle Nécromant"]);
     }
   });
 
   it("le clan compte désormais quatre races, Lich en tête", () => {
-    expect(getRacesForClan("Le Cénacle Nécromant")).toEqual([...TOUTES]);
+    expect(getRacesForFaction("Le Cénacle Nécromant")).toEqual([...TOUTES]);
   });
 
   it("n'ouvre aucun clan supplémentaire à la faction", () => {
-    expect(getAllClanNames("Morts-Vivants")).toEqual([
+    expect(getAllFactionNames("Morts-Vivants")).toEqual([
       "Les Rangs Silencieux",
       "Le Voile Hurlant",
       "La Cour Écarlate",
@@ -57,9 +57,9 @@ describe("rattachement des trois races", () => {
     for (const r of NOUVELLES) {
       expect(validateRace(r, "Morts-Vivants"), r).toEqual({ ok: true, race: r });
       expect(validateRace(r, "Elfes").ok, r).toBe(false);
-      // La validation du clan reste au niveau de la ALLIANCE (getAllClanNames) :
+      // La validation de la faction reste au niveau de la ALLIANCE (getAllFactionNames) :
       // comportement préexistant, déjà signalé pour les Nagas.
-      expect(validateAllianceClan("Morts-Vivants", "Le Cénacle Nécromant").ok, r).toBe(true);
+      expect(validateAllianceFaction("Morts-Vivants", "Le Cénacle Nécromant").ok, r).toBe(true);
     }
   });
 
@@ -73,9 +73,9 @@ describe("rattachement des trois races", () => {
 
 describe("le clan CÈDE ses stats — chaque race porte son corps", () => {
   it("le clan ne déclare plus AUCUN statWeights", () => {
-    // La cascade est `clanStatW ?? raceStatW` : un choix d'OBJET ENTIER. Tant
-    // que le clan en déclarait, les trois nouvelles auraient été mort-nées.
-    expect(clan().statWeights).toBeUndefined();
+    // La cascade est `factionStatW ?? raceStatW` : un choix d'OBJET ENTIER. Tant
+    // que la faction en déclarait, les trois nouvelles auraient été mort-nées.
+    expect(faction().statWeights).toBeUndefined();
   });
 
   it("les quatre races en déclarent chacune un, et tous distincts", () => {
@@ -124,9 +124,9 @@ describe("le clan CÈDE ses stats — chaque race porte son corps", () => {
 describe("tables de pouvoirs — ce qui distingue les trois", () => {
   it("le clan est ramené au noyau nécromantique commun aux quatre", () => {
     // Savant / Canalisation / Divination n'appartenaient qu'à la liche : les
-    // laisser au clan aurait fait de la vermine une érudite, le poids de clan
+    // laisser à la faction aurait fait de la vermine une érudite, le poids de faction
     // gagnant pouvoir par pouvoir.
-    expect(Object.keys(clan().likelyKeywords ?? {}).sort()).toEqual([
+    expect(Object.keys(faction().likelyKeywords ?? {}).sort()).toEqual([
       "Domination X", "Héritage du cimetière", "Ombre du passé", "Résurrection",
     ]);
   });
@@ -139,9 +139,9 @@ describe("tables de pouvoirs — ce qui distingue les trois", () => {
   });
 
   it("aucune ne double un pouvoir du clan", () => {
-    const duClan = new Set(Object.keys(clan().likelyKeywords ?? {}));
+    const duFaction = new Set(Object.keys(faction().likelyKeywords ?? {}));
     for (const r of TOUTES) {
-      expect(Object.keys(prof(r).likelyKeywords ?? {}).filter((k) => duClan.has(k)), r).toEqual([]);
+      expect(Object.keys(prof(r).likelyKeywords ?? {}).filter((k) => duFaction.has(k)), r).toEqual([]);
     }
   });
 

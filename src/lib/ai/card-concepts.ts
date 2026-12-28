@@ -55,14 +55,14 @@ export const ECHELLE_NOMS: Partial<Record<Echelle, string>> = {
 };
 
 /** Créatures par essence grandes et puissantes : plus souvent seules, jamais
- *  en armée sous 9 de mana. Clés de race, ou de clan pour les Élémentaires. */
+ *  en armée sous 9 de mana. Clés de race, ou de faction pour les Élémentaires. */
 export const RACES_COLOSSALES: ReadonlySet<string> = new Set([
   "Géants", "Dragons", "Griffons", "Hommes-Arbres", "Trolls", "Ogres", "Golems", "Aigles Géants", "Phoenix",
   "Sphinx", "Léviathans", "Araignées Géantes", "Bêtes Chtoniennes", "Chimères nécrotiques", "Qilins", "Oni", "Démons", "Bêtes Abyssales",
   "La Colère des Flammes", "Le Socle du Monde", "La Vague Sans Fin", "Le Souffle des Cimes",
 ]);
 
-export interface CarteEchelle { type: string; rarity: string; mana: number; race?: string | null; clan?: string | null; heros?: boolean }
+export interface CarteEchelle { type: string; rarity: string; mana: number; race?: string | null; faction?: string | null; heros?: boolean }
 
 type Poids = Partial<Record<Echelle, number>>;
 // Unités, par coût : seule / entourage / groupe / armée.
@@ -78,8 +78,8 @@ const POIDS_COLOSSE: Poids = { seule: 70, entourage: 20, groupe: 10, armee: 0 };
 const POIDS_COLOSSE_9: Poids = { seule: 60, entourage: 15, groupe: 15, armee: 10 };
 const POIDS_ACTION: Poids = { sort: 45, manoeuvre: 35, lieu: 20 };
 
-export const estColossale = (c: Pick<CarteEchelle, "race" | "clan">) =>
-  !!((c.race && RACES_COLOSSALES.has(c.race)) || (c.clan && RACES_COLOSSALES.has(c.clan)));
+export const estColossale = (c: Pick<CarteEchelle, "race" | "faction">) =>
+  !!((c.race && RACES_COLOSSALES.has(c.race)) || (c.faction && RACES_COLOSSALES.has(c.faction)));
 
 /** Poids des échelles pour une carte. Priorité : héros > colossale > coût. */
 export function poidsEchelle(c: CarteEchelle): Poids {
@@ -166,7 +166,7 @@ export interface CardConcept {
   elementsCharte: string;
   /** Heure, lumière et météo (MOMENTS) : la lumière et les couleurs dominantes en découlent. */
   moment: string;
-  /** Tenue du sujet (TENUES) : sans elle, tout le clan portait le même costume. */
+  /** Tenue du sujet (TENUES) : sans elle, tout la faction portait le même costume. */
   tenue: string;
   ideeNom: string;
   formeNom: string;
@@ -277,7 +277,7 @@ export const FLAVOR_FORMS = [
 export const FLAVOR_TONES = ["grave", "ironique", "menaçant", "humour sec", "mélancolique", "fier", "inquiétant"] as const;
 
 /** Heure, lumière et météo, imposées carte par carte (2026-10-15) : la charte
- *  fixait une seule lumière pour tout le clan, d'où huit Fils du Volcan de nuit
+ *  fixait une seule lumière pour tout la faction, d'où huit Fils du Volcan de nuit
  *  devant le même volcan. Sous terre ou en intérieur, le moment se transpose. */
 export const MOMENTS = [
   "aube froide", "matin clair", "plein midi écrasant", "après-midi doré", "crépuscule",
@@ -369,7 +369,7 @@ export interface CarteCatalogue {
   name: string;
   card_type: string | null;
   race: string | null;
-  clan: string | null;
+  faction: string | null;
   keywords: unknown;
   illustration_prompt: string | null;
 }
@@ -383,15 +383,15 @@ export function resumeCatalogue(rows: CarteCatalogue[], { max = 150, prompt = 12
   });
 }
 
-/** Cartes existantes des races (et du clan, en tête) du lot, hors retirées. */
-export async function chargerCatalogue(admin: SupabaseClient, races: string[], clans: string[], limit = 300): Promise<CarteCatalogue[]> {
-  if (!races.length && !clans.length) return [];
-  let q = admin.from("cards").select("name, card_type, race, clan, keywords, illustration_prompt").neq("status", "retired").limit(limit);
-  q = races.length ? q.in("race", races) : q.in("clan", clans);
+/** Cartes existantes des races (et de la faction, en tête) du lot, hors retirées. */
+export async function chargerCatalogue(admin: SupabaseClient, races: string[], factions: string[], limit = 300): Promise<CarteCatalogue[]> {
+  if (!races.length && !factions.length) return [];
+  let q = admin.from("cards").select("name, card_type, race, faction, keywords, illustration_prompt").neq("status", "retired").limit(limit);
+  q = races.length ? q.in("race", races) : q.in("faction", factions);
   const { data } = await q;
   const rows = (data ?? []) as CarteCatalogue[];
-  const duClan = (r: CarteCatalogue) => (r.clan && clans.includes(r.clan) ? 0 : 1);
-  return rows.sort((a, b) => duClan(a) - duClan(b));
+  const duFaction = (r: CarteCatalogue) => (r.faction && factions.includes(r.faction) ? 0 : 1);
+  return rows.sort((a, b) => duFaction(a) - duFaction(b));
 }
 
 // ─── Plan enregistré avec le brief ──────────────────────────────────────────

@@ -1,5 +1,5 @@
 // Sélection / Sélection Royale en effet COMPOSÉ : mêmes règles de pool que les
-// mots-clés curés homonymes, PLUS un filtre paramétrable (race / alliance / clan /
+// mots-clés curés homonymes, PLUS un filtre paramétrable (race / alliance / faction /
 // mot-clé porté) cumulatif avec les règles de base (Commune, coût ≤ X,
 // alignement de la carte source).
 //
@@ -62,10 +62,10 @@ describe("Sélection composée — filtre de pool", () => {
   it("filtre par clan et par faction", () => {
     const s = mkState();
     s.allianceCardPool = [
-      poolCard("Fauve", { clan: "Les Seigneurs Fauves" }),
-      poolCard("Autre", { clan: "Un Autre Clan" }),
+      poolCard("Fauve", { faction: "Les Seigneurs Fauves" }),
+      poolCard("Autre", { faction: "Un Autre Clan" }),
     ];
-    const next = playHeraut(s, selectionCreature({ clan: "Les Seigneurs Fauves" }));
+    const next = playHeraut(s, selectionCreature({ faction: "Les Seigneurs Fauves" }));
     expect(offeredNames(next)).toEqual(["Fauve"]);
   });
 

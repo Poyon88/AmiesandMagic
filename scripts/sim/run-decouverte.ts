@@ -1,5 +1,5 @@
 // A/B/C — règle actuelle contre DÉCOUVERTE un tour sur deux, offre variante 1
-// (2 du clan + 1 autre clan) et variante 2 (clan + autre clan + autre alliance),
+// (2 de la faction + 1 autre faction) et variante 2 (faction + autre faction + autre alliance),
 // cf. src/lib/game/decouverte.ts. Mêmes graines, mêmes decks, mêmes bots
 // heuristiques partout : seule la règle de pioche change.
 //
@@ -28,13 +28,13 @@ function campagne(regles?: ReglesPartie) {
   const res: (ResultatPartie & { labels: [string, string] })[] = [];
   for (const p of parties) res.push({ ...simulerPartie(p.a, p.b, p.seed, pools, [heur, heur], { regles }), labels: [p.a.label, p.b.label] });
   const finies = res.filter((r) => r.fin === "victoire" && r.winner !== null);
-  const parClan = new Map<string, { v: number; n: number }>();
+  const parFaction = new Map<string, { v: number; n: number }>();
   for (const r of finies) r.labels.forEach((l, i) => {
-    const c = parClan.get(l) ?? { v: 0, n: 0 };
+    const c = parFaction.get(l) ?? { v: 0, n: 0 };
     c.n++; if (r.winner === i) c.v++;
-    parClan.set(l, c);
+    parFaction.set(l, c);
   });
-  const taux = [...parClan.values()].filter((c) => c.n >= 5).map((c) => c.v / c.n);
+  const taux = [...parFaction.values()].filter((c) => c.n >= 5).map((c) => c.v / c.n);
   const moy = taux.reduce((a, b) => a + b, 0) / Math.max(1, taux.length);
   const ecart = Math.sqrt(taux.reduce((a, t) => a + (t - moy) ** 2, 0) / Math.max(1, taux.length));
   const dec = finies.flatMap((r) => r.decouvertes);
@@ -45,9 +45,9 @@ function campagne(regles?: ReglesPartie) {
     tours: finies.reduce((a, r) => a + r.tours, 0) / Math.max(1, finies.length),
     premier: finies.filter((r) => r.winner === r.premier).length / Math.max(1, finies.length),
     fatigue: finies.filter((r) => r.fatigue[r.winner === 0 ? 1 : 0] > 0).length / Math.max(1, finies.length),
-    ecartClans: ecart,
+    ecartFactions: ecart,
     offres,
-    autreClan: offres ? dec.reduce((a, d) => a + d.autreClan, 0) / offres : 0,
+    autreFaction: offres ? dec.reduce((a, d) => a + d.autreFaction, 0) / offres : 0,
     autreAlliance: offres ? dec.reduce((a, d) => a + d.autreAlliance, 0) / offres : 0,
     mortes: offres ? dec.reduce((a, d) => a + d.mortes, 0) / offres : 0,
     incidents: res.reduce((a, r) => a + r.incidents.filter((x) => x.kind !== "refus").length, 0),
@@ -68,9 +68,9 @@ console.log(`| Mesure | Règle actuelle | Découverte v1 | Découverte v2 |
 | Durée moyenne (tours) | ${A.tours.toFixed(1)} | ${B.tours.toFixed(1)} | ${C.tours.toFixed(1)} |
 | Victoires du 1er joueur | ${pct(A.premier)} | ${pct(B.premier)} | ${pct(C.premier)} |
 | Perdant entré en fatigue | ${pct(A.fatigue)} | ${pct(B.fatigue)} | ${pct(C.fatigue)} |
-| Écart-type des taux de victoire par clan | ${pct(A.ecartClans)} | ${pct(B.ecartClans)} | ${pct(C.ecartClans)} |
+| Écart-type des taux de victoire par clan | ${pct(A.ecartFactions)} | ${pct(B.ecartFactions)} | ${pct(C.ecartFactions)} |
 | Découvertes proposées | — | ${B.offres} | ${C.offres} |
-| Carte « autre clan » retenue | — | ${pct(B.autreClan)} | ${pct(C.autreClan)} |
+| Carte « autre clan » retenue | — | ${pct(B.autreFaction)} | ${pct(C.autreFaction)} |
 | Carte « autre faction » retenue | — | — | ${pct(C.autreAlliance)} |
 | Offres mortes (rien de jouable sous 3 tours) | — | ${pct(B.mortes)} | ${pct(C.mortes)} |
 | Incidents moteur (hors refus) | ${A.incidents} | ${B.incidents} | ${C.incidents} |`);

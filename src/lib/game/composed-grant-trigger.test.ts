@@ -245,7 +245,7 @@ describe("le texte de carte dit QUAND la capacité conférée partira", () => {
 // Une créature qui n'a pas de Convocation à elle n'en porte aucun : le don
 // doit donc emmener le sien, sinon la capacité conférée ne crée rien.
 describe("une Convocation conférée emmène son token", () => {
-  const SQUELETTE = { id: 77, race: "Squelettes", clan: null, name: "Squelette", attack: 1, health: 1, image_url: null, keywords: [] };
+  const SQUELETTE = { id: 77, race: "Squelettes", faction: null, name: "Squelette", attack: 1, health: 1, image_url: null, keywords: [] };
   const donConvocation = (tokenId?: number): CardInstance => sortCompose("Le Don", {
     content: "grant_keyword", grantAbilityId: "convocation_simple", grantTrigger: "on_death",
     ...(tokenId != null ? { tokenId } : {}),

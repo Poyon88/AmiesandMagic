@@ -1,4 +1,4 @@
-// Piocher composé avec filtre de pool complet (type, race, alliance, clan,
+// Piocher composé avec filtre de pool complet (type, race, alliance, faction,
 // mot-clé) : les X premières cartes du deck qui correspondent, dans l'ordre.
 import { describe, expect, it } from "vitest";
 import { applyAction } from "./engine";
@@ -41,7 +41,7 @@ describe("Piocher filtré", () => {
     const s = mkState();
     s.players[0].deck = [carte("A")];
     const pv = s.players[0].hero.hp;
-    const r = piocher(s, 2, { clan: "La Guilde des Ingénieurs" });
+    const r = piocher(s, 2, { faction: "La Guilde des Ingénieurs" });
     expect(main(r)).toEqual([]);
     expect(r.players[0].hero.hp).toBe(pv);
     expect(deck(r)).toEqual(["A"]);

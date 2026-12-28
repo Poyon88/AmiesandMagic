@@ -335,9 +335,9 @@
         "label": "混血",
         "desc": "场上每有一种不同种族的友方单位，此单位获得 +1 攻击和 +1 生命值。"
       },
-      "fierte_du_clan": {
+      "fierte_de_la_faction": {
         "label": "阵营荣耀 X",
-        "desc": "只要它在场，你召唤的{clan_de}单位都会以+X/+X进场。"
+        "desc": "只要它在场，你召唤的{faction_de}单位都会以+X/+X进场。"
       },
       "solidarite": {
         "label": "团结 X",
@@ -359,10 +359,10 @@
         "label": "图腾",
         "desc": "获得场上你的{race_pl}的技能。"
       },
-      "appel_du_clan": {
+      "appel_de_la_faction": {
         "label": "阵营召唤 X",
-        "desc": "免费将你牌库顶部费用≤X的第一个{clan_de}单位置入场上。",
-        "desc_any": "免费将你牌库顶的首个{clan_de}单位置入场上。"
+        "desc": "免费将你牌库顶部费用≤X的第一个{faction_de}单位置入场上。",
+        "desc_any": "免费将你牌库顶的首个{faction_de}单位置入场上。"
       },
       "appel_supreme": {
         "label": "至高召唤",
@@ -697,15 +697,15 @@
         "desc": "夺取被指定的费用 ≤ X 的敌方单位的控制权。",
         "desc_any": "夺取目标敌方单位的控制权。"
       },
-      "fierte_du_clan": {
+      "fierte_de_la_faction": {
         "label": "阵营荣耀 X",
-        "desc": "放置一个永久徽记:你召唤的{clan_de}单位入场时获得+X/+X。",
-        "desc_timed": "放置一个持续{turns}回合的徽记:你召唤的{clan_de}单位入场时获得+X/+X。"
+        "desc": "放置一个永久徽记:你召唤的{faction_de}单位入场时获得+X/+X。",
+        "desc_timed": "放置一个持续{turns}回合的徽记:你召唤的{faction_de}单位入场时获得+X/+X。"
       },
-      "appel_du_clan": {
+      "appel_de_la_faction": {
         "label": "阵营召唤 X",
-        "desc": "免费将你牌库中费用≤X的第一个{clan_de}单位置入场上。",
-        "desc_any": "免费将你牌库中的首个{clan_de}单位置入场上。"
+        "desc": "免费将你牌库中费用≤X的第一个{faction_de}单位置入场上。",
+        "desc_any": "免费将你牌库中的首个{faction_de}单位置入场上。"
       },
       "appel_supreme": {
         "label": "至高召唤",
@@ -1216,7 +1216,7 @@
       "pool": {
         "race": "种族为{v}的",
         "alliance": " 属于联盟{v}",
-        "clan": " 属于阵营{v}",
+        "faction": " 属于阵营{v}",
         "keyword": " 具有能力{v}",
         "type_creature": " 单位类型的",
         "type_spell": " 行动类型的",
@@ -1356,7 +1356,7 @@
       "Épique": "史诗",
       "Légendaire": "唯一"
     },
-    "clans": {
+    "factions": {
       "Les Sylvains": "林地族",
       "Les Hauts-Elfes": "高等精灵",
       "La Forêt d'Émeraude": "翡翠森林",
@@ -2189,7 +2189,7 @@
         "upto": "至多{n}个混沌战士"
       }
     },
-    "clans_forms": {
+    "factions_forms": {
       "Les Sylvains": "林地精灵",
       "Les Hauts-Elfes": "高等精灵",
       "La Forêt d'Émeraude": "翡翠森林",
@@ -2252,8 +2252,8 @@
       "race_bare": "同种族",
       "race_de": "同种族的",
       "race_pl": "同种族的单位",
-      "clan": "你的阵营",
-      "clan_de": "同阵营",
+      "faction": "你的阵营",
+      "faction_de": "同阵营",
       "alliance": "你的联盟",
       "alliance_de": "同联盟",
       "alignment": "同立场的",
@@ -2483,7 +2483,7 @@
     "heroes_empty": "暂无已解锁的英雄。",
     "heroes_filter_all": "全部",
     "heroes_label_alliance": "联盟",
-    "heroes_label_clan": "阵营",
+    "heroes_label_faction": "阵营",
     "heroes_label_rarity": "稀有度",
     "heroes_loading": "加载中……",
     "heroes_load_error": "无法加载您的英雄。",
@@ -2965,7 +2965,7 @@
     "section_race2": "种族 2(双种族单位)",
     "main_races": "主要种族",
     "all_races": "所有种族",
-    "section_clan": "阵营",
+    "section_faction": "阵营",
     "section_alignment": "阵营属性",
     "section_type": "类型",
     "section_rarity": "稀有度",
@@ -3124,8 +3124,8 @@
     "alliance_optional": "联盟(可选)",
     "deduced_from_race": "-- 由种族推断 --",
     "choose_dash_cap": "-- 选择 --",
-    "clan_optional": "阵营(可选)",
-    "no_clan_available": "没有可用的阵营",
+    "faction_optional": "阵营(可选)",
+    "no_faction_available": "没有可用的阵营",
     "none_dash": "-- 无 --",
     "token_name_label": "代币名称",
     "token_name_placeholder": "例：精灵新兵",
@@ -3151,7 +3151,7 @@
     "card_back_name_placeholder": "例：远古林地守护者",
     "alliance_label": "联盟",
     "none_dash_f": "-- 无 --",
-    "clan_label": "阵营",
+    "faction_label": "阵营",
     "rarity_label": "稀有度",
     "copies_label": "副本数",
     "default_checkbox": "默认",
@@ -3383,7 +3383,7 @@
     "selection_subtitle": "选择一张牌加入手牌",
     "discovery_title": "🔭 发现",
     "discovery_subtitle": "本回合你的抽牌：请选择一张牌",
-    "discovery_other_clan": "其他阵营",
+    "discovery_other_faction": "其他阵营",
     "discovery_other_alliance": "其他联盟",
     "power_hero_activated": "英雄技能已发动",
     "power_used_this_turn": "本回合已使用",
@@ -3636,7 +3636,7 @@
     "max_three_copies": "最多 3 张",
     "alignment_conflict": "阵营冲突",
     "one_alliance_only": "只允许 1 个联盟",
-    "one_clan_only": "只允许 1 个阵营",
+    "one_faction_only": "只允许 1 个阵营",
     "max_mercenaires": "最多 {max} 名雇佣兵",
     "no_slot_available": "无可用槽位",
     "max_capability": "最多 {max} × 「{label}」能力",
@@ -3660,7 +3660,7 @@
     "items": "物品",
     "all_capabilities": "能力",
     "all_races": "种族",
-    "all_clans": "阵营",
+    "all_factions": "阵营",
     "all_sets": "系列",
     "year": "年份",
     "rarity_abbr_uncommon": "非普",
@@ -3691,9 +3691,9 @@
     "card_back": "卡背",
     "choose_card_back": "选择卡背",
     "mono_alliance": "单一联盟",
-    "mono_clan": "单一阵营",
-    "clan_label": "阵营:",
-    "no_clan": "无阵营",
+    "mono_faction": "单一阵营",
+    "faction_label": "阵营:",
+    "no_faction": "无阵营",
     "alignment_label": "阵营:",
     "deck": "牌组",
     "mana_curve_tooltip": "{label} 法力：{count, plural, one {# 张牌} other {# 张牌}}",
@@ -3708,11 +3708,11 @@
     "passive": "被动",
     "mana": "法力",
     "no_board_available": "暂无可用战场。",
-    "board_other_clan": "此牌盘仅限{clan}阵营的卡组使用。",
-    "boards_other_clans": "不提供与卡组阵营不同的其他阵营的牌盘。",
+    "board_other_faction": "此牌盘仅限{faction}阵营的卡组使用。",
+    "boards_other_factions": "不提供与卡组阵营不同的其他阵营的牌盘。",
     "no_card_back_available": "暂无可用卡背。",
-    "card_back_other_clan": "此卡背仅限{clan}阵营的卡组使用。",
-    "card_backs_other_clans": "不提供与卡组阵营不同的其他阵营的卡背。",
+    "card_back_other_faction": "此卡背仅限{faction}阵营的卡组使用。",
+    "card_backs_other_factions": "不提供与卡组阵营不同的其他阵营的卡背。",
     "format_number": "赛制 {id}",
     "no_format": "无赛制",
     "compose_your_army": "组建你的军队",
@@ -3823,9 +3823,9 @@
     "defense": "防御型",
     "commons": "{count, plural, one {# 张普通卡} other {# 张普通卡}}",
     "more_races": "+{count}",
-    "free_commons": "{count, plural, one {# 张普通卡} other {# 张普通卡}} · {clans, plural, one {# 个阵营} other {# 个阵营}} — 第一天起免费赠送。",
-    "no_clan_title": "所有阵营均可使用",
-    "no_clan_desc": "这些卡牌不属于任何阵营:无论你围绕哪个阵营构筑卡组,都可以加入该联盟的任何卡组。",
+    "free_commons": "{count, plural, one {# 张普通卡} other {# 张普通卡}} · {factions, plural, one {# 个阵营} other {# 个阵营}} — 第一天起免费赠送。",
+    "no_faction_title": "所有阵营均可使用",
+    "no_faction_desc": "这些卡牌不属于任何阵营:无论你围绕哪个阵营构筑卡组,都可以加入该联盟的任何卡组。",
     "other_alliances": "查看其他联盟",
     "costs": "额外费用",
     "cost_life": "生命值",
@@ -3840,7 +3840,7 @@
     "cost_sacrifice_desc": "这些卡牌除了法力值费用外，还需要献祭你控制的生物。",
     "cost_exile_desc": "这些卡牌除了法力值费用外，还会放逐你牌库顶的卡牌。",
     "cost_topdeck_desc": "这些卡牌除了法力值费用外，还需要将手牌放回牌库顶。",
-    "commons_count": "{count, plural, one {# 张普通卡} other {# 张普通卡}} · {clans, plural, one {# 个阵营} other {# 个阵营}}"
+    "commons_count": "{count, plural, one {# 张普通卡} other {# 张普通卡}} · {factions, plural, one {# 个阵营} other {# 个阵营}}"
   },
   "alliance_action": {
     "visitor_pitch": "创建你的账号，从{alliance}开始：其所有普通卡都将免费赠送给你。",
@@ -4062,9 +4062,9 @@
     "reveal_kind": "类型",
     "reveal_rarity": "稀有度",
     "reveal_alliance": "联盟",
-    "reveal_clan": "阵营",
+    "reveal_faction": "阵营",
     "reveal_no_alliance": "无联盟",
-    "reveal_no_clan": "无阵营",
+    "reveal_no_faction": "无阵营",
     "reveal_print": "第 {n} 张 / 共 {max} 张",
     "reveal_fallback": "抽中的稀有度已耗尽:锻造降了一级。",
     "reveal_skip": "跳过",

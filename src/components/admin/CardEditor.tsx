@@ -13,7 +13,7 @@ import GameCard from "@/components/cards/GameCard";
 import CardThumb from "@/components/cards/CardThumb";
 import { VirtuosoGrid } from "react-virtuoso";
 import { ALL_KEYWORDS, KEYWORD_LABELS, KEYWORD_SYMBOLS } from "@/lib/game/keyword-labels";
-import { getAllRaces, KEYWORDS as KEYWORD_DEFS, ALLIANCES, ALLIANCE_UNIVERSELLE, ALIGNMENTS, alignementAEnregistrer, getAllianceDisplayName, getAllClanNames, getEffectiveAlignment, CURATED_KEYWORD_MODES, getAssignableRaces, getRarityLabel } from "@/lib/card-engine/constants";
+import { getAllRaces, KEYWORDS as KEYWORD_DEFS, ALLIANCES, ALLIANCE_UNIVERSELLE, ALIGNMENTS, alignementAEnregistrer, getAllianceDisplayName, getAllFactionNames, getEffectiveAlignment, CURATED_KEYWORD_MODES, getAssignableRaces, getRarityLabel } from "@/lib/card-engine/constants";
 import { cardRaces, formatRaces, hasRace } from "@/lib/game/races";
 import { SPELL_KEYWORDS, ALL_SPELL_KEYWORDS, SPELL_KEYWORD_LABELS } from "@/lib/game/spell-keywords";
 import KeywordIcon from "@/components/shared/KeywordIcon";
@@ -74,9 +74,9 @@ const STATUS_LABELS: Record<CardStatus, string> = {
  *  sorts — c'est ainsi que les objets sont restés invisibles ici. */
 const LIBELLE_TYPE: Record<string, string> = { creature: "Unité", spell: "Action", item: "Objet" };
 
-// Sentinelle du filtre Clan : "" = tous les clans, celle-ci = les cartes qui
-// n'ont pas de clan. Même clé que TokenCascadePicker.
-const NO_CLAN_KEY = "__no_clan__";
+// Sentinelle du filtre Faction : "" = toutes les factions, celle-ci = les cartes qui
+// n'ont pas de faction. Même clé que TokenCascadePicker.
+const NO_FACTION_KEY = "__no_faction__";
 
 // Alignements filtrables. L'alignement n'est PAS une colonne : il est dérivé de
 // l'alliance par getEffectiveAlignment (sauf Mercenaires, qui portent l'override
@@ -110,7 +110,7 @@ interface DbCard {
   race: string | null;
   /** Seconde race (unité bi-race), toutes alliances confondues. */
   race2?: string | null;
-  clan: string | null;
+  faction: string | null;
   rarity: string | null;
   card_alignment: string | null;
   convocation_token_id: number | null;
@@ -252,7 +252,7 @@ export default function CardEditor() {
   const [allianceFilter, setAllianceFilter] = useState<string | null>(null);
   const [rarityFilter, setRarityFilter] = useState<string | null>(null);
   const [raceFilter, setRaceFilter] = useState<string | null>(null);
-  const [clanFilter, setClanFilter] = useState<string | null>(null);
+  const [factionFilter, setFactionFilter] = useState<string | null>(null);
   const [alignmentFilter, setAlignmentFilter] = useState<string | null>(null);
   const [filterSet, setFilterSet] = useState("");
   const [filterYear, setFilterYear] = useState("");
@@ -381,32 +381,32 @@ export default function CardEditor() {
   // Dynamic filter options
   const alliances = useMemo(() => [...new Set(cards.map(c => c.alliance).filter(Boolean) as string[])].sort(), [cards]);
   const races = useMemo(() => [...new Set(cards.flatMap(c => cardRaces(c)))].sort(), [cards]);
-  // Tous les clans portés par au moins une carte, sans restriction. Sert de
-  // filet à l'ÉDITION (`editClans`) : un clan hors ALLIANCES resterait sinon
+  // Tous les factions portés par au moins une carte, sans restriction. Sert de
+  // filet à l'ÉDITION (`editFactions`) : une faction hors ALLIANCES resterait sinon
   // invisible.
-  const allClans = useMemo(() => [...new Set(cards.map(c => c.clan).filter(Boolean) as string[])].sort(), [cards]);
-  // Clans du FILTRE : restreints à l'alliance filtrée, pour ne proposer que des
-  // clans qui rendront des résultats. Distinct d'`allClans` à dessein — narrower
+  const allFactions = useMemo(() => [...new Set(cards.map(c => c.faction).filter(Boolean) as string[])].sort(), [cards]);
+  // Factions du FILTRE : restreints à l'alliance filtrée, pour ne proposer que des
+  // factions qui rendront des résultats. Distinct d'`allFactions` à dessein — narrower
   // ici, large à l'édition.
-  const clans = useMemo(() => [...new Set(
+  const factions = useMemo(() => [...new Set(
     cards
       .filter(c => allianceFilter === null || c.alliance === allianceFilter)
-      .map(c => c.clan)
+      .map(c => c.faction)
       .filter(Boolean) as string[],
   )].sort(), [cards, allianceFilter]);
-  // Clans proposés dans l'édition : ceux de l'alliance sélectionnée — les clans
-  // canoniques déclarés dans ALLIANCES (un nouveau clan apparaît donc avant
+  // Factions proposés dans l'édition : ceux de l'alliance sélectionnée — les factions
+  // canoniques déclarés dans ALLIANCES (un nouvelle faction apparaît donc avant
   // qu'une carte ne le porte), plus ceux que portent déjà des cartes de cette
-  // alliance (noms historiques). L'union avec TOUS les clans en base proposait
-  // jusqu'ici ceux des autres alliances. Le clan actuel de la carte reste
+  // alliance (noms historiques). L'union avec TOUS les factions en base proposait
+  // jusqu'ici ceux des autres alliances. La faction actuel de la carte reste
   // affiché même hors liste, pour ne jamais vider le champ en silence.
-  const editClans = useMemo(() => {
+  const editFactions = useMemo(() => {
     const editAlliance = (typeof editFields?.alliance === "string" ? editFields.alliance : null) as string | null;
-    const actuel = typeof editFields?.clan === "string" && editFields.clan ? [editFields.clan] : [];
-    if (!editAlliance) return [...new Set([...Object.keys(ALLIANCES).flatMap(getAllClanNames), ...allClans, ...actuel])].sort();
-    const portes = cards.filter(c => c.alliance === editAlliance && c.clan).map(c => c.clan as string);
-    return [...new Set([...getAllClanNames(editAlliance), ...portes, ...actuel])].sort();
-  }, [allClans, cards, editFields]);
+    const actuel = typeof editFields?.faction === "string" && editFields.faction ? [editFields.faction] : [];
+    if (!editAlliance) return [...new Set([...Object.keys(ALLIANCES).flatMap(getAllFactionNames), ...allFactions, ...actuel])].sort();
+    const portes = cards.filter(c => c.alliance === editAlliance && c.faction).map(c => c.faction as string);
+    return [...new Set([...getAllFactionNames(editAlliance), ...portes, ...actuel])].sort();
+  }, [allFactions, cards, editFields]);
   const editRaces = useMemo(() => {
     const editAlliance = (typeof editFields?.alliance === "string" ? editFields.alliance : null) as string | null;
     // Races de l'alliance + pool neutre des Mercenaires (cf. getAssignableRaces),
@@ -460,8 +460,8 @@ export default function CardEditor() {
       if (allianceFilter !== null && card.alliance !== allianceFilter) return false;
       if (rarityFilter !== null && card.rarity !== rarityFilter) return false;
       if (raceFilter !== null && !hasRace(card, raceFilter)) return false;
-      if (clanFilter === NO_CLAN_KEY) { if (card.clan) return false; }
-      else if (clanFilter !== null && card.clan !== clanFilter) return false;
+      if (factionFilter === NO_FACTION_KEY) { if (card.faction) return false; }
+      else if (factionFilter !== null && card.faction !== factionFilter) return false;
       if (alignmentFilter !== null && getEffectiveAlignment(card) !== alignmentFilter) return false;
       if (filterSet && card.set_id !== parseInt(filterSet)) return false;
       if (filterYear && String(card.card_year) !== filterYear) return false;
@@ -476,7 +476,7 @@ export default function CardEditor() {
       // Non notées (Actions, Objets) à la fin.
       : sortMode === "coherence" ? (audits.get(a.id)?.note ?? 101) - (audits.get(b.id)?.note ?? 101) || a.id - b.id
       : parCout(a, b));
-  }, [cards, search, manaCostFilter, typeFilter, keywordFilter, allianceFilter, rarityFilter, raceFilter, clanFilter, alignmentFilter, filterSet, filterYear, filterMonth, statusFilter, sortMode, ecartBareme, incoherentesSeules, audits]);
+  }, [cards, search, manaCostFilter, typeFilter, keywordFilter, allianceFilter, rarityFilter, raceFilter, factionFilter, alignmentFilter, filterSet, filterYear, filterMonth, statusFilter, sortMode, ecartBareme, incoherentesSeules, audits]);
 
   // Select card for editing
   const selectCard = useCallback((card: DbCard) => {
@@ -606,7 +606,7 @@ export default function CardEditor() {
       alliance: card.alliance || "",
       race: card.race || "",
       race2: card.race2 || "",
-      clan: card.clan || "",
+      faction: card.faction || "",
       rarity: card.rarity || "Commune",
       // Alignement de l'alliance (choix libre pour les seuls Mercenaires).
       card_alignment: alignementAEnregistrer(card.alliance, card.card_alignment) ?? "neutre",
@@ -960,7 +960,7 @@ export default function CardEditor() {
         race: editFields.race || null,
         // Une seconde race sans principale (ou identique) n'a pas de sens.
         race2: editFields.race && editFields.race2 !== editFields.race ? (editFields.race2 || null) : null,
-        clan: editFields.clan || null,
+        faction: editFields.faction || null,
         rarity: editFields.rarity || null,
         card_alignment: alignementAEnregistrer(editFields.alliance as string, editFields.card_alignment as string),
         convocation_token_id: editFields.convocation_token_id ?? null,
@@ -1187,7 +1187,7 @@ export default function CardEditor() {
           rarityId: editFields.rarity || null,
           stats,
           raceId: editFields.race || undefined,
-          clanId: editFields.clan || undefined,
+          factionId: editFields.faction || undefined,
           existingName: editFields.name || undefined,
           existingAbility: editFields.effect_text || undefined,
           styleGuideId: (editFields.style_guide_id as number | null) ?? undefined,
@@ -1235,7 +1235,7 @@ export default function CardEditor() {
 
   const clearFilters = () => {
     setSearch(""); setManaCostFilter(null); setTypeFilter(null); setKeywordFilter(null);
-    setAllianceFilter(null); setRarityFilter(null); setRaceFilter(null); setClanFilter(null);
+    setAllianceFilter(null); setRarityFilter(null); setRaceFilter(null); setFactionFilter(null);
     setAlignmentFilter(null);
     setFilterSet(""); setFilterYear(""); setFilterMonth(""); setStatusFilter(null);
     setIncoherentesSeules(false);
@@ -1332,7 +1332,7 @@ export default function CardEditor() {
         </select>
 
         {/* Alliance */}
-        <select value={allianceFilter || ""} onChange={e => { setAllianceFilter(e.target.value || null); setClanFilter(null); }} style={{ ...S.select, width: 110 }}>
+        <select value={allianceFilter || ""} onChange={e => { setAllianceFilter(e.target.value || null); setFactionFilter(null); }} style={{ ...S.select, width: 110 }}>
           <option value="">Alliance...</option>
           {alliances.map(f => <option key={f} value={f}>{getAllianceDisplayName(f)}</option>)}
         </select>
@@ -1343,11 +1343,11 @@ export default function CardEditor() {
           {races.map(r => <option key={r} value={r}>{r}</option>)}
         </select>
 
-        {/* Clan */}
-        <select value={clanFilter || ""} onChange={e => setClanFilter(e.target.value || null)} style={{ ...S.select, width: 110 }}>
+        {/* Faction */}
+        <select value={factionFilter || ""} onChange={e => setFactionFilter(e.target.value || null)} style={{ ...S.select, width: 110 }}>
           <option value="">Faction...</option>
-          <option value={NO_CLAN_KEY}>Sans faction</option>
-          {clans.map(c => <option key={c} value={c}>{c}</option>)}
+          <option value={NO_FACTION_KEY}>Sans faction</option>
+          {factions.map(c => <option key={c} value={c}>{c}</option>)}
         </select>
 
         {/* Alignement — dérivé de l'alliance, pas d'une colonne. */}
@@ -1695,7 +1695,7 @@ export default function CardEditor() {
               </select>
             </div>
 
-            {/* Race + Clan */}
+            {/* Race + Faction */}
             <div style={{ display: "flex", gap: 8, marginBottom: 8 }}>
               <div style={{ flex: 1 }}>
                 <div style={S.label}>Race</div>
@@ -1717,9 +1717,9 @@ export default function CardEditor() {
               </div>
               <div style={{ flex: 1 }}>
                 <div style={S.label}>Faction</div>
-                <select value={(editFields.clan as string) || ""} onChange={e => updateField("clan", e.target.value || null)} style={S.select}>
+                <select value={(editFields.faction as string) || ""} onChange={e => updateField("faction", e.target.value || null)} style={S.select}>
                   <option value="">—</option>
-                  {editClans.map(c => <option key={c} value={c}>{c}</option>)}
+                  {editFactions.map(c => <option key={c} value={c}>{c}</option>)}
                 </select>
               </div>
             </div>
@@ -2643,7 +2643,7 @@ export default function CardEditor() {
             <div style={{ marginBottom: 8 }}>
               <div style={S.label}>Prompt illustration</div>
               <StyleGuidePicker
-                clan={editFields.clan as string | undefined}
+                faction={editFields.faction as string | undefined}
                 value={(editFields.style_guide_id as number | null) ?? null}
                 onChange={(id) => updateField("style_guide_id", id)}
               />

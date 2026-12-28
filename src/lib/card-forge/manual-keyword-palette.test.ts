@@ -59,7 +59,7 @@ describe("Palette manuelle", () => {
     // Ils n'ont jamais filtré cette liste ; la demande était explicitement
     // qu'ils ne le fassent pas non plus à l'avenir.
     const d = declarationPalette();
-    for (const champ of ["race", "clan", "rarity"]) expect(d).not.toContain(champ);
+    for (const champ of ["race", "faction", "rarity"]) expect(d).not.toContain(champ);
   });
 });
 

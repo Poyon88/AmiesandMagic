@@ -7,7 +7,7 @@ import {
   ALLIANCES, ALLIANCE_UNIVERSELLE, alignementAEnregistrer, compteCommeMercenaire,
   estAllianceTransverse, getEffectiveAlignment,
 } from "@/lib/card-engine/constants";
-import { refusUniteUniverselle, validateAllianceClan } from "@/lib/validation/alliance-clan";
+import { refusUniteUniverselle, validateAllianceFaction } from "@/lib/validation/alliance-faction";
 import { STARTER_ALLIANCE_IDS } from "@/lib/auth/starterAlliance";
 import { showcaseAllianceSlugs, allianceSlug } from "./alliance-slug";
 import { isCardOwned, type OwnershipContext } from "./collection";
@@ -32,7 +32,7 @@ const carte = (id: number, over: Partial<Card> = {}) =>
 describe("définition", () => {
   it("est une entrée du registre, transverse comme les Mercenaires, sans clan", () => {
     expect(ALLIANCES[U]).toBeDefined();
-    expect(ALLIANCES[U].clans ?? []).toEqual([]);
+    expect(ALLIANCES[U].factions ?? []).toEqual([]);
     expect(estAllianceTransverse(U)).toBe(true);
     expect(estAllianceTransverse("Mercenaires")).toBe(true);
     expect(estAllianceTransverse("Elfes")).toBe(false);
@@ -52,7 +52,7 @@ describe("définition", () => {
   });
 
   it("passe la validation serveur, sans clan", () => {
-    expect(validateAllianceClan(U, null)).toEqual({ ok: true, alliance: U, clan: null });
+    expect(validateAllianceFaction(U, null)).toEqual({ ok: true, alliance: U, faction: null });
   });
 
   it("refuse une unité, accepte une action et un objet", () => {
@@ -77,7 +77,7 @@ describe("deck", () => {
   it("ne devient jamais l'identité du deck, même majoritaire", () => {
     const deck = [
       { card: carte(1), quantity: 40 },
-      { card: mkCard({ id: 2, alliance: "Nains", clan: undefined }), quantity: 10 },
+      { card: mkCard({ id: 2, alliance: "Nains", faction: undefined }), quantity: 10 },
     ];
     expect(identiteDuDeck(deck)?.alliance).toBe("Nains");
     expect(identiteDuDeck([{ card: carte(1), quantity: 50 }])).toBeNull();
@@ -169,7 +169,7 @@ describe("jetons", () => {
    *  que de la carte qui le crée. */
   const jetonDe = (alliance: string) => {
     const s = mkState();
-    s.tokenTemplates = [{ id: 55, race: "Bâtiments", alliance: null, clan: null, name: "Alambic", attack: 0, health: 2, image_url: null, keywords: [] }] as unknown as TokenTemplate[];
+    s.tokenTemplates = [{ id: 55, race: "Bâtiments", alliance: null, faction: null, name: "Alambic", attack: 0, health: 2, image_url: null, keywords: [] }] as unknown as TokenTemplate[];
     const ci = mkInstance(mkCard({
       name: "Fiole d'essaim", card_type: "spell", attack: null, health: null, mana_cost: 1, alliance,
       spell_keywords: [{ id: "convocation_simple" }] as SpellKeywordInstance[], convocation_token_id: 55,

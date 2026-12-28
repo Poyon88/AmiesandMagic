@@ -1,6 +1,6 @@
 // Mesure l'ORDINATEUR DU MODE SOLO (bot équitable, src/lib/solo) : une variante
 // de poids contre une référence, toutes deux jouées par `coupsSolo` — donc sur
-// des vues déterminisées, comme face à un joueur. Decks mono-clan tirés au
+// des vues déterminisées, comme face à un joueur. Decks mono-faction tirés au
 // hasard, chaque tirage joué deux fois, sièges échangés. Affiche aussi le temps
 // de réflexion par décision de la variante.
 // Usage : npx vite-node --config vitest.config.ts scripts/sim/run-solo.ts <catalogue.json> [paires] [json de poids] [graine] [json de poids de la référence]

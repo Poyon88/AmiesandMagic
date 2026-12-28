@@ -19,14 +19,14 @@ import { ADDITIONAL_COST_POINTS, STAT_COST } from "./constants";
 import { appliquerLiaisons, RARETE_FIXEE, type Bareme, type CoutLineaire } from "./bareme";
 import { budgetCarte, facteurBudget, POSITION_A_PRIORI, RETARD_A_PRIORI, termesCarte, valeurParametre, type CarteNotee } from "./card-points";
 
-export type CarteCalibree = CarteNotee & Pick<Card, "id" | "name"> & Partial<Pick<Card, "race" | "clan" | "alliance">>;
+export type CarteCalibree = CarteNotee & Pick<Card, "id" | "name"> & Partial<Pick<Card, "race" | "faction" | "alliance">>;
 
 /** Contenus composés rattachés à la capacité nommée équivalente (a priori). */
 const EQUIVALENCE_COMPOSE: Record<string, string> = {
   deal_damage: "impact", siphon: "siphon", heal: "guerison", buff: "renforcement", debuff: "affaiblissement",
   draw_cards: "inspiration", summon_token: "convocation_simple", gain_mana: "afflux", destroy: "execution", domination: "domination",
   bounce: "boomerang", paralyze: "entrave", grant_keyword: "conferer", transformation: "metamorphose",
-  appel: "appel_du_clan", poison: "poison", malediction: "malediction", neutralise: "neutralisation", exhumation: "exhumation", rappel: "rappel",
+  appel: "appel_de_la_faction", poison: "poison", malediction: "malediction", neutralise: "neutralisation", exhumation: "exhumation", rappel: "rappel",
   invocation: "invocation", appel_supreme: "appel_supreme", tuteur: "tuteur", epargne: "epargne",
   foi: "foi", conquete: "conquete", usurpation: "usurpation", exploration: "exploration", incineration: "incineration",
   devoration: "devoration", profanation: "profanation", tactique: "tactique", retour_differe: "retour_differe", silence: "silence",
@@ -89,7 +89,7 @@ export function calculerParts(cartes: CarteCalibree[]): Record<string, number> {
   const inc = (k: string) => compte.set(k, (compte.get(k) ?? 0) + 1);
   for (const c of cartes) {
     if (c.race) inc(`race:${c.race}`);
-    if (c.clan) inc(`clan:${c.clan}`);
+    if (c.faction) inc(`faction:${c.faction}`);
     if (c.alliance) inc(`alliance:${c.alliance}`);
     let ids: Set<string>;
     try { ids = new Set(getCapabilities(c as Card).map((k) => k.abilityId)); } catch { ids = new Set(); }

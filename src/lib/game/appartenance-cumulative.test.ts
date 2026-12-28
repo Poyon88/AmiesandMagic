@@ -1,10 +1,10 @@
 // APPARTENANCE d'une cible composée — deux niveaux, et c'est tout l'enjeu :
 //   • DANS une catégorie, les valeurs sont ALTERNATIVES (race Elfes OU Nains) ;
-//   • ENTRE catégories, elles se CUMULENT (race Elfes ET clan Les Sylvains).
+//   • ENTRE catégories, elles se CUMULENT (race Elfes ET faction Les Sylvains).
 //
 // Signalé le 2026-09-01 : « Brume des Sous-Bois » (conférer Esquive en fin de
 // tour aux unités alliées — Elfes + Les Sylvains) donnait aussi Esquive aux
-// Aigles Géants, qui ne sont Sylvains que par le CLAN.
+// Aigles Géants, qui ne sont Sylvains que par le FACTION.
 //
 // Cause : le filtre faisait un OU à tous les étages. Croiser deux catégories
 // était donc impossible — ajouter un critère ÉLARGISSAIT le pool au lieu de le
@@ -28,8 +28,8 @@ function brume(membership: NonNullable<ComposedEffect["target"]>["membership"]):
   };
 }
 
-const unite = (name: string, race: string, clan: string) =>
-  mkInstance(mkCard({ name, attack: 2, health: 3, race, clan } as never));
+const unite = (name: string, race: string, faction: string) =>
+  mkInstance(mkCard({ name, attack: 2, health: 3, race, faction } as never));
 
 /** Pose l'emblème puis termine le tour ; renvoie qui porte Esquive. */
 function porteursDEsquive(cap: Capability, board: ReturnType<typeof unite>[]) {
@@ -54,7 +54,7 @@ function porteursDEsquive(cap: Capability, board: ReturnType<typeof unite>[]) {
 describe("Appartenance : les catégories se CUMULENT", () => {
   it("race + clan : ni l'Aigle Sylvain ni l'Elfe d'un autre clan ne sont visés", () => {
     const porteurs = porteursDEsquive(
-      brume({ race: ["Elfes"], clan: ["Les Sylvains"] }),
+      brume({ race: ["Elfes"], faction: ["Les Sylvains"] }),
       [
         unite("Archère Sylvaine", "Elfes", "Les Sylvains"),
         unite("Aigle Géant", "Aigles", "Les Sylvains"),
@@ -66,10 +66,10 @@ describe("Appartenance : les catégories se CUMULENT", () => {
 
   it("race + clan + faction : les trois doivent tomber juste", () => {
     const porteurs = porteursDEsquive(
-      brume({ race: ["Elfes"], clan: ["Les Sylvains"], alliance: ["Elfes"] }),
+      brume({ race: ["Elfes"], faction: ["Les Sylvains"], alliance: ["Elfes"] }),
       [
-        mkInstance(mkCard({ name: "Complète", attack: 1, health: 1, race: "Elfes", clan: "Les Sylvains", alliance: "Elfes" } as never)),
-        mkInstance(mkCard({ name: "Mauvaise alliance", attack: 1, health: 1, race: "Elfes", clan: "Les Sylvains", alliance: "Nains" } as never)),
+        mkInstance(mkCard({ name: "Complète", attack: 1, health: 1, race: "Elfes", faction: "Les Sylvains", alliance: "Elfes" } as never)),
+        mkInstance(mkCard({ name: "Mauvaise alliance", attack: 1, health: 1, race: "Elfes", faction: "Les Sylvains", alliance: "Nains" } as never)),
       ],
     );
     expect(porteurs).toEqual(new Set(["Complète"]));
@@ -91,7 +91,7 @@ describe("Appartenance : DANS une catégorie, les valeurs restent alternatives",
 
   it("une seule catégorie renseignée filtre sur elle seule", () => {
     const porteurs = porteursDEsquive(
-      brume({ clan: ["Les Sylvains"] }),
+      brume({ faction: ["Les Sylvains"] }),
       [
         unite("Aigle Sylvain", "Aigles", "Les Sylvains"),
         unite("Elfe étranger", "Elfes", "Autre Clan"),
@@ -103,10 +103,10 @@ describe("Appartenance : DANS une catégorie, les valeurs restent alternatives",
 
 describe("Le LIBELLÉ dit le cumul", () => {
   it("« / » entre valeurs d'une même catégorie, « + » entre catégories", () => {
-    const texte = describeComposedCap(brume({ race: ["Elfes", "Aigles"], clan: ["Les Sylvains"] }));
+    const texte = describeComposedCap(brume({ race: ["Elfes", "Aigles"], faction: ["Les Sylvains"] }));
     // Les deux races restent alternatives…
     expect(texte).toContain("/");
-    // …et le clan s'ajoute, il ne s'additionne pas à la liste des alternatives.
+    // …et la faction s'ajoute, il ne s'additionne pas à la liste des alternatives.
     expect(texte).toContain(" + ");
     expect(texte).not.toContain("Aigles/Les Sylvains");
   });

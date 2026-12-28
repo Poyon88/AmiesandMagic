@@ -4,7 +4,7 @@ import { FORGE_TO_GAME_KEYWORD } from "@/lib/card-forge/keyword-instances";
 
 const id = (label: string) => FORGE_TO_GAME_KEYWORD[label];
 const unite = (over: Record<string, unknown>) => ({
-  card_type: "creature", alliance: "Nains", race: "Nains", clan: null, rarity: "Commune", keywords: [] as string[], ...over,
+  card_type: "creature", alliance: "Nains", race: "Nains", faction: null, rarity: "Commune", keywords: [] as string[], ...over,
 });
 
 describe("auditCoherence", () => {
@@ -15,7 +15,7 @@ describe("auditCoherence", () => {
   });
 
   it("Gargouille sans Vol : rouge (manquant)", () => {
-    const a = auditCoherence(unite({ alliance: "Morts-Vivants", race: "Gargouilles", clan: "La Cour Écarlate", keywords: [id("Armure")] }))!;
+    const a = auditCoherence(unite({ alliance: "Morts-Vivants", race: "Gargouilles", faction: "La Cour Écarlate", keywords: [id("Armure")] }))!;
     expect(a.niveau).toBe("rouge");
     expect(a.manquants).toEqual(["Vol"]);
   });

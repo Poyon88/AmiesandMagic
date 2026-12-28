@@ -1,17 +1,17 @@
-// COMPLÉTER UN CLAN — le brief de création assistée calculé depuis les cartes
-// EXISTANTES du clan, sans passer par le chat. Fonctions PURES.
+// COMPLÉTER UN FACTION — le brief de création assistée calculé depuis les cartes
+// EXISTANTES de la faction, sans passer par le chat. Fonctions PURES.
 //
 // Règles de l'auteur (2026-12-24) :
 //   - cases à combler : Communes du Set de Base, par type et par coût, jusqu'à
-//     la cible du clan (50 Unités, 30 Actions) ; un brouillon occupe sa case ;
-//   - capacités : la moitié reprend celles du clan, dans ses proportions ;
-//     l'autre moitié est tirée par le générateur (profil clan > race > alliance) ;
-//   - effets composés : même part des cartes que dans le clan, ses contenus ;
-//   - races, déclencheurs, coûts additionnels : proportions du clan ;
+//     la cible de la faction (50 Unités, 30 Actions) ; un brouillon occupe sa case ;
+//   - capacités : la moitié reprend celles de la faction, dans ses proportions ;
+//     l'autre moitié est tirée par le générateur (profil faction > race > alliance) ;
+//   - effets composés : même part des cartes que dans la faction, ses contenus ;
+//   - races, déclencheurs, coûts additionnels : proportions de la faction ;
 //   - genre : 70 % masculin / 30 % féminin, sauf race jouée au féminin dans le
-//     clan (≥ 90 % de femmes) ; la part « neutre » d'une race est conservée ;
-//   - clan trop peu doté (moins de 30 cartes à capacités) : pas de modèle de
-//     capacités, le profil de clan de la forge décide seul.
+//     faction (≥ 90 % de femmes) ; la part « neutre » d'une race est conservée ;
+//   - faction trop peu doté (moins de 30 cartes à capacités) : pas de modèle de
+//     capacités, le profil de faction de la forge décide seul.
 //
 // REMPLIR LES BROUILLONS VIDES (`briefDeRemplissage`) : mêmes règles de
 // capacités, mais une carte du lot par brouillon existant — type, coût et race
@@ -21,19 +21,19 @@ import { capaciteCompatible, labelUnite } from "./brief-generator";
 import { RECETTES } from "./composed-generator";
 import { BRIEF_COSTS, emptyBrief, signatureMecanique, type BriefCost, type BriefModele, type BriefTrigger, type BriefType, type CardBrief } from "./brief";
 
-/** Communes visées par clan et par coût (1 → 10), set de base. */
+/** Communes visées par faction et par coût (1 → 10), set de base. */
 export const CIBLE_COMMUNES: Record<BriefType, readonly number[]> = {
   "Unité": [7, 8, 8, 6, 5, 4, 4, 3, 3, 2],
   "Action": [4, 4, 4, 3, 3, 3, 3, 2, 2, 2],
 };
-/** Part des capacités nommées reprises du clan. */
+/** Part des capacités nommées reprises de la faction. */
 export const PART_EXISTANT = 50;
-/** En deçà, les proportions du clan ne veulent rien dire : profil de la forge. */
+/** En deçà, les proportions de la faction ne veulent rien dire : profil de la forge. */
 export const SEUIL_CARTES_DOTEES = 30;
 const SEUIL_PAR_TYPE = 8;
 export const GENRE_PAR_DEFAUT = { M: 70, F: 30 };
 
-export interface CarteDuClan {
+export interface CarteDuFaction {
   id?: number;
   card_type: string;
   mana_cost: number;
@@ -53,16 +53,16 @@ const DECLENCHEUR: Record<string, BriefTrigger> = {
   on_play: "entry", on_death: "death", on_activation: "tap", on_return: "return", on_attack: "attack",
   on_end_of_turn: "end_of_turn", on_start_of_turn: "start_of_turn", on_draw: "draw", on_low_hp: "low_hp", on_wound: "wound",
 };
-const CHAMP_COUT: Record<BriefCost, keyof CarteDuClan> = {
+const CHAMP_COUT: Record<BriefCost, keyof CarteDuFaction> = {
   life: "life_cost", discard: "discard_cost", sacrifice: "sacrifice_cost", exile: "exile_cost", topdeck: "topdeck_cost",
 };
 const CONTENUS_TIRABLES = new Set<string>(RECETTES.map((r) => r.content));
-const vivante = (c: CarteDuClan) => c.status === "draft" || c.status === "playable";
-const dotee = (c: CarteDuClan) => (c.capabilities?.length ?? 0) > 0;
+const vivante = (c: CarteDuFaction) => c.status === "draft" || c.status === "playable";
+const dotee = (c: CarteDuFaction) => (c.capabilities?.length ?? 0) > 0;
 const plus = (o: Record<string, number>, k: string, n = 1) => { o[k] = (o[k] ?? 0) + n; };
 
 /** Cases encore vides, par coût (clé « 1 » … « 10 »), pour un type. */
-export function casesManquantes(cartes: readonly CarteDuClan[], type: BriefType): Record<string, number> {
+export function casesManquantes(cartes: readonly CarteDuFaction[], type: BriefType): Record<string, number> {
   const out: Record<string, number> = {};
   CIBLE_COMMUNES[type].forEach((cible, i) => {
     const mana = i + 1;
@@ -75,17 +75,17 @@ export function casesManquantes(cartes: readonly CarteDuClan[], type: BriefType)
 export interface ResumeComplement {
   type: BriefType;
   aCreer: number;
-  /** Cartes à capacités du clan, tous types / de ce type. */
+  /** Cartes à capacités de la faction, tous types / de ce type. */
   dotees: number;
   doteesDuType: number;
-  /** false = clan trop peu doté : le profil de la forge décide des capacités. */
+  /** false = faction trop peu doté : le profil de la forge décide des capacités. */
   modeleCapacites: boolean;
-  /** Capacités du clan que le générateur ne sait pas poser (jeton, carte liée…). */
+  /** Capacités de la faction que le générateur ne sait pas poser (jeton, carte liée…). */
   nonGenerables: string[];
 }
 
-/** Ce que le clan joue déjà pour un type : proportions à reprendre et signatures à éviter. */
-function modeleDuClan(cartes: readonly CarteDuClan[], type: BriefType) {
+/** Ce que la faction joue déjà pour un type : proportions à reprendre et signatures à éviter. */
+function modeleDuFaction(cartes: readonly CarteDuFaction[], type: BriefType) {
   const vivantes = cartes.filter(vivante);
   const duType = vivantes.filter((c) => TYPE_DE[c.card_type] === type);
   const doteesDuType = duType.filter(dotee);
@@ -93,8 +93,8 @@ function modeleDuClan(cartes: readonly CarteDuClan[], type: BriefType) {
   const modeleCapacites = dotees >= SEUIL_CARTES_DOTEES && doteesDuType.length >= SEUIL_PAR_TYPE;
   const modele: BriefModele = {};
 
-  // Races et genre : toutes les Unités du clan comptent, dotées ou non. Une
-  // Action prend la race d'une unité du clan, dans les mêmes proportions.
+  // Races et genre : toutes les Unités de la faction comptent, dotées ou non. Une
+  // Action prend la race d'une unité de la faction, dans les mêmes proportions.
   const unites = vivantes.filter((c) => TYPE_DE[c.card_type] === "Unité");
   {
     const races: Record<string, Record<string, number>> = {};
@@ -115,7 +115,7 @@ function modeleDuClan(cartes: readonly CarteDuClan[], type: BriefType) {
     if (Object.keys(races).length) { modele.races = races; if (type === "Unité") modele.genres = genres; }
   }
 
-  // Anti-doublon : ce que le clan joue déjà, à chaque coût.
+  // Anti-doublon : ce que la faction joue déjà, à chaque coût.
   modele.signatures = [...new Set(duType.filter(dotee).map((c) => {
     const caps = c.capabilities ?? [];
     return signatureMecanique(type, c.mana_cost,
@@ -170,20 +170,20 @@ function modeleDuClan(cartes: readonly CarteDuClan[], type: BriefType) {
 
 /** Brief qui comble les cases manquantes d'un type, ou null s'il n'en manque pas. */
 export function briefDeComplement(
-  p: { alliance: string; clan: string; setId: number; type: BriefType; cartes: readonly CarteDuClan[] },
+  p: { alliance: string; faction: string; setId: number; type: BriefType; cartes: readonly CarteDuFaction[] },
 ): { brief: CardBrief; resume: ResumeComplement } | null {
   const { cartes, type } = p;
   const manaCurve = casesManquantes(cartes, type);
   const aCreer = Object.values(manaCurve).reduce((s, v) => s + v, 0);
   if (!aCreer) return null;
-  const { modele, abilities, ...compte } = modeleDuClan(cartes, type);
+  const { modele, abilities, ...compte } = modeleDuFaction(cartes, type);
 
   const brief: CardBrief = {
     ...emptyBrief(),
-    title: `Compléter ${p.clan} — ${type === "Unité" ? "Unités" : "Actions"}`,
+    title: `Compléter ${p.faction} — ${type === "Unité" ? "Unités" : "Actions"}`,
     count: aCreer,
     alliance: p.alliance,
-    clans: [p.clan],
+    factions: [p.faction],
     races: Object.keys(modele.races ?? {}),
     types: { [type]: 1 },
     rarities: { Commune: 1 },
@@ -197,30 +197,30 @@ export function briefDeComplement(
 }
 
 /** Brouillon VIDE : en Brouillon, sans aucune capacité, Commune d'un coût de 1 à 10. */
-export const estBrouillonVide = (c: CarteDuClan) =>
+export const estBrouillonVide = (c: CarteDuFaction) =>
   c.status === "draft" && !dotee(c) && c.rarity === "Commune" && !!TYPE_DE[c.card_type] && c.mana_cost >= 1 && c.mana_cost <= 10;
 
 /** Brief qui donne des capacités aux brouillons vides d'un type : la carte i
  *  du lot est le brouillon `vides[i]`. Null s'il n'y en a aucun. */
 export function briefDeRemplissage(
-  p: { alliance: string; clan: string; type: BriefType; cartes: readonly CarteDuClan[] },
-): { brief: CardBrief; resume: ResumeComplement; vides: CarteDuClan[] } | null {
+  p: { alliance: string; faction: string; type: BriefType; cartes: readonly CarteDuFaction[] },
+): { brief: CardBrief; resume: ResumeComplement; vides: CarteDuFaction[] } | null {
   const { cartes, type } = p;
   const vides = cartes.filter((c) => estBrouillonVide(c) && TYPE_DE[c.card_type] === type)
     .sort((a, b) => a.mana_cost - b.mana_cost || (a.id ?? 0) - (b.id ?? 0));
   if (!vides.length) return null;
-  const { modele, abilities, ...compte } = modeleDuClan(cartes, type);
-  // Race et genre sont ceux des brouillons : les proportions du clan n'y jouent pas.
+  const { modele, abilities, ...compte } = modeleDuFaction(cartes, type);
+  // Race et genre sont ceux des brouillons : les proportions de la faction n'y jouent pas.
   delete modele.races; delete modele.genres;
   modele.emplacements = vides.map((c) => ({ type, mana: c.mana_cost, race: c.race }));
   const manaCurve: Record<string, number> = {};
   for (const c of vides) plus(manaCurve, String(c.mana_cost));
   const brief: CardBrief = {
     ...emptyBrief(),
-    title: `Remplir ${p.clan} — ${type === "Unité" ? "Unités" : "Actions"}`,
+    title: `Remplir ${p.faction} — ${type === "Unité" ? "Unités" : "Actions"}`,
     count: vides.length,
     alliance: p.alliance,
-    clans: [p.clan],
+    factions: [p.faction],
     types: { [type]: 1 },
     rarities: { Commune: 1 },
     manaCurve,

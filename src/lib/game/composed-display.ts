@@ -11,7 +11,7 @@ import { designatedCardIds, groupDesignatedIds, tuteurCardIds } from "./tuteur";
 import { xNumeral, keywordModeColor, KEYWORD_LABELS, KEYWORD_SYMBOLS, applyKeywordValueToLabel } from "./keyword-labels";
 import type { Capability, CapabilityTrigger, ComposedEffect, Keyword, KeywordMode, TargetSpec, TokenTemplate } from "./types";
 import { LOW_HP_TRIGGER_THRESHOLD } from "./constants";
-import { getClanName, getAllianceDisplayName, getRaceName } from "@/lib/card-engine/constants";
+import { getFactionName, getAllianceDisplayName, getRaceName } from "@/lib/card-engine/constants";
 import { getRaceCountForm } from "@/lib/card-engine/race-forms";
 import { triggerBadge, type TriggerBadge } from "./keyword-display";
 import { singulierHelp, singulierLabel } from "./desc-markers";
@@ -300,7 +300,7 @@ export const COMPOSED_FR: Record<string, string> = {
   "content.dechainement_one_any": "joue une action aléatoire",
   "pool.race": " de race {v}",
   "pool.alliance": " de l'alliance {v}",
-  "pool.clan": " de la faction {v}",
+  "pool.faction": " de la faction {v}",
   "pool.keyword": " avec la capacité {v}",
   "pool.type_creature": " de type unité",
   "pool.type_spell": " de type action",
@@ -584,7 +584,7 @@ export function composedIcon(cap: Capability): { symbol: string; keyword: string
     // en jeu — à ceci près que la cible se déclare au lieu d'être héritée.
     // Sans cette entrée, la carte tombait sur le repli « ✦ » générique, qui ne
     // dit rien de ce que l'effet fait.
-    case "appel": return { symbol: KEYWORD_SYMBOLS.appel_du_clan, keyword: "appel_du_clan" };
+    case "appel": return { symbol: KEYWORD_SYMBOLS.appel_de_la_faction, keyword: "appel_de_la_faction" };
     default: return { symbol: "✦", keyword: "" };
   }
 }
@@ -745,7 +745,7 @@ function describeGrantTrigger(eff: ComposedEffect, t?: SafeT): string {
  *  Tous les libellés passent par leur helper d'affichage. Pour la ALLIANCE c'est
  *  indispensable et non cosmétique : son id reste stable en code et en base
  *  (« Elfes ») mais n'est pas ce que le joueur lit (« L'Alliance Céleste »).
- *  Race et clan ont un id identique à leur libellé FR — rien ne bouge en
+ *  Race et faction ont un id identique à leur libellé FR — rien ne bouge en
  *  français, les autres langues cessent de recevoir la valeur brute. */
 /** Nom d'une capacité sans son amplitude (« Invention », pas « Invention +X/+Y »),
  *  traduit. Accepte l'id du registre comme son alias moteur. */
@@ -767,12 +767,12 @@ function describePoolFilter(eff: ComposedEffect, t?: SafeT): string {
   // (« L'Alliance Céleste »). La carte annonçait donc « de l'alliance Elfes »
   // juste au-dessus de son propre bandeau « L'Alliance Céleste ».
   //
-  // Race et clan y passent aussi : leur id EST leur libellé en français, donc
+  // Race et faction y passent aussi : leur id EST leur libellé en français, donc
   // rien ne change en FR, mais les sept autres langues cessent de recevoir la
-  // valeur brute là où un `vocab.races.*` / `vocab.clans.*` existe.
+  // valeur brute là où un `vocab.races.*` / `vocab.factions.*` existe.
   if (p.race) parts.push(frag(t, "pool.race", { v: getRaceName(p.race, t) }));
   if (p.alliance) parts.push(frag(t, "pool.alliance", { v: getAllianceDisplayName(p.alliance, t) }));
-  if (p.clan) parts.push(frag(t, "pool.clan", { v: getClanName(p.clan, t) }));
+  if (p.faction) parts.push(frag(t, "pool.faction", { v: getFactionName(p.faction, t) }));
   if (p.cardType) parts.push(frag(t, `pool.type_${p.cardType}`));
   if (p.minCost) parts.push(frag(t, "pool.min_cost", { n: p.minCost }));
   if (p.keywordId) parts.push(frag(t, "pool.keyword", { v: libelleMotCle(p.keywordId, t) }));
@@ -1077,7 +1077,7 @@ const DIRECT_OBJECT_CONTENT = new Set(["destroy", "domination", "bounce", "paral
  *  Le « + » évite d'ajouter une conjonction à traduire dans les huit locales,
  *  et se lit de la même façon partout. */
 function membershipLabel(
-  memb: { alliance?: string[]; race?: string[]; clan?: string[] } | undefined,
+  memb: { alliance?: string[]; race?: string[]; faction?: string[] } | undefined,
   tr: SafeT | undefined,
 ): string {
   if (!memb) return "";
@@ -1085,7 +1085,7 @@ function membershipLabel(
   // filtre de pool.
   const categories = [
     (memb.race ?? []).map((v) => getRaceName(v, tr)),
-    (memb.clan ?? []).map((v) => getClanName(v, tr)),
+    (memb.faction ?? []).map((v) => getFactionName(v, tr)),
     (memb.alliance ?? []).map((v) => getAllianceDisplayName(v, tr)),
   ];
   return categories.filter((c) => c.length > 0).map((c) => c.join("/")).join(" + ");
@@ -1099,7 +1099,7 @@ function appartenance(t: TargetSpec | undefined, tr?: SafeT): string {
   return [m && ` (${m})`, motCleLabel(t, tr) && ` ${motCleLabel(t, tr)}`].join("");
 }
 
-/** Appartenance de la cible (race, clan, alliance), affichée entre parenthèses. */
+/** Appartenance de la cible (race, faction, alliance), affichée entre parenthèses. */
 function filtreLabel(t: TargetSpec | undefined, tr?: SafeT): string {
   return membershipLabel(t?.membership, tr);
 }
@@ -1112,11 +1112,11 @@ function motCleLabel(t: TargetSpec | undefined, tr?: SafeT): string {
 
 /** « une Machine » / « toutes les Machines » / « jusqu'à 2 Machines » quand
  *  le filtre se réduit à UNE race et que la langue en a la forme ; sinon null
- *  (→ « une créature (Machines) »). Plusieurs races, un clan ou une alliance en
+ *  (→ « une créature (Machines) »). Plusieurs races, une faction ou une alliance en
  *  plus ne se disent pas en un nom : la parenthèse reste. */
 function nomCompteDeRace(t: TargetSpec | undefined, tr?: SafeT): string | null {
   const m = t?.membership;
-  if (m?.race?.length !== 1 || m.clan?.length || m.alliance?.length || t?.keywordId) return null;
+  if (m?.race?.length !== 1 || m.faction?.length || m.alliance?.length || t?.keywordId) return null;
   const n = t!.count;
   const form = n === "all" ? "all" : typeof n === "number" && n > 1 ? "upto" : "one";
   return getRaceCountForm(m.race[0], form, tr)?.replace(/\{n\}/g, String(n)) ?? null;

@@ -1,4 +1,4 @@
-// Les COÛTS ADDITIONNELS habituels d'un clan.
+// Les COÛTS ADDITIONNELS habituels d'une faction.
 //
 // Une carte peut demander autre chose que du mana : des points de vie, une
 // défausse, le sacrifice d'une créature, l'exil de cartes du deck, le repli de
@@ -9,7 +9,7 @@
 //
 // D'où un SEUIL : en dessous, la page n'a rien à dire et la section n'apparaît
 // pas. Mieux vaut un blanc qu'une rubrique qui fait passer une carte isolée
-// pour une identité de clan.
+// pour une identité de faction.
 //
 // Module pur : il reçoit des cartes, il rend un constat.
 
@@ -35,7 +35,7 @@ export interface CarteAvecCouts {
   retreat_cost?: number | null;
 }
 
-/** En dessous, ce n'est pas une habitude de clan mais une carte qui dépasse. */
+/** En dessous, ce n'est pas une habitude de faction mais une carte qui dépasse. */
 export const SEUIL_COUT_ADDITIONNEL = 5;
 
 /** Ordre d'affichage : du plus fréquent au moins fréquent, puis alphabétique

@@ -1,5 +1,5 @@
 // Mesure une VARIANTE de poids du bot heuristique contre le bot de référence,
-// sur des decks mono-clan tirés au hasard. Chaque tirage de decks est joué
+// sur des decks mono-faction tirés au hasard. Chaque tirage de decks est joué
 // deux fois, sièges échangés, pour que ni le deck ni le premier joueur ne
 // faussent le résultat.
 // Usage : npx vite-node --config vitest.config.ts scripts/sim/run-variantes.ts <catalogue.json> [paires] [json de poids] [graine] [json de poids de la référence]

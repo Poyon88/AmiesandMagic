@@ -201,7 +201,7 @@ function deriveSpellCapabilities(card: Card): Capability[] {
       abilityId: sk.id,
       params: pruneParams({ x: sk.amount, attack: sk.attack, health: sk.health, randomX: sk.randomX, randomY: sk.randomY, minX: sk.minX }),
       race: sk.race,
-      clan: sk.clan,
+      faction: sk.faction,
       // invocations_multiples : liste des coûts + restriction de pool, portées
       // par l'instance de sort.
       costs: sk.costs,
@@ -274,7 +274,7 @@ function deriveCreatureCapabilities(card: Card): Capability[] {
     const params: Capability["params"] = pruneParams({ x, randomX: inst.randomX, randomY: inst.randomY, minX: inst.minX });
 
     let race = inst.race;
-    const clan = inst.clan;
+    const faction = inst.faction;
     let tokenId: number | null | undefined;
     let tokens = undefined as Capability["tokens"];
 
@@ -297,7 +297,7 @@ function deriveCreatureCapabilities(card: Card): Capability[] {
       abilityId: id,
       params,
       race,
-      clan,
+      faction,
       // invocations_multiples : la liste des coûts et la restriction de pool
       // voyagent avec la capacité (elles vivent dans keyword_instances /
       // spell_keywords, pas dans une colonne dédiée).

@@ -1298,7 +1298,7 @@ export const PRECISIONS: Precision[] = [
       "L'emblème est permanent, sauf si l'action indique un nombre de tours : il disparaît alors après ce nombre de fins de vos tours, et les bonus déjà reçus restent acquis.",
       "Deux actions identiques s'empilent sur le même emblème ; leurs bonus s'ajoutent entre eux et à ceux des unités qui portent Fierté de la faction.",
     ],
-    sources: ["game/fierte-du-clan-x.test.ts"],
+    sources: ["game/fierte-du-faction-x.test.ts"],
   },
   {
     type: "capacite",

@@ -83,7 +83,7 @@ export interface CarteComposable { type: "Unité" | "Action"; mana: number }
  *  ce contenu n'est pas tiré. */
 export function tirerCompose(
   c: CarteComposable, rng: Rng, donnables: readonly string[] = [],
-  /** Poids imposés (modèle d'un clan) : contenus et déclencheurs. Un contenu
+  /** Poids imposés (modèle d'une faction) : contenus et déclencheurs. Un contenu
    *  ou un déclencheur absent du modèle n'est pas tiré ; si rien du modèle
    *  n'est tirable pour cette carte, on retombe sur les poids par défaut. */
   modele?: { contenus?: Record<string, number>; declencheurs?: Record<string, number> },

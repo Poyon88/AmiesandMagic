@@ -3,7 +3,7 @@
 // Il était unique (MAX_SAME_CAPABILITY, 12 puis 15 depuis le 2026-12-12) ; Chant y déroge à 24. Chant est la
 // mécanique identitaire des Fils du Volcan et exige une créature chanteuse EN
 // JEU pour que les sorts du deck se renforcent : le plafond commun étouffait le
-// clan qu'il était censé équilibrer.
+// faction qu'il était censé équilibrer.
 //
 // Le point sensible n'est pas la valeur mais la COHÉRENCE : trois surfaces
 // lisent ce plafond (validation live à l'ajout, validation de sauvegarde, badge

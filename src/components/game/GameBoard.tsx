@@ -475,18 +475,18 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
   }, [gameState, targetingMode, overlayPeeked, localPlayerId, isChoiceMine, choiceAnchor]);
 
   // DÉCOUVERTE (variante un tour sur deux) : même modale « 1 parmi 3 » que la
-  // Sélection, avec son propre titre et la carte d'un AUTRE clan signalée.
+  // Sélection, avec son propre titre et la carte d'un AUTRE faction signalée.
   const decouverteOverlay = useMemo(() => {
     const tete = gameState?.pendingTriggers?.[0];
     if (tete?.selectionType !== "decouverte") return {};
     const identite = gameState!.players.find(p => p.id === tete.controllerId)?.identite;
-    const clan = identite?.clan;
+    const faction = identite?.faction;
     const badges: Record<number, string> = {};
     for (const c of selectionCards) {
       // Variante 2 : la 3e carte vient d'une AUTRE ALLIANCE — badge propre, qui
-      // prime sur « Autre clan » (une carte d'ailleurs a forcément un autre clan).
+      // prime sur « Autre faction » (une carte d'ailleurs a forcément une autre faction).
       if (identite && c.alliance && c.alliance !== identite.alliance) badges[c.id] = t("discovery_other_alliance");
-      else if (clan && c.clan && c.clan !== clan) badges[c.id] = t("discovery_other_clan");
+      else if (faction && c.faction && c.faction !== faction) badges[c.id] = t("discovery_other_faction");
     }
     return { title: t("discovery_title"), subtitle: t("discovery_subtitle"), badges };
   }, [gameState, selectionCards, t]);
@@ -1692,8 +1692,8 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
         <AmbianceLayer
           largeur={boardWidth}
           hauteur={designH}
-          haut={genreAmbiance(oppHeroDef?.alliance, oppHeroDef?.clan)}
-          bas={genreAmbiance(myHeroDef?.alliance, myHeroDef?.clan)}
+          haut={genreAmbiance(oppHeroDef?.alliance, oppHeroDef?.faction)}
+          bas={genreAmbiance(myHeroDef?.alliance, myHeroDef?.faction)}
         />
 
         {/* Subtle overlay for readability — kept light (/5) so it doesn't fight

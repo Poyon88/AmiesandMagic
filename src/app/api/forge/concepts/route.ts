@@ -16,7 +16,7 @@ import {
 // ce qui lui permet de varier, là où dix appels isolés retombaient tous sur le
 // même nain en armure.
 //
-// Entrée : { brief, cards: [{ type, rarity, mana, race, clan, gender, mechanics[] }],
+// Entrée : { brief, cards: [{ type, rarity, mana, race, faction, gender, mechanics[] }],
 //            consigne?, index?, concepts?, lexique? }
 //   - sans `index` : tout le lot → { lexique, concepts }
 //   - avec `index` : régénère cette carte seule, les autres concepts en
@@ -24,7 +24,7 @@ import {
 
 interface Capa { id: string; label: string; desc?: string }
 interface CartePlan {
-  type: string; rarity: string; mana: number; race: string | null; clan: string | null; gender: string; mechanics: string[];
+  type: string; rarity: string; mana: number; race: string | null; faction: string | null; gender: string; mechanics: string[];
   /** Capacités qu'un échange peut retirer, et remplaçantes permises (cf. `candidatsEchange`). */
   echangeables: Capa[]; candidats: Capa[];
 }
@@ -45,7 +45,7 @@ function lireCartes(v: unknown): CartePlan[] {
       rarity: String(r.rarity ?? 'Commune'),
       mana: Number(r.mana) || 0,
       race: typeof r.race === 'string' ? r.race : null,
-      clan: typeof r.clan === 'string' ? r.clan : null,
+      faction: typeof r.faction === 'string' ? r.faction : null,
       gender: typeof r.gender === 'string' ? r.gender : 'neutre',
       mechanics: (Array.isArray(r.mechanics) ? r.mechanics : []).filter((m): m is string => typeof m === 'string').slice(0, 8),
       echangeables: r.type === 'Action' ? [] : lireCapas(r.echangeables, 6),
@@ -56,11 +56,11 @@ function lireCartes(v: unknown): CartePlan[] {
 
 /** Moment, tenue et échelle TIRÉS pour chaque carte (cf. `repartir`,
  *  `repartirEchelles`) : laissés au choix de Claude, ils retombaient sur la
- *  lumière signature du clan et sur un personnage en gros plan. */
+ *  lumière signature de la faction et sur un personnage en gros plan. */
 interface Axes { moment: string; tenue: string; echelle: Echelle }
 
 const ligneCarte = (c: CartePlan, i: number, axes?: Axes) =>
-  `${i + 1}. ${c.type} ${c.rarity}, ${c.mana} mana, ${c.race ?? 'sans race'}${c.clan ? ` / ${c.clan}` : ''}${c.type === 'Unité' ? `, genre ${c.gender}` : ''} — ${c.mechanics.join(' | ') || 'sans capacité'}${axes ? ` — ÉCHELLE : ${ECHELLE_LABELS[axes.echelle]} — MOMENT : ${axes.moment} — TENUE : ${axes.tenue}` : ''}${
+  `${i + 1}. ${c.type} ${c.rarity}, ${c.mana} mana, ${c.race ?? 'sans race'}${c.faction ? ` / ${c.faction}` : ''}${c.type === 'Unité' ? `, genre ${c.gender}` : ''} — ${c.mechanics.join(' | ') || 'sans capacité'}${axes ? ` — ÉCHELLE : ${ECHELLE_LABELS[axes.echelle]} — MOMENT : ${axes.moment} — TENUE : ${axes.tenue}` : ''}${
   cavalierVolant(c) ? ' — VOL : race sans ailes, elle CHEVAUCHE une monture volante (griffon, pégase, aigle géant, wyverne…)' : ''}${
   c.echangeables.length && c.candidats.length
     ? `\n   ÉCHANGEABLES : ${c.echangeables.map((k) => `${k.label} [${k.id}]`).join(', ')} — CANDIDATES : ${c.candidats.map((k) => `${k.label} [${k.id}]${k.desc ? ` (${k.desc})` : ''}`).join(' ; ')}`
@@ -142,15 +142,15 @@ export async function POST(request: Request) {
   const index = Number.isInteger(body?.index) ? Number(body.index) : null;
 
   const races = [...new Set(cartes.map((c) => c.race).filter((r): r is string => !!r))];
-  const clans = [...new Set(cartes.map((c) => c.clan).filter((c): c is string => !!c))];
+  const factions = [...new Set(cartes.map((c) => c.faction).filter((c): c is string => !!c))];
 
-  // Chartes des clans du lot (répertoire) et apparence des races.
-  const chartes = (await Promise.all(clans.map((clan) => loadStyleGuide(auth.supabase, { clan }))))
+  // Chartes des factions du lot (répertoire) et apparence des races.
+  const chartes = (await Promise.all(factions.map((faction) => loadStyleGuide(auth.supabase, { faction }))))
     .map((sg) => formatStyleGuideForPrompt(sg, { mode: 'repertoire' }))
     .filter(Boolean)
     .join('\n\n');
   const apparences = races.map((r) => `- ${r} : ${RACE_VISUALS[r] ?? r}${RACE_TYPICAL_GEAR[r] ? ` (équipement habituel, facultatif : ${RACE_TYPICAL_GEAR[r]})` : ''}`).join('\n');
-  const catalogue = resumeCatalogue(await chargerCatalogue(auth.supabase, races, clans).catch(() => []));
+  const catalogue = resumeCatalogue(await chargerCatalogue(auth.supabase, races, factions).catch(() => []));
 
   const system = `Tu es le directeur artistique et narratif d'« Armies of Legends », un CCG médiéval-fantastique. On te confie un LOT de cartes déjà conçues mécaniquement (type, rareté, coût, capacités) ; tu inventes pour chacune un CONCEPT : qui elle représente, dans quelle scène, sous quel nom et avec quelle voix. Un autre appel rédigera ensuite chaque carte à partir de ton concept.
 

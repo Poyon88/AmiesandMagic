@@ -11,7 +11,7 @@ import { positionValide } from "@/lib/game/position";
 import PlancherAleatoireInput from "@/components/card-forge/PlancherAleatoireInput";
 import BoutonCoutLibre from "@/components/card-forge/BoutonCoutLibre";
 import TokenCascadePicker from "@/components/admin/TokenCascadePicker";
-import RaceClanPicker from "@/components/admin/RaceClanPicker";
+import RaceFactionPicker from "@/components/admin/RaceFactionPicker";
 import { composedDisplayOrder, positionAfterExisting, spellKeywordDisplayOrder, POWER_ORDER_LAST } from "@/lib/game/composed-position";
 import { movePowerUnified, unifiedPowerList } from "@/lib/card-forge/power-order";
 import KeywordIcon from "@/components/shared/KeywordIcon";
@@ -59,7 +59,7 @@ const COMPOSED_CONTENTS: { v: ComposedEffectContent; l: string; target: "none" |
   // pool ci-dessous (POOL_CONTENTS).
   { v: "appel", l: "Appel depuis le deck", target: "none" },
   // Appel Suprême filtrable : la carte la plus chère du deck qui satisfait le
-  // pool (race / alliance / clan / mot-clé) et le plafond X (0 = sans) → main.
+  // pool (race / alliance / faction / mot-clé) et le plafond X (0 = sans) → main.
   { v: "appel_supreme", l: "Appel Suprême (deck → main, la plus chère, filtres)", target: "none" },
   { v: "draw_cards", l: "Piocher", target: "none" },
   { v: "discard", l: "Défausser (Pillage)", target: "none" },
@@ -110,7 +110,7 @@ const COMPOSED_CONTENTS: { v: ComposedEffectContent; l: string; target: "none" |
   { v: "forge", l: "Forge (1 objet mélangé dans le deck)", target: "none" },
 ];
 
-/** Contenus paramétrés par un filtre de pool (race / alliance / clan / mot-clé).
+/** Contenus paramétrés par un filtre de pool (race / alliance / faction / mot-clé).
  *  Pour eux, X est un PLAFOND DE COÛT des cartes révélées (comme exhumation),
  *  pas une amplitude. */
 const POOL_CONTENTS = new Set<ComposedEffectContent>(["draw_cards", "invocation", "selection", "selection_magique", "renfort_royal", "appel", "appel_supreme", "faveur", "tresor", "forge", "enterrement", "discard"]);
@@ -1117,10 +1117,10 @@ export default function ComposedEffectsEditor({
               {POOL_CONTENTS.has(eff.content) && !(eff.content === "invocation" && designatedCardIds(eff).length > 0) && (
                 <>
                   <span style={labelStyle}>{tr('label_pool_membership')}</span>
-                  <RaceClanPicker
+                  <RaceFactionPicker
                     race={eff.pool?.race ?? ""}
-                    clan={eff.pool?.clan ?? ""}
-                    onChange={(r, c) => patchPool(idx, { race: r || undefined, clan: c || undefined })}
+                    faction={eff.pool?.faction ?? ""}
+                    onChange={(r, c) => patchPool(idx, { race: r || undefined, faction: c || undefined })}
                   />
 
                   <span style={labelStyle}>{tr('label_pool_alliance')}</span>
@@ -1296,10 +1296,10 @@ export default function ComposedEffectsEditor({
                       </>)}
 
                       <span style={labelStyle}>{tr('label_membership')}</span>
-                      <RaceClanPicker
+                      <RaceFactionPicker
                         race={t.membership?.race?.[0] ?? ""}
-                        clan={t.membership?.clan?.[0] ?? ""}
-                        onChange={(r, c) => patchTarget(idx, { membership: (r || c) ? { ...(r ? { race: [r] } : {}), ...(c ? { clan: [c] } : {}) } : undefined })}
+                        faction={t.membership?.faction?.[0] ?? ""}
+                        onChange={(r, c) => patchTarget(idx, { membership: (r || c) ? { ...(r ? { race: [r] } : {}), ...(c ? { faction: [c] } : {}) } : undefined })}
                       />
 
                       {/* Mot-clé porté, cumulatif avec l'appartenance et le coût. */}

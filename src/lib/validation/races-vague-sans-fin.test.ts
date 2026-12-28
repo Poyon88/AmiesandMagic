@@ -1,30 +1,30 @@
 // Les trois races d'eau ajoutées à « La Vague Sans Fin » (alliance `Élémentaires`,
 // affichée « Les Primordiaux ») le 2026-08-28 : Ondins, Sirènes, Léviathans.
 //
-// Ce lot prend l'arbitrage INVERSE des trois lots de la Nécropole : le clan
+// Ce lot prend l'arbitrage INVERSE des trois lots de la Nécropole : la faction
 // GARDE ses `statWeights`. La raison est structurelle et propre à cette alliance
 // — voir le describe dédié, qui la verrouille.
 import { describe, expect, it } from "vitest";
 import {
   ALLIANCES,
-  getAllClanNames,
-  getClanNamesForRace,
+  getAllFactionNames,
+  getFactionNamesForRace,
   getAllianceForRace,
-  getRacesForClan,
+  getRacesForFaction,
 } from "@/lib/card-engine/constants";
 import { generateCardStats } from "@/lib/card-engine/generator";
 import { RACE_FORMS_FR } from "@/lib/card-engine/race-forms";
-import { validateRace } from "./alliance-clan";
+import { validateRace } from "./alliance-faction";
 
 const NOUVELLES = ["Ondins", "Sirènes", "Léviathans"] as const;
-const TOUS_LES_CLANS = [
+const TOUS_LES_FACTIONS = [
   "La Colère des Flammes",
   "Le Socle du Monde",
   "La Vague Sans Fin",
   "Le Souffle des Cimes",
 ] as const;
 const def = () => ALLIANCES["Élémentaires"];
-const clan = () => def().clanProfiles?.["La Vague Sans Fin"] ?? {};
+const faction = () => def().factionProfiles?.["La Vague Sans Fin"] ?? {};
 const prof = (r: string) => def().raceProfiles?.[r] ?? {};
 
 describe("rattachement — le groupe transversal a dû être scindé", () => {
@@ -37,35 +37,35 @@ describe("rattachement — le groupe transversal a dû être scindé", () => {
 
   it("chacune n'ouvre QUE La Vague Sans Fin", () => {
     for (const r of NOUVELLES) {
-      expect(getClanNamesForRace("Élémentaires", r), r).toEqual(["La Vague Sans Fin"]);
+      expect(getFactionNamesForRace("Élémentaires", r), r).toEqual(["La Vague Sans Fin"]);
     }
   });
 
   it("la faction ne déclare plus AUCUN groupe transversal", () => {
     // C'est ce qui rend le rattachement effectif : un seul `appliesTo: "all"`
-    // résiduel rouvrirait les quatre clans aux trois races d'eau, en silence —
-    // `getRacesForClan` traitant "all" comme « toutes les races de l'alliance ».
-    expect((def().clans ?? []).filter((g) => g.appliesTo === "all")).toEqual([]);
+    // résiduel rouvrirait les quatre factions aux trois races d'eau, en silence —
+    // `getRacesForFaction` traitant "all" comme « toutes les races de l'alliance ».
+    expect((def().factions ?? []).filter((g) => g.appliesTo === "all")).toEqual([]);
   });
 
   it("« Élémentaire » conserve ses quatre clans", () => {
     // La contrepartie de la scission ne doit pas amputer la race historique.
-    expect(getClanNamesForRace("Élémentaires", "Élémentaire")).toEqual([...TOUS_LES_CLANS]);
+    expect(getFactionNamesForRace("Élémentaires", "Élémentaire")).toEqual([...TOUS_LES_FACTIONS]);
   });
 
   it("le feu, la terre et l'air ne reçoivent aucune race d'eau", () => {
-    // Formulé en « aucune FUITE d'eau » plutôt qu'en « ces clans n'ont qu'une
+    // Formulé en « aucune FUITE d'eau » plutôt qu'en « ces factions n'ont qu'une
     // race » : Le Socle du Monde a reçu ses propres races le même jour, et une
     // liste close aurait cassé à chaque ajout ailleurs dans l'alliance.
     for (const c of ["La Colère des Flammes", "Le Socle du Monde", "Le Souffle des Cimes"]) {
-      for (const r of NOUVELLES) expect(getRacesForClan(c), `${c} / ${r}`).not.toContain(r);
-      expect(getRacesForClan(c), c).toContain("Élémentaire");
+      for (const r of NOUVELLES) expect(getRacesForFaction(c), `${c} / ${r}`).not.toContain(r);
+      expect(getRacesForFaction(c), c).toContain("Élémentaire");
     }
-    expect(getRacesForClan("La Vague Sans Fin")).toEqual(["Élémentaire", ...NOUVELLES]);
+    expect(getRacesForFaction("La Vague Sans Fin")).toEqual(["Élémentaire", ...NOUVELLES]);
   });
 
   it("n'ouvre aucun clan supplémentaire à la faction", () => {
-    expect(getAllClanNames("Élémentaires")).toEqual([...TOUS_LES_CLANS]);
+    expect(getAllFactionNames("Élémentaires")).toEqual([...TOUS_LES_FACTIONS]);
   });
 
   it("passe la validation serveur, et seulement dans sa faction", () => {
@@ -89,14 +89,14 @@ describe("le clan GARDE ses stats — et il ne peut pas faire autrement", () => 
   });
 
   it("le clan, lui, garde bien les siens", () => {
-    expect(clan().statWeights).toEqual({ atk: 0.90, def: 1.10 });
+    expect(faction().statWeights).toEqual({ atk: 0.90, def: 1.10 });
   });
 
   it("« Élémentaire » n'a AUCUN profil de race, et ne doit jamais en avoir", () => {
-    // LA règle du lot : la race appartient aux QUATRE clans, donc son corps
-    // dépend du clan. Un `statWeights` posé ici vaudrait pour les quatre et
-    // donnerait le corps de l'EAU à un élémentaire sans clan (1.10/1.10
-    // aujourd'hui). C'est ce qui interdit à ce clan de céder.
+    // LA règle du lot : la race appartient aux QUATRE factions, donc son corps
+    // dépend de la faction. Un `statWeights` posé ici vaudrait pour les quatre et
+    // donnerait le corps de l'EAU à un élémentaire sans faction (1.10/1.10
+    // aujourd'hui). C'est ce qui interdit à cette faction de céder.
     expect(def().raceProfiles?.["Élémentaire"]).toBeUndefined();
   });
 
@@ -141,13 +141,13 @@ describe("tables de pouvoirs — c'est elles qui séparent les trois", () => {
   });
 
   it("aucune ne double un pouvoir du clan", () => {
-    // Le poids de clan gagne pouvoir par pouvoir : un doublon serait une ligne
+    // Le poids de faction gagne pouvoir par pouvoir : un doublon serait une ligne
     // morte. Régénération et Drain de vie, les évidences aquatiques, viennent
-    // toutes deux du clan.
-    const duClan = new Set(Object.keys(clan().likelyKeywords ?? {}));
-    expect(duClan.has("Régénération X")).toBe(true);
+    // toutes deux de la faction.
+    const duFaction = new Set(Object.keys(faction().likelyKeywords ?? {}));
+    expect(duFaction.has("Régénération X")).toBe(true);
     for (const r of NOUVELLES) {
-      expect(Object.keys(prof(r).likelyKeywords ?? {}).filter((k) => duClan.has(k)), r).toEqual([]);
+      expect(Object.keys(prof(r).likelyKeywords ?? {}).filter((k) => duFaction.has(k)), r).toEqual([]);
     }
   });
 

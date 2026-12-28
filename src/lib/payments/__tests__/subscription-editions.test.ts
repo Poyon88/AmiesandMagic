@@ -53,13 +53,13 @@ beforeEach(() => {
       { id: 4, rarity: "Rare", alliance: "Elfes", subscription_only: false },
     ],
     game_boards: [
-      { id: 10, rarity: "Peu Commune", alliance: "Elfes", clan: "Sylvains", subscription_only: false },
-      { id: 11, rarity: "Peu Commune", alliance: "Elfes", clan: null, subscription_only: false },
+      { id: 10, rarity: "Peu Commune", alliance: "Elfes", faction: "Sylvains", subscription_only: false },
+      { id: 11, rarity: "Peu Commune", alliance: "Elfes", faction: null, subscription_only: false },
     ],
     card_backs: [
-      { id: 20, rarity: "Peu Commune", alliance: "Elfes", clan: "Sylvains", subscription_only: false },
-      { id: 21, rarity: "Peu Commune", alliance: "Elfes", clan: null, subscription_only: false },
-      { id: 22, rarity: "Peu Commune", alliance: "Elfes", clan: "Les Hauts-Elfes", subscription_only: false },
+      { id: 20, rarity: "Peu Commune", alliance: "Elfes", faction: "Sylvains", subscription_only: false },
+      { id: 21, rarity: "Peu Commune", alliance: "Elfes", faction: null, subscription_only: false },
+      { id: 22, rarity: "Peu Commune", alliance: "Elfes", faction: "Les Hauts-Elfes", subscription_only: false },
     ],
     user_card_back_prints: [],
     hero_prints: [],
@@ -154,17 +154,17 @@ describe("clan du plateau du mois", () => {
   });
 
   it("refuse un plateau d'une autre faction que le héros déjà retenu, et l'inverse", async () => {
-    heros(1).clan = "Les Hauts-Elfes";
+    heros(1).faction = "Les Hauts-Elfes";
     expect(await affecterEdition(db, "hero_id", 1, "2027-01-01")).toBeNull();
     expect(await affecterEdition(db, "board_id", 10, "2027-01-01")).toMatch(/faction Les Hauts-Elfes/);
 
-    heros(2).clan = "Les Hauts-Elfes";
+    heros(2).faction = "Les Hauts-Elfes";
     expect(await affecterEdition(db, "board_id", 10, "2027-02-01")).toBeNull();
     expect(await affecterEdition(db, "hero_id", 2, "2027-02-01")).toMatch(/faction Sylvains/);
   });
 
   it("accepte un héros de la même faction, ou sans faction", async () => {
-    heros(1).clan = "Sylvains";
+    heros(1).faction = "Sylvains";
     expect(await affecterEdition(db, "board_id", 10, "2027-01-01")).toBeNull();
     expect(await affecterEdition(db, "hero_id", 1, "2027-01-01")).toBeNull();
     expect(await affecterEdition(db, "hero_id", 2, "2027-01-01")).toBeNull();

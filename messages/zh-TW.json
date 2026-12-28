@@ -335,9 +335,9 @@
         "label": "混血",
         "desc": "你場上的盟友每有一種不同的種族,便獲得 +1 攻擊力與 +1 生命值。"
       },
-      "fierte_du_clan": {
+      "fierte_de_la_faction": {
         "label": "陣營榮耀 X",
-        "desc": "此單位在場時,你召喚的{clan_de}單位進場時獲得 +X/+X。"
+        "desc": "此單位在場時,你召喚的{faction_de}單位進場時獲得 +X/+X。"
       },
       "solidarite": {
         "label": "團結 X",
@@ -359,10 +359,10 @@
         "label": "圖騰",
         "desc": "獲得你場上{race_pl}的能力。"
       },
-      "appel_du_clan": {
+      "appel_de_la_faction": {
         "label": "陣營召喚 X",
-        "desc": "免費將你牌組頂端第一個費用 ≤ X 的{clan_de}單位投入戰場。",
-        "desc_any": "免費將你牌組頂端第一個{clan_de}單位投入戰場。"
+        "desc": "免費將你牌組頂端第一個費用 ≤ X 的{faction_de}單位投入戰場。",
+        "desc_any": "免費將你牌組頂端第一個{faction_de}單位投入戰場。"
       },
       "appel_supreme": {
         "label": "至高召喚",
@@ -697,15 +697,15 @@
         "desc": "控制目標費用 ≤ X 的敵方單位。",
         "desc_any": "控制目標敵方單位。"
       },
-      "fierte_du_clan": {
+      "fierte_de_la_faction": {
         "label": "陣營榮耀 X",
-        "desc": "設置永久徽記:你召喚的{clan_de}單位入場時獲得 +X/+X。",
-        "desc_timed": "設置持續 {turns} 回合的徽記:你召喚的{clan_de}單位入場時獲得 +X/+X。"
+        "desc": "設置永久徽記:你召喚的{faction_de}單位入場時獲得 +X/+X。",
+        "desc_timed": "設置持續 {turns} 回合的徽記:你召喚的{faction_de}單位入場時獲得 +X/+X。"
       },
-      "appel_du_clan": {
+      "appel_de_la_faction": {
         "label": "陣營召喚 X",
-        "desc": "免費將你牌組中第一個費用 ≤ X 的{clan_de}單位放入戰場。",
-        "desc_any": "免費將你牌組中第一個{clan_de}單位放入戰場。"
+        "desc": "免費將你牌組中第一個費用 ≤ X 的{faction_de}單位放入戰場。",
+        "desc_any": "免費將你牌組中第一個{faction_de}單位放入戰場。"
       },
       "appel_supreme": {
         "label": "至高召喚",
@@ -1216,7 +1216,7 @@
       "pool": {
         "race": "種族為{v}的",
         "alliance": "{v}聯盟的",
-        "clan": "{v}陣營的",
+        "faction": "{v}陣營的",
         "keyword": "具有{v}能力的",
         "type_creature": "單位類型的",
         "type_spell": "行動類型的",
@@ -1356,7 +1356,7 @@
       "Épique": "史詩",
       "Légendaire": "唯一"
     },
-    "clans": {
+    "factions": {
       "Les Sylvains": "林地族",
       "Les Hauts-Elfes": "高等精靈",
       "La Forêt d'Émeraude": "翡翠森林",
@@ -2189,7 +2189,7 @@
         "upto": "最多 {n} 名混沌戰士"
       }
     },
-    "clans_forms": {
+    "factions_forms": {
       "Les Sylvains": "森林族",
       "Les Hauts-Elfes": "高等精靈",
       "La Forêt d'Émeraude": "翡翠森林",
@@ -2252,8 +2252,8 @@
       "race_bare": "同種族",
       "race_de": "同種族",
       "race_pl": "同種族單位",
-      "clan": "你的陣營",
-      "clan_de": "同陣營",
+      "faction": "你的陣營",
+      "faction_de": "同陣營",
       "alliance": "你的聯盟",
       "alliance_de": "同聯盟",
       "alignment": "相同屬性",
@@ -2483,7 +2483,7 @@
     "heroes_empty": "目前尚未解鎖任何英雄。",
     "heroes_filter_all": "全部",
     "heroes_label_alliance": "聯盟",
-    "heroes_label_clan": "陣營",
+    "heroes_label_faction": "陣營",
     "heroes_label_rarity": "稀有度",
     "heroes_loading": "載入中…",
     "heroes_load_error": "無法載入你的英雄。",
@@ -2965,7 +2965,7 @@
     "section_race2": "種族 2(雙種族單位)",
     "main_races": "主要種族",
     "all_races": "所有種族",
-    "section_clan": "陣營",
+    "section_faction": "陣營",
     "section_alignment": "屬性傾向",
     "section_type": "類型",
     "section_rarity": "稀有度",
@@ -3124,8 +3124,8 @@
     "alliance_optional": "聯盟(選填)",
     "deduced_from_race": "-- 由種族推定 --",
     "choose_dash_cap": "-- 請選擇 --",
-    "clan_optional": "陣營(選填)",
-    "no_clan_available": "沒有可用的陣營",
+    "faction_optional": "陣營(選填)",
+    "no_faction_available": "沒有可用的陣營",
     "none_dash": "-- 無 --",
     "token_name_label": "衍生物名稱",
     "token_name_placeholder": "例如:精靈新兵",
@@ -3151,7 +3151,7 @@
     "card_back_name_placeholder": "例如:古林守護者",
     "alliance_label": "聯盟",
     "none_dash_f": "-- 無 --",
-    "clan_label": "陣營",
+    "faction_label": "陣營",
     "rarity_label": "稀有度",
     "copies_label": "張數",
     "default_checkbox": "預設",
@@ -3383,7 +3383,7 @@
     "selection_subtitle": "選擇一張卡牌加入你的手牌",
     "discovery_title": "🔭 發現",
     "discovery_subtitle": "本回合的抽牌:請選擇一張卡牌",
-    "discovery_other_clan": "其他陣營",
+    "discovery_other_faction": "其他陣營",
     "discovery_other_alliance": "其他聯盟",
     "power_hero_activated": "英雄能力已發動",
     "power_used_this_turn": "本回合已使用",
@@ -3636,7 +3636,7 @@
     "max_three_copies": "最多 3 張",
     "alignment_conflict": "陣營衝突",
     "one_alliance_only": "僅限 1 個聯盟",
-    "one_clan_only": "僅限 1 個陣營",
+    "one_faction_only": "僅限 1 個陣營",
     "max_mercenaires": "傭兵上限 {max}",
     "no_slot_available": "已無可用欄位",
     "max_capability": "「{label}」能力上限 {max} 張",
@@ -3660,7 +3660,7 @@
     "items": "物品",
     "all_capabilities": "能力",
     "all_races": "種族",
-    "all_clans": "陣營",
+    "all_factions": "陣營",
     "all_sets": "系列",
     "year": "年份",
     "rarity_abbr_uncommon": "非凡",
@@ -3691,9 +3691,9 @@
     "card_back": "卡背",
     "choose_card_back": "選擇卡背",
     "mono_alliance": "單一聯盟",
-    "mono_clan": "單一陣營",
-    "clan_label": "陣營:",
-    "no_clan": "無陣營",
+    "mono_faction": "單一陣營",
+    "faction_label": "陣營:",
+    "no_faction": "無陣營",
     "alignment_label": "陣營:",
     "deck": "牌組",
     "mana_curve_tooltip": "{label} 法力:{count, plural, one {# 張卡牌} other {# 張卡牌}}",
@@ -3708,11 +3708,11 @@
     "passive": "被動",
     "mana": "法力",
     "no_board_available": "沒有可用的戰場。",
-    "board_other_clan": "此牌桌僅限{clan}陣營的牌組使用。",
-    "boards_other_clans": "不提供與牌組陣營不同的牌桌。",
+    "board_other_faction": "此牌桌僅限{faction}陣營的牌組使用。",
+    "boards_other_factions": "不提供與牌組陣營不同的牌桌。",
     "no_card_back_available": "沒有可用的牌背。",
-    "card_back_other_clan": "此卡背僅限{clan}陣營的牌組使用。",
-    "card_backs_other_clans": "不提供與牌組陣營不同的卡背。",
+    "card_back_other_faction": "此卡背僅限{faction}陣營的牌組使用。",
+    "card_backs_other_factions": "不提供與牌組陣營不同的卡背。",
     "format_number": "賽制 {id}",
     "no_format": "無賽制",
     "compose_your_army": "組建你的軍隊",
@@ -3823,9 +3823,9 @@
     "defense": "防禦型",
     "commons": "{count, plural, one {# 張普通卡} other {# 張普通卡}}",
     "more_races": "+{count}",
-    "free_commons": "{count, plural, one {# 張普通卡} other {# 張普通卡}} · {clans, plural, one {# 個陣營} other {# 個陣營}} — 第一天起免費贈送。",
-    "no_clan_title": "所有陣營皆可使用",
-    "no_clan_desc": "這些卡牌不屬於任何陣營:無論您以哪個陣營為核心組牌,都能加入該聯盟的任何牌組。",
+    "free_commons": "{count, plural, one {# 張普通卡} other {# 張普通卡}} · {factions, plural, one {# 個陣營} other {# 個陣營}} — 第一天起免費贈送。",
+    "no_faction_title": "所有陣營皆可使用",
+    "no_faction_desc": "這些卡牌不屬於任何陣營:無論您以哪個陣營為核心組牌,都能加入該聯盟的任何牌組。",
     "other_alliances": "查看其他聯盟",
     "costs": "額外費用",
     "cost_life": "生命值",
@@ -3840,7 +3840,7 @@
     "cost_sacrifice_desc": "這些卡牌除了法力費用外，還需要犧牲你控制的生物。",
     "cost_exile_desc": "這些卡牌除了法力費用外，還會放逐你牌組頂端的卡牌。",
     "cost_topdeck_desc": "這些卡牌除了法力費用外，還需要將手牌中的卡牌放回牌組頂端。",
-    "commons_count": "{count, plural, one {# 張普通卡} other {# 張普通卡}} · {clans, plural, one {# 個陣營} other {# 個陣營}}"
+    "commons_count": "{count, plural, one {# 張普通卡} other {# 張普通卡}} · {factions, plural, one {# 個陣營} other {# 個陣營}}"
   },
   "alliance_action": {
     "visitor_pitch": "建立帳號即可從{alliance}開始：所有普通卡牌都將免費送給你。",
@@ -4062,9 +4062,9 @@
     "reveal_kind": "類型",
     "reveal_rarity": "稀有度",
     "reveal_alliance": "聯盟",
-    "reveal_clan": "陣營",
+    "reveal_faction": "陣營",
     "reveal_no_alliance": "無聯盟",
-    "reveal_no_clan": "無陣營",
+    "reveal_no_faction": "無陣營",
     "reveal_print": "第 {n} 張 / 共 {max} 張",
     "reveal_fallback": "抽中的稀有度已被抽完:鍛造已降一階。",
     "reveal_skip": "跳過",

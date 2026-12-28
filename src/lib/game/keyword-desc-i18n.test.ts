@@ -52,8 +52,8 @@ describe("catalogues traduits — formes fléchies", () => {
       const f = cat.vocab.races_forms?.[r];
       if (!f?.def || !f?.bare || !f?.de) gaps.push(`race ${r}`);
     }
-    for (const c of Object.keys(fr.vocab.clans_forms)) {
-      if (typeof cat.vocab.clans_forms?.[c] !== "string") gaps.push(`clan ${c}`);
+    for (const c of Object.keys(fr.vocab.factions_forms)) {
+      if (typeof cat.vocab.factions_forms?.[c] !== "string") gaps.push(`faction ${c}`);
     }
     for (const f of Object.keys(fr.vocab.alliances_forms)) {
       if (typeof cat.vocab.alliances_forms?.[f] !== "string") gaps.push(`alliance ${f}`);
@@ -62,7 +62,7 @@ describe("catalogues traduits — formes fléchies", () => {
   });
 });
 
-// Les marqueurs {race}/{clan}/{alliance} portent DÉJÀ leur déterminant (« le
+// Les marqueurs {race}/{faction}/{alliance} portent DÉJÀ leur déterminant (« le
 // Démon » / « the Demon »). Un article devant le marqueur le doublerait —
 // c'est l'erreur qu'a produite le premier passage de traduction anglais.
 const DETERMINERS: Record<string, string[]> = {
@@ -78,11 +78,11 @@ describe("catalogues traduits — pas de déterminant dupliqué", () => {
   it.each(Object.keys(DETERMINERS))("%s n'insère pas d'article devant un marqueur", (loc) => {
     const cat = load(loc);
     const dets = DETERMINERS[loc].join("|");
-    // « the {race} », « du {clan} »… juste avant un marqueur porteur d'article.
+    // « the {race} », « du {faction} »… juste avant un marqueur porteur d'article.
     // Frontière via \p{L} et non \b : en regex JS, « ã » n'est pas un caractère
     // \w, donc \b coupe à l'intérieur de « mão » et « …mão {race} » passait
     // pour un « o {race} » fautif.
-    const re = new RegExp(`(?<!\\p{L})(${dets})\\s+\\{(race|clan|alliance|alignment)\\}`, "giu");
+    const re = new RegExp(`(?<!\\p{L})(${dets})\\s+\\{(race|faction|alliance|alignment)\\}`, "giu");
     const offenders: string[] = [];
     for (const section of ["keywords", "spell_keywords"] as const) {
       for (const [id, entry] of Object.entries(cat.vocab[section]) as [string, { desc?: string }][]) {

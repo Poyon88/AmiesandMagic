@@ -16,7 +16,7 @@ import { useTranslations } from "next-intl";
 import Image from "next/image";
 import Link from "next/link";
 import { generateCardStats, buildId } from "@/lib/card-engine/generator";
-import { getAllRaces, alignementAEnregistrer, RARITIES, ALLIANCES, ALLIANCE_UNIVERSELLE, TYPES, KEYWORDS, CREATURE_LABEL_TO_ENGINE_ID, RARITY_WEIGHTS_BY_MANA, RARITY_MAP, ALIGNMENTS, CURATED_KEYWORD_MODES, getClanNamesForRace, getAllClanNames, getAllianceForRace, getAllianceDisplayName, getRarityLabel } from "@/lib/card-engine/constants";
+import { getAllRaces, alignementAEnregistrer, RARITIES, ALLIANCES, ALLIANCE_UNIVERSELLE, TYPES, KEYWORDS, CREATURE_LABEL_TO_ENGINE_ID, RARITY_WEIGHTS_BY_MANA, RARITY_MAP, ALIGNMENTS, CURATED_KEYWORD_MODES, getFactionNamesForRace, getAllFactionNames, getAllianceForRace, getAllianceDisplayName, getRarityLabel } from "@/lib/card-engine/constants";
 import CardVisual, { KEYWORD_SYMBOLS } from "./CardVisual";
 import ComposedEffectsEditor, { BONUS_BENEFICIAIRE_FORGE, RecipientButtons, ScopeButtons } from "./ComposedEffectsEditor";
 import PositionButtons from "./PositionButtons";
@@ -59,15 +59,15 @@ interface CardText {
   ability: string;
   flavorText: string;
   illustrationPrompt: string;
-  /** Charte graphique appliquée par le serveur (null : clan sans charte). */
+  /** Charte graphique appliquée par le serveur (null : faction sans charte). */
   styleGuideId?: number | null;
 }
 
-async function generateCardText(allianceId: string, type: string, rarityId: string, stats: ReturnType<typeof generateCardStats>, raceId?: string, clanId?: string, styleGuideId?: number | null): Promise<CardText> {
+async function generateCardText(allianceId: string, type: string, rarityId: string, stats: ReturnType<typeof generateCardStats>, raceId?: string, factionId?: string, styleGuideId?: number | null): Promise<CardText> {
   const response = await fetch('/api/cards/generate-text', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ allianceId, type, rarityId, stats, raceId, clanId, styleGuideId: styleGuideId ?? undefined }),
+    body: JSON.stringify({ allianceId, type, rarityId, stats, raceId, factionId, styleGuideId: styleGuideId ?? undefined }),
   });
   if (!response.ok) return { name: 'Inconnu', ability: '—', flavorText: '', illustrationPrompt: '' };
   return response.json();
@@ -164,7 +164,7 @@ interface ForgeCard {
   race: string;
   /** Seconde race (unité bi-race) — "" si aucune. */
   race2?: string;
-  clan: string;
+  faction: string;
   cardAlignment: string;
   type: string;
   rarity: string;
@@ -294,7 +294,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
   const [alliance, setAlliance] = useState("Elfes");
   const [race, setRace] = useState("");
   const [race2, setRace2] = useState("");
-  const [clan, setClan] = useState("");
+  const [faction, setFaction] = useState("");
   const [cardAlignment, setCardAlignment] = useState<string>("neutre");
   const [type, setType] = useState("Unité");
   const [rarity, setRarity] = useState("Rare");
@@ -305,9 +305,9 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
   const [tokenTemplates, setTokenTemplates] = useState<TokenTemplate[]>([]);
   const [tokenRace, setTokenRace] = useState("");
   const [tokenAlliance, setTokenAlliance] = useState("");
-  const [tokenClan, setTokenClan] = useState("");
-  // Charte graphique par défaut du clan du jeton (bloc injecté dans son prompt).
-  const tokenStyleGuides = useStyleGuides(tokenClan);
+  const [tokenFaction, setTokenFaction] = useState("");
+  // Charte graphique par défaut de la faction du jeton (bloc injecté dans son prompt).
+  const tokenStyleGuides = useStyleGuides(tokenFaction);
   const tokenCharte = formatStyleGuideForPrompt(tokenStyleGuides.find((g) => g.is_default) ?? null);
   const [tokenName, setTokenName] = useState("");
   const [tokenAttack, setTokenAttack] = useState<number>(1);
@@ -347,7 +347,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
   const [cbName, setCbName] = useState("");
   const [cbAlliance, setCbAlliance] = useState<string>("");
   const [cbRace, setCbRace] = useState<string>("");
-  const [cbClan, setCbClan] = useState<string>("");
+  const [cbFaction, setCbFaction] = useState<string>("");
   const [cbInstructions, setCbInstructions] = useState("");
   const [cbRarity, setCbRarity] = useState<string>("Commune");
   const [cbMaxPrints, setCbMaxPrints] = useState<number | null>(null);
@@ -645,9 +645,9 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
   const [bdEnvPreset, setBdEnvPreset] = useState<string>("tavern");
   const [bdAlliance, setBdAlliance] = useState<string>("");
   const [bdRace, setBdRace] = useState<string>("");
-  const [bdClan, setBdClan] = useState<string>("");
-  // Charte graphique par défaut du clan du plateau.
-  const bdStyleGuides = useStyleGuides(bdClan);
+  const [bdFaction, setBdFaction] = useState<string>("");
+  // Charte graphique par défaut de la faction du plateau.
+  const bdStyleGuides = useStyleGuides(bdFaction);
   const bdCharte = formatStyleGuideForPrompt(bdStyleGuides.find((g) => g.is_default) ?? null);
   const [bdInstructions, setBdInstructions] = useState("");
   const [bdRarity, setBdRarity] = useState<string>("Commune");
@@ -1112,14 +1112,14 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
   const cbAllianceDef = cbAlliance ? ALLIANCES[cbAlliance as keyof typeof ALLIANCES] : null;
   const cbAllianceRaces = cbAllianceDef?.races
     ?? getAllRaces().sort();
-  const cbAllianceClans: string[] = cbRace ? getClanNamesForRace(cbAlliance, cbRace) : getAllClanNames(cbAlliance);
+  const cbAllianceFactions: string[] = cbRace ? getFactionNamesForRace(cbAlliance, cbRace) : getAllFactionNames(cbAlliance);
 
   const bdAllianceDef = bdAlliance ? ALLIANCES[bdAlliance as keyof typeof ALLIANCES] : null;
   const bdAllianceRaces = bdAllianceDef?.races
     ?? getAllRaces().sort();
-  // Sans race, on propose TOUS les clans de l'alliance : la race d'un plateau
-  // est facultative, son clan ne doit pas en dépendre (plateau du mois).
-  const bdAllianceClans: string[] = bdRace ? getClanNamesForRace(bdAlliance, bdRace) : getAllClanNames(bdAlliance);
+  // Sans race, on propose TOUS les factions de l'alliance : la race d'un plateau
+  // est facultative, sa faction ne doit pas en dépendre (plateau du mois).
+  const bdAllianceFactions: string[] = bdRace ? getFactionNamesForRace(bdAlliance, bdRace) : getAllFactionNames(bdAlliance);
 
   function generateCardBackPrompt() {
     const allianceDef = cbAlliance ? ALLIANCES[cbAlliance as keyof typeof ALLIANCES] : null;
@@ -1155,8 +1155,8 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
     if (cbRace) {
       parts.push(`Central emblem themed around ${cbRace}: incorporate iconic silhouette, weapons or natural elements of that race into the crest.`);
     }
-    if (cbClan) {
-      parts.push(`Subtle decorative motif hinting at the "${cbClan}" clan woven into the frame.`);
+    if (cbFaction) {
+      parts.push(`Subtle decorative motif hinting at the "${cbFaction}" clan woven into the frame.`);
     }
     if (cbInstructions.trim()) {
       parts.push(`Additional requirements from the artist: ${cbInstructions.trim()}`);
@@ -1369,7 +1369,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
       setCbMessage({ ok: false, msg: "Un dos du mois est unique : ne gardez qu'une variante." });
       return;
     }
-    if (cbMois && (!cbAlliance || !cbClan)) {
+    if (cbMois && (!cbAlliance || !cbFaction)) {
       setCbMessage({ ok: false, msg: "Un dos du mois doit avoir une alliance et une faction : il est réservé aux decks de cette faction." });
       return;
     }
@@ -1398,9 +1398,9 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
             rarity: cbMois ? "Peu Commune" : cbRarity,
             max_prints: cbMois ? null : effectiveMax,
             is_default: cbMois ? false : isDefault,
-            // Alliance et clan choisis : le dos est rangé dans son alliance, et un
-            // dos de clan est réservé aux decks de ce clan.
-            ...(cbAlliance ? { alliance: cbAlliance, clan: cbClan || null } : {}),
+            // Alliance et faction choisis : le dos est rangé dans son alliance, et un
+            // dos de faction est réservé aux decks de cette faction.
+            ...(cbAlliance ? { alliance: cbAlliance, faction: cbFaction || null } : {}),
             ...(cbMois ? { subscription_month: cbMois } : {}),
           }),
         });
@@ -1463,12 +1463,12 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
       if (bdRace) {
         parts.push(`Thematic ${bdRace} influence on the props, architecture and natural elements of the scene.`);
       }
-      if (bdClan) {
-        // Charte du clan : son univers (palette, matériaux, motifs) habille les
+      if (bdFaction) {
+        // Charte de la faction : son univers (palette, matériaux, motifs) habille les
         // bandes latérales et les accessoires. Sans charte, l'ancien rappel.
         parts.push(bdCharte
-          ? `Clan "${bdClan}": dress the side strips and props in this clan's art direction.\n${bdCharte}`
-          : `Subtle decorative motif hinting at the "${bdClan}" clan woven into the side strips and props.`);
+          ? `Clan "${bdFaction}": dress the side strips and props in this clan's art direction.\n${bdCharte}`
+          : `Subtle decorative motif hinting at the "${bdFaction}" clan woven into the side strips and props.`);
       }
     }
 
@@ -1660,7 +1660,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
       setBdMessage({ ok: false, msg: "Un plateau du mois est unique : ne gardez qu'une variante." });
       return;
     }
-    if (bdMois && (!bdAlliance || !bdClan)) {
+    if (bdMois && (!bdAlliance || !bdFaction)) {
       setBdMessage({ ok: false, msg: "Un plateau du mois doit avoir une alliance et une faction : il est réservé aux decks de cette faction." });
       return;
     }
@@ -1729,7 +1729,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
             graveyardImageMimeType: layoutId === "mtgo" ? bdGraveyardMime ?? undefined : undefined,
             alliance: bdAlliance || null,
             race: bdRace || null,
-            clan: bdClan || null,
+            faction: bdFaction || null,
           }),
         });
         const data = await res.json();
@@ -1756,7 +1756,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
       setBdPrompt("");
       setBdAlliance("");
       setBdRace("");
-      setBdClan("");
+      setBdFaction("");
       clearBoardRefImage();
     } else if (ok > 0) {
       setBdMessage({ ok: false, msg: tf('boards_saved_partial', { ok, error: firstError ?? "" }) });
@@ -1884,7 +1884,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
   const [manualAbility, setManualAbility] = useState("");
   const [manualFlavorText, setManualFlavorText] = useState("");
   const [manualIllustrationPrompt, setManualIllustrationPrompt] = useState("");
-  // Charte graphique choisie pour le prompt (null = celle par défaut du clan).
+  // Charte graphique choisie pour le prompt (null = celle par défaut de la faction).
   const [manualStyleGuideId, setManualStyleGuideId] = useState<number | null>(null);
   // Free-form context the admin can write to steer image generation. Fed
   // into the prompt-generation prompt (so it shapes the auto-built
@@ -2043,7 +2043,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
   // L'information reste accessible : le palier s'affiche au survol de la puce,
   // et la liste des interdits de l'alliance reste sur le panneau d'alliance.
   //
-  // Ni la race ni le clan n'ont jamais filtré cette liste.
+  // Ni la race ni la faction n'ont jamais filtré cette liste.
   // Capacités proposées à l'auteur. Sur un OBJET, la liste se restreint à celles
   // qui ont un sens une fois TRANSFÉRÉES à un porteur déjà en jeu : les autres
   // ont l'invocation pour déclencheur naturel et resteraient muettes en partie
@@ -2119,17 +2119,17 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
   const budgetRatio = scoreForge.ratio;
   const budgetColor = budgetRatio <= 0.85 ? "#27ae60" : budgetRatio <= 1.0 ? "#f39c12" : "#e74c3c";
 
-  // Clans ouverts par l'une OU l'autre race de la carte (unité bi-race).
-  const clansForRaces = [...new Set([
-    ...getClanNamesForRace(alliance, race),
-    ...(race && race2 ? getClanNamesForRace(alliance, race2) : []),
+  // Factions ouverts par l'une OU l'autre race de la carte (unité bi-race).
+  const factionsForRaces = [...new Set([
+    ...getFactionNamesForRace(alliance, race),
+    ...(race && race2 ? getFactionNamesForRace(alliance, race2) : []),
   ])];
 
   // Live preview from manual fields — always computed so editing works in both modes
   const manualCard: ForgeCard = {
     id: card?.id || "manual_preview",
     name: manualName || "Sans nom",
-    alliance, race, race2, clan, cardAlignment, type, rarity,
+    alliance, race, race2, faction, cardAlignment, type, rarity,
     mana: manualMana,
     attack: porteStats ? manualAttack : null,
     defense: porteStats ? manualDefense : null,
@@ -2278,21 +2278,21 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
     } catch { /* ignore */ }
   }, []);
 
-  // Clans that can apply to a given token race. On utilise l'alliance choisie
+  // Factions that can apply to a given token race. On utilise l'alliance choisie
   // pour le token si elle est renseignée (choix libre race↔alliance) ; sinon on
   // retombe sur l'alliance déduite de la race (rétro-compat).
-  const getAvailableTokenClans = useCallback((race: string): string[] => {
+  const getAvailableTokenFactions = useCallback((race: string): string[] => {
     if (!race) return [];
     // Alliance explicitement choisie : on s'y tient (ciblage précis).
-    if (tokenAlliance) return getClanNamesForRace(tokenAlliance, race);
+    if (tokenAlliance) return getFactionNamesForRace(tokenAlliance, race);
     // Sinon, la race seule ne désigne PAS une alliance unique : « Humains » est
     // déclarée par trois d'entre elles. Se rabattre sur getAllianceForRace (la
-    // première) rendait 8 des 12 clans humains inatteignables. On agrège donc
-    // les clans de toutes les alliances qui déclarent cette race.
+    // première) rendait 8 des 12 factions humains inatteignables. On agrège donc
+    // les factions de toutes les alliances qui déclarent cette race.
     const out = new Set<string>();
     for (const [allianceId, def] of Object.entries(ALLIANCES)) {
       if (!def.races?.includes(race)) continue;
-      for (const c of getClanNamesForRace(allianceId, race)) out.add(c);
+      for (const c of getFactionNamesForRace(allianceId, race)) out.add(c);
     }
     return [...out];
   }, [tokenAlliance]);
@@ -2384,22 +2384,22 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
     };
     const visual = tokenVisualDescriptions[tokenRace] || `a ${tokenRace} creature`;
     const nameHint = tokenName ? ` named "${tokenName}"` : '';
-    const clanHint = !tokenClan ? ''
+    const factionHint = !tokenFaction ? ''
       : tokenCharte
-        ? ` Belongs to the "${tokenClan}" clan: follow its art direction for palette, lighting, environment, gear and motifs (the creature itself stays a ${tokenRace}).\n${tokenCharte}\n`
-        : ` Belongs to the "${tokenClan}" clan: weave subtle visual motifs of that clan (palette, ornamentation, body paint, regalia or environmental hints) into the appearance and the surrounding atmosphere.`;
+        ? ` Belongs to the "${tokenFaction}" clan: follow its art direction for palette, lighting, environment, gear and motifs (the creature itself stays a ${tokenRace}).\n${tokenCharte}\n`
+        : ` Belongs to the "${tokenFaction}" clan: weave subtle visual motifs of that clan (palette, ornamentation, body paint, regalia or environmental hints) into the appearance and the surrounding atmosphere.`;
     const kwHint = tokenKeywords.length > 0 ? ` Abilities: ${tokenKeywords.join(", ")}.` : '';
     // Same aesthetic vocabulary as the main card illustrator (see
     // /api/cards/generate-text route): cinematic dark fantasy, painterly,
     // detailed character art, atmospheric environment hint, dramatic light.
     const prompt =
-      `${visual}${nameHint}.${clanHint}${kwHint} ` +
+      `${visual}${nameHint}.${factionHint}${kwHint} ` +
       "Cinematic dark fantasy character art, painterly digital painting in the style of high-end TCG illustrations (Magic: The Gathering, Hearthstone art, Legends of Runeterra). " +
       "Dynamic three-quarter pose, evocative atmospheric environment that hints at the creature's lore (forest, ruins, battlefield, swamp, mountain, etc., chosen to fit the race), volumetric lighting, rich color palette with deep shadows and luminous highlights, fine detail in armor, fur, fabric, weapons and skin, sharp focus on the subject, painterly texture brushwork. " +
       "Portrait composition centered on the creature, tasteful soft bokeh on the backdrop so the figure pops. " +
       "Absolutely NO text, NO letters, NO words, NO numbers, NO symbols, NO watermark, NO border, NO frame, NO card layout, NO UI elements anywhere in the image.";
     setTokenPrompt(prompt);
-  }, [tokenRace, tokenClan, tokenName, tokenKeywords, tokenCharte]);
+  }, [tokenRace, tokenFaction, tokenName, tokenKeywords, tokenCharte]);
 
   const generateTokenImage = useCallback(async () => {
     if (!tokenPrompt) return;
@@ -2485,7 +2485,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
         body: JSON.stringify({
           race: tokenRace,
           alliance: tokenAlliance || null,
-          clan: tokenClan || null,
+          faction: tokenFaction || null,
           name: tokenName,
           attack: tokenAttack,
           health: tokenHealth,
@@ -2498,7 +2498,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
         }),
       });
       await readApiResponse(res, tf('server_error'));
-      setTokenRace(""); setTokenAlliance(""); setTokenClan(""); setTokenName(""); setTokenKeywords([]);
+      setTokenRace(""); setTokenAlliance(""); setTokenFaction(""); setTokenName(""); setTokenKeywords([]);
       setTokenXValues({}); setTokenYValues({}); setTokenPositions({}); setTokenModes({}); setTokenComposed([]);
       setTokenAttack(1); setTokenHealth(1);
       setTokenImageBase64(null); setTokenImageMime(null);
@@ -2510,7 +2510,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
     } finally {
       setTokenSaving(false);
     }
-  }, [tokenRace, tokenAlliance, tokenClan, tokenName, tokenAttack, tokenHealth, tokenKeywords, tokenXValues, tokenYValues, tokenPositions, tokenModes, tokenComposed, tokenImageBase64, tokenImageMime, tokenEditId, loadTokenTemplates]);
+  }, [tokenRace, tokenAlliance, tokenFaction, tokenName, tokenAttack, tokenHealth, tokenKeywords, tokenXValues, tokenYValues, tokenPositions, tokenModes, tokenComposed, tokenImageBase64, tokenImageMime, tokenEditId, loadTokenTemplates]);
 
   const deleteTokenTemplate = useCallback(async (id: number) => {
     try {
@@ -2538,7 +2538,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
     const newCard: ForgeCard = {
       id: newId,
       name: manualName || "Sans nom",
-      alliance, race, race2, clan, cardAlignment, type, rarity,
+      alliance, race, race2, faction, cardAlignment, type, rarity,
       mana: manualMana,
       attack: porteStats ? manualAttack : null,
       defense: porteStats ? manualDefense : null,
@@ -2570,14 +2570,14 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
     setLoading(true);
     // Use manually-set mana if changed from default, and pass race for keyword selection
     const fixedMana = manualMana !== 3 ? manualMana : null;
-    const stats = generateCardStats(f, t, r, fixedMana, race || undefined, clan || undefined);
+    const stats = generateCardStats(f, t, r, fixedMana, race || undefined, faction || undefined);
     // If manual keywords are set, override generated ones
     if (manualKeywords.length > 0) {
       stats.keywords = manualKeywords;
     }
     let text: CardText = { name: "", ability: "—", flavorText: "", illustrationPrompt: "" };
     try {
-      text = await generateCardText(f, t, r, stats, race || undefined, clan || undefined, manualStyleGuideId);
+      text = await generateCardText(f, t, r, stats, race || undefined, faction || undefined, manualStyleGuideId);
     } catch (err) {
       console.error("[card-forge] generateCardText failed:", err);
     }
@@ -2587,8 +2587,8 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
     if (manualAbility) text.ability = manualAbility;
     const newCard: ForgeCard = {
       id: buildId(), name: text.name || "Sans nom",
-      alliance: f, clan, cardAlignment, type: t, rarity: r, ...stats,
-      // La race dérivée du mana (clans à sous-races) prime ; sinon la race choisie.
+      alliance: f, faction, cardAlignment, type: t, rarity: r, ...stats,
+      // La race dérivée du mana (factions à sous-races) prime ; sinon la race choisie.
       race: stats.race ?? race,
       race2,
       ability: text.ability || "—",
@@ -2621,7 +2621,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
     setManualStyleGuideId(newCard.styleGuideId ?? null);
     setLoading(false);
     return newCard;
-  }, [alliance, type, rarity, race, clan, manualMana, manualName, manualAbility, manualKeywords, manualStyleGuideId]);
+  }, [alliance, type, rarity, race, faction, manualMana, manualName, manualAbility, manualKeywords, manualStyleGuideId]);
 
   const exportJSON = (cards: ForgeCard[]) => {
     const blob = new Blob([JSON.stringify(cards, null, 2)], { type: "application/json" });
@@ -2661,7 +2661,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
    *  jamais d'`updateId` : elle insère toujours). C'est ainsi que sont nés les
    *  deux « Archidémon » identiques (ids 395 et 400, à 61 min d'intervalle).
    *
-   *  On conserve délibérément le CONTEXTE de lot — alliance, race, clan,
+   *  On conserve délibérément le CONTEXTE de lot — alliance, race, faction,
    *  alignement, type, rareté, set/année/mois : on forge par séries thématiques,
    *  et le redemander à chaque carte serait une régression d'ergonomie. Seul ce
    *  qui identifie la carte elle-même est remis à zéro. */
@@ -2918,7 +2918,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
             alliance: forgeCard.alliance,
             race: forgeCard.race || null,
             race2: forgeCard.race && forgeCard.race2 && forgeCard.race2 !== forgeCard.race ? forgeCard.race2 : null,
-            clan: forgeCard.clan || null,
+            faction: forgeCard.faction || null,
             // Alignement de l'alliance (le sélecteur n'existe que pour les Mercenaires).
             card_alignment: alignementAEnregistrer(forgeCard.alliance, forgeCard.cardAlignment),
             convocation_token_id: convocationTokenId,
@@ -3206,7 +3206,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                       <div style={{ fontSize: 8, color: "#aaa", letterSpacing: 1, marginBottom: 3 }}>{group.label}</div>
                       <div style={{ display: "flex", flexWrap: "wrap", gap: 3 }}>
                         {group.list.map(r => (
-                          <button key={r} onClick={() => { setRace(race === r ? "" : r); setClan(""); if (race2 === r || race === r) setRace2(""); }} style={{
+                          <button key={r} onClick={() => { setRace(race === r ? "" : r); setFaction(""); if (race2 === r || race === r) setRace2(""); }} style={{
                             padding: "4px 8px", borderRadius: 5, cursor: "pointer",
                             background: race === r ? `${fac.color}22` : "#fff",
                             border: `1px solid ${race === r ? fac.color : "#e0e0e0"}`,
@@ -3225,7 +3225,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                   alliances confondues. Elle compte pour toutes les mécaniques de race. */}
               {race && (
                 <Sec title={tf('section_race2')}>
-                  <select value={race2} onChange={e => { setRace2(e.target.value); setClan(""); }}
+                  <select value={race2} onChange={e => { setRace2(e.target.value); setFaction(""); }}
                     style={{ width: "100%", padding: "6px 8px", borderRadius: 6, border: "1px solid #ddd", fontSize: 11, fontFamily: "'Cinzel',serif" }}>
                     <option value="">—</option>
                     {getAllRaces().filter(r => r !== race).sort().map(r => <option key={r} value={r}>{r}</option>)}
@@ -3233,18 +3233,18 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                 </Sec>
               )}
 
-              {/* Clan selector — race-aware (transversal + race-specific clans),
+              {/* Faction selector — race-aware (transversal + race-specific factions),
                   ouvert par l'une OU l'autre des deux races. */}
-              {clansForRaces.length > 0 && (
-                <Sec title={tf('section_clan')}>
+              {factionsForRaces.length > 0 && (
+                <Sec title={tf('section_faction')}>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 3 }}>
-                    {clansForRaces.map(c => (
-                      <button key={c} onClick={() => setClan(clan === c ? "" : c)} style={{
+                    {factionsForRaces.map(c => (
+                      <button key={c} onClick={() => setFaction(faction === c ? "" : c)} style={{
                         padding: "4px 8px", borderRadius: 5, cursor: "pointer",
-                        background: clan === c ? `${fac.color}22` : "#fff",
-                        border: `1px solid ${clan === c ? fac.color : "#e0e0e0"}`,
-                        color: clan === c ? fac.color : "#888",
-                        fontFamily: "'Cinzel',serif", fontSize: 9, fontWeight: clan === c ? 700 : 400,
+                        background: faction === c ? `${fac.color}22` : "#fff",
+                        border: `1px solid ${faction === c ? fac.color : "#e0e0e0"}`,
+                        color: faction === c ? fac.color : "#888",
+                        fontFamily: "'Cinzel',serif", fontSize: 9, fontWeight: faction === c ? 700 : 400,
                         transition: "all 0.15s",
                       }}>{c}</button>
                     ))}
@@ -3930,8 +3930,8 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                                 <DureeEmblemeInput value={kw.duration}
                                   onChange={n => setSpellKeywords(prev => prev.map((k, i) => i === idx ? { ...k, duration: n } : k))} />
                               )}
-                              {/* Sans clan, l'action ne désigne aucune unité : l'emblème n'est pas posé. */}
-                              {kw.id === "fierte_du_clan" && !clan && (
+                              {/* Sans faction, l'action ne désigne aucune unité : l'emblème n'est pas posé. */}
+                              {kw.id === "fierte_de_la_faction" && !faction && (
                                 <div style={{ fontSize: 8, color: "#c0392b", marginTop: 2 }}>Sans faction sur la carte, cet effet ne fait rien.</div>
                               )}
                               {def.params.includes("attack") && (
@@ -4775,7 +4775,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                                 existingName: manualName || undefined,
                                 existingAbility: manualAbility || undefined,
                                 raceId: race || undefined,
-                                clanId: clan || undefined,
+                                factionId: faction || undefined,
                                 extraContext: manualExtraContext.trim() || undefined,
                                 styleGuideId: manualStyleGuideId ?? undefined,
                               }),
@@ -4813,7 +4813,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                         }}
                       >{genIllusPromptLoading ? `⏳ ${tf('generating')}` : `🤖 ${tf('generate_by_ai')}`}</button>
                     </div>
-                    <StyleGuidePicker clan={clan} value={manualStyleGuideId} onChange={setManualStyleGuideId} />
+                    <StyleGuidePicker faction={faction} value={manualStyleGuideId} onChange={setManualStyleGuideId} />
                     <textarea value={manualIllustrationPrompt} onChange={e => setManualIllustrationPrompt(e.target.value)}
                       placeholder={tf('english_prompt_placeholder')}
                       rows={3}
@@ -4913,7 +4913,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                 </div>
                 <div style={{ fontSize: 10, color: "#999", marginBottom: 12 }}>
                   {(card || (forgeMode === "manuel" && manualName))
-                    ? <>Réglez le détail des capacités de <b style={{ color: fac.accent }}>{manualName || card?.name || "la carte"}</b> : déclencheur, valeur X, token, race/clan, portée. La sélection des capacités se fait ici ou dans l&apos;onglet ⚒ Forge.</>
+                    ? <>Réglez le détail des capacités de <b style={{ color: fac.accent }}>{manualName || card?.name || "la carte"}</b> : déclencheur, valeur X, token, race/faction, portée. La sélection des capacités se fait ici ou dans l&apos;onglet ⚒ Forge.</>
                     : <>Aucune carte en cours. Générez ou saisissez une carte dans l&apos;onglet <b>⚒ Forge</b>, puis revenez régler ses capacités ici.</>}
                 </div>
 
@@ -5007,7 +5007,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                             <span style={valStyle}>{CREATURE_TARGET_LABELS.has(label) && !keywordModes[label] ? tf('one_target') : "—"}</span>
                           </div>
 
-                          {/* Config spécifique (token / race / clan), réutilise les mêmes sélecteurs */}
+                          {/* Config spécifique (token / race / faction), réutilise les mêmes sélecteurs */}
                           {(label === "Convocation X" || label === "Convocation") && (
                             <div style={{ marginTop: 8 }}>
                               <div style={{ ...labelStyle, color: "#c79a0a", marginBottom: 3 }}>{tf('token_to_summon')} {!convocationTokenId && <span style={{ color: "#e74c3c" }}>· {tf('required_m')}</span>}</div>
@@ -5227,7 +5227,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                 </div>
                 <div style={{ marginBottom: 10 }}>
                   <label style={{ fontSize: 8, color: "#888", letterSpacing: 1 }}>{tf('alliance_optional')}</label>
-                  <select value={tokenAlliance} onChange={e => { setTokenAlliance(e.target.value); setTokenClan(""); }}
+                  <select value={tokenAlliance} onChange={e => { setTokenAlliance(e.target.value); setTokenFaction(""); }}
                     style={{ width: "100%", padding: "6px 8px", borderRadius: 6, border: "1px solid #ddd", fontSize: 11, fontFamily: "'Cinzel',serif", marginTop: 2 }}>
                     <option value="">{tf('deduced_from_race')}</option>
                     {Object.keys(ALLIANCES).map(f => (
@@ -5241,9 +5241,9 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                     <select value={tokenRace} onChange={e => {
                       const r = e.target.value;
                       setTokenRace(r);
-                      // Reset clan when race changes — current clan may no
+                      // Reset faction when race changes — current faction may no
                       // longer apply to the new race.
-                      setTokenClan("");
+                      setTokenFaction("");
                       if (!tokenName) setTokenName(r);
                     }}
                       style={{ width: "100%", padding: "6px 8px", borderRadius: 6, border: "1px solid #ddd", fontSize: 11, fontFamily: "'Cinzel',serif", marginTop: 2 }}>
@@ -5254,12 +5254,12 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                     </select>
                   </div>
                   {(() => {
-                    const clans = getAvailableTokenClans(tokenRace);
-                    const disabled = !tokenRace || clans.length === 0;
+                    const factions = getAvailableTokenFactions(tokenRace);
+                    const disabled = !tokenRace || factions.length === 0;
                     return (
                       <div>
-                        <label style={{ fontSize: 8, color: "#888", letterSpacing: 1 }}>{tf('clan_optional')}</label>
-                        <select value={tokenClan} onChange={e => setTokenClan(e.target.value)}
+                        <label style={{ fontSize: 8, color: "#888", letterSpacing: 1 }}>{tf('faction_optional')}</label>
+                        <select value={tokenFaction} onChange={e => setTokenFaction(e.target.value)}
                           disabled={disabled}
                           style={{
                             width: "100%", padding: "6px 8px", borderRadius: 6,
@@ -5269,8 +5269,8 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                             color: disabled ? "#bbb" : "#333",
                             cursor: disabled ? "not-allowed" : "pointer",
                           }}>
-                          <option value="">{disabled && tokenRace ? tf('no_clan_available') : tf('none_dash')}</option>
-                          {clans.map(c => (
+                          <option value="">{disabled && tokenRace ? tf('no_faction_available') : tf('none_dash')}</option>
+                          {factions.map(c => (
                             <option key={c} value={c}>{c}</option>
                           ))}
                         </select>
@@ -5608,7 +5608,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                         <div style={{ fontSize: 11, fontWeight: 700 }}>{t.name}</div>
                         <div style={{ fontSize: 9, color: "#888" }}>
                           {t.race}
-                          {t.clan && <> · <span style={{ color: "#a87000" }}>{t.clan}</span></>}
+                          {t.faction && <> · <span style={{ color: "#a87000" }}>{t.faction}</span></>}
                           {" · "}
                           <span style={{ color: "#e74c3c" }}>{t.attack}</span>
                           /
@@ -5623,7 +5623,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                           </div>
                         )}
                         <div style={{ display: "flex", gap: 6, marginTop: 6 }}>
-                          <button onClick={() => { setTokenEditId(t.id); setTokenRace(t.race); setTokenAlliance(t.alliance ?? ""); setTokenClan(t.clan ?? ""); setTokenName(t.name); setTokenAttack(t.attack ?? 1); setTokenHealth(t.health ?? 1); setTokenKeywords(t.keywords?.map(k => GAME_TO_FORGE_KEYWORD[k] || k) ?? []);
+                          <button onClick={() => { setTokenEditId(t.id); setTokenRace(t.race); setTokenAlliance(t.alliance ?? ""); setTokenFaction(t.faction ?? ""); setTokenName(t.name); setTokenAttack(t.attack ?? 1); setTokenHealth(t.health ?? 1); setTokenKeywords(t.keywords?.map(k => GAME_TO_FORGE_KEYWORD[k] || k) ?? []);
                             // Rechargement des X/Y : keyword_instances est keyé
                             // par id MOTEUR, la grille du picker par libellé forge.
                             {
@@ -5692,7 +5692,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                     </div>
                     <div>
                       <label style={{ fontSize: 8, color: "#888", letterSpacing: 1 }}>{tf('alliance_label')}</label>
-                      <select value={cbAlliance} onChange={e => { setCbAlliance(e.target.value); setCbRace(""); setCbClan(""); }}
+                      <select value={cbAlliance} onChange={e => { setCbAlliance(e.target.value); setCbRace(""); setCbFaction(""); }}
                         style={{ width: "100%", padding: "6px 8px", borderRadius: 6, border: "1px solid #ddd", fontSize: 11, fontFamily: "'Cinzel',serif", marginTop: 2 }}>
                         <option value="">{tf('none_dash_f')}</option>
                         {Object.entries(ALLIANCES).map(([id, f]) => (
@@ -5702,19 +5702,19 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                     </div>
                     <div>
                       <label style={{ fontSize: 8, color: "#888", letterSpacing: 1 }}>{tf('race_label')}</label>
-                      <select value={cbRace} onChange={e => { setCbRace(e.target.value); setCbClan(""); }}
+                      <select value={cbRace} onChange={e => { setCbRace(e.target.value); setCbFaction(""); }}
                         style={{ width: "100%", padding: "6px 8px", borderRadius: 6, border: "1px solid #ddd", fontSize: 11, fontFamily: "'Cinzel',serif", marginTop: 2 }}>
                         <option value="">{tf('none_dash_f')}</option>
                         {cbAllianceRaces.map(r => <option key={r} value={r}>{r}</option>)}
                       </select>
                     </div>
-                    {cbAllianceClans.length > 0 && (
+                    {cbAllianceFactions.length > 0 && (
                       <div style={{ gridColumn: "span 2" }}>
-                        <label style={{ fontSize: 8, color: "#888", letterSpacing: 1 }}>{tf('clan_label')}</label>
-                        <select value={cbClan} onChange={e => setCbClan(e.target.value)}
+                        <label style={{ fontSize: 8, color: "#888", letterSpacing: 1 }}>{tf('faction_label')}</label>
+                        <select value={cbFaction} onChange={e => setCbFaction(e.target.value)}
                           style={{ width: "100%", padding: "6px 8px", borderRadius: 6, border: "1px solid #ddd", fontSize: 11, fontFamily: "'Cinzel',serif", marginTop: 2 }}>
                           <option value="">{tf('none_dash')}</option>
-                          {cbAllianceClans.map(c => <option key={c} value={c}>{c}</option>)}
+                          {cbAllianceFactions.map(c => <option key={c} value={c}>{c}</option>)}
                         </select>
                       </div>
                     )}
@@ -6086,7 +6086,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                     </div>
                     <div>
                       <label style={{ fontSize: 8, color: "#888", letterSpacing: 1 }}>{tf('alliance_optional')}</label>
-                      <select value={bdAlliance} onChange={e => { setBdAlliance(e.target.value); setBdRace(""); setBdClan(""); }}
+                      <select value={bdAlliance} onChange={e => { setBdAlliance(e.target.value); setBdRace(""); setBdFaction(""); }}
                         style={{ width: "100%", padding: "6px 8px", borderRadius: 6, border: "1px solid #ddd", fontSize: 11, fontFamily: "'Cinzel',serif", marginTop: 2 }}>
                         <option value="">{tf('none_dash_f')}</option>
                         {Object.entries(ALLIANCES).map(([id, f]) => (
@@ -6096,19 +6096,19 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                     </div>
                     <div>
                       <label style={{ fontSize: 8, color: "#888", letterSpacing: 1 }}>{tf('race_optional')}</label>
-                      <select value={bdRace} onChange={e => { setBdRace(e.target.value); setBdClan(""); }}
+                      <select value={bdRace} onChange={e => { setBdRace(e.target.value); setBdFaction(""); }}
                         style={{ width: "100%", padding: "6px 8px", borderRadius: 6, border: "1px solid #ddd", fontSize: 11, fontFamily: "'Cinzel',serif", marginTop: 2 }}>
                         <option value="">{tf('none_dash_f')}</option>
                         {bdAllianceRaces.map(r => <option key={r} value={r}>{r}</option>)}
                       </select>
                     </div>
-                    {bdAllianceClans.length > 0 && (
+                    {bdAllianceFactions.length > 0 && (
                       <div>
-                        <label style={{ fontSize: 8, color: "#888", letterSpacing: 1 }}>{tf('clan_optional')}</label>
-                        <select value={bdClan} onChange={e => setBdClan(e.target.value)}
+                        <label style={{ fontSize: 8, color: "#888", letterSpacing: 1 }}>{tf('faction_optional')}</label>
+                        <select value={bdFaction} onChange={e => setBdFaction(e.target.value)}
                           style={{ width: "100%", padding: "6px 8px", borderRadius: 6, border: "1px solid #ddd", fontSize: 11, fontFamily: "'Cinzel',serif", marginTop: 2 }}>
                           <option value="">{tf('none_dash')}</option>
-                          {bdAllianceClans.map(c => <option key={c} value={c}>{c}</option>)}
+                          {bdAllianceFactions.map(c => <option key={c} value={c}>{c}</option>)}
                         </select>
                       </div>
                     )}

@@ -14,7 +14,7 @@ export async function GET(request: Request) {
       fetchSnapshots(auth.supabase, period, source),
       fetchCards(auth.supabase),
     ]);
-    const stats = aggregateByCardAttribute(snapshots, cards, 'clan', minGames);
+    const stats = aggregateByCardAttribute(snapshots, cards, 'faction', minGames);
     return NextResponse.json({ stats, total_matches: snapshots.length / 2 });
   } catch (e) {
     return NextResponse.json({ error: (e as Error).message }, { status: 500 });

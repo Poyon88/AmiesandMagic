@@ -9,7 +9,7 @@ import { mkCard, mkInstance, mkState } from "./test-harness";
 import type { Capability, GameAction, Keyword, TokenTemplate } from "./types";
 
 const SOLDAT: TokenTemplate = {
-  id: 42, race: "Humains", alliance: "Humains", clan: null,
+  id: 42, race: "Humains", alliance: "Humains", faction: null,
   name: "Soldat", attack: 1, health: 1, image_url: null, keywords: [],
 };
 

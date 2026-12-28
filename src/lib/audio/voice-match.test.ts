@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { candidatesVoix, priseMoinsUtilisee, repliquesVoix, repliqueVoix, type VoixCandidate } from "./voice-match";
 
 let n = 0;
-const v = (race: string, clan: string | null, gender: "M" | "F" | "N", fichier: string): VoixCandidate => ({
-  id: ++n, race, clan, gender, source_filename: fichier, file_path: `p/${fichier}`, file_url: `u/${n}`,
+const v = (race: string, faction: string | null, gender: "M" | "F" | "N", fichier: string): VoixCandidate => ({
+  id: ++n, race, faction, gender, source_filename: fichier, file_path: `p/${fichier}`, file_url: `u/${n}`,
 });
 
 const forgeM = v("Nains", "La Forge Ardente", "M", "Let_them_come_3.mp3");
@@ -15,20 +15,20 @@ const toutes = [forgeM, forgeM2, forgeF, nainsN, nainsM];
 
 describe("candidatesVoix", () => {
   it("préfère le clan et le genre de la carte", () => {
-    expect(candidatesVoix({ race: "Nains", clan: "La Forge Ardente", gender: "homme" }, toutes)).toEqual([forgeM, forgeM2]);
+    expect(candidatesVoix({ race: "Nains", faction: "La Forge Ardente", gender: "homme" }, toutes)).toEqual([forgeM, forgeM2]);
   });
   it("sans voix du clan, prend les voix communes à la race", () => {
-    expect(candidatesVoix({ race: "Nains", clan: "Clan des Premiers Géants", gender: "homme" }, toutes)).toEqual([nainsM]);
+    expect(candidatesVoix({ race: "Nains", faction: "Clan des Premiers Géants", gender: "homme" }, toutes)).toEqual([nainsM]);
   });
   it("sans voix du genre, se replie sur le neutre", () => {
-    expect(candidatesVoix({ race: "Nains", clan: null, gender: "femme" }, toutes)).toEqual([nainsN]);
+    expect(candidatesVoix({ race: "Nains", faction: null, gender: "femme" }, toutes)).toEqual([nainsN]);
   });
   it("genre inconnu : toutes les voix du niveau", () => {
-    expect(candidatesVoix({ race: "Nains", clan: "La Forge Ardente", gender: null }, toutes)).toEqual([forgeM, forgeM2, forgeF]);
+    expect(candidatesVoix({ race: "Nains", faction: "La Forge Ardente", gender: null }, toutes)).toEqual([forgeM, forgeM2, forgeF]);
   });
   it("autre race ou sans race : rien", () => {
-    expect(candidatesVoix({ race: "Elfes", clan: null, gender: "homme" }, toutes)).toEqual([]);
-    expect(candidatesVoix({ race: null, clan: null, gender: "homme" }, toutes)).toEqual([]);
+    expect(candidatesVoix({ race: "Elfes", faction: null, gender: "homme" }, toutes)).toEqual([]);
+    expect(candidatesVoix({ race: null, faction: null, gender: "homme" }, toutes)).toEqual([]);
   });
 });
 

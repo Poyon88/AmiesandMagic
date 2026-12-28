@@ -1,23 +1,23 @@
 // La race ajoutée à « La Colère des Flammes » (alliance `Élémentaires`, affichée
 // « Les Primordiaux ») le 2026-08-28 : Salamandres.
 //
-// Troisième clan élémentaire peuplé, sur le même arbitrage que l'Eau et la
-// Terre : il héberge « Élémentaire », race partagée par les QUATRE clans, donc
+// Troisième faction élémentaire peuplé, sur le même arbitrage que l'Eau et la
+// Terre : il héberge « Élémentaire », race partagée par les QUATRE factions, donc
 // il ne peut pas céder ses `statWeights`.
 import { describe, expect, it } from "vitest";
 import {
   ALLIANCES,
-  getAllClanNames,
-  getClanNamesForRace,
+  getAllFactionNames,
+  getFactionNamesForRace,
   getAllianceForRace,
-  getRacesForClan,
+  getRacesForFaction,
 } from "@/lib/card-engine/constants";
 import { generateCardStats } from "@/lib/card-engine/generator";
 import { RACE_FORMS_FR } from "@/lib/card-engine/race-forms";
-import { validateRace } from "./alliance-clan";
+import { validateRace } from "./alliance-faction";
 
 const def = () => ALLIANCES["Élémentaires"];
-const clan = () => def().clanProfiles?.["La Colère des Flammes"] ?? {};
+const faction = () => def().factionProfiles?.["La Colère des Flammes"] ?? {};
 const prof = () => def().raceProfiles?.["Salamandres"] ?? {};
 
 describe("rattachement de la Salamandre", () => {
@@ -27,21 +27,21 @@ describe("rattachement de la Salamandre", () => {
   });
 
   it("elle n'ouvre QUE La Colère des Flammes", () => {
-    expect(getClanNamesForRace("Élémentaires", "Salamandres")).toEqual(["La Colère des Flammes"]);
+    expect(getFactionNamesForRace("Élémentaires", "Salamandres")).toEqual(["La Colère des Flammes"]);
   });
 
   it("le clan compte désormais deux races", () => {
-    expect(getRacesForClan("La Colère des Flammes")).toEqual(["Élémentaire", "Salamandres"]);
+    expect(getRacesForFaction("La Colère des Flammes")).toEqual(["Élémentaire", "Salamandres"]);
   });
 
   it("aucun autre clan ne la reçoit", () => {
     for (const c of ["Le Socle du Monde", "La Vague Sans Fin", "Le Souffle des Cimes"]) {
-      expect(getRacesForClan(c), c).not.toContain("Salamandres");
+      expect(getRacesForFaction(c), c).not.toContain("Salamandres");
     }
   });
 
   it("n'ouvre aucun clan supplémentaire à la faction", () => {
-    expect(getAllClanNames("Élémentaires")).toEqual([
+    expect(getAllFactionNames("Élémentaires")).toEqual([
       "La Colère des Flammes",
       "Le Socle du Monde",
       "La Vague Sans Fin",
@@ -66,7 +66,7 @@ describe("le clan GARDE ses stats — même règle que l'Eau et la Terre", () =>
   });
 
   it("le clan garde le corps le plus offensif du jeu", () => {
-    expect(clan().statWeights).toEqual({ atk: 1.40, def: 0.75 });
+    expect(faction().statWeights).toEqual({ atk: 1.40, def: 0.75 });
   });
 
   it("« Élémentaire » n'a toujours AUCUN profil de race", () => {
@@ -92,10 +92,10 @@ describe("le clan GARDE ses stats — même règle que l'Eau et la Terre", () =>
   });
 
   it("le feu frappe plus fort que la terre", () => {
-    const moyAtk = (clanId: string) => {
+    const moyAtk = (factionId: string) => {
       let t = 0;
       for (let i = 0; i < 200; i++) {
-        t += generateCardStats("Élémentaires", "Unité", "Rare", 10, "Élémentaire", clanId).attack ?? 0;
+        t += generateCardStats("Élémentaires", "Unité", "Rare", 10, "Élémentaire", factionId).attack ?? 0;
       }
       return t / 200;
     };
@@ -112,11 +112,11 @@ describe("table de pouvoirs — ce qui SURVIT au feu", () => {
   });
 
   it("elle ne double AUCUN pouvoir du clan", () => {
-    // Le clan est celui de ce qui BRÛLE : Fureur, Souffle de feu X, Combustion,
+    // La faction est celui de ce qui BRÛLE : Fureur, Souffle de feu X, Combustion,
     // Carnage X. Les redéclarer en ferait des lignes mortes.
-    const duClan = new Set(Object.keys(clan().likelyKeywords ?? {}));
-    expect(duClan.has("Souffle de feu X")).toBe(true);
-    expect(Object.keys(prof().likelyKeywords ?? {}).filter((k) => duClan.has(k))).toEqual([]);
+    const duFaction = new Set(Object.keys(faction().likelyKeywords ?? {}));
+    expect(duFaction.has("Souffle de feu X")).toBe(true);
+    expect(Object.keys(prof().likelyKeywords ?? {}).filter((k) => duFaction.has(k))).toEqual([]);
   });
 
   it("dépasse l'ombrelle de faction là où elle la recoupe", () => {

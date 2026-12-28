@@ -41,7 +41,7 @@ const S = {
 };
 const pct = (x: number) => `${Math.round(100 * x)} %`;
 const couleurTaux = (x: number) => (x >= 0.55 ? C.vert : x <= 0.45 ? C.rouge : C.texte);
-const libelleDeck = (d: DeckFige) => `${d.name} — ${d.clans.join(" / ") || "sans clan"} (${d.owner})`;
+const libelleDeck = (d: DeckFige) => `${d.name} — ${d.factions.join(" / ") || "sans faction"} (${d.owner})`;
 
 async function api<T>(url: string, init?: RequestInit): Promise<T> {
   const r = await fetch(url, { ...init, headers: { "Content-Type": "application/json", ...(init?.headers ?? {}) } });
@@ -385,7 +385,7 @@ export default function SimulatorPanel() {
               {candidats.map((d) => (
                 <label key={d.id} style={{ fontSize: 12, display: "flex", gap: 6, alignItems: "center", cursor: "pointer", color: adversaires.has(d.id) ? "#fff" : C.doux }}>
                   <input type="checkbox" checked={adversaires.has(d.id)} onChange={() => basculer(d.id)} />
-                  <span><b>{d.name}</b> · {d.alliance} · {d.clans.join(" / ") || "sans faction"} <span style={{ color: "#666" }}>({d.owner})</span></span>
+                  <span><b>{d.name}</b> · {d.alliance} · {d.factions.join(" / ") || "sans faction"} <span style={{ color: "#666" }}>({d.owner})</span></span>
                 </label>
               ))}
             </div>

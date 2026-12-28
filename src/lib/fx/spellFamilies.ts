@@ -4,7 +4,7 @@
 // plus général :
 //   1. le NOM du sort (« Projection de Lave », « Morsure du Givre »…) ;
 //   2. ce qu'il FAIT quand la mécanique impose une lecture (poison, soin) ;
-//   3. le clan élémentaire (les quatre clans des Élémentaires) ;
+//   3. la faction élémentaire (les quatre factions des Élémentaires) ;
 //   4. les mécaniques d'outre-tombe (malédiction, exhumation…) ;
 //   5. la ALLIANCE, qui donne une signature par défaut à tout le reste.
 //
@@ -61,7 +61,7 @@ const MOTIFS_NOM: Array<[FamilleSort, RegExp]> = [
   ["acier", /\b(lame|epee|fleche|javelot|charge|volee|arc\b|arcs\b|fer\b|acier|hache|lance|bouclier|rempart|percee|canon)/],
 ];
 
-const CLANS_ELEMENTAIRES: Record<string, FamilleSort> = {
+const FACTIONS_ELEMENTAIRES: Record<string, FamilleSort> = {
   "La Colère des Flammes": "feu",
   "La Vague Sans Fin": "givre",
   "Le Souffle des Cimes": "foudre",
@@ -103,7 +103,7 @@ export function familleDuSort(card: Card | null | undefined): FamilleSort {
   if (porte(MECANIQUES_POISON)) return "poison";
   if (porte(MECANIQUES_SOIN)) return "soin";
 
-  const elementaire = card.clan ? CLANS_ELEMENTAIRES[card.clan] : undefined;
+  const elementaire = card.faction ? FACTIONS_ELEMENTAIRES[card.faction] : undefined;
   if (elementaire) return elementaire;
 
   if (porte(MECANIQUES_OMBRE)) return "ombre";

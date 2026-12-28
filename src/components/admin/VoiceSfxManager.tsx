@@ -3,28 +3,28 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { getAllRaces } from "@/lib/card-engine/constants";
 import {
-  VOICE_GENDERS, VOICE_GENDER_LABELS, VOICE_MIME, clansPourRace, extensionFichier, nomVoix, tousLesClans,
+  VOICE_GENDERS, VOICE_GENDER_LABELS, VOICE_MIME, factionsPourRace, extensionFichier, nomVoix, tousLesFactions,
   type VoiceGender, type VoiceSfx,
 } from "@/lib/audio/voice-sfx";
 
 /** Bibliothèque des voix d'entrée en jeu.
  *
- *  Simple réserve rangée par race, clan (facultatif) et genre (M, F, N) : rien
+ *  Simple réserve rangée par race, faction (facultatif) et genre (M, F, N) : rien
  *  en jeu ne la lit, le son d'une carte reste `sfx_play_url` (forge / éditeur).
- *  Import groupé : un lot = une race + un clan + un genre ; le nom est dérivé du
+ *  Import groupé : un lot = une race + une faction + un genre ; le nom est dérivé du
  *  fichier (« Forge_Ardente_Let_them_come_3_M »), un nom déjà présent dans la
  *  race est ignoré, jamais écrasé. */
 
 const MAX_SIZE_MB = 10;
 const ALL_RACES = getAllRaces().sort((a, b) => a.localeCompare(b, "fr"));
-const ALL_CLANS = tousLesClans();
-const SANS_CLAN = "__none";
+const ALL_FACTIONS = tousLesFactions();
+const SANS_FACTION = "__none";
 
-/** Options de clan : ceux déclarés pour la race d'abord, puis tous les autres
+/** Options de faction : ceux déclarés pour la race d'abord, puis tous les autres
  *  (des Humains vivent aussi à la Cour Écarlate, au Cénacle Nécromant…). */
-function OptionsClan({ race, vide }: { race: string; vide: string }) {
-  const siens = clansPourRace(race);
-  const autres = ALL_CLANS.filter((c) => !siens.includes(c));
+function OptionsFaction({ race, vide }: { race: string; vide: string }) {
+  const siens = factionsPourRace(race);
+  const autres = ALL_FACTIONS.filter((c) => !siens.includes(c));
   return (
     <>
       <option value="">{vide}</option>
@@ -55,7 +55,7 @@ export default function VoiceSfxManager() {
 
   // Import
   const [race, setRace] = useState("");
-  const [clan, setClan] = useState("");
+  const [faction, setFaction] = useState("");
   const [gender, setGender] = useState<VoiceGender>("M");
   const [fichiers, setFichiers] = useState<File[]>([]);
   const [resultats, setResultats] = useState<Record<string, Pick<Ligne, "statut" | "detail">>>({});
@@ -65,7 +65,7 @@ export default function VoiceSfxManager() {
 
   // Bibliothèque
   const [filtreRace, setFiltreRace] = useState("");
-  const [filtreClan, setFiltreClan] = useState("");
+  const [filtreFaction, setFiltreFaction] = useState("");
   const [filtreGenre, setFiltreGenre] = useState<"" | VoiceGender>("");
   const [ouvert, setOuvert] = useState<number | null>(null);
 
@@ -100,12 +100,12 @@ export default function VoiceSfxManager() {
   const lignes: Ligne[] = useMemo(() => fichiers.map((file) => {
     const fait = resultats[file.name];
     if (!race) return { file, name: "—", statut: "invalide", detail: "Choisissez une race" };
-    const name = nomVoix(race, clan || null, gender, file.name);
+    const name = nomVoix(race, faction || null, gender, file.name);
     if (fait) return { file, name, ...fait };
     if (!extensionFichier(file.name)) return { file, name, statut: "invalide", detail: "Extension non audio" };
     if (file.size > MAX_SIZE_MB * 1024 * 1024) return { file, name, statut: "invalide", detail: `> ${MAX_SIZE_MB} Mo` };
     return { file, name, statut: noms.has(`${race}|${name}`) ? "present" : "nouveau" };
-  }), [fichiers, race, clan, gender, noms, resultats]);
+  }), [fichiers, race, faction, gender, noms, resultats]);
 
   const aImporter = lignes.filter((l) => l.statut === "nouveau");
 
@@ -146,7 +146,7 @@ export default function VoiceSfxManager() {
     setImportEnCours(true);
     setError(null);
     for (const l of aImporter) {
-      const corps = JSON.stringify({ race, clan: clan || null, gender, filename: l.file.name });
+      const corps = JSON.stringify({ race, faction: faction || null, gender, filename: l.file.name });
       const marquer = (statut: Ligne["statut"], detail?: string) =>
         setResultats((r) => ({ ...r, [l.file.name]: { statut, detail } }));
       try {
@@ -173,7 +173,7 @@ export default function VoiceSfxManager() {
     setImportEnCours(false);
   };
 
-  const modifier = async (v: VoiceSfx, patch: { race?: string; clan?: string | null; gender?: VoiceGender }) => {
+  const modifier = async (v: VoiceSfx, patch: { race?: string; faction?: string | null; gender?: VoiceGender }) => {
     setBusy(v.id);
     setError(null);
     const res = await fetch("/api/voice-sfx", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: v.id, ...patch }) });
@@ -202,21 +202,21 @@ export default function VoiceSfxManager() {
     audioRef.current = el;
   };
 
-  // Compteurs par race ET clan (« Humains · L'Ordre de l'Aube · 12 M / 4 F »).
+  // Compteurs par race ET faction (« Humains · L'Ordre de l'Aube · 12 M / 4 F »).
   const compteurs = useMemo(() => {
-    const m = new Map<string, { race: string; clan: string | null; n: Record<VoiceGender, number> }>();
+    const m = new Map<string, { race: string; faction: string | null; n: Record<VoiceGender, number> }>();
     for (const v of voix) {
-      const k = `${v.race}|${v.clan ?? ""}`;
-      const c = m.get(k) ?? { race: v.race, clan: v.clan, n: { M: 0, F: 0, N: 0 } };
+      const k = `${v.race}|${v.faction ?? ""}`;
+      const c = m.get(k) ?? { race: v.race, faction: v.faction, n: { M: 0, F: 0, N: 0 } };
       c.n[v.gender] += 1;
       m.set(k, c);
     }
-    return [...m.values()].sort((a, b) => a.race.localeCompare(b.race, "fr") || (a.clan ?? "").localeCompare(b.clan ?? "", "fr"));
+    return [...m.values()].sort((a, b) => a.race.localeCompare(b.race, "fr") || (a.faction ?? "").localeCompare(b.faction ?? "", "fr"));
   }, [voix]);
 
   const visibles = voix.filter((v) =>
     (!filtreRace || v.race === filtreRace)
-    && (!filtreClan || (filtreClan === SANS_CLAN ? !v.clan : v.clan === filtreClan))
+    && (!filtreFaction || (filtreFaction === SANS_FACTION ? !v.faction : v.faction === filtreFaction))
     && (!filtreGenre || v.gender === filtreGenre));
 
   const couleurStatut: Record<Ligne["statut"], string> = {
@@ -257,12 +257,12 @@ export default function VoiceSfxManager() {
         {/* Import groupé */}
         <div style={S.sub}>IMPORT GROUPÉ</div>
         <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", marginBottom: 8 }}>
-          <select value={race} onChange={(e) => { setRace(e.target.value); setClan(""); setResultats({}); }} style={S.select}>
+          <select value={race} onChange={(e) => { setRace(e.target.value); setFaction(""); setResultats({}); }} style={S.select}>
             <option value="">— Race —</option>
             {ALL_RACES.map((r) => <option key={r} value={r}>{r}</option>)}
           </select>
-          <select value={clan} onChange={(e) => { setClan(e.target.value); setResultats({}); }} style={S.select} disabled={!race}>
-            <OptionsClan race={race} vide="— Commune à la race —" />
+          <select value={faction} onChange={(e) => { setFaction(e.target.value); setResultats({}); }} style={S.select} disabled={!race}>
+            <OptionsFaction race={race} vide="— Commune à la race —" />
           </select>
           {VOICE_GENDERS.map((g) => (
             <button key={g} onClick={() => { setGender(g); setResultats({}); }} style={{
@@ -320,11 +320,11 @@ export default function VoiceSfxManager() {
         <div style={S.sub}>BIBLIOTHÈQUE — {voix.length} SON{voix.length > 1 ? "S" : ""}</div>
         {error && <div style={{ fontSize: 10, color: "#c0392b", marginBottom: 8 }}>{error}</div>}
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 10 }}>
-          {compteurs.map(({ race: r, clan: cl, n }) => {
-            const actif = filtreRace === r && filtreClan === (cl ?? SANS_CLAN);
+          {compteurs.map(({ race: r, faction: cl, n }) => {
+            const actif = filtreRace === r && filtreFaction === (cl ?? SANS_FACTION);
             return (
               <button key={`${r}|${cl ?? ""}`} onClick={() => {
-                if (actif) { setFiltreRace(""); setFiltreClan(""); } else { setFiltreRace(r); setFiltreClan(cl ?? SANS_CLAN); }
+                if (actif) { setFiltreRace(""); setFiltreFaction(""); } else { setFiltreRace(r); setFiltreFaction(cl ?? SANS_FACTION); }
               }} style={{ ...S.btn, borderColor: actif ? "#6c5ce7" : "#e0e0e0", color: actif ? "#6c5ce7" : "#555" }}>
                 {r} · {cl ?? "commune"} · {VOICE_GENDERS.filter((g) => n[g]).map((g) => `${n[g]} ${g}`).join(" / ")}
               </button>
@@ -336,10 +336,10 @@ export default function VoiceSfxManager() {
             <option value="">Toutes les races</option>
             {ALL_RACES.map((r) => <option key={r} value={r}>{r}</option>)}
           </select>
-          <select value={filtreClan} onChange={(e) => setFiltreClan(e.target.value)} style={S.select}>
+          <select value={filtreFaction} onChange={(e) => setFiltreFaction(e.target.value)} style={S.select}>
             <option value="">Toutes les factions</option>
-            <option value={SANS_CLAN}>— Communes à la race —</option>
-            {(filtreRace ? clansPourRace(filtreRace) : ALL_CLANS).map((c) => <option key={c} value={c}>{c}</option>)}
+            <option value={SANS_FACTION}>— Communes à la race —</option>
+            {(filtreRace ? factionsPourRace(filtreRace) : ALL_FACTIONS).map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
           <select value={filtreGenre} onChange={(e) => setFiltreGenre(e.target.value as "" | VoiceGender)} style={S.select}>
             <option value="">Tous les genres</option>
@@ -358,8 +358,8 @@ export default function VoiceSfxManager() {
                 <select value={v.race} disabled={busy === v.id} onChange={(e) => modifier(v, { race: e.target.value })} style={S.select}>
                   {ALL_RACES.map((r) => <option key={r} value={r}>{r}</option>)}
                 </select>
-                <select value={v.clan ?? ""} disabled={busy === v.id} onChange={(e) => modifier(v, { clan: e.target.value || null })} style={{ ...S.select, maxWidth: 170 }}>
-                  <OptionsClan race={v.race} vide="— Commune —" />
+                <select value={v.faction ?? ""} disabled={busy === v.id} onChange={(e) => modifier(v, { faction: e.target.value || null })} style={{ ...S.select, maxWidth: 170 }}>
+                  <OptionsFaction race={v.race} vide="— Commune —" />
                 </select>
                 <select value={v.gender} disabled={busy === v.id} onChange={(e) => modifier(v, { gender: e.target.value as VoiceGender })} style={S.select}>
                   {VOICE_GENDERS.map((g) => <option key={g} value={g}>{g}</option>)}

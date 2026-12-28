@@ -24,7 +24,7 @@ if (typeof globalThis.document === "undefined") {
   };
 }
 
-const JETON = { id: 13, name: "Ours", race: "Ours", clan: null, attack: 2, health: 2, keywords: [], image_url: null };
+const JETON = { id: 13, name: "Ours", race: "Ours", faction: null, attack: 2, health: 2, keywords: [], image_url: null };
 
 /** Graine 1 : éclair sur la Matriarche, puis deux sur l'Ours invoqué (qui en
  *  meurt), puis un dernier sur la Matriarche. */

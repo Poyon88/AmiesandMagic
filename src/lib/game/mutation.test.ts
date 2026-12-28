@@ -21,7 +21,7 @@ function commune(cout: number, atk: number, pv: number, extra: Partial<Card> = {
 
 function mutante(x = 7, extra: Partial<Card> = {}) {
   return mkInstance(mkCard({
-    name: "Larve", mana_cost: 3, attack: 1, health: 1, clan: "Les Cohortes Sanglantes", race: "Gobelins" as never,
+    name: "Larve", mana_cost: 3, attack: 1, health: 1, faction: "Les Cohortes Sanglantes", race: "Gobelins" as never,
     keywords: ["mutation", "taunt"] as never,
     keyword_instances: [{ id: "mutation", x }] as KeywordInstance[],
     effect_text: `[Mutation ${x}]`,
@@ -108,7 +108,7 @@ describe("la mutation", () => {
     const st = applyAction(s, action);
     const m = st.players[0].hand[0];
     expect(m.instanceId).toBe(inst.instanceId);
-    expect([m.card.name, m.card.mana_cost, m.card.clan, m.card.race]).toEqual(["Larve", 3, "Les Cohortes Sanglantes", "Gobelins"]);
+    expect([m.card.name, m.card.mana_cost, m.card.faction, m.card.race]).toEqual(["Larve", 3, "Les Cohortes Sanglantes", "Gobelins"]);
     expect(m.card.attack).toBe(Math.max(a.attack!, b.attack!));
     expect(m.card.health).toBe(Math.max(a.health!, b.health!));
     expect([m.currentAttack, m.currentHealth, m.maxHealth, m.baseAttack, m.baseHealth])

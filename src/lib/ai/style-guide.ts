@@ -1,12 +1,12 @@
-// CHARTES GRAPHIQUES par clan (table `style_guides`, cf.
-// supabase-migration-style-guides.sql) : l'univers visuel commun d'un clan,
+// CHARTES GRAPHIQUES par faction (table `style_guides`, cf.
+// supabase-migration-style-guides.sql) : l'univers visuel commun d'une faction,
 // injecté dans les prompts d'illustration des cartes, jetons, plateaux et
 // héros. La RACE reste le sujet de l'image ; la charte en fixe le monde.
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 export interface StyleGuide {
   id: number;
-  clan: string;
+  faction: string;
   name: string;
   is_default: boolean;
   palette: string | null;
@@ -36,13 +36,13 @@ export const STYLE_GUIDE_FIELDS: { key: StyleGuideField; label: string; prompt: 
   { key: "notes", label: "Notes", prompt: "Notes", aide: "Ce qui n'entre nulle part ailleurs" },
 ];
 
-/** Champs qui font l'UNITÉ d'un clan (toujours appliqués) : le rendu et les
+/** Champs qui font l'UNITÉ d'une faction (toujours appliqués) : le rendu et les
  *  interdits. La palette n'y est plus (2026-10-15) : imposée à chaque carte avec
- *  la lumière, elle peignait tout le clan de la même couleur (Fils du Volcan :
+ *  la lumière, elle peignait tout la faction de la même couleur (Fils du Volcan :
  *  nuit, lave et volcan sur chaque carte). Elle donne désormais des ACCENTS ; la
  *  lumière rejoint le RÉPERTOIRE, où chaque carte pioche. */
 export const STYLE_GUIDE_MANDATORY: readonly StyleGuideField[] = ["art_style", "avoid"];
-/** Couleurs du clan, en touches : la couleur dominante de l'image suit le moment
+/** Couleurs de la faction, en touches : la couleur dominante de l'image suit le moment
  *  et la météo de la carte. */
 export const STYLE_GUIDE_ACCENTS: readonly StyleGuideField[] = ["palette"];
 
@@ -74,7 +74,7 @@ export function elementsCharte(texte: string): string[] {
  *  est réduit à `parChamp` éléments tirés au hasard : une carte isolée ne voit
  *  plus toujours les mêmes premiers éléments de la liste. */
 export function formatStyleGuideForPrompt(
-  sg: Pick<StyleGuide, "clan" | StyleGuideField> | null | undefined,
+  sg: Pick<StyleGuide, "faction" | StyleGuideField> | null | undefined,
   opts: { mode?: "strict" | "repertoire"; tirage?: () => number; parChamp?: number } = {},
 ): string | null {
   if (!sg) return null;
@@ -102,7 +102,7 @@ export function formatStyleGuideForPrompt(
     const repertoire = lignes(estRepertoire);
     if (!obligatoire.length && !accents.length && !repertoire.length) return null;
     return [
-      `ART DIRECTION — clan "${sg.clan}" (house style guide, written in French; apply it, do not quote it).`,
+      `ART DIRECTION — faction "${sg.faction}" (house style guide, written in French; apply it, do not quote it).`,
       ...(obligatoire.length ? ["MANDATORY for every card:", ...obligatoire] : []),
       ...(accents.length ? ["CLAN COLOURS — accents only (one or two touches: cloth, banner, glow, jewel, paint); the dominant colours of the image come from the card's own time of day, weather and setting:", ...accents] : []),
       ...(repertoire.length ? ["REPERTOIRE — ideas to draw from, not a checklist: use at most one or two per card, vary them from card to card, and feel free to invent others in the same spirit. The clan's signature light or landmark is an OPTION, not a rule:", ...repertoire] : []),
@@ -110,7 +110,7 @@ export function formatStyleGuideForPrompt(
   }
   const tout = lignes(() => true);
   if (tout.length === 0) return null;
-  return `ART DIRECTION — clan "${sg.clan}" (house style guide, written in French; apply it, do not quote it):\n${tout.join("\n")}`;
+  return `ART DIRECTION — faction "${sg.faction}" (house style guide, written in French; apply it, do not quote it):\n${tout.join("\n")}`;
 }
 
 function estRepertoire(k: StyleGuideField): boolean {
@@ -118,16 +118,16 @@ function estRepertoire(k: StyleGuideField): boolean {
 }
 
 /** Charte à utiliser (serveur, client service_role) : celle demandée si elle
- *  appartient bien au clan, sinon la charte par défaut du clan, sinon `null`. */
+ *  appartient bien à la faction, sinon la charte par défaut de la faction, sinon `null`. */
 export async function loadStyleGuide(
   admin: SupabaseClient,
-  { id, clan }: { id?: number | null; clan?: string | null },
+  { id, faction }: { id?: number | null; faction?: string | null },
 ): Promise<StyleGuide | null> {
-  if (!clan) return null;
+  if (!faction) return null;
   if (id) {
-    const { data } = await admin.from("style_guides").select("*").eq("id", id).eq("clan", clan).maybeSingle();
+    const { data } = await admin.from("style_guides").select("*").eq("id", id).eq("faction", faction).maybeSingle();
     if (data) return data as StyleGuide;
   }
-  const { data } = await admin.from("style_guides").select("*").eq("clan", clan).eq("is_default", true).maybeSingle();
+  const { data } = await admin.from("style_guides").select("*").eq("faction", faction).eq("is_default", true).maybeSingle();
   return (data as StyleGuide | null) ?? null;
 }

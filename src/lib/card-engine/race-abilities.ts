@@ -185,28 +185,28 @@ export const THEME_ABILITY_RULES: Readonly<Record<string, RaceAbilityRule[]>> = 
   "Anges": [{ interdits: ["Nécrophagie", "Poison"] }],
 };
 
-/** Règles de CLAN, cumulées à celles de la race (la race « Élémentaire » est
- *  partagée par les quatre éléments : seul le clan de l'Air vole). */
-export const CLAN_ABILITY_RULES: Readonly<Record<string, RaceAbilityRule>> = {
+/** Règles de FACTION, cumulées à celles de la race (la race « Élémentaire » est
+ *  partagée par les quatre éléments : seul la faction de l'Air vole). */
+export const FACTION_ABILITY_RULES: Readonly<Record<string, RaceAbilityRule>> = {
   "Le Souffle des Cimes": AILES,
   "Le Socle du Monde": LOURDS,
   "La Vague Sans Fin": AU_SOL,
   "La Colère des Flammes": AU_SOL,
 };
 
-/** Règles cumulées race + clan ; un obligatoire l'emporte sur un interdit. */
-export function regleRace(race: string | null | undefined, clan?: string | null): Required<RaceAbilityRule> {
+/** Règles cumulées race + faction ; un obligatoire l'emporte sur un interdit. */
+export function regleRace(race: string | null | undefined, faction?: string | null): Required<RaceAbilityRule> {
   const r = race ? RACE_ABILITY_RULES[race] : undefined;
   const t = race ? THEME_ABILITY_RULES[race] ?? [] : [];
-  const c = clan ? CLAN_ABILITY_RULES[clan] : undefined;
+  const c = faction ? FACTION_ABILITY_RULES[faction] : undefined;
   const obligatoires = [...new Set([...(r?.obligatoires ?? []), ...(c?.obligatoires ?? [])])];
   const interdits = [...new Set([...(r?.interdits ?? []), ...t.flatMap((x) => x.interdits ?? []), ...(c?.interdits ?? [])])]
     .filter((l) => !obligatoires.includes(l));
   return { interdits, obligatoires };
 }
 
-export function estInterditPourRace(label: string, race: string | null | undefined, clan?: string | null): boolean {
-  return regleRace(race, clan).interdits.includes(label);
+export function estInterditPourRace(label: string, race: string | null | undefined, faction?: string | null): boolean {
+  return regleRace(race, faction).interdits.includes(label);
 }
 
 /** Races sans ailes dont le Vol vient d'une MONTURE volante (griffon, pégase,

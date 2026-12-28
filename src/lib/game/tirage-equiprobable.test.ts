@@ -29,8 +29,8 @@ describe("Découverte — repli sur un vivier où aucun coût ne tient", () => {
       const s = mkState();
       s.rngState = 11 + i * 7919;
       s.turnNumber = 3 + (i % 5) * 2;
-      s.allianceCardPool = [commune(9700, 2, { alliance: "Humains", clan: "Aube" }), commune(9701, 5, { alliance: "Humains", clan: "Aube" }), commune(9702, 8, { alliance: "Humains", clan: "Aube" })];
-      s.players[0].identite = { alliance: "Humains", clan: "Aube" };
+      s.allianceCardPool = [commune(9700, 2, { alliance: "Humains", faction: "Aube" }), commune(9701, 5, { alliance: "Humains", faction: "Aube" }), commune(9702, 8, { alliance: "Humains", faction: "Aube" })];
+      s.players[0].identite = { alliance: "Humains", faction: "Aube" };
       const offre = offreDecouverte(s, s.players[0]);
       expect(offre.length).toBeGreaterThan(0);
       expect(new Set(offre.map(c => c.id)).size).toBe(offre.length);

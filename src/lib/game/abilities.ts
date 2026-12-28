@@ -851,7 +851,7 @@ export const ABILITIES: Record<string, AbilityDef> = {
     creature: { cost: 20, costPerX: 5, se: 5.5, minTier: 4, scalable: true, zone: "Terrain" },
   },
 
-  // ─── Creature-only — Deck / Race / Clan ───────────────────────────────────
+  // ─── Creature-only — Deck / Race / Faction ───────────────────────────────────
   traque_du_destin: {
     id: "traque_du_destin", label: "Traque du destin X", symbol: "🔮",
     desc: "Révèle les X premières cartes du deck ; gardez-en une en main, replacez les autres dessous au hasard.",
@@ -882,30 +882,30 @@ export const ABILITIES: Record<string, AbilityDef> = {
     applicable_to: ["creature"],
     creature: { cost: 25, costPerX: 0, se: 5.5, minTier: 4, scalable: false, zone: "Race" },
   },
-  // FIERTÉ DU CLAN X — `cost` inchangé : X = 1 garde le prix de l'ancien forfait
+  // FIERTÉ DU FACTION X — `cost` inchangé : X = 1 garde le prix de l'ancien forfait
   // (+1/+1). Même escompte faible que Commandement X : le bonus se multiplie par
-  // le nombre d'unités du clan posées ensuite. `costPerX` est à revoir après essai.
-  fierte_du_clan: {
-    id: "fierte_du_clan", label: "Fierté de la faction X", symbol: "🏰",
-    desc: "Tant qu'elle est en jeu, vos unités {clan_de} invoquées arrivent avec +X/+X.",
+  // le nombre d'unités de la faction posées ensuite. `costPerX` est à revoir après essai.
+  fierte_de_la_faction: {
+    id: "fierte_de_la_faction", label: "Fierté de la faction X", symbol: "🏰",
+    desc: "Tant qu'elle est en jeu, vos unités {faction_de} invoquées arrivent avec +X/+X.",
     applicable_to: ["creature", "spell"],
     creature: { cost: 13, costPerX: 11, se: 3.0, minTier: 2, scalable: true, zone: "Faction" },
     // Forme action : une action ne reste pas en jeu, elle POSE donc un emblème
-    // chez son lanceur (PlayerState.emblems, abilityId + sourceClan). Le clan est
+    // chez son lanceur (PlayerState.emblems, abilityId + sourceFaction). La faction est
     // celui de l'ACTION ; la durée se règle sur l'instance (`duration`, vide =
     // permanent). Plusieurs emblèmes s'additionnent, entre eux et avec les unités.
     spell: {
-      desc: "Pose un emblème permanent : vos unités {clan_de} invoquées arrivent avec +X/+X.",
+      desc: "Pose un emblème permanent : vos unités {faction_de} invoquées arrivent avec +X/+X.",
       params: ["amount", "duration"], needsTarget: false,
     },
   },
-  appel_du_clan: {
-    id: "appel_du_clan", label: "Appel de la faction X", symbol: "📯",
-    desc: "Met en jeu gratuitement la 1re unité {clan_de} de coût ≤ X du dessus de votre deck.",
+  appel_de_la_faction: {
+    id: "appel_de_la_faction", label: "Appel de la faction X", symbol: "📯",
+    desc: "Met en jeu gratuitement la 1re unité {faction_de} de coût ≤ X du dessus de votre deck.",
     applicable_to: ["creature", "spell"],
     creature: { cost: 16, costPerX: 5, se: 4.5, minTier: 3, scalable: true, zone: "Faction" },
     spell: {
-      desc: "Met en jeu gratuitement la 1re unité {clan_de} de coût ≤ X de votre deck.",
+      desc: "Met en jeu gratuitement la 1re unité {faction_de} de coût ≤ X de votre deck.",
       params: ["amount"], needsTarget: false,
     },
   },
@@ -1936,8 +1936,8 @@ export const KEYWORD_DEFAULT_X: Readonly<Record<string, number>> = {
   regeneration: 2,
   // Nombre d'unités renvoyées, forfaitaire à 1 jusqu'au 2026-11-15.
   remontee: 1,
-  // Bonus d'arrivée des unités du clan, forfaitaire à +1/+1 jusqu'au 2026-12-08.
-  fierte_du_clan: 1,
+  // Bonus d'arrivée des unités de la faction, forfaitaire à +1/+1 jusqu'au 2026-12-08.
+  fierte_de_la_faction: 1,
 };
 
 export const RANDOM_X_ABILITY_IDS: ReadonlySet<string> = new Set(["selection", "selection_magique", "renfort_royal", "faveur", "tresor"]);
@@ -2094,7 +2094,7 @@ export function creatureEngineId(a: AbilityDef): string {
  *  donc load-bearing — l'adaptateur DOIT respecter le mode exact. Liste tirée
  *  des appels `hasKwOnPlay` et du switch `resolveCuratedKeywordEffect`. */
 export const CURATED_MULTIMODE_IDS: ReadonlySet<string> = new Set([
-  "appel_du_clan", "combustion", "convocation", "convocations_multiples", "dedoublement", "entrainement", "inspiration", "afflux", "espionnage",
+  "appel_de_la_faction", "combustion", "convocation", "convocations_multiples", "dedoublement", "entrainement", "inspiration", "afflux", "espionnage",
   "ombre_du_passe", "pillage", "prescience", "remontee",
   "savant", "suprematie", "tempete", "canon", "vampirisme", "cataclysme", "deferlement", "renforcement", "discipline", "usurpation", "lien_du_sang", "pacte_du_demon", "esprit_de_corps", "impact",
   // Chantier « tous déclencheurs » : effets d'invocation rejoués depuis
@@ -2259,7 +2259,7 @@ export const DEATH_NATURE_IDS: ReadonlySet<string> = new Set([
  *  `trigger` est donc cosmétique/taxonomique (classées "automatic"). */
 export const AUTOMATIC_ABILITY_IDS: ReadonlySet<string> = new Set([
   // Auras / présence continue
-  "terreur", "commandement", "fierte_du_clan", "sang_mele", "totem", "pauvrete",
+  "terreur", "commandement", "fierte_de_la_faction", "sang_mele", "totem", "pauvrete",
   "force_des_ancetres", "seuil_sacrificiel", "purete", "positionnement",
   // Chant côté créature : présence continue pure. Aucun effet propre, aucun
   // déclencheur — le moteur la cherche par `hasKw` au moment où un sort Chant
@@ -2416,7 +2416,7 @@ export const ITEM_ABILITIES: AbilityDef[] = Object.values(ABILITIES)
 export const COUT_OPTIONNEL: Readonly<Record<string, "max" | "exact">> = {
   rappel: "max",
   exhumation: "max",
-  appel_du_clan: "max",
+  appel_de_la_faction: "max",
   selection: "exact",
   selection_magique: "exact",
   renfort_royal: "exact",
@@ -2496,7 +2496,7 @@ export const GRANT_COMPOSED_ID = "_composed";
  *  tours. Graine de `vocab.spell_keywords.{id}.desc_timed` (generate-vocab-fr),
  *  et repli runtime. Sans durée, la description ordinaire dit « permanent ». */
 export const DESC_EMBLEME_TEMPORAIRE: Readonly<Record<string, string>> = {
-  fierte_du_clan: "Pose un emblème pour {turns} tour(s) : vos unités {clan_de} invoquées arrivent avec +X/+X.",
+  fierte_de_la_faction: "Pose un emblème pour {turns} tour(s) : vos unités {faction_de} invoquées arrivent avec +X/+X.",
 };
 
 /** Descriptions FR quand le coût n'est PAS renseigné — la mention du coût
@@ -2540,9 +2540,9 @@ export const DESC_COUT_LIBRE: Readonly<Record<string, { creature?: string; spell
     creature: "Ressuscite une unité de votre cimetière, quel que soit son coût.",
     spell: "Ressuscite une créature de votre cimetière sur le terrain, quel que soit son coût",
   },
-  appel_du_clan: {
-    creature: "Met en jeu gratuitement la 1re unité {clan_de} du dessus de votre deck.",
-    spell: "Met en jeu gratuitement la 1re unité {clan_de} de votre deck.",
+  appel_de_la_faction: {
+    creature: "Met en jeu gratuitement la 1re unité {faction_de} du dessus de votre deck.",
+    spell: "Met en jeu gratuitement la 1re unité {faction_de} de votre deck.",
   },
   selection: {
     creature: "Révèle 3 communes {alignment} ; ajoutez-en une en main.",

@@ -1,9 +1,9 @@
-// Aperçu À BLANC du complément d'un clan : lit les cartes, calcule les briefs,
+// Aperçu À BLANC du complément d'une faction : lit les cartes, calcule les briefs,
 // tire et équilibre le lot. N'écrit rien, n'appelle aucun modèle.
-//   npx vite-node --config vitest.config.ts scripts/apercu-complement-clan.ts "Les Hordes des Steppes" [seed]
+//   npx vite-node --config vitest.config.ts scripts/apercu-complement-faction.ts "Les Hordes des Steppes" [seed]
 import { readFileSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
-import { complementDuClan } from "@/lib/card-forge/complement-clan";
+import { complementDuFaction } from "@/lib/card-forge/complement-faction";
 import { bornesEquilibrage, equilibrer, planBatch, seededRng } from "@/lib/card-engine/brief-generator";
 import { mecaniques } from "@/lib/card-forge/assisted-pipeline";
 import { getBareme } from "@/lib/card-engine/bareme";
@@ -12,11 +12,11 @@ for (const l of readFileSync(".env.local", "utf8").split("\n")) {
   const m = l.match(/^([A-Z_]+)=(.*)$/);
   if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^["']|["']$/g, "");
 }
-const [clan, seed = "1"] = process.argv.slice(2);
+const [faction, seed = "1"] = process.argv.slice(2);
 const admin = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!);
 
 (async () => {
-  const r = await complementDuClan(admin, clan);
+  const r = await complementDuFaction(admin, faction);
   if ("error" in r) { console.error(r.error); process.exit(1); }
   for (const { brief, resume } of r.lots) {
     console.log(`\n=== ${brief.title} — ${resume.aCreer} cartes (dotées : ${resume.dotees}, du type : ${resume.doteesDuType}, modèle : ${resume.modeleCapacites})`);

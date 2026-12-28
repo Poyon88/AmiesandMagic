@@ -3,7 +3,7 @@
 // L'ANCRAGE d'un encart au survol, sur les pages d'alliance.
 //
 // Ce qui se partage entre les capacités emblématiques, les coûts additionnels
-// et le héros d'un clan, ce n'est pas le CONTENU de l'encart — une pastille de
+// et le héros d'une faction, ce n'est pas le CONTENU de l'encart — une pastille de
 // capacité et une fiche de héros n'ont ni la même forme ni les mêmes champs —
 // mais sa MÉCANIQUE : basculer au-dessus ou en dessous selon la place, se
 // recadrer pour ne pas sortir de la fenêtre, et vivre dans un portail parce que
@@ -17,7 +17,7 @@ import { useCallback, useRef, useState } from "react";
 import { overlayRect } from "@/lib/fx/overlayMotion";
 
 /** Au-dessus par défaut ; en dessous quand le haut de fenêtre est trop proche.
- *  La première section de clan est haute dans la page, et un encart ancré vers
+ *  La première section de faction est haute dans la page, et un encart ancré vers
  *  le haut y sortirait de l'écran. */
 const MARGE_HAUTE_PAR_DEFAUT = 210;
 

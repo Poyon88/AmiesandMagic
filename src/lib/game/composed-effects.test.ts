@@ -83,7 +83,7 @@ describe("interpréteur composé — contenus d'effet", () => {
   it("token invoqué : faction EXPLICITE du template prioritaire (choix libre race↔faction)", () => {
     const s0 = mkState();
     // Token de race « Fauves » mais alliance explicite « Hommes-Bêtes ».
-    s0.tokenTemplates = [{ id: 99, race: "Fauves", alliance: "Hommes-Bêtes", clan: null, name: "Tigre", attack: 3, health: 3, image_url: null, keywords: [] }];
+    s0.tokenTemplates = [{ id: 99, race: "Fauves", alliance: "Hommes-Bêtes", faction: null, name: "Tigre", attack: 3, health: 3, image_url: null, keywords: [] }];
     const creature = mkCard({ alliance: "Mercenaires", capabilities: [composedCap("on_play", { content: "summon_token", magnitude: { x: 1 }, tokenId: 99 })] });
     const s = play(s0, mkInstance(creature));
     const token = s.players[0].board.find(c => c.card.race === "Fauves")!;
@@ -93,7 +93,7 @@ describe("interpréteur composé — contenus d'effet", () => {
   it("token invoqué legacy (sans faction) : repli sur la faction de l'invocateur", () => {
     const s0 = mkState();
     // Template sans alliance (token créé avant la colonne).
-    s0.tokenTemplates = [{ id: 98, race: "Fauves", clan: null, name: "Tigre", attack: 3, health: 3, image_url: null, keywords: [] }];
+    s0.tokenTemplates = [{ id: 98, race: "Fauves", faction: null, name: "Tigre", attack: 3, health: 3, image_url: null, keywords: [] }];
     const creature = mkCard({ alliance: "Mercenaires", capabilities: [composedCap("on_play", { content: "summon_token", magnitude: { x: 1 }, tokenId: 98 })] });
     const s = play(s0, mkInstance(creature));
     const token = s.players[0].board.find(c => c.card.race === "Fauves")!;

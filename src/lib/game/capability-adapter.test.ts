@@ -59,25 +59,25 @@ describe("deriveCapabilities — sorts", () => {
     expect(cap.params).toEqual({ x: 2 });
   });
 
-  it("appel_du_clan est polymorphe (créature + sort) et dérive une capacité de sort sans cible", () => {
+  it("appel_de_la_faction est polymorphe (créature + sort) et dérive une capacité de sort sans cible", () => {
     // Authoring : l'ability est applicable aux deux contextes.
-    expect(ABILITIES.appel_du_clan.applicable_to).toEqual(
+    expect(ABILITIES.appel_de_la_faction.applicable_to).toEqual(
       expect.arrayContaining(["creature", "spell"]),
     );
-    // Côté sort : un spell_keyword appel_du_clan dérive une capacité résoluble,
+    // Côté sort : un spell_keyword appel_de_la_faction dérive une capacité résoluble,
     // sans slot de cible (needsTarget: false), avec X reporté en params.x.
     const c = card({
       card_type: "spell",
       attack: null,
       health: null,
-      clan: "incas",
-      spell_keywords: [{ id: "appel_du_clan", amount: 3 }] as SpellKeywordInstance[],
+      faction: "incas",
+      spell_keywords: [{ id: "appel_de_la_faction", amount: 3 }] as SpellKeywordInstance[],
     });
     const [cap] = deriveCapabilities(c);
     expect(cap).toMatchObject({
       trigger: "spell_resolution",
       effectKind: "immediate",
-      abilityId: "appel_du_clan",
+      abilityId: "appel_de_la_faction",
       params: { x: 3 },
     });
     expect(cap.targets).toEqual([]);

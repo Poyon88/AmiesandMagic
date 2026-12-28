@@ -348,10 +348,10 @@ Nom de la capacité, type de carte qui peut la porter, effet. X et Y sont les va
 - **Sang mêlé** (unité) — Gagne +1 ATK et +1 PV pour chaque type de race différent parmi vos alliés en jeu.
 - **Instinct de meute X** (unité) — +X/+X si un allié {alliance_de} est mort ce tour.
 - **Totem** (unité) — Gagne les capacités de vos {race_pl} en jeu.
-- **Fierté de la faction X** (unité et action) — Tant qu'elle est en jeu, vos unités {clan_de} invoquées arrivent avec +X/+X.
-  - sur une action : Pose un emblème permanent : vos unités {clan_de} invoquées arrivent avec +X/+X.
-- **Appel de la faction X** (unité et action) — Met en jeu gratuitement la 1re unité {clan_de} de coût ≤ X du dessus de votre deck.
-  - sur une action : Met en jeu gratuitement la 1re unité {clan_de} de coût ≤ X de votre deck.
+- **Fierté de la faction X** (unité et action) — Tant qu'elle est en jeu, vos unités {faction_de} invoquées arrivent avec +X/+X.
+  - sur une action : Pose un emblème permanent : vos unités {faction_de} invoquées arrivent avec +X/+X.
+- **Appel de la faction X** (unité et action) — Met en jeu gratuitement la 1re unité {faction_de} de coût ≤ X du dessus de votre deck.
+  - sur une action : Met en jeu gratuitement la 1re unité {faction_de} de coût ≤ X de votre deck.
 - **Appel Suprême** (unité et action) — Ajoute en main la carte au coût le plus élevé de votre deck (au hasard si égalité).
 - **Solidarité X** (unité) — Piochez X cartes si vous contrôlez 2 autres unités {race_bare}.
 - **Rassemblement X** (unité et action) — Révèle les X premières cartes du deck ; gardez les {race_pl} en main, défaussez le reste.

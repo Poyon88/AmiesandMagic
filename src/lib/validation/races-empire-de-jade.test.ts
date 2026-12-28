@@ -1,26 +1,26 @@
 // Race « Qilins », ajoutée à **L'Empire de Jade** (alliance `EmpireDuMilieu`) le
-// 2026-09-20 — le clan passe de une à deux races.
+// 2026-09-20 — la faction passe de une à deux races.
 //
 // Quatrième application, le même jour, de l'arbitrage des Nagas : « Humains »
-// est partagée par les quatre clans de l'alliance, donc le clan GARDE son corps
+// est partagée par les quatre factions de l'alliance, donc la faction GARDE son corps
 // (0.90/1.20) et la race n'en déclare aucun. C'est la table de pouvoirs qui
-// fait le qilin : le clan commande et calcule, lui bénit et protège.
+// fait le qilin : la faction commande et calcule, lui bénit et protège.
 import { describe, expect, it } from "vitest";
 import {
   ALLIANCES,
   KEYWORDS,
-  getClanNamesForRace,
+  getFactionNamesForRace,
   getAllianceForRace,
-  getRacesForClan,
+  getRacesForFaction,
 } from "@/lib/card-engine/constants";
 import { generateCardStats } from "@/lib/card-engine/generator";
 import { RACE_FORMS_FR } from "@/lib/card-engine/race-forms";
-import { validateRace } from "./alliance-clan";
+import { validateRace } from "./alliance-faction";
 
-const CLAN = "L'Empire de Jade";
+const FACTION = "L'Empire de Jade";
 
 const def = () => ALLIANCES["EmpireDuMilieu"];
-const clan = () => def().clanProfiles?.[CLAN] ?? {};
+const faction = () => def().factionProfiles?.[FACTION] ?? {};
 const qilins = () => def().raceProfiles?.["Qilins"] ?? {};
 const pouvoirs = () => Object.keys(qilins().likelyKeywords ?? {});
 
@@ -31,21 +31,21 @@ describe("rattachement", () => {
   });
 
   it("n'ouvre QUE L'Empire de Jade", () => {
-    expect(getClanNamesForRace("EmpireDuMilieu", "Qilins")).toEqual([CLAN]);
+    expect(getFactionNamesForRace("EmpireDuMilieu", "Qilins")).toEqual([FACTION]);
   });
 
   it("porte le clan à deux races, sans toucher aux trois autres", () => {
-    expect(getRacesForClan(CLAN)).toEqual(["Humains", "Qilins"]);
-    expect(getRacesForClan("Les Hordes des Steppes")).toEqual(["Humains"]);
-    expect(getRacesForClan("Les Lames de l'Ombre")).toEqual(["Humains", "Tengu", "Oni"]);
-    expect(getRacesForClan("Les Défenseurs d'Ivoire")).toEqual(["Humains", "Nagas"]);
+    expect(getRacesForFaction(FACTION)).toEqual(["Humains", "Qilins"]);
+    expect(getRacesForFaction("Les Hordes des Steppes")).toEqual(["Humains"]);
+    expect(getRacesForFaction("Les Lames de l'Ombre")).toEqual(["Humains", "Tengu", "Oni"]);
+    expect(getRacesForFaction("Les Défenseurs d'Ivoire")).toEqual(["Humains", "Nagas"]);
   });
 
   it("chaque race de la faction a son groupe — aucune n'est orpheline de clan", () => {
     // L'alliance n'a plus de groupe « all » : une race déclarée sans entrée dans
-    // `clans` n'ouvrirait AUCUN clan, en silence.
+    // `factions` n'ouvrirait AUCUN faction, en silence.
     for (const race of def().races) {
-      expect(getClanNamesForRace("EmpireDuMilieu", race).length, race).toBeGreaterThan(0);
+      expect(getFactionNamesForRace("EmpireDuMilieu", race).length, race).toBeGreaterThan(0);
     }
   });
 
@@ -57,16 +57,16 @@ describe("rattachement", () => {
 
 describe("le clan GARDE ses stats — la race n'en déclare aucune", () => {
   it("les Qilins ne déclarent AUCUN statWeights", () => {
-    // La cascade est `clanStatW ?? raceStatW` : un choix d'OBJET ENTIER. Tout
+    // La cascade est `factionStatW ?? raceStatW` : un choix d'OBJET ENTIER. Tout
     // gabarit posé ici serait mort-né sans le moindre avertissement.
     expect(qilins().statWeights).toBeUndefined();
   });
 
   it("le clan, lui, garde bien les siens — et ce corps défensif sied au qilin", () => {
-    expect(clan().statWeights).toEqual({ atk: 0.90, def: 1.20 });
+    expect(faction().statWeights).toEqual({ atk: 0.90, def: 1.20 });
     const moy = (champ: "attack" | "defense") => {
       let t = 0;
-      for (let i = 0; i < 200; i++) t += generateCardStats("EmpireDuMilieu", "Unité", "Rare", 10, "Qilins", CLAN)[champ] ?? 0;
+      for (let i = 0; i < 200; i++) t += generateCardStats("EmpireDuMilieu", "Unité", "Rare", 10, "Qilins", FACTION)[champ] ?? 0;
       return t / 200;
     };
     expect(moy("defense")).toBeGreaterThan(moy("attack"));
@@ -79,8 +79,8 @@ describe("table de pouvoirs — le clan calcule, le qilin bénit", () => {
   });
 
   it("ne double AUCUN pouvoir du clan", () => {
-    const duClan = new Set(Object.keys(clan().likelyKeywords ?? {}));
-    expect(pouvoirs().filter((k) => duClan.has(k))).toEqual([]);
+    const duFaction = new Set(Object.keys(faction().likelyKeywords ?? {}));
+    expect(pouvoirs().filter((k) => duFaction.has(k))).toEqual([]);
   });
 
   it("ne recoupe l'ombrelle de faction sur aucun pouvoir", () => {
@@ -115,7 +115,7 @@ describe("table de pouvoirs — le clan calcule, le qilin bénit", () => {
 
 describe("génération et formes", () => {
   it("renvoie bien la race et des stats non nulles", () => {
-    const c = generateCardStats("EmpireDuMilieu", "Unité", "Rare", 4, "Qilins", CLAN);
+    const c = generateCardStats("EmpireDuMilieu", "Unité", "Rare", 4, "Qilins", FACTION);
     expect(c.race).toBe("Qilins");
     expect((c.attack ?? 0) + (c.defense ?? 0)).toBeGreaterThan(0);
   });
@@ -123,7 +123,7 @@ describe("génération et formes", () => {
   it("n'est pas dans la liste « Vol garanti » — il marche, il ne vole pas", () => {
     let volants = 0;
     for (let i = 0; i < 60; i++) {
-      if (generateCardStats("EmpireDuMilieu", "Unité", "Commune", 3, "Qilins", CLAN).keywords?.includes("Vol")) volants++;
+      if (generateCardStats("EmpireDuMilieu", "Unité", "Commune", 3, "Qilins", FACTION).keywords?.includes("Vol")) volants++;
     }
     expect(volants).toBeLessThan(10);
   });

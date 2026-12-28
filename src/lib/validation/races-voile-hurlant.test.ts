@@ -1,28 +1,28 @@
 // Les trois races ajoutées au « Voile Hurlant » (alliance d'id `Morts-Vivants`,
 // affichée « La Nécropole ») le 2026-08-27 : Poltergeists, Dullahans, Sluaghs.
-// Le clan passe de DEUX à CINQ races et devient le QUATRIÈME du jeu à céder ses
+// La faction passe de DEUX à CINQ races et devient le QUATRIÈME du jeu à céder ses
 // `statWeights`.
 //
 // Ce qui distingue ce lot des trois précédents : le dégraissage de la table de
-// clan est PARTIEL. Seul le paquet incorporel redescend sur les races ; les
-// quatre traits du présage de mort restent au clan (cf. le describe dédié).
+// faction est PARTIEL. Seul le paquet incorporel redescend sur les races ; les
+// quatre traits du présage de mort restent à la faction (cf. le describe dédié).
 import { describe, expect, it } from "vitest";
 import {
   ALLIANCES,
-  getAllClanNames,
-  getClanNamesForRace,
+  getAllFactionNames,
+  getFactionNamesForRace,
   getAllianceForRace,
-  getRacesForClan,
+  getRacesForFaction,
 } from "@/lib/card-engine/constants";
 import { generateCardStats } from "@/lib/card-engine/generator";
 import { RACE_FORMS_FR } from "@/lib/card-engine/race-forms";
-import { validateRace, validateAllianceClan } from "./alliance-clan";
+import { validateRace, validateAllianceFaction } from "./alliance-faction";
 
 const NOUVELLES = ["Poltergeists", "Dullahans", "Sluaghs"] as const;
 const ANCIENNES = ["Spectres", "Banshees"] as const;
 const TOUTES = [...ANCIENNES, ...NOUVELLES] as const;
 const def = () => ALLIANCES["Morts-Vivants"];
-const clan = () => def().clanProfiles?.["Le Voile Hurlant"] ?? {};
+const faction = () => def().factionProfiles?.["Le Voile Hurlant"] ?? {};
 const prof = (r: string) => def().raceProfiles?.[r] ?? {};
 
 describe("rattachement des trois races", () => {
@@ -35,16 +35,16 @@ describe("rattachement des trois races", () => {
 
   it("chacune n'ouvre QUE Le Voile Hurlant", () => {
     for (const r of NOUVELLES) {
-      expect(getClanNamesForRace("Morts-Vivants", r), r).toEqual(["Le Voile Hurlant"]);
+      expect(getFactionNamesForRace("Morts-Vivants", r), r).toEqual(["Le Voile Hurlant"]);
     }
   });
 
   it("le clan compte désormais cinq races, Spectres et Banshees en tête", () => {
-    expect(getRacesForClan("Le Voile Hurlant")).toEqual([...TOUTES]);
+    expect(getRacesForFaction("Le Voile Hurlant")).toEqual([...TOUTES]);
   });
 
   it("n'ouvre aucun clan supplémentaire à la faction", () => {
-    expect(getAllClanNames("Morts-Vivants")).toEqual([
+    expect(getAllFactionNames("Morts-Vivants")).toEqual([
       "Les Rangs Silencieux",
       "Le Voile Hurlant",
       "La Cour Écarlate",
@@ -56,7 +56,7 @@ describe("rattachement des trois races", () => {
     for (const r of NOUVELLES) {
       expect(validateRace(r, "Morts-Vivants"), r).toEqual({ ok: true, race: r });
       expect(validateRace(r, "Elfes").ok, r).toBe(false);
-      expect(validateAllianceClan("Morts-Vivants", "Le Voile Hurlant").ok, r).toBe(true);
+      expect(validateAllianceFaction("Morts-Vivants", "Le Voile Hurlant").ok, r).toBe(true);
     }
   });
 
@@ -69,7 +69,7 @@ describe("rattachement des trois races", () => {
 
 describe("le clan CÈDE ses stats — le Dullahan en est la raison", () => {
   it("le clan ne déclare plus AUCUN statWeights", () => {
-    expect(clan().statWeights).toBeUndefined();
+    expect(faction().statWeights).toBeUndefined();
   });
 
   it("les cinq races en déclarent chacune un", () => {
@@ -122,13 +122,13 @@ describe("le clan CÈDE ses stats — le Dullahan en est la raison", () => {
     //
     // La comparaison « le Dullahan encaisse plus que le Sluagh » a été RETIRÉE
     // parce qu'elle était fausse, et son échec intermittent l'a révélé : les
-    // cinq corps de ce clan ont été écrits en MAGNITUDES et non en PARTS, or
+    // cinq corps de cette faction ont été écrits en MAGNITUDES et non en PARTS, or
     // `statWeights` ne commande que le partage atk/déf. Résultat, ils sont
     // presque indiscernables et l'ordre est en partie inversé :
     //
     //   Sluagh 62,9 % > Dullahan 61,4 % > Spectre/Banshee 58,3 % > Poltergeist 56,3 %
     //
-    // soit 6,6 points d'amplitude, contre 15 à 21 dans les autres clans à
+    // soit 6,6 points d'amplitude, contre 15 à 21 dans les autres factions à
     // plusieurs races. Le Sluagh, censé le plus fragile, frappe le plus fort ;
     // le Poltergeist, censé le plus faible, encaisse le mieux. Un rééquilibrage
     // ne toucherait que la génération FUTURE (les stats sont figées sur chaque
@@ -146,13 +146,13 @@ describe("dégraissage PARTIEL de la table de clan", () => {
     // Terreur, Maléfice, Malédiction et Paralysie valent pour les cinq races —
     // le Dullahan les porte autant que la Banshee. Les descendre aurait forcé à
     // les recopier cinq fois.
-    expect(Object.keys(clan().likelyKeywords ?? {}).sort()).toEqual([
+    expect(Object.keys(faction().likelyKeywords ?? {}).sort()).toEqual([
       "Malédiction X", "Maléfice", "Paralysie", "Terreur X",
     ]);
   });
 
   it("seul le paquet INCORPOREL est redescendu, à l'identique", () => {
-    // Ombre / Invisible / Esquive ne pouvaient pas rester au clan : un cavalier
+    // Ombre / Invisible / Esquive ne pouvaient pas rester à la faction : un cavalier
     // sans tête n'est ni invisible ni insaisissable.
     for (const r of ANCIENNES) {
       expect(prof(r).likelyKeywords, r).toEqual({ "Ombre": 0.55, "Invisible": 0.50, "Esquive": 0.50 });
@@ -168,10 +168,10 @@ describe("dégraissage PARTIEL de la table de clan", () => {
 
   it("Paralysie reste au CLAN, donc hors des profils de ses races", () => {
     // Un test des Ghoules la réserve à la goule parmi les profils de RACE — la
-    // garder au niveau du clan préserve cet invariant sans rien retirer aux
+    // garder au niveau de la faction préserve cet invariant sans rien retirer aux
     // spectres, qui l'avaient déjà. La Ghoule, elle, la garde bien : c'est
     // justement ce que l'on ne veut pas concurrencer.
-    expect(clan().likelyKeywords?.["Paralysie"]).toBe(0.35);
+    expect(faction().likelyKeywords?.["Paralysie"]).toBe(0.35);
     for (const r of TOUTES) {
       expect(Object.keys(prof(r).likelyKeywords ?? {}), r).not.toContain("Paralysie");
     }
@@ -187,9 +187,9 @@ describe("tables de pouvoirs des trois nouvelles", () => {
   });
 
   it("aucune ne double un pouvoir du clan", () => {
-    const duClan = new Set(Object.keys(clan().likelyKeywords ?? {}));
+    const duFaction = new Set(Object.keys(faction().likelyKeywords ?? {}));
     for (const r of TOUTES) {
-      expect(Object.keys(prof(r).likelyKeywords ?? {}).filter((k) => duClan.has(k)), r).toEqual([]);
+      expect(Object.keys(prof(r).likelyKeywords ?? {}).filter((k) => duFaction.has(k)), r).toEqual([]);
     }
   });
 

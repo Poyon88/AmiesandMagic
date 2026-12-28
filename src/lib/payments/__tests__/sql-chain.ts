@@ -39,6 +39,8 @@ export const PAYMENTS_SQL_CHAIN = [
   // Renommage faction → alliance (colonnes, tables, fonctions). En dernier :
   // les migrations ci-dessus créent le schéma sous ses anciens noms.
   "supabase-migration-renommage-alliance.sql",
+  // Puis clan → faction : dans cet ordre, le second réutilise le mot libéré par le premier.
+  "supabase-migration-renommage-faction.sql",
 ] as const;
 
 // Objets Supabase attendus par les migrations mais définis ailleurs. `profiles`

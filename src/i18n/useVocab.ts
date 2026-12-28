@@ -10,9 +10,9 @@ import { composedBadge, composedKeywordName, describeComposedCap } from "@/lib/g
 import { usurpationNote } from "@/lib/game/desc-markers";
 import {
   getAlignmentLabel,
-  getClanName,
+  getFactionName,
   getAllianceDisplayName,
-  getRacesForClan,
+  getRacesForFaction,
   getRacesForAlliance,
   getRarityLabel,
   getRaceName,
@@ -22,7 +22,7 @@ import {
 import type { SafeT } from "./config";
 
 // Vocabulaire de jeu localisé, lié à la langue active. Un seul import pour
-// couvrir mots-clés / alliances / raretés / clans, avec fallback FR intégré.
+// couvrir mots-clés / alliances / raretés / factions, avec fallback FR intégré.
 //
 //   const v = useVocab();
 //   v.keywordLabel(kw);   // "Provocation" | "Taunt" | …
@@ -31,7 +31,7 @@ import type { SafeT } from "./config";
 export interface Vocab {
   keywordLabel: (kw: Keyword) => string;
   // Description d'un mot-clé, localisée, avec les valeurs concrètes de la
-  // carte (race/clan/token/capacité conférée) résolues depuis le contexte.
+  // carte (race/faction/token/capacité conférée) résolues depuis le contexte.
   // Renvoie null si aucune description. Cf. keyword-display.ts.
   keywordDesc: (kw: Keyword, ctx?: KeywordDescCtx) => string | null;
   // Libellé d'un mot-clé, suffixé de sa cible quand la carte la porte
@@ -41,7 +41,7 @@ export interface Vocab {
   keywordScopeNote: (grantScope: "target" | "all_allies" | null | undefined) => string | null;
   /** Déclencheur annoncé après le nom d'un pouvoir : le mot ET sa couleur. */
   keywordTrigger: (kw: Keyword, inst?: KeywordInstance) => TriggerBadge | null;
-  /** Badge d'un mode de déclencheur — effets composés, signatures de clan… */
+  /** Badge d'un mode de déclencheur — effets composés, signatures de faction… */
   triggerBadge: (mode: KeywordMode | undefined) => TriggerBadge | null;
   /** Badge d'un effet COMPOSÉ : dit « Emblème » quand c'en est un, sinon le
    *  déclencheur. Passer la capacité et non son mode — l'emblème ne se déduit
@@ -65,10 +65,10 @@ export interface Vocab {
   // pour faciliter la navigation dans les sélecteurs. Cap à 3 races + « … ».
   allianceNameWithRaces: (alliance: string | null | undefined) => string;
   rarityLabel: (rarity: string | null | undefined) => string;
-  clanName: (clan: string | null | undefined) => string;
-  // Comme `clanName`, mais suffixé des races du clan entre parenthèses
+  factionName: (faction: string | null | undefined) => string;
+  // Comme `factionName`, mais suffixé des races de la faction entre parenthèses
   // (ex. « Les Sylvains (Elfes) »). Cap à 3 races + « … ».
-  clanNameWithRaces: (clan: string | null | undefined) => string;
+  factionNameWithRaces: (faction: string | null | undefined) => string;
   raceName: (race: string | null | undefined) => string;
   alignmentLabel: (alignment: string | null | undefined) => string;
   // Nom de set localisé, indexé par le `code` stable du set (les sets sont des
@@ -97,7 +97,7 @@ export interface Vocab {
 const MAX_RACES_LABEL = 3;
 
 // « Base (Race1, Race2, Race3…) » — races localisées, tronquées à
-// MAX_RACES_LABEL avec « … » si l'alliance/le clan en compte davantage.
+// MAX_RACES_LABEL avec « … » si l'alliance/la faction en compte davantage.
 function labelWithRaces(base: string, raceIds: string[], safe: SafeT): string {
   if (!base || raceIds.length === 0) return base;
   const shown = raceIds.slice(0, MAX_RACES_LABEL).map((r) => getRaceName(r, safe));
@@ -171,9 +171,9 @@ export function useVocab(): Vocab {
         labelWithRaces(getAllianceDisplayName(alliance, safe), getRacesForAlliance(alliance), safe),
       rarityLabel: (rarity: string | null | undefined) =>
         getRarityLabel(rarity, safe),
-      clanName: (clan: string | null | undefined) => getClanName(clan, safe),
-      clanNameWithRaces: (clan: string | null | undefined) =>
-        labelWithRaces(getClanName(clan, safe), getRacesForClan(clan), safe),
+      factionName: (faction: string | null | undefined) => getFactionName(faction, safe),
+      factionNameWithRaces: (faction: string | null | undefined) =>
+        labelWithRaces(getFactionName(faction, safe), getRacesForFaction(faction), safe),
       raceName: (race: string | null | undefined) => getRaceName(race, safe),
       alignmentLabel: (alignment: string | null | undefined) =>
         getAlignmentLabel(alignment, safe),

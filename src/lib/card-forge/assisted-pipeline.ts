@@ -86,7 +86,7 @@ export function cartepourConcept(b: BalancedCard, exclues: readonly string[] = [
   const libres = echangeables(p).filter((id) => b.labels.includes(labelUnite(id) ?? ""));
   const candidats = libres.length ? candidatsEchange(p, exclues) : [];
   return {
-    type: p.type, rarity: p.rarity, mana: p.mana, race: p.race, clan: p.clan, gender: p.gender, mechanics: mecaniques(b),
+    type: p.type, rarity: p.rarity, mana: p.mana, race: p.race, faction: p.faction, gender: p.gender, mechanics: mecaniques(b),
     echangeables: candidats.length ? libres.map((id) => ({ id, label: labelUnite(id)! })) : [],
     candidats: candidats.map((k) => ({ id: k.id, label: k.label, desc: (KEYWORDS[k.label]?.desc ?? "").slice(0, 100) })),
   };
@@ -110,7 +110,7 @@ export async function creerCarte(
     body: JSON.stringify({
       allianceId: p.alliance, type: p.type, rarityId: p.rarity,
       stats: { mana: p.mana, attack: b.attack, defense: b.health, power: null, keywords: labels },
-      raceId: p.race ?? undefined, clanId: p.clan ?? undefined,
+      raceId: p.race ?? undefined, factionId: p.faction ?? undefined,
       gender: p.gender, nameRule: regleNom(p.rarity), notes: brief.notes,
       mechanics: mecaniques(b), forbiddenNames: pris, uniqueName: true,
       ...(concept ? { concept: concept.concept, lexique: concept.lexique } : {}),
@@ -149,7 +149,7 @@ export async function creerCarte(
         flavor_text: texte.flavorText ?? null,
         illustration_prompt: texte.illustrationPrompt ?? null,
         style_guide_id: texte.styleGuideId ?? null,
-        alliance: p.alliance, race: p.race, clan: p.clan,
+        alliance: p.alliance, race: p.race, faction: p.faction,
         card_alignment: alignementAEnregistrer(p.alliance, null),
         convocation_token_id: null, convocation_tokens: null, lycanthropie_token_id: null, entraide_race: null,
         set_id: ed.kind === "set" ? ed.setId : null,
@@ -168,7 +168,7 @@ export async function creerCarte(
     }),
   }));
   // Voix d'entrée en jeu (unités) : la réplique la plus proche de la carte parmi
-  // celles de sa race / son clan / son genre. Un échec laisse le son générique.
+  // celles de sa race / sa faction / son genre. Un échec laisse le son générique.
   let voix: string | null = null;
   if (saved.id && !isSpell && b.cardType !== "item") {
     try {

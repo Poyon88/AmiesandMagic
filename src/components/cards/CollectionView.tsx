@@ -18,9 +18,9 @@ import ExpertCardFrame from "./ExpertCardFrame";
 import AmAtmosphere from "@/components/ui/AmAtmosphere";
 import { AmButton } from "@/components/ui/AmButton";
 
-// Sentinelle du filtre Clan : "" = tous les clans, celle-ci = les cartes qui
-// n'ont pas de clan. Même clé que TokenCascadePicker.
-const NO_CLAN_KEY = "__no_clan__";
+// Sentinelle du filtre Faction : "" = toutes les factions, celle-ci = les cartes qui
+// n'ont pas de faction. Même clé que TokenCascadePicker.
+const NO_FACTION_KEY = "__no_faction__";
 
 // Alignements filtrables. L'alignement n'est PAS une colonne : il est dérivé de
 // l'alliance par getEffectiveAlignment (sauf Mercenaires, qui portent l'override
@@ -96,13 +96,13 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
   const [rarityFilter, setRarityFilter] = useState<string | null>(null);
   const [expertOnly, setExpertOnly] = useState(false);
   const [raceFilter, setRaceFilter] = useState<string | null>(null);
-  const [clanFilter, setClanFilter] = useState<string | null>(null);
+  const [factionFilter, setFactionFilter] = useState<string | null>(null);
   const [alignmentFilter, setAlignmentFilter] = useState<string | null>(null);
   const [filterSet, setFilterSet] = useState("");
   const [filterYear, setFilterYear] = useState("");
   const [formatFilter, setFormatFilter] = useState<string>("");
 
-  // Extract unique alliances, races, clans from cards
+  // Extract unique alliances, races, factions from cards
   const alliances = useMemo(() => {
     const set = new Set<string>();
     cards.forEach(c => { if (c.alliance) set.add(c.alliance); });
@@ -115,27 +115,27 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
     return trier(Array.from(set), vocab.raceName);
   }, [cards, trier, vocab]);
 
-  // Clans restreints à l'alliance sélectionnée : seuls les clans réellement
+  // Factions restreints à l'alliance sélectionnée : seuls les factions réellement
   // portés par des cartes de cette alliance sont proposés. Sans alliance, on
-  // offre tous les clans présents. Même principe que HeroesPage.
-  const clans = useMemo(() => {
+  // offre toutes les factions présents. Même principe que HeroesPage.
+  const factions = useMemo(() => {
     const set = new Set<string>();
     cards.forEach(c => {
-      if (!c.clan) return;
+      if (!c.faction) return;
       if (allianceFilter !== null && c.alliance !== allianceFilter) return;
-      set.add(c.clan);
+      set.add(c.faction);
     });
-    return trier(Array.from(set), vocab.clanNameWithRaces);
+    return trier(Array.from(set), vocab.factionNameWithRaces);
   }, [cards, allianceFilter, trier, vocab]);
 
-  // Changer d'alliance remet le clan à zéro : le clan précédent appartient
+  // Changer d'alliance remet la faction à zéro : la faction précédent appartient
   // rarement à la nouvelle alliance, et la grille se viderait sans que le
-  // sélecteur (qui ne propose plus ce clan) n'explique pourquoi. Piloté par
+  // sélecteur (qui ne propose plus cette faction) n'explique pourquoi. Piloté par
   // l'événement et non par un effet — la règle `set-state-in-effect` du lint
   // interdit le second, et un effet provoquerait un rendu en cascade.
   const selectAlliance = (next: string | null) => {
     setAllianceFilter(next);
-    setClanFilter(null);
+    setFactionFilter(null);
   };
 
   const years = useMemo(() => {
@@ -188,9 +188,9 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
         return false;
       if (raceFilter !== null && !hasRace(card, raceFilter))
         return false;
-      if (clanFilter === NO_CLAN_KEY) {
-        if (card.clan) return false;
-      } else if (clanFilter !== null && card.clan !== clanFilter)
+      if (factionFilter === NO_FACTION_KEY) {
+        if (card.faction) return false;
+      } else if (factionFilter !== null && card.faction !== factionFilter)
         return false;
       if (alignmentFilter !== null && getEffectiveAlignment(card) !== alignmentFilter)
         return false;
@@ -200,7 +200,7 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
         return false;
       return true;
     });
-  }, [cards, formatPredicate, search, manaCostFilter, typeFilter, keywordFilter, allianceFilter, rarityFilter, expertOnly, raceFilter, clanFilter, alignmentFilter, filterSet, filterYear]);
+  }, [cards, formatPredicate, search, manaCostFilter, typeFilter, keywordFilter, allianceFilter, rarityFilter, expertOnly, raceFilter, factionFilter, alignmentFilter, filterSet, filterYear]);
 
   // For normal players: expand cards to show each print separately
   type DisplayItem = {
@@ -258,7 +258,7 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
     setRarityFilter(null);
     setExpertOnly(false);
     setRaceFilter(null);
-    setClanFilter(null);
+    setFactionFilter(null);
     setAlignmentFilter(null);
     setFilterSet("");
     setFilterYear("");
@@ -266,7 +266,7 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
   }
 
   const hasActiveFilters =
-    search || manaCostFilter !== null || typeFilter !== null || keywordFilter !== null || allianceFilter !== null || rarityFilter !== null || expertOnly || raceFilter !== null || clanFilter !== null || alignmentFilter !== null || filterSet !== "" || filterYear !== "" || formatFilter !== "";
+    search || manaCostFilter !== null || typeFilter !== null || keywordFilter !== null || allianceFilter !== null || rarityFilter !== null || expertOnly || raceFilter !== null || factionFilter !== null || alignmentFilter !== null || filterSet !== "" || filterYear !== "" || formatFilter !== "";
 
   return (
     <div className="relative min-h-screen bg-am-bg-0 px-5 py-8 sm:px-8 sm:py-10">
@@ -474,18 +474,18 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
               </select>
             </div>
 
-            {/* Clan filter */}
+            {/* Faction filter */}
             <div className="flex flex-wrap items-center gap-1">
-              <span className={FILTER_LABEL_CLS}>{t("clan_label")}</span>
+              <span className={FILTER_LABEL_CLS}>{t("faction_label")}</span>
               <select
-                value={clanFilter ?? ""}
-                onChange={(e) => setClanFilter(e.target.value || null)}
+                value={factionFilter ?? ""}
+                onChange={(e) => setFactionFilter(e.target.value || null)}
                 className={SELECT_CLS}
               >
                 <option value="">{t("all_masc")}</option>
-                <option value={NO_CLAN_KEY}>{t("no_clan")}</option>
-                {clans.map((c) => (
-                  <option key={c} value={c}>{vocab.clanNameWithRaces(c)}</option>
+                <option value={NO_FACTION_KEY}>{t("no_faction")}</option>
+                {factions.map((c) => (
+                  <option key={c} value={c}>{vocab.factionNameWithRaces(c)}</option>
                 ))}
               </select>
             </div>

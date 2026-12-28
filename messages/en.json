@@ -335,9 +335,9 @@
         "label": "Mixed Blood",
         "desc": "Gains +1 ATK and +1 HP for each different race type among your allies in play."
       },
-      "fierte_du_clan": {
+      "fierte_de_la_faction": {
         "label": "Faction Pride X",
-        "desc": "While in play, your summoned {clan_de} units arrive with +X/+X."
+        "desc": "While in play, your summoned {faction_de} units arrive with +X/+X."
       },
       "solidarite": {
         "label": "Solidarity X",
@@ -359,10 +359,10 @@
         "label": "Totem",
         "desc": "Gains the abilities of your {race_pl} in play."
       },
-      "appel_du_clan": {
+      "appel_de_la_faction": {
         "label": "Faction Call X",
-        "desc": "Puts into play for free the 1st {clan_de} unit with cost ≤ X from the top of your deck.",
-        "desc_any": "Puts the top {clan_de} unit from your deck into play for free."
+        "desc": "Puts into play for free the 1st {faction_de} unit with cost ≤ X from the top of your deck.",
+        "desc_any": "Puts the top {faction_de} unit from your deck into play for free."
       },
       "appel_supreme": {
         "label": "Supreme Call",
@@ -697,15 +697,15 @@
         "desc": "Takes control of the targeted enemy unit with cost ≤ X.",
         "desc_any": "Takes control of the targeted enemy unit."
       },
-      "fierte_du_clan": {
+      "fierte_de_la_faction": {
         "label": "Faction Pride X",
-        "desc": "Places a permanent emblem: your summoned {clan_de} units arrive with +X/+X.",
-        "desc_timed": "Places an emblem for {turns} turn(s): your summoned {clan_de} units arrive with +X/+X."
+        "desc": "Places a permanent emblem: your summoned {faction_de} units arrive with +X/+X.",
+        "desc_timed": "Places an emblem for {turns} turn(s): your summoned {faction_de} units arrive with +X/+X."
       },
-      "appel_du_clan": {
+      "appel_de_la_faction": {
         "label": "Faction Call X",
-        "desc": "Puts into play for free the 1st {clan_de} unit with cost ≤ X from your deck.",
-        "desc_any": "Puts the top {clan_de} unit from your deck into play for free."
+        "desc": "Puts into play for free the 1st {faction_de} unit with cost ≤ X from your deck.",
+        "desc_any": "Puts the top {faction_de} unit from your deck into play for free."
       },
       "appel_supreme": {
         "label": "Supreme Call",
@@ -1216,7 +1216,7 @@
       "pool": {
         "race": " of race {v}",
         "alliance": " from the Alliance {v}",
-        "clan": " from the Faction {v}",
+        "faction": " from the Faction {v}",
         "keyword": " with the ability {v}",
         "type_creature": " of type Unit",
         "type_spell": " of type action",
@@ -1356,7 +1356,7 @@
       "Épique": "Epic",
       "Légendaire": "Unique"
     },
-    "clans": {
+    "factions": {
       "Les Sylvains": "The Sylvans",
       "Les Hauts-Elfes": "The High Elves",
       "La Forêt d'Émeraude": "The Emerald Forest",
@@ -2189,7 +2189,7 @@
         "upto": "up to {n} Chaos Warriors"
       }
     },
-    "clans_forms": {
+    "factions_forms": {
       "Clan des Mille Tunnels": "of the Thousand Tunnels",
       "Clan des Premiers Géants": "of the First Giants",
       "Les Sylvains": "of the Sylvans",
@@ -2252,8 +2252,8 @@
       "race_bare": "of the same race",
       "race_de": "of the same race",
       "race_pl": "units of the same race",
-      "clan": "your faction",
-      "clan_de": "from the same faction",
+      "faction": "your faction",
+      "faction_de": "from the same faction",
       "alliance": "your alliance",
       "alliance_de": "from the same alliance",
       "alignment": "of the same alignment",
@@ -2483,7 +2483,7 @@
     "heroes_empty": "No heroes unlocked yet.",
     "heroes_filter_all": "All",
     "heroes_label_alliance": "Alliance",
-    "heroes_label_clan": "Faction",
+    "heroes_label_faction": "Faction",
     "heroes_label_rarity": "Rarity",
     "heroes_loading": "Loading…",
     "heroes_load_error": "Could not load your heroes.",
@@ -2965,7 +2965,7 @@
     "section_race2": "Race 2 (dual-race unit)",
     "main_races": "Main Races",
     "all_races": "All Races",
-    "section_clan": "Faction",
+    "section_faction": "Faction",
     "section_alignment": "Alignment",
     "section_type": "Type",
     "section_rarity": "Rarity",
@@ -3124,8 +3124,8 @@
     "alliance_optional": "ALLIANCE (optional)",
     "deduced_from_race": "-- Derived from race --",
     "choose_dash_cap": "-- Choose --",
-    "clan_optional": "FACTION (optional)",
-    "no_clan_available": "No Faction available",
+    "faction_optional": "FACTION (optional)",
+    "no_faction_available": "No Faction available",
     "none_dash": "-- None --",
     "token_name_label": "TOKEN NAME",
     "token_name_placeholder": "Ex: Elven Recruit",
@@ -3151,7 +3151,7 @@
     "card_back_name_placeholder": "Ex: Guardian of the Ancient Woods",
     "alliance_label": "ALLIANCE",
     "none_dash_f": "-- None --",
-    "clan_label": "FACTION",
+    "faction_label": "FACTION",
     "rarity_label": "RARITY",
     "copies_label": "COPIES",
     "default_checkbox": "Default",
@@ -3383,7 +3383,7 @@
     "selection_subtitle": "Choose a card to add to your hand",
     "discovery_title": "🔭 Discovery",
     "discovery_subtitle": "Your draw this turn: choose a card",
-    "discovery_other_clan": "Other Faction",
+    "discovery_other_faction": "Other Faction",
     "discovery_other_alliance": "Other Alliance",
     "power_hero_activated": "Heroic power activated",
     "power_used_this_turn": "Used this turn",
@@ -3636,7 +3636,7 @@
     "max_three_copies": "Max 3 copies",
     "alignment_conflict": "Alignment conflict",
     "one_alliance_only": "Only 1 Alliance allowed",
-    "one_clan_only": "Only 1 Faction allowed",
+    "one_faction_only": "Only 1 Faction allowed",
     "max_mercenaires": "Max {max} Mercenaries",
     "no_slot_available": "No slots available",
     "max_capability": "Max {max} × \"{label}\" ability",
@@ -3660,7 +3660,7 @@
     "items": "Items",
     "all_capabilities": "Abilities",
     "all_races": "Races",
-    "all_clans": "Factions",
+    "all_factions": "Factions",
     "all_sets": "Sets",
     "year": "Year",
     "rarity_abbr_uncommon": "UC",
@@ -3691,9 +3691,9 @@
     "card_back": "Card Back",
     "choose_card_back": "Choose a card back",
     "mono_alliance": "Single Alliance",
-    "mono_clan": "Single Faction",
-    "clan_label": "Faction:",
-    "no_clan": "No Faction",
+    "mono_faction": "Single Faction",
+    "faction_label": "Faction:",
+    "no_faction": "No Faction",
     "alignment_label": "Alignment:",
     "deck": "Deck",
     "mana_curve_tooltip": "{label} mana: {count, plural, one {# card} other {# cards}}",
@@ -3708,11 +3708,11 @@
     "passive": "PASSIVE",
     "mana": "MANA",
     "no_board_available": "No board available.",
-    "board_other_clan": "This board is reserved for decks of the {clan} Faction.",
-    "boards_other_clans": "Boards from a Faction other than the deck's are not offered.",
+    "board_other_faction": "This board is reserved for decks of the {faction} Faction.",
+    "boards_other_factions": "Boards from a Faction other than the deck's are not offered.",
     "no_card_back_available": "No card back available.",
-    "card_back_other_clan": "This card back is reserved for decks of the {clan} Faction.",
-    "card_backs_other_clans": "Card backs from a Faction other than the deck's are not offered.",
+    "card_back_other_faction": "This card back is reserved for decks of the {faction} Faction.",
+    "card_backs_other_factions": "Card backs from a Faction other than the deck's are not offered.",
     "format_number": "Format {id}",
     "no_format": "No format",
     "compose_your_army": "Build Your Army",
@@ -3823,9 +3823,9 @@
     "defense": "Defensive",
     "commons": "{count, plural, one {# Common} other {# Commons}}",
     "more_races": "+{count}",
-    "free_commons": "{count, plural, one {# common card} other {# common cards}} · {clans, plural, one {# Faction} other {# Factions}} — free from day one.",
-    "no_clan_title": "Open to all Factions",
-    "no_clan_desc": "These cards belong to no Faction: they fit into any deck of the Alliance, whichever Faction you build it around.",
+    "free_commons": "{count, plural, one {# common card} other {# common cards}} · {factions, plural, one {# Faction} other {# Factions}} — free from day one.",
+    "no_faction_title": "Open to all Factions",
+    "no_faction_desc": "These cards belong to no Faction: they fit into any deck of the Alliance, whichever Faction you build it around.",
     "other_alliances": "See other Alliances",
     "costs": "Additional costs",
     "cost_life": "Life points",
@@ -3840,7 +3840,7 @@
     "cost_sacrifice_desc": "These cards require sacrificing creatures you control, in addition to their mana cost.",
     "cost_exile_desc": "These cards exile cards from the top of your deck, in addition to their mana cost.",
     "cost_topdeck_desc": "These cards require putting cards from your hand back on top of your deck, in addition to their mana cost.",
-    "commons_count": "{count, plural, one {# common card} other {# common cards}} · {clans, plural, one {# Faction} other {# Factions}}"
+    "commons_count": "{count, plural, one {# common card} other {# common cards}} · {factions, plural, one {# Faction} other {# Factions}}"
   },
   "alliance_action": {
     "visitor_pitch": "Create your account to start with {alliance}: all its common cards will be given to you for free.",
@@ -4062,9 +4062,9 @@
     "reveal_kind": "Type",
     "reveal_rarity": "Rarity",
     "reveal_alliance": "Alliance",
-    "reveal_clan": "Faction",
+    "reveal_faction": "Faction",
     "reveal_no_alliance": "No Alliance",
-    "reveal_no_clan": "No Faction",
+    "reveal_no_faction": "No Faction",
     "reveal_print": "Copy #{n} / {max}",
     "reveal_fallback": "The rarity drawn was sold out: the forge dropped down one tier.",
     "reveal_skip": "Skip",

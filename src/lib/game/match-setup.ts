@@ -29,7 +29,7 @@ import { lireRegles, reglesDeCetteBuild, reglesInitiales, type ReglesDecouverte 
 export const GAME_CARD_COLUMNS =
   "id, name, mana_cost, card_type, attack, health, effect_text, flavor_text, " +
   "keywords, keyword_instances, spell_keywords, spell_effects, capabilities, " +
-  "image_url, alliance, race, race2, clan, rarity, card_alignment, convocation_token_id, " +
+  "image_url, alliance, race, race2, faction, rarity, card_alignment, convocation_token_id, " +
   "convocation_tokens, lycanthropie_token_id, entraide_race, set_id, card_year, " +
   "card_month, sfx_play_url, sfx_death_url, sfx_exile_url, life_cost, discard_cost, sacrifice_cost, exile_cost, topdeck_cost, retreat_cost, eveil_cost, equip_cost, discoverable, deckable, status";
 
@@ -43,7 +43,7 @@ export interface HeroRow {
   name: string;
   race: string;
   alliance?: string | null;
-  clan?: string | null;
+  faction?: string | null;
   power_name: string;
   power_cost: number;
   power_effect: HeroPowerEffect;
@@ -65,7 +65,7 @@ export function mapHeroRow(row: HeroRow | null): HeroDefinition | null {
     name: row.name,
     race: row.race as Race,
     alliance: row.alliance ?? null,
-    clan: row.clan ?? null,
+    faction: row.faction ?? null,
     powerName: row.power_name,
     powerCost: row.power_cost,
     powerEffect: row.power_effect,

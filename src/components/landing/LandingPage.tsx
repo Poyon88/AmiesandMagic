@@ -21,7 +21,7 @@ import Marque from "@/components/shared/Marque";
 // ─── Textes ────────────────────────────────────────────────────────────────
 
 // La page de garde ne porte QUE ses accroches. Les noms d'alliance, de race,
-// de clan, de rareté et d'alignement viennent du catalogue `vocab`, traduit
+// de faction, de rareté et d'alignement viennent du catalogue `vocab`, traduit
 // dans les 8 locales et déjà utilisé par le jeu.
 type Dict = {
   nav_play: string;
@@ -65,7 +65,7 @@ type Vocab = {
   alliances?: Record<string, { displayName?: string }>;
   rarities?: Record<string, string>;
   races?: Record<string, string>;
-  clans?: Record<string, string>;
+  factions?: Record<string, string>;
   alignments?: Record<string, string>;
 };
 

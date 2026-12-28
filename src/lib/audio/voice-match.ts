@@ -4,17 +4,17 @@
 // /api/voice-sfx/assign, puis la prise la moins utilisée de cette réplique.
 //
 // Candidates, du plus précis au plus large :
-//   · même race ; voix du CLAN de la carte, à défaut voix communes à la race ;
+//   · même race ; voix du FACTION de la carte, à défaut voix communes à la race ;
 //   · même genre, à défaut voix neutres. Une carte sans genre connu (anciennes
 //     cartes) garde toutes les voix : Claude le déduit de la carte.
 import type { VoiceGender, VoiceSfx } from "./voice-sfx";
 import { baseFichier } from "./voice-sfx";
 
-export type VoixCandidate = Pick<VoiceSfx, "id" | "race" | "clan" | "gender" | "source_filename" | "file_path" | "file_url">;
+export type VoixCandidate = Pick<VoiceSfx, "id" | "race" | "faction" | "gender" | "source_filename" | "file_path" | "file_url">;
 
 export interface CarteVoix {
   race: string | null;
-  clan: string | null;
+  faction: string | null;
   gender: string | null;   // "homme" | "femme" | "neutre" | null (cards.gender)
 }
 
@@ -27,8 +27,8 @@ export function genreVoix(g: string | null): VoiceGender | null {
 export function candidatesVoix<V extends VoixCandidate>(carte: CarteVoix, voix: V[]): V[] {
   if (!carte.race) return [];
   const race = voix.filter((v) => v.race === carte.race);
-  const duClan = carte.clan ? race.filter((v) => v.clan === carte.clan) : [];
-  const niveau = duClan.length ? duClan : race.filter((v) => v.clan === null);
+  const duFaction = carte.faction ? race.filter((v) => v.faction === carte.faction) : [];
+  const niveau = duFaction.length ? duFaction : race.filter((v) => v.faction === null);
   const g = genreVoix(carte.gender);
   if (!g) return niveau;
   const meme = niveau.filter((v) => v.gender === g);

@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
-import { ALLIANCES, getAllClanNames, getAllianceDisplayName, getRarityLabel } from "@/lib/card-engine/constants";
+import { ALLIANCES, getAllFactionNames, getAllianceDisplayName, getRarityLabel } from "@/lib/card-engine/constants";
 import { AIDE_DU_MOIS, DU_MOIS, OptionsMois, nomDuMois, useEditions } from "@/components/admin/editionDuMois";
 
 interface CardBack {
@@ -14,14 +14,14 @@ interface CardBack {
   max_prints: number | null;
   is_default: boolean;
   alliance: string | null;
-  /** Dos de clan : réservé aux decks de ce clan (null = toute l'alliance). */
-  clan?: string | null;
+  /** Dos de faction : réservé aux decks de cette faction (null = toute l'alliance). */
+  faction?: string | null;
   created_at: string;
 }
 
 const RARITIES = ["Commune", "Peu Commune", "Rare", "Épique", "Légendaire"];
 const ALLIANCE_IDS = Object.keys(ALLIANCES);
-/** Valeur de filtre « sans alliance » / « sans clan » (dos ouverts à tous). */
+/** Valeur de filtre « sans alliance » / « sans faction » (dos ouverts à tous). */
 const SANS = "__sans__";
 const DEFAULT_MAX_PRINTS: Record<string, number> = {
   "Légendaire": 1,
@@ -75,7 +75,7 @@ export default function CardBackManager() {
   const [newImagePreview, setNewImagePreview] = useState<string | null>(null);
   const [newRarity, setNewRarity] = useState<string>("Commune");
   const [newAlliance, setNewAlliance] = useState<string>("");
-  const [newClan, setNewClan] = useState<string>("");
+  const [newFaction, setNewFaction] = useState<string>("");
   const [replacingId, setReplacingId] = useState<number | null>(null);
   const [newMaxPrints, setNewMaxPrints] = useState<number | null>(null);
   const [newIsDefault, setNewIsDefault] = useState(false);
@@ -87,7 +87,7 @@ export default function CardBackManager() {
   const [genMessage, setGenMessage] = useState<string | null>(null);
   // Filtres de la liste ("" = tout).
   const [filtreAlliance, setFiltreAlliance] = useState<string>("");
-  const [filtreClan, setFiltreClan] = useState<string>("");
+  const [filtreFaction, setFiltreFaction] = useState<string>("");
   const [filtreRarete, setFiltreRarete] = useState<string>("");
 
   const load = useCallback(async () => {
@@ -132,7 +132,7 @@ export default function CardBackManager() {
 
   const handleAdd = async () => {
     if (!newName.trim() || !newImage) return;
-    if (newMois && !newClan) {
+    if (newMois && !newFaction) {
       setError("Un dos du mois doit avoir une faction : il est réservé aux decks de cette faction.");
       return;
     }
@@ -151,7 +151,7 @@ export default function CardBackManager() {
           imageMimeType: newImage.mimeType,
           rarity: newRarity,
           alliance: newAlliance || null,
-          clan: newClan || null,
+          faction: newFaction || null,
           max_prints: effectiveMaxPrints,
           is_default: newIsDefault,
           // Le serveur le passe alors Peu Commun, sans tirage, et le rattache.
@@ -169,7 +169,7 @@ export default function CardBackManager() {
       setNewImagePreview(null);
       setNewRarity("Commune");
       setNewAlliance("");
-      setNewClan("");
+      setNewFaction("");
       setNewMaxPrints(null);
       setNewIsDefault(false);
       setNewMois("");
@@ -243,24 +243,24 @@ export default function CardBackManager() {
     );
   }
 
-  // Clans proposés au filtre : ceux de l'alliance filtrée, sinon tous, plus
+  // Factions proposés au filtre : ceux de l'alliance filtrée, sinon tous, plus
   // ceux portés par un dos mais sortis des listes.
   const alliancesDuFiltre = filtreAlliance && filtreAlliance !== SANS ? [filtreAlliance] : ALLIANCE_IDS;
-  const clansDuFiltre = filtreAlliance === SANS ? [] : [...new Set([
-    ...alliancesDuFiltre.flatMap((f) => getAllClanNames(f)),
-    ...cardBacks.filter((cb) => cb.clan && (!filtreAlliance || cb.alliance === filtreAlliance)).map((cb) => cb.clan!),
+  const factionsDuFiltre = filtreAlliance === SANS ? [] : [...new Set([
+    ...alliancesDuFiltre.flatMap((f) => getAllFactionNames(f)),
+    ...cardBacks.filter((cb) => cb.faction && (!filtreAlliance || cb.alliance === filtreAlliance)).map((cb) => cb.faction!),
   ])].sort((a, b) => a.localeCompare(b, "fr"));
 
   const dosFiltres = cardBacks.filter((cb) => {
     if (filtreAlliance && (filtreAlliance === SANS ? !!cb.alliance : cb.alliance !== filtreAlliance)) return false;
-    if (filtreClan && (filtreClan === SANS ? !!cb.clan : cb.clan !== filtreClan)) return false;
+    if (filtreFaction && (filtreFaction === SANS ? !!cb.faction : cb.faction !== filtreFaction)) return false;
     if (filtreRarete) {
       const duMois = !!editionDe(cb.id);
       if (filtreRarete === DU_MOIS ? !duMois : (duMois || (cb.rarity ?? "Commune") !== filtreRarete)) return false;
     }
     return true;
   });
-  const filtreActif = !!(filtreAlliance || filtreClan || filtreRarete);
+  const filtreActif = !!(filtreAlliance || filtreFaction || filtreRarete);
   const styleFiltre: React.CSSProperties = { width: "100%", padding: "6px 10px", borderRadius: 5, border: "1px solid #e0e0e0", fontSize: 12, marginTop: 4 };
 
   return (
@@ -322,7 +322,7 @@ export default function CardBackManager() {
             <label style={STYLE.label}>Alliance</label>
             <select
               value={newAlliance}
-              onChange={(e) => { setNewAlliance(e.target.value); setNewClan(""); }}
+              onChange={(e) => { setNewAlliance(e.target.value); setNewFaction(""); }}
               style={{ width: "100%", padding: "6px 10px", borderRadius: 5, border: "1px solid #e0e0e0", fontSize: 12, marginTop: 4 }}
             >
               <option value="">— Aucune —</option>
@@ -332,14 +332,14 @@ export default function CardBackManager() {
           <div style={{ minWidth: 140 }}>
             <label style={STYLE.label}>Faction</label>
             <select
-              value={newClan}
-              onChange={(e) => setNewClan(e.target.value)}
+              value={newFaction}
+              onChange={(e) => setNewFaction(e.target.value)}
               disabled={!newAlliance}
               title="Un dos de faction n'est utilisable que dans un deck de cette faction."
               style={{ width: "100%", padding: "6px 10px", borderRadius: 5, border: "1px solid #e0e0e0", fontSize: 12, marginTop: 4 }}
             >
               <option value="">— Toute l'alliance —</option>
-              {getAllClanNames(newAlliance).map((c) => <option key={c} value={c}>{c}</option>)}
+              {getAllFactionNames(newAlliance).map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </div>
           {newMois && (
@@ -413,7 +413,7 @@ export default function CardBackManager() {
               <label style={STYLE.label}>Filtrer par alliance</label>
               <select
                 value={filtreAlliance}
-                onChange={(e) => { setFiltreAlliance(e.target.value); setFiltreClan(""); }}
+                onChange={(e) => { setFiltreAlliance(e.target.value); setFiltreFaction(""); }}
                 style={styleFiltre}
               >
                 <option value="">Toutes</option>
@@ -424,14 +424,14 @@ export default function CardBackManager() {
             <div style={{ flex: 1, minWidth: 150 }}>
               <label style={STYLE.label}>Faction</label>
               <select
-                value={filtreClan}
-                onChange={(e) => setFiltreClan(e.target.value)}
+                value={filtreFaction}
+                onChange={(e) => setFiltreFaction(e.target.value)}
                 disabled={filtreAlliance === SANS}
                 style={styleFiltre}
               >
                 <option value="">Tous</option>
                 <option value={SANS}>— Sans faction —</option>
-                {clansDuFiltre.map((c) => <option key={c} value={c}>{c}</option>)}
+                {factionsDuFiltre.map((c) => <option key={c} value={c}>{c}</option>)}
               </select>
             </div>
             <div style={{ flex: 1, minWidth: 150 }}>
@@ -452,7 +452,7 @@ export default function CardBackManager() {
               </span>
               {filtreActif && (
                 <button
-                  onClick={() => { setFiltreAlliance(""); setFiltreClan(""); setFiltreRarete(""); }}
+                  onClick={() => { setFiltreAlliance(""); setFiltreFaction(""); setFiltreRarete(""); }}
                   style={{ ...STYLE.button, background: "transparent", color: "#555", border: "1px solid #ccc", padding: "5px 12px" }}
                 >
                   Réinitialiser
@@ -569,7 +569,7 @@ export default function CardBackManager() {
                   <span style={STYLE.label}>Alliance :</span>
                   <select
                     value={cb.alliance ?? ""}
-                    onChange={(e) => handleUpdateField(cb, { alliance: e.target.value || null, clan: null })}
+                    onChange={(e) => handleUpdateField(cb, { alliance: e.target.value || null, faction: null })}
                     style={{ padding: "3px 8px", borderRadius: 4, border: "1px solid #e0e0e0", fontSize: 11 }}
                   >
                     <option value="">— Aucune —</option>
@@ -585,14 +585,14 @@ export default function CardBackManager() {
                   <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                     <span style={STYLE.label}>Faction :</span>
                     <select
-                      value={cb.clan ?? ""}
-                      onChange={(e) => handleUpdateField(cb, { clan: e.target.value || null })}
+                      value={cb.faction ?? ""}
+                      onChange={(e) => handleUpdateField(cb, { faction: e.target.value || null })}
                       title="Un dos de faction n'est utilisable que dans un deck de cette faction."
                       style={{ padding: "3px 8px", borderRadius: 4, border: "1px solid #e0e0e0", fontSize: 11 }}
                     >
                       <option value="">— Toute l'alliance —</option>
-                      {/* Le clan en base reste proposé même s'il a quitté la liste. */}
-                      {[...new Set([...getAllClanNames(cb.alliance), ...(cb.clan ? [cb.clan] : [])])].map((c) => (
+                      {/* La faction en base reste proposé même s'il a quitté la liste. */}
+                      {[...new Set([...getAllFactionNames(cb.alliance), ...(cb.faction ? [cb.faction] : [])])].map((c) => (
                         <option key={c} value={c}>{c}</option>
                       ))}
                     </select>

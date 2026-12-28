@@ -7,7 +7,7 @@
 import { useEffect, useState } from "react";
 
 interface Ligne {
-  id: number; name: string; hero: string | null; alliance: string | null; clan: string | null;
+  id: number; name: string; hero: string | null; alliance: string | null; faction: string | null;
   owner: string; marque: boolean; jouable: boolean;
 }
 
@@ -75,7 +75,7 @@ export default function DecksOrdinateur() {
                 </td>
                 <td style={{ padding: 8, fontWeight: 600 }}>{d.name}</td>
                 <td style={{ padding: 8 }}>{d.hero ?? "—"}</td>
-                <td style={{ padding: 8 }}>{[d.alliance, d.clan].filter(Boolean).join(" · ") || "—"}</td>
+                <td style={{ padding: 8 }}>{[d.alliance, d.faction].filter(Boolean).join(" · ") || "—"}</td>
                 <td style={{ padding: 8 }}>{d.owner}</td>
                 <td style={{ padding: 8, color: d.jouable ? "#15803d" : "#b45309" }}>
                   {d.jouable ? "Jouable" : "Non jouable (50 cartes, héros, cartes disponibles)"}

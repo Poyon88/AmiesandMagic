@@ -1,7 +1,7 @@
-// Race SANS alliance (Bâtiments) : assignable partout, tous clans, jamais tirée.
+// Race SANS alliance (Bâtiments) : assignable partout, tous factions, jamais tirée.
 import { describe, expect, it } from "vitest";
-import { ALLIANCES, getAllClanNames, getAllRaces, getAssignableRaces, getClanNamesForRace, RACES_SANS_ALLIANCE } from "./constants";
-import { validateRace } from "@/lib/validation/alliance-clan";
+import { ALLIANCES, getAllFactionNames, getAllRaces, getAssignableRaces, getFactionNamesForRace, RACES_SANS_ALLIANCE } from "./constants";
+import { validateRace } from "@/lib/validation/alliance-faction";
 
 describe("races sans faction", () => {
   it("Bâtiments est assignable dans chaque faction et acceptée à l'enregistrement", () => {
@@ -14,7 +14,7 @@ describe("races sans faction", () => {
   });
 
   it("accueillie par tous les clans de la faction", () => {
-    expect(getClanNamesForRace("Elfes", "Bâtiments").sort()).toEqual(getAllClanNames("Elfes").sort());
+    expect(getFactionNamesForRace("Elfes", "Bâtiments").sort()).toEqual(getAllFactionNames("Elfes").sort());
   });
 
   it("jamais dans les listes de races des factions (où pioche le générateur)", () => {

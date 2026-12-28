@@ -3,10 +3,10 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { candidatesVoix, priseMoinsUtilisee, repliquesVoix, type VoixCandidate } from './voice-match';
 
-export const COLONNES_CARTE = 'id, name, card_type, race, clan, gender, rarity, keywords, flavor_text, illustration_prompt, sfx_play_url, status';
+export const COLONNES_CARTE = 'id, name, card_type, race, faction, gender, rarity, keywords, flavor_text, illustration_prompt, sfx_play_url, status';
 
 export interface CarteLue {
-  id: number; name: string; card_type: string; race: string | null; clan: string | null; gender: string | null;
+  id: number; name: string; card_type: string; race: string | null; faction: string | null; gender: string | null;
   rarity: string | null; keywords: string[] | null; flavor_text: string | null; illustration_prompt: string | null;
   sfx_play_url: string | null; status: string | null;
 }
@@ -14,7 +14,7 @@ export interface CarteLue {
 export interface ResultatVoix { id: number; name: string; replique?: string; voixId?: number; raison?: string; ignoree?: string }
 
 async function toutesLesVoix(sb: SupabaseClient): Promise<VoixCandidate[]> {
-  const { data, error } = await sb.from('voice_sfx').select('id, race, clan, gender, source_filename, file_path, file_url').order('id');
+  const { data, error } = await sb.from('voice_sfx').select('id, race, faction, gender, source_filename, file_path, file_url').order('id');
   if (error) throw new Error(error.message);
   return data ?? [];
 }
@@ -43,7 +43,7 @@ async function choisirReplique(c: CarteLue, repliques: { texte: string; gender: 
   const prompt = `Tu choisis la réplique VOCALE prononcée quand cette carte de jeu entre en jeu.
 
 Carte : « ${c.name} »
-Race : ${c.race ?? '—'} · Clan : ${c.clan ?? '—'} · Genre : ${genre} · Rareté : ${c.rarity ?? '—'}
+Race : ${c.race ?? '—'} · Clan : ${c.faction ?? '—'} · Genre : ${genre} · Rareté : ${c.rarity ?? '—'}
 Capacités : ${(c.keywords ?? []).join(', ') || 'aucune'}
 Texte d'ambiance : ${c.flavor_text || '—'}
 Illustration : ${(c.illustration_prompt ?? '—').slice(0, 600)}

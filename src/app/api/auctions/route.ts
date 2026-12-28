@@ -43,7 +43,7 @@ export async function GET(request: Request) {
   const alliance = searchParams.get('alliance');
   const rarity = searchParams.get('rarity');
   const cardType = searchParams.get('cardType');
-  const clan = searchParams.get('clan');
+  const faction = searchParams.get('faction');
   const manaCost = searchParams.get('manaCost');
   const ability = searchParams.get('ability');
   const printNumber = searchParams.get('printNumber');
@@ -87,21 +87,21 @@ export async function GET(request: Request) {
   // ─── Filtres portant sur les OBJETS de l'enchère ──────────────────────────
   //
   // Chaque critère produit un ensemble d'`auction_id`, et on garde
-  // l'INTERSECTION : demander « clan X » ET « capacité Y » doit rendre les
+  // l'INTERSECTION : demander « faction X » ET « capacité Y » doit rendre les
   // enchères qui satisfont les deux, pas leur union. Les critères ne peuvent pas
   // être empilés sur une seule requête, parce qu'ils ne portent pas tous sur la
   // même table (la carte pour les uns, le tirage pour le numéro d'exemplaire).
   const ensembles: string[][] = [];
 
-  if (alliance || rarity || cardType || search || clan || manaCost) {
+  if (alliance || rarity || cardType || search || faction || manaCost) {
     let cardQuery = supabase
       .from('auction_items')
-      .select('auction_id, card:cards!inner(name, alliance, rarity, card_type, clan, mana_cost)');
+      .select('auction_id, card:cards!inner(name, alliance, rarity, card_type, faction, mana_cost)');
 
     if (alliance) cardQuery = cardQuery.eq('card.alliance', alliance);
     if (rarity) cardQuery = cardQuery.eq('card.rarity', rarity);
     if (cardType) cardQuery = cardQuery.eq('card.card_type', cardType);
-    if (clan) cardQuery = cardQuery.eq('card.clan', clan);
+    if (faction) cardQuery = cardQuery.eq('card.faction', faction);
     // Valeur liée par `.eq`, jamais interpolée : pas de liste blanche requise,
     // contrairement au filtre par capacité. On borne tout de même la saisie.
     if (manaCost) {

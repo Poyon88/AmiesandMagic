@@ -56,7 +56,7 @@ export interface CraftResult {
   kind: 'card' | 'hero';
   rarity: string;
   alliance: string | null;
-  clan: string | null;
+  faction: string | null;
   id: number;
   print_number: number;
   max_prints: number;

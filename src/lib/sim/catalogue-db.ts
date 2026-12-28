@@ -13,11 +13,11 @@ export const ROLES_DECKS_SIM = ["admin", "testeur"] as const;
 // Miroir de GAME_CARD_COLUMNS (page de match), plus le statut pour les filtres.
 const COLONNES_JEU =
   "id, name, mana_cost, card_type, attack, health, effect_text, keywords, keyword_instances, spell_keywords, spell_effects, capabilities, " +
-  "alliance, race, race2, clan, rarity, card_alignment, convocation_token_id, convocation_tokens, lycanthropie_token_id, entraide_race, set_id, " +
+  "alliance, race, race2, faction, rarity, card_alignment, convocation_token_id, convocation_tokens, lycanthropie_token_id, entraide_race, set_id, " +
   "card_year, card_month, life_cost, discard_cost, sacrifice_cost, exile_cost, topdeck_cost, retreat_cost, eveil_cost, equip_cost, discoverable, deckable, status";
 
 interface HeroRow {
-  id: number; name: string; race: string; alliance?: string | null; clan?: string | null;
+  id: number; name: string; race: string; alliance?: string | null; faction?: string | null;
   power_name: string; power_cost: number; power_effect: HeroPowerEffect; power_description: string; power_usage_limit?: number | null; power_extra_costs?: CoutsPouvoir | null;
   starting_hp?: number | null;
 }
@@ -26,7 +26,7 @@ interface HeroRow {
 export function heroDepuisLigne(r: HeroRow | null): HeroDefinition | null {
   if (!r) return null;
   return {
-    id: r.id, name: r.name, race: r.race as Race, alliance: r.alliance ?? null, clan: r.clan ?? null,
+    id: r.id, name: r.name, race: r.race as Race, alliance: r.alliance ?? null, faction: r.faction ?? null,
     powerName: r.power_name, powerCost: r.power_cost, powerEffect: r.power_effect, powerDescription: r.power_description,
     powerExtraCosts: r.power_extra_costs ?? null, powerUsageLimit: r.power_usage_limit ?? null, startingHp: r.starting_hp ?? null, glbUrl: null, thumbnailUrl: null, powerImageUrl: null, powerSfxUrl: null,
   };
@@ -79,16 +79,16 @@ export async function chargerSim(sb: SupabaseClient): Promise<ChargementSim> {
   const decks: DeckFige[] = lignes.map((d) => {
     const cs = contenu.filter((x) => x.deck_id === d.id).sort((a, b) => a.card_id - b.card_id).map((x) => ({ card_id: x.card_id, quantity: x.quantity }));
     const alliances = new Map<string, number>();
-    const clans = new Set<string>();
+    const factions = new Set<string>();
     for (const x of cs) {
       const c = parId.get(x.card_id);
       if (c?.alliance) alliances.set(c.alliance, (alliances.get(c.alliance) ?? 0) + x.quantity);
-      if (c?.clan) clans.add(c.clan);
+      if (c?.faction) factions.add(c.faction);
     }
     const hero = heroDepuisLigne(d.heroes);
     const alliance = hero?.alliance ?? [...alliances].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
     return {
-      id: d.id, name: d.name, owner: proprio.get(d.user_id) ?? "?", alliance, clans: [...clans].sort(),
+      id: d.id, name: d.name, owner: proprio.get(d.user_id) ?? "?", alliance, factions: [...factions].sort(),
       hero, formatCode: d.format_id != null ? codeFormat.get(d.format_id) ?? null : null, cards: cs,
     };
   }).filter((d) => d.cards.reduce((s, c) => s + c.quantity, 0) > 0)

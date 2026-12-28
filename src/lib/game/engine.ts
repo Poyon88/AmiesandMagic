@@ -46,7 +46,7 @@ import { ABILITIES, GRANT_COMPOSED_ID, CAPACITES_A_COUT_MAX_CIBLE, CAPACITES_SYN
 import { bonusDesObjetsPortes, estUnObjet, getEquipCost, MAX_OBJETS_PAR_UNITE, objetsDe, objetsPortesPar, peutRecevoirObjet, placeLibreObjet, placeLibrePour, placeLibreUnite, uidCapaciteObjet } from "./items";
 import { isManaSpark, MANA_SPARK_FALLBACK } from "./mana-spark";
 import { pvDeDepart } from "./hero-hp";
-import { coutAutreClan, coutAutreAlliance, coutValideLePlusProche, estTourDeDecouverte, identiteDuDeck, rangDeDecouverte, tirerCoutDecouverte } from "./decouverte";
+import { coutAutreFaction, coutAutreAlliance, coutValideLePlusProche, estTourDeDecouverte, identiteDuDeck, rangDeDecouverte, tirerCoutDecouverte } from "./decouverte";
 import { getCapabilities, isEmblemCadence, modeForCreatureTrigger } from "./capability-adapter";
 import { armRetards, clampRetard, delayedSpellParts, hasDelayedParts, immediateSpellView, resolveRetardKey, tickRetards } from "./retard";
 import { designatedCardIds, tuteurCardIds } from "./tuteur";
@@ -1875,19 +1875,19 @@ function composedTargetPool(
   // filtre des cadavres ne le concerne pas. Appliqué zone par zone dans zoneOf.
   // APPARTENANCE — deux niveaux, et il faut les distinguer :
   //   • DANS une catégorie, les valeurs sont alternatives (race Elfes OU Nains) ;
-  //   • ENTRE catégories, elles se CUMULENT (race Elfes ET clan Les Sylvains).
+  //   • ENTRE catégories, elles se CUMULENT (race Elfes ET faction Les Sylvains).
   // Une catégorie absente ou vide ne filtre rien.
   //
   // C'était un OU à tous les étages : « Brume des Sous-Bois » (Elfes + Les
   // Sylvains) conférait Esquive aux Aigles Géants, qui ne sont Sylvains que par
-  // le clan. Croiser deux catégories était donc impossible — ajouter un critère
+  // la faction. Croiser deux catégories était donc impossible — ajouter un critère
   // ÉLARGISSAIT le pool au lieu de le restreindre.
   const m = spec.membership;
-  if (m && (m.alliance?.length || m.race?.length || m.clan?.length)) {
+  if (m && (m.alliance?.length || m.race?.length || m.faction?.length)) {
     pool = pool.filter((c) =>
       (!m.alliance?.length || m.alliance.includes(c.card.alliance ?? "")) &&
       (!m.race?.length || cardRaces(c.card).some(r => m.race!.includes(r))) &&
-      (!m.clan?.length || m.clan.includes(c.card.clan ?? "")));
+      (!m.faction?.length || m.faction.includes(c.card.faction ?? "")));
   }
   // Plafond de COÛT, cumulatif avec l'appartenance (ET logique). Testé sur
   // `undefined` et non sur la fausseté : `maxCost: 0` est un filtre légitime
@@ -2578,7 +2578,7 @@ function resolveComposedEffect(
   // Effets sur le contrôleur (sans ciblage d'entité)
   switch (composed.content) {
     case "draw_cards": {
-      // PIOCHE FILTRÉE (type, race, alliance, clan, mot-clé — cf.
+      // PIOCHE FILTRÉE (type, race, alliance, faction, mot-clé — cf.
       // matchesPoolFilter) : les X PREMIÈRES cartes du deck qui correspondent,
       // dans l'ordre du deck ; les autres restent en place. Chacune est
       // remontée au sommet puis piochée par `drawCard`, pour en garder toute la
@@ -2586,7 +2586,7 @@ function resolveComposedEffect(
       // Cycle éternel. Plus de carte qui corresponde : on s'arrête, sans fatigue
       // — ce n'est pas le deck qui est vide.
       const p = composed.pool;
-      if (p && (p.cardType || p.race || p.alliance || p.clan || p.keywordId)) {
+      if (p && (p.cardType || p.race || p.alliance || p.faction || p.keywordId)) {
         for (let i = 0; i < x; i++) {
           const idx = owner.deck.findIndex(c => matchesPoolFilter(c.card, p));
           if (idx < 0) break;
@@ -2661,7 +2661,7 @@ function resolveComposedEffect(
     // satisfait le filtre de pool.
     //
     // Généralise le mot-clé « Appel de la faction », dont le résolveur curé ne sait
-    // viser que le clan de sa propre carte (`ctx.card.clan`) : ici la cible se
+    // viser que la faction de sa propre carte (`ctx.card.faction`) : ici la cible se
     // DÉCLARE, ce qui autorise enfin « appelle une unité Elfe » sur une carte
     // qui n'est pas elfe.
     //
@@ -4028,7 +4028,7 @@ function applyTokenTemplate(tokenCard: Card, tmpl: TokenTemplate | null): Card {
     // sur l'alliance de l'invocateur). Centralisé ici → couvre tous les sites
     // d'invocation sans toucher leur logique de repli.
     alliance: tmpl.alliance ?? tokenCard.alliance,
-    clan: tmpl.clan ?? tokenCard.clan,
+    faction: tmpl.faction ?? tokenCard.faction,
     token_id: tmpl.id,
   };
 }
@@ -4321,8 +4321,8 @@ function placeEmblem(target: PlayerState, emblem: import("./types").Emblem): voi
     // La durée RESTANTE fait partie de l'identité : fusionner un emblème à 1
     // tour avec un autre à 3 en ferait expirer un trop tôt et l'autre trop tard.
     && e.duration === emblem.duration
-    // Fierté de la faction : deux clans différents sont deux emblèmes distincts.
-    && (e.sourceClan ?? null) === (emblem.sourceClan ?? null)
+    // Fierté de la faction : deux factions différents sont deux emblèmes distincts.
+    && (e.sourceFaction ?? null) === (emblem.sourceFaction ?? null)
     && e.poseAuTour === emblem.poseAuTour
     // Un emblème « sous 15 PV » qui a déjà parlé n'absorbe pas une nouvelle
     // pose : celle-ci doit encore pouvoir parler, une fois.
@@ -4825,7 +4825,7 @@ export function recalculateAuras(player: PlayerState, opponent: PlayerState) {
       // Fierté de la faction : l'emblème agit LUI-MÊME à la pose d'une unité (cf.
       // playCard). Le conférer ici ferait de chaque alliée un porteur de plus,
       // et le bonus se multiplierait par la taille du plateau.
-      if (aura.abilityId === "fierte_du_clan") continue;
+      if (aura.abilityId === "fierte_de_la_faction") continue;
       // Même règle d'amplitude que les autres dons : sans elle, une aura de
       // Gloire accordait +1/+1 quelles que soient les valeurs du pouvoir.
       const params = grantParamsFor(aura.abilityId, aura.params?.amount, aura.params?.amountY);
@@ -5122,7 +5122,7 @@ export function startTurn(state: GameState): GameState {
         image_url: null,
         race: fallbackRace,
         alliance: creature.card.alliance,
-        clan: creature.card.clan,
+        faction: creature.card.faction,
       };
       tokenCard = applyTokenTemplate(tokenCard, tmpl);
       creature.card = tokenCard;
@@ -6691,7 +6691,7 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
     }
 
     // Esprit de corps (invocation) : un point par AUTRE créature Esprit de
-    // corps du même clan déjà posée depuis la main, chacun tiré au hasard entre
+    // corps de la même faction déjà posée depuis la main, chacun tiré au hasard entre
     // +1 ATK et +1 PV. La toute première posée ne gagne donc rien — elle vient
     // de s'incrémenter elle-même juste au-dessus, et s'en retranche.
     if (hasKwOnPlay(cardInstance, "esprit_de_corps")) {
@@ -6763,7 +6763,7 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
           // alliance). Falls back to the caster's alliance only when the
           // race isn't known to ALLIANCES — keeps custom races working.
           alliance: allianceDeJeton(tmpl.race, cardInstance.card.alliance),
-          clan: cardInstance.card.clan,
+          faction: cardInstance.card.faction,
         };
         tokenCard = applyTokenTemplate(tokenCard, tmpl);
         const token = createCardInstance(tokenCard);
@@ -7194,15 +7194,15 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
     // sangMeleHealthBonus), appelé juste après la mise en jeu. Plus de bonus PV
     // permanent cuit ici — sinon le PV ne redescendait jamais (bug signalé).
 
-    // FIERTÉ DU CLAN X : l'unité posée arrive avec +X/+X par allié du même clan
+    // FIERTÉ DU FACTION X : l'unité posée arrive avec +X/+X par allié de la même faction
     // qui porte la capacité. X se lit sur CHAQUE porteur (ils s'additionnent),
     // dans l'ordre de Commandement X : X de la carte, X d'un don, puis le X
     // implicite — 1, l'ancien forfait, pour les cartes qui n'en déclarent aucun.
-    if (cardInstance.card.clan) {
+    if (cardInstance.card.faction) {
       for (const ally of player.board) {
-        if (ally !== cardInstance && hasKw(ally, "fierte_du_clan") && ally.card.clan === cardInstance.card.clan) {
-          const propre = getKwX(ally, "fierte_du_clan", undefined, 0);
-          const x = propre > 0 ? propre : (ally.grantedKeywordX["fierte_du_clan"] ?? KEYWORD_DEFAULT_X.fierte_du_clan);
+        if (ally !== cardInstance && hasKw(ally, "fierte_de_la_faction") && ally.card.faction === cardInstance.card.faction) {
+          const propre = getKwX(ally, "fierte_de_la_faction", undefined, 0);
+          const x = propre > 0 ? propre : (ally.grantedKeywordX["fierte_de_la_faction"] ?? KEYWORD_DEFAULT_X.fierte_de_la_faction);
           cardInstance.summonBonusATK += x;
           cardInstance.currentAttack += x;
           cardInstance.currentHealth += x;
@@ -7210,10 +7210,10 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
         }
       }
       // Emblèmes de Fierté de la faction (forme action) : même bonus, X par pile,
-      // pour les unités du clan de l'action qui l'a posé.
+      // pour les unités de la faction de l'action qui l'a posé.
       for (const e of player.emblems ?? []) {
-        if (e.abilityId !== "fierte_du_clan" || e.sourceClan !== cardInstance.card.clan) continue;
-        const x = e.stacks * (e.params?.amount ?? KEYWORD_DEFAULT_X.fierte_du_clan);
+        if (e.abilityId !== "fierte_de_la_faction" || e.sourceFaction !== cardInstance.card.faction) continue;
+        const x = e.stacks * (e.params?.amount ?? KEYWORD_DEFAULT_X.fierte_de_la_faction);
         cardInstance.summonBonusATK += x;
         cardInstance.currentAttack += x;
         cardInstance.currentHealth += x;
@@ -7231,14 +7231,14 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
       }
     }
 
-    // Appel de la faction X: met en jeu la première unité de même clan (coût ≤ X) depuis le deck.
+    // Appel de la faction X: met en jeu la première unité de même faction (coût ≤ X) depuis le deck.
     // Gated sur hasKwOnPlay pour qu'une instance en mode mort/attaque/retour/fin-de-tour/
     // tap ne se déclenche PAS à l'invocation ; elle passe alors par resolveCuratedKeywordEffect.
-    if (hasKwOnPlay(cardInstance, "appel_du_clan") && cardInstance.card.clan && placeLibreUnite(player)) {
+    if (hasKwOnPlay(cardInstance, "appel_de_la_faction") && cardInstance.card.faction && placeLibreUnite(player)) {
       // X lu dans le modèle unifié (le repli [Appel de la faction X] du texte y est
       // intégré) ; absent ⇒ n'importe quel coût.
-      const x = getKwX(cardInstance, "appel_du_clan", undefined, 0);
-      const idx = player.deck.findIndex(c => c.card.clan === cardInstance.card.clan && c.card.card_type === "creature" && respecteCoutMax(c.card, x));
+      const x = getKwX(cardInstance, "appel_de_la_faction", undefined, 0);
+      const idx = player.deck.findIndex(c => c.card.faction === cardInstance.card.faction && c.card.card_type === "creature" && respecteCoutMax(c.card, x));
       if (idx >= 0) {
         const [called] = player.deck.splice(idx, 1);
         const calledInstance = createCardInstance(called.card);
@@ -7939,7 +7939,7 @@ function spellResolutionInstances(card: Card): SpellKeywordInstance[] {
       attack: boosted(c.abilityId, c.params?.attack),
       health: boosted(c.abilityId, c.params?.health),
       race: c.race,
-      clan: c.clan,
+      faction: c.faction,
       token_id: c.tokenId ?? null,
       // Déchainement : « ? » sur le coût Y (plafond au lieu d'un coût exact).
       ...(c.params?.randomY === true ? { randomY: true } : {}),
@@ -8489,19 +8489,19 @@ function resolveSpellKeywords(
         ctx.caster.exclusion = (ctx.caster.exclusion ?? 0) + Math.max(1, kw.amount ?? 1);
         break;
       }
-      case "fierte_du_clan": {
+      case "fierte_de_la_faction": {
         // Forme action : pose chez le lanceur un emblème de Fierté de la faction X,
-        // au clan de l'ACTION — lu à chaque pose d'unité (cf. playCard). Une
-        // action sans clan ne désigne personne : rien n'est posé. Durée de
+        // à la faction de l'ACTION — lu à chaque pose d'unité (cf. playCard). Une
+        // action sans faction ne désigne personne : rien n'est posé. Durée de
         // l'instance, absente = permanent ; plusieurs poses s'additionnent.
-        const clan = ctx.card.clan;
-        if (!clan) break;
+        const faction = ctx.card.faction;
+        if (!faction) break;
         placeEmblem(ctx.caster, {
-          abilityId: "fierte_du_clan",
-          params: { amount: Math.max(1, kw.amount ?? KEYWORD_DEFAULT_X.fierte_du_clan) },
+          abilityId: "fierte_de_la_faction",
+          params: { amount: Math.max(1, kw.amount ?? KEYWORD_DEFAULT_X.fierte_de_la_faction) },
           stacks: 1,
           ...(kw.duration != null && kw.duration > 0 ? { duration: kw.duration } : {}),
-          sourceClan: clan,
+          sourceFaction: faction,
           sourceCardId: ctx.card.id,
           sourceName: ctx.card.name,
         });
@@ -8896,15 +8896,15 @@ function resolveSpellKeywords(
         recastSpells(ctx.state, ctx.caster, ctx.opponent, amount);
         break;
       }
-      case "appel_du_clan": {
-        // Mirror the creature-side behaviour: put the first same-clan creature
+      case "appel_de_la_faction": {
+        // Mirror the creature-side behaviour: put the first same-faction creature
         // (mana cost ≤ X) found in the deck directly into play, free and with
-        // summoning sickness. Uses the spell's own clan — a no-op when the
-        // spell has no clan or the board is full (same fail-safe as creatures).
+        // summoning sickness. Uses the spell's own faction — a no-op when the
+        // spell has no faction or the board is full (same fail-safe as creatures).
         const x = kw.amount ?? 0; // absent ⇒ n'importe quel coût
-        const clan = ctx.card.clan;
-        if (!clan || !placeLibreUnite(ctx.caster)) break;
-        const idx = ctx.caster.deck.findIndex(c => c.card.clan === clan && c.card.card_type === "creature" && respecteCoutMax(c.card, x));
+        const faction = ctx.card.faction;
+        if (!faction || !placeLibreUnite(ctx.caster)) break;
+        const idx = ctx.caster.deck.findIndex(c => c.card.faction === faction && c.card.card_type === "creature" && respecteCoutMax(c.card, x));
         if (idx >= 0) {
           const [called] = ctx.caster.deck.splice(idx, 1);
           const calledInstance = createCardInstance(called.card);
@@ -12735,7 +12735,7 @@ function resolveCuratedKeywordEffect(
         keywords: [], spell_keywords: null, spell_effects: null, image_url: null,
         race: tmpl.race,
         alliance: allianceDeJeton(tmpl.race, source.card.alliance),
-        clan: source.card.clan,
+        faction: source.card.faction,
       };
       tokenCard = applyTokenTemplate(tokenCard, tmpl);
       const token = createCardInstance(tokenCard);
@@ -13005,17 +13005,17 @@ function resolveCuratedKeywordEffect(
       }
       break;
     }
-    case "appel_du_clan": {
+    case "appel_de_la_faction": {
       // Mort / attaque / retour / fin de tour / tap : rejoue l'effet
-      // d'invocation. Met en jeu gratuitement la 1re unité de même clan
+      // d'invocation. Met en jeu gratuitement la 1re unité de même faction
       // (coût ≤ X) trouvée dans le deck, avec mal d'invocation. No-op si la
-      // source n'a pas de clan ou si le plateau est plein — mêmes garde-fous
+      // source n'a pas de faction ou si le plateau est plein — mêmes garde-fous
       // que le chemin on-play (engine.ts:playCard). En mode curé, le X vient
       // de l'instance (inst.x) ; à défaut on retombe sur max(1, coût − 1).
-      const clan = source.card.clan;
-      if (!clan || !placeLibreUnite(owner)) break;
-      const cost = inst?.x ?? getCardKwX(source.card, "appel_du_clan", inst?.mode, 0);
-      const idx = owner.deck.findIndex(c => c.card.clan === clan && c.card.card_type === "creature" && respecteCoutMax(c.card, cost));
+      const faction = source.card.faction;
+      if (!faction || !placeLibreUnite(owner)) break;
+      const cost = inst?.x ?? getCardKwX(source.card, "appel_de_la_faction", inst?.mode, 0);
+      const idx = owner.deck.findIndex(c => c.card.faction === faction && c.card.card_type === "creature" && respecteCoutMax(c.card, cost));
       if (idx >= 0) {
         const [called] = owner.deck.splice(idx, 1);
         const calledInstance = createCardInstance(called.card);
@@ -13157,7 +13157,7 @@ function resolveCuratedKeywordEffect(
         keywords: [], spell_keywords: null, spell_effects: null, image_url: null,
         race: tmplS.race,
         alliance: allianceDeJeton(tmplS.race, source.card.alliance),
-        clan: source.card.clan,
+        faction: source.card.faction,
       };
       tokenCardS = applyTokenTemplate(tokenCardS, tmplS);
       const tokenS = createCardInstance(tokenCardS);
@@ -14488,11 +14488,11 @@ function resoudreEffetPouvoir(
           amount: effect.params?.amount,
           attack: effect.params?.attack,
           health: effect.params?.health,
-          // Capacités portant une race/clan (Appel Suprême, Renforcement
+          // Capacités portant une race/faction (Appel Suprême, Renforcement
           // multiple…) : sans ce passage, le résolveur ne reçoit pas la race
           // et l'effet est un no-op.
           race: effect.race,
-          clan: effect.clan,
+          faction: effect.faction,
         };
         // resolveSpellKeywords reads the target from `targetMap["kw_<i>"]`
         // (or `target_0`), not from a key named after the keyword id. The
@@ -16479,7 +16479,7 @@ function resolveInvocationSummon(
   // X absent / ≤ 0 ⇒ n'importe quel coût (chaque carte à chances égales).
   const libre = coutLibre(x);
   const plancher = plancherAleatoire(minX, x);
-  const restricted = !!(restrict?.race || restrict?.alliance || restrict?.clan || restrict?.keywordId);
+  const restricted = !!(restrict?.race || restrict?.alliance || restrict?.faction || restrict?.keywordId);
   const buckets = selectionAllianceBuckets(sourceCard, owner);
   const allowedAlliances = new Set([...buckets.propre, ...buckets.neutre]);
   const legal = formatCode ? getFormatFilterByCode(formatCode) : null;
@@ -16489,7 +16489,7 @@ function resolveInvocationSummon(
     && (libre || (plafond ? (c.mana_cost >= plancher && c.mana_cost <= x) : c.mana_cost === x))
     && (restricted
       // matchesPoolFilter : même prédicat que les Sélections composées, donc
-      // clan et « mot-clé porté » deviennent utilisables ici aussi.
+      // faction et « mot-clé porté » deviennent utilisables ici aussi.
       ? matchesPoolFilter(c, restrict)
       : (!!c.alliance && allowedAlliances.has(c.alliance)))
     && ((c.rarity ?? "Commune") === "Commune"
@@ -16662,7 +16662,7 @@ function resolveDechainement(
   }
 }
 
-/** Filtre de pool d'une Sélection COMPOSÉE (race / alliance / clan / type de
+/** Filtre de pool d'une Sélection COMPOSÉE (race / alliance / faction / type de
  *  carte / mot-clé porté). Cumulatif avec les règles de base (rareté, coût, alignement) : un
  *  champ absent ne filtre rien, un champ présent restreint. Le mot-clé est lu
  *  via le modèle unifié, donc une ability portée par `keyword_instances` ou
@@ -16671,7 +16671,7 @@ function matchesPoolFilter(card: Card, filter?: ComposedPoolFilter): boolean {
   if (!filter) return true;
   if (filter.race && !hasRace(card, filter.race)) return false;
   if (filter.alliance && card.alliance !== filter.alliance) return false;
-  if (filter.clan && card.clan !== filter.clan) return false;
+  if (filter.faction && card.faction !== filter.faction) return false;
   if (filter.cardType && card.card_type !== filter.cardType) return false;
   if (filter.minCost && card.mana_cost < filter.minCost) return false;
   if (filter.keywordId && !getCapabilities(card).some(c => c.abilityId === filter.keywordId)) return false;
@@ -16750,11 +16750,11 @@ function offreSelection(
 }
 
 /** Sous-viviers de découverte d'un joueur : Communes de son alliance de
- *  référence (objets exclus), celles de son clan et celles des AUTRES clans.
- *  Clan trop maigre : il se complète par les cartes sans clan de l'alliance. */
+ *  référence (objets exclus), celles de sa faction et celles des AUTRES factions.
+ *  Faction trop maigre : il se complète par les cartes sans faction de l'alliance. */
 type ViviersDecouverte = {
-  duClan: Card[];
-  autreClan: Card[];
+  duFaction: Card[];
+  autreFaction: Card[];
   /** Variante 2 seulement : Communes des AUTRES alliances, en deux paniers. Deck
    *  neutre : tout est dans `neutre`, `memeAlignement` reste vide. */
   autreAlliance?: { memeAlignement: Card[]; neutre: Card[] };
@@ -16765,10 +16765,10 @@ function viviersDecouverte(state: GameState, player: PlayerState): ViviersDecouv
   const pool = state.allianceCardPool;
   if (!id || !pool?.length) return null;
   const communes = pool.filter(c => c.rarity === "Commune" && c.alliance === id.alliance && c.card_type !== "item");
-  let duClan = id.clan ? communes.filter(c => c.clan === id.clan) : communes;
-  if (duClan.length < 2) duClan = communes.filter(c => !id.clan || c.clan === id.clan || !c.clan);
-  const autreClan = id.clan ? communes.filter(c => c.clan && c.clan !== id.clan) : [];
-  if (state.regles?.decouverteVariante !== 2) return { duClan, autreClan };
+  let duFaction = id.faction ? communes.filter(c => c.faction === id.faction) : communes;
+  if (duFaction.length < 2) duFaction = communes.filter(c => !id.faction || c.faction === id.faction || !c.faction);
+  const autreFaction = id.faction ? communes.filter(c => c.faction && c.faction !== id.faction) : [];
+  if (state.regles?.decouverteVariante !== 2) return { duFaction, autreFaction };
 
   // VARIANTE 2 — autres alliances : même alignement que le deck, ou neutres
   // (deck neutre : autres neutres seulement). Jamais de Mercenaires (alliance
@@ -16784,31 +16784,31 @@ function viviersDecouverte(state: GameState, player: PlayerState): ViviersDecouv
     if (al === "neutre" || c.alliance === ALLIANCE_UNIVERSELLE) neutre.push(c);
     else if (al && al !== "spéciale" && al === alignementDeck) memeAlignement.push(c);
   }
-  return { duClan, autreClan, autreAlliance: { memeAlignement, neutre } };
+  return { duFaction, autreFaction, autreAlliance: { memeAlignement, neutre } };
 }
 
 /** Le coût C tient-il pour ces viviers ?
- *  Variante 1 : 2 cartes du clan à C, et 1 d'un autre clan à C+1 — sauf
- *  alliance sans autre clan, où le clan fournit tout.
- *  Variante 2 : 1 du clan à C et 1 d'un autre clan à C (sans autre clan : 2 du
- *  clan à C), plus 1 d'une autre alliance à C+1 dans l'un des deux paniers —
+ *  Variante 1 : 2 cartes de la faction à C, et 1 d'une autre faction à C+1 — sauf
+ *  alliance sans autre faction, où la faction fournit tout.
+ *  Variante 2 : 1 de la faction à C et 1 d'une autre faction à C (sans autre faction : 2 du
+ *  faction à C), plus 1 d'une autre alliance à C+1 dans l'un des deux paniers —
  *  sauf si aucune autre alliance n'est disponible du tout. */
 function coutDecouverteValide(v: ViviersDecouverte, c: number): boolean {
-  const duClanAC = v.duClan.filter(x => x.mana_cost === c).length;
+  const duFactionAC = v.duFaction.filter(x => x.mana_cost === c).length;
   if (!v.autreAlliance) {
-    if (duClanAC < 2) return false;
-    return v.autreClan.length === 0 || v.autreClan.some(x => x.mana_cost === coutAutreClan(c));
+    if (duFactionAC < 2) return false;
+    return v.autreFaction.length === 0 || v.autreFaction.some(x => x.mana_cost === coutAutreFaction(c));
   }
-  if (v.autreClan.length > 0) {
-    if (duClanAC < 1 || !v.autreClan.some(x => x.mana_cost === c)) return false;
-  } else if (duClanAC < 2) return false;
+  if (v.autreFaction.length > 0) {
+    if (duFactionAC < 1 || !v.autreFaction.some(x => x.mana_cost === c)) return false;
+  } else if (duFactionAC < 2) return false;
   const { memeAlignement, neutre } = v.autreAlliance;
   if (memeAlignement.length === 0 && neutre.length === 0) return true;
   const cf = coutAutreAlliance(c);
   return memeAlignement.some(x => x.mana_cost === cf) || neutre.some(x => x.mana_cost === cf);
 }
 
-/** Coût C de la découverte qui s'ouvre, et REPLI des clans incomplets.
+/** Coût C de la découverte qui s'ouvre, et REPLI des factions incomplets.
  *  1. C tiré dans la table du rang (decouverte.ts), le même pour les deux ;
  *  2. s'il ne tient pas, le coût le plus proche qui tient pour les DEUX joueurs
  *     — la symétrie est l'objet même de la règle ;
@@ -16824,9 +16824,9 @@ export function coutDeDecouverte(state: GameState, player: PlayerState): number 
     ?? coutValideLePlusProche(tire, c => coutDecouverteValide(mien, c));
 }
 
-/** OFFRE DE DÉCOUVERTE (variante, cf. decouverte.ts) : 2 Communes du clan de
- *  référence au coût C, 1 Commune d'un AUTRE clan de l'alliance au coût C+1
- *  (cf. coutDeDecouverte). Alliance sans autre clan : 3 cartes du clan à C.
+/** OFFRE DE DÉCOUVERTE (variante, cf. decouverte.ts) : 2 Communes de la faction de
+ *  référence au coût C, 1 Commune d'un AUTRE faction de l'alliance au coût C+1
+ *  (cf. coutDeDecouverte). Alliance sans autre faction : 3 cartes de la faction à C.
  *
  *  Aucun coût ne tient (vivier presque vide) : tirage libre d'avant la refonte,
  *  chaque carte uniformément dans son sous-vivier.
@@ -16835,7 +16835,7 @@ export function coutDeDecouverte(state: GameState, player: PlayerState): number 
 export function offreDecouverte(state: GameState, player: PlayerState): Card[] {
   const v = viviersDecouverte(state, player);
   if (!v) return [];
-  const { duClan, autreClan } = v;
+  const { duFaction, autreFaction } = v;
 
   // Graine propre à la PARTIE : l'état du RNG semé (synchronisé entre les deux
   // clients, lu sans être consommé). Sans lui, tour + siège + joueur étaient
@@ -16859,21 +16859,21 @@ export function offreDecouverte(state: GameState, player: PlayerState): Card[] {
   const c = coutDeDecouverte(state, player);
   if (v.autreAlliance) return offreDecouverteVariante2(v, c, pseudoRng, melanger);
   if (c != null) {
-    const autre = melanger(autreClan.filter(x => x.mana_cost === coutAutreClan(c))).slice(0, 1);
-    const clan = melanger(duClan.filter(x => x.mana_cost === c)).slice(0, SELECTION_OFFER_COUNT - autre.length);
-    return [...clan, ...autre];
+    const autre = melanger(autreFaction.filter(x => x.mana_cost === coutAutreFaction(c))).slice(0, 1);
+    const faction = melanger(duFaction.filter(x => x.mana_cost === c)).slice(0, SELECTION_OFFER_COUNT - autre.length);
+    return [...faction, ...autre];
   }
   const sansPaniers = { propre: new Set<string>(), neutre: new Set<string>() };
-  const clan = offreSelection(duClan, 0, true, sansPaniers, melanger);
-  const autre = offreSelection(autreClan, 0, true, sansPaniers, melanger).slice(0, 1);
-  return [...clan.slice(0, SELECTION_OFFER_COUNT - autre.length), ...autre];
+  const faction = offreSelection(duFaction, 0, true, sansPaniers, melanger);
+  const autre = offreSelection(autreFaction, 0, true, sansPaniers, melanger).slice(0, 1);
+  return [...faction.slice(0, SELECTION_OFFER_COUNT - autre.length), ...autre];
 }
 
 /** OFFRE DE DÉCOUVERTE — VARIANTE 2 (cf. decouverte.ts), dans l'ordre
- *  [clan, autre clan de l'alliance, autre alliance] :
- *    • 1 Commune du clan au coût C ;
- *    • 1 Commune d'un AUTRE clan de l'alliance au coût C (alliance sans autre
- *      clan : une 2e carte du clan) ;
+ *  [faction, autre faction de l'alliance, autre alliance] :
+ *    • 1 Commune de la faction au coût C ;
+ *    • 1 Commune d'un AUTRE faction de l'alliance au coût C (alliance sans autre
+ *      faction : une 2e carte de la faction) ;
  *    • 1 Commune d'une AUTRE alliance au coût C+1 : panier « même alignement »
  *      ou « neutre » tiré à pile ou face (l'autre si celui-ci est vide).
  *  Aucun coût ne tient (`c` null) : tirage libre dans chaque sous-vivier.
@@ -16903,9 +16903,9 @@ function offreDecouverteVariante2(
     : (meme.length > 0 ? paniers.memeAlignement : paniers.neutre);
   const autreAlliance = tirer(panier, coutAutre, 1);
 
-  const alliance = v.autreClan.length > 0 ? tirer(v.autreClan, c, 1) : [];
-  const clan = tirer(v.duClan, c, SELECTION_OFFER_COUNT - alliance.length - autreAlliance.length);
-  return [...clan, ...alliance, ...autreAlliance];
+  const alliance = v.autreFaction.length > 0 ? tirer(v.autreFaction, c, 1) : [];
+  const faction = tirer(v.duFaction, c, SELECTION_OFFER_COUNT - alliance.length - autreAlliance.length);
+  return [...faction, ...alliance, ...autreAlliance];
 }
 
 /** Dépose la découverte du joueur actif dans le puits. Faux si l'offre est vide
@@ -17331,7 +17331,7 @@ function restreindreCreneauCompose(
   if (!t) return base;
   const memb = t.membership;
   const restreint = t.maxCost != null || visesObjets(t.entity) || !!t.keywordId
-    || !!(memb && (memb.alliance?.length || memb.race?.length || memb.clan?.length));
+    || !!(memb && (memb.alliance?.length || memb.race?.length || memb.faction?.length));
   if (!restreint) return base;
   const player = state.players[state.currentPlayerIndex];
   const opponent = state.players[state.currentPlayerIndex === 0 ? 1 : 0];

@@ -1,28 +1,28 @@
 // Race « Yétis », ajoutée au **Royaume du Nord** (alliance d'id `Humains`, « Les
-// Royaumes Libres ») le 2026-10-31 — le géant des neiges du clan nordique.
+// Royaumes Libres ») le 2026-10-31 — le géant des neiges de la faction nordique.
 //
 // Même arbitrage que Pégases et Sphinx : « Humains » est partagée par les
-// quatre clans, le clan GARDE donc son corps 1.15/0.90 et la race n'en déclare
+// quatre factions, la faction GARDE donc son corps 1.15/0.90 et la race n'en déclare
 // aucun — c'est la table de pouvoirs qui la distingue.
 import { describe, expect, it } from "vitest";
 import {
   ALLIANCES,
   KEYWORDS,
-  getAllClanNames,
-  getClanNamesForRace,
+  getAllFactionNames,
+  getFactionNamesForRace,
   getAllianceForRace,
-  getRacesForClan,
+  getRacesForFaction,
 } from "@/lib/card-engine/constants";
 import { generateCardStats } from "@/lib/card-engine/generator";
 import { RACE_FORMS_FR } from "@/lib/card-engine/race-forms";
 import { RACE_ABILITY_RULES } from "@/lib/card-engine/race-abilities";
-import { validateRace } from "./alliance-clan";
+import { validateRace } from "./alliance-faction";
 
-const CLAN = "Le Royaume du Nord";
+const FACTION = "Le Royaume du Nord";
 const RACE = "Yétis";
 
 const def = () => ALLIANCES["Humains"];
-const clan = () => def().clanProfiles?.[CLAN] ?? {};
+const faction = () => def().factionProfiles?.[FACTION] ?? {};
 const profil = () => def().raceProfiles?.[RACE] ?? {};
 const pouvoirs = () => Object.keys(profil().likelyKeywords ?? {});
 
@@ -33,13 +33,13 @@ describe("rattachement", () => {
   });
 
   it("n'ouvre QUE Le Royaume du Nord", () => {
-    expect(getClanNamesForRace("Humains", RACE)).toEqual([CLAN]);
+    expect(getFactionNamesForRace("Humains", RACE)).toEqual([FACTION]);
   });
 
   it("porte le clan à quatre races ; Humains, Griffons et Faucons gardent leurs quatre clans", () => {
-    expect(getRacesForClan(CLAN).sort()).toEqual(["Faucons", "Griffons", "Humains", "Yétis"]);
+    expect(getRacesForFaction(FACTION).sort()).toEqual(["Faucons", "Griffons", "Humains", "Yétis"]);
     for (const r of ["Humains", "Griffons", "Faucons"]) {
-      expect(getClanNamesForRace("Humains", r)).toEqual(getAllClanNames("Humains"));
+      expect(getFactionNamesForRace("Humains", r)).toEqual(getAllFactionNames("Humains"));
     }
   });
 
@@ -52,7 +52,7 @@ describe("rattachement", () => {
 describe("le clan GARDE ses stats", () => {
   it("la race ne déclare AUCUN statWeights (il serait mort-né)", () => {
     expect(profil().statWeights).toBeUndefined();
-    expect(clan().statWeights).toEqual({ atk: 1.15, def: 0.90 });
+    expect(faction().statWeights).toEqual({ atk: 1.15, def: 0.90 });
   });
 });
 
@@ -62,8 +62,8 @@ describe("table de pouvoirs", () => {
   });
 
   it("ne double AUCUN pouvoir du clan (le poids de clan gagnerait, ligne morte)", () => {
-    const duClan = new Set(Object.keys(clan().likelyKeywords ?? {}));
-    expect(pouvoirs().filter((k) => duClan.has(k))).toEqual([]);
+    const duFaction = new Set(Object.keys(faction().likelyKeywords ?? {}));
+    expect(pouvoirs().filter((k) => duFaction.has(k))).toEqual([]);
   });
 
   it("ne recoupe pas l'ombrelle de faction, ni ses pouvoirs interdits", () => {
@@ -80,7 +80,7 @@ describe("table de pouvoirs", () => {
   it("ne vole pas et n'esquive pas", () => {
     expect(RACE_ABILITY_RULES[RACE]?.interdits).toEqual(expect.arrayContaining(["Vol", "Esquive"]));
     for (let i = 0; i < 60; i++) {
-      const kws = generateCardStats("Humains", "Unité", "Commune", 5, RACE, CLAN).keywords;
+      const kws = generateCardStats("Humains", "Unité", "Commune", 5, RACE, FACTION).keywords;
       expect(kws).not.toContain("Vol");
       expect(kws).not.toContain("Esquive");
     }
@@ -89,7 +89,7 @@ describe("table de pouvoirs", () => {
 
 describe("génération et formes", () => {
   it("la génération renvoie la race et des stats non nulles", () => {
-    const c = generateCardStats("Humains", "Unité", "Rare", 4, RACE, CLAN);
+    const c = generateCardStats("Humains", "Unité", "Rare", 4, RACE, FACTION);
     expect(c.race).toBe(RACE);
     expect((c.attack ?? 0) + (c.defense ?? 0)).toBeGreaterThan(0);
   });

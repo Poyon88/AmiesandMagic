@@ -1,16 +1,16 @@
-// REMPLIR LES BROUILLONS VIDES d'un clan : leur donner des capacités, et rien
+// REMPLIR LES BROUILLONS VIDES d'une faction : leur donner des capacités, et rien
 // d'autre. Nom, image, ambiance, race, coût et statut ne sont jamais écrits ;
 // ATK/PV suivent le barème. Deux temps, pour relire avant d'écrire :
 //
-//   npx vite-node --config vitest.config.ts scripts/remplir-brouillons-clan.ts plan "Clan des Premiers Géants" /chemin/plan.json [seed]
-//     → tire les capacités (règles de « Compléter un clan »), demande à Claude
+//   npx vite-node --config vitest.config.ts scripts/remplir-brouillons-faction.ts plan "Clan des Premiers Géants" /chemin/plan.json [seed]
+//     → tire les capacités (règles de « Compléter une faction »), demande à Claude
 //       de les rapprocher du nom et de l'image, vérifie, écrit le PLAN. Rien en base.
-//   npx vite-node --config vitest.config.ts scripts/remplir-brouillons-clan.ts appliquer /chemin/plan.json
+//   npx vite-node --config vitest.config.ts scripts/remplir-brouillons-faction.ts appliquer /chemin/plan.json
 //     → écrit le plan en base (brouillons encore vides seulement) et garde
 //       l'état d'avant dans /chemin/plan.sauvegarde.json.
 import { readFileSync, writeFileSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
-import { remplissageDuClan, type BrouillonVide } from "@/lib/card-forge/complement-clan";
+import { remplissageDuFaction, type BrouillonVide } from "@/lib/card-forge/complement-faction";
 import { echanger, estMorte, reaffecter, signatureDe, tirerRemplissage, tiragesPermis } from "@/lib/card-forge/remplir-brouillons";
 import { cartepourConcept, mecaniques } from "@/lib/card-forge/assisted-pipeline";
 import { champsCarte, type BalancedCard } from "@/lib/card-engine/brief-generator";
@@ -34,7 +34,7 @@ interface LignePlan {
   patch: Record<string, unknown>; composes: Capability[];
   mecaniques: string[]; ratio: number; origine: string;
 }
-interface Plan { clan: string; alliance: string; seed: number; cree: string; avertissements: string[]; cartes: LignePlan[] }
+interface Plan { faction: string; alliance: string; seed: number; cree: string; avertissements: string[]; cartes: LignePlan[] }
 
 async function claude(system: string, user: string): Promise<Record<string, unknown>> {
   let derniere = "Erreur inconnue";
@@ -69,10 +69,10 @@ const fiche = (v: BrouillonVide) => ({
   image: (v.illustration_prompt ?? "").slice(0, 350), ...(v.effect_text ? { intention: v.effect_text } : {}),
 });
 
-async function planifier(clan: string, sortie: string, seed: number) {
-  const r = await remplissageDuClan(admin, clan);
+async function planifier(faction: string, sortie: string, seed: number) {
+  const r = await remplissageDuFaction(admin, faction);
   if ("error" in r) throw new Error(r.error);
-  const plan: Plan = { clan, alliance: r.alliance, seed, cree: new Date().toISOString(), avertissements: [], cartes: [] };
+  const plan: Plan = { faction, alliance: r.alliance, seed, cree: new Date().toISOString(), avertissements: [], cartes: [] };
   for (const { brief, resume, vides } of r.lots) {
     console.log(`\n=== ${brief.title} — ${vides.length} brouillons vides (cartes dotées du clan : ${resume.dotees}, du type : ${resume.doteesDuType}, modèle du clan : ${resume.modeleCapacites ? "oui" : "non, profil de la forge"})`);
     const signatures = brief.modele?.signatures ?? [];
@@ -121,7 +121,7 @@ Réponds : {"echanges":[{"i":<carte>,"de":"<id échangeable>","vers":"<id candid
       cartes = res.cartes;
     }
 
-    // Contrôle final : aucune carte morte, aucun doublon dans le lot ni face au clan.
+    // Contrôle final : aucune carte morte, aucun doublon dans le lot ni face à la faction.
     const vues = new Set(signatures);
     cartes.forEach((b: BalancedCard, i) => {
       const v = vides[i];
@@ -180,5 +180,5 @@ async function appliquer(fichier: string) {
   const [mode, a, b, seed = "1"] = process.argv.slice(2);
   if (mode === "plan" && a && b) await planifier(a, b, Number(seed));
   else if (mode === "appliquer" && a) await appliquer(a);
-  else { console.error("Usage : plan \"<clan>\" <plan.json> [seed] | appliquer <plan.json>"); process.exit(1); }
+  else { console.error("Usage : plan \"<faction>\" <plan.json> [seed] | appliquer <plan.json>"); process.exit(1); }
 })().catch((e) => { console.error(e instanceof Error ? e.message : e); process.exit(1); });

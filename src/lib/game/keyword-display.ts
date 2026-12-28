@@ -97,7 +97,7 @@ export function triggerBadge(mode: KeywordMode | undefined, t?: SafeT, delay?: n
  *  teintée, et par l'absence de tout autre déclencheur. Le mot ne disait que ce
  *  que la couleur dit déjà.
  *
- *  `triggerBadge` garde son « Permanent » : la vitrine des clans s'en sert pour
+ *  `triggerBadge` garde son « Permanent » : la vitrine des factions s'en sert pour
  *  distinguer un profil dominant permanent d'une ÉGALITÉ entre déclencheurs, où
  *  il n'y a rien à affirmer. Les deux y sont blancs — le mot est le seul écart. */
 export function keywordTriggerBadge(
@@ -205,7 +205,7 @@ export function describeKeyword(
   const s = resolveMarkers(tmpl, kw, ctx, t, TOKEN_RESOLVERS);
 
   // Esprit de corps EN PARTIE : phrase entièrement composée, elle aussi — la
-  // forme générique (« par créature de même clan… ») oblige le joueur à compter
+  // forme générique (« par créature de même faction… ») oblige le joueur à compter
   // lui-même. Sans `espritCount` (forge, collection, mulligan) on garde la
   // forme générique, qui reste vraie.
   //

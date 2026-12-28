@@ -12,7 +12,7 @@ const TENUE_MS = 4600;
 interface Vocab {
   rarities?: Record<string, string>;
   races?: Record<string, string>;
-  clans?: Record<string, string>;
+  factions?: Record<string, string>;
   alignments?: Record<string, string>;
   alliances?: Record<string, { displayName?: string }>;
 }
@@ -115,7 +115,7 @@ export default function Mur({ rangees, vedettes, vocab, labels }: MurProps) {
   const ligne = visee
     ? [
         visee.race ? (vocab.races?.[visee.race] ?? visee.race) : null,
-        visee.clan ? (vocab.clans?.[visee.clan] ?? visee.clan) : null,
+        visee.faction ? (vocab.factions?.[visee.faction] ?? visee.faction) : null,
       ].filter(Boolean).join(" · ")
     : "";
 

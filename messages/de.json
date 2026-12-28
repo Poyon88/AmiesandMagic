@@ -335,9 +335,9 @@
         "label": "Mischblut",
         "desc": "Erhält +1 ATK und +1 LP für jeden unterschiedlichen Rassentyp unter deinen verbündeten Einheiten im Spiel."
       },
-      "fierte_du_clan": {
+      "fierte_de_la_faction": {
         "label": "Fraktionsstolz X",
-        "desc": "Solange sie im Spiel ist, erhalten eure beschworenen Einheiten {clan_de} +X/+X."
+        "desc": "Solange sie im Spiel ist, erhalten eure beschworenen Einheiten {faction_de} +X/+X."
       },
       "solidarite": {
         "label": "Solidarität X",
@@ -359,10 +359,10 @@
         "label": "Totem",
         "desc": "Erhält die Fähigkeiten deiner {race_pl} im Spiel."
       },
-      "appel_du_clan": {
+      "appel_de_la_faction": {
         "label": "Fraktionsruf X",
-        "desc": "Spielt kostenlos die erste Einheit {clan_de} mit Kosten ≤ X von oben deines Decks aus.",
-        "desc_any": "Bringt die erste Einheit {clan_de} von oben deines Decks kostenlos ins Spiel."
+        "desc": "Spielt kostenlos die erste Einheit {faction_de} mit Kosten ≤ X von oben deines Decks aus.",
+        "desc_any": "Bringt die erste Einheit {faction_de} von oben deines Decks kostenlos ins Spiel."
       },
       "appel_supreme": {
         "label": "Oberster Ruf",
@@ -697,15 +697,15 @@
         "desc": "Übernimmt die Kontrolle über die ausgewählte feindliche Einheit mit Kosten ≤ X.",
         "desc_any": "Übernimmt die Kontrolle über die anvisierte gegnerische Einheit."
       },
-      "fierte_du_clan": {
+      "fierte_de_la_faction": {
         "label": "Fraktionsstolz X",
-        "desc": "Legt ein permanentes Emblem: Deine beschworenen Einheiten {clan_de} erscheinen mit +X/+X.",
-        "desc_timed": "Legt ein Emblem für {turns} Runde(n): Deine beschworenen Einheiten {clan_de} erscheinen mit +X/+X."
+        "desc": "Legt ein permanentes Emblem: Deine beschworenen Einheiten {faction_de} erscheinen mit +X/+X.",
+        "desc_timed": "Legt ein Emblem für {turns} Runde(n): Deine beschworenen Einheiten {faction_de} erscheinen mit +X/+X."
       },
-      "appel_du_clan": {
+      "appel_de_la_faction": {
         "label": "Fraktionsruf X",
-        "desc": "Spielt kostenlos die erste Einheit {clan_de} mit Kosten ≤ X aus deinem Deck aus.",
-        "desc_any": "Bringt die erste Einheit {clan_de} deines Decks kostenlos ins Spiel."
+        "desc": "Spielt kostenlos die erste Einheit {faction_de} mit Kosten ≤ X aus deinem Deck aus.",
+        "desc_any": "Bringt die erste Einheit {faction_de} deines Decks kostenlos ins Spiel."
       },
       "appel_supreme": {
         "label": "Supremer Ruf",
@@ -1216,7 +1216,7 @@
       "pool": {
         "race": " der Rasse {v}",
         "alliance": " des Bündnisses {v}",
-        "clan": " der Fraktion {v}",
+        "faction": " der Fraktion {v}",
         "keyword": " mit der Fähigkeit {v}",
         "type_creature": " vom Typ Einheit",
         "type_spell": " vom Typ Aktion",
@@ -1356,7 +1356,7 @@
       "Épique": "Episch",
       "Légendaire": "Einzigartig"
     },
-    "clans": {
+    "factions": {
       "Les Sylvains": "Die Waldläufer",
       "Les Hauts-Elfes": "Die Hochelfen",
       "La Forêt d'Émeraude": "Der Smaragdwald",
@@ -2189,7 +2189,7 @@
         "upto": "bis zu {n} Chaoskämpfer"
       }
     },
-    "clans_forms": {
+    "factions_forms": {
       "Les Sylvains": "der Sylvaner",
       "Les Hauts-Elfes": "der Hochelfen",
       "La Forêt d'Émeraude": "des Smaragdwaldes",
@@ -2252,8 +2252,8 @@
       "race_bare": "gleicher Rasse",
       "race_de": "gleicher Rasse",
       "race_pl": "Einheiten gleicher Rasse",
-      "clan": "deine Fraktion",
-      "clan_de": "derselben Fraktion",
+      "faction": "deine Fraktion",
+      "faction_de": "derselben Fraktion",
       "alliance": "dein Bündnis",
       "alliance_de": "desselben Bündnisses",
       "alignment": "gleicher Gesinnung",
@@ -2483,7 +2483,7 @@
     "heroes_empty": "Noch keine Helden freigeschaltet.",
     "heroes_filter_all": "Alle",
     "heroes_label_alliance": "Bündnis",
-    "heroes_label_clan": "Fraktion",
+    "heroes_label_faction": "Fraktion",
     "heroes_label_rarity": "Seltenheit",
     "heroes_loading": "Wird geladen…",
     "heroes_load_error": "Deine Helden konnten nicht geladen werden.",
@@ -2965,7 +2965,7 @@
     "section_race2": "Rasse 2 (Einheit mit zwei Rassen)",
     "main_races": "Hauptrassen",
     "all_races": "Alle Rassen",
-    "section_clan": "Fraktion",
+    "section_faction": "Fraktion",
     "section_alignment": "Gesinnung",
     "section_type": "Typ",
     "section_rarity": "Seltenheit",
@@ -3124,8 +3124,8 @@
     "alliance_optional": "BÜNDNIS (optional)",
     "deduced_from_race": "-- Aus Rasse abgeleitet --",
     "choose_dash_cap": "-- Auswählen --",
-    "clan_optional": "FRAKTION (optional)",
-    "no_clan_available": "Keine Fraktion verfügbar",
+    "faction_optional": "FRAKTION (optional)",
+    "no_faction_available": "Keine Fraktion verfügbar",
     "none_dash": "-- Keiner --",
     "token_name_label": "TOKEN-NAME",
     "token_name_placeholder": "Bsp: Elfische Rekrutin",
@@ -3151,7 +3151,7 @@
     "card_back_name_placeholder": "Bsp: Hüter des Urwaldes",
     "alliance_label": "BÜNDNIS",
     "none_dash_f": "-- Keine --",
-    "clan_label": "FRAKTION",
+    "faction_label": "FRAKTION",
     "rarity_label": "SELTENHEIT",
     "copies_label": "EXEMPLARE",
     "default_checkbox": "Standard",
@@ -3383,7 +3383,7 @@
     "selection_subtitle": "Wähle eine Karte, die deiner Hand hinzugefügt wird",
     "discovery_title": "🔭 Entdeckung",
     "discovery_subtitle": "Deine Karten dieses Zuges: Wähle eine Karte",
-    "discovery_other_clan": "Andere Fraktion",
+    "discovery_other_faction": "Andere Fraktion",
     "discovery_other_alliance": "Anderes Bündnis",
     "power_hero_activated": "Heldenfähigkeit aktiviert",
     "power_used_this_turn": "Diesen Zug bereits genutzt",
@@ -3636,7 +3636,7 @@
     "max_three_copies": "Max. 3 Kopien",
     "alignment_conflict": "Alignment-Konflikt",
     "one_alliance_only": "Nur 1 Bündnis erlaubt",
-    "one_clan_only": "Nur 1 Fraktion erlaubt",
+    "one_faction_only": "Nur 1 Fraktion erlaubt",
     "max_mercenaires": "Max. {max} Söldner",
     "no_slot_available": "Kein Slot verfügbar",
     "max_capability": "Max. {max} × Fähigkeit „{label}\"",
@@ -3660,7 +3660,7 @@
     "items": "Objekte",
     "all_capabilities": "Fähigkeiten",
     "all_races": "Rassen",
-    "all_clans": "Fraktionen",
+    "all_factions": "Fraktionen",
     "all_sets": "Sets",
     "year": "Jahr",
     "rarity_abbr_uncommon": "UC",
@@ -3691,9 +3691,9 @@
     "card_back": "Kartenrücken",
     "choose_card_back": "Rücken wählen",
     "mono_alliance": "Ein Bündnis",
-    "mono_clan": "Eine Fraktion",
-    "clan_label": "Fraktion:",
-    "no_clan": "Ohne Fraktion",
+    "mono_faction": "Eine Fraktion",
+    "faction_label": "Fraktion:",
+    "no_faction": "Ohne Fraktion",
     "alignment_label": "Gesinnung:",
     "deck": "Deck",
     "mana_curve_tooltip": "{label} Mana: {count, plural, one {# Karte} other {# Karten}}",
@@ -3708,11 +3708,11 @@
     "passive": "PASSIV",
     "mana": "MANA",
     "no_board_available": "Kein Spielfeld verfügbar.",
-    "board_other_clan": "Dieses Spielfeld ist Decks der Fraktion {clan} vorbehalten.",
-    "boards_other_clans": "Spielfelder einer anderen Fraktion als der des Decks werden nicht angeboten.",
+    "board_other_faction": "Dieses Spielfeld ist Decks der Fraktion {faction} vorbehalten.",
+    "boards_other_factions": "Spielfelder einer anderen Fraktion als der des Decks werden nicht angeboten.",
     "no_card_back_available": "Kein Kartenboden verfügbar.",
-    "card_back_other_clan": "Dieser Kartenrücken ist Decks der Fraktion {clan} vorbehalten.",
-    "card_backs_other_clans": "Kartenrücken einer anderen Fraktion als der des Decks werden nicht angeboten.",
+    "card_back_other_faction": "Dieser Kartenrücken ist Decks der Fraktion {faction} vorbehalten.",
+    "card_backs_other_factions": "Kartenrücken einer anderen Fraktion als der des Decks werden nicht angeboten.",
     "format_number": "Format {id}",
     "no_format": "Kein Format",
     "compose_your_army": "Stelle deine Armee zusammen",
@@ -3823,9 +3823,9 @@
     "defense": "Defensiv",
     "commons": "{count, plural, one {# gewöhnliche Karte} other {# gewöhnliche Karten}}",
     "more_races": "+{count}",
-    "free_commons": "{count, plural, one {# gewöhnliche Karte} other {# gewöhnliche Karten}} · {clans, plural, one {# Fraktion} other {# Fraktionen}} — ab dem ersten Tag geschenkt.",
-    "no_clan_title": "Für alle Fraktionen offen",
-    "no_clan_desc": "Diese Karten gehören zu keiner Fraktion: Sie passen in jedes Deck des Bündnisses, unabhängig davon, um welche Fraktion du es aufbaust.",
+    "free_commons": "{count, plural, one {# gewöhnliche Karte} other {# gewöhnliche Karten}} · {factions, plural, one {# Fraktion} other {# Fraktionen}} — ab dem ersten Tag geschenkt.",
+    "no_faction_title": "Für alle Fraktionen offen",
+    "no_faction_desc": "Diese Karten gehören zu keiner Fraktion: Sie passen in jedes Deck des Bündnisses, unabhängig davon, um welche Fraktion du es aufbaust.",
     "other_alliances": "Andere Bündnisse ansehen",
     "costs": "Zusätzliche Kosten",
     "cost_life": "Lebenspunkte",
@@ -3840,7 +3840,7 @@
     "cost_sacrifice_desc": "Diese Karten erfordern zusätzlich zu ihren Manakosten das Opfern von Kreaturen, die du kontrollierst.",
     "cost_exile_desc": "Diese Karten verbannen zusätzlich zu ihren Manakosten Karten vom oberen Ende deines Decks.",
     "cost_topdeck_desc": "Diese Karten erfordern zusätzlich zu ihren Manakosten, Karten aus deiner Hand oben auf dein Deck zurückzulegen.",
-    "commons_count": "{count, plural, one {# gewöhnliche Karte} other {# gewöhnliche Karten}} · {clans, plural, one {# Fraktion} other {# Fraktionen}}"
+    "commons_count": "{count, plural, one {# gewöhnliche Karte} other {# gewöhnliche Karten}} · {factions, plural, one {# Fraktion} other {# Fraktionen}}"
   },
   "alliance_action": {
     "visitor_pitch": "Erstelle dein Konto, um mit {alliance} zu starten: Alle ihre gewöhnlichen Karten werden dir geschenkt.",
@@ -4062,9 +4062,9 @@
     "reveal_kind": "Typ",
     "reveal_rarity": "Seltenheit",
     "reveal_alliance": "Bündnis",
-    "reveal_clan": "Fraktion",
+    "reveal_faction": "Fraktion",
     "reveal_no_alliance": "Kein Bündnis",
-    "reveal_no_clan": "Keine Fraktion",
+    "reveal_no_faction": "Keine Fraktion",
     "reveal_print": "Exemplar Nr. {n} / {max}",
     "reveal_fallback": "Die gezogene Seltenheit war erschöpft: Die Schmiedung ist eine Stufe tiefer gefallen.",
     "reveal_skip": "Überspringen",

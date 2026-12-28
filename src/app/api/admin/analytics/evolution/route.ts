@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { requireAdmin } from '@/lib/admin/requireAdmin';
 import { evolutionFor, fetchCards, fetchHeroes, fetchSnapshots, sourceOf, Period } from '@/lib/admin/analytics';
 
-type EntityType = 'card' | 'hero' | 'alliance' | 'race' | 'clan' | 'ability';
+type EntityType = 'card' | 'hero' | 'alliance' | 'race' | 'faction' | 'ability';
 
 export async function GET(request: Request) {
   const auth = await requireAdmin();

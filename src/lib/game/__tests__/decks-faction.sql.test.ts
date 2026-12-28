@@ -1,3 +1,6 @@
+// NB : ce banc rejoue la migration d'ÉPOQUE, seule, sur son schéma d'époque (colonnes
+// `clan`). Les noms actuels (`faction`) viennent de supabase-migration-renommage-faction.sql,
+// éprouvée par la chaîne des paiements et par la forge d'essence.
 // Verrou des plateaux et dos de clan — on exécute le VRAI SQL de
 // `supabase-migration-decks-clan.sql` dans un Postgres in-process (PGlite).
 import { PGlite } from "@electric-sql/pglite";

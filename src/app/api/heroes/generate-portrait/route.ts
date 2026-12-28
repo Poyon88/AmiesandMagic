@@ -5,7 +5,7 @@ import { buildHeroPortraitPrompt } from '@/lib/ai/hero-portrait-prompt';
 import { loadStyleGuide } from '@/lib/ai/style-guide';
 import { getAdminClient, requireAdmin } from '@/lib/admin/requireAdmin';
 import { chromaKeyToPng } from '@/lib/ai/chroma-key';
-import { ALLIANCES, getAllClanNames } from '@/lib/card-engine/constants';
+import { ALLIANCES, getAllFactionNames } from '@/lib/card-engine/constants';
 
 const LEGACY_SIMPLIFIED_RACES = new Set([
   'humans', 'elves', 'dwarves', 'halflings', 'beastmen',
@@ -30,7 +30,7 @@ export async function POST(request: Request) {
     name?: string;
     race?: string;
     alliance?: string | null;
-    clan?: string | null;
+    faction?: string | null;
     extraContext?: string | null;
     useReference?: boolean;
     referenceImageBase64?: string;
@@ -39,11 +39,11 @@ export async function POST(request: Request) {
 
   const {
     prompt: providedPrompt,
-    name, race, alliance, clan, extraContext,
+    name, race, alliance, faction, extraContext,
     useReference, referenceImageBase64, referenceImageMimeType,
   } = body;
 
-  // race + alliance + clan validation only matters when we still have to
+  // race + alliance + faction validation only matters when we still have to
   // build the prompt server-side. With a caller-provided prompt we trust it
   // (the V2 flow composes via /compose-prompt which validates upstream).
   let prompt: string;
@@ -56,20 +56,20 @@ export async function POST(request: Request) {
     if (alliance != null && alliance !== '' && !(alliance in ALLIANCES)) {
       return NextResponse.json({ error: 'Faction invalide' }, { status: 400 });
     }
-    if (clan != null && clan !== '' && alliance && alliance in ALLIANCES) {
-      const validClans = getAllClanNames(alliance);
-      if (validClans.length > 0 && !validClans.includes(clan)) {
-        return NextResponse.json({ error: 'Clan invalide pour cette faction' }, { status: 400 });
+    if (faction != null && faction !== '' && alliance && alliance in ALLIANCES) {
+      const validFactions = getAllFactionNames(alliance);
+      if (validFactions.length > 0 && !validFactions.includes(faction)) {
+        return NextResponse.json({ error: 'Faction invalide pour cette alliance' }, { status: 400 });
       }
     }
-    // Charte graphique par défaut du clan : costume et accents du portrait.
-    const clanStyle = clan ? await loadStyleGuide(getAdminClient(), { clan }) : null;
+    // Charte graphique par défaut de la faction : costume et accents du portrait.
+    const factionStyle = faction ? await loadStyleGuide(getAdminClient(), { faction }) : null;
     prompt = buildHeroPortraitPrompt({
       name: name ?? null,
       race,
       alliance: alliance ?? null,
-      clan: clan ?? null,
-      clanStyle,
+      faction: faction ?? null,
+      factionStyle,
       extraContext: extraContext ?? null,
     });
   }

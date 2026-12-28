@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { enforceAiQuota } from '@/lib/ai/rate-limit';
 import { requireAdmin } from '@/lib/admin/requireAdmin';
 import { buildHeroPowerPrompt } from '@/lib/ai/hero-power-prompt';
-import { ALLIANCES, getAllClanNames } from '@/lib/card-engine/constants';
+import { ALLIANCES, getAllFactionNames } from '@/lib/card-engine/constants';
 
 const LEGACY_SIMPLIFIED_RACES = new Set([
   'humans', 'elves', 'dwarves', 'halflings', 'beastmen',
@@ -82,13 +82,13 @@ export async function POST(request: Request) {
     name?: string;
     race?: string;
     alliance?: string | null;
-    clan?: string | null;
+    faction?: string | null;
     powerName?: string | null;
     powerDescription?: string | null;
     actionContext?: string | null;
   };
 
-  const { name, race, alliance, clan, powerName, powerDescription, actionContext } = body;
+  const { name, race, alliance, faction, powerName, powerDescription, actionContext } = body;
 
   if (typeof race !== 'string' || !isAllowedRace(race)) {
     return NextResponse.json({ error: 'Race invalide' }, { status: 400 });
@@ -96,10 +96,10 @@ export async function POST(request: Request) {
   if (alliance != null && alliance !== '' && !(alliance in ALLIANCES)) {
     return NextResponse.json({ error: 'Faction invalide' }, { status: 400 });
   }
-  if (clan != null && clan !== '' && alliance && alliance in ALLIANCES) {
-    const validClans = getAllClanNames(alliance);
-    if (validClans.length > 0 && !validClans.includes(clan)) {
-      return NextResponse.json({ error: 'Clan invalide pour cette faction' }, { status: 400 });
+  if (faction != null && faction !== '' && alliance && alliance in ALLIANCES) {
+    const validFactions = getAllFactionNames(alliance);
+    if (validFactions.length > 0 && !validFactions.includes(faction)) {
+      return NextResponse.json({ error: 'Faction invalide pour cette alliance' }, { status: 400 });
     }
   }
 
@@ -107,7 +107,7 @@ export async function POST(request: Request) {
     name: name ?? null,
     race,
     alliance: alliance ?? null,
-    clan: clan ?? null,
+    faction: faction ?? null,
     powerName: powerName ?? null,
     powerDescription: powerDescription ?? null,
     actionContext: null,
@@ -125,7 +125,7 @@ export async function POST(request: Request) {
       name: name ?? null,
       race,
       alliance: alliance ?? null,
-      clan: clan ?? null,
+      faction: faction ?? null,
       powerName: powerName ?? null,
       powerDescription: powerDescription ?? null,
       actionContext: trimmedAction,

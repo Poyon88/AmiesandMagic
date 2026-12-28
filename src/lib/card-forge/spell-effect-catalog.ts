@@ -90,7 +90,7 @@ const COMPOSED_PRESETS: Partial<Record<SpellKeywordId, ComposedEffect>> = {
   selection_magique: { content: "selection_magique", magnitude: { x: 1 } },
   renfort_royal: { content: "renfort_royal", magnitude: { x: 1 } },
   tresor: { content: "tresor", magnitude: { x: 1 } },
-  // Le X/Y et la race/clan sont saisis ensuite dans la ligne (appartenance).
+  // Le X/Y et la race/faction sont saisis ensuite dans la ligne (appartenance).
 };
 
 /** Entrée « Conférer » générique : c'est elle qui remplace le picker legacy,
@@ -103,10 +103,10 @@ export const GRANT_ENTRY: SpellEffectCatalogEntry = {
 /** Entrée « Appel » générique. Autonome comme « Conférer », et pour la même
  *  raison : elle ne correspond à AUCUN mot-clé de sort existant.
  *
- *  Le mot-clé « Appel de la faction X » reste dans la liste, mais il vise le clan de
- *  SA PROPRE carte (`ctx.card.clan`) — un sort sans clan n'appelle donc rien, et
+ *  Le mot-clé « Appel de la faction X » reste dans la liste, mais il vise la faction de
+ *  SA PROPRE carte (`ctx.card.faction`) — un sort sans faction n'appelle donc rien, et
  *  un sort elfe ne peut pas appeler un nain. Cette entrée-ci déclare sa cible :
- *  race, alliance, clan ou mot-clé porté, cumulables, réglés dans la ligne.
+ *  race, alliance, faction ou mot-clé porté, cumulables, réglés dans la ligne.
  *
  *  Sans elle, le contenu composé « appel » n'était atteignable qu'en ajoutant
  *  une autre ligne puis en changeant son CONTENU — possible, mais introuvable. */

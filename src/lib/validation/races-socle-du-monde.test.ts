@@ -3,23 +3,23 @@
 // Troglodytes, Bêtes Chtoniennes.
 //
 // Même arbitrage que La Vague Sans Fin, et pour la même raison structurelle : le
-// clan héberge « Élémentaire », race partagée par les QUATRE clans, donc il ne
+// faction héberge « Élémentaire », race partagée par les QUATRE factions, donc il ne
 // peut pas céder ses `statWeights`. Voir races-vague-sans-fin.test.ts.
 import { describe, expect, it } from "vitest";
 import {
   ALLIANCES,
-  getAllClanNames,
-  getClanNamesForRace,
+  getAllFactionNames,
+  getFactionNamesForRace,
   getAllianceForRace,
-  getRacesForClan,
+  getRacesForFaction,
 } from "@/lib/card-engine/constants";
 import { generateCardStats } from "@/lib/card-engine/generator";
 import { RACE_FORMS_FR } from "@/lib/card-engine/race-forms";
-import { validateRace } from "./alliance-clan";
+import { validateRace } from "./alliance-faction";
 
 const NOUVELLES = ["Cristallins", "Troglodytes", "Bêtes Chtoniennes"] as const;
 const def = () => ALLIANCES["Élémentaires"];
-const clan = () => def().clanProfiles?.["Le Socle du Monde"] ?? {};
+const faction = () => def().factionProfiles?.["Le Socle du Monde"] ?? {};
 const prof = (r: string) => def().raceProfiles?.[r] ?? {};
 
 describe("rattachement des trois races de terre", () => {
@@ -32,37 +32,37 @@ describe("rattachement des trois races de terre", () => {
 
   it("chacune n'ouvre QUE Le Socle du Monde", () => {
     for (const r of NOUVELLES) {
-      expect(getClanNamesForRace("Élémentaires", r), r).toEqual(["Le Socle du Monde"]);
+      expect(getFactionNamesForRace("Élémentaires", r), r).toEqual(["Le Socle du Monde"]);
     }
   });
 
   it("le clan compte désormais quatre races", () => {
-    expect(getRacesForClan("Le Socle du Monde")).toEqual(["Élémentaire", ...NOUVELLES]);
+    expect(getRacesForFaction("Le Socle du Monde")).toEqual(["Élémentaire", ...NOUVELLES]);
   });
 
   it("l'eau et la terre ne se mélangent pas", () => {
-    // Les deux clans peuplés de l'alliance doivent rester étanches — c'est ce que
+    // Les deux factions peuplés de l'alliance doivent rester étanches — c'est ce que
     // la scission du groupe transversal garantit.
-    const eau = getRacesForClan("La Vague Sans Fin");
+    const eau = getRacesForFaction("La Vague Sans Fin");
     for (const r of NOUVELLES) expect(eau, r).not.toContain(r);
     for (const r of ["Ondins", "Sirènes", "Léviathans"]) {
-      expect(getRacesForClan("Le Socle du Monde"), r).not.toContain(r);
+      expect(getRacesForFaction("Le Socle du Monde"), r).not.toContain(r);
     }
   });
 
   it("le feu et l'air ne reçoivent aucune race de terre", () => {
     // Formulé en « aucune FUITE » et non en liste close : la première rédaction
-    // affirmait que ces deux clans n'avaient qu'« Élémentaire », et elle a cassé
+    // affirmait que ces deux factions n'avaient qu'« Élémentaire », et elle a cassé
     // dès l'arrivée des Salamandres dans le feu. Même erreur que celle déjà
     // corrigée dans races-vague-sans-fin.test.ts.
     for (const c of ["La Colère des Flammes", "Le Souffle des Cimes"]) {
-      for (const r of NOUVELLES) expect(getRacesForClan(c), `${c} / ${r}`).not.toContain(r);
-      expect(getRacesForClan(c), c).toContain("Élémentaire");
+      for (const r of NOUVELLES) expect(getRacesForFaction(c), `${c} / ${r}`).not.toContain(r);
+      expect(getRacesForFaction(c), c).toContain("Élémentaire");
     }
   });
 
   it("n'ouvre aucun clan supplémentaire à la faction", () => {
-    expect(getAllClanNames("Élémentaires")).toEqual([
+    expect(getAllFactionNames("Élémentaires")).toEqual([
       "La Colère des Flammes",
       "Le Socle du Monde",
       "La Vague Sans Fin",
@@ -90,12 +90,12 @@ describe("le clan GARDE ses stats — même règle que l'Eau", () => {
   });
 
   it("le clan garde le corps le plus défensif du jeu", () => {
-    expect(clan().statWeights).toEqual({ atk: 0.85, def: 1.50 });
+    expect(faction().statWeights).toEqual({ atk: 0.85, def: 1.50 });
   });
 
   it("« Élémentaire » n'a toujours AUCUN profil de race", () => {
-    // La règle qui interdit à ce clan de céder : la race appartient aux quatre
-    // clans, son corps dépend donc du clan choisi.
+    // La règle qui interdit à cette faction de céder : la race appartient aux quatre
+    // factions, son corps dépend donc de la faction choisi.
     expect(def().raceProfiles?.["Élémentaire"]).toBeUndefined();
   });
 
@@ -119,10 +119,10 @@ describe("le clan GARDE ses stats — même règle que l'Eau", () => {
   });
 
   it("la terre encaisse plus que l'eau", () => {
-    const moyDef = (clanId: string) => {
+    const moyDef = (factionId: string) => {
       let t = 0;
       for (let i = 0; i < 200; i++) {
-        t += generateCardStats("Élémentaires", "Unité", "Rare", 10, "Élémentaire", clanId).defense ?? 0;
+        t += generateCardStats("Élémentaires", "Unité", "Rare", 10, "Élémentaire", factionId).defense ?? 0;
       }
       return t / 200;
     };
@@ -139,11 +139,11 @@ describe("tables de pouvoirs — c'est elles qui séparent les trois", () => {
 
   it("aucune ne double un pouvoir du clan", () => {
     // Provocation, Armure, Ancré, Résistance X, Riposte X et Indestructible
-    // viennent toutes du clan : les redéclarer en ferait des lignes mortes.
-    const duClan = new Set(Object.keys(clan().likelyKeywords ?? {}));
-    expect(duClan.has("Armure")).toBe(true);
+    // viennent toutes de la faction : les redéclarer en ferait des lignes mortes.
+    const duFaction = new Set(Object.keys(faction().likelyKeywords ?? {}));
+    expect(duFaction.has("Armure")).toBe(true);
     for (const r of NOUVELLES) {
-      expect(Object.keys(prof(r).likelyKeywords ?? {}).filter((k) => duClan.has(k)), r).toEqual([]);
+      expect(Object.keys(prof(r).likelyKeywords ?? {}).filter((k) => duFaction.has(k)), r).toEqual([]);
     }
   });
 

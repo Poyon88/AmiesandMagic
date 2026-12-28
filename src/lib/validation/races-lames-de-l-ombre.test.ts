@@ -1,9 +1,9 @@
 // Races « Tengu » et « Oni », ajoutées aux **Lames de l'Ombre** (alliance
-// `EmpireDuMilieu`) le 2026-09-20 — le clan passe de une à trois races.
+// `EmpireDuMilieu`) le 2026-09-20 — la faction passe de une à trois races.
 //
 // Arbitrage des Nagas, et pour une raison plus nette encore : « Humains » est
-// partagée par les QUATRE clans de l'alliance, et une race partagée interdit à
-// son clan de céder ses `statWeights` (règle des Primordiaux). Le clan GARDE
+// partagée par les QUATRE factions de l'alliance, et une race partagée interdit à
+// sa faction de céder ses `statWeights` (règle des Primordiaux). La faction GARDE
 // donc son corps 1.20/0.80, les deux yōkai n'en déclarent aucun, et c'est la
 // table de pouvoirs — qui se comble pouvoir par pouvoir — qui porte toute la
 // différence : le tengu vole et enseigne, l'oni terrifie et enfonce.
@@ -11,19 +11,19 @@ import { describe, expect, it } from "vitest";
 import {
   ALLIANCES,
   KEYWORDS,
-  getClanNamesForRace,
+  getFactionNamesForRace,
   getAllianceForRace,
-  getRacesForClan,
+  getRacesForFaction,
 } from "@/lib/card-engine/constants";
 import { generateCardStats } from "@/lib/card-engine/generator";
 import { RACE_FORMS_FR } from "@/lib/card-engine/race-forms";
-import { validateRace } from "./alliance-clan";
+import { validateRace } from "./alliance-faction";
 
-const CLAN = "Les Lames de l'Ombre";
+const FACTION = "Les Lames de l'Ombre";
 const YOKAI = ["Tengu", "Oni"] as const;
 
 const def = () => ALLIANCES["EmpireDuMilieu"];
-const clan = () => def().clanProfiles?.[CLAN] ?? {};
+const faction = () => def().factionProfiles?.[FACTION] ?? {};
 const profil = (race: string) => def().raceProfiles?.[race] ?? {};
 const pouvoirs = (race: string) => Object.keys(profil(race).likelyKeywords ?? {});
 
@@ -35,21 +35,21 @@ describe("rattachement", () => {
 
   it.each(YOKAI)("%s n'ouvre QUE Les Lames de l'Ombre", (race) => {
     // Le piège des Nagas : un groupe `appliesTo: "all"` résiduel, ou une race
-    // glissée dans le groupe des Humains, l'ouvrirait aux quatre clans en
+    // glissée dans le groupe des Humains, l'ouvrirait aux quatre factions en
     // silence.
-    expect(getClanNamesForRace("EmpireDuMilieu", race)).toEqual([CLAN]);
+    expect(getFactionNamesForRace("EmpireDuMilieu", race)).toEqual([FACTION]);
   });
 
   it("porte le clan à trois races", () => {
-    expect(getRacesForClan(CLAN).sort()).toEqual(["Humains", "Oni", "Tengu"]);
+    expect(getRacesForFaction(FACTION).sort()).toEqual(["Humains", "Oni", "Tengu"]);
   });
 
   it("ne touche à rien d'autre dans la faction", () => {
-    expect(getClanNamesForRace("EmpireDuMilieu", "Humains")).toEqual([
-      "Les Hordes des Steppes", "L'Empire de Jade", CLAN, "Les Défenseurs d'Ivoire",
+    expect(getFactionNamesForRace("EmpireDuMilieu", "Humains")).toEqual([
+      "Les Hordes des Steppes", "L'Empire de Jade", FACTION, "Les Défenseurs d'Ivoire",
     ]);
-    expect(getClanNamesForRace("EmpireDuMilieu", "Nagas")).toEqual(["Les Défenseurs d'Ivoire"]);
-    expect((def().clans ?? []).some((g) => g.appliesTo === "all")).toBe(false);
+    expect(getFactionNamesForRace("EmpireDuMilieu", "Nagas")).toEqual(["Les Défenseurs d'Ivoire"]);
+    expect((def().factions ?? []).some((g) => g.appliesTo === "all")).toBe(false);
   });
 
   it.each(YOKAI)("%s passe la validation serveur, et seulement dans sa faction", (race) => {
@@ -60,7 +60,7 @@ describe("rattachement", () => {
 
 describe("le clan GARDE ses stats — les yōkai n'en déclarent aucune", () => {
   it.each(YOKAI)("%s ne déclare AUCUN statWeights", (race) => {
-    // La cascade est `clanStatW ?? raceStatW` : un choix d'OBJET ENTIER. Le clan
+    // La cascade est `factionStatW ?? raceStatW` : un choix d'OBJET ENTIER. La faction
     // déclarant les siens, tout gabarit posé ici serait mort-né sans le moindre
     // avertissement. L'omission est la façon de le DIRE.
     expect(profil(race).statWeights).toBeUndefined();
@@ -69,7 +69,7 @@ describe("le clan GARDE ses stats — les yōkai n'en déclarent aucune", () => 
   it("le clan, lui, garde bien les siens", () => {
     // Les céder aurait renvoyé les ninjas humains à l'ombrelle d'alliance
     // (0.95/1.10) : ils auraient cessé d'être des lames.
-    expect(clan().statWeights).toEqual({ atk: 1.20, def: 0.80 });
+    expect(faction().statWeights).toEqual({ atk: 1.20, def: 0.80 });
     expect(def().raceProfiles?.["Humains"]).toBeUndefined();
   });
 });
@@ -95,12 +95,12 @@ describe("tables de pouvoirs — c'est elles qui distinguent les deux yōkai", (
   });
 
   it.each(YOKAI)("%s ne double AUCUN pouvoir du clan", (race) => {
-    // Le poids de clan gagne pouvoir par pouvoir : un doublon serait une ligne
+    // Le poids de faction gagne pouvoir par pouvoir : un doublon serait une ligne
     // morte. Esquive et Première Frappe, évidentes pour un tengu, lui viennent
-    // donc du clan.
-    const duClan = new Set(Object.keys(clan().likelyKeywords ?? {}));
-    expect(duClan.has("Esquive")).toBe(true);
-    expect(pouvoirs(race).filter((k) => duClan.has(k))).toEqual([]);
+    // donc de la faction.
+    const duFaction = new Set(Object.keys(faction().likelyKeywords ?? {}));
+    expect(duFaction.has("Esquive")).toBe(true);
+    expect(pouvoirs(race).filter((k) => duFaction.has(k))).toEqual([]);
   });
 
   it.each(YOKAI)("%s dépasse l'ombrelle de faction là où il la recoupe", (race) => {
@@ -130,7 +130,7 @@ describe("tables de pouvoirs — c'est elles qui distinguent les deux yōkai", (
 
 describe("génération et formes", () => {
   it.each(YOKAI)("%s : la génération renvoie la race et des stats non nulles", (race) => {
-    const c = generateCardStats("EmpireDuMilieu", "Unité", "Rare", 4, race, CLAN);
+    const c = generateCardStats("EmpireDuMilieu", "Unité", "Rare", 4, race, FACTION);
     expect(c.race).toBe(race);
     expect((c.attack ?? 0) + (c.defense ?? 0)).toBeGreaterThan(0);
   });
@@ -141,7 +141,7 @@ describe("génération et formes", () => {
     const moy = (race: string, champ: "attack" | "defense") => {
       let t = 0;
       for (let i = 0; i < 200; i++) {
-        t += generateCardStats("EmpireDuMilieu", "Unité", "Rare", 10, race, CLAN)[champ] ?? 0;
+        t += generateCardStats("EmpireDuMilieu", "Unité", "Rare", 10, race, FACTION)[champ] ?? 0;
       }
       return t / 200;
     };
@@ -156,8 +156,8 @@ describe("génération et formes", () => {
     // voler qu'un tengu sur quatre-vingts. Une race ailée par définition ne peut
     // pas dépendre de ce tirage.
     for (let i = 0; i < 60; i++) {
-      expect(generateCardStats("EmpireDuMilieu", "Unité", "Commune", 3, "Tengu", CLAN).keywords).toContain("Vol");
-      expect(generateCardStats("EmpireDuMilieu", "Unité", "Commune", 3, "Oni", CLAN).keywords ?? []).not.toContain("Vol");
+      expect(generateCardStats("EmpireDuMilieu", "Unité", "Commune", 3, "Tengu", FACTION).keywords).toContain("Vol");
+      expect(generateCardStats("EmpireDuMilieu", "Unité", "Commune", 3, "Oni", FACTION).keywords ?? []).not.toContain("Vol");
     }
   });
 

@@ -1,4 +1,4 @@
-// FIERTÉ DU CLAN X : X est le bonus +X/+X des unités du même clan posées tant
+// FIERTÉ DU FACTION X : X est le bonus +X/+X des unités de la même faction posées tant
 // que le porteur est en jeu. Les cartes en base ne déclarent aucun X : elles
 // doivent rester à +1/+1, et l'écrire.
 import { describe, expect, it } from "vitest";
@@ -9,16 +9,16 @@ import { getSpellKeywordDesc, getSpellKeywordLabel } from "./spell-keywords";
 import { mkCard, mkInstance, mkState } from "./test-harness";
 import type { Card, GameAction, GameState } from "./types";
 
-const CLAN = "Clan des Premiers Géants";
+const FACTION = "Clan des Premiers Géants";
 const porteur = (x?: number, over: Partial<Card> = {}) => mkInstance(mkCard({
-  name: "Étendard", mana_cost: 0, attack: 2, health: 3, clan: CLAN,
-  keywords: ["fierte_du_clan"] as never,
+  name: "Étendard", mana_cost: 0, attack: 2, health: 3, faction: FACTION,
+  keywords: ["fierte_de_la_faction"] as never,
   ...(x != null
-    ? { capabilities: [{ uid: "cw_0", targets: [], trigger: "automatic", effectKind: "immediate", abilityId: "fierte_du_clan", params: { x } }] as never }
+    ? { capabilities: [{ uid: "cw_0", targets: [], trigger: "automatic", effectKind: "immediate", abilityId: "fierte_de_la_faction", params: { x } }] as never }
     : {}),
   ...over,
 }));
-const recrue = (clan: string | undefined = CLAN) => mkInstance(mkCard({ name: "Recrue", mana_cost: 0, attack: 2, health: 2, clan }));
+const recrue = (faction: string | undefined = FACTION) => mkInstance(mkCard({ name: "Recrue", mana_cost: 0, attack: 2, health: 2, faction }));
 
 function poser<T extends ReturnType<typeof recrue>>(s: GameState, c: T): GameState {
   s.players[0].hand.push(c);
@@ -40,7 +40,7 @@ describe("Fierté de la faction X", () => {
 
   it("deux porteurs d'amplitudes différentes s'additionnent", () => {
     const st = poser(poser(poser(mkState(), porteur(2)), porteur(1, { name: "Second" })), recrue());
-    // Le second porteur, du même clan, a lui-même reçu le +2/+2 du premier.
+    // Le second porteur, de la même faction, a lui-même reçu le +2/+2 du premier.
     expect(stats(st, "Second")).toEqual([4, 5, 5]);
     expect(stats(st)).toEqual([5, 5, 5]);
   });
@@ -63,19 +63,19 @@ describe("Fierté de la faction X", () => {
   });
 
   it("une carte sans X affiche Fierté de la faction 1, jamais la lettre", () => {
-    expect(applyKeywordValueToLabel("fierte_du_clan", "Fierté de la faction X", undefined)).toBe("Fierté de la faction 1");
-    expect(applyKeywordValueToLabel("fierte_du_clan", "Fierté de la faction X", 3)).toBe("Fierté de la faction 3");
-    const carte = mkCard({ keywords: ["fierte_du_clan"] as never, clan: CLAN });
-    expect(describeKeyword("fierte_du_clan", { card: carte })).toContain("+1/+1");
-    expect(describeKeyword("fierte_du_clan", { card: carte, x: 3 })).toContain("+3/+3");
+    expect(applyKeywordValueToLabel("fierte_de_la_faction", "Fierté de la faction X", undefined)).toBe("Fierté de la faction 1");
+    expect(applyKeywordValueToLabel("fierte_de_la_faction", "Fierté de la faction X", 3)).toBe("Fierté de la faction 3");
+    const carte = mkCard({ keywords: ["fierte_de_la_faction"] as never, faction: FACTION });
+    expect(describeKeyword("fierte_de_la_faction", { card: carte })).toContain("+1/+1");
+    expect(describeKeyword("fierte_de_la_faction", { card: carte, x: 3 })).toContain("+3/+3");
   });
 });
 
-// FORME ACTION : l'action pose un emblème chez son lanceur — clan de l'action,
+// FORME ACTION : l'action pose un emblème chez son lanceur — faction de l'action,
 // durée réglable (absente = permanent).
 const action = (x: number, over: Partial<Card> = {}, duration?: number) => mkInstance(mkCard({
-  name: "Ban du clan", card_type: "spell", mana_cost: 0, attack: null, health: null, clan: CLAN,
-  spell_keywords: [{ id: "fierte_du_clan", amount: x, ...(duration ? { duration } : {}) }] as never,
+  name: "Ban du clan", card_type: "spell", mana_cost: 0, attack: null, health: null, faction: FACTION,
+  spell_keywords: [{ id: "fierte_de_la_faction", amount: x, ...(duration ? { duration } : {}) }] as never,
   ...over,
 }));
 const finDeTour = (s: GameState) => applyAction(s, { type: "end_turn" } as GameAction);
@@ -83,7 +83,7 @@ const finDeTour = (s: GameState) => applyAction(s, { type: "end_turn" } as GameA
 describe("Fierté de la faction X — forme action", () => {
   it("pose un emblème : les unités du clan posées ensuite arrivent avec +X/+X", () => {
     const st = poser(mkState(), action(2));
-    expect(st.players[0].emblems).toMatchObject([{ abilityId: "fierte_du_clan", params: { amount: 2 }, stacks: 1, sourceClan: CLAN }]);
+    expect(st.players[0].emblems).toMatchObject([{ abilityId: "fierte_de_la_faction", params: { amount: 2 }, stacks: 1, sourceFaction: FACTION }]);
     expect(st.players[0].emblems![0].duration).toBeUndefined();
     expect(stats(poser(st, recrue()))).toEqual([4, 4, 4]);
   });
@@ -91,15 +91,15 @@ describe("Fierté de la faction X — forme action", () => {
   it("ne renforce pas les unités déjà en jeu, ni celles d'un autre clan", () => {
     const st = poser(poser(mkState(), recrue()), action(2));
     expect(stats(st)).toEqual([2, 2, 2]);
-    expect(stats(poser(st, mkInstance(mkCard({ name: "Autre", mana_cost: 0, attack: 2, health: 2, clan: "La Forge Ardente" }))), "Autre")).toEqual([2, 2, 2]);
+    expect(stats(poser(st, mkInstance(mkCard({ name: "Autre", mana_cost: 0, attack: 2, health: 2, faction: "La Forge Ardente" }))), "Autre")).toEqual([2, 2, 2]);
   });
 
   it("l'emblème ne fait pas des alliées des porteuses : le bonus ne se multiplie pas", () => {
     let st = poser(mkState(), action(1));
     st = poser(st, recrue());
-    st = poser(st, mkInstance(mkCard({ name: "Seconde", mana_cost: 0, attack: 2, health: 2, clan: CLAN })));
+    st = poser(st, mkInstance(mkCard({ name: "Seconde", mana_cost: 0, attack: 2, health: 2, faction: FACTION })));
     expect(stats(st, "Seconde")).toEqual([3, 3, 3]);
-    expect(st.players[0].board.every((u) => !(u.card.keywords as unknown as string[]).includes("fierte_du_clan"))).toBe(true);
+    expect(st.players[0].board.every((u) => !(u.card.keywords as unknown as string[]).includes("fierte_de_la_faction"))).toBe(true);
   });
 
   it("deux actions identiques s'empilent, et s'ajoutent à une unité porteuse", () => {
@@ -111,13 +111,13 @@ describe("Fierté de la faction X — forme action", () => {
   });
 
   it("deux clans différents posent deux emblèmes distincts", () => {
-    const st = poser(poser(mkState(), action(2)), action(2, { clan: "La Forge Ardente" }));
+    const st = poser(poser(mkState(), action(2)), action(2, { faction: "La Forge Ardente" }));
     expect(st.players[0].emblems).toHaveLength(2);
     expect(stats(poser(st, recrue()))).toEqual([4, 4, 4]);
   });
 
   it("une action sans clan ne pose rien", () => {
-    expect(poser(mkState(), action(2, { clan: undefined })).players[0].emblems ?? []).toHaveLength(0);
+    expect(poser(mkState(), action(2, { faction: undefined })).players[0].emblems ?? []).toHaveLength(0);
   });
 
   it("durée réglée : l'emblème disparaît après ce nombre de fins de tour du lanceur", () => {
@@ -134,12 +134,12 @@ describe("Fierté de la faction X — forme action", () => {
   });
 
   it("libellé et description annoncent X et la durée", () => {
-    const carte = mkCard({ card_type: "spell", clan: CLAN });
-    expect(getSpellKeywordLabel({ id: "fierte_du_clan", amount: 3 } as never)).toBe("Fierté de la faction 3");
-    const permanent = getSpellKeywordDesc({ id: "fierte_du_clan", amount: 3 } as never, carte);
+    const carte = mkCard({ card_type: "spell", faction: FACTION });
+    expect(getSpellKeywordLabel({ id: "fierte_de_la_faction", amount: 3 } as never)).toBe("Fierté de la faction 3");
+    const permanent = getSpellKeywordDesc({ id: "fierte_de_la_faction", amount: 3 } as never, carte);
     expect(permanent).toContain("+3/+3");
     expect(permanent).toContain("permanent");
-    const borne = getSpellKeywordDesc({ id: "fierte_du_clan", amount: 3, duration: 2 } as never, carte);
+    const borne = getSpellKeywordDesc({ id: "fierte_de_la_faction", amount: 3, duration: 2 } as never, carte);
     expect(borne).toContain("+3/+3");
     expect(borne).toContain("2 tour");
     expect(borne).not.toContain("{");

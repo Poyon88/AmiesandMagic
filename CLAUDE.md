@@ -36,18 +36,18 @@ After implementing features, verify the happy path works before committing. For 
 
 ## Vocabulaire : alliance, faction, clan
 
-Trois niveaux. Le renommage se fait en deux temps ; le temps A (2026-12) est fait, le temps B reste à faire.
+Trois niveaux. Les mots de l'écran et les identifiants du code coïncident depuis 2026-12.
 
-| Mot affiché | Exemple | Identifiant dans le code et la base |
+| Niveau | Exemple | Identifiant dans le code et la base |
 |---|---|---|
 | **alliance** | Les Royaumes Libres | `alliance` (`cards.alliance`, `ALLIANCES`, `vocab.alliances`, `/alliances`) |
-| **faction** | Le Royaume du Nord | encore `clan` (`cards.clan`, `clanProfiles`, `vocab.clans`) — deviendra `faction` au temps B |
-| **clan** | à venir : sous-groupe narratif, sans règle | aucun pour l'instant |
+| **faction** | Le Royaume du Nord | `faction` (`cards.faction`, `factionProfiles`, `vocab.factions`) |
+| **clan** | à venir : sous-groupe narratif, sans règle | aucun : le mot est LIBRE, réservé à ce troisième niveau |
 
-1. Tant que le temps B n'est pas fait, l'identifiant `faction` N'EXISTE PAS dans le code ni dans la base : n'en crée pas. Le niveau du milieu s'écrit `clan` dans le code et « faction » à l'écran.
-2. N'écris plus « clan » à l'écran tant que le troisième niveau n'existe pas. « Armée » désigne le deck du joueur, jamais une alliance.
-3. Les capacités `fierte_du_clan` et `appel_du_clan` s'affichent « Fierté de la faction X » et « Appel de la faction X ». Les anciens libellés restent lus : alias d'entrée de la forge (`keyword-instances.ts`) et texte stocké des cartes (`ANCIENS_LIBELLES_TEXTE` dans `keyword-labels.ts`).
-4. Deux factions ont un nom affiché différent de leur id : `CLAN_DISPLAY_FR` dans `constants.ts`. Pour afficher un nom de ce niveau, passe par `getClanName` ou `vocab.clanName`, jamais par la valeur brute.
-5. L'historique des parties (`match_state`, `match_setups`, `match_actions`) garde ses anciennes clés en base : toute lecture passe par `lireHistorique` (`src/lib/game/historique-vocabulaire.ts`).
-6. Les anciens fichiers `supabase-migration-*.sql` gardent les noms de leur époque (`faction`) ; `supabase-migration-renommage-alliance.sql` les renomme. Un banc d'essai qui rejoue une ancienne migration doit charger celle-ci à la fin.
+1. L'identifiant `clan` n'existe plus dans le code ni dans la base. Ne le réintroduis que pour le troisième niveau, quand il sera conçu. « Armée » désigne le deck du joueur, jamais une alliance.
+2. Historique du mot : jusqu'en 2026-12, `faction` désignait le niveau du HAUT et `clan` celui du milieu. Un vieux commentaire, un ancien fichier SQL ou un titre de test peut encore le dire ainsi.
+3. Les capacités `fierte_de_la_faction` et `appel_de_la_faction` s'affichent « Fierté de la faction X » et « Appel de la faction X ». Les anciens libellés « … du clan » restent lus : alias d'entrée de la forge (`keyword-instances.ts`) et texte stocké des cartes (`ANCIENS_LIBELLES_TEXTE` dans `keyword-labels.ts`).
+4. Deux factions gardent en base un id d'époque, « Clan des Mille Tunnels » et « Clan des Premiers Géants » ; elles s'affichent « Les Mille Tunnels » et « Les Premiers Géants » (`FACTION_DISPLAY_FR` dans `constants.ts`). Pour afficher un nom de faction, passe par `getFactionName` ou `vocab.factionName`, jamais par la valeur brute.
+5. L'historique des parties (`match_state`, `match_setups`, `match_actions`) garde ses anciennes clés en base : toute lecture passe par `lireHistorique` (`src/lib/game/historique-vocabulaire.ts`), à qui l'on donne le document ENTIER.
+6. Les anciens fichiers `supabase-migration-*.sql` gardent les noms de leur époque ; `supabase-migration-renommage-alliance.sql` puis `supabase-migration-renommage-faction.sql` les renomment, dans cet ordre. Un banc d'essai qui rejoue une ancienne migration charge ces deux-là à la fin.
 7. Traductions : `node scripts/translate-messages.mjs --keys=fichier.json` retraduit les seules clés listées ; le trio de mots par langue est dans le glossaire du script.

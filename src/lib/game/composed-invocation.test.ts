@@ -3,7 +3,7 @@
 // de la carte source, format du match, communes + limitées possédées.
 //
 // Comme les Sélections composées, il se restreint par `pool` : race, alliance,
-// clan ou mot-clé porté. Une restriction REMPLACE le filtre d'alignement, sans
+// faction ou mot-clé porté. Une restriction REMPLACE le filtre d'alignement, sans
 // quoi « race Loups » sur une carte neutre ne trouverait jamais rien.
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { applyAction } from "./engine";

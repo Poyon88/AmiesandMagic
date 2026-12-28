@@ -1,9 +1,9 @@
-// Les pages de ALLIANCE : adresses, clans présentés, et accès public.
+// Les pages de ALLIANCE : adresses, factions présentés, et accès public.
 //
 // Trois choses que rien d'autre ne tient :
 //   1. le slug d'une alliance doit rester STABLE et unique — c'est une URL
 //      publique, partagée et indexée ;
-//   2. le portrait d'un clan est dérivé du moteur, donc il doit rester en
+//   2. le portrait d'une faction est dérivé du moteur, donc il doit rester en
 //      phase avec ce que le générateur produit vraiment ;
 //   3. la route doit être publique, sinon le premier clic depuis la vitrine
 //      renvoie vers /login — la boucle déjà vécue avec /landing.
@@ -12,7 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { ALLIANCES } from "@/lib/card-engine/constants";
 import { allianceSlug, allianceFromSlug, showcaseAllianceSlugs } from "./alliance-slug";
-import { clansOfAlliance } from "./clan-profile";
+import { factionsOfAlliance } from "./faction-profile";
 
 const PRESENTEES = Object.entries(ALLIANCES)
   .filter(([, d]) => d.alignment !== "spéciale")
@@ -51,13 +51,13 @@ describe("Adresses", () => {
 
 describe("Portrait de clan", () => {
   it.each(PRESENTEES)("%s déclare des clans", (id) => {
-    expect(clansOfAlliance(id).length).toBeGreaterThan(0);
+    expect(factionsOfAlliance(id).length).toBeGreaterThan(0);
   });
 
   it("rend UN bloc par clan, même déclaré pour plusieurs races", () => {
     // La Combe Verte est déclarée pour les Hobbits ET les Hommes-Arbres. Deux
     // sections identiques sur la page seraient une régression visible.
-    const combe = clansOfAlliance("Elfes").filter((c) => c.nom === "La Combe Verte");
+    const combe = factionsOfAlliance("Elfes").filter((c) => c.nom === "La Combe Verte");
     expect(combe).toHaveLength(1);
     expect(combe[0].races).toEqual(["Hobbits", "Hommes-Arbres"]);
   });
@@ -66,14 +66,14 @@ describe("Portrait de clan", () => {
     // Le Pacte des Griffes est le dernier groupe `appliesTo: "all"` du jeu : les
     // Royaumes Libres ont scindé le leur le 2026-09-20, à l'arrivée des Pégases
     // et des Sphinx (cf. races-guerrieres-du-vent.test.ts).
-    const pacte = clansOfAlliance("Hommes-Bêtes").find((c) => c.nom === "Le Pacte des Griffes")!;
+    const pacte = factionsOfAlliance("Hommes-Bêtes").find((c) => c.nom === "Le Pacte des Griffes")!;
     expect(pacte.races).toEqual(ALLIANCES["Hommes-Bêtes"].races);
   });
 
   it("un clan des Royaumes Libres ne rend que les races qui s'y rattachent", () => {
-    const nord = clansOfAlliance("Humains").find((c) => c.nom === "Le Royaume du Nord")!;
+    const nord = factionsOfAlliance("Humains").find((c) => c.nom === "Le Royaume du Nord")!;
     expect(nord.races).toEqual(["Humains", "Griffons", "Faucons", "Yétis"]);
-    const vent = clansOfAlliance("Humains").find((c) => c.nom === "Les Guerrières du Vent")!;
+    const vent = factionsOfAlliance("Humains").find((c) => c.nom === "Les Guerrières du Vent")!;
     expect(vent.races).toEqual(["Humains", "Griffons", "Faucons", "Pégases", "Sphinx"]);
   });
 
@@ -82,13 +82,13 @@ describe("Portrait de clan", () => {
     // mesure désormais sur les cartes : jusqu'à 11,6 points d'écart avec
     // l'intention déclarée, et toujours dans le même sens.
     for (const id of PRESENTEES)
-      for (const c of clansOfAlliance(id)) {
+      for (const c of factionsOfAlliance(id)) {
         expect(Object.keys(c).sort()).toEqual(["nom", "races"]);
       }
   });
 
   it("rend un tableau vide pour une faction inconnue, sans jeter", () => {
-    expect(clansOfAlliance("Gnomes de l'espace")).toEqual([]);
+    expect(factionsOfAlliance("Gnomes de l'espace")).toEqual([]);
   });
 });
 
@@ -111,7 +111,7 @@ describe("Descriptifs des capacités emblématiques", () => {
   });
 
   it.each(LOCALES)("%s en fait autant pour les capacités de sort", (loc) => {
-    // Un quart des cartes de clan sont des sorts : leurs capacités entrent dans
+    // Un quart des cartes de faction sont des sorts : leurs capacités entrent dans
     // le classement et ont leur PROPRE espace de traduction.
     const sk = catalogue(loc).vocab.spell_keywords;
     for (const id of Object.keys(catalogue("fr").vocab.spell_keywords)) {
@@ -125,7 +125,7 @@ describe("Descriptifs des capacités emblématiques", () => {
     // « Renforcement » à l'attaque et « Renforcement » à l'entrée ne racontent
     // pas la même chose, et seule la couleur + le mot le disent.
     const src = fs.readFileSync(
-      path.join(process.cwd(), "src/components/alliances/AllianceClansPage.tsx"), "utf8");
+      path.join(process.cwd(), "src/components/alliances/AllianceFactionsPage.tsx"), "utf8");
     expect(src).toContain('couleur: d?.color ?? "#fff"');
     // Une ÉGALITÉ n'affirme rien : pas de mot du tout, surtout pas « Permanent ».
     expect(src).toContain('e.dominant === null ? null : vocab.triggerBadge(modeDe(e))');
@@ -138,7 +138,7 @@ describe("Descriptifs des capacités emblématiques", () => {
     // Les deux vivent maintenant sur la même entrée : `libelle` est ce que la
     // liste peint, `titre` ce que l'encart affiche.
     const src = fs.readFileSync(
-      path.join(process.cwd(), "src/components/alliances/AllianceClansPage.tsx"), "utf8");
+      path.join(process.cwd(), "src/components/alliances/AllianceFactionsPage.tsx"), "utf8");
     expect(src).toContain("libelle: nomCap(e),");
     expect(src).toContain("titre: d ? `${nomCap(e)} (${d.label})` : nomCap(e),");
     // Et la liste elle-même ne peint QUE le libellé.
@@ -148,7 +148,7 @@ describe("Descriptifs des capacités emblématiques", () => {
 
   it("l'encart lit les DEUX registres", () => {
     const src = fs.readFileSync(
-      path.join(process.cwd(), "src/components/alliances/AllianceClansPage.tsx"), "utf8");
+      path.join(process.cwd(), "src/components/alliances/AllianceFactionsPage.tsx"), "utf8");
     expect(src).toContain("vocab.vocab?.spell_keywords?.[e.id]?.desc");
     expect(src).toContain("vocab.vocab?.keywords?.[e.id]?.desc");
     // En portail : les blocs de portrait vivent dans une grille, un survol en
@@ -162,7 +162,7 @@ describe("Descriptifs des capacités emblématiques", () => {
 
 describe("Profil de jeu", () => {
   const VUE__ = fs.readFileSync(
-    path.join(process.cwd(), "src/components/alliances/AllianceClansPage.tsx"), "utf8");
+    path.join(process.cwd(), "src/components/alliances/AllianceFactionsPage.tsx"), "utf8");
   const PAGE__ = fs.readFileSync(
     path.join(process.cwd(), "src/app/alliances/[slug]/page.tsx"), "utf8");
 
@@ -189,19 +189,19 @@ describe("Profil de jeu", () => {
 describe("Coûts additionnels", () => {
   const LOC = ["fr", "en", "es", "de", "it", "pt", "ja", "zh"];
   const VUE = fs.readFileSync(
-    path.join(process.cwd(), "src/components/alliances/AllianceClansPage.tsx"), "utf8");
+    path.join(process.cwd(), "src/components/alliances/AllianceFactionsPage.tsx"), "utf8");
   const PAGE_ = fs.readFileSync(
     path.join(process.cwd(), "src/app/alliances/[slug]/page.tsx"), "utf8");
 
   it("se comptent sur le pool COMMUN, pas sur toutes les raretés", () => {
-    // La signature décrit le clan et lit donc toutes ses cartes ; les coûts,
+    // La signature décrit la faction et lit donc toutes ses cartes ; les coûts,
     // eux, portent sur ce que le joueur reçoit — les communes que la page
     // montre. Les lire ailleurs promettrait autre chose que ce qui est affiché.
-    expect(PAGE_).toContain("additionalCostsFromCards(parClan.get(profil.nom) ?? [])");
+    expect(PAGE_).toContain("additionalCostsFromCards(parFaction.get(profil.nom) ?? [])");
   });
 
   it("la section disparaît quand le clan n'en a pas l'habitude", () => {
-    // Sans cette garde, chaque clan afficherait une rubrique vide.
+    // Sans cette garde, chaque faction afficherait une rubrique vide.
     expect(VUE).toContain("{section.couts.length > 0 && (");
   });
 
@@ -220,7 +220,7 @@ describe("Coûts additionnels", () => {
 
 describe("L'ancrage des encarts est PARTAGÉ", () => {
   const VUE_ = fs.readFileSync(
-    path.join(process.cwd(), "src/components/alliances/AllianceClansPage.tsx"), "utf8");
+    path.join(process.cwd(), "src/components/alliances/AllianceFactionsPage.tsx"), "utf8");
   const HOOK = fs.readFileSync(
     path.join(process.cwd(), "src/components/alliances/useEncartSurvol.ts"), "utf8");
 
@@ -249,14 +249,14 @@ describe("L'ancrage des encarts est PARTAGÉ", () => {
 
 describe("Le visage d'un clan", () => {
   const VUE__ = fs.readFileSync(
-    path.join(process.cwd(), "src/components/alliances/AllianceClansPage.tsx"), "utf8");
+    path.join(process.cwd(), "src/components/alliances/AllianceFactionsPage.tsx"), "utf8");
   const PAGE___ = fs.readFileSync(
     path.join(process.cwd(), "src/app/alliances/[slug]/page.tsx"), "utf8");
 
   it("préfère le héros DÉSIGNÉ, puis se rabat", () => {
-    // Cinq clans seulement ont la case cochée : sans repli, la vignette
+    // Cinq factions seulement ont la case cochée : sans repli, la vignette
     // manquerait partout ailleurs.
-    expect(PAGE___).toContain("is_default_clan");
+    expect(PAGE___).toContain("is_default_faction");
     expect(PAGE___).toContain("for (const prefere of [true, false])");
   });
 
@@ -309,50 +309,50 @@ describe("Les communes SANS clan", () => {
   const PAGE = fs.readFileSync(
     path.join(process.cwd(), "src/app/alliances/[slug]/page.tsx"), "utf8");
   const VUE = fs.readFileSync(
-    path.join(process.cwd(), "src/components/alliances/AllianceClansPage.tsx"), "utf8");
+    path.join(process.cwd(), "src/components/alliances/AllianceFactionsPage.tsx"), "utf8");
 
   it("sont bien récupérées — la requête d'AFFICHAGE ne les écarte plus", () => {
     // Elles représentent 23 à 40 communes par alliance : les filtrer revenait à
     // cacher un tiers à la moitié du commun.
     //
     // On ne vise que la requête d'affichage : celle du COMPTAGE, elle, écarte
-    // légitimement les cartes sans clan — on y classe les capacités par clan.
+    // légitimement les cartes sans faction — on y classe les capacités par faction.
     // Ancré sur la SECONDE lecture de `cards`, pas sur le texte de son
     // `select` : celui-ci change à chaque colonne ajoutée, et le test cassait
     // alors pour une raison sans rapport avec ce qu'il vérifie.
     const debutComptage = PAGE.indexOf('.from("cards")', PAGE.indexOf('.from("cards")') + 1);
     expect(debutComptage).toBeGreaterThan(-1);
     const affichage = PAGE.slice(PAGE.indexOf(".select(COLONNES_CARTE)"), debutComptage);
-    expect(affichage).not.toContain('.not("clan", "is", null)');
-    expect(PAGE).toContain("const sansClan: Card[] = []");
+    expect(affichage).not.toContain('.not("faction", "is", null)');
+    expect(PAGE).toContain("const sansFaction: Card[] = []");
   });
 
   it("ne sont pas mêlées aux clans", () => {
-    expect(VUE).toContain("sansClan: Card[]");
-    expect(VUE).toContain("<SansClanSection");
+    expect(VUE).toContain("sansFaction: Card[]");
+    expect(VUE).toContain("<SansFactionSection");
   });
 
   it("comptent dans le total annoncé en tête de page", () => {
-    expect(VUE).toContain("+ sansClan.length");
+    expect(VUE).toContain("+ sansFaction.length");
   });
 
   it.each(LOCALES_)("%s annonce la règle qui les rend universelles", (loc) => {
     const p = JSON.parse(
       fs.readFileSync(path.join(process.cwd(), `messages/${loc}.json`), "utf8"),
     ).alliances_page;
-    expect(p.no_clan_title?.trim(), `${loc} — titre`).toBeTruthy();
-    expect(p.no_clan_desc?.trim(), `${loc} — explication`).toBeTruthy();
+    expect(p.no_faction_title?.trim(), `${loc} — titre`).toBeTruthy();
+    expect(p.no_faction_desc?.trim(), `${loc} — explication`).toBeTruthy();
   });
 
   it("la règle annoncée est bien celle du constructeur de deck", () => {
-    // La page promet qu'une carte sans clan entre dans n'importe quel deck.
-    // C'est vrai parce que la limite d'un clan est gardée par `card.clan &&` :
-    // une carte sans clan n'y entre jamais. Si cette garde changeait, la page
+    // La page promet qu'une carte sans faction entre dans n'importe quel deck.
+    // C'est vrai parce que la limite d'une faction est gardée par `card.faction &&` :
+    // une carte sans faction n'y entre jamais. Si cette garde changeait, la page
     // mentirait — d'où ce test au contact du vrai code.
     const builder = fs.readFileSync(
       path.join(process.cwd(), "src/components/deck/DeckBuilder.tsx"), "utf8");
-    const regle = builder.split("\n").find((l) => l.includes("one_clan_only"))!;
-    expect(regle).toContain("card.clan &&");
+    const regle = builder.split("\n").find((l) => l.includes("one_faction_only"))!;
+    expect(regle).toContain("card.faction &&");
   });
 });
 
@@ -367,7 +367,7 @@ describe("Accès", () => {
 
   it("le pied de page ramène à la GRILLE des factions, pas en haut", () => {
     const vue = fs.readFileSync(
-      path.join(process.cwd(), "src/components/alliances/AllianceClansPage.tsx"), "utf8");
+      path.join(process.cwd(), "src/components/alliances/AllianceFactionsPage.tsx"), "utf8");
     const landing = fs.readFileSync(
       path.join(process.cwd(), "src/components/landing/LandingPage.tsx"), "utf8");
     expect(vue).toContain('href="/landing#alliances"');

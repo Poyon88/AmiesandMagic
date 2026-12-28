@@ -3,9 +3,9 @@
 // Le générateur respecte désormais les règles de race (race-abilities.ts) et
 // les profils (likelyKeywords) ; le catalogue d'avant, non. Cet audit signale
 // les cartes à reprendre à la main, sans rien écrire :
-//   - interdites : capacités que la race ou le clan exclut (une Fée qui piétine) ;
+//   - interdites : capacités que la race ou la faction exclut (une Fée qui piétine) ;
 //   - manquantes : obligatoires absentes (une Gargouille sans Vol) ;
-//   - hors profil : ni dans le profil de clan, de race, ni d'alliance ; signalé
+//   - hors profil : ni dans le profil de faction, de race, ni d'alliance ; signalé
 //     seulement quand AUCUNE capacité de la carte n'est typique (≥ 3).
 import type { Card } from "@/lib/game/types";
 import { composedAbilityIds } from "@/lib/game/ability-filter";
@@ -31,7 +31,7 @@ export interface CarteAuditable {
   card_type: string;
   alliance: string | null;
   race: string | null;
-  clan: string | null;
+  faction: string | null;
   rarity: string | null;
   keywords: string[] | null;
   capabilities?: Card["capabilities"] | null;
@@ -47,9 +47,9 @@ export function labelsDeCarte(c: Pick<CarteAuditable, "keywords" | "capabilities
 export function auditCoherence(c: CarteAuditable): AuditCoherence | null {
   if (c.card_type !== "creature" || !c.alliance || !ALLIANCES[c.alliance]) return null;
   const labels = labelsDeCarte(c);
-  const regle = regleRace(c.race, c.clan);
+  const regle = regleRace(c.race, c.faction);
   const profil = new Set(
-    getAvailableKeywords(c.alliance, c.rarity ?? "Commune", c.race ?? undefined, c.clan ?? undefined)
+    getAvailableKeywords(c.alliance, c.rarity ?? "Commune", c.race ?? undefined, c.faction ?? undefined)
       .filter((k) => k.profiled).map((k) => k.id),
   );
   const interdits = labels.filter((l) => regle.interdits.includes(l));
@@ -70,8 +70,8 @@ export function auditCoherence(c: CarteAuditable): AuditCoherence | null {
 /** Les capacités les plus typiques du profil, pour guider la correction. */
 export function capacitesTypiques(c: CarteAuditable, n = 5): string[] {
   if (!c.alliance || !ALLIANCES[c.alliance]) return [];
-  const interdits = regleRace(c.race, c.clan).interdits;
-  return getAvailableKeywords(c.alliance, c.rarity ?? "Commune", c.race ?? undefined, c.clan ?? undefined)
+  const interdits = regleRace(c.race, c.faction).interdits;
+  return getAvailableKeywords(c.alliance, c.rarity ?? "Commune", c.race ?? undefined, c.faction ?? undefined)
     .filter((k) => k.profiled && !interdits.includes(k.id))
     .sort((a, b) => b.weight - a.weight)
     .slice(0, n)

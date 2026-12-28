@@ -335,9 +335,9 @@
         "label": "混血",
         "desc": "場にいる味方の異なる種族の種類ごとに+1 ATK、+1 HPを得る。"
       },
-      "fierte_du_clan": {
+      "fierte_de_la_faction": {
         "label": "陣営の誇り X",
-        "desc": "場にいる限り、召喚される{clan_de}ユニットは+X/+Xの状態で場に出る。"
+        "desc": "場にいる限り、召喚される{faction_de}ユニットは+X/+Xの状態で場に出る。"
       },
       "solidarite": {
         "label": "連帯 X",
@@ -359,10 +359,10 @@
         "label": "トーテム",
         "desc": "場にいる自分の{race_pl}の能力を得る。"
       },
-      "appel_du_clan": {
+      "appel_de_la_faction": {
         "label": "陣営の呼び声 X",
-        "desc": "自分のデッキの上から、コストX以下の最初の{clan_de}ユニットを無料で場に出す。",
-        "desc_any": "デッキの一番上にある最初の{clan_de}ユニットを無償で場に出す。"
+        "desc": "自分のデッキの上から、コストX以下の最初の{faction_de}ユニットを無料で場に出す。",
+        "desc_any": "デッキの一番上にある最初の{faction_de}ユニットを無償で場に出す。"
       },
       "appel_supreme": {
         "label": "至高の召喚",
@@ -697,15 +697,15 @@
         "desc": "対象のコスト X 以下の敵ユニット1体のコントロールを得る。",
         "desc_any": "対象の敵ユニットを支配下に置く。"
       },
-      "fierte_du_clan": {
+      "fierte_de_la_faction": {
         "label": "陣営の誇り X",
-        "desc": "永続のエンブレムを設置する:召喚される{clan_de}の味方ユニットは+X/+Xを得て場に出る。",
-        "desc_timed": "{turns}ターンの間エンブレムを設置する:召喚される{clan_de}の味方ユニットは+X/+Xを得て場に出る。"
+        "desc": "永続のエンブレムを設置する:召喚される{faction_de}の味方ユニットは+X/+Xを得て場に出る。",
+        "desc_timed": "{turns}ターンの間エンブレムを設置する:召喚される{faction_de}の味方ユニットは+X/+Xを得て場に出る。"
       },
-      "appel_du_clan": {
+      "appel_de_la_faction": {
         "label": "陣営の呼び声 X",
-        "desc": "自分のデッキから、コストX以下の最初の{clan_de}ユニットを無料で場に出す。",
-        "desc_any": "デッキの中から最初の{clan_de}ユニットを無償で場に出す。"
+        "desc": "自分のデッキから、コストX以下の最初の{faction_de}ユニットを無料で場に出す。",
+        "desc_any": "デッキの中から最初の{faction_de}ユニットを無償で場に出す。"
       },
       "appel_supreme": {
         "label": "至高の召喚",
@@ -1216,7 +1216,7 @@
       "pool": {
         "race": "（種族：{v}）",
         "alliance": " 同盟{v}の",
-        "clan": " 陣営{v}の",
+        "faction": " 陣営{v}の",
         "keyword": "能力{v}を持つ",
         "type_creature": "ユニットタイプの",
         "type_spell": "アクションタイプの",
@@ -1356,7 +1356,7 @@
       "Épique": "エピック",
       "Légendaire": "ユニーク"
     },
-    "clans": {
+    "factions": {
       "Les Sylvains": "森人衆",
       "Les Hauts-Elfes": "ハイエルフ",
       "La Forêt d'Émeraude": "翠玉の森",
@@ -2189,7 +2189,7 @@
         "upto": "カオス戦士{n}体まで"
       }
     },
-    "clans_forms": {
+    "factions_forms": {
       "Les Sylvains": "シルヴァンの",
       "Les Hauts-Elfes": "ハイエルフの",
       "La Forêt d'Émeraude": "エメラルドの森の",
@@ -2252,8 +2252,8 @@
       "race_bare": "同じ種族の",
       "race_de": "同じ種族の",
       "race_pl": "同じ種族のユニット",
-      "clan": "自分の陣営",
-      "clan_de": "同じ陣営の",
+      "faction": "自分の陣営",
+      "faction_de": "同じ陣営の",
       "alliance": "自分の同盟",
       "alliance_de": "同じ同盟の",
       "alignment": "同じ属性の",
@@ -2483,7 +2483,7 @@
     "heroes_empty": "まだヒーローが解放されていません。",
     "heroes_filter_all": "すべて",
     "heroes_label_alliance": "同盟",
-    "heroes_label_clan": "陣営",
+    "heroes_label_faction": "陣営",
     "heroes_label_rarity": "レアリティ",
     "heroes_loading": "読み込み中…",
     "heroes_load_error": "ヒーローを読み込めませんでした。",
@@ -2965,7 +2965,7 @@
     "section_race2": "種族2(複合種族ユニット)",
     "main_races": "主要種族",
     "all_races": "全種族",
-    "section_clan": "陣営",
+    "section_faction": "陣営",
     "section_alignment": "属性",
     "section_type": "タイプ",
     "section_rarity": "レアリティ",
@@ -3124,8 +3124,8 @@
     "alliance_optional": "同盟(任意)",
     "deduced_from_race": "-- 種族から自動決定 --",
     "choose_dash_cap": "-- 選択 --",
-    "clan_optional": "陣営(任意)",
-    "no_clan_available": "利用可能な陣営がありません",
+    "faction_optional": "陣営(任意)",
+    "no_faction_available": "利用可能な陣営がありません",
     "none_dash": "-- なし --",
     "token_name_label": "トークン名",
     "token_name_placeholder": "例：エルフの新兵",
@@ -3151,7 +3151,7 @@
     "card_back_name_placeholder": "例：古森の守護者",
     "alliance_label": "同盟",
     "none_dash_f": "-- なし --",
-    "clan_label": "陣営",
+    "faction_label": "陣営",
     "rarity_label": "レアリティ",
     "copies_label": "枚数",
     "default_checkbox": "デフォルト",
@@ -3383,7 +3383,7 @@
     "selection_subtitle": "手札に加えるカードを選んでください",
     "discovery_title": "🔭 発見",
     "discovery_subtitle": "今ターンのドロー：カードを1枚選んでください",
-    "discovery_other_clan": "他の陣営",
+    "discovery_other_faction": "他の陣営",
     "discovery_other_alliance": "他の同盟",
     "power_hero_activated": "ヒーロー能力を発動しました",
     "power_used_this_turn": "このターン使用済み",
@@ -3636,7 +3636,7 @@
     "max_three_copies": "最大3枚まで",
     "alignment_conflict": "アライメント競合",
     "one_alliance_only": "同盟は1つのみ選択可能",
-    "one_clan_only": "陣営は1つのみ選択可能",
+    "one_faction_only": "陣営は1つのみ選択可能",
     "max_mercenaires": "傭兵は最大{max}枚",
     "no_slot_available": "空きスロットなし",
     "max_capability": "「{label}」能力は最大{max}枚まで",
@@ -3660,7 +3660,7 @@
     "items": "アイテム",
     "all_capabilities": "能力",
     "all_races": "種族",
-    "all_clans": "陣営",
+    "all_factions": "陣営",
     "all_sets": "セット",
     "year": "年",
     "rarity_abbr_uncommon": "アン",
@@ -3691,9 +3691,9 @@
     "card_back": "カード裏面",
     "choose_card_back": "裏面を選択",
     "mono_alliance": "単一同盟",
-    "mono_clan": "単一陣営",
-    "clan_label": "陣営:",
-    "no_clan": "陣営なし",
+    "mono_faction": "単一陣営",
+    "faction_label": "陣営:",
+    "no_faction": "陣営なし",
     "alignment_label": "属性:",
     "deck": "デッキ",
     "mana_curve_tooltip": "{label} マナ：{count, plural, one {# 枚} other {# 枚}}",
@@ -3708,11 +3708,11 @@
     "passive": "パッシブ",
     "mana": "マナ",
     "no_board_available": "利用可能なボードがありません。",
-    "board_other_clan": "このボードは{clan}のデッキ専用です。",
-    "boards_other_clans": "デッキの陣営以外のボードは表示されません。",
+    "board_other_faction": "このボードは{faction}のデッキ専用です。",
+    "boards_other_factions": "デッキの陣営以外のボードは表示されません。",
     "no_card_back_available": "利用可能な裏面がありません。",
-    "card_back_other_clan": "このカード裏面は{clan}のデッキ専用です。",
-    "card_backs_other_clans": "デッキの陣営以外のカード裏面は表示されません。",
+    "card_back_other_faction": "このカード裏面は{faction}のデッキ専用です。",
+    "card_backs_other_factions": "デッキの陣営以外のカード裏面は表示されません。",
     "format_number": "フォーマット {id}",
     "no_format": "フォーマットなし",
     "compose_your_army": "軍を編成しよう",
@@ -3823,9 +3823,9 @@
     "defense": "防御的",
     "commons": "{count, plural, one {#枚のコモン} other {#枚のコモン}}",
     "more_races": "+{count}",
-    "free_commons": "{count, plural, one {コモンカード#枚} other {コモンカード#枚}} · {clans, plural, one {#陣営} other {#陣営}} — 初日から無料で提供。",
-    "no_clan_title": "すべての陣営で使用可能",
-    "no_clan_desc": "これらのカードはどの陣営にも属さず、デッキをどの陣営を軸に構築していても、その同盟のあらゆるデッキに加えられます。",
+    "free_commons": "{count, plural, one {コモンカード#枚} other {コモンカード#枚}} · {factions, plural, one {#陣営} other {#陣営}} — 初日から無料で提供。",
+    "no_faction_title": "すべての陣営で使用可能",
+    "no_faction_desc": "これらのカードはどの陣営にも属さず、デッキをどの陣営を軸に構築していても、その同盟のあらゆるデッキに加えられます。",
     "other_alliances": "他の同盟を見る",
     "costs": "追加コスト",
     "cost_life": "ライフポイント",
@@ -3840,7 +3840,7 @@
     "cost_sacrifice_desc": "これらのカードはマナコストに加えて、自分がコントロールするクリーチャーを生け贄に捧げる必要があります。",
     "cost_exile_desc": "これらのカードはマナコストに加えて、山札の一番上からカードを追放します。",
     "cost_topdeck_desc": "これらのカードはマナコストに加えて、手札のカードを山札の一番上に戻す必要があります。",
-    "commons_count": "{count, plural, other {コモンカード#枚}} · {clans, plural, other {#陣営}}"
+    "commons_count": "{count, plural, other {コモンカード#枚}} · {factions, plural, other {#陣営}}"
   },
   "alliance_action": {
     "visitor_pitch": "アカウントを作成して{alliance}から始めましょう。そのコモンカードすべてが無料で手に入ります。",
@@ -4062,9 +4062,9 @@
     "reveal_kind": "種類",
     "reveal_rarity": "レアリティ",
     "reveal_alliance": "同盟",
-    "reveal_clan": "陣営",
+    "reveal_faction": "陣営",
     "reveal_no_alliance": "同盟なし",
-    "reveal_no_clan": "陣営なし",
+    "reveal_no_faction": "陣営なし",
     "reveal_print": "No.{n} / {max}",
     "reveal_fallback": "抽選されたレアリティは売り切れだったため、鍛造は一段階下がりました。",
     "reveal_skip": "スキップ",

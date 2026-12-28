@@ -41,9 +41,9 @@ forge, puis adapter les 98 capacités existantes :
 La taxonomie a 5 déclencheurs unité, mais le moteur dispatche en plus :
 - **Triggers de combat** (augure, fureur, riposte, persecution, drain_de_vie, bravoure,
   souffle_de_feu, pietinement, liaison_de_vie) → classés `automatic`, handlers conservés dans `attack()`.
-- **Auras continues** (terreur, commandement, fierte_du_clan, sang_mele, totem,
+- **Auras continues** (terreur, commandement, fierte_de_la_faction, sang_mele, totem,
   regeneration, canalisation, entraide) → `automatic`, conservées dans `recalculateAuras`/`startTurn`.
-- **Capacités à la fois passives et on-play** (fierte_du_clan, necrophagie) → classées par leur
+- **Capacités à la fois passives et on-play** (fierte_de_la_faction, necrophagie) → classées par leur
   **nature** (`automatic`) ; le moteur découvre les `automatic` ids **quel que soit** le trigger.
 - **Multi-mode** (Convocation on-play *et* on-tap) → deux capacités distinctes.
 - **Shadowing polymorphe** (sort portant `keywords:["remontee"]` *et* `spell_keywords:[{remontee}]`)
@@ -149,7 +149,7 @@ cf. CLAUDE.md), avec mode dry-run (diff adaptateur vs colonnes).
 2. **Golden-master moteur** (B, gate principale) : batterie de séquences `GameAction` à RNG semée,
    comparer `GameState` profond entre lecture legacy et lecture capabilities après chaque action.
 3. **Playtests ciblés** (D) sur les hotspots : augure, fureur en chaîne, riposte/persecution, maths
-   d’auras (commandement/terreur), fierte_du_clan, Convocation on-play+on-tap, remontée
+   d’auras (commandement/terreur), fierte_de_la_faction, Convocation on-play+on-tap, remontée
    (pending-trigger), silence (effacement), totem/mimique (fusion), douleur (létalité),
    renforcement_multiple (clan>race), pickers selection*, pouvoir héros (3 modes).
 4. Exécuter sur le dev server (flux de match semé) ; inspecter `capabilities` via Supabase MCP après sauvegardes forge.

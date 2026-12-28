@@ -1,4 +1,4 @@
-// Un héros peut être le visage par défaut de sa RACE, de son CLAN, de sa
+// Un héros peut être le visage par défaut de sa RACE, de son FACTION, de sa
 // ALLIANCE — les trois indépendamment.
 //
 // Un seul drapeau existait, `is_default`, unique par race. Il ne permettait pas
@@ -23,13 +23,13 @@ const VITRINE = lire("src/app/landing/page.tsx");
 
 const NIVEAUX = [
   { champ: "is_default", colonne: "race" },
-  { champ: "is_default_clan", colonne: "clan" },
+  { champ: "is_default_faction", colonne: "faction" },
   { champ: "is_default_alliance", colonne: "alliance" },
 ];
 
 describe("La migration", () => {
   it("ajoute les deux colonnes sans toucher à l'existante", () => {
-    expect(MIGRATION).toContain("add column if not exists is_default_clan");
+    expect(MIGRATION).toContain("add column if not exists is_default_faction");
     expect(MIGRATION).toContain("add column if not exists is_default_faction"); // nom d'époque, renommé depuis
     // `is_default` reste : le renommer casserait l'index partiel en place et
     // la pastille de l'admin.
@@ -40,7 +40,7 @@ describe("La migration", () => {
   it("pose un index d'unicité par niveau", () => {
     // Sans lui, deux héros pourraient se dire tous deux visage de l'alliance —
     // et la vitrine retomberait sur un arbitrage arbitraire.
-    expect(MIGRATION).toContain("heroes_one_default_per_clan");
+    expect(MIGRATION).toContain("heroes_one_default_per_faction");
     expect(MIGRATION).toContain("heroes_one_default_per_faction"); // nom d'époque, renommé depuis
     expect(MIGRATION).toMatch(/create unique index if not exists/g);
   });
@@ -66,9 +66,9 @@ describe("Le serveur tient l'unicité", () => {
   });
 
   it("relit la faction et l'alliance en base plutôt que de croire la requête", () => {
-    // Le corps d'un PATCH ne porte pas forcément le clan du héros : s'y fier
+    // Le corps d'un PATCH ne porte pas forcément la faction du héros : s'y fier
     // laisserait l'ancien titulaire en place et ferait échouer l'écriture.
-    expect(ROUTE).toContain("select('race, clan, alliance')");
+    expect(ROUTE).toContain("select('race, faction, alliance')");
   });
 
   it.each(NIVEAUX)("$champ franchit la liste blanche des champs acceptés", ({ champ }) => {
@@ -85,9 +85,9 @@ describe("L'écran d'administration", () => {
   });
 
   it("n'offre la faction et l'alliance que si le héros en a un", () => {
-    // Cocher « défaut de clan » sur un héros sans clan ne voudrait rien dire,
+    // Cocher « défaut de faction » sur un héros sans faction ne voudrait rien dire,
     // et l'index d'unicité l'ignorerait — la case mentirait.
-    expect(ADMIN).toContain("{hero.clan && (");
+    expect(ADMIN).toContain("{hero.faction && (");
     expect(ADMIN).toContain("{hero.alliance && (");
   });
 
@@ -103,9 +103,9 @@ describe("Le menu des factions ne détruit plus rien", () => {
 
   it("n'efface la faction que si l'alliance en DÉCLARE", () => {
     // Sans cette condition, ouvrir la fiche d'un héros à la race héritée
-    // vidait son clan en silence : la liste était vide, donc tout clan en
+    // vidait sa faction en silence : la liste était vide, donc tout faction en
     // était « absent ». Elendil a perdu « Hauts-Elfes » ainsi.
-    expect(ADMIN_).toContain("if (clan && availableClans.length > 0 && !availableClans.includes(clan))");
+    expect(ADMIN_).toContain("if (faction && availableFactions.length > 0 && !availableFactions.includes(faction))");
   });
 
   it("garde la valeur enregistrée dans la liste", () => {

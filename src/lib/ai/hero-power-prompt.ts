@@ -15,7 +15,7 @@ import {
   GRANULAR_RACE_DESCRIPTORS,
   ALLIANCE_DESCRIPTORS,
   DEFAULT_ALLIANCE_DESCRIPTOR,
-  CLAN_ACCENTS,
+  FACTION_ACCENTS,
 } from '@/lib/ai/hero-portrait-prompt';
 import { ALLIANCES } from '@/lib/card-engine/constants';
 
@@ -40,7 +40,7 @@ export function buildHeroPowerPrompt(input: {
   // Accepts both legacy simplified IDs and granular ALLIANCES races.
   race: string;
   alliance?: string | null;
-  clan?: string | null;
+  faction?: string | null;
   powerName?: string | null;
   powerDescription?: string | null;
   actionContext?: string | null;
@@ -60,12 +60,12 @@ export function buildHeroPowerPrompt(input: {
     alignment === 'spéciale' ? 'enigmatic, ambiguous atmosphere with mixed warm-and-cool lighting' :
     'balanced epic atmosphere with cinematic lighting';
 
-  const clanAccent = input.clan ? CLAN_ACCENTS[input.clan] : null;
+  const factionAccent = input.faction ? FACTION_ACCENTS[input.faction] : null;
 
   const alliancePart =
     `Faction look: ${fd.mood}, color palette of ${fd.palette}. ` +
     `Wearing ${fd.armor}. ` +
-    (clanAccent ? `Clan accent (${input.clan}): ${clanAccent}. ` : '');
+    (factionAccent ? `Clan accent (${input.faction}): ${factionAccent}. ` : '');
 
   const powerName = (input.powerName ?? '').trim();
   const powerDescription = (input.powerDescription ?? '').trim();

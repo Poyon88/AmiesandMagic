@@ -7,7 +7,7 @@
 // « vol », « impact ») : le même id vaut pour une Unité (libellé de forge) et
 // pour une Action (capacité de sort).
 import { ABILITIES } from "@/lib/game/abilities";
-import { ALLIANCES, getAllClanNames, getAllRaces, RARITIES } from "./constants";
+import { ALLIANCES, getAllFactionNames, getAllRaces, RARITIES } from "./constants";
 
 export const BRIEF_MAX_CARDS = 100;
 
@@ -39,11 +39,11 @@ export type BriefEdition =
   | { kind: "set"; setId: number }
   | { kind: "none" };
 
-/** MODÈLE tiré des cartes existantes d'un clan (« Compléter un clan »,
- *  completer-clan.ts) : des proportions EXACTES, là où le chat ne donne que
+/** MODÈLE tiré des cartes existantes d'une faction (« Compléter une faction »,
+ *  completer-faction.ts) : des proportions EXACTES, là où le chat ne donne que
  *  des fréquences léger/moyen/fort. Absent = comportement du chat, inchangé. */
 export interface BriefModele {
-  /** Unités par race et par coût en mana, dans le clan (race → mana → nombre). */
+  /** Unités par race et par coût en mana, dans la faction (race → mana → nombre). */
   races?: Record<string, Record<string, number>>;
   /** Genre des Unités, par race (parts M/F/O) : prime sur `gender` pour ces races. */
   genres?: Record<string, { M: number; F: number; O: number }>;
@@ -54,8 +54,8 @@ export interface BriefModele {
   /** Effets composés : part des cartes (0–1), poids des contenus et des déclencheurs. */
   composed?: { part: number; contenus: Record<string, number>; declencheurs: Record<string, number> };
   /** Anti-doublon : signatures (`signatureMecanique`) des cartes déjà dans le
-   *  clan. Présent (même vide) ⇒ deux cartes du lot de même type et de même
-   *  coût ne portent jamais les mêmes capacités, ni celles d'une carte du clan. */
+   *  faction. Présent (même vide) ⇒ deux cartes du lot de même type et de même
+   *  coût ne portent jamais les mêmes capacités, ni celles d'une carte de la faction. */
   signatures?: string[];
   /** REMPLISSAGE de brouillons vides : une carte du lot par brouillon, dans cet
    *  ordre, au type, au coût et à la race DU brouillon (rien n'est retiré). */
@@ -74,8 +74,8 @@ export interface CardBrief {
   alliance: string;
   /** Races retenues ; vide = celles de l'alliance. */
   races: string[];
-  /** Clans retenus ; vide = au hasard parmi ceux de la race. */
-  clans: string[];
+  /** Factions retenus ; vide = au hasard parmi ceux de la race. */
+  factions: string[];
   /** Parts relatives par type, rareté et coût en mana (vide = défaut). */
   types: Partial<Record<BriefType, number>>;
   rarities: Partial<Record<string, number>>;
@@ -169,7 +169,7 @@ function sanitizeModele(brut: unknown): BriefModele | null {
 
 export function emptyBrief(): CardBrief {
   return {
-    title: "", count: 10, alliance: "", races: [], clans: [], types: {}, rarities: {}, manaCurve: {},
+    title: "", count: 10, alliance: "", races: [], factions: [], types: {}, rarities: {}, manaCurve: {},
     edition: { kind: "none" }, abilities: [], triggers: [], additionalCosts: [], gender: { M: 50, F: 50, O: 0 },
     constraints: {}, notes: "",
   };
@@ -188,8 +188,8 @@ export function sanitizeBrief(brut: unknown): SanitizeResult {
 
   const races = new Set(getAllRaces());
   out.races = arr(b.races).filter((r): r is string => typeof r === "string").filter((r) => races.has(r) || (w.push(`Race inconnue ignorée : ${r}`), false));
-  const clans = new Set(Object.keys(ALLIANCES).flatMap((f) => getAllClanNames(f)));
-  out.clans = arr(b.clans).filter((c): c is string => typeof c === "string").filter((c) => clans.has(c) || (w.push(`Faction inconnue ignorée : ${c}`), false));
+  const factions = new Set(Object.keys(ALLIANCES).flatMap((f) => getAllFactionNames(f)));
+  out.factions = arr(b.factions).filter((c): c is string => typeof c === "string").filter((c) => factions.has(c) || (w.push(`Faction inconnue ignorée : ${c}`), false));
 
   out.types = parts(b.types, ["Unité", "Action"], "Type", w);
   out.rarities = parts(b.rarities, RARITIES.map((r) => r.id), "Rareté", w);

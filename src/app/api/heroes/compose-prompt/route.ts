@@ -3,7 +3,7 @@ import { enforceAiQuota } from '@/lib/ai/rate-limit';
 import { buildHeroPortraitPrompt } from '@/lib/ai/hero-portrait-prompt';
 import { loadStyleGuide } from '@/lib/ai/style-guide';
 import { getAdminClient, requireAdmin } from '@/lib/admin/requireAdmin';
-import { ALLIANCES, getAllClanNames } from '@/lib/card-engine/constants';
+import { ALLIANCES, getAllFactionNames } from '@/lib/card-engine/constants';
 
 const LEGACY_SIMPLIFIED_RACES = new Set([
   'humans', 'elves', 'dwarves', 'halflings', 'beastmen',
@@ -84,11 +84,11 @@ export async function POST(request: Request) {
     name?: string;
     race?: string;
     alliance?: string | null;
-    clan?: string | null;
+    faction?: string | null;
     extraContext?: string | null;
   };
 
-  const { name, race, alliance, clan, extraContext } = body;
+  const { name, race, alliance, faction, extraContext } = body;
 
   if (typeof race !== 'string' || !isAllowedRace(race)) {
     return NextResponse.json({ error: 'Race invalide' }, { status: 400 });
@@ -96,21 +96,21 @@ export async function POST(request: Request) {
   if (alliance != null && alliance !== '' && !(alliance in ALLIANCES)) {
     return NextResponse.json({ error: 'Faction invalide' }, { status: 400 });
   }
-  if (clan != null && clan !== '' && alliance && alliance in ALLIANCES) {
-    const validClans = getAllClanNames(alliance);
-    if (validClans.length > 0 && !validClans.includes(clan)) {
-      return NextResponse.json({ error: 'Clan invalide pour cette faction' }, { status: 400 });
+  if (faction != null && faction !== '' && alliance && alliance in ALLIANCES) {
+    const validFactions = getAllFactionNames(alliance);
+    if (validFactions.length > 0 && !validFactions.includes(faction)) {
+      return NextResponse.json({ error: 'Faction invalide pour cette alliance' }, { status: 400 });
     }
   }
 
-  // Charte graphique par défaut du clan : costume et accents du portrait.
-  const clanStyle = clan ? await loadStyleGuide(getAdminClient(), { clan }) : null;
+  // Charte graphique par défaut de la faction : costume et accents du portrait.
+  const factionStyle = faction ? await loadStyleGuide(getAdminClient(), { faction }) : null;
   const basePrompt = buildHeroPortraitPrompt({
     name: name ?? null,
     race,
     alliance: alliance ?? null,
-    clan: clan ?? null,
-    clanStyle,
+    faction: faction ?? null,
+    factionStyle,
     extraContext: null, // we'll let the LLM weave it in instead of brute-concat
   });
 
@@ -128,8 +128,8 @@ export async function POST(request: Request) {
       name: name ?? null,
       race,
       alliance: alliance ?? null,
-      clan: clan ?? null,
-      clanStyle,
+      faction: faction ?? null,
+      factionStyle,
       extraContext: trimmedExtra,
     });
     return NextResponse.json({ prompt: withExtra, llmEnriched: false });

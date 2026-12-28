@@ -1,16 +1,16 @@
-// Compléter un clan : le brief calculé depuis les cartes existantes, et le
+// Compléter une faction : le brief calculé depuis les cartes existantes, et le
 // tirage qui en respecte les proportions.
 import { describe, expect, it } from "vitest";
-import { briefDeComplement, briefDeRemplissage, casesManquantes, CIBLE_COMMUNES, type CarteDuClan } from "./completer-clan";
+import { briefDeComplement, briefDeRemplissage, casesManquantes, CIBLE_COMMUNES, type CarteDuFaction } from "./completer-faction";
 import { echanger, estMorte, reaffecter, signatureDe, tirerRemplissage, tiragesPermis } from "@/lib/card-forge/remplir-brouillons";
 import { planBatch, seededRng } from "./brief-generator";
 import { sanitizeBrief, signatureMecanique } from "./brief";
 
-const carte = (p: Partial<CarteDuClan>): CarteDuClan => ({
+const carte = (p: Partial<CarteDuFaction>): CarteDuFaction => ({
   card_type: "creature", mana_cost: 1, rarity: "Commune", status: "playable", race: "Humains", gender: "homme",
   set_type: "base", capabilities: [{ abilityId: "raid", trigger: "automatic" }], ...p,
 });
-const base = { alliance: "EmpireDuMilieu", clan: "Les Hordes des Steppes", setId: 1 };
+const base = { alliance: "EmpireDuMilieu", faction: "Les Hordes des Steppes", setId: 1 };
 
 describe("cases manquantes", () => {
   it("compte les Communes du Set de Base, brouillons compris, et ignore le reste", () => {
@@ -39,7 +39,7 @@ describe("cases manquantes", () => {
 describe("brief de complément", () => {
   // 40 unités dotées : 30 Raid (dont 10 à la mort… non : Raid est passif), 10 Impact à l'entrée,
   // 8 avec un effet composé de dégâts en fin de tour, 4 payées en PV.
-  const cartes: CarteDuClan[] = [
+  const cartes: CarteDuFaction[] = [
     ...Array.from({ length: 30 }, (_, i) => carte({ mana_cost: 1 + (i % 3), race: i < 24 ? "Humains" : "Esprits", gender: i < 24 ? "homme" : "neutre", life_cost: i < 4 ? 2 : 0 })),
     ...Array.from({ length: 10 }, (_, i) => carte({
       mana_cost: 3, capabilities: [
@@ -66,7 +66,7 @@ describe("brief de complément", () => {
     expect(m.composed!.part).toBeCloseTo(0.2);
     expect(m.composed!.contenus).toEqual({ deal_damage: 8 });
     expect(m.genres!.Humains).toEqual({ M: 70, F: 30, O: 0 });
-    expect(m.genres!.Esprits.O).toBe(100); // race jouée « neutre » dans le clan
+    expect(m.genres!.Esprits.O).toBe(100); // race jouée « neutre » dans la faction
   });
 
   it("le modèle survit à l'assainissement du brief", () => {
@@ -79,21 +79,21 @@ describe("brief de complément", () => {
     const parCout: Record<string, number> = {};
     for (const c of plan.cards) parCout[c.mana] = (parCout[c.mana] ?? 0) + 1;
     expect(parCout).toEqual(Object.fromEntries(Object.entries(r.brief.manaCurve).map(([k, v]) => [Number(k), v])));
-    expect(plan.cards.every((c) => c.type === "Unité" && c.rarity === "Commune" && c.clan === base.clan)).toBe(true);
+    expect(plan.cards.every((c) => c.type === "Unité" && c.rarity === "Commune" && c.faction === base.faction)).toBe(true);
     // Races : 34 Humains pour 6 Esprits ⇒ 85 % / 15 % des unités du lot.
     const esprits = plan.cards.filter((c) => c.race === "Esprits");
     expect(esprits.length).toBe(Math.round(plan.cards.length * 0.15));
     expect(esprits.every((c) => c.gender === "neutre")).toBe(true);
     const humains = plan.cards.filter((c) => c.race === "Humains");
     expect(humains.filter((c) => c.gender === "femme").length).toBe(Math.round(humains.length * 0.3));
-    // Effets composés : 20 % des cartes, contenu du clan.
+    // Effets composés : 20 % des cartes, contenu de la faction.
     const composees = plan.cards.filter((c) => c.composes.length);
     expect(composees.length).toBe(Math.round(plan.cards.length * 0.2));
     expect(composees.every((c) => c.composes[0].composed?.content === "deal_damage" && c.composes[0].trigger === "on_end_of_turn")).toBe(true);
     // Coût additionnel : 10 % des cartes, en PV.
     expect(plan.cards.filter((c) => c.cost?.kind === "life").length).toBe(Math.round(plan.cards.length * 0.1));
     expect(plan.cards.some((c) => c.cost && c.cost.kind !== "life")).toBe(false);
-    // Une Impact du lot ne part qu'à la mort, seul déclencheur du clan.
+    // Une Impact du lot ne part qu'à la mort, seul déclencheur de la faction.
     for (const c of plan.cards) if (c.abilities.includes("impact")) expect(c.modes["Impact X"]).toBe("death");
   });
 
@@ -123,7 +123,7 @@ describe("brief de complément", () => {
 });
 
 describe("remplir les brouillons vides", () => {
-  const dotees: CarteDuClan[] = [
+  const dotees: CarteDuFaction[] = [
     ...Array.from({ length: 30 }, (_, i) => carte({ id: 100 + i, mana_cost: 1 + (i % 3) })),
     ...Array.from({ length: 10 }, (_, i) => carte({ id: 200 + i, mana_cost: 3, capabilities: [{ abilityId: "impact", trigger: "on_death" }] })),
   ];

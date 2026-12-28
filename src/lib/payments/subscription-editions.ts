@@ -1,8 +1,8 @@
 // Éditions de l'abonnement — règles de composition, côté administration.
 //
 // Une édition réunit un héros, un plateau et un dos de l'alliance du mois.
-// Le plateau et le dos sont ceux d'un CLAN de cette alliance (ils ne sont
-// utilisables que dans un deck de ce clan) ; le héros, s'il a un clan, est du
+// Le plateau et le dos sont ceux d'un FACTION de cette alliance (ils ne sont
+// utilisables que dans un deck de cette faction) ; le héros, s'il a une faction, est du
 // même.
 // Ces trois éléments deviennent RÉSERVÉS à l'abonnement dès qu'ils sont
 // retenus : la forge ne les tire pas, on n'en génère aucun exemplaire libre,
@@ -92,10 +92,10 @@ export async function affecterEdition(
     return `l'édition de ${month.slice(0, 7)} est à l'alliance ${cible.alliance}`;
   }
 
-  // Le plateau et le dos du mois sont ceux d'un clan, et le héros du mois doit
-  // pouvoir les jouer : s'il a lui-même un clan, c'est le même.
-  const refusClan = await refusDeClan(supabase, key, id, cible);
-  if (refusClan) return refusClan;
+  // Le plateau et le dos du mois sont ceux d'une faction, et le héros du mois doit
+  // pouvoir les jouer : s'il a lui-même une faction, c'est le même.
+  const refusFaction = await refusDeFaction(supabase, key, id, cible);
+  if (refusFaction) return refusFaction;
 
   // L'élément vient peut-être d'une autre édition, pas encore publiée : il la quitte.
   const { data: ancienne } = await supabase
@@ -117,37 +117,37 @@ export async function affecterEdition(
   return null;
 }
 
-/** Clan d'un élément d'édition. */
-async function clanDe(supabase: SupabaseClient, item: Item, id: number): Promise<string | null> {
-  const { data } = await supabase.from(item.table).select("clan").eq("id", id).maybeSingle();
-  return (data?.clan as string | null | undefined) ?? null;
+/** Faction d'un élément d'édition. */
+async function factionDe(supabase: SupabaseClient, item: Item, id: number): Promise<string | null> {
+  const { data } = await supabase.from(item.table).select("faction").eq("id", id).maybeSingle();
+  return (data?.faction as string | null | undefined) ?? null;
 }
 
-/** Règle de clan d'une édition : le plateau et le dos portent un clan, et tous
+/** Règle de faction d'une édition : le plateau et le dos portent une faction, et tous
  *  les éléments qui en ont un portent le même (un héros peut ne pas en avoir).
  *  Rend un motif de refus, ou null. */
-export async function refusClanEdition(
+export async function refusFactionEdition(
   supabase: SupabaseClient, choix: EditionChoice,
 ): Promise<string | null> {
-  const clans: { item: Item; clan: string }[] = [];
+  const factions: { item: Item; faction: string }[] = [];
   for (const item of EDITION_ITEMS) {
     const id = choix[item.key];
     if (id == null) continue;
-    const clan = await clanDe(supabase, item, id);
-    if (!clan) {
+    const faction = await factionDe(supabase, item, id);
+    if (!faction) {
       if (item.key !== "hero_id") return `le ${item.nom} du mois doit avoir une faction`;
       continue;
     }
-    clans.push({ item, clan });
+    factions.push({ item, faction });
   }
-  const autre = clans.find((c) => c.clan !== clans[0].clan);
+  const autre = factions.find((c) => c.faction !== factions[0].faction);
   return autre
-    ? `le ${clans[0].item.nom} est de la faction ${clans[0].clan}, le ${autre.item.nom} de la faction ${autre.clan}`
+    ? `le ${factions[0].item.nom} est de la faction ${factions[0].faction}, le ${autre.item.nom} de la faction ${autre.faction}`
     : null;
 }
 
 /** La même règle, pour un élément qu'on rattache à l'édition `cible`. */
-async function refusDeClan(
+async function refusDeFaction(
   supabase: SupabaseClient, key: EditionItemKey, id: number, cible: Record<string, unknown> | null,
 ): Promise<string | null> {
   const choix: EditionChoice = {};
@@ -155,7 +155,7 @@ async function refusDeClan(
   for (const item of EDITION_ITEMS) {
     if (item.key !== key) choix[item.key] = (cible?.[item.key] as number | null | undefined) ?? null;
   }
-  return refusClanEdition(supabase, choix);
+  return refusFactionEdition(supabase, choix);
 }
 
 /** Retire un élément de son édition (non publiée) et le rend au catalogue

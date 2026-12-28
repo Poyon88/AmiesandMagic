@@ -1,29 +1,29 @@
 // DÉCOUVERTE — le coût C (refonte du 2026-11-01, arbitrages de l'auteur) :
-//   • 2 cartes du clan au coût C, 1 d'un autre clan de l'alliance à C+1 ;
+//   • 2 cartes de la faction au coût C, 1 d'une autre faction de l'alliance à C+1 ;
 //   • C identique pour les deux joueurs à la même découverte, tiré au hasard
 //     dans la table du rang (tous les coûts 1-10 possibles, milieu dominant,
 //     coûts bas favorisés en début de partie) ;
-//   • REPLI des clans incomplets : le coût valide le plus proche, commun aux
+//   • REPLI des factions incomplets : le coût valide le plus proche, commun aux
 //     deux joueurs si possible.
 import { describe, expect, it } from "vitest";
 import { coutDeDecouverte, offreDecouverte } from "./engine";
 import {
-  TABLE_COUTS_DECOUVERTE, coutAutreClan, coutValideLePlusProche, rangDeDecouverte, tirerCoutDecouverte,
+  TABLE_COUTS_DECOUVERTE, coutAutreFaction, coutValideLePlusProche, rangDeDecouverte, tirerCoutDecouverte,
 } from "./decouverte";
 import { mkCard, mkState } from "./test-harness";
 import type { Card, GameState } from "./types";
 
-const F = "Humains", CLAN = "Aube", AUTRE = "Nord";
+const F = "Humains", FACTION = "Aube", AUTRE = "Nord";
 let id = 20000;
-const commune = (clan: string, cout: number) =>
-  mkCard({ id: id++, name: `${clan}-${cout}-${id}`, alliance: F, clan, rarity: "Commune", mana_cost: cout, attack: 1, health: 1 } as Partial<Card>);
+const commune = (faction: string, cout: number) =>
+  mkCard({ id: id++, name: `${faction}-${cout}-${id}`, alliance: F, faction, rarity: "Commune", mana_cost: cout, attack: 1, health: 1 } as Partial<Card>);
 
-/** Vivier complet : 3 cartes par coût 1-10 dans chacun des deux clans. */
-function vivierComplet(sauf: { clan?: string; cout?: number }[] = []): Card[] {
+/** Vivier complet : 3 cartes par coût 1-10 dans chacun des deux factions. */
+function vivierComplet(sauf: { faction?: string; cout?: number }[] = []): Card[] {
   const out: Card[] = [];
-  for (const clan of [CLAN, AUTRE]) for (let c = 1; c <= 10; c++) {
-    if (sauf.some(x => x.clan === clan && x.cout === c)) continue;
-    out.push(commune(clan, c), commune(clan, c), commune(clan, c));
+  for (const faction of [FACTION, AUTRE]) for (let c = 1; c <= 10; c++) {
+    if (sauf.some(x => x.faction === faction && x.cout === c)) continue;
+    out.push(commune(faction, c), commune(faction, c), commune(faction, c));
   }
   return out;
 }
@@ -33,8 +33,8 @@ function etat(turnNumber: number, graine: number, pool = vivierComplet()): GameS
   s.turnNumber = turnNumber;
   s.regles = { decouverteAlternee: true, graineDecouverte: graine };
   s.allianceCardPool = pool;
-  s.players[0].identite = { alliance: F, clan: CLAN };
-  s.players[1].identite = { alliance: F, clan: AUTRE };
+  s.players[0].identite = { alliance: F, faction: FACTION };
+  s.players[1].identite = { alliance: F, faction: AUTRE };
   return s;
 }
 
@@ -99,16 +99,16 @@ describe("l'offre", () => {
       const c = coutDeDecouverte(s, s.players[0])!;
       const offre = offreDecouverte(s, s.players[0]);
       expect(offre).toHaveLength(3);
-      expect(offre.slice(0, 2).every(x => x.clan === CLAN && x.mana_cost === c)).toBe(true);
-      expect(offre[2].clan).toBe(AUTRE);
-      expect(offre[2].mana_cost).toBe(coutAutreClan(c));
+      expect(offre.slice(0, 2).every(x => x.faction === FACTION && x.mana_cost === c)).toBe(true);
+      expect(offre[2].faction).toBe(AUTRE);
+      expect(offre[2].mana_cost).toBe(coutAutreFaction(c));
       expect(new Set(offre.map(x => x.id)).size).toBe(3);
     }
   });
 
   it("à C = 10, la carte de l'autre clan coûte 10 aussi", () => {
-    expect(coutAutreClan(10)).toBe(10);
-    expect(coutAutreClan(9)).toBe(10);
+    expect(coutAutreFaction(10)).toBe(10);
+    expect(coutAutreFaction(9)).toBe(10);
   });
 });
 
@@ -122,9 +122,9 @@ describe("repli des clans incomplets", () => {
 
   it("un coût absent du clan est reporté — et l'adversaire suit, pour rester symétrique", () => {
     // Trouve une graine qui tire C = 7 à la 1ʳᵉ découverte, puis retire les
-    // coûts 7 du clan Aube : les DEUX joueurs doivent passer au même coût.
+    // coûts 7 de la faction Aube : les DEUX joueurs doivent passer au même coût.
     const g = Array.from({ length: 5000 }, (_, i) => i).find(i => tirerCoutDecouverte(1, i) === 7)!;
-    const pool = vivierComplet([{ clan: CLAN, cout: 7 }]);
+    const pool = vivierComplet([{ faction: FACTION, cout: 7 }]);
     const p1 = etat(3, g, pool), p2 = etat(4, g, pool);
     const c1 = coutDeDecouverte(p1, p1.players[0]);
     const c2 = coutDeDecouverte(p2, p2.players[1]);
@@ -136,7 +136,7 @@ describe("repli des clans incomplets", () => {
     const g = Array.from({ length: 5000 }, (_, i) => i).find(i => tirerCoutDecouverte(1, i) === 5)!;
     // Aube tient à 2 (Nord à 3 en face), Nord tient à 9 (Aube à 10 en face) :
     // aucun coût ne tient pour les deux.
-    const pool = [commune(CLAN, 2), commune(CLAN, 2), commune(AUTRE, 3), commune(AUTRE, 9), commune(AUTRE, 9), commune(CLAN, 10)];
+    const pool = [commune(FACTION, 2), commune(FACTION, 2), commune(AUTRE, 3), commune(AUTRE, 9), commune(AUTRE, 9), commune(FACTION, 10)];
     const s = etat(3, g, pool);
     expect(coutDeDecouverte(s, s.players[0])).toBe(2);
     expect(coutDeDecouverte(s, s.players[1])).toBe(9);

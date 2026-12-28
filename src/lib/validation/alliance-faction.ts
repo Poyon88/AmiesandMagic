@@ -1,4 +1,4 @@
-import { getAssignableRaces, getAllRaces, ALLIANCES, ALLIANCE_UNIVERSELLE, getAllClanNames } from '@/lib/card-engine/constants';
+import { getAssignableRaces, getAllRaces, ALLIANCES, ALLIANCE_UNIVERSELLE, getAllFactionNames } from '@/lib/card-engine/constants';
 
 /** Universel ne contient que des actions et des objets : une UNITÉ y est
  *  refusée. Rend le message d'erreur, ou null si la carte est acceptable. */
@@ -9,14 +9,14 @@ export function refusUniteUniverselle(alliance: unknown, cardType: unknown): str
   return null;
 }
 
-export type AllianceClanResult =
-  | { ok: true; alliance: string | null; clan: string | null }
+export type AllianceFactionResult =
+  | { ok: true; alliance: string | null; faction: string | null }
   | { ok: false; error: string };
 
-export function validateAllianceClan(
+export function validateAllianceFaction(
   alliance: unknown,
-  clan: unknown,
-): AllianceClanResult {
+  faction: unknown,
+): AllianceFactionResult {
   let f: string | null = null;
   if (typeof alliance === 'string' && alliance.trim()) {
     if (!(alliance in ALLIANCES)) return { ok: false, error: 'Alliance invalide' };
@@ -25,17 +25,17 @@ export function validateAllianceClan(
     f = null;
   }
   let c: string | null = null;
-  if (typeof clan === 'string' && clan.trim()) {
+  if (typeof faction === 'string' && faction.trim()) {
     if (!f) return { ok: false, error: 'Faction sans alliance' };
-    const validClans = getAllClanNames(f);
-    if (validClans.length > 0 && !validClans.includes(clan)) {
+    const validFactions = getAllFactionNames(f);
+    if (validFactions.length > 0 && !validFactions.includes(faction)) {
       return { ok: false, error: 'Faction invalide pour cette alliance' };
     }
-    c = clan;
-  } else if (clan === null) {
+    c = faction;
+  } else if (faction === null) {
     c = null;
   }
-  return { ok: true, alliance: f, clan: c };
+  return { ok: true, alliance: f, faction: c };
 }
 
 export type RaceResult =

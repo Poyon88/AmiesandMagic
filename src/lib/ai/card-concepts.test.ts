@@ -104,7 +104,7 @@ describe("échelle de la scène", () => {
     expect(poidsEchelle(unite(9, { heros: true }))).toEqual({ seule: 60, entourage: 40 });
     expect(poidsEchelle(unite(5, { race: "Dragons" })).armee).toBe(0);
     expect(poidsEchelle(unite(10, { race: "Dragons" })).armee).toBeGreaterThan(0);
-    expect(poidsEchelle(unite(5, { race: "Élémentaire", clan: "Le Socle du Monde" })).armee).toBe(0);
+    expect(poidsEchelle(unite(5, { race: "Élémentaire", faction: "Le Socle du Monde" })).armee).toBe(0);
     expect(poidsEchelle({ type: "Action", rarity: "Rare", mana: 4 })).toEqual({ sort: 45, manoeuvre: 35, lieu: 20 });
   });
 

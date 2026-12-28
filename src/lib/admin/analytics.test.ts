@@ -11,7 +11,7 @@ import type { CardRow, DeckSnapshot } from "./analytics";
 
 function card(id: number, over: Partial<CardRow> = {}): CardRow {
   return {
-    id, name: `Carte ${id}`, alliance: null, race: null, clan: null,
+    id, name: `Carte ${id}`, alliance: null, race: null, faction: null,
     keywords: null, spell_keywords: null, image_url: null, ...over,
   };
 }

@@ -55,7 +55,7 @@ export default function AuctionHouse({ userId }: AuctionHouseProps) {
   const [alliance, setAlliance] = useState("");
   const [rarity, setRarity] = useState("");
   const [cardType, setCardType] = useState("");
-  const [clan, setClan] = useState("");
+  const [faction, setFaction] = useState("");
   const [ability, setAbility] = useState("");
   const [printNumber, setPrintNumber] = useState("");
   const [manaCost, setManaCost] = useState("");
@@ -63,11 +63,11 @@ export default function AuctionHouse({ userId }: AuctionHouseProps) {
   // Valeurs RÉELLEMENT présentes dans les enchères actives : les menus ne
   // proposent que ce qui peut rendre un résultat (cf. /api/auctions/filters).
   const [options, setOptions] = useState<{
-    clans: string[];
+    factions: string[];
     abilities: { id: string; label: string }[];
     printNumbers: number[];
     manaCosts: number[];
-  }>({ clans: [], abilities: [], printNumbers: [], manaCosts: [] });
+  }>({ factions: [], abilities: [], printNumbers: [], manaCosts: [] });
 
   const fetchAuctions = useCallback(async () => {
     setLoading(true);
@@ -80,7 +80,7 @@ export default function AuctionHouse({ userId }: AuctionHouseProps) {
     if (alliance) params.set("alliance", alliance);
     if (rarity) params.set("rarity", rarity);
     if (cardType) params.set("cardType", cardType);
-    if (clan) params.set("clan", clan);
+    if (faction) params.set("faction", faction);
     if (ability) params.set("ability", ability);
     if (printNumber) params.set("printNumber", printNumber);
     if (manaCost) params.set("manaCost", manaCost);
@@ -92,7 +92,7 @@ export default function AuctionHouse({ userId }: AuctionHouseProps) {
       setTotal(data.total);
     }
     setLoading(false);
-  }, [filters, search, alliance, rarity, cardType, clan, ability, printNumber, manaCost]);
+  }, [filters, search, alliance, rarity, cardType, faction, ability, printNumber, manaCost]);
 
   useEffect(() => {
     fetch("/api/auctions/filters")
@@ -194,22 +194,22 @@ export default function AuctionHouse({ userId }: AuctionHouseProps) {
               ))}
             </select>
 
-            {/* Clan — n'apparaît que si au moins une enchère en porte un.
-                Un menu de 36 clans dont 35 ne rendent rien ferait perdre du
+            {/* Faction — n'apparaît que si au moins une enchère en porte un.
+                Un menu de 36 factions dont 35 ne rendent rien ferait perdre du
                 temps à chaque essai. */}
-            {options.clans.length > 0 && (
+            {options.factions.length > 0 && (
               <select
-                value={clan}
+                value={faction}
                 onChange={(e) => {
-                  setClan(e.target.value);
+                  setFaction(e.target.value);
                   setFilters((f) => ({ ...f, page: 1 }));
                 }}
                 className={SELECT_CLASS}
                 aria-label="Filtrer par faction"
               >
                 <option value="">Toutes factions</option>
-                {trier(options.clans, vocab.clanName).map((c) => (
-                  <option key={c} value={c}>{vocab.clanName(c)}</option>
+                {trier(options.factions, vocab.factionName).map((c) => (
+                  <option key={c} value={c}>{vocab.factionName(c)}</option>
                 ))}
               </select>
             )}

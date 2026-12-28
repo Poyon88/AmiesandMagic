@@ -1,6 +1,6 @@
 // Plafond de COÛT des cibles d'un effet composé (`TargetSpec.maxCost`).
 //
-// Le bloc CIBLES savait filtrer par appartenance (race / clan / alliance) mais
+// Le bloc CIBLES savait filtrer par appartenance (race / faction / alliance) mais
 // pas par coût : « renvoie en main une créature de coût 3 ou moins » n'était pas
 // exprimable. L'amplitude X, elle, ne sert à rien sur un `bounce` (le moteur
 // l'ignore) — d'où un critère de cible à part entière, cumulatif avec

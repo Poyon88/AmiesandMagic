@@ -102,8 +102,8 @@ export interface OptionsPartie {
 /** Bilan des DÉCOUVERTES d'un camp (variante un tour sur deux). */
 export interface UsageDecouverte {
   offres: number;
-  /** Carte retenue d'un autre clan de l'alliance du joueur. */
-  autreClan: number;
+  /** Carte retenue d'une autre faction de l'alliance du joueur. */
+  autreFaction: number;
   /** Carte retenue d'une AUTRE alliance (variante 2). */
   autreAlliance: number;
   /** Offre « morte » : aucune des cartes jouable dans les 3 tours qui suivent. */
@@ -201,7 +201,7 @@ export function simulerPartie(
   const etincelle: ResultatPartie["etincelle"] = [
     { recue: false, joueeAuTour: null, manaPerdu: null }, { recue: false, joueeAuTour: null, manaPerdu: null },
   ];
-  const decouvertes: ResultatPartie["decouvertes"] = [{ offres: 0, autreClan: 0, autreAlliance: 0, mortes: 0 }, { offres: 0, autreClan: 0, autreAlliance: 0, mortes: 0 }];
+  const decouvertes: ResultatPartie["decouvertes"] = [{ offres: 0, autreFaction: 0, autreAlliance: 0, mortes: 0 }, { offres: 0, autreFaction: 0, autreAlliance: 0, mortes: 0 }];
   const suivre = (avant: GameState, apres: GameState, act: GameAction) => {
     const actif = avant.currentPlayerIndex;
     const tete = avant.pendingTriggers?.[0];
@@ -215,7 +215,7 @@ export function simulerPartie(
       const d = decouvertes[i];
       d.offres++;
       if (choisie?.alliance && p.identite && choisie.alliance !== p.identite.alliance) d.autreAlliance++;
-      else if (choisie?.clan && p.identite?.clan && choisie.clan !== p.identite.clan) d.autreClan++;
+      else if (choisie?.faction && p.identite?.faction && choisie.faction !== p.identite.faction) d.autreFaction++;
       if (offre.length && Math.min(...offre.map((c) => c.mana_cost)) > Math.min(10, p.maxMana + 3)) d.mortes++;
     }
     if (act.type === "play_card") {

@@ -12,7 +12,7 @@
 import { describe, expect, it } from "vitest";
 import {
   statProfileFromCards, jaugeDilatee, MIN_CREATURES_PROFIL, FENETRE_MIN, FENETRE_MAX,
-} from "./clan-stat-profile";
+} from "./faction-stat-profile";
 
 const creature = (attack: number, health: number) => ({ card_type: "creature", attack, health });
 const sortDe = () => ({ card_type: "spell", attack: null, health: null });

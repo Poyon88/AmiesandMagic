@@ -41,11 +41,11 @@ describe("Invocation X — la créature invoquée garde sa Traque", () => {
     const s = mkState();
     const summoner = mkInstance(mkCard({
       name: "Chef de meute", mana_cost: 3, attack: 1, health: 1,
-      clan: "Les Seigneurs Fauves", keywords: ["appel_du_clan"] as never,
+      faction: "Les Seigneurs Fauves", keywords: ["appel_de_la_faction"] as never,
     }));
     s.players[0].deck.push(mkInstance(mkCard({
       name: "Chaton du Bengale", mana_cost: 1, attack: 1, health: 1,
-      clan: "Les Seigneurs Fauves", keywords: ["charge"] as never,
+      faction: "Les Seigneurs Fauves", keywords: ["charge"] as never,
     })));
     s.players[0].hand.push(summoner);
     const next = playCard(s, { type: "play_card", cardInstanceId: summoner.instanceId });

@@ -32,7 +32,7 @@ describe("describeKeyword — valeurs concrètes", () => {
 
 
   it("nomme le clan avec son article contracté", () => {
-    const d = describeKeyword("appel_du_clan", { card: card({ clan: "L'Empire de Jade" }), x: 3 });
+    const d = describeKeyword("appel_de_la_faction", { card: card({ faction: "L'Empire de Jade" }), x: 3 });
     expect(d).toContain("de l'Empire de Jade");
     expect(d).toContain("≤ 3");
   });
@@ -140,7 +140,7 @@ describe("contrat des descriptions", () => {
 
   it("aucune description ne dépasse 120 caractères une fois substituée", () => {
     const ctx = {
-      card: card({ race: "Guerriers du Chaos", clan: "Les Gardiens de la Montagne", alliance: "Humains" }),
+      card: card({ race: "Guerriers du Chaos", faction: "Les Gardiens de la Montagne", alliance: "Humains" }),
       x: 3,
     };
     const long = Object.keys(KEYWORD_DESC_BY_ID)
@@ -154,7 +154,7 @@ describe("contrat des descriptions", () => {
   // marqueurs — la carte sort affichait « {alignment} » brut au joueur.
   it("le chemin SORT résout aussi les marqueurs", () => {
     const card = {
-      alliance: "Elfes", race: "Démons", clan: "Les Sylvains",
+      alliance: "Elfes", race: "Démons", faction: "Les Sylvains",
     } as unknown as Card;
     const leaked: string[] = [];
     for (const id of Object.keys(SPELL_KEYWORDS)) {

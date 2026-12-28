@@ -1,10 +1,10 @@
-// Charte graphique d'un clan → bloc de direction artistique des prompts.
+// Charte graphique d'une faction → bloc de direction artistique des prompts.
 import { describe, expect, it } from "vitest";
 import { elementsCharte, formatStyleGuideForPrompt, STYLE_GUIDE_FIELDS } from "./style-guide";
 import { buildHeroPortraitPrompt } from "./hero-portrait-prompt";
 
 const charte = {
-  clan: "La Forge Ardente",
+  faction: "La Forge Ardente",
   palette: "Noir de roche, bronze, braises",
   lighting: "Lueur de forge",
   art_style: null,
@@ -26,19 +26,19 @@ describe("formatStyleGuideForPrompt", () => {
       "- Motifs & emblems: Runes gravées",
       "- Avoid: Pas de steampunk",
     ]);
-    expect(bloc).toContain('clan "La Forge Ardente"');
+    expect(bloc).toContain('faction "La Forge Ardente"');
   });
 
   it("rend null sans charte ou sans contenu", () => {
     expect(formatStyleGuideForPrompt(null)).toBeNull();
-    const videC = { clan: "X", ...Object.fromEntries(STYLE_GUIDE_FIELDS.map((f) => [f.key, ""])) };
+    const videC = { faction: "X", ...Object.fromEntries(STYLE_GUIDE_FIELDS.map((f) => [f.key, ""])) };
     expect(formatStyleGuideForPrompt(videC as never)).toBeNull();
   });
 });
 
 describe("portrait de héros", () => {
   it("n'injecte de la charte que le costume (pas le décor), à la place de l'accent de clan", () => {
-    const p = buildHeroPortraitPrompt({ race: "Nains", alliance: "Nains", clan: "La Forge Ardente", clanStyle: charte });
+    const p = buildHeroPortraitPrompt({ race: "Nains", alliance: "Nains", faction: "La Forge Ardente", factionStyle: charte });
     expect(p).toContain("Clan art direction (La Forge Ardente");
     expect(p).toContain("Plates sombres");
     expect(p).not.toContain("Lueur de forge");

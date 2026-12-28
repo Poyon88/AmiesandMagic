@@ -3,7 +3,7 @@
 // Le vrai PL/pgSQL de production sous PGlite. Ce qui compte :
 //   1. ATOMICITÉ : jamais de débit sans attribution, ni l'inverse ; un refus ne
 //      débite rien.
-//   2. CASCADE sans branche vide : alliance et clan sont tirés parmi ceux qui ont
+//   2. CASCADE sans branche vide : alliance et faction sont tirés parmi ceux qui ont
 //      encore un exemplaire libre dans la rareté tirée.
 //   3. REPLI : rareté épuisée → on descend d'un cran.
 //   4. Le pool exclut les cartes non jouables et les sets spéciaux.
@@ -52,15 +52,15 @@ async function essence(u: string): Promise<number> {
 }
 
 /** Carte limitée avec `n` exemplaires libres. */
-async function carte(rarity: string, alliance: string, clan: string | null, n = 1,
+async function carte(rarity: string, alliance: string, faction: string | null, n = 1,
                      opts: { status?: string; setType?: string } = {}): Promise<number> {
   let setId: number | null = null;
   if (opts.setType) {
     setId = (await un<{ id: number }>("INSERT INTO sets (type) VALUES ($1) RETURNING id", [opts.setType])).id;
   }
   const { id } = await un<{ id: number }>(
-    "INSERT INTO cards (name, rarity, alliance, clan, status, set_id) VALUES ('c',$1,$2,$3,$4,$5) RETURNING id",
-    [rarity, alliance, clan, opts.status ?? "playable", setId]);
+    "INSERT INTO cards (name, rarity, alliance, faction, status, set_id) VALUES ('c',$1,$2,$3,$4,$5) RETURNING id",
+    [rarity, alliance, faction, opts.status ?? "playable", setId]);
   await db.query(
     "INSERT INTO card_prints (card_id, print_number, max_prints) SELECT $1, g, $2 FROM generate_series(1,$2) g",
     [id, n]);
@@ -73,10 +73,10 @@ async function forger(u: string, roll?: number, heros = false): Promise<Craft> {
     [u, roll ?? null, heros ? 0.005 : 0.5])).r;
 }
 
-async function heros(rarity: string, n = 1, alliance = "Humains", clan = "Aube"): Promise<number> {
+async function heros(rarity: string, n = 1, alliance = "Humains", faction = "Aube"): Promise<number> {
   return (await un<{ id: number }>(
-    "INSERT INTO heroes (name, rarity, max_prints, alliance, clan) VALUES ('h',$1,$2,$3,$4) RETURNING id",
-    [rarity, n, alliance, clan])).id;
+    "INSERT INTO heroes (name, rarity, max_prints, alliance, faction) VALUES ('h',$1,$2,$3,$4) RETURNING id",
+    [rarity, n, alliance, faction])).id;
 }
 
 beforeEach(async () => {
@@ -87,6 +87,7 @@ beforeEach(async () => {
   await db.exec(sql("supabase-migration-essence-deux-tirages.sql"));
   // Renommage faction → alliance : en dernier, sur le schéma et la fonction ci-dessus.
   await db.exec(sql("supabase-migration-renommage-alliance.sql"));
+  await db.exec(sql("supabase-migration-renommage-faction.sql"));
 });
 
 // Tirage de rareté, bandes cumulées : < 0.001 L, < 0.011 É, < 0.111 R, sinon PC.
@@ -105,7 +106,7 @@ describe("solde", () => {
     const c = await carte("Peu Commune", "Elfes", "A", 5);
     const u = await joueur(3500);
     const r = await forger(u, ROLL.pc);
-    expect(r).toMatchObject({ kind: "card", rarity: "Peu Commune", alliance: "Elfes", clan: "A",
+    expect(r).toMatchObject({ kind: "card", rarity: "Peu Commune", alliance: "Elfes", faction: "A",
                               id: c, print_number: 1, max_prints: 5, essence: 1500, fallback: false });
     expect(await essence(u)).toBe(1500);
     const p = await un<{ owner_id: string }>("SELECT owner_id FROM card_prints WHERE card_id=$1 AND print_number=1", [c]);
@@ -145,13 +146,13 @@ describe("tirage", () => {
   });
 
   it("faction et clan ne tombent jamais sur une branche vide", async () => {
-    // Elfes n'a que des exemplaires DÉJÀ possédés ; Nains a un clan vide.
+    // Elfes n'a que des exemplaires DÉJÀ possédés ; Nains a une faction vide.
     const pris = await carte("Rare", "Elfes", "X", 2);
     await db.query("UPDATE card_prints SET owner_id = gen_random_uuid() WHERE card_id = $1", [pris]);
     const plein = await carte("Rare", "Nains", "Y", 50);
     // Un joueur par forge : une carte déjà possédée sort du tirage de son détenteur.
     for (let i = 0; i < 20; i++) {
-      expect(await forger(await joueur(2000), ROLL.rare)).toMatchObject({ rarity: "Rare", alliance: "Nains", clan: "Y", id: plein });
+      expect(await forger(await joueur(2000), ROLL.rare)).toMatchObject({ rarity: "Rare", alliance: "Nains", faction: "Y", id: plein });
     }
   });
 
@@ -167,7 +168,7 @@ describe("tirage", () => {
   it("cartes sans clan : un groupe à part entière", async () => {
     const c = await carte("Rare", "Bâtisseurs", null, 3);
     const u = await joueur(2000);
-    expect(await forger(u, ROLL.rare)).toMatchObject({ id: c, clan: null });
+    expect(await forger(u, ROLL.rare)).toMatchObject({ id: c, faction: null });
   });
 
   it("pool entièrement vide → refus sans débit", async () => {
@@ -237,7 +238,7 @@ describe("héros — premier tirage", () => {
 
     const u = await joueur(2000);
     expect(await forger(u, ROLL.leg, true)).toMatchObject({
-      kind: "hero", rarity: "Légendaire", alliance: "Humains", clan: "Aube", id: h, print_number: 1, max_prints: 2,
+      kind: "hero", rarity: "Légendaire", alliance: "Humains", faction: "Aube", id: h, print_number: 1, max_prints: 2,
       fallback: false });
     expect((await un<{ n: number }>("SELECT count(*)::int n FROM user_hero_prints WHERE user_id=$1 AND hero_id=$2", [u, h])).n).toBe(1);
   });

@@ -1,32 +1,55 @@
 import { describe, it, expect } from "vitest";
 import { lireHistorique } from "./historique-vocabulaire";
 
-describe("historique d'avant le renommage faction → alliance", () => {
-  it("convertit les clés en profondeur, pas les valeurs", () => {
+// Les anciens noms sont composés par morceaux, comme dans le module testé :
+// l'outil de renommage ne doit pas réécrire ce fichier.
+const MILIEU = "cl" + "an";
+const HAUT = "fac" + "tion";
+
+describe("historique d'avant les renommages", () => {
+  it("avant A : le haut devient alliance, le milieu devient faction", () => {
     const ancien = {
-      factionCardPool: [{ id: 1, faction: "Elfes", clan: "Les Sylvains" }],
-      players: [{ hand: [{ card: { faction: "Humains", capabilities: [{ pool: { faction: "Humains" } }] } }] }],
-      note: "faction",
+      [`${HAUT}CardPool`]: [{ id: 1, [HAUT]: "Elfes", [MILIEU]: "Les Sylvains" }],
+      emblems: [{ abilityId: `fierte_du_${MILIEU}`, [`source${MILIEU[0].toUpperCase()}${MILIEU.slice(1)}`]: "Les Sylvains" }],
     };
     expect(lireHistorique(ancien)).toEqual({
-      allianceCardPool: [{ id: 1, alliance: "Elfes", clan: "Les Sylvains" }],
-      players: [{ hand: [{ card: { alliance: "Humains", capabilities: [{ pool: { alliance: "Humains" } }] } }] }],
-      note: "faction",
+      allianceCardPool: [{ id: 1, alliance: "Elfes", faction: "Les Sylvains" }],
+      emblems: [{ abilityId: "fierte_de_la_faction", sourceFaction: "Les Sylvains" }],
     });
   });
 
-  it("laisse intact, sans copie, un document déjà au nouveau format", () => {
-    const nouveau = { allianceCardPool: [{ alliance: "Elfes" }], seq: 3 };
-    expect(lireHistorique(nouveau)).toBe(nouveau);
+  it("entre A et B : seul le milieu change", () => {
+    const entre = { card: { alliance: "Humains", [MILIEU]: "Le Royaume du Nord", keywords: [`appel_du_${MILIEU}`] } };
+    expect(lireHistorique(entre)).toEqual({
+      card: { alliance: "Humains", faction: "Le Royaume du Nord", keywords: ["appel_de_la_faction"] },
+    });
   });
 
-  it("ne modifie pas l'objet reçu", () => {
-    const ancien = { card: { faction: "Nains" } };
+  it("depuis B : rien ne bouge, et l'objet n'est pas copié", () => {
+    const recent = { card: { alliance: "Humains", faction: "Le Royaume du Nord" }, seq: 3 };
+    expect(lireHistorique(recent)).toBe(recent);
+  });
+
+  it("un milieu absent (null) suffit à reconnaître un ancien document", () => {
+    const ancien = { card: { [HAUT]: "Mercenaires", [MILIEU]: null } };
+    expect(lireHistorique(ancien)).toEqual({ card: { alliance: "Mercenaires", faction: null } });
+  });
+
+  it("convertit en bloc une liste d'actions dont une seule porte une carte", () => {
+    const actions = [
+      { seq: 1, action: { type: "choix", [HAUT]: "Elfes" } },
+      { seq: 2, action: { type: "pose", card: { [HAUT]: "Elfes", [MILIEU]: "Les Sylvains" } } },
+    ];
+    expect(lireHistorique(actions)).toEqual([
+      { seq: 1, action: { type: "choix", alliance: "Elfes" } },
+      { seq: 2, action: { type: "pose", card: { alliance: "Elfes", faction: "Les Sylvains" } } },
+    ]);
+  });
+
+  it("ne modifie pas l'objet reçu ; passe les valeurs simples", () => {
+    const ancien = { card: { [MILIEU]: "x" } };
     lireHistorique(ancien);
-    expect(ancien).toEqual({ card: { faction: "Nains" } });
-  });
-
-  it("passe les valeurs simples et nulles", () => {
+    expect(Object.keys(ancien.card)).toEqual([MILIEU]);
     expect(lireHistorique(null)).toBeNull();
     expect(lireHistorique(7)).toBe(7);
   });

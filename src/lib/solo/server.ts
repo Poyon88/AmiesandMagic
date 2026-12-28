@@ -23,12 +23,12 @@ export async function contexteSolo(): Promise<ContexteSolo | { error: string; st
 type LigneDeck = {
   id: number; name: string; user_id: string; hero_id: number | null; is_bot_deck?: boolean;
   deck_cards: { card_id: number; quantity: number }[];
-  heroes: { name: string; alliance: string | null; clan: string | null; race: string | null } | null;
+  heroes: { name: string; alliance: string | null; faction: string | null; race: string | null } | null;
 };
 
-export interface DeckOrdinateur { id: number; name: string; hero: string | null; alliance: string | null; clan: string | null }
+export interface DeckOrdinateur { id: number; name: string; hero: string | null; alliance: string | null; faction: string | null }
 
-const COLONNES = "id, name, user_id, hero_id, is_bot_deck, deck_cards(card_id, quantity), heroes(name, alliance, clan, race)";
+const COLONNES = "id, name, user_id, hero_id, is_bot_deck, deck_cards(card_id, quantity), heroes(name, alliance, faction, race)";
 
 /** Ids des decks JOUABLES parmi `decks` : 50 cartes, un héros, ni objet ni
  *  carte retirée — les règles de lancement de /play. */
@@ -47,12 +47,12 @@ export async function decksOrdinateur(db: SupabaseClient): Promise<DeckOrdinateu
   const lignes = (data ?? []) as unknown as LigneDeck[];
   const jouables = await decksJouables(db, lignes);
   return lignes.filter((d) => jouables.has(d.id)).map((d) => ({
-    id: d.id, name: d.name, hero: d.heroes?.name ?? null, alliance: d.heroes?.alliance ?? null, clan: d.heroes?.clan ?? null,
+    id: d.id, name: d.name, hero: d.heroes?.name ?? null, alliance: d.heroes?.alliance ?? null, faction: d.heroes?.faction ?? null,
   }));
 }
 
 const enAdversaire = (d: LigneDeck): DeckOrdinateur => ({
-  id: d.id, name: d.name, hero: d.heroes?.name ?? null, alliance: d.heroes?.alliance ?? null, clan: d.heroes?.clan ?? null,
+  id: d.id, name: d.name, hero: d.heroes?.name ?? null, alliance: d.heroes?.alliance ?? null, faction: d.heroes?.faction ?? null,
 });
 
 /** Les decks JOUABLES de `userId` : il peut aussi les confier à l'ordinateur,
@@ -92,7 +92,7 @@ export async function decksDuPersonnel(db: SupabaseClient): Promise<(DeckOrdinat
   const lignes = (data ?? []) as unknown as LigneDeck[];
   const jouables = await decksJouables(db, lignes);
   return lignes.map((d) => ({
-    id: d.id, name: d.name, hero: d.heroes?.name ?? null, alliance: d.heroes?.alliance ?? null, clan: d.heroes?.clan ?? null,
+    id: d.id, name: d.name, hero: d.heroes?.name ?? null, alliance: d.heroes?.alliance ?? null, faction: d.heroes?.faction ?? null,
     owner: noms.get(d.user_id) ?? "?", marque: d.is_bot_deck === true, jouable: jouables.has(d.id),
   }));
 }

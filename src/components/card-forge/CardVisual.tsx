@@ -129,7 +129,7 @@ export const KEYWORD_SYMBOLS: Record<string, string> = {
   "Résurrection":     "✨",
   "Transcendance":    "🌟",
   "Vampirisme X":     "🧛",
-  // Deck / Race / Clan
+  // Deck / Race / Faction
   "Traque du destin X": "🔮",
   "Cycle éternel":    "♻️",
   "Sang mêlé":        "🧬",
@@ -152,7 +152,7 @@ interface CardData {
   alliance: string;
   race?: string;
   race2?: string;
-  clan?: string;
+  faction?: string;
   cardAlignment?: string;
   type: string;
   rarity: string;
@@ -224,12 +224,12 @@ export default function CardVisual({ card, loading, compact = false, imageUrl, o
   // Adaptateur brouillon-forge → contexte de description. Le brouillon est en
   // camelCase et n'est pas encore une Card ; les champs absents déclenchent les
   // replis génériques de describeKeyword, ce qui est le comportement attendu
-  // tant que l'admin n'a pas choisi la race/le clan/le token.
+  // tant que l'admin n'a pas choisi la race/la faction/le token.
   const descCtx = (kw: string) => ({
     card: {
       race: card?.race,
       race2: card?.race2,
-      clan: card?.clan,
+      faction: card?.faction,
       alliance: card?.alliance,
       card_alignment: card?.cardAlignment,
       entraide_race: card?.entraideRace,
@@ -626,15 +626,15 @@ export default function CardVisual({ card, loading, compact = false, imageUrl, o
           {card!.name}
         </div>
 
-        {/* Race / Clan / Alignment */}
-        {(card!.race || card!.clan || (card!.cardAlignment && card!.cardAlignment !== "spéciale" && fac.alignment === "spéciale")) && (
+        {/* Race / Faction / Alignment */}
+        {(card!.race || card!.faction || (card!.cardAlignment && card!.cardAlignment !== "spéciale" && fac.alignment === "spéciale")) && (
           <div style={{ display: "flex", justifyContent: "center", gap: 6 * s, fontSize: 13 * s, color: "#ddd", fontFamily: "'Crimson Text',serif" }}>
             {card!.race && <span>{formatRaces(card)}</span>}
-            {card!.race && card!.clan && <span style={{ color: "#888" }}>·</span>}
-            {card!.clan && <span style={{ fontStyle: "italic" }}>{card!.clan}</span>}
+            {card!.race && card!.faction && <span style={{ color: "#888" }}>·</span>}
+            {card!.faction && <span style={{ fontStyle: "italic" }}>{card!.faction}</span>}
             {card!.cardAlignment && card!.cardAlignment !== "spéciale" && fac.alignment === "spéciale" && (
               <>
-                {(card!.race || card!.clan) && <span style={{ color: "#888" }}>·</span>}
+                {(card!.race || card!.faction) && <span style={{ color: "#888" }}>·</span>}
                 <span style={{ color: { bon: "#4caf50", neutre: "#ffd54f", maléfique: "#e74c3c" }[card!.cardAlignment] || "#ddd" }}>
                   {{ bon: "✨", neutre: "⚖️", maléfique: "💀" }[card!.cardAlignment] || ""} {card!.cardAlignment}
                 </span>

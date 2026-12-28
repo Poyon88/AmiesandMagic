@@ -13,7 +13,7 @@ import { loadPaymentsSqlChain } from "@/lib/payments/__tests__/sql-chain";
 const sql = (f: string) => readFileSync(join(process.cwd(), f), "utf8");
 
 const SUPPLEMENT = `
-  CREATE TABLE cards (id serial PRIMARY KEY, name text NOT NULL DEFAULT 'c', rarity text, alliance text, clan text,
+  CREATE TABLE cards (id serial PRIMARY KEY, name text NOT NULL DEFAULT 'c', rarity text, alliance text, faction text,
                       status text NOT NULL DEFAULT 'playable', set_id int);
   CREATE TABLE sets (id serial PRIMARY KEY, type text NOT NULL DEFAULT 'base');
   CREATE TABLE card_prints (id bigserial PRIMARY KEY, card_id int NOT NULL, print_number int NOT NULL,

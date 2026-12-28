@@ -172,7 +172,7 @@ export interface KeywordDisplayEntry {
    *  (tap activation). Undefined for legacy entries derived from the
    *  `keywords` string array only. */
   instanceIdx?: number;
-  /** Instance source, NON tronquée : porte race/clan ciblés, grantScope et
+  /** Instance source, NON tronquée : porte race/faction ciblés, grantScope et
    *  grantAbilityId dont les descriptions ont besoin pour nommer la valeur
    *  concrète (cf. keyword-display.ts). Undefined pour les entrées legacy
    *  issues du tableau `keywords` — c'est le cas de repli générique. */
@@ -367,11 +367,11 @@ export function cleanEffectText(
 }
 
 /** Libellés d'avant un renommage, encore présents dans le `effect_text` stocké
- *  des cartes (« [Appel du clan 5] »). Le texte en base n'est pas réécrit : on
- *  continue de le lire. Renommage du 2026-12-28 (clan → faction à l'affichage). */
+ *  des cartes (« [Appel de la faction 5] »). Le texte en base n'est pas réécrit : on
+ *  continue de le lire. Renommage du 2026-12-28 (faction → faction à l'affichage). */
 const ANCIENS_LIBELLES_TEXTE: Record<string, Keyword> = {
-  "Appel du clan X": "appel_du_clan",
-  "Fierté du clan X": "fierte_du_clan",
+  "Appel du clan X": "appel_de_la_faction",
+  "Fierté du clan X": "fierte_de_la_faction",
 };
 
 export function parseXValuesFromEffectText(effectText: string | null | undefined): Record<Keyword, number> {
@@ -423,8 +423,8 @@ export const ALL_KEYWORDS: Keyword[] = [
   // l'ability conférée. Les deux onglets sont désormais alignés.
   "dedoublement",
   "exhumation", "heritage_du_cimetiere",
-  "traque_du_destin", "sang_mele", "fierte_du_clan", "solidarite", "lycanthropie", "entraide",
-  "cycle_eternel", "instinct_de_meute", "totem", "appel_du_clan", "appel_supreme", "rassemblement",
+  "traque_du_destin", "sang_mele", "fierte_de_la_faction", "solidarite", "lycanthropie", "entraide",
+  "cycle_eternel", "instinct_de_meute", "totem", "appel_de_la_faction", "appel_supreme", "rassemblement",
   "pacte_de_sang", "souffle_de_feu", "domination", "resurrection", "transcendance",
   "vampirisme",
   "selection",
@@ -500,10 +500,10 @@ export const KEYWORD_LABELS: Record<Keyword, string> = {
   resurrection: "Résurrection", transcendance: "Transcendance",
   vampirisme: "Vampirisme X",
   traque_du_destin: "Traque du destin X", sang_mele: "Sang mêlé",
-  fierte_du_clan: "Fierté de la faction X", solidarite: "Solidarité X", entraide: "Entraide",
+  fierte_de_la_faction: "Fierté de la faction X", solidarite: "Solidarité X", entraide: "Entraide",
   cycle_eternel: "Cycle éternel",
   instinct_de_meute: "Instinct de meute X", totem: "Totem",
-  appel_du_clan: "Appel de la faction X", appel_supreme: "Appel Suprême", rassemblement: "Rassemblement X",
+  appel_de_la_faction: "Appel de la faction X", appel_supreme: "Appel Suprême", rassemblement: "Rassemblement X",
   invocations_multiples: "Invocations multiples",
   touche_mortel: "Touché mortel",
   selection: "Sélection X",
@@ -727,10 +727,10 @@ export const KEYWORD_SYMBOLS: Record<Keyword, string> = {
   resurrection: "✨", transcendance: "🌟",
   vampirisme: "🧛",
   traque_du_destin: "🔮", sang_mele: "🧬",
-  fierte_du_clan: "🏰", solidarite: "🤜", entraide: "🤝",
+  fierte_de_la_faction: "🏰", solidarite: "🤜", entraide: "🤝",
   cycle_eternel: "♻️",
   instinct_de_meute: "🐺", totem: "🗿",
-  appel_du_clan: "📯", appel_supreme: "🎺", rassemblement: "🏴",
+  appel_de_la_faction: "📯", appel_supreme: "🎺", rassemblement: "🏴",
   invocations_multiples: "📣✨",
   touche_mortel: "💀⚔️",
   selection: "🎴",

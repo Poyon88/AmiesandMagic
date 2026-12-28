@@ -5,13 +5,13 @@
 //   npx vite-node --config vitest.config.ts scripts/sim/run-heros.ts \
 //     <catalogue.json> <partiesParPoint> [--hero=<id>] [--pv=24,27,30,33,36]
 //
-// Sans --hero : chaque héros (avec un clan jouable) affronte des decks de clans
+// Sans --hero : chaque héros (avec une faction jouable) affronte des decks de factions
 // adverses tirés au hasard, à SES PV de départ. Avec --hero : ce héros seul,
 // rejoué à chaque valeur de --pv sur les MÊMES graines (decks et adversaires
 // identiques d'un palier à l'autre) — seul l'écart de PV change.
 //
-// Le héros testé joue toujours un deck de SON clan ; l'adversaire, un deck d'un
-// autre clan avec un héros de ce clan. Siège et initiative alternent.
+// Le héros testé joue toujours un deck de SON faction ; l'adversaire, un deck d'un
+// autre faction avec un héros de cette faction. Siège et initiative alternent.
 import { coupsHeuristiques } from "@/lib/sim/heuristic-bot";
 import { seededRand } from "@/lib/sim/random-bot";
 import { simulerPartie, type Politique } from "@/lib/sim/simulate";
@@ -27,14 +27,14 @@ const N = Number(nArg);
 const heroId = opt("hero") ? Number(opt("hero")) : null;
 const paliers = (opt("pv") ?? "24,27,30,33,36").split(",").map(Number);
 
-const { clans, deck, pools, heroes } = chargerCatalogue(fichier);
+const { factions, deck, pools, heroes } = chargerCatalogue(fichier);
 const heur: Politique = (s, r) => coupsHeuristiques(s, r);
 
-/** N parties du héros contre des clans adverses ; mêmes graines pour un même héros. */
+/** N parties du héros contre des factions adverses ; mêmes graines pour un même héros. */
 function mesurer(h: HeroDefinition) {
-  const sien = clans.find((c) => c.alliance === h.alliance && c.clan === h.clan);
+  const sien = factions.find((c) => c.alliance === h.alliance && c.faction === h.faction);
   if (!sien) return null;
-  const autres = clans.filter((c) => c !== sien);
+  const autres = factions.filter((c) => c !== sien);
   let v = 0, n = 0, tours = 0;
   for (let i = 0; i < N; i++) {
     const seed = 70000 + h.id * 1000 + i;
@@ -63,12 +63,12 @@ if (heroId == null) {
     .filter((x): x is { h: HeroDefinition; m: NonNullable<ReturnType<typeof mesurer>> } => !!x.m && x.m.n > 0)
     .sort((a, b) => b.m.taux - a.m.taux);
   for (const { h, m } of res) {
-    lignes.push(`| #${h.id} | ${h.clan} | ${pvDeDepart(h)} | ${h.powerCost} | ${m.v}/${m.n} | ${pct(m.taux)} | ${pct(m.bas)}–${pct(m.haut)} |`);
+    lignes.push(`| #${h.id} | ${h.faction} | ${pvDeDepart(h)} | ${h.powerCost} | ${m.v}/${m.n} | ${pct(m.taux)} | ${pct(m.bas)}–${pct(m.haut)} |`);
   }
 } else {
   const h = heroes.find((x) => x.id === heroId);
   if (!h) throw new Error(`héros #${heroId} introuvable`);
-  lignes.push(`Héros #${h.id} (${h.clan}), PV actuels ${pvDeDepart(h)}`, "", `| PV de départ | Victoires | Taux | IC 95 % | Tours moyens |`, `|---|---|---|---|---|`);
+  lignes.push(`Héros #${h.id} (${h.faction}), PV actuels ${pvDeDepart(h)}`, "", `| PV de départ | Victoires | Taux | IC 95 % | Tours moyens |`, `|---|---|---|---|---|`);
   for (const pv of paliers) {
     const m = mesurer({ ...h, startingHp: pv });
     if (!m) throw new Error(`clan du héros #${heroId} sans deck jouable`);

@@ -3,23 +3,23 @@
 //
 // Particularité de ce lot : le critère des Ghoules était satisfait SANS RIEN
 // INVENTER. Les Fées déclaraient déjà leur propre gabarit, jusque-là mort-né
-// dans ce clan — le don le rend simplement effectif.
+// dans cette faction — le don le rend simplement effectif.
 import { describe, expect, it } from "vitest";
 import {
   ALLIANCES,
-  getAllClanNames,
-  getClanNamesForRace,
+  getAllFactionNames,
+  getFactionNamesForRace,
   getAllianceForRace,
-  getRacesForClan,
+  getRacesForFaction,
 } from "@/lib/card-engine/constants";
 import { generateCardStats } from "@/lib/card-engine/generator";
 import { RACE_FORMS_FR } from "@/lib/card-engine/race-forms";
-import { validateRace } from "./alliance-clan";
+import { validateRace } from "./alliance-faction";
 
 const NOUVELLES = ["Farfadets", "Korrigans", "Faunes", "Dryades"] as const;
 const TOUTES = ["Fées", ...NOUVELLES] as const;
 const def = () => ALLIANCES["Elfes"];
-const clan = () => def().clanProfiles?.["La Forêt d'Émeraude"] ?? {};
+const faction = () => def().factionProfiles?.["La Forêt d'Émeraude"] ?? {};
 const prof = (r: string) => def().raceProfiles?.[r] ?? {};
 
 describe("rattachement des trois races", () => {
@@ -32,22 +32,22 @@ describe("rattachement des trois races", () => {
 
   it("chacune n'ouvre QUE La Forêt d'Émeraude", () => {
     for (const r of NOUVELLES) {
-      expect(getClanNamesForRace("Elfes", r), r).toEqual(["La Forêt d'Émeraude"]);
+      expect(getFactionNamesForRace("Elfes", r), r).toEqual(["La Forêt d'Émeraude"]);
     }
   });
 
   it("le clan compte désormais cinq races, Fées en tête", () => {
-    expect(getRacesForClan("La Forêt d'Émeraude")).toEqual([...TOUTES]);
+    expect(getRacesForFaction("La Forêt d'Émeraude")).toEqual([...TOUTES]);
   });
 
   it("aucune ne fuit vers les autres clans elfes", () => {
     for (const c of ["Les Sylvains", "Les Hauts-Elfes", "La Combe Verte"]) {
-      for (const r of NOUVELLES) expect(getRacesForClan(c), `${c} / ${r}`).not.toContain(r);
+      for (const r of NOUVELLES) expect(getRacesForFaction(c), `${c} / ${r}`).not.toContain(r);
     }
   });
 
   it("n'ouvre aucun clan supplémentaire à la faction", () => {
-    expect(getAllClanNames("Elfes")).toEqual([
+    expect(getAllFactionNames("Elfes")).toEqual([
       "Les Sylvains", "Les Hauts-Elfes", "La Forêt d'Émeraude", "La Combe Verte",
     ]);
   });
@@ -69,7 +69,7 @@ describe("rattachement des trois races", () => {
 
 describe("le clan CÈDE ses stats — et les Fées y gagnent leur propre corps", () => {
   it("le clan ne déclare plus AUCUN statWeights", () => {
-    expect(clan().statWeights).toBeUndefined();
+    expect(faction().statWeights).toBeUndefined();
   });
 
   it("les quatre races en déclarent chacune un", () => {
@@ -78,7 +78,7 @@ describe("le clan CÈDE ses stats — et les Fées y gagnent leur propre corps",
 
   it("le gabarit des Fées était DÉJÀ là — le don le rend effectif", () => {
     // C'est ce qui rendait le critère des Ghoules satisfait d'avance : aucune
-    // race du clan ne retombe sur l'ombrelle d'alliance.
+    // race de la faction ne retombe sur l'ombrelle d'alliance.
     expect(prof("Fées").statWeights).toEqual({ atk: 0.75, def: 0.65 });
   });
 
@@ -140,10 +140,10 @@ describe("tables de pouvoirs", () => {
   });
 
   it("aucune ne double un pouvoir du clan", () => {
-    const duClan = new Set(Object.keys(clan().likelyKeywords ?? {}));
-    expect(duClan.has("Vol")).toBe(true);
+    const duFaction = new Set(Object.keys(faction().likelyKeywords ?? {}));
+    expect(duFaction.has("Vol")).toBe(true);
     for (const r of NOUVELLES) {
-      expect(Object.keys(prof(r).likelyKeywords ?? {}).filter((k) => duClan.has(k)), r).toEqual([]);
+      expect(Object.keys(prof(r).likelyKeywords ?? {}).filter((k) => duFaction.has(k)), r).toEqual([]);
     }
   });
 

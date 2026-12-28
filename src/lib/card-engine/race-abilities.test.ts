@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { ALLIANCES, getAllClanNames, getAllRaces, KEYWORDS } from "./constants";
+import { ALLIANCES, getAllFactionNames, getAllRaces, KEYWORDS } from "./constants";
 import { RACE_VISUALS } from "../ai/race-visuals";
-import { AILES_FACULTATIVES, CAVALIERS_VOLANTS, CLAN_ABILITY_RULES, RACE_ABILITY_RULES, volParMonture, regleRace, THEME_ABILITY_RULES } from "./race-abilities";
+import { AILES_FACULTATIVES, CAVALIERS_VOLANTS, FACTION_ABILITY_RULES, RACE_ABILITY_RULES, volParMonture, regleRace, THEME_ABILITY_RULES } from "./race-abilities";
 
 describe("RACE_ABILITY_RULES", () => {
   it("ne nomme que des races et des capacités existantes", () => {
@@ -26,8 +26,8 @@ describe("RACE_ABILITY_RULES", () => {
   });
 
   it("règles de clan : seul l'Air vole parmi les Élémentaires", () => {
-    const clans = new Set(Object.keys(ALLIANCES).flatMap((f) => getAllClanNames(f)));
-    for (const c of Object.keys(CLAN_ABILITY_RULES)) expect(clans.has(c), c).toBe(true);
+    const factions = new Set(Object.keys(ALLIANCES).flatMap((f) => getAllFactionNames(f)));
+    for (const c of Object.keys(FACTION_ABILITY_RULES)) expect(factions.has(c), c).toBe(true);
     expect(regleRace("Élémentaire", "Le Souffle des Cimes").obligatoires).toContain("Vol");
     expect(regleRace("Élémentaire", "Le Socle du Monde").interdits).toContain("Vol");
   });

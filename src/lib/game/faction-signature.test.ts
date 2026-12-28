@@ -1,11 +1,11 @@
-// Le classement des capacités d'un clan se fait sur les CARTES.
+// Le classement des capacités d'une faction se fait sur les CARTES.
 //
-// Il se lisait auparavant dans `clanProfiles.likelyKeywords`, c'est-à-dire dans
+// Il se lisait auparavant dans `factionProfiles.likelyKeywords`, c'est-à-dire dans
 // l'intention du générateur. Les deux divergent : L'Ordre de l'Aube plaçait
 // Bénédiction en deuxième position, une seule de ses cartes la porte. Ce qui
-// est mis en avant doit refléter ce qu'on trouve vraiment dans le clan.
+// est mis en avant doit refléter ce qu'on trouve vraiment dans la faction.
 import { describe, expect, it } from "vitest";
-import { signatureFromCards, SIGNATURE_MAX } from "./clan-signature";
+import { signatureFromCards, SIGNATURE_MAX } from "./faction-signature";
 
 const creature = (...kws: string[]) => ({ keywords: kws });
 const sort = (...ids: string[]) => ({ spell_keywords: ids.map((id) => ({ id })) });
@@ -34,12 +34,12 @@ describe("Classement", () => {
 
   it("compte des CARTES, pas des occurrences", () => {
     // Une carte qui porterait deux fois la même capacité ne la rend pas deux
-    // fois plus emblématique du clan.
+    // fois plus emblématique de la faction.
     expect(signatureFromCards([creature("fureur", "fureur")])[0].count).toBe(1);
   });
 
   it("départage les égalités de façon STABLE", () => {
-    // Sur un clan d'une trentaine de cartes, les premières places tiennent
+    // Sur une faction d'une trentaine de cartes, les premières places tiennent
     // souvent à une unité : sans ordre de repli, deux rendus de la même page
     // pourraient différer.
     const cartes = [creature("zeta"), creature("alpha")];
@@ -49,7 +49,7 @@ describe("Classement", () => {
 
 describe("Les deux registres", () => {
   it("comptent les capacités de SORT aussi", () => {
-    // Un quart des cartes d'un clan sont des sorts. Les ignorer amputerait le
+    // Un quart des cartes d'une faction sont des sorts. Les ignorer amputerait le
     // classement d'autant. `boomerang` n'existe que côté sort.
     const s = signatureFromCards([sort("boomerang"), sort("boomerang"), creature("taunt")]);
     expect(s[0]).toMatchObject({ id: "boomerang", spell: true, count: 2 });
@@ -113,7 +113,7 @@ describe("Les effets COMPOSÉS comptent aussi", () => {
 
   it("une carte ne compte qu'UNE fois, mot-clé ET composé confondus", () => {
     // Sinon une carte qui porte Poison et pose un composé Poison pèserait
-    // double dans le classement de son clan.
+    // double dans le classement de sa faction.
     const carte = { keywords: ["poison"], capabilities: (compose("poison") as { capabilities: unknown }).capabilities };
     expect(signatureFromCards([carte as never])).toMatchObject([{ id: "poison", spell: false, count: 1 }]);
   });
@@ -140,7 +140,7 @@ describe("Le déclencheur DOMINANT teinte l'icône", () => {
 
   it("retient le déclencheur le plus représenté dans le clan", () => {
     // Une capacité n'a pas de couleur en soi : un Renforcement à l'attaque
-    // n'est pas un Renforcement à l'entrée. C'est l'usage du clan qui tranche.
+    // n'est pas un Renforcement à l'entrée. C'est l'usage de la faction qui tranche.
     const s = signatureFromCards([
       avecMode("renforcement", "attack"),
       avecMode("renforcement", "attack"),

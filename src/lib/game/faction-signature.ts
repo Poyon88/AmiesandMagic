@@ -1,8 +1,8 @@
-// La SIGNATURE d'un clan : les capacités qu'on y rencontre le plus souvent.
+// La SIGNATURE d'une faction : les capacités qu'on y rencontre le plus souvent.
 //
-// Elle était d'abord lue dans `clanProfiles.likelyKeywords` — c'est-à-dire dans
+// Elle était d'abord lue dans `factionProfiles.likelyKeywords` — c'est-à-dire dans
 // l'INTENTION du générateur, les capacités qu'il a le droit de tirer et avec
-// quelle probabilité. Ce n'est pas la même chose que ce que le clan contient
+// quelle probabilité. Ce n'est pas la même chose que ce que la faction contient
 // vraiment : les cartes sont créées à la main autant que tirées, et l'intention
 // vieillit. L'Ordre de l'Aube visait Bénédiction en deuxième position ; une
 // seule de ses cartes la porte.
@@ -24,13 +24,13 @@ import type { KeywordInstance, KeywordMode, Keyword } from "./types";
 export interface SignatureEntry {
   id: string;
   spell: boolean;
-  /** Nombre de cartes du clan qui la portent. Affiché : c'est lui qui rend le
+  /** Nombre de cartes de la faction qui la portent. Affiché : c'est lui qui rend le
    *  classement vérifiable, et qui évite de présenter comme emblématique une
    *  capacité vue une seule fois. */
   count: number;
-  /** Déclencheur DOMINANT dans ce clan. Une capacité n'a pas de couleur en
+  /** Déclencheur DOMINANT dans cette faction. Une capacité n'a pas de couleur en
    *  soi : Renforcement à l'attaque n'est pas Renforcement à l'entrée, et c'est
-   *  l'usage du clan qui le dit.
+   *  l'usage de la faction qui le dit.
    *
    *  Trois états, et ils ne se confondent pas :
    *   - un mode → teinte et mot correspondants ;
@@ -54,7 +54,7 @@ export interface CarteComptable {
   /** Modes par instance de mot-clé, quand la carte en porte. Sans eux, le
    *  déclencheur d'un mot-clé de créature retombe sur sa nature par défaut. */
   keyword_instances?: KeywordInstance[] | null;
-  /** Statistiques, pour le profil de jeu (cf. clan-stat-profile.ts). Portées
+  /** Statistiques, pour le profil de jeu (cf. faction-stat-profile.ts). Portées
    *  ici plutôt que dans un second type parallèle : c'est la même ligne de
    *  base, et deux types pour une ligne finissent toujours par diverger. */
   card_type?: string | null;
@@ -95,7 +95,7 @@ function cleDeComptage(id: string, sort: boolean): string {
  *  Une carte compte UNE FOIS par capacité, même si elle la porte en double :
  *  on mesure combien de cartes l'utilisent, pas combien d'exemplaires existent.
  *
- *  Les égalités sont fréquentes — sur un clan de trente cartes, les premières
+ *  Les égalités sont fréquentes — sur une faction de trente cartes, les premières
  *  places tiennent souvent à une unité. Elles sont donc départagées par id,
  *  faute de quoi deux rendus successifs de la même page pourraient différer. */
 export function signatureFromCards(

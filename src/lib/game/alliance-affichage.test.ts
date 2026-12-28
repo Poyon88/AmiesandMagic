@@ -18,7 +18,7 @@ describe("filtre de pool", () => {
   it("affiche le NOM de l'alliance, pas son id", () => {
     const txt = describeComposedCap(cap({
       content: "invocation", magnitude: { x: 2 },
-      pool: { race: "Elfes", alliance: "Elfes", clan: "Les Sylvains" },
+      pool: { race: "Elfes", alliance: "Elfes", faction: "Les Sylvains" },
     }));
     expect(txt).toContain("de l'alliance L'Alliance Céleste");
     expect(txt).not.toContain("de l'alliance Elfes");
@@ -29,7 +29,7 @@ describe("filtre de pool", () => {
     // ici, il ouvre seulement la localisation des autres langues.
     const txt = describeComposedCap(cap({
       content: "invocation", magnitude: { x: 2 },
-      pool: { race: "Elfes", clan: "Les Sylvains" },
+      pool: { race: "Elfes", faction: "Les Sylvains" },
     }));
     expect(txt).toContain("de race Elfes");
     expect(txt).toContain("de la faction Les Sylvains");

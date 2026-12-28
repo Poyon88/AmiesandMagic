@@ -335,9 +335,9 @@
         "label": "الدم المختلط",
         "desc": "يكتسب +1 هجوم و+1 صحة لكل نوع عِرق مختلف بين حلفائك في اللعب."
       },
-      "fierte_du_clan": {
+      "fierte_de_la_faction": {
         "label": "فخر الفصيل X",
-        "desc": "ما دامت في اللعب، تدخل وحداتك المستدعاة من {clan_de} بقيمة +X/+X."
+        "desc": "ما دامت في اللعب، تدخل وحداتك المستدعاة من {faction_de} بقيمة +X/+X."
       },
       "solidarite": {
         "label": "التضامن X",
@@ -359,10 +359,10 @@
         "label": "الطوطم",
         "desc": "يكتسب قدرات {race_pl} الموجودين في اللعب لديك."
       },
-      "appel_du_clan": {
+      "appel_de_la_faction": {
         "label": "نداء الفصيل X",
-        "desc": "يضع في اللعب مجانًا أول وحدة من {clan_de} تكلفتها ≤ X من أعلى رزمتك.",
-        "desc_any": "يضع في اللعب مجانًا أول وحدة من {clan_de} من أعلى رزمتك."
+        "desc": "يضع في اللعب مجانًا أول وحدة من {faction_de} تكلفتها ≤ X من أعلى رزمتك.",
+        "desc_any": "يضع في اللعب مجانًا أول وحدة من {faction_de} من أعلى رزمتك."
       },
       "appel_supreme": {
         "label": "النداء الأسمى",
@@ -697,15 +697,15 @@
         "desc": "يستولي على وحدة العدو المستهدفة التي تكلفتها ≤ X.",
         "desc_any": "يستولي على وحدة العدو المستهدفة."
       },
-      "fierte_du_clan": {
+      "fierte_de_la_faction": {
         "label": "فخر الفصيل X",
-        "desc": "يضع شارة دائمة: وحداتك {clan_de} المستدعاة تدخل اللعب بـ +X/+X.",
-        "desc_timed": "يضع شارة لمدة {turns} دور: وحداتك {clan_de} المستدعاة تدخل اللعب بـ +X/+X."
+        "desc": "يضع شارة دائمة: وحداتك {faction_de} المستدعاة تدخل اللعب بـ +X/+X.",
+        "desc_timed": "يضع شارة لمدة {turns} دور: وحداتك {faction_de} المستدعاة تدخل اللعب بـ +X/+X."
       },
-      "appel_du_clan": {
+      "appel_de_la_faction": {
         "label": "نداء الفصيل X",
-        "desc": "يضع في اللعب مجانًا أول وحدة {clan_de} تكلفتها ≤ X من مجموعة أوراقك.",
-        "desc_any": "يضع في اللعب مجانًا أول وحدة {clan_de} من مجموعة أوراقك."
+        "desc": "يضع في اللعب مجانًا أول وحدة {faction_de} تكلفتها ≤ X من مجموعة أوراقك.",
+        "desc_any": "يضع في اللعب مجانًا أول وحدة {faction_de} من مجموعة أوراقك."
       },
       "appel_supreme": {
         "label": "النداء الأسمى",
@@ -1216,7 +1216,7 @@
       "pool": {
         "race": " من عرق {v}",
         "alliance": " من التحالف {v}",
-        "clan": " من الفصيل {v}",
+        "faction": " من الفصيل {v}",
         "keyword": " بقدرة {v}",
         "type_creature": " من نوع وحدة",
         "type_spell": " من نوع إجراء",
@@ -1356,7 +1356,7 @@
       "Épique": "ملحمية",
       "Légendaire": "فريدة"
     },
-    "clans": {
+    "factions": {
       "Les Sylvains": "السيلفان",
       "Les Hauts-Elfes": "الجان الرفيعون",
       "La Forêt d'Émeraude": "غابة الزمرد",
@@ -2189,7 +2189,7 @@
         "upto": "حتى {n} من محاربي الفوضى"
       }
     },
-    "clans_forms": {
+    "factions_forms": {
       "Les Sylvains": "السيلفان",
       "Les Hauts-Elfes": "الجان الرفيعون",
       "La Forêt d'Émeraude": "غابة الزمرد",
@@ -2252,8 +2252,8 @@
       "race_bare": "من العرق نفسه",
       "race_de": "من العرق نفسه",
       "race_pl": "وحدات من العرق نفسه",
-      "clan": "فصيلك",
-      "clan_de": "من الفصيل نفسه",
+      "faction": "فصيلك",
+      "faction_de": "من الفصيل نفسه",
       "alliance": "تحالفك",
       "alliance_de": "من التحالف نفسه",
       "alignment": "من التوجه نفسه",
@@ -2483,7 +2483,7 @@
     "heroes_empty": "لا يوجد أي بطل مفتوح حتى الآن.",
     "heroes_filter_all": "الكل",
     "heroes_label_alliance": "التحالف",
-    "heroes_label_clan": "الفصيل",
+    "heroes_label_faction": "الفصيل",
     "heroes_label_rarity": "الندرة",
     "heroes_loading": "جارٍ التحميل…",
     "heroes_load_error": "تعذّر تحميل أبطالك.",
@@ -2965,7 +2965,7 @@
     "section_race2": "العرق 2 (وحدة ثنائية العرق)",
     "main_races": "الأعراق الرئيسية",
     "all_races": "كل الأعراق",
-    "section_clan": "الفصيل",
+    "section_faction": "الفصيل",
     "section_alignment": "الميل",
     "section_type": "النوع",
     "section_rarity": "الندرة",
@@ -3124,8 +3124,8 @@
     "alliance_optional": "التحالف (اختياري)",
     "deduced_from_race": "-- مستنتج من العرق --",
     "choose_dash_cap": "-- اختر --",
-    "clan_optional": "الفصيل (اختياري)",
-    "no_clan_available": "لا يوجد فصيل متاح",
+    "faction_optional": "الفصيل (اختياري)",
+    "no_faction_available": "لا يوجد فصيل متاح",
     "none_dash": "-- بلا --",
     "token_name_label": "اسم الرمز",
     "token_name_placeholder": "مثال: مجنّد إلفي",
@@ -3151,7 +3151,7 @@
     "card_back_name_placeholder": "مثال: حارس الغابات القديمة",
     "alliance_label": "التحالف",
     "none_dash_f": "-- بلا --",
-    "clan_label": "الفصيل",
+    "faction_label": "الفصيل",
     "rarity_label": "الندرة",
     "copies_label": "النسخ",
     "default_checkbox": "افتراضي",
@@ -3383,7 +3383,7 @@
     "selection_subtitle": "اختر بطاقة لإضافتها إلى يدك",
     "discovery_title": "🔭 اكتشاف",
     "discovery_subtitle": "سحبة هذا الدور: اختر بطاقة",
-    "discovery_other_clan": "فصيل آخر",
+    "discovery_other_faction": "فصيل آخر",
     "discovery_other_alliance": "تحالف آخر",
     "power_hero_activated": "تم تفعيل قدرة البطل",
     "power_used_this_turn": "استُخدمت في هذا الدور",
@@ -3636,7 +3636,7 @@
     "max_three_copies": "الحد الأقصى 3 نسخ",
     "alignment_conflict": "تعارض في الانتماء",
     "one_alliance_only": "يُسمح بتحالف واحد فقط",
-    "one_clan_only": "يُسمح بفصيل واحد فقط",
+    "one_faction_only": "يُسمح بفصيل واحد فقط",
     "max_mercenaires": "الحد الأقصى {max} من المرتزقة",
     "no_slot_available": "لا توجد خانة متاحة",
     "max_capability": "الحد الأقصى {max} × قدرة «{label}»",
@@ -3660,7 +3660,7 @@
     "items": "الأغراض",
     "all_capabilities": "القدرات",
     "all_races": "الأعراق",
-    "all_clans": "الفصائل",
+    "all_factions": "الفصائل",
     "all_sets": "المجموعات",
     "year": "السنة",
     "rarity_abbr_uncommon": "غ.ش",
@@ -3691,9 +3691,9 @@
     "card_back": "ظهر البطاقة",
     "choose_card_back": "اختر ظهراً",
     "mono_alliance": "تحالف واحد",
-    "mono_clan": "فصيل واحد",
-    "clan_label": "الفصيل:",
-    "no_clan": "بلا فصيل",
+    "mono_faction": "فصيل واحد",
+    "faction_label": "الفصيل:",
+    "no_faction": "بلا فصيل",
     "alignment_label": "الميل:",
     "deck": "الـ Deck",
     "mana_curve_tooltip": "{label} مانا: {count, plural, one {# بطاقة} two {# بطاقتان} few {# بطاقات} many {# بطاقة} other {# بطاقة}}",
@@ -3708,11 +3708,11 @@
     "passive": "سلبية",
     "mana": "مانا",
     "no_board_available": "لا توجد ساحة متاحة.",
-    "board_other_clan": "هذه الساحة مخصصة لمجموعات الفصيل {clan}.",
-    "boards_other_clans": "لا تُعرض الساحات الخاصة بفصيل غير فصيل المجموعة.",
+    "board_other_faction": "هذه الساحة مخصصة لمجموعات الفصيل {faction}.",
+    "boards_other_factions": "لا تُعرض الساحات الخاصة بفصيل غير فصيل المجموعة.",
     "no_card_back_available": "لا يوجد ظهر بطاقة متاح.",
-    "card_back_other_clan": "ظهر البطاقة هذا مخصص لمجموعات الفصيل {clan}.",
-    "card_backs_other_clans": "لا تُعرض ظهور البطاقات الخاصة بفصيل غير فصيل المجموعة.",
+    "card_back_other_faction": "ظهر البطاقة هذا مخصص لمجموعات الفصيل {faction}.",
+    "card_backs_other_factions": "لا تُعرض ظهور البطاقات الخاصة بفصيل غير فصيل المجموعة.",
     "format_number": "الصيغة {id}",
     "no_format": "بلا صيغة",
     "compose_your_army": "كوّن جيشك",
@@ -3823,9 +3823,9 @@
     "defense": "دفاعي",
     "commons": "{count, plural, one {# عادية} two {# عاديتان} few {# عادية} many {# عادية} other {# عادية}}",
     "more_races": "+{count}",
-    "free_commons": "{count, plural, one {# بطاقة شائعة} other {# بطاقات شائعة}} · {clans, plural, one {# فصيل} other {# فصائل}} — مجانية منذ اليوم الأول.",
-    "no_clan_title": "مفتوحة لجميع الفصائل",
-    "no_clan_desc": "لا تنتمي هذه البطاقات إلى أي فصيل: فهي تنضم إلى أي مجموعة من التحالف، أياً كان الفصيل الذي تبني المجموعة حوله.",
+    "free_commons": "{count, plural, one {# بطاقة شائعة} other {# بطاقات شائعة}} · {factions, plural, one {# فصيل} other {# فصائل}} — مجانية منذ اليوم الأول.",
+    "no_faction_title": "مفتوحة لجميع الفصائل",
+    "no_faction_desc": "لا تنتمي هذه البطاقات إلى أي فصيل: فهي تنضم إلى أي مجموعة من التحالف، أياً كان الفصيل الذي تبني المجموعة حوله.",
     "other_alliances": "عرض التحالفات الأخرى",
     "costs": "التكاليف الإضافية",
     "cost_life": "نقاط الحياة",
@@ -3840,7 +3840,7 @@
     "cost_sacrifice_desc": "تتطلب هذه البطاقات التضحية بمخلوقات تتحكم بها، إضافةً إلى كلفتها من المانا.",
     "cost_exile_desc": "تنفي هذه البطاقات بطاقات من أعلى مجموعتك، إضافةً إلى كلفتها من المانا.",
     "cost_topdeck_desc": "تتطلب هذه البطاقات إعادة بطاقات من يدك إلى أعلى مجموعتك، إضافةً إلى كلفتها من المانا.",
-    "commons_count": "{count, plural, one {# بطاقة شائعة} other {# بطاقات شائعة}} · {clans, plural, one {# فصيل} other {# فصائل}}"
+    "commons_count": "{count, plural, one {# بطاقة شائعة} other {# بطاقات شائعة}} · {factions, plural, one {# فصيل} other {# فصائل}}"
   },
   "alliance_action": {
     "visitor_pitch": "أنشئ حسابك لتبدأ مع {alliance}: ستحصل مجانًا على جميع بطاقاتها الشائعة.",
@@ -4062,9 +4062,9 @@
     "reveal_kind": "النوع",
     "reveal_rarity": "الندرة",
     "reveal_alliance": "التحالف",
-    "reveal_clan": "الفصيل",
+    "reveal_faction": "الفصيل",
     "reveal_no_alliance": "بلا تحالف",
-    "reveal_no_clan": "بلا فصيل",
+    "reveal_no_faction": "بلا فصيل",
     "reveal_print": "النسخة رقم {n} / {max}",
     "reveal_fallback": "نفدت الندرة المسحوبة: نزل المصهر درجة واحدة.",
     "reveal_skip": "تخطي",

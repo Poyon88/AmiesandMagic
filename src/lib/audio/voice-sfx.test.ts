@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cheminVoix, clanPourNom, clansPourRace, extensionFichier, nomVoix, raceSingulier, tousLesClans } from "./voice-sfx";
+import { cheminVoix, factionPourNom, factionsPourRace, extensionFichier, nomVoix, raceSingulier, tousLesFactions } from "./voice-sfx";
 
 describe("nomVoix", () => {
   it("préfixe le clan (sans article) et suffixe le genre, sans la race", () => {
@@ -27,19 +27,19 @@ describe("nomVoix", () => {
   });
 });
 
-describe("clans", () => {
+describe("factions", () => {
   it("forme du clan dans un nom", () => {
-    expect(clanPourNom("L'Ordre de l'Aube")).toBe("Ordre_de_lAube");
-    expect(clanPourNom("Les Hauts-Elfes")).toBe("Hauts-Elfes");
-    expect(clanPourNom("Clan des Mille Tunnels")).toBe("Clan_des_Mille_Tunnels");
+    expect(factionPourNom("L'Ordre de l'Aube")).toBe("Ordre_de_lAube");
+    expect(factionPourNom("Les Hauts-Elfes")).toBe("Hauts-Elfes");
+    expect(factionPourNom("Clan des Mille Tunnels")).toBe("Clan_des_Mille_Tunnels");
   });
 
   it("clans déclarés de la race, toutes factions", () => {
-    const h = clansPourRace("Humains");
+    const h = factionsPourRace("Humains");
     expect(h).toContain("L'Ordre de l'Aube");
     expect(h).toContain("L'Empire de Jade");
-    expect(clansPourRace("Nains")).toEqual(["La Forge Ardente"]);
-    expect(tousLesClans()).toContain("La Cour Écarlate");
+    expect(factionsPourRace("Nains")).toEqual(["La Forge Ardente"]);
+    expect(tousLesFactions()).toContain("La Cour Écarlate");
   });
 });
 

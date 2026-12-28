@@ -2,11 +2,11 @@
 
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
-import { ALLIANCES, getAllClanNames, getAllianceDisplayName, getRarityLabel } from "@/lib/card-engine/constants";
+import { ALLIANCES, getAllFactionNames, getAllianceDisplayName, getRarityLabel } from "@/lib/card-engine/constants";
 import { AIDE_DU_MOIS, DU_MOIS, OptionsMois, nomDuMois, useEditions } from "@/components/admin/editionDuMois";
 
 const ALLIANCE_IDS = Object.keys(ALLIANCES);
-/** Valeur de filtre « plateaux sans alliance / sans clan ». */
+/** Valeur de filtre « plateaux sans alliance / sans faction ». */
 const SANS = "__sans";
 
 interface MusicTrack {
@@ -33,8 +33,8 @@ interface GameBoard {
   max_prints: number | null;
   is_default: boolean;
   alliance: string | null;
-  /** Plateau de clan : réservé aux decks de ce clan (null = toute l'alliance). */
-  clan: string | null;
+  /** Plateau de faction : réservé aux decks de cette faction (null = toute l'alliance). */
+  faction: string | null;
   created_at: string;
   game_board_music_tracks?: { track_id: number }[] | null;
 }
@@ -90,7 +90,7 @@ export default function BoardManager() {
   const [newMusicTrackId, setNewMusicTrackId] = useState<number | null>(null);
   const [newRarity, setNewRarity] = useState<string>("Commune");
   const [newAlliance, setNewAlliance] = useState<string>("");
-  const [newClan, setNewClan] = useState<string>("");
+  const [newFaction, setNewFaction] = useState<string>("");
   const [replacingId, setReplacingId] = useState<number | null>(null);
   const [newMaxPrints, setNewMaxPrints] = useState<number | null>(null);
   const [newIsDefault, setNewIsDefault] = useState(false);
@@ -111,14 +111,14 @@ export default function BoardManager() {
   const [tallBusy, setTallBusy] = useState<number | null>(null);
   const [tallMessage, setTallMessage] = useState<{ id: number; text: string } | null>(null);
   const [onlyWithoutTall, setOnlyWithoutTall] = useState(false);
-  // Filtres de la liste : "" = tout, SANS = plateaux sans alliance / sans clan.
+  // Filtres de la liste : "" = tout, SANS = plateaux sans alliance / sans faction.
   const [filterAlliance, setFilterAlliance] = useState<string>("");
-  const [filterClan, setFilterClan] = useState<string>("");
+  const [filterFaction, setFilterFaction] = useState<string>("");
   const [filterRarity, setFilterRarity] = useState<string>("");
   const visible = (b: GameBoard) =>
     (!onlyWithoutWide || !b.image_url_wide) && (!onlyWithoutTall || !b.image_url_tall)
     && (!filterAlliance || (filterAlliance === SANS ? !b.alliance : b.alliance === filterAlliance))
-    && (!filterClan || (filterClan === SANS ? !b.clan : b.clan === filterClan))
+    && (!filterFaction || (filterFaction === SANS ? !b.faction : b.faction === filterFaction))
     // Un plateau du mois ne répond qu'à « du mois », comme dans son sélecteur.
     && (!filterRarity || (filterRarity === DU_MOIS
       ? !!editionDe(b.id)
@@ -178,7 +178,7 @@ export default function BoardManager() {
 
   const handleAdd = async () => {
     if (!newName.trim() || !newImage) return;
-    if (newMois && !newClan) {
+    if (newMois && !newFaction) {
       setError("Un plateau du mois doit avoir une faction : il est réservé aux decks de cette faction.");
       return;
     }
@@ -198,7 +198,7 @@ export default function BoardManager() {
           music_track_id: newMusicTrackId,
           rarity: newRarity,
           alliance: newAlliance || null,
-          clan: newClan || null,
+          faction: newFaction || null,
           max_prints: effectiveMaxPrints,
           is_default: newIsDefault,
           // Le serveur le passe alors Peu Commun, sans tirage, et le rattache.
@@ -217,7 +217,7 @@ export default function BoardManager() {
       setNewMusicTrackId(null);
       setNewRarity("Commune");
       setNewAlliance("");
-      setNewClan("");
+      setNewFaction("");
       setNewMaxPrints(null);
       setNewIsDefault(false);
       setNewMois("");
@@ -458,7 +458,7 @@ export default function BoardManager() {
             <label style={STYLE.label}>Alliance</label>
             <select
               value={newAlliance}
-              onChange={(e) => { setNewAlliance(e.target.value); setNewClan(""); }}
+              onChange={(e) => { setNewAlliance(e.target.value); setNewFaction(""); }}
               style={{ width: "100%", padding: "6px 10px", borderRadius: 5, border: "1px solid #e0e0e0", fontSize: 12, marginTop: 4 }}
             >
               <option value="">— Aucune —</option>
@@ -468,14 +468,14 @@ export default function BoardManager() {
           <div style={{ minWidth: 140 }}>
             <label style={STYLE.label}>Faction</label>
             <select
-              value={newClan}
-              onChange={(e) => setNewClan(e.target.value)}
+              value={newFaction}
+              onChange={(e) => setNewFaction(e.target.value)}
               disabled={!newAlliance}
               title="Un plateau de faction n'est utilisable que dans un deck de cette faction."
               style={{ width: "100%", padding: "6px 10px", borderRadius: 5, border: "1px solid #e0e0e0", fontSize: 12, marginTop: 4 }}
             >
               <option value="">— Toute l'alliance —</option>
-              {getAllClanNames(newAlliance).map((c) => <option key={c} value={c}>{c}</option>)}
+              {getAllFactionNames(newAlliance).map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </div>
           {newMois && (
@@ -543,16 +543,16 @@ export default function BoardManager() {
 
       {/* Board list */}
       {(() => {
-        // Clans proposés : ceux de l'alliance choisie, sinon ceux que portent
-        // les plateaux (un clan en base reste proposé même sorti de la liste).
-        const portes = boards.filter((x) => !filterAlliance || filterAlliance === SANS || x.alliance === filterAlliance).map((x) => x.clan).filter((c): c is string => !!c);
-        const clans = [...new Set([...(filterAlliance && filterAlliance !== SANS ? getAllClanNames(filterAlliance) : []), ...portes])].sort((x, y) => x.localeCompare(y, "fr"));
+        // Factions proposés : ceux de l'alliance choisie, sinon ceux que portent
+        // les plateaux (une faction en base reste proposé même sorti de la liste).
+        const portes = boards.filter((x) => !filterAlliance || filterAlliance === SANS || x.alliance === filterAlliance).map((x) => x.faction).filter((c): c is string => !!c);
+        const factions = [...new Set([...(filterAlliance && filterAlliance !== SANS ? getAllFactionNames(filterAlliance) : []), ...portes])].sort((x, y) => x.localeCompare(y, "fr"));
         const champ = { padding: "6px 10px", borderRadius: 5, border: "1px solid #e0e0e0", fontSize: 12 } as const;
         return (
           <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", margin: "0 0 12px" }}>
             <label style={{ display: "flex", alignItems: "center", gap: 6 }}>
               <span style={STYLE.label}>Alliance</span>
-              <select value={filterAlliance} onChange={(e) => { setFilterAlliance(e.target.value); setFilterClan(""); }} style={champ}>
+              <select value={filterAlliance} onChange={(e) => { setFilterAlliance(e.target.value); setFilterFaction(""); }} style={champ}>
                 <option value="">Toutes</option>
                 <option value={SANS}>— Sans alliance —</option>
                 {ALLIANCE_IDS.map((f) => <option key={f} value={f} title={f}>{getAllianceDisplayName(f)}</option>)}
@@ -560,10 +560,10 @@ export default function BoardManager() {
             </label>
             <label style={{ display: "flex", alignItems: "center", gap: 6 }}>
               <span style={STYLE.label}>Faction</span>
-              <select value={filterClan} onChange={(e) => setFilterClan(e.target.value)} disabled={filterAlliance === SANS} style={champ}>
+              <select value={filterFaction} onChange={(e) => setFilterFaction(e.target.value)} disabled={filterAlliance === SANS} style={champ}>
                 <option value="">Tous</option>
                 <option value={SANS}>— Sans faction (toute l'alliance) —</option>
-                {clans.map((c) => <option key={c} value={c}>{c}</option>)}
+                {factions.map((c) => <option key={c} value={c}>{c}</option>)}
               </select>
             </label>
             <label style={{ display: "flex", alignItems: "center", gap: 6 }}>
@@ -575,8 +575,8 @@ export default function BoardManager() {
               </select>
             </label>
             <span style={{ fontSize: 12, color: "#666" }}>{boards.filter(visible).length} plateau(x) sur {boards.length}</span>
-            {(filterAlliance || filterClan || filterRarity) && (
-              <button type="button" onClick={() => { setFilterAlliance(""); setFilterClan(""); setFilterRarity(""); }} style={{ ...champ, background: "#fff", cursor: "pointer" }}>Effacer</button>
+            {(filterAlliance || filterFaction || filterRarity) && (
+              <button type="button" onClick={() => { setFilterAlliance(""); setFilterFaction(""); setFilterRarity(""); }} style={{ ...champ, background: "#fff", cursor: "pointer" }}>Effacer</button>
             )}
           </div>
         );
@@ -694,7 +694,7 @@ export default function BoardManager() {
                   <span style={STYLE.label}>Alliance :</span>
                   <select
                     value={board.alliance ?? ""}
-                    onChange={(e) => handleUpdateField(board, { alliance: e.target.value || null, clan: null })}
+                    onChange={(e) => handleUpdateField(board, { alliance: e.target.value || null, faction: null })}
                     style={{ padding: "3px 8px", borderRadius: 4, border: "1px solid #e0e0e0", fontSize: 11 }}
                   >
                     <option value="">— Aucune —</option>
@@ -708,14 +708,14 @@ export default function BoardManager() {
                   <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                     <span style={STYLE.label}>Faction :</span>
                     <select
-                      value={board.clan ?? ""}
-                      onChange={(e) => handleUpdateField(board, { clan: e.target.value || null })}
+                      value={board.faction ?? ""}
+                      onChange={(e) => handleUpdateField(board, { faction: e.target.value || null })}
                       title="Un plateau de faction n'est utilisable que dans un deck de cette faction."
                       style={{ padding: "3px 8px", borderRadius: 4, border: "1px solid #e0e0e0", fontSize: 11 }}
                     >
                       <option value="">— Toute l'alliance —</option>
-                      {/* Le clan en base reste proposé même s'il a quitté la liste. */}
-                      {[...new Set([...getAllClanNames(board.alliance), ...(board.clan ? [board.clan] : [])])].map((c) => (
+                      {/* La faction en base reste proposé même s'il a quitté la liste. */}
+                      {[...new Set([...getAllFactionNames(board.alliance), ...(board.faction ? [board.faction] : [])])].map((c) => (
                         <option key={c} value={c}>{c}</option>
                       ))}
                     </select>

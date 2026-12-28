@@ -1,26 +1,26 @@
 // Les quatre races ajoutées à « La Cour Écarlate » (alliance d'id `Morts-Vivants`,
 // affichée « La Nécropole ») le 2026-08-27 : Homuncules de Sang, Gargouilles,
-// Dhampirs, Chiroptères. Le clan passe de UNE à CINQ races — le plus peuplé du
+// Dhampirs, Chiroptères. La faction passe de UNE à CINQ races — le plus peuplé du
 // jeu — et devient le second à céder ses `statWeights` à ses races.
 //
-// Le fichier est nommé d'après le CLAN, pas l'alliance : c'est le clan qui porte
+// Le fichier est nommé d'après le FACTION, pas l'alliance : c'est la faction qui porte
 // l'arbitrage, et les six autres races de la Nécropole n'y touchent pas.
 import { describe, expect, it } from "vitest";
 import {
   ALLIANCES,
-  getAllClanNames,
-  getClanNamesForRace,
+  getAllFactionNames,
+  getFactionNamesForRace,
   getAllianceForRace,
-  getRacesForClan,
+  getRacesForFaction,
 } from "@/lib/card-engine/constants";
 import { generateCardStats } from "@/lib/card-engine/generator";
 import { RACE_FORMS_FR } from "@/lib/card-engine/race-forms";
-import { validateRace, validateAllianceClan } from "./alliance-clan";
+import { validateRace, validateAllianceFaction } from "./alliance-faction";
 
 const NOUVELLES = ["Homuncules de Sang", "Gargouilles", "Dhampirs", "Chiroptères"] as const;
 const TOUTES = ["Vampires", ...NOUVELLES] as const;
 const def = () => ALLIANCES["Morts-Vivants"];
-const cour = () => def().clanProfiles?.["La Cour Écarlate"] ?? {};
+const cour = () => def().factionProfiles?.["La Cour Écarlate"] ?? {};
 const prof = (r: string) => def().raceProfiles?.[r] ?? {};
 
 describe("rattachement des quatre races", () => {
@@ -33,18 +33,18 @@ describe("rattachement des quatre races", () => {
 
   it("chacune n'ouvre QUE La Cour Écarlate", () => {
     // La Nécropole n'a aucun groupe `appliesTo: "all"` : sans ce contrôle, une
-    // race pourrait s'ouvrir en silence aux quatre clans (le piège des Nagas).
+    // race pourrait s'ouvrir en silence aux quatre factions (le piège des Nagas).
     for (const r of NOUVELLES) {
-      expect(getClanNamesForRace("Morts-Vivants", r), r).toEqual(["La Cour Écarlate"]);
+      expect(getFactionNamesForRace("Morts-Vivants", r), r).toEqual(["La Cour Écarlate"]);
     }
   });
 
   it("La Cour Écarlate compte désormais cinq races, Vampires en tête", () => {
-    expect(getRacesForClan("La Cour Écarlate")).toEqual([...TOUTES]);
+    expect(getRacesForFaction("La Cour Écarlate")).toEqual([...TOUTES]);
   });
 
   it("n'ouvre aucun clan supplémentaire à la faction", () => {
-    expect(getAllClanNames("Morts-Vivants")).toEqual([
+    expect(getAllFactionNames("Morts-Vivants")).toEqual([
       "Les Rangs Silencieux",
       "Le Voile Hurlant",
       "La Cour Écarlate",
@@ -55,9 +55,9 @@ describe("rattachement des quatre races", () => {
   it("passe la validation serveur, race et clan", () => {
     for (const r of NOUVELLES) {
       expect(validateRace(r, "Morts-Vivants"), r).toEqual({ ok: true, race: r });
-      // La validation du clan reste au niveau de la ALLIANCE (getAllClanNames) :
+      // La validation de la faction reste au niveau de la ALLIANCE (getAllFactionNames) :
       // comportement préexistant, déjà signalé pour les Nagas.
-      expect(validateAllianceClan("Morts-Vivants", "La Cour Écarlate").ok, r).toBe(true);
+      expect(validateAllianceFaction("Morts-Vivants", "La Cour Écarlate").ok, r).toBe(true);
     }
   });
 
@@ -69,8 +69,8 @@ describe("rattachement des quatre races", () => {
 });
 
 describe("La Cour Écarlate CÈDE ses stats à ses cinq races", () => {
-  // La cascade du générateur est `clanStatW ?? raceStatW ?? alliance` : un choix
-  // d'OBJET ENTIER. Tant que le clan déclarait des `statWeights`, les quatre
+  // La cascade du générateur est `factionStatW ?? raceStatW ?? alliance` : un choix
+  // d'OBJET ENTIER. Tant que la faction déclarait des `statWeights`, les quatre
   // nouvelles races auraient reçu le corps du Vampire — sans le moindre
   // avertissement. L'omission est donc load-bearing.
   it("ne déclare AUCUN statWeights", () => {
@@ -115,10 +115,10 @@ describe("table de mots-clés — le clan garde le noyau, les races le reste", (
   });
 
   it("aucune race ne double un mot-clé du clan", () => {
-    // Le poids de clan gagne mot-clé par mot-clé : un doublon serait mort-né.
-    const duClan = new Set(Object.keys(cour().likelyKeywords ?? {}));
+    // Le poids de faction gagne mot-clé par mot-clé : un doublon serait mort-né.
+    const duFaction = new Set(Object.keys(cour().likelyKeywords ?? {}));
     for (const r of TOUTES) {
-      expect(Object.keys(prof(r).likelyKeywords ?? {}).filter((k) => duClan.has(k)), r).toEqual([]);
+      expect(Object.keys(prof(r).likelyKeywords ?? {}).filter((k) => duFaction.has(k)), r).toEqual([]);
     }
   });
 
@@ -130,7 +130,7 @@ describe("table de mots-clés — le clan garde le noyau, les races le reste", (
   });
 
   it("Vol : le clan ne le plafonne plus, les volants le portent vraiment", () => {
-    // C'est la raison d'être du dégraissage du clan : à 0.30 côté clan, la
+    // C'est la raison d'être du dégraissage de la faction : à 0.30 côté faction, la
     // Gargouille et le Chiroptère n'auraient jamais pu voler plus souvent que
     // le Vampire.
     expect(cour().likelyKeywords?.["Vol"]).toBeUndefined();

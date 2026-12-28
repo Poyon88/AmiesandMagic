@@ -2,24 +2,24 @@
 // affichée « Les Primordiaux ») le 2026-08-28 : Sylphes, Néphélides. Elles
 // achèvent de peupler les quatre éléments.
 //
-// Même arbitrage que les trois autres clans élémentaires : celui-ci héberge
-// « Élémentaire », race partagée par les QUATRE clans, donc il ne peut pas céder
+// Même arbitrage que les trois autres factions élémentaires : celui-ci héberge
+// « Élémentaire », race partagée par les QUATRE factions, donc il ne peut pas céder
 // ses `statWeights`.
 import { describe, expect, it } from "vitest";
 import {
   ALLIANCES,
-  getAllClanNames,
-  getClanNamesForRace,
+  getAllFactionNames,
+  getFactionNamesForRace,
   getAllianceForRace,
-  getRacesForClan,
+  getRacesForFaction,
 } from "@/lib/card-engine/constants";
 import { generateCardStats } from "@/lib/card-engine/generator";
 import { RACE_FORMS_FR } from "@/lib/card-engine/race-forms";
-import { validateRace } from "./alliance-clan";
+import { validateRace } from "./alliance-faction";
 
 const NOUVELLES = ["Sylphes", "Néphélides"] as const;
 const def = () => ALLIANCES["Élémentaires"];
-const clan = () => def().clanProfiles?.["Le Souffle des Cimes"] ?? {};
+const faction = () => def().factionProfiles?.["Le Souffle des Cimes"] ?? {};
 const prof = (r: string) => def().raceProfiles?.[r] ?? {};
 
 describe("rattachement des deux races d'air", () => {
@@ -32,23 +32,23 @@ describe("rattachement des deux races d'air", () => {
 
   it("chacune n'ouvre QUE Le Souffle des Cimes", () => {
     for (const r of NOUVELLES) {
-      expect(getClanNamesForRace("Élémentaires", r), r).toEqual(["Le Souffle des Cimes"]);
+      expect(getFactionNamesForRace("Élémentaires", r), r).toEqual(["Le Souffle des Cimes"]);
     }
   });
 
   it("le clan compte désormais trois races", () => {
-    expect(getRacesForClan("Le Souffle des Cimes")).toEqual(["Élémentaire", ...NOUVELLES]);
+    expect(getRacesForFaction("Le Souffle des Cimes")).toEqual(["Élémentaire", ...NOUVELLES]);
   });
 
   it("aucun autre clan ne les reçoit", () => {
     for (const c of ["La Colère des Flammes", "Le Socle du Monde", "La Vague Sans Fin"]) {
-      for (const r of NOUVELLES) expect(getRacesForClan(c), `${c} / ${r}`).not.toContain(r);
+      for (const r of NOUVELLES) expect(getRacesForFaction(c), `${c} / ${r}`).not.toContain(r);
     }
   });
 
   it("les quatre éléments sont désormais peuplés", () => {
-    for (const c of getAllClanNames("Élémentaires")) {
-      expect(getRacesForClan(c).length, c).toBeGreaterThan(1);
+    for (const c of getAllFactionNames("Élémentaires")) {
+      expect(getRacesForFaction(c).length, c).toBeGreaterThan(1);
     }
   });
 
@@ -71,7 +71,7 @@ describe("le clan GARDE ses stats, et il donne le Vol", () => {
   });
 
   it("le clan garde les siens", () => {
-    expect(clan().statWeights).toEqual({ atk: 1.15, def: 0.85 });
+    expect(faction().statWeights).toEqual({ atk: 1.15, def: 0.85 });
   });
 
   it("« Élémentaire » n'a toujours AUCUN profil de race", () => {
@@ -79,8 +79,8 @@ describe("le clan GARDE ses stats, et il donne le Vol", () => {
   });
 
   it("le Vol est GARANTI par le clan, sans que les races le déclarent", () => {
-    // `generator.ts` pousse "Vol" dès que clanId === "Le Souffle des Cimes".
-    // Poser "Vol" dans une table de race serait doublement mort : le clan le
+    // `generator.ts` pousse "Vol" dès que factionId === "Le Souffle des Cimes".
+    // Poser "Vol" dans une table de race serait doublement mort : la faction le
     // porte déjà à 0.80, et la garantie court-circuite le tirage.
     for (const r of NOUVELLES) {
       expect(Object.keys(prof(r).likelyKeywords ?? {}), r).not.toContain("Vol");
@@ -124,10 +124,10 @@ describe("tables de pouvoirs — le farceur et l'orage", () => {
   });
 
   it("aucune ne double un pouvoir du clan", () => {
-    const duClan = new Set(Object.keys(clan().likelyKeywords ?? {}));
-    expect(duClan.has("Vol")).toBe(true);
+    const duFaction = new Set(Object.keys(faction().likelyKeywords ?? {}));
+    expect(duFaction.has("Vol")).toBe(true);
     for (const r of NOUVELLES) {
-      expect(Object.keys(prof(r).likelyKeywords ?? {}).filter((k) => duClan.has(k)), r).toEqual([]);
+      expect(Object.keys(prof(r).likelyKeywords ?? {}).filter((k) => duFaction.has(k)), r).toEqual([]);
     }
   });
 
