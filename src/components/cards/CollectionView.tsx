@@ -1,6 +1,6 @@
 "use client";
 
-import { getClansForFaction } from "@/lib/card-engine/clans";
+import ClanOptions from "@/components/cards/ClanOptions";
 import { useState, useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { CardStatusBadge } from "@/components/cards/CardStatusBadge";
@@ -497,22 +497,20 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
               </select>
             </div>
 
-            {/* Clan filter — seulement quand une faction est choisie. */}
-            {getClansForFaction(factionFilter).length > 0 && (
-              <div className="flex flex-wrap items-center gap-1">
-                <span className={FILTER_LABEL_CLS}>{t("clan_label")}</span>
-                <select
-                  value={clanFilter ?? ""}
-                  onChange={(e) => setClanFilter(e.target.value || null)}
-                  className={SELECT_CLS}
-                >
-                  <option value="">{t("all_masc")}</option>
-                  {getClansForFaction(factionFilter).map((c) => (
-                    <option key={c} value={c} title={vocab.clanPresentation(c)}>{vocab.clanName(c)}</option>
-                  ))}
-                </select>
-              </div>
-            )}
+            {/* Clan filter — toujours visible : les clans de la faction choisie,
+                sinon tous les clans regroupés par faction. */}
+            <div className="flex flex-wrap items-center gap-1">
+              <span className={FILTER_LABEL_CLS}>{t("clan_label")}</span>
+              <select
+                value={clanFilter ?? ""}
+                onChange={(e) => setClanFilter(e.target.value || null)}
+                className={SELECT_CLS}
+              >
+                <option value="">{t("all_masc")}</option>
+                <ClanOptions faction={factionFilter} factions={factions}
+                  clanName={vocab.clanName} factionName={vocab.factionName} clanTitle={vocab.clanPresentation} />
+              </select>
+            </div>
 
             {/* Alignment filter — dérivé de l'alliance, pas d'une colonne. */}
             <div className="flex flex-wrap items-center gap-1">

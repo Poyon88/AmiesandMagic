@@ -1,5 +1,6 @@
 "use client";
 
+import ClanOptions from "@/components/cards/ClanOptions";
 import { getClansForFaction, getClanPresentation, isClanOfFaction } from "@/lib/card-engine/clans";
 import DureeEmblemeInput from "@/components/card-forge/DureeEmblemeInput";
 import StyleGuidePicker from "@/components/card-forge/StyleGuidePicker";
@@ -255,7 +256,10 @@ export default function CardEditor() {
   const [allianceFilter, setAllianceFilter] = useState<string | null>(null);
   const [rarityFilter, setRarityFilter] = useState<string | null>(null);
   const [raceFilter, setRaceFilter] = useState<string | null>(null);
-  const [factionFilter, setFactionFilter] = useState<string | null>(null);
+  const [factionFilter, setFactionFilterBrut] = useState<string | null>(null);
+  // Clan : remis à zéro quand la faction change (ses clans ne sont plus proposés).
+  const [clanFilter, setClanFilter] = useState<string | null>(null);
+  const setFactionFilter = (next: string | null) => { setFactionFilterBrut(next); setClanFilter(null); };
   const [alignmentFilter, setAlignmentFilter] = useState<string | null>(null);
   const [filterSet, setFilterSet] = useState("");
   const [filterYear, setFilterYear] = useState("");
@@ -465,6 +469,7 @@ export default function CardEditor() {
       if (raceFilter !== null && !hasRace(card, raceFilter)) return false;
       if (factionFilter === NO_FACTION_KEY) { if (card.faction) return false; }
       else if (factionFilter !== null && card.faction !== factionFilter) return false;
+      if (clanFilter !== null && card.clan !== clanFilter) return false;
       if (alignmentFilter !== null && getEffectiveAlignment(card) !== alignmentFilter) return false;
       if (filterSet && card.set_id !== parseInt(filterSet)) return false;
       if (filterYear && String(card.card_year) !== filterYear) return false;
@@ -479,7 +484,7 @@ export default function CardEditor() {
       // Non notées (Actions, Objets) à la fin.
       : sortMode === "coherence" ? (audits.get(a.id)?.note ?? 101) - (audits.get(b.id)?.note ?? 101) || a.id - b.id
       : parCout(a, b));
-  }, [cards, search, manaCostFilter, typeFilter, keywordFilter, allianceFilter, rarityFilter, raceFilter, factionFilter, alignmentFilter, filterSet, filterYear, filterMonth, statusFilter, sortMode, ecartBareme, incoherentesSeules, audits]);
+  }, [cards, search, manaCostFilter, typeFilter, keywordFilter, allianceFilter, rarityFilter, raceFilter, factionFilter, clanFilter, alignmentFilter, filterSet, filterYear, filterMonth, statusFilter, sortMode, ecartBareme, incoherentesSeules, audits]);
 
   // Select card for editing
   const selectCard = useCallback((card: DbCard) => {
@@ -1354,6 +1359,12 @@ export default function CardEditor() {
           <option value="">Faction...</option>
           <option value={NO_FACTION_KEY}>Sans faction</option>
           {factions.map(c => <option key={c} value={c}>{c}</option>)}
+        </select>
+
+        {/* Filtre clan — les clans de la faction choisie, sinon tous, par faction. */}
+        <select value={clanFilter || ""} onChange={e => setClanFilter(e.target.value || null)} style={{ ...S.select, width: 110 }}>
+          <option value="">Clan...</option>
+          <ClanOptions faction={factionFilter === NO_FACTION_KEY ? null : factionFilter} factions={factionFilter === NO_FACTION_KEY ? [] : factions} clanTitle={getClanPresentation} />
         </select>
 
         {/* Alignement — dérivé de l'alliance, pas d'une colonne. */}

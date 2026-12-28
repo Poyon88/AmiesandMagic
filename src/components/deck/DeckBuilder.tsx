@@ -1,6 +1,6 @@
 "use client";
 
-import { getClansForFaction } from "@/lib/card-engine/clans";
+import ClanOptions from "@/components/cards/ClanOptions";
 import { factionDuDeck, plateauPermis } from "@/lib/game/board-faction";
 import { useState, useMemo, useRef, useEffect } from "react";
 import { pvDeDepart } from "@/lib/game/hero-hp";
@@ -1009,19 +1009,16 @@ export default function DeckBuilder({
               <option key={c} value={c}>{vocab.factionNameWithRaces(c)}</option>
             ))}
           </select>
-          {getClansForFaction(factionFilter).length > 0 && (
-            <select
-              value={clanFilter ?? ""}
-              onChange={(e) => setClanFilter(e.target.value || null)}
-              aria-label={t("all_clans")}
-              className="am-gild-border px-2 py-1 bg-am-bg-2 rounded-md text-xs text-am-ink-soft focus:outline-none focus:ring-2 focus:ring-am-gold/60"
-            >
-              <option value="">{t("all_clans")}</option>
-              {getClansForFaction(factionFilter).map((c) => (
-                <option key={c} value={c} title={vocab.clanPresentation(c)}>{vocab.clanName(c)}</option>
-              ))}
-            </select>
-          )}
+          <select
+            value={clanFilter ?? ""}
+            onChange={(e) => setClanFilter(e.target.value || null)}
+            aria-label={t("all_clans")}
+            className="am-gild-border px-2 py-1 bg-am-bg-2 rounded-md text-xs text-am-ink-soft focus:outline-none focus:ring-2 focus:ring-am-gold/60"
+          >
+            <option value="">{t("all_clans")}</option>
+            <ClanOptions faction={factionFilter} factions={factions}
+              clanName={vocab.clanName} factionName={vocab.factionName} clanTitle={vocab.clanPresentation} />
+          </select>
           <select
             value={filterSet}
             onChange={(e) => setFilterSet(e.target.value)}
