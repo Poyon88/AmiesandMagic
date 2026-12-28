@@ -35,7 +35,7 @@ function finDeTour(s: GameState): { s: GameState; offre: PendingTrigger | null }
 }
 
 describe("découverte un tour sur deux", () => {
-  it("identité du deck : faction puis clan majoritaires, Mercenaires exclus", () => {
+  it("identité du deck : alliance puis faction majoritaires, Mercenaires exclus", () => {
     const deck = [
       { card: commune(FACTION, 1), quantity: 10 },
       { card: commune(AUTRE, 1), quantity: 4 },
@@ -57,7 +57,7 @@ describe("découverte un tour sur deux", () => {
     expect(t3.s.players[0].deck.length, "pas de pioche").toBe(deckAvant);
   });
 
-  it("l'offre : 3 Communes distinctes, 2 du clan et 1 d'un autre clan de la faction", () => {
+  it("l'offre : 3 Communes distinctes, 2 de la faction et 1 d'une autre faction de l'alliance", () => {
     const { offre, s } = finDeTour(finDeTour(partie()).s);
     const parId = new Map((s.allianceCardPool ?? []).map(c => [c.id, c]));
     const cartes = offre!.selectionOptionIds!.map(id => parId.get(id)!);

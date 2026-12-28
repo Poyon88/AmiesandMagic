@@ -84,7 +84,7 @@ describe("Entrées malformées", () => {
       .toMatchObject([{ id: "taunt", spell: false, count: 1 }]);
   });
 
-  it("rend un classement vide sur un clan sans carte", () => {
+  it("rend un classement vide sur une faction sans carte", () => {
     expect(signatureFromCards([])).toEqual([]);
   });
 });
@@ -138,7 +138,7 @@ describe("Le déclencheur DOMINANT teinte l'icône", () => {
     keywords: [kw], keyword_instances: [{ id: kw, mode }],
   } as never);
 
-  it("retient le déclencheur le plus représenté dans le clan", () => {
+  it("retient le déclencheur le plus représenté dans la faction", () => {
     // Une capacité n'a pas de couleur en soi : un Renforcement à l'attaque
     // n'est pas un Renforcement à l'entrée. C'est l'usage de la faction qui tranche.
     const s = signatureFromCards([

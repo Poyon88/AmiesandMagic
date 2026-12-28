@@ -43,7 +43,7 @@ const STYLE_PREAMBLE =
   'Both eyes must look at the viewer in the same direction. ' +
   'A round ornate metallic frame surrounds the portrait, decorated with engraved filigree and small gemstones — ' +
   'this frame is decoration ONLY, it must not consume the central space where the character lives. ' +
-  'A decorative metallic banner curves across the bottom, centered on a circular medallion bearing the faction emblem. ' +
+  'A decorative metallic banner curves across the bottom, centered on a circular medallion bearing the alliance emblem. ' +
   `IMPORTANT BACKGROUND RULE: every single pixel OUTSIDE the round metallic frame must be ${CHROMA_KEY_DESCRIPTION}. ` +
   'The character, frame, and emblem must NOT use any neon cyan in their colors. ' +
   'Cinematic lighting on the character only, fine brushwork, ArtStation fantasy game art quality, 1:1 square composition.';
@@ -387,7 +387,7 @@ function factionStyleText(
     sg.avoid?.trim() && `avoid: ${sg.avoid.trim()}`,
   ].filter(Boolean);
   if (morceaux.length === 0) return null;
-  return `Clan art direction (${faction}, house style guide written in French — apply to costume and accents only, keep the plain background): ${morceaux.join('; ')}. `;
+  return `Faction art direction (${faction}, house style guide written in French — apply to costume and accents only, keep the plain background): ${morceaux.join('; ')}. `;
 }
 
 export function buildHeroPortraitPrompt(input: {
@@ -433,10 +433,10 @@ export function buildHeroPortraitPrompt(input: {
   const factionAccent = input.faction ? FACTION_ACCENTS[input.faction] : null;
 
   const alliancePart =
-    `Faction look: ${fd.mood}, color palette of ${fd.palette}. ` +
+    `Alliance look: ${fd.mood}, color palette of ${fd.palette}. ` +
     `Wearing ${fd.armor}. ` +
     (factionStyleText(input.faction, input.factionStyle)
-      ?? (factionAccent ? `Clan accent (${input.faction}): ${factionAccent}. ` : '')) +
+      ?? (factionAccent ? `Faction accent (${input.faction}): ${factionAccent}. ` : '')) +
     `The bottom medallion of the frame must clearly display ${fd.emblem}.`;
 
   const extraPart = input.extraContext && input.extraContext.trim()

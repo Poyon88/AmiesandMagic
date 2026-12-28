@@ -1363,8 +1363,8 @@
       "La Combe Verte": "The Green Vale",
       "La Forge Ardente": "The Blazing Forge",
       "La Guilde des Ingénieurs": "The Engineers' Guild",
-      "Clan des Mille Tunnels": "The Thousand Tunnels",
-      "Clan des Premiers Géants": "The First Giants",
+      "Les Mille Tunnels": "The Thousand Tunnels",
+      "Les Premiers Géants": "The First Giants",
       "Les Hordes des Steppes": "The Steppe Hordes",
       "L'Empire de Jade": "The Jade Empire",
       "Les Lames de l'Ombre": "The Shadow Blades",
@@ -2190,8 +2190,8 @@
       }
     },
     "factions_forms": {
-      "Clan des Mille Tunnels": "of the Thousand Tunnels",
-      "Clan des Premiers Géants": "of the First Giants",
+      "Les Mille Tunnels": "of the Thousand Tunnels",
+      "Les Premiers Géants": "of the First Giants",
       "Les Sylvains": "of the Sylvans",
       "Les Hauts-Elfes": "of the High Elves",
       "La Forêt d'Émeraude": "of the Emerald Forest",

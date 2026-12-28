@@ -26,7 +26,7 @@ const faction = () => def().factionProfiles?.[FACTION] ?? {};
 const pouvoirs = (race: string) => Object.keys(def().raceProfiles?.[race]?.likelyKeywords ?? {});
 
 describe("rattachement", () => {
-  it("le clan compte trois races, le Démon compris", () => {
+  it("la faction compte trois races, le Démon compris", () => {
     expect(getRacesForFaction(FACTION).sort()).toEqual(["Bêtes Abyssales", "Démons", "Rejetons du Néant"]);
   });
 
@@ -36,18 +36,18 @@ describe("rattachement", () => {
     expect(getFactionNamesForRace(ALLIANCE, race)).toEqual([FACTION]);
   });
 
-  it.each(RACES)("%s passe la validation serveur, et seulement dans sa faction", (race) => {
+  it.each(RACES)("%s passe la validation serveur, et seulement dans son alliance", (race) => {
     expect(validateRace(race, ALLIANCE)).toEqual({ ok: true, race });
     expect(validateRace(race, "Nains").ok).toBe(false);
   });
 
-  it("les autres clans de la faction ne bougent pas", () => {
+  it("les autres factions de l'alliance ne bougent pas", () => {
     expect(getFactionNamesForRace(ALLIANCE, "Orcs")).toEqual(["Les Cohortes Sanglantes"]);
     expect(getFactionNamesForRace(ALLIANCE, "Démons")).toEqual([FACTION]);
   });
 });
 
-describe("le clan GARDE ses stats", () => {
+describe("la faction GARDE ses stats", () => {
   it.each(RACES)("%s ne déclare AUCUN statWeights", (race) => {
     expect(def().raceProfiles?.[race]?.statWeights).toBeUndefined();
     expect(faction().statWeights).toEqual({ atk: 1.35, def: 0.80 });
@@ -65,7 +65,7 @@ describe("tables de pouvoirs", () => {
     expect(pouvoirs("Bêtes Abyssales").filter((k) => a.has(k))).toEqual([]);
   });
 
-  it.each(RACES)("%s ne double aucun pouvoir du clan, de l'ombrelle de faction, ni un pouvoir interdit", (race) => {
+  it.each(RACES)("%s ne double aucun pouvoir de la faction, de l'ombrelle d'alliance, ni un pouvoir interdit", (race) => {
     const duFaction = new Set(Object.keys(faction().likelyKeywords ?? {}));
     const f = def().likelyKeywords;
     const interdits = new Set([...def().forbiddenKeywords, ...(RACE_ABILITY_RULES[race]?.interdits ?? [])]);
@@ -76,7 +76,7 @@ describe("tables de pouvoirs", () => {
     expect(pouvoirs(race).filter((k) => !(k in KEYWORDS))).toEqual([]);
   });
 
-  it.each(RACES)("%s ne vole jamais, malgré le Vol du clan", (race) => {
+  it.each(RACES)("%s ne vole jamais, malgré le Vol de la faction", (race) => {
     expect(RACE_ABILITY_RULES[race]?.interdits).toContain("Vol");
     for (let i = 0; i < 60; i++) {
       expect(generateCardStats(ALLIANCE, "Unité", "Commune", 5, race, FACTION).keywords).not.toContain("Vol");

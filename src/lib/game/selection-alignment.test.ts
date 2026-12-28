@@ -16,8 +16,8 @@ function commonCard(id: number, alliance: string) {
   return mkCard({ id, name: `${alliance}${id}`, alliance, rarity: "Commune", mana_cost: 1 } as never);
 }
 
-describe("Sélection X — pool par ALIGNEMENT, pas par faction", () => {
-  it("source Nains (alignement 'bon') : s'étend aux autres factions bonnes, jamais aux maléfiques", () => {
+describe("Sélection X — pool par ALIGNEMENT, pas par alliance", () => {
+  it("source Nains (alignement 'bon') : s'étend aux autres alliances bonnes, jamais aux maléfiques", () => {
     const s = mkState();
     // Pool mêlant deux alliances BONNES (Elfes, Nains) et une MALÉFIQUE.
     s.allianceCardPool = [

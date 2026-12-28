@@ -13,7 +13,7 @@ function creature(name: string, alliance: string, attack = 2, health = 2, extra:
 }
 
 describe("Entrainement X — unité à l'invocation (on_play)", () => {
-  it("octroie +X/+X aux seules créatures en main de MÊME faction", () => {
+  it("octroie +X/+X aux seules créatures en main de MÊME alliance", () => {
     const s = mkState();
     // Main du joueur : 2 Elfes, 1 Orc, 1 sort Elfe.
     const elfeA = mkInstance(creature("Elfe A", "Elfes", 2, 2));
@@ -58,7 +58,7 @@ describe("Entrainement X — unité à l'invocation (on_play)", () => {
 });
 
 describe("Entrainement X — sort (spell_resolution, one-shot)", () => {
-  it("applique +X/+X aux créatures en main de la faction du SORT", () => {
+  it("applique +X/+X aux créatures en main de l'alliance du SORT", () => {
     const s = mkState();
     const elfe = mkInstance(creature("Elfe", "Elfes", 2, 2));
     const orc = mkInstance(creature("Orc", "Orcs", 2, 2));
@@ -79,7 +79,7 @@ describe("Entrainement X — sort (spell_resolution, one-shot)", () => {
 });
 
 describe("Entrainement X — déclencheur fin de tour (on_end_of_turn)", () => {
-  it("buffe la main de même faction à chaque fin de tour du contrôleur", () => {
+  it("buffe la main de même alliance à chaque fin de tour du contrôleur", () => {
     const s = mkState();
     const src = mkInstance(creature("Mentor", "Elfes", 2, 2, {
       keyword_instances: [{ id: "entrainement", mode: "end_of_turn", x: 1 }],
@@ -96,7 +96,7 @@ describe("Entrainement X — déclencheur fin de tour (on_end_of_turn)", () => {
 });
 
 describe("Entrainement X — déclencheur attaque (on_attack, nouveau câblage)", () => {
-  it("buffe la main de même faction quand la source attaque", () => {
+  it("buffe la main de même alliance quand la source attaque", () => {
     const s = mkState();
     const src = mkInstance(creature("Champion", "Elfes", 3, 3, {
       keyword_instances: [{ id: "entrainement", mode: "attack", x: 2 }],

@@ -339,8 +339,8 @@ export const ALLIANCES: Record<string, {
     factions: [
       { names: ["La Forge Ardente"], appliesTo: "Nains" },
       { names: ["La Guilde des Ingénieurs"], appliesTo: "Gnomes" },
-      { names: ["Clan des Mille Tunnels"], appliesTo: "Kobolds" },
-      { names: ["Clan des Premiers Géants"], appliesTo: "Géants" },
+      { names: ["Les Mille Tunnels"], appliesTo: "Kobolds" },
+      { names: ["Les Premiers Géants"], appliesTo: "Géants" },
       // Mammouths : SECONDE race de la faction des Géants, et non une race libre.
       // `appliesTo` ne prend qu'une race, d'où cette entrée jumelle qui répète
       // le nom de la faction — `getFactionNamesForRace` et `getAllFactionNames` dédoublonnent
@@ -351,7 +351,7 @@ export const ALLIANCES: Record<string, {
       // qu'on trouve partout dans l'alliance. Ce sont les bêtes des colosses
       // des cimes, et elles n'ont rien à faire dans une forge naine ou un
       // atelier gnome.
-      { names: ["Clan des Premiers Géants"], appliesTo: "Mammouths" },
+      { names: ["Les Premiers Géants"], appliesTo: "Mammouths" },
     ],
     freeRaces: ["Golems", "Machines"],
     statWeights: { atk: 0.85, def: 1.40 },
@@ -386,14 +386,14 @@ export const ALLIANCES: Record<string, {
     },
     factionProfiles: {
       "La Forge Ardente": { statWeights: { atk: 1.15, def: 1.05 }, likelyKeywords: { "Combustion": 0.50, "Fureur": 0.45, "Riposte X": 0.40, "Catalyse": 0.40, "Bravoure": 0.35 } },
-      "Clan des Mille Tunnels": { statWeights: { atk: 0.95, def: 0.90 }, likelyKeywords: { "Rassemblement X": 0.60, "Solidarité X": 0.55, "Instinct de meute X": 0.50, "Convocation X": 0.45, "Bravoure": 0.35, "Combustion": 0.30 } },
+      "Les Mille Tunnels": { statWeights: { atk: 0.95, def: 0.90 }, likelyKeywords: { "Rassemblement X": 0.60, "Solidarité X": 0.55, "Instinct de meute X": 0.50, "Convocation X": 0.45, "Bravoure": 0.35, "Combustion": 0.30 } },
       // SANS statWeights, et c'est délibéré : cette faction héberge DEUX races aux
       // corps opposés — les Géants qui tiennent le terrain, les Mammouths qui
       // le traversent. Une statline de faction les aurait ramenés au même gabarit,
       // et la seconde race n'aurait plus été qu'un habillage. Chacune pilote
       // donc ses propres poids ; les mots-clés de la faction, eux, s'appliquent aux
       // deux (c'est là que vit l'identité commune de la faction).
-      "Clan des Premiers Géants": { likelyKeywords: { "Provocation": 0.65, "Résistance X": 0.60, "Armure": 0.55, "Ancré": 0.45, "Indestructible": 0.40, "Terreur X": 0.35 } },
+      "Les Premiers Géants": { likelyKeywords: { "Provocation": 0.65, "Résistance X": 0.60, "Armure": 0.55, "Ancré": 0.45, "Indestructible": 0.40, "Terreur X": 0.35 } },
       "La Guilde des Ingénieurs": { statWeights: { atk: 0.80, def: 1.00 }, likelyKeywords: { "Convocation X": 0.55, "Catalyse": 0.50, "Divination": 0.45, "Tactique X": 0.40, "Inspiration X": 0.40, "Contresort X": 0.35, "Riposte X": 0.30 } },
     },
   },
@@ -430,7 +430,7 @@ export const ALLIANCES: Record<string, {
     raceProfiles: {
       // Nagas : les serpents gardiens des temples khmers, seconde race des
       // Défenseurs d'Ivoire — deuxième faction du jeu à en héberger deux, après le
-      // Clan des Premiers Géants.
+      // Les Premiers Géants.
       //
       // SANS statWeights, et c'est délibéré : la faction déclare les siens, et la
       // cascade `factionStatW ?? raceStatW` choisit un objet ENTIER. Un gabarit posé
@@ -510,7 +510,7 @@ export const ALLIANCES: Record<string, {
       // GARDE ses statWeights alors qu'il héberge trois races (Humains, Tengu,
       // Oni) — voir le profil des deux yōkai plus haut.
       "Les Lames de l'Ombre": { statWeights: { atk: 1.20, def: 0.80 }, likelyKeywords: { "Ombre": 0.60, "Invisible": 0.55, "Traque": 0.55, "Esquive": 0.50, "Double Attaque": 0.45, "Première Frappe": 0.45, "Précision": 0.40, "Remontée X": 0.35 } },
-      // GARDE ses statWeights, à l'inverse du Clan des Premiers Géants : cette faction
+      // GARDE ses statWeights, à l'inverse des Premiers Géants : cette faction
       // héberge lui aussi deux races (Humains, Nagas), mais les céder ici aurait
       // fait retomber les Humains sur l'ombrelle d'alliance — voir le profil des
       // Nagas ci-dessus, où l'arbitrage est détaillé. Les deux races partagent
@@ -870,7 +870,7 @@ export const ALLIANCES: Record<string, {
     forbiddenKeywords: ["Loyauté", "Commandement X", "Bouclier", "Bénédiction", "Bravoure"],
     description: "Insatiables et corrompus : résurrection, drain de vie et magie du cimetière.",
     // La Cour Écarlate héberge CINQ races (la faction le plus peuplé du jeu) : elle
-    // a donc cédé ses `statWeights` (cf. le Clan des Premiers Géants), et sa
+    // a donc cédé ses `statWeights` (cf. les Premiers Géants), et sa
     // table de mots-clés a été ramenée au NOYAU commun aux cinq — le sang. Tout
     // ce qui n'appartenait qu'aux Vampires (Double Attaque, Régénération, Terreur,
     // Vol) est redescendu sur leur profil de race, à l'identique : sans quoi le
@@ -1226,15 +1226,12 @@ export function getRarityLabel(
   return t?.(`vocab.rarities.${rarity}`) ?? RARITY_MAP[rarity]?.label ?? rarity;
 }
 
-/** Noms AFFICHÉS qui diffèrent de l'id stocké. Depuis le 2026-12-28 ce niveau
- *  s'affiche « alliance » (et « faction » désignera un niveau en dessous) : un nom
- *  commençant par « Faction » y serait trompeur. L'id en base et dans le code
- *  reste l'ancien ; seul l'affichage change. Source du repli FR ci-dessous et
- *  de `vocab.factions.*` (scripts/generate-vocab-fr.mjs). */
-export const FACTION_DISPLAY_FR: Record<string, string> = {
-  "Clan des Mille Tunnels": "Les Mille Tunnels",
-  "Clan des Premiers Géants": "Les Premiers Géants",
-};
+/** Noms de faction AFFICHÉS qui diffèrent de l'id stocké. Vide aujourd'hui : les
+ *  deux exceptions d'origine (« Clan des… ») ont vu leur id renommé en base fin
+ *  2026-12. Le mécanisme reste, pour rebaptiser une faction à l'écran sans
+ *  migration. Source du repli FR de `getFactionName` et de `vocab.factions.*`
+ *  (scripts/generate-vocab-fr.mjs). */
+export const FACTION_DISPLAY_FR: Record<string, string> = {};
 
 // Nom de faction localisé. Les ids de faction restent les chaînes FR (ex. "Montagnes"),
 // stables en DB ; seul l'affichage est traduit.

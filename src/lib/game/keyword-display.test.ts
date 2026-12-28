@@ -31,13 +31,13 @@ describe("describeKeyword — valeurs concrètes", () => {
   });
 
 
-  it("nomme le clan avec son article contracté", () => {
+  it("nomme la faction avec son article contracté", () => {
     const d = describeKeyword("appel_de_la_faction", { card: card({ faction: "L'Empire de Jade" }), x: 3 });
     expect(d).toContain("de l'Empire de Jade");
     expect(d).toContain("≤ 3");
   });
 
-  it("nomme la faction", () => {
+  it("nomme l'alliance", () => {
     expect(describeKeyword("commandement", { card: card({ alliance: "Humains" }) }))
       .toBe("+1/+1 à vos alliés des Royaumes Libres.");
   });

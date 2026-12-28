@@ -4,7 +4,7 @@ import { FORGE_TO_GAME_KEYWORD } from "@/lib/card-forge/keyword-instances";
 
 // Renommage d'affichage du 2026-12-28 : « faction » → « faction ». Le texte déjà
 // stocké en base (« [Appel de la faction 5] ») n'est pas réécrit : il doit rester lu.
-describe("anciens libellés « … du clan »", () => {
+describe("anciens libellés « … de la faction »", () => {
   it("le texte stocké avant le renommage donne toujours son X", () => {
     expect(parseXValuesFromEffectText("[Appel du clan 5]").appel_de_la_faction).toBe(5);
     expect(parseXValuesFromEffectText("[Discipline +X/+Y 1, Appel du clan 2]").appel_de_la_faction).toBe(2);

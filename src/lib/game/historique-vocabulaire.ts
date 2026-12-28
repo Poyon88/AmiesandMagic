@@ -30,10 +30,14 @@ const RE_MILIEU = new RegExp(MILIEU, "i");
 const RE_MILIEU_G = new RegExp(MILIEU, "gi");
 const RE_HAUT_G = new RegExp(HAUT, "gi");
 
-/** Identifiants de capacité renommés au temps B (clés ET valeurs). */
+/** Valeurs renommées (clés ET valeurs) : les deux identifiants de capacité du
+ *  temps B, et les deux factions dont le nom commençait par l'ancien mot. */
+const ANCIEN_NOM = MILIEU[0].toUpperCase() + MILIEU.slice(1) + " des ";
 const IDS: Record<string, string> = {
   ["appel_du_" + MILIEU]: "appel_de_la_faction",
   ["fierte_du_" + MILIEU]: "fierte_de_la_faction",
+  [ANCIEN_NOM + "Mille Tunnels"]: "Les Mille Tunnels",
+  [ANCIEN_NOM + "Premiers Géants"]: "Les Premiers Géants",
 };
 
 function casse(modele: string, mot: string): string {

@@ -87,8 +87,8 @@
     },
     "45": {
       "name": "Amaya",
-      "power_name": "Clan Call",
-      "power_description": "Summon a 1/1 Inca ally"
+      "power_name": "Sun's Reinforcement",
+      "power_description": "Creates the configured token."
     },
     "46": {
       "name": "Ragnar Moonhowler",
@@ -324,8 +324,8 @@
     },
     "45": {
       "name": "Amaya",
-      "power_name": "Llamada del Clan",
-      "power_description": "Invoca una aliada Inca 1/1"
+      "power_name": "Refuerzo solar",
+      "power_description": "Crea el token configurado."
     },
     "46": {
       "name": "Ragnar Aullaluna",
@@ -561,8 +561,8 @@
     },
     "45": {
       "name": "Amaya",
-      "power_name": "Ruf des Clans",
-      "power_description": "Beschwöre eine verbündete Inka 1/1"
+      "power_name": "Verstärkung der Sonne",
+      "power_description": "Erschafft das konfigurierte Token."
     },
     "46": {
       "name": "Ragnar Mondheulер",
@@ -798,8 +798,8 @@
     },
     "45": {
       "name": "Amaya",
-      "power_name": "Richiamo del Clan",
-      "power_description": "Evoca un'alleata Inca 1/1"
+      "power_name": "Rinforzo del sole",
+      "power_description": "Crea il token configurato."
     },
     "46": {
       "name": "Ragnar Urla-Luna",
@@ -1035,8 +1035,8 @@
     },
     "45": {
       "name": "Amaya",
-      "power_name": "Chamado do Clã",
-      "power_description": "Invoca uma aliada Inca 1/1"
+      "power_name": "Reforço do Sol",
+      "power_description": "Cria o token configurado."
     },
     "46": {
       "name": "Ragnar Uiva-Lua",
@@ -1272,8 +1272,8 @@
     },
     "45": {
       "name": "アマヤ",
-      "power_name": "氏族の呼び声",
-      "power_description": "インカの味方ユニット1/1を召喚する"
+      "power_name": "陽光の援軍",
+      "power_description": "設定されたトークンを生成する。"
     },
     "46": {
       "name": "ラグナル・月吠え",
@@ -1509,8 +1509,8 @@
     },
     "45": {
       "name": "天彩",
-      "power_name": "氏族召唤",
-      "power_description": "召唤一个印加族友方单位 1/1"
+      "power_name": "烈阳援军",
+      "power_description": "创造已配置的衍生物。"
     },
     "46": {
       "name": "拉格纳·嚎月者",
@@ -1746,8 +1746,8 @@
     },
     "45": {
       "name": "Амайя",
-      "power_name": "Зов клана",
-      "power_description": "Призывает союзника-инка 1/1"
+      "power_name": "Подкрепление солнца",
+      "power_description": "Создаёт настроенный токен."
     },
     "46": {
       "name": "Рагнар Лунный Вой",
@@ -1983,8 +1983,8 @@
     },
     "45": {
       "name": "أمايا",
-      "power_name": "نداء العشيرة",
-      "power_description": "يستدعي حليفًا من الإنكا 1/1"
+      "power_name": "مَدَد الشمس",
+      "power_description": "ينشئ الرمز المُهيّأ."
     },
     "46": {
       "name": "راغنار عاوي القمر",
@@ -2220,8 +2220,8 @@
     },
     "45": {
       "name": "아마야",
-      "power_name": "부족의 부름",
-      "power_description": "1/1 잉카 아군을 소환합니다"
+      "power_name": "태양의 원군",
+      "power_description": "설정된 토큰을 생성합니다."
     },
     "46": {
       "name": "라그나르 달울음",
@@ -2457,8 +2457,8 @@
     },
     "45": {
       "name": "阿馬雅",
-      "power_name": "氏族召喚",
-      "power_description": "召喚一個 1/1 的印加盟友"
+      "power_name": "旭日援軍",
+      "power_description": "創造已設定的衍生物。"
     },
     "46": {
       "name": "拉格納·嚎月",
@@ -2694,8 +2694,8 @@
     },
     "45": {
       "name": "Amaya",
-      "power_name": "Klan Çağrısı",
-      "power_description": "1/1 değerinde bir Inka müttefiki çağırır"
+      "power_name": "Güneşin Takviyesi",
+      "power_description": "Yapılandırılmış jetonu oluşturur."
     },
     "46": {
       "name": "Ragnar Ay-Uluyan",
@@ -2931,8 +2931,8 @@
     },
     "45": {
       "name": "Amaya",
-      "power_name": "Zew klanu",
-      "power_description": "Przywołuje sojusznika Inka 1/1"
+      "power_name": "Wsparcie słońca",
+      "power_description": "Tworzy skonfigurowany token."
     },
     "46": {
       "name": "Ragnar Wyjący do Księżyca",

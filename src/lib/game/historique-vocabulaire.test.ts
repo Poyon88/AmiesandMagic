@@ -25,6 +25,11 @@ describe("historique d'avant les renommages", () => {
     });
   });
 
+  it("les deux factions au nom d'époque prennent leur nom actuel", () => {
+    const ancien = { card: { alliance: "Nains", [MILIEU]: `${MILIEU[0].toUpperCase()}${MILIEU.slice(1)} des Mille Tunnels` } };
+    expect(lireHistorique(ancien)).toEqual({ card: { alliance: "Nains", faction: "Les Mille Tunnels" } });
+  });
+
   it("depuis B : rien ne bouge, et l'objet n'est pas copié", () => {
     const recent = { card: { alliance: "Humains", faction: "Le Royaume du Nord" }, seq: 3 };
     expect(lireHistorique(recent)).toBe(recent);

@@ -1363,8 +1363,8 @@
       "La Combe Verte": "La Combe Verte",
       "La Forge Ardente": "La Forge Ardente",
       "La Guilde des Ingénieurs": "La Guilde des Ingénieurs",
-      "Clan des Mille Tunnels": "Les Mille Tunnels",
-      "Clan des Premiers Géants": "Les Premiers Géants",
+      "Les Mille Tunnels": "Les Mille Tunnels",
+      "Les Premiers Géants": "Les Premiers Géants",
       "Les Hordes des Steppes": "Les Hordes des Steppes",
       "L'Empire de Jade": "L'Empire de Jade",
       "Les Lames de l'Ombre": "Les Lames de l'Ombre",
@@ -2190,8 +2190,8 @@
       }
     },
     "factions_forms": {
-      "Clan des Mille Tunnels": "des Mille Tunnels",
-      "Clan des Premiers Géants": "des Premiers Géants",
+      "Les Mille Tunnels": "des Mille Tunnels",
+      "Les Premiers Géants": "des Premiers Géants",
       "Les Sylvains": "des Sylvains",
       "Les Hauts-Elfes": "des Hauts-Elfes",
       "La Forêt d'Émeraude": "de la Forêt d'Émeraude",

@@ -91,7 +91,7 @@ describe("le compteur de déclenchements", () => {
     expect(compteur(applyAction(s, play(s, figurante())))).toBe(0);
   });
 
-  it("toutes porteuses confondues, clans et sans clan compris", () => {
+  it("toutes porteuses confondues, factions et sans faction compris", () => {
     let s = mkState();
     s = applyAction(s, play(s, porteuse({ name: "Errante", faction: null })));
     s = applyAction(s, play(s, porteuse({ name: "Étrangère", faction: AUTRE_FACTION })));
@@ -314,7 +314,7 @@ describe("la description affichée", () => {
     expect(d).toBe(describeKeyword("esprit_de_corps", { card: carte }));
   });
 
-  it("sans clan, la description reste lisible", () => {
+  it("sans faction, la description reste lisible", () => {
     const d = describeKeyword("esprit_de_corps", { card: { faction: undefined }, espritCount: 3 })!;
     expect(d).toContain("3 fois");
     expect(d).not.toContain("{");

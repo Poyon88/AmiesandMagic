@@ -45,7 +45,7 @@ function etat(pool: Card[], identites: Array<{ alliance: string; faction: string
 }
 
 describe("découverte variante 2 — composition de l'offre", () => {
-  it("clan à C, autre clan de la faction à C, autre faction à C+1 — dans cet ordre", () => {
+  it("faction à C, autre faction de l'alliance à C, autre alliance à C+1 — dans cet ordre", () => {
     for (let g = 0; g < 60; g++) {
       const s = etat(POOL_BON, [{ alliance: "Elfes", faction: "Sylve" }, { alliance: "Elfes", faction: "Lune" }], 4 + 2 * (g % 5), g * 7919);
       const p = s.players[0];
@@ -69,7 +69,7 @@ describe("découverte variante 2 — composition de l'offre", () => {
     }
   });
 
-  it("deck neutre : seulement d'AUTRES factions neutres", () => {
+  it("deck neutre : seulement d'AUTRES alliances neutres", () => {
     const pool = vivier([
       ["Humains", "Aube"], ["Humains", "Nord"],
       ["EmpireDuMilieu", "Jade"], ["Élémentaires", "Flamme"],
@@ -96,7 +96,7 @@ describe("découverte variante 2 — composition de l'offre", () => {
     expect(meme / N).toBeLessThan(0.6);
   });
 
-  it("faction à un seul clan : 2 cartes du clan à C, puis l'autre faction à C+1", () => {
+  it("alliance à une seule faction : 2 cartes de la faction à C, puis l'autre alliance à C+1", () => {
     const pool = vivier([["Nains", "Forge"], ["Elfes", "Sylve"], ["Humains", "Aube"]]);
     const s = etat(pool, [{ alliance: "Nains", faction: "Forge" }]);
     const c = coutDeDecouverte(s, s.players[0])!;
@@ -126,7 +126,7 @@ describe("découverte variante 2 — coût et compatibilité", () => {
     }
   });
 
-  it("variante 1 inchangée : sans `decouverteVariante`, aucune carte d'une autre faction", () => {
+  it("variante 1 inchangée : sans `decouverteVariante`, aucune carte d'une autre alliance", () => {
     for (let g = 0; g < 50; g++) {
       const s = etat(POOL_BON, [{ alliance: "Elfes", faction: "Sylve" }], 4, g * 13, false);
       const offre = offreDecouverte(s, s.players[0]);

@@ -39,11 +39,11 @@ describe("rattachement des trois races", () => {
     }
   });
 
-  it("le clan compte désormais cinq races, Spectres et Banshees en tête", () => {
+  it("la faction compte désormais cinq races, Spectres et Banshees en tête", () => {
     expect(getRacesForFaction("Le Voile Hurlant")).toEqual([...TOUTES]);
   });
 
-  it("n'ouvre aucun clan supplémentaire à la faction", () => {
+  it("n'ouvre aucune faction supplémentaire à l'alliance", () => {
     expect(getAllFactionNames("Morts-Vivants")).toEqual([
       "Les Rangs Silencieux",
       "Le Voile Hurlant",
@@ -52,7 +52,7 @@ describe("rattachement des trois races", () => {
     ]);
   });
 
-  it("passe la validation serveur, et seulement dans sa faction", () => {
+  it("passe la validation serveur, et seulement dans son alliance", () => {
     for (const r of NOUVELLES) {
       expect(validateRace(r, "Morts-Vivants"), r).toEqual({ ok: true, race: r });
       expect(validateRace(r, "Elfes").ok, r).toBe(false);
@@ -67,8 +67,8 @@ describe("rattachement des trois races", () => {
   });
 });
 
-describe("le clan CÈDE ses stats — le Dullahan en est la raison", () => {
-  it("le clan ne déclare plus AUCUN statWeights", () => {
+describe("la faction CÈDE ses stats — le Dullahan en est la raison", () => {
+  it("la faction ne déclare plus AUCUN statWeights", () => {
     expect(faction().statWeights).toBeUndefined();
   });
 
@@ -85,7 +85,7 @@ describe("le clan CÈDE ses stats — le Dullahan en est la raison", () => {
     }
   });
 
-  it("le Dullahan est le seul corps SOLIDE d'un clan d'intangibles", () => {
+  it("le Dullahan est le seul corps SOLIDE d'une faction d'intangibles", () => {
     // C'est toute la justification du don : 1.05/0.75 aurait fait du cavalier
     // décapiteur un feu follet.
     const d = prof("Dullahans").statWeights!;
@@ -141,8 +141,8 @@ describe("le clan CÈDE ses stats — le Dullahan en est la raison", () => {
   });
 });
 
-describe("dégraissage PARTIEL de la table de clan", () => {
-  it("le clan garde les quatre traits du présage de mort", () => {
+describe("dégraissage PARTIEL de la table de faction", () => {
+  it("la faction garde les quatre traits du présage de mort", () => {
     // Terreur, Maléfice, Malédiction et Paralysie valent pour les cinq races —
     // le Dullahan les porte autant que la Banshee. Les descendre aurait forcé à
     // les recopier cinq fois.
@@ -166,7 +166,7 @@ describe("dégraissage PARTIEL de la table de clan", () => {
     expect(kws).toContain("Touché mortel");
   });
 
-  it("Paralysie reste au CLAN, donc hors des profils de ses races", () => {
+  it("Paralysie reste à la faction, donc hors des profils de ses races", () => {
     // Un test des Ghoules la réserve à la goule parmi les profils de RACE — la
     // garder au niveau de la faction préserve cet invariant sans rien retirer aux
     // spectres, qui l'avaient déjà. La Ghoule, elle, la garde bien : c'est
@@ -186,14 +186,14 @@ describe("tables de pouvoirs des trois nouvelles", () => {
     expect(Object.keys(prof("Sluaghs").likelyKeywords ?? {})).toContain("Vol");
   });
 
-  it("aucune ne double un pouvoir du clan", () => {
+  it("aucune ne double un pouvoir de la faction", () => {
     const duFaction = new Set(Object.keys(faction().likelyKeywords ?? {}));
     for (const r of TOUTES) {
       expect(Object.keys(prof(r).likelyKeywords ?? {}).filter((k) => duFaction.has(k)), r).toEqual([]);
     }
   });
 
-  it("dépasse l'ombrelle de faction partout où elle la recoupe", () => {
+  it("dépasse l'ombrelle d'alliance partout où elle la recoupe", () => {
     // C'est ce qui monte le Vol du sluagh à 0.80 (ombrelle 0.15), son Rappel à
     // 0.60 (0.55) et sa Convocation X à 0.55 (0.40).
     const alliance = def().likelyKeywords;
@@ -204,7 +204,7 @@ describe("tables de pouvoirs des trois nouvelles", () => {
     }
   });
 
-  it("aucune ne sollicite un pouvoir interdit de la faction", () => {
+  it("aucune ne sollicite un pouvoir interdit de l'alliance", () => {
     const interdits = new Set(def().forbiddenKeywords);
     for (const r of TOUTES) {
       expect(Object.keys(prof(r).likelyKeywords ?? {}).filter((k) => interdits.has(k)), r).toEqual([]);

@@ -45,7 +45,7 @@ describe("catalogues traduits — marqueurs", () => {
 });
 
 describe("catalogues traduits — formes fléchies", () => {
-  it.each(LOCALES)("%s couvre toutes les races, clans et factions", (loc) => {
+  it.each(LOCALES)("%s couvre toutes les races, factions et alliances", (loc) => {
     const cat = load(loc);
     const gaps: string[] = [];
     for (const r of Object.keys(fr.vocab.races_forms)) {

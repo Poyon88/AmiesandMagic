@@ -6,11 +6,11 @@ import { ALLIANCES } from "@/lib/card-engine/constants";
 import { NEUTRAL_ALLIANCE } from "@/lib/game/collection";
 
 describe("STARTER_ALLIANCE_IDS", () => {
-  it("exclut la faction neutre : elle est déjà offerte à tout le monde", () => {
+  it("exclut l'alliance neutre : elle est déjà offerte à tout le monde", () => {
     expect(STARTER_ALLIANCE_IDS).not.toContain(NEUTRAL_ALLIANCE);
   });
 
-  it("propose toutes les AUTRES factions du registre", () => {
+  it("propose toutes les AUTRES alliances du registre", () => {
     // Ni Mercenaires ni Universel : aucune des deux n'est une alliance de deck.
     const attendu = Object.keys(ALLIANCES).filter((id) => id !== NEUTRAL_ALLIANCE && id !== "Universel");
     expect(STARTER_ALLIANCE_IDS).not.toContain("Universel");
@@ -23,11 +23,11 @@ describe("STARTER_ALLIANCE_IDS", () => {
 });
 
 describe("isValidStarterAlliance", () => {
-  it("accepte une faction proposée", () => {
+  it("accepte une alliance proposée", () => {
     expect(isValidStarterAlliance(STARTER_ALLIANCE_IDS[0])).toBe(true);
   });
 
-  it("refuse la faction neutre, l'inconnu et le non-texte", () => {
+  it("refuse l'alliance neutre, l'inconnu et le non-texte", () => {
     for (const ko of [NEUTRAL_ALLIANCE, "Atlantes", "", null, undefined, 42, {}]) {
       expect(isValidStarterAlliance(ko)).toBe(false);
     }

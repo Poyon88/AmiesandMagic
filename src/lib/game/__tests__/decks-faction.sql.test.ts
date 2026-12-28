@@ -51,42 +51,42 @@ const verrou = () => db.exec(readFileSync(join(process.cwd(), "supabase-migratio
 describe("création d'un deck", () => {
   beforeEach(verrou);
 
-  it("accepte plateau et dos du clan du héros, ou sans clan", async () => {
+  it("accepte plateau et dos de la faction du héros, ou sans faction", async () => {
     await expect(creer(1, 10, 10)).resolves.toEqual(expect.any(Number));
     await expect(creer(1, 12, 12)).resolves.toEqual(expect.any(Number));
     await expect(creer(1, null, null)).resolves.toEqual(expect.any(Number));
   });
 
-  it("refuse un plateau d'un autre clan", async () => {
+  it("refuse un plateau d'une autre faction", async () => {
     await expect(creer(1, 11, 12)).rejects.toThrow(/board is reserved to another clan/);
   });
 
-  it("refuse un dos d'un autre clan", async () => {
+  it("refuse un dos d'une autre faction", async () => {
     await expect(creer(1, 12, 11)).rejects.toThrow(/card back is reserved to another clan/);
   });
 
-  it("héros sans clan, ou pas de héros : la base laisse passer (clan des cartes, côté interface)", async () => {
+  it("héros sans faction, ou pas de héros : la base laisse passer (faction des cartes, côté interface)", async () => {
     await expect(creer(3, 11, 11)).resolves.toEqual(expect.any(Number));
     await expect(creer(null, 11, 11)).resolves.toEqual(expect.any(Number));
   });
 });
 
 describe("modification d'un deck", () => {
-  it("refuse de passer à un plateau ou un dos d'un autre clan", async () => {
+  it("refuse de passer à un plateau ou un dos d'une autre faction", async () => {
     await verrou();
     const id = await creer(1, 10, 10);
     await expect(sql(`UPDATE decks SET board_id = 11 WHERE id = ${id}`)).rejects.toThrow(/board is reserved/);
     await expect(sql(`UPDATE decks SET card_back_id = 11 WHERE id = ${id}`)).rejects.toThrow(/card back is reserved/);
   });
 
-  it("changer de héros pour un autre clan exige de changer plateau et dos", async () => {
+  it("changer de héros pour une autre faction exige de changer plateau et dos", async () => {
     await verrou();
     const id = await creer(1, 10, 10);
     await expect(sql(`UPDATE decks SET hero_id = 2 WHERE id = ${id}`)).rejects.toThrow(/board is reserved/);
     await sql(`UPDATE decks SET hero_id = 2, board_id = NULL, card_back_id = 11 WHERE id = ${id}`);
   });
 
-  it("donner un héros de clan à un deck qui n'en avait pas contrôle l'existant", async () => {
+  it("donner un héros de faction à un deck qui n'en avait pas contrôle l'existant", async () => {
     await verrou();
     const id = await creer(null, 11, 12);
     await expect(sql(`UPDATE decks SET hero_id = 1 WHERE id = ${id}`)).rejects.toThrow(/board is reserved/);

@@ -36,20 +36,20 @@ describe("rattachement", () => {
     expect(getFactionNamesForRace("Humains", RACE)).toEqual([FACTION]);
   });
 
-  it("porte le clan à quatre races ; Humains, Griffons et Faucons gardent leurs quatre clans", () => {
+  it("porte la faction à quatre races ; Humains, Griffons et Faucons gardent leurs quatre factions", () => {
     expect(getRacesForFaction(FACTION).sort()).toEqual(["Faucons", "Griffons", "Humains", "Yétis"]);
     for (const r of ["Humains", "Griffons", "Faucons"]) {
       expect(getFactionNamesForRace("Humains", r)).toEqual(getAllFactionNames("Humains"));
     }
   });
 
-  it("passe la validation serveur, et seulement dans sa faction", () => {
+  it("passe la validation serveur, et seulement dans son alliance", () => {
     expect(validateRace(RACE, "Humains")).toEqual({ ok: true, race: RACE });
     expect(validateRace(RACE, "Nains").ok).toBe(false);
   });
 });
 
-describe("le clan GARDE ses stats", () => {
+describe("la faction GARDE ses stats", () => {
   it("la race ne déclare AUCUN statWeights (il serait mort-né)", () => {
     expect(profil().statWeights).toBeUndefined();
     expect(faction().statWeights).toEqual({ atk: 1.15, def: 0.90 });
@@ -61,12 +61,12 @@ describe("table de pouvoirs", () => {
     expect(pouvoirs()).toEqual(expect.arrayContaining(["Paralysie", "Terreur X", "Piétinement"]));
   });
 
-  it("ne double AUCUN pouvoir du clan (le poids de clan gagnerait, ligne morte)", () => {
+  it("ne double AUCUN pouvoir de la faction (le poids de faction gagnerait, ligne morte)", () => {
     const duFaction = new Set(Object.keys(faction().likelyKeywords ?? {}));
     expect(pouvoirs().filter((k) => duFaction.has(k))).toEqual([]);
   });
 
-  it("ne recoupe pas l'ombrelle de faction, ni ses pouvoirs interdits", () => {
+  it("ne recoupe pas l'ombrelle d'alliance, ni ses pouvoirs interdits", () => {
     const f = def().likelyKeywords;
     expect(pouvoirs().filter((k) => f[k] !== undefined)).toEqual([]);
     const interdits = new Set(def().forbiddenKeywords);

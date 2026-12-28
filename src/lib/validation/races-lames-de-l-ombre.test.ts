@@ -40,11 +40,11 @@ describe("rattachement", () => {
     expect(getFactionNamesForRace("EmpireDuMilieu", race)).toEqual([FACTION]);
   });
 
-  it("porte le clan à trois races", () => {
+  it("porte la faction à trois races", () => {
     expect(getRacesForFaction(FACTION).sort()).toEqual(["Humains", "Oni", "Tengu"]);
   });
 
-  it("ne touche à rien d'autre dans la faction", () => {
+  it("ne touche à rien d'autre dans l'alliance", () => {
     expect(getFactionNamesForRace("EmpireDuMilieu", "Humains")).toEqual([
       "Les Hordes des Steppes", "L'Empire de Jade", FACTION, "Les Défenseurs d'Ivoire",
     ]);
@@ -52,13 +52,13 @@ describe("rattachement", () => {
     expect((def().factions ?? []).some((g) => g.appliesTo === "all")).toBe(false);
   });
 
-  it.each(YOKAI)("%s passe la validation serveur, et seulement dans sa faction", (race) => {
+  it.each(YOKAI)("%s passe la validation serveur, et seulement dans son alliance", (race) => {
     expect(validateRace(race, "EmpireDuMilieu")).toEqual({ ok: true, race });
     expect(validateRace(race, "Elfes").ok).toBe(false);
   });
 });
 
-describe("le clan GARDE ses stats — les yōkai n'en déclarent aucune", () => {
+describe("la faction GARDE ses stats — les yōkai n'en déclarent aucune", () => {
   it.each(YOKAI)("%s ne déclare AUCUN statWeights", (race) => {
     // La cascade est `factionStatW ?? raceStatW` : un choix d'OBJET ENTIER. La faction
     // déclarant les siens, tout gabarit posé ici serait mort-né sans le moindre
@@ -66,7 +66,7 @@ describe("le clan GARDE ses stats — les yōkai n'en déclarent aucune", () => 
     expect(profil(race).statWeights).toBeUndefined();
   });
 
-  it("le clan, lui, garde bien les siens", () => {
+  it("la faction, elle, garde bien les siens", () => {
     // Les céder aurait renvoyé les ninjas humains à l'ombrelle d'alliance
     // (0.95/1.10) : ils auraient cessé d'être des lames.
     expect(faction().statWeights).toEqual({ atk: 1.20, def: 0.80 });
@@ -94,7 +94,7 @@ describe("tables de pouvoirs — c'est elles qui distinguent les deux yōkai", (
     expect(pouvoirs("Tengu").filter((k) => oni.has(k))).toEqual([]);
   });
 
-  it.each(YOKAI)("%s ne double AUCUN pouvoir du clan", (race) => {
+  it.each(YOKAI)("%s ne double AUCUN pouvoir de la faction", (race) => {
     // Le poids de faction gagne pouvoir par pouvoir : un doublon serait une ligne
     // morte. Esquive et Première Frappe, évidentes pour un tengu, lui viennent
     // donc de la faction.
@@ -103,7 +103,7 @@ describe("tables de pouvoirs — c'est elles qui distinguent les deux yōkai", (
     expect(pouvoirs(race).filter((k) => duFaction.has(k))).toEqual([]);
   });
 
-  it.each(YOKAI)("%s dépasse l'ombrelle de faction là où il la recoupe", (race) => {
+  it.each(YOKAI)("%s dépasse l'ombrelle d'alliance là où il la recoupe", (race) => {
     // Un poids égal ou inférieur à celui de l'alliance n'ajouterait rien.
     const alliance = def().likelyKeywords;
     for (const [kw, poids] of Object.entries(profil(race).likelyKeywords ?? {})) {
@@ -116,7 +116,7 @@ describe("tables de pouvoirs — c'est elles qui distinguent les deux yōkai", (
     expect(profil("Tengu").likelyKeywords?.["Tactique X"]).toBe(0.55);
   });
 
-  it.each(YOKAI)("%s ne sollicite aucun pouvoir interdit de la faction", (race) => {
+  it.each(YOKAI)("%s ne sollicite aucun pouvoir interdit de l'alliance", (race) => {
     const interdits = new Set(def().forbiddenKeywords);
     expect(pouvoirs(race).filter((k) => interdits.has(k))).toEqual([]);
   });
@@ -135,7 +135,7 @@ describe("génération et formes", () => {
     expect((c.attack ?? 0) + (c.defense ?? 0)).toBeGreaterThan(0);
   });
 
-  it("les trois races partagent le corps offensif du clan", () => {
+  it("les trois races partagent le corps offensif de la faction", () => {
     // À 10 manas et sur 200 tirages : sur un petit total, l'écrêtage du
     // générateur comprime l'écart sous le bruit (cf. races-rangs-silencieux).
     const moy = (race: string, champ: "attack" | "defense") => {

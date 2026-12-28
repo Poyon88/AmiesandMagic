@@ -24,7 +24,7 @@ describe("filtre de pool", () => {
     expect(txt).not.toContain("de l'alliance Elfes");
   });
 
-  it("laisse race et faction intacts en français", () => {
+  it("laisse race et alliance intacts en français", () => {
     // Leur id EST leur libellé FR : le passage par les helpers ne change rien
     // ici, il ouvre seulement la localisation des autres langues.
     const txt = describeComposedCap(cap({

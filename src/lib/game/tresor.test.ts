@@ -45,7 +45,7 @@ describe("vivier de Trésor", () => {
     expect(selectionCardsForKeyword("tresor", etat(), 7, src)).toEqual([]);
   });
 
-  it("alignement : un objet d'une faction hors alignement n'est jamais offert", () => {
+  it("alignement : un objet d'une alliance hors alignement n'est jamais offert", () => {
     const s = etat();
     s.allianceCardPool!.push(mkCard({ id: 999, name: "Relique maudite", card_type: "item", mana_cost: 2, alliance: "Morts-Vivants", rarity: "Commune", attack: null, health: null }));
     for (let i = 0; i < 20; i++) {
@@ -69,7 +69,7 @@ describe("alignement de Trésor : celui de l'OBJET, plus les neutres", () => {
   }
   const noms = (cs: Card[]) => cs.map((c) => c.name).sort();
 
-  it("source maléfique : objets maléfiques + neutres, même d'une faction bonne ; jamais un objet bon", () => {
+  it("source maléfique : objets maléfiques + neutres, même d'une alliance bonne ; jamais un objet bon", () => {
     const offre = selectionCardsForKeyword("tresor", etatAligne(), 2, { alliance: "Morts-Vivants" } as Card);
     expect(noms(offre)).toEqual(["Cape neutre", "Dague impie"]);
   });

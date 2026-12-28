@@ -42,7 +42,7 @@ describe("filtre par capacité", () => {
 });
 
 describe("les autres filtres passent par des paramètres liés", () => {
-  it("clan et numéro d'exemplaire ne sont jamais interpolés dans une requête", () => {
+  it("faction et numéro d'exemplaire ne sont jamais interpolés dans une requête", () => {
     // `.eq()` lie la valeur ; seule la branche `.or()` de la capacité
     // construit du texte de requête. Si un futur filtre se met à interpoler,
     // ce test tombe et rappelle qu'il faut une liste blanche.

@@ -3,7 +3,7 @@
 //   • C identique pour les deux joueurs à la même découverte, tiré au hasard
 //     dans la table du rang (tous les coûts 1-10 possibles, milieu dominant,
 //     coûts bas favorisés en début de partie) ;
-//   • REPLI des factions incomplets : le coût valide le plus proche, commun aux
+//   • REPLI des factions incomplètes : le coût valide le plus proche, commun aux
 //     deux joueurs si possible.
 import { describe, expect, it } from "vitest";
 import { coutDeDecouverte, offreDecouverte } from "./engine";
@@ -93,7 +93,7 @@ describe("même coût pour les deux joueurs", () => {
 });
 
 describe("l'offre", () => {
-  it("2 cartes du clan à C, 1 de l'autre clan à C+1", () => {
+  it("2 cartes de la faction à C, 1 de l'autre faction à C+1", () => {
     for (let g = 1; g <= 40; g++) {
       const s = etat(3, g * 31337);
       const c = coutDeDecouverte(s, s.players[0])!;
@@ -106,13 +106,13 @@ describe("l'offre", () => {
     }
   });
 
-  it("à C = 10, la carte de l'autre clan coûte 10 aussi", () => {
+  it("à C = 10, la carte de l'autre faction coûte 10 aussi", () => {
     expect(coutAutreFaction(10)).toBe(10);
     expect(coutAutreFaction(9)).toBe(10);
   });
 });
 
-describe("repli des clans incomplets", () => {
+describe("repli des factions incomplètes", () => {
   it("le coût valide le plus proche, le moins cher d'abord à égalité", () => {
     expect(coutValideLePlusProche(5, c => c !== 5)).toBe(4);
     expect(coutValideLePlusProche(5, c => c >= 7)).toBe(7);
@@ -120,7 +120,7 @@ describe("repli des clans incomplets", () => {
     expect(coutValideLePlusProche(5, () => false)).toBeNull();
   });
 
-  it("un coût absent du clan est reporté — et l'adversaire suit, pour rester symétrique", () => {
+  it("un coût absent de la faction est reporté — et l'adversaire suit, pour rester symétrique", () => {
     // Trouve une graine qui tire C = 7 à la 1ʳᵉ découverte, puis retire les
     // coûts 7 de la faction Aube : les DEUX joueurs doivent passer au même coût.
     const g = Array.from({ length: 5000 }, (_, i) => i).find(i => tirerCoutDecouverte(1, i) === 7)!;

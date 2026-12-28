@@ -55,7 +55,7 @@ describe("Quand on ne dit rien", () => {
     expect(statProfileFromCards([creature(2, 2), creature(3, 1), creature(1, 1)])).not.toBeNull();
   });
 
-  it("un clan sans créature ne rend rien", () => {
+  it("une faction sans créature ne rend rien", () => {
     expect(statProfileFromCards([sortDe(), sortDe(), sortDe(), sortDe()])).toBeNull();
   });
 

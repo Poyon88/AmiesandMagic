@@ -270,7 +270,7 @@ export const NAME_FORMS = {
 } as const;
 
 export const FLAVOR_FORMS = [
-  "réplique du personnage", "parole d'un témoin", "parole d'un ennemi", "proverbe du clan",
+  "réplique du personnage", "parole d'un témoin", "parole d'un ennemi", "proverbe de la faction",
   "extrait de chronique", "inscription gravée", "vers d'un chant", "ordre crié", "dernières paroles",
 ] as const;
 

@@ -27,7 +27,7 @@ async function enrichWithLLM(basePrompt: string, extraContext: string): Promise<
   const userMessage =
     `You will receive a base image-generation prompt for a fantasy hero portrait, ` +
     `plus extra character details from the author. Produce ONE final English prompt that:\n` +
-    `- Keeps the round metallic frame, the bottom banner with the faction emblem, and the neon cyan RGB(0,255,255) background-fill rule INTACT and unchanged.\n` +
+    `- Keeps the round metallic frame, the bottom banner with the alliance emblem, and the neon cyan RGB(0,255,255) background-fill rule INTACT and unchanged.\n` +
     `- Naturally weaves the author's extra details into the character description (face, expression, accessories, posture, mood).\n` +
     `- Does NOT add scenery, halo, rays, architecture, or anything outside the round frame.\n` +
     `- Output: just the final prompt as plain text. No quotes, no JSON, no explanation, no markdown.\n\n` +

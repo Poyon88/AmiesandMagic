@@ -145,7 +145,7 @@ describe("tirage", () => {
     expect(await forger(u, ROLL.leg)).toMatchObject({ rarity: "Épique", fallback: true });
   });
 
-  it("faction et clan ne tombent jamais sur une branche vide", async () => {
+  it("alliance et faction ne tombent jamais sur une branche vide", async () => {
     // Elfes n'a que des exemplaires DÉJÀ possédés ; Nains a une faction vide.
     const pris = await carte("Rare", "Elfes", "X", 2);
     await db.query("UPDATE card_prints SET owner_id = gen_random_uuid() WHERE card_id = $1", [pris]);
@@ -165,7 +165,7 @@ describe("tirage", () => {
     }
   });
 
-  it("cartes sans clan : un groupe à part entière", async () => {
+  it("cartes sans faction : un groupe à part entière", async () => {
     const c = await carte("Rare", "Bâtisseurs", null, 3);
     const u = await joueur(2000);
     expect(await forger(u, ROLL.rare)).toMatchObject({ id: c, faction: null });

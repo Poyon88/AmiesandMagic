@@ -41,14 +41,14 @@ describe("rattachement — le groupe transversal a dû être scindé", () => {
     }
   });
 
-  it("la faction ne déclare plus AUCUN groupe transversal", () => {
+  it("l'alliance ne déclare plus AUCUN groupe transversal", () => {
     // C'est ce qui rend le rattachement effectif : un seul `appliesTo: "all"`
     // résiduel rouvrirait les quatre factions aux trois races d'eau, en silence —
     // `getRacesForFaction` traitant "all" comme « toutes les races de l'alliance ».
     expect((def().factions ?? []).filter((g) => g.appliesTo === "all")).toEqual([]);
   });
 
-  it("« Élémentaire » conserve ses quatre clans", () => {
+  it("« Élémentaire » conserve ses quatre factions", () => {
     // La contrepartie de la scission ne doit pas amputer la race historique.
     expect(getFactionNamesForRace("Élémentaires", "Élémentaire")).toEqual([...TOUS_LES_FACTIONS]);
   });
@@ -64,11 +64,11 @@ describe("rattachement — le groupe transversal a dû être scindé", () => {
     expect(getRacesForFaction("La Vague Sans Fin")).toEqual(["Élémentaire", ...NOUVELLES]);
   });
 
-  it("n'ouvre aucun clan supplémentaire à la faction", () => {
+  it("n'ouvre aucune faction supplémentaire à l'alliance", () => {
     expect(getAllFactionNames("Élémentaires")).toEqual([...TOUS_LES_FACTIONS]);
   });
 
-  it("passe la validation serveur, et seulement dans sa faction", () => {
+  it("passe la validation serveur, et seulement dans son alliance", () => {
     for (const r of NOUVELLES) {
       expect(validateRace(r, "Élémentaires"), r).toEqual({ ok: true, race: r });
       expect(validateRace(r, "Morts-Vivants").ok, r).toBe(false);
@@ -83,12 +83,12 @@ describe("rattachement — le groupe transversal a dû être scindé", () => {
   });
 });
 
-describe("le clan GARDE ses stats — et il ne peut pas faire autrement", () => {
+describe("la faction GARDE ses stats — et il ne peut pas faire autrement", () => {
   it("aucune des trois races ne déclare de statWeights", () => {
     for (const r of NOUVELLES) expect(prof(r).statWeights, r).toBeUndefined();
   });
 
-  it("le clan, lui, garde bien les siens", () => {
+  it("la faction, elle, garde bien les siens", () => {
     expect(faction().statWeights).toEqual({ atk: 0.90, def: 1.10 });
   });
 
@@ -100,11 +100,11 @@ describe("le clan GARDE ses stats — et il ne peut pas faire autrement", () => 
     expect(def().raceProfiles?.["Élémentaire"]).toBeUndefined();
   });
 
-  it("un élémentaire SANS clan garde l'ombrelle de faction", () => {
+  it("un élémentaire SANS faction garde l'ombrelle d'alliance", () => {
     expect(def().statWeights).toEqual({ atk: 1.10, def: 1.10 });
   });
 
-  it("les quatre races d'eau partagent le corps du clan", () => {
+  it("les quatre races d'eau partagent le corps de la faction", () => {
       // Mesuré à 10 manas et sur 200 tirages, PAS à 5 sur 80 : le générateur
       // écrête la dispersion (`maxRatio` 2.5), et sur un petit total de stats
       // cet écrêtage comprime l'écart voulu sous le bruit — ces comparaisons
@@ -140,7 +140,7 @@ describe("tables de pouvoirs — c'est elles qui séparent les trois", () => {
     expect(Object.keys(prof("Léviathans").likelyKeywords ?? {})).toContain("Piétinement");
   });
 
-  it("aucune ne double un pouvoir du clan", () => {
+  it("aucune ne double un pouvoir de la faction", () => {
     // Le poids de faction gagne pouvoir par pouvoir : un doublon serait une ligne
     // morte. Régénération et Drain de vie, les évidences aquatiques, viennent
     // toutes deux de la faction.
@@ -151,7 +151,7 @@ describe("tables de pouvoirs — c'est elles qui séparent les trois", () => {
     }
   });
 
-  it("dépasse l'ombrelle de faction partout où elle la recoupe", () => {
+  it("dépasse l'ombrelle d'alliance partout où elle la recoupe", () => {
     const alliance = def().likelyKeywords;
     for (const r of NOUVELLES) {
       for (const [kw, poids] of Object.entries(prof(r).likelyKeywords ?? {})) {
@@ -160,7 +160,7 @@ describe("tables de pouvoirs — c'est elles qui séparent les trois", () => {
     }
   });
 
-  it("aucune ne sollicite un pouvoir interdit de la faction", () => {
+  it("aucune ne sollicite un pouvoir interdit de l'alliance", () => {
     const interdits = new Set(def().forbiddenKeywords);
     for (const r of NOUVELLES) {
       expect(Object.keys(prof(r).likelyKeywords ?? {}).filter((k) => interdits.has(k)), r).toEqual([]);

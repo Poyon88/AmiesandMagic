@@ -170,7 +170,7 @@ describe("Conquête — découverte", () => {
     expect(next.players[1].deck.map((c) => c.instanceId)).toEqual(attendu);
   });
 
-  it("la carte conquise est JOUABLE par le conquérant, quelle que soit sa faction", () => {
+  it("la carte conquise est JOUABLE par le conquérant, quelle que soit son alliance", () => {
     const s = stateAvecConquete(MAX_CONQUETE);
     s.players[0].mana = 10;
     const choisie = getConqueteOffer(s).find((c) => c.card.mana_cost <= 5)!;

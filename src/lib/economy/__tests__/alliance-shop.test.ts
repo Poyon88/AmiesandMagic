@@ -92,7 +92,7 @@ beforeEach(async () => { t = await boutique(); });
 // ───────────────────────────────────────────────────────────────────────────
 
 describe("alliance offerte", () => {
-  it("choisir sa faction de départ la débloque, sans que personne l'ait écrite", async () => {
+  it("choisir son alliance de départ la débloque, sans que personne l'ait écrite", async () => {
     // L'onboarding n'écrit que `profiles.starter_alliance`. C'est le trigger qui
     // doit alimenter la table, sinon chaque nouvel inscrit diverge.
     const u = await t.joueur(0, "Nains");
@@ -116,7 +116,7 @@ describe("alliance offerte", () => {
   });
 });
 
-describe("achat d'une faction", () => {
+describe("achat d'une alliance", () => {
   it("débite le prix et débloque", async () => {
     const u = await t.joueur(2000, "Nains");
     const r = await t.acheter(u, "Elfes");
@@ -151,7 +151,7 @@ describe("achat d'une faction", () => {
     expect(await t.alliances(u)).toEqual(["Nains"]);
   });
 
-  it("acheter deux fois la même faction est refusé", async () => {
+  it("acheter deux fois la même alliance est refusé", async () => {
     // C'est aussi ce qui rend un double clic inoffensif.
     const u = await t.joueur(5000, "Nains");
     await t.acheter(u, "Elfes");
@@ -167,7 +167,7 @@ describe("achat d'une faction", () => {
     expect(await t.or(u)).toBe(5000);
   });
 
-  it("celui qui a le FORFAIT ne se voit pas vendre une faction", async () => {
+  it("celui qui a le FORFAIT ne se voit pas vendre une alliance", async () => {
     const u = await t.joueur(5000, "Nains");
     await t.acheterForfait(u);
     expect(await t.acheter(u, "Elfes")).toMatchObject({ error: "already_owns_bundle" });
@@ -184,7 +184,7 @@ describe("forfait", () => {
     expect(await t.or(u)).toBe(2700);
   });
 
-  it("il vaut mieux que deux factions — c'est le but du prix de lancement", async () => {
+  it("il vaut mieux que deux alliances — c'est le but du prix de lancement", async () => {
     const { rows } = await t.db.query<{ f: number; b: number }>(
       "SELECT alliance_price AS f, bundle_price AS b FROM alliance_shop_settings WHERE id = 1");
     expect(rows[0].b).toBeLessThan(rows[0].f * 2);
@@ -224,7 +224,7 @@ describe("révocation pour dette", () => {
     expect(r.debt_remaining).toBe(0); // l'excédent est rendu, pas conservé
   });
 
-  it("la faction OFFERTE n'est jamais reprise", async () => {
+  it("l'alliance OFFERTE n'est jamais reprise", async () => {
     // La retirer laisserait le joueur sans aucune carte — et elle n'a rien
     // coûté, donc elle n'éponge aucune dette.
     const u = await t.joueur(2000, "Nains");

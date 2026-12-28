@@ -59,7 +59,7 @@ describe("Sélection composée — filtre de pool", () => {
     expect(offeredNames(next)).toEqual(["Chat", "Loup"]);
   });
 
-  it("filtre par clan et par faction", () => {
+  it("filtre par faction et par alliance", () => {
     const s = mkState();
     s.allianceCardPool = [
       poolCard("Fauve", { faction: "Les Seigneurs Fauves" }),

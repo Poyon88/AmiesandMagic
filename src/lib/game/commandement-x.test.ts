@@ -37,7 +37,7 @@ function poser(s: GameState, cap: CardInstance): GameState {
 }
 
 describe("Commandement X — l'aura suit le X déclaré", () => {
-  it("X = 3 donne +3/+3 aux alliés de même faction", () => {
+  it("X = 3 donne +3/+3 aux alliés de même alliance", () => {
     const s = mkState();
     s.players[0].board.push(soldat());
 
@@ -53,7 +53,7 @@ describe("Commandement X — l'aura suit le X déclaré", () => {
     expect(apres.currentAttack).toBe(2);
   });
 
-  it("n'atteint pas une autre faction", () => {
+  it("n'atteint pas une autre alliance", () => {
     const s = mkState();
     s.players[0].board.push(soldat("Elfes"));
 

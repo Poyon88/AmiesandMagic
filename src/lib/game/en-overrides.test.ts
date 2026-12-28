@@ -56,14 +56,14 @@ describe("Surcharges anglaises", () => {
     expect(orphelines).toEqual([]);
   });
 
-  it("ne réintroduit aucune faction absorbée par la refonte", () => {
+  it("ne réintroduit aucune alliance absorbée par la refonte", () => {
     const texte = JSON.stringify(SURCHARGES);
     for (const disparue of ["halflings", "orcs_goblins", "Le Pacte des Bois", "La Horde", "L'Engeance du Chaos"]) {
       expect(texte, `« ${disparue} » survit dans les surcharges`).not.toContain(disparue);
     }
   });
 
-  it("ne redouble plus le NOM des factions", () => {
+  it("ne redouble plus le NOM des alliances", () => {
     // Il vient de `vocab.alliances`, traduit et partagé avec le jeu. Le
     // redoubler ici, c'était la source de la dérive d'origine.
     for (const [id, v] of Object.entries<Record<string, unknown>>(SURCHARGES.landing.alliances)) {

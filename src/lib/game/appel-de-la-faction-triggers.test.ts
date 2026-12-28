@@ -20,7 +20,7 @@ function seedReinforcement(name = "Renfort") {
 }
 
 describe("Appel de la faction X — invocation (on_play, régression)", () => {
-  it("met en jeu le 1er allié de même clan (coût ≤ X) à l'invocation", () => {
+  it("met en jeu le 1er allié de même faction (coût ≤ X) à l'invocation", () => {
     const s = mkState();
     const src = mkInstance(creature("Héraut", { mana_cost: 5, keywords: ["appel_de_la_faction"], effect_text: "Appel de la faction 3" }));
     s.players[0].hand.push(src);

@@ -30,7 +30,7 @@ describe("Palette manuelle", () => {
     expect(declarationPalette()).toContain("Object.entries(KEYWORDS)");
   });
 
-  it("ne filtre rien — ni palier, ni interdits de faction", () => {
+  it("ne filtre rien — ni palier, ni interdits d'alliance", () => {
     const d = declarationPalette();
     expect(d).not.toContain("minTier");
     expect(d).not.toContain("forbiddenKeywords");
@@ -55,7 +55,7 @@ describe("Palette manuelle", () => {
     expect(d, "le filtre ne doit pas mordre hors des objets").toContain('type !== "Objet"');
   });
 
-  it("n'introduit pas de filtre par race ou par clan", () => {
+  it("n'introduit pas de filtre par race ou par faction", () => {
     // Ils n'ont jamais filtré cette liste ; la demande était explicitement
     // qu'ils ne le fassent pas non plus à l'avenir.
     const d = declarationPalette();
@@ -74,7 +74,7 @@ describe("Ce que le filtre coûtait", () => {
     expect(visibles).toBeLessThan(total / 4);
   });
 
-  it("retirait en plus les interdits de CHAQUE faction", () => {
+  it("retirait en plus les interdits de CHAQUE alliance", () => {
     const avecInterdits = Object.values(ALLIANCES).filter(
       (f) => (f.forbiddenKeywords ?? []).length > 0,
     );

@@ -28,7 +28,7 @@ Where the text appears: ${role}
 Rules:
 - Idiomatic and concise, same tone and same length as the source. Address the reader informally where the language allows it.
 - The game is called "Armies of Legends" in every Latin-script language: never translate that name there. In Japanese write 伝説の軍団 and in Simplified Chinese write 传奇军团. In Russian write Армии Легенд (uninflected, inside «…» within a sentence) in Arabic write جيوش الأساطير, in Korean write 전설의 군단 and in Traditional Chinese write 傳奇軍團.
-- Keep faction names and card names unchanged unless an official translation is obvious.
+- Keep alliance names, faction names and card names unchanged unless an official translation is obvious.
 - Do not add or remove content. No quotes around the text, no code fences.
 - Output ONLY a JSON object, nothing else, with exactly these keys: ${LOCALES_CIBLES.map((l) => `"${l}"`).join(", ")}.
 

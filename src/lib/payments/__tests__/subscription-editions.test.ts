@@ -147,7 +147,7 @@ describe("plateaux et dos du mois", () => {
   });
 });
 
-describe("clan du plateau du mois", () => {
+describe("faction du plateau du mois", () => {
   it("un plateau sans faction n'entre pas dans une édition", async () => {
     expect(await affecterEdition(db, "board_id", 11, "2027-01-01")).toMatch(/doit avoir une faction/);
     expect(edition("2027-01-01")).toBeUndefined();
@@ -171,7 +171,7 @@ describe("clan du plateau du mois", () => {
   });
 });
 
-describe("clan du dos du mois", () => {
+describe("faction du dos du mois", () => {
   it("un dos sans faction n'entre pas dans une édition", async () => {
     expect(await affecterEdition(db, "card_back_id", 21, "2027-01-01")).toMatch(/doit avoir une faction/);
   });

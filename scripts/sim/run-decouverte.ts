@@ -68,9 +68,9 @@ console.log(`| Mesure | Règle actuelle | Découverte v1 | Découverte v2 |
 | Durée moyenne (tours) | ${A.tours.toFixed(1)} | ${B.tours.toFixed(1)} | ${C.tours.toFixed(1)} |
 | Victoires du 1er joueur | ${pct(A.premier)} | ${pct(B.premier)} | ${pct(C.premier)} |
 | Perdant entré en fatigue | ${pct(A.fatigue)} | ${pct(B.fatigue)} | ${pct(C.fatigue)} |
-| Écart-type des taux de victoire par clan | ${pct(A.ecartFactions)} | ${pct(B.ecartFactions)} | ${pct(C.ecartFactions)} |
+| Écart-type des taux de victoire par faction | ${pct(A.ecartFactions)} | ${pct(B.ecartFactions)} | ${pct(C.ecartFactions)} |
 | Découvertes proposées | — | ${B.offres} | ${C.offres} |
-| Carte « autre clan » retenue | — | ${pct(B.autreFaction)} | ${pct(C.autreFaction)} |
+| Carte « autre faction » retenue | — | ${pct(B.autreFaction)} | ${pct(C.autreFaction)} |
 | Carte « autre faction » retenue | — | — | ${pct(C.autreAlliance)} |
 | Offres mortes (rien de jouable sous 3 tours) | — | ${pct(B.mortes)} | ${pct(C.mortes)} |
 | Incidents moteur (hors refus) | ${A.incidents} | ${B.incidents} | ${C.incidents} |`);

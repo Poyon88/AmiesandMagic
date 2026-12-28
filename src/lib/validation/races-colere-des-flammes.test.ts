@@ -30,17 +30,17 @@ describe("rattachement de la Salamandre", () => {
     expect(getFactionNamesForRace("Élémentaires", "Salamandres")).toEqual(["La Colère des Flammes"]);
   });
 
-  it("le clan compte désormais deux races", () => {
+  it("la faction compte désormais deux races", () => {
     expect(getRacesForFaction("La Colère des Flammes")).toEqual(["Élémentaire", "Salamandres"]);
   });
 
-  it("aucun autre clan ne la reçoit", () => {
+  it("aucun autre faction ne la reçoit", () => {
     for (const c of ["Le Socle du Monde", "La Vague Sans Fin", "Le Souffle des Cimes"]) {
       expect(getRacesForFaction(c), c).not.toContain("Salamandres");
     }
   });
 
-  it("n'ouvre aucun clan supplémentaire à la faction", () => {
+  it("n'ouvre aucune faction supplémentaire à l'alliance", () => {
     expect(getAllFactionNames("Élémentaires")).toEqual([
       "La Colère des Flammes",
       "Le Socle du Monde",
@@ -49,7 +49,7 @@ describe("rattachement de la Salamandre", () => {
     ]);
   });
 
-  it("passe la validation serveur, et seulement dans sa faction", () => {
+  it("passe la validation serveur, et seulement dans son alliance", () => {
     expect(validateRace("Salamandres", "Élémentaires")).toEqual({ ok: true, race: "Salamandres" });
     expect(validateRace("Salamandres", "Morts-Vivants").ok).toBe(false);
   });
@@ -60,12 +60,12 @@ describe("rattachement de la Salamandre", () => {
   });
 });
 
-describe("le clan GARDE ses stats — même règle que l'Eau et la Terre", () => {
+describe("la faction GARDE ses stats — même règle que l'Eau et la Terre", () => {
   it("la Salamandre ne déclare AUCUN statWeights", () => {
     expect(prof().statWeights).toBeUndefined();
   });
 
-  it("le clan garde le corps le plus offensif du jeu", () => {
+  it("la faction garde le corps le plus offensif du jeu", () => {
     expect(faction().statWeights).toEqual({ atk: 1.40, def: 0.75 });
   });
 
@@ -73,7 +73,7 @@ describe("le clan GARDE ses stats — même règle que l'Eau et la Terre", () =>
     expect(def().raceProfiles?.["Élémentaire"]).toBeUndefined();
   });
 
-  it("elle partage le corps du clan", () => {
+  it("elle partage le corps de la faction", () => {
       // Mesuré à 10 manas et sur 200 tirages, PAS à 5 sur 80 : le générateur
       // écrête la dispersion (`maxRatio` 2.5), et sur un petit total de stats
       // cet écrêtage comprime l'écart voulu sous le bruit — ces comparaisons
@@ -111,7 +111,7 @@ describe("table de pouvoirs — ce qui SURVIT au feu", () => {
     expect(kws).toContain("Riposte X");
   });
 
-  it("elle ne double AUCUN pouvoir du clan", () => {
+  it("elle ne double AUCUN pouvoir de la faction", () => {
     // La faction est celui de ce qui BRÛLE : Fureur, Souffle de feu X, Combustion,
     // Carnage X. Les redéclarer en ferait des lignes mortes.
     const duFaction = new Set(Object.keys(faction().likelyKeywords ?? {}));
@@ -119,7 +119,7 @@ describe("table de pouvoirs — ce qui SURVIT au feu", () => {
     expect(Object.keys(prof().likelyKeywords ?? {}).filter((k) => duFaction.has(k))).toEqual([]);
   });
 
-  it("dépasse l'ombrelle de faction là où elle la recoupe", () => {
+  it("dépasse l'ombrelle d'alliance là où elle la recoupe", () => {
     // Régénération (0.35) et Esquive (0.35) y figurent : sans dépassement, les
     // deux lignes ne diraient rien.
     const alliance = def().likelyKeywords;
@@ -129,7 +129,7 @@ describe("table de pouvoirs — ce qui SURVIT au feu", () => {
     expect(prof().likelyKeywords?.["Régénération X"]).toBeGreaterThan(alliance["Régénération X"]);
   });
 
-  it("ne sollicite aucun pouvoir interdit de la faction", () => {
+  it("ne sollicite aucun pouvoir interdit de l'alliance", () => {
     const interdits = new Set(def().forbiddenKeywords);
     expect(Object.keys(prof().likelyKeywords ?? {}).filter((k) => interdits.has(k))).toEqual([]);
   });

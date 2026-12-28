@@ -27,7 +27,7 @@ const PRESENTEES = Object.entries(ALLIANCES)
   .filter(([, def]) => def.alignment !== "spéciale")
   .map(([id]) => id);
 
-describe("Les factions présentées", () => {
+describe("Les alliances présentées", () => {
   it("sont exactement celles du jeu, Mercenaires excepté", () => {
     expect(PRESENTEES).toEqual([
       "Elfes", "Nains", "EmpireDuMilieu", "RoyaumesDuSoleil", "Humains",
@@ -40,7 +40,7 @@ describe("Les factions présentées", () => {
     expect(ALLIANCES["Mercenaires"].alignment).toBe("spéciale");
   });
 
-  it("ne citent plus une faction absorbée par la refonte", () => {
+  it("ne citent plus une alliance absorbée par la refonte", () => {
     const noms = PRESENTEES.map((id) => ALLIANCES[id].displayName);
     expect(noms).not.toContain("Le Pacte des Bois");
     expect(noms).not.toContain("La Horde");
@@ -48,7 +48,7 @@ describe("Les factions présentées", () => {
 });
 
 describe("Accroches", () => {
-  it.each(LOCALES)("%s en fournit une pour chaque faction, et pas une de plus", (loc) => {
+  it.each(LOCALES)("%s en fournit une pour chaque alliance, et pas une de plus", (loc) => {
     const accroches = catalogue(loc).landing.alliances;
     expect(Object.keys(accroches).sort()).toEqual([...PRESENTEES].sort());
   });
@@ -71,7 +71,7 @@ describe("Accroches", () => {
 });
 
 describe("Noms canoniques", () => {
-  it.each(LOCALES)("%s nomme chaque faction présentée", (loc) => {
+  it.each(LOCALES)("%s nomme chaque alliance présentée", (loc) => {
     const vocab = catalogue(loc).vocab.alliances;
     for (const id of PRESENTEES) {
       expect(vocab[id]?.displayName?.trim(), `${loc} / ${id}`).toBeTruthy();
@@ -106,14 +106,14 @@ describe("Illustrations", () => {
     }
   });
 
-  it("le blason de repli existe — une faction sans art doit rester présentable", () => {
+  it("le blason de repli existe — une alliance sans art doit rester présentable", () => {
     // Les deux dernières alliances n'ont pas d'illustration dédiée : elles
     // s'affichent avec le portrait de leur héros, et ce blason si la base est
     // muette. Sans ce fichier, la carte afficherait une image cassée.
     expect(fs.existsSync(path.join(process.cwd(), "public/images/banners/default.svg"))).toBe(true);
   });
 
-  it("la liste des illustrations ne cite aucune faction disparue", () => {
+  it("la liste des illustrations ne cite aucune alliance disparue", () => {
     const ids = [...SRC.matchAll(/^ {2}"?([A-Za-zÀ-ÿ-]+)"?: \{ slug:/gm)].map((m) => m[1]);
     for (const id of ids) expect(ALLIANCES[id], `alliance inconnue : ${id}`).toBeTruthy();
   });

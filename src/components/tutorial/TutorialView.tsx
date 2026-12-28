@@ -683,8 +683,8 @@ const FACTION_BLURBS: Record<string, string> = {
   // Les Armées des Montagnes
   "La Forge Ardente": "Le feu du métal : combustion, fureur et ripostes qui punissent chaque coup reçu.",
   "La Guilde des Ingénieurs": "Machines et gnomes : convocations, catalyse et pioche pour bâtir sa position.",
-  "Clan des Mille Tunnels": "Les kobolds en nombre : rassemblement, solidarité, la force du groupe.",
-  "Clan des Premiers Géants": "Le mur des cimes : provocation, armure et résistance — presque rien ne passe.",
+  "Les Mille Tunnels": "Les kobolds en nombre : rassemblement, solidarité, la force du groupe.",
+  "Les Premiers Géants": "Le mur des cimes : provocation, armure et résistance — presque rien ne passe.",
   // L'Empire du Milieu
   "Les Hordes des Steppes": "Cavalerie rapide : double attaque, traque et raids qui frappent avant l'installation.",
   "L'Empire de Jade": "Discipline et contrôle : tactique, divination, contresorts et commandement — sous le présage du qilin.",

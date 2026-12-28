@@ -32,7 +32,7 @@ export const STYLE_GUIDE_FIELDS: { key: StyleGuideField; label: string; prompt: 
   { key: "environments", label: "Décors", prompt: "Environments", aide: "Lieux et arrière-plans typiques" },
   { key: "materials", label: "Matériaux et costumes", prompt: "Materials, costume & gear", aide: "Armures, tissus, armes, architecture" },
   { key: "motifs", label: "Motifs et emblèmes", prompt: "Motifs & emblems", aide: "Symboles et ornements récurrents" },
-  { key: "avoid", label: "À éviter", prompt: "Avoid", aide: "Ce qui trahirait le clan" },
+  { key: "avoid", label: "À éviter", prompt: "Avoid", aide: "Ce qui trahirait la faction" },
   { key: "notes", label: "Notes", prompt: "Notes", aide: "Ce qui n'entre nulle part ailleurs" },
 ];
 
@@ -104,8 +104,8 @@ export function formatStyleGuideForPrompt(
     return [
       `ART DIRECTION — faction "${sg.faction}" (house style guide, written in French; apply it, do not quote it).`,
       ...(obligatoire.length ? ["MANDATORY for every card:", ...obligatoire] : []),
-      ...(accents.length ? ["CLAN COLOURS — accents only (one or two touches: cloth, banner, glow, jewel, paint); the dominant colours of the image come from the card's own time of day, weather and setting:", ...accents] : []),
-      ...(repertoire.length ? ["REPERTOIRE — ideas to draw from, not a checklist: use at most one or two per card, vary them from card to card, and feel free to invent others in the same spirit. The clan's signature light or landmark is an OPTION, not a rule:", ...repertoire] : []),
+      ...(accents.length ? ["FACTION COLOURS — accents only (one or two touches: cloth, banner, glow, jewel, paint); the dominant colours of the image come from the card's own time of day, weather and setting:", ...accents] : []),
+      ...(repertoire.length ? ["REPERTOIRE — ideas to draw from, not a checklist: use at most one or two per card, vary them from card to card, and feel free to invent others in the same spirit. The faction's signature light or landmark is an OPTION, not a rule:", ...repertoire] : []),
     ].join("\n");
   }
   const tout = lignes(() => true);

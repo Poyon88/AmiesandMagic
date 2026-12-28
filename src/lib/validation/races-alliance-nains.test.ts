@@ -11,7 +11,7 @@ import { ALLIANCES, getFactionNamesForRace, getAllFactionNames } from "@/lib/car
 import { validateRace, validateAllianceFaction } from "./alliance-faction";
 import { RACE_FORMS_FR, ALLIANCE_FORMS_FR } from "@/lib/card-engine/race-forms";
 
-describe("faction Nains — nom affiché", () => {
+describe("alliance Nains — nom affiché", () => {
   it("s'affiche « Les Armées des Montagnes »", () => {
     expect(ALLIANCES.Nains.displayName).toBe("Les Armées des Montagnes");
   });
@@ -29,33 +29,33 @@ describe("race Machines — rattachement", () => {
     expect(ALLIANCES.Nains.races).toContain("Machines");
   });
 
-  it("n'appartient à AUCUNE autre faction", () => {
+  it("n'appartient à AUCUNE autre alliance", () => {
     const autres = Object.entries(ALLIANCES)
       .filter(([id, f]) => id !== "Nains" && f.races.includes("Machines"))
       .map(([id]) => id);
     expect(autres).toEqual([]);
   });
 
-  it("est acceptée par la validation, seule ou avec sa faction", () => {
+  it("est acceptée par la validation, seule ou avec son alliance", () => {
     expect(validateRace("Machines", "Nains")).toEqual({ ok: true, race: "Machines" });
     expect(validateRace("Machines", null)).toEqual({ ok: true, race: "Machines" });
   });
 
-  it("est refusée sous une autre faction", () => {
+  it("est refusée sous une autre alliance", () => {
     expect(validateRace("Machines", "Elfes").ok).toBe(false);
   });
 });
 
-describe("race Machines — faction (race libre)", () => {
-  it("est déclarée race libre de la faction", () => {
+describe("race Machines — alliance (race libre)", () => {
+  it("est déclarée race libre de l'alliance", () => {
     expect(ALLIANCES.Nains.freeRaces).toContain("Machines");
   });
 
-  it("accède à TOUS les clans de la faction", () => {
+  it("accède à Toutes les factions de l'alliance", () => {
     expect(getFactionNamesForRace("Nains", "Machines")).toEqual(getAllFactionNames("Nains"));
   });
 
-  it("n'a pas de clan propre : elle n'apparaît dans aucun groupe `appliesTo`", () => {
+  it("n'a pas de faction propre : elle n'apparaît dans aucun groupe `appliesTo`", () => {
     const cible = (ALLIANCES.Nains.factions ?? []).filter((g) => g.appliesTo === "Machines");
     expect(cible).toEqual([]);
   });
@@ -71,7 +71,7 @@ describe("race Machines — profil et rendu", () => {
     expect(p!.statWeights!.def!).toBeLessThan(golems.statWeights!.def!);
   });
 
-  it("ne sollicite aucun mot-clé interdit de la faction", () => {
+  it("ne sollicite aucun mot-clé interdit de l'alliance", () => {
     const interdits = new Set(ALLIANCES.Nains.forbiddenKeywords ?? []);
     const proposes = Object.keys(ALLIANCES.Nains.raceProfiles!["Machines"]!.likelyKeywords ?? {});
     expect(proposes.filter((k) => interdits.has(k))).toEqual([]);
@@ -99,15 +99,15 @@ describe("race Kobolds — rattachement", () => {
     expect(validateRace("Kobolds", "Nains2").ok).toBe(false);
   });
 
-  it("relève de son clan dédié, et de lui seul", () => {
-    expect(getFactionNamesForRace("Nains", "Kobolds")).toEqual(["Clan des Mille Tunnels"]);
+  it("relève de sa faction dédiée, et d'elle seule", () => {
+    expect(getFactionNamesForRace("Nains", "Kobolds")).toEqual(["Les Mille Tunnels"]);
   });
 });
 
 describe("race Kobolds — profil", () => {
   const kob = () => ALLIANCES.Nains.raceProfiles!["Kobolds"]!;
 
-  it("est la race FRAGILE de la faction", () => {
+  it("est la race FRAGILE de l'alliance", () => {
     // L'alliance est bâtie sur la défense (def 1.40) : les Kobolds l'inversent.
     expect(kob().statWeights!.def!).toBeLessThan(ALLIANCES.Nains.statWeights!.def!);
     expect(kob().statWeights!.def!).toBeLessThan(ALLIANCES.Nains.raceProfiles!["Machines"]!.statWeights!.def!);
@@ -120,7 +120,7 @@ describe("race Kobolds — profil", () => {
     expect(kws).not.toContain("Armure");
   });
 
-  it("ne sollicite aucun mot-clé interdit de la faction", () => {
+  it("ne sollicite aucun mot-clé interdit de l'alliance", () => {
     const interdits = new Set(ALLIANCES.Nains.forbiddenKeywords ?? []);
     const proposes = Object.keys(kob().likelyKeywords ?? {});
     expect(proposes.filter((k) => interdits.has(k))).toEqual([]);
@@ -133,42 +133,42 @@ describe("race Kobolds — profil", () => {
   });
 });
 
-describe("structure des clans — un clan par race « peuple »", () => {
-  it("expose exactement les quatre clans voulus", () => {
+describe("structure des factions — une faction par race « peuple »", () => {
+  it("expose exactement les quatre factions voulues", () => {
     expect(getAllFactionNames("Nains").sort()).toEqual([
-      "Clan des Mille Tunnels",
-      "Clan des Premiers Géants",
       "La Forge Ardente",
       "La Guilde des Ingénieurs",
+      "Les Mille Tunnels",
+      "Les Premiers Géants",
     ]);
   });
 
-  it("ne conserve AUCUN des deux clans supprimés", () => {
+  it("ne conserve AUCUNE des deux factions supprimées", () => {
     const factions = getAllFactionNames("Nains");
     expect(factions).not.toContain("Les Gardiens de la Montagne");
     expect(factions).not.toContain("Les Sentinelles d'Airain");
   });
 
-  it("donne à chaque race « peuple » son clan unique", () => {
+  it("donne à chaque race « peuple » sa faction unique", () => {
     expect(getFactionNamesForRace("Nains", "Nains")).toEqual(["La Forge Ardente"]);
     expect(getFactionNamesForRace("Nains", "Gnomes")).toEqual(["La Guilde des Ingénieurs"]);
-    expect(getFactionNamesForRace("Nains", "Kobolds")).toEqual(["Clan des Mille Tunnels"]);
-    expect(getFactionNamesForRace("Nains", "Géants")).toEqual(["Clan des Premiers Géants"]);
+    expect(getFactionNamesForRace("Nains", "Kobolds")).toEqual(["Les Mille Tunnels"]);
+    expect(getFactionNamesForRace("Nains", "Géants")).toEqual(["Les Premiers Géants"]);
   });
 
-  it("ouvre tous les clans aux deux races de constructs", () => {
+  it("ouvre toutes les factions aux deux races de constructs", () => {
     for (const race of ["Golems", "Machines"]) {
       expect(getFactionNamesForRace("Nains", race)).toEqual(getAllFactionNames("Nains"));
     }
   });
 
-  it("dote les deux nouveaux clans d'un profil", () => {
-    for (const faction of ["Clan des Mille Tunnels", "Clan des Premiers Géants"]) {
+  it("dote les deux nouvelles factions d'un profil", () => {
+    for (const faction of ["Les Mille Tunnels", "Les Premiers Géants"]) {
       expect(ALLIANCES.Nains.factionProfiles?.[faction]).toBeDefined();
     }
   });
 
-  it("ne laisse aucun profil orphelin d'un clan supprimé", () => {
+  it("ne laisse aucun profil orphelin d'une faction supprimée", () => {
     const factions = new Set(getAllFactionNames("Nains"));
     const orphelins = Object.keys(ALLIANCES.Nains.factionProfiles ?? {}).filter((c) => !factions.has(c));
     expect(orphelins).toEqual([]);
@@ -188,15 +188,15 @@ describe("race Géants — transfert depuis les Mercenaires", () => {
     expect(ALLIANCES.Mercenaires.raceProfiles?.["Géants"]).toBeUndefined();
   });
 
-  it("a emporté son profil de race dans la faction d'accueil", () => {
+  it("a emporté son profil de race dans l'alliance d'accueil", () => {
     const p = ALLIANCES.Nains.raceProfiles?.["Géants"];
     expect(p).toBeDefined();
     const interdits = new Set(ALLIANCES.Nains.forbiddenKeywords ?? []);
     expect(Object.keys(p!.likelyKeywords ?? {}).filter((k) => interdits.has(k))).toEqual([]);
   });
 
-  it("accepte le couple alliance/faction correspondant", () => {
-    expect(validateAllianceFaction("Nains", "Clan des Premiers Géants").ok).toBe(true);
+  it("accepte le couple alliance/alliance correspondant", () => {
+    expect(validateAllianceFaction("Nains", "Les Premiers Géants").ok).toBe(true);
   });
 });
 
@@ -222,8 +222,8 @@ describe("race Mammouths — rattachement", () => {
     expect(validateRace("Mammouths", "Elfes").ok).toBe(false);
   });
 
-  it("relève du clan des Géants, et de lui seul", () => {
-    expect(getFactionNamesForRace("Nains", "Mammouths")).toEqual(["Clan des Premiers Géants"]);
+  it("relève de la faction des Géants, et d'elle seule", () => {
+    expect(getFactionNamesForRace("Nains", "Mammouths")).toEqual(["Les Premiers Géants"]);
   });
 
   it("n'est PAS une race libre : elle n'a rien à faire dans une forge naine", () => {
@@ -231,15 +231,15 @@ describe("race Mammouths — rattachement", () => {
     expect(getFactionNamesForRace("Nains", "Mammouths")).not.toEqual(getAllFactionNames("Nains"));
   });
 
-  it("n'introduit AUCUN clan supplémentaire malgré son entrée `appliesTo` jumelle", () => {
+  it("n'introduit AUCUNE faction supplémentaire malgré son entrée `appliesTo` jumelle", () => {
     // Deux groupes `factions` portent le même nom (un par race). `getAllFactionNames`
-    // dédoublonne : le joueur ne doit jamais voir « Clan des Premiers Géants »
+    // dédoublonne : le joueur ne doit jamais voir « Les Premiers Géants »
     // deux fois dans une liste déroulante.
     expect(getAllFactionNames("Nains")).toHaveLength(4);
-    expect(validateAllianceFaction("Nains", "Clan des Premiers Géants").ok).toBe(true);
+    expect(validateAllianceFaction("Nains", "Les Premiers Géants").ok).toBe(true);
   });
 
-  it("partage exactement le même clan que les Géants", () => {
+  it("partage exactement la même faction que les Géants", () => {
     expect(getFactionNamesForRace("Nains", "Mammouths"))
       .toEqual(getFactionNamesForRace("Nains", "Géants"));
   });
@@ -263,7 +263,7 @@ describe("race Mammouths — profil « charge lourde »", () => {
     expect(kws).not.toContain("Provocation");
   });
 
-  it("ne sollicite aucun mot-clé interdit de la faction", () => {
+  it("ne sollicite aucun mot-clé interdit de l'alliance", () => {
     const interdits = new Set(ALLIANCES.Nains.forbiddenKeywords ?? []);
     expect(Object.keys(mam().likelyKeywords ?? {}).filter((k) => interdits.has(k))).toEqual([]);
   });
@@ -275,23 +275,23 @@ describe("race Mammouths — profil « charge lourde »", () => {
   });
 });
 
-describe("clan des Premiers Géants — il CÈDE ses stats à ses races", () => {
+describe("faction des Premiers Géants — il CÈDE ses stats à ses races", () => {
   // La cascade du générateur est `factionStatW ?? raceStatW ?? alliance` : un choix
   // d'objet ENTIER, pas champ par champ. Tant que cette faction déclarait des
   // `statWeights`, ses deux races recevaient le même gabarit et le profil des
   // Mammouths était mort-né — sans le moindre avertissement. L'omission est donc
   // load-bearing : la remettre reviendrait à annuler la race en silence.
   it("ne déclare AUCUN statWeights", () => {
-    expect(ALLIANCES.Nains.factionProfiles?.["Clan des Premiers Géants"]?.statWeights).toBeUndefined();
+    expect(ALLIANCES.Nains.factionProfiles?.["Les Premiers Géants"]?.statWeights).toBeUndefined();
   });
 
   it("garde en revanche son profil de mots-clés, commun aux deux races", () => {
-    const kws = ALLIANCES.Nains.factionProfiles?.["Clan des Premiers Géants"]?.likelyKeywords ?? {};
+    const kws = ALLIANCES.Nains.factionProfiles?.["Les Premiers Géants"]?.likelyKeywords ?? {};
     expect(Object.keys(kws).length).toBeGreaterThan(0);
     expect(kws["Provocation"]).toBeGreaterThan(0);
   });
 
-  it("les clans qui cèdent leurs stats sont EXACTEMENT les cinq clans multi-races", () => {
+  it("les factions qui cèdent leurs stats sont EXACTEMENT les cinq factions multi-races", () => {
     // Liste close, volontairement : y ajouter une faction sans lui donner des races
     // qui portent chacune leur gabarit revient à le renvoyer à l'ombrelle de
     // alliance. La Cour Écarlate a rejoint la liste le 2026-08-27, en passant de
@@ -314,7 +314,7 @@ describe("clan des Premiers Géants — il CÈDE ses stats à ses races", () => 
         "Morts-Vivants/Le Cénacle Nécromant",
         "Morts-Vivants/Le Voile Hurlant",
         "Elfes/La Forêt d'Émeraude",
-        "Nains/Clan des Premiers Géants",
+        "Nains/Les Premiers Géants",
       ].sort(),
     );
   });

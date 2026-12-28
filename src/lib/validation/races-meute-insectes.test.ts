@@ -38,11 +38,11 @@ describe("rattachement", () => {
     expect(factions).toEqual(expect.arrayContaining(["La Forêt Enchantée", "Le Pacte des Griffes"]));
   });
 
-  it("porte le clan à deux races, rangée après les Mimis", () => {
+  it("porte la faction à deux races, rangée après les Mimis", () => {
     expect(getRacesForFaction("La Forêt Enchantée")).toEqual(["Mimis", "Insectes"]);
   });
 
-  it("passe la validation serveur dans sa faction", () => {
+  it("passe la validation serveur dans son alliance", () => {
     expect(validateRace("Insectes", "Hommes-Bêtes")).toEqual({ ok: true, race: "Insectes" });
   });
 });
@@ -51,31 +51,31 @@ describe("rattachement", () => {
 // de n'importe quelle alliance depuis l'éditeur, comme le pool neutre des
 // Mercenaires — la Meute reste son alliance d'ORIGINE (profil, factions, icône).
 describe("transversalité", () => {
-  it("est déclarée transverse, et la Meute reste sa faction d'origine", () => {
+  it("est déclarée transverse, et la Meute reste son alliance d'origine", () => {
     expect(RACES_TRANSVERSES).toContain("Insectes");
     expect(getAllianceForRace("Insectes")).toBe("Hommes-Bêtes");
   });
 
-  it("est assignable depuis l'éditeur dans TOUTES les factions", () => {
+  it("est assignable depuis l'éditeur dans TOUTES les alliances", () => {
     for (const f of Object.keys(ALLIANCES)) {
       expect(getAssignableRaces(f), f).toContain("Insectes");
     }
   });
 
-  it("passe la validation serveur dans une autre faction — là où une race ordinaire est refusée", () => {
+  it("passe la validation serveur dans une autre alliance — là où une race ordinaire est refusée", () => {
     expect(validateRace("Insectes", "Elfes")).toEqual({ ok: true, race: "Insectes" });
     expect(validateRace("Insectes", "Morts-Vivants")).toEqual({ ok: true, race: "Insectes" });
     expect(validateRace("Ghoules", "Elfes").ok).toBe(false);
   });
 
-  it("hors de la Meute, n'ouvre que des clans de la faction hôte (ceux qui acceptent toutes les races)", () => {
+  it("hors de la Meute, n'ouvre que des factions de l'alliance hôte (ceux qui acceptent toutes les races)", () => {
     const factions = getFactionNamesForRace("Elfes", "Insectes");
     const tous = new Set(getAllFactionNames("Elfes"));
     for (const c of factions) expect(tous.has(c), c).toBe(true);
     expect(factions).not.toContain("La Forêt Enchantée");
   });
 
-  it("garde son profil de pouvoirs hors de sa faction d'origine", () => {
+  it("garde son profil de pouvoirs hors de son alliance d'origine", () => {
     expect(getTransverseRaceProfile("Insectes")).toBe(ALLIANCES["Hommes-Bêtes"].raceProfiles?.["Insectes"]);
     expect(getTransverseRaceProfile("Ghoules")).toBeUndefined();
     // Génération dans une alliance hôte : la race est conservée et la carte sort.
@@ -85,12 +85,12 @@ describe("transversalité", () => {
   });
 });
 
-describe("le clan GARDE ses stats — la race n'en déclare aucune", () => {
+describe("la faction GARDE ses stats — la race n'en déclare aucune", () => {
   it("les Insectes ne déclarent AUCUN statWeights", () => {
     expect(insectes().statWeights).toBeUndefined();
   });
 
-  it("le clan, lui, garde bien les siens", () => {
+  it("la faction, elle, garde bien les siens", () => {
     expect(faction().statWeights).toEqual({ atk: 0.85, def: 0.90 });
   });
 
@@ -121,12 +121,12 @@ describe("table de pouvoirs — c'est elle qui fait l'insecte", () => {
     expect(kws).toContain("Esquive");
   });
 
-  it("ne double AUCUN pouvoir du clan", () => {
+  it("ne double AUCUN pouvoir de la faction", () => {
     const duFaction = new Set(Object.keys(faction().likelyKeywords ?? {}));
     expect(Object.keys(insectes().likelyKeywords ?? {}).filter((k) => duFaction.has(k))).toEqual([]);
   });
 
-  it("dépasse l'ombrelle de faction partout où elle la recoupe (Vol, Esquive)", () => {
+  it("dépasse l'ombrelle d'alliance partout où elle la recoupe (Vol, Esquive)", () => {
     const alliance = def().likelyKeywords;
     const recoupes: string[] = [];
     for (const [kw, poids] of Object.entries(insectes().likelyKeywords ?? {})) {
@@ -135,7 +135,7 @@ describe("table de pouvoirs — c'est elle qui fait l'insecte", () => {
     expect(recoupes.sort()).toEqual(["Esquive", "Vol"]);
   });
 
-  it("ne sollicite aucun pouvoir interdit de la faction", () => {
+  it("ne sollicite aucun pouvoir interdit de l'alliance", () => {
     const interdits = new Set(def().forbiddenKeywords);
     expect(Object.keys(insectes().likelyKeywords ?? {}).filter((k) => interdits.has(k))).toEqual([]);
   });

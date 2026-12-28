@@ -13,11 +13,11 @@ const lignes: LigneIllustration[] = [
 const admises = (f: string) => f !== "X";
 
 describe("choisirAffiches", () => {
-  it("rend une illustration par faction, toutes différentes", () => {
+  it("rend une illustration par alliance, toutes différentes", () => {
     expect(choisirAffiches(lignes, admises, 0, 3)).toEqual(["a1", "b1", "c1"]);
   });
 
-  it("écarte les factions refusées et les lignes sans faction ou sans image", () => {
+  it("écarte les alliances refusées et les lignes sans alliance ou sans image", () => {
     const out = choisirAffiches(lignes, admises, 0, 5);
     expect(out).toHaveLength(3);
     expect(out).not.toContain("x1");

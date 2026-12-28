@@ -51,7 +51,7 @@ describe("possession", () => {
     allCommonsUnlocked: true, unlockedAlliances: new Set<string>(), starterAlliance: null, ...over,
   } as OwnershipContext);
 
-  it("jamais possédée : ni par les communes de faction, ni acquise, ni par un compte qui voit tout", () => {
+  it("jamais possédée : ni par les communes d'alliance, ni acquise, ni par un compte qui voit tout", () => {
     const c = horsDeck("Spectre", { id: 77 });
     expect(isCardOwned(c, ctx())).toBe(false);
     expect(isCardOwned(c, ctx({ collectedCardIds: new Set([77]) }))).toBe(false);
@@ -67,7 +67,7 @@ describe("viviers de tirage", () => {
     expect(tirables(cartes, new Set()).map((c) => c.name)).toEqual(["Soldat"]);
   });
 
-  it("buildPools : absente du vivier de faction et du vivier des sorts", () => {
+  it("buildPools : absente du vivier d'alliance et du vivier des sorts", () => {
     const sort = (name: string, over: Partial<Card> = {}) => carte(name, { card_type: "spell", attack: null, health: null, ...over });
     const { allianceCards, allSpells } = buildPools(
       [carte("Soldat"), horsDeck("Spectre")],
@@ -117,7 +117,7 @@ describe("arrivée en partie : désignée seulement", () => {
     expect(jouer(s, composee("invocation", 9301)).players[0].board.map((c) => c.card.name)).toEqual(["Spectre"]);
   });
 
-  it("partie lancée AVANT le vivier à part : la carte liée restée dans le vivier de faction se résout toujours", () => {
+  it("partie lancée AVANT le vivier à part : la carte liée restée dans le vivier d'alliance se résout toujours", () => {
     const s = mkState();
     s.allianceCardPool = [carte("Autre", { id: 9300 }), carte("Liée d'avant", { id: 9302 })];
     // Pas de linkedCardPool : état d'une partie en cours au déploiement.
@@ -126,7 +126,7 @@ describe("arrivée en partie : désignée seulement", () => {
 });
 
 describe("simulation : mêmes viviers qu'en partie", () => {
-  it("la carte liée hors deck est rangée à part, pas dans le vivier de faction", () => {
+  it("la carte liée hors deck est rangée à part, pas dans le vivier d'alliance", () => {
     const spectre = horsDeck("Spectre", { id: 9301 });
     const invocateur = carte("Invocateur", {
       id: 9303,

@@ -18,7 +18,7 @@ const ALIGNMENTS = new Set(["bon", "neutre", "maléfique", "spéciale"]);
 const KEYWORD_KEYS = new Set(Object.keys(KEYWORDS));
 
 describe("cohérence des données ALLIANCES", () => {
-  it("chaque clan déclaré dans clans[] possède un profil (factionProfiles)", () => {
+  it("chaque faction déclarée dans factions[] possède un profil (factionProfiles)", () => {
     for (const [fid, def] of Object.entries(ALLIANCES)) {
       const declared = getAllFactionNames(fid);
       for (const faction of declared) {
@@ -27,7 +27,7 @@ describe("cohérence des données ALLIANCES", () => {
     }
   });
 
-  it("chaque mot-clé cité (likely/forbidden, race/faction) existe dans KEYWORDS", () => {
+  it("chaque mot-clé cité (likely/forbidden, race/alliance) existe dans KEYWORDS", () => {
     for (const [fid, def] of Object.entries(ALLIANCES)) {
       const maps: Record<string, number>[] = [def.likelyKeywords];
       for (const rp of Object.values(def.raceProfiles ?? {})) if (rp.likelyKeywords) maps.push(rp.likelyKeywords);
@@ -39,19 +39,19 @@ describe("cohérence des données ALLIANCES", () => {
     }
   });
 
-  it("chaque race d'une faction est rattachée à une faction (RACE_TO_ALLIANCE)", () => {
+  it("chaque race d'une alliance est rattachée à une alliance (RACE_TO_ALLIANCE)", () => {
     for (const [fid, def] of Object.entries(ALLIANCES)) {
       for (const race of def.races) expect(getAllianceForRace(race), `${fid} / ${race}`).not.toBeNull();
     }
   });
 
-  it("chaque faction a un alignement valide", () => {
+  it("chaque alliance a un alignement valide", () => {
     for (const [fid, def] of Object.entries(ALLIANCES)) {
       expect(ALIGNMENTS.has(def.alignment), `${fid}`).toBe(true);
     }
   });
 
-  it("compte 10 factions, plus le réservoir Universel", () => {
+  it("compte 10 alliances, plus le réservoir Universel", () => {
     expect(Object.keys(ALLIANCES)).toHaveLength(11);
   });
 });
@@ -77,13 +77,13 @@ describe("deriveRaceForFaction — race persistée par le mana", () => {
     expect(counts.Orcs).toBeGreaterThan(counts.Wargs);
   });
 
-  it("faction Hobbits : Hobbits <= 5, Hommes-Arbres >= 6", () => {
+  it("alliance Hobbits : Hobbits <= 5, Hommes-Arbres >= 6", () => {
     expect(deriveRaceForFaction("Elfes", "La Combe Verte", 3)).toBe("Hobbits");
     expect(deriveRaceForFaction("Elfes", "La Combe Verte", 5)).toBe("Hobbits");
     expect(deriveRaceForFaction("Elfes", "La Combe Verte", 6)).toBe("Hommes-Arbres");
   });
 
-  it("renvoie null pour un clan sans bandes", () => {
+  it("renvoie null pour une faction sans bandes", () => {
     expect(deriveRaceForFaction("Elfes", "Les Sylvains", 4)).toBeNull();
     expect(deriveRaceForFaction("Nains", "La Forge Ardente", 4)).toBeNull();
   });
@@ -115,10 +115,10 @@ describe("interdits assouplis", () => {
   });
 });
 
-describe("clan des Mimis + race libre", () => {
+describe("faction des Mimis + race libre", () => {
   // Ex-« Les Mignons », faction bonus inerte depuis la refonte : réactivé comme
   // faction normal et renommé « La Forêt Enchantée ».
-  it("La Forêt Enchantée est un clan jouable, réservé aux Mimis", () => {
+  it("La Forêt Enchantée est une faction jouable, réservée aux Mimis", () => {
     expect(ALLIANCES["Hommes-Bêtes"].factionProfiles?.["La Forêt Enchantée"]).toBeDefined();
     expect(getAllFactionNames("Hommes-Bêtes")).toContain("La Forêt Enchantée");
     expect(getFactionNamesForRace("Hommes-Bêtes", "Mimis")).toContain("La Forêt Enchantée");
@@ -128,7 +128,7 @@ describe("clan des Mimis + race libre", () => {
     expect(getAllFactionNames("Hommes-Bêtes")).not.toContain("Les Mignons");
   });
 
-  it("Aigles Géants (race libre) accède à tous les clans elfes", () => {
+  it("Aigles Géants (race libre) accède à toutes les factions elfes", () => {
     const all = getAllFactionNames("Elfes");
     expect(getFactionNamesForRace("Elfes", "Aigles Géants").sort()).toEqual(all.sort());
     // Une race non-libre reste restreinte à ses factions.
@@ -137,7 +137,7 @@ describe("clan des Mimis + race libre", () => {
 });
 
 describe("races ailées des Royaumes Libres (Griffons / Faucons)", () => {
-  it("appartiennent à la faction Humains et accèdent à ses quatre clans (transversaux)", () => {
+  it("appartiennent à l'alliance Humains et accèdent à ses quatre factions (transversales)", () => {
     expect(getAllianceForRace("Griffons")).toBe("Humains");
     expect(getAllianceForRace("Faucons")).toBe("Humains");
     const all = getAllFactionNames("Humains");
@@ -160,14 +160,14 @@ describe("races ailées des Royaumes Libres (Griffons / Faucons)", () => {
 // Volcan. Le modèle l'exprime par un second groupe `factions` ciblant la race,
 // comme les Elfes — les deux autres factions de l'alliance lui restent fermés.
 describe("race Esprits — rattachement au Royaume des Masques et aux Fils du Volcan", () => {
-  it("les Esprits n'ouvrent que leurs deux clans", () => {
+  it("les Esprits n'ouvrent que leurs deux factions", () => {
     expect(getFactionNamesForRace("RoyaumesDuSoleil", "Esprits")).toEqual([
       "Le Royaume des Masques",
       "Les Fils du Volcan",
     ]);
   });
 
-  it("les Humains de la faction gardent bien leurs quatre clans", () => {
+  it("les Humains de l'alliance gardent bien leurs quatre factions", () => {
     // Le passage de `appliesTo: "all"` à `appliesTo: "Humains"` ne doit rien
     // retirer à la race historique de l'alliance.
     expect(getFactionNamesForRace("RoyaumesDuSoleil", "Humains")).toEqual([
@@ -178,7 +178,7 @@ describe("race Esprits — rattachement au Royaume des Masques et aux Fils du Vo
     ]);
   });
 
-  it("les deux clans d'Esprits acceptent les deux races, les autres clans non", () => {
+  it("les deux factions d'Esprits acceptent les deux races, les autres factions non", () => {
     expect(getRacesForFaction("Le Royaume des Masques").sort()).toEqual(["Esprits", "Humains"]);
     expect(getRacesForFaction("Les Fils du Volcan").sort()).toEqual(["Esprits", "Humains"]);
     // Les deux factions restés purement humains verrouillent la contrepartie :
@@ -187,13 +187,13 @@ describe("race Esprits — rattachement au Royaume des Masques et aux Fils du Vo
     expect(getRacesForFaction("Les Seigneurs des Dunes")).toEqual(["Humains"]);
   });
 
-  it("la race est rattachée sans ambiguïté à sa faction", () => {
+  it("la race est rattachée sans ambiguïté à son alliance", () => {
     // « Humains » est déclarée par plusieurs alliances ; « Esprits » par une
     // seule, donc getAllianceForRace est déterministe pour elle.
     expect(getAllianceForRace("Esprits")).toBe("RoyaumesDuSoleil");
   });
 
-  it("le profil de race COMPLÈTE celui du clan sans l'écraser", () => {
+  it("le profil de race COMPLÈTE celui de la faction sans l'écraser", () => {
     // Cascade faction > race > alliance, comblée mot-clé par mot-clé : la faction
     // garde la main sur Convocation, la race ajoute l'incorporel.
     const def = ALLIANCES["RoyaumesDuSoleil"];
@@ -212,13 +212,13 @@ describe("race Esprits — rattachement au Royaume des Masques et aux Fils du Vo
 // pèse que sur les mots-clés. Ces tests verrouillent les deux faits, et surtout
 // la contrepartie du rattachement — les trois autres factions restent fermés.
 describe("race Nagas — rattachement aux seuls Défenseurs d'Ivoire", () => {
-  it("les Nagas n'ouvrent que leur clan", () => {
+  it("les Nagas n'ouvrent que leur faction", () => {
     expect(getFactionNamesForRace("EmpireDuMilieu", "Nagas")).toEqual([
       "Les Défenseurs d'Ivoire",
     ]);
   });
 
-  it("les Humains de la faction gardent bien leurs quatre clans", () => {
+  it("les Humains de l'alliance gardent bien leurs quatre factions", () => {
     // Le passage de `appliesTo: "all"` à `appliesTo: "Humains"` ne doit rien
     // retirer à la race historique de l'alliance.
     expect(getFactionNamesForRace("EmpireDuMilieu", "Humains")).toEqual([
@@ -229,7 +229,7 @@ describe("race Nagas — rattachement aux seuls Défenseurs d'Ivoire", () => {
     ]);
   });
 
-  it("le clan accueille les deux races, aucun autre ne s'ouvre aux Nagas", () => {
+  it("la faction accueille les deux races, aucun autre ne s'ouvre aux Nagas", () => {
     expect(getRacesForFaction("Les Défenseurs d'Ivoire").sort()).toEqual(["Humains", "Nagas"]);
     // La contrepartie du rattachement : ouvrir la race ne l'ouvre pas partout.
     expect(getRacesForFaction("Les Hordes des Steppes")).toEqual(["Humains"]);
@@ -242,14 +242,14 @@ describe("race Nagas — rattachement aux seuls Défenseurs d'Ivoire", () => {
     expect(getRacesForFaction("Les Lames de l'Ombre")).not.toContain("Nagas");
   });
 
-  it("la faction ne déclare plus AUCUN groupe transversal", () => {
+  it("l'alliance ne déclare plus AUCUN groupe transversal", () => {
     // C'est ce qui rend le rattachement effectif : un seul `appliesTo: "all"`
     // résiduel rouvrirait les quatre factions aux Nagas, en silence.
     const groupes = ALLIANCES["EmpireDuMilieu"].factions ?? [];
     expect(groupes.filter((g) => g.appliesTo === "all")).toEqual([]);
   });
 
-  it("la race est rattachée sans ambiguïté à sa faction", () => {
+  it("la race est rattachée sans ambiguïté à son alliance", () => {
     // « Humains » est déclarée par plusieurs alliances ; « Nagas » par une seule.
     expect(getAllianceForRace("Nagas")).toBe("EmpireDuMilieu");
   });
@@ -260,7 +260,7 @@ describe("race Nagas — profil « gardiens des temples »", () => {
   const nagas = () => def().raceProfiles?.["Nagas"] ?? {};
   const ivoire = () => def().factionProfiles?.["Les Défenseurs d'Ivoire"] ?? {};
 
-  it("ne déclare AUCUN statWeights — le clan garde les siens", () => {
+  it("ne déclare AUCUN statWeights — la faction garde les siens", () => {
     // La cascade est `factionStatW ?? raceStatW` : un choix d'objet ENTIER. La faction
     // déclarant les siens, tout gabarit posé sur la race serait mort-né sans le
     // moindre avertissement (leçon des Mammouths). L'omission le DIT.
@@ -268,7 +268,7 @@ describe("race Nagas — profil « gardiens des temples »", () => {
     expect(ivoire().statWeights).toEqual({ atk: 1.15, def: 1.15 });
   });
 
-  it("joue le registre que le clan ne joue jamais", () => {
+  it("joue le registre que la faction ne joue jamais", () => {
     const kws = Object.keys(nagas().likelyKeywords ?? {});
     expect(kws).toContain("Contresort X");
     expect(kws).toContain("Régénération X");
@@ -279,13 +279,13 @@ describe("race Nagas — profil « gardiens des temples »", () => {
     expect(kws).not.toContain("Armure");
   });
 
-  it("n'entre en concurrence sur AUCUN mot-clé du clan", () => {
+  it("n'entre en concurrence sur AUCUN mot-clé de la faction", () => {
     // La faction gagne mot-clé par mot-clé : un doublon serait une ligne morte.
     const duFaction = new Set(Object.keys(ivoire().likelyKeywords ?? {}));
     expect(Object.keys(nagas().likelyKeywords ?? {}).filter((k) => duFaction.has(k))).toEqual([]);
   });
 
-  it("dépasse l'ombrelle de faction là où il la recoupe", () => {
+  it("dépasse l'ombrelle d'alliance là où il la recoupe", () => {
     // Même raison : un poids égal à celui de l'alliance n'ajouterait rien.
     const alliance = def().likelyKeywords;
     for (const [kw, poids] of Object.entries(nagas().likelyKeywords ?? {})) {
@@ -293,7 +293,7 @@ describe("race Nagas — profil « gardiens des temples »", () => {
     }
   });
 
-  it("ne sollicite aucun mot-clé interdit de la faction", () => {
+  it("ne sollicite aucun mot-clé interdit de l'alliance", () => {
     // Poison, l'évidence pour un serpent, en fait partie : la magie des eaux en
     // tient lieu.
     const interdits = new Set(def().forbiddenKeywords);
@@ -301,7 +301,7 @@ describe("race Nagas — profil « gardiens des temples »", () => {
     expect(Object.keys(nagas().likelyKeywords ?? {}).filter((k) => interdits.has(k))).toEqual([]);
   });
 
-  it("la génération renvoie bien la race et le corps du clan", () => {
+  it("la génération renvoie bien la race et le corps de la faction", () => {
     const carte = generateCardStats("EmpireDuMilieu", "Unité", "Commune", 4, "Nagas", "Les Défenseurs d'Ivoire");
     expect(carte.race).toBe("Nagas");
     // Même gabarit que les Humains de la faction : c'est l'arbitrage assumé.

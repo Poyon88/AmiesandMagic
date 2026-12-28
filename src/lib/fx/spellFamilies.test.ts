@@ -31,12 +31,12 @@ describe("familleDuSort", () => {
     expect(familleDuSort(sort({ name: "Dernier Recours", keywords: ["poison"] as Card["keywords"], alliance: "Humains" }))).toBe("poison");
   });
 
-  it("donne aux Élémentaires la signature de leur clan", () => {
+  it("donne aux Élémentaires la signature de leur faction", () => {
     expect(familleDuSort(sort({ name: "Modelage primordial", alliance: "Élémentaires", faction: "Le Socle du Monde" }))).toBe("terre");
     expect(familleDuSort(sort({ name: "Souffle contraire", alliance: "Élémentaires", faction: "Le Souffle des Cimes" }))).toBe("foudre");
   });
 
-  it("finit par la faction, puis l'arcane", () => {
+  it("finit par l'alliance, puis l'arcane", () => {
     expect(familleDuSort(sort({ name: "Mémoire arrachée", alliance: "Morts-Vivants" }))).toBe("ombre");
     expect(familleDuSort(sort({ name: "Entrelacement", alliance: "Elfes" }))).toBe("nature");
     expect(familleDuSort(sort({ name: "Sans attache" }))).toBe("arcane");

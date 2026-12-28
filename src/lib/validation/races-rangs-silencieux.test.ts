@@ -35,17 +35,17 @@ describe("rattachement", () => {
     expect(getFactionNamesForRace("Morts-Vivants", "Ghoules")).toEqual(["Les Rangs Silencieux"]);
   });
 
-  it("porte le clan à trois races, rangée avec ses voisines", () => {
+  it("porte la faction à trois races, rangée avec ses voisines", () => {
     expect(getRacesForFaction("Les Rangs Silencieux")).toEqual(["Squelettes", "Zombies", "Ghoules"]);
   });
 
-  it("passe la validation serveur, et seulement dans sa faction", () => {
+  it("passe la validation serveur, et seulement dans son alliance", () => {
     expect(validateRace("Ghoules", "Morts-Vivants")).toEqual({ ok: true, race: "Ghoules" });
     expect(validateRace("Ghoules", "Elfes").ok).toBe(false);
   });
 });
 
-describe("le clan GARDE ses stats — la race n'en déclare aucune", () => {
+describe("la faction GARDE ses stats — la race n'en déclare aucune", () => {
   it("les Ghoules ne déclarent AUCUN statWeights", () => {
     // La cascade est `factionStatW ?? raceStatW` : un choix d'OBJET ENTIER. La faction
     // déclarant les siens, tout gabarit posé ici serait mort-né sans le moindre
@@ -53,7 +53,7 @@ describe("le clan GARDE ses stats — la race n'en déclare aucune", () => {
     expect(ghoules().statWeights).toBeUndefined();
   });
 
-  it("le clan, lui, garde bien les siens", () => {
+  it("la faction, elle, garde bien les siens", () => {
     // Les céder aurait renvoyé Squelettes et Zombies — qui n'ont aucun profil de
     // race — à l'ombrelle d'alliance (1.05/0.95 au lieu de 1.00/0.90).
     expect(faction().statWeights).toEqual({ atk: 1.00, def: 0.90 });
@@ -92,7 +92,7 @@ describe("table de pouvoirs — c'est elle qui distingue la goule", () => {
     expect(kws).toContain("Dévoration X");
   });
 
-  it("ne double AUCUN pouvoir du clan", () => {
+  it("ne double AUCUN pouvoir de la faction", () => {
     // Le poids de faction gagne pouvoir par pouvoir : un doublon serait une ligne
     // morte. Nécrophagie en est l'exemple — signature évidente de la goule, mais
     // déjà premier poids de la faction (0.55), d'où elle lui vient.
@@ -101,7 +101,7 @@ describe("table de pouvoirs — c'est elle qui distingue la goule", () => {
     expect(Object.keys(ghoules().likelyKeywords ?? {}).filter((k) => duFaction.has(k))).toEqual([]);
   });
 
-  it("ne recoupe l'ombrelle de faction sur aucun pouvoir", () => {
+  it("ne recoupe l'ombrelle d'alliance sur aucun pouvoir", () => {
     // Là où elle la recouperait, le poids devrait la DÉPASSER pour valoir
     // quelque chose ; ici le registre est entièrement neuf, donc la question ne
     // se pose pas — et ce test le verrouille.
@@ -111,7 +111,7 @@ describe("table de pouvoirs — c'est elle qui distingue la goule", () => {
     }
   });
 
-  it("ne sollicite aucun pouvoir interdit de la faction", () => {
+  it("ne sollicite aucun pouvoir interdit de l'alliance", () => {
     const interdits = new Set(def().forbiddenKeywords);
     expect(Object.keys(ghoules().likelyKeywords ?? {}).filter((k) => interdits.has(k))).toEqual([]);
   });

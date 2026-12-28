@@ -57,7 +57,7 @@ const t0 = Date.now();
 const lignes: string[] = [];
 
 if (heroId == null) {
-  lignes.push(`| Héros | Clan | PV | Coût pouvoir | Victoires | Taux | IC 95 % |`, `|---|---|---|---|---|---|---|`);
+  lignes.push(`| Héros | Faction | PV | Coût pouvoir | Victoires | Taux | IC 95 % |`, `|---|---|---|---|---|---|---|`);
   const res = heroes
     .map((h) => ({ h, m: mesurer(h) }))
     .filter((x): x is { h: HeroDefinition; m: NonNullable<ReturnType<typeof mesurer>> } => !!x.m && x.m.n > 0)
@@ -71,7 +71,7 @@ if (heroId == null) {
   lignes.push(`Héros #${h.id} (${h.faction}), PV actuels ${pvDeDepart(h)}`, "", `| PV de départ | Victoires | Taux | IC 95 % | Tours moyens |`, `|---|---|---|---|---|`);
   for (const pv of paliers) {
     const m = mesurer({ ...h, startingHp: pv });
-    if (!m) throw new Error(`clan du héros #${heroId} sans deck jouable`);
+    if (!m) throw new Error(`faction du héros #${heroId} sans deck jouable`);
     lignes.push(`| ${pv} | ${m.v}/${m.n} | ${pct(m.taux)} | ${pct(m.bas)}–${pct(m.haut)} | ${m.tours.toFixed(1)} |`);
   }
 }

@@ -22,7 +22,7 @@ const consecration = () => mkInstance(mkCard({
 }));
 
 describe("Don composé vers le deck", () => {
-  it("ne confère qu'aux créatures du clan, pas aux actions", () => {
+  it("ne confère qu'aux créatures de la faction, pas aux actions", () => {
     const s = mkState();
     const creature = mkInstance(mkCard({ name: "Sœur", attack: 1, health: 1, faction: FACTION }));
     const action = mkInstance(mkCard({ name: "Réprimande", card_type: "spell", faction: FACTION }));

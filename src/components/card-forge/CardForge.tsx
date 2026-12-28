@@ -1141,7 +1141,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
     );
 
     if (allianceName) {
-      parts.push(`Thematic faction: ${allianceName}.`);
+      parts.push(`Thematic alliance: ${allianceName}.`);
     }
     if (allianceAlign) {
       const alignDesc: Record<string, string> = {
@@ -1156,7 +1156,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
       parts.push(`Central emblem themed around ${cbRace}: incorporate iconic silhouette, weapons or natural elements of that race into the crest.`);
     }
     if (cbFaction) {
-      parts.push(`Subtle decorative motif hinting at the "${cbFaction}" clan woven into the frame.`);
+      parts.push(`Subtle decorative motif hinting at the "${cbFaction}" faction woven into the frame.`);
     }
     if (cbInstructions.trim()) {
       parts.push(`Additional requirements from the artist: ${cbInstructions.trim()}`);
@@ -1458,7 +1458,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
     } else {
       parts.push(`Subject: ${preset.hints}.`);
       if (allianceName) {
-        parts.push(`Thematic faction: ${allianceName}${allianceAlign && alignDesc[allianceAlign] ? `, ${alignDesc[allianceAlign]}` : ""}.`);
+        parts.push(`Thematic alliance: ${allianceName}${allianceAlign && alignDesc[allianceAlign] ? `, ${alignDesc[allianceAlign]}` : ""}.`);
       }
       if (bdRace) {
         parts.push(`Thematic ${bdRace} influence on the props, architecture and natural elements of the scene.`);
@@ -1467,8 +1467,8 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
         // Charte de la faction : son univers (palette, matériaux, motifs) habille les
         // bandes latérales et les accessoires. Sans charte, l'ancien rappel.
         parts.push(bdCharte
-          ? `Clan "${bdFaction}": dress the side strips and props in this clan's art direction.\n${bdCharte}`
-          : `Subtle decorative motif hinting at the "${bdFaction}" clan woven into the side strips and props.`);
+          ? `Faction "${bdFaction}": dress the side strips and props in this faction's art direction.\n${bdCharte}`
+          : `Subtle decorative motif hinting at the "${bdFaction}" faction woven into the side strips and props.`);
       }
     }
 
@@ -2386,8 +2386,8 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
     const nameHint = tokenName ? ` named "${tokenName}"` : '';
     const factionHint = !tokenFaction ? ''
       : tokenCharte
-        ? ` Belongs to the "${tokenFaction}" clan: follow its art direction for palette, lighting, environment, gear and motifs (the creature itself stays a ${tokenRace}).\n${tokenCharte}\n`
-        : ` Belongs to the "${tokenFaction}" clan: weave subtle visual motifs of that clan (palette, ornamentation, body paint, regalia or environmental hints) into the appearance and the surrounding atmosphere.`;
+        ? ` Belongs to the "${tokenFaction}" faction: follow its art direction for palette, lighting, environment, gear and motifs (the creature itself stays a ${tokenRace}).\n${tokenCharte}\n`
+        : ` Belongs to the "${tokenFaction}" faction: weave subtle visual motifs of that faction (palette, ornamentation, body paint, regalia or environmental hints) into the appearance and the surrounding atmosphere.`;
     const kwHint = tokenKeywords.length > 0 ? ` Abilities: ${tokenKeywords.join(", ")}.` : '';
     // Same aesthetic vocabulary as the main card illustrator (see
     // /api/cards/generate-text route): cinematic dark fantasy, painterly,

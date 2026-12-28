@@ -27,7 +27,7 @@ function offres(pool: Card[], possedees: number[], n = 600): Card[][] {
 }
 
 describe("Sélection Royale X — vivier", () => {
-  it("faction de la source seule : ni autre faction du même alignement, ni neutre", () => {
+  it("alliance de la source seule : ni autre alliance du même alignement, ni neutre", () => {
     const s = etat([commune(1), commune(2), commune(3, { alliance: "Humains" }), commune(4, { alliance: "Mercenaires" })]);
     expect(getRenfortRoyalCards(s, 3, source).map((c) => c.id).sort()).toEqual([1, 2]);
   });
@@ -59,7 +59,7 @@ describe("Sélection Royale X — vivier", () => {
     expect(getRenfortRoyalCards(etat(pool), 7, source)).toEqual([]);
   });
 
-  it("le filtre de la carte se cumule, et une faction imposée par le filtre remplace celle de la source", () => {
+  it("le filtre de la carte se cumule, et une alliance imposée par le filtre remplace celle de la source", () => {
     const pool = [commune(1, { race: "Nains" }), commune(2, { race: "Golems" }), commune(3, { alliance: "Elfes" })];
     expect(getRenfortRoyalCards(etat(pool), 3, source, { race: "Golems" }).map((c) => c.id)).toEqual([2]);
     expect(getRenfortRoyalCards(etat(pool), 3, source, { alliance: "Elfes" }).map((c) => c.id)).toEqual([3]);

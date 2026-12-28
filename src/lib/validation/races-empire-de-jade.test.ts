@@ -34,14 +34,14 @@ describe("rattachement", () => {
     expect(getFactionNamesForRace("EmpireDuMilieu", "Qilins")).toEqual([FACTION]);
   });
 
-  it("porte le clan à deux races, sans toucher aux trois autres", () => {
+  it("porte la faction à deux races, sans toucher aux trois autres", () => {
     expect(getRacesForFaction(FACTION)).toEqual(["Humains", "Qilins"]);
     expect(getRacesForFaction("Les Hordes des Steppes")).toEqual(["Humains"]);
     expect(getRacesForFaction("Les Lames de l'Ombre")).toEqual(["Humains", "Tengu", "Oni"]);
     expect(getRacesForFaction("Les Défenseurs d'Ivoire")).toEqual(["Humains", "Nagas"]);
   });
 
-  it("chaque race de la faction a son groupe — aucune n'est orpheline de clan", () => {
+  it("chaque race de l'alliance a son groupe — aucune n'est orpheline de faction", () => {
     // L'alliance n'a plus de groupe « all » : une race déclarée sans entrée dans
     // `factions` n'ouvrirait AUCUN faction, en silence.
     for (const race of def().races) {
@@ -49,20 +49,20 @@ describe("rattachement", () => {
     }
   });
 
-  it("passe la validation serveur, et seulement dans sa faction", () => {
+  it("passe la validation serveur, et seulement dans son alliance", () => {
     expect(validateRace("Qilins", "EmpireDuMilieu")).toEqual({ ok: true, race: "Qilins" });
     expect(validateRace("Qilins", "Elfes").ok).toBe(false);
   });
 });
 
-describe("le clan GARDE ses stats — la race n'en déclare aucune", () => {
+describe("la faction GARDE ses stats — la race n'en déclare aucune", () => {
   it("les Qilins ne déclarent AUCUN statWeights", () => {
     // La cascade est `factionStatW ?? raceStatW` : un choix d'OBJET ENTIER. Tout
     // gabarit posé ici serait mort-né sans le moindre avertissement.
     expect(qilins().statWeights).toBeUndefined();
   });
 
-  it("le clan, lui, garde bien les siens — et ce corps défensif sied au qilin", () => {
+  it("la faction, elle, garde bien les siens — et ce corps défensif sied au qilin", () => {
     expect(faction().statWeights).toEqual({ atk: 0.90, def: 1.20 });
     const moy = (champ: "attack" | "defense") => {
       let t = 0;
@@ -73,24 +73,24 @@ describe("le clan GARDE ses stats — la race n'en déclare aucune", () => {
   });
 });
 
-describe("table de pouvoirs — le clan calcule, le qilin bénit", () => {
+describe("table de pouvoirs — la faction calcule, le qilin bénit", () => {
   it("guérit, protège, et tire sa force de ce qu'aucun sang n'ait coulé", () => {
     expect(pouvoirs()).toEqual(expect.arrayContaining(["Bénédiction", "Bouclier", "Pureté +X/+Y"]));
   });
 
-  it("ne double AUCUN pouvoir du clan", () => {
+  it("ne double AUCUN pouvoir de la faction", () => {
     const duFaction = new Set(Object.keys(faction().likelyKeywords ?? {}));
     expect(pouvoirs().filter((k) => duFaction.has(k))).toEqual([]);
   });
 
-  it("ne recoupe l'ombrelle de faction sur aucun pouvoir", () => {
+  it("ne recoupe l'ombrelle d'alliance sur aucun pouvoir", () => {
     // Registre entièrement neuf : la question du dépassement ne se pose pas, et
     // ce test le verrouille (là où il la recouperait, il devrait la dépasser).
     const alliance = def().likelyKeywords;
     expect(pouvoirs().filter((k) => alliance[k] !== undefined)).toEqual([]);
   });
 
-  it("ne marche sur aucune autre race de la faction", () => {
+  it("ne marche sur aucune autre race de l'alliance", () => {
     // En particulier les Nagas, l'autre race mystique : eux veillent et
     // contre-lancent, lui soigne et protège.
     const ailleurs = new Set(
@@ -101,7 +101,7 @@ describe("table de pouvoirs — le clan calcule, le qilin bénit", () => {
     expect(pouvoirs().filter((k) => ailleurs.has(k))).toEqual([]);
   });
 
-  it("ne sollicite aucun pouvoir interdit de la faction", () => {
+  it("ne sollicite aucun pouvoir interdit de l'alliance", () => {
     const interdits = new Set(def().forbiddenKeywords);
     expect(pouvoirs().filter((k) => interdits.has(k))).toEqual([]);
   });

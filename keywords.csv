@@ -23,14 +23,14 @@ Combustion;1;Non;Main;Invocation : défaussez une carte de votre main, puis pioc
 Terreur;2;Non;Terrain;Les unités adverses perdent 1 ATK en présence de cette carte.
 Pauvreté X;1;Non;Terrain;Cette unité perd autant de Force que le nombre de cartes en main de l'adversaire (X dynamique).
 Armure;2;Non;Terrain;Réduit de moitié les dégâts de combat reçus (arrondi au supérieur) ; les dégâts de sorts ne sont pas réduits.
-Commandement;2;Non;Terrain;Les alliés de même faction gagnent +1/+1.
+Commandement;2;Non;Terrain;Les alliés de même alliance gagnent +1/+1.
 Fureur;2;Non;Terrain;Après avoir subi des dégâts, attaque immédiatement une unité adverse au choix.
 Double Attaque;2;Non;Terrain;En phase offensive uniquement : inflige deux fois son ATK, dont la première fois en Première Frappe.
 Invisible;2;Non;Terrain;Ne peut pas être ciblé par des sorts ni par des capacités d'unités adverses.
 Canalisation;2;Non;Terrain;Tant que cette unité est en jeu, vos sorts coûtent 1 mana de moins.
 Catalyse;2;Non;Main;Invocation : réduit de 1 le coût en mana de toutes les unités de même race dans votre main.
 Contresort;2;Non;Terrain;Invocation : annule le prochain sort adverse.
-Convocation X;2;Oui;Terrain;Invocation : crée un token X/X de même race et clan (si clan indiqué sur la carte).
+Convocation X;2;Oui;Terrain;Invocation : crée un token X/X de même race et faction (si faction indiqué sur la carte).
 Invocation X;2;Oui;Terrain;Invocation : invoque une créature aléatoire de coût exactement X de votre collection (communes + éditions limitées possédées, même alignement, format en cours).
 Déchainement X/Y;3;Oui;Terrain;Invocation (unité) ou Lancement (sort) : lance X sorts aléatoires de coût exactement Y de votre collection (communes + éditions limitées possédées, même alignement, format en cours), avec des cibles aléatoires.
 Malédiction;2;Non;Terrain;Invocation : ciblez une unité ennemie, elle est exilée à la fin du prochain tour adverse.
@@ -69,4 +69,4 @@ Transcendance;4;Non;Terrain;Immunité totale aux sorts adverses : ne peut subir 
 Vampirisme X;4;Oui;Terrain;Invocation : vole X PV à une unité ennemie ciblée et les ajoute aux PV de cette unité.
 Douleur X;0;Oui;Terrain;Invocation (unité) ou Lancement (sort) : inflige X dégâts à votre héros.
 Inspiration X;2;Oui;Main;Invocation (unité) ou Lancement (sort) : piochez X cartes.
-Entrainement X;3;Oui;Main;Selon le déclenchement (unité, tous déclencheurs) ou Lancement (sort) : octroie +X/+X à vos créatures en main de la même faction.
+Entrainement X;3;Oui;Main;Selon le déclenchement (unité, tous déclencheurs) ou Lancement (sort) : octroie +X/+X à vos créatures en main de la même alliance.

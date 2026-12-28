@@ -9,7 +9,7 @@ import { getSpellKeywordDesc, getSpellKeywordLabel } from "./spell-keywords";
 import { mkCard, mkInstance, mkState } from "./test-harness";
 import type { Card, GameAction, GameState } from "./types";
 
-const FACTION = "Clan des Premiers Géants";
+const FACTION = "Les Premiers Géants";
 const porteur = (x?: number, over: Partial<Card> = {}) => mkInstance(mkCard({
   name: "Étendard", mana_cost: 0, attack: 2, health: 3, faction: FACTION,
   keywords: ["fierte_de_la_faction"] as never,
@@ -49,7 +49,7 @@ describe("Fierté de la faction X", () => {
     expect(stats(poser(mkState(), porteur(2)), "Étendard")).toEqual([2, 3, 3]);
   });
 
-  it("une unité d'un autre clan, ou sans clan, ne reçoit rien", () => {
+  it("une unité d'une autre faction, ou sans faction, ne reçoit rien", () => {
     expect(stats(poser(poser(mkState(), porteur(2)), recrue("La Forge Ardente")))).toEqual([2, 2, 2]);
     expect(stats(poser(poser(mkState(), porteur(2)), mkInstance(mkCard({ name: "Recrue", mana_cost: 0, attack: 2, health: 2 }))))).toEqual([2, 2, 2]);
   });
@@ -81,14 +81,14 @@ const action = (x: number, over: Partial<Card> = {}, duration?: number) => mkIns
 const finDeTour = (s: GameState) => applyAction(s, { type: "end_turn" } as GameAction);
 
 describe("Fierté de la faction X — forme action", () => {
-  it("pose un emblème : les unités du clan posées ensuite arrivent avec +X/+X", () => {
+  it("pose un emblème : les unités de la faction posées ensuite arrivent avec +X/+X", () => {
     const st = poser(mkState(), action(2));
     expect(st.players[0].emblems).toMatchObject([{ abilityId: "fierte_de_la_faction", params: { amount: 2 }, stacks: 1, sourceFaction: FACTION }]);
     expect(st.players[0].emblems![0].duration).toBeUndefined();
     expect(stats(poser(st, recrue()))).toEqual([4, 4, 4]);
   });
 
-  it("ne renforce pas les unités déjà en jeu, ni celles d'un autre clan", () => {
+  it("ne renforce pas les unités déjà en jeu, ni celles d'une autre faction", () => {
     const st = poser(poser(mkState(), recrue()), action(2));
     expect(stats(st)).toEqual([2, 2, 2]);
     expect(stats(poser(st, mkInstance(mkCard({ name: "Autre", mana_cost: 0, attack: 2, health: 2, faction: "La Forge Ardente" }))), "Autre")).toEqual([2, 2, 2]);
@@ -110,13 +110,13 @@ describe("Fierté de la faction X — forme action", () => {
     expect(stats(poser(st, recrue()))).toEqual([7, 7, 7]);
   });
 
-  it("deux clans différents posent deux emblèmes distincts", () => {
+  it("deux factions différentes posent deux emblèmes distincts", () => {
     const st = poser(poser(mkState(), action(2)), action(2, { faction: "La Forge Ardente" }));
     expect(st.players[0].emblems).toHaveLength(2);
     expect(stats(poser(st, recrue()))).toEqual([4, 4, 4]);
   });
 
-  it("une action sans clan ne pose rien", () => {
+  it("une action sans faction ne pose rien", () => {
     expect(poser(mkState(), action(2, { faction: undefined })).players[0].emblems ?? []).toHaveLength(0);
   });
 

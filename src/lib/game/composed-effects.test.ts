@@ -80,7 +80,7 @@ describe("interpréteur composé — contenus d'effet", () => {
     expect(s.players[0].board.length).toBe(3); // la créature + 2 tokens
   });
 
-  it("token invoqué : faction EXPLICITE du template prioritaire (choix libre race↔faction)", () => {
+  it("token invoqué : alliance EXPLICITE du template prioritaire (choix libre race↔alliance)", () => {
     const s0 = mkState();
     // Token de race « Fauves » mais alliance explicite « Hommes-Bêtes ».
     s0.tokenTemplates = [{ id: 99, race: "Fauves", alliance: "Hommes-Bêtes", faction: null, name: "Tigre", attack: 3, health: 3, image_url: null, keywords: [] }];
@@ -90,7 +90,7 @@ describe("interpréteur composé — contenus d'effet", () => {
     expect(token.card.alliance).toBe("Hommes-Bêtes"); // pas l'alliance de l'invocateur
   });
 
-  it("token invoqué legacy (sans faction) : repli sur la faction de l'invocateur", () => {
+  it("token invoqué legacy (sans alliance) : repli sur l'alliance de l'invocateur", () => {
     const s0 = mkState();
     // Template sans alliance (token créé avant la colonne).
     s0.tokenTemplates = [{ id: 98, race: "Fauves", faction: null, name: "Tigre", attack: 3, health: 3, image_url: null, keywords: [] }];

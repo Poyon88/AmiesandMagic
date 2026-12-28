@@ -1,14 +1,14 @@
 # Ouverture des inscriptions — état et prérequis
 
 Au 2026-07-21. Fait suite au chantier « finaliser l'inscription » et au passage au
-modèle économique **« une faction offerte »**.
+modèle économique **« une alliance offerte »**.
 
 ---
 
 ## Ce qui est livré et vérifié
 
 Parcours complet validé en conditions réelles sur la base de production :
-**inscription → choix du pseudo → choix de la faction → collection filtrée**.
+**inscription → choix du pseudo → choix de l'alliance → collection filtrée**.
 
 - **L'inscription ne peut plus être un cul-de-sac.** `signUp` ne lisait jamais sa
   réponse : confirmation par email, email déjà pris et OAuth annulé finissaient
@@ -20,8 +20,8 @@ Parcours complet validé en conditions réelles sur la base de production :
   lieu d'échouer.
 - **Pages légales** `/legal/cgu` et `/legal/confidentialite` + case de
   consentement obligatoire, horodatée dans `profiles.cgu_accepted_at`.
-- **Modèle « une faction offerte »** : un nouveau joueur reçoit les communes de
-  la faction qu'il choisit, plus les neutres (Mercenaires). Les comptes
+- **Modèle « une alliance offerte »** : un nouveau joueur reçoit les communes de
+  l'alliance qu'il choisit, plus les neutres (Mercenaires). Les comptes
   antérieurs conservent leur accès (`legacy_full_access`).
 - **Cartes verrouillées visibles** dans la collection, grisées et cadenassées :
   sans elles, l'offre de déblocage serait invisible.
@@ -234,7 +234,7 @@ select occurred_at, sqlstate, message, metadata
   main. L'approche retenue si le besoin se confirme : marquer des decks
   `is_starter` construits dans le deck builder, puis les cloner — plutôt que de
   générer un deck valide par programme, ce qui est fragile (règles de capacités,
-  mono-clan, héros, format).
+  mono-faction, héros, format).
 - **Charge d'affichage.** La collection peut désormais rendre tout le catalogue
   pour un joueur ordinaire (cartes verrouillées comprises). Ce n'est pas un cas
   nouveau — admins et testeurs en font déjà autant — mais cela mérite une

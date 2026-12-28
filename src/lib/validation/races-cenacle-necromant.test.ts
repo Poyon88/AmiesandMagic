@@ -1,7 +1,7 @@
 // Les trois races ajoutées au « Cénacle Nécromant » (alliance d'id `Morts-Vivants`,
 // affichée « La Nécropole ») le 2026-08-27 : Momies, Chimères nécrotiques,
 // Vermines mortuaires. La faction passe de UNE à QUATRE races et devient le
-// TROISIÈME du jeu à céder ses `statWeights`, après le Clan des Premiers Géants
+// TROISIÈME du jeu à céder ses `statWeights`, après les Premiers Géants
 // et La Cour Écarlate.
 //
 // Le fichier est nommé d'après le FACTION, pas l'alliance : c'est lui qui porte
@@ -40,11 +40,11 @@ describe("rattachement des trois races", () => {
     }
   });
 
-  it("le clan compte désormais quatre races, Lich en tête", () => {
+  it("la faction compte désormais quatre races, Lich en tête", () => {
     expect(getRacesForFaction("Le Cénacle Nécromant")).toEqual([...TOUTES]);
   });
 
-  it("n'ouvre aucun clan supplémentaire à la faction", () => {
+  it("n'ouvre aucune faction supplémentaire à l'alliance", () => {
     expect(getAllFactionNames("Morts-Vivants")).toEqual([
       "Les Rangs Silencieux",
       "Le Voile Hurlant",
@@ -53,7 +53,7 @@ describe("rattachement des trois races", () => {
     ]);
   });
 
-  it("passe la validation serveur, et seulement dans sa faction", () => {
+  it("passe la validation serveur, et seulement dans son alliance", () => {
     for (const r of NOUVELLES) {
       expect(validateRace(r, "Morts-Vivants"), r).toEqual({ ok: true, race: r });
       expect(validateRace(r, "Elfes").ok, r).toBe(false);
@@ -71,8 +71,8 @@ describe("rattachement des trois races", () => {
   });
 });
 
-describe("le clan CÈDE ses stats — chaque race porte son corps", () => {
-  it("le clan ne déclare plus AUCUN statWeights", () => {
+describe("la faction CÈDE ses stats — chaque race porte son corps", () => {
+  it("la faction ne déclare plus AUCUN statWeights", () => {
     // La cascade est `factionStatW ?? raceStatW` : un choix d'OBJET ENTIER. Tant
     // que la faction en déclarait, les trois nouvelles auraient été mort-nées.
     expect(faction().statWeights).toBeUndefined();
@@ -84,7 +84,7 @@ describe("le clan CÈDE ses stats — chaque race porte son corps", () => {
     expect(new Set(vus).size).toBe(TOUTES.length);
   });
 
-  it("Lich reprend au bit près ce que le clan portait", () => {
+  it("Lich reprend au bit près ce que la faction portait", () => {
     // C'est la contrepartie du don : sans ce report, la liche serait retombée
     // sur l'ombrelle d'alliance (1.05/0.95) — la régression silencieuse que le
     // critère des Ghoules cherche à éviter.
@@ -122,7 +122,7 @@ describe("le clan CÈDE ses stats — chaque race porte son corps", () => {
 });
 
 describe("tables de pouvoirs — ce qui distingue les trois", () => {
-  it("le clan est ramené au noyau nécromantique commun aux quatre", () => {
+  it("la faction est ramené au noyau nécromantique commun aux quatre", () => {
     // Savant / Canalisation / Divination n'appartenaient qu'à la liche : les
     // laisser à la faction aurait fait de la vermine une érudite, le poids de faction
     // gagnant pouvoir par pouvoir.
@@ -138,14 +138,14 @@ describe("tables de pouvoirs — ce qui distingue les trois", () => {
     expect(Object.keys(prof("Vermines mortuaires").likelyKeywords ?? {})).toContain("Instinct de meute X");
   });
 
-  it("aucune ne double un pouvoir du clan", () => {
+  it("aucune ne double un pouvoir de la faction", () => {
     const duFaction = new Set(Object.keys(faction().likelyKeywords ?? {}));
     for (const r of TOUTES) {
       expect(Object.keys(prof(r).likelyKeywords ?? {}).filter((k) => duFaction.has(k)), r).toEqual([]);
     }
   });
 
-  it("dépasse l'ombrelle de faction partout où elle la recoupe", () => {
+  it("dépasse l'ombrelle d'alliance partout où elle la recoupe", () => {
     // Un poids égal à celui de l'alliance n'ajouterait rien : la ligne serait
     // morte. C'est ce qui monte Poison à 0.70, Nécrophagie à 0.60,
     // Convocation X à 0.55 et Régénération à 0.55.
@@ -157,7 +157,7 @@ describe("tables de pouvoirs — ce qui distingue les trois", () => {
     }
   });
 
-  it("aucune ne sollicite un pouvoir interdit de la faction", () => {
+  it("aucune ne sollicite un pouvoir interdit de l'alliance", () => {
     const interdits = new Set(def().forbiddenKeywords);
     for (const r of TOUTES) {
       expect(Object.keys(prof(r).likelyKeywords ?? {}).filter((k) => interdits.has(k)), r).toEqual([]);

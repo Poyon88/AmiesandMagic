@@ -28,7 +28,7 @@ describe("Adresses", () => {
     ]);
   });
 
-  it("sont uniques — deux factions ne peuvent pas partager une page", () => {
+  it("sont uniques — deux alliances ne peuvent pas partager une page", () => {
     const slugs = Object.keys(ALLIANCES).map(allianceSlug);
     expect(new Set(slugs).size).toBe(slugs.length);
   });
@@ -49,12 +49,12 @@ describe("Adresses", () => {
   });
 });
 
-describe("Portrait de clan", () => {
-  it.each(PRESENTEES)("%s déclare des clans", (id) => {
+describe("Portrait de faction", () => {
+  it.each(PRESENTEES)("%s déclare des factions", (id) => {
     expect(factionsOfAlliance(id).length).toBeGreaterThan(0);
   });
 
-  it("rend UN bloc par clan, même déclaré pour plusieurs races", () => {
+  it("rend UN bloc par faction, même déclaré pour plusieurs races", () => {
     // La Combe Verte est déclarée pour les Hobbits ET les Hommes-Arbres. Deux
     // sections identiques sur la page seraient une régression visible.
     const combe = factionsOfAlliance("Elfes").filter((c) => c.nom === "La Combe Verte");
@@ -62,7 +62,7 @@ describe("Portrait de clan", () => {
     expect(combe[0].races).toEqual(["Hobbits", "Hommes-Arbres"]);
   });
 
-  it("donne toute la faction à un clan transversal", () => {
+  it("donne toute l'alliance à une faction transversale", () => {
     // Le Pacte des Griffes est le dernier groupe `appliesTo: "all"` du jeu : les
     // Royaumes Libres ont scindé le leur le 2026-09-20, à l'arrivée des Pégases
     // et des Sphinx (cf. races-guerrieres-du-vent.test.ts).
@@ -70,7 +70,7 @@ describe("Portrait de clan", () => {
     expect(pacte.races).toEqual(ALLIANCES["Hommes-Bêtes"].races);
   });
 
-  it("un clan des Royaumes Libres ne rend que les races qui s'y rattachent", () => {
+  it("une faction des Royaumes Libres ne rend que les races qui s'y rattachent", () => {
     const nord = factionsOfAlliance("Humains").find((c) => c.nom === "Le Royaume du Nord")!;
     expect(nord.races).toEqual(["Humains", "Griffons", "Faucons", "Yétis"]);
     const vent = factionsOfAlliance("Humains").find((c) => c.nom === "Les Guerrières du Vent")!;
@@ -87,7 +87,7 @@ describe("Portrait de clan", () => {
       }
   });
 
-  it("rend un tableau vide pour une faction inconnue, sans jeter", () => {
+  it("rend un tableau vide pour une alliance inconnue, sans jeter", () => {
     expect(factionsOfAlliance("Gnomes de l'espace")).toEqual([]);
   });
 });
@@ -181,7 +181,7 @@ describe("Profil de jeu", () => {
     expect(VUE__).toContain("{Math.round(part * 100)}");
   });
 
-  it("la section disparaît quand le clan a trop peu de créatures", () => {
+  it("la section disparaît quand la faction a trop peu de créatures", () => {
     expect(VUE__).toContain("{section.stats && (");
   });
 });
@@ -200,7 +200,7 @@ describe("Coûts additionnels", () => {
     expect(PAGE_).toContain("additionalCostsFromCards(parFaction.get(profil.nom) ?? [])");
   });
 
-  it("la section disparaît quand le clan n'en a pas l'habitude", () => {
+  it("la section disparaît quand la faction n'en a pas l'habitude", () => {
     // Sans cette garde, chaque faction afficherait une rubrique vide.
     expect(VUE).toContain("{section.couts.length > 0 && (");
   });
@@ -247,7 +247,7 @@ describe("L'ancrage des encarts est PARTAGÉ", () => {
   });
 });
 
-describe("Le visage d'un clan", () => {
+describe("Le visage d'une faction", () => {
   const VUE__ = fs.readFileSync(
     path.join(process.cwd(), "src/components/alliances/AllianceFactionsPage.tsx"), "utf8");
   const PAGE___ = fs.readFileSync(
@@ -266,7 +266,7 @@ describe("Le visage d'un clan", () => {
     }
   });
 
-  it("ordonne les héros — plusieurs peuvent partager un clan", () => {
+  it("ordonne les héros — plusieurs peuvent partager une faction", () => {
     // Sans tri, celui qui s'affiche dépend de l'ordre que rend la base, et la
     // page changerait de visage sans qu'on y touche.
     const bloc = PAGE___.slice(PAGE___.indexOf('.from("heroes")'));
@@ -299,12 +299,12 @@ describe("Le visage d'un clan", () => {
     expect(VUE__).toContain("heroName(hero)");
   });
 
-  it("n'affiche rien quand aucun héros ne représente le clan", () => {
+  it("n'affiche rien quand aucun héros ne représente la faction", () => {
     expect(VUE__).toContain("{section.hero && <PortraitHero");
   });
 });
 
-describe("Les communes SANS clan", () => {
+describe("Les communes SANS faction", () => {
   const LOCALES_ = ["fr", "en", "es", "de", "it", "pt", "ja", "zh"];
   const PAGE = fs.readFileSync(
     path.join(process.cwd(), "src/app/alliances/[slug]/page.tsx"), "utf8");
@@ -327,7 +327,7 @@ describe("Les communes SANS clan", () => {
     expect(PAGE).toContain("const sansFaction: Card[] = []");
   });
 
-  it("ne sont pas mêlées aux clans", () => {
+  it("ne sont pas mêlées aux factions", () => {
     expect(VUE).toContain("sansFaction: Card[]");
     expect(VUE).toContain("<SansFactionSection");
   });
@@ -365,7 +365,7 @@ describe("Accès", () => {
     expect(ligne).toContain('"/landing"');
   });
 
-  it("le pied de page ramène à la GRILLE des factions, pas en haut", () => {
+  it("le pied de page ramène à la GRILLE des alliances, pas en haut", () => {
     const vue = fs.readFileSync(
       path.join(process.cwd(), "src/components/alliances/AllianceFactionsPage.tsx"), "utf8");
     const landing = fs.readFileSync(
@@ -377,7 +377,7 @@ describe("Accès", () => {
   });
 
   it.each(["fr", "en", "es", "de", "it", "pt", "ja", "zh"])(
-    "%s nomme le bouton vers les autres factions",
+    "%s nomme le bouton vers les autres alliances",
     (loc) => {
       const p = JSON.parse(
         fs.readFileSync(path.join(process.cwd(), `messages/${loc}.json`), "utf8"),

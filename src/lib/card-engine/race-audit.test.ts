@@ -43,7 +43,7 @@ describe("auditCoherence", () => {
     expect(auditCoherence(unite({ keywords: atypiques.slice(0, 2).map(id) }))!.niveau).toBe("ok");
   });
 
-  it("Action, Objet ou faction inconnue : pas de note", () => {
+  it("Action, Objet ou alliance inconnue : pas de note", () => {
     expect(auditCoherence(unite({ card_type: "spell" }))).toBeNull();
     expect(auditCoherence(unite({ card_type: "item" }))).toBeNull();
     expect(auditCoherence(unite({ alliance: "Inconnue" }))).toBeNull();

@@ -43,7 +43,7 @@ describe("rattachement des quatre races", () => {
     expect(getRacesForFaction("La Cour Écarlate")).toEqual([...TOUTES]);
   });
 
-  it("n'ouvre aucun clan supplémentaire à la faction", () => {
+  it("n'ouvre aucune faction supplémentaire à l'alliance", () => {
     expect(getAllFactionNames("Morts-Vivants")).toEqual([
       "Les Rangs Silencieux",
       "Le Voile Hurlant",
@@ -52,7 +52,7 @@ describe("rattachement des quatre races", () => {
     ]);
   });
 
-  it("passe la validation serveur, race et clan", () => {
+  it("passe la validation serveur, race et faction", () => {
     for (const r of NOUVELLES) {
       expect(validateRace(r, "Morts-Vivants"), r).toEqual({ ok: true, race: r });
       // La validation de la faction reste au niveau de la ALLIANCE (getAllFactionNames) :
@@ -61,7 +61,7 @@ describe("rattachement des quatre races", () => {
     }
   });
 
-  it("n'est assignable dans aucune autre faction", () => {
+  it("n'est assignable dans aucune autre alliance", () => {
     for (const r of NOUVELLES) {
       expect(validateRace(r, "Elfes").ok, r).toBe(false);
     }
@@ -86,7 +86,7 @@ describe("La Cour Écarlate CÈDE ses stats à ses cinq races", () => {
     expect(new Set(vus).size).toBe(TOUTES.length);
   });
 
-  it("les Vampires gardent EXACTEMENT le corps que le clan portait", () => {
+  it("les Vampires gardent EXACTEMENT le corps que la faction portait", () => {
     // 1.25/0.90 : la reprise est le prix de l'arbitrage. Le changer ici
     // déplacerait toutes les cartes Vampire à venir sans que rien ne le dise.
     expect(prof("Vampires").statWeights).toEqual({ atk: 1.25, def: 0.90 });
@@ -101,20 +101,20 @@ describe("La Cour Écarlate CÈDE ses stats à ses cinq races", () => {
   });
 });
 
-describe("table de mots-clés — le clan garde le noyau, les races le reste", () => {
-  it("le clan ne garde que le registre du sang", () => {
+describe("table de mots-clés — la faction garde le noyau, les races le reste", () => {
+  it("la faction ne garde que le registre du sang", () => {
     expect(Object.keys(cour().likelyKeywords ?? {}).sort()).toEqual(
       ["Drain de vie", "Pacte de sang", "Vampirisme X"].sort(),
     );
   });
 
-  it("les Vampires récupèrent à l'identique ce que le clan a lâché", () => {
+  it("les Vampires récupèrent à l'identique ce que la faction a lâché", () => {
     expect(prof("Vampires").likelyKeywords).toEqual({
       "Double Attaque": 0.45, "Régénération X": 0.45, "Terreur X": 0.35, "Vol": 0.30,
     });
   });
 
-  it("aucune race ne double un mot-clé du clan", () => {
+  it("aucune race ne double un mot-clé de la faction", () => {
     // Le poids de faction gagne mot-clé par mot-clé : un doublon serait mort-né.
     const duFaction = new Set(Object.keys(cour().likelyKeywords ?? {}));
     for (const r of TOUTES) {
@@ -122,14 +122,14 @@ describe("table de mots-clés — le clan garde le noyau, les races le reste", (
     }
   });
 
-  it("aucune race ne sollicite un mot-clé interdit de la faction", () => {
+  it("aucune race ne sollicite un mot-clé interdit de l'alliance", () => {
     const interdits = new Set(def().forbiddenKeywords);
     for (const r of TOUTES) {
       expect(Object.keys(prof(r).likelyKeywords ?? {}).filter((k) => interdits.has(k)), r).toEqual([]);
     }
   });
 
-  it("Vol : le clan ne le plafonne plus, les volants le portent vraiment", () => {
+  it("Vol : la faction ne le plafonne plus, les volants le portent vraiment", () => {
     // C'est la raison d'être du dégraissage de la faction : à 0.30 côté faction, la
     // Gargouille et le Chiroptère n'auraient jamais pu voler plus souvent que
     // le Vampire.

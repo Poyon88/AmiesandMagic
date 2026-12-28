@@ -129,7 +129,7 @@ components:
     textColor: "{colors.fond}"
     rounded: "{rounded.pilule}"
     padding: "0.32em 0.72em"
-  affiche-faction:
+  affiche-alliance:
     backgroundColor: "{colors.fond-3}"
     textColor: "{colors.encre}"
     rounded: "{rounded.panneau}"
@@ -175,7 +175,7 @@ Le mouvement suit une grammaire à deux temps : une dérive linéaire lente pour
 Une palette de neutres froids presque noirs, une encre claire un peu chaude, et un seul accent rouge-orangé.
 
 ### Primary
-- **Vermillon** (`vermillon`, `--vt-accent`) : fond du bouton d'action principal (« Choisir ma faction offerte », envoi de formulaire, appel à l'action d'un article). Texte blanc pur (`sur-vermillon`).
+- **Vermillon** (`vermillon`, `--vt-accent`) : fond du bouton d'action principal (« Choisir mon alliance offerte », envoi de formulaire, appel à l'action d'un article). Texte blanc pur (`sur-vermillon`).
 - **Vermillon vif** (`vermillon-vif`, `--vt-accent-hi`) : état survolé du même bouton, et seulement cela.
 
 ### Neutral
@@ -209,13 +209,13 @@ Chargée par `next/font/google` dans `src/components/vitrine/font.ts` (sous-ense
 **Character:** Une grotesque à caractère, employée seule. Le contraste vient de la graisse et de la taille, pas d'un second caractère : titres massifs et serrés, texte courant calme et aéré.
 
 ### Hierarchy
-- **Display** (800, `clamp(2.4rem, 4.5vw, 5.4rem)`, 0.98, −0.035em) : le h1 du mur, sur deux lignes (une par `span`). La page de faction monte à `clamp(2.4rem, 6vw, 5.4rem)`.
+- **Display** (800, `clamp(2.4rem, 4.5vw, 5.4rem)`, 0.98, −0.035em) : le h1 du mur, sur deux lignes (une par `span`). La page d'alliance monte à `clamp(2.4rem, 6vw, 5.4rem)`.
 - **Headline** (800, `clamp(2rem, 3.9vw, 4.2rem)`, 1, −0.032em) : titres de section, largeur limitée à 16em. Le titre de clôture grossit à `clamp(2.6rem, 6.4vw, 6rem)` / −0.04em ; le titre des pages de lecture vaut `clamp(2rem, 4.4vw, 3.6rem)` / 1.02 ; celui de la connexion `clamp(1.9rem, 3vw, 2.8rem)` / 1.02 / −0.03em.
-- **Title** (800, `clamp(1.25rem, 1.8vw, 1.75rem)`, 1.1, −0.02em) : sous-titres, nom d'une faction, nom de l'affiche visée (`clamp(1.05rem, 1.5vw, 1.45rem)`, −0.015em), marque dans la barre.
+- **Title** (800, `clamp(1.25rem, 1.8vw, 1.75rem)`, 1.1, −0.02em) : sous-titres, nom d'une alliance, nom de l'affiche visée (`clamp(1.05rem, 1.5vw, 1.45rem)`, −0.015em), marque dans la barre.
 - **Lede** (400, `clamp(1.05rem, 1.4vw, 1.4rem)`, 1.45) : phrase d'appui sous le h1, chapô d'article.
 - **Body** (400, `clamp(1.02rem, 1.25vw, 1.25rem)`, 1.5, encre atténuée) : texte de section, 38em au plus. En lecture longue : `prose`, 1.08rem / 1.65 dans une colonne de 46rem.
 - **Button / Nav** (800, 1rem pour les boutons ; 600, 0.95rem pour la navigation et le sélecteur de langue) : jamais en capitales, interlettrage nul.
-- **Caption** (400, 0.82 à 0.9rem, encre discrète) : dates, légendes, pied de page, ligne « race · clan ».
+- **Caption** (400, 0.82 à 0.9rem, encre discrète) : dates, légendes, pied de page, ligne « race · faction ».
 - **Label** (600, 0.72rem, 0.14em, capitales) : **uniquement** le nom d'alignement posé au-dessus d'une rangée du mur.
 
 ### Named Rules
@@ -227,16 +227,16 @@ Chargée par `next/font/google` dans `src/components/vitrine/font.ts` (sous-ense
 
 ## Layout
 
-Pleine largeur, sans conteneur centré : chaque section s'étend d'un bord à l'autre et ne garde qu'une gouttière latérale fluide (`gouttiere`, `--vt-gutter`). Les rangées d'affiches et les rails de cartes débordent volontairement dans la gouttière (marge négative égale à la gouttière) pour toucher les bords de l'écran. Seules les pages de lecture ont une colonne centrée (46rem ; 78rem pour la tête d'une page de faction ; 27rem pour le formulaire de connexion).
+Pleine largeur, sans conteneur centré : chaque section s'étend d'un bord à l'autre et ne garde qu'une gouttière latérale fluide (`gouttiere`, `--vt-gutter`). Les rangées d'affiches et les rails de cartes débordent volontairement dans la gouttière (marge négative égale à la gouttière) pour toucher les bords de l'écran. Seules les pages de lecture ont une colonne centrée (46rem ; 78rem pour la tête d'une page d'alliance ; 27rem pour le formulaire de connexion).
 
 - **Premier écran.** Le mur occupe `100svh` (620 px au moins, 1200 px au plus) : trois rangées qui dérivent en sens alternés, le propos à gauche sur un voile dégradé (largeur `min(46vw, 760px)`), l'affiche visée à droite. Le texte précède le mur dans le HTML pour que le clavier atteigne le bouton principal sans traverser les affiches.
 - **Sections.** Colonne simple, alignée à gauche : `section-haut` au-dessus, `section-bas` en dessous. Titre, puis texte à 14–22 px, puis le contenu à `clamp(28px, 5vh, 56px)`.
 - **Deux colonnes.** Grilles asymétriques `1.15fr / 0.85fr` (titre + aparté, alignés en bas) et `0.9fr / 1.1fr` (texte + preuve), écart `clamp(24px, 5vw, 90px)` ; une seule colonne sous 1100 px.
-- **Rythme serré dans les rangées** : `rail` entre deux affiches, `clamp(6px, 0.7vw, 12px)` entre deux factions, `clamp(12px, 1.4vw, 22px)` entre deux vraies cartes.
+- **Rythme serré dans les rangées** : `rail` entre deux affiches, `clamp(6px, 0.7vw, 12px)` entre deux alliances, `clamp(12px, 1.4vw, 22px)` entre deux vraies cartes.
 - **Barre.** Fixe, 68 px, transparente sur le mur ; après 40 px de défilement elle prend le fond à 94 % et un filet bas de 1 px. Les pages secondaires ont un en-tête statique de même hauteur, avec filet.
 - **Connexion.** Deux moitiés `1.05fr / 0.95fr` sur `100svh` : trois affiches à gauche (celle du milieu plus large, à pleine lumière, avec le filet), le formulaire à droite.
 
-**Points de rupture.** Sous 900 px : la troisième rangée du mur disparaît, les affiches passent à `clamp(96px, 27vw, 170px)`, le propos descend en bas de l'écran sur un voile vertical, l'affiche visée devient une vignette en haut à droite (`min(33vw, 160px)`), les boutons d'action prennent toute la largeur, les liens d'ancre de la barre sont masqués, la rangée de factions devient un défilement horizontal à accroche (`72vw`, 320 px au plus, 2:3), le panneau d'affiches de la connexion est retiré. Sous 1100 px : grilles sur une colonne. Sous 600 px : le tableau des tournois garde 520 px de large et défile de côté.
+**Points de rupture.** Sous 900 px : la troisième rangée du mur disparaît, les affiches passent à `clamp(96px, 27vw, 170px)`, le propos descend en bas de l'écran sur un voile vertical, l'affiche visée devient une vignette en haut à droite (`min(33vw, 160px)`), les boutons d'action prennent toute la largeur, les liens d'ancre de la barre sont masqués, la rangée d'alliances devient un défilement horizontal à accroche (`72vw`, 320 px au plus, 2:3), le panneau d'affiches de la connexion est retiré. Sous 1100 px : grilles sur une colonne. Sous 600 px : le tableau des tournois garde 520 px de large et défile de côté.
 
 ## Elevation & Depth
 
@@ -255,7 +255,7 @@ Le système est plat. La profondeur se lit par la **luminosité** : une affiche 
 
 ## Shapes
 
-Deux familles de formes, et le rôle décide. **Ce qui se clique est une pilule** (`pilule`) : boutons, sélecteur de langue, pastille, bouton de pause. **Ce qui contient est un rectangle à coins doux** : 6 px (`affiche`, `--vt-r`) pour les petites affiches du mur, 12 px (`panneau`, `--vt-r-lg`) pour l'affiche visée, les affiches de faction, la vidéo et l'image d'en-tête d'un article, 10 px (`champ`) pour les champs et encadrés des formulaires pontés. L'anneau de focus a un coin de 4 px.
+Deux familles de formes, et le rôle décide. **Ce qui se clique est une pilule** (`pilule`) : boutons, sélecteur de langue, pastille, bouton de pause. **Ce qui contient est un rectangle à coins doux** : 6 px (`affiche`, `--vt-r`) pour les petites affiches du mur, 12 px (`panneau`, `--vt-r-lg`) pour l'affiche visée, les affiches d'alliance, la vidéo et l'image d'en-tête d'un article, 10 px (`champ`) pour les champs et encadrés des formulaires pontés. L'anneau de focus a un coin de 4 px.
 
 Les affiches sont au format **2:3**, l'image recadrée en `cover` et ancrée vers le haut (`50% 18–20%`) pour garder le visage. La vidéo est en 16:9, l'image d'article en 16:7. Les filets font 1 px, les contours 1,5 à 2 px. Pas de coupe en biais, pas de losange, pas de cadre ornemental : la règle à losange du jeu devient un simple filet sous `.vt`.
 
@@ -270,13 +270,13 @@ Francs et pleins : une pilule, un mot d'action en graisse 800.
 - **Lien d'action** : texte encre en 600, souligné à 1,5 px avec un soulignement à 45 % d'opacité qui passe à 100 % au survol ; hauteur de cible 44 px.
 
 ### Chips
-- **Style:** pastille inversée (fond encre, texte fond, 800, 0.78rem, `0.32em 0.72em`, pilule). Porte la rareté sur l'affiche visée, et « possédée / offerte » sur une affiche de faction quand on le sait.
+- **Style:** pastille inversée (fond encre, texte fond, 800, 0.78rem, `0.32em 0.72em`, pilule). Porte la rareté sur l'affiche visée, et « possédée / offerte » sur une affiche d'alliance quand on le sait.
 - **State:** informative, sans état interactif.
 
 ### Cards / Containers
 - **Affiche du mur :** bouton 2:3, coins 6 px, sans bordure ni texte ; assombrie au repos, pleine lumière + échelle 1.04 + filet de visée quand elle est survolée, focalisée ou visée (0.35 s).
-- **Affiche visée :** rectangle 12 px, fond relevé, filet encre et ombre de détachement. Image (ratio 2 / 2.55) qui se dévoile de haut en bas (`clip-path`, 0.7 s, courbe de sortie) puis avance lentement (échelle 1 → 1.07, linéaire) ; en dessous, une fiche (`14px 16px 16px`) : nom, pastille de rareté, « race · clan », deux lignes d'ambiance au plus. Toute l'affiche est un lien vers la faction.
-- **Affiche de faction :** panneau 12 px dans une rangée de neuf ; celle qu'on vise s'élargit (`flex-grow` 1 → 3.6, 0.55 s), s'éclaire, et déplie nom, accroche et « voir » ; repliée, son nom se lit à la verticale comme une tranche. Dégradé du fond en bas pour la lisibilité du texte.
+- **Affiche visée :** rectangle 12 px, fond relevé, filet encre et ombre de détachement. Image (ratio 2 / 2.55) qui se dévoile de haut en bas (`clip-path`, 0.7 s, courbe de sortie) puis avance lentement (échelle 1 → 1.07, linéaire) ; en dessous, une fiche (`14px 16px 16px`) : nom, pastille de rareté, « race · faction », deux lignes d'ambiance au plus. Toute l'affiche est un lien vers l'alliance.
+- **Affiche d'alliance :** panneau 12 px dans une rangée de neuf ; celle qu'on vise s'élargit (`flex-grow` 1 → 3.6, 0.55 s), s'éclaire, et déplie nom, accroche et « voir » ; repliée, son nom se lit à la verticale comme une tranche. Dégradé du fond en bas pour la lisibilité du texte.
 - **Vraies cartes :** rail horizontal à accroche de cartes rendues par `GameCard`, à l'échelle 0.9 (0.78 sur mobile). Leur habillage appartient au jeu, pas à ce système.
 - **Panneaux pontés :** fond relevé, bordure trait de 1 px, aucune ombre, aucun flou.
 
@@ -293,7 +293,7 @@ Barre fixe de 68 px : la marque en texte (800) à gauche ; à droite, trois lien
 Trois rangées (deux sous 900 px), chacune précédée de son nom d'alignement. Chaque rail contient deux lots identiques et glisse de −50 % en boucle, linéaire ; la durée est propre à chaque rangée (`nombre d'affiches × 7 s + rang × 9 s`) et les rangées paires vont à rebours, pour que le mur ne ressemble pas à un tapis roulant. À l'arrivée, les rangées montent l'une après l'autre (0.9 s, décalage de 0.08 s). Sans intervention, la visée change toutes les 4,6 s ; viser une affiche (survol à la souris, focus clavier, toucher) met le mur en pause jusqu'à ce qu'on le quitte. Un bouton « pause » discret reste en bas à droite. Le second lot est masqué aux lecteurs d'écran et retiré de l'ordre de tabulation. En clôture de page, une **frise** reprend une rangée, purement décorative, à luminosité 0.8, fondue aux deux bords par un masque.
 
 ### Le pont `--am-*`
-Les écrans de connexion, de faction, d'actualité et les pages légales sont écrits avec les utilitaires dorés du jeu. Sous `.vt` seulement, les jetons qu'ils lisent sont redéfinis : fonds et encres vers les neutres du mur, l'or vers l'encre, le bouton doré vers le vermillon en pilule, les polices Cinzel et Crimson vers Bricolage ; le texte en feuille d'or, le verre dépoli, la bordure dorée, le reflet des boutons et le losange des filets sont neutralisés. Le même code garde son habit doré partout ailleurs. Un nouvel écran de la vitrine s'écrit directement en `vt-*` ; le pont sert à ne pas réécrire l'existant, pas à en produire.
+Les écrans de connexion, d'alliance, d'actualité et les pages légales sont écrits avec les utilitaires dorés du jeu. Sous `.vt` seulement, les jetons qu'ils lisent sont redéfinis : fonds et encres vers les neutres du mur, l'or vers l'encre, le bouton doré vers le vermillon en pilule, les polices Cinzel et Crimson vers Bricolage ; le texte en feuille d'or, le verre dépoli, la bordure dorée, le reflet des boutons et le losange des filets sont neutralisés. Le même code garde son habit doré partout ailleurs. Un nouvel écran de la vitrine s'écrit directement en `vt-*` ; le pont sert à ne pas réécrire l'existant, pas à en produire.
 
 ## Do's and Don'ts
 

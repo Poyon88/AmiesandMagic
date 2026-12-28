@@ -36,11 +36,11 @@ describe("rattachement des deux races d'air", () => {
     }
   });
 
-  it("le clan compte désormais trois races", () => {
+  it("la faction compte désormais trois races", () => {
     expect(getRacesForFaction("Le Souffle des Cimes")).toEqual(["Élémentaire", ...NOUVELLES]);
   });
 
-  it("aucun autre clan ne les reçoit", () => {
+  it("aucun autre faction ne les reçoit", () => {
     for (const c of ["La Colère des Flammes", "Le Socle du Monde", "La Vague Sans Fin"]) {
       for (const r of NOUVELLES) expect(getRacesForFaction(c), `${c} / ${r}`).not.toContain(r);
     }
@@ -52,7 +52,7 @@ describe("rattachement des deux races d'air", () => {
     }
   });
 
-  it("passe la validation serveur, et seulement dans sa faction", () => {
+  it("passe la validation serveur, et seulement dans son alliance", () => {
     for (const r of NOUVELLES) {
       expect(validateRace(r, "Élémentaires"), r).toEqual({ ok: true, race: r });
       expect(validateRace(r, "Elfes").ok, r).toBe(false);
@@ -65,12 +65,12 @@ describe("rattachement des deux races d'air", () => {
   });
 });
 
-describe("le clan GARDE ses stats, et il donne le Vol", () => {
+describe("la faction GARDE ses stats, et elle donne le Vol", () => {
   it("aucune des deux ne déclare de statWeights", () => {
     for (const r of NOUVELLES) expect(prof(r).statWeights, r).toBeUndefined();
   });
 
-  it("le clan garde les siens", () => {
+  it("la faction garde les siens", () => {
     expect(faction().statWeights).toEqual({ atk: 1.15, def: 0.85 });
   });
 
@@ -78,7 +78,7 @@ describe("le clan GARDE ses stats, et il donne le Vol", () => {
     expect(def().raceProfiles?.["Élémentaire"]).toBeUndefined();
   });
 
-  it("le Vol est GARANTI par le clan, sans que les races le déclarent", () => {
+  it("le Vol est GARANTI par la faction, sans que les races le déclarent", () => {
     // `generator.ts` pousse "Vol" dès que factionId === "Le Souffle des Cimes".
     // Poser "Vol" dans une table de race serait doublement mort : la faction le
     // porte déjà à 0.80, et la garantie court-circuite le tirage.
@@ -91,7 +91,7 @@ describe("le clan GARDE ses stats, et il donne le Vol", () => {
     }
   });
 
-  it("elles partagent le corps du clan", () => {
+  it("elles partagent le corps de la faction", () => {
       // Mesuré à 10 manas et sur 200 tirages, PAS à 5 sur 80 : le générateur
       // écrête la dispersion (`maxRatio` 2.5), et sur un petit total de stats
       // cet écrêtage comprime l'écart voulu sous le bruit — ces comparaisons
@@ -123,7 +123,7 @@ describe("tables de pouvoirs — le farceur et l'orage", () => {
     expect(kws).toContain("Paralysie");
   });
 
-  it("aucune ne double un pouvoir du clan", () => {
+  it("aucune ne double un pouvoir de la faction", () => {
     const duFaction = new Set(Object.keys(faction().likelyKeywords ?? {}));
     expect(duFaction.has("Vol")).toBe(true);
     for (const r of NOUVELLES) {
@@ -131,7 +131,7 @@ describe("tables de pouvoirs — le farceur et l'orage", () => {
     }
   });
 
-  it("dépasse l'ombrelle de faction partout où elle la recoupe", () => {
+  it("dépasse l'ombrelle d'alliance partout où elle la recoupe", () => {
     const alliance = def().likelyKeywords;
     for (const r of NOUVELLES) {
       for (const [kw, poids] of Object.entries(prof(r).likelyKeywords ?? {})) {
@@ -140,7 +140,7 @@ describe("tables de pouvoirs — le farceur et l'orage", () => {
     }
   });
 
-  it("aucune ne sollicite un pouvoir interdit de la faction", () => {
+  it("aucune ne sollicite un pouvoir interdit de l'alliance", () => {
     const interdits = new Set(def().forbiddenKeywords);
     for (const r of NOUVELLES) {
       expect(Object.keys(prof(r).likelyKeywords ?? {}).filter((k) => interdits.has(k)), r).toEqual([]);

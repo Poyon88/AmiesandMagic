@@ -38,7 +38,7 @@ export async function POST(request: Request) {
         ? `\n- Sous-type: ${name}. ${st.descOverride}`
         : `\n- Sous-type: ${name}`;
     } else if (st.lowName) {
-      subTypeHint = `\n- Sous-type: ${st.lowName} (petite créature rapide et sacrifiable de la faction ${allianceId})`;
+      subTypeHint = `\n- Sous-type: ${st.lowName} (petite créature rapide et sacrifiable de l'alliance ${allianceId})`;
     }
   }
 
@@ -70,8 +70,8 @@ export async function POST(request: Request) {
   const blocCharte = formatStyleGuideForPrompt(charte, concept ? { mode: 'repertoire' } : { mode: 'repertoire', tirage: Math.random });
   const factionHint = !factionId ? ''
     : blocCharte
-      ? `\n- Clan: ${factionId}. Charte graphique du clan ci-dessous : le champ "illustrationPrompt" en applique TOUJOURS la partie MANDATORY (style, interdits) ; les couleurs du clan n'y sont que des ACCENTS ; du RÉPERTOIRE (lumière, décors, matériaux, motifs), il ne prend qu'un ou deux éléments au plus (ceux du concept s'il y en a un), ou en invente dans le même esprit.\n${blocCharte}`
-      : `\n- Clan: ${factionId}. Le style, l'environnement et l'ambiance doivent refléter ce clan.`;
+      ? `\n- Faction: ${factionId}. Charte graphique de la faction ci-dessous : le champ "illustrationPrompt" en applique TOUJOURS la partie MANDATORY (style, interdits) ; les couleurs de la faction n'y sont que des ACCENTS ; du RÉPERTOIRE (lumière, décors, matériaux, motifs), il ne prend qu'un ou deux éléments au plus (ceux du concept s'il y en a un), ou en invente dans le même esprit.\n${blocCharte}`
+      : `\n- Faction: ${factionId}. Le style, l'environnement et l'ambiance doivent refléter cette faction.`;
 
   // Build context from existing card data if provided
   const existingHint = existingName || existingAbility
@@ -115,7 +115,7 @@ export async function POST(request: Request) {
   if (!concept && !existingName && (raceId || factionId)) {
     const rows = await chargerCatalogue(auth.supabase, raceId ? [raceId] : [], factionId ? [factionId] : [], 120).catch(() => []);
     const noms = rows.map((r) => r.name).filter(Boolean).slice(0, 80);
-    if (noms.length) catalogueHint = `\n- Cartes DÉJÀ au catalogue pour cette race / ce clan (ne les imite pas, trouve un sujet qu'elles ne couvrent pas) : ${noms.join(' ; ')}`;
+    if (noms.length) catalogueHint = `\n- Cartes DÉJÀ au catalogue pour cette race / cette faction (ne les imite pas, trouve un sujet qu'elles ne couvrent pas) : ${noms.join(' ; ')}`;
   }
   const conceptHint = concept
     ? `\n${conceptPourPrompt(concept, lexique)}`
@@ -156,10 +156,10 @@ export async function POST(request: Request) {
 
   // Build prompt with race as the PRIMARY subject when specified
   const creatureSubject = raceObjet
-    ? `Cette carte est une ${raceId === 'Potions' ? 'potion magique' : raceId} (apparence : ${raceVisualDesc}). Son nom désigne la potion, son texte et son illustration montrent la fiole et l'effet qu'elle produit. La faction ${allianceId} donne le thème/ambiance.`
+    ? `Cette carte est une ${raceId === 'Potions' ? 'potion magique' : raceId} (apparence : ${raceVisualDesc}). Son nom désigne la potion, son texte et son illustration montrent la fiole et l'effet qu'elle produit. L'alliance ${allianceId} donne le thème/ambiance.`
     : raceId
-    ? `Cette carte appartient à la race ${raceId} (apparence : ${raceVisualDesc}). La faction ${allianceId} donne le thème/ambiance mais tout personnage montré est un(e) ${raceId}, PAS un(e) ${fac?.races?.[0] || allianceId}.`
-    : `Cette carte appartient à la faction ${allianceId} (${facDesc}).`;
+    ? `Cette carte appartient à la race ${raceId} (apparence : ${raceVisualDesc}). L'alliance ${allianceId} donne le thème/ambiance mais tout personnage montré est un(e) ${raceId}, PAS un(e) ${fac?.races?.[0] || allianceId}.`
+    : `Cette carte appartient à l'alliance ${allianceId} (${facDesc}).`;
 
   const prompt = `Tu es un game designer expert pour "Armies of Legends", un CCG médiéval-fantastique.
 Génère les textes pour cette carte :
@@ -173,12 +173,12 @@ ${existingAbility ? `La capacité est déjà définie — garde-la telle quelle.
 Pour le champ "illustrationPrompt" :
 ${raceObjet ? `- Le SUJET est la potion et son effet (${raceVisualDesc}) : la fiole est toujours visible ; un personnage qui la boit, la lance ou en subit l'effet est permis, de n'importe quelle race.` : raceId ? `- La race est NON NÉGOCIABLE : tout personnage montré est un(e) ${raceId} (${raceVisualDesc}) ; ne dessine JAMAIS un membre d'une autre race (pas de hobbit si la race est Hommes-Arbres, pas d'elfe si la race est Aigles Géants).
 - En revanche le RÔLE, la tenue, l'âge, l'attitude et l'équipement sont LIBRES : une race n'est pas « un guerrier en armure ». ${gear ? `Équipement habituel (une piste parmi d'autres, pas une obligation) : ${gear}.` : ''}${racePrefixee && (subjectKind === 'membre' || subjectKind === 'groupe') ? `
-- NE RECOPIE PAS la description d'apparence de la race : elle est ajoutée automatiquement en tête du prompt. Commence directement par ${subjectKind === 'membre' ? 'le sujet précis, la pose, l\'action et la scène' : 'la scène, ses sujets et ce qui s\'y passe'}.` : ''}` : `- Base l'apparence sur la faction ${allianceId} : ${facDesc}.`}
+- NE RECOPIE PAS la description d'apparence de la race : elle est ajoutée automatiquement en tête du prompt. Commence directement par ${subjectKind === 'membre' ? 'le sujet précis, la pose, l\'action et la scène' : 'la scène, ses sujets et ce qui s\'y passe'}.` : ''}` : `- Base l'apparence sur l'alliance ${allianceId} : ${facDesc}.`}
 - ${consigneEchelle(echelle)} Écris cette échelle explicitement en tête du prompt, en anglais. Si la charte demande un « sujet principal » ou une « silhouette » nets et lisibles, cela vaut aussi pour un groupe, une foule ou un lieu : l'échelle imposée prime.
-- MOMENT, LUMIÈRE ET MÉTÉO : ${moment}. La lumière et les couleurs dominantes de l'image en découlent (les couleurs du clan n'y sont que des accents) ; sous terre ou en intérieur, transpose-le. Écris-le explicitement dans le prompt.
-- TENUE : ${tenue} — prise dans les matériaux de la charte ou inventée dans le même esprit, pas la tenue type du clan ; pour une bête, une machine, un esprit ou un lieu, un harnais, des parures, un ornement ou rien.
-- Le décor signature du clan (son volcan, sa cité, sa forêt…) est facultatif : souvent un autre lieu du clan, ou un simple fond.
-- Varie le cadrage (plan d'ensemble, plan large, en pied, plan moyen, contre-plongée, plongée, de dos…, compatible avec l'échelle ; le gros plan sur un visage reste rare), la composition et l'instant : l'illustration doit se distinguer des autres cartes du clan.
+- MOMENT, LUMIÈRE ET MÉTÉO : ${moment}. La lumière et les couleurs dominantes de l'image en découlent (les couleurs de la faction n'y sont que des accents) ; sous terre ou en intérieur, transpose-le. Écris-le explicitement dans le prompt.
+- TENUE : ${tenue} — prise dans les matériaux de la charte ou inventée dans le même esprit, pas la tenue type de la faction ; pour une bête, une machine, un esprit ou un lieu, un harnais, des parures, un ornement ou rien.
+- Le décor signature de la faction (son volcan, sa cité, sa forêt…) est facultatif : souvent un autre lieu de la faction, ou un simple fond.
+- Varie le cadrage (plan d'ensemble, plan large, en pied, plan moyen, contre-plongée, plongée, de dos…, compatible avec l'échelle ; le gros plan sur un visage reste rare), la composition et l'instant : l'illustration doit se distinguer des autres cartes de la faction.
 
 Pour le champ "name" : même règle que l'ambiance ci-dessous — un nom du MONDE, jamais un terme de règle (pas de « Carte », « Deck », « Mana », « Pioche », « Défausse », ni de nom de capacité ou de coût employé comme tel : « Gardien de l'Exil », « Maître du Sacrifice », « Traqueur » au sens du mot-clé…).
 
@@ -187,7 +187,7 @@ Pour le champ "flavorText" : UNE phrase courte, sous la forme suivante : ${forme
 
 Réponds UNIQUEMENT en JSON valide sans backticks :
 {
-  "name": "${existingName || 'Nom épique (2-4 mots, français, cohérent avec la race et la faction)'}",
+  "name": "${existingName || 'Nom épique (2-4 mots, français, cohérent avec la race et l\'alliance)'}",
   "ability": "${existingAbility || 'Texte de capacité (1-2 phrases, clair, cohérent avec les mots-clés listés)'}",
   "flavorText": "Texte d'ambiance (1 phrase courte, forme indiquée ci-dessus)",
   "illustrationPrompt": "${racePrefixee

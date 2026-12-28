@@ -30,7 +30,7 @@ describe("cases manquantes", () => {
     expect(Object.values(casesManquantes([], "Action")).reduce((s, v) => s + v, 0)).toBe(CIBLE_COMMUNES.Action.reduce((s, v) => s + v, 0));
   });
 
-  it("clan complet : aucun brief", () => {
+  it("faction complète : aucun brief", () => {
     const cartes = CIBLE_COMMUNES["Unité"].flatMap((n, i) => Array.from({ length: n }, () => carte({ mana_cost: i + 1 })));
     expect(briefDeComplement({ ...base, type: "Unité", cartes })).toBeNull();
   });
@@ -50,7 +50,7 @@ describe("brief de complément", () => {
   ];
   const r = briefDeComplement({ ...base, type: "Unité", cartes })!;
 
-  it("reprend la moitié des capacités du clan, dans ses proportions", () => {
+  it("reprend la moitié des capacités de la faction, dans ses proportions", () => {
     expect(r.resume.modeleCapacites).toBe(true);
     const pct = Object.fromEntries(r.brief.abilities.map((a) => [a.id, a.pct]));
     expect(pct.raid).toBeCloseTo(37.5); // 30 sur 40 capacités nommées, × 50 %
@@ -58,7 +58,7 @@ describe("brief de complément", () => {
     expect(r.brief.abilities.reduce((s, a) => s + a.pct, 0)).toBeCloseTo(50);
   });
 
-  it("reprend races, déclencheurs, coûts additionnels et effets composés du clan", () => {
+  it("reprend races, déclencheurs, coûts additionnels et effets composés de la faction", () => {
     const m = r.brief.modele!;
     expect(Object.keys(m.races!).sort()).toEqual(["Esprits", "Humains"]);
     expect(m.triggers).toEqual({ death: 10 });
@@ -97,7 +97,7 @@ describe("brief de complément", () => {
     for (const c of plan.cards) if (c.abilities.includes("impact")) expect(c.modes["Impact X"]).toBe("death");
   });
 
-  it("anti-doublon : jamais deux cartes de même coût aux mêmes capacités, ni une copie du clan", () => {
+  it("anti-doublon : jamais deux cartes de même coût aux mêmes capacités, ni une copie de la faction", () => {
     for (const seed of [1, 2, 3, 4, 5]) {
       const plan = planBatch(r.brief, seededRng(seed));
       const sigs = plan.cards.map((c) => signatureMecanique(c.type, c.mana, c.abilities, c.composes.map((k) => ({ content: k.composed?.content, trigger: k.trigger }))));
@@ -107,12 +107,12 @@ describe("brief de complément", () => {
     }
   });
 
-  it("clan féminin : la race reste féminine", () => {
+  it("faction féminine : la race reste féminine", () => {
     const guerrieres = cartes.map((c) => ({ ...c, gender: c.race === "Humains" ? "femme" : c.gender }));
     expect(briefDeComplement({ ...base, type: "Unité", cartes: guerrieres })!.brief.modele!.genres!.Humains).toEqual({ M: 0, F: 100, O: 0 });
   });
 
-  it("clan peu doté : pas de modèle de capacités, le profil de la forge décide", () => {
+  it("faction peu dotée : pas de modèle de capacités, le profil de la forge décide", () => {
     const peu = [...cartes.slice(0, 5), ...Array.from({ length: 20 }, () => carte({ status: "draft", capabilities: [] }))];
     const b = briefDeComplement({ ...base, type: "Unité", cartes: peu })!;
     expect(b.resume.modeleCapacites).toBe(false);

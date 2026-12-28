@@ -36,23 +36,23 @@ describe("rattachement des trois races", () => {
     }
   });
 
-  it("le clan compte désormais cinq races, Fées en tête", () => {
+  it("la faction compte désormais cinq races, Fées en tête", () => {
     expect(getRacesForFaction("La Forêt d'Émeraude")).toEqual([...TOUTES]);
   });
 
-  it("aucune ne fuit vers les autres clans elfes", () => {
+  it("aucune ne fuit vers les autres factions elfes", () => {
     for (const c of ["Les Sylvains", "Les Hauts-Elfes", "La Combe Verte"]) {
       for (const r of NOUVELLES) expect(getRacesForFaction(c), `${c} / ${r}`).not.toContain(r);
     }
   });
 
-  it("n'ouvre aucun clan supplémentaire à la faction", () => {
+  it("n'ouvre aucune faction supplémentaire à l'alliance", () => {
     expect(getAllFactionNames("Elfes")).toEqual([
       "Les Sylvains", "Les Hauts-Elfes", "La Forêt d'Émeraude", "La Combe Verte",
     ]);
   });
 
-  it("passe la validation serveur, et seulement dans sa faction", () => {
+  it("passe la validation serveur, et seulement dans son alliance", () => {
     for (const r of NOUVELLES) {
       expect(validateRace(r, "Elfes"), r).toEqual({ ok: true, race: r });
       expect(validateRace(r, "Nains").ok, r).toBe(false);
@@ -67,8 +67,8 @@ describe("rattachement des trois races", () => {
   });
 });
 
-describe("le clan CÈDE ses stats — et les Fées y gagnent leur propre corps", () => {
-  it("le clan ne déclare plus AUCUN statWeights", () => {
+describe("la faction CÈDE ses stats — et les Fées y gagnent leur propre corps", () => {
+  it("la faction ne déclare plus AUCUN statWeights", () => {
     expect(faction().statWeights).toBeUndefined();
   });
 
@@ -139,7 +139,7 @@ describe("tables de pouvoirs", () => {
     expect(Object.keys(prof("Dryades").likelyKeywords ?? {})).toContain("Régénération X");
   });
 
-  it("aucune ne double un pouvoir du clan", () => {
+  it("aucune ne double un pouvoir de la faction", () => {
     const duFaction = new Set(Object.keys(faction().likelyKeywords ?? {}));
     expect(duFaction.has("Vol")).toBe(true);
     for (const r of NOUVELLES) {
@@ -147,7 +147,7 @@ describe("tables de pouvoirs", () => {
     }
   });
 
-  it("dépasse l'ombrelle de faction partout où elle la recoupe", () => {
+  it("dépasse l'ombrelle d'alliance partout où elle la recoupe", () => {
     const alliance = def().likelyKeywords;
     for (const r of NOUVELLES) {
       for (const [kw, poids] of Object.entries(prof(r).likelyKeywords ?? {})) {

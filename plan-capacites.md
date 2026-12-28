@@ -119,7 +119,7 @@ ultérieure. HeroManager réutilise le flux guidé via cette vue.
 État `capabilities: ForgeCapability[]`. Assistant par capacité, filtré par `card_type` :
 Déclencheur (depuis `triggers.creatureTriggers` / fixe `spell_resolution`) → Type d'effet
 (`effectKinds`) → Effet ou capacité conférée (+ `grantScope`) → Cible(s) (réutilise
-`getSpellTargetSlots`/`SpellTargetType`) → params/race/clan/token (réutilise le token picker
+`getSpellTargetSlots`/`SpellTargetType`) → params/race/faction/token (réutilise le token picker
 existant). Validation : trigger/effectKind légaux + params/tokens requis (généralise les contrôles
 serveur existants). Sérialise vers `capabilities` ; en Phase C, émet **aussi** les colonnes legacy.
 Génération de texte (`/api/cards/generate-text`) conservée ; `params.x` vient désormais de la
@@ -151,7 +151,7 @@ cf. CLAUDE.md), avec mode dry-run (diff adaptateur vs colonnes).
 3. **Playtests ciblés** (D) sur les hotspots : augure, fureur en chaîne, riposte/persecution, maths
    d’auras (commandement/terreur), fierte_de_la_faction, Convocation on-play+on-tap, remontée
    (pending-trigger), silence (effacement), totem/mimique (fusion), douleur (létalité),
-   renforcement_multiple (clan>race), pickers selection*, pouvoir héros (3 modes).
+   renforcement_multiple (faction>race), pickers selection*, pouvoir héros (3 modes).
 4. Exécuter sur le dev server (flux de match semé) ; inspecter `capabilities` via Supabase MCP après sauvegardes forge.
 
 ### Parties les plus risquées

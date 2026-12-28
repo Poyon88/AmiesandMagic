@@ -32,14 +32,14 @@ const lot = (over: Partial<CardBrief> = {}) => sanitizeBrief({
 }).brief;
 
 describe("rattachement", () => {
-  it("appartient à Universel, sans clan, et plus aux Mercenaires", () => {
+  it("appartient à Universel, sans faction, et plus aux Mercenaires", () => {
     expect(merc().races).toContain("Potions");
     expect(ALLIANCES["Mercenaires"].races).not.toContain("Potions");
     expect(getAllianceForRace("Potions")).toBe("Universel");
     expect(getFactionNamesForRace("Universel", "Potions")).toEqual([]);
   });
 
-  it("passe la validation serveur, y compris hors de sa faction (pool neutre)", () => {
+  it("passe la validation serveur, y compris hors de son alliance (pool neutre)", () => {
     expect(validateRace("Potions", "Universel")).toEqual({ ok: true, race: "Potions" });
     expect(validateRace("Potions", "Elfes")).toEqual({ ok: true, race: "Potions" });
   });
@@ -101,11 +101,11 @@ describe("une race d'actions", () => {
     expect(potions).toBeGreaterThan(ogres * 2);
   });
 
-  it("le profil d'actions suit la race hors de sa faction", () => {
+  it("le profil d'actions suit la race hors de son alliance", () => {
     expect(poidsAction({ alliance: "Elfes", race: "Potions" }, "Guérison X")).toBe(0.6);
   });
 
-  it("sans profil d'actions de race, rien ne change : l'ombrelle de faction", () => {
+  it("sans profil d'actions de race, rien ne change : l'ombrelle d'alliance", () => {
     for (const [alliance, race] of [["Nains", "Nains"], ["Elfes", "Fées"], ["Mercenaires", "Dragons"], ["Mercenaires", null]] as const) {
       for (const [label, w] of Object.entries(ALLIANCES[alliance].likelyKeywords)) {
         expect(poidsAction({ alliance, race }, label), `${alliance}/${race}/${label}`).toBe(w);

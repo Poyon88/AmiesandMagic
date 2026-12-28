@@ -52,7 +52,7 @@ function porteursDEsquive(cap: Capability, board: ReturnType<typeof unite>[]) {
 }
 
 describe("Appartenance : les catégories se CUMULENT", () => {
-  it("race + clan : ni l'Aigle Sylvain ni l'Elfe d'un autre clan ne sont visés", () => {
+  it("race + faction : ni l'Aigle Sylvain ni l'Elfe d'une autre faction ne sont visés", () => {
     const porteurs = porteursDEsquive(
       brume({ race: ["Elfes"], faction: ["Les Sylvains"] }),
       [
@@ -64,7 +64,7 @@ describe("Appartenance : les catégories se CUMULENT", () => {
     expect(porteurs).toEqual(new Set(["Archère Sylvaine"]));
   });
 
-  it("race + clan + faction : les trois doivent tomber juste", () => {
+  it("race + faction + alliance : les trois doivent tomber juste", () => {
     const porteurs = porteursDEsquive(
       brume({ race: ["Elfes"], faction: ["Les Sylvains"], alliance: ["Elfes"] }),
       [

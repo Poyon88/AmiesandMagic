@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { alignementAEnregistrer } from "./constants";
 
 describe("alignementAEnregistrer", () => {
-  it("impose l'alignement de la faction, quel que soit le choix envoyé", () => {
+  it("impose l'alignement de l'alliance, quel que soit le choix envoyé", () => {
     expect(alignementAEnregistrer("Elfes", "neutre")).toBe("bon");
     expect(alignementAEnregistrer("Nains", null)).toBe("bon");
     expect(alignementAEnregistrer("Humains", undefined)).toBe("neutre");
@@ -14,7 +14,7 @@ describe("alignementAEnregistrer", () => {
     expect(alignementAEnregistrer("Mercenaires", null)).toBe("neutre");
     expect(alignementAEnregistrer("Mercenaires", "lumiere")).toBe("neutre");
   });
-  it("faction inconnue : le choix est conservé", () => {
+  it("alliance inconnue : le choix est conservé", () => {
     expect(alignementAEnregistrer("Inconnue", "bon")).toBe("bon");
     expect(alignementAEnregistrer(null, null)).toBeNull();
   });

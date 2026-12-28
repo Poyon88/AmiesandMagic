@@ -88,7 +88,7 @@ describe("Invocations multiples", () => {
     expect(summonedNames(next, "Grand Appel")).toEqual(["Loup", "Loup"]);
   });
 
-  it("restreint le pool à une FACTION", () => {
+  it("restreint le pool à une ALLIANCE", () => {
     const s = mkState();
     s.allianceCardPool = [
       poolCreature("Meutard", 2, { alliance: "La Meute" }),
@@ -100,7 +100,7 @@ describe("Invocations multiples", () => {
     expect(summonedNames(next, "Grand Appel")).toEqual(["Meutard"]);
   });
 
-  it("sans race ni faction : repli sur l'alignement (comportement d'Invocation X)", () => {
+  it("sans race ni alliance : repli sur l'alignement (comportement d'Invocation X)", () => {
     const s = mkState();
     s.allianceCardPool = [
       poolCreature("Merco", 2, { alliance: "Mercenaires" }),

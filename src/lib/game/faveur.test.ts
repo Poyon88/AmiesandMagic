@@ -239,7 +239,7 @@ describe("getFaveurCard — le constructeur de vivier", () => {
     expect(carte?.name).toBe("Champion");
   });
 
-  it("sans source, retombe sur les factions du deck", () => {
+  it("sans source, retombe sur les alliances du deck", () => {
     // Aucun alignement déductible ⇒ le vivier se limite aux alliances présentes
     // chez le joueur (plus Mercenaires). Deck vide ⇒ aucune alliance ⇒ null,
     // même si le pool global déborde de cartes.

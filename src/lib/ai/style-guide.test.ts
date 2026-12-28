@@ -37,9 +37,9 @@ describe("formatStyleGuideForPrompt", () => {
 });
 
 describe("portrait de héros", () => {
-  it("n'injecte de la charte que le costume (pas le décor), à la place de l'accent de clan", () => {
+  it("n'injecte de la charte que le costume (pas le décor), à la place de l'accent de faction", () => {
     const p = buildHeroPortraitPrompt({ race: "Nains", alliance: "Nains", faction: "La Forge Ardente", factionStyle: charte });
-    expect(p).toContain("Clan art direction (La Forge Ardente");
+    expect(p).toContain("Faction art direction (La Forge Ardente");
     expect(p).toContain("Plates sombres");
     expect(p).not.toContain("Lueur de forge");
   });
@@ -48,7 +48,7 @@ describe("portrait de héros", () => {
 describe("formatStyleGuideForPrompt — mode répertoire (cartes)", () => {
   it("n'impose que le style et les interdits ; la palette en accents, la lumière au répertoire", () => {
     const bloc = formatStyleGuideForPrompt(charte, { mode: "repertoire" })!;
-    const [avant, reste] = bloc.split("CLAN COLOURS");
+    const [avant, reste] = bloc.split("FACTION COLOURS");
     const [accents, apres] = reste.split("REPERTOIRE");
     expect(avant).toContain("MANDATORY");
     expect(avant).toContain("Pas de steampunk");

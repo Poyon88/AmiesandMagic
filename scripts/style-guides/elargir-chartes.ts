@@ -26,16 +26,16 @@ const NOM = "Charte élargie";
 const CHAMPS = ["lighting", "environments", "materials", "motifs"] as const;
 type Proposition = { id: number; faction: string } & Record<typeof CHAMPS[number], string>;
 
-const SYSTEM = `Tu es directeur artistique d'« Armies of Legends », un CCG médiéval-fantastique. On te donne la charte graphique d'un clan. Elle est trop étroite : toutes les illustrations du clan finissent à la même heure, devant le même décor phare, dans le même costume. Tu réécris QUATRE champs pour qu'un lot de 20 cartes puisse être varié tout en restant reconnaissable.
+const SYSTEM = `Tu es directeur artistique d'« Armies of Legends », un CCG médiéval-fantastique. On te donne la charte graphique d'une faction. Elle est trop étroite : toutes les illustrations de la faction finissent à la même heure, devant le même décor phare, dans le même costume. Tu réécris QUATRE champs pour qu'un lot de 20 cartes puisse être varié tout en restant reconnaissable.
 
 Chaque champ est une LISTE d'options séparées par des points-virgules (pas de phrases liées entre elles : le générateur en tire quelques-unes au hasard pour chaque carte, chaque option doit donc se suffire à elle-même).
 
-- lighting (6 à 9 options) : couvre le JOUR et la NUIT et plusieurs météos (aube, plein jour, crépuscule, nuit, pluie, brume, orage, neige si le climat s'y prête…), chacune déclinée dans l'esprit du clan. La lumière signature d'origine reste UNE option parmi les autres. Si le clan vit sous terre ou dans l'ombre, varie les sources (puits de jour, cristaux, braseros, champignons, reflets d'eau…).
+- lighting (6 à 9 options) : couvre le JOUR et la NUIT et plusieurs météos (aube, plein jour, crépuscule, nuit, pluie, brume, orage, neige si le climat s'y prête…), chacune déclinée dans l'esprit de la faction. La lumière signature d'origine reste UNE option parmi les autres. Si la faction vit sous terre ou dans l'ombre, varie les sources (puits de jour, cristaux, braseros, champignons, reflets d'eau…).
 - environments (10 à 14 options) : des lieux de VIE ordinaires (marchés, ateliers, champs, foyers, ports, routes, camps…) autant que des lieux de guerre ou sacrés. Le décor phare d'origine (volcan, cité, arbre-monde…) garde UNE seule option, marquée « (occasionnel) ».
 - materials (10 à 14 options) : au moins SIX tenues nettement différentes (de tous les jours, de travail ou de métier, de voyage, de cérémonie, de guerre légère, de guerre lourde, de chasse, de deuil…), puis armes, outils, architecture. Garde la culture matérielle d'origine et ses interdits (si la charte dit « jamais de métal », pas de métal).
 - motifs (6 à 10 options) : garde ceux d'origine qui sont forts, ajoute-en de plus discrets ou quotidiens.
 
-Règles : français ; reste fidèle à l'identité, à la culture et aux interdits du clan (champ « avoid ») ; n'invente pas de race ; pas de nom propre de personnage ; chaque option tient en quelques mots.
+Règles : français ; reste fidèle à l'identité, à la culture et aux interdits de la faction (champ « avoid ») ; n'invente pas de race ; pas de nom propre de personnage ; chaque option tient en quelques mots.
 Réponds UNIQUEMENT par un objet JSON : {"lighting": "…", "environments": "…", "materials": "…", "motifs": "…"}`;
 
 async function proposer(sg: StyleGuide): Promise<Proposition> {
@@ -57,7 +57,7 @@ async function proposer(sg: StyleGuide): Promise<Proposition> {
         output_config: { effort: "low" },
         fallbacks: "default",
         system: SYSTEM,
-        messages: [{ role: "user", content: `CLAN : ${sg.faction}\n\nCHARTE D'ORIGINE :\n${charte}` }],
+        messages: [{ role: "user", content: `FACTION : ${sg.faction}\n\nCHARTE D'ORIGINE :\n${charte}` }],
       }),
     });
     const data = await res.json();

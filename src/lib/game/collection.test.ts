@@ -65,7 +65,7 @@ describe("isCardOwned — collection personnelle", () => {
 });
 
 describe("isCardOwned — comptes grand-père (non-régression)", () => {
-  it("garde l'accès à TOUTE carte de set, toutes raretés, toutes factions", () => {
+  it("garde l'accès à TOUTE carte de set, toutes raretés, toutes alliances", () => {
     const c = ctx({ legacyFullAccess: true });
     for (const rarity of ["Commune", "Peu Commune", "Rare", "Épique", "Légendaire"]) {
       expect(isCardOwned(card(1, 4, rarity, "Nains"), c)).toBe(true);
@@ -80,21 +80,21 @@ describe("isCardOwned — comptes grand-père (non-régression)", () => {
 describe("isCardOwned — nouveau modèle", () => {
   const elfe = ctx({ starterAlliance: "Elfes" });
 
-  it("possède les communes de SA faction", () => {
+  it("possède les communes de SON alliance", () => {
     expect(isCardOwned(card(1, 2, "Commune", "Elfes"), elfe)).toBe(true);
   });
 
-  it("ne possède PAS les communes d'une autre faction", () => {
+  it("ne possède PAS les communes d'une autre alliance", () => {
     expect(isCardOwned(card(2, 2, "Commune", "Nains"), elfe)).toBe(false);
   });
 
-  it("ne possède PAS une rareté supérieure, même dans sa propre faction", () => {
+  it("ne possède PAS une rareté supérieure, même dans sa propre alliance", () => {
     for (const rarity of ["Peu Commune", "Rare", "Épique", "Légendaire"]) {
       expect(isCardOwned(card(3, 2, rarity, "Elfes"), elfe)).toBe(false);
     }
   });
 
-  it("possède les cartes neutres : elles échappent déjà à la règle mono-faction", () => {
+  it("possède les cartes neutres : elles échappent déjà à la règle mono-alliance", () => {
     expect(isCardOwned(card(4, 2, "Commune", NEUTRAL_ALLIANCE), elfe)).toBe(true);
   });
 
@@ -102,7 +102,7 @@ describe("isCardOwned — nouveau modèle", () => {
     expect(isCardOwned(card(5, 2, null, "Elfes"), elfe)).toBe(true);
   });
 
-  it("sans faction choisie : rien hormis le neutre", () => {
+  it("sans alliance choisie : rien hormis le neutre", () => {
     const aucune = ctx();
     expect(isCardOwned(card(6, 2, "Commune", "Elfes"), aucune)).toBe(false);
     expect(isCardOwned(card(7, 2, "Commune", NEUTRAL_ALLIANCE), aucune)).toBe(true);
@@ -112,7 +112,7 @@ describe("isCardOwned — nouveau modèle", () => {
 describe("isCardOwned — option « toutes les communes »", () => {
   const debloque = ctx({ starterAlliance: "Elfes", allCommonsUnlocked: true });
 
-  it("ouvre les communes de toutes les factions", () => {
+  it("ouvre les communes de toutes les alliances", () => {
     expect(isCardOwned(card(1, 2, "Commune", "Nains"), debloque)).toBe(true);
     expect(isCardOwned(card(2, 2, "Commune", "Morts-Vivants"), debloque)).toBe(true);
   });
@@ -128,7 +128,7 @@ describe("isCardOwned — option « toutes les communes »", () => {
 });
 
 describe("filterOwnedCards", () => {
-  it("ne garde que le possédé, en combinant socle de faction et acquisitions", () => {
+  it("ne garde que le possédé, en combinant socle d'alliance et acquisitions", () => {
     const cards = [
       card(1, 2, "Commune", "Elfes"),       // socle : son alliance
       card(2, 2, "Commune", "Nains"),       // autre alliance → non
@@ -180,7 +180,7 @@ describe("entitlementsFromProfile — les deux absences ne se valent pas", () =>
     });
   });
 
-  it("les factions ACHETÉES s'ajoutent à celle de départ", () => {
+  it("les alliances ACHETÉES s'ajoutent à celle de départ", () => {
     const e = entitlementsFromProfile(
       { legacy_full_access: false, starter_alliance: "Nains", all_commons_unlocked: false },
       ["Elfes", "Humains"],
@@ -188,7 +188,7 @@ describe("entitlementsFromProfile — les deux absences ne se valent pas", () =>
     expect(e.unlockedAlliances).toEqual(new Set(["Nains", "Elfes", "Humains"]));
   });
 
-  it("la faction de départ n'est pas perdue si la table ne la contient pas encore", () => {
+  it("l'alliance de départ n'est pas perdue si la table ne la contient pas encore", () => {
     // Cas du déploiement partiel : le code lit la table, la migration n'a pas
     // encore recopié les alliances de départ.
     const e = entitlementsFromProfile(

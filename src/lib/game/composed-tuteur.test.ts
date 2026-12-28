@@ -34,7 +34,7 @@ const main = (s: GameState) => s.players[0].hand.map((c) => c.card.name).sort();
 afterEach(() => vi.restoreAllMocks());
 
 describe("Tuteur (composé)", () => {
-  it("un sort ajoute la créature désignée à la main, depuis le pool des factions", () => {
+  it("un sort ajoute la créature désignée à la main, depuis le pool des alliances", () => {
     const s = mkState();
     const elue = poolCard("Élue", { id: 9101, rarity: "Rare", mana_cost: 7 });
     s.allianceCardPool = [poolCard("Autre", { id: 9100 }), elue];

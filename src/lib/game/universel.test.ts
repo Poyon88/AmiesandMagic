@@ -30,7 +30,7 @@ const carte = (id: number, over: Partial<Card> = {}) =>
   ({ id, set_id: 1, rarity: "Commune", alliance: U, card_type: "spell", ...over }) as unknown as Card;
 
 describe("définition", () => {
-  it("est une entrée du registre, transverse comme les Mercenaires, sans clan", () => {
+  it("est une entrée du registre, transverse comme les Mercenaires, sans faction", () => {
     expect(ALLIANCES[U]).toBeDefined();
     expect(ALLIANCES[U].factions ?? []).toEqual([]);
     expect(estAllianceTransverse(U)).toBe(true);
@@ -46,12 +46,12 @@ describe("définition", () => {
     }
   });
 
-  it("n'est ni une faction de départ, ni une faction en boutique, ni une page de faction", () => {
+  it("n'est ni une alliance de départ, ni une alliance en boutique, ni une page d'alliance", () => {
     expect(STARTER_ALLIANCE_IDS).not.toContain(U);
     expect(showcaseAllianceSlugs()).not.toContain(allianceSlug(U));
   });
 
-  it("passe la validation serveur, sans clan", () => {
+  it("passe la validation serveur, sans faction", () => {
     expect(validateAllianceFaction(U, null)).toEqual({ ok: true, alliance: U, faction: null });
   });
 
@@ -85,7 +85,7 @@ describe("deck", () => {
 });
 
 describe("possession", () => {
-  it("une commune appartient à tous, même sans aucune faction", () => {
+  it("une commune appartient à tous, même sans aucune alliance", () => {
     expect(isCardOwned(carte(1), droits())).toBe(true);
     expect(isCardOwned(carte(1), droits({ starterAlliance: "Elfes" }))).toBe(true);
   });
@@ -96,7 +96,7 @@ describe("possession", () => {
     expect(isCardOwned(rare, droits({ collectedCardIds: new Set([2]) }))).toBe(true);
   });
 
-  it("une rare manquante ne promet aucune faction à racheter", () => {
+  it("une rare manquante ne promet aucune alliance à racheter", () => {
     const r = deckPlayability([carte(1), carte(2, { rarity: "Rare" })], droits());
     expect(r.playable).toBe(false);
     expect(r.missingCount).toBe(1);
@@ -180,11 +180,11 @@ describe("jetons", () => {
     return apres.players[0].board[0];
   };
 
-  it("un jeton né d'une carte de faction en hérite…", () => {
+  it("un jeton né d'une carte d'alliance en hérite…", () => {
     expect(jetonDe("Elfes").card.alliance).toBe("Elfes");
   });
 
-  it("… mais un jeton né d'une carte Universel reste sans faction", () => {
+  it("… mais un jeton né d'une carte Universel reste sans alliance", () => {
     expect(jetonDe(U).card.alliance).toBeUndefined();
   });
 });

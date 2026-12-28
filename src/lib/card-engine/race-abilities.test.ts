@@ -25,7 +25,7 @@ describe("RACE_ABILITY_RULES", () => {
     expect(regleRace("Inconnue")).toEqual({ interdits: [], obligatoires: [] });
   });
 
-  it("règles de clan : seul l'Air vole parmi les Élémentaires", () => {
+  it("règles de faction : seul l'Air vole parmi les Élémentaires", () => {
     const factions = new Set(Object.keys(ALLIANCES).flatMap((f) => getAllFactionNames(f)));
     for (const c of Object.keys(FACTION_ABILITY_RULES)) expect(factions.has(c), c).toBe(true);
     expect(regleRace("Élémentaire", "Le Souffle des Cimes").obligatoires).toContain("Vol");

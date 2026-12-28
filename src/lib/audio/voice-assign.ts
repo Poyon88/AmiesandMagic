@@ -43,12 +43,12 @@ async function choisirReplique(c: CarteLue, repliques: { texte: string; gender: 
   const prompt = `Tu choisis la réplique VOCALE prononcée quand cette carte de jeu entre en jeu.
 
 Carte : « ${c.name} »
-Race : ${c.race ?? '—'} · Clan : ${c.faction ?? '—'} · Genre : ${genre} · Rareté : ${c.rarity ?? '—'}
+Race : ${c.race ?? '—'} · Faction : ${c.faction ?? '—'} · Genre : ${genre} · Rareté : ${c.rarity ?? '—'}
 Capacités : ${(c.keywords ?? []).join(', ') || 'aucune'}
 Texte d'ambiance : ${c.flavor_text || '—'}
 Illustration : ${(c.illustration_prompt ?? '—').slice(0, 600)}
 
-Répliques possibles (texte tiré du nom de fichier, des préfixes de clan peuvent traîner) :
+Répliques possibles (texte tiré du nom de fichier, des préfixes de faction peuvent traîner) :
 ${repliques.map((r, i) => `${i}. ${r.texte} (${VOIX_DE[r.gender] ?? r.gender})`).join('\n')}
 
 Choisis celle qui correspond le MIEUX au personnage : son rôle (guerrier, mage, artisan, éclaireur…), son ton, ses capacités.

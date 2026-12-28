@@ -58,7 +58,7 @@ describe("Sélection magique — description", () => {
     expect(describeComposedCap(cap())).not.toBe("selection_magique");
   });
 
-  it("reprend le filtre de pool dans le texte, sous le NOM de la faction", () => {
+  it("reprend le filtre de pool dans le texte, sous le NOM de l'alliance", () => {
     // « Nains » est l'id, stable en code et en base ; le joueur lit « Les Armées
     // des Montagnes ». Imprimer l'id faisait dire à une carte « de l'alliance
     // Nains » juste au-dessus de son propre bandeau d'alliance.

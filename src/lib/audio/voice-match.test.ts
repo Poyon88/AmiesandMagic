@@ -14,11 +14,11 @@ const nainsM = v("Nains", null, "M", "Hold the line.mp3");
 const toutes = [forgeM, forgeM2, forgeF, nainsN, nainsM];
 
 describe("candidatesVoix", () => {
-  it("préfère le clan et le genre de la carte", () => {
+  it("préfère la faction et le genre de la carte", () => {
     expect(candidatesVoix({ race: "Nains", faction: "La Forge Ardente", gender: "homme" }, toutes)).toEqual([forgeM, forgeM2]);
   });
-  it("sans voix du clan, prend les voix communes à la race", () => {
-    expect(candidatesVoix({ race: "Nains", faction: "Clan des Premiers Géants", gender: "homme" }, toutes)).toEqual([nainsM]);
+  it("sans voix de la faction, prend les voix communes à la race", () => {
+    expect(candidatesVoix({ race: "Nains", faction: "Les Premiers Géants", gender: "homme" }, toutes)).toEqual([nainsM]);
   });
   it("sans voix du genre, se replie sur le neutre", () => {
     expect(candidatesVoix({ race: "Nains", faction: null, gender: "femme" }, toutes)).toEqual([nainsN]);

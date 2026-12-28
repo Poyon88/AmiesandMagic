@@ -74,7 +74,7 @@ describe("Ce qui ne compte pas", () => {
 });
 
 describe("Le cas des Enfants du Soleil", () => {
-  it("six sacrifices suffisent à caractériser le clan", () => {
+  it("six sacrifices suffisent à caractériser la faction", () => {
     // Relevé en base : c'est l'exemple qui a motivé la section.
     const r = additionalCostsFromCards([...Array(6)].map(() => sacrifie()));
     expect(r).toHaveLength(1);

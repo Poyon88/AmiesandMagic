@@ -2,7 +2,7 @@
 // d'autre. Nom, image, ambiance, race, coût et statut ne sont jamais écrits ;
 // ATK/PV suivent le barème. Deux temps, pour relire avant d'écrire :
 //
-//   npx vite-node --config vitest.config.ts scripts/remplir-brouillons-faction.ts plan "Clan des Premiers Géants" /chemin/plan.json [seed]
+//   npx vite-node --config vitest.config.ts scripts/remplir-brouillons-faction.ts plan "Les Premiers Géants" /chemin/plan.json [seed]
 //     → tire les capacités (règles de « Compléter une faction »), demande à Claude
 //       de les rapprocher du nom et de l'image, vérifie, écrit le PLAN. Rien en base.
 //   npx vite-node --config vitest.config.ts scripts/remplir-brouillons-faction.ts appliquer /chemin/plan.json
@@ -74,7 +74,7 @@ async function planifier(faction: string, sortie: string, seed: number) {
   if ("error" in r) throw new Error(r.error);
   const plan: Plan = { faction, alliance: r.alliance, seed, cree: new Date().toISOString(), avertissements: [], cartes: [] };
   for (const { brief, resume, vides } of r.lots) {
-    console.log(`\n=== ${brief.title} — ${vides.length} brouillons vides (cartes dotées du clan : ${resume.dotees}, du type : ${resume.doteesDuType}, modèle du clan : ${resume.modeleCapacites ? "oui" : "non, profil de la forge"})`);
+    console.log(`\n=== ${brief.title} — ${vides.length} brouillons vides (cartes dotées de la faction : ${resume.dotees}, du type : ${resume.doteesDuType}, modèle de la faction : ${resume.modeleCapacites ? "oui" : "non, profil de la forge"})`);
     const signatures = brief.modele?.signatures ?? [];
     const tirage = tirerRemplissage(brief, seed);
     plan.avertissements.push(...tirage.plan.warnings.map((w) => `${resume.type} — ${w}`));
@@ -128,7 +128,7 @@ Réponds : {"echanges":[{"i":<carte>,"de":"<id échangeable>","vers":"<id candid
       if (b.plan.mana !== v.mana_cost || b.plan.race !== v.race) throw new Error(`Carte ${v.id} : coût ou race modifiés, arrêt.`);
       if (estMorte(b)) plan.avertissements.push(`${v.id} ${v.name} : aucune capacité ne tient à ce coût.`);
       const s = signatureDe(b);
-      if (vues.has(s)) plan.avertissements.push(`${v.id} ${v.name} : mêmes capacités qu'une autre carte du clan au même coût.`);
+      if (vues.has(s)) plan.avertissements.push(`${v.id} ${v.name} : mêmes capacités qu'une autre carte de la faction au même coût.`);
       vues.add(s);
       const champs = champsCarte(b) as Record<string, unknown>;
       const m = mecaniques(b);

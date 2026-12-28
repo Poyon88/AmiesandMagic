@@ -28,7 +28,7 @@ describe("deckPlayability", () => {
     expect(r).toEqual({ playable: true, missingCount: 0, missingAlliances: [] });
   });
 
-  it("une faction reprise rend le deck injouable et se signale au rachat", () => {
+  it("une alliance reprise rend le deck injouable et se signale au rachat", () => {
     const r = deckPlayability(
       [carte(1, "Nains"), carte(2, "Elfes"), carte(3, "Elfes")],
       droits(["Nains"]), // Elfes a été repris
@@ -38,7 +38,7 @@ describe("deckPlayability", () => {
     expect(r.missingAlliances).toEqual(["Elfes"]);
   });
 
-  it("plusieurs factions manquantes ressortent triées et sans doublon", () => {
+  it("plusieurs alliances manquantes ressortent triées et sans doublon", () => {
     const r = deckPlayability(
       [carte(1, "Orcs"), carte(2, "Elfes"), carte(3, "Elfes"), carte(4, "Nains")],
       droits(["Nains"]),
@@ -47,7 +47,7 @@ describe("deckPlayability", () => {
     expect(r.missingCount).toBe(3);
   });
 
-  it("une carte RÉELLEMENT possédée reste jouable même sans sa faction", () => {
+  it("une carte RÉELLEMENT possédée reste jouable même sans son alliance", () => {
     // Une rare gagnée aux enchères n'appartient à aucun déblocage d'alliance :
     // reprendre l'alliance ne doit pas la retirer du deck.
     const r = deckPlayability(
@@ -70,7 +70,7 @@ describe("deckPlayability", () => {
     expect(r.playable).toBe(true);
   });
 
-  it("une carte manquante SANS faction est comptée, mais ne promet aucun rachat", () => {
+  it("une carte manquante SANS alliance est comptée, mais ne promet aucun rachat", () => {
     // Rien en boutique ne la rendrait : annoncer une alliance à racheter serait
     // envoyer le joueur dépenser de l'or pour rien.
     const r = deckPlayability([carte(1, null)], droits(["Nains"]));

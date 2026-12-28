@@ -41,7 +41,7 @@ describe("rattachement", () => {
     expect(getFactionNamesForRace("Humains", race)).toEqual([FACTION]);
   });
 
-  it("porte le clan à cinq races, sans en ouvrir aux autres clans", () => {
+  it("porte la faction à cinq races, sans en ouvrir aux autres factions", () => {
     expect(getRacesForFaction(FACTION).sort()).toEqual(["Faucons", "Griffons", "Humains", "Pégases", "Sphinx"]);
     // Le Royaume du Nord a gagné les Yétis (cf. races-royaume-du-nord.test.ts).
     for (const c of ["L'Ordre de l'Aube", "La Sublime Porte"]) {
@@ -49,26 +49,26 @@ describe("rattachement", () => {
     }
   });
 
-  it.each(NOUVELLES)("%s passe la validation serveur, et seulement dans sa faction", (race) => {
+  it.each(NOUVELLES)("%s passe la validation serveur, et seulement dans son alliance", (race) => {
     expect(validateRace(race, "Humains")).toEqual({ ok: true, race });
     expect(validateRace(race, "Elfes").ok).toBe(false);
   });
 });
 
 describe("scission du groupe transversal — rien ne bouge pour les races en place", () => {
-  it("la faction ne déclare plus AUCUN groupe « all »", () => {
+  it("l'alliance ne déclare plus AUCUN groupe « all »", () => {
     // C'est lui qui aurait ouvert les quatre factions aux deux nouvelles races.
     expect((def().factions ?? []).some((g) => g.appliesTo === "all" || !g.appliesTo)).toBe(false);
   });
 
-  it.each(["Humains", "Griffons", "Faucons"])("%s garde ses quatre clans, dans l'ordre", (race) => {
+  it.each(["Humains", "Griffons", "Faucons"])("%s garde ses quatre factions, dans l'ordre", (race) => {
     expect(getFactionNamesForRace("Humains", race)).toEqual([
       "Le Royaume du Nord", "L'Ordre de l'Aube", FACTION, "La Sublime Porte",
     ]);
     expect(getFactionNamesForRace("Humains", race)).toEqual(getAllFactionNames("Humains"));
   });
 
-  it("chaque race déclarée a bien son groupe — aucune n'est orpheline de clan", () => {
+  it("chaque race déclarée a bien son groupe — aucune n'est orpheline de faction", () => {
     // Le piège INVERSE : sans groupe « all », une race ajoutée à `races` sans
     // entrée dans `factions` n'ouvrirait plus aucune faction, en silence elle aussi.
     for (const race of def().races) {
@@ -77,7 +77,7 @@ describe("scission du groupe transversal — rien ne bouge pour les races en pla
   });
 });
 
-describe("le clan GARDE ses stats — les deux races n'en déclarent aucune", () => {
+describe("la faction GARDE ses stats — les deux races n'en déclarent aucune", () => {
   it.each(NOUVELLES)("%s ne déclare AUCUN statWeights", (race) => {
     // La cascade est `factionStatW ?? raceStatW` : un choix d'OBJET ENTIER. La faction
     // déclarant les siens, tout gabarit posé ici serait mort-né sans le moindre
@@ -85,7 +85,7 @@ describe("le clan GARDE ses stats — les deux races n'en déclarent aucune", ()
     expect(profil(race).statWeights).toBeUndefined();
   });
 
-  it("le clan, lui, garde bien les siens", () => {
+  it("la faction, elle, garde bien les siens", () => {
     expect(faction().statWeights).toEqual({ atk: 1.15, def: 0.85 });
     expect(def().raceProfiles?.["Humains"]).toBeUndefined();
   });
@@ -106,7 +106,7 @@ describe("tables de pouvoirs", () => {
     expect(pouvoirs("Pégases").filter((k) => sphinx.has(k))).toEqual([]);
   });
 
-  it.each(NOUVELLES)("%s ne double AUCUN pouvoir du clan", (race) => {
+  it.each(NOUVELLES)("%s ne double AUCUN pouvoir de la faction", (race) => {
     // Le poids de faction gagne pouvoir par pouvoir : un doublon serait une ligne
     // morte. Double Attaque, évidente pour un coursier, lui vient donc de la faction.
     const duFaction = new Set(Object.keys(faction().likelyKeywords ?? {}));
@@ -114,7 +114,7 @@ describe("tables de pouvoirs", () => {
     expect(pouvoirs(race).filter((k) => duFaction.has(k))).toEqual([]);
   });
 
-  it.each(NOUVELLES)("%s dépasse l'ombrelle de faction là où il la recoupe", (race) => {
+  it.each(NOUVELLES)("%s dépasse l'ombrelle d'alliance là où il la recoupe", (race) => {
     const alliance = def().likelyKeywords;
     for (const [kw, poids] of Object.entries(profil(race).likelyKeywords ?? {})) {
       if (alliance[kw] !== undefined) expect(poids, kw).toBeGreaterThan(alliance[kw]);
@@ -127,7 +127,7 @@ describe("tables de pouvoirs", () => {
     expect(pouvoirs("Sphinx").filter((k) => f[k] !== undefined)).toEqual(["Provocation"]);
   });
 
-  it.each(NOUVELLES)("%s ne sollicite aucun pouvoir interdit de la faction", (race) => {
+  it.each(NOUVELLES)("%s ne sollicite aucun pouvoir interdit de l'alliance", (race) => {
     const interdits = new Set(def().forbiddenKeywords);
     expect(pouvoirs(race).filter((k) => interdits.has(k))).toEqual([]);
   });

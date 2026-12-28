@@ -112,7 +112,7 @@ keywords = {
     "Tier 2 — Rare et au-dessus": [
         ("◉", "Terreur", "Les unités adverses perdent 1 ATK en présence de cette carte."),
         ("▣", "Armure", "Réduit de moitié les dégâts de combat reçus (les sorts ne sont pas réduits)."),
-        ("♚", "Commandement", "Les alliés de même faction gagnent +1/+1."),
+        ("♚", "Commandement", "Les alliés de même alliance gagnent +1/+1."),
         ("⚒", "Fureur", "Après avoir subi des dégâts, attaque immédiatement une unité adverse."),
         ("⚔⚔", "Double Attaque", "Inflige deux fois son ATK, dont la première en Première Frappe."),
         ("◌", "Invisible", "Ne peut pas être ciblé par des sorts ni capacités adverses."),
@@ -134,8 +134,8 @@ keywords = {
         ("◎", "Divination", "Invocation : révèle 3 cartes de la pioche, placez-en une sur le dessus."),
         ("⊞", "Sélection X", "Invocation : révèle X cartes de votre collection, ajoutez-en une à votre main."),
         ("✦", "Traque du destin X", "Invocation : révèle X cartes du deck, prenez-en une en main."),
-        ("⌂", "Fierté du clan", "Les unités de même clan invoquées arrivent avec +1/+1."),
-        ("⊕", "Solidarité X", "Invocation : piochez X cartes si vous contrôlez 2 autres unités de même clan."),
+        ("⌂", "Fierté du clan", "Les unités de même faction invoquées arrivent avec +1/+1."),
+        ("⊕", "Solidarité X", "Invocation : piochez X cartes si vous contrôlez 2 autres unités de même faction."),
         ("∿", "Sang mêlé", "+1/+1 pour chaque type de race différent parmi vos alliés en jeu."),
     ],
     "Tier 3 — Épique et au-dessus": [
@@ -153,7 +153,7 @@ keywords = {
         ("⚱", "Exhumation X", "Invocation : ressuscite une unité du cimetière de coût ≤ X."),
         ("⚱", "Héritage cimetière", "Invocation : copie les capacités d'une unité de votre cimetière."),
         ("✝", "Martyr", "Mort : toutes vos unités de même race gagnent +1/+1 permanent."),
-        ("◐", "Instinct meute X", "+X/+X si une unité de même clan est morte ce tour."),
+        ("◐", "Instinct meute X", "+X/+X si une unité de même faction est morte ce tour."),
         ("♻", "Cycle éternel", "Mort : ajoute une copie dans le deck, mise en jeu directe si piochée."),
         ("⊞", "Rassemblement X", "Invocation : révèle X cartes du deck, ajoutez les unités de même race."),
         ("↻", "Relancer X", "Invocation : rejoue les X derniers sorts avec cibles aléatoires."),
@@ -167,7 +167,7 @@ keywords = {
         ("♦", "Vampirisme X", "Invocation : vole X PV à une unité ennemie ciblée."),
         ("♣", "Corruption", "Convertit une unité ennemie à votre camp jusqu'à fin de tour avec Traque."),
         ("◆", "Totem", "Gagne les capacités de toutes les unités de même race alliées."),
-        ("⊕", "Appel du clan X", "Invocation : met en jeu la première unité de même clan de coût ≤ X depuis le deck."),
+        ("⊕", "Appel du clan X", "Invocation : met en jeu la première unité de même faction de coût ≤ X depuis le deck."),
     ],
 }
 

@@ -36,7 +36,7 @@ describe("rattachement des trois races de terre", () => {
     }
   });
 
-  it("le clan compte désormais quatre races", () => {
+  it("la faction compte désormais quatre races", () => {
     expect(getRacesForFaction("Le Socle du Monde")).toEqual(["Élémentaire", ...NOUVELLES]);
   });
 
@@ -61,7 +61,7 @@ describe("rattachement des trois races de terre", () => {
     }
   });
 
-  it("n'ouvre aucun clan supplémentaire à la faction", () => {
+  it("n'ouvre aucune faction supplémentaire à l'alliance", () => {
     expect(getAllFactionNames("Élémentaires")).toEqual([
       "La Colère des Flammes",
       "Le Socle du Monde",
@@ -70,7 +70,7 @@ describe("rattachement des trois races de terre", () => {
     ]);
   });
 
-  it("passe la validation serveur, et seulement dans sa faction", () => {
+  it("passe la validation serveur, et seulement dans son alliance", () => {
     for (const r of NOUVELLES) {
       expect(validateRace(r, "Élémentaires"), r).toEqual({ ok: true, race: r });
       expect(validateRace(r, "Nains").ok, r).toBe(false);
@@ -84,12 +84,12 @@ describe("rattachement des trois races de terre", () => {
   });
 });
 
-describe("le clan GARDE ses stats — même règle que l'Eau", () => {
+describe("la faction GARDE ses stats — même règle que l'Eau", () => {
   it("aucune des trois ne déclare de statWeights", () => {
     for (const r of NOUVELLES) expect(prof(r).statWeights, r).toBeUndefined();
   });
 
-  it("le clan garde le corps le plus défensif du jeu", () => {
+  it("la faction garde le corps le plus défensif du jeu", () => {
     expect(faction().statWeights).toEqual({ atk: 0.85, def: 1.50 });
   });
 
@@ -99,7 +99,7 @@ describe("le clan GARDE ses stats — même règle que l'Eau", () => {
     expect(def().raceProfiles?.["Élémentaire"]).toBeUndefined();
   });
 
-  it("les quatre races de terre partagent le corps du clan", () => {
+  it("les quatre races de terre partagent le corps de la faction", () => {
       // Mesuré à 10 manas et sur 200 tirages, PAS à 5 sur 80 : le générateur
       // écrête la dispersion (`maxRatio` 2.5), et sur un petit total de stats
       // cet écrêtage comprime l'écart voulu sous le bruit — ces comparaisons
@@ -137,7 +137,7 @@ describe("tables de pouvoirs — c'est elles qui séparent les trois", () => {
     expect(Object.keys(prof("Bêtes Chtoniennes").likelyKeywords ?? {})).toContain("Piétinement");
   });
 
-  it("aucune ne double un pouvoir du clan", () => {
+  it("aucune ne double un pouvoir de la faction", () => {
     // Provocation, Armure, Ancré, Résistance X, Riposte X et Indestructible
     // viennent toutes de la faction : les redéclarer en ferait des lignes mortes.
     const duFaction = new Set(Object.keys(faction().likelyKeywords ?? {}));
@@ -147,7 +147,7 @@ describe("tables de pouvoirs — c'est elles qui séparent les trois", () => {
     }
   });
 
-  it("dépasse l'ombrelle de faction partout où elle la recoupe", () => {
+  it("dépasse l'ombrelle d'alliance partout où elle la recoupe", () => {
     const alliance = def().likelyKeywords;
     for (const r of NOUVELLES) {
       for (const [kw, poids] of Object.entries(prof(r).likelyKeywords ?? {})) {
@@ -156,7 +156,7 @@ describe("tables de pouvoirs — c'est elles qui séparent les trois", () => {
     }
   });
 
-  it("aucune ne sollicite un pouvoir interdit de la faction", () => {
+  it("aucune ne sollicite un pouvoir interdit de l'alliance", () => {
     const interdits = new Set(def().forbiddenKeywords);
     for (const r of NOUVELLES) {
       expect(Object.keys(prof(r).likelyKeywords ?? {}).filter((k) => interdits.has(k)), r).toEqual([]);
