@@ -266,7 +266,7 @@ export const ALLIANCES: Record<string, {
     races: ["Elfes", "Fées", "Aigles Géants", "Hobbits", "Hommes-Arbres", "Farfadets", "Korrigans", "Faunes", "Dryades"],
     freeRaces: ["Aigles Géants"],
     factions: [
-      { names: ["Les Sylvains", "Les Hauts-Elfes"], appliesTo: "Elfes" },
+      { names: ["Les Sylvains", "Les Elfes de Lumière"], appliesTo: "Elfes" },
       { names: ["La Forêt d'Émeraude"], appliesTo: "Fées" },
       { names: ["La Forêt d'Émeraude"], appliesTo: "Farfadets" },
       { names: ["La Forêt d'Émeraude"], appliesTo: "Korrigans" },
@@ -309,7 +309,7 @@ export const ALLIANCES: Record<string, {
     },
     factionProfiles: {
       "Les Sylvains": { statWeights: { atk: 1.15, def: 0.80 }, likelyKeywords: { "Traque": 0.55, "Esquive": 0.55, "Invisible": 0.45, "Première Frappe": 0.45, "Précision": 0.45, "Combustion": 0.30 } },
-      "Les Hauts-Elfes": { statWeights: { atk: 0.95, def: 0.90 }, likelyKeywords: { "Canalisation": 0.55, "Divination": 0.50, "Contresort X": 0.45, "Augure": 0.45, "Prescience X": 0.40, "Précision": 0.35, "Suprématie": 0.35 } },
+      "Les Elfes de Lumière": { statWeights: { atk: 0.95, def: 0.90 }, likelyKeywords: { "Canalisation": 0.55, "Divination": 0.50, "Contresort X": 0.45, "Augure": 0.45, "Prescience X": 0.40, "Précision": 0.35, "Suprématie": 0.35 } },
       // La faction passe de UNE à QUATRE races et CÈDE ses `statWeights`. Le
       // critère des Ghoules est satisfait sans rien avoir à inventer : les Fées
       // déclarent DÉJÀ leur propre gabarit (0.75/0.65), jusqu'ici mort-né dans
@@ -981,7 +981,7 @@ export const ALLIANCES: Record<string, {
       { names: ["Les Princes des Abîmes"], appliesTo: "Bêtes Abyssales" },
       { names: ["La Forêt Maudite"], appliesTo: "Elfes Corrompus" },
       { names: ["La Forêt Maudite"], appliesTo: "Araignées Géantes" },
-      { names: ["La Garde Noire"], appliesTo: "Guerriers du Chaos" },
+      { names: ["La Garde Damnée"], appliesTo: "Guerriers du Chaos" },
     ],
     statWeights: { atk: 1.15, def: 0.90 },
     guaranteedKeywords: [],
@@ -1010,7 +1010,7 @@ export const ALLIANCES: Record<string, {
       "Les Cohortes Sanglantes": { statWeights: { atk: 1.25, def: 0.90 }, likelyKeywords: { "Traque": 0.55, "Entrainement X": 0.50, "Fureur": 0.45, "Catalyse": 0.45, "Convocation X": 0.40, "Entraide (Race)": 0.40, "Régénération X": 0.35, "Provocation": 0.35, "Double Attaque": 0.35, "Sacrifice": 0.30 } },
       "Les Princes des Abîmes": { statWeights: { atk: 1.35, def: 0.80 }, likelyKeywords: { "Fureur": 0.65, "Sacrifice": 0.55, "Terreur X": 0.50, "Persécution X": 0.45, "Pacte de sang": 0.40, "Carnage X": 0.40, "Vol": 0.30 } },
       "La Forêt Maudite": { statWeights: { atk: 1.10, def: 0.90 }, likelyKeywords: { "Poison": 0.65, "Invisible": 0.55, "Ombre": 0.50, "Malédiction X": 0.50, "Esquive": 0.45, "Drain de vie": 0.40 } },
-      "La Garde Noire": { statWeights: { atk: 1.10, def: 1.15 }, likelyKeywords: { "Armure": 0.60, "Résistance X": 0.55, "Fureur": 0.45, "Provocation": 0.45, "Maléfice": 0.40, "Riposte X": 0.40 } },
+      "La Garde Damnée": { statWeights: { atk: 1.10, def: 1.15 }, likelyKeywords: { "Armure": 0.60, "Résistance X": 0.55, "Fureur": 0.45, "Provocation": 0.45, "Maléfice": 0.40, "Riposte X": 0.40 } },
     },
     factionRaceBands: {
       "Les Cohortes Sanglantes": [

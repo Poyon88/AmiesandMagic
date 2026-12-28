@@ -104,7 +104,7 @@ describe("Le menu des factions ne détruit plus rien", () => {
   it("n'efface la faction que si l'alliance en DÉCLARE", () => {
     // Sans cette condition, ouvrir la fiche d'un héros à la race héritée
     // vidait sa faction en silence : la liste était vide, donc tout faction en
-    // était « absent ». Elendil a perdu « Hauts-Elfes » ainsi.
+    // était « absent ». Elendil a perdu « Elfes de Lumière » ainsi.
     expect(ADMIN_).toContain("if (faction && availableFactions.length > 0 && !availableFactions.includes(faction))");
   });
 

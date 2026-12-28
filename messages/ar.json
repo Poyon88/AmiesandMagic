@@ -1358,7 +1358,7 @@
     },
     "factions": {
       "Les Sylvains": "السيلفان",
-      "Les Hauts-Elfes": "الجان الرفيعون",
+      "Les Elfes de Lumière": "إلف النور",
       "La Forêt d'Émeraude": "غابة الزمرد",
       "La Combe Verte": "الوادي الأخضر",
       "La Forge Ardente": "المصهر المتأجج",
@@ -1393,7 +1393,7 @@
       "Les Cohortes Sanglantes": "الكتائب الدموية",
       "Les Princes des Abîmes": "أمراء الأعماق",
       "La Forêt Maudite": "الغابة الملعونة",
-      "La Garde Noire": "الحرس الأسود"
+      "La Garde Damnée": "الحرس الملعون"
     },
     "races": {
       "Elfes": "الجان",
@@ -2190,8 +2190,10 @@
       }
     },
     "factions_forms": {
+      "Les Mille Tunnels": "الأنفاق الألف",
+      "Les Premiers Géants": "العمالقة الأوائل",
       "Les Sylvains": "السيلفان",
-      "Les Hauts-Elfes": "الجان الرفيعون",
+      "Les Elfes de Lumière": "إلف النور",
       "La Forêt d'Émeraude": "غابة الزمرد",
       "La Combe Verte": "الوادي الأخضر",
       "Les Gardiens de la Montagne": "حرّاس الجبل",
@@ -2226,9 +2228,7 @@
       "Les Cohortes Sanglantes": "الفِرَق الدموية",
       "Les Princes des Abîmes": "أمراء الهاوية",
       "La Forêt Maudite": "الغابة الملعونة",
-      "La Garde Noire": "الحرس الأسود",
-      "Les Mille Tunnels": "الأنفاق الألف",
-      "Les Premiers Géants": "العمالقة الأوائل"
+      "La Garde Damnée": "الحرس الملعون"
     },
     "alliances_forms": {
       "Elfes": "التحالف السماوي",

@@ -677,7 +677,7 @@ const FACTIONS_CACHES = new Set(["La Forêt Enchantée"]);
 const FACTION_BLURBS: Record<string, string> = {
   // L'Alliance Céleste
   "Les Sylvains": "Embuscade et précision : ils frappent les premiers, esquivent et restent introuvables.",
-  "Les Hauts-Elfes": "Les mages du savoir : canalisation, divination et contresorts pour dicter le rythme.",
+  "Les Elfes de Lumière": "Les mages du savoir : canalisation, divination et contresorts pour dicter le rythme.",
   "La Forêt d'Émeraude": "Le petit peuple — fées, farfadets, korrigans, faunes et dryades : fragiles mais insaisissables, ils volent et manipulent la magie.",
   "La Combe Verte": "Hobbits et Hommes-Arbres : loyauté, bénédictions et une ténacité qui use l'adversaire.",
   // Les Armées des Montagnes
@@ -719,7 +719,7 @@ const FACTION_BLURBS: Record<string, string> = {
   "Les Cohortes Sanglantes": "La horde organisée : traque, entrainement et fureur au fil des combats.",
   "Les Princes des Abîmes": "La cour démoniaque : fureur, sacrifice et terreur, à tout prix.",
   "La Forêt Maudite": "Les corrompus : poison, malédiction et embuscade.",
-  "La Garde Noire": "L'élite déchue : armure, résistance et maléfices — solide et rancunière.",
+  "La Garde Damnée": "L'élite déchue : armure, résistance et maléfices — solide et rancunière.",
 };
 
 const ALIGN_LABEL: Record<string, string> = {

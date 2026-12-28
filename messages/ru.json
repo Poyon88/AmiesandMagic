@@ -1358,7 +1358,7 @@
     },
     "factions": {
       "Les Sylvains": "Сильваны",
-      "Les Hauts-Elfes": "Высшие эльфы",
+      "Les Elfes de Lumière": "Эльфы Света",
       "La Forêt d'Émeraude": "Изумрудный лес",
       "La Combe Verte": "Зелёная лощина",
       "La Forge Ardente": "Пылающая кузница",
@@ -1393,7 +1393,7 @@
       "Les Cohortes Sanglantes": "Кровавые Когорты",
       "Les Princes des Abîmes": "Принцы Бездны",
       "La Forêt Maudite": "Проклятый Лес",
-      "La Garde Noire": "Чёрная Стража"
+      "La Garde Damnée": "Проклятая Стража"
     },
     "races": {
       "Elfes": "Эльфы",
@@ -2190,8 +2190,10 @@
       }
     },
     "factions_forms": {
+      "Les Mille Tunnels": "Тысячи Туннелей",
+      "Les Premiers Géants": "Первых Великанов",
       "Les Sylvains": "сильванов",
-      "Les Hauts-Elfes": "Высших эльфов",
+      "Les Elfes de Lumière": "Эльфов Света",
       "La Forêt d'Émeraude": "Изумрудного леса",
       "La Combe Verte": "Зелёной лощины",
       "Les Gardiens de la Montagne": "Хранителей горы",
@@ -2226,9 +2228,7 @@
       "Les Cohortes Sanglantes": "Кровавых когорт",
       "Les Princes des Abîmes": "Принцев бездн",
       "La Forêt Maudite": "Проклятого леса",
-      "La Garde Noire": "Чёрной стражи",
-      "Les Mille Tunnels": "Тысячи Туннелей",
-      "Les Premiers Géants": "Первых Великанов"
+      "La Garde Damnée": "Проклятой Стражи"
     },
     "alliances_forms": {
       "Elfes": "Небесного альянса",

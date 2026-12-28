@@ -7,7 +7,7 @@ import { identiteDuDeck } from "./decouverte";
 import { mkCard } from "./test-harness";
 import type { Card, GameState, PendingTrigger } from "./types";
 
-const F = "Elfes", FACTION = "Les Sylvains", AUTRE = "Les Hauts-Elfes";
+const F = "Elfes", FACTION = "Les Sylvains", AUTRE = "Les Elfes de Lumière";
 const commune = (faction: string | null, cout: number, extra: Partial<Card> = {}) =>
   mkCard({ alliance: F, faction: faction ?? undefined, rarity: "Commune", mana_cost: cout, attack: 1, health: 1, ...extra } as Partial<Card>);
 

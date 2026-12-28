@@ -12,10 +12,10 @@
 > - **Royaumes Libres** (code `Humains`) → Le Royaume du Nord, L'Ordre de l'Aube, Les Guerrières du Vent, La Sublime Porte
 > - **Empire du Milieu** (code `EmpireDuMilieu`) → Les Hordes des Steppes, L'Empire de Jade, Les Lames de l'Ombre, Les Défenseurs d'Ivoire
 > - **Royaumes du Soleil** (code `RoyaumesDuSoleil`) → Les Enfants du Soleil, Les Seigneurs des Dunes, Le Royaume des Masques, Les Fils du Volcan
-> - **Elfes / L'Alliance Céleste** → Les Sylvains, Les Hauts-Elfes, La Forêt d'Émeraude, **La Combe Verte** (l'alliance Hobbits est absorbée ici) ; Aigles Géants = race libre
+> - **Elfes / L'Alliance Céleste** → Les Sylvains, Les Elfes de Lumière, La Forêt d'Émeraude, **La Combe Verte** (l'alliance Hobbits est absorbée ici) ; Aigles Géants = race libre
 > - **Nains / La Confrérie de la Forge** → Les Gardiens de la Montagne, La Forge Ardente, Les Sentinelles d'Airain (Golems), **La Guilde des Ingénieurs** (Gnomes — nouvelle race). *Les Marteaux des Collines sont dissous (2 factions nains max).*
 > - **Hommes-Bêtes / La Meute** → Les Seigneurs Fauves, Les Enfants de la Lune, Le Pacte des Griffes, La Harde Sauvage, **La Forêt Enchantée** (Mimis)
-> - **Les Légions du Chaos** (ex-Elfes Noirs, **absorbe l'alliance Orcs**) → Les Cohortes Sanglantes (Orcs/Gobelins/Trolls/Wargs), Les Princes des Abîmes (Démons), La Forêt Maudite (Elfes Corrompus + Araignées), La Garde Noire (Guerriers du Chaos — nouvelle race)
+> - **Les Légions du Chaos** (ex-Elfes Noirs, **absorbe l'alliance Orcs**) → Les Cohortes Sanglantes (Orcs/Gobelins/Trolls/Wargs), Les Princes des Abîmes (Démons), La Forêt Maudite (Elfes Corrompus + Araignées), La Garde Damnée (Guerriers du Chaos — nouvelle race)
 > - **Morts-Vivants / La Nécropole** → Les Rangs Silencieux, Le Voile Hurlant, La Cour Écarlate, Le Cénacle Nécromant
 > - **Élémentaires** → La Colère des Flammes (Feu), Le Socle du Monde (Terre), La Vague Sans Fin (Eau), Le Souffle des Cimes (Air)
 > - **Mercenaires** → sans faction (confirmé)
@@ -74,7 +74,7 @@ Chaque alliance a un **nom de code interne** (utilisé en base et dans le moteur
 
 ### 3.1 🌿 Elfes — « L'Alliance Céleste » — *Bon*
 - **Races** : Elfes · Fées · **Aigles Géants** (race libre, disponible dans toutes les factions) · **Hobbits** · **Hommes-Arbres** · **Farfadets** · **Korrigans** · **Faunes** · **Dryades** *(quatre nouvelles races du petit peuple — profils en §4)*
-- **Factions** : Les Sylvains, Les Hauts-Elfes (Elfes) · La Forêt d'Émeraude (Fées + Farfadets + Korrigans + Faunes + Dryades) · La Combe Verte (Hobbits + Hommes-Arbres) — profils distincts en §5.3
+- **Factions** : Les Sylvains, Les Elfes de Lumière (Elfes) · La Forêt d'Émeraude (Fées + Farfadets + Korrigans + Faunes + Dryades) · La Combe Verte (Hobbits + Hommes-Arbres) — profils distincts en §5.3
 - **Philosophie** : L'alliance du bon peuple des bois — elfes agiles et furtifs, fées mages, et désormais les hobbits rusés et leurs colosses Hommes-Arbres. Poids stats alliance (ombrelle) : 1.05 / 0.85.
 - **Pouvoirs privilégiés (ombrelle)** : Traque (0.50), Esquive (0.50), Précision (0.45), Divination (0.45), Augure (0.40), Canalisation (0.40), Invisible (0.40), Contresort (0.35), Première Frappe (0.35), Loyauté (0.35), Bénédiction (0.30), Vol (0.20).
 - **Pouvoirs interdits** : Armure, Nécrophagie, Pillage X, Carnage X. *(Ancré et Provocation, autrefois interdits, sont désormais autorisés pour accueillir les Hommes-Arbres.)*
@@ -144,10 +144,10 @@ Chaque alliance a un **nom de code interne** (utilisé en base et dans le moteur
 
 ### 3.10 🔮 Les Légions du Chaos — *Maléfique* *(ex-Elfes Noirs « L'Engeance du Chaos », absorbe l'alliance Orcs)*
 - **Races** : Orcs · Gobelins · Trolls · Wargs · Démons · **Rejetons du Néant** · **Bêtes Abyssales** *(Princes des Abîmes, 2026-12-01 — profils en §4)* · Elfes Corrompus · Araignées Géantes · **Guerriers du Chaos** (nouvelle race)
-- **Factions** : **Les Cohortes Sanglantes** (Orcs + Gobelins + Trolls + Wargs), **Les Princes des Abîmes** (Démons + Rejetons du Néant + Bêtes Abyssales), **La Forêt Maudite** (Elfes Corrompus + Araignées Géantes), **La Garde Noire** (Guerriers du Chaos) — profils distincts en §5.7
+- **Factions** : **Les Cohortes Sanglantes** (Orcs + Gobelins + Trolls + Wargs), **Les Princes des Abîmes** (Démons + Rejetons du Néant + Bêtes Abyssales), **La Forêt Maudite** (Elfes Corrompus + Araignées Géantes), **La Garde Damnée** (Guerriers du Chaos) — profils distincts en §5.7
 - **Philosophie** : Toutes les forces du Chaos rassemblées sous une même bannière : la horde organisée qui déferle par vagues, la cour démoniaque du sacrifice et de la terreur, les corrompus du poison et de l'ombre, et l'élite lourde des champions déchus. Poids stats alliance (ombrelle) : offensif (1.15 / 0.90).
 - **Pouvoirs privilégiés (ombrelle)** : Fureur (0.50), Traque (0.50), Poison (0.45), Sacrifice (0.45), Terreur (0.45), Invisible (0.40), Ombre (0.40), Malédiction (0.40), Pillage X (0.40), Persécution X (0.40), Carnage X (0.35), Maléfice (0.35), Pacte de sang (0.35), Drain de vie (0.35), Corruption (0.30), Convocation X (0.30), Domination (0.30), Vol (0.20).
-- **Pouvoirs interdits** : Loyauté, Commandement, Bouclier, Bénédiction, Bravoure. *(Provocation et Régénération, autrefois interdites côté Elfes Noirs/Orcs, sont désormais **autorisées** — notamment pour les Trolls et la Garde Noire.)*
+- **Pouvoirs interdits** : Loyauté, Commandement, Bouclier, Bénédiction, Bravoure. *(Provocation et Régénération, autrefois interdites côté Elfes Noirs/Orcs, sont désormais **autorisées** — notamment pour les Trolls et la Garde Damnée.)*
 - **Migration** : les anciennes cartes de l'alliance **Orcs** basculent vers **Les Cohortes Sanglantes** ; les anciennes factions transversales (Abysses souterrains, Cités de cendres) sont dissous ; la Forêt maudite est recyclée comme faction des Elfes Corrompus.
 
 ---
@@ -287,7 +287,7 @@ Certaines alliances différencient leurs races par un profil de pouvoirs propre 
 | Faction | Race(s) | Style | Identité | Pouvoirs signature |
 |---|---|---|---|---|
 | 🌳 **Les Sylvains** | Elfes | 1.15/0.80 | Escarmoucheurs furtifs des bois | Traque (0.55), Esquive (0.55), Invisible (0.45), Première Frappe (0.45), Précision (0.45), Combustion (0.30) |
-| 📖 **Les Hauts-Elfes** | Elfes | 0.95/0.90 | Mages arcaniques, contrôle | Canalisation (0.55), Divination (0.50), Contresort (0.45), Augure (0.45), Prescience X (0.40), Précision (0.35), Suprématie (0.35) |
+| 📖 **Les Elfes de Lumière** | Elfes | 0.95/0.90 | Mages arcaniques, contrôle | Canalisation (0.55), Divination (0.50), Contresort (0.45), Augure (0.45), Prescience X (0.40), Précision (0.35), Suprématie (0.35) |
 | 🧚 **La Forêt d'Émeraude** | Fées + Farfadets + Korrigans + Faunes + Dryades | *corps de chaque race (§4)* | Le petit peuple | Vol (0.85), Invisible (0.60), Canalisation (0.55), Divination (0.50), Augure (0.50), Drain de vie (0.40), Contresort (0.40) |
 | 🍃 **La Combe Verte** | Hobbits + Hommes-Arbres | 0.85/1.05 | Rusés insaisissables + colosses (≥6 mana → Hommes-Arbres) | Esquive (0.55), Loyauté (0.55), Bravoure (0.45), Invisible (0.40), Bénédiction (0.40), Régénération (0.35), Ancré (0.35), Provocation (0.35), Résistance X (0.35) |
 
@@ -332,7 +332,7 @@ Certaines alliances différencient leurs races par un profil de pouvoirs propre 
 | ⚔️ **Les Cohortes Sanglantes** | Orcs + Gobelins + Trolls + Wargs | 1.25/0.90 | Armée organisée — *vagues préparées en main* | Traque (0.55), Entrainement X (0.50), Fureur (0.45), Catalyse (0.45), Convocation X (0.40), Entraide (Race) (0.40), Régénération (0.35 — Trolls), Provocation (0.35 — Trolls), Double Attaque (0.35 — Wargs), Sacrifice (0.30) |
 | 👹 **Les Princes des Abîmes** | Démons + Rejetons du Néant + Bêtes Abyssales | 1.35/0.80 | Sacrifice et terreur | Fureur (0.65), Sacrifice (0.55), Terreur (0.50), Persécution X (0.45), Pacte de sang (0.40), Carnage X (0.40), Vol (0.30) |
 | 🕸️ **La Forêt Maudite** | Elfes Corrompus + Araignées Géantes | 1.10/0.90 | Poison et ombre | Poison (0.65), Invisible (0.55), Ombre (0.50), Malédiction (0.50), Esquive (0.45), Drain de vie (0.40) |
-| 🛡️ **La Garde Noire** | Guerriers du Chaos | 1.10/1.15 | Élite lourde corrompue | Armure (0.60), Résistance X (0.55), Fureur (0.45), Provocation (0.45), Maléfice (0.40), Riposte X (0.40) |
+| 🛡️ **La Garde Damnée** | Guerriers du Chaos | 1.10/1.15 | Élite lourde corrompue | Armure (0.60), Résistance X (0.55), Fureur (0.45), Provocation (0.45), Maléfice (0.40), Riposte X (0.40) |
 
 > **Répartition par coût de mana dans les Cohortes Sanglantes** : <3 mana → **Gobelins**, 3–5 mana → **Orcs** ou **Wargs**, ≥6 mana → **Trolls** (même mécanique que les Hommes-Arbres chez les Hobbits). L'identité « armée bien organisée » repose sur les capacités qui boostent la **main** (Entrainement X, Catalyse, Entraide) : la horde prépare ses vagues avant de déferler.
 
@@ -534,7 +534,7 @@ Les pouvoirs héroïques réutilisent le registre de capacités unifié (`abilit
 
 | Alliance | Alignement | Identité en une phrase | Factions |
 |---|---|---|---|
-| 🌿 Elfes (Alliance Céleste) | Bon | Bon peuple des bois : elfes, fées, hobbits | Sylvains, Hauts-Elfes, Forêt d'Émeraude, Hobbits |
+| 🌿 Elfes (Alliance Céleste) | Bon | Bon peuple des bois : elfes, fées, hobbits | Sylvains, Elfes de Lumière, Forêt d'Émeraude, Hobbits |
 | ⚒️ Nains | Bon | Mur défensif, forge et ingénierie | Gardiens de la Montagne, Forge Ardente, Sentinelles d'Airain, Guilde des Ingénieurs |
 | ⚔️ Royaumes Libres | Neutre | Le vieux continent, honneur et champions | Royaume du Nord, Ordre de l'Aube, Guerrières du Vent, Sublime Porte |
 | 🏯 Empire du Milieu | Neutre | Stratégie, contrôle et furtivité | Hordes des Steppes, Empire de Jade, Lames de l'Ombre, Défenseurs d'Ivoire |
@@ -543,7 +543,7 @@ Les pouvoirs héroïques réutilisent le registre de capacités unifié (`abilit
 | 🌀 Élémentaires | Neutre | 4 styles selon l'élément | La Colère des Flammes, Le Socle du Monde, La Vague Sans Fin, Le Souffle des Cimes |
 | 💰 Mercenaires | Spéciale | Polyvalents, jouables partout | — |
 | 💀 Morts-Vivants | Maléfique | Recyclage du cimetière, drain, terreur | Rangs Silencieux, Voile Hurlant, Cour Écarlate, Cénacle Nécromant |
-| 🔮 Les Légions du Chaos | Maléfique | Toutes les forces du Chaos unies | Cohortes Sanglantes, Princes des Abîmes, Forêt Maudite, Garde Noire |
+| 🔮 Les Légions du Chaos | Maléfique | Toutes les forces du Chaos unies | Cohortes Sanglantes, Princes des Abîmes, Forêt Maudite, Garde Damnée |
 
 ---
 
@@ -556,7 +556,7 @@ Les pouvoirs héroïques réutilisent le registre de capacités unifié (`abilit
 5. **Pouvoirs interdits** : assouplir `Elfes` (autoriser Ancré/Provocation) et **Légions du Chaos** (autoriser Provocation et Régénération ; liste finale des interdits : Loyauté, Commandement, Bouclier, Bénédiction, Bravoure).
 6. **Alignements** : Elfes/Nains = Bon ; 3 alliances humaines + Hommes-Bêtes + Élémentaires = Neutre ; Morts-Vivants + Légions du Chaos = Maléfique.
 7. **Mode Amical & déblocage** : gérer les **factions bonus cachés** — déblocables par tournois/défis, autorisés en amical, interdits en tournoi. *(Chantier jamais entamé ; son unique candidat, ex-« Les Mignons », est devenu la faction normal La Forêt Enchantée le 2026-07-24.)*
-8. **Migration de données** : réattribuer les cartes des ex-factions (Nordiques→Le Royaume du Nord, Templiers→L'Ordre de l'Aube, Amazones→Les Guerrières du Vent, **Orientaux→Les Lames de l'Ombre**, Incas→Les Enfants du Soleil, Touaregs→Les Seigneurs des Dunes ; Elfes des Mers→Les Sylvains ; **Marteaux des Collines→Gardiens de la Montagne ou Forge Ardente selon profil** ; **toutes les cartes de l'ex-alliance Orcs→Les Cohortes Sanglantes** ; anciennes cartes Elfes Noirs→La Forêt Maudite ou nouvelle faction selon race ; anciennes factions hommes-bêtes vers leurs nouvelles factions) et créer les cartes des nouvelles factions (Guilde des Ingénieurs, Garde Noire, les 4 factions de la Nécropole).
+8. **Migration de données** : réattribuer les cartes des ex-factions (Nordiques→Le Royaume du Nord, Templiers→L'Ordre de l'Aube, Amazones→Les Guerrières du Vent, **Orientaux→Les Lames de l'Ombre**, Incas→Les Enfants du Soleil, Touaregs→Les Seigneurs des Dunes ; Elfes des Mers→Les Sylvains ; **Marteaux des Collines→Gardiens de la Montagne ou Forge Ardente selon profil** ; **toutes les cartes de l'ex-alliance Orcs→Les Cohortes Sanglantes** ; anciennes cartes Elfes Noirs→La Forêt Maudite ou nouvelle faction selon race ; anciennes factions hommes-bêtes vers leurs nouvelles factions) et créer les cartes des nouvelles factions (Guilde des Ingénieurs, Garde Damnée, les 4 factions de la Nécropole).
 
 ---
 

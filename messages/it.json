@@ -1358,7 +1358,7 @@
     },
     "factions": {
       "Les Sylvains": "I Silvani",
-      "Les Hauts-Elfes": "Gli Alti Elfi",
+      "Les Elfes de Lumière": "Gli Elfi della Luce",
       "La Forêt d'Émeraude": "La Foresta di Smeraldo",
       "La Combe Verte": "La Valle Verde",
       "La Forge Ardente": "La Forgia Ardente",
@@ -1393,7 +1393,7 @@
       "Les Cohortes Sanglantes": "Le Coorti Sanguinarie",
       "Les Princes des Abîmes": "I Principi degli Abissi",
       "La Forêt Maudite": "La Foresta Maledetta",
-      "La Garde Noire": "La Guardia Nera"
+      "La Garde Damnée": "La Guardia Dannata"
     },
     "races": {
       "Elfes": "Elfi",
@@ -2190,8 +2190,10 @@
       }
     },
     "factions_forms": {
+      "Les Mille Tunnels": "dei Mille Tunnel",
+      "Les Premiers Géants": "dei Primi Giganti",
       "Les Sylvains": "dei Silvani",
-      "Les Hauts-Elfes": "degli Alti Elfi",
+      "Les Elfes de Lumière": "degli Elfi della Luce",
       "La Forêt d'Émeraude": "della Foresta di Smeraldo",
       "La Combe Verte": "della Valle Verde",
       "Les Gardiens de la Montagne": "dei Guardiani della Montagna",
@@ -2226,9 +2228,7 @@
       "Les Cohortes Sanglantes": "delle Coorti Sanguinarie",
       "Les Princes des Abîmes": "dei Principi degli Abissi",
       "La Forêt Maudite": "della Foresta Maledetta",
-      "La Garde Noire": "della Guardia Nera",
-      "Les Mille Tunnels": "dei Mille Tunnel",
-      "Les Premiers Géants": "dei Primi Giganti"
+      "La Garde Damnée": "della Guardia Dannata"
     },
     "alliances_forms": {
       "Elfes": "dell'Alleanza Celeste",

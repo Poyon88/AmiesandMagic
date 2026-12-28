@@ -141,7 +141,7 @@ export const FACTION_FORMS_FR: Record<string, string> = {
   "Les Mille Tunnels": "des Mille Tunnels",
   "Les Premiers Géants": "des Premiers Géants",
   "Les Sylvains": "des Sylvains",
-  "Les Hauts-Elfes": "des Hauts-Elfes",
+  "Les Elfes de Lumière": "des Elfes de Lumière",
   "La Forêt d'Émeraude": "de la Forêt d'Émeraude",
   "La Combe Verte": "de la Combe Verte",
   "Les Gardiens de la Montagne": "des Gardiens de la Montagne",
@@ -176,7 +176,7 @@ export const FACTION_FORMS_FR: Record<string, string> = {
   "Les Cohortes Sanglantes": "des Cohortes Sanglantes",
   "Les Princes des Abîmes": "des Princes des Abîmes",
   "La Forêt Maudite": "de la Forêt Maudite",
-  "La Garde Noire": "de la Garde Noire",
+  "La Garde Damnée": "de la Garde Damnée",
 };
 
 // Alliances : clé = id stable (« Elfes »), valeur = complément du nom

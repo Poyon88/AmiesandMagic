@@ -1358,7 +1358,7 @@
     },
     "factions": {
       "Les Sylvains": "森人衆",
-      "Les Hauts-Elfes": "ハイエルフ",
+      "Les Elfes de Lumière": "光のエルフ",
       "La Forêt d'Émeraude": "翠玉の森",
       "La Combe Verte": "緑の谷",
       "La Forge Ardente": "烈火の鍛冶場",
@@ -1393,7 +1393,7 @@
       "Les Cohortes Sanglantes": "血塗られた大隊",
       "Les Princes des Abîmes": "奈落の王子たち",
       "La Forêt Maudite": "呪われた森",
-      "La Garde Noire": "黒の衛兵団"
+      "La Garde Damnée": "呪われた衛兵団"
     },
     "races": {
       "Elfes": "エルフ",
@@ -2190,8 +2190,10 @@
       }
     },
     "factions_forms": {
+      "Les Mille Tunnels": "千の坑道の",
+      "Les Premiers Géants": "最初の巨人たちの",
       "Les Sylvains": "シルヴァンの",
-      "Les Hauts-Elfes": "ハイエルフの",
+      "Les Elfes de Lumière": "光のエルフの",
       "La Forêt d'Émeraude": "エメラルドの森の",
       "La Combe Verte": "緑の谷の",
       "Les Gardiens de la Montagne": "山の守護者の",
@@ -2226,9 +2228,7 @@
       "Les Cohortes Sanglantes": "血まみれの軍団",
       "Les Princes des Abîmes": "深淵の王子たち",
       "La Forêt Maudite": "呪われし森",
-      "La Garde Noire": "黒の親衛隊",
-      "Les Mille Tunnels": "千の坑道の",
-      "Les Premiers Géants": "最初の巨人たちの"
+      "La Garde Damnée": "呪われた衛兵団の"
     },
     "alliances_forms": {
       "Elfes": "天空の同盟",

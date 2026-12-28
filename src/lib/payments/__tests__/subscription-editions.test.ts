@@ -59,7 +59,7 @@ beforeEach(() => {
     card_backs: [
       { id: 20, rarity: "Peu Commune", alliance: "Elfes", faction: "Sylvains", subscription_only: false },
       { id: 21, rarity: "Peu Commune", alliance: "Elfes", faction: null, subscription_only: false },
-      { id: 22, rarity: "Peu Commune", alliance: "Elfes", faction: "Les Hauts-Elfes", subscription_only: false },
+      { id: 22, rarity: "Peu Commune", alliance: "Elfes", faction: "Les Elfes de Lumière", subscription_only: false },
     ],
     user_card_back_prints: [],
     hero_prints: [],
@@ -154,11 +154,11 @@ describe("faction du plateau du mois", () => {
   });
 
   it("refuse un plateau d'une autre faction que le héros déjà retenu, et l'inverse", async () => {
-    heros(1).faction = "Les Hauts-Elfes";
+    heros(1).faction = "Les Elfes de Lumière";
     expect(await affecterEdition(db, "hero_id", 1, "2027-01-01")).toBeNull();
-    expect(await affecterEdition(db, "board_id", 10, "2027-01-01")).toMatch(/faction Les Hauts-Elfes/);
+    expect(await affecterEdition(db, "board_id", 10, "2027-01-01")).toMatch(/faction Les Elfes de Lumière/);
 
-    heros(2).faction = "Les Hauts-Elfes";
+    heros(2).faction = "Les Elfes de Lumière";
     expect(await affecterEdition(db, "board_id", 10, "2027-02-01")).toBeNull();
     expect(await affecterEdition(db, "hero_id", 2, "2027-02-01")).toMatch(/faction Sylvains/);
   });
@@ -178,7 +178,7 @@ describe("faction du dos du mois", () => {
 
   it("plateau et dos d'une même édition sont de la même faction", async () => {
     expect(await affecterEdition(db, "board_id", 10, "2027-01-01")).toBeNull();
-    expect(await affecterEdition(db, "card_back_id", 22, "2027-01-01")).toMatch(/plateau est de la faction Sylvains, le dos de carte de la faction Les Hauts-Elfes/);
+    expect(await affecterEdition(db, "card_back_id", 22, "2027-01-01")).toMatch(/plateau est de la faction Sylvains, le dos de carte de la faction Les Elfes de Lumière/);
     expect(await affecterEdition(db, "card_back_id", 20, "2027-01-01")).toBeNull();
     expect(edition("2027-01-01")).toMatchObject({ board_id: 10, card_back_id: 20 });
   });

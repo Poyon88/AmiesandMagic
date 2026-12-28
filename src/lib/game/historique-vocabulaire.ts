@@ -38,6 +38,9 @@ const IDS: Record<string, string> = {
   ["fierte_du_" + MILIEU]: "fierte_de_la_faction",
   [ANCIEN_NOM + "Mille Tunnels"]: "Les Mille Tunnels",
   [ANCIEN_NOM + "Premiers Géants"]: "Les Premiers Géants",
+  // Factions rebaptisées le 2026-12-28, après le temps B.
+  ["Les Hauts-" + "Elfes"]: "Les Elfes de Lumière",
+  ["La Garde " + "Noire"]: "La Garde Damnée",
 };
 
 function casse(modele: string, mot: string): string {

@@ -1358,7 +1358,7 @@
     },
     "factions": {
       "Les Sylvains": "Os Silvanos",
-      "Les Hauts-Elfes": "Os Altos Elfos",
+      "Les Elfes de Lumière": "Os Elfos da Luz",
       "La Forêt d'Émeraude": "A Floresta de Esmeralda",
       "La Combe Verte": "O Vale Verde",
       "La Forge Ardente": "A Forja Ardente",
@@ -1393,7 +1393,7 @@
       "Les Cohortes Sanglantes": "As Coortes Sangrentas",
       "Les Princes des Abîmes": "Os Príncipes dos Abismos",
       "La Forêt Maudite": "A Floresta Maldita",
-      "La Garde Noire": "A Guarda Negra"
+      "La Garde Damnée": "A Guarda Maldita"
     },
     "races": {
       "Elfes": "Elfos",
@@ -2190,8 +2190,10 @@
       }
     },
     "factions_forms": {
+      "Les Mille Tunnels": "dos Mil Túneis",
+      "Les Premiers Géants": "dos Primeiros Gigantes",
       "Les Sylvains": "dos Silvanos",
-      "Les Hauts-Elfes": "dos Altos-Elfos",
+      "Les Elfes de Lumière": "dos Elfos da Luz",
       "La Forêt d'Émeraude": "da Floresta Esmeralda",
       "La Combe Verte": "do Vale Verde",
       "Les Gardiens de la Montagne": "dos Guardiões da Montanha",
@@ -2226,9 +2228,7 @@
       "Les Cohortes Sanglantes": "das Coortes Sangrentas",
       "Les Princes des Abîmes": "dos Príncipes dos Abismos",
       "La Forêt Maudite": "da Floresta Amaldiçoada",
-      "La Garde Noire": "da Guarda Negra",
-      "Les Mille Tunnels": "dos Mil Túneis",
-      "Les Premiers Géants": "dos Primeiros Gigantes"
+      "La Garde Damnée": "da Guarda Maldita"
     },
     "alliances_forms": {
       "Elfes": "da Aliança Celestial",

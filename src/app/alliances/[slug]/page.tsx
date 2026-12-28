@@ -151,7 +151,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       hero: herosParFaction.get(profil.nom) ?? null,
     }))
     // Choix retenu : une faction SANS AUCUNE carte n'apparaît pas. La Sublime Porte
-    // et La Garde Noire n'en ont pas encore — mieux vaut ne rien montrer qu'un
+    // et La Garde Damnée n'en ont pas encore — mieux vaut ne rien montrer qu'un
     // trou dans la vitrine. Une faction à une seule carte, lui, reste affiché.
     .filter((s) => s.cartes.length > 0);
 

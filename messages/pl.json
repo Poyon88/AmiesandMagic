@@ -1358,7 +1358,7 @@
     },
     "factions": {
       "Les Sylvains": "Sylwanie",
-      "Les Hauts-Elfes": "Wysocy Elfowie",
+      "Les Elfes de Lumière": "Elfy Światła",
       "La Forêt d'Émeraude": "Szmaragdowy Las",
       "La Combe Verte": "Zielona Kotlina",
       "La Forge Ardente": "Płonąca Kuźnia",
@@ -1393,7 +1393,7 @@
       "Les Cohortes Sanglantes": "Krwawe Kohorty",
       "Les Princes des Abîmes": "Książęta Otchłani",
       "La Forêt Maudite": "Przeklęty Las",
-      "La Garde Noire": "Czarna Straż"
+      "La Garde Damnée": "Przeklęta Straż"
     },
     "races": {
       "Elfes": "Elfy",
@@ -2190,8 +2190,10 @@
       }
     },
     "factions_forms": {
+      "Les Mille Tunnels": "Tysiąca Tuneli",
+      "Les Premiers Géants": "Pierwszych Gigantów",
       "Les Sylvains": "Leśnych",
-      "Les Hauts-Elfes": "Wysokich Elfów",
+      "Les Elfes de Lumière": "Elfów Światła",
       "La Forêt d'Émeraude": "Szmaragdowej Puszczy",
       "La Combe Verte": "Zielonej Kotliny",
       "Les Gardiens de la Montagne": "Strażników Góry",
@@ -2226,9 +2228,7 @@
       "Les Cohortes Sanglantes": "Krwawych Kohort",
       "Les Princes des Abîmes": "Książąt Otchłani",
       "La Forêt Maudite": "Przeklętego Lasu",
-      "La Garde Noire": "Czarnej Straży",
-      "Les Mille Tunnels": "Tysiąca Tuneli",
-      "Les Premiers Géants": "Pierwszych Gigantów"
+      "La Garde Damnée": "Przeklętej Straży"
     },
     "alliances_forms": {
       "Elfes": "Niebiańskiego Przymierza",

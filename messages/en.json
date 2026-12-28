@@ -1358,7 +1358,7 @@
     },
     "factions": {
       "Les Sylvains": "The Sylvans",
-      "Les Hauts-Elfes": "The High Elves",
+      "Les Elfes de Lumière": "The Elves of Light",
       "La Forêt d'Émeraude": "The Emerald Forest",
       "La Combe Verte": "The Green Vale",
       "La Forge Ardente": "The Blazing Forge",
@@ -1393,7 +1393,7 @@
       "Les Cohortes Sanglantes": "The Bloodied Cohorts",
       "Les Princes des Abîmes": "The Princes of the Abyss",
       "La Forêt Maudite": "The Cursed Forest",
-      "La Garde Noire": "The Black Guard"
+      "La Garde Damnée": "The Damned Guard"
     },
     "races": {
       "Elfes": "Elves",
@@ -2193,7 +2193,7 @@
       "Les Mille Tunnels": "of the Thousand Tunnels",
       "Les Premiers Géants": "of the First Giants",
       "Les Sylvains": "of the Sylvans",
-      "Les Hauts-Elfes": "of the High Elves",
+      "Les Elfes de Lumière": "of the Elves of Light",
       "La Forêt d'Émeraude": "of the Emerald Forest",
       "La Combe Verte": "of the Green Vale",
       "Les Gardiens de la Montagne": "of the Mountain Guardians",
@@ -2228,7 +2228,7 @@
       "Les Cohortes Sanglantes": "of the Bloody Cohorts",
       "Les Princes des Abîmes": "of the Princes of the Abyss",
       "La Forêt Maudite": "of the Cursed Forest",
-      "La Garde Noire": "of the Black Guard"
+      "La Garde Damnée": "of the Damned Guard"
     },
     "alliances_forms": {
       "Elfes": "of the Celestial Alliance",

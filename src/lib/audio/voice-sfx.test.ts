@@ -30,7 +30,7 @@ describe("nomVoix", () => {
 describe("alliances", () => {
   it("forme de la faction dans un nom", () => {
     expect(factionPourNom("L'Ordre de l'Aube")).toBe("Ordre_de_lAube");
-    expect(factionPourNom("Les Hauts-Elfes")).toBe("Hauts-Elfes");
+    expect(factionPourNom("Les Elfes de Lumière")).toBe("Elfes_de_Lumière");
     expect(factionPourNom("Les Mille Tunnels")).toBe("Mille_Tunnels");
   });
 

@@ -373,7 +373,7 @@ export default function HeroManager() {
   // Remise à zéro de la faction quand il n'est plus valide POUR UNE ALLIANCE QUI EN
   // DÉCLARE. Sans cette condition, ouvrir la fiche d'un héros à la race
   // héritée effaçait sa faction en silence — la liste était vide, donc tout faction
-  // en était « absent ». Elendil a perdu « Hauts-Elfes » ainsi.
+  // en était « absent ». Elendil a perdu « Elfes de Lumière » ainsi.
   useEffect(() => {
     if (faction && availableFactions.length > 0 && !availableFactions.includes(faction)) {
       setFaction("");

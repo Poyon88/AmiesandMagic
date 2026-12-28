@@ -1358,7 +1358,7 @@
     },
     "factions": {
       "Les Sylvains": "Orman Halkı",
-      "Les Hauts-Elfes": "Yüce Elfler",
+      "Les Elfes de Lumière": "Işık Elfleri",
       "La Forêt d'Émeraude": "Zümrüt Orman",
       "La Combe Verte": "Yeşil Vadi",
       "La Forge Ardente": "Alevli Demirhane",
@@ -1393,7 +1393,7 @@
       "Les Cohortes Sanglantes": "Kanlı Lejyonlar",
       "Les Princes des Abîmes": "Uçurum Prensleri",
       "La Forêt Maudite": "Lanetli Orman",
-      "La Garde Noire": "Kara Muhafızlar"
+      "La Garde Damnée": "Lanetli Muhafızlar"
     },
     "races": {
       "Elfes": "Elfler",
@@ -2190,8 +2190,10 @@
       }
     },
     "factions_forms": {
+      "Les Mille Tunnels": "Bin Tünel",
+      "Les Premiers Géants": "İlk Devler",
       "Les Sylvains": "Sylvain'ler",
-      "Les Hauts-Elfes": "Yüce Elflerin",
+      "Les Elfes de Lumière": "Işık Elflerinin",
       "La Forêt d'Émeraude": "Zümrüt Ormanı'nın",
       "La Combe Verte": "Yeşil Vadi'nin",
       "Les Gardiens de la Montagne": "Dağ Muhafızları'nın",
@@ -2226,9 +2228,7 @@
       "Les Cohortes Sanglantes": "Kanlı Kohortlar'ın",
       "Les Princes des Abîmes": "Uçurum Prensleri'nin",
       "La Forêt Maudite": "Lanetli Orman'ın",
-      "La Garde Noire": "Kara Muhafızlar'ın",
-      "Les Mille Tunnels": "Bin Tünel",
-      "Les Premiers Géants": "İlk Devler"
+      "La Garde Damnée": "Lanetli Muhafızların"
     },
     "alliances_forms": {
       "Elfes": "Göksel İttifak'ın",

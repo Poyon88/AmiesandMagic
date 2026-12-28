@@ -1358,7 +1358,7 @@
     },
     "factions": {
       "Les Sylvains": "Die Waldläufer",
-      "Les Hauts-Elfes": "Die Hochelfen",
+      "Les Elfes de Lumière": "Die Lichtelfen",
       "La Forêt d'Émeraude": "Der Smaragdwald",
       "La Combe Verte": "Das Grüne Tal",
       "La Forge Ardente": "Die Glühende Schmiede",
@@ -1393,7 +1393,7 @@
       "Les Cohortes Sanglantes": "Die Blutigen Kohorten",
       "Les Princes des Abîmes": "Die Fürsten der Abgründe",
       "La Forêt Maudite": "Der Verfluchte Wald",
-      "La Garde Noire": "Die Schwarze Garde"
+      "La Garde Damnée": "Die Verdammte Garde"
     },
     "races": {
       "Elfes": "Elfen",
@@ -2190,8 +2190,10 @@
       }
     },
     "factions_forms": {
+      "Les Mille Tunnels": "der Tausend Tunnel",
+      "Les Premiers Géants": "der Ersten Riesen",
       "Les Sylvains": "der Sylvaner",
-      "Les Hauts-Elfes": "der Hochelfen",
+      "Les Elfes de Lumière": "der Lichtelfen",
       "La Forêt d'Émeraude": "des Smaragdwaldes",
       "La Combe Verte": "des Grünen Tals",
       "Les Gardiens de la Montagne": "der Bergwächter",
@@ -2226,9 +2228,7 @@
       "Les Cohortes Sanglantes": "der Blutigen Kohorten",
       "Les Princes des Abîmes": "der Fürsten der Abgründe",
       "La Forêt Maudite": "des Verfluchten Waldes",
-      "La Garde Noire": "der Schwarzen Garde",
-      "Les Mille Tunnels": "der Tausend Tunnel",
-      "Les Premiers Géants": "der Ersten Riesen"
+      "La Garde Damnée": "der Verdammten Garde"
     },
     "alliances_forms": {
       "Elfes": "der Himmlischen Allianz",

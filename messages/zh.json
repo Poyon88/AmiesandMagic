@@ -1358,7 +1358,7 @@
     },
     "factions": {
       "Les Sylvains": "林地族",
-      "Les Hauts-Elfes": "高等精灵",
+      "Les Elfes de Lumière": "光明精灵",
       "La Forêt d'Émeraude": "翡翠森林",
       "La Combe Verte": "翠谷",
       "La Forge Ardente": "烈焰熔炉",
@@ -1393,7 +1393,7 @@
       "Les Cohortes Sanglantes": "血腥军团",
       "Les Princes des Abîmes": "深渊王侯",
       "La Forêt Maudite": "诅咒森林",
-      "La Garde Noire": "黑色卫队"
+      "La Garde Damnée": "诅咒卫队"
     },
     "races": {
       "Elfes": "精灵",
@@ -2190,8 +2190,10 @@
       }
     },
     "factions_forms": {
+      "Les Mille Tunnels": "千隧道",
+      "Les Premiers Géants": "始祖巨人",
       "Les Sylvains": "林地精灵",
-      "Les Hauts-Elfes": "高等精灵",
+      "Les Elfes de Lumière": "光明精灵",
       "La Forêt d'Émeraude": "翡翠森林",
       "La Combe Verte": "绿谷",
       "Les Gardiens de la Montagne": "山岳守护者",
@@ -2226,9 +2228,7 @@
       "Les Cohortes Sanglantes": "血色军团",
       "Les Princes des Abîmes": "深渊王子",
       "La Forêt Maudite": "诅咒森林",
-      "La Garde Noire": "黑暗禁卫",
-      "Les Mille Tunnels": "千隧道",
-      "Les Premiers Géants": "始祖巨人"
+      "La Garde Damnée": "诅咒卫队"
     },
     "alliances_forms": {
       "Elfes": "天穹联盟",

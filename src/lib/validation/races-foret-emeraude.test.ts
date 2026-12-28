@@ -41,14 +41,14 @@ describe("rattachement des trois races", () => {
   });
 
   it("aucune ne fuit vers les autres factions elfes", () => {
-    for (const c of ["Les Sylvains", "Les Hauts-Elfes", "La Combe Verte"]) {
+    for (const c of ["Les Sylvains", "Les Elfes de Lumière", "La Combe Verte"]) {
       for (const r of NOUVELLES) expect(getRacesForFaction(c), `${c} / ${r}`).not.toContain(r);
     }
   });
 
   it("n'ouvre aucune faction supplémentaire à l'alliance", () => {
     expect(getAllFactionNames("Elfes")).toEqual([
-      "Les Sylvains", "Les Hauts-Elfes", "La Forêt d'Émeraude", "La Combe Verte",
+      "Les Sylvains", "Les Elfes de Lumière", "La Forêt d'Émeraude", "La Combe Verte",
     ]);
   });
 

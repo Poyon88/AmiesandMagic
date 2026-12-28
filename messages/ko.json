@@ -1358,7 +1358,7 @@
     },
     "factions": {
       "Les Sylvains": "실반족",
-      "Les Hauts-Elfes": "고위 엘프",
+      "Les Elfes de Lumière": "빛의 엘프",
       "La Forêt d'Émeraude": "에메랄드 숲",
       "La Combe Verte": "푸른 골짜기",
       "La Forge Ardente": "불타는 대장간",
@@ -1393,7 +1393,7 @@
       "Les Cohortes Sanglantes": "피의 군단",
       "Les Princes des Abîmes": "심연의 군주",
       "La Forêt Maudite": "저주받은 숲",
-      "La Garde Noire": "흑색 근위대"
+      "La Garde Damnée": "저주받은 근위대"
     },
     "races": {
       "Elfes": "엘프",
@@ -2190,8 +2190,10 @@
       }
     },
     "factions_forms": {
+      "Les Mille Tunnels": "천 개의 터널의",
+      "Les Premiers Géants": "최초의 거인의",
       "Les Sylvains": "실반",
-      "Les Hauts-Elfes": "하이엘프",
+      "Les Elfes de Lumière": "빛의 엘프의",
       "La Forêt d'Émeraude": "에메랄드 숲",
       "La Combe Verte": "푸른 골짜기",
       "Les Gardiens de la Montagne": "산의 수호자들",
@@ -2226,9 +2228,7 @@
       "Les Cohortes Sanglantes": "피의 군단",
       "Les Princes des Abîmes": "심연의 군주",
       "La Forêt Maudite": "저주받은 숲",
-      "La Garde Noire": "흑색 근위대",
-      "Les Mille Tunnels": "천 개의 터널의",
-      "Les Premiers Géants": "최초의 거인의"
+      "La Garde Damnée": "저주받은 근위대의"
     },
     "alliances_forms": {
       "Elfes": "천상 동맹",
