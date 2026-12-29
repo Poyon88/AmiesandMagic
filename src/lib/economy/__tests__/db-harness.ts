@@ -64,6 +64,12 @@ export interface AuctionDb {
   auction(id: string): Promise<AuctionRow>;
   /** Appelle place_bid et renvoie le JSONB résultat. */
   placeBid(auctionId: string, bidderId: string, amount: number, isBuyout?: boolean): Promise<BidResult>;
+  /** Fait passer l'échéance : settle_auction ne règle qu'une vente échue. */
+  expire(auctionId: string): Promise<void>;
+  /** Plafonds déposés sur une vente, du plus ancien au plus récent. */
+  budgets(auctionId: string): Promise<BudgetRow[]>;
+  /** Historique public d'une vente, du plus ancien au plus récent. */
+  bids(auctionId: string): Promise<Array<{ bidder_id: string; amount: number; kind: string }>>;
   /** Appelle settle_auction et renvoie le JSONB résultat. */
   settle(auctionId: string): Promise<SettleResult>;
   /** Nombre de lignes wallet_transactions d'un type pour un user. */
@@ -90,9 +96,33 @@ export interface AuctionRow {
   settled_at: string | null;
 }
 
+export interface BudgetRow {
+  id: string;
+  bidder_id: string;
+  max_amount: number;
+  credits_amount: number;
+  gold_amount: number;
+  status: string;
+  closed_at: string | null;
+  kept_amount: number | null;
+  refunded_gold: number | null;
+  refunded_credits: number | null;
+}
+
 export type BidResult =
-  | { success: true; bid_id: string; amount: number; is_buyout: boolean }
-  | { error: string };
+  | {
+      success: true;
+      /** first | raised | leads | beaten | buyout */
+      kind: string;
+      leading: boolean;
+      price: number;
+      your_max: number | null;
+      bid_id: string | null;
+      amount: number;
+      is_buyout: boolean;
+      extended: boolean;
+    }
+  | { error: string; code?: string; minimum?: number; maximum?: number };
 
 export type SettleResult = { success: true; sold: boolean } | { error: string };
 
@@ -107,6 +137,9 @@ export async function createAuctionDb(): Promise<AuctionDb> {
   // Crédits marché : redéfinit place_bid (séquestre crédits + or). Chargée
   // pour TOUS les tests d'enchères, qui éprouvent ainsi la version à venir.
   await db.exec(loadSql("supabase-migration-credits.sql"));
+  // Enchères à budget maximum : redéfinit place_bid et settle_auction, ajoute
+  // auction_budgets. Tous les tests d'enchères éprouvent donc cette version.
+  await db.exec(loadSql("supabase-migration-encheres-budget.sql"));
 
   const api: AuctionDb = {
     db,
@@ -164,6 +197,22 @@ export async function createAuctionDb(): Promise<AuctionDb> {
         [auctionId, bidderId, amount, isBuyout],
       );
       return rows[0].r;
+    },
+
+    async expire(auctionId) {
+      await db.query("UPDATE auctions SET ends_at = now() - interval '1 second' WHERE id = $1", [auctionId]);
+    },
+
+    async budgets(auctionId) {
+      const { rows } = await db.query<BudgetRow>(
+        "SELECT * FROM auction_budgets WHERE auction_id = $1 ORDER BY created_at, id", [auctionId]);
+      return rows;
+    },
+
+    async bids(auctionId) {
+      const { rows } = await db.query<{ bidder_id: string; amount: number; kind: string }>(
+        "SELECT bidder_id, amount, kind FROM auction_bids WHERE auction_id = $1 ORDER BY created_at", [auctionId]);
+      return rows;
     },
 
     async settle(auctionId) {

@@ -795,7 +795,7 @@ export default function AuctionManager({ cards, firstAvailablePrint }: AuctionMa
               <tr style={{ borderBottom: "2px solid #eee" }}>
                 <th style={thStyle}>Cartes</th>
                 <th style={thStyle}>Vendeur</th>
-                <th style={thStyle}>Mise actuelle</th>
+                <th style={thStyle}>Prix actuel</th>
                 <th style={thStyle}>Enchères</th>
                 <th style={thStyle}>Fin</th>
                 <th style={thStyle}>Statut</th>
@@ -824,8 +824,25 @@ export default function AuctionManager({ cards, firstAvailablePrint }: AuctionMa
                     <td style={tdStyle}>{auction.seller_username ?? "Système"}</td>
                     <td style={tdStyle}>
                       {(auction.current_bid ?? auction.starting_bid).toLocaleString("fr-FR")} or
+                      {auction.leader_max != null && (
+                        <div style={{ fontSize: 11, color: "#888", marginTop: 2 }}>
+                          budget du meneur : {auction.leader_max.toLocaleString("fr-FR")}
+                        </div>
+                      )}
                     </td>
-                    <td style={tdStyle}>{auction.bid_count}</td>
+                    <td style={tdStyle}>
+                      {auction.bid_count}
+                      {/* Budgets battus d'emblée, par joueur : un joueur qui en
+                          aligne beaucoup sonde le plafond du meneur. */}
+                      {(auction.beaten_deposits?.length ?? 0) > 0 && (
+                        <div style={{ fontSize: 11, color: "#888", marginTop: 2 }}>
+                          battus :{" "}
+                          {auction.beaten_deposits!
+                            .map((j) => `${j.username ?? "?"} ×${j.count} (jusqu'à ${j.highest.toLocaleString("fr-FR")})`)
+                            .join(", ")}
+                        </div>
+                      )}
+                    </td>
                     <td style={tdStyle}>
                       {new Date(auction.ends_at).toLocaleString("fr-FR")}
                     </td>

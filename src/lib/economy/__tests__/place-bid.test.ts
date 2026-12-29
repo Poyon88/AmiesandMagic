@@ -1,5 +1,9 @@
 // Tests de place_bid (PL/pgSQL réel via PGlite) — invariants monétaires des
 // enchères : escrow atomique, validations, remboursement du surenchéri, buyout.
+//
+// Depuis les enchères à budget maximum, le montant déposé est un PLAFOND : il
+// est séquestré en entier, mais le prix affiché ne monte que du nécessaire.
+// Les duels de plafonds ont leur propre fichier (budget-bid.test.ts).
 import { describe, it, expect, beforeEach } from "vitest";
 import { createAuctionDb, type AuctionDb } from "./db-harness";
 
@@ -9,7 +13,7 @@ beforeEach(async () => {
 });
 
 describe("place_bid — escrow & happy path", () => {
-  it("débite exactement le montant et enregistre une transaction d'escrow", async () => {
+  it("débite exactement le plafond et enregistre une transaction d'escrow", async () => {
     const seller = await t.createUser(0);
     const bidder = await t.createUser(100);
     const a = await t.createAuction({ sellerId: seller, startingBid: 10 });
@@ -21,7 +25,7 @@ describe("place_bid — escrow & happy path", () => {
     expect(await t.txCount(bidder, "auction_escrow")).toBe(1);
 
     const row = await t.auction(a);
-    expect(row.current_bid).toBe(50);
+    expect(row.current_bid).toBe(10); // seul : il mène à la mise de départ
     expect(row.current_bidder_id).toBe(bidder);
     expect(row.bid_count).toBe(1);
   });
@@ -46,8 +50,8 @@ describe("place_bid — validations (aucun débit, aucun changement d'état)", (
     const a2 = await t.createUser(100);
     const a = await t.createAuction({ sellerId: seller, startingBid: 10 });
 
-    await t.placeBid(a, a1, 50); // current_bid = 50, min_increment = 1
-    const r = await t.placeBid(a, a2, 50); // doit être >= 51
+    await t.placeBid(a, a1, 50); // prix affiché = 10, min_increment = 1
+    const r = await t.placeBid(a, a2, 10); // doit être >= 11
 
     expect(r).toHaveProperty("error");
     expect(await t.balance(a2)).toBe(100);
@@ -104,7 +108,7 @@ describe("place_bid — remboursement du surenchéri (conservation de l'or)", ()
     await t.placeBid(a, alice, 50); // Alice: 100 -> 50
     expect(await t.balance(alice)).toBe(50);
 
-    await t.placeBid(a, bob, 60); // Bob: 100 -> 40, Alice remboursée -> 100
+    await t.placeBid(a, bob, 60); // Bob: 100 -> 40 (plafond), Alice remboursée -> 100
 
     expect(await t.balance(alice)).toBe(100); // remboursée en entier
     expect(await t.balance(bob)).toBe(40); // escrow retenu
@@ -112,10 +116,10 @@ describe("place_bid — remboursement du surenchéri (conservation de l'or)", ()
 
     const row = await t.auction(a);
     expect(row.current_bidder_id).toBe(bob);
-    expect(row.current_bid).toBe(60);
+    expect(row.current_bid).toBe(51); // juste au-dessus du plafond d'Alice
     expect(row.bid_count).toBe(2);
 
-    // Conservation : total or joueurs = 200 - 60 (seul l'escrow de Bob est bloqué)
+    // Conservation : total or joueurs = 200 - 60 (seul le plafond de Bob est bloqué)
     expect((await t.balance(alice)) + (await t.balance(bob))).toBe(140);
   });
 });

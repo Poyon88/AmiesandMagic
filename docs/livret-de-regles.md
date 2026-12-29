@@ -1404,8 +1404,8 @@ Réglés par l'équipe du jeu (ils peuvent changer) :
 ### Gagner et dépenser de l'or
 - On obtient de l'or en achetant une bourse de pièces d'or en euros dans la boutique.
 - L'or sert à débloquer des alliances dans la boutique.
-- L'or sert à enchérir à l'hôtel des ventes ; la mise est prélevée au moment où on la place.
-- Un enchérisseur dépassé récupère exactement ce qu'il avait misé.
+- L'or sert à enchérir à l'hôtel des ventes ; le budget maximum déposé est prélevé en entier au moment du dépôt.
+- Un enchérisseur dépassé récupère exactement ce qu'il avait déposé ; le gagnant récupère la part de son budget qui dépasse le prix final.
 - L'historique des crédits se consulte dans le compte, page « crédits ».
 
 ### La dette d'or
@@ -1540,24 +1540,29 @@ Réglés par l'équipe du jeu (ils peuvent changer) :
 - L'hôtel des ventes se filtre par nom, alliance, faction, rareté, type, coût, capacité et numéro d'exemplaire, et se trie par fin proche, prix ou nouveauté.
 
 ### Enchères — miser
-- La première mise doit être au moins égale à la mise de départ.
-- Chaque mise suivante doit dépasser la mise en cours d'au moins l'incrément minimum.
-- Le montant d'une mise est immédiatement retiré du solde du joueur et mis sous séquestre ; sans solde suffisant, la mise est refusée.
-- Quand un joueur est surenchéri, sa mise lui est rendue aussitôt et en totalité, et il reçoit une notification.
+- Le montant qu'un joueur dépose est son budget maximum : le plus haut prix qu'il accepte de payer. Le prix affiché ne monte que du nécessaire pour le garder en tête.
+- Le premier budget doit être au moins égal à la mise de départ ; son auteur mène alors la vente à la mise de départ.
+- Chaque budget suivant doit dépasser le prix affiché d'au moins l'incrément minimum.
+- Le budget est retiré en entier du solde du joueur dès le dépôt et mis sous séquestre ; sans solde suffisant, le dépôt est refusé.
+- Un rival ne prend la tête que si son budget dépasse celui du meilleur enchérisseur d'au moins l'incrément minimum ; il mène alors à ce budget augmenté de l'incrément. À égalité ou en deçà, le premier à avoir déposé garde la tête.
+- Quand le budget du meilleur enchérisseur tient, le prix affiché monte juste au-dessus du budget du rival, sans dépasser celui du meilleur enchérisseur, et le rival récupère aussitôt tout son budget.
+- Quand un joueur est dépassé, son budget lui est rendu aussitôt et en totalité, et il reçoit une notification.
+- Le meilleur enchérisseur peut relever son budget : seul le complément est prélevé et le prix affiché ne change pas. Il ne peut ni le baisser ni le retirer.
+- Le budget d'un joueur n'est jamais montré aux autres, ni pendant la vente ni après.
 - On ne peut pas enchérir sur une vente terminée ou annulée.
-- Une mise déposée dans les toutes dernières secondes repousse la fin de la vente de ce même délai, autant de fois qu'il le faut : une vente ne se ferme que sur un silence.
+- Un budget déposé par un rival dans les toutes dernières secondes repousse la fin de la vente de ce même délai, qu'il prenne la tête ou non, autant de fois qu'il le faut : une vente ne se ferme que sur un silence. Relever son propre budget ne repousse rien.
 - La page d'une vente se met à jour toute seule pendant que d'autres enchérissent, plus souvent dans la dernière minute et demie.
-- L'historique des mises d'une vente est visible sur sa page.
+- L'historique des prix d'une vente est visible sur sa page ; une surenchère automatique et un budget battu y sont signalés.
 
 ### Enchères — achat immédiat
 - Certaines ventes portent un prix d'achat immédiat, toujours supérieur à la mise de départ.
-- Payer ce prix clôt la vente sur-le-champ et attribue le lot à l'acheteur ; l'enchérisseur précédent est remboursé.
-- L'achat immédiat n'est plus accepté dès que la mise en cours est assez haute pour que ce prix ne la dépasse plus d'au moins l'incrément minimum.
+- Payer ce prix clôt la vente sur-le-champ et attribue le lot à l'acheteur ; le meilleur enchérisseur précédent récupère tout son budget.
+- Un budget doit rester strictement inférieur au prix d'achat immédiat : le prix affiché ne l'atteint donc jamais, et l'achat immédiat reste possible tant que la vente est ouverte.
 - Un achat immédiat ne prolonge pas la vente.
 
 ### Enchères — fin d'une vente
 - À l'échéance, le meilleur enchérisseur remporte le lot : les cartes du lot rejoignent sa collection et il reçoit une notification.
-- Le gagnant paie exactement sa dernière mise, déjà sous séquestre ; rien d'autre n'est prélevé.
+- Le gagnant paie le prix affiché à la clôture, pris sur son budget sous séquestre ; le reste de son budget lui est rendu, l'or d'abord, puis des crédits marché s'il en reste à rendre.
 - Une vente échue est soldée à la première consultation de l'hôtel des ventes ou de sa page qui suit l'échéance.
 - Une vente sans aucune mise se termine « invendue ».
 - Si l'administration annule une vente en cours, le meilleur enchérisseur est remboursé de tout ce qu'il avait engagé et reçoit une notification.

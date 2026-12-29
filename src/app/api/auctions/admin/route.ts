@@ -122,10 +122,42 @@ export async function GET(request: Request) {
     : { data: [] };
   const usernameMap = new Map((profiles ?? []).map(p => [p.id, p.username]));
 
-  const auctions = (data ?? []).map(a => ({
-    ...a,
-    seller_username: usernameMap.get(a.seller_id) ?? null,
-  }));
+  // BUDGETS MAXIMUM, pour l'administration seulement : le plafond du meneur, et
+  // les dépôts battus regroupés par joueur. Un dépôt battu est remboursé en
+  // entier, donc sonder le plafond d'un rival par petits pas ne coûte rien :
+  // c'est accepté, mais ce relevé permet de repérer qui le fait en série.
+  // (Erreur ignorée : table absente tant que la migration n'est pas appliquée.)
+  const idsPage = (data ?? []).map(a => a.id as string);
+  const { data: budgets } = idsPage.length
+    ? await supabase
+        .from('auction_budgets')
+        .select('auction_id, bidder_id, max_amount, status')
+        .in('auction_id', idsPage)
+        .in('status', ['active', 'beaten'])
+    : { data: [] };
+  const joueurs = [...new Set((budgets ?? []).filter(b => b.status === 'beaten').map(b => b.bidder_id as string))];
+  const { data: profilsBattus } = joueurs.length
+    ? await supabase.from('profiles').select('id, username').in('id', joueurs)
+    : { data: [] };
+  const pseudo = new Map((profilsBattus ?? []).map(p => [p.id, p.username]));
+
+  const auctions = (data ?? []).map(a => {
+    const lignes = (budgets ?? []).filter(b => b.auction_id === a.id);
+    const battus = new Map<string, { bidder_id: string; username: string | null; count: number; highest: number }>();
+    for (const b of lignes) {
+      if (b.status !== 'beaten') continue;
+      const j = battus.get(b.bidder_id) ?? { bidder_id: b.bidder_id, username: pseudo.get(b.bidder_id) ?? null, count: 0, highest: 0 };
+      j.count += 1;
+      j.highest = Math.max(j.highest, b.max_amount);
+      battus.set(b.bidder_id, j);
+    }
+    return {
+      ...a,
+      seller_username: usernameMap.get(a.seller_id) ?? null,
+      leader_max: lignes.find(b => b.status === 'active')?.max_amount ?? null,
+      beaten_deposits: [...battus.values()].sort((x, y) => y.count - x.count),
+    };
+  });
 
   return NextResponse.json({ auctions, total: count ?? 0, page, limit });
 }
@@ -150,23 +182,21 @@ export async function DELETE(request: Request) {
   if (error || !auction) return NextResponse.json({ error: 'Enchère introuvable' }, { status: 404 });
   if (auction.status !== 'active') return NextResponse.json({ error: 'Enchère non active' }, { status: 400 });
 
-  // Refund current bidder
+  // Rembourse le meneur : tout son budget maximum, sous séquestre depuis le
+  // dépôt, EXACTEMENT comme il a été payé (or + crédits sur leurs lots) — un
+  // remboursement tout en or transformerait des crédits en or.
   if (auction.current_bidder_id && auction.current_bid) {
-    // Rembourse EXACTEMENT ce qui a été payé (or + crédits sur leurs lots) :
-    // un remboursement tout en or transformerait des crédits en or.
-    const { data: lastBid } = await supabase
-      .from('auction_bids')
-      .select('id')
+    const { data: budget, error: budgetErr } = await supabase
+      .from('auction_budgets')
+      .select('id, max_amount')
       .eq('auction_id', auctionId)
-      .eq('bidder_id', auction.current_bidder_id)
-      .is('refunded_at', null)
-      .is('refund_tx_id', null)
-      .order('created_at', { ascending: false })
-      .limit(1)
+      .eq('status', 'active')
       .maybeSingle();
-    if (lastBid) {
-      const { error: refundErr } = await supabase.rpc('refund_bid', {
-        p_bid_id: lastBid.id,
+    if (budgetErr) return NextResponse.json({ error: budgetErr.message }, { status: 500 });
+    if (budget) {
+      const { error: refundErr } = await supabase.rpc('refund_budget', {
+        p_budget_id: budget.id,
+        p_keep: 0,
         p_description: 'Enchère annulée par un administrateur',
       });
       if (refundErr) return NextResponse.json({ error: refundErr.message }, { status: 500 });
@@ -177,7 +207,7 @@ export async function DELETE(request: Request) {
       user_id: auction.current_bidder_id,
       type: 'auction_cancelled',
       title: 'Enchère annulée',
-      message: `L'enchère a été annulée par un administrateur. Votre mise de ${auction.current_bid} a été remboursée.`,
+      message: `L'enchère a été annulée par un administrateur. Votre budget de ${budget?.max_amount ?? auction.current_bid} a été remboursé.`,
       metadata: { auction_id: auctionId },
     });
   }

@@ -123,15 +123,28 @@ describe("enchères de la plateforme", () => {
     expect(await spent(g)).toBe(0); // rendu au lot… mais le lot est expiré
   });
 
-  it("refund_bid est idempotent", async () => {
+  it("refund_budget est idempotent", async () => {
+    const u = await h.createUser(100);
+    await grant(u, 20);
+    const a = await h.createAuction({ sellerId: admin, sellerType: "admin", startingBid: 10 });
+    await h.placeBid(a, u, 50);
+    const [budget] = await h.budgets(a);
+    await h.db.query("SELECT refund_budget($1)", [budget.id]);
+    await h.db.query("SELECT refund_budget($1)", [budget.id]);
+    expect(await credits(u)).toBe(20);
+    expect(await h.balance(u)).toBe(100);
+  });
+
+  it("refund_bid ne rend plus rien : l'argent est gardé par le plafond", async () => {
+    // Les lignes d'historique ne portent plus d'argent. Sans cela, un appel
+    // tardif à refund_bid rendrait une seconde fois ce que le plafond détient.
     const u = await h.createUser(100);
     await grant(u, 20);
     const a = await h.createAuction({ sellerId: admin, sellerType: "admin", startingBid: 10 });
     const r = await h.placeBid(a, u, 50) as { bid_id: string };
     await h.db.query("SELECT refund_bid($1)", [r.bid_id]);
-    await h.db.query("SELECT refund_bid($1)", [r.bid_id]);
-    expect(await credits(u)).toBe(20);
-    expect(await h.balance(u)).toBe(100);
+    expect(await credits(u)).toBe(0);
+    expect(await h.balance(u)).toBe(70);
   });
 });
 

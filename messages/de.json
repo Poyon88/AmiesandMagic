@@ -3024,7 +3024,20 @@
     "ends_at": "Endet: {date}",
     "status_active": "Aktiv",
     "page_title": "Auktionshaus — Armies of Legends",
-    "detail_page_title": "Auktionsdetail — Armies of Legends"
+    "detail_page_title": "Auktionsdetail — Armies of Legends",
+    "budget_label": "Dein Höchstbudget",
+    "budget_raise_label": "Höchstbudget erhöhen",
+    "raise_button": "Erhöhen",
+    "budget_help": "Gib den höchsten Betrag an, den du zu zahlen bereit bist. Er wird vollständig reserviert, aber der Preis steigt nur so weit, wie nötig ist, damit du vorn bleibst. Am Ende zahlst du den angezeigten Preis und der Rest wird dir zurückerstattet.",
+    "budget_yours": "Dein Höchstbudget: {max}",
+    "budget_leading": "Du führst die Auktion bei {price} an.",
+    "budget_raised": "Budget auf {max} erhöht. Der Preis ändert sich nicht.",
+    "budget_beaten": "Das Budget des Höchstbietenden reicht aus: Er bleibt bei {price} in Führung. Dir wurde nichts abgebucht.",
+    "budget_too_low": "Dein Budget muss mindestens {minimum} betragen.",
+    "budget_not_raised": "Du führst bereits: Dein Budget kann nur erhöht werden, und zwar auf mindestens {minimum}.",
+    "budget_reaches_buyout": "Dein Budget muss unter dem Sofortkaufpreis bleiben (höchstens {maximum}). Um diesen Preis zu zahlen, nutze den Sofortkauf.",
+    "bid_kind_auto": "automatisches Überbieten",
+    "bid_kind_beaten": "Budget überboten"
   },
   "auth": {
     "forgot_email_required": "Bitte gib deine E-Mail-Adresse ein, bevor du eine Zurücksetzung anforderst.",
@@ -4155,6 +4168,8 @@
     "al_title": "Sein Lager wählen",
     "al_text1": "Jede Karte gehört zu einem <hi>Bündnis</hi>, das wiederum in <hi>Fraktionen</hi> unterteilt ist. Das Bündnis bestimmt das Universum und die <hi>Gesinnung</hi> – Gut, Neutral oder Böse; die Fraktion bestimmt den Spielstil.",
     "al_text2": "Ein Deck wird aus <hi>einem einzigen Bündnis</hi> und <hi>einer einzigen Fraktion</hi> aufgebaut, dazu bis zu <hi>4 Söldner-Karten</hi>, die weder Fraktion noch Gesinnung haben und überall mitmischen. Die Wahl der Fraktion ist also die eigentliche Entscheidung: Sie bestimmt Euren Spielplan.",
+    "al_text3": "Jede Fraktion besteht schließlich aus <hi>zehn Clans</hi>, die unter ihrer Beschreibung aufgelistet sind. Der Clan gehört zur Spielwelt: Er verleiht den Einheiten und Helden ihren Namen und ihre Geschichte und wird auf dem Detailblatt einer Karte angezeigt (Zeile „Bündnis · Fraktion · Clan“). <hi>Keine Regel hängt von ihm ab</hi> – weder der Deckbau noch die Fähigkeiten. Du kannst deine Sammlung und den Deckbauer jedoch nach Clan filtern.",
+    "al_clans_label": "CLANS",
     "al_blurb_missing": "Spielstil noch festzulegen.",
     "al_art_soon": "demnächst",
     "al_art_soon_label": "Illustration folgt bald",
@@ -4195,9 +4210,7 @@
       "Les Princes des Abîmes": "Der dämonische Hof: Raserei, Opferung und Schrecken, um jeden Preis.",
       "La Forêt Maudite": "Die Verderbten: Gift, Fluch und Hinterhalt.",
       "La Garde Damnée": "Die gefallene Elite: Rüstung, Widerstandskraft und Verderbnis – standhaft und nachtragend."
-    },
-    "al_text3": "Jede Fraktion besteht schließlich aus <hi>zehn Clans</hi>, die unter ihrer Beschreibung aufgelistet sind. Der Clan gehört zur Spielwelt: Er verleiht den Einheiten und Helden ihren Namen und ihre Geschichte und wird auf dem Detailblatt einer Karte angezeigt (Zeile „Bündnis · Fraktion · Clan“). <hi>Keine Regel hängt von ihm ab</hi> – weder der Deckbau noch die Fähigkeiten. Du kannst deine Sammlung und den Deckbauer jedoch nach Clan filtern.",
-    "al_clans_label": "CLANS"
+    }
   },
   "deck": {
     "alignment_incompatible": "Gutes und böses Alignment nicht kompatibel",

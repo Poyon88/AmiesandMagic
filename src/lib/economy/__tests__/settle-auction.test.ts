@@ -15,10 +15,13 @@ async function soldAuction(amount: number, commissionRate = 5) {
   const bidder = await t.createUser(amount + 100);
   const a = await t.createAuction({
     sellerId: seller,
-    startingBid: Math.min(amount, 1),
+    // Mise de départ = montant : un enchérisseur seul mène à la mise de
+    // départ, quel que soit son plafond.
+    startingBid: amount,
     commissionRate,
   });
   await t.placeBid(a, bidder, amount);
+  await t.expire(a);
   return { seller, bidder, a };
 }
 
@@ -44,12 +47,13 @@ describe("settle_auction — commission", () => {
 });
 
 describe("settle_auction — conservation de l'or", () => {
-  it("l'acheteur perd la mise, le vendeur gagne mise - commission", async () => {
+  it("l'acheteur perd le prix, le vendeur gagne prix - commission", async () => {
     const seller = await t.createUser(0);
     const bidder = await t.createUser(500);
-    const a = await t.createAuction({ sellerId: seller, startingBid: 10, commissionRate: 5 });
+    const a = await t.createAuction({ sellerId: seller, startingBid: 200, commissionRate: 5 });
 
     await t.placeBid(a, bidder, 200); // escrow -> bidder 300
+    await t.expire(a);
     await t.settle(a);
 
     // commission = floor(200 * 5 / 100) = 10 ; payout = 190
@@ -79,6 +83,7 @@ describe("settle_auction — invendu", () => {
   it("une enchère sans enchérisseur passe en ended_unsold sans paiement", async () => {
     const seller = await t.createUser(0);
     const a = await t.createAuction({ sellerId: seller, startingBid: 10 });
+    await t.expire(a);
 
     const r = await t.settle(a);
 
@@ -101,12 +106,27 @@ describe("settle_auction — vendeur admin", () => {
     });
 
     await t.placeBid(a, bidder, 100);
+    await t.expire(a);
     const r = await t.settle(a);
 
     expect(r).toMatchObject({ success: true, sold: true });
     expect(await t.balance(admin)).toBe(0); // aucun payout
     expect(await t.txCount(admin, "auction_sale")).toBe(0);
-    // L'or de l'acheteur reste bien débité (escrow), non restitué.
-    expect(await t.balance(bidder)).toBe(100);
+    // Seul le prix (10, la mise de départ) reste débité : les 90 restants du
+    // plafond sont rendus.
+    expect(await t.balance(bidder)).toBe(190);
+  });
+});
+
+describe("settle_auction — vente encore ouverte", () => {
+  it("ne règle rien avant l'échéance", async () => {
+    const seller = await t.createUser(0);
+    const bidder = await t.createUser(100);
+    const a = await t.createAuction({ sellerId: seller, startingBid: 10 });
+    await t.placeBid(a, bidder, 50);
+
+    expect(await t.settle(a)).toHaveProperty("error");
+    expect((await t.auction(a)).status).toBe("active");
+    expect(await t.balance(bidder)).toBe(50); // plafond toujours sous séquestre
   });
 });

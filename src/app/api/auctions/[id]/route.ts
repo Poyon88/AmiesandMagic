@@ -93,8 +93,20 @@ export async function GET(
     : { data: [] };
   const bidderMap = new Map((bidderProfiles ?? []).map(p => [p.id, p.username]));
 
+  // Le budget maximum du visiteur, s'il mène. Lu avec son identifiant : le
+  // plafond d'un autre joueur ne quitte jamais le serveur. (Erreur ignorée :
+  // table absente tant que la migration des budgets n'est pas appliquée.)
+  const { data: monBudget } = await supabase
+    .from('auction_budgets')
+    .select('max_amount')
+    .eq('auction_id', id)
+    .eq('bidder_id', user.id)
+    .eq('status', 'active')
+    .maybeSingle();
+
   const result = {
     ...data,
+    viewer_max: data.status === 'active' ? monBudget?.max_amount ?? null : null,
     seller_username: sellerProfile?.username ?? null,
     // Raison pour laquelle le visiteur ne peut pas miser (carte déjà possédée,
     // ou déjà en tête d'une autre enchère sur la même carte), sinon null.

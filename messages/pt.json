@@ -3024,7 +3024,20 @@
     "ends_at": "Término: {date}",
     "status_active": "Ativo",
     "page_title": "Casa de Leilões — Armies of Legends",
-    "detail_page_title": "Detalhes do Leilão — Armies of Legends"
+    "detail_page_title": "Detalhes do Leilão — Armies of Legends",
+    "budget_label": "Seu orçamento máximo",
+    "budget_raise_label": "Aumentar seu orçamento máximo",
+    "raise_button": "Aumentar",
+    "budget_help": "Indique o valor mais alto que você aceita pagar. Ele é bloqueado por inteiro, mas o preço só sobe o necessário para manter você na frente. No fim, você paga o preço exibido e o restante é devolvido.",
+    "budget_yours": "Seu orçamento máximo: {max}",
+    "budget_leading": "Você está na liderança do leilão com {price}.",
+    "budget_raised": "Orçamento aumentado para {max}. O preço não muda.",
+    "budget_beaten": "O orçamento do maior lance se mantém: ele continua na liderança com {price}. Nada foi debitado de você.",
+    "budget_too_low": "Seu orçamento deve ser de pelo menos {minimum}.",
+    "budget_not_raised": "Você já está na liderança: seu orçamento só pode ser aumentado, para {minimum} no mínimo.",
+    "budget_reaches_buyout": "Seu orçamento deve ficar abaixo do preço de compra imediata ({maximum} no máximo). Para pagar esse preço, use a compra imediata.",
+    "bid_kind_auto": "lance automático superior",
+    "bid_kind_beaten": "orçamento superado"
   },
   "auth": {
     "forgot_email_required": "Insira seu e-mail antes de solicitar uma redefinição.",
@@ -4155,6 +4168,8 @@
     "al_title": "Escolher o seu lado",
     "al_text1": "Cada carta pertence a uma <hi>aliança</hi>, que por sua vez se divide em <hi>facções</hi>. A aliança define o universo e o <hi>alinhamento</hi> — Bom, Neutro ou Maligno; a facção define o estilo de jogo.",
     "al_text2": "Um deck é construído com <hi>uma única aliança</hi> e <hi>uma única facção</hi>, além de até <hi>4 cartas Mercenários</hi>, que não têm facção nem lealdade e entram em qualquer lugar. A escolha da facção é, portanto, a verdadeira decisão: é ela que define o seu plano de jogo.",
+    "al_text3": "Por fim, cada facção é composta por <hi>dez clãs</hi>, listados abaixo da sua descrição. O clã pertence ao universo: dá o nome e a história às unidades e aos heróis, e aparece na ficha detalhada de uma carta (linha «Aliança · Facção · Clã»). <hi>Nenhuma regra depende dele</hi> — nem a construção do deck, nem as habilidades. Em contrapartida, você pode filtrar a sua coleção e o construtor de deck por clã.",
+    "al_clans_label": "CLÃS",
     "al_blurb_missing": "Estilo de jogo a definir.",
     "al_art_soon": "em breve",
     "al_art_soon_label": "Ilustração em breve",
@@ -4195,9 +4210,7 @@
       "Les Princes des Abîmes": "A corte demoníaca: fúria, sacrifício e terror, a qualquer preço.",
       "La Forêt Maudite": "Os corrompidos: veneno, maldição e emboscada.",
       "La Garde Damnée": "A elite decaída: armadura, resistência e maleficios — sólida e rancorosa."
-    },
-    "al_text3": "Por fim, cada facção é composta por <hi>dez clãs</hi>, listados abaixo da sua descrição. O clã pertence ao universo: dá o nome e a história às unidades e aos heróis, e aparece na ficha detalhada de uma carta (linha «Aliança · Facção · Clã»). <hi>Nenhuma regra depende dele</hi> — nem a construção do deck, nem as habilidades. Em contrapartida, você pode filtrar a sua coleção e o construtor de deck por clã.",
-    "al_clans_label": "CLÃS"
+    }
   },
   "deck": {
     "alignment_incompatible": "Alinhamentos Bom e Maléfico incompatíveis",

@@ -49,6 +49,13 @@ export interface AuctionWithDetails extends Auction {
   seller_username?: string;
   /** Détail seulement : pourquoi le visiteur ne peut pas miser, sinon null. */
   viewer_bid_block?: "already_owned" | "already_bidding" | null;
+  /** Détail seulement : le budget maximum du visiteur s'il mène cette vente,
+   *  sinon null. Jamais celui d'un autre joueur. */
+  viewer_max?: number | null;
+  /** Liste d'administration seulement : budget maximum du meneur. */
+  leader_max?: number | null;
+  /** Liste d'administration seulement : budgets battus d'emblée, par joueur. */
+  beaten_deposits?: Array<{ bidder_id: string; username: string | null; count: number; highest: number }>;
   current_bidder_username?: string;
 }
 
@@ -97,6 +104,10 @@ export interface AuctionBid {
   bidder_id: string;
   amount: number;
   is_buyout: boolean;
+  /** bid : dépôt qui a pris la tête ; auto : surenchère automatique du meneur ;
+   *  beaten : budget d'un rival battu d'emblée ; buyout : achat immédiat.
+   *  Absent sur une base antérieure aux budgets (vaut alors « bid »). */
+  kind?: "bid" | "auto" | "beaten" | "buyout";
   wallet_tx_id: string | null;
   refund_tx_id: string | null;
   /** Part payée en crédits marché (ventes de la plateforme seulement). */
@@ -145,6 +156,7 @@ export interface CreateAuctionPayload {
 }
 
 export interface PlaceBidPayload {
+  /** Budget maximum (ou prix d'achat immédiat si `is_buyout`). */
   amount: number;
   is_buyout?: boolean;
 }

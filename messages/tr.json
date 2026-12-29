@@ -3024,7 +3024,20 @@
     "ends_at": "Bitiş: {date}",
     "status_active": "Aktif",
     "page_title": "Müzayede Evi — Armies of Legends",
-    "detail_page_title": "Müzayede Detayı — Armies of Legends"
+    "detail_page_title": "Müzayede Detayı — Armies of Legends",
+    "budget_label": "Maksimum bütçeniz",
+    "budget_raise_label": "Maksimum bütçenizi yükseltin",
+    "raise_button": "Yükselt",
+    "budget_help": "Ödemeyi kabul ettiğiniz en yüksek tutarı belirtin. Tutarın tamamı bloke edilir, ancak fiyat yalnızca önde kalmanız için gereken kadar yükselir. Sonunda görüntülenen fiyatı ödersiniz, kalanı size iade edilir.",
+    "budget_yours": "Maksimum bütçeniz: {max}",
+    "budget_leading": "Açık artırmayı {price} ile önde götürüyorsunuz.",
+    "budget_raised": "Bütçe {max} olarak yükseltildi. Fiyat değişmiyor.",
+    "budget_beaten": "En yüksek teklif verenin bütçesi yetiyor: {price} ile önde kalıyor. Hesabınızdan hiçbir şey çekilmedi.",
+    "budget_too_low": "Bütçeniz en az {minimum} olmalıdır.",
+    "budget_not_raised": "Zaten önde gidiyorsunuz: bütçeniz yalnızca yükseltilebilir, en az {minimum} olacak şekilde.",
+    "budget_reaches_buyout": "Bütçeniz hemen satın alma fiyatının altında kalmalıdır (en fazla {maximum}). Bu fiyatı ödemek için hemen satın almayı kullanın.",
+    "bid_kind_auto": "otomatik fazla teklif",
+    "bid_kind_beaten": "aşılan bütçe"
   },
   "auth": {
     "forgot_email_required": "Sıfırlama talep etmeden önce e-posta adresini gir.",
@@ -4155,6 +4168,8 @@
     "al_title": "Tarafını Seç",
     "al_text1": "Her kart bir <hi>ittifaka</hi> aittir; ittifak da kendi içinde <hi>hiziplere</hi> ayrılır. İttifak evreni ve <hi>yönelimi</hi> belirler: İyi, Tarafsız ya da Kötücül. Hizip ise oyun tarzını belirler.",
     "al_text2": "Bir deste <hi>tek bir ittifak</hi> ve <hi>tek bir hizip</hi> üzerine kurulur; buna, hiçbir hizbe ya da bağlılığa sahip olmayan ve her yere sızan <hi>en fazla 4 Paralı Asker kartı</hi> eklenebilir. Dolayısıyla asıl karar hizip seçimidir: oyun planınızı belirleyen odur.",
+    "al_text3": "Son olarak her hizip, açıklamasının altında listelenen <hi>on klandan</hi> oluşur. Klan evrene aittir: birimlere ve kahramanlara adlarını ve hikâyelerini verir, ayrıca bir kartın ayrıntılı bilgi sayfasında görünür (« İttifak · Hizip · Klan » satırı). <hi>Hiçbir kural klana bağlı değildir</hi>; ne deste oluşturma ne de yetenekler. Buna karşılık koleksiyonunuzu ve deste oluşturucuyu klana göre filtreleyebilirsiniz.",
+    "al_clans_label": "KLANLAR",
     "al_blurb_missing": "Oyun tarzı daha sonra belirlenecek.",
     "al_art_soon": "çok yakında",
     "al_art_soon_label": "Görsel çok yakında",
@@ -4195,9 +4210,7 @@
       "Les Princes des Abîmes": "Şeytani saray: öfke, kurban ve dehşet; ne pahasına olursa olsun.",
       "La Forêt Maudite": "Yozlaşmışlar: zehir, lanet ve pusu.",
       "La Garde Damnée": "Düşmüş seçkinler: zırh, direnç ve lanetler — sağlam ve kinci."
-    },
-    "al_text3": "Son olarak her hizip, açıklamasının altında listelenen <hi>on klandan</hi> oluşur. Klan evrene aittir: birimlere ve kahramanlara adlarını ve hikâyelerini verir, ayrıca bir kartın ayrıntılı bilgi sayfasında görünür (« İttifak · Hizip · Klan » satırı). <hi>Hiçbir kural klana bağlı değildir</hi>; ne deste oluşturma ne de yetenekler. Buna karşılık koleksiyonunuzu ve deste oluşturucuyu klana göre filtreleyebilirsiniz.",
-    "al_clans_label": "KLANLAR"
+    }
   },
   "deck": {
     "alignment_incompatible": "İyi ve Kötü yönelim uyumsuz",

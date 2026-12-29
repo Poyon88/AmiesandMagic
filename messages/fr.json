@@ -3024,7 +3024,20 @@
     "ends_at": "Fin: {date}",
     "status_active": "Active",
     "page_title": "Hôtel des Enchères — Armies of Legends",
-    "detail_page_title": "Détail Enchère — Armies of Legends"
+    "detail_page_title": "Détail Enchère — Armies of Legends",
+    "budget_label": "Votre budget maximum",
+    "budget_raise_label": "Relever votre budget maximum",
+    "raise_button": "Relever",
+    "budget_help": "Indiquez le montant le plus haut que vous acceptez de payer. Il est bloqué en entier, mais le prix ne monte que du nécessaire pour vous garder en tête. À la fin, vous payez le prix affiché et le reste vous est rendu.",
+    "budget_yours": "Votre budget maximum : {max}",
+    "budget_leading": "Vous menez l'enchère à {price}.",
+    "budget_raised": "Budget relevé à {max}. Le prix ne change pas.",
+    "budget_beaten": "Le budget du meilleur enchérisseur tient : il garde la tête à {price}. Rien ne vous a été débité.",
+    "budget_too_low": "Votre budget doit être d'au moins {minimum}.",
+    "budget_not_raised": "Vous menez déjà : votre budget ne peut qu'être relevé, à {minimum} au moins.",
+    "budget_reaches_buyout": "Votre budget doit rester sous le prix d'achat immédiat ({maximum} au plus). Pour payer ce prix, utilisez l'achat immédiat.",
+    "bid_kind_auto": "surenchère automatique",
+    "bid_kind_beaten": "budget battu"
   },
   "auth": {
     "forgot_email_required": "Entrez votre email avant de demander une réinitialisation.",

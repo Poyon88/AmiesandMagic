@@ -9,6 +9,26 @@ import GameCard from "@/components/cards/GameCard";
 import GoldCoin from "@/components/shared/GoldCoin";
 import CreditIcon from "@/components/shared/CreditIcon";
 import { announceCredits } from "@/components/shared/CreditBadge";
+import { budgetMaximum, budgetMinimum, type EtatEnchere } from "@/lib/auction/budget";
+
+/** L'état de la vente tel que la règle des budgets le lit. `viewer_max` n'est
+ *  renseigné que si le visiteur mène : le plafond d'un autre reste inconnu, et
+ *  la règle n'en a pas besoin pour borner la saisie. */
+function etatDe(a: AuctionWithDetails, increment: number, userId: string): EtatEnchere {
+  return {
+    startingBid: a.starting_bid,
+    currentBid: a.current_bid,
+    increment,
+    buyoutPrice: a.buyout_price,
+    leader:
+      a.current_bidder_id && a.current_bid !== null
+        ? {
+            id: a.current_bidder_id,
+            max: a.current_bidder_id === userId ? a.viewer_max ?? a.current_bid : a.current_bid,
+          }
+        : null,
+  };
+}
 function useCountdown(endDate: string, endedLabel: string) {
   const [timeLeft, setTimeLeft] = useState("");
 
@@ -80,14 +100,11 @@ export default function AuctionDetail({ auctionId, userId }: AuctionDetailProps)
       setAuction(data.auction);
       if (!prefilled.current) {
         prefilled.current = true;
-        const minBid = data.auction.current_bid
-          ? data.auction.current_bid + minIncrement
-          : data.auction.starting_bid;
-        setBidAmount(String(minBid));
+        setBidAmount(String(budgetMinimum(etatDe(data.auction, minIncrement, userId), userId)));
       }
     }
     setLoading(false);
-  }, [auctionId, minIncrement]);
+  }, [auctionId, minIncrement, userId]);
 
   useEffect(() => {
     fetchAuction();
@@ -160,10 +177,32 @@ export default function AuctionDetail({ auctionId, userId }: AuctionDetailProps)
     });
 
     const data = await res.json();
+    const nombre = (n: unknown) => Number(n).toLocaleString(locale);
     if (data.error) {
-      setError(data.code === "already_owned" || data.code === "already_bidding" ? t(data.code) : data.error);
+      const refus: Record<string, () => string> = {
+        already_owned: () => t("already_owned"),
+        already_bidding: () => t("already_bidding"),
+        below_start: () => t("budget_too_low", { minimum: nombre(data.minimum) }),
+        too_low: () => t("budget_too_low", { minimum: nombre(data.minimum) }),
+        not_raised: () => t("budget_not_raised", { minimum: nombre(data.minimum) }),
+        reaches_buyout: () => t("budget_reaches_buyout", { maximum: nombre(data.maximum) }),
+      };
+      setError(refus[data.code]?.() ?? data.error);
+      // Le montant refusé vient souvent d'un prix qui a monté entre-temps :
+      // on recharge pour que le minimum affiché soit le bon.
+      fetchAuction();
+    } else if (data.kind === "beaten") {
+      // Dépôt recevable, mais le budget du meneur a tenu : rien n'est débité.
+      setError(t("budget_beaten", { price: nombre(data.price) }));
+      prefilled.current = false;
+      fetchAuction();
     } else {
-      setSuccess(isBuyout ? t("buyout_success") : t("bid_placed"));
+      setSuccess(
+        isBuyout ? t("buyout_success")
+          : data.kind === "raised" ? t("budget_raised", { max: nombre(data.your_max) })
+          : data.kind ? t("budget_leading", { price: nombre(data.price) })
+          : t("bid_placed"),
+      );
       // Sa propre mise est le seul moment où réécrire le champ est légitime :
       // la valeur qu'il contenait vient d'être consommée.
       prefilled.current = false;
@@ -342,6 +381,11 @@ export default function AuctionDetail({ auctionId, userId }: AuctionDetailProps)
             {isCurrentBidder && !isExpired && (
               <div style={{ fontSize: 13, color: "#4caf50", marginTop: 8 }}>
                 {t("highest_bidder")}
+                {auction.viewer_max != null && (
+                  <div style={{ color: "var(--foreground)", marginTop: 2, display: "flex", alignItems: "center", gap: 4 }}>
+                    {t("budget_yours", { max: auction.viewer_max.toLocaleString(locale) })}
+                  </div>
+                )}
               </div>
             )}
 
@@ -398,12 +442,22 @@ export default function AuctionDetail({ auctionId, userId }: AuctionDetailProps)
                 marginBottom: 16,
               }}
             >
+              <label
+                htmlFor="am-budget-maximum"
+                style={{ display: "block", fontSize: 13, fontWeight: 600, color: "var(--foreground)", marginBottom: 6 }}
+              >
+                {isCurrentBidder ? t("budget_raise_label") : t("budget_label")}
+              </label>
               <div style={{ display: "flex", gap: 8, marginBottom: 10 }}>
                 <input
+                  id="am-budget-maximum"
                   type="number"
+                  inputMode="numeric"
                   value={bidAmount}
                   onChange={(e) => setBidAmount(e.target.value)}
-                  min={auction.current_bid ? auction.current_bid + 1 : auction.starting_bid}
+                  min={budgetMinimum(etatDe(auction, minIncrement, userId), userId)}
+                  max={budgetMaximum(etatDe(auction, minIncrement, userId)) ?? undefined}
+                  aria-describedby="am-budget-aide"
                   style={{
                     flex: 1,
                     padding: "12px 12px",
@@ -429,9 +483,12 @@ export default function AuctionDetail({ auctionId, userId }: AuctionDetailProps)
                     minHeight: 44,
                   }}
                 >
-                  {bidding ? "..." : t("bid_button")}
+                  {bidding ? "..." : isCurrentBidder ? t("raise_button") : t("bid_button")}
                 </button>
               </div>
+              <p id="am-budget-aide" style={{ fontSize: 12, lineHeight: 1.5, color: "#999", margin: "0 0 10px" }}>
+                {t("budget_help")}
+              </p>
 
               {auction.seller_type === "admin" && credits !== null && credits > 0 && (() => {
                 const montant = parseInt(bidAmount) || 0;
@@ -469,6 +526,50 @@ export default function AuctionDetail({ auctionId, userId }: AuctionDetailProps)
                   {t("buyout_immediate")} — <GoldCoin size={13} /> {auction.buyout_price.toLocaleString("fr-FR")}
                 </button>
               )}
+            </div>
+          )}
+
+          {/* Historique : les prix successifs. Une surenchère automatique y est
+              dite telle — sans quoi le joueur battu à l'instant de son dépôt
+              croirait à une erreur. Le plafond du meneur n'y figure jamais. */}
+          {(auction.bids?.length ?? 0) > 0 && (
+            <div
+              style={{
+                background: "var(--card-bg)",
+                border: "1px solid var(--card-border)",
+                borderRadius: 10,
+                padding: "16px 20px",
+                marginBottom: 16,
+              }}
+            >
+              <div style={{ fontSize: 13, fontWeight: 600, color: "var(--foreground)", marginBottom: 8 }}>
+                {t("bid_history")}
+              </div>
+              <ul style={{ listStyle: "none", margin: 0, padding: 0, maxHeight: 220, overflowY: "auto" }}>
+                {auction.bids!.map((b) => (
+                  <li
+                    key={b.id}
+                    style={{
+                      display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 10,
+                      padding: "5px 0", fontSize: 13, borderTop: "1px solid var(--card-border)",
+                      color: b.kind === "beaten" ? "#888" : "var(--foreground)",
+                    }}
+                  >
+                    <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                      {b.bidder_username ?? t("anonymous")}
+                      {(b.kind === "auto" || b.kind === "beaten" || b.is_buyout) && (
+                        <span style={{ color: "#888", fontSize: 12 }}>
+                          {" · "}
+                          {b.is_buyout ? t("buyout_immediate") : b.kind === "auto" ? t("bid_kind_auto") : t("bid_kind_beaten")}
+                        </span>
+                      )}
+                    </span>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: 4, flexShrink: 0, fontVariantNumeric: "tabular-nums", textDecoration: b.kind === "beaten" ? "line-through" : undefined }}>
+                      <GoldCoin size={12} /> {b.amount.toLocaleString(locale)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
 

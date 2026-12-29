@@ -3024,7 +3024,20 @@
     "ends_at": "Fin: {date}",
     "status_active": "Activa",
     "page_title": "Casa de Subastas — Armies of Legends",
-    "detail_page_title": "Detalle de Subasta — Armies of Legends"
+    "detail_page_title": "Detalle de Subasta — Armies of Legends",
+    "budget_label": "Tu presupuesto máximo",
+    "budget_raise_label": "Aumentar tu presupuesto máximo",
+    "raise_button": "Aumentar",
+    "budget_help": "Indica la cantidad más alta que aceptas pagar. Se bloquea por completo, pero el precio solo sube lo necesario para mantenerte en cabeza. Al final, pagas el precio mostrado y se te devuelve el resto.",
+    "budget_yours": "Tu presupuesto máximo: {max}",
+    "budget_leading": "Lideras la subasta con {price}.",
+    "budget_raised": "Presupuesto aumentado a {max}. El precio no cambia.",
+    "budget_beaten": "El presupuesto del mejor postor se mantiene: conserva la cabeza con {price}. No se te ha cobrado nada.",
+    "budget_too_low": "Tu presupuesto debe ser de al menos {minimum}.",
+    "budget_not_raised": "Ya lideras: tu presupuesto solo puede aumentarse, a {minimum} como mínimo.",
+    "budget_reaches_buyout": "Tu presupuesto debe quedar por debajo del precio de compra inmediata ({maximum} como máximo). Para pagar ese precio, usa la compra inmediata.",
+    "bid_kind_auto": "puja automática",
+    "bid_kind_beaten": "presupuesto superado"
   },
   "auth": {
     "forgot_email_required": "Introduce tu email antes de solicitar un restablecimiento.",
@@ -4155,6 +4168,8 @@
     "al_title": "Elegir bando",
     "al_text1": "Cada carta pertenece a una <hi>alianza</hi>, que a su vez se divide en <hi>facciones</hi>. La alianza aporta el universo y el <hi>alineamiento</hi> —Bueno, Neutral o Maligno—; la facción aporta el estilo de juego.",
     "al_text2": "Un mazo se construye sobre <hi>una sola alianza</hi> y <hi>una sola facción</hi>, además de hasta <hi>4 cartas Mercenarios</hi>, que no tienen facción ni lealtad y se cuelan en cualquier parte. Por lo tanto, la elección de la facción es la verdadera decisión: es ella la que determina tu plan de juego.",
+    "al_text3": "Por último, cada facción se compone de <hi>diez clanes</hi>, enumerados bajo su descripción. El clan pertenece al universo: da su nombre y su historia a las unidades y a los héroes, y se muestra en la ficha detallada de una carta (línea «Alianza · Facción · Clan»). <hi>Ninguna regla depende de él</hi>, ni la construcción del mazo ni las habilidades. Sin embargo, puedes filtrar tu colección y el constructor de mazos por clan.",
+    "al_clans_label": "CLANES",
     "al_blurb_missing": "Estilo de juego por precisar.",
     "al_art_soon": "próximamente",
     "al_art_soon_label": "Ilustración próximamente",
@@ -4195,9 +4210,7 @@
       "Les Princes des Abîmes": "La corte demoníaca: furia, sacrificio y terror, cueste lo que cueste.",
       "La Forêt Maudite": "Los corrompidos: veneno, maldición y emboscada.",
       "La Garde Damnée": "La élite caída: armadura, resistencia y maleficios; sólida y rencorosa."
-    },
-    "al_text3": "Por último, cada facción se compone de <hi>diez clanes</hi>, enumerados bajo su descripción. El clan pertenece al universo: da su nombre y su historia a las unidades y a los héroes, y se muestra en la ficha detallada de una carta (línea «Alianza · Facción · Clan»). <hi>Ninguna regla depende de él</hi>, ni la construcción del mazo ni las habilidades. Sin embargo, puedes filtrar tu colección y el constructor de mazos por clan.",
-    "al_clans_label": "CLANES"
+    }
   },
   "deck": {
     "alignment_incompatible": "Alineamientos Bueno y Maléfico incompatibles",

@@ -143,10 +143,13 @@ export const CGU: LegalDocument = {
           `confirmez.`,
         `L'hôtel des ventes propose des cartes mises en vente par l'Éditeur, aux enchères ` +
           `ou à prix fixe, payables en pièces d'or et, lorsque la vente l'accepte, en ` +
-          `crédits marché. Une enchère vous engage : son montant est aussitôt prélevé sur ` +
-          `votre solde, et vous est rendu en totalité si un autre joueur surenchérit. Une ` +
-          `enchère placée dans les derniers instants peut prolonger la vente. L'enchère la ` +
-          `plus élevée à la clôture emporte la carte. Une enchère ne peut pas être retirée.`,
+          `crédits marché. Pour enchérir, vous indiquez un budget maximum : le prix ne ` +
+          `monte que du nécessaire pour vous garder en tête, dans la limite de ce budget. ` +
+          `Une enchère vous engage : votre budget est aussitôt prélevé en entier sur votre ` +
+          `solde, et vous est rendu en totalité si un autre joueur vous dépasse. Une ` +
+          `enchère placée dans les derniers instants peut prolonger la vente. Le meilleur ` +
+          `enchérisseur à la clôture emporte la carte au prix alors affiché ; le reste de ` +
+          `son budget lui est rendu. Un budget peut être relevé, mais ni réduit ni retiré.`,
         `La forge d'essence échange une quantité fixe d'essence contre une carte en ` +
           `édition limitée tirée au hasard parmi les exemplaires qui n'appartiennent ` +
           `encore à personne. Les chances d'obtenir chaque rareté sont affichées avant la ` +

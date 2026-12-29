@@ -29,7 +29,13 @@ function getAdminClient() {
   );
 }
 
-// POST /api/auctions/[id]/bid — place a bid or buyout
+// POST /api/auctions/[id]/bid — dépose un budget maximum, ou achète immédiatement.
+//
+// `amount` est un PLAFOND (enchères à budget maximum) : il est séquestré en
+// entier, et le prix affiché ne monte que du nécessaire. La réponse dit si le
+// joueur mène (`leading`), à quel prix (`price`), et sous quelle issue
+// (`kind` : first | raised | leads | beaten | buyout). Règle complète :
+// supabase-migration-encheres-budget.sql et src/lib/auction/budget.ts.
 export async function POST(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
@@ -81,7 +87,12 @@ export async function POST(
 
   const result = data as Record<string, unknown>;
   if (result?.error) {
-    return NextResponse.json({ error: result.error }, { status: 400 });
+    // `code` (+ `minimum` / `maximum`) permet à l'écran de dire le refus dans
+    // la langue du joueur, avec le bon montant.
+    return NextResponse.json(
+      { error: result.error, code: result.code, minimum: result.minimum, maximum: result.maximum },
+      { status: 400 },
+    );
   }
 
   return NextResponse.json({ success: true, ...result });

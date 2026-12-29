@@ -3024,7 +3024,20 @@
     "ends_at": "Koniec: {date}",
     "status_active": "Aktywna",
     "page_title": "Dom Aukcyjny — Armies of Legends",
-    "detail_page_title": "Szczegóły aukcji — Armies of Legends"
+    "detail_page_title": "Szczegóły aukcji — Armies of Legends",
+    "budget_label": "Twój maksymalny budżet",
+    "budget_raise_label": "Zwiększ swój maksymalny budżet",
+    "raise_button": "Zwiększ",
+    "budget_help": "Podaj najwyższą kwotę, jaką jesteś gotów zapłacić. Zostaje ona zablokowana w całości, ale cena rośnie tylko tyle, ile trzeba, by utrzymać cię na prowadzeniu. Na koniec płacisz wyświetlaną cenę, a resztę otrzymasz z powrotem.",
+    "budget_yours": "Twój maksymalny budżet: {max}",
+    "budget_leading": "Prowadzisz w licytacji z ceną {price}.",
+    "budget_raised": "Budżet zwiększony do {max}. Cena się nie zmienia.",
+    "budget_beaten": "Budżet najlepszego licytującego wystarcza: utrzymuje prowadzenie przy {price}. Nic nie zostało pobrane z twojego konta.",
+    "budget_too_low": "Twój budżet musi wynosić co najmniej {minimum}.",
+    "budget_not_raised": "Już prowadzisz: budżet można tylko zwiększyć, do co najmniej {minimum}.",
+    "budget_reaches_buyout": "Twój budżet musi być niższy od ceny natychmiastowego zakupu (maksymalnie {maximum}). Aby zapłacić tę cenę, użyj natychmiastowego zakupu.",
+    "bid_kind_auto": "automatyczne przebicie",
+    "bid_kind_beaten": "budżet pokonany"
   },
   "auth": {
     "forgot_email_required": "Podaj swój adres e-mail, zanim poprosisz o zresetowanie hasła.",
@@ -4155,6 +4168,8 @@
     "al_title": "Wybór obozu",
     "al_text1": "Każda karta należy do jednego <hi>przymierza</hi>, które dzieli się z kolei na <hi>frakcje</hi>. Przymierze określa uniwersum oraz <hi>charakter</hi> — Dobry, Neutralny lub Zły; frakcja określa styl gry.",
     "al_text2": "Talia powstaje w oparciu o <hi>jedno przymierze</hi> i <hi>jedną frakcję</hi>, a do tego może zawierać do <hi>4 kart Najemników</hi>, którzy nie mają ani frakcji, ani przynależności i pasują wszędzie. To wybór frakcji jest więc prawdziwą decyzją: to on wyznacza twój plan gry.",
+    "al_text3": "Każda frakcja składa się wreszcie z <hi>dziesięciu klanów</hi>, wymienionych pod jej opisem. Klan należy do świata gry: nadaje nazwy i historię jednostkom oraz bohaterom i wyświetla się na szczegółowej karcie (wiersz „Przymierze · Frakcja · Klan”). <hi>Żadna reguła od niego nie zależy</hi> — ani budowanie talii, ani zdolności. Możesz jednak filtrować swoją kolekcję i kreator talii według klanu.",
+    "al_clans_label": "KLANY",
     "al_blurb_missing": "Styl gry do uzupełnienia.",
     "al_art_soon": "wkrótce",
     "al_art_soon_label": "Ilustracja wkrótce",
@@ -4195,9 +4210,7 @@
       "Les Princes des Abîmes": "Demoniczny dwór: furia, poświęcenie i groza, za wszelką cenę.",
       "La Forêt Maudite": "Skażeni: trucizna, klątwa i zasadzka.",
       "La Garde Damnée": "Upadła elita: pancerz, odporność i uroki — twarda i mściwa."
-    },
-    "al_text3": "Każda frakcja składa się wreszcie z <hi>dziesięciu klanów</hi>, wymienionych pod jej opisem. Klan należy do świata gry: nadaje nazwy i historię jednostkom oraz bohaterom i wyświetla się na szczegółowej karcie (wiersz „Przymierze · Frakcja · Klan”). <hi>Żadna reguła od niego nie zależy</hi> — ani budowanie talii, ani zdolności. Możesz jednak filtrować swoją kolekcję i kreator talii według klanu.",
-    "al_clans_label": "KLANY"
+    }
   },
   "deck": {
     "alignment_incompatible": "Charakter Dobry i Zły są niekompatybilne",

@@ -3024,7 +3024,20 @@
     "ends_at": "Ends: {date}",
     "status_active": "Active",
     "page_title": "Auction House — Armies of Legends",
-    "detail_page_title": "Auction Detail — Armies of Legends"
+    "detail_page_title": "Auction Detail — Armies of Legends",
+    "budget_label": "Your maximum budget",
+    "budget_raise_label": "Raise your maximum budget",
+    "raise_button": "Raise",
+    "budget_help": "Enter the highest amount you are willing to pay. It is fully held, but the price only rises as much as needed to keep you in the lead. At the end, you pay the displayed price and the rest is refunded.",
+    "budget_yours": "Your maximum budget: {max}",
+    "budget_leading": "You are leading the auction at {price}.",
+    "budget_raised": "Budget raised to {max}. The price does not change.",
+    "budget_beaten": "The top bidder's budget holds: they stay in the lead at {price}. You have not been charged.",
+    "budget_too_low": "Your budget must be at least {minimum}.",
+    "budget_not_raised": "You are already leading: your budget can only be raised, to at least {minimum}.",
+    "budget_reaches_buyout": "Your budget must stay below the buyout price ({maximum} at most). To pay that price, use buyout.",
+    "bid_kind_auto": "automatic outbid",
+    "bid_kind_beaten": "budget beaten"
   },
   "auth": {
     "forgot_email_required": "Enter your email before requesting a password reset.",
@@ -4155,6 +4168,8 @@
     "al_title": "Choosing Your Side",
     "al_text1": "Every card belongs to an <hi>Alliance</hi>, which is itself divided into <hi>Factions</hi>. The Alliance sets the universe and the <hi>alignment</hi> — Good, Neutral or Evil; the Faction sets the play style.",
     "al_text2": "A deck is built from <hi>a single Alliance</hi> and <hi>a single Faction</hi>, plus up to <hi>4 Mercenaries cards</hi>, which have no Faction and no allegiance and fit in anywhere. Choosing your Faction is therefore the real decision: it determines your game plan.",
+    "al_text3": "Finally, each faction is made up of <hi>ten clans</hi>, listed beneath its description. The clan belongs to the lore: it gives units and heroes their names and their history, and is shown on a card’s detail sheet (the \"Alliance · Faction · Clan\" line). <hi>No rule depends on it</hi>, neither deck building nor abilities. You can, however, filter your collection and the deck builder by clan.",
+    "al_clans_label": "CLANS",
     "al_blurb_missing": "Play style to be determined.",
     "al_art_soon": "coming soon",
     "al_art_soon_label": "Illustration coming soon",
@@ -4195,9 +4210,7 @@
       "Les Princes des Abîmes": "The demonic court: fury, sacrifice and terror, at any cost.",
       "La Forêt Maudite": "The corrupted: poison, curses and ambush.",
       "La Garde Damnée": "The fallen elite: armor, resilience and hexes — sturdy and vengeful."
-    },
-    "al_text3": "Finally, each faction is made up of <hi>ten clans</hi>, listed beneath its description. The clan belongs to the lore: it gives units and heroes their names and their history, and is shown on a card’s detail sheet (the \"Alliance · Faction · Clan\" line). <hi>No rule depends on it</hi>, neither deck building nor abilities. You can, however, filter your collection and the deck builder by clan.",
-    "al_clans_label": "CLANS"
+    }
   },
   "deck": {
     "alignment_incompatible": "Good and Evil alignments are incompatible",
