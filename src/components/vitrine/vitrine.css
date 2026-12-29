@@ -627,6 +627,10 @@
 .vt-hub {
   padding: calc(68px + clamp(18px, 3.4vh, 40px)) var(--vt-gutter) clamp(40px, 7vh, 80px);
 }
+/* Téléphone : l'en-tête tient sur DEUX rangées (commandes, puis soldes). */
+@media (max-width: 767px) {
+  .vt-hub { padding-top: calc(112px + clamp(18px, 3.4vh, 40px)); }
+}
 .vt-hub-tete {
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 28px;
   margin-bottom: clamp(16px, 2.6vh, 28px);

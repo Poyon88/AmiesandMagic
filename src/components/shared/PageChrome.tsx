@@ -45,7 +45,7 @@ export default async function PageChrome({
         backHref={backHref}
         backLabel={backLabel ?? t("home")}
       />
-      <main id="main-content" className="relative pt-24 md:pt-28">
+      <main id="main-content" className="relative pt-32 md:pt-28">
         {children}
       </main>
     </div>

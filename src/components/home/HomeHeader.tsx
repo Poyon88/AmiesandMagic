@@ -67,7 +67,11 @@ export default function HomeHeader({ username, goldBalance, goldDebt = 0, backHr
       <header
         // Application installée sur iPhone / iPad : décalage sous la barre d'état,
         // réglé dans globals.css (.am-entete).
-        className="fixed top-0 inset-x-0 z-[100] flex items-center justify-between px-4 md:px-8 am-entete py-3 md:py-4 transition-all duration-500"
+        // Téléphone : DEUX rangées. La première garde le retour et les commandes
+        // (cloche, langue, réglages, déconnexion) ; les soldes passent dessous.
+        // Sur une seule rangée, tout débordait de l'écran : le lien de retour se
+        // retrouvait écrasé sous le solde d'or, et les commandes hors de vue.
+        className="fixed top-0 inset-x-0 z-[100] flex flex-wrap items-center gap-x-2 md:gap-x-3 gap-y-2 px-4 md:px-8 am-entete py-3 md:py-4 transition-all duration-500"
         style={{
           background: scrolled
             ? "linear-gradient(180deg, rgba(15,13,26,0.92), rgba(8,7,15,0.86))"
@@ -92,7 +96,7 @@ export default function HomeHeader({ username, goldBalance, goldDebt = 0, backHr
           aria-hidden="true"
         />
 
-        <div className="flex items-center gap-3 md:gap-5 min-w-0">
+        <div className="flex items-center gap-3 md:gap-5 min-w-0 mr-auto">
           {backHref ? (
             <Link
               href={backHref}
@@ -131,7 +135,8 @@ export default function HomeHeader({ username, goldBalance, goldDebt = 0, backHr
           )}
         </div>
 
-        <div className="flex items-center gap-2 md:gap-3">
+        {/* Soldes. Sous md : seconde rangée, sur toute la largeur. */}
+        <div className="order-last md:order-none basis-full md:basis-auto flex items-center justify-between md:justify-end gap-2 md:gap-3">
           {/* À partir de xl seulement : sur un téléphone tenu à l'horizontale (plus
               large que md) le message passait sous le lien de retour. */}
           <span className="hidden xl:inline whitespace-nowrap text-sm text-am-ink-soft mr-1">
@@ -165,10 +170,15 @@ export default function HomeHeader({ username, goldBalance, goldDebt = 0, backHr
           <TicketBadge />
 
           <SubscriptionBadge />
+        </div>
 
+        {/* Commandes : toujours sur la première rangée, à droite. */}
+        <div className="flex items-center gap-2 md:gap-3">
           <NotificationBell />
 
-          <LanguageSelector />
+          {/* Téléphone : le code de la langue suffit, le nom ne tient pas. */}
+          <span className="md:hidden"><LanguageSelector compact /></span>
+          <span className="hidden md:block"><LanguageSelector /></span>
 
           <button
             type="button"
