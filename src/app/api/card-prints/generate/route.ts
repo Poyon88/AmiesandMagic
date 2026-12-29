@@ -3,8 +3,15 @@ import { LIMITED_PRINT_COUNTS } from '@/lib/card-engine/constants';
 import { requireAdmin } from '@/lib/admin/requireAdmin';
 
 // POST /api/card-prints/generate
-// Body: { cardId: number } — generate prints for one card
-// Body: { batch: true }    — generate prints for all eligible cards missing prints
+// Body: { cardId: number } — exemplaires manquants d'une carte
+// Body: { batch: true }    — exemplaires manquants de toutes les cartes éligibles
+//
+// ⚠️ N'AJOUTE QUE CE QUI MANQUE. La version précédente supprimait tous les
+// exemplaires avant de les recréer, donc aussi ceux que des joueurs possédaient
+// (enchères, forge d'essence) — et le mode « batch » le faisait pour tout le
+// catalogue. La fonction SQL `generate_missing_card_prints` insère les numéros
+// absents et ne touche à aucun exemplaire existant
+// (supabase-migration-exemplaires-manquants.sql).
 export async function POST(request: Request) {
   const auth = await requireAdmin();
   if (auth.error) return auth.error;
@@ -13,43 +20,27 @@ export async function POST(request: Request) {
 
   try {
     const body = await request.json();
+    const ajouter = async (cardId: number | null) => {
+      const { data, error } = await supabaseAdmin.rpc('generate_missing_card_prints', {
+        p_counts: LIMITED_PRINT_COUNTS,
+        p_card_id: cardId,
+      });
+      if (error) throw new Error(error.message);
+      const ligne = (Array.isArray(data) ? data[0] : data) as { cartes: number; exemplaires: number } | null;
+      return { cartes: ligne?.cartes ?? 0, exemplaires: ligne?.exemplaires ?? 0 };
+    };
 
     if (body.batch) {
-      // Batch mode: find all eligible cards without prints
-      const { data: cards, error: cardsErr } = await supabaseAdmin
-        .from('cards')
-        .select('id, rarity, set_id, card_year')
-        .is('set_id', null)
-        .not('card_year', 'is', null)
-        .not('rarity', 'is', null);
-      if (cardsErr) throw new Error(cardsErr.message);
-
-      const eligible = (cards || []).filter(c => LIMITED_PRINT_COUNTS[c.rarity!]);
-
-      if (eligible.length === 0) {
-        return NextResponse.json({ success: true, generated: 0, message: 'Aucune carte éligible sans exemplaires' });
-      }
-
-      // Delete existing prints for all eligible cards, then regenerate
-      const eligibleIds = eligible.map(c => c.id);
-      await supabaseAdmin.from('card_prints').delete().in('card_id', eligibleIds);
-
-      const allPrints = eligible.flatMap(c => {
-        const printCount = LIMITED_PRINT_COUNTS[c.rarity!];
-        return Array.from({ length: printCount }, (_, i) => ({
-          card_id: c.id,
-          print_number: i + 1,
-          max_prints: printCount,
-        }));
+      const { cartes, exemplaires } = await ajouter(null);
+      return NextResponse.json({
+        success: true,
+        generated: cartes,
+        message: exemplaires === 0
+          ? 'Aucun exemplaire manquant : rien à créer'
+          : `${exemplaires} exemplaire(s) créé(s) pour ${cartes} carte(s) — aucun exemplaire existant modifié`,
       });
 
-      const { error: insertErr } = await supabaseAdmin.from('card_prints').insert(allPrints);
-      if (insertErr) throw new Error(insertErr.message);
-
-      return NextResponse.json({ success: true, generated: eligible.length, message: `Exemplaires régénérés pour ${eligible.length} carte(s)` });
-
     } else if (body.cardId) {
-      // Single card mode
       const { data: card, error: cardErr } = await supabaseAdmin
         .from('cards')
         .select('id, rarity, set_id, card_year')
@@ -68,18 +59,15 @@ export async function POST(request: Request) {
         return NextResponse.json({ error: `Rareté "${card.rarity}" non éligible aux exemplaires limités` }, { status: 400 });
       }
 
-      // Delete existing prints (to allow regeneration)
-      await supabaseAdmin.from('card_prints').delete().eq('card_id', card.id);
-
-      const prints = Array.from({ length: printCount }, (_, i) => ({
-        card_id: card.id,
-        print_number: i + 1,
-        max_prints: printCount,
-      }));
-      const { error: insertErr } = await supabaseAdmin.from('card_prints').insert(prints);
-      if (insertErr) throw new Error(insertErr.message);
-
-      return NextResponse.json({ success: true, printCount, message: `${printCount} exemplaire(s) généré(s)` });
+      const { exemplaires } = await ajouter(card.id);
+      const { count } = await supabaseAdmin.from('card_prints').select('id', { count: 'exact', head: true }).eq('card_id', card.id);
+      return NextResponse.json({
+        success: true,
+        printCount,
+        message: exemplaires === 0
+          ? `Rien à créer : la carte a déjà ses exemplaires (${count ?? '?'} sur ${printCount})`
+          : `${exemplaires} exemplaire(s) créé(s) — ${count ?? '?'} sur ${printCount} au total, aucun existant modifié`,
+      });
 
     } else {
       return NextResponse.json({ error: 'cardId ou batch requis' }, { status: 400 });

@@ -1976,7 +1976,7 @@ export default function CardEditor() {
                   disabled={generatingPrints}
                   style={{ ...S.btn("#2e7d32"), fontSize: 9, padding: "4px 12px", opacity: generatingPrints ? 0.5 : 1 }}
                 >
-                  {generatingPrints ? "..." : "Générer / Régénérer exemplaires"}
+                  {generatingPrints ? "..." : "Générer les exemplaires manquants"}
                 </button>
                 {printsResult && (
                   <span style={{ fontSize: 9, color: printsResult.ok ? "#2e7d32" : "#c62828", fontFamily: "'Cinzel',serif" }}>{printsResult.msg}</span>
