@@ -1091,7 +1091,8 @@
         "appel_any": "wprowadza do gry pierwszą jednostkę z waszej talii",
         "appel_item_any": "wprowadza do gry pierwszy przedmiot z waszej talii",
         "dechainement_any": "zagrywa {x} losowych akcji",
-        "dechainement_one_any": "zagrywa jedną losową akcję"
+        "dechainement_one_any": "zagrywa jedną losową akcję",
+        "divination": "spójrz na 3 wierzchnie karty swojej talii: jedną zostaw na wierzchu, pozostałe połóż na spodzie"
       },
       "siphon": {
         "heal": "i leczy twojego bohatera o {x} PZ",
@@ -3722,7 +3723,8 @@
     "retard_spell_title": "Opóźnienie: efekt wyzwala się na początku X-tej następnej tury zagrywającego, cel wybierany w tym momencie",
     "label_retard": "Opóźnienie",
     "trigger_on_end_of_turn_in_graveyard": "Na koniec tury, dopóki jest na cmentarzu",
-    "content_enterrement": "Pochówek (talia → cmentarz, z filtrem)"
+    "content_enterrement": "Pochówek (talia → cmentarz, z filtrem)",
+    "content_divination": "Wróżba (3 z wierzchu, 1 zachowana)"
   },
   "game": {
     "hero_power_grant": "Nadaje {kw} stworzeniu",

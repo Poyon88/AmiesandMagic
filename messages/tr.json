@@ -1091,7 +1091,8 @@
         "appel_any": "destenizdeki ilk birimi oyuna sokar",
         "appel_item_any": "destenizdeki ilk eşyayı oyuna sokar",
         "dechainement_any": "rastgele {x} aksiyon oynar",
-        "dechainement_one_any": "rastgele bir aksiyon oynar"
+        "dechainement_one_any": "rastgele bir aksiyon oynar",
+        "divination": "destenizin en üstteki 3 kartına bakın: birini üstte tutun, diğerlerini en alta koyun"
       },
       "siphon": {
         "heal": "ve kahramanınızı {x} CP iyileştirir",
@@ -3722,7 +3723,8 @@
     "retard_spell_title": "Gecikme: etki, oynayanın X. sonraki turunun başında tetiklenir; hedef o anda seçilir",
     "label_retard": "Gecikme",
     "trigger_on_end_of_turn_in_graveyard": "Turun sonunda, mezarlıkta olduğu sürece",
-    "content_enterrement": "Gömme (deste → mezarlık, filtrelenebilir)"
+    "content_enterrement": "Gömme (deste → mezarlık, filtrelenebilir)",
+    "content_divination": "Kehanet (üstteki 3 kart, 1 tanesi saklanır)"
   },
   "game": {
     "hero_power_grant": "Bir yaratığa {kw} verir",

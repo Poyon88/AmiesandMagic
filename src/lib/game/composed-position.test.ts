@@ -50,10 +50,10 @@ describe("orderCapabilitiesByAuthor", () => {
   });
   it("`order` CSS : composé positionné en p AVANT le mot-clé p, tout sous POWER_ORDER_LAST", () => {
     const card = { keywords: ["divination", "inspiration"] as unknown as Keyword[] };
-    expect(composedDisplayOrder(compose("c", 1))).toBeLessThan(keywordDisplayOrder(card, "inspiration"));
-    expect(composedDisplayOrder(compose("c", 1))).toBeGreaterThan(keywordDisplayOrder(card, "divination"));
-    expect(composedDisplayOrder(compose("c", undefined))).toBeGreaterThan(keywordDisplayOrder(card, "inspiration"));
-    expect(composedDisplayOrder(compose("c", undefined))).toBeLessThan(POWER_ORDER_LAST);
+    expect(composedDisplayOrder(compose("c", 1), 2)).toBeLessThan(keywordDisplayOrder(card, "inspiration"));
+    expect(composedDisplayOrder(compose("c", 1), 2)).toBeGreaterThan(keywordDisplayOrder(card, "divination"));
+    expect(composedDisplayOrder(compose("c", undefined), 2)).toBeGreaterThan(keywordDisplayOrder(card, "inspiration"));
+    expect(composedDisplayOrder(compose("c", undefined), 2)).toBeLessThan(POWER_ORDER_LAST);
     expect(spellKeywordDisplayOrder(0)).toBeLessThan(spellKeywordDisplayOrder(1));
   });
 });
@@ -145,5 +145,80 @@ describe("éditeurs — liste unifiée et déplacement", () => {
   it("en bout de liste : inchangé", () => {
     const r = movePowerUnified(kws, visible, [compose("c", undefined)], { kind: "composed", uid: "c" }, 1);
     expect(r.composed[0].position).toBeUndefined();
+  });
+});
+
+// UNE POSITION QUI NE DÉSIGNE AUCUN MOT-CLÉ = EN QUEUE.
+//
+// Vu sur « Temple en Marche » (id 2390, 2026-12-29) : une action SANS mot-clé,
+// deux effets composés — l'Invocation créée d'abord, sans position, puis des
+// dégâts ajoutés ensuite, en position 0 (l'éditeur unifié donne à un nouvel
+// effet la position « nombre de mots-clés », soit 0). Le « 0 » passait devant
+// l'effet sans position : la carte affichait et jouait les dégâts AVANT
+// l'Invocation, quel que soit l'ordre de création.
+describe("position fantôme : aucun mot-clé à devancer", () => {
+  const sansMotCle = () => mkCard({ card_type: "spell", attack: null, health: null, keywords: [] as never, spell_keywords: null, capabilities: null });
+
+  it("tri : les deux composés gardent leur ordre de création", () => {
+    const caps = [compose("cx_0", undefined, "spell_resolution"), compose("cx_1", 0, "spell_resolution")];
+    expect(ids(orderCapabilitiesByAuthor(sansMotCle(), caps))).toEqual(["cx_0", "cx_1"]);
+  });
+
+  it("affichage : même `order` pour les deux, donc ordre de création à l'écran", () => {
+    expect(composedDisplayOrder(compose("cx_1", 0), 0)).toBe(composedDisplayOrder(compose("cx_0", undefined), 0));
+  });
+
+  it("éditeur : la liste unifiée montre le même ordre", () => {
+    const liste = unifiedPowerList([], [], [compose("cx_0", undefined), compose("cx_1", 0)]);
+    expect(liste.map((p) => p.kind === "composed" ? p.uid : p.id)).toEqual(["cx_0", "cx_1"]);
+  });
+
+  it("éditeur : ▲ sur le second l'échange bien avec le premier", () => {
+    const r = movePowerUnified([], [], [compose("cx_0", undefined), compose("cx_1", 0)], { kind: "composed", uid: "cx_1" }, -1);
+    const liste = unifiedPowerList(r.keywords, [], r.composed);
+    expect(liste.map((p) => p.kind === "composed" ? p.uid : p.id)).toEqual(["cx_1", "cx_0"]);
+  });
+
+  it("un mot-clé EXISTANT reste devancé : la position garde tout son sens", () => {
+    const card = mkCard({ keywords: ["divination"] as never, capabilities: null });
+    const caps = [compose("cx_0", undefined), ...getCapabilities(card), compose("cx_1", 0)];
+    expect(ids(orderCapabilitiesByAuthor(card, caps))).toEqual(["cx_1", "divination", "cx_0"]);
+  });
+
+  it("action : un DON compte comme créneau, le composé en 0 passe devant lui", () => {
+    // Garde du correctif du 2026-09-19 (« Nuit de la Chasse féerique »).
+    const card = mkCard({ card_type: "spell", attack: null, health: null, keywords: ["raid"] as never, spell_keywords: null, capabilities: null });
+    const caps = [compose("cx_0", undefined, "spell_resolution"), compose("cx_1", 0, "spell_resolution")];
+    expect(ids(orderCapabilitiesByAuthor(card, caps).filter((c) => c.composed))).toEqual(["cx_1", "cx_0"]);
+  });
+
+  it("éditeur : descendre un composé sous le dernier mot-clé le pose juste après lui", () => {
+    const kws = ["divination"];
+    const r = movePowerUnified(kws, kws, [compose("q", undefined), compose("c", 0)], { kind: "composed", uid: "c" }, 1);
+    const liste = unifiedPowerList(r.keywords, kws, r.composed);
+    expect(liste.map((p) => p.kind === "composed" ? p.uid : p.id)).toEqual(["divination", "c", "q"]);
+  });
+
+  it("moteur : le premier effet créé se résout le premier", () => {
+    // Renfort +1/+1 créé d'abord, puis 1 dégât à tous les alliés (position 0).
+    // Dans l'ordre de création l'allié 1/1 survit à 2/1 ; à l'envers il meurt.
+    const tousLesAllies = { entity: "unit", count: "all", side: "ally", location: "board", designation: "automatic" };
+    const s = mkState();
+    const allie = mkInstance(mkCard({ name: "Garde", attack: 1, health: 1 }));
+    s.players[0].board.push(allie);
+    const sort = mkInstance(mkCard({
+      name: "Temple", card_type: "spell", attack: null, health: null, mana_cost: 0, keywords: [] as never, spell_keywords: null,
+      capabilities: [
+        { uid: "cx_0", trigger: "spell_resolution", effectKind: "immediate", abilityId: "_composed",
+          composed: { content: "buff", magnitude: { x: 1, y: 1 }, target: tousLesAllies } },
+        { uid: "cx_1", trigger: "spell_resolution", effectKind: "immediate", abilityId: "_composed", position: 0,
+          composed: { content: "deal_damage", magnitude: { x: 1 }, target: tousLesAllies } },
+      ] as never,
+    }));
+    s.players[0].hand.push(sort);
+    const st = applyAction(s, { type: "play_card", cardInstanceId: sort.instanceId });
+    const garde = st.players[0].board.find((c) => c.card.name === "Garde");
+    expect(garde, "l'allié est mort : les dégâts sont partis avant le renfort").toBeDefined();
+    expect(garde!.currentHealth).toBe(1);
   });
 });

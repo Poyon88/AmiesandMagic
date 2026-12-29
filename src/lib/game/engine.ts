@@ -2632,6 +2632,35 @@ function resolveComposedEffect(
     case "foi": addFoi(owner, x); return;
     case "conquete": addConquete(owner, x); return;
     case "exploration": addExploration(owner, x); return;
+    // DIVINATION composée : 3 cartes du dessus, une gardée dessus, les autres
+    // dessous. Le contrôleur CHOISIT dans les mêmes contextes qu'une Sélection
+    // composée (unité source, action, emblème — hors rejeu `noSuspend`) : la
+    // fenêtre est posée dans le puits et s'ouvre à la fin de l'action, ou met
+    // la file de début / fin de tour en pause. Ailleurs, tirage au sort.
+    //
+    // C'est ce qui rend Divination utilisable en EMBLÈME : le mot-clé du
+    // registre, lui, ne sait se déclencher qu'à l'entrée en jeu ou au hasard.
+    case "divination": {
+      const interactive = (!!source || opts?.trigger === "spell_resolution" || opts?.emblemIndex != null)
+        && !opts?.noSuspend;
+      for (let i = 0; i < nombreDOccurrences(composed); i++) {
+        if (owner.deck.length === 0) return;
+        if (!interactive) { resolveDivination(owner, undefined); continue; }
+        // Pas de `capUid` sur ce trigger (cf. Sélection plus bas) : la branche
+        // capUid d'applyOnePendingTrigger rappellerait cet effet en boucle.
+        const idBase = opts?.emblemIndex != null
+          ? `emblem_${opts.emblemIndex}#divination`
+          : `${source?.instanceId ?? `spell_${opts?.sourceCard?.id ?? "x"}`}#${opts?.capUid ?? "divination"}#deck`;
+        pendingTriggerSink.push({
+          id: i === 0 ? idBase : `${idBase}#occ${i}`,
+          controllerId: owner.id,
+          sourceInstanceId: source?.instanceId ?? null,
+          deckPick: "divination",
+          x: 3,
+        });
+      }
+      return;
+    }
     // APPEL SUPRÊME composé : la carte la plus chère du deck qui satisfait le
     // filtre de pool et le plafond X (0 = sans plafond) rejoint la main.
     case "appel_supreme": {
@@ -5762,6 +5791,18 @@ function advanceTurnPhase(newState: GameState, phase: TurnPhase): GameState {
           sourceInstanceId: creature.instanceId,
           deckPick: "traque_du_destin",
           x: inst.x ?? getTraqueDuDestinX(creature.card),
+        });
+        return pauseTurnPhase(newState, phase); // PAUSE
+      }
+      // Divination : même fenêtre, même raison. Sans elle la carte gardée sur
+      // le dessus était tirée au sort, ce qui vide la capacité de son sens.
+      if (inst.id === "divination" && actif.deck.length > 0) {
+        (newState.pendingTriggers ??= []).push({
+          id: `${creature.instanceId}#divination`,
+          controllerId: actif.id,
+          sourceInstanceId: creature.instanceId,
+          deckPick: "divination",
+          x: 3,
         });
         return pauseTurnPhase(newState, phase); // PAUSE
       }
@@ -14122,7 +14163,10 @@ function applyOnePendingTrigger(
   } else if (trigger.deckPick) {
     // Variante « Traque du destin » de fin/début de tour : la carte désignée
     // parmi les X du dessus va en main. Index absent ⇒ tirage au hasard.
-    if (controller) resolveTraqueDuDestin(controller, trigger.x ?? 1, choice.deckChoiceIndex);
+    // Variante « Divination » (curée en début/fin de tour, ou composée) : la
+    // carte désignée reste dessus, les autres passent dessous. Même repli.
+    if (controller && trigger.deckPick === "divination") resolveDivination(controller, choice.deckChoiceIndex);
+    else if (controller) resolveTraqueDuDestin(controller, trigger.x ?? 1, choice.deckChoiceIndex);
   } else if (trigger.selectionType) {
     // Variante « Sélection en fin de tour » : la carte choisie va en main.
     if (controller && choice.selectionCardId != null && controller.hand.length < MAX_HAND_SIZE) {

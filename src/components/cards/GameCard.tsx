@@ -59,7 +59,7 @@ import KeywordIcon from "@/components/shared/KeywordIcon";
 import { titleFontScale } from "@/lib/game/card-title";
 import { useKeywordIconStore } from "@/lib/store/keywordIconStore";
 import { alternativeSuivieDunSlash, composedCapsOf, composedIcon, composedTriggerMode, composedValueText } from "@/lib/game/composed-display";
-import { composedDisplayOrder, grantedKeywordDisplayOrder, keywordDisplayOrder, spellKeywordDisplayOrder } from "@/lib/game/composed-position";
+import { authorSlotCount, composedDisplayOrder, grantedKeywordDisplayOrder, keywordDisplayOrder, spellKeywordDisplayOrder } from "@/lib/game/composed-position";
 
 import ComposedMarker from "@/components/cards/ComposedMarker";
 import AllAlliesMarker from "@/components/cards/AllAlliesMarker";
@@ -573,7 +573,7 @@ export default function GameCard({
             const val = composedValueText(cap);
             const tint = keywordModeColor(composedTriggerMode(cap)) ?? accentColor;
             return (
-              <div key={`cx-${i}`} title={vocab.composedDesc(cap, effectiveTokens)} style={{ order: composedDisplayOrder(cap), minWidth: 40 * icoS, height: 40 * icoS, padding: val ? `0 ${4 * s}px` : 0, display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 2 * s }}>
+              <div key={`cx-${i}`} title={vocab.composedDesc(cap, effectiveTokens)} style={{ order: composedDisplayOrder(cap, authorSlotCount(card)), minWidth: 40 * icoS, height: 40 * icoS, padding: val ? `0 ${4 * s}px` : 0, display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 2 * s }}>
                 <span style={{ position: "relative", display: "inline-flex", lineHeight: 0 }}>
                   <span style={{ display: "inline-flex", lineHeight: 0 }}>
                   {/* Boîte image alignée sur celle des mots-clés normaux
@@ -770,7 +770,7 @@ export default function GameCard({
               const cmode = composedTriggerMode(cap);
               const nm = vocab.composedName(cap);
               return (
-                <div key={`cxd-${i}`} style={{ order: composedDisplayOrder(cap), display: "flex", alignItems: "flex-start", gap: 7 * s }}>
+                <div key={`cxd-${i}`} style={{ order: composedDisplayOrder(cap, authorSlotCount(card)), display: "flex", alignItems: "flex-start", gap: 7 * s }}>
                   <span style={{ position: "relative", flexShrink: 0, display: "inline-flex", lineHeight: 0 }}><span style={{ display: "inline-flex", lineHeight: 0 }}><KeywordIcon symbol={ic.symbol} size={18 * s} keyword={ic.keyword} mode={cmode} singulier={cap.singulier} /></span><ComposedMarker cap={cap} mode={cmode} size={9 * s} /></span>
                   <div>
                     {nm && <div style={{ fontSize: 14 * so, color: keywordModeColor(cmode) ?? "#fff", fontWeight: 700 }}>{nm}{(() => { const d = vocab.composedBadge(cap); return d ? <span style={{ color: d.color }}> ({d.label})</span> : null; })()}</div>}

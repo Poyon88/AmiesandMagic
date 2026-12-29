@@ -19,7 +19,7 @@ import KeywordIcon from "@/components/shared/KeywordIcon";
 import MaledictionMarker from "./MaledictionMarker";
 import { useKeywordIconStore } from "@/lib/store/keywordIconStore";
 import { alternativeSuivieDunSlash, composedCapsOf, composedIcon, composedTriggerMode, composedValueText } from "@/lib/game/composed-display";
-import { composedDisplayOrder, grantedKeywordDisplayOrder, keywordDisplayOrder, spellKeywordDisplayOrder } from "@/lib/game/composed-position";
+import { authorSlotCount, composedDisplayOrder, grantedKeywordDisplayOrder, keywordDisplayOrder, spellKeywordDisplayOrder } from "@/lib/game/composed-position";
 import ComposedMarker from "@/components/cards/ComposedMarker";
 import AllAlliesMarker from "@/components/cards/AllAlliesMarker";
 import { CostShield, EquipToken, StatShields, cardAriaLabel, statShieldsReserve, toneFor } from "@/components/card/CardCounters";
@@ -1045,7 +1045,7 @@ function HandCard({
               const tint = keywordModeColor(composedTriggerMode(cap)) ?? accentColor;
               const hasImg = !!iconOverrides[ic.keyword];
               return (
-                <div key={`cx-${i}`} title={vocab.composedDesc(cap, tokenTemplates)} style={{ order: composedDisplayOrder(cap),
+                <div key={`cx-${i}`} title={vocab.composedDesc(cap, tokenTemplates)} style={{ order: composedDisplayOrder(cap, authorSlotCount(card)),
                   minWidth: 32, height: 32, padding: val ? "0 2px" : 0,
                   display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 1, overflow: "visible",
                 }}>

@@ -1091,7 +1091,8 @@
         "appel_any": "덱의 첫 번째 유닛을 필드에 내보냅니다",
         "appel_item_any": "덱의 첫 번째 아이템을 필드에 내보냅니다",
         "dechainement_any": "무작위 액션 {x}개를 사용합니다",
-        "dechainement_one_any": "무작위 액션 1개를 사용합니다"
+        "dechainement_one_any": "무작위 액션 1개를 사용합니다",
+        "divination": "덱 맨 위 카드 3장을 확인하고, 그중 1장은 맨 위에 두고 나머지는 맨 아래에 놓습니다"
       },
       "siphon": {
         "heal": "그리고 내 영웅의 체력을 {x} 회복합니다",
@@ -3722,7 +3723,8 @@
     "retard_spell_title": "지연: 시전자의 이후 X번째 턴 시작 시 효과가 발동하며, 대상은 그때 선택됩니다",
     "label_retard": "지연",
     "trigger_on_end_of_turn_in_graveyard": "턴 종료 시, 묘지에 있는 동안",
-    "content_enterrement": "매장 (덱 → 묘지, 필터 가능)"
+    "content_enterrement": "매장 (덱 → 묘지, 필터 가능)",
+    "content_divination": "예지 (맨 위 3장, 1장 유지)"
   },
   "game": {
     "hero_power_grant": "크리처 하나에게 {kw} 부여",

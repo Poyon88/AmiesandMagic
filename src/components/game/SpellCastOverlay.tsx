@@ -29,7 +29,7 @@ import TokenNames from "@/components/cards/TokenNames";
 import { tokenCardsForKeyword, tokenCardsForComposed } from "@/lib/game/token-preview";
 import ComposedMarker from "@/components/cards/ComposedMarker";
 import { composedCapsOf, composedIcon, composedTriggerMode } from "@/lib/game/composed-display";
-import { composedDisplayOrder, grantedKeywordDisplayOrder, keywordDisplayOrder, spellKeywordDisplayOrder } from "@/lib/game/composed-position";
+import { authorSlotCount, composedDisplayOrder, grantedKeywordDisplayOrder, keywordDisplayOrder, spellKeywordDisplayOrder } from "@/lib/game/composed-position";
 import { designatedCardIds } from "@/lib/game/tuteur";
 
 interface SpellCastOverlayProps {
@@ -451,7 +451,7 @@ export default function SpellCastOverlay({ event, onComplete }: SpellCastOverlay
                       const nm = vocab.composedName(cap);
                       const badge = vocab.composedBadge(cap);
                       return (
-                        <div key={`cx_${i}`} style={{ order: composedDisplayOrder(cap), display: "flex", alignItems: "flex-start", gap: 6 }}>
+                        <div key={`cx_${i}`} style={{ order: composedDisplayOrder(cap, authorSlotCount(card)), display: "flex", alignItems: "flex-start", gap: 6 }}>
                           <span style={{ position: "relative", flexShrink: 0, display: "inline-flex", lineHeight: 0 }}>
                             <KeywordIcon symbol={ic.symbol} size={16} keyword={ic.keyword} mode={cmode} singulier={cap.singulier} />
                             <ComposedMarker cap={cap} mode={cmode} size={8} />

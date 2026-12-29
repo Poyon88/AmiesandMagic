@@ -1091,7 +1091,8 @@
         "appel_any": "met en jeu la 1re unité de votre deck",
         "appel_item_any": "met en jeu le 1er objet de votre deck",
         "dechainement_any": "joue {x} actions aléatoires",
-        "dechainement_one_any": "joue une action aléatoire"
+        "dechainement_one_any": "joue une action aléatoire",
+        "divination": "regardez les 3 premières cartes de votre deck : gardez-en une dessus, placez les autres dessous"
       },
       "siphon": {
         "heal": "et soigne votre héros de {x} PV",
@@ -3722,7 +3723,8 @@
     "retard_spell_title": "Retard : l'effet se déclenche au début du X-ième tour suivant du lanceur, cible choisie à ce moment-là",
     "label_retard": "Retard",
     "trigger_on_end_of_turn_in_graveyard": "À la fin du tour, tant qu'elle est au cimetière",
-    "content_enterrement": "Enterrement (deck → cimetière, filtrable)"
+    "content_enterrement": "Enterrement (deck → cimetière, filtrable)",
+    "content_divination": "Divination (3 du dessus, 1 gardée)"
   },
   "game": {
     "hero_power_grant": "Confère {kw} à une créature",

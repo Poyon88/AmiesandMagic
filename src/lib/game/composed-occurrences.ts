@@ -19,6 +19,7 @@ import type { ComposedEffect } from "./types";
 export const OCCURRENCE_CONTENTS: ReadonlySet<string> = new Set([
   "appel", "appel_supreme", "invocation", "tuteur",
   "selection", "selection_magique", "renfort_royal", "faveur", "tresor", "forge",
+  "divination",
 ]);
 
 /** Plafond dur des répétitions. Les garde-fous naturels (plateau plein, main

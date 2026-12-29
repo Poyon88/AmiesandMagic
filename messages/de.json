@@ -1091,7 +1091,8 @@
         "appel_any": "bringt die erste Einheit deines Decks ins Spiel",
         "appel_item_any": "bringt den ersten Gegenstand deines Decks ins Spiel",
         "dechainement_any": "spielt {x} zufällige Aktionen",
-        "dechainement_one_any": "spielt eine zufällige Aktion"
+        "dechainement_one_any": "spielt eine zufällige Aktion",
+        "divination": "seht euch die obersten 3 Karten eures Decks an: Legt eine davon oben auf euer Deck und die anderen unter das Deck"
       },
       "siphon": {
         "heal": "und heilt Euren Helden um {x} LP",
@@ -3722,7 +3723,8 @@
     "retard_spell_title": "Verzögerung: Der Effekt wird zu Beginn des X-ten folgenden Zuges des Wirkenden ausgelöst, das Ziel wird erst dann gewählt",
     "label_retard": "Verzögerung",
     "trigger_on_end_of_turn_in_graveyard": "Am Zugende, solange sie im Friedhof ist",
-    "content_enterrement": "Begräbnis (Deck → Friedhof, filterbar)"
+    "content_enterrement": "Begräbnis (Deck → Friedhof, filterbar)",
+    "content_divination": "Weissagung (oberste 3, 1 behalten)"
   },
   "game": {
     "hero_power_grant": "Verleiht einer Kreatur {kw}",

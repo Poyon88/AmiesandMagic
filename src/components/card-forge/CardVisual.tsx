@@ -310,6 +310,11 @@ export default function CardVisual({ card, loading, compact = false, imageUrl, o
   const W = compact ? 180 : 300;
   const H = compact ? 252 : 420;
   const s = compact ? 0.6 : 1;
+  // Créneaux de la liste d'auteur (cf. authorSlotCount) : une position de
+  // composé qui n'en désigne aucun le laisse en queue, dans l'ordre de création.
+  const creneauxDAuteur = !card ? 0
+    : (card.type === "Unité" || card.type === "Objet") ? (card.keywords?.length ?? 0)
+    : (card.spellKeywords?.length ?? 0) + (card.keywords?.length ?? 0);
 
   if (!card && !loading) return (
     <div style={{
@@ -548,7 +553,7 @@ export default function CardVisual({ card, loading, compact = false, imageUrl, o
               const cmode = composedTriggerMode(cap);
               const val = composedValueText(cap);
               return (
-                <div key={`cx_${i}`} title={describeComposedCap(cap, tokens)} style={{ order: composedDisplayOrder(cap),
+                <div key={`cx_${i}`} title={describeComposedCap(cap, tokens)} style={{ order: composedDisplayOrder(cap, creneauxDAuteur),
                   minWidth: 19 * s, height: 19 * s, padding: val ? `0 ${4 * s}px` : 0,
                   display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 2 * s,
                   fontSize: 13 * s, cursor: "default",
@@ -743,7 +748,7 @@ export default function CardVisual({ card, loading, compact = false, imageUrl, o
               const cmode = composedTriggerMode(cap);
               const nm = composedKeywordName(cap);
               return (
-                <div key={`cxd_${i}`} style={{ order: composedDisplayOrder(cap), display: "flex", alignItems: "flex-start", gap: 7 * s }}>
+                <div key={`cxd_${i}`} style={{ order: composedDisplayOrder(cap, creneauxDAuteur), display: "flex", alignItems: "flex-start", gap: 7 * s }}>
                   <span style={{ position: "relative", flexShrink: 0, display: "inline-flex" }}><span style={{ display: "inline-flex", lineHeight: 0 }}><KeywordIcon symbol={ic.symbol} size={18 * s} keyword={ic.keyword} mode={cmode} singulier={cap.singulier} /></span><ComposedMarker cap={cap} mode={cmode} size={9 * s} /></span>
                   <div>
                     {nm && <div style={{ fontSize: 14 * s, color: keywordModeColor(cmode) ?? "#fff", fontWeight: 700 }}>{nm}</div>}

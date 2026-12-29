@@ -1091,7 +1091,8 @@
         "appel_any": "puts the top unit from your deck into play",
         "appel_item_any": "puts the top item from your deck into play",
         "dechainement_any": "plays {x} random actions",
-        "dechainement_one_any": "plays a random action"
+        "dechainement_one_any": "plays a random action",
+        "divination": "look at the top 3 cards of your deck: keep one on top, put the others on the bottom"
       },
       "siphon": {
         "heal": "and heals your hero for {x} HP",
@@ -3722,7 +3723,8 @@
     "retard_spell_title": "Delay: the effect triggers at the start of the caster's Xth following turn, with the target chosen at that time",
     "label_retard": "Delay",
     "trigger_on_end_of_turn_in_graveyard": "At end of turn, while in the graveyard",
-    "content_enterrement": "Burial (deck → graveyard, filterable)"
+    "content_enterrement": "Burial (deck → graveyard, filterable)",
+    "content_divination": "Divination (top 3, keep 1)"
   },
   "game": {
     "hero_power_grant": "Grants {kw} to a creature",

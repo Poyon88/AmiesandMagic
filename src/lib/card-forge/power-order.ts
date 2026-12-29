@@ -50,7 +50,7 @@ export function movePowerInKeywords(
 // (créatures et sorts) et forge. Pures, testées, sans état React.
 
 import type { Capability } from "@/lib/game/types";
-import { orderKey } from "@/lib/game/composed-position";
+import { effectiveComposedRank, orderKey } from "@/lib/game/composed-position";
 
 export type UnifiedPower =
   | { kind: "keyword"; id: string }
@@ -70,7 +70,9 @@ export function unifiedPowerList(
     items.push({ p: { kind: "keyword", id }, k: orderKey(r === -1 ? Number.POSITIVE_INFINITY : r, false), i });
   });
   composed.forEach((cap, i) => {
-    items.push({ p: { kind: "composed", uid: cap.uid, cap }, k: orderKey(cap.position ?? Number.POSITIVE_INFINITY, true), i: visible.length + i });
+    // Position qui ne désigne aucun mot-clé ⇒ en queue, départagée par l'ordre
+    // du tableau (cf. effectiveComposedRank) : la liste montre l'ordre RÉEL.
+    items.push({ p: { kind: "composed", uid: cap.uid, cap }, k: orderKey(effectiveComposedRank(cap.position, keywords.length), true), i: visible.length + i });
   });
   return items
     .sort((a, b) => (a.k === b.k ? a.i - b.i : a.k < b.k ? -1 : 1))
@@ -129,8 +131,16 @@ export function movePowerUnified(
   const idxK = keywords.indexOf(kwId);
   if (idxK === -1) return inchange;
   const position = composeMonte ? idxK : idxK + 1;
-  return {
-    keywords: [...keywords],
-    composed: composed.map((c) => (c.uid === composeUid ? { ...c, position } : c)),
-  };
+  const deplaces = composed.map((c) => (c.uid === composeUid ? { ...c, position } : c));
+  // Passé derrière le DERNIER mot-clé, le composé rejoint la queue, où seul
+  // l'ordre du tableau départage : on le range en TÊTE des composés en queue,
+  // pour qu'il atterrisse juste après le mot-clé franchi et non au fond.
+  if (position >= keywords.length) {
+    const moi2 = deplaces.find((c) => c.uid === composeUid)!;
+    const autres = deplaces.filter((c) => c.uid !== composeUid);
+    const premierEnQueue = autres.findIndex((c) => !Number.isFinite(effectiveComposedRank(c.position, keywords.length)));
+    const at = premierEnQueue === -1 ? autres.length : premierEnQueue;
+    return { keywords: [...keywords], composed: [...autres.slice(0, at), moi2, ...autres.slice(at)] };
+  }
+  return { keywords: [...keywords], composed: deplaces };
 }

@@ -83,6 +83,9 @@ const COMPOSED_CONTENTS: { v: ComposedEffectContent; l: string; target: "none" |
   { v: "foi", l: "Foi (compteur)", target: "none" },
   { v: "conquete", l: "Conquête (compteur)", target: "none" },
   { v: "exploration", l: "Exploration (compteur, pioche à 3)", target: "none" },
+  // Divination : 3 cartes du dessus du deck, une gardée dessus. Ni cible ni
+  // amplitude. Composée, elle peut vivre en EMBLÈME (début / fin de tour).
+  { v: "divination", l: "Divination (3 du dessus, 1 gardée)", target: "none" },
   { v: "incineration", l: "Incinération (recycler un cimetière)", target: "unit_or_hero" },
   { v: "enterrement", l: "Enterrement (deck → cimetière, filtrable)", target: "unit_or_hero" },
   { v: "devoration", l: "Dévoration (détruire et absorber)", target: "unit" },
@@ -658,7 +661,7 @@ export default function ComposedEffectsEditor({
         const t = eff.target ?? DEFAULT_TARGET;
         const countMode = t.count === "all" ? "all" : t.count === 1 ? "1" : "N";
         return (
-          <div key={cap.uid} style={{ border: cardBorder, borderRadius: 8, padding: 10, marginBottom: 8, background: "#fffdf6", order: composedDisplayOrder(cap) }}>
+          <div key={cap.uid} style={{ border: cardBorder, borderRadius: 8, padding: 10, marginBottom: 8, background: "#fffdf6", order: composedDisplayOrder(cap, idsCurated.length) }}>
             <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 8 }}>
               {fleches({ kind: "composed", uid: cap.uid })}
               <span style={{ fontFamily: "'Cinzel',serif", fontSize: 11, fontWeight: 700, color: "#8a6d3b", flex: 1 }}>{numero({ kind: "composed", uid: cap.uid })}{tr('composed_effect_n', { n: idx + 1 })}</span>
@@ -927,8 +930,9 @@ export default function ComposedEffectsEditor({
                 </>
               )}
               {/* Invocation DÉSIGNÉE et Tuteur : ni amplitude ni filtre de pool —
-                  la carte est nommée, il n'y a rien à tirer. */}
-              {!(eff.content === "invocation" && designatedCardIds(eff).length > 0) && eff.content !== "rappel" && eff.content !== "tuteur" && eff.content !== "transformation" && eff.content !== "domination"
+                  la carte est nommée, il n'y a rien à tirer. Divination non
+                  plus : toujours 3 cartes, une gardée. */}
+              {!(eff.content === "invocation" && designatedCardIds(eff).length > 0) && eff.content !== "rappel" && eff.content !== "tuteur" && eff.content !== "transformation" && eff.content !== "domination" && eff.content !== "divination"
                 // Neutraliser portée par une créature : tant qu'elle est en jeu, pas de X.
                 && !(eff.content === "neutralise" && isUnit && !pourObjet && neutraliseTantQuEnJeu(cap)) && (<>
               <span style={labelStyle}>{tr('label_magnitude')}</span>

@@ -797,6 +797,11 @@ export type ComposedEffectContent =
   // Alimente le compteur d'Exploration du contrôleur (palier
   // EXPLORATION_PALIER, pioche automatique). Même contrat.
   | "exploration"
+  // Divination : le contrôleur regarde les 3 cartes du dessus de son deck, en
+  // garde une dessus, les autres passent dessous. Ni cible, ni amplitude.
+  // Le joueur CHOISIT partout où une Sélection composée le laisserait choisir
+  // (pose, début/fin de tour, emblème…) ; ailleurs la carte est tirée au sort.
+  | "divination"
   // USURPATION : +X/+Y à chaque unité visée, multiplié par le nombre de cartes
   // ADVERSES que le contrôleur a jouées depuis la main (cf. usurpationCount).
   | "usurpation"
@@ -2897,7 +2902,7 @@ export interface PendingTrigger {
    *  fin/début de tour) : le contrôleur désigne une des `x` cartes du dessus de
    *  SON deck, lues à l'ouverture de la modale — le deck ne bouge pas tant que
    *  le choix est en attente. */
-  deckPick?: "traque_du_destin";
+  deckPick?: "traque_du_destin" | "divination";
   /** Présent ⇒ variante « OU » : le contrôleur choisit LAQUELLE de ces branches
    *  se résout. L'effet composé de chaque branche voyage AVEC le déclencheur
    *  (et non par référence à la carte) pour deux raisons : un sort n'a plus

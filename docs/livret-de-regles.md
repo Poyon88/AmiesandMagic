@@ -785,6 +785,9 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Divination existe aussi sur les actions, avec le même effet.
 - Si votre deck compte moins de 3 cartes, seules celles-ci sont révélées ; deck vide, il ne se passe rien.
 - Quand personne ne peut choisir (par exemple une action rejouée automatiquement), la carte gardée sur le dessus est désignée au hasard.
+- Une Divination qui se déclenche au début ou à la fin de votre tour vous laisse choisir, comme à l'entrée en jeu : la suite du tour attend votre choix.
+- Un effet permanent (emblème) peut porter une Divination : elle revient alors à chaque début ou fin de tour de son porteur, tant que l'emblème dure.
+- Si vous ne répondez pas à temps, la carte gardée sur le dessus est désignée au hasard parmi les trois.
 
 **Prise de contrôle (Domination X et effets de vol d'unité)**
 - Une unité dont vous prenez le contrôle de façon permanente arrive chez vous avec le mal d'invocation et ne repart pas aux tours suivants.

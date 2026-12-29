@@ -220,6 +220,7 @@ export const COMPOSED_FR: Record<string, string> = {
   "content.foi": "ajoute {x} à votre compteur de Foi",
   "content.conquete": "ajoute {x} à votre compteur de Conquête",
   "content.exploration": "ajoute {x} à votre compteur d'Exploration",
+  "content.divination": "regardez les 3 premières cartes de votre deck : gardez-en une dessus, placez les autres dessous",
   "content.incineration": "remet {x} cartes du cimetière visé sous son deck",
   "content.enterrement_one": "place la 1re carte{filter} {deck}",
   "content.enterrement_many": "place les {x} premières cartes{filter} {deck}",
@@ -438,7 +439,7 @@ function frag(t: SafeT | undefined, key: string, params?: Record<string, string 
 
 /** Valeur affichée à côté de l'icône composée (comme « II » pour Impact 2) :
  *  X/Y pour buff/debuff, chiffre romain de X sinon. null si pas de valeur. */
-const SANS_VALEUR = new Set<string>(["bounce", "destroy", "silence", "poison", "malediction"]);
+const SANS_VALEUR = new Set<string>(["bounce", "destroy", "silence", "poison", "malediction", "divination"]);
 
 export function composedValueText(cap: Capability): string | null {
   const m = cap.composed?.magnitude;
@@ -564,6 +565,7 @@ export function composedIcon(cap: Capability): { symbol: string; keyword: string
     case "conquete": return { symbol: KEYWORD_SYMBOLS.conquete, keyword: "conquete" };
     case "usurpation": return { symbol: KEYWORD_SYMBOLS.usurpation, keyword: "usurpation" };
     case "exploration": return { symbol: KEYWORD_SYMBOLS.exploration, keyword: "exploration" };
+    case "divination": return { symbol: KEYWORD_SYMBOLS.divination, keyword: "divination" };
     case "incineration": return { symbol: KEYWORD_SYMBOLS.incineration, keyword: "incineration" };
     case "enterrement": return { symbol: KEYWORD_SYMBOLS.enterrement, keyword: "enterrement" };
     case "devoration": return { symbol: KEYWORD_SYMBOLS.devoration, keyword: "devoration" };
@@ -885,6 +887,7 @@ function describeContentBody(eff: ComposedEffect, tokens: TokenTemplate[] | unde
     case "foi": return frag(t, "content.foi", { x: xAff });
     case "conquete": return frag(t, "content.conquete", { x: xAff });
     case "exploration": return frag(t, "content.exploration", { x: xAff });
+    case "divination": return frag(t, "content.divination");
     case "incineration": return frag(t, "content.incineration", { x: xAff });
     case "enterrement": {
       // Le camp se dit DANS la phrase (« du deck adverse ») : le complément de

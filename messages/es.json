@@ -1091,7 +1091,8 @@
         "appel_any": "pone en juego la 1ª unidad de tu mazo",
         "appel_item_any": "pone en juego el 1er objeto de tu mazo",
         "dechainement_any": "juega {x} acciones aleatorias",
-        "dechainement_one_any": "juega una acción aleatoria"
+        "dechainement_one_any": "juega una acción aleatoria",
+        "divination": "mira las 3 primeras cartas de tu mazo: deja una encima y coloca las demás debajo"
       },
       "siphon": {
         "heal": "y cura a tu héroe {x} PV",
@@ -3722,7 +3723,8 @@
     "retard_spell_title": "Retraso: el efecto se activa al comienzo del X-ésimo turno siguiente del lanzador, con el objetivo elegido en ese momento",
     "label_retard": "Retraso",
     "trigger_on_end_of_turn_in_graveyard": "Al final del turno, mientras esté en el cementerio",
-    "content_enterrement": "Entierro (mazo → cementerio, filtrable)"
+    "content_enterrement": "Entierro (mazo → cementerio, filtrable)",
+    "content_divination": "Adivinación (3 superiores, 1 conservada)"
   },
   "game": {
     "hero_power_grant": "Otorga {kw} a una criatura",

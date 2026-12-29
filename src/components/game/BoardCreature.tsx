@@ -19,7 +19,7 @@ import KeywordIcon from "@/components/shared/KeywordIcon";
 import { StatShields, statShieldsReserve } from "@/components/card/CardCounters";
 import { useKeywordIconStore } from "@/lib/store/keywordIconStore";
 import { alternativeSuivieDunSlash, composedCapsOf, composedIcon, composedTriggerMode, composedValueText } from "@/lib/game/composed-display";
-import { composedDisplayOrder, keywordDisplayOrder } from "@/lib/game/composed-position";
+import { authorSlotCount, composedDisplayOrder, keywordDisplayOrder } from "@/lib/game/composed-position";
 import ComposedMarker from "@/components/cards/ComposedMarker";
 import RarityFrame from "@/components/cards/RarityFrame";
 import useLongPress, { LONG_PRESS_RESET_STYLE } from "@/hooks/useLongPress";
@@ -1081,7 +1081,7 @@ function BoardCreature({
             const tint = keywordModeColor(composedTriggerMode(cap)) ?? accentColor;
             const hasImg = !!iconOverrides[ic.keyword];
             return (
-              <div key={`cx-${i}`} title={vocab.composedDesc(cap, tokenTemplates)} style={{ order: composedDisplayOrder(cap),
+              <div key={`cx-${i}`} title={vocab.composedDesc(cap, tokenTemplates)} style={{ order: composedDisplayOrder(cap, authorSlotCount(card)),
                 minWidth: 32, height: 32, padding: val ? "0 2px" : 0,
                 display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 1, overflow: "visible",
               }}>

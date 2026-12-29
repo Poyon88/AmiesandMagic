@@ -114,7 +114,9 @@ describe("L'affichage et le moteur comptent pareil", () => {
       spell_keywords: null as SpellKeywordInstance[] | null,
     };
     const rangDuDon = grantedKeywordDisplayOrder(carte, "raid");
-    const rangDuCompose = composedDisplayOrder({ position: 0 } as Capability);
+    const { authorSlotCount } = await import("./composed-position");
+    const rangDuCompose = composedDisplayOrder({ position: 0 } as Capability,
+      authorSlotCount({ card_type: "spell", ...carte }));
 
     expect(rangDuCompose, "le composé placé en 0 s'affiche AVANT le don").toBeLessThan(rangDuDon);
   });

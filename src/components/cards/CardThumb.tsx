@@ -21,7 +21,7 @@ import { composedCapsOf, composedIcon, composedTriggerMode, composedValueText } 
 import { KEYWORD_SYMBOLS, buildKeywordDisplayEntries, keywordBadgeValue, keywordModeColor, applyKeywordValueToLabel, KEYWORD_LABELS } from "@/lib/game/keyword-labels";
 import { SPELL_KEYWORDS, SPELL_KEYWORD_SYMBOLS, SPELL_KEYWORD_LABELS, getSpellKeywordBadgeValue } from "@/lib/game/spell-keywords";
 import { isCreatureKwShadowedBySpell } from "@/lib/game/abilities";
-import { composedDisplayOrder, grantedKeywordDisplayOrder, keywordDisplayOrder, spellKeywordDisplayOrder } from "@/lib/game/composed-position";
+import { authorSlotCount, composedDisplayOrder, grantedKeywordDisplayOrder, keywordDisplayOrder, spellKeywordDisplayOrder } from "@/lib/game/composed-position";
 import KeywordIcon from "@/components/shared/KeywordIcon";
 import ComposedMarker from "@/components/cards/ComposedMarker";
 import AllAlliesMarker from "@/components/cards/AllAlliesMarker";
@@ -108,7 +108,7 @@ function ThumbIcons({ card, scale: s, accent, isCreature }: { card: Card; scale:
         const cmode = composedTriggerMode(cap);
         const val = composedValueText(cap);
         return (
-          <span key={`cx-${i}`} style={cell(composedDisplayOrder(cap))}>
+          <span key={`cx-${i}`} style={cell(composedDisplayOrder(cap, authorSlotCount(card)))}>
             <span style={{ position: "relative", display: "inline-flex", width: box, height: box, lineHeight: 0 }}>
               <KeywordIcon symbol={ic.symbol} size={box * 0.6} keyword={ic.keyword} fill mode={cmode} singulier={cap.singulier} light />
               <ComposedMarker cap={cap} mode={cmode} size={box * 0.3} />

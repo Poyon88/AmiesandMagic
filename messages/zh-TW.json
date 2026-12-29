@@ -1091,7 +1091,8 @@
         "appel_any": "將你牌組的第 1 個單位放入場上",
         "appel_item_any": "將你牌組的第 1 個物品放入場上",
         "dechainement_any": "隨機使用 {x} 個行動",
-        "dechainement_one_any": "隨機使用一個行動"
+        "dechainement_one_any": "隨機使用一個行動",
+        "divination": "查看牌組頂端的 3 張牌:保留其中 1 張在頂端,將其餘的放到牌組底部"
       },
       "siphon": {
         "heal": "並為你的英雄恢復 {x} 點生命",
@@ -3722,7 +3723,8 @@
     "retard_spell_title": "延遲：效果於施放者後續第 X 個回合開始時觸發,屆時才選擇目標",
     "label_retard": "延遲",
     "trigger_on_end_of_turn_in_graveyard": "回合結束時,若其在墓地中",
-    "content_enterrement": "埋葬（牌組 → 墓地,可篩選）"
+    "content_enterrement": "埋葬（牌組 → 墓地,可篩選）",
+    "content_divination": "占卜(查看頂端 3 張,保留 1 張)"
   },
   "game": {
     "hero_power_grant": "賦予一隻生物{kw}",

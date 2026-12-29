@@ -1091,7 +1091,8 @@
         "appel_any": "デッキの最初のユニットを場に出す",
         "appel_item_any": "デッキの最初のアイテムを場に出す",
         "dechainement_any": "ランダムなアクションを{x}枚プレイする",
-        "dechainement_one_any": "ランダムなアクションを1枚プレイする"
+        "dechainement_one_any": "ランダムなアクションを1枚プレイする",
+        "divination": "デッキの上から3枚を見て、1枚を上に残し、残りを下に置く"
       },
       "siphon": {
         "heal": "さらに自分のヒーローのHPを{x}回復する",
@@ -3722,7 +3723,8 @@
     "retard_spell_title": "遅延：効果は使用者のX回後のターン開始時に発動し、対象はその時点で選ばれる",
     "label_retard": "遅延",
     "trigger_on_end_of_turn_in_graveyard": "ターン終了時、墓地にある間",
-    "content_enterrement": "埋葬（デッキ→墓地、絞り込み可）"
+    "content_enterrement": "埋葬（デッキ→墓地、絞り込み可）",
+    "content_divination": "占術(上から3枚、1枚を残す)"
   },
   "game": {
     "hero_power_grant": "クリーチャー1体に{kw}を付与する",

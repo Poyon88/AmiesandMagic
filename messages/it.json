@@ -1091,7 +1091,8 @@
         "appel_any": "mette in gioco la prima unità del tuo mazzo",
         "appel_item_any": "mette in gioco il primo oggetto del tuo mazzo",
         "dechainement_any": "gioca {x} azioni casuali",
-        "dechainement_one_any": "gioca un'azione casuale"
+        "dechainement_one_any": "gioca un'azione casuale",
+        "divination": "guarda le prime 3 carte del tuo mazzo: tienine una in cima, metti le altre in fondo"
       },
       "siphon": {
         "heal": "e cura il tuo eroe di {x} PV",
@@ -3722,7 +3723,8 @@
     "retard_spell_title": "Ritardo: l'effetto si attiva all'inizio dell'X-esimo turno successivo di chi lo lancia, con bersaglio scelto in quel momento",
     "label_retard": "Ritardo",
     "trigger_on_end_of_turn_in_graveyard": "A fine turno, finché è nel cimitero",
-    "content_enterrement": "Sepoltura (mazzo → cimitero, filtrabile)"
+    "content_enterrement": "Sepoltura (mazzo → cimitero, filtrabile)",
+    "content_divination": "Divinazione (3 in cima, 1 tenuta)"
   },
   "game": {
     "hero_power_grant": "Conferisce {kw} a una creatura",
