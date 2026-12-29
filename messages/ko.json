@@ -4725,7 +4725,8 @@
     "pack_gold_pack_xl": "상자",
     "pack_ticket_pack_s": "티켓 1장",
     "pack_ticket_pack_m": "5장 묶음",
-    "pack_ticket_pack_l": "12장 묶음"
+    "pack_ticket_pack_l": "12장 묶음",
+    "forge_first_note": "첫 번째 제작에서는 시작 동맹인 {alliance}의 카드가 최대 {rarity} 등급까지 확정으로 나옵니다. 위의 확률은 이후 제작부터 적용됩니다."
   },
   "account": {
     "eyebrow": "계정",

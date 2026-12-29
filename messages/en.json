@@ -4725,7 +4725,8 @@
     "pack_gold_pack_xl": "Chest",
     "pack_ticket_pack_s": "Single Ticket",
     "pack_ticket_pack_m": "Pack of 5",
-    "pack_ticket_pack_l": "Pack of 12"
+    "pack_ticket_pack_l": "Pack of 12",
+    "forge_first_note": "Your first forge is guaranteed to give you a card from your starting Alliance, {alliance}, of {rarity} rarity or lower. The odds above apply to subsequent forges."
   },
   "account": {
     "eyebrow": "Account",

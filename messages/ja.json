@@ -4725,7 +4725,8 @@
     "pack_gold_pack_xl": "宝箱",
     "pack_ticket_pack_s": "チケット1枚",
     "pack_ticket_pack_m": "5枚つづり",
-    "pack_ticket_pack_l": "12枚つづり"
+    "pack_ticket_pack_l": "12枚つづり",
+    "forge_first_note": "最初の鍛造では、開始時の同盟である{alliance}のカードが、最大でレアリティ{rarity}までで必ず1枚手に入ります。上記の確率は、2回目以降の鍛造に適用されます。"
   },
   "account": {
     "eyebrow": "アカウント",

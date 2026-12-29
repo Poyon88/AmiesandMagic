@@ -4725,7 +4725,8 @@
     "pack_gold_pack_xl": "Cofre",
     "pack_ticket_pack_s": "Ticket único",
     "pack_ticket_pack_m": "Pack de 5",
-    "pack_ticket_pack_l": "Pack de 12"
+    "pack_ticket_pack_l": "Pack de 12",
+    "forge_first_note": "Tu primera forja te da con total seguridad una carta de tu alianza inicial, {alliance}, de rareza {rarity} como máximo. Las probabilidades indicadas arriba se aplican a las forjas siguientes."
   },
   "account": {
     "eyebrow": "Cuenta",

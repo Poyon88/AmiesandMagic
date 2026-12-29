@@ -4725,7 +4725,8 @@
     "pack_gold_pack_xl": "صندوق",
     "pack_ticket_pack_s": "تذكرة واحدة",
     "pack_ticket_pack_m": "دفتر من 5",
-    "pack_ticket_pack_l": "دفتر من 12"
+    "pack_ticket_pack_l": "دفتر من 12",
+    "forge_first_note": "صنعتك الأولى في المشغل تمنحك بالتأكيد بطاقة من تحالف البداية الخاص بك، {alliance}، بندرة {rarity} على الأكثر. أما النسب المذكورة أعلاه فتنطبق على عمليات الصهر اللاحقة."
   },
   "account": {
     "eyebrow": "الحساب",

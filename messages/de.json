@@ -4725,7 +4725,8 @@
     "pack_gold_pack_xl": "Truhe",
     "pack_ticket_pack_s": "Einzelticket",
     "pack_ticket_pack_m": "5er-Block",
-    "pack_ticket_pack_l": "12er-Block"
+    "pack_ticket_pack_l": "12er-Block",
+    "forge_first_note": "Deine erste Schmiedung liefert dir garantiert eine Karte deines Start-Bündnisses, {alliance}, mit höchstens der Seltenheit {rarity}. Die oben genannten Chancen gelten für alle weiteren Schmiedungen."
   },
   "account": {
     "eyebrow": "Konto",

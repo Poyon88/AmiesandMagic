@@ -4725,7 +4725,8 @@
     "pack_gold_pack_xl": "Forziere",
     "pack_ticket_pack_s": "Biglietto singolo",
     "pack_ticket_pack_m": "Carnet da 5",
-    "pack_ticket_pack_l": "Carnet da 12"
+    "pack_ticket_pack_l": "Carnet da 12",
+    "forge_first_note": "La tua prima forgiatura ti dà con certezza una carta della tua alleanza di partenza, {alliance}, di rarità {rarity} al massimo. Le probabilità qui sopra valgono per le forgiature successive."
   },
   "account": {
     "eyebrow": "Account",

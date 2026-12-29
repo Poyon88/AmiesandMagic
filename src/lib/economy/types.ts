@@ -62,6 +62,9 @@ export interface CraftResult {
   max_prints: number;
   /** Vrai si la rareté tirée était épuisée et qu'on est descendu d'un cran. */
   fallback: boolean;
+  /** Vrai pour la première forge d'un joueur : carte de son alliance de
+   *  départ, Rare au plus. Absent sur une base antérieure à cette règle. */
+  first_craft?: boolean;
   /** Solde d'essence après la forge. */
   essence: number;
   /** Ligne `cards` complète (kind = 'card') ou héros (kind = 'hero'). */

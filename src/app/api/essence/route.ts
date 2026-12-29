@@ -47,5 +47,20 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "unavailable" }, { status: 503 });
   }
 
-  return NextResponse.json({ essence: wallet?.essence ?? 0, transactions: tx ?? [] });
+  // PREMIÈRE FORGE : elle donne une carte de l'alliance choisie à l'inscription,
+  // Rare au plus (supabase-migration-essence-premiere-forge.sql). L'écran
+  // l'annonce tant qu'elle n'a pas eu lieu. `null` : déjà forgé, ou compte sans
+  // alliance de départ. (Erreurs ignorées : l'annonce est un simple confort.)
+  const [{ count: forges }, { data: profil }] = await Promise.all([
+    supabase.from("essence_transactions").select("id", { count: "exact", head: true })
+      .eq("user_id", cible).eq("type", "craft"),
+    supabase.from("profiles").select("starter_alliance").eq("id", cible).maybeSingle(),
+  ]);
+  const firstCraftAlliance = forges === 0 ? profil?.starter_alliance ?? null : null;
+
+  return NextResponse.json({
+    essence: wallet?.essence ?? 0,
+    transactions: tx ?? [],
+    first_craft_alliance: firstCraftAlliance,
+  });
 }

@@ -4725,7 +4725,8 @@
     "pack_gold_pack_xl": "Сундук",
     "pack_ticket_pack_s": "Один билет",
     "pack_ticket_pack_m": "Пакет из 5",
-    "pack_ticket_pack_l": "Пакет из 12"
+    "pack_ticket_pack_l": "Пакет из 12",
+    "forge_first_note": "Ваша первая ковка гарантированно даёт вам карту вашего начального альянса — {alliance} — редкости не выше {rarity}. Указанные выше шансы действуют для последующих ковок."
   },
   "account": {
     "eyebrow": "Аккаунт",

@@ -56975,5 +56975,18 @@
   "pl:auction.budget_not_raised": "16vl7v5",
   "pl:auction.budget_reaches_buyout": "1ve826b",
   "pl:auction.bid_kind_auto": "1crkiq3",
-  "pl:auction.bid_kind_beaten": "1rekd8g"
+  "pl:auction.bid_kind_beaten": "1rekd8g",
+  "en:shop.forge_first_note": "173pujd",
+  "es:shop.forge_first_note": "173pujd",
+  "de:shop.forge_first_note": "173pujd",
+  "it:shop.forge_first_note": "173pujd",
+  "pt:shop.forge_first_note": "173pujd",
+  "ja:shop.forge_first_note": "173pujd",
+  "zh:shop.forge_first_note": "173pujd",
+  "ru:shop.forge_first_note": "173pujd",
+  "ar:shop.forge_first_note": "173pujd",
+  "ko:shop.forge_first_note": "173pujd",
+  "zh-TW:shop.forge_first_note": "173pujd",
+  "tr:shop.forge_first_note": "173pujd",
+  "pl:shop.forge_first_note": "173pujd"
 }

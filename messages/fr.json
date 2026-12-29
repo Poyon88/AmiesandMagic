@@ -4725,7 +4725,8 @@
     "pack_gold_pack_xl": "Coffre",
     "pack_ticket_pack_s": "Ticket unique",
     "pack_ticket_pack_m": "Carnet de 5",
-    "pack_ticket_pack_l": "Carnet de 12"
+    "pack_ticket_pack_l": "Carnet de 12",
+    "forge_first_note": "Votre première forge vous donne à coup sûr une carte de votre alliance de départ, {alliance}, de rareté {rarity} au plus. Les chances ci-dessus valent pour les forges suivantes."
   },
   "account": {
     "eyebrow": "Compte",

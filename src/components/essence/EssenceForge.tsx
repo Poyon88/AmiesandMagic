@@ -25,6 +25,8 @@ export default function EssenceForge() {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<CraftResult | null>(null);
+  // Alliance de départ tant que la première forge n'a pas eu lieu, sinon null.
+  const [premiereForge, setPremiereForge] = useState<string | null>(null);
   const t = useTranslations("shop");
   const vocab = useVocab();
   // Chiffres latins partout : l'arabe garde 0-9 dans tout le jeu.
@@ -33,7 +35,11 @@ export default function EssenceForge() {
   const charger = useCallback(async () => {
     try {
       const res = await fetch("/api/essence");
-      if (res.ok) setEssence((await res.json()).essence ?? 0);
+      if (res.ok) {
+        const d = await res.json();
+        setEssence(d.essence ?? 0);
+        setPremiereForge(typeof d.first_craft_alliance === "string" ? d.first_craft_alliance : null);
+      }
     } catch {
       /* section masquée */
     }
@@ -56,6 +62,7 @@ export default function EssenceForge() {
       setEssence(r.essence);
       announceEssence(r.essence);
       setResult(r);
+      setPremiereForge(null);
     } catch {
       setError(t("forge_error"));
     } finally {
@@ -131,6 +138,13 @@ export default function EssenceForge() {
           </tbody>
         </table>
 
+        {/* Les chances ci-dessus ne valent pas pour la première forge : on le
+            dit AVANT qu'il dépense, pas après. */}
+        {premiereForge && (
+          <p role="note" className="rounded-md border border-violet-400/40 bg-violet-400/10 px-3 py-2 text-sm text-am-ink-1">
+            {t("forge_first_note", { alliance: vocab.allianceName(premiereForge), rarity: vocab.rarityLabel("Rare") })}
+          </p>
+        )}
         <p className="text-xs text-am-ink-3">
           {t("forge_note")}
         </p>

@@ -4725,7 +4725,8 @@
     "pack_gold_pack_xl": "Skrzynia",
     "pack_ticket_pack_s": "Pojedynczy bilet",
     "pack_ticket_pack_m": "Karnet na 5",
-    "pack_ticket_pack_l": "Karnet na 12"
+    "pack_ticket_pack_l": "Karnet na 12",
+    "forge_first_note": "Twoje pierwsze wykuwanie na pewno da ci kartę z twojego początkowego przymierza, {alliance}, o rzadkości co najwyżej {rarity}. Podane powyżej szanse dotyczą kolejnych wykuć."
   },
   "account": {
     "eyebrow": "Konto",

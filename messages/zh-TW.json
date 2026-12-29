@@ -4725,7 +4725,8 @@
     "pack_gold_pack_xl": "寶箱",
     "pack_ticket_pack_s": "單張門票",
     "pack_ticket_pack_m": "5 張套票",
-    "pack_ticket_pack_l": "12 張套票"
+    "pack_ticket_pack_l": "12 張套票",
+    "forge_first_note": "您的第一次鍛造必定會獲得一張來自起始聯盟{alliance}、稀有度至多為{rarity}的卡牌。上方機率適用於之後的鍛造。"
   },
   "account": {
     "eyebrow": "帳號",

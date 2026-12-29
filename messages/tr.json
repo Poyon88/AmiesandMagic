@@ -4725,7 +4725,8 @@
     "pack_gold_pack_xl": "Sandık",
     "pack_ticket_pack_s": "Tek bilet",
     "pack_ticket_pack_m": "5'li bilet destesi",
-    "pack_ticket_pack_l": "12'li bilet destesi"
+    "pack_ticket_pack_l": "12'li bilet destesi",
+    "forge_first_note": "İlk dövüşünüz, başlangıç ittifakınız {alliance} içinden en fazla {rarity} nadirliğinde bir kartı kesin olarak verir. Yukarıdaki şanslar sonraki dövüşler için geçerlidir."
   },
   "account": {
     "eyebrow": "Hesap",

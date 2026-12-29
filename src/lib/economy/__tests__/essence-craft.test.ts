@@ -47,6 +47,13 @@ async function joueur(essence = 0): Promise<string> {
   return id;
 }
 
+/** Joueur qui a choisi `alliance` à l'inscription. */
+async function joueurDe(alliance: string, essence = 0): Promise<string> {
+  const u = await joueur(essence);
+  await db.query("INSERT INTO profiles (id, starter_alliance) VALUES ($1, $2)", [u, alliance]);
+  return u;
+}
+
 async function essence(u: string): Promise<number> {
   return (await un<{ e: number }>("SELECT essence AS e FROM wallets WHERE user_id = $1", [u])).e;
 }
@@ -88,6 +95,13 @@ beforeEach(async () => {
   // Renommage faction → alliance : en dernier, sur le schéma et la fonction ci-dessus.
   await db.exec(sql("supabase-migration-renommage-alliance.sql"));
   await db.exec(sql("supabase-migration-renommage-faction.sql"));
+  // Première forge dans l'alliance de départ : la version en service. Elle lit
+  // `cards.deckable` (cartes hors deck) et `profiles.starter_alliance`.
+  await db.exec(`
+    ALTER TABLE cards ADD COLUMN IF NOT EXISTS deckable boolean NOT NULL DEFAULT true;
+    CREATE TABLE profiles (id uuid PRIMARY KEY, starter_alliance text);
+  `);
+  await db.exec(sql("supabase-migration-essence-premiere-forge.sql"));
 });
 
 // Tirage de rareté, bandes cumulées : < 0.001 L, < 0.011 É, < 0.111 R, sinon PC.
@@ -301,5 +315,104 @@ describe("héros — premier tirage", () => {
       "SELECT print_number, max_prints FROM hero_prints WHERE hero_id=$1 ORDER BY 1", [h]);
     expect(rows.map((r) => r.print_number)).toEqual([1, 2, 3, 4, 5]);
     expect(rows.every((r) => r.max_prints === 5)).toBe(true);
+  });
+});
+
+// PREMIÈRE FORGE — une carte de l'alliance choisie à l'inscription, Rare au
+// plus (supabase-migration-essence-premiere-forge.sql). Ce que ces tests
+// gardent : le PLAFOND ne cède jamais (c'est lui qui rend inutile la création
+// de comptes à la chaîne), et la règle ne vaut QUE pour la première forge.
+describe("première forge", () => {
+  it("donne une carte de l'alliance de départ, à la rareté tirée", async () => {
+    await carte("Peu Commune", "Elfes", "A", 5);
+    const c = await carte("Peu Commune", "Nains", "B", 8);
+    await carte("Peu Commune", "Humains", "C", 5);
+    // Huit joueurs : sans la règle, le hasard en enverrait vers les Elfes ou
+    // les Humains (une chance sur trois de tomber juste à chaque fois).
+    for (let i = 0; i < 8; i++) {
+      const u = await joueurDe("Nains", 2000);
+      expect(await forger(u, ROLL.pc)).toMatchObject({
+        kind: "card", rarity: "Peu Commune", alliance: "Nains", id: c, first_craft: true, fallback: false });
+    }
+  });
+
+  it("une rareté tirée au-dessus de Rare est ramenée à Rare", async () => {
+    await carte("Peu Commune", "Nains", "B", 5);
+    const rare = await carte("Rare", "Nains", "B", 5);
+    await carte("Épique", "Nains", "B", 5);
+    await carte("Légendaire", "Nains", "B", 5);
+    for (const roll of [ROLL.rare, ROLL.epi, ROLL.leg]) {
+      const u = await joueurDe("Nains", 2000);
+      expect(await forger(u, roll)).toMatchObject({ rarity: "Rare", id: rare, fallback: false });
+    }
+  });
+
+  it("jamais de héros, même si le tirage de nature en désigne un", async () => {
+    await heros("Légendaire", 3, "Nains", "B");
+    const c = await carte("Peu Commune", "Nains", "B", 5);
+    const u = await joueurDe("Nains", 2000);
+    expect(await forger(u, ROLL.leg, true)).toMatchObject({ kind: "card", id: c });
+  });
+
+  it("alliance sans Peu Commune : on monte à Rare plutôt que d'en sortir", async () => {
+    await carte("Peu Commune", "Elfes", "A", 5);
+    const rare = await carte("Rare", "Nains", "B", 5);
+    const u = await joueurDe("Nains", 2000);
+    expect(await forger(u, ROLL.pc)).toMatchObject({ rarity: "Rare", alliance: "Nains", id: rare, fallback: false });
+  });
+
+  it("alliance sans Rare : on descend à Peu Commune, signalé comme repli", async () => {
+    const pc = await carte("Peu Commune", "Nains", "B", 5);
+    await carte("Rare", "Elfes", "A", 5);
+    const u = await joueurDe("Nains", 2000);
+    expect(await forger(u, ROLL.rare)).toMatchObject({ rarity: "Peu Commune", alliance: "Nains", id: pc, fallback: true });
+  });
+
+  it("alliance qui n'a que de l'Épique ou de l'Unique : autre alliance, toujours Rare au plus", async () => {
+    await carte("Épique", "Nains", "B", 5);
+    await carte("Légendaire", "Nains", "B", 5);
+    await carte("Légendaire", "Elfes", "A", 5);
+    const rare = await carte("Rare", "Elfes", "A", 5);
+    const u = await joueurDe("Nains", 2000);
+    expect(await forger(u, ROLL.leg)).toMatchObject({ rarity: "Rare", alliance: "Elfes", id: rare, fallback: true });
+  });
+
+  it("rien sous l'Épique nulle part : refus sans débit, le plafond ne cède pas", async () => {
+    await carte("Épique", "Nains", "B", 5);
+    await carte("Légendaire", "Elfes", "A", 5);
+    const u = await joueurDe("Nains", 2000);
+    expect(await forger(u, ROLL.leg)).toMatchObject({ error: "pool_empty" });
+    expect(await essence(u)).toBe(2000);
+  });
+
+  it("ne vaut que pour la première : la deuxième forge tire normalement", async () => {
+    await carte("Peu Commune", "Nains", "B", 5);
+    const leg = await carte("Légendaire", "Elfes", "A", 5);
+    const u = await joueurDe("Nains", 4000);
+    expect(await forger(u, ROLL.leg)).toMatchObject({ first_craft: true, alliance: "Nains", rarity: "Peu Commune" });
+    expect(await forger(u, ROLL.leg)).toMatchObject({ first_craft: false, alliance: "Elfes", rarity: "Légendaire", id: leg });
+  });
+
+  it("une forge refusée ne consomme pas la première forge", async () => {
+    const u = await joueurDe("Nains", 2000);
+    expect(await forger(u, ROLL.pc)).toMatchObject({ error: "pool_empty" });
+    const c = await carte("Peu Commune", "Nains", "B", 5);
+    await carte("Peu Commune", "Elfes", "A", 5);
+    expect(await forger(u, ROLL.pc)).toMatchObject({ first_craft: true, id: c });
+  });
+
+  it("compte sans alliance de départ : forge normale, sans plafond", async () => {
+    const leg = await carte("Légendaire", "Elfes", "A", 5);
+    const u = await joueur(2000);
+    expect(await forger(u, ROLL.leg)).toMatchObject({ first_craft: false, rarity: "Légendaire", id: leg });
+  });
+
+  it("le journal garde la trace de la première forge", async () => {
+    await carte("Peu Commune", "Nains", "B", 5);
+    const u = await joueurDe("Nains", 2000);
+    await forger(u, ROLL.epi);
+    const { m } = await un<{ m: Record<string, unknown> }>(
+      "SELECT metadata AS m FROM essence_transactions WHERE user_id = $1 AND type = 'craft'", [u]);
+    expect(m).toMatchObject({ first_craft: true, drawn_rarity: "Rare", rarity: "Peu Commune", alliance: "Nains" });
   });
 });
