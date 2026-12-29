@@ -4137,7 +4137,7 @@
     "tcg_deck_cap_more": "Jedna i ta sama nazwana zdolność: maksymalnie <hi>{n} wystąpień</hi> (Lot i Pieśń są wyłączone; <hi>{autres}</hi>).",
     "tcg_deck_align": "Nie wolno mieszać <hi>Dobra</hi> i <hi>Zła</hi>.",
     "tcg_deck_formats": "Formaty: tryb <hi>Klasyczny</hi> (tylko pospolite) lub <hi>Ekspercki</hi> (sloty rzadkości) × zakres <hi>Standardowy</hi> (rotacja co ok. 2 lata) lub <hi>Rozszerzony</hi>.",
-    "tcg_deck_alliance": "Przymierze = rasa/rasy + frakcja/frakcje. Np. Pierwotni: rasa „Żywiołak”, jedna frakcja na każdy żywioł.",
+    "tcg_deck_alliance": "Przymierze = rasa/rasy + frakcja/frakcje. Np. Pierwotni: rasa „Żywiołak”, jedna frakcja na każdy żywioł. Każda frakcja liczy dziesięć <hi>klanów</hi>, czysto fabularnych: żadna reguła się do nich nie odwołuje.",
     "tcg_combat_trade": "Domyślnie wymiana ciosów jest <hi>jednoczesna</hi>; <hi>Pierwsze uderzenie</hi> uderza wcześniej.",
     "tcg_combat_defense": "Obrona: <hi>Tarcza</hi> (pochłania 1 cios), <hi>Odporność X</hi> (−X, min. 1), <hi>Pancerz</hi> (½ obrażeń w walce), <hi>Niezniszczalna</hi> (odporność na walkę), <hi>Transcendencja</hi> (odporność na akcje), <hi>Unik</hi>.",
     "tcg_combat_bypass": "Obejście: <hi>Lot</hi> ignoruje Prowokacja; <hi>Cień</hi> = ukrycie, dopóki jednostka nie wykona akcji.",
@@ -4194,7 +4194,9 @@
       "Les Princes des Abîmes": "Demoniczny dwór: furia, poświęcenie i groza, za wszelką cenę.",
       "La Forêt Maudite": "Skażeni: trucizna, klątwa i zasadzka.",
       "La Garde Damnée": "Upadła elita: pancerz, odporność i uroki — twarda i mściwa."
-    }
+    },
+    "al_text3": "Każda frakcja składa się wreszcie z <hi>dziesięciu klanów</hi>, wymienionych pod jej opisem. Klan należy do świata gry: nadaje nazwy i historię jednostkom oraz bohaterom i wyświetla się na szczegółowej karcie (wiersz „Przymierze · Frakcja · Klan”). <hi>Żadna reguła od niego nie zależy</hi> — ani budowanie talii, ani zdolności. Możesz jednak filtrować swoją kolekcję i kreator talii według klanu.",
+    "al_clans_label": "KLANY"
   },
   "deck": {
     "alignment_incompatible": "Charakter Dobry i Zły są niekompatybilne",

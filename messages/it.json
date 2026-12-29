@@ -4137,7 +4137,7 @@
     "tcg_deck_cap_more": "Una stessa abilità con nome: massimo <hi>{n} occorrenze</hi> (Volo e Canto esclusi; <hi>{autres}</hi>).",
     "tcg_deck_align": "È vietato mescolare <hi>Buono</hi> e <hi>Malvagio</hi>.",
     "tcg_deck_formats": "Formati: modalità <hi>Classica</hi> (solo comuni) o <hi>Esperta</hi> (slot di rarità) × raggio <hi>Standard</hi> (rotazione di ~2 anni) o <hi>Esteso</hi>.",
-    "tcg_deck_alliance": "Alleanza = razza/e + fazione/i. Es. I Primordiali: razza «Elementale», una fazione per ogni elemento.",
+    "tcg_deck_alliance": "Alleanza = razza/e + fazione/i. Es. I Primordiali: razza « Elementale », una fazione per elemento. Ogni fazione conta dieci <hi>clan</hi>, puramente narrativi: nessuna regola li considera.",
     "tcg_combat_trade": "Scambio <hi>simultaneo</hi> per impostazione predefinita; <hi>Primo Colpo</hi> colpisce per primo.",
     "tcg_combat_defense": "Difesa: <hi>Scudo</hi> (assorbe 1 colpo), <hi>Resistenza X</hi> (−X, min 1), <hi>Armatura</hi> (½ dei danni da combattimento), <hi>Indistruttibile</hi> (immune al combattimento), <hi>Trascendenza</hi> (immune alle azioni), <hi>Schivata</hi>.",
     "tcg_combat_bypass": "Aggiramento: <hi>Volo</hi> ignora Provocazione; <hi>Ombra</hi> = furtivo finché non ha agito.",
@@ -4194,7 +4194,9 @@
       "Les Princes des Abîmes": "La corte demoniaca: furia, sacrificio e terrore, a ogni costo.",
       "La Forêt Maudite": "I corrotti: veleno, maledizione e imboscata.",
       "La Garde Damnée": "L’élite caduta: armatura, resistenza e maleficî — solida e rancorosa."
-    }
+    },
+    "al_text3": "Ogni fazione si compone infine di <hi>dieci clan</hi>, elencati sotto la sua descrizione. Il clan appartiene all’universo narrativo: dà il nome e la storia alle unità e agli eroi, e compare nella scheda dettagliata di una carta (riga « Alleanza · Fazione · Clan »). <hi>Nessuna regola dipende da esso</hi>, né la costruzione del mazzo né le abilità. Puoi invece filtrare la tua collezione e il costruttore di mazzi per clan.",
+    "al_clans_label": "CLAN"
   },
   "deck": {
     "alignment_incompatible": "Allineamento Buono e Malvagio incompatibili",

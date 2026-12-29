@@ -18,6 +18,7 @@ import Image from "next/image";
 import { ABILITIES, CREATURE_ABILITIES, SPELL_ABILITIES } from "@/lib/game/abilities";
 import { ALLIANCES, getAllFactionNames } from "@/lib/card-engine/constants";
 import { useSafeT, useVocab } from "@/i18n/useVocab";
+import { getClansForFaction } from "@/lib/card-engine/clans";
 import {
   HERO_MAX_HP,
   DECK_SIZE,
@@ -535,6 +536,7 @@ function AlliancesGuide({
       <Section title={tt("al_title")}>
         <P>{r("al_text1")}</P>
         <P>{r("al_text2")}</P>
+        <P>{r("al_text3")}</P>
       </Section>
 
       {alliances.map(([id, f]) => {
@@ -580,6 +582,7 @@ function FactionCard({ faction, visual }: { faction: string; visual?: FactionVis
   const vocab = useVocab();
   const safe = useSafeT();
   const tt = useTranslations("tutorial");
+  const clans = getClansForFaction(faction);
   return (
     <div className="am-gild-border rounded-[var(--am-r-md)] bg-am-bg-1 p-3 flex gap-3">
       <div className="shrink-0 w-[76px]">
@@ -590,6 +593,12 @@ function FactionCard({ faction, visual }: { faction: string; visual?: FactionVis
         <p className={`${crimson} text-am-ink/85 leading-[1.6]`} style={{ fontSize: 14 }}>
           {safe(`tutorial.faction_blurbs.${faction}`) ?? tt("al_blurb_missing")}
         </p>
+        {clans.length > 0 && (
+          <p className={`${crimson} text-am-ink-faint leading-[1.5] mt-1.5`} style={{ fontSize: 12.5 }}>
+            <span className={`${cinzel} text-am-ink-soft`} style={{ fontSize: 11, letterSpacing: "0.06em" }}>{tt("al_clans_label")}</span>{" "}
+            {clans.map((clan) => vocab.clanName(clan)).join(" · ")}
+          </p>
+        )}
       </div>
     </div>
   );

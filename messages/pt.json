@@ -4137,7 +4137,7 @@
     "tcg_deck_cap_more": "Uma mesma capacidade nomeada: máximo de <hi>{n} ocorrências</hi> (Voo e Cântico não contam; <hi>{autres}</hi>).",
     "tcg_deck_align": "É proibido misturar <hi>Bom</hi> e <hi>Maligno</hi>.",
     "tcg_deck_formats": "Formatos: modo <hi>Clássico</hi> (apenas comuns) ou <hi>Expert</hi> (slots de raridade) × abrangência <hi>Padrão</hi> (rotação de ~2 anos) ou <hi>Estendida</hi>.",
-    "tcg_deck_alliance": "Aliança = raça(s) + facção(ões). Ex.: Os Primordiais: raça « Elemental », uma facção por elemento.",
+    "tcg_deck_alliance": "Aliança = raça(s) + facção(ões). Ex.: Os Primordiais: raça «Elemental», uma facção por elemento. Cada facção conta dez <hi>clãs</hi>, puramente narrativos: nenhuma regra os lê.",
     "tcg_combat_trade": "Troca <hi>simultânea</hi> por padrão; <hi>Primeiro Ataque</hi> golpeia antes.",
     "tcg_combat_defense": "Defesa: <hi>Escudo</hi> (absorve 1 golpe), <hi>Resistência X</hi> (−X, mín. 1), <hi>Armadura</hi> (½ do dano de combate), <hi>Indestrutível</hi> (imune ao combate), <hi>Transcendência</hi> (imune às ações), <hi>Esquiva</hi>.",
     "tcg_combat_bypass": "Contorno: <hi>Voo</hi> ignora Provocação; <hi>Sombra</hi> = furtivo enquanto não tiver agido.",
@@ -4194,7 +4194,9 @@
       "Les Princes des Abîmes": "A corte demoníaca: fúria, sacrifício e terror, a qualquer preço.",
       "La Forêt Maudite": "Os corrompidos: veneno, maldição e emboscada.",
       "La Garde Damnée": "A elite decaída: armadura, resistência e maleficios — sólida e rancorosa."
-    }
+    },
+    "al_text3": "Por fim, cada facção é composta por <hi>dez clãs</hi>, listados abaixo da sua descrição. O clã pertence ao universo: dá o nome e a história às unidades e aos heróis, e aparece na ficha detalhada de uma carta (linha «Aliança · Facção · Clã»). <hi>Nenhuma regra depende dele</hi> — nem a construção do deck, nem as habilidades. Em contrapartida, você pode filtrar a sua coleção e o construtor de deck por clã.",
+    "al_clans_label": "CLÃS"
   },
   "deck": {
     "alignment_incompatible": "Alinhamentos Bom e Maléfico incompatíveis",

@@ -4137,7 +4137,7 @@
     "tcg_deck_cap_more": "Dieselbe benannte Fähigkeit: höchstens <hi>{n} Vorkommen</hi> (Flug und Gesang ausgenommen; <hi>{autres}</hi>).",
     "tcg_deck_align": "<hi>Gut</hi> und <hi>Böse</hi> dürfen nicht gemischt werden.",
     "tcg_deck_formats": "Formate: Modus <hi>Klassisch</hi> (nur gewöhnliche Karten) oder <hi>Experte</hi> (Seltenheits-Slots) × Umfang <hi>Standard</hi> (Rotation ca. 2 Jahre) oder <hi>Erweitert</hi>.",
-    "tcg_deck_alliance": "Bündnis = Rasse(n) + Fraktion(en). Z. B. Die Urgewalten: Rasse „Elementar“, eine Fraktion pro Element.",
+    "tcg_deck_alliance": "Bündnis = Rasse(n) + Fraktion(en). Bsp.: Die Urgewalten: Rasse „Elementar“, eine Fraktion pro Element. Jede Fraktion zählt zehn <hi>Clans</hi>, die rein erzählerisch sind: Keine Regel wertet sie aus.",
     "tcg_combat_trade": "Der Schlagabtausch erfolgt standardmäßig <hi>gleichzeitig</hi>; <hi>Erster Angriff</hi> schlägt zuerst zu.",
     "tcg_combat_defense": "Verteidigung: <hi>Schild</hi> (absorbiert 1 Treffer), <hi>Resistenz X</hi> (−X, mindestens 1), <hi>Rüstung</hi> (½ Kampfschaden), <hi>Unzerstörbar</hi> (immun im Kampf), <hi>Transzendenz</hi> (immun gegen Aktionen), <hi>Ausweichen</hi>.",
     "tcg_combat_bypass": "Umgehung: <hi>Flug</hi> ignoriert Provokation; <hi>Schatten</hi> = getarnt, solange die Kreatur noch nicht gehandelt hat.",
@@ -4194,7 +4194,9 @@
       "Les Princes des Abîmes": "Der dämonische Hof: Raserei, Opferung und Schrecken, um jeden Preis.",
       "La Forêt Maudite": "Die Verderbten: Gift, Fluch und Hinterhalt.",
       "La Garde Damnée": "Die gefallene Elite: Rüstung, Widerstandskraft und Verderbnis – standhaft und nachtragend."
-    }
+    },
+    "al_text3": "Jede Fraktion besteht schließlich aus <hi>zehn Clans</hi>, die unter ihrer Beschreibung aufgelistet sind. Der Clan gehört zur Spielwelt: Er verleiht den Einheiten und Helden ihren Namen und ihre Geschichte und wird auf dem Detailblatt einer Karte angezeigt (Zeile „Bündnis · Fraktion · Clan“). <hi>Keine Regel hängt von ihm ab</hi> – weder der Deckbau noch die Fähigkeiten. Du kannst deine Sammlung und den Deckbauer jedoch nach Clan filtern.",
+    "al_clans_label": "CLANS"
   },
   "deck": {
     "alignment_incompatible": "Gutes und böses Alignment nicht kompatibel",

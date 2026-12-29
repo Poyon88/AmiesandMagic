@@ -4137,7 +4137,7 @@
     "tcg_deck_cap_more": "Una misma capacidad con nombre: <hi>{n} apariciones</hi> como máximo (Vuelo y Canto quedan exentos; <hi>{autres}</hi>).",
     "tcg_deck_align": "Está prohibido mezclar <hi>Bien</hi> y <hi>Maldad</hi>.",
     "tcg_deck_formats": "Formatos: modo <hi>Clásico</hi> (solo comunes) o <hi>Experto</hi> (ranuras de rareza) × ámbito <hi>Estándar</hi> (rotación de ~2 años) o <hi>Ampliado</hi>.",
-    "tcg_deck_alliance": "Alianza = raza(s) + facción(es). Ej.: Los Primordiales: raza «Elemental», una facción por elemento.",
+    "tcg_deck_alliance": "Alianza = raza(s) + facción(es). Ej. Los Primordiales: raza «Elemental», una facción por elemento. Cada facción cuenta con diez <hi>clanes</hi>, puramente narrativos: ninguna regla los tiene en cuenta.",
     "tcg_combat_trade": "Intercambio <hi>simultáneo</hi> por defecto; <hi>Golpe Certero</hi> golpea antes.",
     "tcg_combat_defense": "Defensa: <hi>Escudo</hi> (absorbe 1 golpe), <hi>Resistencia X</hi> (−X, mín. 1), <hi>Armadura</hi> (½ del daño de combate), <hi>Indestructible</hi> (inmuniza contra el combate), <hi>Trascendencia</hi> (inmuniza contra las acciones), <hi>Esquiva</hi>.",
     "tcg_combat_bypass": "Evasión: <hi>Vuelo</hi> ignora Provocación; <hi>Sombra</hi> = sigiloso mientras no haya actuado.",
@@ -4194,7 +4194,9 @@
       "Les Princes des Abîmes": "La corte demoníaca: furia, sacrificio y terror, cueste lo que cueste.",
       "La Forêt Maudite": "Los corrompidos: veneno, maldición y emboscada.",
       "La Garde Damnée": "La élite caída: armadura, resistencia y maleficios; sólida y rencorosa."
-    }
+    },
+    "al_text3": "Por último, cada facción se compone de <hi>diez clanes</hi>, enumerados bajo su descripción. El clan pertenece al universo: da su nombre y su historia a las unidades y a los héroes, y se muestra en la ficha detallada de una carta (línea «Alianza · Facción · Clan»). <hi>Ninguna regla depende de él</hi>, ni la construcción del mazo ni las habilidades. Sin embargo, puedes filtrar tu colección y el constructor de mazos por clan.",
+    "al_clans_label": "CLANES"
   },
   "deck": {
     "alignment_incompatible": "Alineamientos Bueno y Maléfico incompatibles",

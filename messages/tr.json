@@ -4137,7 +4137,7 @@
     "tcg_deck_cap_more": "Aynı adlı bir yetenek en fazla <hi>{n} kez</hi> bulunabilir (Uçuş ve Ilahi hariç; <hi>{autres}</hi>).",
     "tcg_deck_align": "<hi>İyi</hi> ve <hi>Kötücül</hi> olanları karıştırmak yasaktır.",
     "tcg_deck_formats": "Formatlar: <hi>Klasik</hi> mod (yalnızca yaygınlar) veya <hi>Uzman</hi> mod (nadirlik slotları) × <hi>Standart</hi> kapsam (yaklaşık 2 yıllık rotasyon) veya <hi>Genişletilmiş</hi> kapsam.",
-    "tcg_deck_alliance": "İttifak = ırk(lar) + hizip(ler). Örn. İlkel Varlıklar: « Elemental » ırkı, her element için bir hizip.",
+    "tcg_deck_alliance": "İttifak = ırk(lar) + hizip(ler). Örn. İlkel Varlıklar: « Element » ırkı, her element için bir hizip. Her hizbin, tamamen anlatısal olan on <hi>klanı</hi> vardır: hiçbir kural onları okumaz.",
     "tcg_combat_trade": "Varsayılan olarak <hi>eşzamanlı</hi> vuruş değişimi; <hi>İlk Vuruş</hi> önce vurur.",
     "tcg_combat_defense": "Savunma: <hi>Kalkan</hi> (1 vuruşu emer), <hi>Direnç X</hi> (−X, en az 1), <hi>Zırh</hi> (savaş hasarının yarısı), <hi>Yıkılmaz</hi> (savaşa karşı bağışıklık), <hi>Aşkınlık</hi> (aksiyonlara karşı bağışıklık), <hi>Savuşturma</hi>.",
     "tcg_combat_bypass": "Atlatma: <hi>Uçuş</hi> Kışkırtma’yı yok sayar; <hi>Gölge</hi> = harekete geçene kadar sinsidir.",
@@ -4194,7 +4194,9 @@
       "Les Princes des Abîmes": "Şeytani saray: öfke, kurban ve dehşet; ne pahasına olursa olsun.",
       "La Forêt Maudite": "Yozlaşmışlar: zehir, lanet ve pusu.",
       "La Garde Damnée": "Düşmüş seçkinler: zırh, direnç ve lanetler — sağlam ve kinci."
-    }
+    },
+    "al_text3": "Son olarak her hizip, açıklamasının altında listelenen <hi>on klandan</hi> oluşur. Klan evrene aittir: birimlere ve kahramanlara adlarını ve hikâyelerini verir, ayrıca bir kartın ayrıntılı bilgi sayfasında görünür (« İttifak · Hizip · Klan » satırı). <hi>Hiçbir kural klana bağlı değildir</hi>; ne deste oluşturma ne de yetenekler. Buna karşılık koleksiyonunuzu ve deste oluşturucuyu klana göre filtreleyebilirsiniz.",
+    "al_clans_label": "KLANLAR"
   },
   "deck": {
     "alignment_incompatible": "İyi ve Kötü yönelim uyumsuz",

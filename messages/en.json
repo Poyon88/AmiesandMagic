@@ -4137,7 +4137,7 @@
     "tcg_deck_cap_more": "Any single named ability: maximum of <hi>{n} occurrences</hi> (Flight and Chant are exempt; <hi>{autres}</hi>).",
     "tcg_deck_align": "You may not mix <hi>Good</hi> and <hi>Evil</hi>.",
     "tcg_deck_formats": "Formats: <hi>Classic</hi> mode (commons only) or <hi>Expert</hi> mode (rarity slots) × <hi>Standard</hi> scope (~2-year rotation) or <hi>Extended</hi> scope.",
-    "tcg_deck_alliance": "Alliance = race(s) + faction(s). E.g. The Primordials: the \"Elemental\" race, one faction per element.",
+    "tcg_deck_alliance": "Alliance = race(s) + faction(s). E.g. The Primordials: \"Elemental\" race, one faction per element. Each faction has ten <hi>clans</hi>, purely narrative: no rule reads them.",
     "tcg_combat_trade": "Damage is exchanged <hi>simultaneously</hi> by default; <hi>First Strike</hi> strikes first.",
     "tcg_combat_defense": "Defense: <hi>Divine Shield</hi> (absorbs 1 hit), <hi>Resistance X</hi> (−X, min. 1), <hi>Armor</hi> (½ combat damage), <hi>Indestructible</hi> (immune to combat), <hi>Transcendence</hi> (immune to actions), <hi>Dodge</hi>.",
     "tcg_combat_bypass": "Bypassing: <hi>Flight</hi> ignores Taunt; <hi>Shadow</hi> = stealthy until it has acted.",
@@ -4194,7 +4194,9 @@
       "Les Princes des Abîmes": "The demonic court: fury, sacrifice and terror, at any cost.",
       "La Forêt Maudite": "The corrupted: poison, curses and ambush.",
       "La Garde Damnée": "The fallen elite: armor, resilience and hexes — sturdy and vengeful."
-    }
+    },
+    "al_text3": "Finally, each faction is made up of <hi>ten clans</hi>, listed beneath its description. The clan belongs to the lore: it gives units and heroes their names and their history, and is shown on a card’s detail sheet (the \"Alliance · Faction · Clan\" line). <hi>No rule depends on it</hi>, neither deck building nor abilities. You can, however, filter your collection and the deck builder by clan.",
+    "al_clans_label": "CLANS"
   },
   "deck": {
     "alignment_incompatible": "Good and Evil alignments are incompatible",
