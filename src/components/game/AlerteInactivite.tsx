@@ -1,6 +1,6 @@
 "use client";
 
-// ALERTE D'INACTIVITÉ — le joueur actif n'a rien joué depuis deux tours : s'il
+// ALERTE D'INACTIVITÉ — le joueur actif n'a rien joué au tour précédent : s'il
 // laisse encore filer celui-ci jusqu'au chrono, il perd la partie (règle
 // d'inactivité, cf. engine `forfaitPourInactivite`). Affichée dès le DÉBUT de ce
 // tour, pas à l'échéance : quelqu'un qui revient devant son écran doit avoir le

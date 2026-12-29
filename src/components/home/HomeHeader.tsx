@@ -100,7 +100,7 @@ export default function HomeHeader({ username, goldBalance, goldDebt = 0, backHr
               aria-label={backLabel ?? t('collection_back')}
             >
               <span aria-hidden="true" className="transition-transform group-hover:-translate-x-0.5">←</span>
-              <span className="hidden sm:inline font-display tracking-wide">{backLabel ?? t('collection_back')}</span>
+              <span className="hidden lg:inline whitespace-nowrap font-display tracking-wide">{backLabel ?? t('collection_back')}</span>
             </Link>
           ) : (
             <Link
@@ -132,7 +132,9 @@ export default function HomeHeader({ username, goldBalance, goldDebt = 0, backHr
         </div>
 
         <div className="flex items-center gap-2 md:gap-3">
-          <span className="hidden md:inline text-sm text-am-ink-soft mr-1">
+          {/* À partir de xl seulement : sur un téléphone tenu à l'horizontale (plus
+              large que md) le message passait sous le lien de retour. */}
+          <span className="hidden xl:inline whitespace-nowrap text-sm text-am-ink-soft mr-1">
             {t('welcome')}{" "}
             <span className="am-foil-text font-display font-semibold">
               {username}

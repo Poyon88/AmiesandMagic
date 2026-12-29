@@ -64,7 +64,7 @@ Le texte exact des capacités d'une carte se lit dans sa bulle de détail (survo
 
 **Chrono.** Un tour dure au plus 90 secondes ; à 0, le tour se termine. Les 2 premiers tours de chaque joueur sont plus courts : 60 secondes.
 
-**Inactivité.** Contre un autre joueur, celui qui laisse le chrono arriver à 0 pendant 3 de ses tours consécutifs sans avoir rien fait perd la partie. Jouer une carte, attaquer, utiliser un pouvoir, trancher un choix ou cliquer soi-même sur « Fin de tour » remet ce compte à zéro. Au début du tour décisif, un avertissement s'affiche ; il se renforce dans les dernières secondes. Cette règle ne s'applique pas contre l'ordinateur, où il n'y a pas de chrono.
+**Inactivité.** Contre un autre joueur, celui qui laisse le chrono arriver à 0 pendant 2 de ses tours consécutifs sans avoir rien fait perd la partie. Jouer une carte, attaquer, utiliser un pouvoir, trancher un choix ou cliquer soi-même sur « Fin de tour » remet ce compte à zéro. Au début du tour décisif, un avertissement s'affiche ; il se renforce dans les dernières secondes. Cette règle ne s'applique pas contre l'ordinateur, où il n'y a pas de chrono.
 
 **Découverte un tour sur deux.** À ses tours pairs (son 2e, son 4e, son 6e…), le joueur ne pioche pas : il fait une découverte, c'est-à-dire qu'il choisit 1 carte parmi 3. Selon le réglage en vigueur sur le site, l'offre est : soit 2 Communes de sa faction et 1 Commune d'une autre faction de son alliance (celle-ci un cran plus chère) ; soit 1 Commune de sa faction, 1 Commune d'une autre faction de son alliance, et 1 Commune d'une autre alliance de même alignement ou neutre (celle-ci un cran plus chère ; jamais de Mercenaires). La carte choisie est créée pour lui : son deck n'est pas entamé. Le coût des cartes proposées est tiré au hasard à chaque rang de découverte, et il est le même pour les deux joueurs à la même découverte (la 2e découverte de l'un et la 2e de l'autre). Si une alliance n'a qu'une seule faction, la case « autre faction » est remplacée par une 2e carte de la faction.
 - Sans choix dans le délai, le joueur reçoit une des trois cartes au hasard.
@@ -1640,7 +1640,7 @@ Réglés par l'équipe du jeu (ils peuvent changer) :
 ### Jouer une partie — abandon, déconnexion, résultat
 - Un joueur peut abandonner à tout moment depuis le menu des réglages, y compris pendant le mulligan ; son adversaire gagne immédiatement.
 - Une partie terminée n'accepte plus aucune action : un abandon tardif ne change pas le vainqueur.
-- Se déconnecter ne fait pas perdre la partie sur-le-champ : au retour, le joueur la retrouve dans son état à jour. Mais ses tours continuent de s'écouler, et trois tours consécutifs laissés filer sans rien jouer font perdre la partie par inactivité.
+- Se déconnecter ne fait pas perdre la partie sur-le-champ : au retour, le joueur la retrouve dans son état à jour. Mais ses tours continuent de s'écouler, et deux tours consécutifs laissés filer sans rien jouer font perdre la partie par inactivité.
 - Le vainqueur est établi par le serveur, qui rejoue la partie action par action à partir de la configuration figée ; ce résultat prévaut sur ce qu'affichent les écrans des joueurs.
 - Une partie restée sans aucune activité au-delà du délai d'inactivité est fermée par un passage automatique quotidien.
 

@@ -1,4 +1,4 @@
-// RÈGLE D'INACTIVITÉ — trois tours consécutifs terminés par le chrono sans la
+// RÈGLE D'INACTIVITÉ — deux tours consécutifs terminés par le chrono sans la
 // moindre action font perdre la partie. Un joueur parti imposait jusque-là
 // 90 secondes d'attente par tour à son adversaire, sans fin.
 import { describe, expect, it } from "vitest";
@@ -24,26 +24,26 @@ function partie(regle = true): GameState {
 const enchainer = (s: GameState, actions: GameAction[]) => actions.reduce((st, a) => applyAction(st, a), s);
 
 describe("défaite par inactivité", () => {
-  it("trois tours au chrono sans rien jouer : la partie est perdue au troisième", () => {
+  it("deux tours au chrono sans rien jouer : la partie est perdue au second", () => {
     // MOI laisse filer ; LUI termine ses tours à la main.
-    let s = enchainer(partie(), [CHRONO, CLIC, CHRONO, CLIC]);
+    let s = enchainer(partie(), [CHRONO, CLIC]);
     expect(s.phase).toBe("playing");
-    expect(s.players[0].toursInactifs).toBe(2);
+    expect(s.players[0].toursInactifs).toBe(1);
     s = applyAction(s, CHRONO);
     expect(s.phase).toBe("finished");
     expect(s.winner).toBe("LUI");
     expect(s.finPar).toBe("inactivite");
-    expect(TOURS_INACTIFS_FORFAIT).toBe(3);
+    expect(TOURS_INACTIFS_FORFAIT).toBe(2);
   });
 
   it("terminer soi-même son tour remet le compte à zéro", () => {
-    const s = enchainer(partie(), [CHRONO, CLIC, CHRONO, CLIC, CLIC, CLIC, CHRONO, CLIC, CHRONO, CLIC]);
+    const s = enchainer(partie(), [CHRONO, CLIC, CLIC, CLIC, CHRONO, CLIC, CLIC, CLIC, CHRONO, CLIC]);
     expect(s.phase).toBe("playing");
-    expect(s.players[0].toursInactifs).toBe(2);
+    expect(s.players[0].toursInactifs).toBe(1);
   });
 
   it("un joueur LENT n'est pas un joueur absent : une action dans le tour, et le chrono ne compte pas", () => {
-    let s = enchainer(partie(), [CHRONO, CLIC, CHRONO, CLIC]);
+    let s = enchainer(partie(), [CHRONO, CLIC]);
     const carte = mkInstance(mkCard({ name: "Recrue", attack: 1, health: 1, mana_cost: 0 }));
     s.players[0].hand.push(carte);
     s = applyAction(s, { type: "play_card", cardInstanceId: carte.instanceId });
@@ -55,10 +55,10 @@ describe("défaite par inactivité", () => {
   });
 
   it("chaque joueur a son propre compte", () => {
-    const s = enchainer(partie(), [CHRONO, CHRONO, CHRONO, CHRONO]);
+    const s = enchainer(partie(), [CHRONO, CHRONO]);
     expect(s.phase).toBe("playing");
-    expect(s.players.map((p) => p.toursInactifs)).toEqual([2, 2]);
-    // MOI atteint trois le premier.
+    expect(s.players.map((p) => p.toursInactifs)).toEqual([1, 1]);
+    // MOI atteint deux le premier.
     expect(applyAction(s, CHRONO).winner).toBe("LUI");
   });
 

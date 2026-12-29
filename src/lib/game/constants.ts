@@ -105,7 +105,7 @@ export const TURN_TIMER_OPENING_SECONDS = 60;
 export const TOURS_CHRONO_COURT = 2;
 /** Règle d'inactivité : nombre de tours CONSÉCUTIFS laissés filer jusqu'au
  *  chrono, sans la moindre action, qui font perdre la partie. */
-export const TOURS_INACTIFS_FORFAIT = 3;
+export const TOURS_INACTIFS_FORFAIT = 2;
 /** Fenêtre accordée pour trancher UN choix interactif en attente (déclencheur
  *  « fin de tour », Remontée à la mort…). Volontairement DÉTACHÉE du chrono de
  *  tour : la pause se produit souvent parce que le chrono vient d'expirer, et

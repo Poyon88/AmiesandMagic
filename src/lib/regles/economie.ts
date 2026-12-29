@@ -379,7 +379,7 @@ export const ECONOMIE: Precision[] = [
     regles: [
       "Un joueur peut abandonner à tout moment depuis le menu des réglages, y compris pendant le mulligan ; son adversaire gagne immédiatement.",
       "Une partie terminée n'accepte plus aucune action : un abandon tardif ne change pas le vainqueur.",
-      "Se déconnecter ne fait pas perdre la partie sur-le-champ : au retour, le joueur la retrouve dans son état à jour. Mais ses tours continuent de s'écouler, et trois tours consécutifs laissés filer sans rien jouer font perdre la partie par inactivité.",
+      "Se déconnecter ne fait pas perdre la partie sur-le-champ : au retour, le joueur la retrouve dans son état à jour. Mais ses tours continuent de s'écouler, et deux tours consécutifs laissés filer sans rien jouer font perdre la partie par inactivité.",
       "Le vainqueur est établi par le serveur, qui rejoue la partie action par action à partir de la configuration figée ; ce résultat prévaut sur ce qu'affichent les écrans des joueurs.",
       "Une partie restée sans aucune activité au-delà du délai d'inactivité est fermée par un passage automatique quotidien.",
     ],

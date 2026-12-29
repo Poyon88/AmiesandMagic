@@ -15169,7 +15169,7 @@ export function applyAction(state: GameState, action: GameAction): GameState {
 //
 // Un joueur parti (ou un compte qui laisse filer le temps) imposait 90 secondes
 // d'attente par tour à son adversaire, sans fin : c'était au joueur PRÉSENT
-// d'abandonner. Désormais, TOURS_INACTIFS_FORFAIT tours consécutifs terminés par
+// d'abandonner. Désormais, TOURS_INACTIFS_FORFAIT (2) tours consécutifs terminés par
 // le chrono sans la moindre action font perdre la partie.
 //
 // « Sans la moindre action » : un joueur lent qui pose une carte puis laisse le
