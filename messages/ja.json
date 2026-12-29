@@ -2933,6 +2933,7 @@
     "board": "ボード",
     "card_back": "カード裏面",
     "extra_items": "+{count, plural, =1 {# 個} other {# 個}}",
+    "lot_title": "{count}点セット：{name}",
     "current_bid": "現在の入札額",
     "last_bid": "最新の入札",
     "starting_bid": "開始価格",

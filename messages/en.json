@@ -2933,6 +2933,7 @@
     "board": "Board",
     "card_back": "Back",
     "extra_items": "+{count, plural, =1 {# item} other {# items}}",
+    "lot_title": "Lot of {count}: {name}",
     "current_bid": "Current bid",
     "last_bid": "Last bid",
     "starting_bid": "Starting bid",

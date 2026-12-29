@@ -44,8 +44,11 @@ const S = {
   title: { fontSize: 13, fontFamily: "'Cinzel',serif", fontWeight: 700, color: "#333", marginBottom: 4, letterSpacing: 1 } as React.CSSProperties,
   hint: { fontSize: 10, color: "#888", marginBottom: 12, lineHeight: 1.5 } as React.CSSProperties,
   row: { display: "flex", alignItems: "center", gap: 10, padding: "6px 0", borderBottom: "1px solid #f4f4f4" } as React.CSSProperties,
-  label: { fontSize: 11, fontFamily: "'Cinzel',serif" } as React.CSSProperties,
-  btn: { fontSize: 9, padding: "3px 10px", borderRadius: 4, border: "1px solid #e0e0e0", background: "#fff", cursor: "pointer", fontFamily: "'Cinzel',serif" } as React.CSSProperties,
+  // Couleur EXPLICITE : sans elle, le texte hérite de l'encre claire du thème
+  // du site et devient illisible sur ce fond blanc — les boutons semblaient
+  // désactivés.
+  label: { fontSize: 12, fontFamily: "'Cinzel',serif", color: "#222" } as React.CSSProperties,
+  btn: { fontSize: 11, padding: "4px 12px", borderRadius: 4, border: "1px solid #c8c8c8", background: "#fff", color: "#222", cursor: "pointer", fontFamily: "'Cinzel',serif" } as React.CSSProperties,
 };
 
 export default function AbilitySfxManager() {
@@ -56,6 +59,8 @@ export default function AbilitySfxManager() {
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  /** Capacité dont le bruitage est en cours d'écoute. */
+  const [enEcoute, setEnEcoute] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -108,11 +113,21 @@ export default function AbilitySfxManager() {
     setBusy(null);
   };
 
-  const preview = (url: string) => {
+  /** Écoute, ou arrête si c'est déjà ce son qui joue. Un échec se DIT : avalé
+   *  en silence, il laissait croire que le bouton ne faisait rien. */
+  const preview = (keyword: string, url: string) => {
     audioRef.current?.pause();
+    if (enEcoute === keyword) { setEnEcoute(null); return; }
     const el = new Audio(url);
-    el.volume = 0.6;
-    el.play().catch(() => {});
+    el.volume = 1;
+    el.onended = () => setEnEcoute((k) => (k === keyword ? null : k));
+    el.onerror = () => { setEnEcoute(null); setError("Lecture impossible : le fichier ne se charge pas."); };
+    setError(null);
+    setEnEcoute(keyword);
+    el.play().catch((e: unknown) => {
+      setEnEcoute(null);
+      setError(`Lecture refusée par le navigateur${e instanceof Error ? ` (${e.name})` : ""} : vérifie que l'onglet n'est pas en sourdine.`);
+    });
     audioRef.current = el;
   };
 
@@ -136,14 +151,14 @@ export default function AbilitySfxManager() {
 
       <div style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 10, flexWrap: "wrap" }}>
         <input value={filter} onChange={e => setFilter(e.target.value)} placeholder="Rechercher une capacité…"
-          style={{ flex: 1, minWidth: 180, padding: "5px 10px", borderRadius: 5, border: "1px solid #e0e0e0", fontSize: 11, fontFamily: "'Cinzel',serif" }} />
+          style={{ flex: 1, minWidth: 180, padding: "5px 10px", borderRadius: 5, border: "1px solid #e0e0e0", fontSize: 12, fontFamily: "'Cinzel',serif", color: "#222", background: "#fff" }} />
         <label style={{ fontSize: 10, color: "#666", display: "inline-flex", alignItems: "center", gap: 5, cursor: "pointer" }}>
           <input type="checkbox" checked={onlyWithSound} onChange={e => setOnlyWithSound(e.target.checked)} />
           Sonorisées seulement
         </label>
       </div>
 
-      {error && <div style={{ fontSize: 10, color: "#e74c3c", marginBottom: 8 }}>{error}</div>}
+      {error && <div role="alert" style={{ fontSize: 12, color: "#c0392b", marginBottom: 8 }}>{error}</div>}
 
       <div style={{ maxHeight: 480, overflowY: "auto" }}>
         {visible.map(r => {
@@ -156,14 +171,16 @@ export default function AbilitySfxManager() {
               <span style={{ ...S.label, flex: 1 }}>{r.label}</span>
               {url ? (
                 <>
-                  <button onClick={() => preview(url)} style={S.btn}>▶ Écouter</button>
+                  <button onClick={() => preview(r.id, url)} style={{ ...S.btn, minWidth: 92, ...(enEcoute === r.id ? { background: "#222", color: "#fff", borderColor: "#222" } : {}) }}>
+                    {enEcoute === r.id ? "■ Arrêter" : "▶ Écouter"}
+                  </button>
                   <button onClick={() => remove(r.id)} disabled={busy === r.id}
                     style={{ ...S.btn, borderColor: "#f5a3a3", background: "#fde8e8", color: "#e74c3c" }}>
                     Retirer
                   </button>
                 </>
               ) : (
-                <span style={{ fontSize: 9, color: "#bbb", fontStyle: "italic" }}>aucun son</span>
+                <span style={{ fontSize: 11, color: "#888", fontStyle: "italic" }}>aucun son</span>
               )}
               <label style={{ ...S.btn, opacity: busy === r.id ? 0.5 : 1 }}>
                 {busy === r.id ? "…" : url ? "Remplacer" : "Importer"}

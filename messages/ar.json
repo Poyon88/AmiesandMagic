@@ -2933,6 +2933,7 @@
     "board": "لوحة",
     "card_back": "ظهر البطاقة",
     "extra_items": "+{count, plural, =1 {# غرض} other {# أغراض}}",
+    "lot_title": "مجموعة من {count}: {name}",
     "current_bid": "المزايدة الحالية",
     "last_bid": "آخر مزايدة",
     "starting_bid": "سعر الافتتاح",

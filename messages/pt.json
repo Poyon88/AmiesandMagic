@@ -2933,6 +2933,7 @@
     "board": "Tabuleiro",
     "card_back": "Verso",
     "extra_items": "+{count, plural, =1 {# objeto} other {# objetos}}",
+    "lot_title": "Lote de {count}: {name}",
     "current_bid": "Lance atual",
     "last_bid": "Último lance",
     "starting_bid": "Lance inicial",

@@ -2933,6 +2933,7 @@
     "board": "Plansza",
     "card_back": "Rewers",
     "extra_items": "+{count, plural, =1 {# przedmiot} few {# przedmioty} many {# przedmiotów} other {# przedmiotu}}",
+    "lot_title": "Zestaw {count}: {name}",
     "current_bid": "Aktualna oferta",
     "last_bid": "Ostatnia oferta",
     "starting_bid": "Cena wywoławcza",

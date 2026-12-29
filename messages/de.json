@@ -2933,6 +2933,7 @@
     "board": "Spielfeld",
     "card_back": "Rückseite",
     "extra_items": "+{count, plural, =1 {# Objekt} other {# Objekte}}",
+    "lot_title": "{count}er-Lot: {name}",
     "current_bid": "Aktuelles Gebot",
     "last_bid": "Letztes Gebot",
     "starting_bid": "Mindestgebot",

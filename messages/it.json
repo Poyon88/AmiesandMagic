@@ -2933,6 +2933,7 @@
     "board": "Tabellone",
     "card_back": "Retro",
     "extra_items": "+{count, plural, =1 {# oggetto} other {# oggetti}}",
+    "lot_title": "Lotto di {count}: {name}",
     "current_bid": "Offerta attuale",
     "last_bid": "Ultima offerta",
     "starting_bid": "Offerta iniziale",

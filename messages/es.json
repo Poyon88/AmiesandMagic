@@ -2933,6 +2933,7 @@
     "board": "Tablero",
     "card_back": "Reverso",
     "extra_items": "+{count, plural, =1 {# objeto} other {# objetos}}",
+    "lot_title": "Lote de {count}: {name}",
     "current_bid": "Puja actual",
     "last_bid": "Última puja",
     "starting_bid": "Puja inicial",

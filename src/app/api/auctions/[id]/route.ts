@@ -4,6 +4,7 @@ import { createClient } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
 
 import { attachPrintNumbers } from '@/lib/auction/prints';
+import { localiserCartesDesEncheres } from '@/lib/auction/localize';
 import { blocageMise } from '@/lib/auction/ownership';
 async function getAuthUser() {
   const cookieStore = await cookies();
@@ -105,6 +106,8 @@ export async function GET(
       bidder_username: bidderMap.get(b.bidder_id) ?? null,
     })),
   };
+
+  await localiserCartesDesEncheres(supabase, [result]);
 
   return NextResponse.json({ auction: result });
 }

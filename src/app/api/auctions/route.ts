@@ -7,6 +7,9 @@ import { isPlayerSellingEnabled } from '@/lib/auction/flags';
 import { minStartingBidForLot, forbiddenRarities } from '@/lib/auction/pricing';
 import { ALL_KEYWORDS } from '@/lib/game/keyword-labels';
 import { attachPrintNumbers } from '@/lib/auction/prints';
+import { localiserCartesDesEncheres } from '@/lib/auction/localize';
+import { getLocale } from 'next-intl/server';
+import { DEFAULT_LOCALE, normalizeLocale } from '@/i18n/config';
 import { gateFeature } from '@/lib/geo/rules';
 import type { Keyword } from '@/lib/game/types';
 
@@ -111,7 +114,27 @@ export async function GET(request: Request) {
       }
       cardQuery = cardQuery.eq('card.mana_cost', n);
     }
-    if (search) cardQuery = cardQuery.ilike('card.name', `%${search}%`);
+    if (search) {
+      // NOM : le français ET la langue du visiteur. Un joueur anglophone lit
+      // « Flutist of the Sacred Winds » sur la carte ; chercher « Flutist » doit
+      // la trouver. `%` et `_` sont des jokers d'ILIKE : neutralisés.
+      const motif = `%${search.trim().slice(0, 80).replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
+      const locale = normalizeLocale(await getLocale());
+      const [enFrancais, traduits] = await Promise.all([
+        supabase.from('cards').select('id').ilike('name', motif).limit(500),
+        locale === DEFAULT_LOCALE
+          ? Promise.resolve({ data: [] as { card_id: number }[] })
+          : supabase.from('card_translations').select('card_id').eq('locale', locale).ilike('name', motif).limit(500),
+      ]);
+      const idsParNom = [...new Set([
+        ...(enFrancais.data ?? []).map((c) => c.id as number),
+        ...(traduits.data ?? []).map((c) => c.card_id as number),
+      ])];
+      if (idsParNom.length === 0) {
+        return NextResponse.json({ auctions: [], total: 0, page, limit });
+      }
+      cardQuery = cardQuery.in('card_id', idsParNom);
+    }
 
     const { data: matchingItems } = await cardQuery;
     ensembles.push([...new Set((matchingItems ?? []).map(i => i.auction_id))]);
@@ -218,6 +241,7 @@ export async function GET(request: Request) {
   // Numéro d'exemplaire : jointure impossible (source_id est polymorphe),
   // d'où un enrichissement en une requête pour toute la page.
   await attachPrintNumbers(supabase, auctions);
+  await localiserCartesDesEncheres(supabase, auctions);
 
   return NextResponse.json({ auctions, total: count ?? 0, page, limit });
 }

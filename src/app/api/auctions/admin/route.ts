@@ -62,13 +62,53 @@ export async function GET(request: Request) {
       *,
       items:auction_items(
         *,
-        card:cards(id, name, rarity, alliance),
+        card:cards(id, name, rarity, alliance, faction, card_type),
         board:game_boards(id, name, image_url, rarity),
         card_back:card_backs(id, name, image_url, rarity)
       )
     `, { count: 'exact' });
 
   if (status) query = query.eq('status', status);
+
+  // FILTRES PAR CONTENU DU LOT. Une enchère passe si AU MOINS UN de ses objets
+  // correspond. Ils portent sur la carte (alliance, faction, rareté, type) ; la
+  // recherche par nom regarde aussi les plateaux et les dos de cartes. Toutes
+  // les valeurs sont liées par `.eq` / `.ilike`, jamais interpolées.
+  const alliance = searchParams.get('alliance');
+  const faction = searchParams.get('faction');
+  const rarity = searchParams.get('rarity');
+  const cardType = searchParams.get('cardType');
+  const search = (searchParams.get('search') ?? '').trim().slice(0, 80);
+  const ensembles: string[][] = [];
+
+  if (alliance || faction || rarity || cardType) {
+    let q = supabase.from('auction_items').select('auction_id, card:cards!inner(alliance, faction, rarity, card_type)');
+    if (alliance) q = q.eq('card.alliance', alliance);
+    if (faction) q = faction === '__sans_faction__' ? q.is('card.faction', null) : q.eq('card.faction', faction);
+    if (rarity) q = q.eq('card.rarity', rarity);
+    if (cardType) q = q.eq('card.card_type', cardType);
+    const { data: lignes, error: e } = await q;
+    if (e) return NextResponse.json({ error: e.message }, { status: 500 });
+    ensembles.push([...new Set((lignes ?? []).map((l) => l.auction_id as string))]);
+  }
+
+  if (search) {
+    // `%` et `_` sont des jokers d'ILIKE : neutralisés pour chercher le texte tel quel.
+    const motif = `%${search.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
+    const [cartes, plateaux, dos] = await Promise.all([
+      supabase.from('auction_items').select('auction_id, card:cards!inner(name)').ilike('card.name', motif),
+      supabase.from('auction_items').select('auction_id, board:game_boards!inner(name)').ilike('board.name', motif),
+      supabase.from('auction_items').select('auction_id, card_back:card_backs!inner(name)').ilike('card_back.name', motif),
+    ]);
+    const ids = [cartes, plateaux, dos].flatMap((r) => (r.data ?? []).map((l) => l.auction_id as string));
+    ensembles.push([...new Set(ids)]);
+  }
+
+  if (ensembles.length > 0) {
+    const communs = ensembles.reduce((acc, cur) => { const s = new Set(cur); return acc.filter((id) => s.has(id)); });
+    if (communs.length === 0) return NextResponse.json({ auctions: [], total: 0, page, limit });
+    query = query.in('id', communs);
+  }
 
   query = query.order('created_at', { ascending: false }).range(offset, offset + limit - 1);
 

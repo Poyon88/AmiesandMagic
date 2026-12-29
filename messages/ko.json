@@ -2933,6 +2933,7 @@
     "board": "게임판",
     "card_back": "카드 뒷면",
     "extra_items": "+{count, plural, =1 {#개 아이템} other {#개 아이템}}",
+    "lot_title": "{count}개 묶음: {name}",
     "current_bid": "현재 입찰가",
     "last_bid": "최근 입찰",
     "starting_bid": "시작가",

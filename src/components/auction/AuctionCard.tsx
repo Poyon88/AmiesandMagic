@@ -52,12 +52,17 @@ export default function AuctionCard({ auction }: AuctionCardProps) {
       ? { label: t("status_unsold"), color: "#e74c3c" }
       : { label: t("status_cancelled"), color: "#999" };
 
-  const mainItem = auction.items?.[0];
+  // LOT : la tuile montre une carte à la fois, et une rangée de vignettes
+  // permet de les passer toutes en revue (survol ou appui). Avant, seule la
+  // première carte d'un lot était visible depuis la liste.
+  const [apercu, setApercu] = useState(0);
+  const mainItem = auction.items?.[Math.min(apercu, Math.max(0, (auction.items?.length ?? 1) - 1))];
   const mainCard = mainItem?.card ?? null;
   const mainBoard = mainItem?.board ?? null;
   const mainCardBack = mainItem?.card_back ?? null;
   const itemCount = auction.items?.length ?? 0;
-  const itemName = mainCard?.name ?? mainBoard?.name ?? mainCardBack?.name ?? t("unknown_item");
+  const nomDe = (it: (typeof auction.items)[number] | undefined) => it?.card?.name ?? it?.board?.name ?? it?.card_back?.name ?? t("unknown_item");
+  const itemName = itemCount > 1 ? t("lot_title", { count: itemCount, name: nomDe(mainItem) }) : nomDe(mainItem);
 
   return (
     <div
@@ -148,6 +153,34 @@ export default function AuctionCard({ auction }: AuctionCardProps) {
           </div>
         )}
       </div>
+
+      {itemCount > 1 && (
+        <div role="list" aria-label={t("lot")} style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 5, maxWidth: 200 }}>
+          {auction.items.map((it, i) => {
+            const image = it.card?.image_url ?? it.board?.image_url ?? it.card_back?.image_url ?? null;
+            const actif = i === Math.min(apercu, itemCount - 1);
+            return (
+              <button
+                key={it.id}
+                type="button"
+                role="listitem"
+                title={nomDe(it)}
+                aria-label={nomDe(it)}
+                aria-current={actif}
+                onMouseEnter={() => setApercu(i)}
+                onFocus={() => setApercu(i)}
+                onClick={() => setApercu(i)}
+                style={{
+                  width: 30, height: 42, padding: 0, borderRadius: 4, cursor: "pointer", flexShrink: 0,
+                  border: actif ? "2px solid var(--primary)" : "1px solid rgba(216,178,90,0.35)",
+                  background: image ? `center / cover no-repeat url('${image}')` : "rgba(255,255,255,0.06)",
+                  opacity: actif ? 1 : 0.7,
+                }}
+              />
+            );
+          })}
+        </div>
+      )}
 
       {/* Auction info — clickable to navigate */}
       <div

@@ -2933,6 +2933,7 @@
     "board": "Tahta",
     "card_back": "Kart arkası",
     "extra_items": "+{count, plural, =1 {# eşya} other {# eşya}}",
+    "lot_title": "{count}’li lot: {name}",
     "current_bid": "Güncel teklif",
     "last_bid": "Son teklif",
     "starting_bid": "Başlangıç teklifi",

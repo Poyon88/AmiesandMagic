@@ -2933,6 +2933,7 @@
     "board": "棋盤",
     "card_back": "卡背",
     "extra_items": "+{count, plural, other {# 件物品}}",
+    "lot_title": "{count} 件一組：{name}",
     "current_bid": "目前出價",
     "last_bid": "最後出價",
     "starting_bid": "起標價",

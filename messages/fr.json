@@ -2933,6 +2933,7 @@
     "board": "Plateau",
     "card_back": "Dos",
     "extra_items": "+{count, plural, =1 {# objet} other {# objets}}",
+    "lot_title": "Lot de {count} : {name}",
     "current_bid": "Enchère actuelle",
     "last_bid": "Dernière enchère",
     "starting_bid": "Mise de départ",

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import type { AuctionSettings, AuctionWithDetails } from "@/lib/auction/types";
 import { getAllianceDisplayName, getRarityLabel, RARITIES } from "@/lib/card-engine/constants";
 
@@ -57,6 +57,13 @@ export default function AuctionManager({ cards, firstAvailablePrint }: AuctionMa
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState("");
+  // Filtres de la LISTE des enchères (distincts de ceux du formulaire de création).
+  const [listeRecherche, setListeRecherche] = useState("");
+  const [listeRechercheAppliquee, setListeRechercheAppliquee] = useState("");
+  const [listeAlliance, setListeAlliance] = useState("");
+  const [listeFaction, setListeFaction] = useState("");
+  const [listeRarete, setListeRarete] = useState("");
+  const [listeType, setListeType] = useState("");
   const [page, setPage] = useState(1);
   const [message, setMessage] = useState<{ text: string; type: "success" | "error" } | null>(null);
   const [settingsLoading, setSettingsLoading] = useState(false);
@@ -85,6 +92,11 @@ export default function AuctionManager({ cards, firstAvailablePrint }: AuctionMa
   const [createBuyoutPrice, setCreateBuyoutPrice] = useState("");
   const [createDuration, setCreateDuration] = useState(1440);
   const [createLoading, setCreateLoading] = useState(false);
+  // Plusieurs cartes cochées : UNE enchère par carte par défaut. Le lot (une
+  // seule enchère pour l'ensemble) se demande explicitement — comme dans la
+  // fenêtre de vente des joueurs. Avant, cocher six cartes créait toujours un
+  // lot de six, dont la liste ne montre que la première.
+  const [enLot, setEnLot] = useState(false);
 
   useEffect(() => {
     fetch("/api/auctions/settings")
@@ -108,6 +120,11 @@ export default function AuctionManager({ cards, firstAvailablePrint }: AuctionMa
     setLoading(true);
     const params = new URLSearchParams();
     if (statusFilter) params.set("status", statusFilter);
+    if (listeRechercheAppliquee) params.set("search", listeRechercheAppliquee);
+    if (listeAlliance) params.set("alliance", listeAlliance);
+    if (listeFaction) params.set("faction", listeFaction);
+    if (listeRarete) params.set("rarity", listeRarete);
+    if (listeType) params.set("cardType", listeType);
     params.set("page", String(page));
     params.set("limit", "20");
 
@@ -118,11 +135,19 @@ export default function AuctionManager({ cards, firstAvailablePrint }: AuctionMa
       setTotal(data.total);
     }
     setLoading(false);
-  }, [statusFilter, page]);
+  }, [statusFilter, page, listeRechercheAppliquee, listeAlliance, listeFaction, listeRarete, listeType]);
 
   useEffect(() => {
     fetchAuctions();
   }, [fetchAuctions]);
+
+  // La recherche par nom attend la fin de la frappe avant d'interroger le serveur.
+  const attenteRecherche = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const saisirRecherche = (valeur: string) => {
+    setListeRecherche(valeur);
+    if (attenteRecherche.current) clearTimeout(attenteRecherche.current);
+    attenteRecherche.current = setTimeout(() => { setListeRechercheAppliquee(valeur.trim()); setPage(1); }, 350);
+  };
 
   function toggleCard(cardId: number) {
     const next = new Set(selectedCardIds);
@@ -173,27 +198,43 @@ export default function AuctionManager({ cards, firstAvailablePrint }: AuctionMa
       };
     });
 
-    const res = await fetch("/api/auctions", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        items,
-        starting_bid: bid,
-        buyout_price: buyout,
-        duration_minutes: createDuration,
-      }),
-    });
-    const data = await res.json();
-    if (data.error) {
-      setMessage({ text: data.error, type: "error" });
-    } else {
-      setMessage({ text: "Enchère créée avec succès", type: "success" });
+    // Un envoi par enchère : le lot entier, ou chaque carte à part.
+    const envois = enLot ? [items] : items.map((i) => [i]);
+    const echecs: string[] = [];
+    const restantes = new Set(selectedCardIds);
+    let creees = 0;
+    for (const lot of envois) {
+      try {
+        const res = await fetch("/api/auctions", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ items: lot, starting_bid: bid, buyout_price: buyout, duration_minutes: createDuration }),
+        });
+        const data = await res.json();
+        if (data.error) {
+          const nom = cards.find((c) => c.id === lot[0].card_id)?.name ?? `#${lot[0].card_id}`;
+          echecs.push(enLot ? data.error : `${nom} : ${data.error}`);
+        } else {
+          creees += 1;
+          for (const i of lot) restantes.delete(i.card_id);
+        }
+      } catch {
+        echecs.push("erreur réseau");
+      }
+    }
+    if (echecs.length === 0) {
+      setMessage({ text: creees > 1 ? `${creees} enchères créées avec succès` : "Enchère créée avec succès", type: "success" });
       setSelectedCardIds(new Set());
       setCreateStartingBid("100");
       setCreateBuyoutPrice("");
+      setEnLot(false);
       setShowCreateForm(false);
-      fetchAuctions();
+    } else {
+      // Les cartes refusées restent cochées, pour corriger et renvoyer.
+      setMessage({ text: `${creees} enchère(s) créée(s), ${echecs.length} refusée(s) — ${echecs.join(" ; ")}`, type: "error" });
+      setSelectedCardIds(restantes);
     }
+    if (creees > 0) fetchAuctions();
     setCreateLoading(false);
   }
 
@@ -214,6 +255,14 @@ export default function AuctionManager({ cards, firstAvailablePrint }: AuctionMa
   const factionOptions = [...new Set(cartesDeLaAlliance.map((c) => c.faction).filter((c): c is string => !!c))]
     .sort((a, b) => a.localeCompare(b, "fr"));
   const aDesSansFaction = cartesDeLaAlliance.some((c) => !c.faction);
+  // Listes des filtres de la LISTE : toutes les alliances et factions du
+  // catalogue, pas seulement celles des cartes vendables aujourd'hui (une
+  // ancienne enchère peut porter une carte devenue invendable).
+  const listeAlliances = [...new Set(cards.map((c) => c.alliance).filter(Boolean))]
+    .sort((a, b) => getAllianceDisplayName(a).localeCompare(getAllianceDisplayName(b), "fr"));
+  const listeFactions = [...new Set((listeAlliance ? cards.filter((c) => c.alliance === listeAlliance) : cards).map((c) => c.faction).filter((c): c is string => !!c))]
+    .sort((a, b) => a.localeCompare(b, "fr"));
+  const filtresListeActifs = !!(listeRecherche || listeAlliance || listeFaction || listeRarete || listeType || statusFilter);
   const recherche = cardSearch.trim().toLowerCase();
   const filteredCards = auctionableCards.filter((c) =>
     (!recherche || c.name.toLowerCase().includes(recherche)) &&
@@ -620,6 +669,20 @@ export default function AuctionManager({ cards, firstAvailablePrint }: AuctionMa
               </div>
             </div>
 
+            {selectedCardIds.size > 1 && (
+              <label style={{ display: "flex", alignItems: "flex-start", gap: 8, fontSize: 13, color: "#333", marginBottom: 14, cursor: "pointer" }}>
+                <input type="checkbox" checked={enLot} onChange={(e) => setEnLot(e.target.checked)} style={{ marginTop: 2 }} />
+                <span>
+                  Vendre en un seul lot
+                  <span style={{ display: "block", fontSize: 12, color: "#777", marginTop: 2 }}>
+                    {enLot
+                      ? `Une seule enchère pour les ${selectedCardIds.size} cartes : la mise vaut pour l'ensemble, et la liste n'affiche que la première carte du lot.`
+                      : `${selectedCardIds.size} enchères séparées : la mise, l'achat immédiat et la durée s'appliquent à chaque carte.`}
+                  </span>
+                </span>
+              </label>
+            )}
+
             <button
               onClick={handleCreateAuction}
               disabled={createLoading || selectedCardIds.size === 0}
@@ -634,7 +697,11 @@ export default function AuctionManager({ cards, firstAvailablePrint }: AuctionMa
                 cursor: createLoading || selectedCardIds.size === 0 ? "default" : "pointer",
               }}
             >
-              {createLoading ? "Création..." : `Mettre en vente (${selectedCardIds.size} carte${selectedCardIds.size > 1 ? "s" : ""})`}
+              {createLoading
+                ? "Création..."
+                : selectedCardIds.size > 1 && !enLot
+                  ? `Mettre en vente (${selectedCardIds.size} enchères)`
+                  : `Mettre en vente (${selectedCardIds.size} carte${selectedCardIds.size > 1 ? "s" : ""}${selectedCardIds.size > 1 ? ", un lot" : ""})`}
             </button>
           </div>
         )}
@@ -674,6 +741,50 @@ export default function AuctionManager({ cards, firstAvailablePrint }: AuctionMa
           </select>
         </div>
 
+        {/* Filtres par contenu du lot : une enchère est gardée si au moins un
+            de ses objets correspond. */}
+        <div style={{ display: "grid", gridTemplateColumns: "2fr repeat(4, 1fr) auto", gap: 10, marginBottom: 16 }}>
+          <input
+            type="text"
+            aria-label="Rechercher par nom de carte, de plateau ou de dos"
+            placeholder="Nom de la carte, du plateau, du dos…"
+            value={listeRecherche}
+            onChange={(e) => saisirRecherche(e.target.value)}
+            style={adminInputStyle}
+          />
+          <select aria-label="Filtrer la liste par alliance" value={listeAlliance} style={adminInputStyle}
+            onChange={(e) => { setListeAlliance(e.target.value); setListeFaction(""); setPage(1); }}>
+            <option value="">Toutes les alliances</option>
+            {listeAlliances.map((a) => <option key={a} value={a}>{getAllianceDisplayName(a)}</option>)}
+          </select>
+          <select aria-label="Filtrer la liste par faction" value={listeFaction} style={adminInputStyle}
+            onChange={(e) => { setListeFaction(e.target.value); setPage(1); }}>
+            <option value="">Toutes les factions</option>
+            {listeFactions.map((f) => <option key={f} value={f}>{f}</option>)}
+            <option value={SANS_FACTION}>Sans faction</option>
+          </select>
+          <select aria-label="Filtrer la liste par rareté" value={listeRarete} style={adminInputStyle}
+            onChange={(e) => { setListeRarete(e.target.value); setPage(1); }}>
+            <option value="">Toutes les raretés</option>
+            {RARITIES.map((r) => <option key={r.id} value={r.id}>{r.label}</option>)}
+          </select>
+          <select aria-label="Filtrer la liste par type" value={listeType} style={adminInputStyle}
+            onChange={(e) => { setListeType(e.target.value); setPage(1); }}>
+            <option value="">Tous les types</option>
+            <option value="creature">Créature</option>
+            <option value="spell">Action</option>
+            <option value="item">Objet</option>
+          </select>
+          <button
+            type="button"
+            disabled={!filtresListeActifs}
+            onClick={() => { saisirRecherche(""); setListeAlliance(""); setListeFaction(""); setListeRarete(""); setListeType(""); setStatusFilter(""); setPage(1); }}
+            style={{ padding: "6px 12px", border: "1px solid #ddd", borderRadius: 6, fontSize: 13, background: "#fff", color: filtresListeActifs ? "#333" : "#bbb", cursor: filtresListeActifs ? "pointer" : "default" }}
+          >
+            Effacer
+          </button>
+        </div>
+
         {loading ? (
           <div style={{ textAlign: "center", padding: 30, color: "#999" }}>Chargement...</div>
         ) : auctions.length === 0 ? (
@@ -698,11 +809,16 @@ export default function AuctionManager({ cards, firstAvailablePrint }: AuctionMa
                 return (
                   <tr key={auction.id} style={{ borderBottom: "1px solid #f0f0f0" }}>
                     <td style={tdStyle}>
-                      {mainCard?.name ?? "?"}
+                      {mainCard?.name ?? auction.items?.[0]?.board?.name ?? auction.items?.[0]?.card_back?.name ?? "?"}
                       {(auction.items?.length ?? 0) > 1 && (
                         <span style={{ color: "#999", marginLeft: 4 }}>
                           +{(auction.items?.length ?? 0) - 1}
                         </span>
+                      )}
+                      {mainCard && (
+                        <div style={{ fontSize: 11, color: "#888", marginTop: 2 }}>
+                          {[getRarityLabel(mainCard.rarity), getAllianceDisplayName(mainCard.alliance), mainCard.faction].filter(Boolean).join(" · ")}
+                        </div>
                       )}
                     </td>
                     <td style={tdStyle}>{auction.seller_username ?? "Système"}</td>

@@ -2933,6 +2933,7 @@
     "board": "Игровое поле",
     "card_back": "Рубашка",
     "extra_items": "+{count, plural, =1 {# предмет} one {# предмет} few {# предмета} many {# предметов} other {# предмета}}",
+    "lot_title": "Лот из {count}: {name}",
     "current_bid": "Текущая ставка",
     "last_bid": "Последняя ставка",
     "starting_bid": "Начальная ставка",
