@@ -182,26 +182,32 @@ export async function DELETE(request: Request) {
     });
   }
 
-  // Return items to seller
+  // Les objets retournent d'où ils viennent. Vente d'un JOUEUR : à lui. Vente de
+  // la PLATEFORME : l'exemplaire redevient LIBRE (sans propriétaire) — le rendre
+  // au « vendeur » l'attribuait au compte administrateur qui avait saisi
+  // l'annonce, et le retirait du stock (enchères, forge d'essence).
+  const proprietaireRendu = auction.seller_type === 'admin' ? null : auction.seller_id;
+  const renduLe = proprietaireRendu ? new Date().toISOString() : null;
   for (const item of auction.items) {
     if (item.source_type === 'collection') {
+      if (!proprietaireRendu) continue;
       await supabase
         .from('user_collections')
         .upsert({ user_id: auction.seller_id, card_id: item.card_id }, { onConflict: 'user_id,card_id' });
     } else if (item.source_type === 'print') {
       await supabase
         .from('card_prints')
-        .update({ owner_id: auction.seller_id, assigned_at: new Date().toISOString() })
+        .update({ owner_id: proprietaireRendu, assigned_at: renduLe })
         .eq('id', item.source_id);
     } else if (item.source_type === 'board_print') {
       await supabase
         .from('user_board_prints')
-        .update({ owner_id: auction.seller_id, assigned_at: new Date().toISOString() })
+        .update({ owner_id: proprietaireRendu, assigned_at: renduLe })
         .eq('id', item.source_id);
     } else if (item.source_type === 'card_back_print') {
       await supabase
         .from('user_card_back_prints')
-        .update({ owner_id: auction.seller_id, assigned_at: new Date().toISOString() })
+        .update({ owner_id: proprietaireRendu, assigned_at: renduLe })
         .eq('id', item.source_id);
     }
   }
