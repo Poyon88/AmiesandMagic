@@ -32,9 +32,45 @@ export default function NotificationBell() {
     return () => document.removeEventListener("mousedown", handleClick);
   }, [open]);
 
+  // ─── Le panneau reste DANS l'écran ────────────────────────────────────────
+  //
+  // Il est ancré au bord droit de la cloche et s'ouvre vers la gauche. Sur un
+  // téléphone, la cloche est près du bord gauche : le panneau (340 px) sortait
+  // de l'écran et son texte était illisible, en portrait comme en paysage.
+  // On mesure donc la cloche à l'ouverture (et à chaque rotation ou
+  // redimensionnement) pour borner la largeur à l'écran et décaler le panneau
+  // de ce qui dépasse. Positionnement relatif à la cloche, pas `fixed` : un
+  // ancêtre à filtre ou transformation le fausserait sous Safari.
+  const MARGE = 8;
+  const [cadre, setCadre] = useState({ width: 340, right: 0, maxHeight: 400 });
+  function mesurer() {
+    const r = ref.current?.getBoundingClientRect();
+    if (!r) return;
+    const ecran = document.documentElement.clientWidth;
+    const width = Math.min(340, ecran - 2 * MARGE);
+    // Bord gauche qu'aurait le panneau aligné sur la cloche ; s'il sort à
+    // gauche, on le pousse d'autant vers la droite (sans sortir à droite).
+    const depasse = Math.max(0, MARGE - (r.right - width));
+    const right = -Math.min(depasse, Math.max(0, ecran - MARGE - r.right));
+    const maxHeight = Math.max(160, Math.min(400, window.innerHeight - r.bottom - 8 - MARGE));
+    setCadre({ width, right, maxHeight });
+  }
+  useEffect(() => {
+    if (!open) return;
+    window.addEventListener("resize", mesurer);
+    window.addEventListener("orientationchange", mesurer);
+    return () => {
+      window.removeEventListener("resize", mesurer);
+      window.removeEventListener("orientationchange", mesurer);
+    };
+  }, [open]);
+
   function handleOpen() {
+    if (!open) {
+      mesurer();
+      fetchNotifications();
+    }
     setOpen(!open);
-    if (!open) fetchNotifications();
   }
 
   /** Enchère visée par une notification, ou `null`.
@@ -141,10 +177,10 @@ export default function NotificationBell() {
           style={{
             position: "absolute",
             top: "100%",
-            right: 0,
+            right: cadre.right,
             marginTop: 8,
-            width: 340,
-            maxHeight: 400,
+            width: cadre.width,
+            maxHeight: cadre.maxHeight,
             overflow: "auto",
             background: "var(--background)",
             border: "1px solid var(--card-border)",
