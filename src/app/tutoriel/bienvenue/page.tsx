@@ -5,18 +5,9 @@ import { createClient } from "@/lib/supabase/server";
 import { LECONS } from "@/lib/tutoriel/lecons";
 import { MENTORS, estAllianceDeLecon } from "@/lib/tutoriel/mentors";
 import { ESSENCE_TUTORIEL_TOTAL } from "@/lib/tutoriel/sommaire";
-import { avec, traduit } from "@/lib/tutoriel/textes";
+import { BIENVENUE, avec, traduit } from "@/lib/tutoriel/textes";
 
 export const metadata = { title: "Premiers pas | Armies of Legends" };
-
-const TEXTES = {
-  titre: "Ton armée t'attend",
-  invitation: "Je suis {mentor}. Avant ta première bataille, laisse-moi te montrer comment on mène une armée : quelques parties courtes, à ton rythme.",
-  recompense: "Le tutoriel entier rapporte {n} essence, de quoi forger une carte.",
-  commencer: "Commencer la première leçon",
-  plusTard: "Plus tard",
-  retrouver: "Tu retrouveras les leçons à tout moment dans « Comment jouer ».",
-} as const;
 
 /** Proposé UNE fois, à la fin de l'inscription : le choix d'alliance y mène.
  *  Rien n'oblige à suivre le tutoriel. */
@@ -30,7 +21,7 @@ export default async function BienvenuePage() {
 
   const { data: heros } = await supabase.from("heroes").select("name, thumbnail_url").eq("id", MENTORS[alliance].heroId).maybeSingle();
   const t = await getTranslations();
-  const dire = (k: keyof typeof TEXTES) => traduit(t, `bienvenue.${k}`, TEXTES[k]);
+  const dire = (k: keyof typeof BIENVENUE) => traduit(t, `bienvenue.${k}`, BIENVENUE[k]);
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-am-bg-0 px-4 py-12 text-am-ink">

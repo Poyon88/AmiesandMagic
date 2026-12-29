@@ -72,7 +72,7 @@ export default function EcranLecon({ lecon, inst, onRejouer, onQuitter }: Props)
         <BulleMentor
           etape={etape}
           texte={dire(etape.id, etape.texte)}
-          indice={indices > 0 ? dire(`${etape.id}.indice${indices}`, listeIndices[indices - 1]) : null}
+          indice={indices > 0 ? dire(`${etape.id}_indice${indices}`, listeIndices[indices - 1]) : null}
           rang={cours.rang}
           total={lecon.etapes.length}
           mentor={inst.mentor}

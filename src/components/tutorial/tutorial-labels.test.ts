@@ -13,7 +13,11 @@ import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import { ABILITIES } from "@/lib/game/abilities";
 
-const SRC = fs.readFileSync("src/components/tutorial/TutorialView.tsx", "utf8");
+// La prose du guide vit dans les messages français (`tutorial.*`), où les termes
+// mis en valeur sont balisés <hi>…</hi>.
+const SRC = Object.values(
+  (JSON.parse(fs.readFileSync("messages/fr.json", "utf8")) as { tutorial: Record<string, unknown> }).tutorial,
+).filter((v): v is string => typeof v === "string").join("\n");
 
 /** Libellés officiels côté créature ET côté sort. */
 function libellesOfficiels(): Set<string> {
@@ -37,7 +41,7 @@ const LIBELLES_PERIMES: Record<string, string> = {
 describe("tutoriel — noms de capacités", () => {
   it("n'emploie aucun libellé périmé", () => {
     const fautes = Object.entries(LIBELLES_PERIMES)
-      .filter(([perime]) => new RegExp(`<Hi>${perime}</Hi>`).test(SRC))
+      .filter(([perime]) => new RegExp(`<hi>${perime}</hi>`).test(SRC))
       .map(([perime, actuel]) => `« ${perime} » → devrait être « ${actuel} »`);
     expect(fautes).toEqual([]);
   });
@@ -55,7 +59,7 @@ describe("tutoriel — noms de capacités", () => {
     // sans avoir à la connaître d'avance : un terme mis en valeur qui CONTIENT
     // un libellé officiel sans lui être égal est presque toujours une paraphrase.
     const officiels = [...libellesOfficiels()].filter(l => l.length >= 6);
-    const misEnAvant = [...SRC.matchAll(/<Hi>([^<]{3,40})<\/Hi>/g)].map(m => m[1].trim());
+    const misEnAvant = [...SRC.matchAll(/<hi>([^<]{3,40})<\/hi>/g)].map(m => m[1].trim());
     const variantes = [...new Set(misEnAvant)]
       .filter(t => officiels.some(l => t !== l && t.includes(l)))
       .map(t => `« ${t} »`);

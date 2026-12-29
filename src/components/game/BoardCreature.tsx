@@ -5,6 +5,7 @@ import { useState, useRef, memo, useMemo } from "react";
 import { useCoupDiffere } from "./useCoupDiffere";
 import { titleFontScale } from "@/lib/game/card-title";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import type { CardInstance, GameAction, Keyword } from "@/lib/game/types";
 import { useGameStore, selectPowerTargetingColor } from "@/lib/store/gameStore";
@@ -163,6 +164,7 @@ function BoardCreature({
   onAction,
   languettes,
 }: BoardCreatureProps) {
+  const tJeu = useTranslations("game");
   // Vue d'AFFICHAGE (cf. HandCard) : capacités Singulier toujours visibles.
   const card = displayCardOf(creature);
   const { localizeName } = useCardText();
@@ -667,9 +669,9 @@ function BoardCreature({
             cursor: "pointer",
             whiteSpace: "nowrap",
           }}
-          title="Engage cette créature pour activer sa capacité tap"
+          title={tJeu("activate_power_hint")}
         >
-          ⟲ Activer{pouvoirs.length > 1 ? ` (${pouvoirs.length})` : ""}
+          ⟲ {tJeu("activate_power")}{pouvoirs.length > 1 ? ` (${pouvoirs.length})` : ""}
         </button>
       )}
 

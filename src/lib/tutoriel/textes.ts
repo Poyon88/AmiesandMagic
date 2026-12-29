@@ -1,7 +1,8 @@
 // TEXTES DU TUTORIEL. Le français est écrit dans les leçons (et ci-dessous pour
-// l'habillage) : c'est la source. Une fois les leçons rodées, une passe de
-// traduction remplira `lecons.*` dans messages/<langue>.json ; d'ici là, une
-// langue sans traduction lit le français.
+// l'habillage) : c'est la source. `npm run tutoriel:textes` le recopie dans
+// messages/fr.json sous `lecons.*` (cf. catalogue.ts), d'où le pipeline de
+// traduction le porte dans les autres langues. Une clé absente d'une langue
+// retombe sur le français écrit ici.
 import type { Card } from "@/lib/game/types";
 
 export const HABILLAGE = {
@@ -39,12 +40,28 @@ export const HABILLAGE = {
   terminer: "Terminer",
 } as const;
 
-type Traducteur = { (cle: string): string; has: (cle: string) => boolean };
+/** Écran de bienvenue, proposé à la fin de l'inscription. */
+export const BIENVENUE = {
+  titre: "Ton armée t'attend",
+  invitation: "Je suis {mentor}. Avant ta première bataille, laisse-moi te montrer comment on mène une armée : quelques parties courtes, à ton rythme.",
+  recompense: "Le tutoriel entier rapporte {n} essence, de quoi forger une carte.",
+  commencer: "Commencer la première leçon",
+  plusTard: "Plus tard",
+  retrouver: "Tu retrouveras les leçons à tout moment dans « Comment jouer ».",
+} as const;
 
-/** La traduction si elle existe, sinon le français d'origine. */
+type Traducteur = { raw: (cle: string) => unknown; has: (cle: string) => boolean };
+
+/** La traduction si elle existe, sinon le français d'origine.
+ *
+ *  Lue BRUTE (`t.raw`) : ces textes portent leurs propres repères — {archere},
+ *  {mentor}, {n} — remplis par `remplir` / `avec`. Passés par le formateur de
+ *  next-intl, ils seraient pris pour des arguments manquants. */
 export function traduit(t: Traducteur, cle: string, fr: string): string {
   const complete = `lecons.${cle}`;
-  return t.has(complete) ? t(complete) : fr;
+  if (!t.has(complete)) return fr;
+  const brut = t.raw(complete);
+  return typeof brut === "string" ? brut : fr;
 }
 
 /** Remplace {salut}, {mentor} et {rôle de carte} dans une réplique. */

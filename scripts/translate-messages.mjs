@@ -90,18 +90,58 @@ function readJson(p, fallback) {
   }
 }
 
+// ─── tutoriel (clés lecons.*) ───────────────────────────────────────────────
+// Les leçons nomment des capacités, des raretés et des libellés d'écran que le
+// joueur voit ailleurs dans le jeu : la traduction doit reprendre EXACTEMENT
+// ceux du catalogue de la langue, sans quoi la leçon parle d'un bouton qui ne
+// porte pas ce nom. On ne donne au modèle que les termes présents dans le lot.
+const SANS_X = /\s*(\+?X(\/\+?Y)?)$/;
+const PRIORITE_LIBELLES = ["game.", "lecons.habillage.", "lecons.chapitres.", "account.", "shop.", "home.", "tutorial.", "deck.", "auction.", "tournaments."];
+function glossaireTutoriel(entries, locale) {
+  const fr = flatten(readJson(path.join(MESSAGES_DIR, `${SOURCE_LOCALE}.json`), {}));
+  const cible = flatten(readJson(path.join(MESSAGES_DIR, `${locale}.json`), {}));
+  const texte = entries.map((e) => e.value).join("\n");
+  const paires = new Map();
+  for (const [k, v] of Object.entries(fr)) {
+    if (typeof v !== "string" || typeof cible[k] !== "string") continue;
+    if (!/^vocab\.(keywords|spell_keywords)\.[^.]+\.label$/.test(k) && !/^vocab\.rarities\./.test(k) && !/^vocab\.alliances\.[^.]+\.displayName$/.test(k)) continue;
+    const base = v.replace(SANS_X, "").trim();
+    if (base.length < 3 || paires.has(base)) continue;
+    const motif = new RegExp(`(^|[^\\p{L}])${base.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^\\p{L}]|$)`, "u");
+    if (motif.test(texte)) paires.set(base, cible[k].replace(SANS_X, "").trim());
+  }
+  for (const m of texte.matchAll(/« ([^»{}]+) »/g)) {
+    const libelle = m[1];
+    if (paires.has(libelle)) continue;
+    const cles = Object.keys(fr).filter((k) => fr[k] === libelle && typeof cible[k] === "string");
+    const cle = PRIORITE_LIBELLES.map((p) => cles.find((k) => k.startsWith(p))).find(Boolean);
+    if (cle) paires.set(libelle, cible[cle]);
+  }
+  return [...paires].map(([a, b]) => `« ${a} » → ${b}`).join(" ; ");
+}
+
 // ─── appel modèle (TSV) ─────────────────────────────────────────────────────
 function buildPrompt(entries, locale) {
   const lang = LANG_NAMES[locale];
   // entries: [{key, value}]. On envoie clé + valeur, on ne traduit QUE la valeur.
   const lines = entries.map((e) => `${e.key}\t${e.value.replace(/\n/g, "\\n")}`).join("\n");
+  const tutoriel = entries.some((e) => e.key.startsWith("lecons."));
+  // Le guide « Comment jouer » (tutorial.*) nomme les mêmes capacités : même glossaire.
+  const guide = entries.some((e) => e.key.startsWith("tutorial."));
+  const glossaire = tutoriel || guide ? glossaireTutoriel(entries, locale) : "";
+  const consigneGuide = !guide ? "" : `
+- Keys under tutorial.* are the written rules guide: explanatory prose, not UI chrome — translate every sentence in full, do NOT shorten. They contain inline tags such as <hi>…</hi>, <teal>…</teal> or <centry>…</centry>: keep every tag, with the same name, wrapped around the equivalent words in the translation; never translate, add or drop a tag. Never put a straight apostrophe (') directly before a tag or a {placeholder}: use the typographic apostrophe (’) there. Keys under tutorial.faction_blurbs.* describe a faction's play style in one sentence.${glossaire ? `
+- GUIDE GLOSSARY — these ability names, rarities and labels appear elsewhere in the game under EXACTLY these translations. Use them verbatim (inflect only where grammar requires), never a synonym: ${glossaire}.` : ""}`;
+  const consigneTutoriel = !tutoriel ? "" : `
+- Keys under lecons.* belong to the in-game TUTORIAL. Most are lines SPOKEN by a mentor hero to the player: use the informal singular second person where the language has one (as French « tu »), in a warm, direct teaching voice. These are full sentences — do NOT shorten or summarise them (the "keep it concise" rule does not apply), and do not drop any sentence. Placeholders such as {archere}, {mentor} or {n} are replaced at runtime by a card name, a hero name or a number: keep them verbatim, and build the sentence so it stays grammatical whatever the name is (avoid agreement or case endings that depend on it). Letters and symbols quoted as icons (« S », « A », « C », « / », « ? », ✦) are drawn on the card: keep them unchanged. Use the target language's own quotation marks instead of « ».${glossaire ? `
+- TUTORIAL GLOSSARY — these ability names, rarities and on-screen labels appear elsewhere in the game under EXACTLY these translations. Use them verbatim (inflect only where grammar requires), never a synonym: ${glossaire}.` : ""}`;
   return `You are a professional game localizer for "Armies of Legends", a dark-fantasy fantasy card game UI. Translate the VALUES below from French into idiomatic ${lang}.
 
 You receive one entry per line: a key, a TAB, then the French value. Rules:
 - Translate ONLY the value. Never translate or alter the key.
 - Preserve EXACTLY every placeholder like {name}, {count}, {n} and any ICU syntax (plural/select blocks, #). Do not translate text inside {…}.
 - Keep the literal sequence \\n (backslash + n) intact where present — it marks a line break.
-- Keep it concise; this is UI chrome (buttons, labels, menus).
+- Keep it concise; this is UI chrome (buttons, labels, menus).${consigneTutoriel}${consigneGuide}
 - Keys under vocab.races_forms.* / vocab.factions_forms.* / vocab.alliances_forms.* are GRAMMATICAL SURFACE FORMS of one same noun: "def" = singular with definite article, "bare" = singular with no article, "de" = genitive/"of the" form, "pl" = plural. Keep them mutually consistent and correctly inflected for the target language. If the language has no articles or no case marking, the forms may legitimately be identical.
 - CRITICAL: the {race}, {faction}, {alliance} and {alignment} placeholders ALREADY CONTAIN their own article/determiner (French "le Démon", English "the Demon"). NEVER write an article directly before such a placeholder — write "Adds {race} to your hand", never "Adds the {race} to your hand".
 - GLOSSARY (hierarchy, since 2026-12-28) — the game groups cards on two levels. The TOP level is called « alliance » in French (ten of them, e.g. « Les Royaumes Libres »); the level BELOW it is called « faction » (e.g. « Le Royaume du Nord »). Translate these two words EXACTLY and consistently, never swapping them: « alliance » → English "Alliance", Spanish "Alianza", German "Bündnis", Italian "Alleanza", Portuguese "Aliança", Japanese "同盟", Simplified Chinese "联盟", Russian "Альянс", Arabic "التحالف", Korean "동맹", Traditional Chinese "聯盟", Turkish "İttifak", Polish "Przymierze" ; « faction » → English "Faction", Spanish "Facción", German "Fraktion", Italian "Fazione", Portuguese "Facção", Japanese "陣営", Simplified Chinese "阵营", Russian "Фракция", Arabic "الفصيل", Korean "진영", Traditional Chinese "陣營", Turkish "Hizip", Polish "Frakcja". Inflect them as the sentence requires. Do NOT use the word for "clan" for either of these two levels. A THIRD, lower level exists since 2026-12-28 and IS called « clan » in French (ten clans per faction, e.g. « Tianheng », purely narrative): translate « clan » EXACTLY as English "Clan", Spanish "Clan", German "Clan", Italian "Clan", Portuguese "Clã", Japanese "氏族", Simplified Chinese "氏族", Russian "Клан", Arabic "العشيرة", Korean "클랜", Traditional Chinese "氏族", Turkish "Klan", Polish "Klan" — never as the word used for « faction ». Clan NAMES themselves (Tianheng, Hrafnvik…) are proper nouns and are never translated. The abilities « Fierté de la faction X » and « Appel de la faction X » are named after the faction level (English "Faction Pride X", "Faction Call X").

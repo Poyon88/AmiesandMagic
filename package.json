@@ -10,6 +10,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "livret": "vite-node --config vitest.config.ts scripts/generate-livret.ts",
+    "tutoriel:textes": "vite-node --config vitest.config.ts scripts/textes-tutoriel.ts",
     "tutoriel:verifier": "vite-node --config vitest.config.ts scripts/verifier-tutoriel.ts"
   },
   "dependencies": {
