@@ -19,7 +19,9 @@ export type AuthErrorKey =
   | "user_already_exists"
   | "signups_disabled"
   | "database_error"
-  | "captcha_failed";
+  | "captcha_failed"
+  | "disposable_email"
+  | "signup_ip_limit";
 
 const BY_CODE: Record<string, AuthErrorKey> = {
   over_email_send_rate_limit: "email_rate_limit",
@@ -35,6 +37,11 @@ const BY_CODE: Record<string, AuthErrorKey> = {
 };
 
 const BY_MESSAGE: [RegExp, AuthErrorKey][] = [
+  // Refus du crochet d'inscription (supabase-migration-inscription-durcie.sql) :
+  // il renvoie ces deux mots tels quels. EN TÊTE : « signup_ip_limit » ne doit
+  // pas être pris pour une inscription fermée.
+  [/signup_disposable_email/, "disposable_email"],
+  [/signup_ip_limit/, "signup_ip_limit"],
   [/rate limit/i, "email_rate_limit"],
   [/invalid login credentials/i, "invalid_credentials"],
   [/email not confirmed/i, "email_not_confirmed"],
@@ -57,10 +64,16 @@ const BY_MESSAGE: [RegExp, AuthErrorKey][] = [
 export function authErrorKey(err: unknown): AuthErrorKey | null {
   if (!err || typeof err !== "object") return null;
 
+  const message = (err as { message?: unknown }).message;
+  // Le crochet d'inscription d'abord : son refus arrive sous un code générique
+  // que la table des codes pourrait lire autrement.
+  if (typeof message === "string") {
+    for (const [pattern, key] of BY_MESSAGE.slice(0, 2)) if (pattern.test(message)) return key;
+  }
+
   const code = (err as { code?: unknown }).code;
   if (typeof code === "string" && BY_CODE[code]) return BY_CODE[code];
 
-  const message = (err as { message?: unknown }).message;
   if (typeof message !== "string") return null;
   for (const [pattern, key] of BY_MESSAGE) {
     if (pattern.test(message)) return key;

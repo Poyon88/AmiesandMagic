@@ -20,7 +20,7 @@ export default function EssenceHistory() {
   function detail(tx: EssenceTransaction): string | null {
     // La victoire du jour n'a rien à ajouter à son libellé : sa description
     // en base le répète, en français.
-    if (tx.type === "reward_daily_win") return null;
+    if (tx.type === "reward_daily_win" || tx.type === "reward_tutorial") return null;
     if (tx.type !== "craft") return tx.description;
     const m = tx.metadata as { kind?: string; rarity?: string; alliance?: string; faction?: string; print_number?: number; max_prints?: number };
     const quoi = m.kind === "hero" ? `${tShop("kind_hero")} · ${vocab.rarityLabel(m.rarity)}` : vocab.rarityLabel(m.rarity);

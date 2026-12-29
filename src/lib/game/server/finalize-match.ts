@@ -34,7 +34,7 @@ export async function cloturerPartie(
     const snap = lireHistorique(setupRow.setup as MatchSetupSnapshot);
     const [{ setup, changedCardIds, missingCardIds }, actionsRes, mulligansRes] = await Promise.all([
       setupFromSnapshot(db, snap),
-      db.from("match_actions").select("seq, action, author_id").eq("match_id", id).order("seq", { ascending: true }),
+      db.from("match_actions").select("seq, action, author_id, created_at").eq("match_id", id).order("seq", { ascending: true }),
       db.from("match_mulligans").select("player_id, action").eq("match_id", id),
     ]);
     if (actionsRes.error) throw new Error(actionsRes.error.message);

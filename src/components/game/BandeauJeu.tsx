@@ -11,6 +11,7 @@
 
 import type { ReactNode } from "react";
 import { motion } from "framer-motion";
+import { useSignalerBandeau } from "./bandeau-presence";
 
 type Ton = "attente" | "cible" | "arcane";
 
@@ -87,6 +88,7 @@ export function BoutonBandeau({ children, onClick, disabled = false, principal =
 
 export default function BandeauJeu({ ton = "cible", surtitre, sousLeChrono = false, detail, actions, children }: Props) {
   const lueur = LUEUR[ton];
+  useSignalerBandeau();
   return (
     // Centrage par un conteneur fixe pleine largeur : le `transform` reste libre
     // pour l'animation d'entrée (un translate -50 % s'y serait fait écraser).

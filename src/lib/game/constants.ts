@@ -98,6 +98,14 @@ export const SEUIL_DECK_THRESHOLD = 25;
 export const LOW_HP_TRIGGER_THRESHOLD = 15;
 export const CARDS_DRAWN_PER_TURN = 1;
 export const TURN_TIMER_SECONDS = 90;
+/** Chrono des premiers tours de chaque joueur, plus court : avec 1 ou 2 points
+ *  de mana il y a peu à décider (cf. dureeDuTour, choice-timer.ts). */
+export const TURN_TIMER_OPENING_SECONDS = 60;
+/** Nombre de tours PROPRES à chaque joueur qui se jouent au chrono court. */
+export const TOURS_CHRONO_COURT = 2;
+/** Règle d'inactivité : nombre de tours CONSÉCUTIFS laissés filer jusqu'au
+ *  chrono, sans la moindre action, qui font perdre la partie. */
+export const TOURS_INACTIFS_FORFAIT = 3;
 /** Fenêtre accordée pour trancher UN choix interactif en attente (déclencheur
  *  « fin de tour », Remontée à la mort…). Volontairement DÉTACHÉE du chrono de
  *  tour : la pause se produit souvent parce que le chrono vient d'expirer, et

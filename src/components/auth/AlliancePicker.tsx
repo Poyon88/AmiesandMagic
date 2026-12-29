@@ -46,7 +46,8 @@ export default function AlliancePicker() {
         setError(code && ERROR_KEYS.has(code) ? t(`alliance_${code}`) : t("generic_error"));
         return;
       }
-      router.push("/");
+      // Alliance choisie : son héros propose la première leçon du tutoriel.
+      router.push("/tutoriel/bienvenue");
       router.refresh();
     } catch {
       setError(t("generic_error"));

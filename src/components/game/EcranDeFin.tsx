@@ -72,9 +72,11 @@ interface Props {
   /** Partie contre l'ordinateur : rejouer, revenir au choix de l'adversaire,
    *  ou retourner au menu principal. */
   solo?: { onRejouer: () => void; onQuitter: () => void } | null;
+  /** La partie s'est terminée par la défaite par inactivité d'un joueur. */
+  parInactivite?: boolean;
 }
 
-export default function EcranDeFin({ victoire, essenceDuJour, solo = null }: Props) {
+export default function EcranDeFin({ victoire, essenceDuJour, solo = null, parInactivite = false }: Props) {
   const t = useTranslations("game");
   const reduced = useReducedMotion();
   const couleur = victoire ? "#f4e09a" : "#c0392b";
@@ -166,6 +168,18 @@ export default function EcranDeFin({ victoire, essenceDuJour, solo = null }: Pro
           </motion.h1>
           <Filet couleur={couleur} sens={-1} />
         </div>
+
+        {parInactivite && (
+          <motion.p
+            role="status"
+            style={{ marginTop: 18, maxWidth: 520, fontFamily: CINZEL, fontSize: "clamp(0.9rem, 1.4vw, 1.1rem)", fontWeight: 600, color: "rgba(255,255,255,0.82)" }}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.7 }}
+          >
+            {victoire ? t("end_inactivity_win") : t("end_inactivity_loss")}
+          </motion.p>
+        )}
 
         {victoire && essenceDuJour != null && (
           <motion.p

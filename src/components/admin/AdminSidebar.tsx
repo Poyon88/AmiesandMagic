@@ -24,6 +24,7 @@ const menuItems = [
   { label: "Icônes", href: "/admin/keyword-icons", icon: "🎨" },
   { label: "Joueurs", href: "/admin/players", icon: "👥" },
   { label: "Activité", href: "/admin/activite", icon: "📈" },
+  { label: "Forges suspectes", href: "/admin/forges", icon: "🕵️" },
   { label: "Retours joueurs", href: "/admin/feedback", icon: "💬" },
   { label: "Équilibrage", href: "/admin/analytics", icon: "⚖️" },
   { label: "Simulateur", href: "/admin/simulator", icon: "🤖" },

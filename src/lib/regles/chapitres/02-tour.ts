@@ -7,6 +7,9 @@ import {
   MULLIGAN_TIMER_SECONDS,
   STARTING_HAND_SIZE,
   STARTING_MANA,
+  TOURS_CHRONO_COURT,
+  TOURS_INACTIFS_FORFAIT,
+  TURN_TIMER_OPENING_SECONDS,
   TURN_TIMER_SECONDS,
 } from "@/lib/game/constants";
 import type { Chapitre, ContexteLivret } from "../livret";
@@ -55,7 +58,9 @@ export const tour: Chapitre = {
 
 **Pendant son tour**, le joueur joue autant de cartes que son mana le permet, attaque avec ses unités, utilise le pouvoir de son héros, dans l'ordre qu'il veut. Puis il passe la main (fin de tour).
 
-**Chrono.** Un tour dure au plus ${TURN_TIMER_SECONDS} secondes ; à 0, le tour se termine.
+**Chrono.** Un tour dure au plus ${TURN_TIMER_SECONDS} secondes ; à 0, le tour se termine. Les ${TOURS_CHRONO_COURT} premiers tours de chaque joueur sont plus courts : ${TURN_TIMER_OPENING_SECONDS} secondes.
+
+**Inactivité.** Contre un autre joueur, celui qui laisse le chrono arriver à 0 pendant ${TOURS_INACTIFS_FORFAIT} de ses tours consécutifs sans avoir rien fait perd la partie. Jouer une carte, attaquer, utiliser un pouvoir, trancher un choix ou cliquer soi-même sur « Fin de tour » remet ce compte à zéro. Au début du tour décisif, un avertissement s'affiche ; il se renforce dans les dernières secondes. Cette règle ne s'applique pas contre l'ordinateur, où il n'y a pas de chrono.
 ${decouverte(ctx)}
 **Main pleine.** La main contient au plus ${MAX_HAND_SIZE} cartes. Une carte piochée au-delà est perdue.
 

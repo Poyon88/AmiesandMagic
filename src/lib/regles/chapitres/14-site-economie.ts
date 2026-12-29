@@ -1,7 +1,7 @@
 import { MIN_STARTING_BID } from "@/lib/auction/pricing";
 import { USERNAME_MAX, USERNAME_MIN } from "@/lib/auth/username";
 import { LIMITED_PRINT_COUNTS, RARITY_MAP } from "@/lib/card-engine/constants";
-import { CREDIT_EXPIRY_ALERT_DAYS, ESSENCE_CRAFT_COST, ESSENCE_CRAFT_HERO_ONE_IN, ESSENCE_CRAFT_ODDS, ESSENCE_DAILY_WIN } from "@/lib/economy/constants";
+import { CREDIT_EXPIRY_ALERT_DAYS, ESSENCE_CRAFT_COST, ESSENCE_CRAFT_HERO_ONE_IN, ESSENCE_CRAFT_ODDS, ESSENCE_DAILY_WIN, ESSENCE_TUTORIEL_CHAPITRE, ESSENCE_TUTORIEL_LECON } from "@/lib/economy/constants";
 import { DELAI_INACTIVITE_MS } from "@/lib/game/match-result";
 import { SUPPORTED_LOCALES } from "@/i18n/config";
 import { CHECKOUT_EXPIRY_MINUTES, GOLD_PACKS, SUBSCRIPTION, TICKET_PACKS, TICKET_VALIDITY_DAYS, subscriptionGoldFor } from "@/lib/payments/config";
@@ -49,6 +49,7 @@ Fixés dans le jeu :
 - Abonnement mensuel : ${euros(SUBSCRIPTION.displayPriceCents)} par mois. Chaque lot contient ${SUBSCRIPTION.tickets} tickets de tournoi, l'édition du mois et des pièces d'or : ${subscriptionGoldFor(1)} les trois premiers mois, puis ${SUBSCRIPTION.goldStep} de plus par trimestre d'abonnement ininterrompu (${subscriptionGoldFor(4)} du 4e au 6e mois, ${subscriptionGoldFor(7)} du 7e au 9e, et ainsi de suite).
 - Une session de paiement non terminée expire après ${CHECKOUT_EXPIRY_MINUTES} minutes.
 - Première victoire du jour : ${ESSENCE_DAILY_WIN} essence, une seule fois par jour. Le jour change à minuit en temps universel (UTC).
+- Tutoriel : ${ESSENCE_TUTORIEL_LECON} essence par leçon terminée et ${ESSENCE_TUTORIEL_CHAPITRE} par chapitre achevé, une seule fois par compte.
 - Forge d'essence : ${ESSENCE_CRAFT_COST} essence par forge. Deux tirages : d'abord héros (1 sur ${ESSENCE_CRAFT_HERO_ONE_IN}) ou carte, puis la rareté : ${ESSENCE_CRAFT_ODDS.map((o) => `${o.label} ${o.odds}`).join(" ; ")}.
 - Forge d'essence, héros : s'il ne reste aucun héros disponible dans la rareté tirée, la forge donne un héros de la rareté la plus proche au-dessus ; à défaut, de la plus proche en dessous ; s'il ne reste aucun héros, elle donne une carte de la rareté tirée.
 - Forge d'essence, cartes : si la rareté tirée est épuisée, la forge descend d'un cran.

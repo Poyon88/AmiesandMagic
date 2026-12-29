@@ -1889,6 +1889,13 @@ export interface IdentiteDeck { alliance: string; faction: string | null }
 /** Variantes de règles d'une partie, fixées à l'initialisation. Absent ⇒ règles
  *  standard. Dans le hash : les deux clients doivent jouer les mêmes règles. */
 export interface ReglesPartie {
+  /** Défaite par inactivité : un joueur dont le chrono expire à TOURS_INACTIFS_FORFAIT
+   *  tours consécutifs sans avoir rien joué perd la partie. Figée avec la partie :
+   *  les parties lancées avant la règle se rejouent sans elle. */
+  forfaitInactivite?: boolean;
+  /** Chrono court (TURN_TIMER_OPENING_SECONDS) aux premiers tours de chaque
+   *  joueur. Figée avec la partie, comme la règle d'inactivité. */
+  chronoDebutCourt?: boolean;
   /** Découverte un tour sur deux à la place de la pioche (cf. decouverte.ts). */
   decouverteAlternee?: boolean;
   /** Graine de PARTIE de la découverte, figée à l'initialisation : elle tire le
@@ -1902,6 +1909,9 @@ export interface ReglesPartie {
 }
 
 export interface PlayerState {
+  /** Tours consécutifs que ce joueur a laissés filer jusqu'au chrono sans rien
+   *  jouer (règle d'inactivité). Absent = 0. Toute action le remet à zéro. */
+  toursInactifs?: number;
   id: string;
   hero: HeroState;
   /** Alliance et faction de référence, figés à l'initialisation. Ne sert qu'aux
@@ -2148,6 +2158,12 @@ export interface GameState {
    *  alors ~0 seconde — la modale s'affichait puis le repli aléatoire tranchait
    *  à la place du joueur. Hors hash (heure murale, propre à chaque client). */
   choiceStartedAt?: number;
+  /** `turnNumber` du dernier tour où le joueur ACTIF a fait quelque chose
+   *  (règle d'inactivité). Différent du tour courant ⇒ il n'a encore rien joué. */
+  tourAgi?: number;
+  /** Renseigné quand la partie s'est terminée autrement que par la mort d'un
+   *  héros ou un abandon : ici, la défaite par inactivité. */
+  finPar?: "inactivite";
   phase: GamePhase;
   winner: string | null;
   lastAction: GameAction | null;
@@ -2553,6 +2569,11 @@ export interface AttackAction {
 
 export interface EndTurnAction {
   type: "end_turn";
+  /** Fin de tour émise par le CHRONO arrivé à zéro, et non par un clic du
+   *  joueur. Elle peut alors venir de l'un ou l'autre client (le joueur actif,
+   *  ou son adversaire en secours s'il est parti) et compte pour la règle
+   *  d'inactivité (cf. ReglesPartie.forfaitInactivite). */
+  chrono?: boolean;
 }
 
 export interface MulliganAction {

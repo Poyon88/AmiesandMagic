@@ -1,0 +1,51 @@
+import { cond } from "../lecteur";
+import type { Lecon } from "../types";
+
+/** Leçon 2 — lire une unité, la poser, comprendre qu'elle attend un tour. */
+export const JOUER_UNE_UNITE: Lecon = {
+  id: "jouer-une-unite",
+  chapitre: "premiers-pas",
+  titre: "Jouer une unité",
+  resume: "Lire le coût, l'attaque et les points de vie ; le mal d'invocation.",
+  mana: 3,
+  cartes: {
+    veteran: { type: "creature", camp: "joueur", cout: 2 },
+    recrue: { type: "creature", camp: "joueur", cout: 3 },
+    un: { type: "creature", camp: "joueur", cout: 1 },
+    deux: { type: "creature", camp: "joueur", cout: 2 },
+    unBis: { type: "creature", camp: "joueur", cout: 1 },
+    ennemi: { type: "creature", camp: "ordinateur", cout: 2 },
+    ennemiBis: { type: "creature", camp: "ordinateur", cout: 3 },
+  },
+  joueur: { main: ["recrue", "un", "deux"], plateau: ["veteran"], pioche: ["unBis", "deux", "un", "recrue", "unBis", "deux"] },
+  ordinateur: { main: ["ennemi", "ennemiBis"], pioche: ["ennemi", "ennemiBis", "ennemi", "ennemiBis", "ennemi", "ennemiBis"] },
+  ordinateurJoue: { 2: [{ jouer: "ennemiBis" }] },
+  etapes: [
+    { id: "lire", type: "bulle", ancre: { carte: "recrue" },
+      texte: "Regardons {recrue} de près. En haut à gauche, l'écu bleu : son coût en mana. En bas à droite, deux écus : en rouge son attaque, en vert ses points de vie." },
+    { id: "detail", type: "bulle", ancre: { carte: "recrue" },
+      texte: "Pour lire une carte en entier, fais un clic droit dessus, ou un appui long sur un écran tactile. Tu y trouveras son nom, sa faction et le texte de ses capacités. Essaie sur {recrue}, puis continue." },
+    { id: "poser", type: "geste", geste: { action: "jouer", carte: "recrue" }, ancre: { carte: "recrue" },
+      texte: "Tu as 3 cristaux, juste ce qu'il faut. Pose {recrue} sur le terrain." },
+    { id: "mal-invocation", type: "bulle", ancre: { carte: "recrue" },
+      texte: "Une unité qui vient d'arriver doit attendre : elle ne peut pas attaquer ce tour-ci. On appelle cela le mal d'invocation. Elle sera prête à ton prochain tour." },
+    { id: "prete", type: "bulle", ancre: { carte: "veteran" },
+      texte: "{veteran}, elle, était déjà là : son cadre lumineux te dit qu'elle peut agir. Nous verrons comment attaquer à la prochaine leçon." },
+    { id: "places", type: "bulle", ancre: "plateau",
+      texte: "Ton terrain accueille 7 unités au plus. Quand il est plein, il faut qu'une unité tombe avant d'en poser une autre." },
+    { id: "fin", type: "geste", geste: { action: "fin-de-tour" }, ancre: "fin-de-tour",
+      texte: "Termine ton tour." },
+    { id: "tour-adverse", type: "attente", jusqua: cond.monTour(3),
+      texte: "Ton adversaire pose une unité à son tour. Elle aussi devra attendre avant d'attaquer." },
+    { id: "attaque-generale", type: "bulle", ancre: "attaque-generale",
+      texte: "Un dernier mot avant de te laisser faire. Ce bouton aux épées croisées envoie d'un seul geste toutes tes unités prêtes sur le héros adverse ; le chiffre indique combien peuvent attaquer. Tu t'en serviras dès la prochaine leçon." },
+    { id: "exercice", type: "exercice", objectif: cond.unitesEnJeu(5), ancre: "main",
+      texte: "À toi : tu as 4 cristaux. Aligne cinq unités sur ton terrain.",
+      solution: [{ action: "jouer", carte: "un" }, { action: "jouer", carte: "deux" }, { action: "jouer", carte: "unBis" }],
+      indices: [
+        "Tu en as déjà deux. Il t'en faut trois de plus, pour 4 cristaux au total.",
+        "Additionne les coûts : 1, 2 et 1 font 4.",
+      ] },
+  ],
+  conclusion: "Tu sais lire une unité et la poser. Souviens-toi : elle attend toujours un tour avant de pouvoir attaquer. Il est temps de te battre.",
+};

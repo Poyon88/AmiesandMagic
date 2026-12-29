@@ -48,3 +48,12 @@ describe("authErrorKey — inconnu", () => {
     }
   });
 });
+
+describe("authErrorKey — refus du crochet d'inscription", () => {
+  it("reconnaît l'e-mail jetable et le plafond par adresse, quel que soit le code", () => {
+    expect(authErrorKey({ message: "signup_disposable_email" })).toBe("disposable_email");
+    expect(authErrorKey({ message: "signup_ip_limit" })).toBe("signup_ip_limit");
+    expect(authErrorKey({ code: "unexpected_failure", message: "signup_ip_limit" })).toBe("signup_ip_limit");
+    expect(authErrorKey({ code: "hook_error", message: "signup_disposable_email" })).toBe("disposable_email");
+  });
+});

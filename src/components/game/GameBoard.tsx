@@ -7,7 +7,7 @@ import { MAX_HAND_SIZE, MAX_CONQUETE } from "@/lib/game/constants";
 import { estUnObjet, estUneUnite, getEquipCost, objetsDe, peutRecevoirObjet, placeLibreUnite } from "@/lib/game/items";
 import { canPlayFromGraveyard, getOnAttackChoiceSlots, hasSecondeVie } from "@/lib/game/engine";
 import { pouvoirACoutADesigner } from "@/lib/game/hero-power";
-import { ancrageDuBadge } from "@/lib/game/choice-timer";
+import { ancrageDuBadge, dureeDuTour } from "@/lib/game/choice-timer";
 import { useSafeT, useVocab } from "@/i18n/useVocab";
 import { effetsDuChoixEnCours } from "@/lib/game/choix-en-cours";
 import { useGameStore, selectPowerTargetingColor } from "@/lib/store/gameStore";
@@ -47,6 +47,8 @@ import { AmesOverlay, CoupFatalOverlay, EntreeUniqueOverlay } from "./MomentsFor
 import AmbianceLayer, { genreAmbiance } from "./AmbianceLayer";
 import BandeauJeu, { BoutonBandeau } from "./BandeauJeu";
 import EcranDeFin from "./EcranDeFin";
+import AlerteInactivite from "./AlerteInactivite";
+import { TOURS_INACTIFS_FORFAIT } from "@/lib/game/constants";
 import { BanniereDeTour, DangerOverlay, PalierOverlay, VersusOverlay } from "./MomentsRares";
 import SpellCastOverlay from "./SpellCastOverlay";
 import PowerArrowOverlay from "./PowerArrowOverlay";
@@ -109,6 +111,9 @@ export interface SoloBoard {
   adversaire: string;
   onRejouer: () => void;
   onQuitter: () => void;
+  /** Leçon du tutoriel : ni mention de l'adversaire, ni écran de fin — la
+   *  leçon affiche les siens. */
+  lecon?: boolean;
 }
 
 
@@ -471,6 +476,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
       pendingTriggers: gameState.pendingTriggers?.length ?? 0,
       choiceStartedAt: choiceAnchor,
       turnStartedAt: gameState.turnStartedAt,
+      turnSeconds: dureeDuTour(gameState),
     });
   }, [gameState, targetingMode, overlayPeeked, localPlayerId, isChoiceMine, choiceAnchor]);
 
@@ -769,6 +775,18 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
     if (!s.gameState || s.isAnimating) return;
     if (s.gameState.players[s.gameState.currentPlayerIndex].id !== s.localPlayerId) return;
     broadcast(dispatchAction({ type: "end_turn" }));
+  }, [dispatchAction, broadcast]);
+
+  // Chrono de tour à ZÉRO. Fin de tour marquée `chrono` : elle compte pour la
+  // règle d'inactivité, et peut venir de l'ADVERSAIRE quand le joueur actif est
+  // parti (c'est TurnTimer qui décide qui l'émet, et quand). Le moteur l'ignore
+  // si le tour a déjà changé.
+  const handleChronoEcoule = useCallback(() => {
+    const s = useGameStore.getState();
+    if (!s.gameState || s.isAnimating) return;
+    const mien = s.gameState.players[s.gameState.currentPlayerIndex].id === s.localPlayerId;
+    if (!mien && !s.gameState.regles?.forfaitInactivite) return;
+    broadcast(dispatchAction({ type: "end_turn", chrono: true }));
   }, [dispatchAction, broadcast]);
 
   // Fenêtre de choix écoulée : le propriétaire n'a pas choisi à temps → repli
@@ -1351,6 +1369,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
   // canAutoAttack / eligibleHeroAttackerCount values without prop churn.
   const allAttackButton = (
     <button
+      data-tuto="attaque-generale"
       onClick={handleAttackAllOnHero}
       disabled={!canAutoAttack}
       title={
@@ -2338,7 +2357,9 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             // partir et laissait la partie plantée sur un choix en attente. Les
             // deux poignées revérifient `isAnimating` de leur côté.
             isMyTurn={isMyTurn()}
-            onTimeUp={handleEndTurn}
+            onTimeUp={handleChronoEcoule}
+            secoursTour={!!gameState.regles?.forfaitInactivite}
+            turnSeconds={dureeDuTour(gameState)}
             turnNumber={gameState.turnNumber}
             turnStartedAt={Math.max(gameState.turnStartedAt, boardRevealedAt)}
             // Gelé pendant les ANIMATIONS : le joueur ne peut rien faire tant
@@ -2355,6 +2376,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             isChoiceMine={isChoiceMine}
           />}
           <button
+            data-tuto="fin-de-tour"
             onClick={handleEndTurn}
             disabled={!myTurn}
             // Téléphone : bouton réduit d'un quart — la colonne est déjà
@@ -2776,7 +2798,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
         <ActionHistoryStrip entries={actionHistory} compact={phone} />
       )}
       {/* Contre l'ordinateur : l'adversaire est nommé, sans ambiguïté avec un joueur. */}
-      {solo && !mulliganOverlayRequired && !isFinished && (
+      {solo && !solo.lecon && !mulliganOverlayRequired && !isFinished && (
         <div
           data-mention-ordinateur=""
           className="pointer-events-none fixed left-1/2 top-1 z-30 -translate-x-1/2 rounded-full border border-am-gold/40 bg-slate-950/75 px-3 py-0.5 text-[11px] font-semibold tracking-wide text-am-ink"
@@ -2785,8 +2807,18 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
           {t("solo_adversaire", { deck: solo.adversaire })}
         </div>
       )}
-      {isFinished && finale === "finie" && (
-        <EcranDeFin victoire={isWinner} essenceDuJour={solo ? null : dailyWinEssence} solo={solo} />
+      {isFinished && finale === "finie" && !solo?.lecon && (
+        <EcranDeFin victoire={isWinner} essenceDuJour={solo ? null : dailyWinEssence} solo={solo} parInactivite={gameState.finPar === "inactivite"} />
+      )}
+      {/* Dernier tour avant la défaite par inactivité du joueur actif. */}
+      {!isFinished && gameState.phase === "playing" && gameState.regles?.forfaitInactivite
+        && (gameState.players[gameState.currentPlayerIndex].toursInactifs ?? 0) >= TOURS_INACTIFS_FORFAIT - 1
+        && gameState.tourAgi !== gameState.turnNumber && (
+        <AlerteInactivite
+          pourMoi={gameState.players[gameState.currentPlayerIndex].id === localPlayerId}
+          debutDuTour={Math.max(gameState.turnStartedAt, boardRevealedAt)}
+          duree={dureeDuTour(gameState)}
+        />
       )}
 
       {/* BANDEAU D'EFFET — pour quel effet le joueur choisit, dans TOUS les

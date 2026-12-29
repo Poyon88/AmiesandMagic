@@ -66,6 +66,7 @@ import {
   MAX_EVEIL,
   SEUIL_DECK_THRESHOLD,
   LOW_HP_TRIGGER_THRESHOLD,
+  TOURS_INACTIFS_FORFAIT,
 } from "./constants";
 import { displayCardOf, isSingletonDeck, syncSingulier, syncSingulierPlayer } from "./singulier";
 import { ciblesDePortee, creatureScopes, creaturesDePortee, kwInstanceSoi, porteeValide, spellScopes, zonesDeCible } from "./target-scope";
@@ -14945,6 +14946,8 @@ export function applyAction(state: GameState, action: GameAction): GameState {
     case "play_card": result = playCard(state, action); break;
     case "attack": result = attack(state, action); break;
     case "end_turn": {
+      const forfait = forfaitPourInactivite(state, action);
+      if (forfait) { result = forfait; break; }
       // Attaque restée suspendue (reprise jamais émise — client déconnecté) :
       // son combat se joue avant la fin du tour. S'il pose à son tour un choix,
       // la fin de tour attendra la prochaine demande.
@@ -14972,6 +14975,8 @@ export function applyAction(state: GameState, action: GameAction): GameState {
     case "auto_resolve_pending_triggers": result = autoResolvePendingTriggers(state, action); break;
     default: result = state;
   }
+
+  if (result !== state && state.regles?.forfaitInactivite && result.finPar !== "inactivite") noterActivite(state, action, result);
 
   // Pacte du Démon : pactes rompus pendant l'action, et morts qui en découlent.
   // Avant les balayages ci-dessous, pour que leurs effets de mort y passent.
@@ -15158,6 +15163,72 @@ export function applyAction(state: GameState, action: GameAction): GameState {
   // action (here or on the other client) resumes the same stream.
   if (result !== state) result.rngState = rngState;
   return result;
+}
+
+// ── RÈGLE D'INACTIVITÉ ──────────────────────────────────────────────────────
+//
+// Un joueur parti (ou un compte qui laisse filer le temps) imposait 90 secondes
+// d'attente par tour à son adversaire, sans fin : c'était au joueur PRÉSENT
+// d'abandonner. Désormais, TOURS_INACTIFS_FORFAIT tours consécutifs terminés par
+// le chrono sans la moindre action font perdre la partie.
+//
+// « Sans la moindre action » : un joueur lent qui pose une carte puis laisse le
+// temps finir n'est pas absent. Et cliquer soi-même sur « Fin de tour » est une
+// action — seule la fin de tour émise par le CHRONO (`chrono: true`) compte.
+//
+// Tout vit dans l'état, donc dans le rejeu serveur : c'est lui qui désigne le
+// vainqueur.
+
+/** L'état de défaite par inactivité si CETTE fin de tour est la goutte de trop,
+ *  sinon null. */
+function forfaitPourInactivite(state: GameState, action: { chrono?: boolean }): GameState | null {
+  if (!state.regles?.forfaitInactivite || !action.chrono) return null;
+  // Fin de tour déjà en pause sur un choix : ce tour a déjà été compté.
+  if (state.endTurnPending || state.tourAgi === state.turnNumber) return null;
+  const idx = state.currentPlayerIndex;
+  if ((state.players[idx].toursInactifs ?? 0) + 1 < TOURS_INACTIFS_FORFAIT) return null;
+  const next = deepClone(state);
+  next.players[idx].toursInactifs = TOURS_INACTIFS_FORFAIT;
+  next.winner = next.players[idx === 0 ? 1 : 0].id;
+  next.phase = "finished";
+  next.finPar = "inactivite";
+  return next;
+}
+
+/** Tient le compte des tours inactifs. `avant` : l'état d'avant l'action ;
+ *  `apres` : celui qu'elle a produit (muté ici). */
+function noterActivite(avant: GameState, action: GameAction, apres: GameState): void {
+  const idx = avant.currentPlayerIndex;
+  const actif = apres.players[idx];
+  switch (action.type) {
+    case "mulligan": case "concede": case "auto_resolve_pending_triggers":
+      return;
+    case "end_turn": {
+      // Le tour ne s'est pas terminé (reprise d'un début de tour en pause,
+      // combat suspendu qui pose un choix) : rien à compter, la fin de tour
+      // sera redemandée.
+      if (!apres.endTurnPending && apres.turnNumber === avant.turnNumber) return;
+      if (action.chrono && avant.tourAgi !== avant.turnNumber) actif.toursInactifs = (actif.toursInactifs ?? 0) + 1;
+      else delete actif.toursInactifs;
+      return;
+    }
+    case "resolve_pending_trigger": {
+      // Un choix tranché À LA MAIN prouve la présence de son propriétaire,
+      // quel que soit le tour.
+      const proprio = avant.pendingTriggers?.[0]?.controllerId ?? avant.players[idx].id;
+      const joueur = apres.players.find((p) => p.id === proprio);
+      if (joueur) delete joueur.toursInactifs;
+      if (proprio === avant.players[idx].id) apres.tourAgi = avant.turnNumber;
+      return;
+    }
+    case "attack":
+      // La reprise d'une attaque suspendue est émise par le client, pas par le joueur.
+      if (action.reprise) return;
+    // falls through
+    default:
+      delete actif.toursInactifs;
+      apres.tourAgi = avant.turnNumber;
+  }
 }
 
 function concede(state: GameState, action: { playerId: string }): GameState {

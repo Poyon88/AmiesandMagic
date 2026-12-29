@@ -47,6 +47,12 @@ interface TurnTimerProps {
    *  l'être hors de son tour (râle d'agonie, Blessure…). C'est lui qui replie à
    *  l'expiration ; l'autre client seulement après un délai de grâce. */
   isChoiceMine?: boolean;
+  /** Ce client peut terminer le tour de l'adversaire parti, après un délai de
+   *  grâce (cf. TURN_FALLBACK_GRACE_SECONDS). */
+  secoursTour?: boolean;
+  /** Durée du chrono de CE tour (cf. dureeDuTour) : les premiers tours sont
+   *  plus courts. Défaut : le chrono normal. */
+  turnSeconds?: number;
 }
 
 function computeTimeLeft(anchor: number, offsetMs = 0, duration = TURN_TIMER_SECONDS): number {
@@ -71,11 +77,13 @@ export default function TurnTimer({
   choiceStartedAt,
   onPendingTimeout,
   isChoiceMine = false,
+  secoursTour = false,
+  turnSeconds = TURN_TIMER_SECONDS,
 }: TurnTimerProps) {
   // Deux régimes, une seule mécanique : on ne change QUE l'ancre et la durée.
   const inChoice = hasPendingTriggers && !!choiceStartedAt;
   const anchor = inChoice ? choiceStartedAt! : turnStartedAt;
-  const duration = inChoice ? CHOICE_TIMER_SECONDS : TURN_TIMER_SECONDS;
+  const duration = inChoice ? CHOICE_TIMER_SECONDS : turnSeconds;
   const pauseStartedAtRef = useRef<number | null>(null);
   // Un décompte de pause (animations) PAR horloge : celui du tour survit à une
   // fenêtre de choix — le tour reprend où il en était, crédit compris — et
@@ -120,6 +128,7 @@ export default function TurnTimer({
       estMonTour: isMyTurn,
       choixAMoi: isChoiceMine,
       depassement: computeOverrun(anchor, pauseOffsetMsRef.current, duration),
+      secoursTour,
     });
     if (!action) return;
     // Chrono de TOUR écoulé avec une file sans horloge de choix (état hérité) :
@@ -129,7 +138,7 @@ export default function TurnTimer({
     } else {
       setTimeout(() => onTimeUpRef.current(), 0);
     }
-  }, [anchor, duration, isMyTurn, isPaused, inChoice, isChoiceMine, pauseOffsetMsRef]);
+  }, [anchor, duration, isMyTurn, isPaused, inChoice, isChoiceMine, pauseOffsetMsRef, secoursTour]);
 
   // Pause tracking — when isPaused flips true we anchor the moment; when
   // it flips false we add the elapsed pause to the offset so subsequent

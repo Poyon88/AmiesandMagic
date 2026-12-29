@@ -30,7 +30,7 @@ export default async function TutorielPage() {
 
   if (!user) redirect("/login");
 
-  const [{ data: profile }, { data: wallet }, { data: illustrees }] = await Promise.all([
+  const [{ data: profile }, { data: wallet }, { data: illustrees }, { data: etapes }] = await Promise.all([
     supabase.from("profiles").select("*").eq("id", user.id).single(),
     supabase.from("wallets").select("balance").eq("user_id", user.id).single(),
     // Vitrines de l'onglet « Alliances & factions ». On ne remonte que les colonnes
@@ -47,6 +47,8 @@ export default async function TutorielPage() {
           .range(from, to),
       { label: "Lecture des cartes illustrées (tutoriel)" },
     ).then((data) => ({ data })),
+    // Progression dans les leçons jouables (lecture de ses propres lignes).
+    supabase.from("tutorial_progress").select("step").eq("user_id", user.id),
   ]);
 
   // Une vitrine par faction, plus quelques-unes par alliance (utiles aux alliances
@@ -84,6 +86,7 @@ export default async function TutorielPage() {
       goldBalance={wallet?.balance ?? 0}
       factionVisuals={parFaction}
       allianceVisuals={vitrinesAlliance}
+      leconsFaites={(etapes ?? []).map((e) => e.step as string)}
     />
   );
 }

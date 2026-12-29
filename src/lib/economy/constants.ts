@@ -31,6 +31,10 @@ export const ESSENCE_CRAFT_COST = 2000;
  *  `grant_daily_win_essence` (supabase-migration-essence-daily-win.sql) ; seul
  *  le montant est ici, passé par le serveur à la fonction. */
 export const ESSENCE_DAILY_WIN = 100;
+/** Tutoriel : essence par leçon terminée, et prime par chapitre achevé. Le
+ *  tutoriel entier vaut un peu plus d'une forge (cf. test de src/lib/tutoriel/sommaire.test.ts). */
+export const ESSENCE_TUTORIEL_LECON = 100;
+export const ESSENCE_TUTORIEL_CHAPITRE = 100;
 /** 1er tirage : héros ou carte. */
 export const ESSENCE_CRAFT_HERO_ONE_IN = 100;
 /** 2e tirage : la rareté, mêmes chances pour une carte et pour un héros. */

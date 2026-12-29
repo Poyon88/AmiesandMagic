@@ -1,0 +1,37 @@
+import type { Lecon } from "../types";
+
+/** Leçon 17 — construire son deck. Sans plateau : le mentor énonce les règles,
+ *  puis renvoie au constructeur de deck. */
+export const DECK: Lecon = {
+  id: "deck",
+  chapitre: "regles-avancees",
+  titre: "Construire son deck",
+  resume: "Cinquante cartes, une alliance, une faction, un héros.",
+  sansPartie: { lien: "/decks/builder", libelle: "Ouvrir le constructeur de deck" },
+  cartes: {},
+  joueur: { main: [], pioche: [] },
+  ordinateur: { main: [], pioche: [] },
+  etapes: [
+    { id: "armee", type: "bulle",
+      texte: "Tu sais te battre. Il te reste à lever ta propre armée : ton deck. Voici ses règles, puis je te laisserai devant l'établi." },
+    { id: "cinquante", type: "bulle",
+      texte: "Un deck compte exactement 50 cartes, et il lui faut un héros. Sans ces deux conditions, il ne peut pas entrer en partie." },
+    { id: "alliance", type: "bulle",
+      texte: "Un deck appartient à une seule alliance et, dans cette alliance, à une seule faction : c'est elle qui lui donne son style de jeu. On ne mélange jamais une alliance bonne et une alliance maléfique." },
+    { id: "exceptions", type: "bulle",
+      texte: "Deux exceptions. Les Mercenaires se louent à tout le monde : tu peux en glisser jusqu'à 4. Et les cartes Universel, des actions comme les potions, entrent dans n'importe quel deck, sans limite." },
+    { id: "raretes", type: "bulle",
+      texte: "La rareté est comptée : 30 Communes, 8 Peu Communes, 6 Rares, 4 Épiques et 2 Uniques. Une Commune peut figurer en 3 exemplaires ; toute autre carte, en un seul." },
+    { id: "formats", type: "bulle",
+      texte: "Cette répartition est celle du format Expert · Standard : c'est le format du jeu, proposé d'office quand tu crées un deck, avec les cartes des deux dernières années. Il existe aussi un format Classique, tout en Communes, réservé aux compétitions : tu peux déjà en construire un, mais il ne se joue que le temps de celles-ci. Un deck est construit pour un format et ne se joue que dans celui-là." },
+    { id: "plafond", type: "bulle",
+      texte: "Une même capacité ne peut pas apparaître plus de 15 fois dans le deck, à quelques exceptions près que le constructeur te signale. Et les objets ne se mettent pas dans un deck : on les trouve en partie." },
+    { id: "courbe", type: "bulle",
+      texte: "Un conseil de stratège : pense à ta courbe de mana. Beaucoup de cartes à 1, 2 et 3 pour ne jamais passer un tour à vide, quelques grosses pour finir. Un deck qui ne joue rien avant le tour 4 a déjà perdu." },
+    { id: "apparence", type: "bulle",
+      texte: "Ton deck a aussi une allure. À l'étape « Apparence » du constructeur, tu choisis le plateau sur lequel tu joueras et le dos de tes cartes, parmi ceux de ton alliance. Les communs sont offerts à tous ; les plus rares sont des éditions numérotées, qu'il faut posséder." },
+    { id: "collection", type: "bulle",
+      texte: "Tu ne peux y mettre que les cartes de ta collection. Les filtres du constructeur, par coût, par type ou par clan, t'aideront à t'y retrouver, et il t'avertit dès qu'une règle n'est pas respectée." },
+  ],
+  conclusion: "Cinquante cartes, une alliance, une faction, un héros, et une courbe de mana qui tient debout. À toi de lever ton armée.",
+};

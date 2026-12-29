@@ -16,11 +16,13 @@ afterEach(() => vi.unstubAllEnvs());
 describe("règles de découverte figées avec la partie", () => {
   it("la capture enregistre la variante de la build qui fige", () => {
     drapeau("2");
-    expect(reglesDeCetteBuild()).toEqual({ decouverteAlternee: true, decouverteVariante: 2 });
+    // La règle d'inactivité et le chrono court des premiers tours sont figés avec,
+    // quelle que soit la découverte.
+    expect(reglesDeCetteBuild()).toEqual({ decouverteAlternee: true, decouverteVariante: 2, forfaitInactivite: true, chronoDebutCourt: true });
     drapeau("1");
-    expect(reglesDeCetteBuild()).toEqual({ decouverteAlternee: true });
+    expect(reglesDeCetteBuild()).toEqual({ decouverteAlternee: true, forfaitInactivite: true, chronoDebutCourt: true });
     drapeau("");
-    expect(reglesDeCetteBuild()).toEqual({ decouverteAlternee: false });
+    expect(reglesDeCetteBuild()).toEqual({ decouverteAlternee: false, forfaitInactivite: true, chronoDebutCourt: true });
   });
 
   it("une capture d'avant le correctif se relit en variante 1", () => {

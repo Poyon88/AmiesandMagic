@@ -10,6 +10,7 @@
 // signalée. Le rejeu ne la rejette pas lui-même — il rapporte, l'appelant
 // décide (revue admin) : une règle d'auteur trop stricte bloquerait des parties
 // légitimes, une trop lâche laisserait passer la fraude.
+import { dureeDuTour } from "./choice-timer";
 import { applyAction } from "./engine";
 import type { GameAction, GameState, MulliganAction } from "./types";
 
@@ -18,6 +19,9 @@ export interface ActionRow {
   action: GameAction;
   /** Compte qui a écrit la ligne (null : ligne antérieure à la signature). */
   author_id?: string | null;
+  /** Heure d'écriture de la ligne (horloge de la base). Sert à contrôler qu'une
+   *  fin de tour « au chrono » émise par l'adversaire n'est pas prématurée. */
+  created_at?: string | null;
 }
 
 export interface MulliganRow {
@@ -27,7 +31,7 @@ export interface MulliganRow {
 
 export interface ReplayAnomaly {
   seq: number | null;
-  kind: "author_mismatch" | "unsigned" | "gap" | "after_end" | "mulligan_author";
+  kind: "author_mismatch" | "unsigned" | "gap" | "after_end" | "mulligan_author" | "timeout_premature";
   detail: string;
 }
 
@@ -52,6 +56,10 @@ export function expectedAuthor(state: GameState, action: GameAction): string | n
       const head = state.pendingTriggers?.[0];
       return head?.controllerId ?? state.players[state.currentPlayerIndex].id;
     }
+    // Fin de tour AU CHRONO : le joueur actif, ou son adversaire en secours
+    // s'il est parti (cf. actionALExpiration). L'heure est contrôlée à part.
+    case "end_turn":
+      return action.chrono ? null : state.players[state.currentPlayerIndex].id;
     default:
       return state.players[state.currentPlayerIndex].id;
   }
@@ -79,6 +87,9 @@ export function replayMatch(
   const sorted = [...rows].sort((a, b) => a.seq - b.seq);
   let applied = 0;
   let expected = 1;
+  // Heure d'écriture de l'action qui a OUVERT le tour en cours (null : inconnue,
+  // c'est le cas du premier tour, ouvert par les mulligans).
+  let debutDuTour: number | null = null;
   for (const row of sorted) {
     if (row.seq !== expected) {
       anomalies.push({ seq: row.seq, kind: "gap", detail: `seq ${expected}..${row.seq - 1} manquants` });
@@ -94,7 +105,20 @@ export function replayMatch(
     } else if (attendu !== null && row.author_id !== attendu) {
       anomalies.push({ seq: row.seq, kind: "author_mismatch", detail: `${row.action.type} attendu de ${attendu}, écrit par ${row.author_id}` });
     }
+    // Fin de tour au chrono écrite par l'ADVERSAIRE moins d'un tour de chrono
+    // après l'ouverture du tour : il a coupé le tour de l'autre. Un tour dure
+    // au moins la durée de son chrono (les pauses ne font que l'allonger), donc
+    // aucun client honnête ne peut l'émettre plus tôt.
+    const ecrite = row.created_at ? Date.parse(row.created_at) : NaN;
+    if (row.action.type === "end_turn" && row.action.chrono && row.author_id
+      && row.author_id !== state.players[state.currentPlayerIndex].id
+      && debutDuTour !== null && Number.isFinite(ecrite)
+      && ecrite - debutDuTour < dureeDuTour(state) * 1000) {
+      anomalies.push({ seq: row.seq, kind: "timeout_premature", detail: `fin de tour au chrono par l'adversaire ${Math.round((ecrite - debutDuTour) / 1000)} s après le début du tour` });
+    }
+    const tourAvant = state.turnNumber;
     state = applyAction(state, row.action);
+    if (state.turnNumber !== tourAvant) debutDuTour = Number.isFinite(ecrite) ? ecrite : null;
     applied++;
   }
   return { state, applied, anomalies };

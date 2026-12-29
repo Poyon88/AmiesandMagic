@@ -27,7 +27,11 @@ function repli(etat: GameState): GameAction {
   return tete ? { type: "auto_resolve_pending_triggers", headTriggerId: tete.id } : { type: "end_turn" };
 }
 
-export function useAdversaireOrdinateur(botId: string | null, graine: number) {
+/** Coups dictés à l'ordinateur (leçon du tutoriel). Rend `null` pour le laisser
+ *  réfléchir. Lue à chaque décision : la référence peut changer sans relancer le bot. */
+export type CoupsDictes = (etat: GameState) => GameAction[] | null;
+
+export function useAdversaireOrdinateur(botId: string | null, graine: number, dictes?: { current: CoupsDictes | null }) {
   useEffect(() => {
     if (!botId) return;
     const worker = new Worker(new URL("./bot.worker.ts", import.meta.url));
@@ -79,7 +83,8 @@ export function useAdversaireOrdinateur(botId: string | null, graine: number) {
       try {
         const debutDeTour = etat.phase === "playing" && etat.turnNumber !== tourDuDernierCoup;
         const pause = etat.phase === "mulligan" ? 0 : debutDeTour ? PAUSE_DEBUT_DE_TOUR : PAUSE_COUP;
-        const [coups] = await Promise.all([demander(etat), new Promise((r) => setTimeout(r, pause))]);
+        const ecrits = etat.phase === "playing" ? dictes?.current?.(etat) ?? null : null;
+        const [coups] = await Promise.all([ecrits ?? demander(etat), new Promise((r) => setTimeout(r, pause))]);
         if (arrete) return;
         // L'état a bougé pendant la réflexion (abandon, animation tardive) : on
         // repart de l'état courant plutôt que de jouer un coup périmé.
@@ -109,5 +114,5 @@ export function useAdversaireOrdinateur(botId: string | null, graine: number) {
       clearInterval(filet);
       worker.terminate();
     };
-  }, [botId, graine]);
+  }, [botId, graine, dictes]);
 }

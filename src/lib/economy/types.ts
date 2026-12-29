@@ -39,7 +39,7 @@ export interface AdjustBalanceResult {
 }
 
 // ─── Essence ──────────────────────────────────────────────────────────────────
-export type EssenceTransactionType = 'admin_credit' | 'admin_debit' | 'craft' | 'reward_tournament' | 'reward_daily_win';
+export type EssenceTransactionType = 'admin_credit' | 'admin_debit' | 'craft' | 'reward_tournament' | 'reward_daily_win' | 'reward_tutorial';
 
 export interface EssenceTransaction {
   id: string;

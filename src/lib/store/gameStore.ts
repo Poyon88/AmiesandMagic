@@ -958,6 +958,12 @@ interface GameStore {
    *  prints the player can pull from. */
   setOwnedLimitedCardIds: (player1Ids: number[], player2Ids: number[]) => void;
 
+  /** TUTORIEL — garde posée par une leçon : chaque action soumise au store lui
+   *  est présentée, et celle qu'elle refuse n'est pas jouée. `null` hors leçon.
+   *  L'abandon ne lui est jamais soumis. */
+  gardeAction: ((action: GameAction, state: GameState) => boolean) | null;
+  setGardeAction: (garde: ((action: GameAction, state: GameState) => boolean) | null) => void;
+
   // Game actions
   dispatchAction: (action: GameAction) => GameAction | null;
   playCardDirect: (instanceId: string, boardPosition?: number, opts?: { coutsRegles?: boolean }) => GameAction | null;
@@ -2211,6 +2217,9 @@ export const useGameStore = create<GameStore>((set, get) => {
   boardDefeatMusicUrl: null,
   lastSfxEvents: [],
 
+  gardeAction: null,
+  setGardeAction: (garde) => set({ gardeAction: garde }),
+
   initGame: (player1Id, player2Id, player1Cards, player2Cards, firstPlayerIndex, seed, player1Hero, player2Hero, allianceCardPool, allSpellsPool, formatCode, regles) => {
     const state = initializeGame(
       player1Id,
@@ -2327,6 +2336,10 @@ export const useGameStore = create<GameStore>((set, get) => {
     if (isAnimating) {
       return null;
     }
+
+    // TUTORIEL : la leçon en cours décide si ce geste est le bon.
+    const garde = get().gardeAction;
+    if (garde && !garde(action, gameState)) return null;
 
     // Tant qu'un déclencheur interactif est en attente, seule sa résolution est
     // permise (le contrôleur doit choisir une cible avant toute autre action).

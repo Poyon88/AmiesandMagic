@@ -57,15 +57,21 @@ export function varianteDecouverte(): 1 | 2 {
 export interface ReglesDecouverte {
   decouverteAlternee: boolean;
   decouverteVariante?: 2;
+  /** Défaite par inactivité (cf. ReglesPartie). Absente des parties figées
+   *  avant la règle, et des parties contre l'ordinateur. */
+  forfaitInactivite?: true;
+  /** Chrono court aux premiers tours (cf. ReglesPartie). Même portée. */
+  chronoDebutCourt?: true;
 }
 
 /** Règles de CETTE build. À n'appeler qu'au moment de figer une partie (ou
  *  hors partie réelle : simulateur, tests) — jamais pour initialiser un client. */
 export function reglesDeCetteBuild(): ReglesDecouverte {
-  if (!regleDecouverteActivee()) return { decouverteAlternee: false };
+  const inactivite = { forfaitInactivite: true, chronoDebutCourt: true } as const;
+  if (!regleDecouverteActivee()) return { decouverteAlternee: false, ...inactivite };
   return varianteDecouverte() === 2
-    ? { decouverteAlternee: true, decouverteVariante: 2 }
-    : { decouverteAlternee: true };
+    ? { decouverteAlternee: true, decouverteVariante: 2, ...inactivite }
+    : { decouverteAlternee: true, ...inactivite };
 }
 
 /** Lit des règles venues d'ailleurs (réponse du serveur, capture en base) en
@@ -74,19 +80,27 @@ export function lireRegles(brut: unknown): ReglesDecouverte | null {
   if (!brut || typeof brut !== "object") return null;
   const r = brut as Record<string, unknown>;
   if (typeof r.decouverteAlternee !== "boolean") return null;
-  if (!r.decouverteAlternee) return { decouverteAlternee: false };
+  const inactivite = {
+    ...(r.forfaitInactivite === true ? ({ forfaitInactivite: true } as const) : {}),
+    ...(r.chronoDebutCourt === true ? ({ chronoDebutCourt: true } as const) : {}),
+  };
+  if (!r.decouverteAlternee) return { decouverteAlternee: false, ...inactivite };
   return r.decouverteVariante === 2
-    ? { decouverteAlternee: true, decouverteVariante: 2 }
-    : { decouverteAlternee: true };
+    ? { decouverteAlternee: true, decouverteVariante: 2, ...inactivite }
+    : { decouverteAlternee: true, ...inactivite };
 }
 
 /** Le `regles` initial passé à `initializeGame`. Variante 1 : pas de champ
  *  `decouverteVariante` — l'état (et son hash) reste celui d'avant la variante 2. */
 export function reglesInitiales(r: ReglesDecouverte): GameState["regles"] {
-  if (!r.decouverteAlternee) return undefined;
+  const inactivite = {
+    ...(r.forfaitInactivite ? { forfaitInactivite: true } : {}),
+    ...(r.chronoDebutCourt ? { chronoDebutCourt: true } : {}),
+  };
+  if (!r.decouverteAlternee) return Object.keys(inactivite).length > 0 ? inactivite : undefined;
   return r.decouverteVariante === 2
-    ? { decouverteAlternee: true, decouverteVariante: 2 }
-    : { decouverteAlternee: true };
+    ? { decouverteAlternee: true, decouverteVariante: 2, ...inactivite }
+    : { decouverteAlternee: true, ...inactivite };
 }
 
 /** Tour propre du joueur actif (1, 2, 3…) : `turnNumber` est global, le 1er

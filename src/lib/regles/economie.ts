@@ -128,8 +128,10 @@ export const ECONOMIE: Precision[] = [
       "L'historique des gains d'essence et des forges se consulte dans le compte, page « Mon essence ».",
       "Le joueur gagne de l'essence à sa première victoire de la journée ; ses autres victoires du même jour n'en rapportent pas.",
       "Seule compte une victoire dont le serveur a pu vérifier le résultat en rejouant la partie ; le gain est annoncé sur l'écran de fin de partie.",
+      "Chaque leçon du tutoriel rapporte de l'essence la première fois qu'elle est terminée, et chaque chapitre achevé une prime ; rejouer une leçon ne rapporte plus rien.",
+      "Les leçons du tutoriel se jouent contre l'ordinateur, avec un héros de l'alliance du joueur pour guide ; le premier chapitre se suit dans l'ordre, sauf pour le joueur qui déclare connaître les jeux de cartes.",
     ],
-    sources: ["supabase-migration-essence-daily-win.sql ; src/lib/game/server/finalize-match.ts", "supabase-migration-essence-daily-win.sql ; src/components/game/GameBoard.tsx", "supabase-migration-essence.sql:155-290 ; src/components/essence/EssenceForge.tsx", "src/components/essence/EssenceForge.tsx:63-64, 81-98", "supabase-migration-essence.sql", "src/lib/economy/constants.ts:26-32 ; supabase-migration-essence.sql", "supabase-migration-essence.sql:221-236 ; test essence-craft.test.ts", "supabase-migration-essence.sql:189-255 ; tests essence-craft.test.ts:127, 196", "supabase-migration-essence.sql:257-259 ; test essence-craft.test.ts", "supabase-migration-essence.sql:225-226 ; test essence-craft.test.ts", "src/app/compte/essence/page.tsx:17 ; src/app/api/essence/route.ts"],
+    sources: ["supabase-migration-tutoriel-progression.sql ; src/app/api/tutoriel/terminer/route.ts", "src/lib/tutoriel/sommaire.ts ; test src/lib/tutoriel/sommaire.test.ts", "supabase-migration-essence-daily-win.sql ; src/lib/game/server/finalize-match.ts", "supabase-migration-essence-daily-win.sql ; src/components/game/GameBoard.tsx", "supabase-migration-essence.sql:155-290 ; src/components/essence/EssenceForge.tsx", "src/components/essence/EssenceForge.tsx:63-64, 81-98", "supabase-migration-essence.sql", "src/lib/economy/constants.ts:26-32 ; supabase-migration-essence.sql", "supabase-migration-essence.sql:221-236 ; test essence-craft.test.ts", "supabase-migration-essence.sql:189-255 ; tests essence-craft.test.ts:127, 196", "supabase-migration-essence.sql:257-259 ; test essence-craft.test.ts", "supabase-migration-essence.sql:225-226 ; test essence-craft.test.ts", "src/app/compte/essence/page.tsx:17 ; src/app/api/essence/route.ts"],
   },
   {
     type: "theme",
@@ -196,6 +198,8 @@ export const ECONOMIE: Precision[] = [
       "Deux joueurs ne peuvent pas porter le même pseudo, même en changeant les majuscules.",
       "Les pseudos qui feraient croire à un compte officiel sont refusés.",
       "Un contrôle anti-robot peut être demandé à l'inscription, à la connexion et à la réinitialisation du mot de passe.",
+      "L'inscription est refusée avec une adresse e-mail temporaire (boîte jetable) : il faut une adresse durable.",
+      "Le nombre d'inscriptions depuis une même connexion internet est limité par jour ; au-delà, l'inscription est refusée jusqu'au lendemain.",
       "Après l'inscription, un e-mail de confirmation peut être demandé ; il peut être renvoyé après un court délai d'attente.",
       "Un mot de passe oublié se réinitialise par un lien envoyé à l'adresse e-mail du compte.",
       "Un joueur inscrit avec Google ou Discord choisit son pseudo à sa première arrivée dans le jeu.",
@@ -204,7 +208,7 @@ export const ECONOMIE: Precision[] = [
       "Le jeu est disponible en quatorze langues, que l'on change à tout moment avec le sélecteur de langue.",
       "À la première visite, la langue proposée est celle du pays de connexion quand le jeu la parle, l'anglais sinon ; le choix fait ensuite par le joueur est conservé et passe toujours devant.",
     ],
-    sources: ["src/components/auth/LoginForm.tsx:174-190, 229-237", "src/components/auth/LoginForm.tsx:149-173, 425-441", "src/lib/auth/username.ts:4-5, 17-23 ; messages/fr.json", "src/lib/auth/username.ts:41-44 ; src/app/api/profile/username/route.ts", "src/lib/auth/username.ts:25-33, 56", "src/components/auth/CaptchaField.tsx:14-25 ; src/components/auth/LoginForm.tsx:108, 181, 215", "src/components/auth/LoginForm.tsx:203-210, 278-301", "src/components/auth/LoginForm.tsx", "src/app/onboarding/pseudo/page.tsx:8-10, 29 ; src/app/page.tsx", "src/app/page.tsx:79-85 ; src/app/onboarding/alliance/page.tsx", "src/components/auth/LoginForm.tsx:372-441 (aucun champ d'âge) ; src/app/api/account/adult-declaration/route.ts", "src/i18n/config.ts:12, 23-38 ; src/components/shared/LanguageSelector.tsx", "src/lib/geo/locale.ts:1-9, 39-41 ; src/i18n/request.ts:15 ; src/i18n/setLocale.ts"],
+    sources: ["src/components/auth/LoginForm.tsx:174-190, 229-237", "src/components/auth/LoginForm.tsx:149-173, 425-441", "src/lib/auth/username.ts:4-5, 17-23 ; messages/fr.json", "src/lib/auth/username.ts:41-44 ; src/app/api/profile/username/route.ts", "src/lib/auth/username.ts:25-33, 56", "src/components/auth/CaptchaField.tsx:14-25 ; src/components/auth/LoginForm.tsx:108, 181, 215", "supabase-migration-inscription-durcie.sql (crochet hook_before_user_created) ; src/lib/auth/authErrors.ts", "supabase-migration-inscription-durcie.sql (5 par adresse et par 24 h) ; test src/lib/auth/authErrors.test.ts", "src/components/auth/LoginForm.tsx:203-210, 278-301", "src/components/auth/LoginForm.tsx", "src/app/onboarding/pseudo/page.tsx:8-10, 29 ; src/app/page.tsx", "src/app/page.tsx:79-85 ; src/app/onboarding/alliance/page.tsx", "src/components/auth/LoginForm.tsx:372-441 (aucun champ d'âge) ; src/app/api/account/adult-declaration/route.ts", "src/i18n/config.ts:12, 23-38 ; src/components/shared/LanguageSelector.tsx", "src/lib/geo/locale.ts:1-9, 39-41 ; src/i18n/request.ts:15 ; src/i18n/setLocale.ts"],
   },
   {
     type: "theme",
@@ -375,7 +379,7 @@ export const ECONOMIE: Precision[] = [
     regles: [
       "Un joueur peut abandonner à tout moment depuis le menu des réglages, y compris pendant le mulligan ; son adversaire gagne immédiatement.",
       "Une partie terminée n'accepte plus aucune action : un abandon tardif ne change pas le vainqueur.",
-      "Se déconnecter ne fait pas perdre la partie : au retour, le joueur retrouve la partie dans son état à jour.",
+      "Se déconnecter ne fait pas perdre la partie sur-le-champ : au retour, le joueur la retrouve dans son état à jour. Mais ses tours continuent de s'écouler, et trois tours consécutifs laissés filer sans rien jouer font perdre la partie par inactivité.",
       "Le vainqueur est établi par le serveur, qui rejoue la partie action par action à partir de la configuration figée ; ce résultat prévaut sur ce qu'affichent les écrans des joueurs.",
       "Une partie restée sans aucune activité au-delà du délai d'inactivité est fermée par un passage automatique quotidien.",
     ],

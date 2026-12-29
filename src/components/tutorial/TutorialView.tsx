@@ -12,6 +12,8 @@ import KeywordIcon from "@/components/shared/KeywordIcon";
 import AmAtmosphere from "@/components/ui/AmAtmosphere";
 import AmHeading from "@/components/ui/AmHeading";
 import AmPanel from "@/components/ui/AmPanel";
+import SommaireLecons from "@/components/tutoriel/SommaireLecons";
+import { useHabillage } from "@/components/tutoriel/useHabillage";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { ABILITIES, CREATURE_ABILITIES, SPELL_ABILITIES } from "@/lib/game/abilities";
@@ -63,9 +65,11 @@ interface TutorialViewProps {
   goldBalance: number;
   factionVisuals?: Record<string, FactionVisual>;
   allianceVisuals?: Record<string, FactionVisual[]>;
+  /** Étapes du tutoriel jouable déjà franchies par le joueur. */
+  leconsFaites?: string[];
 }
 
-type Track = "beginner" | "tcg" | "alliances";
+type Track = "lecons" | "beginner" | "tcg" | "alliances";
 
 /** « Chant : 24 » — liste lisible des capacités qui dérogent au plafond commun.
  *  DÉRIVÉE de CAPABILITY_LIMIT_OVERRIDES, jamais recopiée : une dérogation
@@ -75,11 +79,12 @@ const DEROGATIONS_PLAFOND = [...CAPABILITY_LIMIT_OVERRIDES]
   .join(", ");
 
 export default function TutorialView({
-  username, goldBalance, factionVisuals = {}, allianceVisuals = {},
+  username, goldBalance, factionVisuals = {}, allianceVisuals = {}, leconsFaites = [],
 }: TutorialViewProps) {
+  const habillage = useHabillage();
   const t = useTranslations("home");
   const tt = useTranslations("tutorial");
-  const [track, setTrack] = useState<Track>("beginner");
+  const [track, setTrack] = useState<Track>("lecons");
 
   return (
     <div className="min-h-screen bg-am-bg-0 text-am-ink">
@@ -108,13 +113,15 @@ export default function TutorialView({
         </div>
 
         {/* Track switch */}
-        <div className="flex justify-center gap-3 mb-10 am-animate-fade" style={{ animationDelay: "120ms" }}>
+        <div className="flex flex-wrap justify-center gap-3 mb-10 am-animate-fade" style={{ animationDelay: "120ms" }}>
+          <TrackButton active={track === "lecons"} onClick={() => setTrack("lecons")} label={habillage.ongletLecons} />
           <TrackButton active={track === "beginner"} onClick={() => setTrack("beginner")} label={tt('track_beginner')} />
           <TrackButton active={track === "tcg"} onClick={() => setTrack("tcg")} label={tt('track_tcg')} />
           <TrackButton active={track === "alliances"} onClick={() => setTrack("alliances")} label={tt('track_alliances')} />
         </div>
 
         <div className="max-w-4xl mx-auto">
+          {track === "lecons" && <SommaireLecons faites={leconsFaites} />}
           {track === "beginner" && <BeginnerGuide />}
           {track === "tcg" && <TcgGuide />}
           {track === "alliances" && (
@@ -123,7 +130,7 @@ export default function TutorialView({
 
           {/* Keyword reference — auto-generated from the ability registry. Hors
               de l'onglet Alliances, qui décrit des camps et non des mots-clés. */}
-          {track !== "alliances" && <KeywordReference />}
+          {track !== "alliances" && track !== "lecons" && <KeywordReference />}
         </div>
       </main>
     </div>

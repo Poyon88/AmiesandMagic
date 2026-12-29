@@ -365,11 +365,15 @@ export interface MatchSetupSnapshot {
   decouverteAlternee: boolean;
   /** Absent des captures d'avant le 2026-11-20 et en variante 1. */
   decouverteVariante?: 2;
+  /** Absent des captures d'avant la règle d'inactivité (2026-12-29). */
+  forfaitInactivite?: true;
+  /** Absent des captures d'avant le chrono court des premiers tours (2026-12-29). */
+  chronoDebutCourt?: true;
 }
 
 /** Règles figées avec la partie : celles que les deux clients et le rejeu
  *  appliquent, quel que soit le drapeau de leur propre build. */
-export function reglesDuSnapshot(snap: Pick<MatchSetupSnapshot, "decouverteAlternee" | "decouverteVariante">): ReglesDecouverte {
+export function reglesDuSnapshot(snap: Pick<MatchSetupSnapshot, "decouverteAlternee" | "decouverteVariante" | "forfaitInactivite" | "chronoDebutCourt">): ReglesDecouverte {
   return lireRegles(snap) ?? { decouverteAlternee: false };
 }
 

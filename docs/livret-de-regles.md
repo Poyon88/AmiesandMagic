@@ -62,7 +62,9 @@ Le texte exact des capacités d'une carte se lit dans sa bulle de détail (survo
 
 **Pendant son tour**, le joueur joue autant de cartes que son mana le permet, attaque avec ses unités, utilise le pouvoir de son héros, dans l'ordre qu'il veut. Puis il passe la main (fin de tour).
 
-**Chrono.** Un tour dure au plus 90 secondes ; à 0, le tour se termine.
+**Chrono.** Un tour dure au plus 90 secondes ; à 0, le tour se termine. Les 2 premiers tours de chaque joueur sont plus courts : 60 secondes.
+
+**Inactivité.** Contre un autre joueur, celui qui laisse le chrono arriver à 0 pendant 3 de ses tours consécutifs sans avoir rien fait perd la partie. Jouer une carte, attaquer, utiliser un pouvoir, trancher un choix ou cliquer soi-même sur « Fin de tour » remet ce compte à zéro. Au début du tour décisif, un avertissement s'affiche ; il se renforce dans les dernières secondes. Cette règle ne s'applique pas contre l'ordinateur, où il n'y a pas de chrono.
 
 **Découverte un tour sur deux.** À ses tours pairs (son 2e, son 4e, son 6e…), le joueur ne pioche pas : il fait une découverte, c'est-à-dire qu'il choisit 1 carte parmi 3. Selon le réglage en vigueur sur le site, l'offre est : soit 2 Communes de sa faction et 1 Commune d'une autre faction de son alliance (celle-ci un cran plus chère) ; soit 1 Commune de sa faction, 1 Commune d'une autre faction de son alliance, et 1 Commune d'une autre alliance de même alignement ou neutre (celle-ci un cran plus chère ; jamais de Mercenaires). La carte choisie est créée pour lui : son deck n'est pas entamé. Le coût des cartes proposées est tiré au hasard à chaque rang de découverte, et il est le même pour les deux joueurs à la même découverte (la 2e découverte de l'un et la 2e de l'autre). Si une alliance n'a qu'une seule faction, la case « autre faction » est remplacée par une 2e carte de la faction.
 - Sans choix dans le délai, le joueur reçoit une des trois cartes au hasard.
@@ -1370,6 +1372,7 @@ Fixés dans le jeu :
 - Abonnement mensuel : 14,99 € par mois. Chaque lot contient 4 tickets de tournoi, l'édition du mois et des pièces d'or : 50 les trois premiers mois, puis 10 de plus par trimestre d'abonnement ininterrompu (60 du 4e au 6e mois, 70 du 7e au 9e, et ainsi de suite).
 - Une session de paiement non terminée expire après 30 minutes.
 - Première victoire du jour : 100 essence, une seule fois par jour. Le jour change à minuit en temps universel (UTC).
+- Tutoriel : 100 essence par leçon terminée et 100 par chapitre achevé, une seule fois par compte.
 - Forge d'essence : 2000 essence par forge. Deux tirages : d'abord héros (1 sur 100) ou carte, puis la rareté : Unique 1 sur 1 000 ; Épique 1 sur 100 ; Rare 1 sur 10 ; Peu Commune le reste.
 - Forge d'essence, héros : s'il ne reste aucun héros disponible dans la rareté tirée, la forge donne un héros de la rareté la plus proche au-dessus ; à défaut, de la plus proche en dessous ; s'il ne reste aucun héros, elle donne une carte de la rareté tirée.
 - Forge d'essence, cartes : si la rareté tirée est épuisée, la forge descend d'un cran.
@@ -1466,6 +1469,8 @@ Réglés par l'équipe du jeu (ils peuvent changer) :
 - L'historique des gains d'essence et des forges se consulte dans le compte, page « Mon essence ».
 - Le joueur gagne de l'essence à sa première victoire de la journée ; ses autres victoires du même jour n'en rapportent pas.
 - Seule compte une victoire dont le serveur a pu vérifier le résultat en rejouant la partie ; le gain est annoncé sur l'écran de fin de partie.
+- Chaque leçon du tutoriel rapporte de l'essence la première fois qu'elle est terminée, et chaque chapitre achevé une prime ; rejouer une leçon ne rapporte plus rien.
+- Les leçons du tutoriel se jouent contre l'ordinateur, avec un héros de l'alliance du joueur pour guide ; le premier chapitre se suit dans l'ordre, sauf pour le joueur qui déclare connaître les jeux de cartes.
 
 ### La collection
 - La collection se compose de quatre rubriques : les cartes, les héros, les dos de cartes et les plateaux.
@@ -1514,6 +1519,8 @@ Réglés par l'équipe du jeu (ils peuvent changer) :
 - Deux joueurs ne peuvent pas porter le même pseudo, même en changeant les majuscules.
 - Les pseudos qui feraient croire à un compte officiel sont refusés.
 - Un contrôle anti-robot peut être demandé à l'inscription, à la connexion et à la réinitialisation du mot de passe.
+- L'inscription est refusée avec une adresse e-mail temporaire (boîte jetable) : il faut une adresse durable.
+- Le nombre d'inscriptions depuis une même connexion internet est limité par jour ; au-delà, l'inscription est refusée jusqu'au lendemain.
 - Après l'inscription, un e-mail de confirmation peut être demandé ; il peut être renvoyé après un court délai d'attente.
 - Un mot de passe oublié se réinitialise par un lien envoyé à l'adresse e-mail du compte.
 - Un joueur inscrit avec Google ou Discord choisit son pseudo à sa première arrivée dans le jeu.
@@ -1633,7 +1640,7 @@ Réglés par l'équipe du jeu (ils peuvent changer) :
 ### Jouer une partie — abandon, déconnexion, résultat
 - Un joueur peut abandonner à tout moment depuis le menu des réglages, y compris pendant le mulligan ; son adversaire gagne immédiatement.
 - Une partie terminée n'accepte plus aucune action : un abandon tardif ne change pas le vainqueur.
-- Se déconnecter ne fait pas perdre la partie : au retour, le joueur retrouve la partie dans son état à jour.
+- Se déconnecter ne fait pas perdre la partie sur-le-champ : au retour, le joueur la retrouve dans son état à jour. Mais ses tours continuent de s'écouler, et trois tours consécutifs laissés filer sans rien jouer font perdre la partie par inactivité.
 - Le vainqueur est établi par le serveur, qui rejoue la partie action par action à partir de la configuration figée ; ce résultat prévaut sur ce qu'affichent les écrans des joueurs.
 - Une partie restée sans aucune activité au-delà du délai d'inactivité est fermée par un passage automatique quotidien.
 
