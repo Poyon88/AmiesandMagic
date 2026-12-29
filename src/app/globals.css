@@ -732,5 +732,13 @@ body[data-am-detail-carte] .am-colonne-tour {
     #main-content {
       margin-top: calc(env(safe-area-inset-top) + 0.75rem);
     }
+    /* Pages sans en-tête qui défilent dans leur propre cadre de 100vh (hôtel
+       des ventes, fiche d'une vente) : le cadre commence SOUS la zone floutée,
+       sinon leur bouton de retour, tout en haut, y était masqué. Marge et non
+       padding : le contenu ne repasse pas dessous en défilant. */
+    .am-page-cadre {
+      margin-top: calc(env(safe-area-inset-top) + 1.5rem);
+      height: calc(100vh - env(safe-area-inset-top) - 1.5rem) !important;
+    }
   }
 }

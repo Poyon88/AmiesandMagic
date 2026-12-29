@@ -23,7 +23,7 @@ export default async function AuctionDetailPage({
   const { id } = await params;
 
   return (
-    <div style={{ height: "100vh", overflow: "auto", background: "#1a1a2e" }}>
+    <div className="am-page-cadre" style={{ height: "100vh", overflow: "auto", background: "#1a1a2e" }}>
       <AuctionDetail auctionId={id} userId={user.id} />
     </div>
   );
