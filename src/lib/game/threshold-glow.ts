@@ -114,8 +114,12 @@ function conditionMet(
       return boardIsDisciplined(owner, card.card_type === "spell" ? effectiveManaCost({ card, manaCostReduction }, owner) : coutVisibleSurPlateau({ card }));
     // Prédicats du moteur, réutilisés tels quels : le compteur du tour, lu avant
     // que la carte considérée soit jouée — exactement ce que fera `playCard`.
+    // EN JEU, plus de halo : le gain d'une unité est FIGÉ à son entrée (cf.
+    // stampTempoBonus) — la faire luire au fil des cartes jouées ensuite
+    // annonçait un renfort qui ne viendra pas.
     case "lune":
     case "soleil":
+      if (instanceId && owner.board.some(c => c.instanceId === instanceId)) return false;
       return tempoConditionMet(abilityId, owner);
     default:
       return false;

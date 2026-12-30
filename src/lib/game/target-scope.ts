@@ -337,7 +337,7 @@ export const SPELL_SCOPE_DESC_FR: Record<string, string> = {
   execution_any: "Détruit {cibles}, objets compris.",
   silence: "Retire tous les mots-clés de {cibles}, objets compris, et ramène leurs stats à leur valeur d'origine.",
   renforcement: "+X/+Y à {cibles}.",
-  discipline: "Si toutes vos créatures en jeu ont un coût de même parité que celui de cette action, +X/+Y à {cibles}.",
+  discipline: "Si toutes vos unités en jeu ont un coût de même parité que celui de cette action, +X/+Y à {cibles}.",
   usurpation: "+X/+Y à {cibles} par carte adverse que vous avez jouée.",
   savant: "+1/+1 à {cibles} par action dans votre cimetière.",
   guerison: "Restaure X PV à {cibles} et à votre héros.",
@@ -350,7 +350,7 @@ export const CREATURE_SCOPE_DESC_FR: Record<string, string> = {
   malediction: "Maudit {cibles} de coût ≤ X : elles sont exilées à la fin du prochain tour adverse.",
   // Malédiction SANS X (coût optionnel vide) : aucune limite de coût.
   malediction_any: "Maudit {cibles} : elles sont exilées à la fin du prochain tour adverse.",
-  tactique: "Donne à {cibles} X capacités tirées au hasard parmi celles des créatures de même coût (un tirage par unité).",
+  tactique: "Donne à {cibles} X capacités tirées au hasard parmi celles des unités de même coût (un tirage par unité).",
   vampirisme: "Vole jusqu'à X PV à {cibles} et les ajoute aux PV de cette unité.",
   devoration: "Détruit {cibles} de coût ≤ X ; cette unité gagne définitivement leur ATK et leurs PV.",
   devoration_any: "Détruit {cibles} ; cette unité gagne définitivement leur ATK et leurs PV.",
@@ -364,7 +364,7 @@ export const CREATURE_SCOPE_DESC_FR: Record<string, string> = {
   // Auras conditionnelles en portée « toutes » (source exclue : « autres »).
   purete: "Tant que votre cimetière est vide, toutes les autres unités alliées gagnent +X ATK et +Y PV.",
   positionnement: "Tant que cette unité est {position} de votre plateau, toutes les autres unités alliées gagnent +X ATK et +Y PV.",
-  force_des_ancetres: "Tant que votre cimetière compte 7 créatures ou plus, toutes les autres unités alliées gagnent +X ATK et +Y PV.",
+  force_des_ancetres: "Tant que votre cimetière compte 7 unités ou plus, toutes les autres unités alliées gagnent +X ATK et +Y PV.",
   seuil_sacrificiel: "Tant que votre deck compte 25 cartes ou moins, toutes les autres unités alliées gagnent +X ATK et +Y PV.",
   // La source est exclue de la portée : « autres » le dit, {cibles} ne le
   // dirait pas.
@@ -375,11 +375,11 @@ export const CREATURE_SCOPE_DESC_FR: Record<string, string> = {
   // "self", marqueur « S »), rangées ici pour voyager avec les autres gabarits
   // jusqu'au catalogue (vocab.target_scope.creature.*).
   renforcement_soi: "Gagne +X ATK et +Y PV de façon permanente.",
-  discipline_soi: "Si toutes vos créatures en jeu ont un coût de même parité que le sien, gagne +X ATK et +Y PV de façon permanente.",
+  discipline_soi: "Si toutes vos unités en jeu ont un coût de même parité que le sien, gagne +X ATK et +Y PV de façon permanente.",
   usurpation_soi: "Gagne +X ATK et +Y PV de façon permanente par carte adverse que vous avez jouée.",
   silence_soi: "Perd tous ses mots-clés et ses stats reviennent à leur valeur d'origine.",
   guerison_soi: "Récupère X PV.",
-  tactique_soi: "Gagne X capacités tirées au hasard parmi celles des créatures de même coût.",
+  tactique_soi: "Gagne X capacités tirées au hasard parmi celles des unités de même coût.",
 };
 
 /** Gabarit de Renforcement / Discipline quand le bonus va à la créature

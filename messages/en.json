@@ -19,7 +19,7 @@
       },
       "raid": {
         "label": "Raid",
-        "desc": "Can attack an enemy creature immediately upon summoning (but not the hero)."
+        "desc": "Can attack an enemy unit as soon as it is summoned (but not the hero)."
       },
       "convocations_multiples": {
         "label": "Multi-Summon",
@@ -152,7 +152,7 @@
       },
       "maitre_darme": {
         "label": "Weapon Master",
-        "desc": "Equips 2 of your Items in play for free, most expensive first, even those worn by your other creatures."
+        "desc": "Equips itself for free with 2 of your items in play, most expensive first, even if worn by your other units."
       },
       "neutralisation": {
         "label": "Neutralize",
@@ -172,8 +172,8 @@
       },
       "invocation": {
         "label": "Invocation X",
-        "desc": "Summons a random creature of cost X from your collection ({alignment}, current format).",
-        "desc_any": "Summons a random creature from your collection ({alignment}, current format)."
+        "desc": "Summons a random unit with cost X from your collection ({alignment}, current format).",
+        "desc_any": "Summons a random unit from your collection ({alignment}, current format)."
       },
       "malediction": {
         "label": "Curse X",
@@ -206,7 +206,7 @@
       },
       "pietinement": {
         "label": "Trample",
-        "desc": "When attacking, damage exceeding the targeted creature's HP is dealt to the enemy hero."
+        "desc": "When attacking, damage exceeding the targeted unit's HP goes to the enemy hero."
       },
       "catalyse": {
         "label": "Catalysis",
@@ -287,11 +287,11 @@
       },
       "dedoublement": {
         "label": "Doubling",
-        "desc": "Creates an exact copy of this creature in play."
+        "desc": "Creates an exact copy of this unit in play."
       },
       "tactique": {
         "label": "Tactics X",
-        "desc": "Give a targeted allied unit X random abilities taken from creatures of the same cost."
+        "desc": "Gives a targeted allied unit X random abilities taken from units with the same cost."
       },
       "exhumation": {
         "label": "Exhumation X",
@@ -378,7 +378,7 @@
       },
       "touche_mortel": {
         "label": "Deadly Touch",
-        "desc": "Any creature damaged by this unit dies, regardless of its HP."
+        "desc": "Any unit wounded by this unit dies, regardless of its HP."
       },
       "selection": {
         "label": "Selection X",
@@ -428,7 +428,7 @@
       },
       "cataclysme": {
         "label": "Cataclysm X",
-        "desc": "Deals X damage to all creatures (allied AND enemy)."
+        "desc": "Deals X damage to all units (allied AND enemy)."
       },
       "deferlement": {
         "label": "Onslaught X",
@@ -436,7 +436,7 @@
       },
       "affaiblissement": {
         "label": "Weaken -X/-Y",
-        "desc": "Gives -X ATK and -Y HP to a targeted enemy creature."
+        "desc": "Gives -X ATK and -Y HP to a targeted enemy unit."
       },
       "renforcement": {
         "label": "Strengthen +X/+Y",
@@ -452,7 +452,7 @@
       },
       "mutation": {
         "label": "Mutation X",
-        "desc": "In hand: discover 2 common creatures costing X. This card takes their best ATK and HP and 1 ability from each."
+        "desc": "In hand: discover 2 common units with cost X. Takes their best ATK and HP and 1 ability from each."
       },
       "infestation": {
         "label": "Infestation X",
@@ -484,8 +484,8 @@
       },
       "apprentissage": {
         "label": "Learning X",
-        "desc": "Removes an action with cost ≤ X from your hand and memorizes it: the creature can play it without paying mana.",
-        "desc_any": "Removes an action from your hand and memorizes it: the creature can play it without paying mana."
+        "desc": "Removes an action with cost ≤ X from your hand and memorizes it: the unit can play it without paying mana.",
+        "desc_any": "Removes an action from your hand and memorizes it: the unit can play it without paying mana."
       },
       "impact": {
         "label": "Impact X",
@@ -546,8 +546,8 @@
       },
       "devoration": {
         "label": "Devouring X",
-        "desc": "Destroys a targeted unit with cost ≤ X; this creature permanently gains its ATK and HP.",
-        "desc_any": "Destroys a targeted unit; this creature permanently gains its ATK and HP."
+        "desc": "Destroys a targeted unit with cost ≤ X; this unit permanently gains its ATK and HP.",
+        "desc_any": "Destroys a targeted unit; this unit permanently gains its ATK and HP."
       },
       "creuser": {
         "label": "Dig X",
@@ -569,11 +569,11 @@
       },
       "entrainement": {
         "label": "Training X",
-        "desc": "+X/+X to your {alliance_de} creatures in hand."
+        "desc": "+X/+X to your {alliance_de} units in hand."
       },
       "fortifier": {
         "label": "Fortify +X/+Y",
-        "desc": "The first creature from the top of your deck permanently gains +X ATK and +Y HP."
+        "desc": "The first unit in your deck, counting from the top, permanently gains +X ATK and +Y HP."
       },
       "preincanter": {
         "label": "Precast X",
@@ -594,7 +594,7 @@
       },
       "force_des_ancetres": {
         "label": "Ancestral Strength +X/+Y",
-        "desc": "While your graveyard holds 7 or more creatures, gains +X ATK and +Y HP."
+        "desc": "As long as your graveyard has 7 or more units, gains +X ATK and +Y HP."
       },
       "purete": {
         "label": "Purity +X/+Y",
@@ -620,7 +620,7 @@
     "spell_keywords": {
       "touche_mortel": {
         "label": "Deadly Touch",
-        "desc": "Any creature damaged by this action dies, regardless of its HP."
+        "desc": "Any unit wounded by this action dies, regardless of its HP."
       },
       "precision": {
         "label": "Precision",
@@ -665,7 +665,7 @@
       },
       "chant": {
         "label": "Chant X",
-        "desc": "If you control a creature with Chant, all values of this action are increased by X."
+        "desc": "If you control a unit with Chant, all values of this action are increased by X."
       },
       "lune": {
         "label": "Moon X",
@@ -722,8 +722,8 @@
       },
       "exhumation": {
         "label": "Exhumation X",
-        "desc": "Resurrect a creature (cost ≤ X) from your graveyard onto the battlefield.",
-        "desc_any": "Resurrects a creature from your graveyard onto the field, regardless of its cost"
+        "desc": "Resurrects a unit (cost ≤ X) from your graveyard onto the battlefield",
+        "desc_any": "Resurrects a unit from your graveyard onto the battlefield, regardless of its cost"
       },
       "selection": {
         "label": "Selection X",
@@ -766,8 +766,8 @@
       },
       "invocation": {
         "label": "Invocation X",
-        "desc": "Summons a random creature of cost X from your collection ({alignment}, current format).",
-        "desc_any": "Summons a random creature from your collection ({alignment}, current format)"
+        "desc": "Summons a random unit with cost X from your collection ({alignment}, current format).",
+        "desc_any": "Summons a random unit from your collection ({alignment}, current format)"
       },
       "impact": {
         "label": "Impact X",
@@ -775,7 +775,7 @@
       },
       "deferlement": {
         "label": "Onslaught X",
-        "desc": "Deal X damage to all enemy creatures."
+        "desc": "Deals X damage to all enemy units"
       },
       "boomerang": {
         "label": "Boomerang",
@@ -787,32 +787,32 @@
       },
       "entrave": {
         "label": "Shackle X",
-        "desc": "Paralyzes a targeted enemy creature for X turn(s)"
+        "desc": "Paralyzes a targeted enemy unit for X turn(s)"
       },
       "execution": {
         "label": "Execution X",
-        "desc": "Destroys a targeted creature or item with cost ≤ X",
-        "desc_any": "Destroys a targeted creature or item"
+        "desc": "Destroys a targeted unit or item with cost ≤ X",
+        "desc_any": "Destroys a targeted unit or item"
       },
       "silence": {
         "label": "Silence",
-        "desc": "Removes all keywords from a targeted creature and resets its stats to their original values; on an item, removes its keywords and leaves its characteristics unchanged"
+        "desc": "Removes all keywords from a targeted unit and resets its stats to their original values; on an item, removes its keywords and keeps its stats"
       },
       "renforcement": {
         "label": "Reinforcement +X/+Y",
-        "desc": "+X/+Y to a targeted allied creature."
+        "desc": "+X/+Y to a targeted allied unit."
       },
       "discipline": {
         "label": "Discipline +X/+Y",
-        "desc": "If all your creatures in play have a cost of the same parity as this action's, +X/+Y to a targeted allied creature."
+        "desc": "If all your units in play have a cost of the same parity as this action's, +X/+Y to a targeted allied unit."
       },
       "usurpation": {
         "label": "Usurpation +X/+Y",
-        "desc": "+X/+Y to a targeted allied creature for each opponent's card you have played."
+        "desc": "+X/+Y to a targeted allied unit for each enemy card you have played."
       },
       "affaiblissement": {
         "label": "Weakening -X/-Y",
-        "desc": "Gives -X ATK and -Y HP to a targeted enemy creature."
+        "desc": "Gives -X ATK and -Y HP to a targeted enemy unit."
       },
       "guerison": {
         "label": "Healing X",
@@ -874,11 +874,11 @@
       },
       "entrainement": {
         "label": "Training X",
-        "desc": "+X/+X to your {alliance_de} creatures in hand."
+        "desc": "+X/+X to your {alliance_de} units in hand."
       },
       "fortifier": {
         "label": "Fortify +X/+Y",
-        "desc": "The first creature from the top of your deck permanently gains +X ATK and +Y HP."
+        "desc": "The first unit in your deck, counting from the top, permanently gains +X ATK and +Y HP."
       },
       "preincanter": {
         "label": "Precast X",
@@ -906,7 +906,7 @@
       },
       "cataclysme": {
         "label": "Cataclysm X",
-        "desc": "Deals X damage to all creatures (allied AND enemy)."
+        "desc": "Deals X damage to all units (allied AND enemy)."
       },
       "espionnage": {
         "label": "Espionage",
@@ -993,16 +993,16 @@
         "token_many": "tokens",
         "gain_mana": "gain {x} mana this turn",
         "exhumation": "resurrects {who} from your graveyard (cost ≤ {x})",
-        "exhum_one": "a creature",
-        "exhum_all": "all creatures",
-        "exhum_upto": "up to {n} creatures",
+        "exhum_one": "a unit",
+        "exhum_all": "all units",
+        "exhum_upto": "up to {n} units",
         "exhumation_item": "returns {who} from your graveyard to play (cost ≤ {x})",
         "exhum_item_one": "an item",
         "exhum_item_all": "all items",
         "exhum_item_upto": "up to {n} items",
-        "exhum_uoi_one": "a creature or an item",
-        "exhum_uoi_all": "all creatures and items",
-        "exhum_uoi_upto": "up to {n} creatures or items",
+        "exhum_uoi_one": "a unit or an item",
+        "exhum_uoi_all": "all units and all items",
+        "exhum_uoi_upto": "up to {n} units or items",
         "rappel_one_item": "an item",
         "rappel_all_item": "all items",
         "rappel_upto_item": "up to {n} items",
@@ -1028,7 +1028,7 @@
         "rappel_upto_any": "up to {n} cards",
         "rappel_upto_creature": "up to {n} units",
         "rappel_upto_spell": "up to {n} actions",
-        "invocation": "summons a random creature with cost {x}{filter}",
+        "invocation": "summons a random unit with cost {x}{filter}",
         "invocation_card": "summons the designated card",
         "invocation_card_item": "puts the designated item into play",
         "invocation_cards_item": "puts the {n} designated items into play",
@@ -1046,6 +1046,11 @@
         "foi": "adds {x} to your Faith counter",
         "conquete": "adds {x} to your Conquest counter",
         "exploration": "adds {x} to your Exploration counter",
+        "contresort_one": "cancels the next action played by the opponent",
+        "contresort_many": "cancels the next {x} actions played by the opponent",
+        "exclusion_one": "cancels the next unit played by the opponent",
+        "exclusion_many": "cancels the next {x} units played by the opponent",
+        "divination": "look at the top 3 cards of your deck: keep one on top, put the others on the bottom",
         "incineration": "puts {x} cards from the targeted graveyard back under its deck",
         "enterrement_one": "puts the top card{filter} {deck}",
         "enterrement_many": "puts the top {x} cards{filter} {deck}",
@@ -1056,8 +1061,8 @@
         "silence": "silences",
         "dechainement": "plays {x} random actions of cost {y}",
         "dechainement_one": "plays a random action of cost {y}",
-        "tactique_one": "gives a random ability from a creature of the same cost",
-        "tactique_many": "gives {x} random abilities from creatures of the same cost",
+        "tactique_one": "randomly grants an ability from a unit of the same cost",
+        "tactique_many": "randomly grants {x} abilities from units of the same cost",
         "retour_differe": "places under its owner's deck",
         "retour_differe_cible": "places {target} at the bottom of {proprio}'s deck",
         "proprio_one": "its owner",
@@ -1076,7 +1081,7 @@
         "forge_range": "shuffles a random neutral or your alignment item{filter} costing {min} to {x} into your deck",
         "forge_any": "shuffles a random neutral or your alignment item{filter} into your deck",
         "forge_any_min": "shuffles a random neutral or your alignment item{filter} costing {min} or more into your deck",
-        "invocation_any": "summons a random creature{filter}",
+        "invocation_any": "summons a random unit{filter}",
         "invocation_item_any": "deploys a random item{filter}",
         "exhumation_any": "resurrects {who} from your graveyard",
         "exhumation_item_any": "returns {who} from your graveyard into play",
@@ -1091,8 +1096,7 @@
         "appel_any": "puts the top unit from your deck into play",
         "appel_item_any": "puts the top item from your deck into play",
         "dechainement_any": "plays {x} random actions",
-        "dechainement_one_any": "plays a random action",
-        "divination": "look at the top 3 cards of your deck: keep one on top, put the others on the bottom"
+        "dechainement_one_any": "plays a random action"
       },
       "siphon": {
         "heal": "and heals your hero for {x} HP",
@@ -1119,22 +1123,22 @@
         "grant_keyword": "grants itself {ability}"
       },
       "choice": {
-        "transformation": "choose a creature to transform",
+        "transformation": "choose a unit to transform",
         "deal_damage": "choose a target to damage",
         "siphon": "choose a target to siphon",
         "heal": "choose a target to heal",
-        "buff": "choose a creature to strengthen",
-        "usurpation": "choose a creature to strengthen",
-        "debuff": "choose a creature to weaken",
-        "destroy": "choose a creature to destroy",
-        "domination": "choose a creature to dominate",
-        "bounce": "choose a creature to return to hand",
-        "paralyze": "choose a creature to paralyze",
-        "poison": "choose a creature to poison",
-        "malediction": "choose a creature to curse",
-        "neutralise": "choose a creature to neutralize",
-        "grant_keyword": "choose a creature to grant the ability to",
-        "exhumation": "choose a creature to resurrect",
+        "buff": "choose a unit to strengthen",
+        "usurpation": "choose a unit to strengthen",
+        "debuff": "choose a unit to weaken",
+        "destroy": "choose a unit to destroy",
+        "domination": "choose a unit to dominate",
+        "bounce": "choose a unit to return to hand",
+        "paralyze": "choose a unit to paralyze",
+        "poison": "choose a unit to poison",
+        "malediction": "choose a unit to curse",
+        "neutralise": "choose a unit to neutralize",
+        "grant_keyword": "choose a unit to grant the ability to",
+        "exhumation": "choose a unit to resurrect",
         "rappel": "choose a card to return to hand",
         "default": "choose a target"
       },
@@ -1161,11 +1165,11 @@
         "turn_self": "your",
         "turn_opponent": "their",
         "when": {
-          "on_play": "whenever one of {owner} creatures enters play",
-          "on_death": "whenever one of {owner} creatures dies",
-          "on_attack": "whenever one of {owner} creatures attacks",
-          "on_return": "whenever one of {owner} creatures returns to hand",
-          "on_activation": "whenever one of {owner} creatures activates",
+          "on_play": "whenever one of {owner} units enters play",
+          "on_death": "whenever one of {owner} units dies",
+          "on_attack": "whenever one of {owner} units attacks",
+          "on_return": "whenever one of {owner} units returns to hand",
+          "on_activation": "whenever one of {owner} units activates",
           "on_low_hp": "whenever {hero} drops below {n} HP",
           "on_end_of_turn": "at the end of {turn} turn",
           "on_start_of_turn": "at the start of {turn} turn"
@@ -2240,7 +2244,7 @@
       "position_gauche": "leftmost",
       "position_droite": "rightmost",
       "position_centre": "in the center",
-      "race": "the creature of the chosen race",
+      "race": "the unit of the chosen race",
       "race_bare": "of the same race",
       "race_de": "of the same race",
       "race_pl": "units of the same race",
@@ -2253,9 +2257,9 @@
       "alignment_or_neutral": "of {a} or {n} alignment",
       "token": "the configured token",
       "tokens": "several tokens",
-      "invocations": "several random creatures from your collection",
-      "invocations_first_one": "a random creature with cost {cost}",
-      "invocations_first_many": "{count} random creatures with cost {cost}",
+      "invocations": "several random units from your collection",
+      "invocations_first_one": "a random unit with cost {cost}",
+      "invocations_first_many": "{count} random units with cost {cost}",
       "invocations_more_one": "one with cost {cost}",
       "invocations_more_many": "{count} with cost {cost}",
       "invocations_join": " and ",
@@ -2347,7 +2351,7 @@
         "execution_any": "Destroys {cibles}, items included.",
         "silence": "Removes all keywords from {cibles}, items included, and resets their stats to their original values.",
         "renforcement": "+X/+Y to {cibles}.",
-        "discipline": "If all your creatures in play have a cost of the same parity as this action's cost, +X/+Y to {cibles}.",
+        "discipline": "If all your units in play have a cost of the same parity as this action's, +X/+Y to {cibles}.",
         "usurpation": "+X/+Y to {cibles} for each opponent's card you have played.",
         "savant": "+1/+1 to {cibles} for each action in your graveyard.",
         "guerison": "Restores X HP to {cibles} and to your hero."
@@ -2367,7 +2371,7 @@
         "neutralisation": "While it is in play, {cibles} are paralyzed and their abilities have no effect.",
         "malediction": "Curses {cibles} with cost ≤ X: they are exiled at the end of the opponent's next turn.",
         "malediction_any": "Curses {cibles}: they are exiled at the end of the next enemy turn.",
-        "tactique": "Give {cibles} X random abilities taken from creatures of the same cost (one draw per unit).",
+        "tactique": "Gives {cibles} X random abilities taken from units of the same cost (one draw per unit).",
         "vampirisme": "Steals up to X HP from {cibles} and adds them to this unit's HP.",
         "devoration": "Destroys {cibles} with cost ≤ X; this unit permanently gains their ATK and HP.",
         "devoration_any": "Destroys {cibles}; this unit permanently gains their ATK and HP.",
@@ -2378,17 +2382,17 @@
         "guerison": "Restores X HP to all other allied units and to your hero.",
         "purete": "While your graveyard is empty, all other allied units gain +X ATK and +Y HP.",
         "positionnement": "While this unit is {position} on your board, all other allied units gain +X ATK and +Y HP.",
-        "force_des_ancetres": "While your graveyard holds 7 or more creatures, all other allied units gain +X ATK and +Y HP.",
+        "force_des_ancetres": "While your graveyard has 7 or more units, all other allied units gain +X ATK and +Y HP.",
         "seuil_sacrificiel": "While your deck holds 25 cards or fewer, all other allied units gain +X ATK and +Y HP.",
         "renforcement": "Permanently gives +X ATK and +Y HP to all other allied units.",
         "discipline": "If all the costs on your board share the same parity as its own, gives permanent +X/+Y to all other allied units.",
         "usurpation": "Permanently gives +X/+Y to all other allied units for each opponent's card you have played.",
         "renforcement_soi": "Permanently gains +X ATK and +Y HP.",
-        "discipline_soi": "If all your creatures in play have a cost of the same parity as its own, permanently gains +X ATK and +Y HP.",
+        "discipline_soi": "If all your units in play have a cost of the same parity as its own, gains +X ATK and +Y HP permanently.",
         "usurpation_soi": "Permanently gains +X ATK and +Y HP for each opponent's card you have played.",
         "silence_soi": "Loses all its keywords and its stats revert to their original values.",
         "guerison_soi": "Recovers X HP.",
-        "tactique_soi": "Gains X random abilities taken from creatures of the same cost."
+        "tactique_soi": "Gains X random abilities taken from units of the same cost."
       },
       "cibles": {
         "all_enemies": "all enemy units",
@@ -2408,8 +2412,8 @@
       },
       "sacrifice": {
         "title": "Sacrifice {n}",
-        "desc_one": "In addition to mana, sacrifice one of your creatures in play, of your choice.",
-        "desc_many": "In addition to mana, sacrifice {n} of your creatures in play, of your choice."
+        "desc_one": "In addition to mana, sacrifice one of your units in play, of your choice.",
+        "desc_many": "In addition to mana, sacrifice {n} of your units in play, of your choice."
       },
       "exil": {
         "title": "Exile {n}",
@@ -2423,8 +2427,8 @@
       },
       "retraite": {
         "title": "Retreat {n}",
-        "desc_one": "In addition to mana, return one of your creatures in play to your hand, of your choice. Not possible if your hand cannot hold it.",
-        "desc_many": "In addition to mana, return {n} of your creatures in play to your hand, of your choice. Not possible if your hand cannot hold them."
+        "desc_one": "In addition to mana, return one of your units in play to your hand, of your choice. Not possible if your hand cannot hold it.",
+        "desc_many": "In addition to mana, return {n} of your units in play to your hand, of your choice. Not possible if your hand cannot hold them."
       },
       "eveil": {
         "title": "Awakening {n}",
@@ -2433,8 +2437,8 @@
       },
       "equipement": {
         "title": "Equip {n}",
-        "desc": "Once the item is in play, equipping it to one of your creatures costs {n} mana. The cost is paid each time it is equipped, including when moved.",
-        "desc_free": "Once the item is in play, equipping it to one of your creatures is free, including when moved."
+        "desc": "Once the item is in play, equipping it to one of your units costs {n} mana. The cost is paid each time it is equipped, including when moved.",
+        "desc_free": "Once the item is in play, equipping it to one of your units is free, including when moved."
       }
     },
     "clans": {
@@ -2808,6 +2812,72 @@
       "Ruinhold": "The raiders: scouts, mercenaries and hordes that live off plunder",
       "Hexgate": "The occult jailers: dungeon keepers, archive searchers and cursed trackers",
       "Ashkeep": "The ash riders: lookouts, huntsmen and mounts of the scorched lands"
+    },
+    "tokens": {
+      "3": "Giant Eagles",
+      "4": "Air Elemental",
+      "5": "War Dog",
+      "6": "Giant Spider",
+      "8": "Tree-Man",
+      "9": "Human",
+      "10": "Dragons",
+      "11": "Wolves",
+      "13": "Bears",
+      "14": "Elf",
+      "15": "Centaur",
+      "16": "Angel",
+      "18": "Hobbits Base",
+      "19": "Temple Soldier",
+      "20": "Goblins",
+      "21": "Valiant Young Hobbit",
+      "22": "Zombies",
+      "23": "Viking Warrior",
+      "24": "Incas",
+      "25": "Panther",
+      "26": "Anchanchu",
+      "27": "Humans",
+      "28": "Tiger",
+      "29": "Bunny",
+      "30": "Squirrel",
+      "31": "Bear Cub",
+      "32": "Lesser Demon",
+      "33": "Cute Dogs",
+      "34": "Skeletons",
+      "35": "Falcons",
+      "36": "Imperial Soldier",
+      "37": "Wargs",
+      "38": "Kobolds",
+      "39": "Ancient Shark",
+      "40": "Wolfmen",
+      "41": "Humans",
+      "42": "Sublime Porte Soldier",
+      "43": "Dawn Knight",
+      "44": "Humans",
+      "45": "Mammoths",
+      "46": "Centaur Riders",
+      "47": "Sylvan Archer",
+      "48": "High Elf",
+      "49": "White Phoenix",
+      "50": "Goblin Twins",
+      "51": "Dwarves",
+      "52": "Gnomes",
+      "53": "Machines",
+      "54": "Catmen",
+      "55": "Human Infantryman",
+      "56": "Wolf Cub",
+      "57": "Gunner",
+      "58": "Ottoman Rider",
+      "59": "Lioness",
+      "60": "Pegasi",
+      "61": "AMAZON",
+      "62": "Chiropterans",
+      "63": "Gargoyles",
+      "64": "Specters",
+      "65": "Chaos Warrior",
+      "66": "Chaos Warriors",
+      "67": "Orcs",
+      "68": "Crossbowman",
+      "69": "Steppe Archer"
     }
   },
   "home": {
@@ -2990,7 +3060,7 @@
     "all_alliances": "All Alliances",
     "all_rarities": "All Rarities",
     "all_types": "All Types",
-    "type_creature": "Creature",
+    "type_creature": "Unit",
     "type_spell": "Action",
     "no_auctions": "No auctions found",
     "previous": "Previous",
@@ -3166,11 +3236,11 @@
     "mana_cost_title": "Mana Cost: {mana}",
     "life_cost_title": "Life Cost: {life}",
     "discard_cost_title": "Discard {count, plural, one {# card} other {# cards}}",
-    "sacrifice_cost_title": "Sacrifice {count, plural, one {# creature} other {# creatures}}",
+    "sacrifice_cost_title": "Sacrifice {count, plural, one {# unit} other {# units}}",
     "exile_cost_title": "Exile {count, plural, one {# card} other {# cards}} from the top of your deck",
     "topdeck_cost_title": "Place {count, plural, one {# card} other {# cards}} from your hand back on top of your deck",
     "detail_note_all_allies": " (to all allies)",
-    "detail_note_target": " (to the targeted allied creature)",
+    "detail_note_target": " (to the targeted allied unit)",
     "trigger_on_play": "On Enter",
     "trigger_on_death": "On Death",
     "trigger_on_return": "On Return to Hand",
@@ -3228,12 +3298,12 @@
     "content_malediction": "Curse (exile at the end of the opponent's next turn)",
     "content_neutralise": "Neutralize (paralyzed, abilities have no effect)",
     "invocation_costs_label": "SUMMON COSTS",
-    "invocation_costs_hint": "A random creature from your collection is summoned for each listed cost.",
+    "invocation_costs_hint": "A random unit from your collection is summoned for each listed cost.",
     "add_invocation": "+ Summon",
     "invocation_pool_label": "INVOCATION POOL",
     "invocation_pool_any_race": "— Any race —",
     "invocation_pool_any_alliance": "— Any Alliance —",
-    "invocation_pool_hint": "A random creature is summoned for each listed cost. Without a race or Alliance, the pool follows the card's alignment.",
+    "invocation_pool_hint": "A random unit is summoned for each listed cost. Without a race or alliance, the pool follows the card's alignment.",
     "content_grant_keyword": "Grant an ability",
     "content_draw_cards": "Draw cards",
     "content_discard": "Discard (Plunder)",
@@ -3252,11 +3322,11 @@
     "effect_kind_curated": "MECHANIC",
     "group_composed": "Configurable effects",
     "group_curated": "Special mechanics",
-    "content_invocation": "Summon (random creature)",
+    "content_invocation": "Invocation (random unit)",
     "pool_hint_invocation": "Cumulative filters. Without them, the pool follows the card's alignment; the summoned cost is EXACTLY X.",
     "label_designated_card": "DESIGNATED CARD",
-    "designated_card_hint": "Designate one or more creatures: they are summoned as-is, in this order (the same card can be designated multiple times). Without designation, a random card is drawn at cost X according to the filters.",
-    "tuteur_card_hint": "Designate one or more cards, creatures or actions: they join your hand in that order. The same card can be designated multiple times (that many copies). Without a designation, the effect does nothing.",
+    "designated_card_hint": "Designate one or more units: they are summoned as is, in that order (the same card can be designated several times). With no designation, a random unit of cost X is drawn according to the filters.",
+    "tuteur_card_hint": "Designate one or more cards, units or actions: they join your hand in that order. The same card can be designated several times (that many copies). With no designation, the effect does nothing.",
     "content_selection": "Selection (1 of 3)",
     "content_faveur": "Favor (1 random card → hand)",
     "content_renfort_royal": "Royal Selection (1 of 3)",
@@ -3299,7 +3369,7 @@
     "entity_unit_or_item": "Unit or item",
     "entity_hero": "Hero",
     "entity_both": "Both (hero + units)",
-    "entity_self": "Self (the creature)",
+    "entity_self": "Self (the unit)",
     "entity_damage_source": "The source of the damage",
     "label_side": "SIDE",
     "side_ally": "Ally",
@@ -3392,16 +3462,16 @@
     "life_label": "LIFE",
     "discard_cost_hint": "Number of cards the player must discard from hand to play this card.",
     "discard_label": "DISCARD",
-    "sacrifice_cost_hint": "Number of allied creatures the player must sacrifice to play this card.",
+    "sacrifice_cost_hint": "Number of allied units the player must sacrifice to play this card.",
     "exile_cost_hint": "Number of cards removed from the top of the player's deck. Exiled: they never reach the graveyard and cannot be recovered.",
     "topdeck_cost_hint": "Number of cards the player places from their hand back on top of their deck. They don't go to the graveyard: the player will draw them again. Tempo cost, not reducible.",
     "equip_label": "Equip.",
-    "equip_cost_hint": "ITEMS — mana cost to equip the item on an allied creature. Paid EVERY time it is equipped, including moves. 0 = free.",
+    "equip_cost_hint": "ITEMS — mana cost to equip the item to an allied unit. Paid on EVERY equip, moves included. 0 = free.",
     "item_trigger_bearer": "(of the bearer)",
     "sacrifice_label": "SACRIFICE",
     "exile_label": "EXILE",
     "topdeck_label": "TOPDECK",
-    "retreat_cost_hint": "Number of allied creatures the player returns from the board to their hand. They keep their permanent bonuses and trigger their return effects. Tempo cost, cannot be reduced.",
+    "retreat_cost_hint": "Number of allied units the player returns from the board to their hand. They keep their permanent bonuses and trigger their return effects. Tempo cost, cannot be reduced.",
     "retreat_label": "RETREAT",
     "spell_effects_label": "ACTION EFFECTS",
     "spell_keywords_label": "ACTION KEYWORDS",
@@ -3418,8 +3488,8 @@
     "composable_effects_advanced": "OLD JSON FORMAT (deprecated)",
     "json_hint": "Deprecated: the engine now only reads this for Relaunch on old cards. To compose an effect, use \"Composed effect\" below.",
     "abilities_count": "ABILITIES ({count})",
-    "conferred_abilities_toggle": "ABILITIES GRANTED TO CREATURES ({count})",
-    "conferred_abilities_hint": "granted to creatures when the action is played (green = all allies, gray = targeted creature)",
+    "conferred_abilities_toggle": "ABILITIES GRANTED TO UNITS ({count})",
+    "conferred_abilities_hint": "given to units when the action is played (green = all allies, gray = targeted unit)",
     "mode_title_play": "On play (default)",
     "mode_title_death": "On death (deathrattle)",
     "mode_title_tap": "Activated by tap (engage)",
@@ -3430,7 +3500,7 @@
     "mode_title_draw": "When this card is drawn",
     "mode_title_low_hp": "When your hero drops below 15 HP (once only)",
     "mode_title_wound": "Wound: when it takes damage without dying (on each wound)",
-    "grant_scope_target": "Granted to the targeted allied creature",
+    "grant_scope_target": "Granted to the targeted allied unit",
     "grant_mode_title": "When the ability will trigger on the unit that receives it",
     "grant_mode_none": "Trigger: none",
     "grant_scope_all_allies": "Granted to all allied units",
@@ -3441,7 +3511,7 @@
     "neg_atk_is_x": "(-ATK = X value)",
     "spell_cost_y": "ACTION COST (Y)",
     "spell_count_is_x": "(the number of actions = value X)",
-    "fda_condition": "(while ≥7 creatures in your graveyard)",
+    "fda_condition": "(≥7 units in the graveyard)",
     "choose_ability": "-- Choose an ability --",
     "scope_one_ally": "1 targeted ally",
     "scope_all_allies": "All allies",
@@ -3552,11 +3622,6 @@
     "save_back": "Save back",
     "generate_board_title": "GENERATE A GAME BOARD",
     "board_name_placeholder": "E.g.: The Sleeping Dragon Tavern",
-    "composition_style": "COMPOSITION STYLE",
-    "board_style_surface": "Terrain only (grass, snow, sand, stone…) filling the entire frame. No scenery, no border — ideal for a pure atmosphere render.",
-    "board_style_minimal": "Board center left empty (flat surface), decoration along the edges. Designed for 3D miniatures.",
-    "board_style_mtgo": "MTG Arena layout: clean center, décor restricted to side panels. In-game: large clickable graveyard tile on the left, hero + deck + mana + HP on the right (mirrored for opponent). Automatically enables the MTGO layout.",
-    "board_style_hearthstone": "Hearthstone layout: thematic props throughout, ornate central divider.",
     "graveyard_image_optional": "GRAVEYARD IMAGE (optional)",
     "graveyard": "Graveyard",
     "graveyard_image_hint": "Image displayed as the clickable graveyard tile. If no image is provided, a default coffin will be shown.",
@@ -3565,7 +3630,7 @@
     "default_board_hint": "Default board (used when the deck does not specify one)",
     "extra_instructions_optional": "ADDITIONAL INSTRUCTIONS (optional)",
     "board_instructions_placeholder": "E.g.: cyberpunk atmosphere with purple neon lights, heavy rain, reflections on a metallic floor…",
-    "board_instructions_hint": "Replaces the subject/environment block of the prompt if filled in. Composition rules (Hearthstone, 16:9, symmetry, framing) always apply.",
+    "board_instructions_hint": "Completes the prompt: the setting, Alliance, race, and Faction charter are still applied. If there is a conflict with the setting or the charter, your instructions take precedence. The camera and the empty playing surface are always enforced.",
     "reference_image_hint3": "Used as visual inspiration (subject / palette / mood). Composition rules take priority.",
     "rerun_variants": "Rerun {n} variant(s)",
     "generate_variants": "Generate {n} variant(s)",
@@ -3578,10 +3643,10 @@
     "generate_ability_icon_title": "GENERATE AN ABILITY ICON",
     "parameters": "PARAMETERS",
     "ability_label": "ABILITY",
-    "ability_polymorph": "🔀 Polymorph ability — the icon will be saved for both the creature AND the action.",
-    "ability_creature": "👤 Creature ability.",
+    "ability_polymorph": "🔀 Polymorphic ability — the icon will be saved for the unit AND the action.",
+    "ability_creature": "👤 Unit ability.",
     "ability_spell": "🪄 Action ability.",
-    "ability_legend": "👤 creature · 🪄 Action · 🔀 shared",
+    "ability_legend": "👤 unit · 🪄 action · 🔀 shared",
     "icon_name_label": "ICON NAME",
     "icon_name_placeholder": "E.g.: Shield v2",
     "style_label": "STYLE",
@@ -3707,6 +3772,8 @@
     "content_profanation": "Desecration (exile your graveyard, +1/+1 per card)",
     "content_epargne": "Savings (counter)",
     "content_foi": "Faith (counter)",
+    "content_contresort": "Counterspell X (cancel the next X enemy actions)",
+    "content_exclusion": "Exclusion X (cancel the next X enemy units played)",
     "content_conquete": "Conquest (counter)",
     "content_exploration": "Exploration (counter, draw at 3)",
     "content_incineration": "Incineration (recycle a graveyard)",
@@ -3727,7 +3794,7 @@
     "content_divination": "Divination (top 3, keep 1)"
   },
   "game": {
-    "hero_power_grant": "Grants {kw} to a creature",
+    "hero_power_grant": "Grants {kw} to a unit",
     "hero_power_emblem": "Emblem: {kw}",
     "hero_power_counter": "Adds {x} to the {compteur} counter",
     "hero_power_machine": "Adds +{x}/+{y} to your machine",
@@ -3759,9 +3826,9 @@
     "inactivity_opponent": "Your opponent did not play anything last turn. If they do not play this turn, you win the game.",
     "end_inactivity_win": "Your opponent let two turns run out without playing.",
     "end_inactivity_loss": "You let two turns run out without playing.",
-    "no_creatures": "No creatures",
+    "no_creatures": "No units",
     "drag_hint": "Drag your cards here to play them",
-    "drop_hint": "Release to play the creature",
+    "drop_hint": "Release to play the unit",
     "cancel_targeting": "Cancel targeting",
     "action_cancel": "Cancel",
     "action_confirm": "Confirm",
@@ -3802,8 +3869,8 @@
     "cost_step_surtitre": "Step {n} · Cost",
     "cost_step_discard": "{count, plural, one {Choose a card to discard} other {Choose # cards to discard}}",
     "cost_step_topdeck": "{count, plural, one {Choose a card to put back on top of your deck} other {Choose # cards to put back on top of your deck}}",
-    "cost_step_sacrifice": "{count, plural, one {Choose a creature to sacrifice} other {Choose # creatures to sacrifice}}",
-    "cost_step_retreat": "{count, plural, one {Choose a creature to return to your hand} other {Choose # creatures to return to your hand}}",
+    "cost_step_sacrifice": "{count, plural, one {Choose a unit to sacrifice} other {Choose # units to sacrifice}}",
+    "cost_step_retreat": "{count, plural, one {Choose a unit to return to your hand} other {Choose # units to return to your hand}}",
     "cost_step_recall_life": "+ {count} HP",
     "cost_step_recall_exile": "{count, plural, one {exile # card from the deck} other {exile # cards from the deck}}",
     "target_step_default": "Choose a target",
@@ -3886,7 +3953,7 @@
     "devoured_graveyard_self": "🦷 Devoured from your graveyard",
     "devoured_graveyard_opponent": "🦷 Devoured from the opponent's graveyard",
     "spell_grant_all_allies": " · to all allies",
-    "spell_grant_target": " · to the targeted allied creature",
+    "spell_grant_target": " · to the targeted allied unit",
     "fire_breath_label": "Fire Breath",
     "queue_eyebrow": "Prove Your Worth",
     "queue_subtitle": "Find an opponent and fight",
@@ -3911,7 +3978,7 @@
     "presage_hit": "Well spotted — it joins your hand.",
     "presage_miss": "Missed. The correct card is highlighted in green.",
     "apprentissage_title": "📖 Learning",
-    "apprentissage_subtitle": "Which action should the creature memorize?",
+    "apprentissage_subtitle": "Which action should the unit memorize?",
     "foi_title": "✨ Faith",
     "foi_subtitle": "Choose a card to put in your hand. Its cost is deducted from your Faith; the rest is kept.",
     "conquete_title": "🚩 Conquest",
@@ -3929,7 +3996,7 @@
     "eveil_blocked_board_plein": "Your board is full.",
     "eveil_blocked_vie": "You don't have enough health for its cost.",
     "eveil_blocked_main": "Not enough cards in hand for its additional costs.",
-    "eveil_blocked_plateau": "Not enough creatures to sacrifice.",
+    "eveil_blocked_plateau": "Not enough units to sacrifice.",
     "eveil_blocked_deck": "Not enough cards to exile in your deck.",
     "eveil_blocked_sans_cible": "No valid target for this action.",
     "eveil_suspend": "Set to awaken ({count, plural, one {# point} other {# points}})",
@@ -3938,7 +4005,7 @@
     "eveil_max_hint": "The last point is the card entering play: it is paid separately, along with target selection.",
     "choix_ou_title": "⚖️ Choose one",
     "synergie_title": "Synergy — choose an ability",
-    "synergie_subtitle": "This creature will gain its bonus each time the chosen ability triggers, on your side or your opponent's.",
+    "synergie_subtitle": "This unit will gain its bonus each time the chosen ability triggers, on your side or your opponent’s.",
     "synergie_search": "Search for an ability…",
     "synergie_in_play": "In play",
     "synergie_others": "Other abilities",
@@ -3950,10 +4017,10 @@
     "mutation_button_title": "Mutation: transform this card (free, once only)",
     "pacte_lie_title": "Demon Pact: this Demon takes the damage dealt to one of your units. If it leaves your hand, that unit loses its bonus.",
     "mutation_discover": "Mutation — Discovery {n}/2",
-    "mutation_discover_subtitle": "Choose a common creature costing {x}",
+    "mutation_discover_subtitle": "Choose a common unit with cost {x}",
     "mutation_pick_ability": "Mutation — Ability {n}/2",
-    "mutation_pick_subtitle": "Choose the ability this creature passes on",
-    "mutation_empty": "No creature available at this cost.",
+    "mutation_pick_subtitle": "Choose the ability this unit bequeaths",
+    "mutation_empty": "No unit available at this cost.",
     "mutation_cancel": "Cancel",
     "infestation_caption": "🪳 Infestation",
     "infestation_eclosion_caption": "🪳 Infestation — hatching",
@@ -3976,11 +4043,11 @@
     "stat_hero_start": "Starting Hero",
     "stat_starting_hand": "Starting Hand",
     "stat_mana_growth": "Mana (grows each turn)",
-    "stat_max_board": "Max Creatures on Board",
+    "stat_max_board": "Max units on the board",
     "turn_title": "How a Turn Works",
     "turn_intro": "At the start of each of your turns, in order:",
     "hand_title": "Hand & Draw",
-    "creatures_title": "Creatures",
+    "creatures_title": "Units",
     "spells_title": "Actions",
     "combat_title": "Combat",
     "combat_see_full_list": "The full ability list is at the bottom of the page.",
@@ -4002,36 +4069,36 @@
     "lexicon_subtitle": "Complete reference, always up to date with the game. \"X\" and \"Y\" are values set on each card.",
     "lexicon_title": "All Abilities",
     "search_placeholder": "Search for an ability…",
-    "creature_abilities_group": "Creature Abilities ({count})",
+    "creature_abilities_group": "Unit abilities ({count})",
     "spell_abilities_group": "Action abilities ({count})",
     "no_ability_match": "No ability matches \"{query}\".",
-    "goal_text": "Each player embodies a <hi>hero</hi> who starts with <hi>{min} to {max} health points</hi> depending on the hero ({usual} most often): a powerful ability costs a few HP, while a modest ability is offset by a few extra HP. You win the game by reducing the opposing hero's health points to <hi>{zero}</hi>. To do so, you summon creatures and play actions.",
+    "goal_text": "Each player embodies a <hi>hero</hi> who starts with <hi>{min} to {max} health points</hi> depending on the hero ({usual} most often): a powerful power costs a few HP, while a modest power is offset by a few extra HP. You win the game by reducing the opposing hero’s health points to <hi>{zero}</hi>. To do so, you summon units and play actions.",
     "stat_hero_start_value": "{min}–{max} HP",
     "stat_starting_hand_value": "{first} or {second} cards",
     "read_title": "Reading a Card",
     "read_intro": "Every number on a card has a fixed position, the same in your hand, on the battlefield and in the detail bubble that opens on hover (or on a long press on tablet). The bubble adds the text of the abilities without ever covering the shields.",
-    "read_demo_creature": "Creature: cost 4, attack 3, HP 5",
+    "read_demo_creature": "Unit: cost 4, attack 3, HP 5",
     "read_demo_action": "Action: cost only, pointed bottom",
     "read_demo_item": "Item: play cost, equip cost, bonus",
     "read_b_cost": "<hi>Blue shield, top left</hi>: the mana cost. A light blue number indicates a reduced cost.",
-    "read_b_stats": "<hi>Bottom shields, on the right</hi>: a creature’s attack (red) and health points (green). A green number indicates a bonus, a red number a reduced value.",
+    "read_b_stats": "<hi>Shields at the bottom right</hi>: a unit’s attack (red) and health points (green). A green number indicates a bonus, a red number a reduced value.",
     "read_b_tokens": "<hi>Tokens at the top right</hi>: additional costs and awakening (detailed below). Hover over one to read what it requires.",
     "read_b_bar": "<hi>Bottom bar</hi>: one icon per ability, tinted according to its trigger (see \"Triggers\").",
-    "read_items": "<hi>Items</hi> are the third card type. They are placed on the battlefield, outside the unit slots (<hi>{maxEnJeu} items</hi> in play at most), and remain inert: they can’t be attacked and don’t count as units. You pay their cost to place them, then their <hi>equip cost</hi> (the badge under the mana) to attach them to an allied creature, which then gains their “+X/+Y” bonuses and abilities. A creature carries at most <hi>{maxParUnite} items</hi>, and their bonuses stack. You can re-equip them at will by paying this cost again; if the bearer dies, the item stays in play, unequipped.",
+    "read_items": "<hi>Items</hi> are the third card type. They are placed on the battlefield, outside the unit slots (at most <hi>{maxEnJeu} items</hi> in play), and remain inert: they cannot be attacked, nor do they count as units. You pay their cost to place them, then their <hi>equip cost</hi> (the badge under the mana) to attach them to an allied unit, which then receives their “+X/+Y” bonuses and their abilities. A unit carries at most <hi>{maxParUnite} items</hi>, whose bonuses add up. You can re-equip them at will by paying this cost again; if the carrier dies, the item stays in play, unequipped.",
     "turn_b_mana": "Your <hi>maximum mana increases by 1</hi> (up to {max}), then your mana is fully refilled.",
     "turn_b_draw": "You <hi>draw 1 card</hi>.",
     "turn_b_discover_v1": "You <hi>draw 1 card</hi> — except <hi>every other turn</hi> (your 2nd, 4th, 6th turns…): the draw is then replaced by a <hi>discover</hi>. You choose 1 card from 3 Common cards of varied costs, 2 from your faction and 1 from another faction in your alliance. The card is created for you: your deck is not depleted.",
     "turn_b_discover_v2": "You <hi>draw 1 card</hi> — except <hi>every other turn</hi> (your 2nd, 4th, 6th turns…): the draw is then replaced by a <hi>discover</hi>. You choose 1 card from 3 Common cards of varied costs, 1 from your faction, 1 from another faction in your alliance and 1 from another alliance of the same alignment or a neutral one (one step more expensive). The card is created for you: your deck is not depleted.",
-    "turn_b_wake": "Your creatures “wake up”: they can attack again this turn.",
+    "turn_b_wake": "Your units “wake up”: they can attack again this turn.",
     "turn_b_play": "You play as many cards as your mana allows, you attack, then you pass the turn.",
-    "turn_first": "The <hi>first</hi> game starts at {mana} mana: mana is the key resource, and it grows every turn. Going first is an advantage — you place your creature before the other player and attack a turn earlier — so the game compensates in two ways: the player who goes <hi>second</hi> receives a <hi>Mana Spark</hi> (+1 mana for their first turn), and the player who goes first starts with <hi>one card fewer</hi>.",
+    "turn_first": "The <hi>first</hi> game starts at {mana} mana: mana is the key resource, and it grows every turn. Going first is an advantage — you place your unit before the other player and attack a turn earlier — so the game compensates in two ways: the player who goes <hi>second</hi> receives a <hi>Mana Spark</hi> (+1 mana for their first turn), and the player who goes first starts with <hi>one card fewer</hi>.",
     "turn_timer": "A turn lasts at most <hi>{normal} seconds</hi>, and only <hi>{court} seconds</hi> for each player’s first {tours} turns. Against another player, letting the timer run out for <hi>{inactifs} consecutive turns without playing anything</hi> loses you the game.",
     "hand_text": "You start with <hi>{second} cards</hi> — or <hi>{first}</hi> if you go first — and can replace as many as you like during the <hi>mulligan</hi> (before the game begins). Your hand can hold at most <hi>{max} cards</hi> — beyond that, drawn cards are lost. If your deck is empty and you must draw, you take increasing <hi>fatigue</hi> damage.",
-    "creatures_text": "A creature has an <hi>attack (ATK)</hi> and <hi>health points (HP)</hi>. When you summon it, it arrives with <hi>summoning sickness</hi>: it cannot attack on the turn it is played (unless it has the <hi>Charge</hi> ability). From the following turn on, it can attack an enemy creature or the opposing hero. The battlefield holds up to <hi>{max} creatures</hi>.",
-    "spells_text": "An action has an immediate effect, then goes to the <hi>graveyard</hi>. Some actions require a <hi>target</hi> (a creature, a hero…). An action can also <hi>grant a creature ability</hi>, either to a targeted creature or to all your allied units (icon marked with an \"A\").",
-    "spells_emblem": "Some cards, both actions and creatures, place an <hi>emblem</hi>: a permanent effect attached to a <hi>player</hi> rather than to a card. It outlasts its source (a dead creature, a resolved action) and triggers on each chosen cadence (entering play, attacking, dying, end of turn…) for the player it affects, until the end of the game or of its duration.",
-    "combat_intro": "When a creature attacks another, both deal their attack to each other <hi>simultaneously</hi>. If it attacks the opposing hero, it deals its ATK to them. A few important rules:",
-    "combat_b_taunt": "<hi>Taunt</hi>: you must first attack enemy creatures that have Taunt… except with a creature that has <hi>Flight</hi>.",
+    "creatures_text": "A unit has an <hi>attack (ATK)</hi> and <hi>health points (HP)</hi>. When you summon it, it arrives with <hi>summoning sickness</hi>: it cannot attack the turn it is placed (unless it has the <hi>Charge</hi> ability). From the next turn on, it can attack an enemy unit or the opposing hero. The battlefield holds up to <hi>{max} units</hi>.",
+    "spells_text": "An action produces an immediate effect, then goes to the <hi>graveyard</hi>. Some actions require a <hi>target</hi> (a unit, a hero…). An action can also <hi>grant a unit ability</hi> — to a targeted unit, or to all your allied units (icon marked with an “A”).",
+    "spells_emblem": "Some cards, actions and units alike, place an <hi>emblem</hi>: a permanent effect attached to a <hi>player</hi> rather than a card. It survives the disappearance of its source (unit dead, action resolved) and awakens at each chosen trigger — entering play, attacking, dying, end of turn… — on the player it affects, until the end of the game or of its duration.",
+    "combat_intro": "When a unit attacks another, the two deal their attack to each other <hi>simultaneously</hi>. If it attacks the opposing hero, it deals its ATK to them. A few important rules:",
+    "combat_b_taunt": "<hi>Taunt</hi>: you must first attack enemy units that have Taunt… except with a unit that has <hi>Flight</hi>.",
     "combat_b_shield": "<hi>Divine Shield</hi>: absorbs the first damage taken.",
     "combat_b_first": "<hi>First Strike</hi>: strikes before the opponent (who only retaliates if it survives).",
     "combat_b_resist": "<hi>Resistance X</hi> reduces damage taken, <hi>Armor</hi> halves combat damage.",
@@ -4041,15 +4108,15 @@
     "trig_permanent_name": "White — permanent",
     "trig_permanent_when": "Passive, aura, or deathrattle: active as long as the card is in play.",
     "trig_entry_name": "Yellow — enters play / action",
-    "trig_entry_when": "When the creature enters play, or when the action resolves.",
+    "trig_entry_when": "When the unit enters play, or when the action resolves.",
     "trig_tap_name": "Orange — activation",
-    "trig_tap_when": "A power you trigger by clicking the creature, once per turn (not on the turn it arrives, unless it has Charge). A creature that activates can no longer attack that turn.",
+    "trig_tap_when": "Power you trigger by clicking the unit, once per turn (not the turn it arrives, except with Charge). A unit that activates can no longer attack that turn.",
     "trig_attack_name": "Magenta — on attack",
-    "trig_attack_when": "Each time the creature attacks, before combat damage.",
+    "trig_attack_when": "Each time the unit attacks, before combat damage.",
     "trig_death_name": "Dark red — on death",
-    "trig_death_when": "When the creature dies.",
+    "trig_death_when": "When the unit dies.",
     "trig_wound_name": "Lime green — wound",
-    "trig_wound_when": "When the creature is wounded without dying (on each wound).",
+    "trig_wound_when": "When the unit is wounded without dying (on each wound).",
     "trig_low_hp_name": "Purple — below 15 HP",
     "trig_low_hp_when": "When your hero drops below 15 health points.",
     "trig_start_of_turn_name": "Silver — start of turn",
@@ -4064,11 +4131,11 @@
     "trig_delay_when": "Once only, at the start of your Xth next turn (1 to 3).",
     "trig_markers_intro": "A few markers complete the icon:",
     "mark_compose_name": "✦ Composite effect",
-    "mark_compose_text": "A spark in the top right, in the color of the trigger. The effect is assembled from a trigger, a content and a target — for example \"On death: deal 2 damage to all enemy creatures\". Its exact text is in the detail bubble.",
+    "mark_compose_text": "A spark at the top right, in the color of the trigger. The effect is assembled from a trigger, a content, and a target — for example “On death: deals 2 damage to all enemy units”. Its exact text is in the detail bubble.",
     "mark_all_name": "\"A\": all units",
     "mark_all_text": "An \"A\" in the bottom left: instead of a chosen target, the ability hits all units on one side (or both). On an action, it indicates an ability granted to all your units.",
     "mark_self_name": "“S”: on itself",
-    "mark_self_text": "An “S” in the same spot: the ability applies to the unit that carries it, rather than to another unit as on an action — for example, a Strengthen that the creature gives to itself.",
+    "mark_self_text": "An “S” in the same spot: the ability applies to the unit that carries it, and not to another unit as with an action — for example a Strengthen that the unit gives to itself.",
     "mark_self_label": "On itself",
     "mark_or_name": "“/”: one OR the other",
     "mark_or_text": "Two composite effects separated by a slash form a choice: on resolution, you play only one of them, the one you designate.",
@@ -4080,12 +4147,12 @@
     "mark_value_text": "The number next to the icon is the ability’s X (or X/Y) value on this card. A “?” indicates a randomly drawn value.",
     "trig_choice": "When an effect asks you to make a <hi>choice</hi>—a target, or one card among several—it is always its <hi>owner</hi> who chooses, even during the opponent’s turn. You have <hi>{s} seconds</hi>, during which the turn timer is paused; if you do not respond, the game decides at random. A choice triggered “on attack” is resolved <hi>before</hi> combat.",
     "hero_hp": "Each hero has its own <hi>starting hit points</hi> ({min} to {max}), which are also its <hi>maximum</hi>: no healing can raise it beyond that. The “Under 15 HP” threshold is the same for all heroes.",
-    "hero_power": "Your hero has a <hi>power</hi> that can be used <hi>once per turn</hi> by paying its mana cost. Depending on the hero, it can grant an ability to a creature, trigger an action effect, or place a persistent <hi>emblem</hi> (for example, strengthening all your units).",
+    "hero_power": "Your hero has a <hi>power</hi> usable <hi>once per turn</hi> by paying its mana cost. Depending on the hero, it can grant an ability to a unit, trigger an action effect, or place a persistent <hi>emblem</hi> (e.g. strengthen all your units).",
     "hero_orbit": "Around the portrait revolves the hero’s <hi>orbit</hi>: its emblems (diamonds) and its counters (medallions), presented below. Each element is explained on hover; those of the opposing hero are visible too, mirrored.",
     "costs_intro": "Some powerful cards cost, <hi>in addition to mana</hi>, a resource that you commit when playing them. These costs add to the mana cost, stack with one another on a single card, and can <hi>never be reduced</hi>: neither Channeling, nor Mutual Aid, nor Focus affects them.",
     "costs_b_life": "<hi>Hit points</hi>: your hero pays with its own life. Not possible if it would kill the hero.",
     "costs_b_discard": "<hi>Discard</hi>: you send N other cards of your choice from your hand to the graveyard.",
-    "costs_b_sacrifice": "<hi>Sacrifice</hi>: you destroy N allied creatures of your choice—their death rattles trigger.",
+    "costs_b_sacrifice": "<hi>Sacrifice</hi>: you destroy N allied units of your choice — their death rattles trigger.",
     "costs_b_exile": "<hi>Exile</hi>: N cards are removed from the <hi>top of your deck</hi>, permanently. A price paid against your future.",
     "costs_b_retreat": "<hi>Retreat</hi>: you put N cards from your hand <hi>on top of your deck</hi>, in the order you choose — the last one placed will be the first one redrawn. It costs tempo, not cards: you will see them again.",
     "costs_demo_vie": "Life: 2 HP",
@@ -4112,16 +4179,16 @@
     "emblem_demo_triggered": "Triggered, applied twice",
     "emblem_demo_curse": "Enemy Curse",
     "emblems_text": "<hi>Emblems</hi> are diamonds, colored according to their nature: <hi>slate</hi> for a permanent effect, <hi>brown</hi> for a timed effect — golden dots count the remaining turns, and the last one turns orange —, and <hi>blue</hi> for an emblem that reacts to an event (end of turn, attack, death…). A <hi>red border</hi> marks a Curse placed by the opponent, and \"×N\" an emblem applied several times.",
-    "zones_title": "Changing zones: what a creature keeps",
-    "zones_intro": "A creature that leaves the battlefield — returned to your hand, sent to the graveyard or put back into the deck — remains <hi>the same card</hi>: it is not restored to its original state. If it returns to play, it comes back with its history.",
-    "zones_b_keeps": "<hi>It keeps</hi> its permanent ATK and HP bonuses and penalties (Strengthen, Training, Weakening, Loyalty gains, Necrophagy, Wealth, Pack Instinct, Devouring…) and the <hi>abilities granted to it</hi>. A dead creature retains them in the graveyard.",
+    "zones_title": "Changing zones: what a unit keeps",
+    "zones_intro": "A unit that leaves the board — returned to hand, sent to the graveyard, or put back in the deck — remains <hi>the same card</hi>: it is not reset. If it comes back into play, it returns with its history.",
+    "zones_b_keeps": "<hi>It keeps</hi> its permanent ATK and HP bonuses and penalties (Strengthen, Training, Weakening, Loyalty gains, Necrophagy, Wealth, Pack Instinct, Devouring…) and the <hi>abilities granted to it</hi>. A dead unit retains them in the graveyard.",
     "zones_b_loses": "<hi>It loses</hi> whatever depended on the battlefield: aura bonuses (Command, Mixed Blood, Ancestral Strength, Purity, Sacrificial Threshold), which are recalculated when it returns; the bonus from its item, which detaches and stays in play; its wounds and its states (Poison, Paralysis, neutralization suffered); the action memorized through Learning.",
     "zones_b_healed": "<hi>It returns healed</hi>, at its maximum HP, bonuses included — except through Resurrection, which brings it back with 1 HP.",
     "zones_b_rearmed": "Divine Shield, Dodge, Shadow and Resurrection are <hi>available again</hi>, and it is once more affected by summoning sickness (except Charge).",
     "zones_b_entry": "When replayed, its <hi>\"on enter play\"</hi> effects trigger again: their gains are added to the bonuses it kept.",
-    "zones_b_stolen": "A <hi>stolen</hi> creature that leaves the battlefield returns to its original owner.",
-    "zones_b_hand": "<hi>In your hand, no ability is active</hi>, not even a protection. A creature wounded in your hand keeps its wound; if it drops to 0 HP, it goes to the graveyard without triggering any death effect.",
-    "zones_silence": "Only <hi>Silence</hi> erases a creature’s gains and returns it to its printed values — without affecting auras or the item it carries.",
+    "zones_b_stolen": "A <hi>stolen</hi> unit that leaves the board returns to its original owner.",
+    "zones_b_hand": "<hi>In hand, no ability is active</hi>, not even a protection. A wounded unit in hand keeps its wound; if it drops to 0 HP, it goes to the graveyard without triggering any death effect.",
+    "zones_silence": "Only <hi>Silence</hi> erases a unit’s gains and brings it back to its printed values — without affecting auras or the item it carries.",
     "singulier_text": "Some abilities have the <hi>Singular</hi> condition, recognizable by its two-tone icon (<teal>turquoise</teal> on one side, the trigger’s color on the other). They only trigger if your <hi>starting deck</hi> contained <hi>no duplicate cards</hi>. This state is fixed when the duel begins and never changes: cards won, generated or copied during the game make no difference, and a card won during the game benefits from your state, not that of its former owner. No deckbuilding rule requires it — it is a bonus for those who give up multiple copies. The deckbuilder tells you whether your deck is singular, and your opponent only discovers yours the first time they see you play a Singular ability.",
     "deck_intro": "A deck contains exactly <hi>{n} cards</hi> and follows these rules:",
     "deck_b_alliance": "Only <hi>one main Alliance</hi> per deck.",
@@ -4143,9 +4210,9 @@
     "tcg_loop_choice": "Every choice goes to the <hi>owner</hi> of the effect, even outside their turn: a window of <hi>{s} s</hi>, timer paused, random if none is made. \"On attack\" choices are settled before combat.",
     "tcg_loop_timer": "Timer: <hi>{normal} s</hi> per turn, <hi>{court} s</hi> on each player’s first {tours} turns. <hi>{inactifs} consecutive turns</hi> timing out with no action = defeat.",
     "tcg_loop_win": "Victory: the enemy hero reaches <hi>0 HP</hi>. Empty deck → increasing <hi>fatigue</hi>.",
-    "tcg_loop_caps": "The board is capped at <hi>{board} creatures</hi> and <hi>{items} items</hi>, and your hand at <hi>{hand}</hi>.",
+    "tcg_loop_caps": "Board capped at <hi>{board} units</hi> and <hi>{items} items</hi>, hand at <hi>{hand}</hi>.",
     "tcg_loop_spark": "The player going second receives a <hi>Mana Spark</hi> (+1 mana on turn 1).",
-    "tcg_loop_sickness": "<hi>Summoning sickness</hi> by default; <hi>Charge</hi> removes it, <hi>Raid</hi> allows attacking (creatures only, never the hero) while \"sick\".",
+    "tcg_loop_sickness": "<hi>Summoning sickness</hi> by default; <hi>Charge</hi> cancels it, <hi>Raid</hi> allows attacking (units only, never the hero) while “sick”.",
     "tcg_deck_mono": "<hi>Single Alliance</hi>, <hi>single Faction</hi>, <hi>≤ 4 Mercenaries</hi>.",
     "tcg_deck_slots": "Rarity slots: <hi>2 / 4 / 6 / 8 / 30</hi> (Unique / Epic / Rare / Uncommon / Common).",
     "tcg_deck_copies": "Copies: non-common cards <hi>×1</hi>, common cards <hi>×3</hi>.",
@@ -4164,8 +4231,8 @@
     "tcg_hs_counters": "Counters (click = discover 1 of 3): <hi>Thrift</hi> (≤ {epargne}, emptied, cards from the game with a cost ≤ the counter), <hi>Faith</hi> (≤ {foi}, cards from YOUR OWN deck, only the cost taken is deducted), <hi>Conquest</hi> (tier {conquete}, a card from the OPPOSING deck stolen for the rest of the game), <hi>Invention</hi> (a 0/1 machine upgraded piece by piece, 1 mana per Invention, {inventions} at most, click = into your hand).",
     "tcg_hs_singulier": "<hi>Singular</hi>: a condition on an ability — active only if the starting deck has no duplicates (locked in at launch). <hi>Emblem</hi>: a permanent effect placed on a player, which survives its source.",
     "tcg_hs_discounts": "Cost reductions: <hi>Channeling</hi> (actions, depending on the board), <hi>Mutual Aid</hi> (depending on allies of the same race).",
-    "tcg_hs_grant": "An action can <hi>grant a creature ability</hi>: to the target, or to all your units (marker “A”).",
-    "tcg_hs_items": "<hi>Items</hi>: 3rd card type, outside the deck. Outside the creature slots ({maxEnJeu} in play at most), inert; play cost + a replayable <hi>equip cost</hi>, {maxParUnite} at most per allied creature, they stay in play when the bearer dies.",
+    "tcg_hs_grant": "An action can <hi>grant a unit ability</hi>: to the target, or to all your units (“A” marker).",
+    "tcg_hs_items": "<hi>Items</hi>: 3rd card type, outside the deck. Outside unit slots ({maxEnJeu} in play at most), inert; play cost + replayable <hi>equip cost</hi>, {maxParUnite} at most per allied unit, they stay in play when the bearer dies.",
     "tcg_hs_colors": "Icon color = trigger: white permanent, <centry>yellow</centry> entry/action, <ctap>orange</ctap> activation, <cattack>magenta</cattack> attack, <cdeath>red</cdeath> death, <cwound>lemon</cwound> wound, <clowhp>purple</clowhp> below 15 HP, <cstart>silver</cstart> start of turn, <cend>green</cend> end of turn, <creturn>blue</creturn> return to hand, <cdraw>cyan</cdraw> draw, <cdelay>amber</cdelay> Delay X. Markers: <hi>✦</hi> compound effect, <hi>A</hi> all units, <hi>S</hi> on itself, <hi>/</hi> OR choice, two-tone Singular, struck through neutralized.",
     "al_title": "Choosing Your Side",
     "al_text1": "Every card belongs to an <hi>Alliance</hi>, which is itself divided into <hi>Factions</hi>. The Alliance sets the universe and the <hi>alignment</hi> — Good, Neutral or Evil; the Faction sets the play style.",
@@ -4248,7 +4315,7 @@
     "cancel": "Cancel",
     "choose_alliance_first_tab": "Choose an Alliance first in the 1 · Preparation tab.",
     "search_placeholder": "Search...",
-    "creatures": "Creatures",
+    "creatures": "Units",
     "spells": "Actions",
     "items": "Items",
     "all_capabilities": "Abilities",
@@ -4431,10 +4498,10 @@
     "cost_exile": "Exile",
     "cost_topdeck": "Topdeck",
     "cost_retreat": "Retreat",
-    "cost_retreat_desc": "These cards require you to return creatures from the board to your hand, in addition to their mana cost.",
+    "cost_retreat_desc": "These cards require moving units from the board back to your hand, in addition to their mana cost.",
     "cost_life_desc": "These cards are also paid for in hero life points, in addition to their mana cost.",
     "cost_discard_desc": "These cards require discarding cards from your hand, in addition to their mana cost.",
-    "cost_sacrifice_desc": "These cards require sacrificing creatures you control, in addition to their mana cost.",
+    "cost_sacrifice_desc": "These cards require sacrificing units you control, in addition to their mana cost.",
     "cost_exile_desc": "These cards exile cards from the top of your deck, in addition to their mana cost.",
     "cost_topdeck_desc": "These cards require putting cards from your hand back on top of your deck, in addition to their mana cost.",
     "commons_count": "{count, plural, one {# common card} other {# common cards}} · {factions, plural, one {# Faction} other {# Factions}}"

@@ -51,7 +51,7 @@ export default function DivinationOverlay({ cards, onChoose, onCancel, titre, so
   // describe what tapping a card will actually do.
   const isTraqueDuDestin = useGameStore((s) => {
     // Déclencheur de fin/début de tour en attente (pas de carte en cours de pose).
-    if (s.pendingTriggerId && s.gameState?.pendingTriggers?.find((t) => t.id === s.pendingTriggerId)?.deckPick) return true;
+    if (s.pendingTriggerId && s.gameState?.pendingTriggers?.find((t) => t.id === s.pendingTriggerId)?.deckPick === "traque_du_destin") return true;
     // Une fenêtre qui porte son mot-clé (Divination, Creuser, Présage) n'est
     // pas une Traque, même si la carte posée porte AUSSI Traque du destin.
     if (s.deckPickerKeyword) return false;

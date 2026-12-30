@@ -154,8 +154,8 @@ describe("les cas limites du deck", () => {
   });
 });
 
-describe("sans fenêtre de choix, le moteur désigne AU HASARD", () => {
-  /** Une porteuse déjà en jeu, réglée sur un déclencheur non interactif. */
+describe("hors entrée en jeu, la question est posée au propriétaire", () => {
+  /** Une porteuse déjà en jeu, réglée sur un déclencheur différé. */
   function surPlateau(mode: Mode, noms: string[], rngState: number) {
     const s = etat(noms, rngState);
     const src = porteuse({ mode });
@@ -163,39 +163,51 @@ describe("sans fenêtre de choix, le moteur désigne AU HASARD", () => {
     s.players[0].board.push(src);
     return { s, src };
   }
+  const attaquer = (s: GameState, src: ReturnType<typeof mkInstance>) =>
+    applyAction(s, { type: "attack", attackerInstanceId: src.instanceId, targetInstanceId: "enemy_hero" });
 
-  it("à la FIN DE TOUR : le résultat dépend de la graine, pas d'un défaut à 0", () => {
-    // LE test qui compte : un défaut à 0 ferait réussir Présage à tous les
-    // coups, puisque 0 est justement la bonne réponse. On exige donc qu'au
-    // moins une graine échoue sur un échantillon.
+  it("À L'ATTAQUE : un choix de deck attend le joueur, rien n'est encore tiré", () => {
+    const { s, src } = surPlateau("attack", ["A", "B", "C", "D"], 3);
+    const st = attaquer(s, src);
+    expect(st.pendingTriggers).toHaveLength(1);
+    expect(st.pendingTriggers![0]).toMatchObject({ deckPick: "presage", controllerId: s.players[0].id });
+    expect(st.players[0].deck.map(c => c.card.name)).toEqual(["A", "B", "C", "D"]);
+    expect(enMain(st)).toEqual([]);
+  });
+
+  it("désigner la carte du sommet la donne ; une autre ne donne rien", () => {
+    for (const [index, attendu] of [[0, ["A"]], [1, []], [2, []]] as [number, string[]][]) {
+      const { s, src } = surPlateau("attack", ["A", "B", "C", "D"], 3);
+      const suspendu = attaquer(s, src);
+      const st = applyAction(suspendu, { type: "resolve_pending_trigger", triggerId: suspendu.pendingTriggers![0].id, deckChoiceIndex: index });
+      expect(st.pendingTriggers ?? []).toEqual([]);
+      expect(enMain(st)).toEqual(attendu);
+      expect([...enDeck(st), ...enMain(st)].sort()).toEqual(["A", "B", "C", "D"]);
+    }
+  });
+
+  it("sans réponse (chrono) : désignation AU HASARD, jamais un défaut à 0", () => {
+    // Un défaut à 0 ferait réussir Présage à tous les coups, puisque 0 est la
+    // bonne réponse : on exige qu'au moins une graine échoue sur l'échantillon.
     const gagne = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((seed) => {
-      const { s } = surPlateau("end_of_turn", ["A", "B", "C", "D"], seed);
-      const st = applyAction(s, { type: "end_turn" });
+      const { s, src } = surPlateau("attack", ["A", "B", "C", "D"], seed);
+      const st = applyAction(attaquer(s, src), { type: "auto_resolve_pending_triggers" });
+      expect(st.pendingTriggers ?? []).toEqual([]);
       return st.players[0].hand.length > 0;
     });
     expect(gagne).toContain(true);
     expect(gagne).toContain(false);
   });
 
-  it("est DÉTERMINISTE : même graine, même issue", () => {
-    const rejouer = () => {
-      const { s } = surPlateau("end_of_turn", ["A", "B", "C", "D", "E"], 777);
-      const st = applyAction(s, { type: "end_turn" });
-      return [st.players[0].hand.map(c => c.card.name), st.players[0].deck.map(c => c.card.name)];
-    };
-    expect(rejouer()).toEqual(rejouer());
+  it("à la FIN DE TOUR : la question est posée aussi", () => {
+    const { s } = surPlateau("end_of_turn", ["A", "B", "C", "D"], 5);
+    const st = applyAction(s, { type: "end_turn" });
+    expect(st.pendingTriggers?.[0]).toMatchObject({ deckPick: "presage" });
   });
 
-  it("À L'ATTAQUE : le flux synchrone résout quand même Présage", () => {
-    const { s, src } = surPlateau("attack", ["A", "B", "C", "D"], 3);
-    const avantDeck = s.players[0].deck.map(c => c.card.name);
-    const st = applyAction(s, {
-      type: "attack", attackerInstanceId: src.instanceId, targetInstanceId: "enemy_hero",
-    });
-    // Quoi qu'il arrive, le deck a été remanié : la capacité n'est pas inerte.
-    const apres = [...st.players[0].deck, ...st.players[0].hand].map(c => c.card.name);
-    expect(apres.slice().sort()).toEqual(avantDeck.slice().sort());
-    expect(st.players[0].deck.map(c => c.card.name)).not.toEqual(avantDeck);
+  it("deck vide : aucune question", () => {
+    const { s, src } = surPlateau("attack", [], 3);
+    expect(attaquer(s, src).pendingTriggers ?? []).toEqual([]);
   });
 });
 
@@ -286,7 +298,8 @@ describe("LE DESSEIN — Divination prépare, Présage encaisse", () => {
       const src = porteuse({ mode: "end_of_turn" });
       src.hasSummoningSickness = false;
       s.players[0].board.push(src);
-      return applyAction(s, { type: "end_turn" }).players[0].hand.length > 0;
+      // Fin de tour : la question est posée ; sans réponse, le chrono tire au sort.
+      return applyAction(applyAction(s, { type: "end_turn" }), { type: "auto_resolve_pending_triggers" }).players[0].hand.length > 0;
     });
     const reussites = gagne.filter(Boolean).length;
     expect(reussites).toBeGreaterThan(0);
@@ -329,7 +342,10 @@ describe("le contrat RNG", () => {
     const src = porteuse({ mode: "end_of_turn" });
     src.hasSummoningSickness = false;
     s.players[0].board.push(src);
-    const st = applyAction(s, { type: "end_turn" });
+    // La question posée ne consomme AUCUN tirage ; c'est le repli du chrono qui tire.
+    const pose = applyAction(s, { type: "end_turn" });
+    expect(pose.rngState).toBe(999);
+    const st = applyAction(pose, { type: "auto_resolve_pending_triggers" });
     // 1 pour la désignation + (N−1) pour le mélange. La carte gagnée sort du
     // deck AVANT le mélange, d'où un mélange sur 4 ou 5 cartes selon l'issue.
     const gagne = st.players[0].hand.length > 0;

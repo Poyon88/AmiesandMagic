@@ -159,8 +159,21 @@ export const NEUTRALISE_ENTRY: SpellEffectCatalogEntry = {
 };
 
 /** Catalogue complet, dans l'ordre d'affichage du sélecteur d'ajout. */
+/** Contresort X / Exclusion X COMPOSÉS : même effet que les mots-clés d'action
+ *  (X gardes armées chez le lanceur), mais en ligne composée — donc avec la case
+ *  « OU ». Les mots-clés restent dans la liste sous leurs ids ; d'où les ids
+ *  `…_compose`, non persistés (seul le preset l'est). */
+export const CONTRESORT_COMPOSE_ENTRY: SpellEffectCatalogEntry = {
+  kind: "composed", id: "contresort_compose", label: "Contresort X (composé, pour un choix « OU »)", symbol: "🚫",
+  preset: { content: "contresort", magnitude: { x: 1 } },
+};
+export const EXCLUSION_COMPOSE_ENTRY: SpellEffectCatalogEntry = {
+  kind: "composed", id: "exclusion_compose", label: "Exclusion X (composé, pour un choix « OU »)", symbol: "⛔",
+  preset: { content: "exclusion", magnitude: { x: 1 } },
+};
+
 export function buildSpellEffectCatalog(allSpellKeywordIds: SpellKeywordId[]): SpellEffectCatalogEntry[] {
-  const entries: SpellEffectCatalogEntry[] = [GRANT_ENTRY, APPEL_ENTRY, TUTEUR_ENTRY, TRANSFORMATION_ENTRY, TACTIQUE_ENTRY, NEUTRALISE_ENTRY];
+  const entries: SpellEffectCatalogEntry[] = [GRANT_ENTRY, APPEL_ENTRY, TUTEUR_ENTRY, TRANSFORMATION_ENTRY, TACTIQUE_ENTRY, NEUTRALISE_ENTRY, CONTRESORT_COMPOSE_ENTRY, EXCLUSION_COMPOSE_ENTRY];
   for (const id of allSpellKeywordIds) {
     const label = SPELL_KEYWORD_LABELS[id] ?? id;
     const symbol = SPELL_KEYWORD_SYMBOLS[id] ?? "✦";

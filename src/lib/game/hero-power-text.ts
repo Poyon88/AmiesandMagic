@@ -15,7 +15,7 @@ import { CLES_COUTS_POUVOIR, coutsDuPouvoir, effetsDuPouvoir, uidEffetPouvoir } 
 
 /** Gabarits propres au pouvoir (repli FR ; traduits sous `game.hero_power_*`). */
 const FR: Record<string, string> = {
-  "game.hero_power_grant": "Confère {kw} à une créature",
+  "game.hero_power_grant": "Confère {kw} à une unité",
   "game.hero_power_emblem": "Emblème : {kw}",
   "game.hero_power_counter": "Ajoute {x} au compteur {compteur}",
   "game.hero_power_machine": "Ajoute +{x}/+{y} à votre machine",

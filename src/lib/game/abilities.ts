@@ -139,7 +139,7 @@ export const ABILITIES: Record<string, AbilityDef> = {
   },
   raid: {
     id: "raid", label: "Raid", symbol: "⚔️",
-    desc: "Peut attaquer une créature ennemie dès son invocation (mais pas le héros).",
+    desc: "Peut attaquer une unité ennemie dès son invocation (mais pas le héros).",
     applicable_to: ["creature"],
     creature: { cost: 3, costPerX: 0, se: 0.7, minTier: 0, scalable: false, zone: "Terrain" },
   },
@@ -176,14 +176,14 @@ export const ABILITIES: Record<string, AbilityDef> = {
   },
   touche_mortel: {
     id: "touche_mortel", label: "Touché mortel", symbol: "💀⚔️",
-    desc: "Toute créature blessée par cette unité meurt, quels que soient ses PV.",
+    desc: "Toute unité blessée par cette unité meurt, quels que soient ses PV.",
     applicable_to: ["creature", "spell"],
     creature: { cost: 14, costPerX: 0, se: 3.5, minTier: 3, scalable: false, zone: "Terrain" },
     // Forme sort : modificateur GLOBAL, comme Précision. Le sort « a » Touché
     // mortel — toute créature qu'il blesse meurt — il ne le confère pas. Pour
     // donner la capacité à une unité, passer par l'effet composé « Conférer ».
     spell: {
-      desc: "Toute créature blessée par cette action meurt, quels que soient ses PV.",
+      desc: "Toute unité blessée par cette action meurt, quels que soient ses PV.",
       params: [], needsTarget: false,
     },
   },
@@ -410,7 +410,7 @@ export const ABILITIES: Record<string, AbilityDef> = {
   // Objets EN JEU seulement : ceux de la main se jouent toujours (mana, place).
   maitre_darme: {
     id: "maitre_darme", label: "Maître d'arme", symbol: "🤺",
-    desc: "S'équipe gratuitement de 2 de vos objets en jeu, les plus chers d'abord, même portés par vos autres créatures.",
+    desc: "S'équipe gratuitement de 2 de vos objets en jeu, les plus chers d'abord, même portés par vos autres unités.",
     applicable_to: ["creature"],
     creature: { cost: 7, costPerX: 0, se: 2.0, minTier: 1, scalable: false, zone: "Terrain" },
   },
@@ -482,7 +482,7 @@ export const ABILITIES: Record<string, AbilityDef> = {
   // recalculateAuras ; X/Y lus depuis keyword_instances (repli granted, puis 1/1).
   force_des_ancetres: {
     id: "force_des_ancetres", label: "Force des ancêtres +X/+Y", symbol: "🪬",
-    desc: "Tant que votre cimetière compte 7 créatures ou plus, gagne +X ATK et +Y PV.",
+    desc: "Tant que votre cimetière compte 7 unités ou plus, gagne +X ATK et +Y PV.",
     applicable_to: ["creature"],
     creature: { cost: 10, costPerX: 4, se: 2.5, minTier: 1, scalable: true, zone: "Cimetière" },
   },
@@ -538,7 +538,7 @@ export const ABILITIES: Record<string, AbilityDef> = {
     // `replace(/X/g, valeur)` GLOBAL. La rédaction « tous les X … augmentés de
     // X » rendait « tous les 2 … augmentés de 2 » — la première occurrence
     // désignait pourtant la lettre, pas la valeur.
-    desc: "Si vous contrôlez une créature avec Chant, toutes les valeurs de cette action sont augmentées de X.",
+    desc: "Si vous contrôlez une unité avec Chant, toutes les valeurs de cette action sont augmentées de X.",
     applicable_to: ["creature", "spell"],
     // Prix de l'HABILITATION : la créature n'a aucun effet propre, mais elle
     // débloque le bonus de tous les sorts Chant de la main. Valeur de départ à
@@ -626,7 +626,7 @@ export const ABILITIES: Record<string, AbilityDef> = {
   },
   pietinement: {
     id: "pietinement", label: "Piétinement", symbol: "🐾",
-    desc: "En attaque, les dégâts excédant les PV de la créature ciblée vont au héros adverse.",
+    desc: "En attaque, les dégâts excédant les PV de l'unité ciblée vont au héros adverse.",
     applicable_to: ["creature", "spell"],
     creature: { cost: 10, costPerX: 0, se: 2.5, minTier: 2, scalable: false, zone: "Terrain" },
     // Forme action : modificateur GLOBAL, comme Touché mortel et Précision.
@@ -777,13 +777,13 @@ export const ABILITIES: Record<string, AbilityDef> = {
   },
   dedoublement: {
     id: "dedoublement", label: "Dédoublement", symbol: "👯",
-    desc: "Crée en jeu une copie exacte de cette créature.",
+    desc: "Crée en jeu une copie exacte de cette unité.",
     applicable_to: ["creature"],
     creature: { cost: 22, costPerX: 0, se: 5.0, minTier: 3, scalable: false, zone: "Terrain" },
   },
   tactique: {
     id: "tactique", label: "Tactique X", symbol: "📋",
-    desc: "Donne à une unité alliée ciblée X capacités tirées au hasard parmi celles des créatures de même coût.",
+    desc: "Donne à une unité alliée ciblée X capacités tirées au hasard parmi celles des unités de même coût.",
     applicable_to: ["creature"],
     creature: { cost: 11, costPerX: 7, se: 4.0, minTier: 3, scalable: true, zone: "Terrain" },
   },
@@ -961,14 +961,14 @@ export const ABILITIES: Record<string, AbilityDef> = {
   },
   exhumation: {
     id: "exhumation", label: "Exhumation X", symbol: "⚰️",
-    desc: "Ressuscite une créature de votre cimetière sur le terrain.",
+    desc: "Ressuscite une unité de votre cimetière sur le terrain.",
     applicable_to: ["creature", "spell"],
     creature: {
       cost: 14, costPerX: 4, se: 4.0, minTier: 3, scalable: true, zone: "Cimetière",
       desc: "Ressuscite une unité de votre cimetière dont le coût en mana est égal ou inférieur à X.",
     },
     spell: {
-      desc: "Ressuscite une créature (coût ≤ X) de votre cimetière sur le terrain",
+      desc: "Ressuscite une unité (coût ≤ X) de votre cimetière sur le terrain",
       params: ["amount"], needsTarget: true, targetType: "friendly_graveyard_to_board",
     },
   },
@@ -1108,11 +1108,11 @@ export const ABILITIES: Record<string, AbilityDef> = {
   },
   invocation: {
     id: "invocation", label: "Invocation X", symbol: "📣",
-    desc: "Invoque une créature aléatoire de coût X de votre collection ({alignment}, format en cours).",
+    desc: "Invoque une unité aléatoire de coût X de votre collection ({alignment}, format en cours).",
     applicable_to: ["creature", "spell"],
     creature: {
       cost: 10, costPerX: 5, se: 3.0, minTier: 2, scalable: true, zone: "Terrain",
-      desc: "Invoque une créature aléatoire de coût X de votre collection ({alignment}, format en cours).",
+      desc: "Invoque une unité aléatoire de coût X de votre collection ({alignment}, format en cours).",
     },
     spell: { params: ["amount"], needsTarget: false },
   },
@@ -1131,7 +1131,7 @@ export const ABILITIES: Record<string, AbilityDef> = {
   },
   deferlement: {
     id: "deferlement", label: "Déferlement X", symbol: "🌊",
-    desc: "Inflige X dégâts à toutes les créatures ennemies",
+    desc: "Inflige X dégâts à toutes les unités ennemies",
     applicable_to: ["creature", "spell"],
     // Forme unité (2026-12-26) : même effet que l'action, sur les 7 déclencheurs,
     // calquée sur Cataclysme. Plus chère par X : elle épargne le camp du porteur.
@@ -1161,13 +1161,13 @@ export const ABILITIES: Record<string, AbilityDef> = {
   },
   entrave: {
     id: "entrave", label: "Entrave X", symbol: "⛓️",
-    desc: "Paralyse une créature ennemie ciblée pendant X tour(s)",
+    desc: "Paralyse une unité ennemie ciblée pendant X tour(s)",
     applicable_to: ["spell"],
     spell: { params: ["amount"], needsTarget: true, targetType: "enemy_creature" },
   },
   execution: {
     id: "execution", label: "Exécution X", symbol: "☠️",
-    desc: "Détruit une créature ou un objet ciblé de coût ≤ X",
+    desc: "Détruit une unité ou un objet ciblé de coût ≤ X",
     applicable_to: ["creature", "spell"],
     // Forme créature : une unité ENNEMIE désignée (« A » : toutes les unités et
     // tous les objets ennemis). Capacité d'unité ⇒ Transcendance ne protège pas.
@@ -1180,7 +1180,7 @@ export const ABILITIES: Record<string, AbilityDef> = {
   },
   silence: {
     id: "silence", label: "Silence", symbol: "🤫",
-    desc: "Retire tous les mots-clés d'une créature ciblée et ramène ses stats à leur valeur d'origine ; sur un objet, retire ses mots-clés et laisse ses caractéristiques",
+    desc: "Retire tous les mots-clés d'une unité ciblée et ramène ses stats à leur valeur d'origine ; sur un objet, retire ses mots-clés et laisse ses caractéristiques",
     applicable_to: ["creature", "spell"],
     // Forme créature : une autre unité désignée, de n'importe quel camp ;
     // « elle-même » (« S ») pour effacer ses propres malus ; « A » : toutes les
@@ -1194,13 +1194,13 @@ export const ABILITIES: Record<string, AbilityDef> = {
   },
   renforcement: {
     id: "renforcement", label: "Renforcement +X/+Y", symbol: "⬆️",
-    desc: "+X/+Y permanent à une autre unité alliée ciblée (une créature peut aussi se le donner à elle-même, ou à toutes les autres).",
+    desc: "+X/+Y permanent à une autre unité alliée ciblée (une unité peut aussi se le donner à elle-même, ou à toutes les autres).",
     applicable_to: ["creature", "spell"],
     creature: {
       cost: 8, costPerX: 4, se: 3.0, minTier: 1, scalable: true, zone: "Terrain",
       desc: "Donne +X ATK et +Y PV de façon permanente à une autre unité alliée ciblée.",
     },
-    spell: { desc: "+X/+Y à une créature alliée ciblée.", params: ["attack", "health"], needsTarget: true, targetType: "friendly_creature" },
+    spell: { desc: "+X/+Y à une unité alliée ciblée.", params: ["attack", "health"], needsTarget: true, targetType: "friendly_creature" },
   },
   // Renforcement SOUS CONDITION : mêmes deux faces (créature → elle-même,
   // sort → une alliée ciblée), mais le bonus ne tombe que si le plateau du
@@ -1219,7 +1219,7 @@ export const ABILITIES: Record<string, AbilityDef> = {
   // puisqu'Entraide se recalcule sur le plateau courant.
   discipline: {
     id: "discipline", label: "Discipline +X/+Y", symbol: "🎖️",
-    desc: "+X/+Y permanent à une autre unité alliée ciblée (une créature peut aussi se le donner à elle-même, ou à toutes les autres). Uniquement si tous les coûts de votre plateau ont la même parité que le sien.",
+    desc: "+X/+Y permanent à une autre unité alliée ciblée (une unité peut aussi se le donner à elle-même, ou à toutes les autres). Uniquement si tous les coûts de votre plateau ont la même parité que le sien.",
     applicable_to: ["creature", "spell"],
     creature: {
       // ~⅔ de Renforcement (8 / +4) : même effet, mais sous une condition que
@@ -1230,7 +1230,7 @@ export const ABILITIES: Record<string, AbilityDef> = {
       desc: "Si tous les coûts de votre plateau ont la parité du sien, donne +X/+Y permanent à une autre unité alliée ciblée.",
     },
     spell: {
-      desc: "Si toutes vos créatures en jeu ont un coût de même parité que celui de cette action, +X/+Y à une créature alliée ciblée.",
+      desc: "Si toutes vos unités en jeu ont un coût de même parité que celui de cette action, +X/+Y à une unité alliée ciblée.",
       params: ["attack", "health"], needsTarget: true, targetType: "friendly_creature",
     },
   },
@@ -1295,7 +1295,7 @@ export const ABILITIES: Record<string, AbilityDef> = {
       desc: "Donne +X/+Y permanent à une autre unité alliée ciblée par carte adverse que vous avez jouée.",
     },
     spell: {
-      desc: "+X/+Y à une créature alliée ciblée par carte adverse que vous avez jouée.",
+      desc: "+X/+Y à une unité alliée ciblée par carte adverse que vous avez jouée.",
       params: ["attack", "health"], needsTarget: true, targetType: "friendly_creature",
     },
   },
@@ -1345,11 +1345,11 @@ export const ABILITIES: Record<string, AbilityDef> = {
   // Pas de déclencheur en jeu : elle n'agit que par l'action `mutate_card`.
   mutation: {
     id: "mutation", label: "Mutation X", symbol: "🧬",
-    desc: "En main : découvrez 2 créatures communes de coût X. Prend leurs meilleures ATK et PV et 1 capacité de chacune.",
+    desc: "En main : découvrez 2 unités communes de coût X. Prend leurs meilleures ATK et PV et 1 capacité de chacune.",
     applicable_to: ["creature"],
     creature: {
       cost: 6, costPerX: 6, se: 3.0, minTier: 2, scalable: true, zone: "Main",
-      desc: "En main : découvrez 2 créatures communes de coût X. Prend leurs meilleures ATK et PV et 1 capacité de chacune.",
+      desc: "En main : découvrez 2 unités communes de coût X. Prend leurs meilleures ATK et PV et 1 capacité de chacune.",
     },
   },
   // INFESTATION X — à son déclenchement, X copies de la porteuse (état actuel)
@@ -1368,14 +1368,14 @@ export const ABILITIES: Record<string, AbilityDef> = {
   },
   affaiblissement: {
     id: "affaiblissement", label: "Affaiblissement -X/-Y", symbol: "🔻",
-    desc: "Donne -X ATK et -Y PV à une créature ennemie ciblée",
+    desc: "Donne -X ATK et -Y PV à une unité ennemie ciblée",
     applicable_to: ["creature", "spell"],
     creature: {
       cost: 14, costPerX: 5, se: 3.5, minTier: 2, scalable: true, zone: "Terrain",
-      desc: "Donne -X ATK et -Y PV à une créature ennemie ciblée.",
+      desc: "Donne -X ATK et -Y PV à une unité ennemie ciblée.",
     },
     spell: {
-      desc: "Donne -X ATK et -Y PV à une créature ennemie ciblée.",
+      desc: "Donne -X ATK et -Y PV à une unité ennemie ciblée.",
       params: ["attack", "health"], needsTarget: true, targetType: "enemy_creature",
     },
   },
@@ -1438,7 +1438,7 @@ export const ABILITIES: Record<string, AbilityDef> = {
   },
   devoration: {
     id: "devoration", label: "Dévoration X", symbol: "🦷",
-    desc: "Détruit une unité ciblée de coût ≤ X ; cette créature gagne définitivement son ATK et ses PV.",
+    desc: "Détruit une unité ciblée de coût ≤ X ; cette unité gagne définitivement son ATK et ses PV.",
     applicable_to: ["creature"],
     // X = coût maximum de CHAQUE unité dévorée (2026-12-20) ; vide ⇒ tout coût
     // (cf. COUT_OPTIONNEL), compté X = 10 au barème : 13 + 9 × 1 = 22, l'ancien
@@ -1510,7 +1510,7 @@ export const ABILITIES: Record<string, AbilityDef> = {
   // ne pourra jamais activer.
   apprentissage: {
     id: "apprentissage", label: "Apprentissage X", symbol: "📖",
-    desc: "Retire une action de coût ≤ X de votre main et la mémorise : la créature peut la jouer sans payer de mana.",
+    desc: "Retire une action de coût ≤ X de votre main et la mémorise : l'unité peut la jouer sans payer de mana.",
     applicable_to: ["creature"],
     creature: {
       // Un sort de coût ≤ X OFFERT à chaque engagement : ~X mana par tour, d'où
@@ -1636,30 +1636,30 @@ export const ABILITIES: Record<string, AbilityDef> = {
   },
   entrainement: {
     id: "entrainement", label: "Entrainement X", symbol: "🏋️",
-    desc: "+X/+X à vos créatures {alliance_de} en main.",
+    desc: "+X/+X à vos unités {alliance_de} en main.",
     applicable_to: ["creature", "spell"],
     creature: {
       cost: 18, costPerX: 8, se: 4.0, minTier: 3, scalable: true, zone: "Main",
-      desc: "+X/+X à vos créatures {alliance_de} en main.",
+      desc: "+X/+X à vos unités {alliance_de} en main.",
     },
     spell: {
-      desc: "+X/+X à vos créatures {alliance_de} en main.",
+      desc: "+X/+X à vos unités {alliance_de} en main.",
       params: ["amount"], needsTarget: false,
     },
   },
   fortifier: {
     id: "fortifier", label: "Fortifier +X/+Y", symbol: "🛠️",
-    desc: "La première créature de votre deck en partant du dessus gagne +X ATK et +Y PV de façon permanente.",
+    desc: "La première unité de votre deck en partant du dessus gagne +X ATK et +Y PV de façon permanente.",
     applicable_to: ["creature", "spell"],
     creature: {
       // AJUSTABLE — calibrage initial : ~75 % de Renforcement (8/4/3.0), car
       // l'effet est différé (la cible est dans le deck, peut ne jamais être
       // piochée), non choisi, et perdu si le deck n'a plus de créature.
       cost: 6, costPerX: 3, se: 2.5, minTier: 1, scalable: true, zone: "Deck",
-      desc: "La première créature de votre deck en partant du dessus gagne +X ATK et +Y PV de façon permanente.",
+      desc: "La première unité de votre deck en partant du dessus gagne +X ATK et +Y PV de façon permanente.",
     },
     spell: {
-      desc: "La première créature de votre deck en partant du dessus gagne +X ATK et +Y PV de façon permanente.",
+      desc: "La première unité de votre deck en partant du dessus gagne +X ATK et +Y PV de façon permanente.",
       params: ["attack", "health"], needsTarget: false,
     },
   },
@@ -1743,11 +1743,11 @@ export const ABILITIES: Record<string, AbilityDef> = {
   },
   cataclysme: {
     id: "cataclysme", label: "Cataclysme X", symbol: "☄️",
-    desc: "Inflige X dégâts à toutes les créatures (alliées ET ennemies).",
+    desc: "Inflige X dégâts à toutes les unités (alliées ET ennemies).",
     applicable_to: ["creature", "spell"],
     creature: {
       cost: 11, costPerX: 4, se: 3.5, minTier: 2, scalable: true, zone: "Terrain",
-      desc: "Inflige X dégâts à toutes les créatures (alliées ET ennemies).",
+      desc: "Inflige X dégâts à toutes les unités (alliées ET ennemies).",
     },
     spell: { params: ["amount"], needsTarget: false },
   },
@@ -2523,14 +2523,14 @@ export const DESC_COUT_LIBRE: Readonly<Record<string, { creature?: string; spell
   },
   execution: {
     creature: "Détruit une unité ennemie ciblée.",
-    spell: "Détruit une créature ou un objet ciblé",
+    spell: "Détruit une unité ou un objet ciblé",
   },
   retour_differe: {
     creature: "Place l'unité ciblée sous le deck de son propriétaire.",
     spell: "Place l'unité ou l'objet ciblé sous le deck de son propriétaire",
   },
   devoration: {
-    creature: "Détruit une unité ciblée ; cette créature gagne définitivement son ATK et ses PV.",
+    creature: "Détruit une unité ciblée ; cette unité gagne définitivement son ATK et ses PV.",
   },
   rappel: {
     creature: "Remettez une carte ciblée de votre cimetière dans votre main.",
@@ -2538,7 +2538,7 @@ export const DESC_COUT_LIBRE: Readonly<Record<string, { creature?: string; spell
   },
   exhumation: {
     creature: "Ressuscite une unité de votre cimetière, quel que soit son coût.",
-    spell: "Ressuscite une créature de votre cimetière sur le terrain, quel que soit son coût",
+    spell: "Ressuscite une unité de votre cimetière sur le terrain, quel que soit son coût",
   },
   appel_de_la_faction: {
     creature: "Met en jeu gratuitement la 1re unité {faction_de} du dessus de votre deck.",
@@ -2569,14 +2569,14 @@ export const DESC_COUT_LIBRE: Readonly<Record<string, { creature?: string; spell
     spell: "Mélange dans votre deck un objet neutre{forge_align}{forge_cout_libre}, au hasard",
   },
   invocation: {
-    creature: "Invoque une créature aléatoire de votre collection ({alignment}, format en cours).",
-    spell: "Invoque une créature aléatoire de votre collection ({alignment}, format en cours)",
+    creature: "Invoque une unité aléatoire de votre collection ({alignment}, format en cours).",
+    spell: "Invoque une unité aléatoire de votre collection ({alignment}, format en cours)",
   },
   dechainement: {
     creature: "Joue X actions aléatoires de votre collection ({alignment}), avec des cibles aléatoires.",
     spell: "Joue X actions aléatoires de votre collection ({alignment}), avec des cibles aléatoires",
   },
   apprentissage: {
-    creature: "Retire une action de votre main et la mémorise : la créature peut la jouer sans payer de mana.",
+    creature: "Retire une action de votre main et la mémorise : l'unité peut la jouer sans payer de mana.",
   },
 };

@@ -4,6 +4,7 @@ import AssistedForge from "@/components/card-forge/AssistedForge";
 import StyleGuidesForge from "@/components/card-forge/StyleGuidesForge";
 import StyleGuidePicker, { useStyleGuides } from "@/components/card-forge/StyleGuidePicker";
 import { formatStyleGuideForPrompt } from "@/lib/ai/style-guide";
+import { construirePromptPlateau } from "@/lib/boards/prompt";
 import { useState, useCallback, useEffect, useRef } from "react";
 import PlancherAleatoireInput from "@/components/card-forge/PlancherAleatoireInput";
 import BoutonCoutLibre from "@/components/card-forge/BoutonCoutLibre";
@@ -586,69 +587,18 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
     { id: "cite_miracles", label: "Cité des miracles", hints: "city of miracles, gleaming spires, radiant fountains, drifting motes, ivory and gold palette" },
     { id: "royaume_chaos_eternel", label: "Royaume du chaos éternel", hints: "realm of eternal chaos, shifting masonry, mismatched skies, lurid glow, magenta and pitch palette" },
   ];
-  const BOARD_STYLES = {
-    classic: {
-      label: "Classique (Hearthstone)",
-      compositionRules: [
-        "A Hearthstone-style fantasy game board viewed from a slight top-down 3/4 perspective, like a polished wooden / stone play surface tilted gently toward the viewer.",
-        "Ultra-wide 21:9 cinematic framing (aspect ratio about 2.35:1, horizontal). Render at the model's HIGHEST available resolution — ultra-sharp, crisp contours, no blur, no soft focus, no depth-of-field haze; every prop and texture must stay readable on a 1440p ultrawide monitor. SAFE-ZONE RULE — on a standard 16:9 screen only the CENTRAL 76% of the WIDTH is shown (about 12% is cropped off on the left and 12% on the right). The composition must be complete and balanced inside that central 76%; any width-based rule below (side panels, edge strips, central play area) is measured INSIDE that central zone, not on the full canvas. The outer 12% on each side is a natural, seamless continuation of the same scene — more of the same ground and scenery, nothing essential, no second frame, no border where it begins.",
-        "Two perfectly symmetric halves separated by a clear central ornamental divider running horizontally across the middle — the upper half mirrors the lower half (player vs opponent zones).",
-        "Ornate rectangular outer frame with continuous baroque filigree along all four edges, full-bleed (the frame IS the edge of the image — NO black letterbox, NO padding outside the frame).",
-        "Thematic props flanking each side of the play area (candles, books, weapons, tools, trinkets appropriate to the scene). Rich volumetric lighting, deep contrast, polished AAA trading-card-game board quality.",
-      ],
-    },
-    minimal: {
-      label: "Minimal (figurines 3D)",
-      compositionRules: [
-        "A minimalist fantasy game board viewed from a slight top-down 3/4 perspective, like a clean, uncluttered play surface tilted gently toward the viewer.",
-        "Ultra-wide 21:9 cinematic framing (aspect ratio about 2.35:1, horizontal). Render at the model's HIGHEST available resolution — ultra-sharp, crisp contours, no blur, no soft focus, no depth-of-field haze; every prop and texture must stay readable on a 1440p ultrawide monitor. SAFE-ZONE RULE — on a standard 16:9 screen only the CENTRAL 76% of the WIDTH is shown (about 12% is cropped off on the left and 12% on the right). The composition must be complete and balanced inside that central 76%; any width-based rule below (side panels, edge strips, central play area) is measured INSIDE that central zone, not on the full canvas. The outer 12% on each side is a natural, seamless continuation of the same scene — more of the same ground and scenery, nothing essential, no second frame, no border where it begins.",
-        "CRITICAL LAYOUT RULE — the CENTRAL 60% of the frame (horizontally and vertically) MUST be an empty, uniform, flat play surface. Allowed surfaces: polished stone, smooth planked wood, worn parchment, drifting low mist, brushed metal, fine sand. NO decorative props, NO objects, NO creatures, NO ornaments, NO runes, NO emblems, NO text inside this central play area. The surface must read as a clean stage where miniature figurines could be placed and remain highly legible.",
-        "All decorative richness lives on the OUTER BORDERS only: two vertical side panels (left ~18% of width, right ~18% of width) carry ornate baroque filigree plus thematic props (candles, books, weapons, banners, trinkets) appropriate to the scene; a top band (~12% of height) and a bottom band (~12% of height) carry matching filigree and subtler props.",
-        "A single subtle horizontal line may mark the midline between the two player halves, but NO ornate central divider, NO medallion, NO central emblem, NO central crest.",
-        "Ornate rectangular outer frame with continuous baroque filigree along all four edges, full-bleed (the frame IS the edge of the image — NO black letterbox).",
-        "Rich volumetric lighting on the side panels; the central play surface is evenly lit and calm to preserve miniature readability.",
-      ],
-    },
-    surface: {
-      label: "Surface pure (terrain seul)",
-      compositionRules: [
-        "A pure natural terrain surface viewed from a slight top-down 3/4 perspective, completely filling the frame edge-to-edge.",
-        "Ultra-wide 21:9 cinematic framing (aspect ratio about 2.35:1, horizontal). Render at the model's HIGHEST available resolution — ultra-sharp, crisp contours, no blur, no soft focus, no depth-of-field haze; every prop and texture must stay readable on a 1440p ultrawide monitor. SAFE-ZONE RULE — on a standard 16:9 screen only the CENTRAL 76% of the WIDTH is shown (about 12% is cropped off on the left and 12% on the right). The composition must be complete and balanced inside that central 76%; any width-based rule below (side panels, edge strips, central play area) is measured INSIDE that central zone, not on the full canvas. The outer 12% on each side is a natural, seamless continuation of the same scene — more of the same ground and scenery, nothing essential, no second frame, no border where it begins.",
-        "CRITICAL LAYOUT RULE — the ENTIRE frame is a single uniform natural ground/terrain texture that matches the subject theme (e.g. lush grass, fresh snow, desert sand, cracked earth, mossy stone, shallow water, volcanic ash, forest floor, frozen tundra). NO decorative frame, NO borders, NO ornaments, NO baroque filigree, NO props, NO objects, NO buildings, NO structures, NO characters, NO creatures, NO banners, NO weapons, NO runes, NO emblems, NO crests, NO text, NO UI, NO central divider, NO medallions. JUST the ground.",
-        "Subtle natural variation is welcome and encouraged: tufts of taller grass, small wildflowers, scattered pebbles, footprints in snow, patches of ice, dune ripples, leaves, twigs, light moss, cracks in stone — but they MUST blend into the surface, never forming a decorative arrangement or drawing attention away from the flat play area.",
-        "Even, diffuse ambient lighting consistent with the environment's mood (warm midday sun, cold overcast sky, blue moonlight…). NO harsh shadows, NO rim light, NO dramatic spotlights — the whole surface must feel uniformly lit so miniature figurines placed on top remain highly legible.",
-        "Keep the overall tone and palette coherent with the subject; the terrain is the entire star of the composition.",
-      ],
-    },
-    mtgo: {
-      label: "MTGO (cimetière à gauche, héros à droite)",
-      compositionRules: [
-        "An MTG Arena / MTGO-inspired digital game board viewed from a slight top-down 3/4 perspective. Clean, restrained, AAA digital-trading-card-game look.",
-        "Ultra-wide 21:9 cinematic framing (aspect ratio about 2.35:1, horizontal). Render at the model's HIGHEST available resolution — ultra-sharp, crisp contours, no blur, no soft focus, no depth-of-field haze; every prop and texture must stay readable on a 1440p ultrawide monitor. SAFE-ZONE RULE — on a standard 16:9 screen only the CENTRAL 76% of the WIDTH is shown (about 12% is cropped off on the left and 12% on the right). The composition must be complete and balanced inside that central 76%; any width-based rule below (side panels, edge strips, central play area) is measured INSIDE that central zone, not on the full canvas. The outer 12% on each side is a natural, seamless continuation of the same scene — more of the same ground and scenery, nothing essential, no second frame, no border where it begins.",
-        "CRITICAL FULL-BLEED RULE — the play surface (and the side panels) MUST extend ALL THE WAY to the four edges of the canvas. Every pixel of the frame is part of the scene. NO white band, NO light band, NO empty band, NO blank strip, NO letterbox, NO padding, NO border, NO vignette, NO transparent edge anywhere — top edge, bottom edge, left edge, right edge are ALL filled by the scene material with zero margin.",
-        "CRITICAL LAYOUT RULE — the CENTRAL 92% of the WIDTH (and the FULL height) MUST be an empty, uniform, flat play surface that reads as a calm stage where cards can be placed and remain highly legible. Allowed surfaces: polished stone slab, smooth planked wood, worn parchment, brushed metal plate, fine sand, mossy flagstones — pick ONE consistent material. NO decorative props, NO objects, NO creatures, NO ornaments, NO runes, NO emblems, NO text, NO HUD elements inside this central play area. The play surface is the OVERWHELMING majority of the image and TOUCHES the top and bottom edges of the canvas.",
-        "Decoration is restricted to two MINIMAL vertical edge strips — each only ~4% of width on the LEFT and RIGHT edges. Think \"a hint of vegetation creeping in from off-screen\", NOT a side panel or a UI bezel. Allowed per side: ONE or TWO small organic silhouettes (e.g. a few leaves, a small mushroom cluster, a single lantern peeking in, a tuft of grass). Loose, asymmetric, biological — they spill onto the play surface like real-world flora at the edge of a clearing. Top and bottom of these strips fade naturally into the play surface, with no visible boundary.",
-        "HARD CAP on any horizontal top/bottom decoration — if any top or bottom decorative strip appears at all, it MUST be strictly thinner than ~3% of canvas height (an almost imperceptible sliver). NEVER a thick band, NEVER a header strip, NEVER a footer strip, NEVER a UI bar. Preferably zero top/bottom decoration; the play surface itself should reach the very top and bottom pixels of the canvas.",
-        "ABSOLUTE — NO rectangular framed side panel, NO gold trim, NO bezel, NO ornate filigree column, NO scrolled corners, NO carved stone pillar shape, NO inset frame, NO banner mount, NO geometric border. The edge decoration is ORGANIC and IRREGULAR; it does NOT form a structured side bar. Do not enclose the play surface inside any kind of decorated rectangle.",
-        "ABSOLUTE — NO horizontal line, NO horizontal seam, NO horizontal band of light, NO carved groove, NO glowing midline, NO gradient stripe, NO material discontinuity at the middle of the image. The central play surface is a single CONTINUOUS uniform material from top edge to bottom edge. Both player halves share the exact same uninterrupted ground.",
-        "NO ornate central divider, NO medallion, NO central emblem, NO baroque filigree frame around the whole image — the MTG Arena look is clean digital chrome, not a printed playmat.",
-        "Volumetric ambient lighting biased very subtly toward the side panels; the entire central play surface is evenly lit, low-contrast, neutral so card art remains readable. NO harsh shadows, NO rim light, NO dramatic spotlights anywhere on the play surface.",
-      ],
-    },
-  } as const;
-  type BoardStyleId = keyof typeof BOARD_STYLES;
 
   type BdVariation = { base64: string; mime: string; url: string };
 
   const [bdName, setBdName] = useState("");
-  const [bdStyle, setBdStyle] = useState<BoardStyleId>("mtgo");
-  const [bdEnvPreset, setBdEnvPreset] = useState<string>("tavern");
+  // "auto" : le générateur choisit un lieu cohérent avec la faction.
+  const [bdEnvPreset, setBdEnvPreset] = useState<string>("auto");
   const [bdAlliance, setBdAlliance] = useState<string>("");
   const [bdRace, setBdRace] = useState<string>("");
   const [bdFaction, setBdFaction] = useState<string>("");
   // Charte graphique par défaut de la faction du plateau.
   const bdStyleGuides = useStyleGuides(bdFaction);
-  const bdCharte = formatStyleGuideForPrompt(bdStyleGuides.find((g) => g.is_default) ?? null);
+  const bdCharte = bdStyleGuides.find((g) => g.is_default) ?? null;
   const [bdInstructions, setBdInstructions] = useState("");
   const [bdRarity, setBdRarity] = useState<string>("Commune");
   const [bdMaxPrints, setBdMaxPrints] = useState<number | null>(null);
@@ -1435,64 +1385,20 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
 
   // ─── GAME BOARDS — prompt + reference + generation + save ─────────────────
   function generateBoardPrompt() {
-    const preset = BOARD_ENV_PRESETS.find((p) => p.id === bdEnvPreset) ?? BOARD_ENV_PRESETS[0];
+    // Gabarit unique : cf. src/lib/boards/prompt.ts.
+    const preset = BOARD_ENV_PRESETS.find((p) => p.id === bdEnvPreset) ?? null;
     const allianceDef = bdAlliance ? ALLIANCES[bdAlliance as keyof typeof ALLIANCES] : null;
-    const allianceName = bdAlliance;
-    const allianceAlign = allianceDef?.alignment ?? null;
-    const alignDesc: Record<string, string> = {
-      bon: "luminous, noble, heroic atmosphere, warm gold and ivory accents",
-      neutre: "balanced mystical atmosphere, silver and azure accents",
-      "maléfique": "dark, ominous, corrupted atmosphere, crimson, black and purple accents, gothic motifs",
-      "spéciale": "opulent treasure-hunter aesthetic, deep gold and emerald accents",
-    };
-
-    const parts: string[] = [];
-    // Composition rules depend on the selected style (classic / minimal).
-    const style = BOARD_STYLES[bdStyle];
-    parts.push(...style.compositionRules);
-
-    // Subject block: custom instructions replace the preset/alliance hints if
-    // provided, matching the keyword-icon forge behavior.
-    if (bdInstructions.trim()) {
-      parts.push(`Subject: ${bdInstructions.trim()}`);
-    } else {
-      parts.push(`Subject: ${preset.hints}.`);
-      if (allianceName) {
-        parts.push(`Thematic alliance: ${allianceName}${allianceAlign && alignDesc[allianceAlign] ? `, ${alignDesc[allianceAlign]}` : ""}.`);
-      }
-      if (bdRace) {
-        parts.push(`Thematic ${bdRace} influence on the props, architecture and natural elements of the scene.`);
-      }
-      if (bdFaction) {
-        // Charte de la faction : son univers (palette, matériaux, motifs) habille les
-        // bandes latérales et les accessoires. Sans charte, l'ancien rappel.
-        parts.push(bdCharte
-          ? `Faction "${bdFaction}": dress the side strips and props in this faction's art direction.\n${bdCharte}`
-          : `Subtle decorative motif hinting at the "${bdFaction}" faction woven into the side strips and props.`);
-      }
-    }
-
-    if (bdRefImageBase64) {
-      const refReminder =
-        bdStyle === "surface"
-          ? "top-down 3/4, entire frame filled with a single natural terrain texture, no frame, no props, no decoration, 16:9, full-bleed"
-          : bdStyle === "minimal"
-            ? "top-down 3/4, empty central play area, decoration only on outer borders, ornate rectangular frame, 16:9, full-bleed"
-            : "top-down 3/4, symmetric halves, central divider, ornate rectangular frame, 16:9, full-bleed";
-      parts.push(
-        `A reference image is attached. Use ONLY its subject / mood / palette as inspiration. Do NOT copy its composition literally — the output MUST still follow every composition rule stated above (${refReminder}).`,
-      );
-    }
-
-    // Negative rules.
-    parts.push(
-      "No characters in the foreground, no figures, no portraits, no playing cards, no UI elements, no game overlays.",
-      "Absolutely NO TEXT, no letters, no words, no numbers, no watermark, no logo, no signature.",
-      "Strictly symmetric between the two horizontal halves and between left and right sides.",
-    );
-
-    setBdPrompt(parts.join(" "));
-    if (!bdName.trim()) setBdName(preset.label);
+    setBdPrompt(construirePromptPlateau({
+      decor: preset,
+      alliance: bdAlliance,
+      alignement: allianceDef?.alignment ?? null,
+      race: bdRace,
+      faction: bdFaction,
+      charte: bdCharte,
+      instructions: bdInstructions,
+      reference: !!bdRefImageBase64,
+    }));
+    if (!bdName.trim() && preset) setBdName(preset.label);
   }
 
   function handleBoardRefImageChange(e: React.ChangeEvent<HTMLInputElement>) {
@@ -1709,11 +1615,9 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
         }
 
         // 3. Persist the board row referencing the public URL only.
-        // The in-game layout is derived from the composition style:
-        // selecting "mtgo" as the visual composition automatically enables
-        // the MTGO in-game UI (clickable graveyard tile + side panels);
-        // every other style keeps the legacy "classic" layout.
-        const layoutId = bdStyle === "mtgo" ? "mtgo" : "classic";
+        // Gabarit unique : tout plateau forgé prend la disposition MTGO en jeu
+        // (cimetière cliquable à gauche, héros à droite).
+        const layoutId = "mtgo";
         const res = await fetch("/api/boards", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -6019,25 +5923,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                         placeholder={tf('board_name_placeholder')}
                         style={{ width: "100%", padding: "6px 8px", borderRadius: 6, border: "1px solid #ddd", fontSize: 11, fontFamily: "'Cinzel',serif", marginTop: 2 }} />
                     </div>
-                    <div style={{ gridColumn: "span 3" }}>
-                      <label style={{ fontSize: 8, color: "#888", letterSpacing: 1 }}>{tf('composition_style')}</label>
-                      <select value={bdStyle} onChange={e => setBdStyle(e.target.value as BoardStyleId)}
-                        style={{ width: "100%", padding: "6px 8px", borderRadius: 6, border: "1px solid #ddd", fontSize: 11, fontFamily: "'Cinzel',serif", marginTop: 2 }}>
-                        {Object.entries(BOARD_STYLES).map(([id, def]) => (
-                          <option key={id} value={id}>{def.label}</option>
-                        ))}
-                      </select>
-                      <div style={{ fontSize: 9, color: "#888", marginTop: 3, fontStyle: "italic" }}>
-                        {bdStyle === "surface"
-                          ? tf('board_style_surface')
-                          : bdStyle === "minimal"
-                            ? tf('board_style_minimal')
-                            : bdStyle === "mtgo"
-                              ? tf('board_style_mtgo')
-                              : tf('board_style_hearthstone')}
-                      </div>
-                    </div>
-                    {bdStyle === "mtgo" && (
+                    {(
                       <div style={{ gridColumn: "span 3" }}>
                         <label style={{ fontSize: 8, color: "#888", letterSpacing: 1 }}>{tf('graveyard_image_optional')}</label>
                         <input type="file" accept="image/*"
@@ -6080,6 +5966,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                       <label style={{ fontSize: 8, color: "#888", letterSpacing: 1 }}>{tf('environment_label')}</label>
                       <select value={bdEnvPreset} onChange={e => setBdEnvPreset(e.target.value)}
                         style={{ width: "100%", padding: "6px 8px", borderRadius: 6, border: "1px solid #ddd", fontSize: 11, fontFamily: "'Cinzel',serif", marginTop: 2 }}>
+                        <option value="auto">Laisser le générateur choisir (selon la faction)</option>
                         {BOARD_ENV_PRESETS.map(p => <option key={p.id} value={p.id}>{p.label}</option>)}
                       </select>
                     </div>

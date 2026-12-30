@@ -112,7 +112,7 @@ describe("texte généré", () => {
       { mode: "spell_trigger", keywordId: "inspiration", params: { amount: 2 } },
       BOUCLIER,
     ]);
-    expect(txt).toMatch(/^Piochez 2 cartes\. Confère .+ à une créature\.$/);
+    expect(txt).toMatch(/^Piochez 2 cartes\. Confère .+ à une unité\.$/);
   });
 });
 

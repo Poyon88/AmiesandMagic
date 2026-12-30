@@ -81,6 +81,10 @@ const COMPOSED_CONTENTS: { v: ComposedEffectContent; l: string; target: "none" |
   { v: "profanation", l: "Profanation (exiler son cimetière, +1/+1 par carte)", target: "none" },
   { v: "epargne", l: "Épargne (compteur)", target: "none" },
   { v: "foi", l: "Foi (compteur)", target: "none" },
+  // Gardes armées chez le JOUEUR (comme une action Contresort X / Exclusion X) :
+  // la forme composée leur ouvre tous les déclencheurs et la case « OU ».
+  { v: "contresort", l: "Contresort X (annuler les X prochaines actions adverses)", target: "none" },
+  { v: "exclusion", l: "Exclusion X (annuler les X prochaines unités adverses jouées)", target: "none" },
   { v: "conquete", l: "Conquête (compteur)", target: "none" },
   { v: "exploration", l: "Exploration (compteur, pioche à 3)", target: "none" },
   // Divination : 3 cartes du dessus du deck, une gardée dessus. Ni cible ni

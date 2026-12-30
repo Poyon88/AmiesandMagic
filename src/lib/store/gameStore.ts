@@ -263,13 +263,16 @@ export function indexReelDuPicker(
   return ordre[positionCliquee] ?? positionCliquee;
 }
 
+/** Permutation d'affichage du Présage posé par un déclencheur en attente. */
+let ordrePresageEnAttente: { id: string; ordre: number[] } | null = null;
+
 // Overlay de ciblage pour un déclencheur interactif en attente (Remontée mort/
 // retour au tour du contrôleur). Si le 1er pending appartient au joueur local
 // et a des cibles valides, on entre le mode "pending_trigger" ; sinon "none".
 function pendingTriggerOverlay(
   gs: GameState | null,
   localPlayerId: string | null,
-): { targetingMode: "pending_trigger" | "selection" | "divination" | "none"; validTargets: string[]; pendingTriggerId: string | null; pendingTriggerPrompt: string | null; pendingTriggerNeeded: number; pendingTriggerPicked: string[]; selectionCards?: Card[]; divinationCards?: CardInstance[]; deckPickerOrder?: null; alternativeOptions: AlternativeOption[] } {
+): { targetingMode: "pending_trigger" | "selection" | "divination" | "none"; validTargets: string[]; pendingTriggerId: string | null; pendingTriggerPrompt: string | null; pendingTriggerNeeded: number; pendingTriggerPicked: string[]; selectionCards?: Card[]; divinationCards?: CardInstance[]; deckPickerOrder?: number[] | null; alternativeOptions: AlternativeOption[] } {
   const none = { targetingMode: "none" as const, validTargets: [], pendingTriggerId: null, pendingTriggerPrompt: null, pendingTriggerNeeded: 1, pendingTriggerPicked: [], alternativeOptions: [] };
   const t = gs?.pendingTriggers?.[0];
   if (!t || !localPlayerId || t.controllerId !== localPlayerId) return none;
@@ -297,6 +300,21 @@ function pendingTriggerOverlay(
   // Variante « Traque du destin » de fin/début de tour : même modale qu'à
   // l'invocation, sur les X cartes du dessus du deck du contrôleur (le deck ne
   // bouge pas tant que le choix est en attente).
+  if (t.deckPick === "presage") {
+    // Présage : les cartes sont montrées DANS LE DÉSORDRE. La permutation est
+    // locale et gardée par déclencheur — cette fonction est rappelée plusieurs
+    // fois pour une même question, la rangée ne doit pas se rebattre.
+    const controller = gs!.players.find(p => p.id === t.controllerId);
+    if (!controller || controller.deck.length === 0) return none;
+    if (ordrePresageEnAttente?.id !== t.id) {
+      const tirage = presagePickerState(controller.deck);
+      if (!tirage) return none;
+      ordrePresageEnAttente = { id: t.id, ordre: tirage.deckPickerOrder };
+    }
+    const ordre = ordrePresageEnAttente.ordre;
+    const reelles = controller.deck.slice(0, PRESAGE_REVEAL_COUNT);
+    return { targetingMode: "divination" as const, validTargets: [], pendingTriggerId: t.id, pendingTriggerPrompt: null, pendingTriggerNeeded: 1, pendingTriggerPicked: [], divinationCards: ordre.map((i) => reelles[i]).filter(Boolean), deckPickerOrder: ordre, alternativeOptions: [] };
+  }
   if (t.deckPick) {
     const controller = gs!.players.find(p => p.id === t.controllerId);
     const cartes = controller ? controller.deck.slice(0, Math.min(t.x ?? 1, controller.deck.length)) : [];
@@ -351,7 +369,7 @@ function pendingTriggerOverlay(
   const KW_PROMPTS: Record<string, string> = {
     impact: `💥 Impact — choisissez une cible ennemie à frapper${t.x ? ` (${t.x})` : ""}`,
     remontee: "🔼 Remontée — choisissez l'unité à renvoyer en main",
-    affaiblissement: `🔻 Affaiblissement — choisissez la créature ennemie à affaiblir${t.x != null ? ` (-${t.x}/-${t.y ?? 0})` : ""}`,
+    affaiblissement: `🔻 Affaiblissement — choisissez l'unité ennemie à affaiblir${t.x != null ? ` (-${t.x}/-${t.y ?? 0})` : ""}`,
     benediction: "✝️ Bénédiction — choisissez l'unité alliée à soigner entièrement",
     execution: "☠️ Exécution — choisissez l'unité ennemie à détruire",
     silence: "🤫 Silence — choisissez l'unité à réduire au silence",
@@ -359,8 +377,8 @@ function pendingTriggerOverlay(
     renforcement: `⬆️ Renforcement — choisissez l'unité alliée qui reçoit${t.x != null ? ` +${t.x}/+${t.y ?? 0}` : " le bonus"}`,
     tactique: `📋 Tactique — choisissez l'allié qui reçoit ${t.x ?? 1} capacité(s) permanente(s) au hasard`,
     sacrifice: "💔 Sacrifice — choisissez l'allié à sacrifier",
-    permutation: "🔀 Permutation — choisissez la créature ennemie dont échanger les PV",
-    malediction: "💀 Malédiction — choisissez la créature ennemie à maudire",
+    permutation: "🔀 Permutation — choisissez l'unité ennemie dont échanger les PV",
+    malediction: "💀 Malédiction — choisissez l'unité ennemie à maudire",
     mimique: "🪞 Mimique — choisissez l'unité dont copier les capacités",
     metamorphose: "🦎 Métamorphose — choisissez l'unité à copier entièrement",
   };
@@ -5665,11 +5683,12 @@ export const useGameStore = create<GameStore>((set, get) => {
     } else if (targetingMode === "divination" && get().pendingTriggerId
       && get().gameState?.pendingTriggers?.find(t => t.id === get().pendingTriggerId)?.deckPick) {
       // Traque du destin de fin/début de tour : la position cliquée est l'index
-      // dans la tranche du dessus (pas de permutation pour ce picker).
+      // dans la tranche du dessus. Présage affiche dans le désordre : la
+      // position est retraduite (ordre `null` ailleurs ⇒ inchangée).
       return get().dispatchAction({
         type: "resolve_pending_trigger",
         triggerId: get().pendingTriggerId!,
-        deckChoiceIndex: parseInt(targetId) || 0,
+        deckChoiceIndex: indexReelDuPicker(parseInt(targetId) || 0, get().deckPickerOrder),
       });
     } else if (targetingMode === "divination" && get().pendingConqueteSelection) {
       // Modale de CONQUÊTE : la position cliquée désigne une instance du deck

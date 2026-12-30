@@ -23,8 +23,8 @@ describe("Complément nommé par la race", () => {
     expect(describeComposedCap(cap("rappel", { ...machines, cardKind: "creature", maxCost: 3 }))).toBe("Renvoie une Machine de votre cimetière dans votre main (coût ≤ 3).");
   });
   it("parenthèse gardée : deux races, race + faction, objets, actions", () => {
-    expect(describeComposedCap(cap("exhumation", { membership: { race: ["Machines", "Golems"] } }))).toContain("une créature (Machines/Golems)");
-    expect(describeComposedCap(cap("exhumation", { membership: { race: ["Machines"], faction: ["Les Inventeurs du Sous-Monde"] } }))).toContain("une créature (Machines + Les Inventeurs du Sous-Monde)");
+    expect(describeComposedCap(cap("exhumation", { membership: { race: ["Machines", "Golems"] } }))).toContain("une unité (Machines/Golems)");
+    expect(describeComposedCap(cap("exhumation", { membership: { race: ["Machines"], faction: ["Les Inventeurs du Sous-Monde"] } }))).toContain("une unité (Machines + Les Inventeurs du Sous-Monde)");
     expect(describeComposedCap(cap("exhumation", { ...machines, entity: "unit_or_item" }))).toContain("(Machines)");
     expect(describeComposedCap(cap("rappel", { ...machines, cardKind: "spell" }))).toContain("une action (Machines)");
   });
@@ -41,6 +41,6 @@ describe("Complément nommé par la race", () => {
 describe("Texte du filtre mot-clé", () => {
   it("s'ajoute à l'appartenance ; la race seule ne devient plus un nom", () => {
     expect(describeComposedCap(cap("rappel", { keywordId: "invention" }))).toBe("Renvoie une carte avec la capacité Invention de votre cimetière dans votre main.");
-    expect(describeComposedCap(cap("exhumation", { ...machines, keywordId: "invention" }))).toContain("une créature (Machines) avec la capacité Invention");
+    expect(describeComposedCap(cap("exhumation", { ...machines, keywordId: "invention" }))).toContain("une unité (Machines) avec la capacité Invention");
   });
 });

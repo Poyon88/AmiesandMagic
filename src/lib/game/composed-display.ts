@@ -60,7 +60,7 @@ export const COMPOSED_FR: Record<string, string> = {
   "content.transformation_en_one": "en la carte désignée",
   "content.transformation_en_many": "en une des {n} cartes désignées, au hasard",
   "self.transformation": "se transforme",
-  "choice.transformation": "choisissez une créature à transformer",
+  "choice.transformation": "choisissez une unité à transformer",
   "content.paralyze_turns_one": "pendant {n} tour",
   "content.paralyze_turns_many": "pendant {n} tours",
   "content.poison": "empoisonne",
@@ -101,11 +101,11 @@ export const COMPOSED_FR: Record<string, string> = {
   // Clauses NUES : la ponctuation appartient aux appelants. L'en-tête de carte
   // les enchâsse (« Emblème (permanent). … : soigne 2 PV »), la bande
   // d'emblèmes les affiche seules sur leur ligne.
-  "emblem.when.on_play": "chaque fois qu'une de {owner} créatures entre en jeu",
-  "emblem.when.on_death": "chaque fois qu'une de {owner} créatures meurt",
-  "emblem.when.on_attack": "chaque fois qu'une de {owner} créatures attaque",
-  "emblem.when.on_return": "chaque fois qu'une de {owner} créatures revient en main",
-  "emblem.when.on_activation": "chaque fois qu'une de {owner} créatures s'active",
+  "emblem.when.on_play": "chaque fois qu'une de {owner} unités entre en jeu",
+  "emblem.when.on_death": "chaque fois qu'une de {owner} unités meurt",
+  "emblem.when.on_attack": "chaque fois qu'une de {owner} unités attaque",
+  "emblem.when.on_return": "chaque fois qu'une de {owner} unités revient en main",
+  "emblem.when.on_activation": "chaque fois qu'une de {owner} unités s'active",
   "emblem.when.on_low_hp": "chaque fois que {hero} passe sous {n} PV",
   "emblem.when.on_end_of_turn": "à la fin de {turn} tour",
   "emblem.when.on_start_of_turn": "au début de {turn} tour",
@@ -158,17 +158,17 @@ export const COMPOSED_FR: Record<string, string> = {
   "content.token_many": "tokens",
   "content.gain_mana": "gagnez {x} mana ce tour",
   "content.exhumation": "ressuscite {who} de votre cimetière (coût ≤ {x})",
-  "content.exhum_one": "une créature",
-  "content.exhum_all": "toutes les créatures",
-  "content.exhum_upto": "jusqu'à {n} créatures",
+  "content.exhum_one": "une unité",
+  "content.exhum_all": "toutes les unités",
+  "content.exhum_upto": "jusqu'à {n} unités",
   // Exhumation d'OBJETS : ils ne « ressuscitent » pas, ils reviennent en jeu.
   "content.exhumation_item": "remet en jeu {who} de votre cimetière (coût ≤ {x})",
   "content.exhum_item_one": "un objet",
   "content.exhum_item_all": "tous les objets",
   "content.exhum_item_upto": "jusqu'à {n} objets",
-  "content.exhum_uoi_one": "une créature ou un objet",
-  "content.exhum_uoi_all": "toutes les créatures et tous les objets",
-  "content.exhum_uoi_upto": "jusqu'à {n} créatures ou objets",
+  "content.exhum_uoi_one": "une unité ou un objet",
+  "content.exhum_uoi_all": "toutes les unités et tous les objets",
+  "content.exhum_uoi_upto": "jusqu'à {n} unités ou objets",
   "content.rappel_one_item": "un objet",
   "content.rappel_all_item": "tous les objets",
   "content.rappel_upto_item": "jusqu'à {n} objets",
@@ -197,7 +197,7 @@ export const COMPOSED_FR: Record<string, string> = {
   "content.rappel_upto_creature": "jusqu'à {n} unités",
   "content.rappel_upto_spell": "jusqu'à {n} actions",
   // Sélection composée : {filter} porte la restriction de pool (vide si aucune).
-  "content.invocation": "invoque une créature aléatoire de coût {x}{filter}",
+  "content.invocation": "invoque une unité aléatoire de coût {x}{filter}",
   // Invocation DÉSIGNÉE : le nom de la carte est peint à part (pastille
   // CompagnonsNames), la phrase reste générique.
   "content.invocation_card": "invoque la carte désignée",
@@ -220,6 +220,10 @@ export const COMPOSED_FR: Record<string, string> = {
   "content.foi": "ajoute {x} à votre compteur de Foi",
   "content.conquete": "ajoute {x} à votre compteur de Conquête",
   "content.exploration": "ajoute {x} à votre compteur d'Exploration",
+  "content.contresort_one": "annule la prochaine action jouée par l'adversaire",
+  "content.contresort_many": "annule les {x} prochaines actions jouées par l'adversaire",
+  "content.exclusion_one": "annule la prochaine unité jouée par l'adversaire",
+  "content.exclusion_many": "annule les {x} prochaines unités jouées par l'adversaire",
   "content.divination": "regardez les 3 premières cartes de votre deck : gardez-en une dessus, placez les autres dessous",
   "content.incineration": "remet {x} cartes du cimetière visé sous son deck",
   "content.enterrement_one": "place la 1re carte{filter} {deck}",
@@ -257,8 +261,8 @@ export const COMPOSED_FR: Record<string, string> = {
   "content.silence": "réduit au silence",
   "content.dechainement": "joue {x} actions aléatoires de coût {y}",
   "content.dechainement_one": "joue une action aléatoire de coût {y}",
-  "content.tactique_one": "donne au hasard une capacité d'une créature de même coût",
-  "content.tactique_many": "donne au hasard {x} capacités de créatures de même coût",
+  "content.tactique_one": "donne au hasard une capacité d'une unité de même coût",
+  "content.tactique_many": "donne au hasard {x} capacités d'unités de même coût",
   "content.retour_differe": "place sous le deck de son propriétaire",
   // Retour différé AVEC sa cible au milieu : « place {target} sous le deck de
   // {proprio} » — le propriétaire s'accorde avec le nombre de cibles.
@@ -283,7 +287,7 @@ export const COMPOSED_FR: Record<string, string> = {
   "content.forge_range": "mélange dans votre deck un objet neutre ou de votre alignement{filter} de coût {min} à {x}, au hasard",
   "content.forge_any": "mélange dans votre deck un objet neutre ou de votre alignement{filter}, au hasard",
   "content.forge_any_min": "mélange dans votre deck un objet neutre ou de votre alignement{filter} de coût {min} au moins, au hasard",
-  "content.invocation_any": "invoque une créature aléatoire{filter}",
+  "content.invocation_any": "invoque une unité aléatoire{filter}",
   "content.invocation_item_any": "pose un objet aléatoire{filter}",
   "content.exhumation_any": "ressuscite {who} de votre cimetière",
   "content.exhumation_item_any": "remet en jeu {who} de votre cimetière",
@@ -413,18 +417,18 @@ export const COMPOSED_FR: Record<string, string> = {
   "choice.deal_damage": "choisissez une cible à blesser",
   "choice.siphon": "choisissez une cible à siphonner",
   "choice.heal": "choisissez une cible à soigner",
-  "choice.buff": "choisissez une créature à renforcer",
-  "choice.usurpation": "choisissez une créature à renforcer",
-  "choice.debuff": "choisissez une créature à affaiblir",
-  "choice.destroy": "choisissez une créature à détruire",
-  "choice.domination": "choisissez une créature à dominer",
-  "choice.bounce": "choisissez une créature à renvoyer en main",
-  "choice.paralyze": "choisissez une créature à paralyser",
-  "choice.poison": "choisissez une créature à empoisonner",
-  "choice.malediction": "choisissez une créature à maudire",
-  "choice.neutralise": "choisissez une créature à neutraliser",
-  "choice.grant_keyword": "choisissez une créature à qui conférer la capacité",
-  "choice.exhumation": "choisissez une créature à ressusciter",
+  "choice.buff": "choisissez une unité à renforcer",
+  "choice.usurpation": "choisissez une unité à renforcer",
+  "choice.debuff": "choisissez une unité à affaiblir",
+  "choice.destroy": "choisissez une unité à détruire",
+  "choice.domination": "choisissez une unité à dominer",
+  "choice.bounce": "choisissez une unité à renvoyer en main",
+  "choice.paralyze": "choisissez une unité à paralyser",
+  "choice.poison": "choisissez une unité à empoisonner",
+  "choice.malediction": "choisissez une unité à maudire",
+  "choice.neutralise": "choisissez une unité à neutraliser",
+  "choice.grant_keyword": "choisissez une unité à qui conférer la capacité",
+  "choice.exhumation": "choisissez une unité à ressusciter",
   "choice.rappel": "choisissez une carte à reprendre en main",
   "choice.default": "choisissez une cible",
 };
@@ -512,9 +516,11 @@ export function composedIcon(cap: Capability): { symbol: string; keyword: string
     case "siphon": return { symbol: "🩸", keyword: "spell_siphon" };
     case "deal_damage": {
       const t = eff.target;
-      // N unités ennemies au hasard, chacune frappée d'un bloc → Canon. Tempête
-      // garde les vraies répartitions (scatter) et les cibles plus larges.
-      if (t && t.designation === "random" && t.entity === "unit" && typeof t.count === "number" && t.side === "enemy") return { symbol: KEYWORD_SYMBOLS.canon, keyword: "canon" };
+      // N unités au hasard, chacune frappée d'un bloc → Canon, quel que soit le
+      // camp visé (un tir « sur une unité Bâtiments au hasard » des deux camps
+      // reste un tir, pas une tempête ; la phrase dit qui peut être touché).
+      // Tempête garde les vraies répartitions (scatter) et les cibles plus larges.
+      if (t && t.designation === "random" && t.entity === "unit" && typeof t.count === "number") return { symbol: KEYWORD_SYMBOLS.canon, keyword: "canon" };
       if (t?.designation === "random" || t?.designation === "scatter") return { symbol: "🌩️", keyword: "spell_tempete" };
       // Toutes les unités des DEUX camps (Unité / Indifférent / Toutes) → Cataclysme.
       if (t && t.entity === "unit" && t.count === "all" && t.side === "any") return { symbol: "☄️", keyword: "cataclysme" };
@@ -565,6 +571,8 @@ export function composedIcon(cap: Capability): { symbol: string; keyword: string
     case "conquete": return { symbol: KEYWORD_SYMBOLS.conquete, keyword: "conquete" };
     case "usurpation": return { symbol: KEYWORD_SYMBOLS.usurpation, keyword: "usurpation" };
     case "exploration": return { symbol: KEYWORD_SYMBOLS.exploration, keyword: "exploration" };
+    case "contresort": return { symbol: KEYWORD_SYMBOLS.contresort, keyword: "contresort" };
+    case "exclusion": return { symbol: KEYWORD_SYMBOLS.exclusion, keyword: "exclusion" };
     case "divination": return { symbol: KEYWORD_SYMBOLS.divination, keyword: "divination" };
     case "incineration": return { symbol: KEYWORD_SYMBOLS.incineration, keyword: "incineration" };
     case "enterrement": return { symbol: KEYWORD_SYMBOLS.enterrement, keyword: "enterrement" };
@@ -887,6 +895,8 @@ function describeContentBody(eff: ComposedEffect, tokens: TokenTemplate[] | unde
     case "foi": return frag(t, "content.foi", { x: xAff });
     case "conquete": return frag(t, "content.conquete", { x: xAff });
     case "exploration": return frag(t, "content.exploration", { x: xAff });
+    case "contresort": return frag(t, x > 1 ? "content.contresort_many" : "content.contresort_one", { x: xAff });
+    case "exclusion": return frag(t, x > 1 ? "content.exclusion_many" : "content.exclusion_one", { x: xAff });
     case "divination": return frag(t, "content.divination");
     case "incineration": return frag(t, "content.incineration", { x: xAff });
     case "enterrement": {

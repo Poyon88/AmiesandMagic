@@ -130,9 +130,8 @@ describe("Soleil X sur une créature — gain FIGÉ, et permanent", () => {
     expect(surPlateau(st, "Griffon d'Aurore").card.keyword_instances!.find(k => k.id === "soleil")!.x).toBe(2);
   });
 
-  it("rejouée en DEUXIÈME carte, elle retrouve ses valeurs d'origine", () => {
-    // Le miroir du test de Lune : c'est ici la différence NÉGATIVE qui joue,
-    // puisque la condition est perdue et non gagnée.
+  it("rejouée en DEUXIÈME carte, elle garde le gain déjà acquis, sans plus", () => {
+    // Le miroir du test de Lune : la condition n'est plus remplie, rien ne bouge.
     const { s } = table(0);
     const st = jouer(s, creatureSoleil(2, [{ id: "riposte", x: 1 }]));
     const pose = surPlateau(st, "Griffon d'Aurore");
@@ -142,9 +141,9 @@ describe("Soleil X sur une créature — gain FIGÉ, et permanent", () => {
     st.players[0].cardsPlayedThisTurn = 1;
     const rejoue = jouer(st, pose);
     const repose = surPlateau(rejoue, "Griffon d'Aurore");
-    expect(repose.riposteX).toBe(1);
-    expect(repose.card.keyword_instances!.find(k => k.id === "riposte")!.x).toBe(1);
-    expect(repose.tempoApplied ?? 0).toBe(0);
+    expect(repose.riposteX).toBe(3);
+    expect(repose.card.keyword_instances!.find(k => k.id === "riposte")!.x).toBe(3);
+    expect(repose.tempoApplied ?? 0).toBe(2);
   });
 });
 

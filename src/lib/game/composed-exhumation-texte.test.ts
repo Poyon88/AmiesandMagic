@@ -10,7 +10,7 @@ const cap = (p: Partial<TargetSpec>) => ({
 
 describe("texte d'Exhumation", () => {
   it("annonce le tirage", () => {
-    expect(describeComposedCap(cap({})).toLowerCase()).toContain("ressuscite jusqu'à 4 créatures au hasard de votre cimetière");
+    expect(describeComposedCap(cap({})).toLowerCase()).toContain("ressuscite jusqu'à 4 unités au hasard de votre cimetière");
   });
   it("ne l'annonce pas pour un choix ni pour « toutes »", () => {
     expect(describeComposedCap(cap({ designation: "choice" }))).not.toContain("au hasard");

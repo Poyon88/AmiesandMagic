@@ -146,7 +146,7 @@ describe("Textes", () => {
     const cond = "Si tous les coûts de votre plateau ont la parité du sien, ";
     expect(desc("discipline", {})).toBe(`${cond}donne +2/+3 permanent à une autre unité alliée ciblée.`);
     expect(desc("discipline", { recipient: "self" }))
-      .toBe("Si toutes vos créatures en jeu ont un coût de même parité que le sien, gagne +2 ATK et +3 PV de façon permanente.");
+      .toBe("Si toutes vos unités en jeu ont un coût de même parité que le sien, gagne +2 ATK et +3 PV de façon permanente.");
     expect(desc("discipline", { targetScope: "all_allies" })).toBe(`${cond}donne +2/+3 permanent à toutes les autres unités alliées.`);
   });
 });

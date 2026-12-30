@@ -159,7 +159,7 @@ describe("effet composé", () => {
   });
 
   it("se décrit en français", () => {
-    expect(describeComposedCap(capCompose(2))).toMatch(/2 capacités de créatures de même coût/);
+    expect(describeComposedCap(capCompose(2))).toMatch(/2 capacités d'unités de même coût/);
   });
 
   // Forme de « Leçon posthume » : UNE alliée désignée reçoit 2 capacités (et

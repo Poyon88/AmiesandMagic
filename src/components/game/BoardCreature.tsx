@@ -1102,7 +1102,7 @@ function BoardCreature({
                 </span>
                 {val && <span style={{ fontSize: 12, fontWeight: 900, color: keywordModeColor(composedTriggerMode(cap)) ?? "#fff", fontFamily: "'Cinzel',serif", textShadow: `0 0 3px ${tint}, ${TEXT_CONTRAST_HALO}`, marginLeft: 1 }}>{val}</span>}
                 {/* « / » du groupe OU : les branches s'excluent, la rangée doit le montrer. */}
-                {alternativeSuivieDunSlash(card.capabilities, cap) && <span style={{ fontSize: 12, color: "#bbb", fontWeight: 700, margin: `0 2px`, fontFamily: "'Cinzel',serif" }}>/</span>}
+                {alternativeSuivieDunSlash(card.capabilities, cap) && <span style={{ fontSize: 19, color: keywordModeColor(composedTriggerMode(cap)) ?? "#fff", fontWeight: 900, lineHeight: 1, textShadow: `0 0 3px ${tint}, ${TEXT_CONTRAST_HALO}`, margin: `0 3px`, fontFamily: "'Cinzel',serif" }}>/</span>}
               </div>
             );
           })}

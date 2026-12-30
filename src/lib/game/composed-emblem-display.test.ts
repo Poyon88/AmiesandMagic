@@ -23,7 +23,7 @@ const emb = (p: Record<string, unknown> = {}): Capability => ({
 describe("en-tête d'emblème", () => {
   it("annonce l'emblème, sa permanence ET ce à quoi il réagit", () => {
     expect(describeComposedCap(emb())).toBe(
-      "Emblème (permanent). Chaque fois qu'une de vos créatures entre en jeu : soigne 2 PV à toutes les unités et au héros alliés.",
+      "Emblème (permanent). Chaque fois qu'une de vos unités entre en jeu : soigne 2 PV à toutes les unités et au héros alliés.",
     );
   });
 
@@ -32,7 +32,7 @@ describe("en-tête d'emblème", () => {
     // est le seul endroit du texte où cette bascule se voit.
     const texte = describeComposedCap(emb({ side: "opponent" }));
     expect(texte).toContain("chez l'adversaire");
-    expect(texte).toContain("une de ses créatures");
+    expect(texte).toContain("une de ses unités");
   });
 
   it("dit la durée quand l'emblème est éphémère", () => {
@@ -44,8 +44,8 @@ describe("en-tête d'emblème", () => {
   });
 
   it("couvre chaque cadence, y compris celle par défaut", () => {
-    expect(describeComposedCap(emb({ trigger: "on_death" }))).toContain("créatures meurt");
-    expect(describeComposedCap(emb({ trigger: "on_attack" }))).toContain("créatures attaque");
+    expect(describeComposedCap(emb({ trigger: "on_death" }))).toContain("unités meurt");
+    expect(describeComposedCap(emb({ trigger: "on_attack" }))).toContain("unités attaque");
     expect(describeComposedCap(emb({ trigger: "on_return" }))).toContain("revient en main");
     expect(describeComposedCap(emb({ trigger: "on_activation" }))).toContain("s'active");
     expect(describeComposedCap(emb({ trigger: "on_end_of_turn" }))).toContain("À la fin de votre tour");
@@ -96,8 +96,8 @@ describe("cadence isolée — la bande d'emblèmes en jeu", () => {
   // échanger maintenant.
 
   it("accorde le possessif au PORTEUR, pas au lecteur", () => {
-    expect(emblemCadence("on_play", "self")).toBe("Chaque fois qu'une de vos créatures entre en jeu");
-    expect(emblemCadence("on_play", "opponent")).toBe("Chaque fois qu'une de ses créatures entre en jeu");
+    expect(emblemCadence("on_play", "self")).toBe("Chaque fois qu'une de vos unités entre en jeu");
+    expect(emblemCadence("on_play", "opponent")).toBe("Chaque fois qu'une de ses unités entre en jeu");
     expect(emblemCadence("on_low_hp", "self")).toBe("Chaque fois que votre héros passe sous 15 PV");
     expect(emblemCadence("on_low_hp", "opponent")).toBe("Chaque fois que son héros passe sous 15 PV");
     expect(emblemCadence("on_end_of_turn", "opponent")).toBe("À la fin de son tour");

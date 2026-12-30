@@ -144,31 +144,38 @@ describe("Lune X sur une créature — gain FIGÉ, et permanent", () => {
     expect(surPlateau(st, "Naga des Marées").card.keyword_instances!.find(k => k.id === "lune")!.x).toBe(2);
   });
 
-  it("rejouée EN PREMIÈRE carte d'un tour, elle retrouve ses valeurs d'origine", () => {
+  it("rejouée EN PREMIÈRE carte d'un tour, elle garde le gain déjà acquis, sans plus", () => {
     const { s } = table(1);
     const st = jouer(s, creatureLune(2, [{ id: "riposte", x: 1 }]));
     const pose = surPlateau(st, "Naga des Marées");
     expect(pose.riposteX).toBe(3);
 
     // Renvoyée en main (l'instance conserve sa carte gravée), puis rejouée en
-    // ouverture du tour suivant : la différence est négative.
+    // ouverture du tour suivant : la condition n'est pas remplie, rien ne bouge.
     st.players[0].board = st.players[0].board.filter(c => c !== pose);
     st.players[0].cardsPlayedThisTurn = 0;
     const rejoue = jouer(st, pose);
     const repose = surPlateau(rejoue, "Naga des Marées");
-    expect(repose.riposteX).toBe(1);
-    expect(repose.card.keyword_instances!.find(k => k.id === "riposte")!.x).toBe(1);
-    expect(repose.tempoApplied ?? 0).toBe(0);
+    expect(repose.riposteX).toBe(3);
+    expect(repose.card.keyword_instances!.find(k => k.id === "riposte")!.x).toBe(3);
+    expect(repose.tempoApplied ?? 0).toBe(2);
   });
 
-  it("rejouée en DEUXIÈME carte, elle ne cumule pas deux fois le bonus", () => {
+  it("rejouée en DEUXIÈME carte, le bonus se CUMULE à chaque repose (1, 3, 5, 7)", () => {
     const { s } = table(1);
     const st = jouer(s, creatureLune(2, [{ id: "riposte", x: 1 }]));
     const pose = surPlateau(st, "Naga des Marées");
     st.players[0].board = st.players[0].board.filter(c => c !== pose);
     st.players[0].cardsPlayedThisTurn = 1;
     const rejoue = jouer(st, pose);
-    expect(surPlateau(rejoue, "Naga des Marées").riposteX).toBe(3);
+    const repose = surPlateau(rejoue, "Naga des Marées");
+    expect(repose.riposteX).toBe(5);
+    expect(repose.card.keyword_instances!.find(k => k.id === "riposte")!.x).toBe(5);
+    // Le X de Lune, lui, ne grossit jamais : chaque repose ajoute 2, pas davantage.
+    expect(repose.card.keyword_instances!.find(k => k.id === "lune")!.x).toBe(2);
+    rejoue.players[0].board = rejoue.players[0].board.filter(c => c !== repose);
+    rejoue.players[0].cardsPlayedThisTurn = 1;
+    expect(surPlateau(jouer(rejoue, repose), "Naga des Marées").riposteX).toBe(7);
   });
 });
 
@@ -317,5 +324,16 @@ describe("Lune X — le halo", () => {
     s.players[0].cardsPlayedThisTurn = 1;
     expect(activeThresholdGlows(sort.card, s, id).map(g => g.abilityId)).toContain("lune");
     expect(activeThresholdGlows(creature.card, s, id).map(g => g.abilityId)).toContain("lune");
+  });
+
+  it("s'éteint une fois l'unité en jeu : son gain est figé à l'entrée", () => {
+    const { s } = table(0);
+    const creature = creatureLune(2, [{ id: "riposte", x: 1 }]);
+    const id = s.players[0].id;
+    s.players[0].cardsPlayedThisTurn = 1;
+    s.players[0].board.push(creature);
+    // Même carte, lue en main (sans instance) : le halo reste dû.
+    expect(activeThresholdGlows(creature.card, s, id).map(g => g.abilityId)).toContain("lune");
+    expect(activeThresholdGlows(creature.card, s, id, 0, creature.instanceId).map(g => g.abilityId)).not.toContain("lune");
   });
 });

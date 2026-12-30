@@ -19,7 +19,7 @@
       },
       "raid": {
         "label": "突袭",
-        "desc": "召唤当回合即可攻击一个敌方生物（但不能攻击英雄）。"
+        "desc": "召唤后即可攻击敌方单位(但不能攻击英雄)。"
       },
       "convocations_multiples": {
         "label": "多重征召",
@@ -152,7 +152,7 @@
       },
       "maitre_darme": {
         "label": "武器大师",
-        "desc": "免费装备场上2件你的物品，优先选择价值最高的，即使已被你的其他随从装备。"
+        "desc": "免费装备你场上的2件物品,优先装备费用最高的,即使它们由你的其他单位携带。"
       },
       "neutralisation": {
         "label": "中和",
@@ -172,8 +172,8 @@
       },
       "invocation": {
         "label": "召唤 X",
-        "desc": "从你的收藏中随机召唤一个费用为X的生物（{alignment}，当前赛制）。",
-        "desc_any": "从你的收藏中召唤一个随机生物（{alignment}，当前赛制）。"
+        "desc": "从你的收藏中随机召唤一个费用为X的单位({alignment},当前赛制)。",
+        "desc_any": "从你的收藏中随机召唤一个单位({alignment},当前赛制)。"
       },
       "malediction": {
         "label": "诅咒 X",
@@ -206,7 +206,7 @@
       },
       "pietinement": {
         "label": "践踏",
-        "desc": "攻击时，超出目标生物生命值的伤害将施加给对方英雄。"
+        "desc": "攻击时,超出目标单位生命值的伤害会转移给敌方英雄。"
       },
       "catalyse": {
         "label": "催化",
@@ -287,11 +287,11 @@
       },
       "dedoublement": {
         "label": "分身",
-        "desc": "在场上创造这个生物的一个完全复制体。"
+        "desc": "在场上创建该单位的一个完全相同的副本。"
       },
       "tactique": {
         "label": "战术 X",
-        "desc": "使一个目标友方单位随机获得 X 项同费用生物的能力。"
+        "desc": "随机从相同费用的单位的能力中选取X个,赋予一个被选定的友方单位。"
       },
       "exhumation": {
         "label": "掘墓 X",
@@ -378,7 +378,7 @@
       },
       "touche_mortel": {
         "label": "死触",
-        "desc": "被该单位伤害的任何生物都会死亡，无论其生命值为多少。"
+        "desc": "被该单位伤害的任何单位都会死亡,无论其生命值多少。"
       },
       "selection": {
         "label": "抉择 X",
@@ -428,7 +428,7 @@
       },
       "cataclysme": {
         "label": "灾变 X",
-        "desc": "对所有生物（包括友方和敌方）造成X点伤害。"
+        "desc": "对所有单位(友方和敌方)造成X点伤害。"
       },
       "deferlement": {
         "label": "横扫 X",
@@ -436,7 +436,7 @@
       },
       "affaiblissement": {
         "label": "削弱 -X/-Y",
-        "desc": "使目标敌方生物-X攻击力和-Y生命值。"
+        "desc": "使一个被选定的敌方单位获得-X攻击力和-Y生命值。"
       },
       "renforcement": {
         "label": "强化 +X/+Y",
@@ -452,7 +452,7 @@
       },
       "mutation": {
         "label": "变异 X",
-        "desc": "在手牌中：发现 2 个费用为 X 的普通生物。此卡获得它们最高的攻击和生命值，以及各 1 项能力。"
+        "desc": "在手牌中时:发现2个费用为X的普通单位。获得它们最高的攻击力和生命值,以及各1个能力。"
       },
       "infestation": {
         "label": "侵染 X",
@@ -484,8 +484,8 @@
       },
       "apprentissage": {
         "label": "修习 X",
-        "desc": "从你的手牌中移除一张费用≤X的行动牌并将其记忆：该生物可以不支付法力值直接打出它。",
-        "desc_any": "从你的手牌中移除一张行动牌并将其记忆：该生物可以不支付法力值直接打出它。"
+        "desc": "从你的手牌中移除一张费用≤X的行动牌并记住它:该单位可以不支付法力值打出它。",
+        "desc_any": "从你的手牌中移除一张行动牌并记住它:该单位可以不支付法力值打出它。"
       },
       "impact": {
         "label": "冲击 X",
@@ -546,8 +546,8 @@
       },
       "devoration": {
         "label": "吞噬 X",
-        "desc": "摧毁一个费用 ≤ X 的目标单位；此生物永久获得其攻击力和生命值。",
-        "desc_any": "摧毁一个目标单位；此生物永久获得其攻击力和生命值。"
+        "desc": "消灭一个费用≤X的被选定单位;该单位永久获得其攻击力和生命值。",
+        "desc_any": "消灭一个被选定的单位;该单位永久获得其攻击力和生命值。"
       },
       "creuser": {
         "label": "挖掘 X",
@@ -569,11 +569,11 @@
       },
       "entrainement": {
         "label": "训练 X",
-        "desc": "使你手牌中的{alliance_de}生物获得+X/+X。"
+        "desc": "你手牌中的{alliance_de}单位获得+X/+X。"
       },
       "fortifier": {
         "label": "加固 +X/+Y",
-        "desc": "使你牌库中从顶部数起的第一个生物永久获得+X攻击力和+Y生命值。"
+        "desc": "你牌组从上往下数的第一个单位永久获得+X攻击力和+Y生命值。"
       },
       "preincanter": {
         "label": "预施法 X",
@@ -594,7 +594,7 @@
       },
       "force_des_ancetres": {
         "label": "先祖之力 +X/+Y",
-        "desc": "只要你的墓地中有7个或更多生物，便获得+X攻击力和+Y生命值。"
+        "desc": "只要你的墓地中有7个或更多单位,就获得+X攻击力和+Y生命值。"
       },
       "purete": {
         "label": "纯净 +X/+Y",
@@ -620,7 +620,7 @@
     "spell_keywords": {
       "touche_mortel": {
         "label": "死触",
-        "desc": "被此行动伤害的任何生物都会死亡，无论其生命值为多少。"
+        "desc": "被该行动伤害的任何单位都会死亡,无论其生命值多少。"
       },
       "precision": {
         "label": "精准",
@@ -665,7 +665,7 @@
       },
       "chant": {
         "label": "咏唱 X",
-        "desc": "如果你控制一个拥有\"咏唱\"的生物，此行动的所有数值都提高X。"
+        "desc": "如果你控制一个具有咏唱的单位,该行动的所有数值提高X。"
       },
       "lune": {
         "label": "月 X",
@@ -722,8 +722,8 @@
       },
       "exhumation": {
         "label": "掘墓 X",
-        "desc": "将你墓地中一个生物（费用≤X）复活至战场。",
-        "desc_any": "将你墓地中的一个生物复活至场上，无论其费用为何"
+        "desc": "使你墓地中的一个单位(费用≤X)复活并进入战场",
+        "desc_any": "使你墓地中的一个单位复活并进入战场,无论其费用多少"
       },
       "selection": {
         "label": "甄选 X",
@@ -766,8 +766,8 @@
       },
       "invocation": {
         "label": "召唤 X",
-        "desc": "从你的收藏中随机召唤一个费用为X的生物（{alignment}，当前赛制）。",
-        "desc_any": "从你的收藏中召唤一个随机生物（{alignment}，当前赛制）"
+        "desc": "从你的收藏中随机召唤一个费用为X的单位({alignment},当前赛制)。",
+        "desc_any": "从你的收藏中随机召唤一个单位({alignment},当前赛制)"
       },
       "impact": {
         "label": "冲击 X",
@@ -775,7 +775,7 @@
       },
       "deferlement": {
         "label": "横扫 X",
-        "desc": "对所有敌方生物造成X点伤害。"
+        "desc": "对所有敌方单位造成X点伤害"
       },
       "boomerang": {
         "label": "回旋镖",
@@ -787,32 +787,32 @@
       },
       "entrave": {
         "label": "束缚X",
-        "desc": "使目标敌方生物麻痹X回合"
+        "desc": "使一个被选定的敌方单位麻痹X回合"
       },
       "execution": {
         "label": "处决 X",
-        "desc": "摧毁一个被指定的费用 ≤ X 的生物或物品",
-        "desc_any": "摧毁一个目标生物或物品"
+        "desc": "消灭一个费用≤X的被选定单位或物品",
+        "desc_any": "消灭一个被选定的单位或物品"
       },
       "silence": {
         "label": "沉默",
-        "desc": "移除目标生物的所有关键词，并将其数值恢复为原始值；若目标为物品，则移除其关键词但保留其属性"
+        "desc": "移除一个被选定单位的所有关键词,并将其属性恢复为原始值;对物品则移除其关键词,但保留其属性"
       },
       "renforcement": {
         "label": "强化 +X/+Y",
-        "desc": "使目标友方生物获得+X/+Y。"
+        "desc": "使一个被选定的友方单位获得+X/+Y。"
       },
       "discipline": {
         "label": "纪律 +X/+Y",
-        "desc": "如果你场上所有生物的费用奇偶性都与此行动相同，则目标友方生物获得+X/+Y。"
+        "desc": "如果你场上所有单位的费用与该行动的费用奇偶性相同,则使一个被选定的友方单位获得+X/+Y。"
       },
       "usurpation": {
         "label": "篡夺 +X/+Y",
-        "desc": "你每打出过一张对手的牌，目标友方生物获得+X/+Y。"
+        "desc": "你每打出一张敌方的牌,就使一个被选定的友方单位获得+X/+Y。"
       },
       "affaiblissement": {
         "label": "弱化 -X/-Y",
-        "desc": "对目标敌方生物给予 -X ATK 和 -Y PV。"
+        "desc": "使一个被选定的敌方单位获得-X攻击力和-Y生命值。"
       },
       "guerison": {
         "label": "治愈 X",
@@ -874,11 +874,11 @@
       },
       "entrainement": {
         "label": "训练 X",
-        "desc": "使你手牌中的{alliance_de}生物获得+X/+X。"
+        "desc": "你手牌中的{alliance_de}单位获得+X/+X。"
       },
       "fortifier": {
         "label": "加固 +X/+Y",
-        "desc": "使你牌库中从顶部数起的第一个生物永久获得+X攻击力和+Y生命值。"
+        "desc": "你牌组从上往下数的第一个单位永久获得+X攻击力和+Y生命值。"
       },
       "preincanter": {
         "label": "预施法 X",
@@ -906,7 +906,7 @@
       },
       "cataclysme": {
         "label": "浩劫 X",
-        "desc": "对所有生物（己方与敌方）造成 X 点伤害。"
+        "desc": "对所有单位(友方和敌方)造成X点伤害。"
       },
       "espionnage": {
         "label": "侦察",
@@ -993,16 +993,16 @@
         "token_many": "衍生物",
         "gain_mana": "本回合获得 {x} 点法力",
         "exhumation": "从你的墓地复活 {who}（费用 ≤ {x}）",
-        "exhum_one": "一个生物",
-        "exhum_all": "所有生物",
-        "exhum_upto": "至多 {n} 个生物",
+        "exhum_one": "一个单位",
+        "exhum_all": "所有单位",
+        "exhum_upto": "最多{n}个单位",
         "exhumation_item": "将您墓地中的{who}放置回场上（费用 ≤ {x}）",
         "exhum_item_one": "一件物品",
         "exhum_item_all": "所有物品",
         "exhum_item_upto": "至多{n}件物品",
-        "exhum_uoi_one": "一个生物或一件物品",
-        "exhum_uoi_all": "所有生物和所有物品",
-        "exhum_uoi_upto": "至多{n}个生物或物品",
+        "exhum_uoi_one": "一个单位或物品",
+        "exhum_uoi_all": "所有单位和物品",
+        "exhum_uoi_upto": "最多{n}个单位或物品",
         "rappel_one_item": "一件物品",
         "rappel_all_item": "所有物品",
         "rappel_upto_item": "至多{n}件物品",
@@ -1028,7 +1028,7 @@
         "rappel_upto_any": "至多{n}张牌",
         "rappel_upto_creature": "至多{n}张单位牌",
         "rappel_upto_spell": "最多{n}个行动",
-        "invocation": "召唤一个费用为{x}{filter}的随机生物",
+        "invocation": "召唤一个费用为{x}的随机单位{filter}",
         "invocation_card": "召唤指定卡牌",
         "invocation_card_item": "放置指定的物品",
         "invocation_cards_item": "放置{n}件指定的物品",
@@ -1046,6 +1046,11 @@
         "foi": "为你的信仰计数器增加{x}点",
         "conquete": "为你的征服计数器增加{x}",
         "exploration": "为你的探索计数器增加{x}",
+        "contresort_one": "取消对手打出的下一个行动",
+        "contresort_many": "取消对手打出的接下来{x}个行动",
+        "exclusion_one": "取消对手打出的下一个单位",
+        "exclusion_many": "取消对手打出的接下来{x}个单位",
+        "divination": "查看你牌组顶部的3张牌:将其中一张留在顶部,其余放到底部",
         "incineration": "将目标墓地中的{x}张卡牌放回其牌库底",
         "enterrement_one": "{deck}：将顶部一张牌{filter}置入墓地",
         "enterrement_many": "{deck}：将顶部 {x} 张牌{filter}置入墓地",
@@ -1056,8 +1061,8 @@
         "silence": "沉默",
         "dechainement": "打出{x}张费用为{y}的随机行动",
         "dechainement_one": "打出一张费用为{y}的随机行动",
-        "tactique_one": "随机给予一项同费用生物的能力",
-        "tactique_many": "随机给予 {x} 项同费用生物的能力",
+        "tactique_one": "随机赋予一个相同费用单位的能力",
+        "tactique_many": "随机赋予{x}个相同费用单位的能力",
         "retour_differe": "放到其拥有者牌库底",
         "retour_differe_cible": "将{target}置于{proprio}的牌库底部",
         "proprio_one": "其拥有者",
@@ -1076,7 +1081,7 @@
         "forge_range": "随机将一件中立或你的阵营{filter}、费用为{min}到{x}的物品混入你的牌堆",
         "forge_any": "随机将一件中立或你的阵营{filter}的物品混入你的牌堆",
         "forge_any_min": "随机将一件中立或你的阵营{filter}、费用至少为{min}的物品混入你的牌堆",
-        "invocation_any": "召唤一个随机生物{filter}",
+        "invocation_any": "召唤一个随机单位{filter}",
         "invocation_item_any": "放置一个随机物品{filter}",
         "exhumation_any": "从你的墓地中复活{who}",
         "exhumation_item_any": "从你的墓地中将{who}重新置入场上",
@@ -1091,8 +1096,7 @@
         "appel_any": "将你牌库中的首个单位置入场上",
         "appel_item_any": "将你牌库中的首个物品置入场上",
         "dechainement_any": "打出{x}张随机行动牌",
-        "dechainement_one_any": "打出一张随机行动牌",
-        "divination": "查看你牌组顶部的3张牌:将其中一张留在顶部,其余放到底部"
+        "dechainement_one_any": "打出一张随机行动牌"
       },
       "siphon": {
         "heal": "并为你的英雄恢复{x}点生命值",
@@ -1119,22 +1123,22 @@
         "grant_keyword": "为自身赋予{ability}"
       },
       "choice": {
-        "transformation": "选择一个要变形的生物",
+        "transformation": "选择一个要变形的单位",
         "deal_damage": "选择一个目标造成伤害",
         "siphon": "选择一个目标进行汲取",
         "heal": "选择一个治疗目标",
-        "buff": "选择一个强化的生物",
-        "usurpation": "选择一个强化的生物",
-        "debuff": "选择一个削弱的生物",
-        "destroy": "选择一个消灭的生物",
-        "domination": "选择一个要支配的生物",
-        "bounce": "选择一个返回手牌的生物",
-        "paralyze": "选择一个麻痹的生物",
-        "poison": "选择一个要使其中毒的生物",
-        "malediction": "选择一个要诅咒的生物",
-        "neutralise": "选择一个要中和的生物",
-        "grant_keyword": "选择一个赋予能力的生物",
-        "exhumation": "选择一个复活的生物",
+        "buff": "选择一个要强化的单位",
+        "usurpation": "选择一个要强化的单位",
+        "debuff": "选择一个要削弱的单位",
+        "destroy": "选择一个要摧毁的单位",
+        "domination": "选择一个要支配的单位",
+        "bounce": "选择一个要送回手牌的单位",
+        "paralyze": "选择一个要麻痹的单位",
+        "poison": "选择一个要中毒的单位",
+        "malediction": "选择一个要诅咒的单位",
+        "neutralise": "选择一个要中和的单位",
+        "grant_keyword": "选择一个要赋予该能力的单位",
+        "exhumation": "选择一个要复活的单位",
         "rappel": "选择一张卡牌收回手牌",
         "default": "选择一个目标"
       },
@@ -1161,11 +1165,11 @@
         "turn_self": "你的",
         "turn_opponent": "对方的",
         "when": {
-          "on_play": "每当{owner}一个随从进场时",
-          "on_death": "每当{owner}一个随从死亡时",
-          "on_attack": "每当{owner}一个随从攻击时",
-          "on_return": "每当{owner}一个随从返回手牌时",
-          "on_activation": "每当{owner}一个随从被激活时",
+          "on_play": "每当{owner}的一个单位进入战场时",
+          "on_death": "每当{owner}的一个单位死亡时",
+          "on_attack": "每当{owner}的一个单位攻击时",
+          "on_return": "每当{owner}的一个单位回到手牌时",
+          "on_activation": "每当{owner}的一个单位激活时",
           "on_low_hp": "每当{hero}生命值降至{n}点以下时",
           "on_end_of_turn": "在{turn}回合结束时",
           "on_start_of_turn": "在{turn}回合开始时"
@@ -2240,7 +2244,7 @@
       "position_gauche": "最左侧",
       "position_droite": "最右侧",
       "position_centre": "中央",
-      "race": "所选种族的生物",
+      "race": "所选种族的单位",
       "race_bare": "同种族",
       "race_de": "同种族的",
       "race_pl": "同种族的单位",
@@ -2253,9 +2257,9 @@
       "alignment_or_neutral": "立场为{a}或{n}的",
       "token": "已设置的指示物",
       "tokens": "多个指示物",
-      "invocations": "您收藏中的多个随机随从",
-      "invocations_first_one": "一个费用为{cost}的随机随从",
-      "invocations_first_many": "{count}个费用为{cost}的随机随从",
+      "invocations": "你收藏中的数个随机单位",
+      "invocations_first_one": "一个费用为{cost}的随机单位",
+      "invocations_first_many": "{count}个费用为{cost}的随机单位",
       "invocations_more_one": "一个费用为{cost}的",
       "invocations_more_many": "{count}个费用为{cost}的",
       "invocations_join": " 和 ",
@@ -2347,7 +2351,7 @@
         "execution_any": "消灭{cibles},包括物品。",
         "silence": "移除{cibles}的所有关键词(包括物品),并将其属性恢复为原始值。",
         "renforcement": "使{cibles}获得+X/+Y。",
-        "discipline": "如果您场上所有生物的费用奇偶性均与本行动相同，则使{cibles}获得+X/+Y。",
+        "discipline": "若你场上所有单位的费用与此行动的费用奇偶性相同,则{cibles}获得+X/+Y。",
         "usurpation": "你每打出过一张对手的牌，{cibles}获得+X/+Y。",
         "savant": "你的墓地中每有一张行动,{cibles}获得+1/+1。",
         "guerison": "为{cibles}和你的英雄恢复 X 点生命值。"
@@ -2367,7 +2371,7 @@
         "neutralisation": "在其在场期间，{cibles}被麻痹，其能力无效。",
         "malediction": "诅咒费用≤X的{cibles}：它们将在对手下个回合结束时被放逐。",
         "malediction_any": "诅咒{cibles}：它们将在下一个对方回合结束时被放逐。",
-        "tactique": "使{cibles}随机获得 X 项同费用生物的能力（每个单位分别抽取）。",
+        "tactique": "为{cibles}随机赋予X个来自相同费用单位的能力(每个单位各抽取一次)。",
         "vampirisme": "从{cibles}处吸取至多X点生命值,并将其加到此单位的生命值上。",
         "devoration": "消灭{cibles}中费用≤X的单位;该单位永久获得它们的攻击力和生命值。",
         "devoration_any": "消灭{cibles};该单位永久获得它们的攻击力和生命值。",
@@ -2378,17 +2382,17 @@
         "guerison": "为所有其他友方单位和你的英雄恢复 X 点生命值。",
         "purete": "只要你的墓地为空，所有其他友方单位获得+X攻击力和+Y生命值。",
         "positionnement": "只要该单位位于你的战场{position},所有其他友方单位便获得+X攻击力和+Y生命值。",
-        "force_des_ancetres": "只要你的墓地中有7个或更多生物，所有其他友方单位获得+X攻击力和+Y生命值。",
+        "force_des_ancetres": "只要你的墓地中有7个或更多单位,所有其他友方单位获得+X ATK和+Y PV。",
         "seuil_sacrificiel": "只要你的牌库中有25张或更少的牌，所有其他友方单位获得+X攻击力和+Y生命值。",
         "renforcement": "永久给予所有其他友方单位 +X 攻击力和 +Y 生命值。",
         "discipline": "如果你场上所有单位的费用与其奇偶性相同,则永久给予所有其他友方单位+X/+Y。",
         "usurpation": "你每打出过一张对手的牌，永久给予所有其他友方单位+X/+Y。",
         "renforcement_soi": "永久获得 +X 攻击力和 +Y 生命值。",
-        "discipline_soi": "若你场上所有生物的费用奇偶性都与其相同,则永久获得 +X 攻击力和 +Y 生命值。",
+        "discipline_soi": "若你场上所有单位的费用与自身费用奇偶性相同,则永久获得+X ATK和+Y PV。",
         "usurpation_soi": "你每打出过一张对手的牌，永久获得 +X 攻击力和 +Y 生命值。",
         "silence_soi": "失去所有关键词,属性恢复为原始值。",
         "guerison_soi": "恢复 X 点生命值。",
-        "tactique_soi": "随机获得 X 项同费用生物的能力。"
+        "tactique_soi": "随机获得X个来自相同费用单位的能力。"
       },
       "cibles": {
         "all_enemies": "所有敌方单位",
@@ -2408,8 +2412,8 @@
       },
       "sacrifice": {
         "title": "献祭 {n}",
-        "desc_one": "除法力值外，还需牺牲你场上的一个生物（自选）。",
-        "desc_many": "除法力值外，还需牺牲你场上的 {n} 个生物（自选）。"
+        "desc_one": "除法力外,还需牺牲你场上的一个单位(由你选择)。",
+        "desc_many": "除法力外,还需牺牲你场上的{n}个单位(由你选择)。"
       },
       "exil": {
         "title": "放逐 {n}",
@@ -2423,8 +2427,8 @@
       },
       "retraite": {
         "title": "撤退 {n}",
-        "desc_one": "除法力费用外,还需将你场上的一个生物(任选)收回手牌。若你的手牌无法容纳,则无法支付。",
-        "desc_many": "除法力费用外,还需将你场上的 {n} 个生物(任选)收回手牌。若你的手牌无法容纳它们,则无法支付。"
+        "desc_one": "除法力外,还需将你场上的一个单位收回手牌(由你选择)。若你的手牌无法容纳,则无法使用。",
+        "desc_many": "除法力外,还需将你场上的{n}个单位收回手牌(由你选择)。若你的手牌无法容纳,则无法使用。"
       },
       "eveil": {
         "title": "觉醒 {n}",
@@ -2433,8 +2437,8 @@
       },
       "equipement": {
         "title": "装备 {n}",
-        "desc": "物品进入战场后，将其装备到你的一个生物上需花费 {n} 点法力值。每次装备都需支付该费用，包括转移装备。",
-        "desc_free": "物品进入战场后，将其装备到你的一个生物上是免费的，包括转移装备。"
+        "desc": "物品入场后,将其装备到你的一个单位上需花费{n}点法力。每次装备都需支付,包括转移装备。",
+        "desc_free": "物品入场后,将其装备到你的一个单位上免费,包括转移装备。"
       }
     },
     "clans": {
@@ -2808,6 +2812,72 @@
       "Ruinhold": "掠夺者:斥候、佣兵与靠战利品为生的蛮族大军",
       "Hexgate": "秘术狱卒:地牢看守、档案搜查者与被诅咒的追猎者",
       "Ashkeep": "灰烬骑手:瞭望者、猎手与焦土坐骑"
+    },
+    "tokens": {
+      "3": "巨鹰",
+      "4": "风元素",
+      "5": "战犬",
+      "6": "巨型蜘蛛",
+      "8": "树人",
+      "9": "人类",
+      "10": "龙",
+      "11": "狼",
+      "13": "熊",
+      "14": "精灵",
+      "15": "半人马",
+      "16": "天使",
+      "18": "霍比特人(基础)",
+      "19": "圣殿士兵",
+      "20": "哥布林",
+      "21": "勇敢的年轻霍比特人",
+      "22": "僵尸",
+      "23": "维京战士",
+      "24": "印加人",
+      "25": "黑豹",
+      "26": "安昌丘",
+      "27": "人类",
+      "28": "老虎",
+      "29": "小兔",
+      "30": "松鼠",
+      "31": "小熊",
+      "32": "低阶恶魔",
+      "33": "萌犬",
+      "34": "骷髅",
+      "35": "猎鹰",
+      "36": "帝国士兵",
+      "37": "座狼",
+      "38": "狗头人",
+      "39": "远古鲨鱼",
+      "40": "狼人",
+      "41": "人类",
+      "42": "崇高之门士兵",
+      "43": "黎明骑士",
+      "44": "人类",
+      "45": "猛犸象",
+      "46": "半人马骑兵",
+      "47": "森林弓箭手",
+      "48": "高等精灵",
+      "49": "白凤凰",
+      "50": "哥布林双子",
+      "51": "矮人",
+      "52": "侏儒",
+      "53": "机械",
+      "54": "猫人",
+      "55": "人类步兵",
+      "56": "狼崽",
+      "57": "火枪女兵",
+      "58": "奥斯曼骑兵",
+      "59": "母狮",
+      "60": "飞马",
+      "61": "亚马逊女战士",
+      "62": "蝠翼兽",
+      "63": "石像鬼",
+      "64": "幽魂",
+      "65": "混沌战士",
+      "66": "混沌战士",
+      "67": "兽人",
+      "68": "弩手",
+      "69": "草原女弓箭手"
     }
   },
   "home": {
@@ -2990,7 +3060,7 @@
     "all_alliances": "所有联盟",
     "all_rarities": "所有稀有度",
     "all_types": "所有类型",
-    "type_creature": "生物",
+    "type_creature": "单位",
     "type_spell": "行动",
     "no_auctions": "未找到拍卖",
     "previous": "上一页",
@@ -3166,11 +3236,11 @@
     "mana_cost_title": "法力消耗：{mana}",
     "life_cost_title": "生命消耗：{life}",
     "discard_cost_title": "弃置 {count, plural, one {# 张牌} other {# 张牌}}",
-    "sacrifice_cost_title": "献祭 {count, plural, one {# 个生物} other {# 个生物}}",
+    "sacrifice_cost_title": "牺牲 {count, plural, one {# 个单位} other {# 个单位}}",
     "exile_cost_title": "从你的牌库顶部放逐{count}张牌",
     "topdeck_cost_title": "将手牌中的{count, plural, one {# 张牌} other {# 张牌}}放回牌库顶",
     "detail_note_all_allies": "（对所有友方）",
-    "detail_note_target": "（对被选中的友方生物）",
+    "detail_note_target": "（针对被选中的友方单位）",
     "trigger_on_play": "入场时",
     "trigger_on_death": "死亡时",
     "trigger_on_return": "回手时",
@@ -3228,12 +3298,12 @@
     "content_malediction": "诅咒(在对手下个回合结束时放逐)",
     "content_neutralise": "中和(麻痹,能力无效)",
     "invocation_costs_label": "召唤费用",
-    "invocation_costs_hint": "对于列出的每个费用，都会从你的收藏中召唤一个随机生物。",
+    "invocation_costs_hint": "每个列出的费用都会从你的收藏中随机召唤一个单位。",
     "add_invocation": "+ 召唤",
     "invocation_pool_label": "召唤池",
     "invocation_pool_any_race": "— 任意种族 —",
     "invocation_pool_any_alliance": "— 任意联盟 —",
-    "invocation_pool_hint": "每个列出的费用都会召唤一个随机生物。若未指定种族或联盟,则卡池遵循该卡牌的阵营倾向。",
+    "invocation_pool_hint": "每个列出的费用都会随机召唤一个单位。若无种族和联盟，则卡池依据卡牌的阵营倾向。",
     "content_grant_keyword": "赋予关键字异能",
     "content_draw_cards": "抽牌",
     "content_discard": "弃牌(掠夺)",
@@ -3252,11 +3322,11 @@
     "effect_kind_curated": "机制",
     "group_composed": "可配置效果",
     "group_curated": "特殊机制",
-    "content_invocation": "召唤（随机生物）",
+    "content_invocation": "召唤（随机单位）",
     "pool_hint_invocation": "筛选条件可叠加。若不设置，卡池将遵循该卡牌的阵营；召唤的费用严格等于X。",
     "label_designated_card": "指定卡牌",
-    "designated_card_hint": "指定一个或多个随从：它们将按此顺序原样召唤（同一张卡可被多次指定）。若未指定，则依据筛选条件随机抽取一张费用为X的卡。",
-    "tuteur_card_hint": "指定一张或多张卡牌、单位或行动：它们将按此顺序加入你的手牌。同一张卡牌可被多次指定（对应多份）。若未指定，效果不产生任何作用。",
+    "designated_card_hint": "指定一个或多个单位：它们将按此顺序原样被召唤（同一张卡可被多次指定）。未指定时，将按筛选条件随机抽取费用为X的单位。",
+    "tuteur_card_hint": "指定一张或多张卡牌（单位或行动）：它们将按此顺序加入你的手牌。同一张卡可被多次指定（即多张副本）。未指定时，该效果不会产生任何作用。",
     "content_selection": "选择（三选一）",
     "content_faveur": "恩惠（1张随机卡 → 手牌）",
     "content_renfort_royal": "皇家甄选（三选一）",
@@ -3299,7 +3369,7 @@
     "entity_unit_or_item": "单位或物品",
     "entity_hero": "英雄",
     "entity_both": "两者（英雄 + 单位）",
-    "entity_self": "自身（生物）",
+    "entity_self": "自身（该单位）",
     "entity_damage_source": "伤害来源",
     "label_side": "阵营",
     "side_ally": "友方",
@@ -3392,16 +3462,16 @@
     "life_label": "生命",
     "discard_cost_hint": "出此牌时玩家须从手牌弃置的卡牌数量。",
     "discard_label": "弃牌",
-    "sacrifice_cost_hint": "出此牌时玩家须牺牲的我方生物数量。",
+    "sacrifice_cost_hint": "玩家打出此牌时必须牺牲的友方单位数量。",
     "exile_cost_hint": "从玩家牌库顶部移除的牌数。被放逐的牌不会进入墓地，且无法回收。",
     "topdeck_cost_hint": "玩家从手牌放回牌库顶部的卡牌数量。这些卡不会进入墓地：玩家之后会重新抽到它们。节奏消耗，不可减免。",
     "equip_label": "装备",
-    "equip_cost_hint": "物品——将该物品装备到友方随从身上所需的法力费用。每次装备时都需支付，包括转移装备。0 = 免费。",
+    "equip_cost_hint": "物品——将物品装备到友方单位上的法力费用。每次装备都需支付，包括转移装备。0 = 免费。",
     "item_trigger_bearer": "（持有者）",
     "sacrifice_label": "牺牲",
     "exile_label": "放逐",
     "topdeck_label": "回置",
-    "retreat_cost_hint": "玩家从战场收回手牌的友方生物数量。它们会保留永久加成,并触发返回时的效果。属于节奏代价,不可减免。",
+    "retreat_cost_hint": "玩家从战场收回手牌的友方单位数量。它们保留永久加成，并触发其返回效果。属于节奏代价，不可减免。",
     "retreat_label": "撤退",
     "spell_effects_label": "行动效果",
     "spell_keywords_label": "行动关键词",
@@ -3418,8 +3488,8 @@
     "composable_effects_advanced": "旧版JSON格式（已弃用）",
     "json_hint": "已弃用：引擎现在仅在旧卡牌上读取此项以支持\"重掷\"。若要构建效果，请使用下方的\"复合效果\"。",
     "abilities_count": "技能（{count}）",
-    "conferred_abilities_toggle": "赋予生物的能力（{count}）",
-    "conferred_abilities_hint": "行动结算时赋予生物的能力（绿色=所有友方生物，灰色=目标生物）",
+    "conferred_abilities_toggle": "赋予单位的能力（{count}）",
+    "conferred_abilities_hint": "行动打出时赋予单位的能力（绿色 = 所有友方，灰色 = 被指定的单位）",
     "mode_title_play": "召唤时（默认）",
     "mode_title_death": "死亡时（亡语）",
     "mode_title_tap": "横置激活（tap）",
@@ -3430,7 +3500,7 @@
     "mode_title_draw": "当此牌被抽到时",
     "mode_title_low_hp": "当你的英雄生命值低于15时（仅一次）",
     "mode_title_wound": "受伤:受到伤害但未死亡时(每次受伤)",
-    "grant_scope_target": "赋予被选中的友方生物",
+    "grant_scope_target": "赋予被指定的友方单位",
     "grant_mode_title": "该能力将在获得它的单位上何时触发",
     "grant_mode_none": "触发条件:无",
     "grant_scope_all_allies": "赋予所有我方单位",
@@ -3441,7 +3511,7 @@
     "neg_atk_is_x": "（-攻击 = X值）",
     "spell_cost_y": "行动费用 (Y)",
     "spell_count_is_x": "（行动数量 = X值）",
-    "fda_condition": "（墓地中有7个或更多生物时）",
+    "fda_condition": "（墓地中至少7个单位）",
     "choose_ability": "-- 选择技能 --",
     "scope_one_ally": "1个目标友方",
     "scope_all_allies": "所有友方",
@@ -3552,11 +3622,6 @@
     "save_back": "保存卡背",
     "generate_board_title": "生成游戏棋盘",
     "board_name_placeholder": "例：沉睡之龙酒馆",
-    "composition_style": "构图风格",
-    "board_style_surface": "纯地形（草地、雪地、沙地、石地……）铺满整个画面。无装饰、无边框 — 适合纯氛围风格。",
-    "board_style_minimal": "棋盘中央留空（平整地面），边缘添加装饰。专为 3D 模型设计。",
-    "board_style_mtgo": "MTG Arena 构图：中央简洁，装饰集中于两侧面板。游戏中：左侧为大型可点击墓地区域，右侧为英雄 + 牌库 + 法力 + 生命值（对手布局左右对称翻转）。自动启用 MTGO 布局。",
-    "board_style_hearthstone": "炉石传说构图：主题道具遍布全图，中央分隔线精心装饰。",
     "graveyard_image_optional": "墓地图片（可选）",
     "graveyard": "墓地",
     "graveyard_image_hint": "显示为可点击的墓地区域图片。未设置时将显示默认棺材图标。",
@@ -3565,7 +3630,7 @@
     "default_board_hint": "默认棋盘（牌组未指定棋盘时使用）",
     "extra_instructions_optional": "附加说明（可选）",
     "board_instructions_placeholder": "例：赛博朋克风格，紫色霓虹灯，瓢泼大雨，金属地面反光……",
-    "board_instructions_hint": "若填写，将替换提示词中的主体/环境部分。构图规则（炉石传说风格、16:9、对称、边框）始终生效。",
+    "board_instructions_hint": "补充提示词:场景、联盟、种族和阵营规范仍会照常应用。若与场景或阵营规范相冲突,以你的指示为准。镜头和空置的游戏面板始终为强制设定。",
     "reference_image_hint3": "用作视觉参考（主体/配色/氛围）。构图规则始终优先。",
     "rerun_variants": "重新生成 {n} 个变体",
     "generate_variants": "生成 {n} 个变体",
@@ -3578,10 +3643,10 @@
     "generate_ability_icon_title": "生成技能图标",
     "parameters": "参数",
     "ability_label": "技能",
-    "ability_polymorph": "🔀 变形能力——图标将同时保存给单位和行动。",
-    "ability_creature": "👤 生物技能。",
+    "ability_polymorph": "🔀 多态能力——图标将同时为单位和行动保存。",
+    "ability_creature": "👤 单位能力。",
     "ability_spell": "🪄 行动能力。",
-    "ability_legend": "👤 单位 · 🪄 行动 · 🔀 共享",
+    "ability_legend": "👤 单位 · 🪄 行动 · 🔀 共用",
     "icon_name_label": "图标名称",
     "icon_name_placeholder": "例：盾牌 v2",
     "style_label": "风格",
@@ -3707,6 +3772,8 @@
     "content_profanation": "亵渎(放逐自己的墓地,每张牌+1/+1)",
     "content_epargne": "储蓄（计数）",
     "content_foi": "信仰（计数）",
+    "content_contresort": "反制 X(取消对手接下来打出的X个行动)",
+    "content_exclusion": "排除 X(取消对手接下来打出的X个单位)",
     "content_conquete": "征服（计数）",
     "content_exploration": "探索（计数，满3抽卡）",
     "content_incineration": "焚化（回收墓地）",
@@ -3727,7 +3794,7 @@
     "content_divination": "占卜(查看顶部3张,保留1张)"
   },
   "game": {
-    "hero_power_grant": "赋予一个生物{kw}",
+    "hero_power_grant": "赋予一个单位{kw}",
     "hero_power_emblem": "纹章：{kw}",
     "hero_power_counter": "为{compteur}计数器增加{x}",
     "hero_power_machine": "为你的机器增加 +{x}/+{y}",
@@ -3759,9 +3826,9 @@
     "inactivity_opponent": "对手上个回合没有任何行动。如果他这个回合仍不行动，你将赢得对局。",
     "end_inactivity_win": "对手连续两个回合没有行动。",
     "end_inactivity_loss": "你连续两个回合没有行动。",
-    "no_creatures": "无生物",
+    "no_creatures": "没有单位",
     "drag_hint": "将卡牌拖至此处以出牌",
-    "drop_hint": "松开以召唤生物",
+    "drop_hint": "松开以打出该单位",
     "cancel_targeting": "取消选定目标",
     "action_cancel": "取消",
     "action_confirm": "确认",
@@ -3802,8 +3869,8 @@
     "cost_step_surtitre": "第{n}步 · 费用",
     "cost_step_discard": "{count, plural, one {选择一张要弃置的卡牌} other {选择 # 张要弃置的卡牌}}",
     "cost_step_topdeck": "{count, plural, one {选择一张放回牌库顶的卡牌} other {选择 # 张放回牌库顶的卡牌}}",
-    "cost_step_sacrifice": "{count, plural, one {选择一个要献祭的生物} other {选择 # 个要献祭的生物}}",
-    "cost_step_retreat": "{count, plural, one {选择一个要收回手牌的生物} other {选择 # 个要收回手牌的生物}}",
+    "cost_step_sacrifice": "{count, plural, one {选择一个要牺牲的单位} other {选择 # 个要牺牲的单位}}",
+    "cost_step_retreat": "{count, plural, one {选择一个收回手牌的单位} other {选择 # 个收回手牌的单位}}",
     "cost_step_recall_life": "+ {count} 生命值",
     "cost_step_recall_exile": "{count, plural, one {放逐牌库中的 # 张卡牌} other {放逐牌库中的 # 张卡牌}}",
     "target_step_default": "选择一个目标",
@@ -3886,7 +3953,7 @@
     "devoured_graveyard_self": "🦷 从你的墓地中被吞噬",
     "devoured_graveyard_opponent": "🦷 从对手的墓地中被吞噬",
     "spell_grant_all_allies": " · 对所有友方单位",
-    "spell_grant_target": " · 对被选中的友方生物",
+    "spell_grant_target": " · 赋予被指定的友方单位",
     "fire_breath_label": "烈焰吐息",
     "queue_eyebrow": "证明你的实力",
     "queue_subtitle": "寻找对手，一决高下",
@@ -3911,7 +3978,7 @@
     "presage_hit": "猜对了——它将进入您的手牌。",
     "presage_miss": "猜错了。正确的卡以绿色标出。",
     "apprentissage_title": "📖 修习",
-    "apprentissage_subtitle": "该单位应记住哪个行动？",
+    "apprentissage_subtitle": "该单位要记忆哪个行动？",
     "foi_title": "✨ 信仰",
     "foi_subtitle": "选择一张牌加入手牌。其费用将从你的信仰中扣除，其余保留。",
     "conquete_title": "🚩 征服",
@@ -3929,7 +3996,7 @@
     "eveil_blocked_board_plein": "您的场地已满。",
     "eveil_blocked_vie": "您的生命值不足以支付此费用。",
     "eveil_blocked_main": "手牌数量不足，无法支付额外费用。",
-    "eveil_blocked_plateau": "可献祭的生物数量不足。",
+    "eveil_blocked_plateau": "可牺牲的单位不足。",
     "eveil_blocked_deck": "您的牌库中可放逐的卡牌数量不足。",
     "eveil_blocked_sans_cible": "该行动没有有效目标。",
     "eveil_suspend": "置入觉醒（{count, plural, other {#点}}）",
@@ -3938,7 +4005,7 @@
     "eveil_max_hint": "最后一点就是进场本身：它单独支付，并同时选择目标。",
     "choix_ou_title": "⚖️ 二者择一",
     "synergie_title": "协同——选择一项能力",
-    "synergie_subtitle": "每当所选能力触发时,无论是在你方还是对手方,该生物都会获得加成。",
+    "synergie_subtitle": "每当所选能力被触发时，无论是在你方还是对手一方，该单位都会获得其加成。",
     "synergie_search": "搜索能力…",
     "synergie_in_play": "场上已有",
     "synergie_others": "其他能力",
@@ -3950,10 +4017,10 @@
     "mutation_button_title": "变异：转化这张卡牌（免费，仅一次）",
     "pacte_lie_title": "恶魔契约:该恶魔承受你一个单位所受的伤害。若它离开你的手牌,该单位将失去加成。",
     "mutation_discover": "变异 — 发现 {n}/2",
-    "mutation_discover_subtitle": "选择一个费用为 {x} 的普通生物",
+    "mutation_discover_subtitle": "选择一个费用为{x}的普通单位",
     "mutation_pick_ability": "变异 — 能力 {n}/2",
-    "mutation_pick_subtitle": "选择该生物传承的能力",
-    "mutation_empty": "该费用没有可用的生物。",
+    "mutation_pick_subtitle": "选择该单位要传承的能力",
+    "mutation_empty": "没有该费用的可用单位。",
     "mutation_cancel": "取消",
     "infestation_caption": "🪳 侵染",
     "infestation_eclosion_caption": "🪳 侵染 — 孵化",
@@ -3976,11 +4043,11 @@
     "stat_hero_start": "英雄初始状态",
     "stat_starting_hand": "起始手牌",
     "stat_mana_growth": "法力值（每回合增加）",
-    "stat_max_board": "场上最多随从数",
+    "stat_max_board": "场上单位上限",
     "turn_title": "回合流程",
     "turn_intro": "每回合开始时，按顺序执行：",
     "hand_title": "手牌与抽牌",
-    "creatures_title": "随从",
+    "creatures_title": "单位",
     "spells_title": "行动",
     "combat_title": "战斗",
     "combat_see_full_list": "完整技能列表见页面底部。",
@@ -4002,36 +4069,36 @@
     "lexicon_subtitle": "完整参考，与游戏实时同步。「X」与「Y」为各卡牌上的设定数值。",
     "lexicon_title": "全部技能",
     "search_placeholder": "搜索技能…",
-    "creature_abilities_group": "随从技能（{count}）",
+    "creature_abilities_group": "单位能力（{count}）",
     "spell_abilities_group": "行动能力（{count}）",
     "no_ability_match": "没有与「{query}」匹配的技能。",
-    "goal_text": "每位玩家扮演一位<hi>英雄</hi>,根据英雄不同,初始拥有<hi>{min} 至 {max} 点生命值</hi>(通常为 {usual}):强大的能力要以少量生命值为代价,较弱的能力则以少量额外生命值作补偿。将对手英雄的生命值降至<hi>{zero}</hi>即可获胜。为此,你需要召唤生物并打出行动。",
+    "goal_text": "每位玩家扮演一名<hi>英雄</hi>，根据英雄不同，初始拥有<hi>{min}至{max}点生命值</hi>（通常为{usual}）：强大的能力要以少量生命值为代价，较弱的能力则以多一些生命值作为补偿。当对方英雄的生命值降至<hi>{zero}</hi>时，你就赢得对局。为此，你需要召唤单位并打出行动。",
     "stat_hero_start_value": "{min}–{max} 点生命值",
     "stat_starting_hand_value": "{first} 或 {second} 张牌",
     "read_title": "如何阅读卡牌",
     "read_intro": "卡牌上的所有数字都有固定的位置,无论是在手牌中、战场上,还是在悬停(平板上为长按)时展开的详情气泡里——详情气泡会补充能力文本,但绝不会遮住盾徽。",
-    "read_demo_creature": "生物:费用 4,攻击 3,生命值 5",
+    "read_demo_creature": "单位：费用4，攻击3，生命5",
     "read_demo_action": "行动:仅有费用,底部为尖角",
     "read_demo_item": "物品:放置费用、装备费用、加成",
     "read_b_cost": "<hi>左上角的蓝色盾徽</hi>:法力费用。浅蓝色数字表示费用已降低。",
-    "read_b_stats": "<hi>右下方的盾徽</hi>:生物的攻击力(红色)和生命值(绿色)。绿色数字表示获得了加成,红色数字表示数值被削减。",
+    "read_b_stats": "<hi>右下角的盾牌</hi>：单位的攻击力（红色）和生命值（绿色）。绿色数字表示获得加成，红色数字表示数值被削减。",
     "read_b_tokens": "<hi>右上角的标记</hi>:额外费用和觉醒(下文有详细说明)。将鼠标悬停在标记上,即可查看其要求。",
     "read_b_bar": "<hi>底部栏</hi>:每个能力对应一个图标,颜色取决于其触发条件(参见“触发条件”)。",
-    "read_items": "<hi>物品</hi>是第三种卡牌类型。它们放置在战场上，但不占用单位位置（场上最多 <hi>{maxEnJeu} 件物品</hi>），并且保持惰性：既不能被攻击，也不计为单位。放置时支付其费用，然后支付其<hi>装备费用</hi>（法力下方的标牌），将其装备到一个友方生物身上，该生物便获得其“+X/+Y”加成和能力。一个生物最多可携带 <hi>{maxParUnite} 件物品</hi>，其加成会叠加。你可以随时重新装备，只需再次支付该费用；如果携带者死亡，物品仍留在场上，处于未装备状态。",
+    "read_items": "<hi>物品</hi>是第三种卡牌类型。它们放置在场地上，不占用单位位置（场上最多<hi>{maxEnJeu}件物品</hi>），并保持惰性：既不能被攻击，也不算作单位。放置时支付其费用，随后支付<hi>装备费用</hi>（法力下方的标签）将其装备到一个友方单位上，该单位便获得其“+X/+Y”加成和能力。一个单位最多携带<hi>{maxParUnite}件物品</hi>，其加成会叠加。你可以随时重新装备，但需再次支付该费用；若携带者死亡，物品仍留在场上，处于未装备状态。",
     "turn_b_mana": "你的<hi>最大法力增加 1 点</hi>（最高 {max} 点），然后你的法力完全恢复。",
     "turn_b_draw": "你<hi>抽 1 张牌</hi>。",
     "turn_b_discover_v1": "你<hi>抽 1 张牌</hi>——但<hi>每隔一个回合</hi>（你的第 2、4、6 回合……）例外：此时抽牌会被一次<hi>发现</hi>取代。你从 3 张费用各异的通用牌、2 张本阵营的牌和 1 张本联盟其他阵营的牌中选择 1 张。这张牌是为你新创建的：你的牌组不会减少。",
     "turn_b_discover_v2": "你<hi>抽 1 张牌</hi>——但<hi>每隔一个回合</hi>（你的第 2、4、6 回合……）例外：此时抽牌会被一次<hi>发现</hi>取代。你从 3 张费用各异的通用牌、1 张本阵营的牌、1 张本联盟其他阵营的牌，以及 1 张来自其他联盟、阵营倾向相同或中立的牌（费用高一档）中选择 1 张。这张牌是为你新创建的：你的牌组不会减少。",
-    "turn_b_wake": "你的生物会“苏醒”：它们本回合可以再次攻击。",
+    "turn_b_wake": "你的单位“苏醒”：本回合它们可以再次攻击。",
     "turn_b_play": "在法力允许的范围内打出尽可能多的牌，进行攻击，然后结束回合。",
-    "turn_first": "<hi>第一</hi>局从 {mana} 点法力开始：法力是关键资源，并且每回合都会增长。先手是一种优势——你比对手更早放置生物，也早一回合攻击——因此游戏通过两种方式进行补偿：<hi>后手</hi>玩家会获得一个<hi>法力火花</hi>（第一回合 +1 法力），而先手玩家起手<hi>少一张牌</hi>。",
+    "turn_first": "<hi>第一</hi>局以{mana}点法力开始：法力是关键资源，并且每回合增长。先手是一种优势——你比对方先放置单位，并早一回合攻击——因此游戏用两种方式进行补偿：<hi>后手</hi>玩家会获得一个<hi>法力火花</hi>（第一回合+1法力），而先手玩家起手<hi>少一张牌</hi>。",
     "turn_timer": "每个回合最长持续 <hi>{normal} 秒</hi>，而每位玩家的前 {tours} 个回合只有 <hi>{court} 秒</hi>。对战其他玩家时，如果任由计时器耗尽并<hi>连续 {inactifs} 个回合什么都不打出</hi>，你将输掉本局。",
     "hand_text": "你起手有 <hi>{second} 张牌</hi>——如果你是先手，则为 <hi>{first} 张</hi>——并且可以在<hi>换牌</hi>阶段（对局开始前）随意替换任意数量的牌。你的手牌最多可持有 <hi>{max} 张牌</hi>，超出后抽到的牌会被丢失。如果你的牌组已空而你必须抽牌，你将受到不断递增的<hi>疲劳</hi>伤害。",
-    "creatures_text": "一个生物拥有<hi>攻击力(ATK)</hi>和<hi>生命值(PV)</hi>。当你召唤它时,它会带着<hi>召唤失调</hi>登场:在被放置的那个回合,它无法攻击(拥有<hi>追猎</hi>能力的除外)。从下一回合起,它就可以攻击敌方生物或敌方英雄。战场上最多可容纳<hi>{max}个生物</hi>。",
-    "spells_text": "行动会产生即时效果,然后进入<hi>墓地</hi>。某些行动需要选择<hi>目标</hi>(一个生物、一名英雄等)。行动也可以<hi>赋予生物能力</hi>——赋予被指定的生物,或赋予你所有的友方单位(图标上标有“A”)。",
-    "spells_emblem": "某些卡牌,无论是行动还是生物,都会放置一个<hi>徽记</hi>:一种附着于<hi>玩家</hi>而非卡牌的持续效果。即使来源消失(生物死亡、行动结算完毕),它依然存在,并在每个选定的触发时机(进入战场、攻击、死亡、回合结束等)于受其影响的玩家一方再次生效,直到游戏结束或持续时间届满。",
-    "combat_intro": "当一个生物攻击另一个生物时,双方会<hi>同时</hi>对彼此造成等同于自身攻击力的伤害。如果它攻击的是敌方英雄,则对其造成等同于自身 ATK 的伤害。以下是一些重要规则:",
-    "combat_b_taunt": "<hi>嘲讽</hi>:你必须先攻击拥有嘲讽的敌方生物……但拥有<hi>飞行</hi>的生物除外。",
+    "creatures_text": "单位拥有<hi>攻击力（ATK）</hi>和<hi>生命值（PV）</hi>。召唤时，它会带有<hi>召唤失调</hi>：在被放置的那个回合不能攻击（拥有<hi>追猎</hi>能力的除外）。从下一回合起，它就可以攻击敌方单位或对方英雄。场上最多容纳<hi>{max}个单位</hi>。",
+    "spells_text": "行动会产生即时效果，然后进入<hi>墓地</hi>。有些行动需要<hi>目标</hi>（单位、英雄等）。行动还可以<hi>赋予单位能力</hi>——赋予被指定的单位，或赋予你所有的友方单位（图标上标有“A”）。",
+    "spells_emblem": "有些卡牌，无论是行动还是单位，会设置一个<hi>徽记</hi>：一种附着于<hi>玩家</hi>而非卡牌的永久效果。即使来源消失（单位死亡、行动结算完毕），它依然存在，并在每个选定的时机——进入战场、攻击、死亡、回合结束等——于其影响的玩家一方再次触发，直到对局结束或持续时间结束。",
+    "combat_intro": "当一个单位攻击另一个单位时，双方会<hi>同时</hi>互相造成各自的攻击伤害。若它攻击对方英雄，则对其造成等同于自身ATK的伤害。几条重要规则：",
+    "combat_b_taunt": "<hi>嘲讽</hi>：你必须先攻击拥有嘲讽的敌方单位……但拥有<hi>飞行</hi>的单位除外。",
     "combat_b_shield": "<hi>圣盾</hi>:抵挡受到的第一次伤害。",
     "combat_b_first": "<hi>先手</hi>:先于对手出手(对手只有在存活时才会反击)。",
     "combat_b_resist": "<hi>抗性 X</hi>会减少受到的伤害,<hi>护甲</hi>会使战斗伤害减半。",
@@ -4041,15 +4108,15 @@
     "trig_permanent_name": "白色——持续",
     "trig_permanent_when": "被动、光环或亡语:只要这张牌在场就一直生效。",
     "trig_entry_name": "黄色——进场 / 行动",
-    "trig_entry_when": "当生物进入战场时,或当行动结算时。",
+    "trig_entry_when": "当单位进入战场，或当行动结算时。",
     "trig_tap_name": "橙色——激活",
-    "trig_tap_when": "点击生物即可发动的能力,每回合一次(登场的那个回合不可使用,拥有追猎的除外)。生物发动激活能力后,本回合不能再攻击。",
+    "trig_tap_when": "点击该单位即可触发的能力，每回合一次（入场当回合不可用，追猎除外）。单位发动后，本回合不能再攻击。",
     "trig_attack_name": "品红色——攻击时",
-    "trig_attack_when": "每当该生物攻击时,在战斗伤害结算之前触发。",
+    "trig_attack_when": "每当该单位攻击时，在战斗伤害结算之前触发。",
     "trig_death_name": "暗红色——死亡时",
-    "trig_death_when": "当这个生物死亡时。",
+    "trig_death_when": "当该单位死亡时。",
     "trig_wound_name": "青柠绿——受伤",
-    "trig_wound_when": "当这个生物受伤但未死亡时(每次受伤都会触发)。",
+    "trig_wound_when": "当该单位受伤但未死亡时（每次受伤都会触发）。",
     "trig_low_hp_name": "紫色——生命值低于15",
     "trig_low_hp_when": "当你的英雄生命值降到15点以下时。",
     "trig_start_of_turn_name": "银色——回合开始",
@@ -4064,11 +4131,11 @@
     "trig_delay_when": "仅一次，在你之后第 X 个回合开始时触发（X 为 1 至 3）。",
     "trig_markers_intro": "除图标外，还有一些标记作为补充：",
     "mark_compose_name": "✦ 复合效果",
-    "mark_compose_text": "右上角的一点火花，颜色与触发条件相同。该效果由触发条件、内容和目标组合而成——例如“亡语：对所有敌方生物造成 2 点伤害”。其完整文本可在详情气泡中查看。",
+    "mark_compose_text": "右上角的一个火花，颜色与触发条件相同。效果由触发条件、内容和目标组合而成，例如“亡语：对所有敌方单位造成2点伤害”。其确切文本见详情气泡。",
     "mark_all_name": "“A”：所有单位",
     "mark_all_text": "左下角的“A”：该能力不会选择单一目标，而是作用于某一方（或双方）的所有单位。在行动牌上，它表示赋予你所有单位的能力。",
     "mark_self_name": "“S”：作用于自身",
-    "mark_self_text": "同一位置上的“S”表示：该能力作用于携带它的单位本身，而不像行动那样作用于其他单位——例如生物给自己施加的强化。",
+    "mark_self_text": "同一位置的一个“S”：该能力作用于携带它的单位本身，而不是像行动那样作用于其他单位，例如单位给自己施加的强化。",
     "mark_self_label": "作用于自身",
     "mark_or_name": "“/”：二选一",
     "mark_or_text": "由斜线分隔的两个复合效果构成一个选择：结算时，你只能执行其中一个，由你指定。",
@@ -4080,12 +4147,12 @@
     "mark_value_text": "图标旁边的数字是这张卡牌上该能力的 X(或 X/Y)值。“?”表示该数值为随机抽取。",
     "trig_choice": "当某个效果要求你做出<hi>选择</hi>(选择一个目标,或从多张卡牌中选择一张)时,始终由其<hi>拥有者</hi>来选择,即使是在对手的回合中。你有 <hi>{s} 秒</hi>的时间,在此期间回合计时器会暂停;若未作出回应,游戏将随机决定。“攻击时”触发的选择会在战斗<hi>之前</hi>结算。",
     "hero_hp": "每位英雄都有各自的<hi>初始生命值</hi>({min} 至 {max}),这同时也是其<hi>上限</hi>:任何治疗都无法使其超过该值。“生命值低于 15”这一阈值对所有英雄都相同。",
-    "hero_power": "你的英雄拥有一项<hi>能力</hi>,支付相应的法力费用后,<hi>每回合可使用一次</hi>。根据英雄的不同,它可以赋予某个生物一项能力、触发一个行动效果,或设置一个持续存在的<hi>徽记</hi>(例如强化你所有的单位)。",
+    "hero_power": "你的英雄拥有一项<hi>技能</hi>，支付法力费用后可<hi>每回合使用一次</hi>。视英雄而定，它可以赋予单位某项能力、触发行动效果，或布置持续存在的<hi>徽记</hi>（例如强化你的所有单位）。",
     "hero_orbit": "英雄的头像周围环绕着英雄的<hi>轨道</hi>:其徽记(菱形)和计数器(圆形徽章),下文会有介绍。每个元素在鼠标悬停时都会显示说明;对方英雄的轨道同样可见,呈镜像排列。",
     "costs_intro": "某些强力卡牌除了<hi>法力</hi>之外,还需要你在打出时付出一种资源。这些费用会叠加在法力费用之上,同一张卡牌上的多种费用也会累积,而且<hi>永远无法减免</hi>:法力引导、互助和专注都对它们无效。",
     "costs_b_life": "<hi>生命值</hi>:你的英雄以自己的生命作为代价。若会因此死亡,则无法支付。",
     "costs_b_discard": "<hi>弃牌</hi>:你将手牌中由你指定的 N 张其他卡牌丢入墓地。",
-    "costs_b_sacrifice": "<hi>献祭</hi>:你摧毁 N 个由你选择的友方生物,它们的亡语会被触发。",
+    "costs_b_sacrifice": "<hi>献祭</hi>：你摧毁N个自己选择的友方单位——它们的亡语会被触发。",
     "costs_b_exile": "<hi>放逐</hi>:从<hi>牌库顶</hi>移除 N 张卡牌,永久消失。这是以你的未来所付出的代价。",
     "costs_b_retreat": "<hi>回置</hi>:将手牌中的 N 张牌按你选择的顺序放回<hi>牌组顶部</hi>——最后放回的那张会最先被重新抽到。这是节奏上的代价,而非卡牌上的损失:你还会再见到它们。",
     "costs_demo_vie": "生命:2 点生命值",
@@ -4112,16 +4179,16 @@
     "emblem_demo_triggered": "触发型，已叠加2次",
     "emblem_demo_curse": "敌方诅咒",
     "emblems_text": "<hi>徽记</hi>呈菱形，颜色依其性质而定：<hi>石板灰</hi>代表永久效果，<hi>棕色</hi>代表限时效果——金色圆点标示剩余回合数，最后一个会变为橙色——，<hi>蓝色</hi>代表会对某个事件（回合结束、攻击、死亡……）作出反应的徽记。<hi>红色边框</hi>表示由对手施加的诅咒，“×N”则表示该徽记被叠加了多次。",
-    "zones_title": "切换区域：生物会保留什么",
-    "zones_intro": "离开战场的生物——无论是被送回手牌、送入墓地，还是被放回牌库——仍然是<hi>同一张牌</hi>：它不会被重置如新。若它再次进入战场，便会带着自己的过往归来。",
-    "zones_b_keeps": "<hi>它会保留</hi>永久的攻击力与生命值增益和减益（强化、训练、削弱、忠义所得、食腐、财富、群狼本能、吞噬……），以及<hi>被赋予的能力</hi>。死亡的生物会在墓地中继续保留这些内容。",
+    "zones_title": "切换区域：单位会保留什么",
+    "zones_intro": "单位离开战场——无论是被送回手牌、送入墓地还是放回牌库——仍然是<hi>同一张卡</hi>：它不会被重置。如果它重新回到战场，会带着自己的经历归来。",
+    "zones_b_keeps": "<hi>它会保留</hi>永久的攻击力和生命值增益与减益（强化、训练、削弱、忠义、食腐、财富、群狼本能、吞噬的收益等）以及<hi>被赋予的能力</hi>。死亡的单位在墓地中也会保留这些。",
     "zones_b_loses": "<hi>它会失去</hi>依赖战场的一切：光环加成（号令、混血、先祖之力、纯净、牺牲阈值）会在它回归时重新计算；其物品提供的加成会随物品脱离而消失，物品则留在场上；它的伤势与状态（毒素、麻痹、所受的中和）；以及通过修习记忆的行动。",
     "zones_b_healed": "<hi>它会满血归来</hi>，生命值恢复至上限（含增益）——但经由复活返回时除外，那只会让它恢复至1点生命值。",
     "zones_b_rearmed": "<hi>圣盾、闪避、潜影和复活会重新可用</hi>,并且它会再次受到召唤失调的影响(追猎除外)。",
     "zones_b_entry": "重新打出后,它的<hi>“进场时”</hi>效果会再次触发:所获增益会叠加在保留的加成之上。",
-    "zones_b_stolen": "被<hi>偷取</hi>的生物离开战场后,会回到其原始所有者手中。",
-    "zones_b_hand": "<hi>在手牌中,任何能力都不会生效</hi>,连保护效果也不例外。手牌中受伤的生物会保留伤势;生命值降至 0 时,它会进入墓地,且不会触发死亡效果。",
-    "zones_silence": "只有<hi>沉默</hi>能清除生物获得的增益,使其恢复为印刷数值——但不会影响光环,也不会影响它所装备的物品。",
+    "zones_b_stolen": "被<hi>偷取</hi>的单位离开战场后，会回到其原本的拥有者手中。",
+    "zones_b_hand": "<hi>在手牌中，任何能力都不生效</hi>，连保护也不例外。手牌中受伤的单位会保留伤势；生命值降至0时，会进入墓地，且不会触发亡语效果。",
+    "zones_silence": "只有<hi>沉默</hi>能清除单位获得的增益，使其恢复为印刷数值——但不影响光环和它所装备的物品。",
     "singulier_text": "部分能力带有<hi>独一</hi>条件,其图标为双色(一侧为<teal>青绿色</teal>,另一侧为触发器的颜色)。只有当您的<hi>初始牌组</hi>中<hi>没有任何重复卡牌</hi>时,这些能力才会触发。该状态在对决开始时确定,此后不再改变:对局中夺取、生成或复制的卡牌都不会影响它,而对局中获得的卡牌沿用的是您的状态,而不是其原持有者的状态。没有任何构筑规则强制要求这一点——这是对放弃重复卡牌者的奖励。牌组构筑器会告知您的牌组是否为独一牌组,而对手只有在看到您打出第一个独一能力时,才会得知您的牌组状态。",
     "deck_intro": "一副牌组恰好包含<hi>{n} 张卡牌</hi>,并遵循以下规则:",
     "deck_b_alliance": "每副牌组只能有<hi>一个</hi>主<hi>联盟</hi>。",
@@ -4143,9 +4210,9 @@
     "tcg_loop_choice": "任何选择都由效果的<hi>拥有者</hi>作出，即使不在其回合内：选择窗口为 <hi>{s} 秒</hi>，计时暂停，超时则随机决定。“攻击时”的选择会在战斗前结算。",
     "tcg_loop_timer": "计时：每回合 <hi>{normal} 秒</hi>，每名玩家的前 {tours} 个回合为 <hi>{court} 秒</hi>。连续 <hi>{inactifs} 个回合</hi>计时结束且未进行任何操作即判负。",
     "tcg_loop_win": "胜利条件：对方英雄生命值降至 <hi>0</hi>。牌组耗尽后将承受递增的<hi>疲劳</hi>伤害。",
-    "tcg_loop_caps": "战场上限为 <hi>{board} 个生物</hi>和 <hi>{items} 件物品</hi>，手牌上限为 <hi>{hand}</hi> 张。",
+    "tcg_loop_caps": "战场上限为<hi>{board}个单位</hi>和<hi>{items}个物品</hi>，手牌上限为<hi>{hand}</hi>。",
     "tcg_loop_spark": "后手玩家会获得一枚<hi>法力火花</hi>（第 1 回合 +1 法力）。",
-    "tcg_loop_sickness": "默认带有<hi>召唤失调</hi>；<hi>追猎</hi>可解除失调，<hi>突袭</hi>则允许处于“失调”状态的单位发动攻击（仅限生物，不能攻击英雄）。",
+    "tcg_loop_sickness": "默认有<hi>召唤失调</hi>；<hi>追猎</hi>可取消它，<hi>突袭</hi>则允许处于“失调”状态的单位攻击（仅限单位，英雄不可）。",
     "tcg_deck_mono": "<hi>单一联盟</hi>、<hi>单一阵营</hi>、<hi>≤ 4 名雇佣兵</hi>。",
     "tcg_deck_slots": "稀有度栏位:<hi>2 / 4 / 6 / 8 / 30</hi>(唯一 / 史诗 / 稀有 / 非凡 / 普通)。",
     "tcg_deck_copies": "张数:非普通卡每张最多 <hi>×1</hi>,普通卡每张最多 <hi>×3</hi>。",
@@ -4164,8 +4231,8 @@
     "tcg_hs_counters": "计数器（点击 = 从 3 张中发现 1 张）：<hi>储蓄</hi>（≤ {epargne}，使用后清空，可选费用 ≤ 计数器的牌库卡牌）、<hi>信仰</hi>（≤ {foi}，取自自己牌组的卡牌，仅扣除所选卡牌的费用）、<hi>征服</hi>（阶段 {conquete}，在本局中夺取对手牌组的一张牌）、<hi>发明</hi>（0/1 的机器，逐个部件升级，每次发明消耗 1 点法力，最多 {inventions} 次，点击 = 加入手牌）。",
     "tcg_hs_singulier": "<hi>独一无二</hi>：能力的触发条件，仅当起始牌组没有任何重复卡牌时生效（开局时确定）。<hi>徽记</hi>：施加在玩家身上的永久效果，来源消失后依然存在。",
     "tcg_hs_discounts": "费用减免：<hi>法力引导</hi>（行动，视场上情况而定）、<hi>互助</hi>（视同种族盟友数量而定）。",
-    "tcg_hs_grant": "一张行动可以<hi>赋予生物能力</hi>：赋予目标，或赋予你所有的单位（标记“A”）。",
-    "tcg_hs_items": "<hi>物品</hi>：第 3 种卡牌类型，不在牌组内。它们不占用生物位置（场上最多 {maxEnJeu} 个），处于惰性状态；需支付放置费用 + 可重复支付的<hi>装备费用</hi>，每个友方生物最多装备 {maxParUnite} 件，持有者死亡后仍留在场上。",
+    "tcg_hs_grant": "一张行动可以<hi>赋予单位能力</hi>：给目标，或给你的所有单位（标记“A”）。",
+    "tcg_hs_items": "<hi>物品</hi>：第3种卡牌类型，不计入牌库。不占用单位位置（场上最多{maxEnJeu}个），本身无效果；需支付出牌费用 + 可重复支付的<hi>装备费用</hi>，每个友方单位最多装备{maxParUnite}个，携带者死亡后仍留在场上。",
     "tcg_hs_colors": "图标颜色 = 触发条件：白色为持续，<centry>黄色</centry>为进场/行动，<ctap>橙色</ctap>为启动，<cattack>品红</cattack>为攻击，<cdeath>红色</cdeath>为死亡，<cwound>柠檬色</cwound>为受伤，<clowhp>紫色</clowhp>为生命值低于 15，<cstart>银色</cstart>为回合开始，<cend>绿色</cend>为回合结束，<creturn>蓝色</creturn>为回到手牌，<cdraw>青色</cdraw>为抽牌，<cdelay>琥珀色</cdelay>为延迟 X。标记：<hi>✦</hi> 复合效果，<hi>A</hi> 所有单位，<hi>S</hi> 作用于自身，<hi>/</hi> 二选一，双色为独一无二，划线表示被中和。",
     "al_title": "选择阵营",
     "al_text1": "每张卡牌都隶属于一个<hi>联盟</hi>,而联盟又细分为若干<hi>阵营</hi>。联盟决定世界观和<hi>倾向</hi>——善良、中立或邪恶;阵营则决定游戏风格。",
@@ -4248,7 +4315,7 @@
     "cancel": "取消",
     "choose_alliance_first_tab": "请先在“1 · 准备”页签中选择一个联盟。",
     "search_placeholder": "搜索...",
-    "creatures": "生物",
+    "creatures": "单位",
     "spells": "行动",
     "items": "物品",
     "all_capabilities": "能力",
@@ -4431,10 +4498,10 @@
     "cost_exile": "放逐",
     "cost_topdeck": "置顶",
     "cost_retreat": "撤退",
-    "cost_retreat_desc": "这些卡牌除法力费用外,还需要将战场上的生物收回你的手牌。",
+    "cost_retreat_desc": "这些卡牌除法力费用外，还需要将战场上的单位收回手牌。",
     "cost_life_desc": "这些卡牌除了法力值费用外，还需要消耗英雄的生命值。",
     "cost_discard_desc": "这些卡牌除了法力值费用外，还需要弃置手牌。",
-    "cost_sacrifice_desc": "这些卡牌除了法力值费用外，还需要献祭你控制的生物。",
+    "cost_sacrifice_desc": "这些卡牌除法力费用外，还需要献祭你所控制的单位。",
     "cost_exile_desc": "这些卡牌除了法力值费用外，还会放逐你牌库顶的卡牌。",
     "cost_topdeck_desc": "这些卡牌除了法力值费用外，还需要将手牌放回牌库顶。",
     "commons_count": "{count, plural, one {# 张普通卡} other {# 张普通卡}} · {factions, plural, one {# 个阵营} other {# 个阵营}}"

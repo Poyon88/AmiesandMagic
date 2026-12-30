@@ -190,7 +190,7 @@ describe("description en portée « toutes »", () => {
     expect(getSpellKeywordDesc({ id: "impact", amount: 2, targetScope: "all_enemies" }))
       .toBe("Inflige 2 dégâts à toutes les unités ennemies.");
     // Sans portée : description ordinaire.
-    expect(getSpellKeywordDesc({ id: "entrave", amount: 3 })).toContain("une créature ennemie ciblée");
+    expect(getSpellKeywordDesc({ id: "entrave", amount: 3 })).toContain("une unité ennemie ciblée");
   });
 
   it("créature : variante « toutes », et rien pour une portée refusée", async () => {

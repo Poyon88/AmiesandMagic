@@ -70,7 +70,7 @@ export const MARKERS_FR: Record<string, string> = {
   "position_droite": "la plus à droite",
   "position_centre": "au centre",
   // Phrase nominale entière — « Ajoute en main {race} ».
-  "race": "la créature de la race choisie",
+  "race": "l'unité de la race choisie",
   // Qualificatif POST-NOMINAL — « par allié {race_bare} ». Le repli doit se
   // placer au même endroit que la valeur concrète, d'où « de même race » et
   // non « allié de même race » (qui doublerait le nom).
@@ -94,9 +94,9 @@ export const MARKERS_FR: Record<string, string> = {
   // Invocations multiples : phrase spécifique, à l'image de Convocations
   // multiples (« Crée 2 tokens Loups 2/2 et un token Ours 3/3 »). Le repli
   // générique ne sert qu'à la carte en cours de création, avant toute saisie.
-  "invocations": "plusieurs créatures aléatoires de votre collection",
-  "invocations_first_one": "une créature aléatoire de coût {cost}",
-  "invocations_first_many": "{count} créatures aléatoires de coût {cost}",
+  "invocations": "plusieurs unités aléatoires de votre collection",
+  "invocations_first_one": "une unité aléatoire de coût {cost}",
+  "invocations_first_many": "{count} unités aléatoires de coût {cost}",
   "invocations_more_one": "une de coût {cost}",
   "invocations_more_many": "{count} de coût {cost}",
   "invocations_join": " et ",

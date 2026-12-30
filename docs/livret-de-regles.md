@@ -257,13 +257,13 @@ Nom de la capacité, type de carte qui peut la porter, effet. X et Y sont les va
 - **Ancré** (unité) — Ne peut pas être déplacé ou exilé.
 - **Résistance X** (unité) — Réduit les dégâts reçus de X (minimum 1 dégât).
 - **Provocation** (unité) — Les ennemis doivent attaquer cette unité en priorité.
-- **Raid** (unité) — Peut attaquer une créature ennemie dès son invocation (mais pas le héros).
+- **Raid** (unité) — Peut attaquer une unité ennemie dès son invocation (mais pas le héros).
 - **Traque** (unité) — Peut attaquer et utiliser son pouvoir activable dès son invocation.
 - **Première Frappe** (unité) — Lorsque cette unité attaque, inflige ses dégâts en premier ; l'unité adverse ne riposte que si elle survit.
 - **Bouclier** (unité) — Absorbe une première attaque sans dégâts.
 - **Vol** (unité) — Ignore les provocations adverses.
-- **Touché mortel** (unité et action) — Toute créature blessée par cette unité meurt, quels que soient ses PV.
-  - sur une action : Toute créature blessée par cette action meurt, quels que soient ses PV.
+- **Touché mortel** (unité et action) — Toute unité blessée par cette unité meurt, quels que soient ses PV.
+  - sur une action : Toute unité blessée par cette action meurt, quels que soient ses PV.
 - **Précision** (unité et action) — Ignore la Résistance, l'Armure, le Bouclier et le plafond d'Éthérée.
   - sur une action : Les dégâts de cette action ignorent la Résistance, l'Armure et le Bouclier.
 - **Drain de vie** (unité) — Soigne votre héros des dégâts infligés.
@@ -293,7 +293,7 @@ Nom de la capacité, type de carte qui peut la porter, effet. X et Y sont les va
 - **Entraide (Race)** (unité) — Coûte 1 mana de moins par allié {race_bare} en jeu (cumulable, min. 0).
 - **Contresort X** (unité et action) — Annule les X prochaines actions adverses.
 - **Transformation** (unité) — Se transforme en la carte désignée. Retrouve sa forme d'origine si elle quitte le plateau.
-- **Maître d'arme** (unité) — S'équipe gratuitement de 2 de vos objets en jeu, les plus chers d'abord, même portés par vos autres créatures.
+- **Maître d'arme** (unité) — S'équipe gratuitement de 2 de vos objets en jeu, les plus chers d'abord, même portés par vos autres unités.
 - **Exclusion X** (unité et action) — Annule les X prochaines invocations d'unités adverses.
 - **Convocation X** (unité) — Crée {token}.
 - **Convocation** (unité et action) — Crée {token}.
@@ -301,7 +301,7 @@ Nom de la capacité, type de carte qui peut la porter, effet. X et Y sont les va
 - **Malédiction X** (unité et action) — Ciblez une unité ennemie de coût ≤ X, elle est exilée à la fin du prochain tour adverse.
   - sur une action : Maudit l'unité ennemie ciblée de coût ≤ X : elle est exilée à la fin du prochain tour adverse
 - **Nécrophagie** (unité) — Gagne +1 ATK et +1 PV chaque fois qu'une unité (alliée ou ennemie) meurt.
-- **Force des ancêtres +X/+Y** (unité) — Tant que votre cimetière compte 7 créatures ou plus, gagne +X ATK et +Y PV.
+- **Force des ancêtres +X/+Y** (unité) — Tant que votre cimetière compte 7 unités ou plus, gagne +X ATK et +Y PV.
 - **Pureté +X/+Y** (unité) — Tant que votre cimetière est vide, gagne +X ATK et +Y PV.
 - **Positionnement +X/+Y** (unité) — Tant que cette unité est {position} de votre plateau, gagne +X ATK et +Y PV.
 - **Seuil Sacrificiel +X/+Y** (unité) — Tant que votre deck compte 25 cartes ou moins, gagne +X ATK et +Y PV.
@@ -312,7 +312,7 @@ Nom de la capacité, type de carte qui peut la porter, effet. X et Y sont les va
 - **Paralysie** (unité) — Les unités qu'elle blesse ne peuvent ni attaquer ni activer de capacité jusqu'à la fin de leur prochain tour.
 - **Permutation** (unité) — Échange les PV actuels de deux unités ciblées (une alliée et une ennemie).
 - **Persécution X** (unité) — Chaque fois que cette unité attaque, inflige X dégâts au héros adverse.
-- **Piétinement** (unité et action) — En attaque, les dégâts excédant les PV de la créature ciblée vont au héros adverse.
+- **Piétinement** (unité et action) — En attaque, les dégâts excédant les PV de l'unité ciblée vont au héros adverse.
   - sur une action : Les dégâts de cette action excédant les PV d'une unité ennemie vont au héros adverse.
 - **Ombre du passé** (unité) — +1/+1 par unité {race_bare} dans votre cimetière.
 - **Savant** (unité et action) — Gagne +1 ATK et +1 PV par action dans votre cimetière.
@@ -334,8 +334,8 @@ Nom de la capacité, type de carte qui peut la porter, effet. X et Y sont les va
 - **Carnage X** (unité) — Inflige X dégâts à toutes les unités en jeu (alliées et ennemies).
 - **Mimique** (unité) — Copie toutes les capacités d'une unité ciblée et les attribue à cette unité de manière permanente.
 - **Métamorphose** (unité) — Cette unité devient une copie exacte (ATK / PV / capacités) d'une unité ciblée.
-- **Dédoublement** (unité) — Crée en jeu une copie exacte de cette créature.
-- **Tactique X** (unité) — Donne à une unité alliée ciblée X capacités tirées au hasard parmi celles des créatures de même coût.
+- **Dédoublement** (unité) — Crée en jeu une copie exacte de cette unité.
+- **Tactique X** (unité) — Donne à une unité alliée ciblée X capacités tirées au hasard parmi celles des unités de même coût.
 - **Héritage du cimetière** (unité) — Attribue à cette unité les capacités d'une unité ciblée dans votre cimetière.
 - **Pacte de sang** (unité) — À sa mort, invoque deux tokens 1/1 de sa race.
 - **Sacrifice démoniaque X** (unité) — À sa mort, répartit X réductions de -1 mana entre les Démons de votre main (min. 1).
@@ -360,7 +360,7 @@ Nom de la capacité, type de carte qui peut la porter, effet. X et Y sont les va
 - **Rappel X** (unité et action) — Remettez une carte ciblée de coût ≤ X de votre cimetière dans votre main.
   - sur une action : Renvoie une carte de coût ≤ X de votre cimetière dans votre main
 - **Exhumation X** (unité et action) — Ressuscite une unité de votre cimetière dont le coût en mana est égal ou inférieur à X.
-  - sur une action : Ressuscite une créature (coût ≤ X) de votre cimetière sur le terrain
+  - sur une action : Ressuscite une unité (coût ≤ X) de votre cimetière sur le terrain
 - **Sélection X** (unité et action) — Révèle 3 communes {alignment} de coût X ; ajoutez-en une en main.
   - sur une action : Révèle 3 communes {alignment} de coût X ; ajoutez-en une en main
 - **Forge X** (unité et action) — Mélange dans votre deck un objet neutre{forge_align}{forge_cout}, au hasard.
@@ -376,38 +376,38 @@ Nom de la capacité, type de carte qui peut la porter, effet. X et Y sont les va
 - **Relancer X** (unité et action) — Rejoue les X dernières actions jouées avec des cibles aléatoires.
   - sur une action : Rejoue les X dernières actions jouées avec des cibles aléatoires
 - **Déchainement X/Y** (unité et action) — Joue X actions aléatoires de coût Y de votre collection ({alignment}), avec des cibles aléatoires.
-- **Invocation X** (unité et action) — Invoque une créature aléatoire de coût X de votre collection ({alignment}, format en cours).
+- **Invocation X** (unité et action) — Invoque une unité aléatoire de coût X de votre collection ({alignment}, format en cours).
 - **Impact X** (unité et action) — Inflige X dégâts à une cible ennemie (unité ou héros).
 - **Déferlement X** (unité et action) — Inflige X dégâts à toutes les unités ennemies.
 - **Boomerang** (action) — Après sa résolution, cette action est mélangée dans votre deck au lieu d'aller au cimetière.
 - **Siphon X** (action) — Inflige X dégâts à une cible et soigne votre héros du même montant
-- **Entrave X** (action) — Paralyse une créature ennemie ciblée pendant X tour(s)
+- **Entrave X** (action) — Paralyse une unité ennemie ciblée pendant X tour(s)
 - **Exécution X** (unité et action) — Détruit une unité ennemie ciblée de coût ≤ X.
 - **Silence** (unité et action) — Retire tous les mots-clés d'une autre unité ciblée et ramène ses stats à leur valeur d'origine.
 - **Renforcement +X/+Y** (unité et action) — Donne +X ATK et +Y PV de façon permanente à une autre unité alliée ciblée.
-  - sur une action : +X/+Y à une créature alliée ciblée.
+  - sur une action : +X/+Y à une unité alliée ciblée.
 - **Discipline +X/+Y** (unité et action) — Si tous les coûts de votre plateau ont la parité du sien, donne +X/+Y permanent à une autre unité alliée ciblée.
-  - sur une action : Si toutes vos créatures en jeu ont un coût de même parité que celui de cette action, +X/+Y à une créature alliée ciblée.
+  - sur une action : Si toutes vos unités en jeu ont un coût de même parité que celui de cette action, +X/+Y à une unité alliée ciblée.
 - **Serment du sang X** (unité) — Chaque fois que vous blessez votre propre héros, gagne +X/+X de façon permanente.
 - **Lien du sang X** (unité) — Gagne +X/+X et vous perdez X PV, si vos PV le permettent.
 - **Pacte du Démon X** (unité) — Si vous avez un Démon en main : +X/+X tant qu'il y reste. Il perd autant de PV que cette unité subit de dégâts.
 - **Usurpation +X/+Y** (unité et action) — Donne +X/+Y permanent à une autre unité alliée ciblée par carte adverse que vous avez jouée.
-  - sur une action : +X/+Y à une créature alliée ciblée par carte adverse que vous avez jouée.
+  - sur une action : +X/+Y à une unité alliée ciblée par carte adverse que vous avez jouée.
 - **Esprit de corps** (unité) — Gagne +1 ATK ou +1 PV au hasard par Esprit de corps que vous avez déjà déclenché.
-- **Mutation X** (unité) — En main : découvrez 2 créatures communes de coût X. Prend leurs meilleures ATK et PV et 1 capacité de chacune.
+- **Mutation X** (unité) — En main : découvrez 2 unités communes de coût X. Prend leurs meilleures ATK et PV et 1 capacité de chacune.
 - **Infestation X** (unité) — Mélange X copies de cette unité dans votre deck. Piochée, une copie est invoquée et vous piochez une autre carte.
-- **Affaiblissement -X/-Y** (unité et action) — Donne -X ATK et -Y PV à une créature ennemie ciblée.
+- **Affaiblissement -X/-Y** (unité et action) — Donne -X ATK et -Y PV à une unité ennemie ciblée.
 - **Guérison X** (unité et action) — Restaure X PV à une autre unité alliée ciblée ou à votre héros.
 - **Seconde vie X** (unité et action) — Peut être jouée depuis votre cimetière pour X mana. Elle perd alors Seconde vie.
 - **Incinération X** (unité et action) — Remet X cartes au hasard du cimetière ciblé sous le deck de son propriétaire.
   - sur une action : Remet X cartes au hasard du cimetière ciblé sous le deck de son propriétaire
 - **Enterrement X** (unité et action) — Place les X premières cartes du deck du joueur ciblé dans son cimetière (fatigue par carte manquante).
   - sur une action : Place les X premières cartes du deck du joueur ciblé dans son cimetière
-- **Dévoration X** (unité) — Détruit une unité ciblée de coût ≤ X ; cette créature gagne définitivement son ATK et ses PV.
+- **Dévoration X** (unité) — Détruit une unité ciblée de coût ≤ X ; cette unité gagne définitivement son ATK et ses PV.
 - **Creuser X** (unité et action) — Regardez les X cartes du dessous de votre deck ; placez-en une sur le dessus.
   - sur une action : Regardez les X cartes du dessous de votre deck ; placez-en une sur le dessus
 - **Présage** (unité et action) — Révèle 3 cartes du dessus dans le désordre ; désignez celle du sommet pour la prendre en main, puis mélangez le deck.
-- **Apprentissage X** (unité) — Retire une action de coût ≤ X de votre main et la mémorise : la créature peut la jouer sans payer de mana.
+- **Apprentissage X** (unité) — Retire une action de coût ≤ X de votre main et la mémorise : l'unité peut la jouer sans payer de mana.
 - **Retour différé X** (unité et action) — Place l'unité ciblée de coût ≤ X sous le deck de son propriétaire.
   - sur une action : Place l'unité ou l'objet ciblé de coût ≤ X sous le deck de son propriétaire
 - **Épargne X** (unité et action) — Ajoute X à votre compteur d'Épargne (maximum 8).
@@ -424,15 +424,15 @@ Nom de la capacité, type de carte qui peut la porter, effet. X et Y sont les va
   - sur une action : Piochez X cartes
 - **Remontée X** (unité et action) — Renvoie X unité(s) ciblée(s) dans la main de leur propriétaire d'origine.
   - sur une action : Renvoie X unité(s) ou objet(s) ciblé(s) dans la main de leur propriétaire d'origine.
-- **Entrainement X** (unité et action) — +X/+X à vos créatures {alliance_de} en main.
-- **Fortifier +X/+Y** (unité et action) — La première créature de votre deck en partant du dessus gagne +X ATK et +Y PV de façon permanente.
+- **Entrainement X** (unité et action) — +X/+X à vos unités {alliance_de} en main.
+- **Fortifier +X/+Y** (unité et action) — La première unité de votre deck en partant du dessus gagne +X ATK et +Y PV de façon permanente.
 - **Préincanter X** (unité et action) — La première action de votre deck en partant du dessus coûte X mana de moins (minimum 1), de façon permanente.
 - **Concentration X** (unité et action) — Chaque action en main devient une action au hasard de coût +X, réduite de X (toutes alliances).
 - **Invocations multiples** (unité et action) — Invoque {invocations}.
 - **Convocations multiples** (unité et action) — Crée {tokens}.
 - **Canon X** (unité et action) — Inflige X dégâts à une unité ennemie au hasard.
 - **Tempête X** (unité et action) — Inflige X dégâts répartis aléatoirement entre les unités ennemies.
-- **Cataclysme X** (unité et action) — Inflige X dégâts à toutes les créatures (alliées ET ennemies).
+- **Cataclysme X** (unité et action) — Inflige X dégâts à toutes les unités (alliées ET ennemies).
 - **Espionnage** (unité et action) — Révèle la main adverse ; ces cartes restent visibles tant qu'elles sont en main.
 - **Afflux X** (unité et action) — Gagnez X mana ce tour.
 - **Neutralisation** (unité) — Tant qu'elle est en jeu, l'unité ennemie ciblée est paralysée et ses capacités sont sans effet.
@@ -503,8 +503,8 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Compte comme « carte jouée » toute carte que vous jouez vous-même, y compris une carte jouée depuis le cimetière par Seconde vie.
 - Ne comptent pas : une carte refusée (terrain plein), un jeton ou une unité mise en jeu par un effet, une action rejouée par Relancer X.
 - Une action rejouée par un effet ne profite pas du bonus de Lune ou de Soleil de la carte qui la rejoue.
-- Sur une unité, le bonus est fixé au moment où elle entre en jeu et dure tant qu'elle reste sur le terrain, même aux tours suivants.
-- Si l'unité revient en main et est rejouée, le bonus est réévalué : rejouée quand la condition n'est plus remplie, elle retrouve ses valeurs d'origine ; rejouée quand elle l'est, elle ne cumule pas deux fois le bonus.
+- Sur une unité, le bonus est fixé au moment où elle entre en jeu et reste acquis définitivement : elle le garde aux tours suivants, et aussi en revenant en main.
+- Si l'unité revient en main et est rejouée quand la condition est remplie, le bonus s'ajoute de nouveau : une unité Tempête 1 avec Lune 2 passe à Tempête 3 à la première pose, 5 à la deuxième, 7 à la troisième. Rejouée quand la condition n'est pas remplie, elle garde ce qu'elle a déjà gagné, sans rien de plus.
 - Lune, Soleil et Chant ne s'augmentent jamais entre eux : le X de l'un n'est pas majoré par un autre.
 - Une carte qui porte à la fois Soleil X et Lune X reçoit l'un OU l'autre selon le moment où elle est jouée, jamais les deux.
 - Les bonus de Lune ou de Soleil et celui de Chant s'additionnent sur une même action.
@@ -575,6 +575,7 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Sur une action, Précision fait ignorer la Résistance de l'unité touchée par Canon X.
 - Une unité qui déclenche Canon X à sa mort tire quand même.
 - Canon X porté par un objet est transmis à l'unité équipée : c'est elle qui tire (par exemple à l'attaque).
+- Un effet d'une carte qui inflige des dégâts d'un bloc à une ou plusieurs unités tirées au hasard porte le nom et l'icône de Canon, même s'il peut toucher les unités des deux camps : sa phrase dit qui peut être touché.
 
 **Faveur X**
 - Faveur X ajoute à votre main une carte commune de coût EXACTEMENT X, tirée au hasard ; s'il n'existe aucune carte de ce coût, rien ne se passe (aucun repli sur un autre coût).
@@ -689,6 +690,7 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Une action Contresort X donne X contres à son lanceur, sans unité pour les porter ; plusieurs actions Contresort se cumulent.
 - Les contres obtenus par une action sont consommés AVANT la garde d'une unité avec Contresort.
 - Une action Contresort peut elle-même être annulée par un Contresort adverse : elle ne donne alors aucun contre.
+- Quand Contresort fait partie d'un effet déclenché d'une carte (par exemple à l'entrée en jeu d'une unité, ou comme branche d'un choix), les contres vont au joueur et non à l'unité : ils restent acquis même si l'unité quitte le jeu.
 
 **Exclusion X**
 - Exclusion X annule les X prochaines unités JOUÉES par l'adversaire : l'unité part directement au cimetière, son coût reste payé.
@@ -697,6 +699,7 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Seules les unités jouées par l'adversaire (depuis la main, par éveil ou par Seconde vie) sont annulées ; les unités mises en jeu par un effet (Invocation X, Appel, jetons, résurrections) passent.
 - Une action Exclusion X donne X exclusions à son lanceur, consommées AVANT la garde d'une unité avec Exclusion.
 - Réduire au silence une unité avec Exclusion X lui retire toutes ses charges.
+- Quand Exclusion fait partie d'un effet déclenché d'une carte (par exemple à l'entrée en jeu d'une unité, ou comme branche d'un choix), les exclusions vont au joueur et non à l'unité : elles restent acquises même si l'unité quitte le jeu.
 
 **Coûts « ? » avec plancher (A à X)**
 - Sur une Sélection marquée « ? », le coût des cartes proposées est compris entre un plancher A et X (par exemple « 4 à 6 ») ; sans plancher, entre 1 et X.
@@ -1115,7 +1118,7 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Seules les 3 premières cartes sont en jeu : la quatrième ne peut jamais être gagnée.
 - Deck vide : Présage ne fait rien. Deck d'une seule carte : la désignation est forcément juste. Deck de deux cartes : seules ces deux cartes sont révélées.
 - Main pleine : même en désignant juste, la carte reste dans le deck.
-- Le joueur désigne lui-même la carte quand Présage vient d'une unité qui entre en jeu, d'une activation ou d'une action jouée ; en fin de tour ou à l'attaque, la désignation est faite au hasard.
+- Le joueur désigne lui-même la carte chaque fois que Présage se déclenche : à l'entrée en jeu, à l'activation, sur une action jouée, mais aussi à l'attaque, à la mort ou en fin de tour. S'il ne répond pas dans le temps imparti, la désignation est faite au hasard.
 - Une carte que vous avez vous-même placée au sommet du deck juste avant (par Divination, par exemple) peut être reconnue et gagnée à coup sûr.
 - Quand une action portant Présage est relancée par un autre effet, la désignation est faite au hasard.
 

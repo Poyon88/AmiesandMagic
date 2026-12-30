@@ -237,9 +237,13 @@ describe("forme COMPOSÉE — reconnue et nommée", () => {
     expect(composedIcon(cap({ count: 3 })).keyword).toBe("canon");
   });
 
+  it("le camp visé ne change pas le nom : un tir d'un bloc sur des unités au hasard reste Canon", () => {
+    expect(composedIcon(cap({ side: "any" })).keyword).toBe("canon");
+    expect(composedIcon(cap({ side: "ally" })).keyword).toBe("canon");
+  });
+
   it("une vraie répartition ou une cible plus large reste Tempête", () => {
     expect(composedIcon(cap({ designation: "scatter" })).keyword).toBe("spell_tempete");
-    expect(composedIcon(cap({ side: "any" })).keyword).toBe("spell_tempete");
     expect(composedIcon(cap({ entity: "character" })).keyword).toBe("spell_tempete");
   });
 });

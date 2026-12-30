@@ -1374,10 +1374,10 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
       disabled={!canAutoAttack}
       title={
         canAutoAttack
-          ? `Attaquer le héros adverse avec ${eligibleHeroAttackerCount} créature${eligibleHeroAttackerCount > 1 ? "s" : ""}`
+          ? `Attaquer le héros adverse avec ${eligibleHeroAttackerCount} unité${eligibleHeroAttackerCount > 1 ? "s" : ""}`
           : isAutoAttacking
             ? "Séquence d'attaques en cours…"
-            : "Aucune créature ne peut attaquer le héros"
+            : "Aucune unité ne peut attaquer le héros"
       }
       // Même médaillon que le bouton des réglages (jante dorée du « Fin de
       // tour ») ; le cœur passe au carmin des gemmes quand une attaque est

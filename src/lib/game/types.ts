@@ -797,6 +797,12 @@ export type ComposedEffectContent =
   // Alimente le compteur d'Exploration du contrôleur (palier
   // EXPLORATION_PALIER, pioche automatique). Même contrat.
   | "exploration"
+  // Arme X contres (actions adverses annulées) ou X exclusions (unités adverses
+  // jouées annulées) chez le CONTRÔLEUR — `PlayerState.contresort` /
+  // `.exclusion`, comme une action Contresort X / Exclusion X. Aucune cible,
+  // aucune unité porteuse : la garde survit à la carte qui l'a posée.
+  | "contresort"
+  | "exclusion"
   // Divination : le contrôleur regarde les 3 cartes du dessus de son deck, en
   // garde une dessus, les autres passent dessous. Ni cible, ni amplitude.
   // Le joueur CHOISIT partout où une Sélection composée le laisserait choisir
@@ -1437,14 +1443,8 @@ export interface CardInstance {
    *  UN SEUL champ pour les deux capacités, et c'est suffisant : leurs
    *  conditions s'excluent, une carte n'en reçoit jamais qu'un à la fois.
    *
-   *  C'est ce qui rend la pose IDEMPOTENTE, et le retour en arrière possible :
-   *  chaque pose applique la DIFFÉRENCE `nouveauBonus - tempoApplied`. Une unité
-   *  renvoyée en main puis rejouée à un moment du tour où sa condition n'est
-   *  plus remplie (en PREMIER pour une Lune, en DEUXIÈME pour un Soleil) reçoit
-   *  ainsi une différence négative et retrouve exactement ses valeurs
-   *  d'origine — sans qu'on ait à
-   *  conserver une carte de référence, laquelle entrerait en conflit avec les
-   *  autres réécritures de `card` (Seconde vie retire son propre mot-clé).
+   *  CUMULATIF depuis le 2026-12-30 : chaque pose faite condition remplie
+   *  ajoute son bonus au total ; une pose hors condition ne retire rien.
    *
    *  Optionnel : les instances sérialisées avant l'ajout du champ ne le portent
    *  pas (lire avec `?? 0`). */
@@ -2902,7 +2902,7 @@ export interface PendingTrigger {
    *  fin/début de tour) : le contrôleur désigne une des `x` cartes du dessus de
    *  SON deck, lues à l'ouverture de la modale — le deck ne bouge pas tant que
    *  le choix est en attente. */
-  deckPick?: "traque_du_destin" | "divination";
+  deckPick?: "traque_du_destin" | "divination" | "presage";
   /** Présent ⇒ variante « OU » : le contrôleur choisit LAQUELLE de ces branches
    *  se résout. L'effet composé de chaque branche voyage AVEC le déclencheur
    *  (et non par référence à la carte) pour deux raisons : un sort n'a plus

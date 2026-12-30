@@ -19,7 +19,7 @@
       },
       "raid": {
         "label": "Akın",
-        "desc": "Sahaya çağrıldığı anda düşman bir yaratığa saldırabilir (ama kahramana saldıramaz)."
+        "desc": "Çağrıldığı anda bir düşman birimine saldırabilir (ama kahramana saldıramaz)."
       },
       "convocations_multiples": {
         "label": "Çoklu Çağrı",
@@ -152,7 +152,7 @@
       },
       "maitre_darme": {
         "label": "Silah Ustası",
-        "desc": "Oyundaki en pahalı 2 eşyanızı, diğer yaratıklarınızın taşıdıkları dahil, ücretsiz kuşanır."
+        "desc": "Oyundaki en pahalı 2 eşyanızı, başka birimlerinizin taşıdığı olsalar bile, ücretsiz kuşanır."
       },
       "neutralisation": {
         "label": "Etkisizleştirme",
@@ -172,8 +172,8 @@
       },
       "invocation": {
         "label": "Tasarlama X",
-        "desc": "Koleksiyonunuzdan maliyeti X olan rastgele bir yaratık çağırır ({alignment}, geçerli format).",
-        "desc_any": "Koleksiyonunuzdan rastgele bir yaratık çağırır ({alignment}, geçerli format)."
+        "desc": "Koleksiyonunuzdan maliyeti X olan rastgele bir birim çağırır ({alignment}, geçerli format).",
+        "desc_any": "Koleksiyonunuzdan rastgele bir birim çağırır ({alignment}, geçerli format)."
       },
       "malediction": {
         "label": "Lanet X",
@@ -206,7 +206,7 @@
       },
       "pietinement": {
         "label": "Çiğneme",
-        "desc": "Saldırırken, hedeflenen yaratığın CAN değerini aşan hasar rakip kahramana gider."
+        "desc": "Saldırırken, hedef birimin CAN'ını aşan hasar düşman kahramana gider."
       },
       "catalyse": {
         "label": "Kataliz",
@@ -287,11 +287,11 @@
       },
       "dedoublement": {
         "label": "İkizleme",
-        "desc": "Bu yaratığın birebir kopyasını oyunda oluşturur."
+        "desc": "Bu birimin oyunda birebir kopyasını oluşturur."
       },
       "tactique": {
         "label": "Taktik X",
-        "desc": "Hedeflenen bir müttefik birime, aynı maliyetli yaratıkların yetenekleri arasından rastgele X yetenek verir."
+        "desc": "Hedeflenen bir müttefik birime, aynı maliyetli birimlerin yetenekleri arasından rastgele X yetenek verir."
       },
       "exhumation": {
         "label": "Mezar Açma X",
@@ -378,7 +378,7 @@
       },
       "touche_mortel": {
         "label": "Ölümcül Dokunuş",
-        "desc": "Bu birimin yaraladığı her yaratık, CP'si ne olursa olsun ölür."
+        "desc": "Bu birimin yaraladığı her birim, CAN'ı ne olursa olsun ölür."
       },
       "selection": {
         "label": "Seçim X",
@@ -428,7 +428,7 @@
       },
       "cataclysme": {
         "label": "Kıyamet X",
-        "desc": "Tüm yaratıklara (müttefik VE düşman) X hasar verir."
+        "desc": "Tüm birimlere (müttefik VE düşman) X hasar verir."
       },
       "deferlement": {
         "label": "Hücum Dalgası X",
@@ -436,7 +436,7 @@
       },
       "affaiblissement": {
         "label": "Zayıflatma -X/-Y",
-        "desc": "Hedeflenen bir düşman yaratığa -X SLD ve -Y CAN verir."
+        "desc": "Hedeflenen bir düşman birime -X SLD ve -Y CAN verir."
       },
       "renforcement": {
         "label": "Güçlendirme +X/+Y",
@@ -452,7 +452,7 @@
       },
       "mutation": {
         "label": "Mutasyon X",
-        "desc": "Elde: maliyeti X olan 2 sıradan yaratık keşfedin. Onların en iyi SAL ve CAN değerlerini ve her birinden 1 yeteneği alır."
+        "desc": "Elde: maliyeti X olan 2 sıradan birim keşfedin. Bunların en iyi SLD ve CAN değerlerini ve her birinden 1 yetenek alır."
       },
       "infestation": {
         "label": "Istila X",
@@ -484,8 +484,8 @@
       },
       "apprentissage": {
         "label": "Öğrenme X",
-        "desc": "Elinizden maliyeti ≤ X olan bir aksiyonu çıkarıp ezberler: yaratık onu mana ödemeden oynayabilir.",
-        "desc_any": "Elinizden bir aksiyonu çıkarıp ezberler: yaratık onu mana ödemeden oynayabilir."
+        "desc": "Elinizden maliyeti ≤ X olan bir aksiyonu çıkarıp ezberler: birim onu mana ödemeden oynayabilir.",
+        "desc_any": "Elinizden bir aksiyonu çıkarıp ezberler: birim onu mana ödemeden oynayabilir."
       },
       "impact": {
         "label": "Darbe X",
@@ -546,8 +546,8 @@
       },
       "devoration": {
         "label": "Yutma X",
-        "desc": "Maliyeti ≤ X olan hedeflenen bir birimi yok eder; bu yaratık onun ATK ve CAN değerlerini kalıcı olarak kazanır.",
-        "desc_any": "Hedeflenen bir birimi yok eder; bu yaratık onun ATK ve CAN değerlerini kalıcı olarak kazanır."
+        "desc": "Maliyeti ≤ X olan hedeflenen bir birimi yok eder; bu birim onun SLD ve CAN değerlerini kalıcı olarak kazanır.",
+        "desc_any": "Hedeflenen bir birimi yok eder; bu birim onun SLD ve CAN değerlerini kalıcı olarak kazanır."
       },
       "creuser": {
         "label": "Kazı X",
@@ -569,11 +569,11 @@
       },
       "entrainement": {
         "label": "Antrenman X",
-        "desc": "Eldeki {alliance_de} yaratıklarına +X/+X verir."
+        "desc": "Eldeki {alliance_de} birimlerinize +X/+X."
       },
       "fortifier": {
         "label": "Tahkim +X/+Y",
-        "desc": "Destenin en üstünden başlayarak ilk yaratık kalıcı olarak +X ATK ve +Y CAN kazanır."
+        "desc": "Destenizdeki üstten ilk birim kalıcı olarak +X SLD ve +Y CAN kazanır."
       },
       "preincanter": {
         "label": "Ön Büyü X",
@@ -594,7 +594,7 @@
       },
       "force_des_ancetres": {
         "label": "Ataların Gücü +X/+Y",
-        "desc": "Mezarlığınızda 7 veya daha fazla yaratık olduğu sürece +X SAL ve +Y CAN kazanır."
+        "desc": "Mezarlığınızda 7 veya daha fazla birim olduğu sürece +X SLD ve +Y CAN kazanır."
       },
       "purete": {
         "label": "Saflık +X/+Y",
@@ -620,7 +620,7 @@
     "spell_keywords": {
       "touche_mortel": {
         "label": "Ölümcül Dokunuş",
-        "desc": "Bu aksiyonla yaralanan her yaratık, CAN değeri ne olursa olsun ölür."
+        "desc": "Bu aksiyonun yaraladığı her birim, CAN'ı ne olursa olsun ölür."
       },
       "precision": {
         "label": "Hassasiyet",
@@ -665,7 +665,7 @@
       },
       "chant": {
         "label": "Ezgi X",
-        "desc": "Ezgi yeteneğine sahip bir yaratığı kontrol ediyorsanız bu aksiyonun tüm değerleri X artar."
+        "desc": "Kontrolünüzde Ilahi sahibi bir birim varsa, bu aksiyonun tüm değerleri X artar."
       },
       "lune": {
         "label": "Ay X",
@@ -722,8 +722,8 @@
       },
       "exhumation": {
         "label": "Mezar Açma X",
-        "desc": "Mezarlığınızdan bir yaratığı (maliyet ≤ X) sahaya diriltir",
-        "desc_any": "Mezarlığınızdan bir yaratığı maliyetine bakılmaksızın sahaya diriltir"
+        "desc": "Mezarlığınızdan maliyeti ≤ X olan bir birimi sahaya diriltir",
+        "desc_any": "Mezarlığınızdan bir birimi, maliyetine bakmaksızın sahaya diriltir"
       },
       "selection": {
         "label": "Seçki X",
@@ -766,8 +766,8 @@
       },
       "invocation": {
         "label": "Tasarlama X",
-        "desc": "Koleksiyonunuzdan ({alignment}, mevcut format) bedeli X olan rastgele bir yaratık çağırır.",
-        "desc_any": "Koleksiyonunuzdan ({alignment}, mevcut format) rastgele bir yaratık çağırır"
+        "desc": "Koleksiyonunuzdan maliyeti X olan rastgele bir birim çağırır ({alignment}, geçerli format).",
+        "desc_any": "Koleksiyonunuzdan rastgele bir birim çağırır ({alignment}, geçerli format)"
       },
       "impact": {
         "label": "Darbe X",
@@ -775,7 +775,7 @@
       },
       "deferlement": {
         "label": "Hücum Dalgası X",
-        "desc": "Tüm düşman yaratıklara X hasar verir"
+        "desc": "Tüm düşman birimlere X hasar verir"
       },
       "boomerang": {
         "label": "Bumerang",
@@ -787,32 +787,32 @@
       },
       "entrave": {
         "label": "Pranga X",
-        "desc": "Hedeflenen bir düşman yaratığı X tur boyunca felç eder"
+        "desc": "Hedeflenen bir düşman birimi X tur boyunca felç eder"
       },
       "execution": {
         "label": "İnfaz X",
-        "desc": "Bedeli X veya daha düşük olan hedeflenen bir yaratığı ya da eşyayı yok eder",
-        "desc_any": "Hedeflenen bir yaratığı ya da eşyayı yok eder"
+        "desc": "Maliyeti ≤ X olan hedeflenen bir birimi veya eşyayı yok eder",
+        "desc_any": "Hedeflenen bir birimi veya eşyayı yok eder"
       },
       "silence": {
         "label": "Sessizlik",
-        "desc": "Hedeflenen bir yaratığın tüm anahtar sözcüklerini kaldırır ve değerlerini orijinal haline döndürür; eşyada ise anahtar sözcüklerini kaldırır, özelliklerine dokunmaz"
+        "desc": "Hedeflenen bir birimin tüm anahtar sözcüklerini kaldırır ve istatistiklerini orijinal değerlerine döndürür; eşyada ise anahtar sözcüklerini kaldırır, özelliklerine dokunmaz"
       },
       "renforcement": {
         "label": "Güçlendirme +X/+Y",
-        "desc": "Hedeflenen bir müttefik yaratığa +X/+Y verir."
+        "desc": "Hedeflenen bir müttefik birime +X/+Y."
       },
       "discipline": {
         "label": "Disiplin +X/+Y",
-        "desc": "Oyundaki tüm yaratıklarınızın maliyeti bu aksiyonun maliyetiyle aynı paritedeyse (tek/çift), hedef alınan bir müttefik yaratığa +X/+Y verir."
+        "desc": "Oyundaki tüm birimlerinizin maliyeti bu aksiyonun maliyetiyle aynı paritedeyse, hedeflenen bir müttefik birime +X/+Y."
       },
       "usurpation": {
         "label": "Gasp +X/+Y",
-        "desc": "Oynadığınız ve rakibin bir kartının hedef aldığı müttefik yaratığa +X/+Y verir."
+        "desc": "Oynadığınız her düşman kartı başına hedeflenen bir müttefik birime +X/+Y."
       },
       "affaiblissement": {
         "label": "Zayıflatma -X/-Y",
-        "desc": "Hedef alınan bir düşman yaratığa -X SLD ve -Y CAN verir."
+        "desc": "Hedeflenen bir düşman birime -X SLD ve -Y CAN verir."
       },
       "guerison": {
         "label": "Şifa X",
@@ -874,11 +874,11 @@
       },
       "entrainement": {
         "label": "Antrenman X",
-        "desc": "Elinizdeki {alliance_de} yaratıklarınıza +X/+X verir."
+        "desc": "Eldeki {alliance_de} birimlerinize +X/+X."
       },
       "fortifier": {
         "label": "Tahkim +X/+Y",
-        "desc": "Destenizin en üstünden başlayarak ilk yaratık kalıcı olarak +X SLD ve +Y CAN kazanır."
+        "desc": "Destenizdeki üstten ilk birim kalıcı olarak +X SLD ve +Y CAN kazanır."
       },
       "preincanter": {
         "label": "Ön Büyü X",
@@ -906,7 +906,7 @@
       },
       "cataclysme": {
         "label": "Felaket X",
-        "desc": "Tüm yaratıklara X hasar verir (müttefik VE düşman)."
+        "desc": "Tüm birimlere (müttefik VE düşman) X hasar verir."
       },
       "espionnage": {
         "label": "Casusluk",
@@ -993,16 +993,16 @@
         "token_many": "token",
         "gain_mana": "bu tur {x} mana kazanın",
         "exhumation": "mezarlığınızdan {who} diriltir (maliyet ≤ {x})",
-        "exhum_one": "bir yaratığı",
-        "exhum_all": "tüm yaratıkları",
-        "exhum_upto": "en fazla {n} yaratık",
+        "exhum_one": "bir birim",
+        "exhum_all": "tüm birimler",
+        "exhum_upto": "en fazla {n} birim",
         "exhumation_item": "mezarlığınızdan {who} oyuna geri sokar (maliyet ≤ {x})",
         "exhum_item_one": "bir eşya",
         "exhum_item_all": "tüm eşyalar",
         "exhum_item_upto": "en fazla {n} eşya",
-        "exhum_uoi_one": "bir yaratık veya bir eşya",
-        "exhum_uoi_all": "tüm yaratıklar ve tüm eşyalar",
-        "exhum_uoi_upto": "en fazla {n} yaratık veya eşya",
+        "exhum_uoi_one": "bir birim veya bir eşya",
+        "exhum_uoi_all": "tüm birimler ve tüm eşyalar",
+        "exhum_uoi_upto": "en fazla {n} birim veya eşya",
         "rappel_one_item": "bir eşya",
         "rappel_all_item": "tüm eşyalar",
         "rappel_upto_item": "en fazla {n} eşya",
@@ -1028,7 +1028,7 @@
         "rappel_upto_any": "en fazla {n} kart",
         "rappel_upto_creature": "en fazla {n} birim",
         "rappel_upto_spell": "en fazla {n} aksiyon",
-        "invocation": "maliyeti {x} olan rastgele bir yaratık çağırır{filter}",
+        "invocation": "maliyeti {x} olan rastgele bir birim çağırır{filter}",
         "invocation_card": "belirlenen kartı çağırır",
         "invocation_card_item": "belirlenen eşyayı yerleştirir",
         "invocation_cards_item": "belirlenen {n} eşyayı yerleştirir",
@@ -1046,6 +1046,11 @@
         "foi": "İnanç sayacınıza {x} ekler",
         "conquete": "Fetih sayacınıza {x} ekler",
         "exploration": "Keşif sayacınıza {x} ekler",
+        "contresort_one": "rakibin oynayacağı bir sonraki aksiyonu iptal eder",
+        "contresort_many": "rakibin oynayacağı sonraki {x} aksiyonu iptal eder",
+        "exclusion_one": "rakibin oynayacağı bir sonraki birimi iptal eder",
+        "exclusion_many": "rakibin oynayacağı sonraki {x} birimi iptal eder",
+        "divination": "destenizin en üstteki 3 kartına bakın: birini üstte tutun, diğerlerini en alta koyun",
         "incineration": "hedef mezarlıktaki {x} kartı destesinin altına koyar",
         "enterrement_one": "ilk kartı{filter} {deck} yerleştirir",
         "enterrement_many": "ilk {x} kartı{filter} {deck} yerleştirir",
@@ -1056,8 +1061,8 @@
         "silence": "susturur",
         "dechainement": "maliyeti {y} olan {x} rastgele aksiyon oynar",
         "dechainement_one": "maliyeti {y} olan rastgele bir aksiyon oynar",
-        "tactique_one": "aynı maliyetli bir yaratığın rastgele bir yeteneğini verir",
-        "tactique_many": "aynı maliyetli yaratıkların rastgele {x} yeteneğini verir",
+        "tactique_one": "aynı maliyetli bir birimin rastgele bir yeteneğini verir",
+        "tactique_many": "aynı maliyetli birimlerin rastgele {x} yeteneğini verir",
         "retour_differe": "sahibinin destesinin altına yerleştirir",
         "retour_differe_cible": "{target} hedefini {proprio} destesinin altına yerleştirir",
         "proprio_one": "sahibinin",
@@ -1076,7 +1081,7 @@
         "forge_range": "destenize maliyeti {min} ile {x} arasında olan, nötr veya sizin yönelimden rastgele bir eşya{filter} karıştırır",
         "forge_any": "destenize nötr veya sizin yönelimden rastgele bir eşya{filter} karıştırır",
         "forge_any_min": "destenize maliyeti en az {min} olan, nötr veya sizin yönelimden rastgele bir eşya{filter} karıştırır",
-        "invocation_any": "rastgele bir yaratık{filter} çağırır",
+        "invocation_any": "rastgele bir birim çağırır{filter}",
         "invocation_item_any": "rastgele bir eşya{filter} yerleştirir",
         "exhumation_any": "mezarlığınızdan {who} diriltir",
         "exhumation_item_any": "{who} kartını mezarlığınızdan yeniden oyuna sokar",
@@ -1091,8 +1096,7 @@
         "appel_any": "destenizdeki ilk birimi oyuna sokar",
         "appel_item_any": "destenizdeki ilk eşyayı oyuna sokar",
         "dechainement_any": "rastgele {x} aksiyon oynar",
-        "dechainement_one_any": "rastgele bir aksiyon oynar",
-        "divination": "destenizin en üstteki 3 kartına bakın: birini üstte tutun, diğerlerini en alta koyun"
+        "dechainement_one_any": "rastgele bir aksiyon oynar"
       },
       "siphon": {
         "heal": "ve kahramanınızı {x} CP iyileştirir",
@@ -1119,22 +1123,22 @@
         "grant_keyword": "kendine {ability} kazandırır"
       },
       "choice": {
-        "transformation": "dönüştürülecek bir yaratık seçin",
+        "transformation": "dönüştürülecek bir birim seçin",
         "deal_damage": "yaralanacak bir hedef seçin",
         "siphon": "canı emilecek bir hedef seçin",
         "heal": "iyileştirilecek bir hedef seçin",
-        "buff": "güçlendirilecek bir yaratık seçin",
-        "usurpation": "güçlendirilecek bir yaratık seçin",
-        "debuff": "zayıflatılacak bir yaratık seçin",
-        "destroy": "yok edilecek bir yaratık seçin",
-        "domination": "ele geçirilecek bir yaratık seçin",
-        "bounce": "ele geri gönderilecek bir yaratık seçin",
-        "paralyze": "felç edilecek bir yaratık seçin",
-        "poison": "zehirlenecek bir yaratık seçin",
-        "malediction": "lanetlenecek bir yaratık seçin",
-        "neutralise": "etkisizleştirilecek bir yaratık seçin",
-        "grant_keyword": "yeteneğin verileceği bir yaratık seçin",
-        "exhumation": "diriltilecek bir yaratık seçin",
+        "buff": "güçlendirilecek bir birim seçin",
+        "usurpation": "güçlendirilecek bir birim seçin",
+        "debuff": "zayıflatılacak bir birim seçin",
+        "destroy": "yok edilecek bir birim seçin",
+        "domination": "ele geçirilecek bir birim seçin",
+        "bounce": "ele geri gönderilecek bir birim seçin",
+        "paralyze": "felç edilecek bir birim seçin",
+        "poison": "zehirlenecek bir birim seçin",
+        "malediction": "lanetlenecek bir birim seçin",
+        "neutralise": "etkisizleştirilecek bir birim seçin",
+        "grant_keyword": "yeteneğin verileceği bir birim seçin",
+        "exhumation": "diriltilecek bir birim seçin",
         "rappel": "ele geri alınacak bir kart seçin",
         "default": "bir hedef seçin"
       },
@@ -1161,11 +1165,11 @@
         "turn_self": "sizin",
         "turn_opponent": "rakibin",
         "when": {
-          "on_play": "{owner} bir yaratığı oyuna girdiğinde",
-          "on_death": "{owner} bir yaratığı öldüğünde",
-          "on_attack": "{owner} bir yaratığı saldırdığında",
-          "on_return": "{owner} bir yaratığı ele geri döndüğünde",
-          "on_activation": "{owner} bir yaratığı etkinleştiğinde",
+          "on_play": "{owner} birimlerinden biri oyuna girdiğinde",
+          "on_death": "{owner} birimlerinden biri öldüğünde",
+          "on_attack": "{owner} birimlerinden biri saldırdığında",
+          "on_return": "{owner} birimlerinden biri ele geri döndüğünde",
+          "on_activation": "{owner} birimlerinden biri etkinleştiğinde",
           "on_low_hp": "{hero} {n} CP'nin altına düştüğünde",
           "on_end_of_turn": "{turn} turunun sonunda",
           "on_start_of_turn": "{turn} turunun başında"
@@ -2240,7 +2244,7 @@
       "position_gauche": "en solda",
       "position_droite": "en sağda",
       "position_centre": "ortada",
-      "race": "seçilen ırktan yaratık",
+      "race": "seçilen ırktaki birim",
       "race_bare": "aynı ırktan",
       "race_de": "aynı ırktan",
       "race_pl": "aynı ırktan birimler",
@@ -2253,9 +2257,9 @@
       "alignment_or_neutral": "{a} veya {n} yönelimli",
       "token": "yapılandırılmış token",
       "tokens": "birkaç token",
-      "invocations": "koleksiyonunuzdan rastgele birkaç yaratık",
-      "invocations_first_one": "maliyeti {cost} olan rastgele bir yaratık",
-      "invocations_first_many": "maliyeti {cost} olan rastgele {count} yaratık",
+      "invocations": "koleksiyonunuzdan rastgele birkaç birim",
+      "invocations_first_one": "maliyeti {cost} olan rastgele bir birim",
+      "invocations_first_many": "maliyeti {cost} olan {count} rastgele birim",
       "invocations_more_one": "maliyeti {cost} olan bir tane",
       "invocations_more_many": "maliyeti {cost} olan {count} tane",
       "invocations_join": " ve ",
@@ -2347,7 +2351,7 @@
         "execution_any": "{cibles} eşyalar dahil yok eder.",
         "silence": "{cibles} üzerindeki eşyalar dahil tüm anahtar sözcükleri kaldırır ve istatistiklerini orijinal değerlerine döndürür.",
         "renforcement": "{cibles} +X/+Y verir.",
-        "discipline": "Oyundaki tüm yaratıklarınızın maliyeti bu aksiyonun maliyetiyle aynı paritedeyse {cibles} +X/+Y verir.",
+        "discipline": "Tüm oyundaki birimlerinizin maliyeti bu aksiyonun maliyetiyle aynı paritedeyse (çift/tek), {cibles} +X/+Y kazandırır.",
         "usurpation": "Oynadığınız her rakip kartı için {cibles} +X/+Y verir.",
         "savant": "Mezarlığınızdaki her aksiyon için {cibles} +1/+1 verir.",
         "guerison": "{cibles} ve kahramanınıza X CP yeniler."
@@ -2367,7 +2371,7 @@
         "neutralisation": "Oyunda olduğu sürece {cibles} felç olur ve yetenekleri etkisiz kalır.",
         "malediction": "Maliyeti ≤ X olan {cibles} lanetler: rakibin bir sonraki turunun sonunda sürgün edilirler.",
         "malediction_any": "{cibles} lanetler: rakibin bir sonraki turunun sonunda sürgün edilirler.",
-        "tactique": "{cibles} aynı maliyetli yaratıkların yetenekleri arasından rastgele X yetenek verir (birim başına bir çekiliş).",
+        "tactique": "{cibles} birimine, aynı maliyetli birimlerin yetenekleri arasından rastgele seçilen X yetenek verir (birim başına bir çekiliş).",
         "vampirisme": "{cibles} en fazla X CP çalar ve bunları bu birimin CP'sine ekler.",
         "devoration": "Maliyeti ≤ X olan {cibles} yok eder; bu birim onların SAL ve CP değerlerini kalıcı olarak kazanır.",
         "devoration_any": "{cibles} yok eder; bu birim onların SAL ve CP değerlerini kalıcı olarak kazanır.",
@@ -2378,17 +2382,17 @@
         "guerison": "Diğer tüm müttefik birimlerin ve kahramanınızın CAN değerini X kadar yeniler.",
         "purete": "Mezarlığınız boş olduğu sürece, diğer tüm müttefik birimler +X ATK ve +Y CAN kazanır.",
         "positionnement": "Bu birim tahtanızda {position} olduğu sürece diğer tüm müttefik birimler +X ATK ve +Y CAN kazanır.",
-        "force_des_ancetres": "Mezarlığınızda 7 veya daha fazla yaratık olduğu sürece, diğer tüm müttefik birimler +X ATK ve +Y CAN kazanır.",
+        "force_des_ancetres": "Mezarlığınızda 7 veya daha fazla birim olduğu sürece, diğer tüm müttefik birimler +X SLD ve +Y CAN kazanır.",
         "seuil_sacrificiel": "Destenizde 25 veya daha az kart olduğu sürece, diğer tüm müttefik birimler +X ATK ve +Y CAN kazanır.",
         "renforcement": "Diğer tüm müttefik birimlere kalıcı olarak +X SAL ve +Y CP verir.",
         "discipline": "Tahtanızdaki tüm maliyetler onunkiyle aynı paritedeyse, diğer tüm müttefik birimlere kalıcı +X/+Y verir.",
         "usurpation": "Oynadığınız her rakip kartı için diğer tüm müttefik birimlere kalıcı +X/+Y verir.",
         "renforcement_soi": "Kalıcı olarak +X ATK ve +Y CAN kazanır.",
-        "discipline_soi": "Oyundaki tüm yaratıklarınızın maliyeti kendisininkiyle aynı paritedeyse, kalıcı olarak +X ATK ve +Y CAN kazanır.",
+        "discipline_soi": "Oyundaki tüm birimlerinizin maliyeti kendi maliyetiyle aynı paritedeyse (çift/tek), kalıcı olarak +X SLD ve +Y CAN kazanır.",
         "usurpation_soi": "Oynadığınız her rakip kartı başına kalıcı olarak +X ATK ve +Y CAN kazanır.",
         "silence_soi": "Tüm anahtar sözcüklerini kaybeder ve statları orijinal değerlerine döner.",
         "guerison_soi": "X CAN yeniler.",
-        "tactique_soi": "Aynı maliyetli yaratıkların yetenekleri arasından rastgele seçilen X yetenek kazanır."
+        "tactique_soi": "Aynı maliyetli birimlerin yetenekleri arasından rastgele seçilen X yetenek kazanır."
       },
       "cibles": {
         "all_enemies": "tüm düşman birimleri",
@@ -2408,8 +2412,8 @@
       },
       "sacrifice": {
         "title": "Kurban {n}",
-        "desc_one": "Mananın yanı sıra, oyundaki yaratıklarınızdan seçtiğiniz birini kurban edin.",
-        "desc_many": "Mananın yanı sıra, oyundaki yaratıklarınızdan seçtiğiniz {n} tanesini kurban edin."
+        "desc_one": "Mana'ya ek olarak, oyundaki birimlerinizden birini seçerek feda edin.",
+        "desc_many": "Mana'ya ek olarak, oyundaki birimlerinizden {n} tanesini seçerek feda edin."
       },
       "exil": {
         "title": "Sürgün {n}",
@@ -2423,8 +2427,8 @@
       },
       "retraite": {
         "title": "Geri Dönüş {n}",
-        "desc_one": "Mananın yanı sıra, oyundaki yaratıklarınızdan seçtiğiniz birini ele geri alın. Eliniz onu alamıyorsa oynanamaz.",
-        "desc_many": "Mananın yanı sıra, oyundaki yaratıklarınızdan seçtiğiniz {n} tanesini ele geri alın. Eliniz onları alamıyorsa oynanamaz."
+        "desc_one": "Mana'ya ek olarak, oyundaki birimlerinizden birini seçerek elinize geri alın. Eliniz onu alamıyorsa yapılamaz.",
+        "desc_many": "Mana'ya ek olarak, oyundaki birimlerinizden {n} tanesini seçerek elinize geri alın. Eliniz onları alamıyorsa yapılamaz."
       },
       "eveil": {
         "title": "Uyanış {n}",
@@ -2433,8 +2437,8 @@
       },
       "equipement": {
         "title": "Donatım {n}",
-        "desc": "Eşya oyuna girdikten sonra, onu yaratıklarınızdan birine kuşanmak {n} mana tutar. Maliyet, yer değiştirme dahil her kuşanışta ödenir.",
-        "desc_free": "Eşya oyuna girdikten sonra, onu yaratıklarınızdan birine kuşanmak ücretsizdir, yer değiştirme dahil."
+        "desc": "Eşya oyuna girdikten sonra, onu bir birimize kuşandırmak {n} mana tutar. Maliyet, yer değiştirme dahil her kuşanmada ödenir.",
+        "desc_free": "Eşya oyuna girdikten sonra, onu bir birimize kuşandırmak ücretsizdir, yer değiştirme dahil."
       }
     },
     "clans": {
@@ -2808,6 +2812,72 @@
       "Ruinhold": "Yağmacılar: izciler, paralı askerler ve ganimetle geçinen akıncı sürüleri",
       "Hexgate": "Gizemli zindancılar: zindan gardiyanları, arşiv karıştırıcıları ve lanetli izciler",
       "Ashkeep": "Kül atlıları: gözcüler, avcılar ve yanmış toprakların bineklerı"
+    },
+    "tokens": {
+      "3": "Dev Kartallar",
+      "4": "Hava Elementali",
+      "5": "Savaş Köpeği",
+      "6": "Dev Örümcek",
+      "8": "Ağaç Adam",
+      "9": "İnsan",
+      "10": "Ejderhalar",
+      "11": "Kurtlar",
+      "13": "Ayı",
+      "14": "Elf",
+      "15": "Centaur",
+      "16": "Melek",
+      "18": "Hobbitler Temel",
+      "19": "Tapınak Askeri",
+      "20": "Goblinler",
+      "21": "Genç Yiğit Hobbit",
+      "22": "Zombiler",
+      "23": "Viking Savaşçısı",
+      "24": "Inkalar",
+      "25": "Panter",
+      "26": "Anchanchu",
+      "27": "İnsanlar",
+      "28": "Kaplan",
+      "29": "Minik Tavşan",
+      "30": "Sincap",
+      "31": "Ayıcık",
+      "32": "Küçük Şeytan",
+      "33": "Sevimli Köpekler",
+      "34": "İskeletler",
+      "35": "Şahinler",
+      "36": "İmparatorluk Askeri",
+      "37": "Varglar",
+      "38": "Koboldlar",
+      "39": "Kadim Köpekbalığı",
+      "40": "Kurt Adamlar",
+      "41": "İnsanlar",
+      "42": "Yüce Kapı Askeri",
+      "43": "Şafak Atlısı",
+      "44": "İnsanlar",
+      "45": "Mamutlar",
+      "46": "Centaur Atlıları",
+      "47": "Orman Okçusu",
+      "48": "Yüce Elf",
+      "49": "Beyaz Anka",
+      "50": "Goblin İkizler",
+      "51": "Cüceler",
+      "52": "Gnomlar",
+      "53": "Makineler",
+      "54": "Kedi Adamlar",
+      "55": "İnsan Piyadesi",
+      "56": "Kurt Yavrusu",
+      "57": "Tüfekçi Kadın",
+      "58": "Osmanlı Atlısı",
+      "59": "Dişi Aslan",
+      "60": "Pegasuslar",
+      "61": "AMAZON",
+      "62": "Yarasalar",
+      "63": "Gargoyllar",
+      "64": "Hayaletler",
+      "65": "Kaos Savaşçısı",
+      "66": "Kaos Savaşçıları",
+      "67": "Orklar",
+      "68": "Arbaletçi",
+      "69": "Bozkır Okçusu"
     }
   },
   "home": {
@@ -2990,7 +3060,7 @@
     "all_alliances": "Tüm ittifaklar",
     "all_rarities": "Tüm nadirlikler",
     "all_types": "Tüm türler",
-    "type_creature": "Yaratık",
+    "type_creature": "Birim",
     "type_spell": "Aksiyon",
     "no_auctions": "Müzayede bulunamadı",
     "previous": "Önceki",
@@ -3166,11 +3236,11 @@
     "mana_cost_title": "Mana maliyeti: {mana}",
     "life_cost_title": "Can maliyeti: {life}",
     "discard_cost_title": "{count, plural, one {# kart} other {# kart}} at",
-    "sacrifice_cost_title": "{count, plural, one {# yaratığı} other {# yaratığı}} feda et",
+    "sacrifice_cost_title": "{count, plural, one {# birim} other {# birim}} feda et",
     "exile_cost_title": "Destenin en üstünden {count, plural, one {# kartı} other {# kartı}} sürgün et",
     "topdeck_cost_title": "Elinizden {count, plural, one {# kartı} other {# kartı}} destenin en üstüne geri koyun",
     "detail_note_all_allies": " (tüm müttefiklere)",
-    "detail_note_target": " (hedef alınan müttefik yaratığa)",
+    "detail_note_target": " (hedeflenen müttefik birim için)",
     "trigger_on_play": "Oyuna girince",
     "trigger_on_death": "Ölünce",
     "trigger_on_return": "Ele dönünce",
@@ -3228,12 +3298,12 @@
     "content_malediction": "Lanetle (rakibin bir sonraki turunun sonunda sürgün)",
     "content_neutralise": "Etkisizleştir (felçli, yetenekler etkisiz)",
     "invocation_costs_label": "ÇAĞRILARIN MALİYETLERİ",
-    "invocation_costs_hint": "Listelenen her maliyet için koleksiyonunuzdan rastgele bir yaratık çağrılır.",
+    "invocation_costs_hint": "Listelenen her maliyet için koleksiyonunuzdan rastgele bir birim çağrılır.",
     "add_invocation": "+ Çağrı",
     "invocation_pool_label": "ÇAĞRI HAVUZU",
     "invocation_pool_any_race": "— Herhangi bir ırk —",
     "invocation_pool_any_alliance": "— Tüm ittifaklar —",
-    "invocation_pool_hint": "Listelenen her maliyet için rastgele bir yaratık çağrılır. Irk veya ittifak yoksa havuz, kartın yönelimini takip eder.",
+    "invocation_pool_hint": "Listelenen her maliyet için rastgele bir birim çağrılır. Irk veya ittifak yoksa havuz, kartın yönelimine göre belirlenir.",
     "content_grant_keyword": "Yetenek ver",
     "content_draw_cards": "Kart çek",
     "content_discard": "Elden At (Yağma)",
@@ -3252,11 +3322,11 @@
     "effect_kind_curated": "MEKANİK",
     "group_composed": "Ayarlanabilir efektler",
     "group_curated": "Özel mekanikler",
-    "content_invocation": "Çağırma (rastgele yaratık)",
+    "content_invocation": "Tasarlama (rastgele birim)",
     "pool_hint_invocation": "Filtreler birikimlidir. Filtre yoksa havuz kartın yönelimini izler; çağırılan maliyet TAM OLARAK X'tir.",
     "label_designated_card": "BELİRLENEN KART",
-    "designated_card_hint": "Bir veya daha fazla yaratık belirleyin: Bu sırayla, olduğu gibi çağırılırlar (aynı kart birden çok kez belirlenebilir). Belirleme yoksa filtrelere göre X maliyetinde rastgele seçim yapılır.",
-    "tuteur_card_hint": "Bir veya daha fazla kart, yaratık ya da aksiyon belirleyin: Bu sırayla elinize katılırlar. Aynı kart birden çok kez belirlenebilir (o kadar kopya). Belirleme yoksa efekt hiçbir şey yapmaz.",
+    "designated_card_hint": "Bir veya birkaç birim belirleyin: Bu birimler olduğu gibi, bu sırayla tasarlanır (aynı kart birden çok kez belirlenebilir). Belirleme yapılmazsa, filtrelere göre X maliyetli rastgele bir kart çekilir.",
+    "tuteur_card_hint": "Bir veya birkaç kart, birim ya da aksiyon belirleyin: Bu kartlar bu sırayla eline katılır. Aynı kart birden çok kez belirlenebilir (o kadar kopya). Belirleme yapılmazsa efekt hiçbir şey yapmaz.",
     "content_selection": "Seçim (3 karttan 1'i)",
     "content_faveur": "Lütuf (rastgele 1 kart → el)",
     "content_renfort_royal": "Kraliyet Seçimi (3 karttan 1'i)",
@@ -3299,7 +3369,7 @@
     "entity_unit_or_item": "Birim veya eşya",
     "entity_hero": "Kahraman",
     "entity_both": "Her ikisi (kahraman + birimler)",
-    "entity_self": "Kendisi (yaratık)",
+    "entity_self": "Kendisi (birim)",
     "entity_damage_source": "Hasarın kaynağı",
     "label_side": "TARAF",
     "side_ally": "Müttefik",
@@ -3392,16 +3462,16 @@
     "life_label": "CAN",
     "discard_cost_hint": "Oyuncunun bu kartı oynamak için elinden atması gereken kart sayısı.",
     "discard_label": "ATMA",
-    "sacrifice_cost_hint": "Oyuncunun bu kartı oynamak için feda etmesi gereken müttefik yaratık sayısı.",
+    "sacrifice_cost_hint": "Oyuncunun bu kartı oynamak için feda etmesi gereken müttefik birim sayısı.",
     "exile_cost_hint": "Oyuncunun destesinin üstünden çıkarılan kart sayısı. Sürgün edilirler: mezarlığa gitmezler ve geri alınamazlar.",
     "topdeck_cost_hint": "Oyuncunun elinden destesinin üstüne geri koyduğu kart sayısı. Mezarlığa gitmezler: tekrar çekilirler. Tempo bedelidir, azaltılamaz.",
     "equip_label": "Kuşan.",
-    "equip_cost_hint": "EŞYALAR — eşyayı müttefik bir yaratığa kuşandırmanın mana bedeli. Yer değiştirme dahil HER kuşanmada ödenir. 0 = ücretsiz.",
+    "equip_cost_hint": "EŞYALAR — eşyayı bir müttefik birime kuşatmanın mana maliyeti. Yer değiştirme dahil HER kuşanmada ödenir. 0 = ücretsiz.",
     "item_trigger_bearer": "(taşıyıcının)",
     "sacrifice_label": "FEDA",
     "exile_label": "SÜRGÜN",
     "topdeck_label": "GERİ ÇEKİLME",
-    "retreat_cost_hint": "Oyuncunun sahadan eline geri aldığı müttefik yaratık sayısı. Kalıcı bonuslarını korurlar ve geri dönüş etkilerini tetiklerler. Tempo bedelidir, azaltılamaz.",
+    "retreat_cost_hint": "Oyuncunun sahadan eline geri aldığı müttefik birim sayısı. Kalıcı bonuslarını korurlar ve geri dönüş efektlerini tetiklerler. Tempo maliyetidir, azaltılamaz.",
     "retreat_label": "GERİ ÇEKİLME",
     "spell_effects_label": "AKSİYON ETKİLERİ",
     "spell_keywords_label": "AKSİYON ANAHTAR KELİMELERİ",
@@ -3418,8 +3488,8 @@
     "composable_effects_advanced": "ESKİ JSON FORMATI (kullanımdan kalktı)",
     "json_hint": "Kullanımdan kalktı: motor artık bunu yalnızca eski kartlardaki Yeniden Oynat için okuyor. Bir efekt oluşturmak için aşağıdaki « Birleşik efekt » seçeneğini kullanın.",
     "abilities_count": "YETENEKLER ({count})",
-    "conferred_abilities_toggle": "YARATIKLARA VERİLEN YETENEKLER ({count})",
-    "conferred_abilities_hint": "aksiyon oynandığında yaratıklara verilir (yeşil = tüm müttefikler, gri = hedeflenen yaratık)",
+    "conferred_abilities_toggle": "BİRİMLERE VERİLEN YETENEKLER ({count})",
+    "conferred_abilities_hint": "aksiyon oynandığında birimlere verilir (yeşil = tüm müttefikler, gri = hedeflenen birim)",
     "mode_title_play": "Çağrıldığında (varsayılan)",
     "mode_title_death": "Öldüğünde (deathrattle)",
     "mode_title_tap": "Yatırarak etkinleştirilir (angaje)",
@@ -3430,7 +3500,7 @@
     "mode_title_draw": "Bu kart çekildiğinde",
     "mode_title_low_hp": "Kahramanınız 15 CP'nin altına düştüğünde (yalnızca bir kez)",
     "mode_title_wound": "Yaralanma: hasar alıp ölmediğinde (her yaralanmada)",
-    "grant_scope_target": "Hedef alınan müttefik yaratığa verilir",
+    "grant_scope_target": "Hedeflenen müttefik birime verilir",
     "grant_mode_title": "Yeteneğin, onu alan birimde ne zaman tetikleneceği",
     "grant_mode_none": "Tetikleyici: yok",
     "grant_scope_all_allies": "Tüm müttefik birimlere verilir",
@@ -3441,7 +3511,7 @@
     "neg_atk_is_x": "(-ATK = X değeri)",
     "spell_cost_y": "AKSİYON MALİYETİ (Y)",
     "spell_count_is_x": "(aksiyon sayısı = X değeri)",
-    "fda_condition": "(mezarlıkta ≥7 yaratık)",
+    "fda_condition": "(mezarlıkta ≥7 birim)",
     "choose_ability": "-- Bir yetenek seç --",
     "scope_one_ally": "1 hedeflenen müttefik",
     "scope_all_allies": "Tüm müttefikler",
@@ -3552,11 +3622,6 @@
     "save_back": "Arka yüzü kaydet",
     "generate_board_title": "OYUN TAHTASI ÜRET",
     "board_name_placeholder": "Örn: Uyuyan Ejderha Hanı",
-    "composition_style": "KOMPOZİSYON STİLİ",
-    "board_style_surface": "Yalnızca tüm çerçeveyi dolduran zemin (çimen, kar, kum, taş…). Dekor yok, kenarlık yok — tamamen atmosfere yönelik bir görünüm için ideal.",
-    "board_style_minimal": "Tahtanın merkezi boş bırakılır (düz yüzey), dekor kenarlardadır. 3D figürinler için tasarlanmıştır.",
-    "board_style_mtgo": "MTG Arena kompozisyonu: sade merkez, dekor yan panellerle sınırlı. Oyunda: solda tıklanabilir büyük mezarlık karosu, sağda kahraman + deste + mana + CP (rakip için ters simetri). MTGO düzenini otomatik olarak etkinleştirir.",
-    "board_style_hearthstone": "Hearthstone kompozisyonu: her yerde temalı objeler, süslü merkez ayırıcı.",
     "graveyard_image_optional": "MEZARLIK GÖRSELİ (isteğe bağlı)",
     "graveyard": "Mezarlık",
     "graveyard_image_hint": "Mezarlığın tıklanabilir karosu olarak gösterilen görsel. Görsel yoksa varsayılan bir tabut gösterilir.",
@@ -3565,7 +3630,7 @@
     "default_board_hint": "Varsayılan tahta (destede belirtilmediğinde kullanılır)",
     "extra_instructions_optional": "EK TALİMATLAR (isteğe bağlı)",
     "board_instructions_placeholder": "Örn: mor neonlu siberpunk atmosferi, sağanak yağmur, metal zeminde yansımalar…",
-    "board_instructions_hint": "Doldurulursa istemin konu/ortam bloğunun yerine geçer. Kompozisyon kuralları (Hearthstone, 16:9, simetri, çerçeve) her zaman uygulanmaya devam eder.",
+    "board_instructions_hint": "İstemi tamamla: dekor, ittifak, ırk ve hizip şartı uygulanmaya devam eder. Dekor veya şartla çelişki olması durumunda senin talimatların geçerli olur. Kamera ve boş oyun yüzeyi her zaman zorunlu kalır.",
     "reference_image_hint3": "Görsel ilham kaynağı olarak kullanılır (konu / palet / atmosfer). Kompozisyon kuralları öncelikli kalır.",
     "rerun_variants": "{n} varyantı yeniden başlat",
     "generate_variants": "{n} varyant üret",
@@ -3578,10 +3643,10 @@
     "generate_ability_icon_title": "YETENEK SİMGESİ OLUŞTUR",
     "parameters": "PARAMETRELER",
     "ability_label": "YETENEK",
-    "ability_polymorph": "🔀 Çok biçimli yetenek — simge hem yaratık hem de aksiyon için kaydedilecek.",
-    "ability_creature": "👤 Yaratık yeteneği.",
+    "ability_polymorph": "🔀 Çok biçimli yetenek — simge hem birim hem de aksiyon için kaydedilecek.",
+    "ability_creature": "👤 Birim yeteneği.",
     "ability_spell": "🪄 Aksiyon yeteneği.",
-    "ability_legend": "👤 yaratık · 🪄 aksiyon · 🔀 ortak",
+    "ability_legend": "👤 birim · 🪄 aksiyon · 🔀 ortak",
     "icon_name_label": "SİMGE ADI",
     "icon_name_placeholder": "Örn: Kalkan v2",
     "style_label": "STİL",
@@ -3707,6 +3772,8 @@
     "content_profanation": "Saygısızlık (mezarlığı sürgün et, kart başına +1/+1)",
     "content_epargne": "Tasarruf (sayaç)",
     "content_foi": "İnanç (sayaç)",
+    "content_contresort": "Karşı Aksiyon X (rakibin sonraki X aksiyonunu iptal et)",
+    "content_exclusion": "Dışlama X (rakibin oynadığı sonraki X birimi iptal et)",
     "content_conquete": "Fetih (sayaç)",
     "content_exploration": "Keşif (sayaç, 3'te kart çeker)",
     "content_incineration": "Yakma (bir mezarlığı geri dönüştür)",
@@ -3727,7 +3794,7 @@
     "content_divination": "Kehanet (üstteki 3 kart, 1 tanesi saklanır)"
   },
   "game": {
-    "hero_power_grant": "Bir yaratığa {kw} verir",
+    "hero_power_grant": "Bir birime {kw} verir",
     "hero_power_emblem": "Amblem: {kw}",
     "hero_power_counter": "{compteur} sayacına {x} ekler",
     "hero_power_machine": "Makinenize +{x}/+{y} ekler",
@@ -3759,9 +3826,9 @@
     "inactivity_opponent": "Rakibin önceki turda hiçbir şey oynamadı. Bu tur da oynamazsa oyunu sen kazanırsın.",
     "end_inactivity_win": "Rakibin iki turu hiç oynamadan geçirdi.",
     "end_inactivity_loss": "İki turu hiç oynamadan geçirdin.",
-    "no_creatures": "Yaratık yok",
+    "no_creatures": "Birim yok",
     "drag_hint": "Oynamak için kartlarını buraya sürükle",
-    "drop_hint": "Yaratığı oynamak için bırak",
+    "drop_hint": "Birimi oynamak için bırakın",
     "cancel_targeting": "Hedeflemeyi iptal et",
     "action_cancel": "İptal",
     "action_confirm": "Onayla",
@@ -3802,8 +3869,8 @@
     "cost_step_surtitre": "Adım {n} · Bedel",
     "cost_step_discard": "{count, plural, one {Harcanacak bir kart seçin} other {Harcanacak # kart seçin}}",
     "cost_step_topdeck": "{count, plural, one {Destenizin üstüne geri koymak için bir kart seçin} other {Destenizin üstüne geri koymak için # kart seçin}}",
-    "cost_step_sacrifice": "{count, plural, one {Feda edilecek bir yaratık seçin} other {Feda edilecek # yaratık seçin}}",
-    "cost_step_retreat": "{count, plural, one {Ele geri döndürülecek bir yaratık seçin} other {Ele geri döndürülecek # yaratık seçin}}",
+    "cost_step_sacrifice": "{count, plural, one {Feda edilecek bir birim seçin} other {Feda edilecek # birim seçin}}",
+    "cost_step_retreat": "{count, plural, one {Ele geri alınacak bir birim seçin} other {Ele geri alınacak # birim seçin}}",
     "cost_step_recall_life": "+ {count} CP",
     "cost_step_recall_exile": "{count, plural, one {desteden # kartı sürgün et} other {desteden # kartı sürgün et}}",
     "target_step_default": "Bir hedef seçin",
@@ -3886,7 +3953,7 @@
     "devoured_graveyard_self": "🦷 Mezarlığınızdan yutuldu",
     "devoured_graveyard_opponent": "🦷 Rakibin mezarlığından yutuldu",
     "spell_grant_all_allies": " · tüm müttefiklere",
-    "spell_grant_target": " · hedef alınan müttefik yaratığa",
+    "spell_grant_target": " · hedeflenen müttefik birime",
     "fire_breath_label": "Ateş Nefesi",
     "queue_eyebrow": "Değerini kanıtla",
     "queue_subtitle": "Bir rakip bul ve savaş",
@@ -3911,7 +3978,7 @@
     "presage_hit": "Güzel tahmin — kart elinize katıldı.",
     "presage_miss": "Iskalandı. Doğru kart yeşil renkte.",
     "apprentissage_title": "📖 Öğrenme",
-    "apprentissage_subtitle": "Yaratık hangi aksiyonu ezberlemeli?",
+    "apprentissage_subtitle": "Birim hangi aksiyonu ezberlesin?",
     "foi_title": "✨ İnanç",
     "foi_subtitle": "Ele alınacak bir kart seçin. Maliyeti İnancınızdan düşülür, kalanı korunur.",
     "conquete_title": "🚩 Fetih",
@@ -3929,7 +3996,7 @@
     "eveil_blocked_board_plein": "Alanınız dolu.",
     "eveil_blocked_vie": "Maliyeti için yeterli can puanınız yok.",
     "eveil_blocked_main": "Ek maliyetleri için elinizde yeterli kart yok.",
-    "eveil_blocked_plateau": "Feda edilecek yeterli yaratık yok.",
+    "eveil_blocked_plateau": "Feda edilecek yeterli birim yok.",
     "eveil_blocked_deck": "Destenizde sürgüne gönderilecek yeterli kart yok.",
     "eveil_blocked_sans_cible": "Bu aksiyon için geçerli hedef yok.",
     "eveil_suspend": "Uyanışa al ({count, plural, one {# puan} other {# puan}})",
@@ -3938,7 +4005,7 @@
     "eveil_max_hint": "Son puan oyuna girişin kendisidir: hedef seçimiyle birlikte ayrıca ödenir.",
     "choix_ou_title": "⚖️ Seçim",
     "synergie_title": "Sinerji — bir yetenek seçin",
-    "synergie_subtitle": "Bu yaratık, seçilen yetenek hem sizde hem rakipte her tetiklendiğinde bonusunu kazanır.",
+    "synergie_subtitle": "Bu birim, seçilen yetenek her tetiklendiğinde, sizde de rakipte de, bonusunu kazanacak.",
     "synergie_search": "Yetenek ara…",
     "synergie_in_play": "Oyunda olanlar",
     "synergie_others": "Diğer yetenekler",
@@ -3950,10 +4017,10 @@
     "mutation_button_title": "Mutasyon: bu kartı dönüştür (ücretsiz, yalnızca bir kez)",
     "pacte_lie_title": "Şeytan Paktı: Bu Şeytan, birimlerinizden birinin aldığı hasarı üstlenir. Elinizden çıkarsa, o birim bonusunu kaybeder.",
     "mutation_discover": "Mutasyon — Keşif {n}/2",
-    "mutation_discover_subtitle": "Maliyeti {x} olan sıradan bir yaratık seç",
+    "mutation_discover_subtitle": "{x} maliyetli sıradan bir birim seçin",
     "mutation_pick_ability": "Mutasyon — Yetenek {n}/2",
-    "mutation_pick_subtitle": "Bu yaratığın miras bırakacağı yeteneği seç",
-    "mutation_empty": "Bu maliyette uygun yaratık yok.",
+    "mutation_pick_subtitle": "Bu birimin miras bırakacağı yeteneği seçin",
+    "mutation_empty": "Bu maliyette uygun birim yok.",
     "mutation_cancel": "İptal",
     "infestation_caption": "🪳 Istila",
     "infestation_eclosion_caption": "🪳 Istila — yumurtadan çıkış",
@@ -3976,11 +4043,11 @@
     "stat_hero_start": "Başlangıç kahramanı",
     "stat_starting_hand": "Başlangıç eli",
     "stat_mana_growth": "Mana (her tur artar)",
-    "stat_max_board": "Sahadaki azami yaratık",
+    "stat_max_board": "Sahadaki azami birim",
     "turn_title": "Bir turun akışı",
     "turn_intro": "Her turunuzun başında, sırasıyla:",
     "hand_title": "El ve kart çekme",
-    "creatures_title": "Yaratıklar",
+    "creatures_title": "Birimler",
     "spells_title": "Aksiyonlar",
     "combat_title": "Savaş",
     "combat_see_full_list": "Yeteneklerin tam listesi sayfanın altında.",
@@ -4002,36 +4069,36 @@
     "lexicon_subtitle": "Oyunla her zaman güncel, eksiksiz başvuru kaynağı. « X » ve « Y », her kartta belirlenen değerlerdir.",
     "lexicon_title": "Tüm yetenekler",
     "search_placeholder": "Yetenek ara…",
-    "creature_abilities_group": "Yaratık yetenekleri ({count})",
+    "creature_abilities_group": "Birim yetenekleri ({count})",
     "spell_abilities_group": "Aksiyon yetenekleri ({count})",
     "no_ability_match": "« {query} » ile eşleşen yetenek yok.",
-    "goal_text": "Her oyuncu, kahramana göre <hi>{min} ile {max} arasında can puanıyla</hi> başlayan bir <hi>kahramanı</hi> canlandırır (çoğunlukla {usual}): güçlü bir yetenek birkaç CP eksiğe mal olur, mütevazı bir yetenek birkaç CP fazlayla dengelenir. Rakip kahramanın can puanını <hi>{zero}</hi> seviyesine düşürerek oyunu kazanırsınız. Bunun için yaratıklar çağırır ve aksiyonlar oynarsınız.",
+    "goal_text": "Her oyuncu, kahramanına göre <hi>{min} ile {max} arasında can puanıyla</hi> başlayan bir <hi>kahramanı</hi> canlandırır (çoğunlukla {usual}): güçlü bir yetenek birkaç can eksiğiyle, mütevazı bir yetenek birkaç can fazlasıyla dengelenir. Rakip kahramanın can puanını <hi>{zero}</hi> seviyesine indirerek oyunu kazanırsınız. Bunun için birimler tasarlar ve aksiyonlar oynarsınız.",
     "stat_hero_start_value": "{min}–{max} CP",
     "stat_starting_hand_value": "{first} veya {second} kart",
     "read_title": "Bir kartı okumak",
     "read_intro": "Bir kartın üzerindeki tüm sayıların sabit bir yeri vardır; elde, sahada ve üzerine gelince (tablette uzun basınca) açılan ayrıntı balonunda aynı yerdedir. Bu balon, kalkanları hiçbir zaman örtmeden yeteneklerin metnini ekler.",
-    "read_demo_creature": "Yaratık: maliyet 4, saldırı 3, CP 5",
+    "read_demo_creature": "Birim: maliyet 4, saldırı 3, can 5",
     "read_demo_action": "Aksiyon: yalnızca maliyet, ucu aşağıda",
     "read_demo_item": "Eşya: yerleştirme maliyeti, kuşanma maliyeti, bonus",
     "read_b_cost": "<hi>Sol üstteki mavi kalkan</hi>: mana maliyeti. Açık mavi bir sayı, maliyetin düştüğünü gösterir.",
-    "read_b_stats": "<hi>Altta, sağdaki kalkanlar</hi>: bir yaratığın saldırısı (kırmızı) ve can puanları (yeşil). Yeşil bir sayı bonusu, kırmızı bir sayı ise azalmış bir değeri gösterir.",
+    "read_b_stats": "<hi>Sağ alttaki kalkanlar</hi>: bir birimin saldırısı (kırmızı) ve can puanı (yeşil). Yeşil rakam bonusu, kırmızı rakam azalmış bir değeri gösterir.",
     "read_b_tokens": "<hi>Sağ üstteki jetonlar</hi>: ek maliyetler ve uyanış (aşağıda ayrıntılı anlatılır). Neye ihtiyaç duyduğunu okumak için birinin üzerine gelin.",
     "read_b_bar": "<hi>Alt çubuk</hi>: her yetenek için bir simge; tetikleyicisine göre renklendirilir (bkz. “Tetikleyiciler”).",
-    "read_items": "<hi>Eşyalar</hi> üçüncü kart türüdür. Sahaya, birim yuvalarının dışına konurlar (en fazla <hi>{maxEnJeu} eşya</hi> oyunda olabilir) ve etkisiz kalırlar: ne saldırıya uğrayabilirler ne de birim sayılırlar. Onları koymak için maliyetlerini, ardından bir müttefik yaratığa takmak için <hi>kuşanma maliyetini</hi> (mananın altındaki kartuş) ödersiniz; yaratık da onların \"+X/+Y\" bonuslarını ve yeteneklerini alır. Bir yaratık en fazla <hi>{maxParUnite} eşya</hi> taşıyabilir ve bunların bonusları toplanır. Eşyaları bu maliyeti yeniden ödeyerek istediğiniz zaman başka yaratığa takabilirsiniz; taşıyıcı ölürse eşya oyunda kalır, ancak kuşanılmamış olur.",
+    "read_items": "<hi>Eşyalar</hi> üçüncü kart türüdür. Birim yerlerinin dışında sahaya konurlar (en fazla <hi>{maxEnJeu} eşya</hi> oyunda olabilir) ve etkisiz kalırlar: saldırılamazlar, birim sayılmazlar. Onları koymak için maliyetlerini, ardından bir müttefik birime takmak için (mananın altındaki kartuşta yazan) <hi>kuşanma maliyetini</hi> ödersiniz; birim de onların « +X/+Y » bonuslarını ve yeteneklerini alır. Bir birim en fazla <hi>{maxParUnite} eşya</hi> taşır ve bonuslar toplanır. Bu maliyeti yeniden ödeyerek istediğiniz kadar yeniden kuşanabilirsiniz; taşıyıcı ölürse eşya oyunda kalır, ama kuşanılmamış olur.",
     "turn_b_mana": "<hi>Azami mananız 1 artar</hi> ({max} değerine kadar), ardından mananız tamamen yenilenir.",
     "turn_b_draw": "<hi>1 kart çekersiniz</hi>.",
     "turn_b_discover_v1": "<hi>1 kart çekersiniz</hi> — ancak <hi>iki turdan birinde</hi> (2., 4., 6. turlarınızda…) kart çekmenin yerini bir <hi>keşif</hi> alır. Maliyetleri farklı 3 Sıradan karttan 1 tanesini seçersiniz: 2’si kendi hizbinizden, 1’i ittifakınızdaki başka bir hizipten. Kart sizin için yaratılır: destenizden kart eksilmez.",
     "turn_b_discover_v2": "<hi>1 kart çekersiniz</hi> — ancak <hi>iki turdan birinde</hi> (2., 4., 6. turlarınızda…) kart çekmenin yerini bir <hi>keşif</hi> alır. Maliyetleri farklı 3 Sıradan karttan 1 tanesini seçersiniz: 1’i kendi hizbinizden, 1’i ittifakınızdaki başka bir hizipten ve 1’i aynı yönelimden ya da tarafsız başka bir ittifaktan (bir kademe daha pahalı). Kart sizin için yaratılır: destenizden kart eksilmez.",
-    "turn_b_wake": "Yaratıklarınız \"uyanır\": bu tur yeniden saldırabilirler.",
+    "turn_b_wake": "Birimleriniz « uyanır »: bu tur yeniden saldırabilirler.",
     "turn_b_play": "Mananızın izin verdiği kadar kart oynarsınız, saldırırsınız, ardından sırayı devredersiniz.",
-    "turn_first": "<hi>İlk</hi> oyun {mana} manayla başlar: mana temel kaynaktır ve her tur artar. Başlamak bir avantajdır — yaratığınızı rakipten önce koyar ve bir tur erken saldırırsınız — bu yüzden oyun bunu iki şekilde dengeler: <hi>ikinci</hi> başlayan oyuncu bir <hi>Mana Kıvılcımı</hi> alır (ilk turu için +1 mana), ilk başlayan oyuncu ise <hi>bir kart eksikle</hi> başlar.",
+    "turn_first": "<hi>İlk</hi> oyun {mana} manayla başlar: mana temel kaynaktır ve her tur artar. Başlamak bir avantajdır — birimini rakipten önce koyarsın ve bir tur erken saldırırsın — bu yüzden oyun bunu iki şekilde dengeler: <hi>ikinci</hi> başlayan oyuncu bir <hi>Mana Kıvılcımı</hi> alır (ilk turu için +1 mana), ilk başlayan oyuncu ise <hi>bir kart eksikle</hi> başlar.",
     "turn_timer": "Bir tur en fazla <hi>{normal} saniye</hi> sürer; her oyuncunun ilk {tours} turunda ise yalnızca <hi>{court} saniye</hi>. Başka bir oyuncuya karşı, <hi>{inactifs} ardışık tur boyunca hiçbir şey oynamadan</hi> süreyi bitirmek oyunu kaybettirir.",
     "hand_text": "<hi>{second} kartla</hi> başlarsınız — oyuna siz başlıyorsanız <hi>{first}</hi> kartla — ve <hi>mulligan</hi> sırasında (oyun başlamadan önce) istediğiniz kadarını değiştirebilirsiniz. Eliniz en fazla <hi>{max} kart</hi> tutabilir — fazlası çekilirse kaybolur. Desteniz boşsa ve kart çekmeniz gerekiyorsa, giderek artan <hi>yorgunluk</hi> hasarı alırsınız.",
-    "creatures_text": "Bir yaratığın <hi>saldırısı (ATK)</hi> ve <hi>can puanı (CP)</hi> vardır. Onu çağırdığınızda <hi>çağrı yorgunluğu</hi> ile gelir: sahaya indirildiği tur saldıramaz (<hi>Av</hi> yeteneğine sahip değilse). Bir sonraki turdan itibaren bir düşman yaratığa ya da rakip kahramana saldırabilir. Sahada en fazla <hi>{max} yaratık</hi> bulunabilir.",
-    "spells_text": "Bir aksiyon anında etkisini gösterir, ardından <hi>mezarlığa</hi> gider. Bazı aksiyonlar bir <hi>hedef</hi> gerektirir (bir yaratık, bir kahraman…). Bir aksiyon ayrıca <hi>bir yaratık yeteneği kazandırabilir</hi>: hedeflenen bir yaratığa ya da tüm müttefik birimlerinize (üzerinde “A” harfi bulunan simge).",
-    "spells_emblem": "Bazı kartlar, hem aksiyonlar hem yaratıklar, bir <hi>amblem</hi> bırakır: bir karta değil, bir <hi>oyuncuya</hi> bağlı kalıcı bir etkidir. Kaynağı ortadan kalksa bile (yaratık ölse, aksiyon sonuçlansa da) varlığını sürdürür ve seçilen her tetiklenme anında (sahaya girme, saldırı, ölüm, tur sonu…) etkilediği oyuncunun tarafında yeniden uyanır; bu, oyun sonuna ya da süresinin bitimine kadar sürer.",
-    "combat_intro": "Bir yaratık başka bir yaratığa saldırdığında, ikisi de birbirine <hi>aynı anda</hi> saldırı değeri kadar hasar verir. Rakip kahramana saldırırsa ona ATK değeri kadar hasar verir. Bazı önemli kurallar:",
-    "combat_b_taunt": "<hi>Kışkırtma</hi>: önce Kışkırtma yeteneğine sahip düşman yaratıklara saldırmanız gerekir… ancak <hi>Uçuş</hi> yeteneğine sahip bir yaratıkla saldırıyorsanız bu geçerli değildir.",
+    "creatures_text": "Bir birimin <hi>saldırısı (SLD)</hi> ve <hi>can puanı (CAN)</hi> vardır. Onu tasarladığınızda <hi>tasarlama yorgunluğuyla</hi> gelir: konduğu tur saldıramaz (<hi>Av</hi> yeteneği yoksa). Sonraki turdan itibaren bir düşman birime ya da rakip kahramana saldırabilir. Sahada en fazla <hi>{max} birim</hi> bulunabilir.",
+    "spells_text": "Bir aksiyon anında etkisini gösterir, sonra <hi>mezarlığa</hi> gider. Bazı aksiyonlar bir <hi>hedef</hi> gerektirir (bir birim, bir kahraman…). Bir aksiyon ayrıca hedeflenen bir birime ya da tüm müttefik birimlerinize <hi>birim yeteneği verebilir</hi> (« A » ile işaretli simge).",
+    "spells_emblem": "Aksiyonlar da birimler de bazen bir <hi>amblem</hi> koyar: bir karta değil, bir <hi>oyuncuya</hi> bağlı kalıcı bir efekt. Kaynağı yok olsa bile (birim ölse, aksiyon çözülse) varlığını sürdürür ve etkilediği oyuncuda seçilen her anda — oyuna girişte, saldırıda, ölümde, tur sonunda… — oyun sonuna ya da süresinin bitimine kadar yeniden uyanır.",
+    "combat_intro": "Bir birim bir diğerine saldırdığında, ikisi de birbirine <hi>aynı anda</hi> saldırı değeri kadar hasar verir. Rakip kahramana saldırırsa ona SLD değeri kadar hasar verir. Birkaç önemli kural:",
+    "combat_b_taunt": "<hi>Kışkırtma</hi>: önce Kışkırtma sahibi düşman birimlere saldırmalısınız… <hi>Uçuş</hi> sahibi bir birim hariç.",
     "combat_b_shield": "<hi>Kalkan</hi>: alınan ilk yarayı emer.",
     "combat_b_first": "<hi>İlk Vuruş</hi>: rakipten önce vurur (rakip yalnızca hayatta kalırsa karşılık verir).",
     "combat_b_resist": "<hi>Direnç X</hi> alınan hasarı azaltır, <hi>Zırh</hi> savaş hasarını yarıya böler.",
@@ -4041,15 +4108,15 @@
     "trig_permanent_name": "Beyaz — kalıcı",
     "trig_permanent_when": "Pasif, aura ya da ölüm çığlığı: kart oradayken etkindir.",
     "trig_entry_name": "Sarı — oyuna giriş / aksiyon",
-    "trig_entry_when": "Yaratık oyuna girdiğinde ya da aksiyon çözüldüğünde.",
+    "trig_entry_when": "Birim oyuna girdiğinde veya aksiyon çözüldüğünde.",
     "trig_tap_name": "Turuncu — etkinleştirme",
-    "trig_tap_when": "Yaratığa tıklayarak tetiklediğiniz, turda bir kez kullanılabilen güç (geldiği tur kullanılamaz, Av hariç). Etkinleşen bir yaratık o tur artık saldıramaz.",
+    "trig_tap_when": "Birime tıklayarak tetiklediğiniz, turda bir kez kullanılabilen güç (geldiği tur kullanılamaz, Av hariç). Etkinleşen bir birim o tur artık saldıramaz.",
     "trig_attack_name": "Macenta — saldırıda",
-    "trig_attack_when": "Yaratık her saldırdığında, savaş hasarından önce.",
+    "trig_attack_when": "Birim her saldırdığında, savaş hasarından önce.",
     "trig_death_name": "Koyu kırmızı — ölümde",
-    "trig_death_when": "Yaratık öldüğünde.",
+    "trig_death_when": "Birim öldüğünde.",
     "trig_wound_name": "Limon yeşili — yara",
-    "trig_wound_when": "Yaratık ölmeden yaralandığında (her yaralanmada).",
+    "trig_wound_when": "Birim ölmeden yaralandığında (her yaralanmada).",
     "trig_low_hp_name": "Mor — 15 CP altı",
     "trig_low_hp_when": "Kahramanınız 15 can puanının altına düştüğünde.",
     "trig_start_of_turn_name": "Gümüş — tur başı",
@@ -4064,11 +4131,11 @@
     "trig_delay_when": "Yalnızca bir kez, sonraki X. turunuzun başında (1 ila 3).",
     "trig_markers_intro": "Birkaç işaret simgeyi tamamlar:",
     "mark_compose_name": "✦ Bileşik etki",
-    "mark_compose_text": "Sağ üstte, tetikleyicinin renginde bir kıvılcım. Etki; bir tetikleyici, bir içerik ve bir hedeften oluşturulur — örneğin “Öldüğünde: tüm düşman yaratıklara 2 hasar verir”. Tam metni ayrıntı balonunda yer alır.",
+    "mark_compose_text": "Sağ üstte, tetikleyicinin renginde bir kıvılcım. Etki; bir tetikleyici, bir içerik ve bir hedeften oluşur — örneğin « Ölünce: tüm düşman birimlere 2 hasar verir ». Tam metni ayrıntı balonunda yer alır.",
     "mark_all_name": "“A”: tüm birimler",
     "mark_all_text": "Sol altta bir “A”: yetenek, seçilen bir hedef yerine bir tarafın (ya da her iki tarafın) tüm birimlerini vurur. Bir aksiyonda ise tüm birimlerinize verilen bir yeteneği belirtir.",
     "mark_self_name": "« S » : kendi üzerine",
-    "mark_self_text": "Aynı yerde bir « S »: yetenek, bir aksiyondaki gibi başka bir birime değil, onu taşıyan birime uygulanır — örneğin yaratığın kendine verdiği bir Güçlendirme.",
+    "mark_self_text": "Aynı yerde bir « S »: yetenek, bir aksiyondaki gibi başka bir birime değil, onu taşıyan birime uygulanır — örneğin birimin kendine verdiği bir Güçlendirme.",
     "mark_self_label": "Kendi üzerine",
     "mark_or_name": "« / » : biri VEYA diğeri",
     "mark_or_text": "Bir çizgiyle ayrılmış iki bileşik etki bir seçim oluşturur: çözümleme sırasında yalnızca birini, belirlediğinizi oynarsınız.",
@@ -4080,12 +4147,12 @@
     "mark_value_text": "Simgenin yanındaki sayı, bu karttaki yeteneğin X (veya X/Y) değeridir. “?” işareti, rastgele belirlenen bir değeri gösterir.",
     "trig_choice": "Bir efekt sizden bir <hi>seçim</hi> yapmanızı istediğinde (bir hedef ya da birkaç kart arasından biri), seçimi her zaman efektin <hi>sahibi</hi> yapar; rakibin turunda bile. Elinizde <hi>{s} saniye</hi> vardır ve bu süre boyunca tur sayacı durur; yanıt verilmezse oyun rastgele karar verir. “Saldırırken” tetiklenen bir seçim, savaştan <hi>önce</hi> çözülür.",
     "hero_hp": "Her kahramanın kendine özgü <hi>başlangıç can puanı</hi> vardır ({min} ile {max} arası) ve bu aynı zamanda kahramanın <hi>azami</hi> canıdır: hiçbir iyileştirme canı bunun üzerine çıkaramaz. “15 CP altı” eşiği tüm kahramanlar için aynıdır.",
-    "hero_power": "Kahramanınızın, mana bedelini ödeyerek <hi>turda bir kez</hi> kullanabileceği bir <hi>gücü</hi> vardır. Kahramana göre bir yaratığa yetenek kazandırabilir, bir aksiyon efekti tetikleyebilir ya da kalıcı bir <hi>amblem</hi> yerleştirebilir (örneğin tüm birimlerinizi güçlendirmek gibi).",
+    "hero_power": "Kahramanınızın, mana bedelini ödeyerek <hi>turda bir kez</hi> kullanabileceği bir <hi>gücü</hi> vardır. Kahramana göre bir birime yetenek kazandırabilir, bir aksiyon etkisi tetikleyebilir veya kalıcı bir <hi>amblem</hi> yerleştirebilir (örn. tüm birimlerinizi güçlendirmek).",
     "hero_orbit": "Kahramanın portresinin çevresinde onun <hi>yörüngesi</hi> döner: amblemleri (eşkenar dörtgenler) ve sayaçları (madalyonlar). Bunlar aşağıda anlatılıyor. Her öğe üzerine gelindiğinde açıklanır; rakip kahramanınkiler de ayna görüntüsü olarak görünür.",
     "costs_intro": "Bazı güçlü kartlar, <hi>mana dışında</hi>, oynarken harcamanız gereken bir kaynak daha ister. Bu bedeller mana bedeline eklenir, aynı kartta birbirleriyle birikir ve <hi>asla azaltılamaz</hi>: ne Kanalizasyon, ne Yardımlaşma, ne de Odaklanma bunları görür.",
     "costs_b_life": "<hi>Can puanı</hi>: kahramanınız bedeli canıyla öder. Kahramanı öldürecekse mümkün değildir.",
     "costs_b_discard": "<hi>Eleme</hi>: elinizden seçtiğiniz N başka kartı mezarlığa atarsınız.",
-    "costs_b_sacrifice": "<hi>Kurban</hi>: seçtiğiniz N müttefik yaratığı yok edersiniz; bu yaratıkların son nefes etkileri tetiklenir.",
+    "costs_b_sacrifice": "<hi>Kurban</hi>: seçtiğiniz N müttefik birimi yok edersiniz — onların ölüm çığlığı etkileri tetiklenir.",
     "costs_b_exile": "<hi>Sürgün</hi>: <hi>destenizin üstünden</hi> N kart kalıcı olarak çıkarılır. Geleceğinizden ödenen bir bedel.",
     "costs_b_retreat": "<hi>Geri Çekilme</hi>: elinizden N kartı seçtiğiniz sırayla <hi>destenizin en üstüne</hi> geri koyarsınız — en son koyduğunuz kart ilk çekeceğiniz kart olur. Bu, kart değil tempo bedelidir: o kartları yeniden göreceksiniz.",
     "costs_demo_vie": "Can: 2 CP",
@@ -4112,16 +4179,16 @@
     "emblem_demo_triggered": "Tetiklenen, 2 kez uygulanmış",
     "emblem_demo_curse": "Rakibin Laneti",
     "emblems_text": "<hi>Amblemler</hi> elmas biçimindedir ve türlerine göre renklendirilir: kalıcı etkiler için <hi>arduvaz grisi</hi>, süreli etkiler için <hi>kahverengi</hi> — altın noktalar kalan turları gösterir, sonuncusu turuncuya döner —, bir olaya (tur sonu, saldırı, ölüm…) tepki veren amblemler için <hi>mavi</hi>. <hi>Kırmızı kenarlık</hi> rakip tarafından uygulanmış bir lanete, «×N» ise birden çok kez uygulanmış bir amblemə işaret eder.",
-    "zones_title": "Bölge değiştirmek: bir yaratık neyi korur",
-    "zones_intro": "Sahadan ayrılan bir yaratık — ele geri gönderilmiş, mezarlığa yollanmış ya da desteye geri konmuş olsun — <hi>aynı kart</hi> olarak kalır: sıfırlanmaz. Oyuna geri dönerse geçmişiyle birlikte döner.",
-    "zones_b_keeps": "<hi>Kalıcı</hi> SLD ve CAN bonuslarını ve cezalarını (Güçlendirme, Antrenman, Zayıflatma, Sadakat kazanımları, Leşyiyicilik, Zenginlik, Sürü İçgüdüsü, Yutma…) ve <hi>kendisine verilen yetenekleri</hi> <hi>korur</hi>. Ölmüş bir yaratık bunları mezarlıkta da muhafaza eder.",
+    "zones_title": "Bölge değiştirmek: bir birimin koruduğu şeyler",
+    "zones_intro": "Sahadan ayrılan bir birim — ele geri gönderilmiş, mezarlığa yollanmış veya desteye geri konmuş olsun — <hi>aynı kart</hi> olarak kalır: sıfırlanmaz. Oyuna geri dönerse geçmişiyle birlikte döner.",
+    "zones_b_keeps": "<hi>Kalıcı</hi> SAL ve CAN bonuslarını ve cezalarını (Güçlendirme, Antrenman, Zayıflatma, Sadakat kazanımları, Leşyiyicilik, Zenginlik, Sürü İçgüdüsü, Yutma…) ve <hi>kendisine kazandırılan yetenekleri</hi> <hi>korur</hi>. Ölü bir birim bunları mezarlıkta da muhafaza eder.",
     "zones_b_loses": "<hi>Sahaya bağlı olan her şeyi kaybeder</hi>: aura bonusları (Komuta, Melez Kan, Ataların Gücü, Saflık, Kurban Eşiği) geri döndüğünde yeniden hesaplanır; eşyasının bonusu ise eşyadan ayrılır ve eşya oyunda kalır; yaraları ve durumları (Zehir, Felç, maruz kaldığı etkisizleştirme); Öğrenme ile ezberlenen aksiyon da kaybolur.",
     "zones_b_healed": "<hi>İyileşmiş olarak geri döner</hi>, bonuslar dahil azami CAN değeriyle — onu 1 CAN ile geri getiren Diriliş hariç.",
     "zones_b_rearmed": "Kalkan, Savuşturma, Gölge ve Diriliş <hi>yeniden kullanılabilir hâle gelir</hi>; ayrıca yaratık yeniden çağrı hastalığına yakalanır (Av hariç).",
     "zones_b_entry": "Yeniden oynandığında, <hi>“oyuna girişte”</hi> etkileri tekrar tetiklenir: bu etkilerin kazanımları, korunan bonuslara eklenir.",
-    "zones_b_stolen": "Sahadan ayrılan <hi>çalınmış</hi> bir yaratık, asıl sahibine geri döner.",
-    "zones_b_hand": "<hi>Elde hiçbir yetenek etkin değildir</hi>, koruma bile. Elde yaralanan bir yaratık yarasını korur; canı 0’a düştüğünde ölüm etkisi tetiklemeden mezarlığa gider.",
-    "zones_silence": "Bir yaratığın kazanımlarını silip onu basılı değerlerine döndüren tek şey <hi>Susturma</hi>’dır; auralara ve taşıdığı eşyaya dokunmaz.",
+    "zones_b_stolen": "Sahadan ayrılan <hi>çalınmış</hi> bir birim asıl sahibine geri döner.",
+    "zones_b_hand": "<hi>Elde hiçbir yetenek etkin değildir</hi>, koruma bile. Elde yaralanan bir birim yarasını korur; canı 0’a düşerse ölüm etkisi tetiklemeden mezarlığa gider.",
+    "zones_silence": "Yalnızca <hi>Susturma</hi>, bir birimin kazanımlarını siler ve onu basılı değerlerine döndürür — auralara ve taşıdığı eşyaya dokunmaz.",
     "singulier_text": "Bazı yetenekler <hi>Tekil</hi> koşulunu taşır; bu koşul iki renkli simgesinden tanınır (bir yanı <teal>turkuaz</teal>, diğer yanı tetikleyicinin rengindedir). Bu yetenekler yalnızca <hi>başlangıç destenizde</hi> <hi>hiç tekrarlanan kart yoksa</hi> tetiklenir. Bu durum düelloya başlarken belirlenir ve bir daha değişmez: oyun sırasında ele geçirilen, üretilen veya kopyalanan kartlar bunu etkilemez; oyunda kazanılan bir kart da eski sahibinin değil sizin durumunuzdan yararlanır. Bunu zorunlu kılan bir deste kurma kuralı yoktur; aynı karttan birden fazla almaktan vazgeçenler için bir ödüldür. Deste kurucu, destenizin tekil olup olmadığını size gösterir; rakibiniz ise sizinkini ancak oynadığınızı gördüğü ilk Tekil yetenekte öğrenir.",
     "deck_intro": "Bir deste tam olarak <hi>{n} kart</hi> içerir ve şu kurallara uyar:",
     "deck_b_alliance": "Destede yalnızca <hi>tek bir ana İttifak</hi> bulunur.",
@@ -4143,9 +4210,9 @@
     "tcg_loop_choice": "Her seçim, kendi turu olmasa bile efektin <hi>sahibine</hi> aittir: <hi>{s} sn</hi> süre tanınır, sayaç durur, süre dolarsa rastgele seçilir. “Saldırıda” seçimleri savaştan önce yapılır.",
     "tcg_loop_timer": "Sayaç: tur başına <hi>{normal} sn</hi>, her oyuncunun ilk {tours} turunda <hi>{court} sn</hi>. Üst üste <hi>{inactifs} tur</hi> süre dolup hiçbir eylem yapılmazsa yenilgi alınır.",
     "tcg_loop_win": "Zafer: rakip kahramanın <hi>0 CP</hi>’ye düşmesi. Deste biterse artan <hi>yorgunluk</hi> hasarı alınır.",
-    "tcg_loop_caps": "Alan en fazla <hi>{board} yaratık</hi> ve <hi>{items} eşya</hi> ile, el ise <hi>{hand}</hi> kartla sınırlıdır.",
+    "tcg_loop_caps": "Saha en fazla <hi>{board} birim</hi> ve <hi>{items} eşya</hi> ile sınırlıdır, el en fazla <hi>{hand}</hi>.",
     "tcg_loop_spark": "İkinci oynayan oyuncu bir <hi>Mana Kıvılcımı</hi> alır (1. turda +1 mana).",
-    "tcg_loop_sickness": "Varsayılan olarak <hi>Çağrı Hastalığı</hi> vardır; <hi>Av</hi> bunu kaldırır, <hi>Akın</hi> ise “hasta” durumdayken saldırıya izin verir (yalnızca yaratıklar için, asla kahraman için değil).",
+    "tcg_loop_sickness": "Varsayılan olarak <hi>çağrı hastalığı</hi> vardır; <hi>Av</hi> onu kaldırır, <hi>Akın</hi> « hasta » iken saldırıya izin verir (yalnızca birimler, asla kahraman).",
     "tcg_deck_mono": "<hi>Tek ittifak</hi>, <hi>tek hizip</hi>, <hi>en fazla 4 Paralı Asker</hi>.",
     "tcg_deck_slots": "Nadirlik slotları: <hi>2 / 4 / 6 / 8 / 30</hi> (Eşsiz / Destansı / Ender / Nadir Bulunan / Yaygın).",
     "tcg_deck_copies": "Kopyalar: yaygın olmayanlar <hi>×1</hi>, yaygınlar <hi>×3</hi>.",
@@ -4164,8 +4231,8 @@
     "tcg_hs_counters": "Sayaçlar (tıklama = 3 karttan 1’ini keşfet): <hi>Tasarruf</hi> (≤ {epargne}, boşaltılır, oyundaki bedeli ≤ sayaç olan kartlar), <hi>İnanç</hi> (≤ {foi}, KENDİ destenden kartlar, yalnızca ödenen bedel düşülür), <hi>Fetih</hi> (eşik {conquete}, RAKİP destesinden maçın sonuna kadar çalınan kart), <hi>İcat</hi> (parça parça geliştirilen 0/1 makine, her İcat için 1 mana, en fazla {inventions}, tıklama = ele).",
     "tcg_hs_singulier": "<hi>Tekil</hi>: bir yeteneğe bağlı koşul — yalnızca başlangıç destesinde hiç kopya kart yoksa etkindir (oyun başında sabitlenir). <hi>Amblem</hi>: bir oyuncunun üzerine konan kalıcı etki, kaynağı gitse de sürer.",
     "tcg_hs_discounts": "Bedel indirimleri: <hi>Kanalizasyon</hi> (aksiyonlar, sahaya göre), <hi>Yardımlaşma</hi> (aynı ırktan müttefiklere göre).",
-    "tcg_hs_grant": "Bir aksiyon <hi>bir yaratık yeteneği verebilir</hi>: hedefe veya tüm birimlerinize (“A” işareti).",
-    "tcg_hs_items": "<hi>Eşyalar</hi>: 3. kart türü, desteye dahil değildir. Yaratık yerlerinin dışında ({maxEnJeu} adede kadar oyunda) etkisizdir; yerleştirme bedeli + tekrar oynanabilir <hi>kuşanma bedeli</hi>, müttefik yaratık başına en fazla {maxParUnite}, taşıyıcı ölse de oyunda kalır.",
+    "tcg_hs_grant": "Bir aksiyon <hi>birim yeteneği kazandırabilir</hi>: hedefe veya tüm birimlerinize (« A » işareti).",
+    "tcg_hs_items": "<hi>Eşyalar</hi>: 3. kart türü, desteye dahil değildir. Birim yerlerinin dışındadır (oyunda en fazla {maxEnJeu}), etkisizdir; yerleştirme bedeli + tekrar oynanabilen <hi>kuşanma bedeli</hi>, müttefik birim başına en fazla {maxParUnite}, taşıyıcı ölünce oyunda kalır.",
     "tcg_hs_colors": "Simge rengi = tetikleyici: beyaz kalıcı, <centry>sarı</centry> giriş/aksiyon, <ctap>turuncu</ctap> etkinleştirme, <cattack>macenta</cattack> saldırı, <cdeath>kırmızı</cdeath> ölüm, <cwound>limon</cwound> yara, <clowhp>mor</clowhp> 15 CP altı, <cstart>gümüş</cstart> tur başı, <cend>yeşil</cend> tur sonu, <creturn>mavi</creturn> ele dönüş, <cdraw>camgöbeği</cdraw> kart çekme, <cdelay>kehribar</cdelay> Gecikme X. İşaretler: <hi>✦</hi> bileşik etki, <hi>A</hi> tüm birimler, <hi>S</hi> kendi üzerine, <hi>/</hi> VEYA seçimi, iki renkli Tekil, üstü çizili etkisizleştirilmiş.",
     "al_title": "Tarafını Seç",
     "al_text1": "Her kart bir <hi>ittifaka</hi> aittir; ittifak da kendi içinde <hi>hiziplere</hi> ayrılır. İttifak evreni ve <hi>yönelimi</hi> belirler: İyi, Tarafsız ya da Kötücül. Hizip ise oyun tarzını belirler.",
@@ -4248,7 +4315,7 @@
     "cancel": "İptal",
     "choose_alliance_first_tab": "Önce 1 · Hazırlık sekmesinden bir ittifak seçin.",
     "search_placeholder": "Ara...",
-    "creatures": "Yaratıklar",
+    "creatures": "Birimler",
     "spells": "Aksiyonlar",
     "items": "Eşyalar",
     "all_capabilities": "Yetenekler",
@@ -4431,10 +4498,10 @@
     "cost_exile": "Sürgün",
     "cost_topdeck": "Geri Çekilme",
     "cost_retreat": "Geri Çekilme",
-    "cost_retreat_desc": "Bu kartlar, mana bedeline ek olarak savaş alanındaki yaratıkların elinize geri alınmasını gerektirir.",
+    "cost_retreat_desc": "Bu kartlar, mana bedellerine ek olarak sahadaki birimleri elinize geri çekmenizi gerektirir.",
     "cost_life_desc": "Bu kartlar, mana bedeline ek olarak kahramanın can puanlarıyla da ödenir.",
     "cost_discard_desc": "Bu kartlar, mana bedeline ek olarak elinizden kart atmanızı gerektirir.",
-    "cost_sacrifice_desc": "Bu kartlar, mana bedeline ek olarak kontrol ettiğiniz yaratıkları kurban etmenizi gerektirir.",
+    "cost_sacrifice_desc": "Bu kartlar, mana bedellerine ek olarak kontrol ettiğiniz birimleri kurban etmenizi gerektirir.",
     "cost_exile_desc": "Bu kartlar, mana bedeline ek olarak destenizin üstündeki kartları sürgüne gönderir.",
     "cost_topdeck_desc": "Bu kartlar, mana bedeline ek olarak elinizdeki kartları destenizin üstüne geri koymanızı gerektirir.",
     "commons_count": "{count, plural, one {# ortak kart} other {# ortak kart}} · {factions, plural, one {# hizip} other {# hizip}}"

@@ -19,7 +19,7 @@
       },
       "raid": {
         "label": "Überfall",
-        "desc": "Kann sofort nach der Beschwörung eine feindliche Kreatur angreifen (aber nicht den Helden)."
+        "desc": "Kann direkt nach der Beschwörung eine gegnerische Einheit angreifen (aber nicht den Helden)."
       },
       "convocations_multiples": {
         "label": "Mehrfachherbeirufung",
@@ -152,7 +152,7 @@
       },
       "maitre_darme": {
         "label": "Waffenmeister",
-        "desc": "Rüstet sich kostenlos mit 2 Ihrer im Spiel befindlichen Gegenstände aus, teuerste zuerst, auch wenn sie von Ihren anderen Kreaturen getragen werden."
+        "desc": "Rüstet sich kostenlos mit 2 Ihrer Gegenstände im Spiel aus, die teuersten zuerst, auch wenn sie von Ihren anderen Einheiten getragen werden."
       },
       "neutralisation": {
         "label": "Neutralisierung",
@@ -172,8 +172,8 @@
       },
       "invocation": {
         "label": "Beschwörung X",
-        "desc": "Beschwört eine zufällige Kreatur mit Kosten X aus deiner Sammlung ({alignment}, aktuelles Format).",
-        "desc_any": "Beschwört eine zufällige Kreatur aus deiner Sammlung ({alignment}, aktuelles Format)."
+        "desc": "Beschwört eine zufällige Einheit mit Kosten X aus Ihrer Sammlung ({alignment}, aktuelles Format).",
+        "desc_any": "Beschwört eine zufällige Einheit aus Ihrer Sammlung ({alignment}, aktuelles Format)."
       },
       "malediction": {
         "label": "Fluch X",
@@ -206,7 +206,7 @@
       },
       "pietinement": {
         "label": "Niedertrampeln",
-        "desc": "Beim Angriff geht Schaden, der die LP der anvisierten Kreatur übersteigt, an den gegnerischen Helden."
+        "desc": "Beim Angriff gehen Schäden, die die LP der anvisierten Einheit übersteigen, an den gegnerischen Helden."
       },
       "catalyse": {
         "label": "Katalyse",
@@ -287,11 +287,11 @@
       },
       "dedoublement": {
         "label": "Verdoppelung",
-        "desc": "Erschafft eine exakte Kopie dieser Kreatur im Spiel."
+        "desc": "Erschafft im Spiel eine exakte Kopie dieser Einheit."
       },
       "tactique": {
         "label": "Taktik X",
-        "desc": "Gib einer verbündeten Zieleinheit X zufällige Fähigkeiten von Kreaturen mit gleichen Kosten."
+        "desc": "Gibt einer anvisierten verbündeten Einheit X zufällige Fähigkeiten aus denen von Einheiten mit denselben Kosten."
       },
       "exhumation": {
         "label": "Exhumierung X",
@@ -378,7 +378,7 @@
       },
       "touche_mortel": {
         "label": "Todesberührung",
-        "desc": "Jede Kreatur, die von dieser Einheit verwundet wird, stirbt, unabhängig von ihren LP."
+        "desc": "Jede von dieser Einheit verletzte Einheit stirbt, unabhängig von ihren LP."
       },
       "selection": {
         "label": "Auswahl X",
@@ -428,7 +428,7 @@
       },
       "cataclysme": {
         "label": "Katastrophe X",
-        "desc": "Fügt allen Kreaturen (verbündeten UND gegnerischen) X Schaden zu."
+        "desc": "Fügt allen Einheiten (verbündeten UND gegnerischen) X Schaden zu."
       },
       "deferlement": {
         "label": "Ansturm X",
@@ -436,7 +436,7 @@
       },
       "affaiblissement": {
         "label": "Schwächung -X/-Y",
-        "desc": "Gibt einer anvisierten gegnerischen Kreatur -X ANG und -Y LP."
+        "desc": "Gibt einer anvisierten gegnerischen Einheit -X ANG und -Y LP."
       },
       "renforcement": {
         "label": "Stärkung +X/+Y",
@@ -452,7 +452,7 @@
       },
       "mutation": {
         "label": "Mutation X",
-        "desc": "Auf der Hand: Entdecke 2 gewöhnliche Kreaturen mit Kosten X. Diese Karte erhält ihren besten ANG/LP und je 1 Fähigkeit."
+        "desc": "In der Hand: Entdecke 2 gewöhnliche Einheiten mit Kosten X. Übernimmt deren beste ANG und LP sowie 1 Fähigkeit von jeder."
       },
       "infestation": {
         "label": "Befall X",
@@ -484,8 +484,8 @@
       },
       "apprentissage": {
         "label": "Lehre X",
-        "desc": "Entfernt eine Aktion mit Kosten ≤ X aus deiner Hand und merkt sie sich: Die Kreatur kann sie spielen, ohne Mana zu bezahlen.",
-        "desc_any": "Entfernt eine Aktion aus deiner Hand und merkt sie sich: Die Kreatur kann sie spielen, ohne Mana zu bezahlen."
+        "desc": "Entfernt eine Aktion mit Kosten ≤ X aus Ihrer Hand und merkt sie sich: Die Einheit kann sie ohne Manakosten spielen.",
+        "desc_any": "Entfernt eine Aktion aus Ihrer Hand und merkt sie sich: Die Einheit kann sie ohne Manakosten spielen."
       },
       "impact": {
         "label": "Wucht X",
@@ -546,8 +546,8 @@
       },
       "devoration": {
         "label": "Verschlingen X",
-        "desc": "Zerstört eine anvisierte Einheit mit Kosten ≤ X; diese Kreatur erhält dauerhaft deren ATK und LP.",
-        "desc_any": "Zerstört eine anvisierte Einheit; diese Kreatur erhält dauerhaft deren ATK und LP."
+        "desc": "Zerstört eine anvisierte Einheit mit Kosten ≤ X; diese Einheit erhält dauerhaft deren ANG und LP.",
+        "desc_any": "Zerstört eine anvisierte Einheit; diese Einheit erhält dauerhaft deren ANG und LP."
       },
       "creuser": {
         "label": "Graben X",
@@ -569,11 +569,11 @@
       },
       "entrainement": {
         "label": "Training X",
-        "desc": "+X/+X für deine Kreaturen {alliance_de} auf der Hand."
+        "desc": "+X/+X für Ihre Einheiten {alliance_de} in der Hand."
       },
       "fortifier": {
         "label": "Festigen +X/+Y",
-        "desc": "Die erste Kreatur von oben in deinem Deck erhält dauerhaft +X ATK und +Y LP."
+        "desc": "Die oberste Einheit Ihres Decks erhält dauerhaft +X ANG und +Y LP."
       },
       "preincanter": {
         "label": "Vorzaubern X",
@@ -594,7 +594,7 @@
       },
       "force_des_ancetres": {
         "label": "Kraft der Ahnen +X/+Y",
-        "desc": "Solange dein Friedhof 7 oder mehr Kreaturen enthält, erhält diese Einheit +X ATK und +Y LP."
+        "desc": "Solange Ihr Friedhof 7 oder mehr Einheiten enthält, erhält diese Einheit +X ANG und +Y LP."
       },
       "purete": {
         "label": "Reinheit +X/+Y",
@@ -620,7 +620,7 @@
     "spell_keywords": {
       "touche_mortel": {
         "label": "Todesberührung",
-        "desc": "Jede von dieser Aktion verwundete Kreatur stirbt, unabhängig von ihren LP."
+        "desc": "Jede von dieser Aktion verletzte Einheit stirbt, unabhängig von ihren LP."
       },
       "precision": {
         "label": "Präzision",
@@ -665,7 +665,7 @@
       },
       "chant": {
         "label": "Gesang X",
-        "desc": "Wenn Sie eine Kreatur mit Gesang kontrollieren, werden alle Werte dieser Aktion um X erhöht."
+        "desc": "Wenn Sie eine Einheit mit Gesang kontrollieren, werden alle Werte dieser Aktion um X erhöht."
       },
       "lune": {
         "label": "Mond X",
@@ -722,8 +722,8 @@
       },
       "exhumation": {
         "label": "Exhumierung X",
-        "desc": "Erweckt eine Kreatur (Kosten ≤ X) aus deinem Friedhof auf dem Spielfeld.",
-        "desc_any": "Erweckt eine Kreatur aus deinem Friedhof auf dem Spielfeld, unabhängig von ihren Kosten"
+        "desc": "Belebt eine Einheit (Kosten ≤ X) aus Ihrem Friedhof auf dem Spielfeld wieder",
+        "desc_any": "Belebt eine Einheit aus Ihrem Friedhof auf dem Spielfeld wieder, unabhängig von ihren Kosten"
       },
       "selection": {
         "label": "Auswahl X",
@@ -766,8 +766,8 @@
       },
       "invocation": {
         "label": "Beschwörung X",
-        "desc": "Beschwört eine zufällige Kreatur mit Kosten X aus deiner Sammlung ({alignment}, aktuelles Format).",
-        "desc_any": "Beschwört eine zufällige Kreatur aus deiner Sammlung ({alignment}, aktuelles Format)"
+        "desc": "Beschwört eine zufällige Einheit mit Kosten X aus Ihrer Sammlung ({alignment}, aktuelles Format).",
+        "desc_any": "Beschwört eine zufällige Einheit aus Ihrer Sammlung ({alignment}, aktuelles Format)"
       },
       "impact": {
         "label": "Einschlag X",
@@ -775,7 +775,7 @@
       },
       "deferlement": {
         "label": "Ansturm X",
-        "desc": "Fügt allen feindlichen Kreaturen X Schaden zu."
+        "desc": "Fügt allen gegnerischen Einheiten X Schaden zu"
       },
       "boomerang": {
         "label": "Bumerang",
@@ -787,32 +787,32 @@
       },
       "entrave": {
         "label": "Fesselung X",
-        "desc": "Paralysiert eine anvisierte gegnerische Kreatur für X Runde(n)"
+        "desc": "Lähmt eine anvisierte gegnerische Einheit für X Runde(n)"
       },
       "execution": {
         "label": "Hinrichtung X",
-        "desc": "Zerstört eine ausgewählte Kreatur oder einen ausgewählten Gegenstand mit Kosten ≤ X",
-        "desc_any": "Zerstört eine anvisierte Kreatur oder einen anvisierten Gegenstand"
+        "desc": "Zerstört eine anvisierte Einheit oder einen anvisierten Gegenstand mit Kosten ≤ X",
+        "desc_any": "Zerstört eine anvisierte Einheit oder einen anvisierten Gegenstand"
       },
       "silence": {
         "label": "Stille",
-        "desc": "Entfernt alle Schlüsselwörter einer Zielkreatur und setzt ihre Werte auf die Ausgangswerte zurück; bei einem Gegenstand werden dessen Schlüsselwörter entfernt, seine Eigenschaften bleiben jedoch erhalten"
+        "desc": "Entfernt alle Schlüsselwörter einer anvisierten Einheit und setzt ihre Werte auf den Ursprungswert zurück; bei einem Gegenstand werden seine Schlüsselwörter entfernt, die Werte bleiben erhalten"
       },
       "renforcement": {
         "label": "Stärkung +X/+Y",
-        "desc": "+X/+Y für eine anvisierte verbündete Kreatur."
+        "desc": "+X/+Y für eine anvisierte verbündete Einheit."
       },
       "discipline": {
         "label": "Disziplin +X/+Y",
-        "desc": "Wenn alle Ihre Kreaturen im Spiel Kosten mit derselben Parität wie diese Aktion haben, erhält eine anvisierte verbündete Kreatur +X/+Y."
+        "desc": "Wenn die Kosten aller Ihrer Einheiten im Spiel dieselbe Parität wie die Kosten dieser Aktion haben, +X/+Y für eine anvisierte verbündete Einheit."
       },
       "usurpation": {
         "label": "Usurpation +X/+Y",
-        "desc": "Eine anvisierte verbündete Kreatur erhält +X/+Y für jede gegnerische Karte, die Ihr gespielt habt."
+        "desc": "+X/+Y für eine anvisierte verbündete Einheit pro gegnerischer Karte, die Sie gespielt haben."
       },
       "affaiblissement": {
         "label": "Schwächung -X/-Y",
-        "desc": "Gibt einer feindlichen Zielkreatur -X ATK und -Y LP."
+        "desc": "Gibt einer anvisierten gegnerischen Einheit -X ANG und -Y LP."
       },
       "guerison": {
         "label": "Heilung X",
@@ -874,11 +874,11 @@
       },
       "entrainement": {
         "label": "Training X",
-        "desc": "+X/+X für deine Kreaturen {alliance_de} auf der Hand."
+        "desc": "+X/+X für Ihre Einheiten {alliance_de} in der Hand."
       },
       "fortifier": {
         "label": "Festigen +X/+Y",
-        "desc": "Die erste Kreatur von oben in deinem Deck erhält dauerhaft +X ATK und +Y LP."
+        "desc": "Die oberste Einheit Ihres Decks erhält dauerhaft +X ANG und +Y LP."
       },
       "preincanter": {
         "label": "Vorzaubern X",
@@ -906,7 +906,7 @@
       },
       "cataclysme": {
         "label": "Katastrophe X",
-        "desc": "Fügt allen Kreaturen (verbündeten UND feindlichen) X Schaden zu."
+        "desc": "Fügt allen Einheiten (verbündeten UND gegnerischen) X Schaden zu."
       },
       "espionnage": {
         "label": "Spionage",
@@ -993,16 +993,16 @@
         "token_many": "Token",
         "gain_mana": "erhaltet {x} Mana in diesem Zug",
         "exhumation": "erweckt {who} aus eurem Friedhof (Kosten ≤ {x})",
-        "exhum_one": "eine Kreatur",
-        "exhum_all": "alle Kreaturen",
-        "exhum_upto": "bis zu {n} Kreaturen",
+        "exhum_one": "eine Einheit",
+        "exhum_all": "alle Einheiten",
+        "exhum_upto": "bis zu {n} Einheiten",
         "exhumation_item": "bringt {who} aus eurem Friedhof ins Spiel zurück (Kosten ≤ {x})",
         "exhum_item_one": "einen Gegenstand",
         "exhum_item_all": "alle Gegenstände",
         "exhum_item_upto": "bis zu {n} Gegenstände",
-        "exhum_uoi_one": "eine Kreatur oder einen Gegenstand",
-        "exhum_uoi_all": "alle Kreaturen und alle Gegenstände",
-        "exhum_uoi_upto": "bis zu {n} Kreaturen oder Gegenstände",
+        "exhum_uoi_one": "eine Einheit oder ein Gegenstand",
+        "exhum_uoi_all": "alle Einheiten und alle Gegenstände",
+        "exhum_uoi_upto": "bis zu {n} Einheiten oder Gegenstände",
         "rappel_one_item": "einen Gegenstand",
         "rappel_all_item": "alle Gegenstände",
         "rappel_upto_item": "bis zu {n} Gegenstände",
@@ -1028,7 +1028,7 @@
         "rappel_upto_any": "bis zu {n} Karten",
         "rappel_upto_creature": "bis zu {n} Einheiten",
         "rappel_upto_spell": "bis zu {n} Aktionen",
-        "invocation": "beschwört eine zufällige Kreatur mit Kosten {x}{filter}",
+        "invocation": "beschwört eine zufällige Einheit mit Kosten {x}{filter}",
         "invocation_card": "beschwört die bestimmte Karte",
         "invocation_card_item": "bringt den bezeichneten Gegenstand ins Spiel",
         "invocation_cards_item": "bringt die {n} bezeichneten Gegenstände ins Spiel",
@@ -1046,6 +1046,11 @@
         "foi": "fügt deinem Glaubenszähler {x} hinzu",
         "conquete": "erhöht deinen Eroberungszähler um {x}",
         "exploration": "erhöht deinen Erkundungszähler um {x}",
+        "contresort_one": "hebt die nächste Aktion auf, die der Gegner spielt",
+        "contresort_many": "hebt die nächsten {x} Aktionen auf, die der Gegner spielt",
+        "exclusion_one": "hebt die nächste Einheit auf, die der Gegner spielt",
+        "exclusion_many": "hebt die nächsten {x} Einheiten auf, die der Gegner spielt",
+        "divination": "seht euch die obersten 3 Karten eures Decks an: Legt eine davon oben auf euer Deck und die anderen unter das Deck",
         "incineration": "legt {x} Karten des anvisierten Friedhofs unter dessen Deck",
         "enterrement_one": "legt die oberste Karte{filter} {deck}",
         "enterrement_many": "legt die obersten {x} Karten{filter} {deck}",
@@ -1056,8 +1061,8 @@
         "silence": "bringt zum Schweigen",
         "dechainement": "spielt {x} zufällige Aktionen mit Kosten {y}",
         "dechainement_one": "spielt eine zufällige Aktion mit Kosten {y}",
-        "tactique_one": "gibt eine zufällige Fähigkeit einer Kreatur mit gleichen Kosten",
-        "tactique_many": "gibt {x} zufällige Fähigkeiten von Kreaturen mit gleichen Kosten",
+        "tactique_one": "gibt zufällig eine Fähigkeit einer Einheit mit denselben Kosten",
+        "tactique_many": "gibt zufällig {x} Fähigkeiten von Einheiten mit denselben Kosten",
         "retour_differe": "legt unter das Deck ihres Besitzers",
         "retour_differe_cible": "legt {target} unter das Deck von {proprio}",
         "proprio_one": "seinem Besitzer",
@@ -1076,7 +1081,7 @@
         "forge_range": "mischt einen neutralen Gegenstand oder einen Gegenstand deiner Ausrichtung{filter} mit Kosten von {min} bis {x} zufällig in dein Deck",
         "forge_any": "mischt einen neutralen Gegenstand oder einen Gegenstand deiner Ausrichtung{filter} zufällig in dein Deck",
         "forge_any_min": "mischt einen neutralen Gegenstand oder einen Gegenstand deiner Ausrichtung{filter} mit Kosten von mindestens {min} zufällig in dein Deck",
-        "invocation_any": "beschwört eine zufällige Kreatur{filter}",
+        "invocation_any": "beschwört eine zufällige Einheit{filter}",
         "invocation_item_any": "legt einen zufälligen Gegenstand{filter}",
         "exhumation_any": "erweckt {who} aus deinem Friedhof",
         "exhumation_item_any": "bringt {who} aus deinem Friedhof zurück ins Spiel",
@@ -1091,8 +1096,7 @@
         "appel_any": "bringt die erste Einheit deines Decks ins Spiel",
         "appel_item_any": "bringt den ersten Gegenstand deines Decks ins Spiel",
         "dechainement_any": "spielt {x} zufällige Aktionen",
-        "dechainement_one_any": "spielt eine zufällige Aktion",
-        "divination": "seht euch die obersten 3 Karten eures Decks an: Legt eine davon oben auf euer Deck und die anderen unter das Deck"
+        "dechainement_one_any": "spielt eine zufällige Aktion"
       },
       "siphon": {
         "heal": "und heilt Euren Helden um {x} LP",
@@ -1119,22 +1123,22 @@
         "grant_keyword": "verleiht sich selbst {ability}"
       },
       "choice": {
-        "transformation": "Wähle eine zu verwandelnde Kreatur",
+        "transformation": "wähle eine Einheit zum Verwandeln",
         "deal_damage": "wähle ein Ziel zum Angreifen",
         "siphon": "wähle ein Ziel zum Abzapfen",
         "heal": "wähle ein Ziel zum Heilen",
-        "buff": "wähle eine Kreatur zum Stärken",
-        "usurpation": "wähle eine Kreatur zum Stärken",
-        "debuff": "wähle eine Kreatur zum Schwächen",
-        "destroy": "wähle eine Kreatur zum Zerstören",
-        "domination": "wähle eine Kreatur, die du beherrschen willst",
-        "bounce": "wähle eine Kreatur, um sie auf die Hand zurückzuschicken",
-        "paralyze": "wähle eine Kreatur zum Lähmen",
-        "poison": "Wählt eine Kreatur zum Vergiften",
-        "malediction": "Wähle eine Kreatur, die verflucht werden soll",
-        "neutralise": "wähle eine Kreatur, die neutralisiert werden soll",
-        "grant_keyword": "wähle eine Kreatur, der die Fähigkeit verliehen werden soll",
-        "exhumation": "wähle eine Kreatur zum Wiederbeleben",
+        "buff": "wähle eine Einheit zum Verstärken",
+        "usurpation": "wähle eine Einheit zum Verstärken",
+        "debuff": "wähle eine Einheit zum Schwächen",
+        "destroy": "wähle eine Einheit zum Zerstören",
+        "domination": "wähle eine Einheit zum Beherrschen",
+        "bounce": "wähle eine Einheit, die auf die Hand zurückkehrt",
+        "paralyze": "wähle eine Einheit zum Lähmen",
+        "poison": "wähle eine Einheit zum Vergiften",
+        "malediction": "wähle eine Einheit zum Verfluchen",
+        "neutralise": "wähle eine Einheit zum Neutralisieren",
+        "grant_keyword": "wähle eine Einheit, der die Fähigkeit verliehen wird",
+        "exhumation": "wähle eine Einheit zum Wiederbeleben",
         "rappel": "wählt eine Karte, um sie auf die Hand zurückzunehmen",
         "default": "wähle ein Ziel"
       },
@@ -1161,11 +1165,11 @@
         "turn_self": "eurer",
         "turn_opponent": "seiner",
         "when": {
-          "on_play": "jedes Mal wenn eine {owner} Kreaturen ins Spiel kommt",
-          "on_death": "jedes Mal wenn eine {owner} Kreaturen stirbt",
-          "on_attack": "jedes Mal wenn eine {owner} Kreaturen angreift",
-          "on_return": "jedes Mal wenn eine {owner} Kreaturen auf die Hand zurückkehrt",
-          "on_activation": "jedes Mal wenn eine {owner} Kreaturen aktiviert wird",
+          "on_play": "jedes Mal, wenn eine von {owner} Einheiten ins Spiel kommt",
+          "on_death": "jedes Mal, wenn eine von {owner} Einheiten stirbt",
+          "on_attack": "jedes Mal, wenn eine von {owner} Einheiten angreift",
+          "on_return": "jedes Mal, wenn eine von {owner} Einheiten auf die Hand zurückkehrt",
+          "on_activation": "jedes Mal, wenn eine von {owner} Einheiten aktiviert wird",
           "on_low_hp": "jedes Mal wenn {hero} unter {n} LP fällt",
           "on_end_of_turn": "am Ende {turn} Runde",
           "on_start_of_turn": "am Anfang {turn} Runde"
@@ -2240,7 +2244,7 @@
       "position_gauche": "ganz links",
       "position_droite": "ganz rechts",
       "position_centre": "in der Mitte",
-      "race": "die Kreatur der gewählten Rasse",
+      "race": "die Einheit der gewählten Rasse",
       "race_bare": "gleicher Rasse",
       "race_de": "gleicher Rasse",
       "race_pl": "Einheiten gleicher Rasse",
@@ -2253,9 +2257,9 @@
       "alignment_or_neutral": "mit Gesinnung {a} oder {n}",
       "token": "das konfigurierte Token",
       "tokens": "mehrere Token",
-      "invocations": "mehrere zufällige Kreaturen aus deiner Sammlung",
-      "invocations_first_one": "eine zufällige Kreatur mit Kosten {cost}",
-      "invocations_first_many": "{count} zufällige Kreaturen mit Kosten {cost}",
+      "invocations": "mehrere zufällige Einheiten aus Ihrer Sammlung",
+      "invocations_first_one": "eine zufällige Einheit mit Kosten {cost}",
+      "invocations_first_many": "{count} zufällige Einheiten mit Kosten {cost}",
       "invocations_more_one": "eine mit Kosten {cost}",
       "invocations_more_many": "{count} mit Kosten {cost}",
       "invocations_join": " und ",
@@ -2347,7 +2351,7 @@
         "execution_any": "Zerstört {cibles}, einschließlich Gegenstände.",
         "silence": "Entfernt alle Schlüsselwörter von {cibles}, einschließlich Gegenstände, und setzt deren Werte auf den Ausgangswert zurück.",
         "renforcement": "+X/+Y auf {cibles}.",
-        "discipline": "Wenn alle Ihre Kreaturen im Spiel Kosten mit derselben Parität wie diese Aktion haben, +X/+Y auf {cibles}.",
+        "discipline": "Wenn alle deine Einheiten im Spiel Kosten mit der gleichen Parität wie diese Aktion haben, +X/+Y auf {cibles}.",
         "usurpation": "{cibles} erhalten +X/+Y für jede gegnerische Karte, die Ihr gespielt habt.",
         "savant": "+1/+1 für {cibles} pro Aktion in deinem Friedhof.",
         "guerison": "Stellt {cibles} und deinem Helden X LP wieder her."
@@ -2367,7 +2371,7 @@
         "neutralisation": "Solange sie im Spiel ist, sind {cibles} gelähmt und ihre Fähigkeiten wirkungslos.",
         "malediction": "Verflucht {cibles} mit Kosten ≤ X: Sie werden am Ende des nächsten gegnerischen Zuges verbannt.",
         "malediction_any": "Verflucht {cibles}: Sie werden am Ende des nächsten gegnerischen Zuges verbannt.",
-        "tactique": "Gib {cibles} X zufällige Fähigkeiten von Kreaturen mit gleichen Kosten (je Einheit ein Wurf).",
+        "tactique": "Gibt {cibles} X zufällige Fähigkeiten, die aus denen von Einheiten mit denselben Kosten gezogen werden (eine Ziehung pro Einheit).",
         "vampirisme": "Stiehlt {cibles} bis zu X LP und fügt sie den LP dieser Einheit hinzu.",
         "devoration": "Zerstört {cibles} mit Kosten ≤ X; diese Einheit erhält dauerhaft deren ANG und LP.",
         "devoration_any": "Zerstört {cibles}; diese Einheit erhält dauerhaft deren ANG und LP.",
@@ -2378,17 +2382,17 @@
         "guerison": "Stellt allen anderen verbündeten Einheiten und deinem Helden X LP wieder her.",
         "purete": "Solange euer Friedhof leer ist, erhalten alle anderen verbündeten Einheiten +X ATK und +Y LP.",
         "positionnement": "Solange sich diese Einheit {position} deines Spielfelds befindet, erhalten alle anderen verbündeten Einheiten +X ANG und +Y LP.",
-        "force_des_ancetres": "Solange euer Friedhof 7 oder mehr Kreaturen enthält, erhalten alle anderen verbündeten Einheiten +X ATK und +Y LP.",
+        "force_des_ancetres": "Solange sich 7 oder mehr Einheiten in deinem Friedhof befinden, erhalten alle anderen verbündeten Einheiten +X ANG und +Y LP.",
         "seuil_sacrificiel": "Solange euer Deck 25 Karten oder weniger enthält, erhalten alle anderen verbündeten Einheiten +X ATK und +Y LP.",
         "renforcement": "Gibt allen anderen verbündeten Einheiten dauerhaft +X ATK und +Y LP.",
         "discipline": "Haben alle Kosten auf Eurem Spielfeld die gleiche Parität wie die Kosten dieser Karte, verleiht sie allen anderen verbündeten Einheiten dauerhaft +X/+Y.",
         "usurpation": "Gibt allen anderen verbündeten Einheiten dauerhaft +X/+Y für jede gegnerische Karte, die Ihr gespielt habt.",
         "renforcement_soi": "Erhält dauerhaft +X ANG und +Y LP.",
-        "discipline_soi": "Haben alle Kreaturen, die Ihr im Spiel habt, Kosten mit derselben Parität wie diese, erhält sie dauerhaft +X ANG und +Y LP.",
+        "discipline_soi": "Wenn alle deine Einheiten im Spiel Kosten mit der gleichen Parität wie ihre eigenen haben, erhält sie dauerhaft +X ANG und +Y LP.",
         "usurpation_soi": "Erhält dauerhaft +X ANG und +Y LP für jede gegnerische Karte, die Ihr gespielt habt.",
         "silence_soi": "Verliert alle Schlüsselwörter, und ihre Werte kehren auf den Ausgangswert zurück.",
         "guerison_soi": "Stellt X LP wieder her.",
-        "tactique_soi": "Erhält X zufällige Fähigkeiten von Kreaturen mit gleichen Kosten."
+        "tactique_soi": "Erhält X zufällige Fähigkeiten, die aus denen von Einheiten mit denselben Kosten gezogen werden."
       },
       "cibles": {
         "all_enemies": "alle feindlichen Einheiten",
@@ -2408,8 +2412,8 @@
       },
       "sacrifice": {
         "title": "Opferung {n}",
-        "desc_one": "Opfere zusätzlich zum Mana eine deiner Kreaturen im Spiel nach Wahl.",
-        "desc_many": "Opfere zusätzlich zum Mana {n} deiner Kreaturen im Spiel nach Wahl."
+        "desc_one": "Opfere zusätzlich zum Mana eine deiner Einheiten im Spiel nach Wahl.",
+        "desc_many": "Opfere zusätzlich zum Mana {n} deiner Einheiten im Spiel nach Wahl."
       },
       "exil": {
         "title": "Exil {n}",
@@ -2423,8 +2427,8 @@
       },
       "retraite": {
         "title": "Rückzug {n}",
-        "desc_one": "Zusätzlich zum Mana nimmst du eine deiner Kreaturen im Spiel nach deiner Wahl zurück auf die Hand. Nicht möglich, wenn deine Hand sie nicht aufnehmen kann.",
-        "desc_many": "Zusätzlich zum Mana nimmst du {n} deiner Kreaturen im Spiel nach deiner Wahl zurück auf die Hand. Nicht möglich, wenn deine Hand sie nicht aufnehmen kann."
+        "desc_one": "Nimm zusätzlich zum Mana eine deiner Einheiten im Spiel nach Wahl auf die Hand zurück. Nicht möglich, wenn deine Hand sie nicht aufnehmen kann.",
+        "desc_many": "Nimm zusätzlich zum Mana {n} deiner Einheiten im Spiel nach Wahl auf die Hand zurück. Nicht möglich, wenn deine Hand sie nicht aufnehmen kann."
       },
       "eveil": {
         "title": "Erwachen {n}",
@@ -2433,8 +2437,8 @@
       },
       "equipement": {
         "title": "Ausrüstung {n}",
-        "desc": "Sobald der Gegenstand im Spiel ist, kostet es {n} Mana, ihn an einer deiner Kreaturen auszurüsten. Die Kosten fallen bei jeder Ausrüstung an, auch beim Verschieben.",
-        "desc_free": "Sobald der Gegenstand im Spiel ist, ist das Ausrüsten an einer deiner Kreaturen kostenlos, auch beim Verschieben."
+        "desc": "Sobald der Gegenstand im Spiel ist, kostet es {n} Mana, ihn an einer deiner Einheiten auszurüsten. Die Kosten werden bei jedem Ausrüsten fällig, auch beim Verschieben.",
+        "desc_free": "Sobald der Gegenstand im Spiel ist, ist es kostenlos, ihn an einer deiner Einheiten auszurüsten, auch beim Verschieben."
       }
     },
     "clans": {
@@ -2808,6 +2812,72 @@
       "Ruinhold": "Die Plünderer: Späher, Söldner und Horden, die von der Beute leben",
       "Hexgate": "Die okkulten Kerkermeister: Verliesswächter, Archivdurchstöberer und verfluchte Fährtenleser",
       "Ashkeep": "Die Aschereiter: Späher, Jäger und Reittiere der verbrannten Lande"
+    },
+    "tokens": {
+      "3": "Riesenadler",
+      "4": "Luftelementar",
+      "5": "Kampfhund",
+      "6": "Riesenspinne",
+      "8": "Baummensch",
+      "9": "Mensch",
+      "10": "Drachen",
+      "11": "Wölfe",
+      "13": "Bären",
+      "14": "Elf",
+      "15": "Zentaur",
+      "16": "Engel",
+      "18": "Hobbits (Basis)",
+      "19": "Tempelsoldat",
+      "20": "Goblins",
+      "21": "Junger tapferer Hobbit",
+      "22": "Zombies",
+      "23": "Wikingerkrieger",
+      "24": "Inka",
+      "25": "Panther",
+      "26": "Anchanchu",
+      "27": "Menschen",
+      "28": "Tiger",
+      "29": "Häschen",
+      "30": "Eichhörnchen",
+      "31": "Bärenjunges",
+      "32": "Niederer Dämon",
+      "33": "Niedliche Hunde",
+      "34": "Skelette",
+      "35": "Falken",
+      "36": "Soldat des Imperiums",
+      "37": "Vargen",
+      "38": "Kobolde",
+      "39": "Uralter Hai",
+      "40": "Werwölfe",
+      "41": "Menschen",
+      "42": "Soldat der Hohen Pforte",
+      "43": "Reiter der Morgenröte",
+      "44": "Menschen",
+      "45": "Mammuts",
+      "46": "Zentaurenreiter",
+      "47": "Waldbogenschütze",
+      "48": "Hochelf",
+      "49": "Weißer Phönix",
+      "50": "Goblin-Zwillinge",
+      "51": "Zwerge",
+      "52": "Gnome",
+      "53": "Maschinen",
+      "54": "Katzenmenschen",
+      "55": "Menschlicher Fußsoldat",
+      "56": "Wolfsjunges",
+      "57": "Schützin",
+      "58": "Osmanischer Reiter",
+      "59": "Löwin",
+      "60": "Pegasi",
+      "61": "AMAZONE",
+      "62": "Fledertiere",
+      "63": "Gargylen",
+      "64": "Schreckgestalten",
+      "65": "Chaoskrieger",
+      "66": "Chaoskrieger",
+      "67": "Orks",
+      "68": "Armbrustschütze",
+      "69": "Steppenbogenschützin"
     }
   },
   "home": {
@@ -2990,7 +3060,7 @@
     "all_alliances": "Alle Bündnisse",
     "all_rarities": "Alle Seltenheiten",
     "all_types": "Alle Typen",
-    "type_creature": "Kreatur",
+    "type_creature": "Einheit",
     "type_spell": "Aktion",
     "no_auctions": "Keine Auktionen gefunden",
     "previous": "Zurück",
@@ -3166,11 +3236,11 @@
     "mana_cost_title": "Manakosten: {mana}",
     "life_cost_title": "Lebenskosten: {life}",
     "discard_cost_title": "Legt {count, plural, one {# Karte} other {# Karten}} ab",
-    "sacrifice_cost_title": "Opfert {count, plural, one {# Kreatur} other {# Kreaturen}}",
+    "sacrifice_cost_title": "Opfere {count, plural, one {# Einheit} other {# Einheiten}}",
     "exile_cost_title": "Verbanne {count, plural, one {# Karte} other {# Karten}} von der Oberseite deines Decks",
     "topdeck_cost_title": "Legt {count, plural, one {# Karte} other {# Karten}} von eurer Hand oben auf euer Deck zurück",
     "detail_note_all_allies": " (an alle Verbündeten)",
-    "detail_note_target": " (auf die anvisierte verbündete Kreatur)",
+    "detail_note_target": " (für die anvisierte verbündete Einheit)",
     "trigger_on_play": "Beim Ausspielen",
     "trigger_on_death": "Beim Tod",
     "trigger_on_return": "Bei Rückkehr auf die Hand",
@@ -3228,12 +3298,12 @@
     "content_malediction": "Verfluchen (Verbannung am Ende des nächsten gegnerischen Zuges)",
     "content_neutralise": "Neutralisieren (gelähmt, Fähigkeiten wirkungslos)",
     "invocation_costs_label": "BESCHWÖRUNGSKOSTEN",
-    "invocation_costs_hint": "Für jede aufgelistete Kosten wird eine zufällige Kreatur aus deiner Sammlung beschworen.",
+    "invocation_costs_hint": "Für jede aufgeführte Kostenangabe wird eine zufällige Einheit aus deiner Sammlung beschworen.",
     "add_invocation": "+ Beschwörung",
     "invocation_pool_label": "BESCHWÖRUNGSPOOL",
     "invocation_pool_any_race": "— Beliebige Rasse —",
     "invocation_pool_any_alliance": "— Jedes Bündnis —",
-    "invocation_pool_hint": "Für jede aufgeführte Kostenstufe wird eine zufällige Kreatur beschworen. Ohne Rasse und Bündnis richtet sich der Pool nach der Gesinnung der Karte.",
+    "invocation_pool_hint": "Für jede aufgeführte Kostenangabe wird eine zufällige Einheit beschworen. Ohne Rasse oder Bündnis richtet sich der Pool nach der Gesinnung der Karte.",
     "content_grant_keyword": "Fähigkeit verleihen",
     "content_draw_cards": "Karten ziehen",
     "content_discard": "Abwerfen (Plünderung)",
@@ -3252,11 +3322,11 @@
     "effect_kind_curated": "MECHANIK",
     "group_composed": "Konfigurierbare Effekte",
     "group_curated": "Besondere Mechaniken",
-    "content_invocation": "Beschwörung (zufällige Kreatur)",
+    "content_invocation": "Beschwörung (zufällige Einheit)",
     "pool_hint_invocation": "Kumulative Filter. Ohne sie folgt der Pool der Ausrichtung der Karte; die beschworenen Kosten betragen EXAKT X.",
     "label_designated_card": "FESTGELEGTE KARTE",
-    "designated_card_hint": "Legt eine oder mehrere Kreaturen fest: Sie werden genau so beschworen, in dieser Reihenfolge (dieselbe Karte kann mehrfach festgelegt werden). Ohne Festlegung erfolgt ein Zufallszug zu den Kosten X gemäß den Filtern.",
-    "tuteur_card_hint": "Wählt eine oder mehrere Karten, Kreaturen oder Aktionen aus: Sie kommen in dieser Reihenfolge auf eure Hand. Dieselbe Karte kann mehrfach ausgewählt werden (entsprechend viele Exemplare). Ohne Auswahl bewirkt der Effekt nichts.",
+    "designated_card_hint": "Bestimmt eine oder mehrere Einheiten: Sie werden unverändert in dieser Reihenfolge beschworen (dieselbe Karte kann mehrfach bestimmt werden). Ohne Bestimmung wird zufällig nach den Filtern mit Kosten X gezogen.",
+    "tuteur_card_hint": "Bestimmt eine oder mehrere Karten, Einheiten oder Aktionen: Sie kommen in dieser Reihenfolge auf Eure Hand. Dieselbe Karte kann mehrfach bestimmt werden (entsprechend viele Exemplare). Ohne Bestimmung bewirkt der Effekt nichts.",
     "content_selection": "Auswahl (1 von 3)",
     "content_faveur": "Gunst (1 zufällige Karte → Hand)",
     "content_renfort_royal": "Königliche Auswahl (1 von 3)",
@@ -3299,7 +3369,7 @@
     "entity_unit_or_item": "Einheit oder Gegenstand",
     "entity_hero": "Held",
     "entity_both": "Beide (Held + Einheiten)",
-    "entity_self": "Sich selbst (die Kreatur)",
+    "entity_self": "Selbst (die Einheit)",
     "entity_damage_source": "Die Quelle des Schadens",
     "label_side": "SEITE",
     "side_ally": "Verbündet",
@@ -3392,16 +3462,16 @@
     "life_label": "LEBEN",
     "discard_cost_hint": "Anzahl der Karten, die der Spieler aus seiner Hand abwerfen muss, um diese Karte zu spielen.",
     "discard_label": "ABWURF",
-    "sacrifice_cost_hint": "Anzahl der verbündeten Kreaturen, die der Spieler opfern muss, um diese Karte zu spielen.",
+    "sacrifice_cost_hint": "Anzahl verbündeter Einheiten, die der Spieler opfern muss, um diese Karte zu spielen.",
     "exile_cost_hint": "Anzahl der Karten, die oben vom Deck des Spielers entfernt werden. Verbannt: Sie landen nicht auf dem Friedhof und sind unwiederbringlich.",
     "topdeck_cost_hint": "Anzahl der Karten, die der Spieler aus seiner Hand oben auf sein Deck zurücklegt. Sie wandern nicht auf den Friedhof: Er wird sie zurückziehen. Tempokosten, nicht reduzierbar.",
     "equip_label": "Ausr.",
-    "equip_cost_hint": "OBJEKTE — Manakosten, um das Objekt an einer verbündeten Kreatur auszurüsten. Wird bei JEDER Ausrüstung fällig, auch bei Umrüstung. 0 = kostenlos.",
+    "equip_cost_hint": "GEGENSTÄNDE — Manakosten, um den Gegenstand an einer verbündeten Einheit auszurüsten. Wird bei JEDEM Ausrüsten fällig, auch beim Umlegen. 0 = kostenlos.",
     "item_trigger_bearer": "(des Trägers)",
     "sacrifice_label": "OPFER",
     "exile_label": "EXIL",
     "topdeck_label": "RÜCKZUG",
-    "retreat_cost_hint": "Anzahl verbündeter Kreaturen, die der Spieler vom Spielfeld zurück auf seine Hand nimmt. Sie behalten ihre dauerhaften Boni und lösen ihre Rückkehreffekte aus. Tempokosten, nicht reduzierbar.",
+    "retreat_cost_hint": "Anzahl verbündeter Einheiten, die der Spieler vom Spielfeld zurück auf die Hand nimmt. Sie behalten ihre permanenten Boni und lösen ihre Rückkehreffekte aus. Tempokosten, nicht reduzierbar.",
     "retreat_label": "RÜCKZUG",
     "spell_effects_label": "EFFEKTE DER AKTION",
     "spell_keywords_label": "AKTIONS-SCHLÜSSELWÖRTER",
@@ -3418,8 +3488,8 @@
     "composable_effects_advanced": "ALTES JSON-FORMAT (veraltet)",
     "json_hint": "Veraltet: Die Engine liest es nur noch für „Neu ziehen“ bei älteren Karten. Um einen Effekt zusammenzusetzen, nutzen Sie weiter unten „Zusammengesetzter Effekt“.",
     "abilities_count": "FÄHIGKEITEN ({count})",
-    "conferred_abilities_toggle": "AN KREATUREN VERLIEHENE FÄHIGKEITEN ({count})",
-    "conferred_abilities_hint": "werden Kreaturen verliehen, wenn die Aktion gespielt wird (grün = alle Verbündeten, grau = anvisierte Kreatur)",
+    "conferred_abilities_toggle": "VERLIEHENE FÄHIGKEITEN FÜR EINHEITEN ({count})",
+    "conferred_abilities_hint": "werden Einheiten gegeben, wenn die Aktion gespielt wird (grün = alle Verbündeten, grau = anvisierte Einheit)",
     "mode_title_play": "Bei Beschwörung (Standard)",
     "mode_title_death": "Bei Tod (Deathrattle)",
     "mode_title_tap": "Per Tap aktiviert (Einsatz)",
@@ -3430,7 +3500,7 @@
     "mode_title_draw": "Wenn diese Karte gezogen wird",
     "mode_title_low_hp": "Wenn Ihr Held unter 15 LP fällt (nur einmal)",
     "mode_title_wound": "Verwundung: wenn sie Schaden erleidet, ohne zu sterben (bei jeder Verwundung)",
-    "grant_scope_target": "Verliehen an die anvisierte verbündete Kreatur",
+    "grant_scope_target": "Wird der anvisierten verbündeten Einheit verliehen",
     "grant_mode_title": "Wann die Fähigkeit bei der Einheit ausgelöst wird, die sie erhält",
     "grant_mode_none": "Auslöser: keiner",
     "grant_scope_all_allies": "Allen verbündeten Einheiten verliehen",
@@ -3441,7 +3511,7 @@
     "neg_atk_is_x": "(-ATK = Wert X)",
     "spell_cost_y": "AKTIONSKOSTEN (Y)",
     "spell_count_is_x": "(Anzahl der Aktionen = Wert X)",
-    "fda_condition": "(solange ≥7 Kreaturen im Friedhof)",
+    "fda_condition": "(≥7 Einheiten auf dem Friedhof)",
     "choose_ability": "-- Fähigkeit wählen --",
     "scope_one_ally": "1 gezielter Verbündeter",
     "scope_all_allies": "Alle Verbündeten",
@@ -3552,11 +3622,6 @@
     "save_back": "Kartenrücken speichern",
     "generate_board_title": "SPIELFELD GENERIEREN",
     "board_name_placeholder": "z. B.: Taverne zum schlafenden Drachen",
-    "composition_style": "KOMPOSITIONSSTIL",
-    "board_style_surface": "Nur das Terrain (Gras, Schnee, Sand, Stein …), das den gesamten Rahmen ausfüllt. Kein Dekor, kein Rand – ideal für eine reine Atmosphären-Optik.",
-    "board_style_minimal": "Mitte des Spielfelds freigelassen (flache Fläche), Dekoration an den Rändern. Konzipiert für 3D-Figuren.",
-    "board_style_mtgo": "MTG-Arena-Komposition: aufgeräumte Mitte, Dekor auf die Seitenpanele beschränkt. Im Spiel: große klickbare Friedhofskachel links, Held + Deck + Mana + LP rechts (gespiegelte Symmetrie für den Gegner). Aktiviert automatisch das MTGO-Layout.",
-    "board_style_hearthstone": "Hearthstone-Komposition: thematische Props überall, verzierter zentraler Divider.",
     "graveyard_image_optional": "FRIEDHOFSBILD (optional)",
     "graveyard": "Friedhof",
     "graveyard_image_hint": "Bild, das als klickbare Friedhofskachel angezeigt wird. Ohne Bild wird ein Standard-Sarg angezeigt.",
@@ -3565,7 +3630,7 @@
     "default_board_hint": "Standardspielfeld (wird verwendet, wenn das Deck keines festlegt)",
     "extra_instructions_optional": "ZUSÄTZLICHE ANWEISUNGEN (optional)",
     "board_instructions_placeholder": "z. B.: Cyberpunk-Atmosphäre mit violetten Neons, strömender Regen, Reflexionen auf Metallboden …",
-    "board_instructions_hint": "Ersetzt den Sujet-/Umgebungsblock des Prompts, wenn ausgefüllt. Die Kompositionsregeln (Hearthstone, 16:9, Symmetrie, Rahmen) werden stets angewendet.",
+    "board_instructions_hint": "Vervollständige den Prompt: Kulisse, Bündnis, Rasse und Charta der Fraktion bleiben angewendet. Bei Widersprüchen zur Kulisse oder zur Charta haben deine Anweisungen Vorrang. Kamera und leere Spielfläche bleiben stets vorgegeben.",
     "reference_image_hint3": "Dient als visuelle Inspiration (Sujet / Farbpalette / Stimmung). Die Kompositionsregeln bleiben vorrangig.",
     "rerun_variants": "{n} Variante(n) neu generieren",
     "generate_variants": "{n} Variante(n) generieren",
@@ -3578,10 +3643,10 @@
     "generate_ability_icon_title": "FÄHIGKEITSSYMBOL GENERIEREN",
     "parameters": "PARAMETER",
     "ability_label": "FÄHIGKEIT",
-    "ability_polymorph": "🔀 Polymorphe Fähigkeit — das Symbol wird sowohl für die Kreatur als auch für die Aktion gespeichert.",
-    "ability_creature": "👤 Kreaturenfähigkeit.",
+    "ability_polymorph": "🔀 Polymorphe Fähigkeit — das Symbol wird für die Einheit UND die Aktion gespeichert.",
+    "ability_creature": "👤 Einheitenfähigkeit.",
     "ability_spell": "🪄 Aktionsfähigkeit.",
-    "ability_legend": "👤 Kreatur · 🪄 Aktion · 🔀 geteilt",
+    "ability_legend": "👤 Einheit · 🪄 Aktion · 🔀 geteilt",
     "icon_name_label": "SYMBOLNAME",
     "icon_name_placeholder": "z. B.: Schild v2",
     "style_label": "STIL",
@@ -3707,6 +3772,8 @@
     "content_profanation": "Schändung (Friedhof verbannen, +1/+1 pro Karte)",
     "content_epargne": "Ersparnis (Zähler)",
     "content_foi": "Glaube (Zähler)",
+    "content_contresort": "Gegenaktion X (hebt die nächsten X gegnerischen Aktionen auf)",
+    "content_exclusion": "Ausschluss X (hebt die nächsten X vom Gegner gespielten Einheiten auf)",
     "content_conquete": "Eroberung (Zähler)",
     "content_exploration": "Erkundung (Zähler, Ziehen bei 3)",
     "content_incineration": "Einäscherung (Friedhof zurückführen)",
@@ -3727,7 +3794,7 @@
     "content_divination": "Weissagung (oberste 3, 1 behalten)"
   },
   "game": {
-    "hero_power_grant": "Verleiht einer Kreatur {kw}",
+    "hero_power_grant": "Verleiht einer Einheit {kw}",
     "hero_power_emblem": "Emblem: {kw}",
     "hero_power_counter": "Fügt {x} zum Zähler {compteur} hinzu",
     "hero_power_machine": "Fügt deiner Maschine +{x}/+{y} hinzu",
@@ -3759,9 +3826,9 @@
     "inactivity_opponent": "Dein Gegner hat im letzten Zug nichts gespielt. Spielt er in diesem Zug nicht, gewinnst du die Partie.",
     "end_inactivity_win": "Dein Gegner hat zwei Züge verstreichen lassen, ohne zu spielen.",
     "end_inactivity_loss": "Du hast zwei Züge verstreichen lassen, ohne zu spielen.",
-    "no_creatures": "Keine Kreaturen",
+    "no_creatures": "Keine Einheit",
     "drag_hint": "Ziehe deine Karten hierher, um sie zu spielen",
-    "drop_hint": "Loslassen, um die Kreatur zu spielen",
+    "drop_hint": "Loslassen, um die Einheit zu spielen",
     "cancel_targeting": "Zielwahl abbrechen",
     "action_cancel": "Abbrechen",
     "action_confirm": "Bestätigen",
@@ -3802,8 +3869,8 @@
     "cost_step_surtitre": "Schritt {n} · Kosten",
     "cost_step_discard": "{count, plural, one {Wähle eine Karte zum Abwerfen} other {Wähle # Karten zum Abwerfen}}",
     "cost_step_topdeck": "{count, plural, one {Wähle eine Karte, die auf dein Deck zurückgelegt wird} other {Wähle # Karten, die auf dein Deck zurückgelegt werden}}",
-    "cost_step_sacrifice": "{count, plural, one {Wähle eine Kreatur zum Opfern} other {Wähle # Kreaturen zum Opfern}}",
-    "cost_step_retreat": "{count, plural, one {Wähle eine Kreatur, die auf die Hand zurückkehrt} other {Wähle # Kreaturen, die auf die Hand zurückkehren}}",
+    "cost_step_sacrifice": "{count, plural, one {Wählt eine Einheit zum Opfern} other {Wählt # Einheiten zum Opfern}}",
+    "cost_step_retreat": "{count, plural, one {Wählt eine Einheit, die auf die Hand zurückkehrt} other {Wählt # Einheiten, die auf die Hand zurückkehren}}",
     "cost_step_recall_life": "+ {count} LP",
     "cost_step_recall_exile": "{count, plural, one {# Karte aus dem Deck verbannen} other {# Karten aus dem Deck verbannen}}",
     "target_step_default": "Wähle ein Ziel",
@@ -3886,7 +3953,7 @@
     "devoured_graveyard_self": "🦷 Aus deinem Friedhof verschlungen",
     "devoured_graveyard_opponent": "🦷 Aus dem gegnerischen Friedhof verschlungen",
     "spell_grant_all_allies": " · an alle Verbündeten",
-    "spell_grant_target": " · auf die anvisierte verbündete Kreatur",
+    "spell_grant_target": " · an die anvisierte verbündete Einheit",
     "fire_breath_label": "Feueratem",
     "queue_eyebrow": "Beweise deinen Wert",
     "queue_subtitle": "Finde einen Gegner und kämpfe",
@@ -3911,7 +3978,7 @@
     "presage_hit": "Richtig erkannt — sie wandert in Ihre Hand.",
     "presage_miss": "Daneben. Die richtige Karte ist grün markiert.",
     "apprentissage_title": "📖 Lehre",
-    "apprentissage_subtitle": "Welche Aktion soll sich die Kreatur einprägen?",
+    "apprentissage_subtitle": "Welche Aktion soll sich die Einheit merken?",
     "foi_title": "✨ Glaube",
     "foi_subtitle": "Wähle eine Karte für deine Hand. Ihre Kosten werden von deinem Glauben abgezogen; der Rest bleibt erhalten.",
     "conquete_title": "🚩 Eroberung",
@@ -3929,7 +3996,7 @@
     "eveil_blocked_board_plein": "Ihr Feld ist voll.",
     "eveil_blocked_vie": "Sie haben nicht genug Lebenspunkte für die Kosten.",
     "eveil_blocked_main": "Nicht genug Karten auf der Hand für die zusätzlichen Kosten.",
-    "eveil_blocked_plateau": "Nicht genug Kreaturen zum Opfern.",
+    "eveil_blocked_plateau": "Nicht genug Einheiten zum Opfern.",
     "eveil_blocked_deck": "Nicht genug Karten in Ihrem Deck zum Verbannen.",
     "eveil_blocked_sans_cible": "Kein gültiges Ziel für diese Aktion.",
     "eveil_suspend": "Erwachen lassen ({count, plural, one {# Punkt} other {# Punkte}})",
@@ -3938,7 +4005,7 @@
     "eveil_max_hint": "Der letzte Punkt ist das Ins-Spiel-Kommen: Er wird separat gezahlt, zusammen mit der Zielwahl.",
     "choix_ou_title": "⚖️ Wähle eines",
     "synergie_title": "Synergie – Wähle eine Fähigkeit",
-    "synergie_subtitle": "Diese Kreatur erhält ihren Bonus bei jeder Auslösung der gewählten Fähigkeit, bei dir wie beim Gegner.",
+    "synergie_subtitle": "Diese Einheit erhält ihren Bonus bei jeder Auslösung der gewählten Fähigkeit, bei Euch wie beim Gegner.",
     "synergie_search": "Fähigkeit suchen …",
     "synergie_in_play": "Im Spiel vorhanden",
     "synergie_others": "Weitere Fähigkeiten",
@@ -3950,10 +4017,10 @@
     "mutation_button_title": "Mutation: diese Karte verwandeln (kostenlos, nur einmal)",
     "pacte_lie_title": "Dämonenpakt: Dieser Dämon erleidet den Schaden einer deiner Einheiten. Wenn er deine Hand verlässt, verliert sie ihren Bonus.",
     "mutation_discover": "Mutation — Entdeckung {n}/2",
-    "mutation_discover_subtitle": "Wähle eine gewöhnliche Kreatur mit Kosten {x}",
+    "mutation_discover_subtitle": "Wählt eine gewöhnliche Einheit mit Kosten {x}",
     "mutation_pick_ability": "Mutation — Fähigkeit {n}/2",
-    "mutation_pick_subtitle": "Wähle die Fähigkeit, die diese Kreatur weitergibt",
-    "mutation_empty": "Keine Kreatur zu diesen Kosten verfügbar.",
+    "mutation_pick_subtitle": "Wählt die Fähigkeit, die diese Einheit vererbt",
+    "mutation_empty": "Keine Einheit zu diesen Kosten verfügbar.",
     "mutation_cancel": "Abbrechen",
     "infestation_caption": "🪳 Befall",
     "infestation_eclosion_caption": "🪳 Befall — Schlüpfen",
@@ -3976,11 +4043,11 @@
     "stat_hero_start": "Held zu Beginn",
     "stat_starting_hand": "Starthand",
     "stat_mana_growth": "Mana (steigt jede Runde)",
-    "stat_max_board": "Max. Kreaturen im Spiel",
+    "stat_max_board": "Max. Einheiten auf dem Feld",
     "turn_title": "Der Ablauf einer Runde",
     "turn_intro": "Zu Beginn jeder deiner Runden, der Reihe nach:",
     "hand_title": "Hand und Nachziehen",
-    "creatures_title": "Die Kreaturen",
+    "creatures_title": "Die Einheiten",
     "spells_title": "Die Aktionen",
     "combat_title": "Der Kampf",
     "combat_see_full_list": "Die vollständige Fähigkeitenliste befindet sich am Seitenende.",
@@ -4002,36 +4069,36 @@
     "lexicon_subtitle": "Vollständige Referenz, stets aktuell mit dem Spiel. „X\" und „Y\" sind Werte, die auf jeder Karte festgelegt sind.",
     "lexicon_title": "Alle Fähigkeiten",
     "search_placeholder": "Fähigkeit suchen…",
-    "creature_abilities_group": "Kreaturfähigkeiten ({count})",
+    "creature_abilities_group": "Einheitenfähigkeiten ({count})",
     "spell_abilities_group": "Aktionsfähigkeiten ({count})",
     "no_ability_match": "Keine Fähigkeit entspricht „{query}\".",
-    "goal_text": "Jeder Spieler verkörpert einen <hi>Helden</hi>, der je nach Held mit <hi>{min} bis {max} Lebenspunkten</hi> startet ({usual} am häufigsten): Eine mächtige Kraft kostet ein paar LP, eine bescheidene Kraft wird durch ein paar LP mehr ausgeglichen. Du gewinnst die Partie, indem du die Lebenspunkte des gegnerischen Helden auf <hi>{zero}</hi> senkst. Dazu beschwörst du Kreaturen und spielst Aktionen.",
+    "goal_text": "Jeder Spieler verkörpert einen <hi>Helden</hi>, der je nach Held mit <hi>{min} bis {max} Lebenspunkten</hi> beginnt (meist {usual}): Eine mächtige Kraft kostet ein paar LP weniger, eine bescheidene Kraft wird durch ein paar LP mehr ausgeglichen. Ihr gewinnt die Partie, indem Ihr die Lebenspunkte des gegnerischen Helden auf <hi>{zero}</hi> senkt. Dazu beschwört Ihr Einheiten und spielt Aktionen.",
     "stat_hero_start_value": "{min}–{max} LP",
     "stat_starting_hand_value": "{first} oder {second} Karten",
     "read_title": "Eine Karte lesen",
     "read_intro": "Alle Zahlen einer Karte haben einen festen Platz, derselbe auf der Hand, auf dem Spielfeld und in der Detailblase, die sich beim Darüberfahren öffnet (oder beim langen Drücken auf dem Tablet) – diese ergänzt den Text der Fähigkeiten, ohne jemals die Wappenschilde zu verdecken.",
-    "read_demo_creature": "Kreatur: Kosten 4, Angriff 3, LP 5",
+    "read_demo_creature": "Einheit: Kosten 4, Angriff 3, LP 5",
     "read_demo_action": "Aktion: nur Kosten, Spitze unten",
     "read_demo_item": "Gegenstand: Ausspielkosten, Ausrüstungskosten, Bonus",
     "read_b_cost": "<hi>Blaues Wappenschild, oben links</hi>: die Manakosten. Eine hellblaue Zahl zeigt reduzierte Kosten an.",
-    "read_b_stats": "<hi>Wappenschilde unten rechts</hi>: der Angriff (rot) und die Lebenspunkte (grün) einer Kreatur. Eine grüne Zahl zeigt einen Bonus an, eine rote Zahl einen verringerten Wert.",
+    "read_b_stats": "<hi>Wappen unten rechts</hi>: der Angriff (rot) und die Lebenspunkte (grün) einer Einheit. Eine grüne Zahl zeigt einen Bonus an, eine rote Zahl einen verringerten Wert.",
     "read_b_tokens": "<hi>Marker oben rechts</hi>: die Zusatzkosten und das Erwachen (weiter unten erklärt). Fahren Sie über einen Marker, um zu lesen, was er verlangt.",
     "read_b_bar": "<hi>Untere Leiste</hi>: ein Symbol pro Fähigkeit, eingefärbt nach ihrem Auslöser (siehe „Die Auslöser“).",
-    "read_items": "<hi>Gegenstände</hi> sind der dritte Kartentyp. Sie werden auf das Spielfeld gelegt, außerhalb der Einheitenplätze (höchstens <hi>{maxEnJeu} Gegenstände</hi> im Spiel), und bleiben inaktiv: Sie können weder angegriffen noch als Einheiten gezählt werden. Man bezahlt ihre Kosten, um sie zu legen, und anschließend ihre <hi>Ausrüstungskosten</hi> (das Feld unter dem Mana), um sie an einer verbündeten Kreatur anzubringen, die dann ihre Boni „+X/+Y“ und ihre Fähigkeiten erhält. Eine Kreatur trägt höchstens <hi>{maxParUnite} Gegenstände</hi>, deren Boni sich addieren. Sie können beliebig oft neu ausgerüstet werden, indem man diese Kosten erneut bezahlt; stirbt der Träger, bleibt der Gegenstand im Spiel, jedoch unausgerüstet.",
+    "read_items": "<hi>Gegenstände</hi> sind der dritte Kartentyp. Sie werden auf das Spielfeld gelegt, außerhalb der Einheitenplätze (höchstens <hi>{maxEnJeu} Gegenstände</hi> im Spiel), und bleiben inaktiv: Sie können weder angegriffen werden noch zählen sie als Einheiten. Man zahlt ihre Kosten, um sie zu legen, und dann ihre <hi>Ausrüstungskosten</hi> (das Feld unter dem Mana), um sie an einer verbündeten Einheit zu befestigen, die dann ihre Boni „+X/+Y“ und ihre Fähigkeiten erhält. Eine Einheit trägt höchstens <hi>{maxParUnite} Gegenstände</hi>, deren Boni sich addieren. Man kann sie beliebig neu ausrüsten, indem man diese Kosten erneut zahlt; stirbt der Träger, bleibt der Gegenstand unausgerüstet im Spiel.",
     "turn_b_mana": "Dein <hi>maximales Mana steigt um 1</hi> (bis zu {max}), dann wird dein Mana vollständig aufgeladen.",
     "turn_b_draw": "Du <hi>ziehst 1 Karte</hi>.",
     "turn_b_discover_v1": "Du <hi>ziehst 1 Karte</hi> – außer <hi>in jeder zweiten Runde</hi> (deine 2., 4., 6. Runde …): Dann wird das Ziehen durch eine <hi>Entdeckung</hi> ersetzt. Du wählst 1 Karte aus 3 gewöhnlichen Karten mit unterschiedlichen Kosten: 2 aus deiner Fraktion und 1 aus einer anderen Fraktion deines Bündnisses. Die Karte wird für dich erschaffen: Dein Deck wird nicht angetastet.",
     "turn_b_discover_v2": "Du <hi>ziehst 1 Karte</hi> – außer <hi>in jeder zweiten Runde</hi> (deine 2., 4., 6. Runde …): Dann wird das Ziehen durch eine <hi>Entdeckung</hi> ersetzt. Du wählst 1 Karte aus 3 gewöhnlichen Karten mit unterschiedlichen Kosten: 1 aus deiner Fraktion, 1 aus einer anderen Fraktion deines Bündnisses und 1 aus einem anderen Bündnis mit gleicher oder neutraler Gesinnung (eine Stufe teurer). Die Karte wird für dich erschaffen: Dein Deck wird nicht angetastet.",
-    "turn_b_wake": "Deine Kreaturen „erwachen“: Sie können in dieser Runde wieder angreifen.",
+    "turn_b_wake": "Eure Einheiten „erwachen“: Sie können in diesem Zug wieder angreifen.",
     "turn_b_play": "Du spielst so viele Karten, wie dein Mana erlaubt, greifst an und gibst dann den Zug ab.",
-    "turn_first": "Die <hi>erste</hi> Partie beginnt mit {mana} Mana: Mana ist die Schlüsselressource und wächst mit jeder Runde. Anzufangen ist ein Vorteil – man legt seine Kreatur vor dem Gegner und greift eine Runde früher an –, deshalb gleicht das Spiel dies auf zwei Arten aus: Der Spieler, der <hi>als Zweiter</hi> beginnt, erhält einen <hi>Manafunken</hi> (+1 Mana für seine erste Runde), und der Spieler, der zuerst beginnt, startet mit <hi>einer Karte weniger</hi>.",
+    "turn_first": "Die <hi>erste</hi> Partie beginnt mit {mana} Mana: Mana ist die Schlüsselressource und wächst mit jedem Zug. Anzufangen ist ein Vorteil – man setzt seine Einheit vor dem Gegner und greift einen Zug früher an –, daher gleicht das Spiel es auf zwei Arten aus: Der Spieler, der <hi>als Zweiter</hi> beginnt, erhält einen <hi>Manafunken</hi> (+1 Mana für seinen ersten Zug), und der Spieler, der als Erster beginnt, startet mit <hi>einer Karte weniger</hi>.",
     "turn_timer": "Eine Runde dauert höchstens <hi>{normal} Sekunden</hi>, und nur <hi>{court} Sekunden</hi> in den ersten {tours} Runden jedes Spielers. Lässt du gegen einen anderen Spieler den Timer <hi>{inactifs} Runden in Folge ablaufen, ohne etwas zu spielen</hi>, verlierst du die Partie.",
     "hand_text": "Du startest mit <hi>{second} Karten</hi> – oder <hi>{first}</hi>, wenn du beginnst – und kannst beim <hi>Mulligan</hi> (vor Spielbeginn) beliebig viele davon ersetzen. Deine Hand kann höchstens <hi>{max} Karten</hi> enthalten – darüber hinaus gehen gezogene Karten verloren. Ist dein Deck leer und du musst ziehen, erleidest du steigenden <hi>Erschöpfungsschaden</hi>.",
-    "creatures_text": "Eine Kreatur hat einen <hi>Angriffswert (ATK)</hi> und <hi>Lebenspunkte (LP)</hi>. Wenn du sie beschwörst, kommt sie mit <hi>Beschwörungsschwäche</hi> ins Spiel: Sie kann in dem Zug, in dem sie gelegt wird, nicht angreifen (außer sie besitzt die Fähigkeit <hi>Verfolgung</hi>). Ab dem nächsten Zug kann sie eine feindliche Kreatur oder den gegnerischen Helden angreifen. Auf dem Spielfeld ist Platz für bis zu <hi>{max} Kreaturen</hi>.",
-    "spells_text": "Eine Aktion hat einen sofortigen Effekt und wandert dann auf den <hi>Friedhof</hi>. Manche Aktionen benötigen ein <hi>Ziel</hi> (eine Kreatur, einen Helden …). Eine Aktion kann auch eine <hi>Kreaturenfähigkeit verleihen</hi> – einer anvisierten Kreatur oder allen deinen verbündeten Einheiten (Symbol mit einem „A“).",
-    "spells_emblem": "Manche Karten, Aktionen wie Kreaturen, legen ein <hi>Emblem</hi>: einen dauerhaften Effekt, der an einen <hi>Spieler</hi> und nicht an eine Karte gebunden ist. Er überdauert das Verschwinden seiner Quelle (gefallene Kreatur, abgehandelte Aktion) und wird bei jedem gewählten Auslöser – Ins-Spiel-Kommen, Angriff, Tod, Zugende … – beim betroffenen Spieler erneut aktiv, bis zum Ende der Partie oder seiner Dauer.",
-    "combat_intro": "Wenn eine Kreatur eine andere angreift, fügen sich beide <hi>gleichzeitig</hi> ihren Angriffswert als Schaden zu. Greift sie den gegnerischen Helden an, fügt sie ihm ihren ATK-Wert als Schaden zu. Einige wichtige Regeln:",
-    "combat_b_taunt": "<hi>Provokation</hi>: Du musst zuerst die feindlichen Kreaturen mit Provokation angreifen … außer mit einer Kreatur, die <hi>Flug</hi> besitzt.",
+    "creatures_text": "Eine Einheit hat einen <hi>Angriff (ANG)</hi> und <hi>Lebenspunkte (LP)</hi>. Wenn Ihr sie beschwört, kommt sie mit der <hi>Beschwörungsschwäche</hi> ins Spiel: Sie kann in dem Zug, in dem sie gelegt wird, nicht angreifen (außer sie besitzt die Fähigkeit <hi>Verfolgung</hi>). Ab dem nächsten Zug kann sie eine gegnerische Einheit oder den gegnerischen Helden angreifen. Das Spielfeld bietet Platz für bis zu <hi>{max} Einheiten</hi>.",
+    "spells_text": "Eine Aktion hat einen sofortigen Effekt und kommt dann auf den <hi>Friedhof</hi>. Manche Aktionen erfordern ein <hi>Ziel</hi> (eine Einheit, einen Helden …). Eine Aktion kann auch <hi>eine Einheitenfähigkeit verleihen</hi> – an eine anvisierte Einheit oder an alle Eure verbündeten Einheiten (Symbol mit einem „A“ markiert).",
+    "spells_emblem": "Manche Karten, Aktionen wie Einheiten, legen ein <hi>Emblem</hi> ab: einen permanenten Effekt, der an einen <hi>Spieler</hi> und nicht an eine Karte gebunden ist. Er überdauert das Verschwinden seiner Quelle (gefallene Einheit, abgehandelte Aktion) und wird bei jedem gewählten Takt – Eintritt ins Spiel, Angriff, Tod, Zugende … – bei dem Spieler ausgelöst, den er betrifft, bis zum Ende der Partie oder seiner Dauer.",
+    "combat_intro": "Wenn eine Einheit eine andere angreift, fügen sich beide <hi>gleichzeitig</hi> ihren Angriffswert zu. Greift sie den gegnerischen Helden an, fügt sie ihm ihren ANG zu. Einige wichtige Regeln:",
+    "combat_b_taunt": "<hi>Provokation</hi>: Ihr müsst zuerst die gegnerischen Einheiten angreifen, die Provokation haben … außer mit einer Einheit, die <hi>Flug</hi> hat.",
     "combat_b_shield": "<hi>Schild</hi>: Absorbiert die erste erlittene Verletzung.",
     "combat_b_first": "<hi>Erster Angriff</hi>: Schlägt vor dem Gegner zu (der nur zurückschlägt, wenn er überlebt).",
     "combat_b_resist": "<hi>Resistenz X</hi> verringert den erlittenen Schaden, <hi>Rüstung</hi> halbiert den Kampfschaden.",
@@ -4041,15 +4108,15 @@
     "trig_permanent_name": "Weiß – dauerhaft",
     "trig_permanent_when": "Passivfähigkeit, Aura oder Todesstoß: aktiv, solange die Karte im Spiel ist.",
     "trig_entry_name": "Gelb – Eintritt ins Spiel / Aktion",
-    "trig_entry_when": "Wenn die Kreatur ins Spiel kommt oder wenn die Aktion abgehandelt wird.",
+    "trig_entry_when": "Wenn die Einheit ins Spiel kommt oder wenn die Aktion aufgelöst wird.",
     "trig_tap_name": "Orange – Aktivierung",
-    "trig_tap_when": "Eine Kraft, die du auslöst, indem du die Kreatur anklickst, einmal pro Zug (nicht in dem Zug, in dem sie ins Spiel kommt, außer bei Verfolgung). Eine Kreatur, die sich aktiviert, kann in diesem Zug nicht mehr angreifen.",
+    "trig_tap_when": "Fähigkeit, die du durch Anklicken der Einheit auslöst, einmal pro Runde (nicht in der Runde, in der sie ins Spiel kommt, außer mit Verfolgung). Eine Einheit, die sich aktiviert, kann in dieser Runde nicht mehr angreifen.",
     "trig_attack_name": "Magenta – beim Angriff",
-    "trig_attack_when": "Jedes Mal, wenn die Kreatur angreift, vor dem Kampfschaden.",
+    "trig_attack_when": "Jedes Mal, wenn die Einheit angreift, vor dem Kampfschaden.",
     "trig_death_name": "Dunkelrot – beim Tod",
-    "trig_death_when": "Wenn die Kreatur stirbt.",
+    "trig_death_when": "Wenn die Einheit stirbt.",
     "trig_wound_name": "Limettengrün – Verwundung",
-    "trig_wound_when": "Wenn die Kreatur verwundet wird, ohne zu sterben (bei jeder Verwundung).",
+    "trig_wound_when": "Wenn die Einheit verwundet wird, ohne zu sterben (bei jeder Verwundung).",
     "trig_low_hp_name": "Violett – unter 15 LP",
     "trig_low_hp_when": "Wenn die Lebenspunkte Eures Helden unter 15 fallen.",
     "trig_start_of_turn_name": "Silber – Beginn des Zuges",
@@ -4064,11 +4131,11 @@
     "trig_delay_when": "Einmalig, zu Beginn Ihres X-ten folgenden Zuges (1 bis 3).",
     "trig_markers_intro": "Einige Markierungen ergänzen das Symbol:",
     "mark_compose_name": "✦ Zusammengesetzter Effekt",
-    "mark_compose_text": "Ein Funke oben rechts in der Farbe des Auslösers. Der Effekt setzt sich aus einem Auslöser, einem Inhalt und einem Ziel zusammen – zum Beispiel „Beim Tod: Fügt allen gegnerischen Kreaturen 2 Schaden zu“. Den genauen Text finden Sie in der Detailblase.",
+    "mark_compose_text": "Ein Funke oben rechts in der Farbe des Auslösers. Der Effekt setzt sich aus einem Auslöser, einem Inhalt und einem Ziel zusammen – zum Beispiel „Beim Tod: Fügt allen feindlichen Einheiten 2 Schaden zu“. Der genaue Text steht in der Detailblase.",
     "mark_all_name": "„A“: alle Einheiten",
     "mark_all_text": "Ein „A“ unten links: Anstelle eines gewählten Ziels trifft die Fähigkeit alle Einheiten einer Seite (oder beider Seiten). Bei einer Aktion zeigt es eine Fähigkeit an, die allen Ihren Einheiten verliehen wird.",
     "mark_self_name": "„S“: auf sich selbst",
-    "mark_self_text": "Ein „S“ an derselben Stelle: Die Fähigkeit wirkt auf die Einheit, die sie trägt, und nicht auf eine andere Einheit wie bei einer Aktion – zum Beispiel eine Stärkung, die sich die Kreatur selbst verleiht.",
+    "mark_self_text": "Ein „S“ an derselben Stelle: Die Fähigkeit wirkt auf die Einheit, die sie trägt, und nicht auf eine andere Einheit wie bei einer Aktion – zum Beispiel eine Stärkung, die sich die Einheit selbst verleiht.",
     "mark_self_label": "Auf sich selbst",
     "mark_or_name": "„/“: das eine ODER das andere",
     "mark_or_text": "Zwei zusammengesetzte Effekte, die durch einen Schrägstrich getrennt sind, bilden eine Wahl: Bei der Auflösung spielt Ihr nur einen davon aus, und zwar den, den Ihr bestimmt.",
@@ -4080,12 +4147,12 @@
     "mark_value_text": "Die Zahl neben dem Symbol ist der Wert X (oder X/Y) der Fähigkeit auf dieser Karte. Ein „?“ kündigt einen zufällig bestimmten Wert an.",
     "trig_choice": "Verlangt ein Effekt von dir eine <hi>Wahl</hi> – ein Ziel, eine Karte unter mehreren –, trifft sie immer sein <hi>Besitzer</hi>, auch während des gegnerischen Zugs. Du hast dafür <hi>{s} Sekunden</hi> Zeit, in denen der Zugtimer angehalten wird; bleibt eine Antwort aus, entscheidet das Spiel zufällig. Eine Wahl, die „beim Angriff“ ausgelöst wird, wird <hi>vor</hi> dem Kampf getroffen.",
     "hero_hp": "Jeder Held hat seine eigenen <hi>Start-Lebenspunkte</hi> ({min} bis {max}), die zugleich sein <hi>Maximum</hi> sind: Keine Heilung bringt ihn darüber hinaus. Die Schwelle „Unter 15 LP“ ist für alle Helden gleich.",
-    "hero_power": "Dein Held besitzt eine <hi>Kraft</hi>, die du <hi>einmal pro Zug</hi> gegen Zahlung ihrer Manakosten einsetzen kannst. Je nach Held kann sie einer Kreatur eine Fähigkeit verleihen, einen Aktionseffekt auslösen oder ein dauerhaftes <hi>Emblem</hi> errichten (z. B. alle deine Einheiten stärken).",
+    "hero_power": "Dein Held besitzt eine <hi>Kraft</hi>, die du <hi>einmal pro Runde</hi> gegen Zahlung ihrer Manakosten einsetzen kannst. Je nach Held kann sie einer Einheit eine Fähigkeit verleihen, einen Aktionseffekt auslösen oder ein dauerhaftes <hi>Emblem</hi> legen (z. B. alle deine Einheiten stärken).",
     "hero_orbit": "Um sein Porträt kreist die <hi>Umlaufbahn</hi> des Helden: seine Embleme (Rauten) und seine Zähler (Medaillons), die weiter unten vorgestellt werden. Jedes Element wird erklärt, wenn du mit dem Mauszeiger darüberfährst; die des gegnerischen Helden sind ebenfalls sichtbar, spiegelverkehrt.",
     "costs_intro": "Manche mächtigen Karten kosten <hi>zusätzlich zum Mana</hi> eine Ressource, die du beim Ausspielen einsetzt. Diese Kosten werden zu den Manakosten addiert, können sich auf derselben Karte häufen und sind <hi>niemals reduzierbar</hi>: Weder Kanalisation noch Gegenseitige Hilfe noch Konzentration wirken auf sie.",
     "costs_b_life": "<hi>Lebenspunkte</hi>: Dein Held bezahlt mit seinem Leben. Unmöglich, wenn er dadurch sterben würde.",
     "costs_b_discard": "<hi>Ablegen</hi>: Du wirfst N andere Karten deiner Wahl aus deiner Hand auf den Friedhof.",
-    "costs_b_sacrifice": "<hi>Opferung</hi>: Du zerstörst N verbündete Kreaturen deiner Wahl – ihre Todesröcheln werden ausgelöst.",
+    "costs_b_sacrifice": "<hi>Opferung</hi>: Du zerstörst N verbündete Einheiten deiner Wahl – ihre Todesrufe werden ausgelöst.",
     "costs_b_exile": "<hi>Exil</hi>: N Karten werden <hi>von der Oberseite deines Decks</hi> endgültig entfernt. Ein Preis, der auf Kosten deiner Zukunft gezahlt wird.",
     "costs_b_retreat": "<hi>Rückzug</hi>: Du legst N Karten aus deiner Hand <hi>oben auf dein Deck</hi> zurück, in beliebiger Reihenfolge – die zuletzt abgelegte Karte wird als Erste wieder gezogen. Das kostet Tempo, keine Karten: Du bekommst sie wieder zu sehen.",
     "costs_demo_vie": "Leben: 2 LP",
@@ -4112,16 +4179,16 @@
     "emblem_demo_triggered": "Ausgelöst, 2-mal gewirkt",
     "emblem_demo_curse": "Gegnerischer Fluch",
     "emblems_text": "<hi>Embleme</hi> sind Rauten, deren Farbe ihre Art anzeigt: <hi>Schiefergrau</hi> steht für einen dauerhaften Effekt, <hi>Braun</hi> für einen befristeten Effekt – goldene Punkte zählen die verbleibenden Runden, der letzte wird orange –, <hi>Blau</hi> für ein Emblem, das auf ein Ereignis reagiert (Rundenende, Angriff, Tod …). Ein <hi>roter Rand</hi> kennzeichnet einen vom Gegner gewirkten Fluch, und „×N“ ein mehrfach gewirktes Emblem.",
-    "zones_title": "Zonenwechsel: Was eine Kreatur behält",
-    "zones_intro": "Eine Kreatur, die das Spielfeld verlässt – auf die Hand zurückgeschickt, auf den Friedhof gelegt oder zurück ins Deck gelegt –, bleibt <hi>dieselbe Karte</hi>: Sie wird nicht zurückgesetzt. Kehrt sie ins Spiel zurück, kommt sie mit ihrer Geschichte wieder.",
-    "zones_b_keeps": "<hi>Sie behält</hi> ihre dauerhaften Boni und Mali auf ATK und LP (Stärkung, Training, Schwächung, Loyalitätsgewinne, Nekrophagie, Reichtum, Rudelinstinkt, Verschlingen …) und die <hi>Fähigkeiten, die ihr verliehen wurden</hi>. Eine gestorbene Kreatur behält sie auf dem Friedhof.",
+    "zones_title": "Zonenwechsel: Was eine Einheit behält",
+    "zones_intro": "Eine Einheit, die das Spielfeld verlässt – auf die Hand zurückgeschickt, auf den Friedhof gelegt oder zurück ins Deck gelegt –, bleibt <hi>dieselbe Karte</hi>: Sie wird nicht zurückgesetzt. Kommt sie wieder ins Spiel, bringt sie ihre Geschichte mit.",
+    "zones_b_keeps": "<hi>Sie behält</hi> ihre dauerhaften Boni und Mali auf ATK und LP (Stärkung, Training, Schwächung, Loyalitätsgewinne, Nekrophagie, Reichtum, Rudelinstinkt, Verschlingen …) und die <hi>Fähigkeiten, die ihr verliehen wurden</hi>. Eine tote Einheit behält sie auf dem Friedhof.",
     "zones_b_loses": "<hi>Sie verliert</hi>, was vom Spielfeld abhing: die Aura-Boni (Kommando, Mischblut, Kraft der Ahnen, Reinheit, Opferschwelle), die bei ihrer Rückkehr neu berechnet werden; den Bonus ihres Gegenstands, der sich löst und im Spiel bleibt; ihre Verletzungen und Zustände (Gift, Lähmung, erlittene Neutralisierung); die durch Lehre gemerkte Aktion.",
     "zones_b_healed": "<hi>Sie kehrt geheilt zurück</hi>, mit ihren maximalen LP einschließlich Boni – außer durch Auferstehung, die sie mit 1 LP zurückbringt.",
     "zones_b_rearmed": "Schild, Ausweichen, Schatten und Auferstehung sind <hi>wieder verfügbar</hi>, und die Kreatur leidet erneut unter der Beschwörungsschwäche (außer bei Verfolgung).",
     "zones_b_entry": "Wird sie erneut ausgespielt, lösen ihre <hi>„Beim Ausspielen“-Effekte</hi> erneut aus: Ihre Gewinne kommen zu den behaltenen Boni hinzu.",
-    "zones_b_stolen": "Eine <hi>gestohlene</hi> Kreatur, die das Spielfeld verlässt, kehrt zu ihrem ursprünglichen Besitzer zurück.",
-    "zones_b_hand": "<hi>Auf der Hand ist keine Fähigkeit aktiv</hi>, nicht einmal ein Schutz. Eine verwundete Kreatur auf der Hand behält ihre Verletzung; fällt sie auf 0 LP, kommt sie auf den Friedhof, ohne einen Todeseffekt auszulösen.",
-    "zones_silence": "Nur <hi>Stille</hi> löscht die Gewinne einer Kreatur und setzt sie auf ihre aufgedruckten Werte zurück – Auren und den getragenen Gegenstand lässt sie unberührt.",
+    "zones_b_stolen": "Eine <hi>gestohlene</hi> Einheit, die das Spielfeld verlässt, kehrt zu ihrem ursprünglichen Besitzer zurück.",
+    "zones_b_hand": "<hi>Auf der Hand ist keine Fähigkeit aktiv</hi>, nicht einmal ein Schutz. Eine verwundete Einheit auf der Hand behält ihre Verwundung; fällt sie auf 0 LP, kommt sie auf den Friedhof, ohne einen Todeseffekt auszulösen.",
+    "zones_silence": "Nur <hi>Stille</hi> löscht die Zugewinne einer Einheit und setzt sie auf ihre aufgedruckten Werte zurück – ohne Auren oder den getragenen Gegenstand anzutasten.",
     "singulier_text": "Einige Fähigkeiten tragen die Bedingung <hi>Einzigartig</hi>, erkennbar an ihrem zweifarbigen Symbol (auf der einen Seite <teal>türkis</teal>, auf der anderen in der Farbe des Auslösers). Sie lösen nur aus, wenn dein <hi>Startdeck</hi> <hi>keine doppelte Karte</hi> enthielt. Dieser Zustand wird beim Start des Duells festgelegt und ändert sich nicht mehr: Im Spielverlauf eroberte, erzeugte oder kopierte Karten ändern daran nichts, und eine im Spiel gewonnene Karte profitiert von deinem Zustand, nicht von dem ihres früheren Besitzers. Keine Deckbauregel schreibt das vor – es ist eine Prämie für alle, die auf mehrfache Exemplare verzichten. Der Deckbauer zeigt dir an, ob dein Deck einzigartig ist, und dein Gegner erfährt es erst, wenn er die erste Einzigartig-Fähigkeit von dir sieht.",
     "deck_intro": "Ein Deck enthält genau <hi>{n} Karten</hi> und folgt diesen Regeln:",
     "deck_b_alliance": "Nur <hi>ein Bündnis</hi> als Hauptbündnis pro Deck.",
@@ -4143,9 +4210,9 @@
     "tcg_loop_choice": "Jede Entscheidung liegt beim <hi>Besitzer</hi> des Effekts, auch außerhalb seiner Runde: Zeitfenster von <hi>{s} s</hi>, Timer angehalten, bei Ablauf entscheidet der Zufall. Entscheidungen „beim Angriff“ werden vor dem Kampf getroffen.",
     "tcg_loop_timer": "Timer: <hi>{normal} s</hi> pro Runde, <hi>{court} s</hi> in den ersten {tours} Runden jedes Spielers. <hi>{inactifs} Runden</hi> in Folge, in denen der Timer ohne Aktion abläuft, führen zur Niederlage.",
     "tcg_loop_win": "Sieg: Der gegnerische Held hat <hi>0 LP</hi>. Leeres Deck → stetig steigende <hi>Erschöpfung</hi>.",
-    "tcg_loop_caps": "Das Spielfeld ist auf <hi>{board} Kreaturen</hi> und <hi>{items} Gegenstände</hi> begrenzt, die Hand auf <hi>{hand}</hi> Karten.",
+    "tcg_loop_caps": "Das Spielfeld ist auf <hi>{board} Einheiten</hi> und <hi>{items} Gegenstände</hi> begrenzt, die Hand auf <hi>{hand}</hi>.",
     "tcg_loop_spark": "Der zweite Spieler erhält einen <hi>Manafunken</hi> (+1 Mana in Runde 1).",
-    "tcg_loop_sickness": "Standardmäßig herrscht <hi>Beschwörungsschwäche</hi>; <hi>Verfolgung</hi> hebt sie auf, <hi>Überfall</hi> erlaubt den Angriff (nur Kreaturen, nie den Helden), obwohl die Kreatur „geschwächt“ ist.",
+    "tcg_loop_sickness": "Standardmäßig <hi>Beschwörungskrankheit</hi>; <hi>Verfolgung</hi> hebt sie auf, <hi>Überfall</hi> erlaubt den Angriff (nur Einheiten, nie den Helden) trotz „Krankheit“.",
     "tcg_deck_mono": "<hi>Ein Bündnis</hi>, <hi>eine Fraktion</hi>, <hi>≤ 4 Söldner</hi>.",
     "tcg_deck_slots": "Seltenheits-Slots: <hi>2 / 4 / 6 / 8 / 30</hi> (Einzigartig / Episch / Selten / Ungewöhnlich / Gewöhnlich).",
     "tcg_deck_copies": "Kopien: nicht gewöhnliche Karten <hi>×1</hi>, gewöhnliche <hi>×3</hi>.",
@@ -4164,8 +4231,8 @@
     "tcg_hs_counters": "Zähler (Klick = Entdeckung 1 aus 3): <hi>Sparen</hi> (≤ {epargne}, wird geleert, Karten des Spiels mit Kosten ≤ Zähler), <hi>Glaube</hi> (≤ {foi}, Karten aus dem EIGENEN Deck, nur die gezahlten Kosten werden abgezogen), <hi>Eroberung</hi> (Stufe {conquete}, Karte aus dem gegnerischen Deck, für die Partie gestohlen), <hi>Erfindung</hi> (0/1-Maschine, Stück für Stück verbessert, 1 Mana pro Erfindung, höchstens {inventions}, Klick = auf die Hand).",
     "tcg_hs_singulier": "<hi>Einzigartig</hi>: Bedingung für eine Fähigkeit – nur aktiv, wenn das Startdeck keine Duplikate enthält (beim Start festgelegt). <hi>Emblem</hi>: dauerhafter Effekt auf einem Spieler, der seine Quelle überlebt.",
     "tcg_hs_discounts": "Kostenreduzierungen: <hi>Kanalisation</hi> (Aktionen, abhängig vom Spielfeld), <hi>Gegenseitige Hilfe</hi> (abhängig von Verbündeten derselben Rasse).",
-    "tcg_hs_grant": "Eine Aktion kann <hi>eine Kreaturenfähigkeit verleihen</hi>: dem Ziel oder allen deinen Einheiten (Marker „A“).",
-    "tcg_hs_items": "<hi>Gegenstände</hi>: 3. Kartentyp, außerhalb des Decks. Sie belegen keine Kreaturenplätze (höchstens {maxEnJeu} im Spiel), sind inaktiv; Ausspielkosten + wiederholbare <hi>Ausrüstungskosten</hi>, höchstens {maxParUnite} pro verbündeter Kreatur, bleiben beim Tod des Trägers im Spiel.",
+    "tcg_hs_grant": "Eine Aktion kann <hi>eine Einheitenfähigkeit verleihen</hi>: dem Ziel oder allen deinen Einheiten (Markierung „A“).",
+    "tcg_hs_items": "<hi>Gegenstände</hi>: 3. Kartentyp, außerhalb des Decks. Außerhalb der Einheitenplätze (höchstens {maxEnJeu} im Spiel) inaktiv; Ausspielkosten + wiederholbare <hi>Ausrüstungskosten</hi>, höchstens {maxParUnite} pro verbündeter Einheit, bleiben beim Tod des Trägers im Spiel.",
     "tcg_hs_colors": "Symbolfarbe = Auslöser: Weiß dauerhaft, <centry>Gelb</centry> Eintritt/Aktion, <ctap>Orange</ctap> Aktivierung, <cattack>Magenta</cattack> Angriff, <cdeath>Rot</cdeath> Tod, <cwound>Zitronengelb</cwound> Verwundung, <clowhp>Violett</clowhp> unter 15 LP, <cstart>Silber</cstart> Rundenbeginn, <cend>Grün</cend> Rundenende, <creturn>Blau</creturn> Rückkehr auf die Hand, <cdraw>Cyan</cdraw> Karte ziehen, <cdelay>Bernstein</cdelay> Verzögerung X. Marker: <hi>✦</hi> zusammengesetzter Effekt, <hi>A</hi> alle Einheiten, <hi>S</hi> auf sich selbst, <hi>/</hi> Auswahl ODER, zweifarbig Einzigartig, durchgestrichen neutralisiert.",
     "al_title": "Sein Lager wählen",
     "al_text1": "Jede Karte gehört zu einem <hi>Bündnis</hi>, das wiederum in <hi>Fraktionen</hi> unterteilt ist. Das Bündnis bestimmt das Universum und die <hi>Gesinnung</hi> – Gut, Neutral oder Böse; die Fraktion bestimmt den Spielstil.",
@@ -4248,7 +4315,7 @@
     "cancel": "Abbrechen",
     "choose_alliance_first_tab": "Wähle zuerst ein Bündnis im Tab 1 · Vorbereitung.",
     "search_placeholder": "Suchen...",
-    "creatures": "Kreaturen",
+    "creatures": "Einheiten",
     "spells": "Aktionen",
     "items": "Objekte",
     "all_capabilities": "Fähigkeiten",
@@ -4431,10 +4498,10 @@
     "cost_exile": "Verbannung",
     "cost_topdeck": "Rücklegen",
     "cost_retreat": "Rückzug",
-    "cost_retreat_desc": "Diese Karten verlangen zusätzlich zu ihren Manakosten, Kreaturen vom Spielfeld zurück auf deine Hand zu nehmen.",
+    "cost_retreat_desc": "Diese Karten verlangen, dass du zusätzlich zu ihren Manakosten Einheiten vom Spielfeld zurück auf deine Hand legst.",
     "cost_life_desc": "Diese Karten kosten zusätzlich zu ihren Manakosten auch Lebenspunkte des Helden.",
     "cost_discard_desc": "Diese Karten erfordern zusätzlich zu ihren Manakosten das Abwerfen von Karten aus deiner Hand.",
-    "cost_sacrifice_desc": "Diese Karten erfordern zusätzlich zu ihren Manakosten das Opfern von Kreaturen, die du kontrollierst.",
+    "cost_sacrifice_desc": "Diese Karten verlangen, dass du zusätzlich zu ihren Manakosten Einheiten opferst, die du kontrollierst.",
     "cost_exile_desc": "Diese Karten verbannen zusätzlich zu ihren Manakosten Karten vom oberen Ende deines Decks.",
     "cost_topdeck_desc": "Diese Karten erfordern zusätzlich zu ihren Manakosten, Karten aus deiner Hand oben auf dein Deck zurückzulegen.",
     "commons_count": "{count, plural, one {# gewöhnliche Karte} other {# gewöhnliche Karten}} · {factions, plural, one {# Fraktion} other {# Fraktionen}}"

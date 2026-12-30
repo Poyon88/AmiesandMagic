@@ -592,7 +592,7 @@ export default function GameCard({
                 </span>
                 {val && <span style={{ fontSize: 15 * s, fontWeight: 900, color: keywordModeColor(composedTriggerMode(cap)) ?? "#fff", fontFamily: "'Cinzel',serif", textShadow: `0 0 3px ${tint}, ${TEXT_CONTRAST_HALO}`, marginLeft: 1 * s }}>{val}</span>}
                 {/* « / » du groupe OU : les branches s'excluent, la rangée doit le montrer. */}
-                {alternativeSuivieDunSlash(card.capabilities, cap) && <span style={{ fontSize: 15 * s, color: "#bbb", fontWeight: 700, margin: `0 2 * spx`, fontFamily: "'Cinzel',serif" }}>/</span>}
+                {alternativeSuivieDunSlash(card.capabilities, cap) && <span style={{ fontSize: 24 * s, color: keywordModeColor(composedTriggerMode(cap)) ?? "#fff", fontWeight: 900, lineHeight: 1, textShadow: `0 0 3px ${tint}, ${TEXT_CONTRAST_HALO}`, margin: `0 ${3 * s}px`, fontFamily: "'Cinzel',serif" }}>/</span>}
               </div>
             );
           })}

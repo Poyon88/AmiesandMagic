@@ -19,7 +19,7 @@
       },
       "raid": {
         "label": "Raid",
-        "desc": "Può attaccare una creatura nemica fin dalla sua evocazione (ma non l'eroe)."
+        "desc": "Può attaccare un'unità nemica non appena viene evocata (ma non l'eroe)."
       },
       "convocations_multiples": {
         "label": "Convocazioni multiple",
@@ -152,7 +152,7 @@
       },
       "maitre_darme": {
         "label": "Maestro d'armi",
-        "desc": "Si equipaggia gratuitamente con 2 dei vostri Oggetti in gioco, prima i più costosi, anche se indossati da altre vostre creature."
+        "desc": "Si equipaggia gratuitamente di 2 dei tuoi oggetti in gioco, partendo dai più costosi, anche se sono portati dalle tue altre unità."
       },
       "neutralisation": {
         "label": "Neutralizzazione",
@@ -172,8 +172,8 @@
       },
       "invocation": {
         "label": "Invocazione X",
-        "desc": "Evoca una creatura casuale di costo X dalla tua collezione ({alignment}, formato attuale).",
-        "desc_any": "Evoca una creatura casuale dalla tua collezione ({alignment}, formato in corso)."
+        "desc": "Evoca un'unità casuale di costo X dalla tua collezione ({alignment}, formato in corso).",
+        "desc_any": "Evoca un'unità casuale dalla tua collezione ({alignment}, formato in corso)."
       },
       "malediction": {
         "label": "Maledizione X",
@@ -206,7 +206,7 @@
       },
       "pietinement": {
         "label": "Calpestio",
-        "desc": "In attacco, i danni che eccedono i PV della creatura bersaglio vanno all'eroe avversario."
+        "desc": "In attacco, i danni in eccesso rispetto ai PV dell'unità bersaglio vanno all'eroe avversario."
       },
       "catalyse": {
         "label": "Catalisi",
@@ -287,11 +287,11 @@
       },
       "dedoublement": {
         "label": "Sdoppiamento",
-        "desc": "Crea in gioco una copia esatta di questa creatura."
+        "desc": "Crea in gioco una copia esatta di questa unità."
       },
       "tactique": {
         "label": "Tattica X",
-        "desc": "Dà a un'unità alleata bersaglio X abilità casuali prese da creature dello stesso costo."
+        "desc": "Dà a un'unità alleata bersaglio X abilità scelte a caso tra quelle delle unità dello stesso costo."
       },
       "exhumation": {
         "label": "Esumazione X",
@@ -378,7 +378,7 @@
       },
       "touche_mortel": {
         "label": "Tocco letale",
-        "desc": "Qualsiasi creatura ferita da questa unità muore, indipendentemente dai suoi PV."
+        "desc": "Qualsiasi unità ferita da questa unità muore, indipendentemente dai suoi PV."
       },
       "selection": {
         "label": "Selezione X",
@@ -428,7 +428,7 @@
       },
       "cataclysme": {
         "label": "Cataclisma X",
-        "desc": "Infligge X danni a tutte le creature (alleate E nemiche)."
+        "desc": "Infligge X danni a tutte le unità (alleate E nemiche)."
       },
       "deferlement": {
         "label": "Ondata X",
@@ -436,7 +436,7 @@
       },
       "affaiblissement": {
         "label": "Indebolimento -X/-Y",
-        "desc": "Dà -X ATT e -Y PV a una creatura nemica bersaglio."
+        "desc": "Dà -X ATT e -Y PV a un'unità nemica bersaglio."
       },
       "renforcement": {
         "label": "Potenziamento +X/+Y",
@@ -452,7 +452,7 @@
       },
       "mutation": {
         "label": "Mutazione X",
-        "desc": "In mano: scopri 2 creature comuni di costo X. Questa carta prende i loro migliori ATT e PV e 1 abilità da ciascuna."
+        "desc": "In mano: scopri 2 unità comuni di costo X. Prende i loro migliori ATT e PV e 1 abilità di ciascuna."
       },
       "infestation": {
         "label": "Infestazione X",
@@ -484,8 +484,8 @@
       },
       "apprentissage": {
         "label": "Apprendistato X",
-        "desc": "Rimuove un'azione di costo ≤ X dalla tua mano e la memorizza: la creatura può giocarla senza pagare mana.",
-        "desc_any": "Rimuove un'azione dalla tua mano e la memorizza: la creatura può giocarla senza pagare mana."
+        "desc": "Rimuove un'azione di costo ≤ X dalla tua mano e la memorizza: l'unità può giocarla senza pagare mana.",
+        "desc_any": "Rimuove un'azione dalla tua mano e la memorizza: l'unità può giocarla senza pagare mana."
       },
       "impact": {
         "label": "Impatto X",
@@ -546,8 +546,8 @@
       },
       "devoration": {
         "label": "Divorazione X",
-        "desc": "Distrugge un'unità bersaglio di costo ≤ X; questa creatura guadagna definitivamente il suo ATK e i suoi PV.",
-        "desc_any": "Distrugge un'unità bersaglio; questa creatura guadagna definitivamente il suo ATK e i suoi PV."
+        "desc": "Distrugge un'unità bersaglio di costo ≤ X; questa unità ottiene definitivamente il suo ATT e i suoi PV.",
+        "desc_any": "Distrugge un'unità bersaglio; questa unità ottiene definitivamente il suo ATT e i suoi PV."
       },
       "creuser": {
         "label": "Scavare X",
@@ -569,11 +569,11 @@
       },
       "entrainement": {
         "label": "Allenamento X",
-        "desc": "+X/+X alle tue creature {alliance_de} in mano."
+        "desc": "+X/+X alle tue unità {alliance_de} in mano."
       },
       "fortifier": {
         "label": "Fortificare +X/+Y",
-        "desc": "La prima creatura del tuo mazzo partendo dall'alto guadagna +X ATK e +Y PV in modo permanente."
+        "desc": "La prima unità del tuo mazzo, a partire dalla cima, ottiene +X ATT e +Y PV in modo permanente."
       },
       "preincanter": {
         "label": "Preincantare X",
@@ -594,7 +594,7 @@
       },
       "force_des_ancetres": {
         "label": "Forza degli antenati +X/+Y",
-        "desc": "Finché il tuo cimitero contiene 7 o più creature, guadagna +X ATK e +Y PV."
+        "desc": "Finché il tuo cimitero contiene 7 o più unità, ottiene +X ATT e +Y PV."
       },
       "purete": {
         "label": "Purezza +X/+Y",
@@ -620,7 +620,7 @@
     "spell_keywords": {
       "touche_mortel": {
         "label": "Tocco letale",
-        "desc": "Qualsiasi creatura ferita da questa azione muore, indipendentemente dai suoi PV."
+        "desc": "Qualsiasi unità ferita da questa azione muore, indipendentemente dai suoi PV."
       },
       "precision": {
         "label": "Precisione",
@@ -665,7 +665,7 @@
       },
       "chant": {
         "label": "Canto X",
-        "desc": "Se controlli una creatura con Canto, tutti i valori di questa azione aumentano di X."
+        "desc": "Se controlli un'unità con Canto, tutti i valori di questa azione aumentano di X."
       },
       "lune": {
         "label": "Luna X",
@@ -722,8 +722,8 @@
       },
       "exhumation": {
         "label": "Esumazione X",
-        "desc": "Resuscita una creatura (costo ≤ X) dal tuo cimitero sul campo",
-        "desc_any": "Resuscita in campo una creatura dal tuo cimitero, indipendentemente dal costo"
+        "desc": "Resuscita sul campo un'unità (costo ≤ X) dal tuo cimitero",
+        "desc_any": "Resuscita sul campo un'unità dal tuo cimitero, indipendentemente dal suo costo"
       },
       "selection": {
         "label": "Selezione X",
@@ -766,8 +766,8 @@
       },
       "invocation": {
         "label": "Invocazione X",
-        "desc": "Evoca una creatura casuale di costo X dalla tua collezione ({alignment}, formato attuale).",
-        "desc_any": "Evoca una creatura casuale dalla tua collezione ({alignment}, formato in corso)"
+        "desc": "Evoca un'unità casuale di costo X dalla tua collezione ({alignment}, formato in corso).",
+        "desc_any": "Evoca un'unità casuale dalla tua collezione ({alignment}, formato in corso)"
       },
       "impact": {
         "label": "Impatto X",
@@ -775,7 +775,7 @@
       },
       "deferlement": {
         "label": "Ondata X",
-        "desc": "Infligge X danni a tutte le creature nemiche"
+        "desc": "Infligge X danni a tutte le unità nemiche"
       },
       "boomerang": {
         "label": "Boomerang",
@@ -787,32 +787,32 @@
       },
       "entrave": {
         "label": "Intralcio X",
-        "desc": "Paralizza una creatura nemica bersaglio per X turno/i"
+        "desc": "Paralizza un'unità nemica bersaglio per X turno/i"
       },
       "execution": {
         "label": "Esecuzione X",
-        "desc": "Distrugge una creatura o un oggetto bersaglio di costo ≤ X",
-        "desc_any": "Distrugge una creatura o un oggetto bersaglio"
+        "desc": "Distrugge un'unità o un oggetto bersaglio di costo ≤ X",
+        "desc_any": "Distrugge un'unità o un oggetto bersaglio"
       },
       "silence": {
         "label": "Silenzio",
-        "desc": "Rimuove tutte le parole chiave da una creatura bersaglio e riporta le sue statistiche al valore originale; su un oggetto, rimuove le sue parole chiave lasciando invariate le sue caratteristiche"
+        "desc": "Rimuove tutte le parole chiave di un'unità bersaglio e riporta le sue statistiche al valore originale; su un oggetto, rimuove le sue parole chiave e lascia invariate le caratteristiche"
       },
       "renforcement": {
         "label": "Potenziamento +X/+Y",
-        "desc": "+X/+Y a una creatura alleata bersagliata."
+        "desc": "+X/+Y a un'unità alleata bersaglio."
       },
       "discipline": {
         "label": "Disciplina +X/+Y",
-        "desc": "Se tutte le tue creature in gioco hanno un costo della stessa parità di quello di questa azione, +X/+Y a una creatura alleata bersaglio."
+        "desc": "Se tutte le tue unità in gioco hanno un costo della stessa parità di quello di questa azione, +X/+Y a un'unità alleata bersaglio."
       },
       "usurpation": {
         "label": "Usurpazione +X/+Y",
-        "desc": "+X/+Y a una creatura alleata bersaglio per ogni carta dell'avversario che hai giocato."
+        "desc": "+X/+Y a un'unità alleata bersaglio per ogni carta avversaria che hai giocato."
       },
       "affaiblissement": {
         "label": "Indebolimento -X/-Y",
-        "desc": "Conferisce -X ATK e -Y PV a una creatura nemica bersagliata."
+        "desc": "Dà -X ATT e -Y PV a un'unità nemica bersaglio."
       },
       "guerison": {
         "label": "Guarigione X",
@@ -874,11 +874,11 @@
       },
       "entrainement": {
         "label": "Addestramento X",
-        "desc": "+X/+X alle tue creature {alliance_de} in mano."
+        "desc": "+X/+X alle tue unità {alliance_de} in mano."
       },
       "fortifier": {
         "label": "Fortificare +X/+Y",
-        "desc": "La prima creatura del tuo mazzo partendo dall'alto guadagna +X ATK e +Y PV in modo permanente."
+        "desc": "La prima unità del tuo mazzo, a partire dalla cima, ottiene +X ATT e +Y PV in modo permanente."
       },
       "preincanter": {
         "label": "Preincantare X",
@@ -906,7 +906,7 @@
       },
       "cataclysme": {
         "label": "Cataclisma X",
-        "desc": "Infligge X danni a tutte le creature (alleate E nemiche)."
+        "desc": "Infligge X danni a tutte le unità (alleate E nemiche)."
       },
       "espionnage": {
         "label": "Spionaggio",
@@ -993,16 +993,16 @@
         "token_many": "token",
         "gain_mana": "guadagna {x} mana questo turno",
         "exhumation": "resuscita {who} dal tuo cimitero (costo ≤ {x})",
-        "exhum_one": "una creatura",
-        "exhum_all": "tutte le creature",
-        "exhum_upto": "fino a {n} creature",
+        "exhum_one": "un'unità",
+        "exhum_all": "tutte le unità",
+        "exhum_upto": "fino a {n} unità",
         "exhumation_item": "rimette in gioco {who} dal vostro cimitero (costo ≤ {x})",
         "exhum_item_one": "un oggetto",
         "exhum_item_all": "tutti gli oggetti",
         "exhum_item_upto": "fino a {n} oggetti",
-        "exhum_uoi_one": "una creatura o un oggetto",
-        "exhum_uoi_all": "tutte le creature e tutti gli oggetti",
-        "exhum_uoi_upto": "fino a {n} creature o oggetti",
+        "exhum_uoi_one": "un'unità o un oggetto",
+        "exhum_uoi_all": "tutte le unità e tutti gli oggetti",
+        "exhum_uoi_upto": "fino a {n} tra unità od oggetti",
         "rappel_one_item": "un oggetto",
         "rappel_all_item": "tutti gli oggetti",
         "rappel_upto_item": "fino a {n} oggetti",
@@ -1028,7 +1028,7 @@
         "rappel_upto_any": "fino a {n} carte",
         "rappel_upto_creature": "fino a {n} unità",
         "rappel_upto_spell": "fino a {n} azioni",
-        "invocation": "evoca una creatura casuale di costo {x}{filter}",
+        "invocation": "evoca un'unità casuale di costo {x}{filter}",
         "invocation_card": "evoca la carta designata",
         "invocation_card_item": "mette in gioco l'oggetto designato",
         "invocation_cards_item": "mette in gioco i {n} oggetti designati",
@@ -1046,6 +1046,11 @@
         "foi": "aggiunge {x} al tuo contatore di Fede",
         "conquete": "aggiunge {x} al tuo contatore di Conquista",
         "exploration": "aggiunge {x} al tuo contatore di Esplorazione",
+        "contresort_one": "annulla la prossima azione giocata dall'avversario",
+        "contresort_many": "annulla le prossime {x} azioni giocate dall'avversario",
+        "exclusion_one": "annulla la prossima unità giocata dall'avversario",
+        "exclusion_many": "annulla le prossime {x} unità giocate dall'avversario",
+        "divination": "guarda le prime 3 carte del tuo mazzo: tienine una in cima, metti le altre in fondo",
         "incineration": "rimette {x} carte dal cimitero bersaglio sotto il suo deck",
         "enterrement_one": "mette la prima carta{filter} {deck}",
         "enterrement_many": "mette le prime {x} carte{filter} {deck}",
@@ -1056,8 +1061,8 @@
         "silence": "mette a tacere",
         "dechainement": "gioca {x} azioni casuali di costo {y}",
         "dechainement_one": "gioca un'azione casuale di costo {y}",
-        "tactique_one": "dà un'abilità casuale di una creatura dello stesso costo",
-        "tactique_many": "dà {x} abilità casuali di creature dello stesso costo",
+        "tactique_one": "assegna a caso una capacità di un'unità dello stesso costo",
+        "tactique_many": "assegna a caso {x} capacità di unità dello stesso costo",
         "retour_differe": "mette sotto il deck del proprietario",
         "retour_differe_cible": "mette {target} in fondo al mazzo {proprio}",
         "proprio_one": "del suo proprietario",
@@ -1076,7 +1081,7 @@
         "forge_range": "mescola nel tuo mazzo un oggetto neutrale o del tuo allineamento{filter} di costo da {min} a {x}, a caso",
         "forge_any": "mescola nel tuo mazzo un oggetto neutrale o del tuo allineamento{filter}, a caso",
         "forge_any_min": "mescola nel tuo mazzo un oggetto neutrale o del tuo allineamento{filter} di costo minimo {min}, a caso",
-        "invocation_any": "evoca una creatura casuale{filter}",
+        "invocation_any": "evoca un'unità casuale{filter}",
         "invocation_item_any": "mette in gioco un oggetto casuale{filter}",
         "exhumation_any": "resuscita {who} dal tuo cimitero",
         "exhumation_item_any": "rimette in gioco {who} dal tuo cimitero",
@@ -1091,8 +1096,7 @@
         "appel_any": "mette in gioco la prima unità del tuo mazzo",
         "appel_item_any": "mette in gioco il primo oggetto del tuo mazzo",
         "dechainement_any": "gioca {x} azioni casuali",
-        "dechainement_one_any": "gioca un'azione casuale",
-        "divination": "guarda le prime 3 carte del tuo mazzo: tienine una in cima, metti le altre in fondo"
+        "dechainement_one_any": "gioca un'azione casuale"
       },
       "siphon": {
         "heal": "e cura il tuo eroe di {x} PV",
@@ -1119,22 +1123,22 @@
         "grant_keyword": "si conferisce {ability}"
       },
       "choice": {
-        "transformation": "scegli una creatura da trasformare",
+        "transformation": "scegli un'unità da trasformare",
         "deal_damage": "scegli un bersaglio da ferire",
         "siphon": "scegli un bersaglio da cui risucchiare vita",
         "heal": "scegli un bersaglio da curare",
-        "buff": "scegli una creatura da potenziare",
-        "usurpation": "scegli una creatura da potenziare",
-        "debuff": "scegli una creatura da indebolire",
-        "destroy": "scegli una creatura da distruggere",
-        "domination": "scegli una creatura da dominare",
-        "bounce": "scegli una creatura da rimandare in mano",
-        "paralyze": "scegli una creatura da paralizzare",
-        "poison": "scegli una creatura da avvelenare",
-        "malediction": "scegli una creatura da maledire",
-        "neutralise": "scegli una creatura da neutralizzare",
-        "grant_keyword": "scegli una creatura a cui conferire l'abilità",
-        "exhumation": "scegli una creatura da resuscitare",
+        "buff": "scegli un'unità da potenziare",
+        "usurpation": "scegli un'unità da potenziare",
+        "debuff": "scegli un'unità da indebolire",
+        "destroy": "scegli un'unità da distruggere",
+        "domination": "scegli un'unità da dominare",
+        "bounce": "scegli un'unità da rimandare in mano",
+        "paralyze": "scegli un'unità da paralizzare",
+        "poison": "scegli un'unità da avvelenare",
+        "malediction": "scegli un'unità da maledire",
+        "neutralise": "scegli un'unità da neutralizzare",
+        "grant_keyword": "scegli un'unità a cui conferire la capacità",
+        "exhumation": "scegli un'unità da resuscitare",
         "rappel": "scegliete una carta da riprendere in mano",
         "default": "scegli un bersaglio"
       },
@@ -1161,11 +1165,11 @@
         "turn_self": "il vostro",
         "turn_opponent": "il suo",
         "when": {
-          "on_play": "ogni volta che una de {owner} creature entra in gioco",
-          "on_death": "ogni volta che una de {owner} creature muore",
-          "on_attack": "ogni volta che una de {owner} creature attacca",
-          "on_return": "ogni volta che una de {owner} creature torna in mano",
-          "on_activation": "ogni volta che una de {owner} creature si attiva",
+          "on_play": "ogni volta che una delle unità {owner} entra in gioco",
+          "on_death": "ogni volta che una delle unità {owner} muore",
+          "on_attack": "ogni volta che una delle unità {owner} attacca",
+          "on_return": "ogni volta che una delle unità {owner} torna in mano",
+          "on_activation": "ogni volta che una delle unità {owner} si attiva",
           "on_low_hp": "ogni volta che {hero} scende sotto {n} PV",
           "on_end_of_turn": "alla fine de {turn} turno",
           "on_start_of_turn": "all'inizio de {turn} turno"
@@ -2240,7 +2244,7 @@
       "position_gauche": "più a sinistra",
       "position_droite": "più a destra",
       "position_centre": "al centro",
-      "race": "la creatura della razza scelta",
+      "race": "l'unità della razza scelta",
       "race_bare": "della stessa razza",
       "race_de": "della stessa razza",
       "race_pl": "unità della stessa razza",
@@ -2253,9 +2257,9 @@
       "alignment_or_neutral": "di allineamento {a} o {n}",
       "token": "il token configurato",
       "tokens": "più token",
-      "invocations": "diverse creature casuali dalla tua collezione",
-      "invocations_first_one": "una creatura casuale di costo {cost}",
-      "invocations_first_many": "{count} creature casuali di costo {cost}",
+      "invocations": "diverse unità casuali dalla tua collezione",
+      "invocations_first_one": "un'unità casuale di costo {cost}",
+      "invocations_first_many": "{count} unità casuali di costo {cost}",
       "invocations_more_one": "una di costo {cost}",
       "invocations_more_many": "{count} di costo {cost}",
       "invocations_join": " e ",
@@ -2347,7 +2351,7 @@
         "execution_any": "Distrugge {cibles}, oggetti inclusi.",
         "silence": "Rimuove tutte le parole chiave di {cibles}, oggetti inclusi, e riporta le loro statistiche al valore originale.",
         "renforcement": "+X/+Y a {cibles}.",
-        "discipline": "Se tutte le tue creature in gioco hanno un costo della stessa parità di quello di questa azione, +X/+Y a {cibles}.",
+        "discipline": "Se tutte le tue unità in gioco hanno un costo della stessa parità di quello di questa azione, +X/+Y a {cibles}.",
         "usurpation": "+X/+Y a {cibles} per ogni carta dell'avversario che hai giocato.",
         "savant": "+1/+1 a {cibles} per ogni azione nel tuo cimitero.",
         "guerison": "Ripristina X PV a {cibles} e al tuo eroe."
@@ -2367,7 +2371,7 @@
         "neutralisation": "Finché è in gioco, {cibles} sono paralizzate e le loro abilità sono senza effetto.",
         "malediction": "Maledice {cibles} con costo ≤ X: vengono esiliate alla fine del prossimo turno avversario.",
         "malediction_any": "Maledice {cibles}: vengono esiliate alla fine del prossimo turno avversario.",
-        "tactique": "Dà a {cibles} X abilità casuali prese da creature dello stesso costo (un'estrazione per unità).",
+        "tactique": "Dà a {cibles} X abilità scelte a caso tra quelle delle unità con lo stesso costo (una estrazione per unità).",
         "vampirisme": "Ruba fino a X PV a {cibles} e li aggiunge ai PV di questa unità.",
         "devoration": "Distrugge {cibles} di costo ≤ X; questa unità ottiene definitivamente il loro ATT e i loro PV.",
         "devoration_any": "Distrugge {cibles}; questa unità ottiene definitivamente il loro ATT e i loro PV.",
@@ -2378,17 +2382,17 @@
         "guerison": "Ripristina X PV a tutte le altre unità alleate e al tuo eroe.",
         "purete": "Finché il tuo cimitero è vuoto, tutte le altre unità alleate guadagnano +X ATK e +Y PV.",
         "positionnement": "Finché questa unità è {position} del tuo schieramento, tutte le altre unità alleate ottengono +X ATT e +Y PV.",
-        "force_des_ancetres": "Finché il tuo cimitero contiene 7 o più creature, tutte le altre unità alleate guadagnano +X ATK e +Y PV.",
+        "force_des_ancetres": "Finché il tuo cimitero contiene 7 o più unità, tutte le altre unità alleate ottengono +X ATT e +Y PS.",
         "seuil_sacrificiel": "Finché il tuo mazzo contiene 25 carte o meno, tutte le altre unità alleate guadagnano +X ATK e +Y PV.",
         "renforcement": "Conferisce +X ATK e +Y PV in modo permanente a tutte le altre unità alleate.",
         "discipline": "Se tutti i costi della tua plancia hanno la stessa parità del suo, dona +X/+Y permanente a tutte le altre unità alleate.",
         "usurpation": "Conferisce +X/+Y in modo permanente a tutte le altre unità alleate per ogni carta dell'avversario che hai giocato.",
         "renforcement_soi": "Ottiene +X ATK e +Y PV in modo permanente.",
-        "discipline_soi": "Se tutte le tue creature in gioco hanno un costo della stessa parità del suo, ottiene +X ATK e +Y PV in modo permanente.",
+        "discipline_soi": "Se tutte le tue unità in gioco hanno un costo della stessa parità del suo, ottiene +X ATT e +Y PS in modo permanente.",
         "usurpation_soi": "Ottiene +X ATK e +Y PV in modo permanente per ogni carta dell'avversario che hai giocato.",
         "silence_soi": "Perde tutte le sue parole chiave e le sue statistiche tornano al valore originale.",
         "guerison_soi": "Recupera X PV.",
-        "tactique_soi": "Ottiene X abilità casuali prese da creature dello stesso costo."
+        "tactique_soi": "Ottiene X abilità scelte a caso tra quelle delle unità con lo stesso costo."
       },
       "cibles": {
         "all_enemies": "tutte le unità nemiche",
@@ -2408,8 +2412,8 @@
       },
       "sacrifice": {
         "title": "Sacrificio {n}",
-        "desc_one": "Oltre al mana, sacrifica una delle tue creature in gioco, a tua scelta.",
-        "desc_many": "Oltre al mana, sacrifica {n} delle tue creature in gioco, a tua scelta."
+        "desc_one": "Oltre al mana, sacrifica una delle tue unità in gioco, a tua scelta.",
+        "desc_many": "Oltre al mana, sacrifica {n} delle tue unità in gioco, a tua scelta."
       },
       "exil": {
         "title": "Esilio {n}",
@@ -2423,8 +2427,8 @@
       },
       "retraite": {
         "title": "Ritirata {n}",
-        "desc_one": "Oltre al mana, riporta in mano una delle tue creature in gioco, a tua scelta. Impossibile se la tua mano non può accoglierla.",
-        "desc_many": "Oltre al mana, riporta in mano {n} delle tue creature in gioco, a tua scelta. Impossibile se la tua mano non può accoglierle."
+        "desc_one": "Oltre al mana, riprendi in mano una delle tue unità in gioco, a tua scelta. Impossibile se la tua mano non può accoglierla.",
+        "desc_many": "Oltre al mana, riprendi in mano {n} delle tue unità in gioco, a tua scelta. Impossibile se la tua mano non può accoglierle."
       },
       "eveil": {
         "title": "Risveglio {n}",
@@ -2433,8 +2437,8 @@
       },
       "equipement": {
         "title": "Equipaggiamento {n}",
-        "desc": "Una volta che l'oggetto è in gioco, equipaggiarlo a una delle tue creature costa {n} mana. Il costo si paga a ogni equipaggiamento, spostamento incluso.",
-        "desc_free": "Una volta che l'oggetto è in gioco, equipaggiarlo a una delle tue creature è gratuito, spostamento incluso."
+        "desc": "Una volta che l'oggetto è in gioco, equipaggiarlo a una delle tue unità costa {n} mana. Il costo si paga a ogni equipaggiamento, spostamento compreso.",
+        "desc_free": "Una volta che l'oggetto è in gioco, equipaggiarlo a una delle tue unità è gratuito, spostamento compreso."
       }
     },
     "clans": {
@@ -2808,6 +2812,72 @@
       "Ruinhold": "I predoni: esploratori, mercenari e orde che vivono di bottino",
       "Hexgate": "I carcerieri occulti: guardiani delle segrete, scrutatori di archivi e cacciatori maledetti",
       "Ashkeep": "I cavalieri delle ceneri: vedette, cacciatori e cavalcature delle terre bruciate"
+    },
+    "tokens": {
+      "3": "Aquile Giganti",
+      "4": "Elementale dell'Aria",
+      "5": "Cane da combattimento",
+      "6": "Ragno Gigante",
+      "8": "Uomo-Albero",
+      "9": "Umano",
+      "10": "Draghi",
+      "11": "Lupi",
+      "13": "Orsi",
+      "14": "Elfo",
+      "15": "Centauro",
+      "16": "Angelo",
+      "18": "Hobbit Base",
+      "19": "Soldato del Tempio",
+      "20": "Goblin",
+      "21": "Giovane Hobbit Valoroso",
+      "22": "Zombi",
+      "23": "Guerriero Vichingo",
+      "24": "Inca",
+      "25": "Pantera",
+      "26": "Anchanchu",
+      "27": "Umani",
+      "28": "Tigre",
+      "29": "Coniglietto",
+      "30": "Scoiattolo",
+      "31": "Orsacchiotto",
+      "32": "Demone minore",
+      "33": "Cagnolini Carini",
+      "34": "Scheletri",
+      "35": "Falchi",
+      "36": "Soldato dell'impero",
+      "37": "Vargr",
+      "38": "Coboldi",
+      "39": "Squalo Ancestrale",
+      "40": "Uomini-Lupo",
+      "41": "Umani",
+      "42": "Soldato della Sublime Porta",
+      "43": "Cavaliere dell'Alba",
+      "44": "Umani",
+      "45": "Mammut",
+      "46": "Cavalieri Centauri",
+      "47": "Arciere Silvano",
+      "48": "Alto Elfo",
+      "49": "Fenice Bianca",
+      "50": "Gemelli Goblin",
+      "51": "Nani",
+      "52": "Gnomi",
+      "53": "Macchine",
+      "54": "Uomini-Felini",
+      "55": "Fante Umani",
+      "56": "Cucciolo di lupo",
+      "57": "Fucilatrice",
+      "58": "Cavaliere ottomano",
+      "59": "Leonessa",
+      "60": "Pegasi",
+      "61": "AMAZZONE",
+      "62": "Chirotteri",
+      "63": "Gargouille",
+      "64": "Spettri",
+      "65": "Guerriero del Caos",
+      "66": "Guerrieri del Caos",
+      "67": "Orchi",
+      "68": "Balestriere",
+      "69": "Arciera delle steppe"
     }
   },
   "home": {
@@ -2990,7 +3060,7 @@
     "all_alliances": "Tutte le alleanze",
     "all_rarities": "Tutte le rarità",
     "all_types": "Tutti i tipi",
-    "type_creature": "Creatura",
+    "type_creature": "Unità",
     "type_spell": "Azione",
     "no_auctions": "Nessuna asta trovata",
     "previous": "Precedente",
@@ -3166,11 +3236,11 @@
     "mana_cost_title": "Costo in mana: {mana}",
     "life_cost_title": "Costo in vita: {life}",
     "discard_cost_title": "Scarta {count, plural, one {# carta} other {# carte}}",
-    "sacrifice_cost_title": "Sacrifica {count, plural, one {# creatura} other {# creature}}",
+    "sacrifice_cost_title": "Sacrifica {count, plural, one {# unità} other {# unità}}",
     "exile_cost_title": "Esilia {count, plural, one {# carta} other {# carte}} dalla cima del tuo mazzo",
     "topdeck_cost_title": "Rimetti {count, plural, one {# carta} other {# carte}} della tua mano sopra il tuo mazzo",
     "detail_note_all_allies": " (a tutti gli alleati)",
-    "detail_note_target": " (alla creatura alleata bersaglio)",
+    "detail_note_target": " (all'unità alleata bersaglio)",
     "trigger_on_play": "All'entrata",
     "trigger_on_death": "Alla morte",
     "trigger_on_return": "Al ritorno in mano",
@@ -3228,12 +3298,12 @@
     "content_malediction": "Maledire (esilio alla fine del prossimo turno avversario)",
     "content_neutralise": "Neutralizza (paralizzata, abilità senza effetto)",
     "invocation_costs_label": "COSTI DELLE EVOCAZIONI",
-    "invocation_costs_hint": "Una creatura casuale della tua collezione viene evocata per ogni costo elencato.",
+    "invocation_costs_hint": "Un'unità casuale della tua collezione viene evocata per ogni costo elencato.",
     "add_invocation": "+ Evocazione",
     "invocation_pool_label": "POOL DELLE INVOCAZIONI",
     "invocation_pool_any_race": "— Qualsiasi razza —",
     "invocation_pool_any_alliance": "— Qualsiasi alleanza —",
-    "invocation_pool_hint": "Una creatura casuale viene evocata per ogni costo elencato. Senza razza né alleanza, il pool segue l'allineamento della carta.",
+    "invocation_pool_hint": "Un'unità casuale viene evocata per ogni costo elencato. Senza razza né alleanza, il pool segue l'allineamento della carta.",
     "content_grant_keyword": "Conferire un'abilità",
     "content_draw_cards": "Pescare",
     "content_discard": "Scartare (Saccheggio)",
@@ -3252,11 +3322,11 @@
     "effect_kind_curated": "MECCANICA",
     "group_composed": "Effetti configurabili",
     "group_curated": "Meccaniche speciali",
-    "content_invocation": "Invocazione (creatura casuale)",
+    "content_invocation": "Invocazione (unità casuale)",
     "pool_hint_invocation": "Filtri cumulativi. Senza di essi, il pool segue l'allineamento della carta; il costo evocato è ESATTAMENTE X.",
     "label_designated_card": "CARTA DESIGNATA",
-    "designated_card_hint": "Designa una o più creature: vengono evocate così come sono, in quest'ordine (la stessa carta può essere designata più volte). Senza designazione, pescaggio casuale al costo X secondo i filtri.",
-    "tuteur_card_hint": "Indica una o più carte, creature o azioni: raggiungeranno la tua mano in quest'ordine. La stessa carta può essere indicata più volte (altrettante copie). Senza indicazione, l'effetto non fa nulla.",
+    "designated_card_hint": "Designa una o più unità: vengono evocate così come sono, in quest’ordine (la stessa carta può essere designata più volte). Senza designazione, estrazione casuale a costo X secondo i filtri.",
+    "tuteur_card_hint": "Designa una o più carte, unità o azioni: entrano nella tua mano in quest’ordine. La stessa carta può essere designata più volte (tanti esemplari). Senza designazione, l’effetto non fa nulla.",
     "content_selection": "Selezione (1 su 3)",
     "content_faveur": "Favore (1 carta a caso → mano)",
     "content_renfort_royal": "Selezione Reale (1 su 3)",
@@ -3299,7 +3369,7 @@
     "entity_unit_or_item": "Unità o oggetto",
     "entity_hero": "Eroe",
     "entity_both": "Entrambi (eroe + unità)",
-    "entity_self": "Sé stesso (la creatura)",
+    "entity_self": "Se stessa (l’unità)",
     "entity_damage_source": "La fonte del danno",
     "label_side": "LATO",
     "side_ally": "Alleato",
@@ -3392,16 +3462,16 @@
     "life_label": "VITA",
     "discard_cost_hint": "Numero di carte che il giocatore deve scartare dalla mano per giocare questa carta.",
     "discard_label": "SCARTO",
-    "sacrifice_cost_hint": "Numero di creature alleate che il giocatore deve sacrificare per giocare questa carta.",
+    "sacrifice_cost_hint": "Numero di unità alleate che il giocatore deve sacrificare per giocare questa carta.",
     "exile_cost_hint": "Numero di carte rimosse dalla cima del mazzo del giocatore. Esiliate: non finiscono nel cimitero e non sono recuperabili.",
     "topdeck_cost_hint": "Numero di carte che il giocatore rimette dalla mano in cima al proprio deck. Non finiscono nel cimitero: verranno ripescate. Costo di tempo, non riducibile.",
     "equip_label": "Equip.",
-    "equip_cost_hint": "OGGETTI — costo in mana per equipaggiare l'oggetto su una creatura alleata. Pagato a OGNI equipaggiamento, spostamento incluso. 0 = gratuito.",
+    "equip_cost_hint": "OGGETTI — costo in mana per equipaggiare l’oggetto a un’unità alleata. Pagato a OGNI equipaggiamento, spostamenti compresi. 0 = gratuito.",
     "item_trigger_bearer": "(del portatore)",
     "sacrifice_label": "SACRIFICIO",
     "exile_label": "ESILIO",
     "topdeck_label": "RIPIEGO",
-    "retreat_cost_hint": "Numero di creature alleate che il giocatore riporta dal campo alla propria mano. Mantengono i bonus permanenti e attivano i loro effetti di ritorno. Costo di tempo, non riducibile.",
+    "retreat_cost_hint": "Numero di unità alleate che il giocatore riporta dal campo alla propria mano. Mantengono i bonus permanenti e attivano i loro effetti di ritorno. Costo di tempo, non riducibile.",
     "retreat_label": "RITIRATA",
     "spell_effects_label": "EFFETTI DELL'AZIONE",
     "spell_keywords_label": "PAROLE CHIAVE D'AZIONE",
@@ -3418,8 +3488,8 @@
     "composable_effects_advanced": "VECCHIO FORMATO JSON (obsoleto)",
     "json_hint": "Obsoleto: il motore lo legge solo per Rilancia su carte precedenti. Per comporre un effetto, usa «Effetto composto» più sotto.",
     "abilities_count": "CAPACITÀ ({count})",
-    "conferred_abilities_toggle": "CAPACITÀ CONFERITE ALLE CREATURE ({count})",
-    "conferred_abilities_hint": "date alle creature quando l'azione viene giocata (verde = tutti gli alleati, grigio = creatura bersaglio)",
+    "conferred_abilities_toggle": "ABILITÀ CONFERITE ALLE UNITÀ ({count})",
+    "conferred_abilities_hint": "date alle unità quando l’azione viene giocata (verde = tutti gli alleati, grigio = unità bersaglio)",
     "mode_title_play": "All'invocazione (default)",
     "mode_title_death": "Alla morte (deathrattle)",
     "mode_title_tap": "Attivata da tap (ingaggio)",
@@ -3430,7 +3500,7 @@
     "mode_title_draw": "Quando questa carta viene pescata",
     "mode_title_low_hp": "Quando il tuo eroe scende sotto i 15 PV (solo una volta)",
     "mode_title_wound": "Ferita: quando subisce danni senza morire (a ogni ferita)",
-    "grant_scope_target": "Conferita alla creatura alleata bersaglio",
+    "grant_scope_target": "Conferita all’unità alleata bersaglio",
     "grant_mode_title": "Quando si attiverà l'abilità nell'unità che la riceve",
     "grant_mode_none": "Innesco: nessuno",
     "grant_scope_all_allies": "Conferita a tutte le unità alleate",
@@ -3441,7 +3511,7 @@
     "neg_atk_is_x": "(il -ATK = il valore X)",
     "spell_cost_y": "COSTO DELLE AZIONI (Y)",
     "spell_count_is_x": "(il numero di azioni = il valore X)",
-    "fda_condition": "(finché ≥7 creature nel cimitero)",
+    "fda_condition": "(≥7 unità nel cimitero)",
     "choose_ability": "-- Scegli una capacità --",
     "scope_one_ally": "1 alleato bersaglio",
     "scope_all_allies": "Tutti gli alleati",
@@ -3552,11 +3622,6 @@
     "save_back": "Salva il retro",
     "generate_board_title": "GENERA UN CAMPO DI GIOCO",
     "board_name_placeholder": "Es: Taverna del Drago Addormentato",
-    "composition_style": "STILE DI COMPOSIZIONE",
-    "board_style_surface": "Solo il terreno (erba, neve, sabbia, pietra…) che riempie l'intero frame. Nessun decoro, nessun bordo — ideale per un'atmosfera puramente ambientale.",
-    "board_style_minimal": "Centro del campo lasciato vuoto (superficie piatta), decorazione sui bordi. Pensato per miniature 3D.",
-    "board_style_mtgo": "Composizione MTG Arena: centro pulito, decoro limitato ai pannelli laterali. In gioco: grande tile cimitero cliccabile a sinistra, eroe + mazzo + mana + PV a destra (simmetria invertita per l'avversario). Attiva automaticamente il layout MTGO.",
-    "board_style_hearthstone": "Composizione Hearthstone: props tematici ovunque, divisore centrale ornato.",
     "graveyard_image_optional": "IMMAGINE DEL CIMITERO (opzionale)",
     "graveyard": "Cimitero",
     "graveyard_image_hint": "Immagine visualizzata come tile cliccabile del cimitero. Senza immagine, verrà mostrata una bara predefinita.",
@@ -3565,7 +3630,7 @@
     "default_board_hint": "Campo predefinito (usato quando il mazzo non ne specifica uno)",
     "extra_instructions_optional": "ISTRUZIONI AGGIUNTIVE (opzionale)",
     "board_instructions_placeholder": "Es: atmosfera cyberpunk con neon viola, pioggia battente, riflessi sul pavimento metallico…",
-    "board_instructions_hint": "Sostituisce il blocco soggetto/ambiente del prompt se compilato. Le regole di composizione (Hearthstone, 16:9, simmetria, cornice) vengono sempre applicate.",
+    "board_instructions_hint": "Completa il prompt: ambientazione, alleanza, razza e carta della fazione restano applicate. In caso di contraddizione con l'ambientazione o la carta, le tue istruzioni hanno la precedenza. La camera e la superficie di gioco vuota restano sempre imposte.",
     "reference_image_hint3": "Funge da ispirazione visiva (soggetto / palette / mood). Le regole di composizione restano prioritarie.",
     "rerun_variants": "Riesegui {n} variante/i",
     "generate_variants": "Genera {n} variante/i",
@@ -3578,10 +3643,10 @@
     "generate_ability_icon_title": "GENERA UN'ICONA DI ABILITÀ",
     "parameters": "PARAMETRI",
     "ability_label": "ABILITÀ",
-    "ability_polymorph": "🔀 Abilità polimorfa — l'icona verrà salvata sia per la creatura CHE per l'azione.",
-    "ability_creature": "👤 Abilità di creatura.",
+    "ability_polymorph": "🔀 Abilità polimorfa — l’icona sarà salvata per l’unità E l’azione.",
+    "ability_creature": "👤 Abilità di unità.",
     "ability_spell": "🪄 Abilità d'azione.",
-    "ability_legend": "👤 creatura · 🪄 azione · 🔀 condivisa",
+    "ability_legend": "👤 unità · 🪄 azione · 🔀 condivisa",
     "icon_name_label": "NOME DELL'ICONA",
     "icon_name_placeholder": "Es: Scudo v2",
     "style_label": "STILE",
@@ -3707,6 +3772,8 @@
     "content_profanation": "Profanazione (esilia il tuo cimitero, +1/+1 per carta)",
     "content_epargne": "Risparmio (contatore)",
     "content_foi": "Fede (contatore)",
+    "content_contresort": "Contrazione X (annulla le prossime X azioni avversarie)",
+    "content_exclusion": "Esclusione X (annulla le prossime X unità avversarie giocate)",
     "content_conquete": "Conquista (contatore)",
     "content_exploration": "Esplorazione (contatore, pesca a 3)",
     "content_incineration": "Incenerimento (riciclare un cimitero)",
@@ -3727,7 +3794,7 @@
     "content_divination": "Divinazione (3 in cima, 1 tenuta)"
   },
   "game": {
-    "hero_power_grant": "Conferisce {kw} a una creatura",
+    "hero_power_grant": "Conferisce {kw} a un’unità",
     "hero_power_emblem": "Emblema: {kw}",
     "hero_power_counter": "Aggiunge {x} al contatore {compteur}",
     "hero_power_machine": "Aggiunge +{x}/+{y} alla tua macchina",
@@ -3759,9 +3826,9 @@
     "inactivity_opponent": "Il tuo avversario non ha giocato nulla nel turno precedente. Se non gioca in questo turno, vinci la partita.",
     "end_inactivity_win": "Il tuo avversario ha lasciato passare due turni senza giocare.",
     "end_inactivity_loss": "Hai lasciato passare due turni senza giocare.",
-    "no_creatures": "Nessuna creatura",
+    "no_creatures": "Nessuna unità",
     "drag_hint": "Trascina le tue carte qui per giocarle",
-    "drop_hint": "Rilascia per giocare la creatura",
+    "drop_hint": "Rilascia per giocare l’unità",
     "cancel_targeting": "Annulla il bersagliamento",
     "action_cancel": "Annulla",
     "action_confirm": "Conferma",
@@ -3802,8 +3869,8 @@
     "cost_step_surtitre": "Fase {n} · Costo",
     "cost_step_discard": "{count, plural, one {Scegli una carta da scartare} other {Scegli # carte da scartare}}",
     "cost_step_topdeck": "{count, plural, one {Scegli una carta da rimettere in cima al mazzo} other {Scegli # carte da rimettere in cima al mazzo}}",
-    "cost_step_sacrifice": "{count, plural, one {Scegli una creatura da sacrificare} other {Scegli # creature da sacrificare}}",
-    "cost_step_retreat": "{count, plural, one {Scegli una creatura da riportare in mano} other {Scegli # creature da riportare in mano}}",
+    "cost_step_sacrifice": "{count, plural, one {Scegli un’unità da sacrificare} other {Scegli # unità da sacrificare}}",
+    "cost_step_retreat": "{count, plural, one {Scegli un’unità da riportare in mano} other {Scegli # unità da riportare in mano}}",
     "cost_step_recall_life": "+ {count} PV",
     "cost_step_recall_exile": "{count, plural, one {esilio di # carta del mazzo} other {esilio di # carte del mazzo}}",
     "target_step_default": "Scegli un bersaglio",
@@ -3886,7 +3953,7 @@
     "devoured_graveyard_self": "🦷 Divorata dal tuo cimitero",
     "devoured_graveyard_opponent": "🦷 Divorata dal cimitero avversario",
     "spell_grant_all_allies": " · a tutti gli alleati",
-    "spell_grant_target": " · alla creatura alleata bersaglio",
+    "spell_grant_target": " · all’unità alleata bersaglio",
     "fire_breath_label": "Soffio di Fuoco",
     "queue_eyebrow": "Dimostra il tuo valore",
     "queue_subtitle": "Trova un avversario e combatti",
@@ -3911,7 +3978,7 @@
     "presage_hit": "Ben visto — entra nella vostra mano.",
     "presage_miss": "Sbagliato. La carta giusta è in verde.",
     "apprentissage_title": "📖 Apprendistato",
-    "apprentissage_subtitle": "Quale azione deve memorizzare la creatura?",
+    "apprentissage_subtitle": "Quale azione deve memorizzare l’unità?",
     "foi_title": "✨ Fede",
     "foi_subtitle": "Scegli una carta da aggiungere alla tua mano. Il suo costo viene sottratto dalla tua Fede; il resto è conservato.",
     "conquete_title": "🚩 Conquista",
@@ -3929,7 +3996,7 @@
     "eveil_blocked_board_plein": "Il vostro plateau è pieno.",
     "eveil_blocked_vie": "Non avete punti vita sufficienti per il suo costo.",
     "eveil_blocked_main": "Carte in mano insufficienti per i suoi costi aggiuntivi.",
-    "eveil_blocked_plateau": "Creature insufficienti da sacrificare.",
+    "eveil_blocked_plateau": "Non ci sono abbastanza unità da sacrificare.",
     "eveil_blocked_deck": "Carte insufficienti da esiliare nel vostro deck.",
     "eveil_blocked_sans_cible": "Nessun bersaglio valido per questa azione.",
     "eveil_suspend": "Metti in risveglio ({count, plural, one {# punto} other {# punti}})",
@@ -3938,7 +4005,7 @@
     "eveil_max_hint": "L'ultimo punto è l'entrata in gioco: si paga a parte, insieme alla scelta dei bersagli.",
     "choix_ou_title": "⚖️ A scelta",
     "synergie_title": "Sinergia — scegli una capacità",
-    "synergie_subtitle": "Questa creatura otterrà il suo bonus a ogni attivazione della capacità scelta, sia dalla tua parte che da quella dell'avversario.",
+    "synergie_subtitle": "Questa unità otterrà il suo bonus a ogni attivazione dell’abilità scelta, sia dalla tua parte che da quella dell’avversario.",
     "synergie_search": "Cerca una capacità…",
     "synergie_in_play": "In gioco",
     "synergie_others": "Altre capacità",
@@ -3950,10 +4017,10 @@
     "mutation_button_title": "Mutazione: trasforma questa carta (gratis, una sola volta)",
     "pacte_lie_title": "Patto del Demone: questo Demone subisce i danni di una delle tue unità. Se lascia la tua mano, quell'unità perde il suo bonus.",
     "mutation_discover": "Mutazione — Scoperta {n}/2",
-    "mutation_discover_subtitle": "Scegli una creatura comune di costo {x}",
+    "mutation_discover_subtitle": "Scegli un’unità comune di costo {x}",
     "mutation_pick_ability": "Mutazione — Abilità {n}/2",
-    "mutation_pick_subtitle": "Scegli l'abilità che questa creatura trasmette",
-    "mutation_empty": "Nessuna creatura disponibile a questo costo.",
+    "mutation_pick_subtitle": "Scegli l’abilità che questa unità lascia in eredità",
+    "mutation_empty": "Nessuna unità disponibile a questo costo.",
     "mutation_cancel": "Annulla",
     "infestation_caption": "🪳 Infestazione",
     "infestation_eclosion_caption": "🪳 Infestazione — schiusa",
@@ -3976,11 +4043,11 @@
     "stat_hero_start": "Eroe all'inizio",
     "stat_starting_hand": "Mano iniziale",
     "stat_mana_growth": "Mana (aumenta ogni turno)",
-    "stat_max_board": "Creature max sul campo",
+    "stat_max_board": "Unità max sul campo",
     "turn_title": "Lo svolgimento di un turno",
     "turn_intro": "All'inizio di ciascuno dei tuoi turni, in ordine:",
     "hand_title": "La mano e il mazzo",
-    "creatures_title": "Le creature",
+    "creatures_title": "Le unità",
     "spells_title": "Le azioni",
     "combat_title": "Il combattimento",
     "combat_see_full_list": "L'elenco completo delle abilità è in fondo alla pagina.",
@@ -4002,36 +4069,36 @@
     "lexicon_subtitle": "Riferimento completo, sempre aggiornato con il gioco. « X » e « Y » sono valori definiti su ogni carta.",
     "lexicon_title": "Tutte le abilità",
     "search_placeholder": "Cerca un'abilità…",
-    "creature_abilities_group": "Abilità creature ({count})",
+    "creature_abilities_group": "Abilità di unità ({count})",
     "spell_abilities_group": "Abilità d'azione ({count})",
     "no_ability_match": "Nessuna abilità corrisponde a « {query} ».",
-    "goal_text": "Ogni giocatore incarna un <hi>eroe</hi> che inizia con <hi>da {min} a {max} punti vita</hi> a seconda dell'eroe ({usual} più spesso): un potere forte costa qualche PV in meno, un potere modesto si compensa con qualche PV in più. Vinci la partita riducendo i punti vita dell'eroe avversario a <hi>{zero}</hi>. Per farlo, evochi creature e giochi azioni.",
+    "goal_text": "Ogni giocatore incarna un <hi>eroe</hi> che inizia con <hi>da {min} a {max} punti vita</hi> a seconda dell’eroe ({usual} il più delle volte): un potere forte si paga con qualche PV in meno, un potere modesto si compensa con qualche PV in più. Vinci la partita riducendo i punti vita dell’eroe avversario a <hi>{zero}</hi>. Per farlo, invochi unità e giochi azioni.",
     "stat_hero_start_value": "{min}–{max} PV",
     "stat_starting_hand_value": "{first} o {second} carte",
     "read_title": "Leggere una carta",
     "read_intro": "Tutti i numeri di una carta hanno una posizione fissa, la stessa in mano, sul campo e nel riquadro di dettaglio che si apre al passaggio del cursore (o con una pressione prolungata su tablet): quest’ultimo aggiunge il testo delle abilità senza mai coprire gli scudi.",
-    "read_demo_creature": "Creatura: costo 4, attacco 3, PV 5",
+    "read_demo_creature": "Unità: costo 4, attacco 3, PV 5",
     "read_demo_action": "Azione: solo costo, punta in basso",
     "read_demo_item": "Oggetto: costo di posa, costo di equipaggiamento, bonus",
     "read_b_cost": "<hi>Scudo blu, in alto a sinistra</hi>: il costo in mana. Un numero azzurro indica un costo ridotto.",
-    "read_b_stats": "<hi>Scudi in basso, a destra</hi>: l’attacco (rosso) e i punti vita (verde) di una creatura. Un numero verde indica un bonus, un numero rosso un valore diminuito.",
+    "read_b_stats": "<hi>Scudi in basso, a destra</hi>: l’attacco (rosso) e i punti vita (verde) di un’unità. Un numero verde indica un bonus, un numero rosso un valore diminuito.",
     "read_b_tokens": "<hi>Gettoni in alto a destra</hi>: i costi aggiuntivi e il risveglio (descritti più avanti). Passa il cursore su uno di essi per leggere cosa richiede.",
     "read_b_bar": "<hi>Barra in basso</hi>: un’icona per ogni abilità, colorata in base al suo innesco (vedi «Gli inneschi»).",
-    "read_items": "Gli <hi>oggetti</hi> sono il terzo tipo di carta. Si posano sul campo, fuori dagli slot delle unità (<hi>{maxEnJeu} oggetti</hi> in gioco al massimo), e restano inerti: non possono essere attaccati né contano come unità. Si paga il loro costo per posarli, poi il loro <hi>costo di equipaggiamento</hi> (il riquadro sotto il mana) per fissarli a una creatura alleata, che riceve così i loro bonus «+X/+Y» e le loro abilità. Una creatura porta al massimo <hi>{maxParUnite} oggetti</hi>, i cui bonus si sommano. Si possono riequipaggiare a piacere, pagando di nuovo questo costo; se il portatore muore, l’oggetto resta in gioco, non equipaggiato.",
+    "read_items": "Gli <hi>oggetti</hi> sono il terzo tipo di carta. Si posano sul campo, fuori dagli spazi delle unità (al massimo <hi>{maxEnJeu} oggetti</hi> in gioco), e restano inerti: non possono essere attaccati né contano come unità. Si paga il loro costo per posarli, poi il loro <hi>costo di equipaggiamento</hi> (il riquadro sotto il mana) per fissarli a un’unità alleata, che riceve così i loro bonus «+X/+Y» e le loro abilità. Un’unità porta al massimo <hi>{maxParUnite} oggetti</hi>, i cui bonus si sommano. Si possono riequipaggiare a piacere, pagando di nuovo questo costo; se il portatore muore, l’oggetto resta in gioco, non equipaggiato.",
     "turn_b_mana": "Il tuo <hi>mana massimo aumenta di 1</hi> (fino a {max}), poi il tuo mana viene ricaricato completamente.",
     "turn_b_draw": "<hi>Pesca 1 carta</hi>.",
     "turn_b_discover_v1": "<hi>Peschi 1 carta</hi> — tranne <hi>a turni alterni</hi> (il tuo 2º, 4º, 6º turno…): la pesca è allora sostituita da una <hi>scoperta</hi>. Scegli 1 carta tra 3 Comuni di costi variabili, 2 della tua fazione e 1 di un’altra fazione della tua alleanza. La carta viene creata per te: il tuo mazzo non viene intaccato.",
     "turn_b_discover_v2": "<hi>Peschi 1 carta</hi> — tranne <hi>a turni alterni</hi> (il tuo 2º, 4º, 6º turno…): la pesca è allora sostituita da una <hi>scoperta</hi>. Scegli 1 carta tra 3 Comuni di costi variabili, 1 della tua fazione, 1 di un’altra fazione della tua alleanza e 1 di un’altra alleanza con lo stesso allineamento o neutra (un gradino più costosa). La carta viene creata per te: il tuo mazzo non viene intaccato.",
-    "turn_b_wake": "Le tue creature si «risvegliano»: possono attaccare di nuovo in questo turno.",
+    "turn_b_wake": "Le tue unità si «risvegliano»: possono attaccare di nuovo in questo turno.",
     "turn_b_play": "Giochi tutte le carte che il tuo mana consente, attacchi, poi passi il turno.",
-    "turn_first": "La <hi>prima</hi> partita inizia con {mana} mana: il mana è la risorsa chiave e cresce a ogni turno. Iniziare è un vantaggio — si schiera la propria creatura prima dell’altro e si attacca un turno prima — perciò il gioco compensa in due modi: il giocatore che inizia <hi>per secondo</hi> riceve una <hi>Scintilla di mana</hi> (+1 mana per il suo primo turno), e il giocatore che inizia per primo parte con <hi>una carta in meno</hi>.",
+    "turn_first": "La <hi>prima</hi> partita inizia a {mana} mana: il mana è la risorsa chiave e cresce a ogni turno. Cominciare è un vantaggio — si schiera la propria unità prima dell’altro e si attacca un turno prima — quindi il gioco lo compensa in due modi: il giocatore che comincia <hi>per secondo</hi> riceve una <hi>Scintilla di mana</hi> (+1 mana per il suo primo turno), e il giocatore che comincia per primo parte con <hi>una carta in meno</hi>.",
     "turn_timer": "Un turno dura al massimo <hi>{normal} secondi</hi>, e solo <hi>{court} secondi</hi> per i primi {tours} turni di ogni giocatore. Contro un altro giocatore, lasciar scadere il timer per <hi>{inactifs} turni consecutivi senza giocare nulla</hi> fa perdere la partita.",
     "hand_text": "Inizi con <hi>{second} carte</hi> — o <hi>{first}</hi> se inizi tu — e puoi sostituirne quante vuoi durante il <hi>mulligan</hi> (prima dell’inizio della partita). La tua mano può contenere al massimo <hi>{max} carte</hi>: oltre questo limite, le carte pescate vanno perse. Se il tuo mazzo è vuoto e devi pescare, subisci danni da <hi>fatica</hi> crescenti.",
-    "creatures_text": "Una creatura ha un <hi>attacco (ATT)</hi> e dei <hi>punti vita (PV)</hi>. Quando la evochi, arriva con la <hi>stanchezza da evocazione</hi>: non può attaccare nel turno in cui viene schierata (a meno che non possieda l’abilità <hi>Caccia</hi>). Dal turno successivo può attaccare una creatura nemica o l’eroe avversario. Il campo può ospitare fino a <hi>{max} creature</hi>.",
-    "spells_text": "Un’azione produce un effetto immediato e poi va al <hi>cimitero</hi>. Alcune azioni richiedono un <hi>bersaglio</hi> (una creatura, un eroe…). Un’azione può anche <hi>conferire un’abilità di creatura</hi>, a una creatura bersaglio o a tutte le tue unità alleate (icona contrassegnata da una «A»).",
-    "spells_emblem": "Alcune carte, sia azioni che creature, pongono un <hi>emblema</hi>: un effetto permanente legato a un <hi>giocatore</hi> e non a una carta. Sopravvive alla scomparsa della sua fonte (creatura morta, azione risolta) e si risveglia a ogni cadenza scelta (ingresso in gioco, attacco, morte, fine del turno…) presso il giocatore che influenza, fino alla fine della partita o della sua durata.",
-    "combat_intro": "Quando una creatura ne attacca un’altra, le due si infliggono <hi>simultaneamente</hi> il proprio attacco. Se attacca l’eroe avversario, gli infligge il proprio ATT. Alcune regole importanti:",
-    "combat_b_taunt": "<hi>Provocazione</hi>: devi prima attaccare le creature nemiche che hanno Provocazione… tranne con una creatura che ha <hi>Volo</hi>.",
+    "creatures_text": "Un’unità ha un <hi>attacco (ATK)</hi> e dei <hi>punti vita (PV)</hi>. Quando la invochi, arriva con il <hi>malessere da invocazione</hi>: non può attaccare nel turno in cui viene schierata (a meno che non possieda l’abilità <hi>Caccia</hi>). Dal turno successivo può attaccare un’unità nemica o l’eroe avversario. Il campo accoglie fino a <hi>{max} unità</hi>.",
+    "spells_text": "Un’azione produce un effetto immediato e poi va nel <hi>cimitero</hi>. Alcune azioni richiedono un <hi>bersaglio</hi> (un’unità, un eroe…). Un’azione può anche <hi>conferire un’abilità di unità</hi> — a un’unità bersaglio, o a tutte le tue unità alleate (icona contrassegnata da una «A»).",
+    "spells_emblem": "Alcune carte, sia azioni che unità, pongono un <hi>emblema</hi>: un effetto permanente legato a un <hi>giocatore</hi> e non a una carta. Sopravvive alla scomparsa della sua fonte (unità morta, azione risolta) e si risveglia a ogni cadenza scelta — ingresso in gioco, attacco, morte, fine turno… — presso il giocatore che influenza, fino alla fine della partita o della sua durata.",
+    "combat_intro": "Quando un’unità ne attacca un’altra, entrambe si infliggono <hi>simultaneamente</hi> il proprio attacco. Se attacca l’eroe avversario, gli infligge il proprio ATK. Alcune regole importanti:",
+    "combat_b_taunt": "<hi>Provocazione</hi>: devi prima attaccare le unità nemiche che hanno Provocazione… tranne con un’unità che ha <hi>Volo</hi>.",
     "combat_b_shield": "<hi>Scudo</hi>: assorbe la prima ferita subita.",
     "combat_b_first": "<hi>Primo Colpo</hi>: colpisce prima dell’avversario (che reagisce solo se sopravvive).",
     "combat_b_resist": "<hi>Resistenza X</hi> riduce i danni subiti, <hi>Armatura</hi> dimezza i danni da combattimento.",
@@ -4041,15 +4108,15 @@
     "trig_permanent_name": "Bianco — permanente",
     "trig_permanent_when": "Passivo, aura o ultimo respiro: attivo finché la carta è in gioco.",
     "trig_entry_name": "Giallo — entrata in gioco / azione",
-    "trig_entry_when": "Quando la creatura entra in gioco, o quando l’azione si risolve.",
+    "trig_entry_when": "Quando l’unità entra in gioco, o quando l’azione si risolve.",
     "trig_tap_name": "Arancione — attivazione",
-    "trig_tap_when": "Potere che attivi cliccando la creatura, una volta per turno (non nel turno in cui arriva, tranne con Caccia). Una creatura che si attiva non può più attaccare in quel turno.",
+    "trig_tap_when": "Potere che attivi cliccando sull’unità, una volta per turno (non nel turno in cui arriva, tranne con Caccia). Un’unità che si attiva non può più attaccare in quel turno.",
     "trig_attack_name": "Magenta — all’attacco",
-    "trig_attack_when": "Ogni volta che la creatura attacca, prima dei danni del combattimento.",
+    "trig_attack_when": "Ogni volta che l’unità attacca, prima dei danni da combattimento.",
     "trig_death_name": "Rosso scuro — alla morte",
-    "trig_death_when": "Quando la creatura muore.",
+    "trig_death_when": "Quando l’unità muore.",
     "trig_wound_name": "Verde lime — ferita",
-    "trig_wound_when": "Quando la creatura viene ferita senza morire (a ogni ferita).",
+    "trig_wound_when": "Quando l’unità viene ferita senza morire (a ogni ferita).",
     "trig_low_hp_name": "Viola — sotto i 15 PV",
     "trig_low_hp_when": "Quando il tuo eroe scende sotto i 15 punti vita.",
     "trig_start_of_turn_name": "Argento — inizio del turno",
@@ -4064,11 +4131,11 @@
     "trig_delay_when": "Una sola volta, all’inizio del vostro X-esimo turno successivo (da 1 a 3).",
     "trig_markers_intro": "Alcuni indicatori completano l’icona:",
     "mark_compose_name": "✦ Effetto composto",
-    "mark_compose_text": "Una scintilla in alto a destra, del colore del innesco. L’effetto è assemblato a partire da un innesco, un contenuto e un bersaglio — per esempio «Alla morte: infligge 2 danni a tutte le creature nemiche». Il suo testo esatto si trova nel fumetto di dettaglio.",
+    "mark_compose_text": "Una scintilla in alto a destra, del colore dell’innesco. L’effetto è composto da un innesco, un contenuto e un bersaglio — ad esempio « Alla morte: infligge 2 danni a tutte le unità nemiche ». Il testo esatto è nel fumetto di dettaglio.",
     "mark_all_name": "«A»: tutte le unità",
     "mark_all_text": "Una «A» in basso a sinistra: invece di un bersaglio scelto, la capacità colpisce tutte le unità di uno schieramento (o di entrambi). Su un’azione, indica una capacità conferita a tutte le vostre unità.",
     "mark_self_name": "« S » : su se stessa",
-    "mark_self_text": "Una « S » nello stesso punto: la capacità si applica all’unità che la possiede, e non a un’altra unità come accade con un’azione — per esempio un Potenziamento che la creatura dà a sé stessa.",
+    "mark_self_text": "Una « S » nello stesso punto: l’abilità si applica all’unità che la possiede, e non a un’altra unità come accade con un’azione — ad esempio un Potenziamento che l’unità dà a se stessa.",
     "mark_self_label": "Su se stessa",
     "mark_or_name": "« / » : l’uno O l’altro",
     "mark_or_text": "Due effetti composti separati da una barra formano una scelta: alla risoluzione ne giocate uno solo, quello che designate.",
@@ -4080,12 +4147,12 @@
     "mark_value_text": "Il numero accanto all’icona è il valore X (o X/Y) della capacità su questa carta. Un «?» indica un valore estratto a caso.",
     "trig_choice": "Quando un effetto richiede una <hi>scelta</hi> — un bersaglio, una carta tra diverse —, a scegliere è sempre il suo <hi>proprietario</hi>, anche durante il turno avversario. Hai a disposizione <hi>{s} secondi</hi>, durante i quali il timer del turno è sospeso; se non rispondi, il gioco decide a caso. Una scelta attivata «all’attacco» si risolve <hi>prima</hi> del combattimento.",
     "hero_hp": "Ogni eroe ha i propri <hi>punti vita iniziali</hi> (da {min} a {max}), che sono anche il suo <hi>massimo</hi>: nessuna cura può farli salire oltre. La soglia «Sotto 15 PV» resta la stessa per tutti gli eroi.",
-    "hero_power": "Il tuo eroe possiede un <hi>potere</hi> utilizzabile <hi>una volta per turno</hi> pagandone il costo in mana. A seconda dell’eroe, può conferire una capacità a una creatura, attivare l’effetto di un’azione o creare un <hi>emblema</hi> persistente (ad es. potenziare tutte le tue unità).",
+    "hero_power": "Il tuo eroe possiede un <hi>potere</hi> utilizzabile <hi>una volta per turno</hi> pagando il suo costo in mana. A seconda dell’eroe, può conferire un’abilità a un’unità, attivare l’effetto di un’azione, oppure creare un <hi>emblema</hi> persistente (ad es. potenziare tutte le tue unità).",
     "hero_orbit": "Intorno al suo ritratto gravita l’<hi>orbita</hi> dell’eroe: i suoi emblemi (rombi) e i suoi contatori (medaglioni), presentati più avanti. Ogni elemento viene spiegato al passaggio del cursore; anche quelli dell’eroe avversario sono visibili, specchiati.",
     "costs_intro": "Alcune carte potenti costano, <hi>oltre al mana</hi>, una risorsa che impegni nel momento in cui le giochi. Questi costi si sommano al costo in mana, si cumulano tra loro su una stessa carta e non sono <hi>mai riducibili</hi>: né Canalizzazione, né Mutuo soccorso, né Concentrazione li considerano.",
     "costs_b_life": "<hi>Punti vita</hi>: il tuo eroe paga con la propria vita. Impossibile se lo ucciderebbe.",
     "costs_b_discard": "<hi>Scarto</hi>: scarti nel cimitero N altre carte dalla tua mano, a tua scelta.",
-    "costs_b_sacrifice": "<hi>Sacrificio</hi>: distruggi N creature alleate a tua scelta — i loro rantoli d’agonia si attivano.",
+    "costs_b_sacrifice": "<hi>Sacrificio</hi>: distruggi N unità alleate a tua scelta — i loro ultimi aneliti di morte si attivano.",
     "costs_b_exile": "<hi>Esilio</hi>: N carte vengono rimosse dalla <hi>cima del tuo mazzo</hi>, definitivamente. Un prezzo pagato sul tuo futuro.",
     "costs_b_retreat": "<hi>Ripiego</hi>: rimetti N carte dalla tua mano <hi>in cima al tuo mazzo</hi>, nell’ordine che preferisci: l’ultima posata sarà la prima a essere pescata di nuovo. Un costo di tempo, non di carte: le rivedrai.",
     "costs_demo_vie": "Vita: 2 PV",
@@ -4112,16 +4179,16 @@
     "emblem_demo_triggered": "Innescato, applicato 2 volte",
     "emblem_demo_curse": "Maledizione avversaria",
     "emblems_text": "Gli <hi>emblemi</hi> sono rombi, colorati in base alla loro natura: <hi>ardesia</hi> per un effetto permanente, <hi>marrone</hi> per un effetto a durata — dei puntini dorati contano i turni rimanenti e l’ultimo diventa arancione —, <hi>blu</hi> per un emblema che reagisce a un evento (fine del turno, attacco, morte…). Un <hi>bordo rosso</hi> segnala una Maledizione applicata dall’avversario, e « ×N » un emblema applicato più volte.",
-    "zones_title": "Cambiare zona: cosa conserva una creatura",
-    "zones_intro": "Una creatura che lascia il campo — rimandata in mano, mandata al cimitero o rimessa nel mazzo — resta <hi>la stessa carta</hi>: non viene riportata allo stato iniziale. Se ritorna in gioco, ritorna con la sua storia.",
-    "zones_b_keeps": "<hi>Conserva</hi> i bonus e i malus permanenti di ATK e PV (Potenziamento, Allenamento, Indebolimento, guadagni di Lealtà, Necrofagia, Ricchezza, Istinto del branco, Divorazione…) e le <hi>abilità che le sono state conferite</hi>. Una creatura morta le conserva nel cimitero.",
+    "zones_title": "Cambiare zona: ciò che un’unità conserva",
+    "zones_intro": "Un’unità che lascia il campo — rimandata in mano, mandata al cimitero o rimessa nel mazzo — resta <hi>la stessa carta</hi>: non viene resettata. Se torna in gioco, ritorna con la sua storia.",
+    "zones_b_keeps": "<hi>Conserva</hi> i bonus e i malus permanenti di ATT e PV (Potenziamento, Allenamento, Indebolimento, guadagni di Lealtà, Necrofagia, Ricchezza, Istinto del branco, Divorazione…) e le <hi>abilità che le sono state conferite</hi>. Un’unità morta li conserva nel cimitero.",
     "zones_b_loses": "<hi>Perde</hi> ciò che dipendeva dal campo: i bonus d’aura (Comando, Sangue misto, Forza degli antenati, Purezza, Soglia sacrificale), ricalcolati al suo ritorno; il bonus del suo oggetto, che si stacca e resta in gioco; le sue ferite e i suoi stati (Veleno, Paralisi, neutralizzazione subita); l’azione memorizzata con Apprendistato.",
     "zones_b_healed": "<hi>Ritorna curata</hi>, con i PV massimi bonus compresi — tranne tramite Resurrezione, che la riporta a 1 PV.",
     "zones_b_rearmed": "Scudo, Schivata, Ombra e Resurrezione sono <hi>di nuovo disponibili</hi>, e la creatura subisce di nuovo il malessere da evocazione (tranne Caccia).",
     "zones_b_entry": "Quando viene rigiocata, i suoi effetti <hi>«all’ingresso in gioco»</hi> si attivano di nuovo: i loro guadagni si sommano ai bonus conservati.",
-    "zones_b_stolen": "Una creatura <hi>rubata</hi> che lascia il campo torna al suo proprietario originale.",
-    "zones_b_hand": "<hi>In mano nessuna abilità è attiva</hi>, nemmeno una protezione. Una creatura ferita in mano conserva la sua ferita; se scende a 0 PV, va al cimitero senza attivare alcun effetto di morte.",
-    "zones_silence": "Solo il <hi>Silenzio</hi> cancella i guadagni di una creatura e la riporta ai suoi valori stampati, senza toccare le aure né l’oggetto che porta.",
+    "zones_b_stolen": "Un’unità <hi>rubata</hi> che lascia il campo torna al suo proprietario originale.",
+    "zones_b_hand": "<hi>In mano nessuna abilità è attiva</hi>, nemmeno una protezione. Un’unità ferita in mano mantiene la sua ferita; se scende a 0 PV, va al cimitero senza attivare alcun effetto di morte.",
+    "zones_silence": "Solo il <hi>Silenzio</hi> cancella i guadagni di un’unità e la riporta ai valori stampati — senza toccare le aure né l’oggetto che porta.",
     "singulier_text": "Alcune abilità hanno la condizione <hi>Singolare</hi>, riconoscibile dalla sua icona bicolore (<teal>turchese</teal> da un lato, del colore dell’attivatore dall’altro). Si attivano solo se il vostro <hi>mazzo iniziale</hi> non conteneva <hi>nessuna carta doppia</hi>. Questo stato è fissato all’inizio del duello e non cambia più: le carte conquistate, generate o copiate durante la partita non lo modificano, e una carta ottenuta in partita beneficia del vostro stato, non di quello del suo precedente proprietario. Nessuna regola di costruzione lo impone: è un premio per chi rinuncia agli esemplari multipli. Il deckbuilder vi indica se il vostro mazzo è singolare, e il vostro avversario scopre il vostro stato solo alla prima abilità Singolare che vi vede giocare.",
     "deck_intro": "Un mazzo contiene esattamente <hi>{n} carte</hi> e segue queste regole:",
     "deck_b_alliance": "Una <hi>sola alleanza</hi> principale per mazzo.",
@@ -4143,9 +4210,9 @@
     "tcg_loop_choice": "Ogni scelta spetta al <hi>proprietario</hi> dell’effetto, anche fuori dal suo turno: finestra di <hi>{s} s</hi>, timer sospeso, in mancanza di scelta si procede a caso. Le scelte «in attacco» si risolvono prima del combattimento.",
     "tcg_loop_timer": "Timer: <hi>{normal} s</hi> per turno, <hi>{court} s</hi> nei primi {tours} turni di ogni giocatore. <hi>{inactifs} turni</hi> consecutivi scaduti senza alcuna azione = sconfitta.",
     "tcg_loop_win": "Vittoria: eroe avversario a <hi>0 PV</hi>. Mazzo vuoto → <hi>fatica</hi> crescente.",
-    "tcg_loop_caps": "Il campo è limitato a <hi>{board} creature</hi> e <hi>{items} oggetti</hi>, la mano a <hi>{hand}</hi>.",
+    "tcg_loop_caps": "Campo limitato a <hi>{board} unità</hi> e <hi>{items} oggetti</hi>, mano a <hi>{hand}</hi>.",
     "tcg_loop_spark": "Il giocatore che gioca per secondo riceve una <hi>Scintilla di mana</hi> (+1 mana al turno 1).",
-    "tcg_loop_sickness": "<hi>Nausea da evocazione</hi> per impostazione predefinita; <hi>Caccia</hi> la annulla, <hi>Raid</hi> consente di attaccare (solo le creature, mai l’eroe) pur essendo «malate».",
+    "tcg_loop_sickness": "<hi>Debolezza da evocazione</hi> di default; <hi>Caccia</hi> la annulla, <hi>Raid</hi> consente di attaccare (solo unità, mai l’eroe) pur essendo « debole ».",
     "tcg_deck_mono": "<hi>Mono-alleanza</hi>, <hi>mono-fazione</hi>, <hi>≤ 4 Mercenari</hi>.",
     "tcg_deck_slots": "Slot di rarità: <hi>2 / 4 / 6 / 8 / 30</hi> (Unica / Epica / Rara / Non Comune / Comune).",
     "tcg_deck_copies": "Copie: le carte non comuni <hi>×1</hi>, le comuni <hi>×3</hi>.",
@@ -4164,8 +4231,8 @@
     "tcg_hs_counters": "Contatori (clic = scoperta di 1 carta su 3): <hi>Risparmio</hi> (≤ {epargne}, svuotato, carte del gioco di costo ≤ contatore), <hi>Fede</hi> (≤ {foi}, carte del PROPRIO mazzo, viene detratto solo il costo pagato), <hi>Conquista</hi> (soglia {conquete}, carta del mazzo AVVERSARIO rubata per la partita), <hi>Invenzione</hi> (macchina 0/1 potenziata pezzo per pezzo, 1 mana per Invenzione, al massimo {inventions}, clic = in mano).",
     "tcg_hs_singulier": "<hi>Singolare</hi>: condizione su una capacità, attiva solo se il mazzo iniziale non contiene doppioni (fissato all’avvio). <hi>Emblema</hi>: effetto permanente applicato a un giocatore, sopravvive alla propria fonte.",
     "tcg_hs_discounts": "Riduzioni di costo: <hi>Canalizzazione</hi> (azioni, in base al terreno), <hi>Mutuo soccorso</hi> (in base agli alleati della stessa razza).",
-    "tcg_hs_grant": "Un’azione può <hi>conferire una capacità di creatura</hi>: al bersaglio o a tutte le tue unità (indicatore «A»).",
-    "tcg_hs_items": "<hi>Oggetti</hi>: 3º tipo di carta, fuori dal mazzo. Fuori dai posti delle creature (al massimo {maxEnJeu} in gioco), inerti; costo di posa + <hi>costo di equipaggiamento</hi> ripetibile, al massimo {maxParUnite} per creatura alleata, restano in gioco alla morte del portatore.",
+    "tcg_hs_grant": "Un’azione può <hi>conferire un’abilità di unità</hi>: al bersaglio, o a tutte le tue unità (indicatore « A »).",
+    "tcg_hs_items": "<hi>Oggetti</hi>: 3° tipo di carta, fuori dal mazzo. Fuori dai posti unità ({maxEnJeu} in gioco al massimo), inerti; costo di gioco + <hi>costo di equipaggiamento</hi> ripetibile, {maxParUnite} al massimo per unità alleata, restano in gioco alla morte del portatore.",
     "tcg_hs_colors": "Colore dell’icona = innesco: bianco permanente, <centry>giallo</centry> ingresso/azione, <ctap>arancione</ctap> attivazione, <cattack>magenta</cattack> attacco, <cdeath>rosso</cdeath> morte, <cwound>limone</cwound> ferita, <clowhp>viola</clowhp> sotto i 15 PV, <cstart>argento</cstart> inizio del turno, <cend>verde</cend> fine del turno, <creturn>blu</creturn> ritorno in mano, <cdraw>ciano</cdraw> pescata, <cdelay>ambra</cdelay> Ritardo X. Indicatori: <hi>✦</hi> effetto composto, <hi>A</hi> tutte le unità, <hi>S</hi> su se stessa, <hi>/</hi> scelta O, bicolore Singolare, barrato neutralizzato.",
     "al_title": "Scegliere il proprio schieramento",
     "al_text1": "Ogni carta appartiene a un’<hi>alleanza</hi>, a sua volta suddivisa in <hi>fazioni</hi>. L’alleanza determina l’universo e l’<hi>allineamento</hi> — Buono, Neutrale o Malvagio; la fazione determina lo stile di gioco.",
@@ -4248,7 +4315,7 @@
     "cancel": "Annulla",
     "choose_alliance_first_tab": "Scegli prima un'alleanza nella scheda 1 · Preparazione.",
     "search_placeholder": "Cerca...",
-    "creatures": "Creature",
+    "creatures": "Unità",
     "spells": "Azioni",
     "items": "Oggetti",
     "all_capabilities": "Capacità",
@@ -4431,10 +4498,10 @@
     "cost_exile": "Esilio",
     "cost_topdeck": "Rimessa in cima",
     "cost_retreat": "Ritirata",
-    "cost_retreat_desc": "Queste carte richiedono di riportare creature dal campo alla tua mano, oltre al loro costo in mana.",
+    "cost_retreat_desc": "Queste carte richiedono di riportare unità dal campo alla tua mano, oltre al loro costo in mana.",
     "cost_life_desc": "Queste carte si pagano anche in punti vita dell'eroe, oltre al loro costo in mana.",
     "cost_discard_desc": "Queste carte richiedono di scartare carte dalla tua mano, oltre al loro costo in mana.",
-    "cost_sacrifice_desc": "Queste carte richiedono di sacrificare creature che controlli, oltre al loro costo in mana.",
+    "cost_sacrifice_desc": "Queste carte richiedono di sacrificare unità che controlli, oltre al loro costo in mana.",
     "cost_exile_desc": "Queste carte esiliano carte dalla cima del tuo mazzo, oltre al loro costo in mana.",
     "cost_topdeck_desc": "Queste carte richiedono di rimettere carte dalla tua mano in cima al tuo mazzo, oltre al loro costo in mana.",
     "commons_count": "{count, plural, one {# carta comune} other {# carte comuni}} · {factions, plural, one {# fazione} other {# fazioni}}"

@@ -2632,6 +2632,10 @@ function resolveComposedEffect(
     case "foi": addFoi(owner, x); return;
     case "conquete": addConquete(owner, x); return;
     case "exploration": addExploration(owner, x); return;
+    // Contres / exclusions armés chez le contrôleur, cumulatifs — même logement
+    // que la forme action (cf. `case "contresort"` de resolveSpellKeywords).
+    case "contresort": owner.contresort = (owner.contresort ?? 0) + Math.max(1, x); return;
+    case "exclusion": owner.exclusion = (owner.exclusion ?? 0) + Math.max(1, x); return;
     // DIVINATION composée : 3 cartes du dessus, une gardée dessus, les autres
     // dessous. Le contrôleur CHOISIT dans les mêmes contextes qu'une Sélection
     // composée (unité source, action, emblème — hors rejeu `noSuspend`) : la
@@ -3625,13 +3629,9 @@ function stampKeywordXValues(inst: CardInstance): void {
 // `effect_text` (24 sites `parseXValuesFromEffectText` dans ce fichier). Aucun
 // point de passage unique n'existe ; la carte elle-même EST ce point.
 //
-// On applique une DIFFÉRENCE et non le bonus brut. `tempoApplied` retient ce qui
-// a déjà été écrit, si bien qu'une unité renvoyée en main puis rejouée à un
-// moment où sa condition n'est plus remplie — en PREMIER pour une Lune, en
-// DEUXIÈME pour un Soleil — reçoit une différence négative et retrouve
-// exactement ses valeurs d'origine. Conserver une carte de référence aurait été
-// plus simple à lire, mais serait entré en conflit avec les autres réécritures
-// de `card` (Seconde vie y retire son propre mot-clé).
+// Le bonus se CUMULE d'une pose à l'autre (cf. stampTempoBonus) : la carte
+// gravée voyage avec l'instance en main, au cimetière ou dans le deck, et
+// `tempoApplied` retient le total déjà écrit.
 
 /** Réécrit le bloc `[Libellé N, …]` de fin d'`effect_text` en majorant chaque
  *  valeur de `delta`. Les amplificateurs sont sautés (cf. AMPLIFIER_IDS).
@@ -3657,14 +3657,18 @@ function shiftEffectTextX(effectText: string | null | undefined, delta: number):
   return effectText.replace(match[0], `[${parts.join(", ")}]`);
 }
 
-/** Grave (ou retire) le bonus de tempo sur l'instance : quatre structures de la
- *  carte, puis les X figés à la naissance de l'instance. Idempotent — appeler
- *  deux fois de suite avec le même bonus ne l'applique qu'une fois. */
+/** Grave le bonus de tempo sur l'instance : quatre structures de la carte,
+ *  puis les X figés à la naissance de l'instance. Appelé UNE fois par pose.
+ *
+ *  CUMULATIF (arbitrage du 2026-12-30) : chaque pose faite quand la condition
+ *  est remplie AJOUTE le bonus à ce que l'unité porte déjà — revenue en main
+ *  puis reposée, une Tempête 1 + Lune 2 vaut 3, puis 5, puis 7. Une pose hors
+ *  condition n'ajoute rien et ne retire rien : le gain acquis est permanent.
+ *  `tempoApplied` garde le TOTAL écrit (lu par stampKeywordXValues). */
 function stampTempoBonus(inst: CardInstance, bonus: number): void {
-  const delta = bonus - (inst.tempoApplied ?? 0);
-  if (delta === 0) return;
-  inst.card = carteDecaleeDeTempo(inst.card, delta);
-  inst.tempoApplied = bonus;
+  if (bonus <= 0) return;
+  inst.card = carteDecaleeDeTempo(inst.card, bonus);
+  inst.tempoApplied = (inst.tempoApplied ?? 0) + bonus;
   // Les X figés à la naissance (Riposte, Carnage, Persécution, Sacrifice
   // démoniaque, Héritage) sont recalculés depuis la carte fraîchement gravée :
   // ils héritent du bonus sans une ligne de plus.
@@ -5815,6 +5819,26 @@ function advanceTurnPhase(newState: GameState, phase: TurnPhase): GameState {
     const cap = getCapabilities(creature.card).find(c => c.uid === step.capUid && c.composed);
     queue.shift();
     if (!cap || !cap.composed) continue;
+    // « OU » : les branches d'un choix ne se résolvent pas l'une après l'autre.
+    // Elles partent sur la pile d'effets — seul endroit qui sache poser la
+    // question — et leurs autres pas quittent la file. Sans cela, la fin de
+    // tour résolvait CHAQUE branche (Contresort ET Exclusion sur une même carte).
+    if (cap.alternative === true && !step.inHand && !step.inGraveyard) {
+      const branches = getCapabilities(creature.card).filter(c =>
+        composeExecutable(c) && c.trigger === cap.trigger && c.alternative === true);
+      if (branches.length >= 2) {
+        const uids = new Set(branches.map(b => b.uid));
+        for (let i = queue.length - 1; i >= 0; i--) {
+          const q = queue[i];
+          if (q.sourceInstanceId === creature.instanceId && q.capUid != null && uids.has(q.capUid) && !q.inHand && !q.inGraveyard) queue.splice(i, 1);
+        }
+        pushFrames(newState, buildComposedFrames(creature.card, cap.trigger, creature, actif.id, undefined, undefined,
+          { only: (c) => uids.has(c.uid) }));
+        drainStack(newState);
+        if (rapatrierLePuits(newState)) return pauseTurnPhase(newState, phase); // PAUSE
+        continue;
+      }
+    }
     if (step.inHand || step.inGraveyard) {
       // Depuis la main ou le cimetière : jamais de pause (aucun sélecteur ne
       // peut s'ancrer sur une source hors plateau) — un « au choix » retombe sur
@@ -12914,15 +12938,22 @@ function resolveCuratedKeywordEffect(
       break;
     }
     case "presage": {
-      // Mort / attaque / retour / fin de tour / pioche / PV bas : aucune fenêtre
-      // de choix n'est ouvrable ici, la désignation part donc AU HASARD — même
-      // parti pris que Divination. Le joueur garde sa chance sur 3 mais perd la
-      // certitude que lui donnerait une préparation du deck.
+      // Mort / attaque / retour / fin de tour / pioche / PV bas : la question
+      // est posée au PROPRIÉTAIRE, comme une Sélection (déclencheur `deckPick`,
+      // modale ouverte à la fin de l'action). Tirée au hasard sans rien
+      // montrer, la capacité semblait ne pas s'être activée deux fois sur trois.
       //
-      // Le hasard plutôt que 0 (contrairement à Creuser juste au-dessus) :
-      // ici l'indice 0 est la BONNE réponse, un défaut à 0 ferait donc réussir
-      // Présage à tous les coups sans que personne n'ait rien deviné.
-      resolvePresage(owner, undefined);
+      // Sans réponse (chrono, bot) : désignation AU HASARD, jamais 0 — l'indice
+      // 0 est la BONNE réponse, un défaut à 0 ferait réussir Présage à tous les
+      // coups sans que personne n'ait rien deviné.
+      if (owner.deck.length === 0) break;
+      pendingTriggerSink.push({
+        id: `${source.instanceId}#presage`,
+        controllerId: owner.id,
+        sourceInstanceId: source.instanceId,
+        deckPick: "presage",
+        x: PRESAGE_REVEAL_COUNT,
+      });
       break;
     }
     case "retour_differe": {
@@ -14166,6 +14197,9 @@ function applyOnePendingTrigger(
     // Variante « Divination » (curée en début/fin de tour, ou composée) : la
     // carte désignée reste dessus, les autres passent dessous. Même repli.
     if (controller && trigger.deckPick === "divination") resolveDivination(controller, choice.deckChoiceIndex);
+    // Variante « Présage » hors entrée en jeu : la carte désignée part en main
+    // si c'était celle du sommet, puis le deck est remélangé.
+    else if (controller && trigger.deckPick === "presage") resolvePresage(controller, choice.deckChoiceIndex);
     else if (controller) resolveTraqueDuDestin(controller, trigger.x ?? 1, choice.deckChoiceIndex);
   } else if (trigger.selectionType) {
     // Variante « Sélection en fin de tour » : la carte choisie va en main.
