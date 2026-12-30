@@ -594,6 +594,10 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - La carte prise par la Foi n'est pas une pioche : les effets « à la pioche » ne se déclenchent pas et l'ordre du reste du deck ne change pas.
 - Main pleine : la dépense est refusée et la Foi n'est pas consommée.
 
+**Effet de fin de tour visant une unité du deck adverse, au choix**
+- Quand un effet de fin de tour vous fait désigner une unité dans le deck adverse, une fenêtre montre toutes les unités de ce deck, triées par coût puis par nom : l'ordre du deck n'est pas révélé, et ses actions ne sont pas montrées.
+- Une unité détruite dans un deck part au cimetière de son propriétaire.
+
 **Conquête X**
 - Conquête X ajoute X à votre compteur de Conquête, plafonné à 3 ; chaque joueur a le sien, indépendant de l'Épargne et de la Foi.
 - Quand le compteur atteint 3, vous pouvez, à votre tour, révéler 3 cartes du deck ADVERSE (sans condition de coût) et en prendre une en main ; sous 3, rien n'est possible.

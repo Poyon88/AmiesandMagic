@@ -1311,9 +1311,26 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
     if (targetingMode !== "pending_trigger" || validTargets.length === 0) return null;
     const inMine = myPlayer.graveyard.some(c => validTargets.includes(c.instanceId));
     const inTheirs = opponent.graveyard.some(c => validTargets.includes(c.instanceId));
-    if (!inMine && !inTheirs) return null; // cibles sur le plateau → surlignage habituel
-    const cards = inTheirs ? opponent.graveyard : myPlayer.graveyard;
-    return { cards, side: inTheirs ? ("theirs" as const) : ("mine" as const) };
+    if (inMine || inTheirs) {
+      const cards = inTheirs ? opponent.graveyard : myPlayer.graveyard;
+      return { cards, side: inTheirs ? ("theirs" as const) : ("mine" as const), horsCimetiere: false, zone: null as string | null };
+    }
+    // DECK ou MAIN (des deux camps) : « détruisez une unité du deck adverse au
+    // choix » ne surlignait rien — ses cibles ne sont sur aucun écran. On ne
+    // montre QUE les cartes désignables, triées par coût puis par nom : ni
+    // l'ordre du deck ni le reste de la zone ne sont dévoilés.
+    const horsPlateau = [...opponent.deck, ...opponent.hand, ...myPlayer.deck, ...myPlayer.hand]
+      .filter(c => validTargets.includes(c.instanceId));
+    if (horsPlateau.length === 0) return null; // cibles sur le plateau → surlignage habituel
+    const cards = [...horsPlateau].sort((a, b) =>
+      (a.card.mana_cost ?? 0) - (b.card.mana_cost ?? 0)
+      || a.card.name.localeCompare(b.card.name)
+      || a.instanceId.localeCompare(b.instanceId));
+    const chezLui = opponent.deck.includes(cards[0]) || opponent.hand.includes(cards[0]);
+    // Nom de la zone dans le titre, quand toutes les cartes viennent d'un deck.
+    const zone = cards.every(c => opponent.deck.includes(c)) ? t("zone_deck_opponent")
+      : cards.every(c => myPlayer.deck.includes(c)) ? t("zone_deck_yours") : null;
+    return { cards, side: chezLui ? ("theirs" as const) : ("mine" as const), horsCimetiere: true, zone };
   })();
 
   // SECONDE VIE — la carte passe par le MÊME flux qu'une carte de la main :
@@ -2681,9 +2698,10 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
       {targetingMode === "pending_trigger" && !overlayPeeked && pendingTriggerGraveyard && (
         <GraveyardOverlay
           cards={pendingTriggerGraveyard.cards}
+          sansConsigneCimetiere={pendingTriggerGraveyard.horsCimetiere}
           title={`${pendingTriggerPrompt ?? t("choose_card")}${
             pendingTriggerNeeded > 1 ? ` (${pendingTriggerPicked.length}/${pendingTriggerNeeded})` : ""
-          }`}
+          }${pendingTriggerGraveyard.zone ? ` — ${pendingTriggerGraveyard.zone}` : ""}`}
           onClose={clearSelection}
           // Les cartes déjà retenues restent cliquables : un second clic les
           // retire (cf. selectTarget), seul moyen de corriger une erreur sur un

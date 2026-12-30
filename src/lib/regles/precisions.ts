@@ -269,6 +269,15 @@ export const PRECISIONS: Precision[] = [
     sources: ["game/foi.test.ts"],
   },
   {
+    type: "theme",
+    theme: "Effet de fin de tour visant une unité du deck adverse, au choix",
+    regles: [
+      "Quand un effet de fin de tour vous fait désigner une unité dans le deck adverse, une fenêtre montre toutes les unités de ce deck, triées par coût puis par nom : l'ordre du deck n'est pas révélé, et ses actions ne sont pas montrées.",
+      "Une unité détruite dans un deck part au cimetière de son propriétaire.",
+    ],
+    sources: ["store/eot-choix-deck-adverse.test.ts", "game/composed-destroy-deck.test.ts"],
+  },
+  {
     type: "capacite",
     theme: "Conquête X",
     regles: [
