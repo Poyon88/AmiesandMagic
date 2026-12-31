@@ -1049,6 +1049,7 @@
         "epargne": "aggiunge {x} al tuo contatore Risparmio",
         "foi": "aggiunge {x} al tuo contatore di Fede",
         "conquete": "aggiunge {x} al tuo contatore di Conquista",
+        "entrainement": "dà +{x}/+{x} alle tue unità in mano della stessa alleanza",
         "exploration": "aggiunge {x} al tuo contatore di Esplorazione",
         "contresort_one": "annulla la prossima azione giocata dall'avversario",
         "contresort_many": "annulla le prossime {x} azioni giocate dall'avversario",
@@ -2288,7 +2289,8 @@
       "forge_cout_libre": "",
       "forge_cout_max": " di costo massimo X",
       "forge_cout_range": " di costo da {n} a X",
-      "forge_cout_min": " di costo minimo {n}"
+      "forge_cout_min": " di costo minimo {n}",
+      "invocations_of_faction": " (tra la fazione {v})"
     },
     "sets": {
       "1": "Set Base"
@@ -3308,7 +3310,8 @@
     "invocation_pool_label": "POOL DELLE INVOCAZIONI",
     "invocation_pool_any_race": "— Qualsiasi razza —",
     "invocation_pool_any_alliance": "— Qualsiasi alleanza —",
-    "invocation_pool_hint": "Un'unità casuale viene evocata per ogni costo elencato. Senza razza né alleanza, il pool segue l'allineamento della carta.",
+    "invocation_pool_any_faction": "— Qualsiasi fazione —",
+    "invocation_pool_hint": "Per ogni costo elencato viene evocata un'unità casuale. Senza razza, alleanza o fazione, il pool segue l'allineamento della carta.",
     "content_grant_keyword": "Conferire un'abilità",
     "content_draw_cards": "Pescare",
     "content_discard": "Scartare (Saccheggio)",
@@ -3780,6 +3783,7 @@
     "content_contresort": "Contrazione X (annulla le prossime X azioni avversarie)",
     "content_exclusion": "Esclusione X (annulla le prossime X unità avversarie giocate)",
     "content_conquete": "Conquista (contatore)",
+    "content_entrainement": "Addestramento X (+X/+X alle unità in mano, stessa alleanza)",
     "content_exploration": "Esplorazione (contatore, pesca a 3)",
     "content_incineration": "Incenerimento (riciclare un cimitero)",
     "content_devoration": "Divorare (distruggere e assorbire)",

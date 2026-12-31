@@ -2,32 +2,39 @@
 
 // Paramètres du mot-clé « Invocations multiples » : une liste ordonnée de COÛTS
 // (une invocation par entrée, créature tirée au hasard dans la collection à ce
-// coût exact) et, optionnellement, une restriction de pool par race ou alliance.
+// coût exact) et, optionnellement, une restriction de pool par race, alliance
+// ou faction (cumulables).
 //
-// Sans race ni alliance, le pool suit l'ALIGNEMENT de la carte source — le
-// comportement d'Invocation X. Renseigner l'un des deux le REMPLACE : « race
-// Loups » doit pouvoir piocher hors de l'alignement de la carte.
+// Sans aucune des trois, le pool suit l'ALIGNEMENT de la carte source — le
+// comportement d'Invocation X. En renseigner une le REMPLACE : « race Loups »
+// doit pouvoir piocher hors de l'alignement de la carte.
 //
 // Partagé par la forge (créature et sort) et par la liste d'effets unifiée, pour
 // que les écrans se comportent à l'identique.
 
 import { useTranslations } from "next-intl";
-import { getAllRaces, ALLIANCES, getAllianceDisplayName } from "@/lib/card-engine/constants";
+import { getAllRaces, getAllFactionNames, getFactionName, ALLIANCES, getAllianceDisplayName } from "@/lib/card-engine/constants";
 
 const ALLIANCE_OPTIONS = Object.keys(ALLIANCES).sort((a, b) => a.localeCompare(b, "fr"));
 const RACE_OPTIONS = getAllRaces()
   .sort((a, b) => a.localeCompare(b, "fr"));
+/** Toutes les factions du jeu, groupées par alliance. */
+const FACTION_GROUPS = ALLIANCE_OPTIONS
+  .map((a) => ({ alliance: a, factions: getAllFactionNames(a).sort((x, y) => x.localeCompare(y, "fr")) }))
+  .filter((g) => g.factions.length > 0);
 
 export default function CostListEditor({
-  value, onChange, accent = "#9b59b6", race = "", alliance = "", onRestrictChange,
+  value, onChange, accent = "#9b59b6", race = "", alliance = "", faction = "", onRestrictChange,
 }: {
   value: number[];
   onChange: (v: number[]) => void;
   accent?: string;
   race?: string;
   alliance?: string;
-  /** Absent ⇒ les sélecteurs de restriction ne sont pas proposés. */
-  onRestrictChange?: (r: { race?: string; alliance?: string }) => void;
+  faction?: string;
+  /** Absent ⇒ les sélecteurs de restriction ne sont pas proposés. Reçoit
+   *  toujours les TROIS champs (vide = `undefined`). */
+  onRestrictChange?: (r: { race?: string; alliance?: string; faction?: string }) => void;
 }) {
   const tf = useTranslations("forge");
   const costs = value ?? [];
@@ -70,13 +77,21 @@ export default function CostListEditor({
             {tf('invocation_pool_label')}
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center" }}>
-            <select value={race} onChange={(e) => onRestrictChange({ race: e.target.value || undefined, alliance })} style={selectStyle}>
+            <select value={race} onChange={(e) => onRestrictChange({ race: e.target.value || undefined, alliance: alliance || undefined, faction: faction || undefined })} style={selectStyle}>
               <option value="">{tf('invocation_pool_any_race')}</option>
               {RACE_OPTIONS.map((r) => <option key={r} value={r}>{r}</option>)}
             </select>
-            <select value={alliance} onChange={(e) => onRestrictChange({ race, alliance: e.target.value || undefined })} style={selectStyle}>
+            <select value={alliance} onChange={(e) => onRestrictChange({ race: race || undefined, alliance: e.target.value || undefined, faction: faction || undefined })} style={selectStyle}>
               <option value="">{tf('invocation_pool_any_alliance')}</option>
               {ALLIANCE_OPTIONS.map((f) => <option key={f} value={f} title={f}>{getAllianceDisplayName(f)}</option>)}
+            </select>
+            <select value={faction} onChange={(e) => onRestrictChange({ race: race || undefined, alliance: alliance || undefined, faction: e.target.value || undefined })} style={selectStyle}>
+              <option value="">{tf('invocation_pool_any_faction')}</option>
+              {FACTION_GROUPS.map((g) => (
+                <optgroup key={g.alliance} label={getAllianceDisplayName(g.alliance)}>
+                  {g.factions.map((c) => <option key={c} value={c} title={c}>{getFactionName(c)}</option>)}
+                </optgroup>
+              ))}
             </select>
           </div>
         </div>

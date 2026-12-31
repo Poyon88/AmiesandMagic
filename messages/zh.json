@@ -1049,6 +1049,7 @@
         "epargne": "为你的储蓄计数器增加{x}点",
         "foi": "为你的信仰计数器增加{x}点",
         "conquete": "为你的征服计数器增加{x}",
+        "entrainement": "使你手牌中同一联盟的单位获得+{x}/+{x}",
         "exploration": "为你的探索计数器增加{x}",
         "contresort_one": "取消对手打出的下一个行动",
         "contresort_many": "取消对手打出的接下来{x}个行动",
@@ -2288,7 +2289,8 @@
       "forge_cout_libre": "",
       "forge_cout_max": "，费用至多为X",
       "forge_cout_range": "，费用为{n}到X",
-      "forge_cout_min": "，费用至少为{n}"
+      "forge_cout_min": "，费用至少为{n}",
+      "invocations_of_faction": "（属于{v}阵营）"
     },
     "sets": {
       "1": "基础系列"
@@ -3308,7 +3310,8 @@
     "invocation_pool_label": "召唤池",
     "invocation_pool_any_race": "— 任意种族 —",
     "invocation_pool_any_alliance": "— 任意联盟 —",
-    "invocation_pool_hint": "每个列出的费用都会随机召唤一个单位。若无种族和联盟，则卡池依据卡牌的阵营倾向。",
+    "invocation_pool_any_faction": "— 任意阵营 —",
+    "invocation_pool_hint": "每个列出的费用都会随机召唤一个单位。若未指定种族、联盟或阵营,召唤池将遵循卡牌的属性倾向。",
     "content_grant_keyword": "赋予关键字异能",
     "content_draw_cards": "抽牌",
     "content_discard": "弃牌(掠夺)",
@@ -3780,6 +3783,7 @@
     "content_contresort": "反制 X(取消对手接下来打出的X个行动)",
     "content_exclusion": "排除 X(取消对手接下来打出的X个单位)",
     "content_conquete": "征服（计数）",
+    "content_entrainement": "训练 X(手牌中同一联盟的单位获得+X/+X)",
     "content_exploration": "探索（计数，满3抽卡）",
     "content_incineration": "焚化（回收墓地）",
     "content_devoration": "吞噬（消灭并吸收）",

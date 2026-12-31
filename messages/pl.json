@@ -1049,6 +1049,7 @@
         "epargne": "dodaje {x} do twojego licznika Oszczędności",
         "foi": "dodaje {x} do twojego licznika Wiary",
         "conquete": "dodaje {x} do twojego licznika Podboju",
+        "entrainement": "daje +{x}/+{x} jednostkom w twojej ręce z tego samego przymierza",
         "exploration": "dodaje {x} do twojego licznika Eksploracji",
         "contresort_one": "anuluje następną akcję zagraną przez przeciwnika",
         "contresort_many": "anuluje {x} następne akcje zagrane przez przeciwnika",
@@ -2288,7 +2289,8 @@
       "forge_cout_libre": "",
       "forge_cout_max": " o koszcie najwyżej X",
       "forge_cout_range": " o koszcie od {n} do X",
-      "forge_cout_min": " o koszcie co najmniej {n}"
+      "forge_cout_min": " o koszcie co najmniej {n}",
+      "invocations_of_faction": " (spośród frakcji {v})"
     },
     "sets": {
       "1": "Zestaw podstawowy"
@@ -3308,7 +3310,8 @@
     "invocation_pool_label": "PULA PRZYWOŁAŃ",
     "invocation_pool_any_race": "— Dowolna rasa —",
     "invocation_pool_any_alliance": "— Dowolne przymierze —",
-    "invocation_pool_hint": "Za każdy wymieniony koszt przyzywana jest losowa jednostka. Bez rasy i przymierza pula zależy od charakteru karty.",
+    "invocation_pool_any_faction": "— Dowolna frakcja —",
+    "invocation_pool_hint": "Za każdy wymieniony koszt przywoływana jest losowa jednostka. Jeśli karta nie ma rasy, przymierza ani frakcji, pula zależy od jej charakteru.",
     "content_grant_keyword": "Nadaj zdolność",
     "content_draw_cards": "Dobierz",
     "content_discard": "Odrzuć (Grabież)",
@@ -3780,6 +3783,7 @@
     "content_contresort": "Kontrakcja X (anuluj X następnych akcji przeciwnika)",
     "content_exclusion": "Wykluczenie X (anuluj X następnych jednostek zagranych przez przeciwnika)",
     "content_conquete": "Podbój (licznik)",
+    "content_entrainement": "Trening X (+X/+X dla jednostek w ręce, to samo przymierze)",
     "content_exploration": "Eksploracja (licznik, dobiera przy 3)",
     "content_incineration": "Spopielenie (recykling cmentarza)",
     "content_devoration": "Pożarcie (zniszcz i wchłoń)",

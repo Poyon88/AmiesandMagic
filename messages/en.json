@@ -1049,6 +1049,7 @@
         "epargne": "adds {x} to your Thrift counter",
         "foi": "adds {x} to your Faith counter",
         "conquete": "adds {x} to your Conquest counter",
+        "entrainement": "gives +{x}/+{x} to your units in hand of the same Alliance",
         "exploration": "adds {x} to your Exploration counter",
         "contresort_one": "cancels the next action played by the opponent",
         "contresort_many": "cancels the next {x} actions played by the opponent",
@@ -2288,7 +2289,8 @@
       "forge_cout_libre": "",
       "forge_cout_max": " costing X or less",
       "forge_cout_range": " costing {n} to X",
-      "forge_cout_min": " costing {n} or more"
+      "forge_cout_min": " costing {n} or more",
+      "invocations_of_faction": " (among the {v} Faction)"
     },
     "sets": {
       "1": "Base Set"
@@ -3308,7 +3310,8 @@
     "invocation_pool_label": "INVOCATION POOL",
     "invocation_pool_any_race": "— Any race —",
     "invocation_pool_any_alliance": "— Any Alliance —",
-    "invocation_pool_hint": "A random unit is summoned for each listed cost. Without a race or alliance, the pool follows the card's alignment.",
+    "invocation_pool_any_faction": "— Any Faction —",
+    "invocation_pool_hint": "A random unit is summoned for each listed cost. With no race, Alliance or Faction, the pool follows the card's alignment.",
     "content_grant_keyword": "Grant an ability",
     "content_draw_cards": "Draw cards",
     "content_discard": "Discard (Plunder)",
@@ -3780,6 +3783,7 @@
     "content_contresort": "Counterspell X (cancel the next X enemy actions)",
     "content_exclusion": "Exclusion X (cancel the next X enemy units played)",
     "content_conquete": "Conquest (counter)",
+    "content_entrainement": "Training X (+X/+X to units in hand, same Alliance)",
     "content_exploration": "Exploration (counter, draw at 3)",
     "content_incineration": "Incineration (recycle a graveyard)",
     "content_devoration": "Devour (destroy and absorb)",

@@ -103,6 +103,7 @@ export const MARKERS_FR: Record<string, string> = {
   "race_or": " ou ",
   "invocations_of_race": " (parmi les {v})",
   "invocations_of_alliance": " (parmi l'alliance {v})",
+  "invocations_of_faction": " (parmi la faction {v})",
   "lycanthrope": "un token X/X",
   "ability": "une capacité",
   "scope": "à une unité alliée (ou à toutes)",
@@ -300,14 +301,21 @@ export const BASE_RESOLVERS: Record<string, Resolver> = {
       ? parts[0]
       : `${parts.slice(0, -1).join(", ")}${marker("invocations_join", t) ?? " et "}${parts[parts.length - 1]}`;
 
-    // Restriction de pool : race ou alliance, sinon l'alignement (implicite, non dit).
+    // Restriction de pool : race, faction ou alliance, sinon l'alignement
+    // (implicite, non dit). La race et la faction se cumulent côté moteur :
+    // les deux sont dites. L'alliance n'est dite que sans faction — une faction
+    // appartient à une seule alliance, la répéter n'apprendrait rien.
     const race = ctx.instance?.race;
     const alliance = ctx.instance?.alliance;
-    const suffix = race
-      ? (marker("invocations_of_race", t) ?? "").replace(/\{v\}/g, race)
-      : alliance
-        ? (marker("invocations_of_alliance", t) ?? "").replace(/\{v\}/g, alliance)
-        : "";
+    const faction = ctx.instance?.faction;
+    const suffix = [
+      race ? (marker("invocations_of_race", t) ?? "").replace(/\{v\}/g, race) : "",
+      faction
+        ? (marker("invocations_of_faction", t) ?? "").replace(/\{v\}/g, getFactionName(faction, t))
+        : !race && alliance
+          ? (marker("invocations_of_alliance", t) ?? "").replace(/\{v\}/g, alliance)
+          : "",
+    ].join("").replace(/\)\s*\(/g, ", ");
     return joined + suffix;
   },
 };

@@ -1049,6 +1049,7 @@
         "epargne": "añade {x} a tu contador de Ahorro",
         "foi": "añade {x} a tu contador de Fe",
         "conquete": "añade {x} a tu contador de Conquista",
+        "entrainement": "da +{x}/+{x} a tus unidades en la mano de la misma alianza",
         "exploration": "añade {x} a tu contador de Exploración",
         "contresort_one": "anula la próxima acción jugada por el adversario",
         "contresort_many": "anula las {x} próximas acciones jugadas por el adversario",
@@ -2288,7 +2289,8 @@
       "forge_cout_libre": "",
       "forge_cout_max": " de coste X como máximo",
       "forge_cout_range": " de coste {n} a X",
-      "forge_cout_min": " de coste {n} como mínimo"
+      "forge_cout_min": " de coste {n} como mínimo",
+      "invocations_of_faction": " (de la facción {v})"
     },
     "sets": {
       "1": "Set Base"
@@ -3308,7 +3310,8 @@
     "invocation_pool_label": "POOL DE INVOCACIONES",
     "invocation_pool_any_race": "— Cualquier raza —",
     "invocation_pool_any_alliance": "— Cualquier alianza —",
-    "invocation_pool_hint": "Se invoca una unidad aleatoria por cada coste indicado. Sin raza ni alianza, el conjunto sigue la alineación de la carta.",
+    "invocation_pool_any_faction": "— Cualquier facción —",
+    "invocation_pool_hint": "Se invoca una unidad aleatoria por cada coste indicado. Sin raza, alianza ni facción, el grupo sigue la alineación de la carta.",
     "content_grant_keyword": "Otorgar una habilidad",
     "content_draw_cards": "Robar cartas",
     "content_discard": "Descartar (Pillaje)",
@@ -3780,6 +3783,7 @@
     "content_contresort": "Contraacción X (anula las X próximas acciones del adversario)",
     "content_exclusion": "Exclusión X (anula las X próximas unidades jugadas por el adversario)",
     "content_conquete": "Conquista (contador)",
+    "content_entrainement": "Entrenamiento X (+X/+X a las unidades en la mano, misma alianza)",
     "content_exploration": "Exploración (contador, roba a 3)",
     "content_incineration": "Incineración (reciclar un cementerio)",
     "content_devoration": "Devoración (destruir y absorber)",

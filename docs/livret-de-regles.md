@@ -912,6 +912,10 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Sur une action, c'est l'alliance de l'action qui désigne les unités renforcées.
 - Seules les unités en main au moment du déclenchement en profitent ; avec un déclencheur répété (fin de tour, attaque), le bonus est redonné à chaque fois.
 - Déclenché à la mort d'une unité, il renforce la main du joueur qui contrôlait cette unité.
+- Entrainement peut aussi être écrit en toutes lettres sur une carte (« donne +X/+X à vos unités en main de la même alliance ») : la règle est la même, quel que soit le moment où l'effet se déclenche.
+- Porté par un effet permanent (emblème), il renforce à chaque fois les unités en main de l'alliance de la carte qui a posé l'effet.
+- Si le bonus est « au hasard », il est tiré une fois entre 1 et X et vaut autant pour l'ATK que pour les PV.
+- Une carte sans alliance ne renforce aucune unité.
 
 **Entrave X et Paralysie**
 - Entrave X paralyse l'unité ciblée pendant X tours de son contrôleur : la durée diminue d'un à la fin de chacun de ses tours, pas à la fin des vôtres.
@@ -987,6 +991,7 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Quand une Invocation est restreinte à une race ou à une capacité portée, cette restriction remplace l'alignement : l'unité peut venir d'un autre alignement que la carte.
 - « Invocation 1 à X » (X au hasard) : X devient un plafond ; l'unité est tirée au hasard parmi toutes celles dont le coût va de 1 à X, jamais au-dessus.
 - Invocations multiples invoque une unité par coût listé, au coût exact ; un coût sans candidat est sauté sans empêcher les suivants, et un même coût listé deux fois invoque deux unités.
+- Invocations multiples peut être restreinte à une race, à une alliance ou à une faction ; plusieurs restrictions se cumulent, et chacune remplace l'alignement, comme pour une Invocation.
 
 **Invocation d'une carte désignée**
 - Quand un effet invoque une carte nommée sur la carte, celle-ci arrive telle quelle, quel que soit son coût.

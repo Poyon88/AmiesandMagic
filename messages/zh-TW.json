@@ -1049,6 +1049,7 @@
         "epargne": "為你的儲蓄計數器增加 {x}",
         "foi": "為你的信仰計數器增加 {x}",
         "conquete": "為你的征服計數器增加 {x}",
+        "entrainement": "使你手牌中同一聯盟的單位獲得 +{x}/+{x}",
         "exploration": "為你的探索計數器增加 {x}",
         "contresort_one": "取消對手下一次打出的行動",
         "contresort_many": "取消對手接下來打出的 {x} 次行動",
@@ -2288,7 +2289,8 @@
       "forge_cout_libre": "",
       "forge_cout_max": " 費用至多為 X",
       "forge_cout_range": " 費用為 {n} 至 X",
-      "forge_cout_min": " 費用至少為 {n}"
+      "forge_cout_min": " 費用至少為 {n}",
+      "invocations_of_faction": "（屬於{v}陣營）"
     },
     "sets": {
       "1": "基礎系列"
@@ -3308,7 +3310,8 @@
     "invocation_pool_label": "召喚池",
     "invocation_pool_any_race": "— 任意種族 —",
     "invocation_pool_any_alliance": "— 任何聯盟 —",
-    "invocation_pool_hint": "每個列出的費用都會召喚一個隨機單位。若無種族或聯盟，則依卡牌的陣營傾向選取。",
+    "invocation_pool_any_faction": "— 任何陣營 —",
+    "invocation_pool_hint": "每個列出的費用都會隨機召喚一個單位。若未指定種族、聯盟或陣營,召喚池將依照該卡牌的屬性傾向而定。",
     "content_grant_keyword": "賦予能力",
     "content_draw_cards": "抽牌",
     "content_discard": "棄牌（掠奪）",
@@ -3780,6 +3783,7 @@
     "content_contresort": "反制行動 X(取消敵方接下來 X 次行動)",
     "content_exclusion": "排除 X(取消敵方接下來打出的 X 個單位)",
     "content_conquete": "征服（計數器）",
+    "content_entrainement": "訓練 X(手牌中同聯盟的單位獲得 +X/+X)",
     "content_exploration": "探索（計數器,抽 3 張）",
     "content_incineration": "焚化（回收墓地）",
     "content_devoration": "吞噬（摧毀並吸收）",

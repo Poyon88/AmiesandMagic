@@ -32,7 +32,7 @@ const EQUIVALENCE_COMPOSE: Record<string, string> = {
   devoration: "devoration", profanation: "profanation", tactique: "tactique", retour_differe: "retour_differe", silence: "silence",
   dechainement: "dechainement", selection: "selection", selection_magique: "selection_magique",
   faveur: "faveur", renfort_royal: "renfort_royal", tresor: "tresor", forge: "forge",
-  divination: "divination", contresort: "contresort", exclusion: "exclusion",
+  divination: "divination", entrainement: "entrainement", contresort: "contresort", exclusion: "exclusion",
 };
 
 const DECLENCHEURS_A_PRIORI: Bareme["declencheur"] = {

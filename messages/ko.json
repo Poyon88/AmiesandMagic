@@ -1049,6 +1049,7 @@
         "epargne": "저축 카운터에 {x}를 추가합니다",
         "foi": "신앙 카운터에 {x}를 추가합니다",
         "conquete": "정복 카운터에 {x}를 추가합니다",
+        "entrainement": "같은 동맹인 손패의 아군 유닛에게 +{x}/+{x}를 부여합니다",
         "exploration": "탐험 카운터에 {x}를 추가합니다",
         "contresort_one": "상대가 사용하는 다음 액션을 무효화합니다",
         "contresort_many": "상대가 사용하는 다음 액션 {x}개를 무효화합니다",
@@ -2288,7 +2289,8 @@
       "forge_cout_libre": "",
       "forge_cout_max": " 코스트 X 이하의",
       "forge_cout_range": " 코스트 {n}에서 X 사이의",
-      "forge_cout_min": " 코스트 {n} 이상의"
+      "forge_cout_min": " 코스트 {n} 이상의",
+      "invocations_of_faction": " ({v} 진영 중에서)"
     },
     "sets": {
       "1": "기본 세트"
@@ -3308,7 +3310,8 @@
     "invocation_pool_label": "소환 풀",
     "invocation_pool_any_race": "— 모든 종족 —",
     "invocation_pool_any_alliance": "— 모든 동맹 —",
-    "invocation_pool_hint": "나열된 비용마다 무작위 유닛이 소환됩니다. 종족이나 동맹이 없으면 카드의 성향에 따라 풀이 정해집니다.",
+    "invocation_pool_any_faction": "— 모든 진영 —",
+    "invocation_pool_hint": "나열된 비용마다 무작위 유닛이 하나씩 소환됩니다. 종족, 동맹, 진영이 없으면 카드의 성향에 따라 풀이 정해집니다.",
     "content_grant_keyword": "능력 부여",
     "content_draw_cards": "카드 뽑기",
     "content_discard": "버리기 (약탈)",
@@ -3780,6 +3783,7 @@
     "content_contresort": "반격 액션 X (상대의 다음 액션 X개 무효화)",
     "content_exclusion": "배제 X (상대가 내는 다음 유닛 X개 무효화)",
     "content_conquete": "정복 (카운터)",
+    "content_entrainement": "훈련 X (손패의 같은 동맹 유닛에 +X/+X)",
     "content_exploration": "탐험 (카운터, 3에서 카드 뽑기)",
     "content_incineration": "소각 (묘지 재활용)",
     "content_devoration": "포식 (파괴 후 흡수)",

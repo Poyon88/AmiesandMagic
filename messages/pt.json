@@ -1049,6 +1049,7 @@
         "epargne": "adiciona {x} ao seu contador de Poupança",
         "foi": "adiciona {x} ao seu contador de Fé",
         "conquete": "adiciona {x} ao seu contador de Conquista",
+        "entrainement": "dá +{x}/+{x} às suas unidades na mão da mesma aliança",
         "exploration": "adiciona {x} ao seu contador de Exploração",
         "contresort_one": "anula a próxima ação jogada pelo adversário",
         "contresort_many": "anula as próximas {x} ações jogadas pelo adversário",
@@ -2288,7 +2289,8 @@
       "forge_cout_libre": "",
       "forge_cout_max": " de custo até X",
       "forge_cout_range": " de custo {n} a X",
-      "forge_cout_min": " de custo {n} no mínimo"
+      "forge_cout_min": " de custo {n} no mínimo",
+      "invocations_of_faction": " (entre a facção {v})"
     },
     "sets": {
       "1": "Set Básico"
@@ -3308,7 +3310,8 @@
     "invocation_pool_label": "POOL DE INVOCAÇÕES",
     "invocation_pool_any_race": "— Qualquer raça —",
     "invocation_pool_any_alliance": "— Qualquer aliança —",
-    "invocation_pool_hint": "Uma unidade aleatória é invocada para cada custo listado. Sem raça nem aliança, o pool segue o alinhamento da carta.",
+    "invocation_pool_any_faction": "— Qualquer facção —",
+    "invocation_pool_hint": "Uma unidade aleatória é invocada para cada custo listado. Sem raça, aliança ou facção, o pool segue o alinhamento da carta.",
     "content_grant_keyword": "Conceder uma habilidade",
     "content_draw_cards": "Comprar cartas",
     "content_discard": "Descartar (Pilhagem)",
@@ -3780,6 +3783,7 @@
     "content_contresort": "Contra-ação X (anula as próximas X ações do adversário)",
     "content_exclusion": "Exclusão X (anula as próximas X unidades jogadas pelo adversário)",
     "content_conquete": "Conquista (contador)",
+    "content_entrainement": "Treinamento X (+X/+X às unidades na mão, mesma aliança)",
     "content_exploration": "Exploração (contador, compra a 3)",
     "content_incineration": "Incineração (reciclar um cemitério)",
     "content_devoration": "Devoração (destruir e absorver)",

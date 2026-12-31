@@ -86,6 +86,9 @@ const COMPOSED_CONTENTS: { v: ComposedEffectContent; l: string; target: "none" |
   { v: "contresort", l: "Contresort X (annuler les X prochaines actions adverses)", target: "none" },
   { v: "exclusion", l: "Exclusion X (annuler les X prochaines unités adverses jouées)", target: "none" },
   { v: "conquete", l: "Conquête (compteur)", target: "none" },
+  // Entrainement : +X/+X aux unités en main de l'alliance de la carte. Aucune
+  // cible à régler — l'alliance vient de la carte porteuse.
+  { v: "entrainement", l: "Entrainement X (+X/+X aux unités en main, même alliance)", target: "none" },
   { v: "exploration", l: "Exploration (compteur, pioche à 3)", target: "none" },
   // Divination : 3 cartes du dessus du deck, une gardée dessus. Ni cible ni
   // amplitude. Composée, elle peut vivre en EMBLÈME (début / fin de tour).
@@ -619,8 +622,8 @@ export default function ComposedEffectsEditor({
                   <span style={labelStyle}>{tr('invocation_costs_label')}</span>
                   <CostListEditor
                     value={kw.costs ?? []} onChange={(costs) => patchCurated(idx, { costs })}
-                    race={kw.race ?? ""} alliance={kw.alliance ?? ""}
-                    onRestrictChange={(r) => patchCurated(idx, { race: r.race, alliance: r.alliance })}
+                    race={kw.race ?? ""} alliance={kw.alliance ?? ""} faction={kw.faction ?? ""}
+                    onRestrictChange={(r) => patchCurated(idx, { race: r.race, alliance: r.alliance, faction: r.faction })}
                   />
                 </>
               )}

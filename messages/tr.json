@@ -1049,6 +1049,7 @@
         "epargne": "Tasarruf sayacınıza {x} ekler",
         "foi": "İnanç sayacınıza {x} ekler",
         "conquete": "Fetih sayacınıza {x} ekler",
+        "entrainement": "elinizdeki aynı ittifaktan birimlere +{x}/+{x} verir",
         "exploration": "Keşif sayacınıza {x} ekler",
         "contresort_one": "rakibin oynayacağı bir sonraki aksiyonu iptal eder",
         "contresort_many": "rakibin oynayacağı sonraki {x} aksiyonu iptal eder",
@@ -2288,7 +2289,8 @@
       "forge_cout_libre": "",
       "forge_cout_max": " maliyeti en fazla X olan",
       "forge_cout_range": " maliyeti {n} ile X arasında olan",
-      "forge_cout_min": " maliyeti en az {n} olan"
+      "forge_cout_min": " maliyeti en az {n} olan",
+      "invocations_of_faction": " ({v} hizbinden)"
     },
     "sets": {
       "1": "Temel Set"
@@ -3308,7 +3310,8 @@
     "invocation_pool_label": "ÇAĞRI HAVUZU",
     "invocation_pool_any_race": "— Herhangi bir ırk —",
     "invocation_pool_any_alliance": "— Tüm ittifaklar —",
-    "invocation_pool_hint": "Listelenen her maliyet için rastgele bir birim çağrılır. Irk veya ittifak yoksa havuz, kartın yönelimine göre belirlenir.",
+    "invocation_pool_any_faction": "— Herhangi bir hizip —",
+    "invocation_pool_hint": "Listelenen her maliyet için rastgele bir birim çağrılır. Irk, ittifak veya hizip yoksa havuz, kartın yönelimine göre belirlenir.",
     "content_grant_keyword": "Yetenek ver",
     "content_draw_cards": "Kart çek",
     "content_discard": "Elden At (Yağma)",
@@ -3780,6 +3783,7 @@
     "content_contresort": "Karşı Aksiyon X (rakibin sonraki X aksiyonunu iptal et)",
     "content_exclusion": "Dışlama X (rakibin oynadığı sonraki X birimi iptal et)",
     "content_conquete": "Fetih (sayaç)",
+    "content_entrainement": "Antrenman X (elinizdeki aynı ittifaktan birimlere +X/+X)",
     "content_exploration": "Keşif (sayaç, 3'te kart çeker)",
     "content_incineration": "Yakma (bir mezarlığı geri dönüştür)",
     "content_devoration": "Yutma (yok et ve özümse)",

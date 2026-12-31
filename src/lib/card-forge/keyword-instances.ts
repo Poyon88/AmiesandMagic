@@ -149,7 +149,7 @@ export interface ForgeKeywordExtras {
   /** Déchainement : « ? » sur Y (coût plafond, 1 à Y). */
   dcRandomY?: boolean;
   /** Invocations multiples : coûts à invoquer + restriction de pool. */
-  invocCosts?: number[]; invocRace?: string; invocAlliance?: string;
+  invocCosts?: number[]; invocRace?: string; invocAlliance?: string; invocFaction?: string;
   /** Conférer : capacité donnée et son amplitude. */
   conferAbilityId?: string; conferX?: number; conferY?: number;
   /** Neutralisation : id moteur de la capacité neutralisée (→ grantAbilityId). */
@@ -319,6 +319,7 @@ export function buildKeywordInstances(input: BuildKeywordInstancesInput): Keywor
           ...(extras.invocCosts?.length ? { costs: extras.invocCosts } : {}),
           ...(extras.invocRace ? { race: extras.invocRace } : {}),
           ...(extras.invocAlliance ? { alliance: extras.invocAlliance } : {}),
+          ...(extras.invocFaction ? { faction: extras.invocFaction } : {}),
         };
       }
       // Conférer (créature) : porte l'ability conférée + la portée ; toujours émis.

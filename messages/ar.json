@@ -1049,6 +1049,7 @@
         "epargne": "يضيف {x} إلى عدّاد الادخار لديك",
         "foi": "يضيف {x} إلى عدّاد الإيمان لديك",
         "conquete": "يضيف {x} إلى عدّاد الغزو لديك",
+        "entrainement": "يمنح +{x}/+{x} لوحداتك في اليد من التحالف نفسه",
         "exploration": "يضيف {x} إلى عدّاد الاستكشاف لديك",
         "contresort_one": "يلغي الإجراء التالي الذي يلعبه الخصم",
         "contresort_many": "يلغي الإجراءات الـ {x} التالية التي يلعبها الخصم",
@@ -2288,7 +2289,8 @@
       "forge_cout_libre": "",
       "forge_cout_max": " تكلفتها X كحدٍّ أقصى",
       "forge_cout_range": " تكلفتها من {n} إلى X",
-      "forge_cout_min": " تكلفتها {n} على الأقل"
+      "forge_cout_min": " تكلفتها {n} على الأقل",
+      "invocations_of_faction": " (من الفصيل {v})"
     },
     "sets": {
       "1": "المجموعة الأساسية"
@@ -3308,7 +3310,8 @@
     "invocation_pool_label": "مجموعة الاستدعاءات",
     "invocation_pool_any_race": "— أي عرق —",
     "invocation_pool_any_alliance": "— أي تحالف —",
-    "invocation_pool_hint": "يتم استدعاء وحدة عشوائية لكل تكلفة مدرجة. من دون عرق أو تحالف، تتبع المجموعة ميول البطاقة.",
+    "invocation_pool_any_faction": "— أي فصيل —",
+    "invocation_pool_hint": "يتم استدعاء وحدة عشوائية لكل تكلفة مدرجة. وبدون عرق أو تحالف أو فصيل، تتبع المجموعة ميل البطاقة.",
     "content_grant_keyword": "منح قدرة",
     "content_draw_cards": "سحب",
     "content_discard": "التخلص من بطاقة (نهب)",
@@ -3780,6 +3783,7 @@
     "content_contresort": "الإجراء المضاد X (إلغاء الإجراءات X التالية للخصم)",
     "content_exclusion": "الاستبعاد X (إلغاء الوحدات X التالية التي يلعبها الخصم)",
     "content_conquete": "الفتح (عدّاد)",
+    "content_entrainement": "تدريب X (+X/+X للوحدات في اليد، من التحالف نفسه)",
     "content_exploration": "الاستكشاف (عدّاد، سحب عند 3)",
     "content_incineration": "الترميد (إعادة تدوير مقبرة)",
     "content_devoration": "الالتهام (التدمير والامتصاص)",

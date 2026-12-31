@@ -1860,6 +1860,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
   // Restriction de pool : race OU alliance. Les deux vides ⇒ alignement de la carte.
   const [invocRace, setInvocRace] = useState<string>("");
   const [invocAlliance, setInvocAlliance] = useState<string>("");
+  const [invocFaction, setInvocFaction] = useState<string>("");
   // Compagnons : ids des cartes liées mélangées dans le deck au déclenchement
   // (doublons permis). Vit dans keyword_instances — pas de migration.
   const [compagnonsCardIds, setCompagnonsCardIds] = useState<number[]>([]);
@@ -1985,7 +1986,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
       delays: keywordDelay,
       extras: {
         afY, rfY, dcY, dcRandomY, fdaY,
-        invocCosts, invocRace, invocAlliance,
+        invocCosts, invocRace, invocAlliance, invocFaction,
         conferAbilityId, conferX, conferY, declenchementTriggers, neutraliseAbilityId,
         compagnonsCardIds, tuteurCardIds, transformationCardIds, inventionPart,
       },
@@ -2762,7 +2763,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
         delays: keywordDelay,
         extras: {
           afY, rfY, dcY, dcRandomY, fdaY,
-          invocCosts, invocRace, invocAlliance,
+          invocCosts, invocRace, invocAlliance, invocFaction,
           conferAbilityId, conferX, conferY, declenchementTriggers, neutraliseAbilityId,
           compagnonsCardIds, tuteurCardIds, transformationCardIds, inventionPart,
         },
@@ -2888,7 +2889,7 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
     } finally {
       setSaving(false);
     }
-  }, [cardImages, type, spellKeywords, spellEffectsData, convocationTokenId, convocationTokens, cardSetId, cardYear, cardMonth, lycanthropieTokenId, entraideRace, sfxPlayFile, sfxDeathFile, sfxExileFile, keywordModes, keywordSingulier, keywordDelay, keywordRandomX, keywordMinX, keywordGrantScope, keywordGrantMode, keywordTargetScope, keywordRecipient, keywordPosition, keywordYValues, afY, rfY, dcY, dcRandomY, fdaY, invocCosts, invocRace, invocAlliance, compagnonsCardIds, tuteurCardIds, transformationCardIds, composedCaps, conferAbilityId, conferX, conferY, inventionPart, declenchementTriggers, neutraliseAbilityId, resetCardForm]);
+  }, [cardImages, type, spellKeywords, spellEffectsData, convocationTokenId, convocationTokens, cardSetId, cardYear, cardMonth, lycanthropieTokenId, entraideRace, sfxPlayFile, sfxDeathFile, sfxExileFile, keywordModes, keywordSingulier, keywordDelay, keywordRandomX, keywordMinX, keywordGrantScope, keywordGrantMode, keywordTargetScope, keywordRecipient, keywordPosition, keywordYValues, afY, rfY, dcY, dcRandomY, fdaY, invocCosts, invocRace, invocAlliance, invocFaction, compagnonsCardIds, tuteurCardIds, transformationCardIds, composedCaps, conferAbilityId, conferX, conferY, inventionPart, declenchementTriggers, neutraliseAbilityId, resetCardForm]);
 
   const [generatingImage, setGeneratingImage] = useState(false);
   // Modèle d'image IMPOSÉ pour comparer deux rendus sur la même carte. Vide =
@@ -3897,7 +3898,8 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                             onChange={(costs) => setSpellKeywords(prev => prev.map(k => k.id === "invocations_multiples" ? { ...k, costs } : k))}
                             race={spellKeywords.find(k => k.id === "invocations_multiples")?.race ?? ""}
                             alliance={spellKeywords.find(k => k.id === "invocations_multiples")?.alliance ?? ""}
-                            onRestrictChange={(r) => setSpellKeywords(prev => prev.map(k => k.id === "invocations_multiples" ? { ...k, race: r.race, alliance: r.alliance } : k))}
+                            faction={spellKeywords.find(k => k.id === "invocations_multiples")?.faction ?? ""}
+                            onRestrictChange={(r) => setSpellKeywords(prev => prev.map(k => k.id === "invocations_multiples" ? { ...k, race: r.race, alliance: r.alliance, faction: r.faction } : k))}
                           />
                         </div>
                       )}
@@ -4478,8 +4480,8 @@ export default function CardForge({ initialBalance = {} }: { initialBalance?: Ba
                       <div style={{ marginTop: 6 }}>
                         <CostListEditor
                           value={invocCosts} onChange={setInvocCosts} accent="#8a6d3b"
-                          race={invocRace} alliance={invocAlliance}
-                          onRestrictChange={(r) => { setInvocRace(r.race ?? ""); setInvocAlliance(r.alliance ?? ""); }}
+                          race={invocRace} alliance={invocAlliance} faction={invocFaction}
+                          onRestrictChange={(r) => { setInvocRace(r.race ?? ""); setInvocAlliance(r.alliance ?? ""); setInvocFaction(r.faction ?? ""); }}
                         />
                       </div>
                     )}

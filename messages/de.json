@@ -1049,6 +1049,7 @@
         "epargne": "fügt {x} zu deinem Sparzähler hinzu",
         "foi": "fügt deinem Glaubenszähler {x} hinzu",
         "conquete": "erhöht deinen Eroberungszähler um {x}",
+        "entrainement": "gibt Euren Einheiten auf der Hand desselben Bündnisses +{x}/+{x}",
         "exploration": "erhöht deinen Erkundungszähler um {x}",
         "contresort_one": "hebt die nächste Aktion auf, die der Gegner spielt",
         "contresort_many": "hebt die nächsten {x} Aktionen auf, die der Gegner spielt",
@@ -2288,7 +2289,8 @@
       "forge_cout_libre": "",
       "forge_cout_max": " mit Kosten von höchstens X",
       "forge_cout_range": " mit Kosten von {n} bis X",
-      "forge_cout_min": " mit Kosten von mindestens {n}"
+      "forge_cout_min": " mit Kosten von mindestens {n}",
+      "invocations_of_faction": " (aus der Fraktion {v})"
     },
     "sets": {
       "1": "Basis-Set"
@@ -3308,7 +3310,8 @@
     "invocation_pool_label": "BESCHWÖRUNGSPOOL",
     "invocation_pool_any_race": "— Beliebige Rasse —",
     "invocation_pool_any_alliance": "— Jedes Bündnis —",
-    "invocation_pool_hint": "Für jede aufgeführte Kostenangabe wird eine zufällige Einheit beschworen. Ohne Rasse oder Bündnis richtet sich der Pool nach der Gesinnung der Karte.",
+    "invocation_pool_any_faction": "— Beliebige Fraktion —",
+    "invocation_pool_hint": "Für jede aufgeführte Kostenstufe wird eine zufällige Einheit beschworen. Ohne Rasse, Bündnis oder Fraktion richtet sich der Pool nach der Gesinnung der Karte.",
     "content_grant_keyword": "Fähigkeit verleihen",
     "content_draw_cards": "Karten ziehen",
     "content_discard": "Abwerfen (Plünderung)",
@@ -3780,6 +3783,7 @@
     "content_contresort": "Gegenaktion X (hebt die nächsten X gegnerischen Aktionen auf)",
     "content_exclusion": "Ausschluss X (hebt die nächsten X vom Gegner gespielten Einheiten auf)",
     "content_conquete": "Eroberung (Zähler)",
+    "content_entrainement": "Training X (+X/+X für Einheiten auf der Hand, gleiches Bündnis)",
     "content_exploration": "Erkundung (Zähler, Ziehen bei 3)",
     "content_incineration": "Einäscherung (Friedhof zurückführen)",
     "content_devoration": "Verschlingen (zerstören und aufnehmen)",

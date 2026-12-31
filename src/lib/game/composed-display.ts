@@ -219,6 +219,7 @@ export const COMPOSED_FR: Record<string, string> = {
   "content.epargne": "ajoute {x} à votre compteur d'Épargne",
   "content.foi": "ajoute {x} à votre compteur de Foi",
   "content.conquete": "ajoute {x} à votre compteur de Conquête",
+  "content.entrainement": "donne +{x}/+{x} à vos unités en main de la même alliance",
   "content.exploration": "ajoute {x} à votre compteur d'Exploration",
   "content.contresort_one": "annule la prochaine action jouée par l'adversaire",
   "content.contresort_many": "annule les {x} prochaines actions jouées par l'adversaire",
@@ -569,6 +570,7 @@ export function composedIcon(cap: Capability): { symbol: string; keyword: string
     case "epargne": return { symbol: KEYWORD_SYMBOLS.epargne, keyword: "epargne" };
     case "foi": return { symbol: KEYWORD_SYMBOLS.foi, keyword: "foi" };
     case "conquete": return { symbol: KEYWORD_SYMBOLS.conquete, keyword: "conquete" };
+    case "entrainement": return { symbol: KEYWORD_SYMBOLS.entrainement, keyword: "entrainement" };
     case "usurpation": return { symbol: KEYWORD_SYMBOLS.usurpation, keyword: "usurpation" };
     case "exploration": return { symbol: KEYWORD_SYMBOLS.exploration, keyword: "exploration" };
     case "contresort": return { symbol: KEYWORD_SYMBOLS.contresort, keyword: "contresort" };
@@ -894,6 +896,7 @@ function describeContentBody(eff: ComposedEffect, tokens: TokenTemplate[] | unde
     case "epargne": return frag(t, "content.epargne", { x: xAff });
     case "foi": return frag(t, "content.foi", { x: xAff });
     case "conquete": return frag(t, "content.conquete", { x: xAff });
+    case "entrainement": return frag(t, "content.entrainement", { x: xAff });
     case "exploration": return frag(t, "content.exploration", { x: xAff });
     case "contresort": return frag(t, x > 1 ? "content.contresort_many" : "content.contresort_one", { x: xAff });
     case "exclusion": return frag(t, x > 1 ? "content.exclusion_many" : "content.exclusion_one", { x: xAff });

@@ -426,8 +426,9 @@ export interface KeywordInstance {
    *  colonne JSONB existante — aucune migration. */
   costs?: number[];
   /** Restriction de pool d'"invocations_multiples" : alliance imposée. `race`
-   *  (ci-dessus) joue le même rôle. Les deux vides ⇒ repli sur les alliances de
-   *  l'ALIGNEMENT de la carte source (comportement d'Invocation X). */
+   *  et `faction` (ci-dessus) jouent le même rôle, et les trois se cumulent.
+   *  Toutes vides ⇒ repli sur les alliances de l'ALIGNEMENT de la carte source
+   *  (comportement d'Invocation X). */
   alliance?: string;
   /** Mot-clé "declenchement" : sous-ensemble FIGÉ (à la création) de déclencheurs
    *  dont les capacités composées des AUTRES alliés sont rejouées une fois à
@@ -811,6 +812,11 @@ export type ComposedEffectContent =
   // Le joueur CHOISIT partout où une Sélection composée le laisserait choisir
   // (pose, début/fin de tour, emblème…) ; ailleurs la carte est tirée au sort.
   | "divination"
+  // ENTRAINEMENT composé : +X/+X permanent aux unités EN MAIN du contrôleur qui
+  // sont de la même alliance que la carte porteuse (unité, action, ou carte qui
+  // a posé l'emblème). Aucune cible : même règle que la capacité homonyme, mais
+  // ouverte à tous les déclencheurs composés, au « ? » sur X et à la case « OU ».
+  | "entrainement"
   // USURPATION : +X/+Y à chaque unité visée, multiplié par le nombre de cartes
   // ADVERSES que le contrôleur a jouées depuis la main (cf. usurpationCount).
   | "usurpation"

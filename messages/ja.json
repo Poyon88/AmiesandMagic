@@ -1049,6 +1049,7 @@
         "epargne": "貯蓄カウンターに{x}を追加",
         "foi": "信仰カウンターに{x}を追加",
         "conquete": "征服カウンターに{x}を加える",
+        "entrainement": "同じ同盟の手札のユニットに+{x}/+{x}を与える",
         "exploration": "探索カウンターに{x}を加える",
         "contresort_one": "相手が次に使用するアクションを無効にする",
         "contresort_many": "相手が次に使用するアクション{x}回分を無効にする",
@@ -2288,7 +2289,8 @@
       "forge_cout_libre": "",
       "forge_cout_max": "（コストX以下）",
       "forge_cout_range": "（コスト{n}~X）",
-      "forge_cout_min": "（コスト{n}以上）"
+      "forge_cout_min": "（コスト{n}以上）",
+      "invocations_of_faction": " ({v}の陣営から)"
     },
     "sets": {
       "1": "基本セット"
@@ -3308,7 +3310,8 @@
     "invocation_pool_label": "召喚プール",
     "invocation_pool_any_race": "— 全種族 —",
     "invocation_pool_any_alliance": "— すべての同盟 —",
-    "invocation_pool_hint": "記載されたコストごとにランダムなユニットが1体召喚されます。種族も同盟もない場合、プールはカードの属性に従います。",
+    "invocation_pool_any_faction": "— すべての陣営 —",
+    "invocation_pool_hint": "記載されたコストごとにランダムなユニットが1体召喚されます。種族・同盟・陣営がない場合、プールはカードの属性に従います。",
     "content_grant_keyword": "能力を付与する",
     "content_draw_cards": "ドローする",
     "content_discard": "捨てる(略奪)",
@@ -3780,6 +3783,7 @@
     "content_contresort": "反呪文 X(相手の次のアクションX回分を無効にする)",
     "content_exclusion": "排除 X(相手が次に出すユニットX体分を無効にする)",
     "content_conquete": "征服（カウンター）",
+    "content_entrainement": "訓練 X(手札の同じ同盟のユニットに+X/+X)",
     "content_exploration": "探索（カウンター、3でドロー）",
     "content_incineration": "焼却（墓地を戻す）",
     "content_devoration": "捕食（破壊して吸収）",

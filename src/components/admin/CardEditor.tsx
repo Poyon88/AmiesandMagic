@@ -353,6 +353,7 @@ export default function CardEditor() {
   const [invocCosts, setInvocCosts] = useState<number[]>([]);
   const [invocRace, setInvocRace] = useState<string>("");
   const [invocAlliance, setInvocAlliance] = useState<string>("");
+  const [invocFaction, setInvocFaction] = useState<string>("");
   // Compagnons : ids des cartes liées mélangées dans le deck (doublons permis).
   const [compagnonsCardIds, setCompagnonsCardIds] = useState<number[]>([]);
   // Tuteur : ids des cartes liées ajoutées en main (doublons permis).
@@ -536,7 +537,7 @@ export default function CardEditor() {
     let invYLoaded = 1;
     let inventionLoaded: MachinePartValue = {};
     let invocCostsLoaded: number[] = [];
-    let invocRaceLoaded = "", invocAllianceLoaded = "";
+    let invocRaceLoaded = "", invocAllianceLoaded = "", invocFactionLoaded = "";
     let compagnonsLoaded: number[] = [];
     let tuteurLoaded: number[] = [];
     let transformationLoaded: number[] = [];
@@ -572,13 +573,14 @@ export default function CardEditor() {
         invocCostsLoaded = inst.costs ?? [];
         invocRaceLoaded = inst.race ?? "";
         invocAllianceLoaded = inst.alliance ?? "";
+        invocFactionLoaded = inst.faction ?? "";
       }
       if (inst.id === "compagnons") compagnonsLoaded = inst.linkedCardIds ?? [];
       if (inst.id === "tuteur") tuteurLoaded = inst.linkedCardIds ?? [];
       if (inst.id === "transformation") transformationLoaded = (inst.linkedCardIds ?? []).slice(0, 1);
     }
     setRfY(rfYLoaded); setAfY(afYLoaded); setDcY(dcYLoaded); setDcRandomY(dcRandomYLoaded); setFdaY(fdaYLoaded); setSsY(ssYLoaded); setPurY(purYLoaded); setPosY(posYLoaded); setPositionExigee(positionLoaded); setFoY(foYLoaded); setDscY(dscYLoaded); setUsY(usYLoaded); setInvY(invYLoaded); setInventionPart(inventionLoaded);
-    setInvocCosts(invocCostsLoaded); setInvocRace(invocRaceLoaded); setInvocAlliance(invocAllianceLoaded);
+    setInvocCosts(invocCostsLoaded); setInvocRace(invocRaceLoaded); setInvocAlliance(invocAllianceLoaded); setInvocFaction(invocFactionLoaded);
     setCompagnonsCardIds(compagnonsLoaded);
     setTuteurCardIds(tuteurLoaded);
     setTransformationCardIds(transformationLoaded);
@@ -859,6 +861,7 @@ export default function CardEditor() {
               ...(invocCosts.length ? { costs: invocCosts } : {}),
               ...(invocRace ? { race: invocRace } : {}),
               ...(invocAlliance ? { alliance: invocAlliance } : {}),
+              ...(invocFaction ? { faction: invocFaction } : {}),
             };
           }
           // Compagnons (créature) : porte la liste des cartes liées ; toujours
@@ -1043,7 +1046,7 @@ export default function CardEditor() {
       console.warn("[card-save] refresh failed after successful save:", err);
     }
     setSaving(false);
-  }, [selectedCard, editFields, porteStats, newImageFile, sfxPlayFile, clearSfxPlay, keywordXValues, posY, positionExigee, keywordModes, keywordSingulier, keywordDelay, keywordRandomX, keywordMinX, keywordGrantScope, keywordGrantMode, keywordTargetScope, keywordRecipient, neutraliseAbilityId, rfY, dscY, usY, afY, dcY, dcRandomY, fdaY, ssY, purY, foY, invY, inventionPart, invocCosts, invocRace, invocAlliance, compagnonsCardIds, tuteurCardIds, transformationCardIds, composedCaps]);
+  }, [selectedCard, editFields, porteStats, newImageFile, sfxPlayFile, clearSfxPlay, keywordXValues, posY, positionExigee, keywordModes, keywordSingulier, keywordDelay, keywordRandomX, keywordMinX, keywordGrantScope, keywordGrantMode, keywordTargetScope, keywordRecipient, neutraliseAbilityId, rfY, dscY, usY, afY, dcY, dcRandomY, fdaY, ssY, purY, foY, invY, inventionPart, invocCosts, invocRace, invocAlliance, invocFaction, compagnonsCardIds, tuteurCardIds, transformationCardIds, composedCaps]);
 
   // Delete
   const handleDelete = useCallback(async (id: number) => {
@@ -2849,8 +2852,8 @@ export default function CardEditor() {
               <div style={{ marginBottom: 8 }}>
                 <CostListEditor
                   value={invocCosts} onChange={setInvocCosts} accent="#8a6d3b"
-                  race={invocRace} alliance={invocAlliance}
-                  onRestrictChange={(r) => { setInvocRace(r.race ?? ""); setInvocAlliance(r.alliance ?? ""); }}
+                  race={invocRace} alliance={invocAlliance} faction={invocFaction}
+                  onRestrictChange={(r) => { setInvocRace(r.race ?? ""); setInvocAlliance(r.alliance ?? ""); setInvocFaction(r.faction ?? ""); }}
                 />
               </div>
             )}

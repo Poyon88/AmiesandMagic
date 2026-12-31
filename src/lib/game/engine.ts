@@ -2628,6 +2628,16 @@ function resolveComposedEffect(
       if (owner.graveyard.includes(source) || owner.hand.includes(source)) profanerHorsPlateau(source, owner, x);
       return;
     }
+    // ENTRAINEMENT composé : même corps que la capacité. L'alliance est celle de
+    // la carte porteuse — l'unité source, sinon la carte de l'action ou celle
+    // qui a posé l'emblème (`sourceCard`). Sans carte (pouvoir de héros), il
+    // n'y a pas d'alliance à lire et l'effet ne fait rien. La source est
+    // exclue, comme pour la capacité (elle peut être en main : « fin de tour
+    // en main », retour).
+    case "entrainement": {
+      applyEntrainement(owner, (source?.card ?? opts?.sourceCard)?.alliance, x, source?.instanceId);
+      return;
+    }
     case "epargne": addEpargne(owner, x); return;
     case "foi": addFoi(owner, x); return;
     case "conquete": addConquete(owner, x); return;
@@ -16505,7 +16515,7 @@ function tirageUniquePondere<T extends { alliance?: string | null }>(
 /** Invocations multiples : liste des coûts portée par la carte (keyword_instances
  *  côté créature, spell_keywords côté sort) — lue via le modèle unifié pour ne
  *  pas dupliquer les deux chemins. Vide si la capacité n'est pas sur la carte. */
-function invocationSetupOf(card: Card, costBonus = 0): { costs: number[]; race?: string; alliance?: string } {
+function invocationSetupOf(card: Card, costBonus = 0): { costs: number[]; race?: string; alliance?: string; faction?: string } {
   const cap = getCapabilities(card).find((c) => c.abilityId === "invocations_multiples");
   return {
     // `costs` est le SEUL X de sort qui ne transite pas par
@@ -16518,6 +16528,7 @@ function invocationSetupOf(card: Card, costBonus = 0): { costs: number[]; race?:
       .map((n) => n + costBonus),
     race: cap?.race || undefined,
     alliance: cap?.alliance || undefined,
+    faction: cap?.faction || undefined,
   };
 }
 
@@ -16605,7 +16616,7 @@ function resolveMultipleInvocations(
   // dans les `costs[]` de sa propre carte.
   costBonus = 0,
 ): void {
-  const { costs, race, alliance } = invocationSetupOf(sourceCard, costBonus);
+  const { costs, race, alliance, faction } = invocationSetupOf(sourceCard, costBonus);
   if (costs.length === 0) {
     console.warn(
       `[engine] Invocations multiples : aucun coût configuré pour « ${sourceCard.name} » — vérifiez l'onglet Capacités.`,
@@ -16614,7 +16625,7 @@ function resolveMultipleInvocations(
   }
   for (const cost of costs) {
     if (!placeLibreUnite(owner)) break;
-    resolveInvocationSummon(owner, sourceCard, cost, pool, formatCode, { race, alliance });
+    resolveInvocationSummon(owner, sourceCard, cost, pool, formatCode, { race, alliance, faction });
   }
 }
 

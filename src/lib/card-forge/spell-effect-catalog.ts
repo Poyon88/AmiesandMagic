@@ -17,10 +17,9 @@
 //
 // Règle de tri d'une entrée : elle n'est `composed` que si la sémantique legacy
 // est reproduite À L'IDENTIQUE. Tout ce qui demanderait une décomposition en
-// plusieurs lignes ou porte une contrainte
-// implicite non exprimable par un TargetSpec (Entrainement = « même alliance que
-// le sort ») reste `curated` : mieux vaut une mécanique intacte qu'un preset
-// qui ment.
+// plusieurs lignes reste `curated` : mieux vaut une mécanique intacte qu'un
+// preset qui ment. Une contrainte implicite (Entrainement = « même alliance
+// que le sort ») se porte par un CONTENU dédié, pas par un TargetSpec.
 
 import type { ComposedEffect, SpellKeywordId, TargetSpec } from "@/lib/game/types";
 import { SPELL_KEYWORD_LABELS, SPELL_KEYWORD_SYMBOLS } from "@/lib/game/spell-keywords";
@@ -69,6 +68,8 @@ const COMPOSED_PRESETS: Partial<Record<SpellKeywordId, ComposedEffect>> = {
   epargne: { content: "epargne", magnitude: { x: 1 } },
   foi: { content: "foi", magnitude: { x: 1 } },
   conquete: { content: "conquete", magnitude: { x: 1 } },
+  // Entrainement X : contenu dédié, l'alliance reste celle de la carte.
+  entrainement: { content: "entrainement", magnitude: { x: 1 } },
   exploration: { content: "exploration", magnitude: { x: 1 } },
   incineration: { content: "incineration", magnitude: { x: 1 }, target: board({ entity: "hero", designation: "automatic" }) },
   // Enterrement : composé pour ouvrir le FILTRE de cartes (race, capacité…).
