@@ -108,7 +108,7 @@ export default function DeckList({ decks }: { decks: DeckWithCount[] }) {
   }
 
   return (
-    <div className="relative min-h-screen bg-am-bg-0 px-5 py-8 sm:px-8 sm:py-10">
+    <div className="am-page-haut relative min-h-screen bg-am-bg-0 px-5 py-8 sm:px-8 sm:py-10">
       <AmAtmosphere />
 
       <div className="mx-auto">

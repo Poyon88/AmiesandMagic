@@ -30,6 +30,15 @@ export const DESIGN_H = 1080;
 export const DESIGN_H_PHONE = 760;
 /** Sous cette hauteur disponible, un écran tactile est un téléphone. */
 export const SEUIL_TELEPHONE_H = 500;
+// TABLETTE (iPad, 4:3). Réduire le canevas 16:9 pour qu'il tienne en largeur y
+// laissait une bande vide en haut et en bas, et tout à 71 % de sa taille : des
+// cartes petites au milieu d'un écran à moitié inoccupé (retour joueur du
+// 2026-12-31). Sur un écran tactile plus haut que le 16:9, le canevas garde sa
+// hauteur et RÉTRÉCIT EN LARGEUR, jusqu'au 4:3 : il remplit l'écran, et tout y
+// est ~1,3 fois plus grand. Les zones ancrées aux bords (héros, pioche,
+// cimetière) se rapprochent des rangées — cf. `tablette` dans GameBoard.
+/** Largeur de dessin la plus étroite du canevas tablette (4:3). */
+export const LARGEUR_MIN_TABLETTE = Math.round((DESIGN_H * 4) / 3);
 /** Rapport largeur/hauteur le plus large que le terrain accepte. */
 export const RATIO_MAX = 2.4;
 export const DESIGN_W_MAX = Math.round(DESIGN_H * RATIO_MAX);
@@ -45,8 +54,10 @@ export interface GabaritPlateau {
 }
 
 /** Échelle du canevas pour tenir dans la zone disponible. */
-export function echellePlateau(availW: number, availH: number, hauteur: number = DESIGN_H): number {
-  return Math.min(availW / largeurMin(hauteur), availH / hauteur);
+export function echellePlateau(
+  availW: number, availH: number, hauteur: number = DESIGN_H, plancher: number = largeurMin(hauteur),
+): number {
+  return Math.min(availW / plancher, availH / hauteur);
 }
 
 /** Largeur 16:9 d'un canevas de cette hauteur (1920 pour 1080). */
@@ -55,12 +66,15 @@ export function largeurMin(hauteur: number): number {
 }
 
 /** Gabarit pour une zone disponible donnée. Zone pas encore mesurée : le
- *  gabarit d'origine, sans bande. */
-export function gabaritPlateau(availW: number, availH: number, hauteur: number = DESIGN_H): GabaritPlateau {
-  const min = largeurMin(hauteur);
+ *  gabarit d'origine, sans bande. `plancher` : largeur de dessin la plus
+ *  étroite admise — le 16:9 par défaut, moins sur tablette. */
+export function gabaritPlateau(
+  availW: number, availH: number, hauteur: number = DESIGN_H, plancher: number = largeurMin(hauteur),
+): GabaritPlateau {
+  const min = Math.min(plancher, largeurMin(hauteur));
   const max = Math.round(hauteur * RATIO_MAX);
   if (!(availW > 0) || !(availH > 0)) return { echelle: 1, largeur: min, bandes: false };
-  const echelle = echellePlateau(availW, availH, hauteur);
+  const echelle = echellePlateau(availW, availH, hauteur, min);
   // Arrondi à l'entier : une largeur fractionnaire décalerait d'un demi-pixel
   // tout ce qui est centré dans le canevas.
   const largeur = Math.min(max, Math.max(min, Math.floor(availW / echelle)));

@@ -2,7 +2,7 @@
 // couvrait pas la largeur — un canevas 16:9 entre deux bandes. Le terrain
 // s'élargit désormais jusqu'aux écrans ultra-larges ; ces tests gardent le gabarit.
 import { describe, expect, it } from "vitest";
-import { DESIGN_H, DESIGN_H_PHONE, DESIGN_W, DESIGN_W_MAX, gabaritPlateau, largeurMin } from "./board-fit";
+import { DESIGN_H, DESIGN_H_PHONE, DESIGN_W, DESIGN_W_MAX, LARGEUR_MIN_TABLETTE, gabaritPlateau, largeurMin } from "./board-fit";
 
 describe("gabarit du plateau", () => {
   it("écran 16:9 : rien ne change (1920 de large, sans bande)", () => {
@@ -84,5 +84,23 @@ describe("gabarit du plateau", () => {
   it("téléphone : la hauteur par défaut reste celle du bureau", () => {
     expect(gabaritPlateau(1920, 1080)).toEqual(gabaritPlateau(1920, 1080, DESIGN_H));
     expect(largeurMin(DESIGN_H)).toBe(DESIGN_W);
+  });
+
+  // Retour joueur du 2026-12-31 : sur iPad, canevas 16:9 à 71 % entre deux bandes.
+  it("tablette : le canevas rétrécit en largeur et remplit un écran 4:3", () => {
+    // iPad 12,9 pouces en paysage, application installée (barres déduites).
+    const avant = gabaritPlateau(1366, 980);
+    const ipad = gabaritPlateau(1366, 980, DESIGN_H, LARGEUR_MIN_TABLETTE);
+    expect(avant.bandes).toBe(true);
+    expect(ipad.bandes).toBe(false);
+    expect(ipad.echelle).toBeCloseTo(980 / DESIGN_H);
+    expect(ipad.echelle / avant.echelle).toBeGreaterThan(1.25);
+    expect(ipad.largeur).toBeLessThan(DESIGN_W);
+    expect(ipad.largeur).toBeGreaterThanOrEqual(LARGEUR_MIN_TABLETTE);
+  });
+
+  it("tablette : en 16:9 ou plus large, le plancher ne change rien", () => {
+    expect(gabaritPlateau(1920, 1080, DESIGN_H, LARGEUR_MIN_TABLETTE)).toEqual(gabaritPlateau(1920, 1080));
+    expect(gabaritPlateau(2560, 1080, DESIGN_H, LARGEUR_MIN_TABLETTE)).toEqual(gabaritPlateau(2560, 1080));
   });
 });

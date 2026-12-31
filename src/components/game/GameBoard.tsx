@@ -37,7 +37,7 @@ import EtapeCout from "./EtapeCout";
 import { useCardText } from "./CardTextProvider";
 import EffectLog from "./EffectLog";
 import ActionHistoryStrip from "./ActionHistoryStrip";
-import { DESIGN_H, DESIGN_H_PHONE, SEUIL_TELEPHONE_H, gabaritPlateau, largeurMin } from "./board-fit";
+import { DESIGN_H, DESIGN_H_PHONE, LARGEUR_MIN_TABLETTE, SEUIL_TELEPHONE_H, gabaritPlateau, largeurMin } from "./board-fit";
 import TurnTimer from "./TurnTimer";
 import ChoiceTimerBadge from "./ChoiceTimerBadge";
 import TargetingArrow from "./TargetingArrow";
@@ -80,6 +80,16 @@ import { lent } from "@/lib/fx/overlayMotion";
 /** Téléphone : largeur de dessin réservée à chaque colonne latérale (héros,
  *  icônes, fin de tour) — rangées et main tiennent entre les deux. */
 const COTE_TELEPHONE = 235;
+/** Tablette (canevas étroit) : largeur de dessin que les rangées laissent de
+ *  chaque côté — bande d'historique à gauche, chrono et fin de tour à droite. */
+const COTE_TABLETTE = 165;
+/** Tablette : place que la main laisse à gauche (pioche, cimetière) et à
+ *  droite (héros, mana). */
+const MAIN_GAUCHE_TABLETTE = 300;
+const MAIN_DROITE_TABLETTE = 270;
+/** Tablette : les colonnes de héros, un peu réduites, tiennent dans les coins
+ *  au-dessus et au-dessous des rangées. */
+const ZOOM_HEROS_TABLETTE = 0.85;
 /** Téléphone : marge que garde une main pleine au bord gauche de l'écran. */
 const MARGE_GAUCHE_MAIN_TELEPHONE = 16;
 /** Téléphone : les colonnes de héros (portrait, écu, mana) sont réduites pour
@@ -322,6 +332,11 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
   // allégée, soit deux téléchargements. La mesure ci-dessous fait foi ensuite.
   const [phone, setPhone] = useState(() =>
     typeof window !== "undefined" && window.innerHeight < SEUIL_TELEPHONE_H && window.matchMedia?.("(pointer: coarse)").matches === true);
+  // TABLETTE : écran tactile qui n'est pas un téléphone. Le canevas y rétrécit
+  // en largeur pour remplir un écran 4:3 (cf. board-fit) ; `etroit` dit de
+  // combien il est plus étroit que le 16:9 — c'est lui, pas l'appareil, qui
+  // resserre la mise en page ci-dessous.
+  const [tablette, setTablette] = useState(false);
   const designH = phone ? DESIGN_H_PHONE : DESIGN_H;
   // Réduction du plateau par `zoom` sur téléphone (cf. le bloc data-board-scale).
   // Seulement là où `zoom` suit la norme — getBoundingClientRect y rend alors
@@ -331,6 +346,12 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
   // carte partiraient de travers.
   const zoomNatif = phone && typeof Element !== "undefined" && "currentCSSZoom" in Element.prototype;
   const designW = largeurMin(designH);
+  // Canevas ÉTROIT (tablette en paysage) : à cette largeur, héros, pioches et
+  // rangées ne tiennent plus côte à côte. La mise en page passe en trois
+  // bandes — adversaire en haut, rangées au milieu sur toute la largeur, main
+  // en bas entre ses pioches et son héros.
+  const etroit = tablette && boardWidth < designW - 150;
+  const zoomHeros = phone ? ZOOM_HEROS_TELEPHONE : etroit ? ZOOM_HEROS_TABLETTE : undefined;
   // Vrai quand des bandes entourent encore le canevas (fenêtre plus large
   // qu'un écran ultra-large, ou plus haute que 16:9).
   const [boardBands, setBoardBands] = useState(false);
@@ -357,12 +378,18 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
       const availH =
         el?.clientHeight || (typeof window !== "undefined" ? window.innerHeight : DESIGN_H);
       const telephone = coarse && availH < SEUIL_TELEPHONE_H;
-      const gabarit = gabaritPlateau(availW, availH, telephone ? DESIGN_H_PHONE : DESIGN_H);
+      const surTablette = coarse && !telephone;
+      const gabarit = gabaritPlateau(
+        availW, availH, telephone ? DESIGN_H_PHONE : DESIGN_H, surTablette ? LARGEUR_MIN_TABLETTE : undefined,
+      );
       setPhone(telephone);
+      setTablette(surTablette);
       setBoardScale(gabarit.echelle);
       setBoardWidth(gabarit.largeur);
       setBoardBands(gabarit.bandes);
-      setEcranHaut(!telephone && availH - DESIGN_H * gabarit.echelle > 2);
+      // Canevas tablette plus étroit que le 16:9 : c'est aussi un écran haut,
+      // même sans bande — l'illustration 4:3 est celle qui le couvre.
+      setEcranHaut(!telephone && (availH - DESIGN_H * gabarit.echelle > 2 || gabarit.largeur < largeurMin(DESIGN_H)));
     };
     update();
     const ro =
@@ -641,7 +668,11 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
   const boardArtUrl = (boardArtHaute ? boardImageTallUrl : boardImageWideUrl) || boardImageUrl || "/images/battlefield.jpg";
   const boardArtLarge = !boardArtHaute && !!boardImageWideUrl;
   // Hauteur de dessin de la version 4:3, et son débord de chaque côté du canevas.
-  const hauteurArtHaute = Math.round((designW * 3) / 4);
+  // Sur un canevas tablette (plus étroit que le 16:9), elle prend la largeur du
+  // canevas : l'illustration 4:3 se voit alors EN ENTIER, au lieu d'être rognée
+  // sur les côtés.
+  const largeurArtHaute = Math.min(designW, boardWidth);
+  const hauteurArtHaute = Math.round((largeurArtHaute * 3) / 4);
   const debordHaut = boardArtHaute ? Math.round((hauteurArtHaute - designH) / 2) : 0;
   // Fond flouté des bords : sur téléphone, une copie réduite par l'optimiseur
   // d'images suffit largement (elle est floutée de 28 px) et évite de
@@ -721,7 +752,9 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
   // Téléphone : la main laisse libre la colonne de DROITE (héros, plaque des
   // zones). À gauche, le bas de l'écran est vide : une main pleine peut s'y
   // étendre jusqu'à la marge (cf. margeGaucheMain plus bas).
-  const HAND_USABLE_W = phone ? boardWidth - COTE_TELEPHONE - MARGE_GAUCHE_MAIN_TELEPHONE : boardWidth - 48;
+  const HAND_USABLE_W = phone
+    ? boardWidth - COTE_TELEPHONE - MARGE_GAUCHE_MAIN_TELEPHONE
+    : etroit ? boardWidth - MAIN_GAUCHE_TABLETTE - MAIN_DROITE_TABLETTE : boardWidth - 48;
   // Téléphone : une rangée trop garnie pour tenir entre les deux colonnes
   // latérales rétrécit d'un bloc (jusqu'à 6 unités, taille pleine).
   const zoomRangee = (unites: number, objets: number) =>
@@ -729,12 +762,14 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
     // porteur et ne tient plus de place dans la rangée. Libres, ils s'empilent
     // dans UNE colonne en bout de rangée (deux au plus) : qu'il y en ait un ou
     // deux, la rangée ne s'élargit que d'une largeur d'objet.
-    phone ? Math.min(1, (boardWidth - 2 * COTE_TELEPHONE) / (unites * 177 + (objets > 0 ? 110 : 0) + 16)) : 1;
+    phone || etroit
+      ? Math.min(1, (boardWidth - 2 * (phone ? COTE_TELEPHONE : COTE_TABLETTE)) / (unites * 177 + (objets > 0 ? 110 : 0) + 16))
+      : 1;
   const handCount = myPlayer?.hand.length ?? 0;
   const handGap =
     handCount > 1
       ? Math.max(
-          phone ? -100 : -56,
+          phone || etroit ? -100 : -56,
           Math.min(4, Math.floor((HAND_USABLE_W - HAND_CARD_FOOTPRINT * handCount) / (handCount - 1)))
         )
       : 4;
@@ -1554,7 +1589,9 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
         backgroundColor: "#0d0d1a",
         // Pad the board against the device safe-area so fixed UI (settings,
         // end-turn) doesn't slide under a notch / dynamic island in landscape.
-        paddingTop: "env(safe-area-inset-top)",
+        // `--am-flou-haut` : application installée sur iPad, bande que iOS
+        // floute sous la barre d'état (cf. globals.css) — nulle ailleurs.
+        paddingTop: "calc(env(safe-area-inset-top) + var(--am-flou-haut, 0px))",
         paddingBottom: "env(safe-area-inset-bottom)",
         paddingLeft: "env(safe-area-inset-left)",
         paddingRight: "env(safe-area-inset-right)",
@@ -1684,7 +1721,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             top: -debordHaut,
             bottom: -debordHaut,
             left: "50%",
-            width: boardArtLarge ? boardWidth : designW,
+            width: boardArtLarge ? boardWidth : boardArtHaute ? largeurArtHaute : designW,
             transform: "translateX(-50%)",
             zIndex: -1,
             // Version 4:3 : ses bords haut et bas se fondent dans le fond flouté,
@@ -1802,7 +1839,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
                 // 192 / 208 px de cadre + 12 px d'air) plutôt qu'un 14 % de
                 // la largeur d'écran : à 14 %, la pile mordait sur le portrait
                 // dès qu'on l'agrandissait ou que l'écran rétrécissait.
-                ? "top-[1%] left-[calc(1%_+_204px)] lg:left-[calc(1%_+_220px)]"
+                ? etroit ? "top-[1%] left-[calc(1%_+_190px)]" : "top-[1%] left-[calc(1%_+_204px)] lg:left-[calc(1%_+_220px)]"
                 : "top-[1%] right-[2%]"
             }`}
           >
@@ -1857,7 +1894,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             figurine or the legacy portrait. Skipped when a 3D skin is
             set (handled in the Hero3DViewer wrapper instead). */}
         {!oppEn3D && (
-        <div data-colonne-heros-adverse className={`absolute left-[1%] z-20 flex flex-col items-center gap-1 pointer-events-none [&>*]:pointer-events-auto ${phone ? "top-[1%]" : "top-[10%] lg:top-[3%]"}`} style={phone ? { zoom: ZOOM_HEROS_TELEPHONE } : undefined}>
+        <div data-colonne-heros-adverse className={`absolute left-[1%] z-20 flex flex-col items-center gap-1 pointer-events-none [&>*]:pointer-events-auto ${phone ? "top-[1%]" : "top-[10%] lg:top-[3%]"}`} style={zoomHeros ? { zoom: zoomHeros } : undefined}>
           {/* The visible HeroPowerButton has been removed to mirror the
               3D-hero UX: left-click on the portrait selects the hero
               (or activates power on own hero), right-click opens the
@@ -1897,7 +1934,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             creature row) so it doesn't crush the hand-count / mana UI. At lg+
             it snaps back to the top-left corner. */}
         {oppEn3D && (
-          <div data-colonne-heros-adverse className={`absolute left-[1%] z-20 flex flex-col items-center gap-1 pointer-events-none [&>*]:pointer-events-auto ${phone ? "top-[1%]" : "top-[10%] lg:top-[3%]"}`} style={phone ? { zoom: ZOOM_HEROS_TELEPHONE } : undefined}>
+          <div data-colonne-heros-adverse className={`absolute left-[1%] z-20 flex flex-col items-center gap-1 pointer-events-none [&>*]:pointer-events-auto ${phone ? "top-[1%]" : "top-[10%] lg:top-[3%]"}`} style={zoomHeros ? { zoom: zoomHeros } : undefined}>
             <HeroOrbit {...opponentOrbit}>
             <Hero3DViewer
               hero={opponent.hero}
@@ -2011,7 +2048,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
 
         {/* ============= OPPONENT BOARD (creatures) ============= */}
         <div
-          className={`absolute left-0 right-0 flex justify-center items-center overflow-visible ${phone ? "top-[1%] h-[31.5%]" : "top-[14%] h-[24%] px-8"}`}
+          className={`absolute left-0 right-0 flex justify-center items-center overflow-visible ${phone ? "top-[1%] h-[31.5%]" : etroit ? "top-[22.5%] h-[24%] px-8" : "top-[14%] h-[24%] px-8"}`}
         >
           {/* Enveloppe de la rangée : c'est elle qui rétrécit (zoom) quand la
               rangée est trop garnie pour un téléphone. */}
@@ -2077,7 +2114,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
           onDrop={handleDropOnBoard}
           onDragOver={handleDragOver}
           onDragLeave={handleDragLeave}
-          className={`absolute left-0 right-0 flex items-center justify-center transition-all overflow-visible ${phone ? "top-[33.5%] h-[31.5%]" : "top-[46%] h-[24%] px-8"}`}
+          className={`absolute left-0 right-0 flex items-center justify-center transition-all overflow-visible ${phone ? "top-[33.5%] h-[31.5%]" : etroit ? "top-[48%] h-[24%] px-8" : "top-[46%] h-[24%] px-8"}`}
         >
           <div ref={myBoardRef} className="flex justify-center gap-2 min-h-[88px] items-center" style={{ zoom: zoomRangee(myPlayer.board.length, objetsLibres(mesObjets).length) }}>
           {myPlayer.board.length === 0 && pendingPreview ? (
@@ -2259,7 +2296,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             legacy portrait. Skipped entirely when a 3D skin is set
             (handled in the Hero3DViewer wrapper instead). */}
         {!moiEn3D && (
-        <div className={`absolute right-[1%] z-40 flex flex-col items-center gap-1 ${phone ? "bottom-[12%]" : "bottom-[28%] lg:bottom-[1%]"}`} style={phone ? { zoom: ZOOM_HEROS_TELEPHONE } : undefined}>
+        <div className={`absolute right-[1%] z-40 flex flex-col items-center gap-1 ${phone ? "bottom-[12%]" : "bottom-[28%] lg:bottom-[1%]"}`} style={zoomHeros ? { zoom: zoomHeros } : undefined}>
           {allAttackButton}
           {/* On desktop the portrait click/double-click drives the power
               (mirrors the 3D-hero UX). On touch, double-tap is unreliable and
@@ -2299,7 +2336,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             Under lg (< 1024px) the figurine floats above the hand of cards so
             it never collides with them; at lg+ it anchors to the corner. */}
         {moiEn3D && (
-          <div className={`absolute right-[1%] z-40 flex flex-col items-center gap-1 ${phone ? "bottom-[12%]" : "bottom-[28%] lg:bottom-[1%]"}`} style={phone ? { zoom: ZOOM_HEROS_TELEPHONE } : undefined}>
+          <div className={`absolute right-[1%] z-40 flex flex-col items-center gap-1 ${phone ? "bottom-[12%]" : "bottom-[28%] lg:bottom-[1%]"}`} style={zoomHeros ? { zoom: zoomHeros } : undefined}>
             {allAttackButton}
             <HeroOrbit {...myOrbit}>
             <Hero3DViewer
@@ -2355,7 +2392,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
           // `am-colonne-tour` : passe DERRIÈRE la carte dont on lit le
           // descriptif (cf. DetailEnJeu et globals.css).
           className={`am-colonne-tour absolute z-[42] flex flex-col items-center ${
-            phone ? "right-[1%] top-[13%] gap-2" : "right-[2%] top-[44%] -translate-y-1/2 gap-3"
+            phone ? "right-[1%] top-[13%] gap-2" : etroit ? "right-[1.5%] top-[47%] -translate-y-1/2 gap-3" : "right-[2%] top-[44%] -translate-y-1/2 gap-3"
           }`}
           style={phone ? { zoom: ZOOM_FIN_DE_TOUR_TELEPHONE } : undefined}
         >
@@ -2468,6 +2505,8 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             // Téléphone : jamais sous la colonne de droite (héros, plaque) ;
             // la marge de gauche fond quand la main s'allonge.
             ...(phone ? { paddingLeft: margeGaucheMain, paddingRight: COTE_TELEPHONE } : {}),
+            // Tablette : entre les pioches (à gauche) et le héros (à droite).
+            ...(etroit ? { paddingLeft: MAIN_GAUCHE_TABLETTE, paddingRight: MAIN_DROITE_TABLETTE } : {}),
           }}
           onClick={handHidden ? () => setHandHidden(false) : undefined}
           // Les cartes (pointer-events auto quand la main est dépliée) laissent
@@ -2820,7 +2859,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
         <div
           data-mention-ordinateur=""
           className="pointer-events-none fixed left-1/2 top-1 z-30 -translate-x-1/2 rounded-full border border-am-gold/40 bg-slate-950/75 px-3 py-0.5 text-[11px] font-semibold tracking-wide text-am-ink"
-          style={{ top: "max(0.25rem, env(safe-area-inset-top))" }}
+          style={{ top: "max(0.25rem, calc(env(safe-area-inset-top) + var(--am-flou-haut, 0px)))" }}
         >
           {t("solo_adversaire", { deck: solo.adversaire })}
         </div>

@@ -740,5 +740,25 @@ body[data-am-detail-carte] .am-colonne-tour {
       margin-top: calc(env(safe-area-inset-top) + 1.5rem);
       height: calc(100vh - env(safe-area-inset-top) - 1.5rem) !important;
     }
+    /* Pages sans en-tête dont le titre ou la barre d'onglets ouvre l'écran
+       (collection, decks, constructeur de deck, plateaux, dos de cartes) :
+       leur premier bloc descend sous la zone floutée. Padding et non marge :
+       le fond de la page continue de remplir l'écran, et un cadre de 100vh
+       (constructeur de deck) garde sa hauteur, son contenu rétrécit. */
+    .am-page-haut {
+      padding-top: calc(env(safe-area-inset-top) + 2rem) !important;
+    }
+    /* Plateau de jeu sur iPad (la barre d'état n'existe pas sur un iPhone en
+       paysage) : il commence sous la bande floutée, sinon le nom de
+       l'adversaire et le haut des portraits y disparaissaient. */
+    @media (min-height: 500px) {
+      :root { --am-flou-haut: 1.5rem; }
+    }
+    /* Bandeau des pages de la vitrine (alliance, actualité, pages légales).
+       « .vt » devant : vitrine.css est chargée après cette feuille. */
+    .vt .vt-entete {
+      height: calc(68px + env(safe-area-inset-top) + 1rem);
+      padding-top: calc(env(safe-area-inset-top) + 1rem);
+    }
   }
 }

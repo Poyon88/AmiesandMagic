@@ -276,7 +276,7 @@ export default function CollectionView({ cards, sets, formats, collectedCardIds,
     search || manaCostFilter !== null || typeFilter !== null || keywordFilter !== null || allianceFilter !== null || rarityFilter !== null || expertOnly || raceFilter !== null || factionFilter !== null || alignmentFilter !== null || filterSet !== "" || filterYear !== "" || formatFilter !== "";
 
   return (
-    <div className="relative min-h-screen bg-am-bg-0 px-5 py-8 sm:px-8 sm:py-10">
+    <div className="am-page-haut relative min-h-screen bg-am-bg-0 px-5 py-8 sm:px-8 sm:py-10">
       <AmAtmosphere />
 
       <div className="mx-auto">

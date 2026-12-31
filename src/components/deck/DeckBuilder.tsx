@@ -882,7 +882,7 @@ export default function DeckBuilder({
   }
 
   return (
-    <div className="am-mesh am-grain relative bg-am-bg-0 text-am-ink flex flex-col md:h-screen md:overflow-hidden">
+    <div className="am-page-haut am-mesh am-grain relative bg-am-bg-0 text-am-ink flex flex-col md:h-screen md:overflow-hidden">
       {/* Barre d'onglets — La Forge */}
       <div className="relative z-10 flex items-center justify-between gap-3 px-4 py-3 border-b border-am-gold/30 flex-shrink-0 bg-am-bg-1/70 backdrop-blur-sm">
         <div className="flex items-center gap-2.5">
