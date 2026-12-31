@@ -4,7 +4,7 @@ import { RETRAITE_TEINTE, RETRAITE_GLYPHE } from "@/lib/game/repli-theme";
 import { useState, useRef, memo, useMemo } from "react";
 import { useCoupDiffere } from "./useCoupDiffere";
 import { titleFontScale } from "@/lib/game/card-title";
-import { motion } from "framer-motion";
+import { motion, useIsPresent } from "framer-motion";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import type { CardInstance, GameAction, Keyword } from "@/lib/game/types";
@@ -334,7 +334,15 @@ function BoardCreature({
   // Hit reaction: a brief white flash only — no recoil/knockback or squash.
   // The damage number and Canvas burst still convey direction; the card itself
   // stays put when struck. Bigger hits flash a touch brighter.
-  const isHit = frappe && damageAmount != null && damageAmount > 0;
+  // Une unité qui SORT (animation de mort en cours) ne réagit plus à rien. Son
+  // coup différé peut arriver après son départ (la minuterie de `useCoupDiffere`
+  // court toujours) : `animate` basculait alors sur le clignotement EN PLEINE
+  // sortie, celle-ci ne se terminait jamais, et la dépouille restait affichée à
+  // pleine opacité, impossible à cibler puisqu'elle n'est plus dans l'état. Pire,
+  // AnimatePresence attend TOUTES les sorties pour retirer quoi que ce soit : les
+  // morts suivantes de la rangée gardaient leur place, invisibles.
+  const enJeu = useIsPresent();
+  const isHit = enJeu && frappe && damageAmount != null && damageAmount > 0;
   const bigHit = isHit && isBigHit(damageAmount as number);
   const hitAnimate = {
     x: 0,
@@ -356,7 +364,7 @@ function BoardCreature({
   // L'énergie est portée par un halo qui enfle DERRIÈRE la carte (voir plus bas) :
   // la carte ne change plus de taille (pas de "dégonflage" en retour à scale 1).
   // Empower (capability gained) is a touch stronger and shimmers.
-  const isBoost = !isHit && boostKind != null;
+  const isBoost = enJeu && !isHit && boostKind != null;
   const isEmpower = boostKind === "empower";
   const boostDur = lent(isEmpower ? 0.75 : 0.6);
   const boostAnimate = {
