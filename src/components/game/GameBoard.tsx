@@ -1659,7 +1659,15 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
           ["--touch-k" as string]: touchK,
           position: "absolute",
           left: "50%",
-          top: "50%",
+          // Centré dans la zone UTILE et non dans le cadre entier : `50%` se
+          // mesure marges comprises, or celle du haut (barre d'état + bande
+          // floutée de l'iPad) dépasse celle du bas. Sans ce décalage, le haut
+          // du plateau remontait dans la bande floutée et une bande vide
+          // restait en bas. Hors téléphone : sous `zoom`, ces longueurs
+          // seraient réduites avec le canevas.
+          top: phone
+            ? "50%"
+            : "calc(50% + (env(safe-area-inset-top) + var(--am-flou-haut, 0px) - env(safe-area-inset-bottom)) / 2)",
           width: boardWidth,
           height: designH,
           // TÉLÉPHONE : réduction par `zoom` (avant dessin) et non par
@@ -2461,8 +2469,11 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             (le bouton y avait été retiré à la demande de l'auteur).
             Pas sur TÉLÉPHONE non plus (retour d'auteur 2026-12-13) : la main y
             tient sous les rangées sans rien recouvrir, le repli n'y montrait
-            rien de plus. Il reste pour la tablette. */}
-        {coarse && !phone && myPlayer.hand.length > 0 && (
+            rien de plus. Même raison sur le canevas ÉTROIT d'une tablette en
+            paysage (retour d'auteur 2026-12-31) : la main y a sa propre bande,
+            et le bouton tombait sur les points de mana. Il reste pour une
+            tablette dont le canevas garde la disposition du bureau. */}
+        {coarse && !phone && !etroit && myPlayer.hand.length > 0 && (
           <button
             onClick={(e) => { e.stopPropagation(); setHandHidden((v) => !v); }}
             aria-label={t("hand_show")}
