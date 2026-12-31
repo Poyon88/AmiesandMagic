@@ -774,6 +774,14 @@ export type ComposedEffectContent =
   | "rappel"
   // Invoque une créature aléatoire de la collection au coût EXACT X. Comme les
   // Sélections, elle se paramètre par `pool` (race / alliance / faction / mot-clé).
+  //
+  // DEPUIS LA MAIN ET/OU LE DECK (cf. `invocationDeZone`) : dès qu'elle porte
+  // une cible hors plateau, elle met en jeu de VRAIES cartes du contrôleur —
+  // `target.count` unités de sa main, de son deck ou des deux (vivier commun,
+  // `zonesCumulees`), au choix ou au hasard, filtrées par la cible elle-même
+  // (appartenance, mot-clé porté, coût max). X, le filtre de pool et les
+  // occurrences n'y jouent aucun rôle. Simple mise en jeu : les effets
+  // « à l'arrivée en jeu » de l'unité ne partent pas, comme pour l'Appel.
   | "invocation"
   // APPEL SUPRÊME composé : cherche dans le DECK du contrôleur la carte au coût
   // le plus élevé qui satisfait le filtre de pool (race / alliance / faction /
@@ -923,8 +931,16 @@ export interface TargetSpec {
   /** Zone où chercher les cibles. */
   location: "board" | "hand" | "deck" | "graveyard";
   /** Zones visées EN PLUS de `location`, lues seulement quand `count` vaut
-   *  "all" (cf. zonesDeCible). Absent ⇒ `location` seule. */
+   *  "all" (cf. zonesDeCible) — ou quand `zonesCumulees` le demande. Absent ⇒
+   *  `location` seule. */
   extraLocations?: ("board" | "hand" | "deck" | "graveyard")[];
+  /** VIVIER COMMUN : les zones de `extraLocations` comptent aussi pour un
+   *  NOMBRE de cibles (au choix ou au hasard), et plus seulement pour
+   *  « toutes ». Posé par l'Invocation depuis la main ET le deck, dont chaque
+   *  unité se prend indifféremment dans l'une ou l'autre. Un drapeau explicite
+   *  plutôt que la seule présence de `extraLocations` : celle-ci peut survivre
+   *  en base à un passage de « toutes » à un nombre. */
+  zonesCumulees?: boolean;
   /** Désignation :
    *  - "choice"    : cibles choisies par le joueur (un slot de ciblage par cible) ;
    *  - "random"    : `count` cibles tirées au sort, chacune subit l'effet plein ;

@@ -214,10 +214,24 @@ export function kwInstanceScope(inst: Pick<KeywordInstance, "id" | "targetScope"
 /** Zones réellement visées par une cible composée, sans doublon, dans l'ordre
  *  plateau → main → deck → cimetière. Les zones en plus ne valent que pour
  *  « toutes » : un tirage ou un choix porte sur une seule zone. */
-export function zonesDeCible(t: Pick<TargetSpec, "location" | "extraLocations" | "count">): TargetSpec["location"][] {
-  if (t.count !== "all" || !t.extraLocations?.length) return [t.location];
+export function zonesDeCible(t: Pick<TargetSpec, "location" | "extraLocations" | "count" | "zonesCumulees">): TargetSpec["location"][] {
+  if ((t.count !== "all" && !t.zonesCumulees) || !t.extraLocations?.length) return [t.location];
   const zones = new Set([t.location, ...t.extraLocations]);
   return (["board", "hand", "deck", "graveyard"] as const).filter((z) => zones.has(z));
+}
+
+/** INVOCATION DEPUIS UNE ZONE : la cible d'une Invocation qui met en jeu des
+ *  cartes de la main et/ou du deck de son contrôleur, ou undefined pour une
+ *  Invocation ordinaire (tirage dans la collection, cartes désignées).
+ *
+ *  Source unique du moteur, du texte de carte, du barème et de la forge : la
+ *  forme se reconnaît à sa cible hors plateau, et à rien d'autre. Le camp est
+ *  toujours celui du contrôleur — on ne met pas en jeu la main adverse. */
+export function invocationDeZone(c: { content: string; target?: TargetSpec } | null | undefined): TargetSpec | undefined {
+  const t = c?.target;
+  if (c?.content !== "invocation" || !t) return undefined;
+  if (t.location !== "hand" && t.location !== "deck") return undefined;
+  return t.side === "ally" && t.entity === "unit" ? t : { ...t, side: "ally", entity: "unit" };
 }
 
 /** Portée « toutes » d'un effet COMPOSÉ : désignation de TOUTES les unités d'un

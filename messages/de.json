@@ -1087,6 +1087,7 @@
         "forge_any": "mischt einen neutralen Gegenstand oder einen Gegenstand deiner Ausrichtung{filter} zufällig in dein Deck",
         "forge_any_min": "mischt einen neutralen Gegenstand oder einen Gegenstand deiner Ausrichtung{filter} mit Kosten von mindestens {min} zufällig in dein Deck",
         "invocation_any": "beschwört eine zufällige Einheit{filter}",
+        "invocation_zone": "bringt {who} {zone} ins Spiel{cost}",
         "invocation_item_any": "legt einen zufälligen Gegenstand{filter}",
         "exhumation_any": "erweckt {who} aus deinem Friedhof",
         "exhumation_item_any": "bringt {who} aus deinem Friedhof zurück ins Spiel",
@@ -1101,7 +1102,9 @@
         "appel_any": "bringt die erste Einheit deines Decks ins Spiel",
         "appel_item_any": "bringt den ersten Gegenstand deines Decks ins Spiel",
         "dechainement_any": "spielt {x} zufällige Aktionen",
-        "dechainement_one_any": "spielt eine zufällige Aktion"
+        "dechainement_one_any": "spielt eine zufällige Aktion",
+        "invocation_first_one": "die erste Einheit",
+        "invocation_first_many": "die ersten {n} Einheiten"
       },
       "siphon": {
         "heal": "und heilt Euren Helden um {x} LP",
@@ -1222,6 +1225,11 @@
         "item_all": "alle Gegenstände",
         "item_one": "einen Gegenstand",
         "item_n": "{n} Gegenstände"
+      },
+      "invocation": {
+        "zone_hand": "aus deiner Hand",
+        "zone_deck": "aus deinem Deck",
+        "zone_both": "aus deiner Hand oder deinem Deck"
       },
       "pool": {
         "race": " der Rasse {v}",
@@ -2271,6 +2279,7 @@
       "race_or": " oder ",
       "invocations_of_race": " (unter {v})",
       "invocations_of_alliance": " (aus dem Bündnis {v})",
+      "invocations_of_faction": " (aus der Fraktion {v})",
       "lycanthrope": "ein X/X-Token",
       "ability": "eine Fähigkeit",
       "scope": "auf eine verbündete Einheit (oder auf alle)",
@@ -2289,8 +2298,7 @@
       "forge_cout_libre": "",
       "forge_cout_max": " mit Kosten von höchstens X",
       "forge_cout_range": " mit Kosten von {n} bis X",
-      "forge_cout_min": " mit Kosten von mindestens {n}",
-      "invocations_of_faction": " (aus der Fraktion {v})"
+      "forge_cout_min": " mit Kosten von mindestens {n}"
     },
     "sets": {
       "1": "Basis-Set"
@@ -2379,12 +2387,12 @@
         "malediction_any": "Verflucht {cibles}: Sie werden am Ende des nächsten gegnerischen Zuges verbannt.",
         "tactique": "Gibt {cibles} X zufällige Fähigkeiten, die aus denen von Einheiten mit denselben Kosten gezogen werden (eine Ziehung pro Einheit).",
         "vampirisme": "Stiehlt {cibles} bis zu X LP und fügt sie den LP dieser Einheit hinzu.",
+        "entrave": "Fesselt {cibles} für X Runde(n).",
         "devoration": "Zerstört {cibles} mit Kosten ≤ X; diese Einheit erhält dauerhaft deren ANG und LP.",
         "devoration_any": "Zerstört {cibles}; diese Einheit erhält dauerhaft deren ANG und LP.",
         "sacrifice": "Zerstöre alle anderen verbündeten Einheiten, um dauerhaft ihre LP und ihren ANG zu erhalten.",
         "execution": "Zerstört {cibles} mit Kosten ≤ X, einschließlich Gegenständen.",
         "execution_any": "Zerstört {cibles}, einschließlich Gegenstände.",
-        "entrave": "Fesselt {cibles} für X Runde(n).",
         "silence": "Entfernt alle Schlüsselwörter von {cibles}, einschließlich Gegenstände, und setzt deren Werte auf den Ausgangswert zurück.",
         "guerison": "Stellt allen anderen verbündeten Einheiten und deinem Helden X LP wieder her.",
         "purete": "Solange euer Friedhof leer ist, erhalten alle anderen verbündeten Einheiten +X ATK und +Y LP.",
@@ -3330,9 +3338,15 @@
     "effect_kind_curated": "MECHANIK",
     "group_composed": "Konfigurierbare Effekte",
     "group_curated": "Besondere Mechaniken",
-    "content_invocation": "Beschwörung (zufällige Einheit)",
+    "content_invocation": "Beschwörung (Sammlung, Hand oder Deck)",
     "pool_hint_invocation": "Kumulative Filter. Ohne sie folgt der Pool der Ausrichtung der Karte; die beschworenen Kosten betragen EXAKT X.",
     "label_designated_card": "FESTGELEGTE KARTE",
+    "label_invocation_source": "QUELLE",
+    "invocation_source_collection": "Sammlung (zufällig oder bestimmte Karten)",
+    "invocation_source_hand": "Hand des Spielers",
+    "invocation_source_deck": "Deck des Spielers",
+    "invocation_source_hand_deck": "Hand und Deck (gemeinsamer Pool)",
+    "invocation_zone_hint": "Bringt echte Karten des Spielers ins Spiel, ohne ihre Effekte beim Ins-Spiel-Kommen. Die Zahl ist ein Maximum: Der Effekt endet, sobald das Spielfeld voll ist oder keine Einheit mehr den Filtern entspricht. „Automatisch“ wählt die ersten infrage kommenden Einheiten: zuerst die aus der Hand in ihrer Reihenfolge, dann die aus dem Deck von oben beginnend. „Alle“ bringt sie alle ins Spiel, in derselben Reihenfolge.",
     "designated_card_hint": "Bestimmt eine oder mehrere Einheiten: Sie werden unverändert in dieser Reihenfolge beschworen (dieselbe Karte kann mehrfach bestimmt werden). Ohne Bestimmung wird zufällig nach den Filtern mit Kosten X gezogen.",
     "tuteur_card_hint": "Bestimmt eine oder mehrere Karten, Einheiten oder Aktionen: Sie kommen in dieser Reihenfolge auf Eure Hand. Dieselbe Karte kann mehrfach bestimmt werden (entsprechend viele Exemplare). Ohne Bestimmung bewirkt der Effekt nichts.",
     "content_selection": "Auswahl (1 von 3)",

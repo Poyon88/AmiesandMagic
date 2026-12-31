@@ -993,6 +993,19 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Invocations multiples invoque une unité par coût listé, au coût exact ; un coût sans candidat est sauté sans empêcher les suivants, et un même coût listé deux fois invoque deux unités.
 - Invocations multiples peut être restreinte à une race, à une alliance ou à une faction ; plusieurs restrictions se cumulent, et chacune remplace l'alignement, comme pour une Invocation.
 
+**Mise en jeu depuis la main ou le deck**
+- Un effet peut mettre en jeu des unités de votre main, de votre deck, ou des deux : la carte l'indique (« de votre main », « de votre deck », « de votre main ou de votre deck »).
+- C'est la carte elle-même qui arrive sur votre terrain, pas une copie : elle quitte votre main ou votre deck.
+- Quand la carte dit « au hasard », les unités sont tirées au hasard parmi celles qui conviennent ; sinon, c'est vous qui les désignez dans une fenêtre qui ne montre que les unités éligibles.
+- « De votre main ou de votre deck » : les deux zones forment un seul ensemble, chaque unité y est prise indifféremment.
+- « La première unité », « les N premières unités » : ni tirage ni choix, ce sont les premières unités éligibles qui arrivent — celles de votre main dans l'ordre, puis celles de votre deck en partant du dessus.
+- « Toutes les unités » : toutes celles qui conviennent arrivent, dans ce même ordre, jusqu'à ce que votre terrain soit plein.
+- Le nombre annoncé est un maximum : l'effet met en jeu ce qu'il peut et s'arrête quand votre terrain est plein ou quand plus aucune unité ne convient.
+- Seules les unités qui respectent ce que la carte précise (race, faction, capacité portée, coût maximum) peuvent être mises en jeu ; une action ou un objet ne l'est jamais.
+- L'unité mise en jeu ne déclenche pas ses propres effets d'entrée en jeu, car elle n'est pas jouée.
+- Elle arrive avec le mal d'invocation, sauf si elle possède Traque.
+- L'effet ne touche jamais la main ni le deck de l'adversaire.
+
 **Invocation d'une carte désignée**
 - Quand un effet invoque une carte nommée sur la carte, celle-ci arrive telle quelle, quel que soit son coût.
 - Si plusieurs cartes sont désignées, elles sont invoquées dans l'ordre écrit, une même carte pouvant arriver en plusieurs exemplaires ; une carte qui n'a plus de place (7 unités, 2 objets) n'arrive pas, les suivantes sont tout de même tentées.

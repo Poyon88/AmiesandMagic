@@ -1087,6 +1087,7 @@
         "forge_any": "mescola nel tuo mazzo un oggetto neutrale o del tuo allineamento{filter}, a caso",
         "forge_any_min": "mescola nel tuo mazzo un oggetto neutrale o del tuo allineamento{filter} di costo minimo {min}, a caso",
         "invocation_any": "evoca un'unità casuale{filter}",
+        "invocation_zone": "mette in gioco {who} {zone}{cost}",
         "invocation_item_any": "mette in gioco un oggetto casuale{filter}",
         "exhumation_any": "resuscita {who} dal tuo cimitero",
         "exhumation_item_any": "rimette in gioco {who} dal tuo cimitero",
@@ -1101,7 +1102,9 @@
         "appel_any": "mette in gioco la prima unità del tuo mazzo",
         "appel_item_any": "mette in gioco il primo oggetto del tuo mazzo",
         "dechainement_any": "gioca {x} azioni casuali",
-        "dechainement_one_any": "gioca un'azione casuale"
+        "dechainement_one_any": "gioca un'azione casuale",
+        "invocation_first_one": "la prima unità",
+        "invocation_first_many": "le prime {n} unità"
       },
       "siphon": {
         "heal": "e cura il tuo eroe di {x} PV",
@@ -1222,6 +1225,11 @@
         "item_all": "tutti gli oggetti",
         "item_one": "un oggetto",
         "item_n": "{n} oggetti"
+      },
+      "invocation": {
+        "zone_hand": "dalla tua mano",
+        "zone_deck": "dal tuo mazzo",
+        "zone_both": "dalla tua mano o dal tuo mazzo"
       },
       "pool": {
         "race": " di razza {v}",
@@ -2271,6 +2279,7 @@
       "race_or": " o ",
       "invocations_of_race": " (tra {v})",
       "invocations_of_alliance": " (tra l'alleanza {v})",
+      "invocations_of_faction": " (tra la fazione {v})",
       "lycanthrope": "un token X/X",
       "ability": "una capacità",
       "scope": "a un'unità alleata (o a tutte)",
@@ -2289,8 +2298,7 @@
       "forge_cout_libre": "",
       "forge_cout_max": " di costo massimo X",
       "forge_cout_range": " di costo da {n} a X",
-      "forge_cout_min": " di costo minimo {n}",
-      "invocations_of_faction": " (tra la fazione {v})"
+      "forge_cout_min": " di costo minimo {n}"
     },
     "sets": {
       "1": "Set Base"
@@ -2379,12 +2387,12 @@
         "malediction_any": "Maledice {cibles}: vengono esiliate alla fine del prossimo turno avversario.",
         "tactique": "Dà a {cibles} X abilità scelte a caso tra quelle delle unità con lo stesso costo (una estrazione per unità).",
         "vampirisme": "Ruba fino a X PV a {cibles} e li aggiunge ai PV di questa unità.",
+        "entrave": "Paralizza {cibles} per X turno/i.",
         "devoration": "Distrugge {cibles} di costo ≤ X; questa unità ottiene definitivamente il loro ATT e i loro PV.",
         "devoration_any": "Distrugge {cibles}; questa unità ottiene definitivamente il loro ATT e i loro PV.",
         "sacrifice": "Distruggi tutte le altre unità alleate per ottenere in modo permanente i loro PV e il loro ATT.",
         "execution": "Distrugge {cibles} di costo ≤ X, oggetti inclusi.",
         "execution_any": "Distrugge {cibles}, oggetti inclusi.",
-        "entrave": "Paralizza {cibles} per X turno/i.",
         "silence": "Rimuove tutte le parole chiave di {cibles}, oggetti inclusi, e riporta le loro statistiche al valore originale.",
         "guerison": "Ripristina X PV a tutte le altre unità alleate e al tuo eroe.",
         "purete": "Finché il tuo cimitero è vuoto, tutte le altre unità alleate guadagnano +X ATK e +Y PV.",
@@ -3330,9 +3338,15 @@
     "effect_kind_curated": "MECCANICA",
     "group_composed": "Effetti configurabili",
     "group_curated": "Meccaniche speciali",
-    "content_invocation": "Invocazione (unità casuale)",
+    "content_invocation": "Evocazione (collezione, mano o mazzo)",
     "pool_hint_invocation": "Filtri cumulativi. Senza di essi, il pool segue l'allineamento della carta; il costo evocato è ESATTAMENTE X.",
     "label_designated_card": "CARTA DESIGNATA",
+    "label_invocation_source": "FONTE",
+    "invocation_source_collection": "Collezione (casuale, o carte designate)",
+    "invocation_source_hand": "Mano del giocatore",
+    "invocation_source_deck": "Mazzo del giocatore",
+    "invocation_source_hand_deck": "Mano e mazzo (riserva comune)",
+    "invocation_zone_hint": "Mette in gioco vere carte del giocatore, senza i loro effetti di ingresso in gioco. Il numero è un massimo: l'effetto si interrompe quando il campo è pieno o quando nessuna unità corrisponde più ai filtri. «Automatico» prende le prime unità idonee: quelle della mano in ordine, poi quelle del mazzo a partire dalla cima. «Tutte» le mette tutte in gioco, nello stesso ordine.",
     "designated_card_hint": "Designa una o più unità: vengono evocate così come sono, in quest’ordine (la stessa carta può essere designata più volte). Senza designazione, estrazione casuale a costo X secondo i filtri.",
     "tuteur_card_hint": "Designa una o più carte, unità o azioni: entrano nella tua mano in quest’ordine. La stessa carta può essere designata più volte (tanti esemplari). Senza designazione, l’effetto non fa nulla.",
     "content_selection": "Selezione (1 su 3)",

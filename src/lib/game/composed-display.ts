@@ -16,7 +16,7 @@ import { getRaceCountForm } from "@/lib/card-engine/race-forms";
 import { triggerBadge, type TriggerBadge } from "./keyword-display";
 import { singulierHelp, singulierLabel } from "./desc-markers";
 import { SINGULIER_COLOR } from "./singulier";
-import { zonesDeCible } from "./target-scope";
+import { invocationDeZone, zonesDeCible } from "./target-scope";
 import type { SafeT } from "@/i18n/config";
 
 // ─── fragments FR (source unique : repli runtime + graine vocab.composed) ────
@@ -289,6 +289,14 @@ export const COMPOSED_FR: Record<string, string> = {
   "content.forge_any": "mélange dans votre deck un objet neutre ou de votre alignement{filter}, au hasard",
   "content.forge_any_min": "mélange dans votre deck un objet neutre ou de votre alignement{filter} de coût {min} au moins, au hasard",
   "content.invocation_any": "invoque une unité aléatoire{filter}",
+  // Invocation depuis la main et/ou le deck : {who} porte nombre, filtres et
+  // « au hasard » ; sans ce dernier, c'est le joueur qui désigne.
+  "content.invocation_zone": "met en jeu {who} {zone}{cost}",
+  "content.invocation_first_one": "la première unité",
+  "content.invocation_first_many": "les {n} premières unités",
+  "invocation.zone_hand": "de votre main",
+  "invocation.zone_deck": "de votre deck",
+  "invocation.zone_both": "de votre main ou de votre deck",
   "content.invocation_item_any": "pose un objet aléatoire{filter}",
   "content.exhumation_any": "ressuscite {who} de votre cimetière",
   "content.exhumation_item_any": "remet en jeu {who} de votre cimetière",
@@ -954,6 +962,25 @@ function describeContentBody(eff: ComposedEffect, tokens: TokenTemplate[] | unde
     }
     case "invocation":
       {
+        // Depuis la main / le deck : la cible dit tout (nombre, filtres, zone).
+        const zone = invocationDeZone(eff);
+        if (zone) {
+          const n = zone.count;
+          // AUTOMATIQUE : ni tirage ni choix, ce sont les PREMIÈRES éligibles —
+          // la phrase le dit (« les 2 premières unités »), comme l'Appel.
+          const premieres = zone.designation === "automatic" && typeof n === "number";
+          const who = premieres
+            ? frag(t, n > 1 ? "content.invocation_first_many" : "content.invocation_first_one", { n }) + appartenance(zone, t)
+            : (nomCompteDeRace(zone, t)
+              ?? (typeof n === "number" && n > 1 ? frag(t, "content.rappel_upto_creature", { n })
+                : n === "all" ? frag(t, "content.rappel_all_creature")
+                : frag(t, "content.rappel_one_creature")) + appartenance(zone, t))
+              + (zone.designation === "random" && n !== "all" ? ` ${frag(t, "target.des_random")}` : "");
+          const zones = zonesDeCible(zone);
+          const ou = zones.includes("hand") && zones.includes("deck") ? "both" : zones.includes("deck") ? "deck" : "hand";
+          const cost = zone.maxCost != null ? frag(t, "content.rappel_cost", { max: zone.maxCost }) : "";
+          return frag(t, "content.invocation_zone", { who, zone: frag(t, `invocation.zone_${ou}`), cost });
+        }
         const ids = designatedCardIds(eff);
         const n = ids.length;
         // Objet(s) désigné(s) : posés, pas invoqués.
@@ -1293,7 +1320,8 @@ function describeComposedCapBase(cap: Capability, tokens?: TokenTemplate[], t?: 
   // Exhumation : la phrase de contenu décrit déjà le nombre + la zone (cimetière)
   // → on n'y accole pas le descripteur de cible générique (qui dirait « à N unités
   // alliées du cimetière au choix », redondant).
-  const skipTarget = eff.content === "exhumation" || eff.content === "rappel" || eff.content === "enterrement";
+  const skipTarget = eff.content === "exhumation" || eff.content === "rappel" || eff.content === "enterrement"
+    || !!invocationDeZone(eff);
   // Capacité qui se vise elle-même : tournure réfléchie, sans complément de
   // cible (« Se renvoie en main. »). Les contenus sans forme réfléchie
   // déclarée gardent l'assemblage contenu + « à elle-même ».

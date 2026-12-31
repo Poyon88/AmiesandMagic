@@ -11,7 +11,8 @@ import type { Capability, Card, CardType, ComposedEffect, TargetSpec } from "@/l
 import { positionValide } from "@/lib/game/position";
 import { getCapabilities } from "@/lib/game/capability-adapter";
 import { ABILITIES, COUT_OPTIONNEL, GRANT_COMPOSED_ID, KEYWORD_DEFAULT_X, xEquivalentCoutLibre } from "@/lib/game/abilities";
-import { zonesDeCible } from "@/lib/game/target-scope";
+import { invocationDeZone, zonesDeCible } from "@/lib/game/target-scope";
+import { MAX_MANA } from "@/lib/game/constants";
 import type { Bareme, CoutLineaire } from "./bareme";
 
 export interface Terme {
@@ -190,7 +191,9 @@ function termesComposes(b: Bareme, cap: Capability, c: ComposedEffect): Terme[] 
       faction: [...(t?.membership?.faction ?? []), pool?.faction],
       alliance: [...(t?.membership?.alliance ?? []), pool?.alliance],
       keywordId: t?.keywordId ?? pool?.keywordId,
-      maxCost: t?.maxCost,
+      // Invocation depuis une zone : le plafond de coût y tient lieu de X
+      // (plus bas) — le compter aussi comme filtre le ferait payer deux fois.
+      maxCost: invocationDeZone(c) ? undefined : t?.maxCost,
     })
     * (hasard ? b.hasard : 1)
     * (cap.singulier ? b.singulier : 1)
@@ -198,7 +201,12 @@ function termesComposes(b: Bareme, cap: Capability, c: ComposedEffect): Terme[] 
     * Math.max(1, c.occurrences ?? 1)
     * signeDefausse(c);
   const ligne = `${c.content}${m.x ? ` ${m.x}` : ""}${t?.count === "all" ? ` (toutes${t && zonesDeCible(t).length > 1 ? `, ${zonesDeCible(t).length} zones` : ""})` : ""} · ${libelleDeclencheur(cap.trigger)}`;
-  const out = termesLineaires(`comp.${c.content}`, ligne, mult, xEffectif(m.x, random, m.minX), m.y);
+  // Invocation depuis la main / le deck : pas de X — c'est le plafond de coût
+  // de la cible qui dit ce qu'elle peut mettre en jeu (sans plafond : tout le
+  // deck, donc le coût le plus élevé jouable).
+  const zone = invocationDeZone(c);
+  const xInvoque = zone ? zone.maxCost ?? MAX_MANA : undefined;
+  const out = termesLineaires(`comp.${c.content}`, ligne, mult, xInvoque ?? xEffectif(m.x, random, m.minX), m.y);
   // Don d'une capacité : le contenu a son socle, plus une part de la valeur de
   // la capacité conférée — sous le déclencheur qu'elle portera chez son hôte.
   // Effet composé conféré : sa propre valeur (déclencheur, cibles, amplitude

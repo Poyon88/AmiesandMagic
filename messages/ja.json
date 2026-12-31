@@ -1087,6 +1087,7 @@
         "forge_any": "中立または自分の陣営のアイテム{filter}を、ランダムにデッキに混ぜる",
         "forge_any_min": "中立または自分の陣営のアイテム{filter}を、コスト{min}以上でランダムにデッキに混ぜる",
         "invocation_any": "{filter}ランダムなユニットを1体召喚する",
+        "invocation_zone": "{zone}から{who}を場に出す{cost}",
         "invocation_item_any": "ランダムなアイテム{filter}を1つ場に出す",
         "exhumation_any": "墓地から{who}を蘇生する",
         "exhumation_item_any": "墓地から{who}を場に戻す",
@@ -1101,7 +1102,9 @@
         "appel_any": "デッキの最初のユニットを場に出す",
         "appel_item_any": "デッキの最初のアイテムを場に出す",
         "dechainement_any": "ランダムなアクションを{x}枚プレイする",
-        "dechainement_one_any": "ランダムなアクションを1枚プレイする"
+        "dechainement_one_any": "ランダムなアクションを1枚プレイする",
+        "invocation_first_one": "最初のユニット",
+        "invocation_first_many": "最初の{n}体のユニット"
       },
       "siphon": {
         "heal": "さらに自分のヒーローのHPを{x}回復する",
@@ -1222,6 +1225,11 @@
         "item_all": "すべてのアイテム",
         "item_one": "アイテム1つ",
         "item_n": "アイテム{n}つ"
+      },
+      "invocation": {
+        "zone_hand": "手札",
+        "zone_deck": "デッキ",
+        "zone_both": "手札またはデッキ"
       },
       "pool": {
         "race": "（種族：{v}）",
@@ -2271,6 +2279,7 @@
       "race_or": "または",
       "invocations_of_race": "({v}の中から)",
       "invocations_of_alliance": "(同盟{v}所属)",
+      "invocations_of_faction": " ({v}の陣営から)",
       "lycanthrope": "X/Xのトークン",
       "ability": "能力",
       "scope": "味方ユニット1体（または全体）に",
@@ -2289,8 +2298,7 @@
       "forge_cout_libre": "",
       "forge_cout_max": "（コストX以下）",
       "forge_cout_range": "（コスト{n}~X）",
-      "forge_cout_min": "（コスト{n}以上）",
-      "invocations_of_faction": " ({v}の陣営から)"
+      "forge_cout_min": "（コスト{n}以上）"
     },
     "sets": {
       "1": "基本セット"
@@ -2379,12 +2387,12 @@
         "malediction_any": "{cibles}を呪う：それらは次の相手のターン終了時に追放される。",
         "tactique": "{cibles}に、同じコストのユニットが持つ能力からランダムにX個を与える(ユニットごとに1回抽選)。",
         "vampirisme": "{cibles}から最大X点のHPを奪い、このユニットのHPに加える。",
+        "entrave": "{cibles}をXターンの間束縛する。",
         "devoration": "コスト≤Xの{cibles}を破壊する。このユニットはそれらのATKとHPを永続的に得る。",
         "devoration_any": "{cibles}を破壊する。このユニットはそれらのATKとHPを永続的に得る。",
         "sacrifice": "自軍の他のユニットをすべて破壊し、そのHPとATKを永続的に獲得する。",
         "execution": "コスト≤Xの{cibles}を、アイテムも含めて破壊する。",
         "execution_any": "アイテムを含む{cibles}を破壊する。",
-        "entrave": "{cibles}をXターンの間束縛する。",
         "silence": "アイテムを含む{cibles}からすべてのキーワードを取り除き、ステータスを元の値に戻す。",
         "guerison": "他のすべての味方ユニットと自分のヒーローのHPをX回復する。",
         "purete": "自分の墓地が空である限り、他のすべての味方ユニットは+X ATKと+Y HPを得る。",
@@ -3330,9 +3338,15 @@
     "effect_kind_curated": "メカニクス",
     "group_composed": "設定可能な効果",
     "group_curated": "特殊メカニクス",
-    "content_invocation": "召喚(ランダムなユニット)",
+    "content_invocation": "召喚(コレクション、手札、またはデッキ)",
     "pool_hint_invocation": "フィルターは累積します。フィルターがない場合、プールはカードの属性に従い、召喚されるコストは正確にXになります。",
     "label_designated_card": "指定カード",
+    "label_invocation_source": "ソース",
+    "invocation_source_collection": "コレクション(ランダム、または指定カード)",
+    "invocation_source_hand": "プレイヤーの手札",
+    "invocation_source_deck": "プレイヤーのデッキ",
+    "invocation_source_hand_deck": "手札とデッキ(共通のプール)",
+    "invocation_zone_hint": "プレイヤーの実際のカードを、登場時効果を発動させずに場に出します。数値は上限です。盤面が満杯になるか、条件に合うユニットがいなくなった時点で効果は終了します。「自動」は条件を満たす先頭のユニットを選びます。手札のユニットを順番に、その後デッキのユニットを上から順に選びます。「すべて」は同じ順序で該当するすべてのユニットを場に出します。",
     "designated_card_hint": "ユニットを1体以上指定してください。指定したユニットはそのままの状態で、この順番に召喚されます(同じカードを複数回指定することもできます)。指定しない場合は、フィルターに従ってコストXのユニットがランダムに選ばれます。",
     "tuteur_card_hint": "カードを1枚以上指定してください(ユニットでもアクションでも可)。指定したカードはこの順番で手札に加わります。同じカードを複数回指定することもできます(指定した回数分のコピーが手札に加わります)。指定しない場合、効果は何も起こりません。",
     "content_selection": "選択（3枚中1枚）",

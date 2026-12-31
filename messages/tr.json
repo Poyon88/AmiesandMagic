@@ -1087,6 +1087,7 @@
         "forge_any": "destenize nötr veya sizin yönelimden rastgele bir eşya{filter} karıştırır",
         "forge_any_min": "destenize maliyeti en az {min} olan, nötr veya sizin yönelimden rastgele bir eşya{filter} karıştırır",
         "invocation_any": "rastgele bir birim çağırır{filter}",
+        "invocation_zone": "{zone} {who} oyuna sokar{cost}",
         "invocation_item_any": "rastgele bir eşya{filter} yerleştirir",
         "exhumation_any": "mezarlığınızdan {who} diriltir",
         "exhumation_item_any": "{who} kartını mezarlığınızdan yeniden oyuna sokar",
@@ -1101,7 +1102,9 @@
         "appel_any": "destenizdeki ilk birimi oyuna sokar",
         "appel_item_any": "destenizdeki ilk eşyayı oyuna sokar",
         "dechainement_any": "rastgele {x} aksiyon oynar",
-        "dechainement_one_any": "rastgele bir aksiyon oynar"
+        "dechainement_one_any": "rastgele bir aksiyon oynar",
+        "invocation_first_one": "ilk birim",
+        "invocation_first_many": "ilk {n} birim"
       },
       "siphon": {
         "heal": "ve kahramanınızı {x} CP iyileştirir",
@@ -1222,6 +1225,11 @@
         "item_all": "tüm eşyalar",
         "item_one": "bir eşya",
         "item_n": "{n} eşya"
+      },
+      "invocation": {
+        "zone_hand": "elinizden",
+        "zone_deck": "destenizden",
+        "zone_both": "elinizden veya destenizden"
       },
       "pool": {
         "race": " {v} ırkından",
@@ -2271,6 +2279,7 @@
       "race_or": " veya ",
       "invocations_of_race": " ({v} arasından)",
       "invocations_of_alliance": " ({v} ittifakından)",
+      "invocations_of_faction": " ({v} hizbinden)",
       "lycanthrope": "X/X token",
       "ability": "bir yetenek",
       "scope": "bir müttefik birime (veya tümüne)",
@@ -2289,8 +2298,7 @@
       "forge_cout_libre": "",
       "forge_cout_max": " maliyeti en fazla X olan",
       "forge_cout_range": " maliyeti {n} ile X arasında olan",
-      "forge_cout_min": " maliyeti en az {n} olan",
-      "invocations_of_faction": " ({v} hizbinden)"
+      "forge_cout_min": " maliyeti en az {n} olan"
     },
     "sets": {
       "1": "Temel Set"
@@ -2379,12 +2387,12 @@
         "malediction_any": "{cibles} lanetler: rakibin bir sonraki turunun sonunda sürgün edilirler.",
         "tactique": "{cibles} birimine, aynı maliyetli birimlerin yetenekleri arasından rastgele seçilen X yetenek verir (birim başına bir çekiliş).",
         "vampirisme": "{cibles} en fazla X CP çalar ve bunları bu birimin CP'sine ekler.",
+        "entrave": "{cibles} X tur boyunca felç eder.",
         "devoration": "Maliyeti ≤ X olan {cibles} yok eder; bu birim onların SAL ve CP değerlerini kalıcı olarak kazanır.",
         "devoration_any": "{cibles} yok eder; bu birim onların SAL ve CP değerlerini kalıcı olarak kazanır.",
         "sacrifice": "CP ve SAL değerlerini kalıcı olarak kazanmak için diğer tüm müttefik birimleri yok edin.",
         "execution": "Maliyeti ≤ X olan {cibles} yok eder, eşyalar dahil.",
         "execution_any": "{cibles} yok eder, eşyalar dahil.",
-        "entrave": "{cibles} X tur boyunca felç eder.",
         "silence": "{cibles} üzerindeki tüm anahtar sözcükleri, eşyalar dahil, kaldırır ve statlarını orijinal değerlerine döndürür.",
         "guerison": "Diğer tüm müttefik birimlerin ve kahramanınızın CAN değerini X kadar yeniler.",
         "purete": "Mezarlığınız boş olduğu sürece, diğer tüm müttefik birimler +X ATK ve +Y CAN kazanır.",
@@ -3330,9 +3338,15 @@
     "effect_kind_curated": "MEKANİK",
     "group_composed": "Ayarlanabilir efektler",
     "group_curated": "Özel mekanikler",
-    "content_invocation": "Tasarlama (rastgele birim)",
+    "content_invocation": "Çağırma (koleksiyon, el veya deste)",
     "pool_hint_invocation": "Filtreler birikimlidir. Filtre yoksa havuz kartın yönelimini izler; çağırılan maliyet TAM OLARAK X'tir.",
     "label_designated_card": "BELİRLENEN KART",
+    "label_invocation_source": "KAYNAK",
+    "invocation_source_collection": "Koleksiyon (rastgele veya belirlenen kartlar)",
+    "invocation_source_hand": "Oyuncunun eli",
+    "invocation_source_deck": "Oyuncunun destesi",
+    "invocation_source_hand_deck": "El ve deste (ortak havuz)",
+    "invocation_zone_hint": "Oyuncunun gerçek kartlarını, oyuna giriş etkileri olmadan oyuna sokar. Sayı bir üst sınırdır: etki, alan dolduğunda veya filtrelere uyan hiç birim kalmadığında durur. «Otomatik» uygun ilk birimleri seçer: önce eldekileri sırayla, ardından destedekileri üstten başlayarak. «Hepsi» bu sırayla hepsini oyuna sokar.",
     "designated_card_hint": "Bir veya birkaç birim belirleyin: Bu birimler olduğu gibi, bu sırayla tasarlanır (aynı kart birden çok kez belirlenebilir). Belirleme yapılmazsa, filtrelere göre X maliyetli rastgele bir kart çekilir.",
     "tuteur_card_hint": "Bir veya birkaç kart, birim ya da aksiyon belirleyin: Bu kartlar bu sırayla eline katılır. Aynı kart birden çok kez belirlenebilir (o kadar kopya). Belirleme yapılmazsa efekt hiçbir şey yapmaz.",
     "content_selection": "Seçim (3 karttan 1'i)",

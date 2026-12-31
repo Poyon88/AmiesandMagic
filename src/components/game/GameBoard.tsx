@@ -1343,6 +1343,20 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
   // trois Exhumations de Légion des Damnés). Sans ce repère, les pickers
   // successifs sont indiscernables et on croit avoir mal cliqué. Muet sur un
   // choix unique, qui n'a pas besoin d'être compté.
+  // Choix « au lancement » dont les cartes vivent dans MA main ou MON deck (don
+  // en main, Invocation depuis la main et/ou le deck). Dès que le deck s'en
+  // mêle, tri par coût puis par nom : l'ordre de la pioche ne se dévoile pas.
+  const choixHorsCimetiere = (() => {
+    if (targetingMode !== "graveyard") return [];
+    const enMain = myPlayer.hand.filter((c) => validTargets.includes(c.instanceId));
+    const auDeck = myPlayer.deck.filter((c) => validTargets.includes(c.instanceId));
+    if (auDeck.length === 0) return enMain;
+    return [...enMain, ...auDeck].sort((a, b) =>
+      (a.card.mana_cost ?? 0) - (b.card.mana_cost ?? 0)
+      || a.card.name.localeCompare(b.card.name)
+      || a.instanceId.localeCompare(b.instanceId));
+  })();
+
   const graveyardPickProgress = (() => {
     const p = pendingComposedGraveyard;
     if (!p) return null;
@@ -2785,13 +2799,18 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
           // Une Exhumation peut viser le cimetière adverse : on n'ouvre que le ou
           // les cimetières où se trouvent réellement les cartes désignables.
           // Un don « au choix en main » réutilise cette modale, sur la main seule.
-          sansConsigneCimetiere={myPlayer.hand.some((c) => validTargets.includes(c.instanceId))}
-          cards={myPlayer.hand.some((c) => validTargets.includes(c.instanceId))
-            ? myPlayer.hand.filter((c) => validTargets.includes(c.instanceId))
+          // Une Invocation « depuis la main et/ou le deck » aussi, deck compris.
+          sansConsigneCimetiere={choixHorsCimetiere.length > 0}
+          cards={choixHorsCimetiere.length > 0
+            ? choixHorsCimetiere
             : cimetieresDuChoix(myPlayer.graveyard, opponent.graveyard, validTargets)}
           title={[
             t("choose_card"),
             graveyardPickProgress,
+            // Toutes les cartes viennent du deck : le titre le dit.
+            choixHorsCimetiere.length > 0 && choixHorsCimetiere.every((c) => myPlayer.deck.includes(c))
+              ? `— ${t("zone_deck_yours")}`
+              : null,
             opponent.graveyard.some((c) => validTargets.includes(c.instanceId))
               && !myPlayer.graveyard.some((c) => validTargets.includes(c.instanceId))
               ? `— ${t("zone_graveyard_opponent")}`

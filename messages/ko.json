@@ -1087,6 +1087,7 @@
         "forge_any": "중립 또는 자신의 성향에 맞는 아이템{filter} 1개를 무작위로 덱에 섞어 넣습니다",
         "forge_any_min": "중립 또는 자신의 성향에 맞는 비용 {min} 이상의 아이템{filter} 1개를 무작위로 덱에 섞어 넣습니다",
         "invocation_any": "무작위 유닛{filter}을(를) 소환합니다",
+        "invocation_zone": "{zone}에서 {who} 필드에 내보냅니다{cost}",
         "invocation_item_any": "무작위 아이템{filter}을 놓습니다",
         "exhumation_any": "묘지에서 {who}을(를) 부활시킵니다",
         "exhumation_item_any": "당신의 묘지에서 {who}을(를) 다시 필드에 올립니다",
@@ -1101,7 +1102,9 @@
         "appel_any": "덱의 첫 번째 유닛을 필드에 내보냅니다",
         "appel_item_any": "덱의 첫 번째 아이템을 필드에 내보냅니다",
         "dechainement_any": "무작위 액션 {x}개를 사용합니다",
-        "dechainement_one_any": "무작위 액션 1개를 사용합니다"
+        "dechainement_one_any": "무작위 액션 1개를 사용합니다",
+        "invocation_first_one": "첫 번째 유닛",
+        "invocation_first_many": "처음 {n}개의 유닛"
       },
       "siphon": {
         "heal": "그리고 내 영웅의 체력을 {x} 회복합니다",
@@ -1222,6 +1225,11 @@
         "item_all": "모든 아이템",
         "item_one": "아이템 1개",
         "item_n": "아이템 {n}개"
+      },
+      "invocation": {
+        "zone_hand": "당신의 손",
+        "zone_deck": "당신의 덱",
+        "zone_both": "당신의 손 또는 덱"
       },
       "pool": {
         "race": " 종족이 {v}인",
@@ -2271,6 +2279,7 @@
       "race_or": " 또는 ",
       "invocations_of_race": " ({v} 중에서)",
       "invocations_of_alliance": " ({v} 동맹 중)",
+      "invocations_of_faction": " ({v} 진영 중에서)",
       "lycanthrope": "X/X 토큰",
       "ability": "능력",
       "scope": "아군 유닛 하나(또는 전체)에게",
@@ -2289,8 +2298,7 @@
       "forge_cout_libre": "",
       "forge_cout_max": " 코스트 X 이하의",
       "forge_cout_range": " 코스트 {n}에서 X 사이의",
-      "forge_cout_min": " 코스트 {n} 이상의",
-      "invocations_of_faction": " ({v} 진영 중에서)"
+      "forge_cout_min": " 코스트 {n} 이상의"
     },
     "sets": {
       "1": "기본 세트"
@@ -2379,12 +2387,12 @@
         "malediction_any": "{cibles}에게 저주를 겁니다: 다음 상대 턴 종료 시 추방됩니다.",
         "tactique": "{cibles}에게 비용이 같은 유닛들의 능력 중에서 무작위로 능력 X개를 부여합니다 (유닛마다 한 번씩 추첨).",
         "vampirisme": "{cibles}에게서 체력을 최대 X까지 빼앗아 이 유닛의 체력에 더합니다.",
+        "entrave": "{cibles}을(를) X턴 동안 마비시킵니다.",
         "devoration": "비용이 X 이하인 {cibles}을(를) 파괴합니다. 이 유닛은 그 공격력과 체력을 영구적으로 얻습니다.",
         "devoration_any": "{cibles}을(를) 파괴합니다. 이 유닛은 그 공격력과 체력을 영구적으로 얻습니다.",
         "sacrifice": "다른 아군 유닛을 모두 파괴하고 그 체력과 공격력을 영구적으로 얻습니다.",
         "execution": "비용이 X 이하인 {cibles}을(를) 아이템 포함하여 파괴합니다.",
         "execution_any": "{cibles}을(를) 아이템 포함하여 파괴합니다.",
-        "entrave": "{cibles}을(를) X턴 동안 마비시킵니다.",
         "silence": "{cibles}의 모든 키워드를 아이템 포함하여 제거하고, 능력치를 원래 값으로 되돌립니다.",
         "guerison": "자신을 제외한 모든 아군 유닛과 당신의 영웅의 HP를 X 회복합니다.",
         "purete": "당신의 무덤이 비어 있는 동안, 자신을 제외한 모든 아군 유닛이 ATK +X, HP +Y를 얻습니다.",
@@ -3330,9 +3338,15 @@
     "effect_kind_curated": "메커니즘",
     "group_composed": "설정 가능한 효과",
     "group_curated": "특수 메커니즘",
-    "content_invocation": "호출 (무작위 유닛)",
+    "content_invocation": "소환 (컬렉션, 손 또는 덱)",
     "pool_hint_invocation": "필터는 중첩 적용됩니다. 필터가 없으면 풀은 카드의 성향을 따르며, 소환되는 비용은 정확히 X입니다.",
     "label_designated_card": "지정된 카드",
+    "label_invocation_source": "출처",
+    "invocation_source_collection": "컬렉션 (무작위 또는 지정된 카드)",
+    "invocation_source_hand": "플레이어의 손",
+    "invocation_source_deck": "플레이어의 덱",
+    "invocation_source_hand_deck": "손과 덱 (공동 풀)",
+    "invocation_zone_hint": "플레이어의 실제 카드를 등장 효과 없이 전장에 소환합니다. 숫자는 최대치이며, 보드가 가득 차거나 필터에 맞는 유닛이 더 이상 없으면 효과가 멈춥니다. \"자동\"은 조건에 맞는 첫 유닛들을 선택합니다. 손패의 유닛이 순서대로 먼저, 그다음 덱의 유닛이 맨 위부터 선택됩니다. \"전체\"는 같은 순서로 모두 소환합니다.",
     "designated_card_hint": "하나 이상의 유닛을 지정하세요. 지정한 유닛은 그대로, 지정한 순서대로 호출됩니다(같은 카드를 여러 번 지정할 수 있습니다). 지정하지 않으면 필터에 따라 비용 X의 유닛이 무작위로 선택됩니다.",
     "tuteur_card_hint": "하나 이상의 카드(유닛 또는 액션)를 지정하세요. 지정한 순서대로 손으로 들어옵니다. 같은 카드를 여러 번 지정할 수 있습니다(지정한 횟수만큼 복사본). 지정하지 않으면 효과는 아무것도 하지 않습니다.",
     "content_selection": "선택 (3장 중 1장)",

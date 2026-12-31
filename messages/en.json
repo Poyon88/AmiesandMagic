@@ -1087,6 +1087,7 @@
         "forge_any": "shuffles a random neutral or your alignment item{filter} into your deck",
         "forge_any_min": "shuffles a random neutral or your alignment item{filter} costing {min} or more into your deck",
         "invocation_any": "summons a random unit{filter}",
+        "invocation_zone": "puts {who} {zone} into play{cost}",
         "invocation_item_any": "deploys a random item{filter}",
         "exhumation_any": "resurrects {who} from your graveyard",
         "exhumation_item_any": "returns {who} from your graveyard into play",
@@ -1101,7 +1102,9 @@
         "appel_any": "puts the top unit from your deck into play",
         "appel_item_any": "puts the top item from your deck into play",
         "dechainement_any": "plays {x} random actions",
-        "dechainement_one_any": "plays a random action"
+        "dechainement_one_any": "plays a random action",
+        "invocation_first_one": "the first unit",
+        "invocation_first_many": "the first {n} units"
       },
       "siphon": {
         "heal": "and heals your hero for {x} HP",
@@ -1222,6 +1225,11 @@
         "item_all": "all items",
         "item_one": "an item",
         "item_n": "{n} items"
+      },
+      "invocation": {
+        "zone_hand": "from your hand",
+        "zone_deck": "from your deck",
+        "zone_both": "from your hand or your deck"
       },
       "pool": {
         "race": " of race {v}",
@@ -2271,6 +2279,7 @@
       "race_or": " or ",
       "invocations_of_race": " (among the {v})",
       "invocations_of_alliance": " (from the Alliance {v})",
+      "invocations_of_faction": " (among the {v} Faction)",
       "lycanthrope": "an X/X token",
       "ability": "an ability",
       "scope": "to an allied unit (or to all)",
@@ -2289,8 +2298,7 @@
       "forge_cout_libre": "",
       "forge_cout_max": " costing X or less",
       "forge_cout_range": " costing {n} to X",
-      "forge_cout_min": " costing {n} or more",
-      "invocations_of_faction": " (among the {v} Faction)"
+      "forge_cout_min": " costing {n} or more"
     },
     "sets": {
       "1": "Base Set"
@@ -2379,12 +2387,12 @@
         "malediction_any": "Curses {cibles}: they are exiled at the end of the next enemy turn.",
         "tactique": "Gives {cibles} X random abilities taken from units of the same cost (one draw per unit).",
         "vampirisme": "Steals up to X HP from {cibles} and adds them to this unit's HP.",
+        "entrave": "Paralyzes {cibles} for X turn(s).",
         "devoration": "Destroys {cibles} with cost ≤ X; this unit permanently gains their ATK and HP.",
         "devoration_any": "Destroys {cibles}; this unit permanently gains their ATK and HP.",
         "sacrifice": "Destroy all other allied units to permanently gain their HP and ATK.",
         "execution": "Destroys {cibles} with cost ≤ X, items included.",
         "execution_any": "Destroys {cibles}, items included.",
-        "entrave": "Paralyzes {cibles} for X turn(s).",
         "silence": "Removes all keywords from {cibles}, items included, and resets their stats to their original values.",
         "guerison": "Restores X HP to all other allied units and to your hero.",
         "purete": "While your graveyard is empty, all other allied units gain +X ATK and +Y HP.",
@@ -3330,9 +3338,15 @@
     "effect_kind_curated": "MECHANIC",
     "group_composed": "Configurable effects",
     "group_curated": "Special mechanics",
-    "content_invocation": "Invocation (random unit)",
+    "content_invocation": "Summon (collection, hand, or deck)",
     "pool_hint_invocation": "Cumulative filters. Without them, the pool follows the card's alignment; the summoned cost is EXACTLY X.",
     "label_designated_card": "DESIGNATED CARD",
+    "label_invocation_source": "SOURCE",
+    "invocation_source_collection": "Collection (random, or specified cards)",
+    "invocation_source_hand": "Player's hand",
+    "invocation_source_deck": "Player's deck",
+    "invocation_source_hand_deck": "Hand and deck (shared pool)",
+    "invocation_zone_hint": "Puts actual cards from the player into play, without their enter-play effects. The number is a maximum: the effect stops when the board is full, or when no unit matches the filters anymore. \"Automatic\" takes the first eligible units: those in hand in order, then those in the deck from the top. \"All\" puts all of them into play, in that same order.",
     "designated_card_hint": "Designate one or more units: they are summoned as is, in that order (the same card can be designated several times). With no designation, a random unit of cost X is drawn according to the filters.",
     "tuteur_card_hint": "Designate one or more cards, units or actions: they join your hand in that order. The same card can be designated several times (that many copies). With no designation, the effect does nothing.",
     "content_selection": "Selection (1 of 3)",

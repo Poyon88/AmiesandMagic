@@ -1087,6 +1087,7 @@
         "forge_any": "随机将一件中立或你的阵营{filter}的物品混入你的牌堆",
         "forge_any_min": "随机将一件中立或你的阵营{filter}、费用至少为{min}的物品混入你的牌堆",
         "invocation_any": "召唤一个随机单位{filter}",
+        "invocation_zone": "从{zone}将{who}投入战场{cost}",
         "invocation_item_any": "放置一个随机物品{filter}",
         "exhumation_any": "从你的墓地中复活{who}",
         "exhumation_item_any": "从你的墓地中将{who}重新置入场上",
@@ -1101,7 +1102,9 @@
         "appel_any": "将你牌库中的首个单位置入场上",
         "appel_item_any": "将你牌库中的首个物品置入场上",
         "dechainement_any": "打出{x}张随机行动牌",
-        "dechainement_one_any": "打出一张随机行动牌"
+        "dechainement_one_any": "打出一张随机行动牌",
+        "invocation_first_one": "第一个单位",
+        "invocation_first_many": "前{n}个单位"
       },
       "siphon": {
         "heal": "并为你的英雄恢复{x}点生命值",
@@ -1222,6 +1225,11 @@
         "item_all": "所有物品",
         "item_one": "一件物品",
         "item_n": "{n} 件物品"
+      },
+      "invocation": {
+        "zone_hand": "你的手牌",
+        "zone_deck": "你的牌组",
+        "zone_both": "你的手牌或牌组"
       },
       "pool": {
         "race": "种族为{v}的",
@@ -2271,6 +2279,7 @@
       "race_or": "或",
       "invocations_of_race": "（{v}中）",
       "invocations_of_alliance": " (属于联盟{v})",
+      "invocations_of_faction": "（属于{v}阵营）",
       "lycanthrope": "一个X/X指示物",
       "ability": "一项能力",
       "scope": "给一个友方单位（或全部）",
@@ -2289,8 +2298,7 @@
       "forge_cout_libre": "",
       "forge_cout_max": "，费用至多为X",
       "forge_cout_range": "，费用为{n}到X",
-      "forge_cout_min": "，费用至少为{n}",
-      "invocations_of_faction": "（属于{v}阵营）"
+      "forge_cout_min": "，费用至少为{n}"
     },
     "sets": {
       "1": "基础系列"
@@ -2379,12 +2387,12 @@
         "malediction_any": "诅咒{cibles}：它们将在下一个对方回合结束时被放逐。",
         "tactique": "为{cibles}随机赋予X个来自相同费用单位的能力(每个单位各抽取一次)。",
         "vampirisme": "从{cibles}处吸取至多X点生命值,并将其加到此单位的生命值上。",
+        "entrave": "使{cibles}麻痹X回合。",
         "devoration": "消灭{cibles}中费用≤X的单位;该单位永久获得它们的攻击力和生命值。",
         "devoration_any": "消灭{cibles};该单位永久获得它们的攻击力和生命值。",
         "sacrifice": "消灭所有其他友方单位,永久获得它们的生命值和攻击力。",
         "execution": "消灭{cibles}中费用≤X的单位，包括物品。",
         "execution_any": "消灭{cibles},包括物品。",
-        "entrave": "使{cibles}麻痹X回合。",
         "silence": "移除{cibles}的所有关键词(包括物品),并将其属性恢复为原始值。",
         "guerison": "为所有其他友方单位和你的英雄恢复 X 点生命值。",
         "purete": "只要你的墓地为空，所有其他友方单位获得+X攻击力和+Y生命值。",
@@ -3330,9 +3338,15 @@
     "effect_kind_curated": "机制",
     "group_composed": "可配置效果",
     "group_curated": "特殊机制",
-    "content_invocation": "召唤（随机单位）",
+    "content_invocation": "召唤(收藏、手牌或牌组)",
     "pool_hint_invocation": "筛选条件可叠加。若不设置，卡池将遵循该卡牌的阵营；召唤的费用严格等于X。",
     "label_designated_card": "指定卡牌",
+    "label_invocation_source": "来源",
+    "invocation_source_collection": "收藏(随机,或指定卡牌)",
+    "invocation_source_hand": "玩家手牌",
+    "invocation_source_deck": "玩家牌组",
+    "invocation_source_hand_deck": "手牌与牌组(合并卡池)",
+    "invocation_zone_hint": "将玩家的真实卡牌放入战场，但不触发其进场效果。数量为上限：当战场已满，或不再有单位符合筛选条件时，效果即停止。“自动”会选取最先符合条件的单位：先按顺序选手牌中的单位，再从牌组顶部起选牌组中的单位。“全部”则按同样的顺序将它们全部放入战场。",
     "designated_card_hint": "指定一个或多个单位：它们将按此顺序原样被召唤（同一张卡可被多次指定）。未指定时，将按筛选条件随机抽取费用为X的单位。",
     "tuteur_card_hint": "指定一张或多张卡牌（单位或行动）：它们将按此顺序加入你的手牌。同一张卡可被多次指定（即多张副本）。未指定时，该效果不会产生任何作用。",
     "content_selection": "选择（三选一）",

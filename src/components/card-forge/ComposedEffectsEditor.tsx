@@ -29,7 +29,7 @@ import { buildSpellEffectCatalog, instantiatePreset } from "@/lib/card-forge/spe
 import { getAllRaces, ALLIANCES, getAllianceDisplayName } from "@/lib/card-engine/constants";
 import { MAX_MANA } from "@/lib/game/constants";
 import type { CardType, Capability, ComposedEffect, ComposedEffectContent, ComposedPoolFilter, CapabilityTrigger, DiscardVictim, SpellKeywordId, SpellKeywordInstance, TargetSpec, TokenTemplate } from "@/lib/game/types";
-import { BENEFICIAIRE_REGLABLE, porteeValide, spellScopes, zonesDeCible } from "@/lib/game/target-scope";
+import { BENEFICIAIRE_REGLABLE, invocationDeZone, porteeValide, spellScopes, zonesDeCible } from "@/lib/game/target-scope";
 import type { TargetScope } from "@/lib/game/types";
 import MachinePartEditor from "./MachinePartEditor";
 import RetardSelect from "./RetardSelect";
@@ -448,7 +448,8 @@ export default function ComposedEffectsEditor({
     const eff = c.composed as ComposedEffect;
     const target = { ...(eff.target ?? DEFAULT_TARGET), ...p };
     // Plus de « toutes » ou plus d'unités : les zones en plus n'ont plus de case.
-    if (!multiZonesPossible(eff.content, target)) delete target.extraLocations;
+    // (Sauf vivier commun d'une Invocation depuis la main ET le deck.)
+    if (!multiZonesPossible(eff.content, target) && !target.zonesCumulees) delete target.extraLocations;
     return { ...c, composed: { ...eff, target } };
   }));
   /** Champ de COÛT optionnel : vide ⇒ `undefined` (n'importe quel coût). */
@@ -840,6 +841,8 @@ export default function ComposedEffectsEditor({
                 const m = COMPOSED_CONTENTS.find((c) => c.v === v)!;
                 const prevBrut = eff.target ?? { ...DEFAULT_TARGET, entity: "unit" as const };
                 const prev = { ...prevBrut };
+                // Le vivier commun appartient à l'Invocation depuis une zone.
+                delete prev.zonesCumulees;
                 if (!multiZonesPossible(v, prev)) delete prev.extraLocations;
                 const scatterOk = scatterAllowed(v, prev.location);
                 // Exhumation : cible pré-remplie cimetière allié « au choix » (sinon
@@ -888,7 +891,79 @@ export default function ComposedEffectsEditor({
                 });
               })}
 
-              {eff.content === "invocation" && (
+              {eff.content === "invocation" && (() => {
+                // SOURCE : la collection (tirage, ou cartes désignées), ou de
+                // vraies cartes du joueur — sa main, son deck, ou les deux en
+                // un seul vivier. Hors collection, la forme se règle par une
+                // CIBLE (nombre, désignation, filtres) : ni X, ni pool, ni
+                // occurrences.
+                const zone = invocationDeZone(eff);
+                const zones = zone ? zonesDeCible(zone) : [];
+                const source = !zone ? "collection" : zones.length > 1 ? "hand_deck" : zone.location === "deck" ? "deck" : "hand";
+                const choisir = (v: string) => {
+                  if (v === "collection") { patchEffect(idx, { target: undefined }); return; }
+                  const { extraLocations: _z, zonesCumulees: _c, ...garde } = zone
+                    ?? { entity: "unit" as const, side: "ally" as const, location: "hand" as const, count: 1 as const, designation: "random" as const };
+                  patchEffect(idx, {
+                    target: {
+                      ...garde, entity: "unit", side: "ally",
+                      location: v === "deck" ? "deck" : "hand",
+                      ...(v === "hand_deck" ? { extraLocations: ["deck"], zonesCumulees: true } : {}),
+                    },
+                    cardId: undefined, cardIds: undefined, pool: undefined, magnitude: undefined, occurrences: undefined,
+                  });
+                };
+                return (
+                  <>
+                    <span style={labelStyle}>{tr('label_invocation_source')}</span>
+                    {sel(source, [
+                      { v: "collection", l: tr('invocation_source_collection') },
+                      { v: "hand", l: tr('invocation_source_hand') },
+                      { v: "deck", l: tr('invocation_source_deck') },
+                      { v: "hand_deck", l: tr('invocation_source_hand_deck') },
+                    ], choisir)}
+                    {zone && (
+                      <>
+                        <span style={labelStyle}>{tr('label_count')}</span>
+                        <span style={{ display: "inline-flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+                          {/* « Toutes » ne désigne rien : toutes les unités éligibles
+                              arrivent, d'où la désignation ramenée à l'automatique. */}
+                          {sel(countMode, [{ v: "1", l: "1" }, { v: "N", l: "N" }, { v: "all", l: tr('count_all') }],
+                            (v) => patchTarget(idx, v === "all"
+                              ? { count: "all", designation: "automatic" }
+                              : { count: v === "1" ? 1 : 2 }))}
+                          {countMode === "N" && numInput(typeof zone.count === "number" ? zone.count : 2, (n) => patchTarget(idx, { count: Math.max(1, n) }), 1, 8)}
+                        </span>
+                        {zone.count !== "all" && (
+                          <>
+                            <span style={labelStyle}>{tr('label_designation')}</span>
+                            {sel(zone.designation === "choice" || zone.designation === "automatic" ? zone.designation : "random",
+                              [{ v: "random", l: tr('designation_random') }, { v: "choice", l: tr('designation_choice') }, { v: "automatic", l: tr('designation_automatic') }],
+                              (v) => patchTarget(idx, { designation: v as TargetSpec["designation"] }))}
+                          </>
+                        )}
+                        <span style={labelStyle}>{tr('label_membership')}</span>
+                        <RaceFactionPicker
+                          race={zone.membership?.race?.[0] ?? ""}
+                          faction={zone.membership?.faction?.[0] ?? ""}
+                          onChange={(r, c) => patchTarget(idx, { membership: (r || c) ? { ...(r ? { race: [r] } : {}), ...(c ? { faction: [c] } : {}) } : undefined })}
+                        />
+                        <span style={labelStyle}>{tr('label_target_keyword')}</span>
+                        {sel(zone.keywordId ?? "",
+                          [{ v: "", l: tr('max_cost_any') }, ...TARGET_KEYWORDS.map((k) => ({ v: k.id, l: k.label }))],
+                          (v) => patchTarget(idx, { keywordId: v || undefined }))}
+                        <span style={labelStyle}>{tr('label_max_cost')}</span>
+                        {sel(zone.maxCost != null ? String(zone.maxCost) : "",
+                          [{ v: "", l: tr('max_cost_any') }, ...MAX_COST_OPTIONS.map((n) => ({ v: String(n), l: `≤ ${n}` }))],
+                          (v) => patchTarget(idx, { maxCost: v === "" ? undefined : Number(v) }))}
+                        <span />
+                        <div style={{ fontSize: 9, color: "#8a6d3b", fontStyle: "italic" }}>{tr('invocation_zone_hint')}</div>
+                      </>
+                    )}
+                  </>
+                );
+              })()}
+              {eff.content === "invocation" && !invocationDeZone(eff) && (
                 <>
                   <span style={labelStyle}>{tr('label_designated_card')}</span>
                   <div>
@@ -939,7 +1014,7 @@ export default function ComposedEffectsEditor({
               {/* Invocation DÉSIGNÉE et Tuteur : ni amplitude ni filtre de pool —
                   la carte est nommée, il n'y a rien à tirer. Divination non
                   plus : toujours 3 cartes, une gardée. */}
-              {!(eff.content === "invocation" && designatedCardIds(eff).length > 0) && eff.content !== "rappel" && eff.content !== "tuteur" && eff.content !== "transformation" && eff.content !== "domination" && eff.content !== "divination"
+              {!(eff.content === "invocation" && (designatedCardIds(eff).length > 0 || !!invocationDeZone(eff))) && eff.content !== "rappel" && eff.content !== "tuteur" && eff.content !== "transformation" && eff.content !== "domination" && eff.content !== "divination"
                 // Neutraliser portée par une créature : tant qu'elle est en jeu, pas de X.
                 && !(eff.content === "neutralise" && isUnit && !pourObjet && neutraliseTantQuEnJeu(cap)) && (<>
               <span style={labelStyle}>{tr('label_magnitude')}</span>
@@ -967,7 +1042,7 @@ export default function ComposedEffectsEditor({
                   exactement sur les contenus que le moteur sait répéter
                   (OCCURRENCE_CONTENTS, importée plutôt que recopiée). 1 = une
                   passe, soit le comportement d'avant. */}
-              {OCCURRENCE_CONTENTS.has(eff.content) && (
+              {OCCURRENCE_CONTENTS.has(eff.content) && !invocationDeZone(eff) && (
                 <>
                   <span style={labelStyle}>{tr('label_occurrences')}</span>
                   <span style={{ display: "inline-flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
@@ -1125,7 +1200,7 @@ export default function ComposedEffectsEditor({
                   <TokenCascadePicker value={eff.tokenId ?? null} onChange={(id) => patchEffect(idx, { tokenId: id })} tokens={tokenTemplates} compact />
                 </>
               )}
-              {POOL_CONTENTS.has(eff.content) && !(eff.content === "invocation" && designatedCardIds(eff).length > 0) && (
+              {POOL_CONTENTS.has(eff.content) && !(eff.content === "invocation" && (designatedCardIds(eff).length > 0 || !!invocationDeZone(eff))) && (
                 <>
                   <span style={labelStyle}>{tr('label_pool_membership')}</span>
                   <RaceFactionPicker

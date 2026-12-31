@@ -1087,6 +1087,7 @@
         "forge_any": "tasuje z twoją talią losowy przedmiot neutralny lub zgodny z twoim charakterem{filter}",
         "forge_any_min": "tasuje z twoją talią losowy przedmiot neutralny lub zgodny z twoim charakterem{filter} o koszcie co najmniej {min}",
         "invocation_any": "przyzywa losową jednostkę{filter}",
+        "invocation_zone": "wprowadza do gry {who} {zone}{cost}",
         "invocation_item_any": "wykłada losowy przedmiot{filter}",
         "exhumation_any": "wskrzesza {who} z twojego cmentarza",
         "exhumation_item_any": "przywraca do gry {who} z waszego cmentarza",
@@ -1101,7 +1102,9 @@
         "appel_any": "wprowadza do gry pierwszą jednostkę z waszej talii",
         "appel_item_any": "wprowadza do gry pierwszy przedmiot z waszej talii",
         "dechainement_any": "zagrywa {x} losowych akcji",
-        "dechainement_one_any": "zagrywa jedną losową akcję"
+        "dechainement_one_any": "zagrywa jedną losową akcję",
+        "invocation_first_one": "pierwszą jednostkę",
+        "invocation_first_many": "{n} pierwszych jednostek"
       },
       "siphon": {
         "heal": "i leczy twojego bohatera o {x} PZ",
@@ -1222,6 +1225,11 @@
         "item_all": "wszystkie przedmioty",
         "item_one": "jeden przedmiot",
         "item_n": "przedmioty: {n}"
+      },
+      "invocation": {
+        "zone_hand": "z twojej ręki",
+        "zone_deck": "z twojej talii",
+        "zone_both": "z twojej ręki lub talii"
       },
       "pool": {
         "race": " rasy {v}",
@@ -2271,6 +2279,7 @@
       "race_or": " lub ",
       "invocations_of_race": " (spośród: {v})",
       "invocations_of_alliance": " (z przymierza {v})",
+      "invocations_of_faction": " (spośród frakcji {v})",
       "lycanthrope": "token X/X",
       "ability": "zdolność",
       "scope": "jednej sojuszniczej jednostce (lub wszystkim)",
@@ -2289,8 +2298,7 @@
       "forge_cout_libre": "",
       "forge_cout_max": " o koszcie najwyżej X",
       "forge_cout_range": " o koszcie od {n} do X",
-      "forge_cout_min": " o koszcie co najmniej {n}",
-      "invocations_of_faction": " (spośród frakcji {v})"
+      "forge_cout_min": " o koszcie co najmniej {n}"
     },
     "sets": {
       "1": "Zestaw podstawowy"
@@ -2379,12 +2387,12 @@
         "malediction_any": "Przeklina {cibles}: zostaną wygnane na końcu następnej tury przeciwnika.",
         "tactique": "Daje {cibles} X losowych zdolności spośród zdolności jednostek o tym samym koszcie (jedno losowanie na jednostkę).",
         "vampirisme": "Kradnie do X PV {cibles} i dodaje je do PV tej jednostki.",
+        "entrave": "Paraliżuje {cibles} na X tur.",
         "devoration": "Niszczy {cibles} o koszcie ≤ X; ta jednostka trwale zyskuje ich ATK i PV.",
         "devoration_any": "Niszczy {cibles}; ta jednostka trwale zyskuje ich ATK i PV.",
         "sacrifice": "Zniszcz wszystkie inne sojusznicze jednostki, aby trwale zyskać ich PV i ATK.",
         "execution": "Niszczy {cibles} o koszcie ≤ X, wraz z przedmiotami.",
         "execution_any": "Niszczy {cibles}, wraz z przedmiotami.",
-        "entrave": "Paraliżuje {cibles} na X tur.",
         "silence": "Usuwa wszystkie słowa kluczowe {cibles}, wraz z przedmiotami, i przywraca ich statystyki do wartości początkowych.",
         "guerison": "Przywraca X PV wszystkim pozostałym sojuszniczym jednostkom i twojemu bohaterowi.",
         "purete": "Dopóki twój cmentarz jest pusty, wszystkie pozostałe sojusznicze jednostki zyskują +X ATK i +Y PV.",
@@ -3330,9 +3338,15 @@
     "effect_kind_curated": "MECHANIKA",
     "group_composed": "Efekty z parametrami",
     "group_curated": "Mechaniki szczególne",
-    "content_invocation": "Inwokacja (losowa jednostka)",
+    "content_invocation": "Przyzwanie (kolekcja, ręka lub talia)",
     "pool_hint_invocation": "Filtry się kumulują. Bez nich pula zależy od charakteru karty; koszt przywołanej istoty wynosi DOKŁADNIE X.",
     "label_designated_card": "WSKAZANA KARTA",
+    "label_invocation_source": "ŹRÓDŁO",
+    "invocation_source_collection": "Kolekcja (losowo lub wskazane karty)",
+    "invocation_source_hand": "Ręka gracza",
+    "invocation_source_deck": "Talia gracza",
+    "invocation_source_hand_deck": "Ręka i talia (wspólna pula)",
+    "invocation_zone_hint": "Wprowadza do gry prawdziwe karty gracza, bez ich efektów wejścia do gry. Liczba jest maksymalna: efekt kończy się, gdy plansza jest pełna lub gdy żadna jednostka nie pasuje już do filtrów. „Automatycznie” wybiera pierwsze kwalifikujące się jednostki: najpierw z ręki w kolejności, potem z talii od wierzchu. „Wszystkie” wprowadza je wszystkie do gry, w tej samej kolejności.",
     "designated_card_hint": "Wskaż jedną lub więcej jednostek: zostaną przywołane w niezmienionej postaci, w tej kolejności (tę samą kartę można wskazać kilka razy). Bez wskazania następuje losowanie o koszcie X według filtrów.",
     "tuteur_card_hint": "Wskaż jedną lub więcej kart, jednostek lub akcji: trafią na twoją rękę w tej kolejności. Tę samą kartę można wskazać kilka razy (tyle egzemplarzy). Bez wskazania efekt nic nie robi.",
     "content_selection": "Wybór (1 z 3)",

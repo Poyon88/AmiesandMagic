@@ -69,7 +69,7 @@ import {
   TOURS_INACTIFS_FORFAIT,
 } from "./constants";
 import { displayCardOf, isSingletonDeck, syncSingulier, syncSingulierPlayer } from "./singulier";
-import { ciblesDePortee, creatureScopes, creaturesDePortee, kwInstanceSoi, porteeValide, spellScopes, zonesDeCible } from "./target-scope";
+import { ciblesDePortee, creatureScopes, creaturesDePortee, invocationDeZone, kwInstanceSoi, porteeValide, spellScopes, zonesDeCible } from "./target-scope";
 import { estNeutralisee, leverNeutralisations, poserNeutralisations } from "./neutralisation";
 import { composedIcon } from "./composed-display";
 import { getAllianceForRace, getEffectiveAlignment, ALLIANCES, ALLIANCE_UNIVERSELLE } from "@/lib/card-engine/constants";
@@ -1837,7 +1837,8 @@ const CONTENUS_CIBLANT_ACTIONS: ReadonlySet<string> = new Set(["rappel", "incine
 function cibleComposee(
   composed: import("./types").ComposedEffect,
 ): import("./types").TargetSpec | undefined {
-  const t = composed.target;
+  // Invocation depuis la main / le deck : toujours les unités du contrôleur.
+  const t = invocationDeZone(composed) ?? composed.target;
   if (!t || t.cardKind || CONTENUS_CIBLANT_ACTIONS.has(composed.content)) return t;
   if (zonesDeCible(t).every((z) => z === "board") || !visesUnites(t.entity)) return t;
   return { ...t, cardKind: "creature" };
@@ -2086,6 +2087,10 @@ function applyComposedToUnit(
     return;
   }
   switch (composed.content) {
+    case "invocation": {
+      mettreEnJeuDepuisZone(u, owner);
+      return;
+    }
     case "devoration": {
       // Sans instance source (effet porté par un SORT), il n'y a personne pour
       // absorber les stats : on ne détruit rien plutôt que de faire une
@@ -2932,6 +2937,11 @@ function resolveComposedEffect(
       return;
     }
     case "invocation": {
+      // DEPUIS LA MAIN / LE DECK : ce sont de vraies cartes du contrôleur, donc
+      // des CIBLES — au choix ou au hasard. Elles suivent le chemin commun plus
+      // bas (sélection, puis `applyComposedToUnit`), qui sait déjà suspendre
+      // pour un choix et valider les cartes désignées.
+      if (invocationDeZone(composed)) break;
       // Cartes DÉSIGNÉES : invoquées telles quelles, dans l'ordre, sans tirage
       // ni filtre — plusieurs et doublons permis (Invocations multiples
       // désignées). Chaque carte regarde son propre plafond (unités ou
@@ -9490,6 +9500,11 @@ function composedSlotType(t: import("./types").TargetSpec, content?: import("./t
   // de getComposedGraveyardTargets. Pour les autres contenus, cimetière allié
   // seulement.
   // La MAIN alliée passe par le même sélecteur : une modale de cartes hors plateau.
+  // INVOCATION depuis la main / le deck : même modale de cartes hors plateau,
+  // le deck compris. Vivier exact : getComposedGraveyardTargets.
+  if (content === "invocation") {
+    return t.location === "hand" || t.location === "deck" ? "friendly_graveyard_to_board" : undefined;
+  }
   if (t.location === "graveyard" || t.location === "hand") {
     if (t.side !== "ally" && (t.location === "hand" || content !== "exhumation")) return undefined;
     if (t.entity === "unit") return "friendly_graveyard_to_board";
@@ -15421,14 +15436,15 @@ export function canPlayCard(state: GameState, cardInstanceId: string): boolean {
         // Créneau composé « en main » : son type de sélecteur est celui du
         // cimetière, mais ses cibles sont dans la main.
         const uid = sl.slot.includes("#") ? sl.slot.split("#")[0] : null;
-        const enMain = !!uid && getCapabilities(card.card).find(c => c.uid === uid)?.composed?.target?.location === "hand";
+        const visee = uid ? getCapabilities(card.card).find(c => c.uid === uid)?.composed : undefined;
+        const enMain = !!uid && (visee?.target?.location === "hand" || !!invocationDeZone(visee));
         // Un créneau HÉROS n'a rien à désigner : sa cible existe toujours. Il
         // n'apparaît dans aucune liste de cibles à choisir, et passait donc
         // pour « vide » — une action qui ne vise que le héros adverse
         // (« Piétinement Coordonné ») était injouable.
         if (!requiresPlayerSelection(sl.type)) return false;
         return (enMain
-          ? getComposedGraveyardTargets(state, card.card, uid, card.instanceId)
+          ? getComposedGraveyardTargets(state, card.card, uid!, card.instanceId)
           : getSpellSlotTargets(state, card.card, sl)).length === 0;
       })) {
       return false;
@@ -15709,7 +15725,8 @@ function firstOnPlayComposedGraveyardChoiceCap(card: Card): import("./types").Ca
     const t = c.composed?.target;
     return composeExecutable(c) && c.trigger === "on_play" && !!t
       && t.designation === "choice" && typeof t.count === "number" && t.count >= 1
-      && (t.entity === "unit" || visesObjets(t.entity)) && (t.location === "graveyard" || t.location === "hand") && t.side === "ally";
+      && (t.entity === "unit" || visesObjets(t.entity)) && t.side === "ally"
+      && (t.location === "graveyard" || t.location === "hand" || !!invocationDeZone(c.composed));
   });
 }
 
@@ -16689,6 +16706,33 @@ function resolveInvocationSummon(
   mettreEnJeuInvoquee(owner, chosen);
 }
 
+/** INVOCATION DEPUIS UNE ZONE : met en jeu une unité de la main ou du deck de
+ *  `owner`. C'est la CARTE ELLE-MÊME qui arrive, pas une copie : elle garde ce
+ *  qu'elle a reçu hors du plateau (bonus d'Entrainement, capacité conférée en
+ *  main, blessures) et son identité.
+ *
+ *  Simple mise en jeu, comme l'Appel depuis le deck : elle n'est pas JOUÉE,
+ *  donc ni ses effets « à l'arrivée en jeu » ni ses Retards ne partent, et
+ *  Exclusion ne la voit pas. Mal d'invocation sauf Traque.
+ *
+ *  Sans effet si le plateau est plein, ou si la carte n'est plus dans une de
+ *  ces deux zones (désignée, puis partie avant la résolution). */
+function mettreEnJeuDepuisZone(u: CardInstance, owner: PlayerState): boolean {
+  if (u.card.card_type !== "creature" || !placeLibreUnite(owner)) return false;
+  const zone = owner.hand.includes(u) ? owner.hand : owner.deck.includes(u) ? owner.deck : null;
+  if (!zone) return false;
+  zone.splice(zone.indexOf(u), 1);
+  // Marques de retour automatique posées sur une carte du deck : elle n'y est plus.
+  u.cycleEternelAutoPlay = false;
+  u.infestationAutoSummon = false;
+  u.hasSummoningSickness = !hasKw(u, "charge");
+  u.hasAttacked = false;
+  u.attacksRemaining = maxAttacksFor(u);
+  u.tapped = false;
+  owner.board.push(u);
+  return true;
+}
+
 /** Met en jeu une créature INVOQUÉE (Invocation aléatoire ou désignée).
  *  Mal d'invocation par défaut (précédent Appel de la faction), MAIS la créature
  *  invoquée garde ses propres mots-clés : une Traque (id moteur `charge`) doit
@@ -17525,7 +17569,7 @@ export function getSpellSlotTargets(state: GameState, card: Card, slot: SpellTar
   // comme pour la forme créature.
   const uid = /^(.+)#\d+$/.exec(slot.slot)?.[1];
   const contenu = uid ? getCapabilities(card).find((c) => c.uid === uid)?.composed?.content : undefined;
-  if (contenu === "rappel" || contenu === "exhumation") {
+  if (contenu === "rappel" || contenu === "exhumation" || contenu === "invocation") {
     return getComposedGraveyardTargets(state, card, uid!);
   }
   let base = restreindreCreneauCompose(state, card, slot, getSpellTargets(state, card, slot.type));
@@ -17665,6 +17709,16 @@ export function getComposedGraveyardTargets(
     const opponent = state.players[state.currentPlayerIndex === 0 ? 1 : 0];
     const spec = composed.target ?? { entity: "unit" as const, count: 1 as const, side: "ally" as const, location: "graveyard" as const, designation: "choice" as const };
     return composedTargetPool({ ...spec, side: "ally", location: "graveyard" }, player, opponent).map(c => c.instanceId);
+  }
+  // INVOCATION depuis la main / le deck : le vivier de la résolution, tel quel
+  // (zones, appartenance, mot-clé, coût max). La carte en cours de lancement,
+  // encore en main, ne se désigne pas elle-même.
+  const zone = composed ? invocationDeZone(composed) : undefined;
+  if (composed && zone) {
+    const opponent = state.players[state.currentPlayerIndex === 0 ? 1 : 0];
+    return composedTargetPool(cibleComposee(composed)!, player, opponent)
+      .filter(c => c.instanceId !== sourceInstanceId)
+      .map(c => c.instanceId);
   }
   // Tout AUTRE contenu visant le cimetière (Conférer une capacité, buff…) :
   // X est une amplitude, pas un plafond de coût. Appliquer le plafond
