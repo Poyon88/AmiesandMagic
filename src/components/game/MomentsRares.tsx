@@ -76,11 +76,16 @@ function Combattant({ heros, cote }: { heros: HeroDefinition | null; cote: "gauc
             <img src={portrait} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
           )}
         </div>
-        <div style={{ textAlign: "center" }}>
+        {/* Largeur bornée à ce que le panneau montre vraiment à cette hauteur,
+            entre le bord de l'écran et la coupe en biais : un nom long passe
+            sur deux lignes au lieu de déborder des deux côtés (« Toghun, Khan
+            des Trois Frontières » était rogné sur iPad). */}
+        <div style={{ textAlign: "center", maxWidth: "42vw" }}>
           <div
             style={{
               fontFamily: CINZEL, fontWeight: 900, fontSize: "clamp(1.4rem, 3.2vw, 2.8rem)",
               color: "#f6eedb", letterSpacing: "0.05em", textShadow: "0 3px 10px rgba(0,0,0,0.9)",
+              lineHeight: 1.12, textWrap: "balance",
             }}
           >
             {heros ? heroName(heros) : ""}
