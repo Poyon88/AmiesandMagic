@@ -90,6 +90,12 @@ const MAIN_DROITE_TABLETTE = 270;
 /** Tablette : les colonnes de héros, un peu réduites, tiennent dans les coins
  *  au-dessus et au-dessous des rangées. */
 const ZOOM_HEROS_TABLETTE = 0.85;
+/** Marges du cadre du plateau, en haut et en bas. Application installée sur
+ *  iPad (cf. globals.css) : `--am-flou-haut` est la bande que iOS floute sous
+ *  la barre d'état, `--am-mort-bas` la bande du bas de l'écran que la fenêtre
+ *  ne montre pas. Nulles ailleurs. */
+const MARGE_HAUT_PLATEAU = "calc(env(safe-area-inset-top) + var(--am-flou-haut, 0px))";
+const MARGE_BAS_PLATEAU = "max(env(safe-area-inset-bottom), var(--am-mort-bas, 0px))";
 /** Téléphone : marge que garde une main pleine au bord gauche de l'écran. */
 const MARGE_GAUCHE_MAIN_TELEPHONE = 16;
 /** Téléphone : les colonnes de héros (portrait, écu, mana) sont réduites pour
@@ -1589,10 +1595,8 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
         backgroundColor: "#0d0d1a",
         // Pad the board against the device safe-area so fixed UI (settings,
         // end-turn) doesn't slide under a notch / dynamic island in landscape.
-        // `--am-flou-haut` : application installée sur iPad, bande que iOS
-        // floute sous la barre d'état (cf. globals.css) — nulle ailleurs.
-        paddingTop: "calc(env(safe-area-inset-top) + var(--am-flou-haut, 0px))",
-        paddingBottom: "env(safe-area-inset-bottom)",
+        paddingTop: MARGE_HAUT_PLATEAU,
+        paddingBottom: MARGE_BAS_PLATEAU,
         paddingLeft: "env(safe-area-inset-left)",
         paddingRight: "env(safe-area-inset-right)",
         // Hauteur que le bandeau d'effet occupe en haut de l'écran : les
@@ -1661,13 +1665,13 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
           left: "50%",
           // Centré dans la zone UTILE et non dans le cadre entier : `50%` se
           // mesure marges comprises, or celle du haut (barre d'état + bande
-          // floutée de l'iPad) dépasse celle du bas. Sans ce décalage, le haut
+          // floutée de l'iPad) n'égale pas celle du bas. Sans ce décalage, le haut
           // du plateau remontait dans la bande floutée et une bande vide
           // restait en bas. Hors téléphone : sous `zoom`, ces longueurs
           // seraient réduites avec le canevas.
           top: phone
             ? "50%"
-            : "calc(50% + (env(safe-area-inset-top) + var(--am-flou-haut, 0px) - env(safe-area-inset-bottom)) / 2)",
+            : `calc(50% + (${MARGE_HAUT_PLATEAU} - ${MARGE_BAS_PLATEAU}) / 2)`,
           width: boardWidth,
           height: designH,
           // TÉLÉPHONE : réduction par `zoom` (avant dessin) et non par
@@ -2870,7 +2874,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
         <div
           data-mention-ordinateur=""
           className="pointer-events-none fixed left-1/2 top-1 z-30 -translate-x-1/2 rounded-full border border-am-gold/40 bg-slate-950/75 px-3 py-0.5 text-[11px] font-semibold tracking-wide text-am-ink"
-          style={{ top: "max(0.25rem, calc(env(safe-area-inset-top) + var(--am-flou-haut, 0px)))" }}
+          style={{ top: `max(0.25rem, ${MARGE_HAUT_PLATEAU})` }}
         >
           {t("solo_adversaire", { deck: solo.adversaire })}
         </div>
