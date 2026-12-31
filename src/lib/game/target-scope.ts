@@ -111,6 +111,7 @@ const CREATURE_SCOPES: Record<string, TargetScope[]> = {
   tactique: ["all_allies"],
   // Formes créature des actions ciblées (2026-10-27).
   execution: ["all_enemies"],
+  entrave: ["all_enemies"],
   silence: TOUS_CAMPS,
   guerison: ["all_allies"],
 };
@@ -352,6 +353,7 @@ export const CREATURE_SCOPE_DESC_FR: Record<string, string> = {
   malediction_any: "Maudit {cibles} : elles sont exilées à la fin du prochain tour adverse.",
   tactique: "Donne à {cibles} X capacités tirées au hasard parmi celles des unités de même coût (un tirage par unité).",
   vampirisme: "Vole jusqu'à X PV à {cibles} et les ajoute aux PV de cette unité.",
+  entrave: "Paralyse {cibles} pendant X tour(s).",
   devoration: "Détruit {cibles} de coût ≤ X ; cette unité gagne définitivement leur ATK et leurs PV.",
   devoration_any: "Détruit {cibles} ; cette unité gagne définitivement leur ATK et leurs PV.",
   // La source est exclue : « autres » le dit, {cibles} ne le dirait pas.

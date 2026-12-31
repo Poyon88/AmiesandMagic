@@ -103,11 +103,13 @@ describe("Les effets COMPOSÉS comptent aussi", () => {
   });
 
   it("respecte le registre d'une capacité propre à un support", () => {
-    // `entrave` n'existe QUE côté sort : il ne doit pas basculer du côté
-    // créature, où il n'a ni icône ni traduction. `guerison`, polymorphe depuis
-    // 2026-10-27, se compte comme les autres capacités partagées.
-    const s = signatureFromCards([compose("paralyze"), compose("heal")]);
-    expect(s.find((e) => e.id === "entrave")?.spell).toBe(true);
+    // `siphon` n'existe QUE côté sort : il ne doit pas basculer du côté
+    // créature, où il n'a ni icône ni traduction. `guerison` (2026-10-27) et
+    // `entrave` (2026-12-31), polymorphes, se comptent comme les autres
+    // capacités partagées.
+    const s = signatureFromCards([compose("siphon"), compose("paralyze"), compose("heal")]);
+    expect(s.find((e) => e.id === "siphon")?.spell).toBe(true);
+    expect(s.find((e) => e.id === "entrave")?.spell).toBe(false);
     expect(s.find((e) => e.id === "guerison")?.spell).toBe(false);
   });
 

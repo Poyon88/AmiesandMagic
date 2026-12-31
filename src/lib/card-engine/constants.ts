@@ -100,6 +100,7 @@ export const CURATED_KEYWORD_MODES: Record<string, ReadonlySet<CuratedMode>> = {
   // Formes créature des actions ciblées (2026-10-27) : picker différé hors
   // entrée, cible au hasard à l'attaque, comme Impact.
   "Exécution X": ALL_MODES,
+  "Entrave X": ALL_MODES,
   "Silence": ALL_MODES,
   "Guérison X": ALL_MODES,
   "Prescience X": ALL_MODES,

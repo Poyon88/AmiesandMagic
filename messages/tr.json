@@ -496,6 +496,10 @@
         "desc": "Maliyeti ≤ X olan hedeflenen bir düşman birimini yok eder.",
         "desc_any": "Hedeflenen bir düşman birimini yok eder."
       },
+      "entrave": {
+        "label": "Pranga X",
+        "desc": "Hedeflenen bir düşman birimi X tur boyunca felç eder."
+      },
       "silence": {
         "label": "Susturma",
         "desc": "Hedeflenen başka bir birimin tüm anahtar sözcüklerini kaldırır ve statlarını orijinal değerlerine döndürür."
@@ -2378,6 +2382,7 @@
         "sacrifice": "CP ve SAL değerlerini kalıcı olarak kazanmak için diğer tüm müttefik birimleri yok edin.",
         "execution": "Maliyeti ≤ X olan {cibles} yok eder, eşyalar dahil.",
         "execution_any": "{cibles} yok eder, eşyalar dahil.",
+        "entrave": "{cibles} X tur boyunca felç eder.",
         "silence": "{cibles} üzerindeki tüm anahtar sözcükleri, eşyalar dahil, kaldırır ve statlarını orijinal değerlerine döndürür.",
         "guerison": "Diğer tüm müttefik birimlerin ve kahramanınızın CAN değerini X kadar yeniler.",
         "purete": "Mezarlığınız boş olduğu sürece, diğer tüm müttefik birimler +X ATK ve +Y CAN kazanır.",

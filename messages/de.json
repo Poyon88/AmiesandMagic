@@ -496,6 +496,10 @@
         "desc": "Zerstört eine ausgewählte feindliche Einheit mit Kosten ≤ X.",
         "desc_any": "Zerstört eine anvisierte feindliche Einheit."
       },
+      "entrave": {
+        "label": "Fesselung X",
+        "desc": "Lähmt eine anvisierte gegnerische Einheit für X Runde(n)."
+      },
       "silence": {
         "label": "Stille",
         "desc": "Entfernt alle Schlüsselwörter einer anderen anvisierten Einheit und setzt ihre Werte auf den Ausgangswert zurück."
@@ -2378,6 +2382,7 @@
         "sacrifice": "Zerstöre alle anderen verbündeten Einheiten, um dauerhaft ihre LP und ihren ANG zu erhalten.",
         "execution": "Zerstört {cibles} mit Kosten ≤ X, einschließlich Gegenständen.",
         "execution_any": "Zerstört {cibles}, einschließlich Gegenstände.",
+        "entrave": "Fesselt {cibles} für X Runde(n).",
         "silence": "Entfernt alle Schlüsselwörter von {cibles}, einschließlich Gegenstände, und setzt deren Werte auf den Ausgangswert zurück.",
         "guerison": "Stellt allen anderen verbündeten Einheiten und deinem Helden X LP wieder her.",
         "purete": "Solange euer Friedhof leer ist, erhalten alle anderen verbündeten Einheiten +X ATK und +Y LP.",

@@ -496,6 +496,10 @@
         "desc": "Détruit une unité ennemie ciblée de coût ≤ X.",
         "desc_any": "Détruit une unité ennemie ciblée."
       },
+      "entrave": {
+        "label": "Entrave X",
+        "desc": "Paralyse une unité ennemie ciblée pendant X tour(s)."
+      },
       "silence": {
         "label": "Silence",
         "desc": "Retire tous les mots-clés d'une autre unité ciblée et ramène ses stats à leur valeur d'origine."
@@ -2378,6 +2382,7 @@
         "sacrifice": "Détruisez toutes les autres unités alliées pour gagner leurs PV et leur ATK de manière permanente.",
         "execution": "Détruit {cibles} de coût ≤ X, objets compris.",
         "execution_any": "Détruit {cibles}, objets compris.",
+        "entrave": "Paralyse {cibles} pendant X tour(s).",
         "silence": "Retire tous les mots-clés de {cibles}, objets compris, et ramène leurs stats à leur valeur d'origine.",
         "guerison": "Restaure X PV à toutes les autres unités alliées et à votre héros.",
         "purete": "Tant que votre cimetière est vide, toutes les autres unités alliées gagnent +X ATK et +Y PV.",

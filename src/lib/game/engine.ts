@@ -12644,7 +12644,8 @@ function resolveCuratedKeywordEffect(
   switch (kw) {
     case "execution":
     case "silence":
-    case "guerison": {
+    case "guerison":
+    case "entrave": {
       // Cible explicite (activation, choix différé, portée), sinon elle-même
       // (« S »), sinon choix différé au propriétaire — au hasard à l'attaque.
       const tid = targetInstanceId
@@ -13517,6 +13518,7 @@ export function deferredKwTargetIds(
     }
     case "silence":
     case "guerison":
+    case "entrave":
       return actionCibleeTargetIds(kw, controller, other, sourceInstanceId);
     case "malediction": {
       // Malédiction X : seules les créatures de coût ≤ X sont désignables.
@@ -14367,6 +14369,7 @@ export function tapKeywordNeedsTarget(kw: Keyword, inst?: KeywordInstance): bool
     case "guerison":
       return !kwInstanceSoi(inst);
     case "execution":
+    case "entrave":
     case "vampirisme":
     case "remontee":
     case "impact":
@@ -14408,6 +14411,7 @@ export function getTapActivateTargets(state: GameState, kw: Keyword, sourceInsta
     case "execution":
     case "silence":
     case "guerison":
+    case "entrave":
       return actionCibleeTargetIds(kw, player, opponent, sourceInstanceId ?? null,
         kw === "execution" ? (inst?.x ?? undefined) : undefined);
     case "remontee":
@@ -15891,11 +15895,12 @@ function applyImpactTo(targetId: string | undefined, x: number, source: CardInst
 }
 
 /** Formes CRÉATURE des actions ciblées Exécution, Silence et Guérison X
- *  (2026-10-27). Capacités d'unité : Transcendance, qui ne protège que des
- *  actions, n'y fait rien — Invisible et Ombre écartent seulement du CIBLAGE. */
-const ACTIONS_CIBLEES_DE_CREATURE = ["execution", "silence", "guerison"] as const;
+ *  (2026-10-27), puis Entrave X (2026-12-31). Capacités d'unité :
+ *  Transcendance, qui ne protège que des actions, n'y fait rien — Invisible et
+ *  Ombre écartent seulement du CIBLAGE. */
+const ACTIONS_CIBLEES_DE_CREATURE = ["execution", "silence", "guerison", "entrave"] as const;
 
-/** Cibles désignables : Exécution, une unité ennemie ; Silence, une autre unité
+/** Cibles désignables : Exécution et Entrave, une unité ennemie ; Silence, une autre unité
  *  de n'importe quel camp ; Guérison, une autre unité alliée ou le héros allié.
  *  Les objets ne se visent qu'en portée « toutes » (ciblesDePortee). */
 export function actionCibleeTargetIds(
@@ -15909,6 +15914,7 @@ export function actionCibleeTargetIds(
     case "execution": return other.board.filter(targetable).filter(c => respecteCoutMax(c.card, coutMax)).map(c => c.instanceId);
     case "silence": return [...autresAllies, ...other.board.filter(targetable).map(c => c.instanceId)];
     case "guerison": return [...autresAllies, "friendly_hero"];
+    case "entrave": return other.board.filter(targetable).map(c => c.instanceId);
     default: return [];
   }
 }
@@ -15923,6 +15929,11 @@ function applyActionCibleeDeCreature(
   if (!targetId) return;
   if (kw === "guerison") { applyGuerisonTo(targetId, x, controller); return; }
   const target = findCreatureOnBoard(controller, targetId) ?? findCreatureOnBoard(other, targetId);
+  if (kw === "entrave") {
+    // Entrave X : X tours de paralysie (X absent ⇒ 1), comme la forme action.
+    if (target) paralyser(target, x);
+    return;
+  }
   if (kw === "execution") {
     if (!idSousPlafond(targetId, coutMax, controller, other)) return;
     // Mise à 0 des PV : la mort suit son traitement normal, râles compris.
@@ -15979,6 +15990,7 @@ export function getCreatureTargets(state: GameState, card: Card): string[] {
       case "execution":
       case "silence":
       case "guerison":
+      case "entrave":
         // Sur elle-même : aucune cible, on passe au mot-clé suivant.
         if (kwInstanceSoi(instanceOnPlay(card, kw))) continue;
         return actionCibleeTargetIds(kw, player, opponent, null, kw === "execution" ? plafond(kw) : undefined);

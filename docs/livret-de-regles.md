@@ -381,7 +381,7 @@ Nom de la capacité, type de carte qui peut la porter, effet. X et Y sont les va
 - **Déferlement X** (unité et action) — Inflige X dégâts à toutes les unités ennemies.
 - **Boomerang** (action) — Après sa résolution, cette action est mélangée dans votre deck au lieu d'aller au cimetière.
 - **Siphon X** (action) — Inflige X dégâts à une cible et soigne votre héros du même montant
-- **Entrave X** (action) — Paralyse une unité ennemie ciblée pendant X tour(s)
+- **Entrave X** (unité et action) — Paralyse une unité ennemie ciblée pendant X tour(s).
 - **Exécution X** (unité et action) — Détruit une unité ennemie ciblée de coût ≤ X.
 - **Silence** (unité et action) — Retire tous les mots-clés d'une autre unité ciblée et ramène ses stats à leur valeur d'origine.
 - **Renforcement +X/+Y** (unité et action) — Donne +X ATK et +Y PV de façon permanente à une autre unité alliée ciblée.
@@ -918,6 +918,7 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Une unité paralysée ne peut ni attaquer ni activer de capacité.
 - Une nouvelle paralysie ne raccourcit jamais une paralysie en cours : la plus longue des deux durées restantes est conservée (Entrave 1 sur une unité sous Entrave 3 la laisse à 3).
 - Une Entrave sans valeur, comme la capacité Paralysie, dure un seul tour du contrôleur de la cible.
+- Entrave X existe aussi comme capacité d'unité : elle paralyse une unité ennemie que vous désignez, ou toutes les unités ennemies si la carte l'indique. Une unité Invisible ne peut pas être désignée ; Transcendance ne protège pas de la capacité d'une unité.
 
 **Esprit de corps**
 - À chaque déclenchement, l'unité gagne autant de points que le nombre d'Esprit de corps que vous avez déjà déclenchés depuis le début de la partie ; chaque point est tiré au hasard entre +1 ATK et +1 PV.

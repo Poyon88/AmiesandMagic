@@ -496,6 +496,10 @@
         "desc": "Niszczy wskazaną wrogą jednostkę o koszcie ≤ X.",
         "desc_any": "Niszczy wskazaną wrogą jednostkę."
       },
+      "entrave": {
+        "label": "Pęta X",
+        "desc": "Paraliżuje wybraną jednostkę wroga na X tur(y)."
+      },
       "silence": {
         "label": "Cisza",
         "desc": "Usuwa wszystkie słowa kluczowe wskazanej innej jednostki i przywraca jej statystyki do wartości pierwotnych."
@@ -2378,6 +2382,7 @@
         "sacrifice": "Zniszcz wszystkie inne sojusznicze jednostki, aby trwale zyskać ich PV i ATK.",
         "execution": "Niszczy {cibles} o koszcie ≤ X, wraz z przedmiotami.",
         "execution_any": "Niszczy {cibles}, wraz z przedmiotami.",
+        "entrave": "Paraliżuje {cibles} na X tur.",
         "silence": "Usuwa wszystkie słowa kluczowe {cibles}, wraz z przedmiotami, i przywraca ich statystyki do wartości początkowych.",
         "guerison": "Przywraca X PV wszystkim pozostałym sojuszniczym jednostkom i twojemu bohaterowi.",
         "purete": "Dopóki twój cmentarz jest pusty, wszystkie pozostałe sojusznicze jednostki zyskują +X ATK i +Y PV.",

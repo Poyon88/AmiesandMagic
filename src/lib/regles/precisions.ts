@@ -765,8 +765,9 @@ export const PRECISIONS: Precision[] = [
       "Une unité paralysée ne peut ni attaquer ni activer de capacité.",
       "Une nouvelle paralysie ne raccourcit jamais une paralysie en cours : la plus longue des deux durées restantes est conservée (Entrave 1 sur une unité sous Entrave 3 la laisse à 3).",
       "Une Entrave sans valeur, comme la capacité Paralysie, dure un seul tour du contrôleur de la cible.",
+      "Entrave X existe aussi comme capacité d'unité : elle paralyse une unité ennemie que vous désignez, ou toutes les unités ennemies si la carte l'indique. Une unité Invisible ne peut pas être désignée ; Transcendance ne protège pas de la capacité d'une unité.",
     ],
-    sources: ["game/entrave-x.test.ts", "game/engine.ts"],
+    sources: ["game/entrave-x.test.ts", "game/entrave-creature.test.ts", "game/engine.ts"],
   },
   {
     type: "capacite",

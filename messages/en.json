@@ -496,6 +496,10 @@
         "desc": "Destroys a targeted enemy unit with cost ≤ X.",
         "desc_any": "Destroys a targeted enemy unit."
       },
+      "entrave": {
+        "label": "Shackle X",
+        "desc": "Paralyzes a targeted enemy unit for X turn(s)."
+      },
       "silence": {
         "label": "Silence",
         "desc": "Removes all keywords from a targeted other unit and resets its stats to their original values."
@@ -2378,6 +2382,7 @@
         "sacrifice": "Destroy all other allied units to permanently gain their HP and ATK.",
         "execution": "Destroys {cibles} with cost ≤ X, items included.",
         "execution_any": "Destroys {cibles}, items included.",
+        "entrave": "Paralyzes {cibles} for X turn(s).",
         "silence": "Removes all keywords from {cibles}, items included, and resets their stats to their original values.",
         "guerison": "Restores X HP to all other allied units and to your hero.",
         "purete": "While your graveyard is empty, all other allied units gain +X ATK and +Y HP.",

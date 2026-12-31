@@ -1162,7 +1162,15 @@ export const ABILITIES: Record<string, AbilityDef> = {
   entrave: {
     id: "entrave", label: "Entrave X", symbol: "⛓️",
     desc: "Paralyse une unité ennemie ciblée pendant X tour(s)",
-    applicable_to: ["spell"],
+    applicable_to: ["creature", "spell"],
+    // Forme créature (2026-12-31) : une unité ENNEMIE désignée (« A » : toutes
+    // les unités ennemies), X tours de paralysie. Capacité d'unité ⇒
+    // Transcendance ne protège pas. Coût : celui que le calibrage donne déjà à
+    // la forme action (4,82 + 1,81 par X), repris ici comme repli.
+    creature: {
+      cost: 5, costPerX: 2, se: 3.0, minTier: 2, scalable: true, zone: "Terrain",
+      desc: "Paralyse une unité ennemie ciblée pendant X tour(s).",
+    },
     spell: { params: ["amount"], needsTarget: true, targetType: "enemy_creature" },
   },
   execution: {

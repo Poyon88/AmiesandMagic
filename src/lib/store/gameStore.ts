@@ -372,6 +372,7 @@ function pendingTriggerOverlay(
     affaiblissement: `🔻 Affaiblissement — choisissez l'unité ennemie à affaiblir${t.x != null ? ` (-${t.x}/-${t.y ?? 0})` : ""}`,
     benediction: "✝️ Bénédiction — choisissez l'unité alliée à soigner entièrement",
     execution: "☠️ Exécution — choisissez l'unité ennemie à détruire",
+    entrave: `⛓️ Entrave — choisissez l'unité ennemie à paralyser${t.x ? ` (${t.x} tour${t.x > 1 ? "s" : ""})` : ""}`,
     silence: "🤫 Silence — choisissez l'unité à réduire au silence",
     guerison: `💚 Guérison — choisissez l'unité alliée ou le héros à soigner${t.x ? ` (${t.x} PV)` : ""}`,
     renforcement: `⬆️ Renforcement — choisissez l'unité alliée qui reçoit${t.x != null ? ` +${t.x}/+${t.y ?? 0}` : " le bonus"}`,

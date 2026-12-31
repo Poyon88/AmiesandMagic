@@ -496,6 +496,10 @@
         "desc": "Distrugge un'unità nemica bersaglio di costo ≤ X.",
         "desc_any": "Distrugge un'unità nemica bersaglio."
       },
+      "entrave": {
+        "label": "Intralcio X",
+        "desc": "Paralizza un'unità nemica bersaglio per X turno/i."
+      },
       "silence": {
         "label": "Silenzio",
         "desc": "Rimuove tutte le parole chiave di un'altra unità bersaglio e riporta le sue statistiche al valore originale."
@@ -2378,6 +2382,7 @@
         "sacrifice": "Distruggi tutte le altre unità alleate per ottenere in modo permanente i loro PV e il loro ATT.",
         "execution": "Distrugge {cibles} di costo ≤ X, oggetti inclusi.",
         "execution_any": "Distrugge {cibles}, oggetti inclusi.",
+        "entrave": "Paralizza {cibles} per X turno/i.",
         "silence": "Rimuove tutte le parole chiave di {cibles}, oggetti inclusi, e riporta le loro statistiche al valore originale.",
         "guerison": "Ripristina X PV a tutte le altre unità alleate e al tuo eroe.",
         "purete": "Finché il tuo cimitero è vuoto, tutte le altre unità alleate guadagnano +X ATK e +Y PV.",

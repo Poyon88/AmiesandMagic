@@ -150,6 +150,9 @@ export type Keyword =
   | "execution"
   | "silence"
   | "guerison"
+  // Polymorphe (2026-12-31) — forme créature d'Entrave X : paralyse une unité
+  // ennemie pendant X tours ; portée « toutes » selon l'instance.
+  | "entrave"
   // Polymorphic — summon a random collection creature of cost X (same alignment, current format)
   | "invocation"
   // Polymorphic — plusieurs Invocations d'un coup, le coût de CHACUNE étant fixé

@@ -496,6 +496,10 @@
         "desc": "Destruye una unidad enemiga objetivo de coste ≤ X.",
         "desc_any": "Destruye una unidad enemiga objetivo."
       },
+      "entrave": {
+        "label": "Entorpecimiento X",
+        "desc": "Paraliza a una unidad enemiga objetivo durante X turno(s)."
+      },
       "silence": {
         "label": "Silencio",
         "desc": "Elimina todas las palabras clave de otra unidad objetivo y devuelve sus estadísticas a su valor original."
@@ -2378,6 +2382,7 @@
         "sacrifice": "Destruye todas las demás unidades aliadas para ganar sus PV y su ATK de forma permanente.",
         "execution": "Destruye a {cibles} de coste ≤ X, objetos incluidos.",
         "execution_any": "Destruye {cibles}, incluidos los objetos.",
+        "entrave": "Paraliza a {cibles} durante X turno(s).",
         "silence": "Elimina todas las palabras clave de {cibles}, incluidos los objetos, y devuelve sus estadísticas a su valor original.",
         "guerison": "Restaura X PV a todas las demás unidades aliadas y a tu héroe.",
         "purete": "Mientras tu cementerio esté vacío, todas las demás unidades aliadas ganan +X ATQ y +Y PV.",
