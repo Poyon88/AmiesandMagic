@@ -750,9 +750,10 @@ body[data-am-detail-carte] .am-colonne-tour {
     }
     /* Plateau de jeu sur iPad (la barre d'état n'existe pas sur un iPhone en
        paysage) : il commence sous la bande floutée, sinon le nom de
-       l'adversaire et le haut des portraits y disparaissaient. La bande
-       déborde un peu les 1,5 rem retenus pour les pages : 2,25 rem ici, où
-       portraits et pioches touchent le bord.
+       l'adversaire et le haut des portraits y disparaissaient. Le plateau
+       lui-même couvre la bande ; seuls ses éléments du haut en descendent
+       (marge `--am-decal-haut` posée par le plateau). La bande déborde un peu les 1,5 rem retenus
+       pour les pages : 2,25 rem ici, où portraits et pioches touchent le bord.
        En bas, la fenêtre ne montre pas toute la hauteur que la page croit
        avoir : il manque la hauteur de la barre d'état (mesuré sur capture le
        2026-12-31 : 33 px invisibles pour une barre de 32). Le plateau s'arrête

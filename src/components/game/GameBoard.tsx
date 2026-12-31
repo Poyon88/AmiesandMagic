@@ -90,11 +90,13 @@ const MAIN_DROITE_TABLETTE = 270;
 /** Tablette : les colonnes de héros, un peu réduites, tiennent dans les coins
  *  au-dessus et au-dessous des rangées. */
 const ZOOM_HEROS_TABLETTE = 0.85;
-/** Marges du cadre du plateau, en haut et en bas. Application installée sur
- *  iPad (cf. globals.css) : `--am-flou-haut` est la bande que iOS floute sous
- *  la barre d'état, `--am-mort-bas` la bande du bas de l'écran que la fenêtre
- *  ne montre pas. Nulles ailleurs. */
-const MARGE_HAUT_PLATEAU = "calc(env(safe-area-inset-top) + var(--am-flou-haut, 0px))";
+/** Marges du cadre du plateau, en haut et en bas. `--am-mort-bas` :
+ *  application installée sur iPad (cf. globals.css), bande du bas de l'écran
+ *  que la fenêtre ne montre pas — nulle ailleurs.
+ *  La bande que iOS floute SOUS la barre d'état (`--am-flou-haut`) n'est pas
+ *  une marge : le plateau la couvre, et seuls les éléments du haut en sortent
+ *  (marge `--am-decal-haut`) — la retirer au cadre rétrécissait tout. */
+const MARGE_HAUT_PLATEAU = "env(safe-area-inset-top)";
 const MARGE_BAS_PLATEAU = "max(env(safe-area-inset-bottom), var(--am-mort-bas, 0px))";
 /** Téléphone : marge que garde une main pleine au bord gauche de l'écran. */
 const MARGE_GAUCHE_MAIN_TELEPHONE = 16;
@@ -381,9 +383,16 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
       // the collapsible iOS Safari toolbar and forces the user to scroll.
       const availW =
         el?.clientWidth || (typeof window !== "undefined" ? window.innerWidth : largeurMin(DESIGN_H));
-      const availH =
+      const hauteurCadre =
         el?.clientHeight || (typeof window !== "undefined" ? window.innerHeight : DESIGN_H);
-      const telephone = coarse && availH < SEUIL_TELEPHONE_H;
+      const telephone = coarse && hauteurCadre < SEUIL_TELEPHONE_H;
+      // `clientHeight` COMPREND les marges intérieures : il faut les retirer
+      // pour avoir la hauteur utile, sinon le canevas prenait la hauteur de
+      // l'écran entier et passait sous la barre d'état comme sous la bande du
+      // bas (constaté sur iPad le 2026-12-31 : mana et main coupés). Pas sur
+      // téléphone, dont le gabarit a été réglé sur le cadre entier.
+      const marges = el && !telephone ? getComputedStyle(el) : null;
+      const availH = hauteurCadre - (marges ? (parseFloat(marges.paddingTop) || 0) + (parseFloat(marges.paddingBottom) || 0) : 0);
       const surTablette = coarse && !telephone;
       const gabarit = gabaritPlateau(
         availW, availH, telephone ? DESIGN_H_PHONE : DESIGN_H, surTablette ? LARGEUR_MIN_TABLETTE : undefined,
@@ -1661,6 +1670,9 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
         style={{
           // Lu par les commandes qui s'agrandissent sur téléphone (cf. touchK).
           ["--touch-k" as string]: touchK,
+          // Bande floutée de l'iPad, en pixels de DESSIN : les éléments du haut
+          // (marge `--am-decal-haut`) descendent d'autant.
+          ["--am-decal-haut" as string]: `calc(var(--am-flou-haut, 0px) / ${boardScale})`,
           position: "absolute",
           left: "50%",
           // Centré dans la zone UTILE et non dans le cadre entier : `50%` se
@@ -1845,7 +1857,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             it always was. */}
         {opponent.hand.length > 0 && !phone && (
           <div
-            className={`absolute z-20 flex items-center gap-3 ${
+            className={`mt-[var(--am-decal-haut,0px)] absolute z-20 flex items-center gap-3 ${
               isMtgo
                 // Calée sur la LARGEUR du portrait de héros (1 % de marge +
                 // 192 / 208 px de cadre + 12 px d'air) plutôt qu'un 14 % de
@@ -1906,7 +1918,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             figurine or the legacy portrait. Skipped when a 3D skin is
             set (handled in the Hero3DViewer wrapper instead). */}
         {!oppEn3D && (
-        <div data-colonne-heros-adverse className={`absolute left-[1%] z-20 flex flex-col items-center gap-1 pointer-events-none [&>*]:pointer-events-auto ${phone ? "top-[1%]" : "top-[10%] lg:top-[3%]"}`} style={zoomHeros ? { zoom: zoomHeros } : undefined}>
+        <div data-colonne-heros-adverse className={`mt-[var(--am-decal-haut,0px)] absolute left-[1%] z-20 flex flex-col items-center gap-1 pointer-events-none [&>*]:pointer-events-auto ${phone ? "top-[1%]" : "top-[10%] lg:top-[3%]"}`} style={zoomHeros ? { zoom: zoomHeros } : undefined}>
           {/* The visible HeroPowerButton has been removed to mirror the
               3D-hero UX: left-click on the portrait selects the hero
               (or activates power on own hero), right-click opens the
@@ -1946,7 +1958,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             creature row) so it doesn't crush the hand-count / mana UI. At lg+
             it snaps back to the top-left corner. */}
         {oppEn3D && (
-          <div data-colonne-heros-adverse className={`absolute left-[1%] z-20 flex flex-col items-center gap-1 pointer-events-none [&>*]:pointer-events-auto ${phone ? "top-[1%]" : "top-[10%] lg:top-[3%]"}`} style={zoomHeros ? { zoom: zoomHeros } : undefined}>
+          <div data-colonne-heros-adverse className={`mt-[var(--am-decal-haut,0px)] absolute left-[1%] z-20 flex flex-col items-center gap-1 pointer-events-none [&>*]:pointer-events-auto ${phone ? "top-[1%]" : "top-[10%] lg:top-[3%]"}`} style={zoomHeros ? { zoom: zoomHeros } : undefined}>
             <HeroOrbit {...opponentOrbit}>
             <Hero3DViewer
               hero={opponent.hero}
@@ -2044,7 +2056,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
             mirroring the player's bottom-left arrangement. The opponent's
             hand-back stack moved to top-center to make room. */}
         {isMtgo && (
-          <div data-cycle-deck="opponent" className="absolute top-[3%] right-[1.5%] z-30">
+          <div data-cycle-deck="opponent" className="mt-[var(--am-decal-haut,0px)] absolute top-[3%] right-[1.5%] z-30">
             <ArenaDeckGraveyardCluster
               deckCount={opponent.deck.length}
               cardBackUrl={opponentCardBackUrl}
@@ -2060,7 +2072,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
 
         {/* ============= OPPONENT BOARD (creatures) ============= */}
         <div
-          className={`absolute left-0 right-0 flex justify-center items-center overflow-visible ${phone ? "top-[1%] h-[31.5%]" : etroit ? "top-[22.5%] h-[24%] px-8" : "top-[14%] h-[24%] px-8"}`}
+          className={`absolute left-0 right-0 flex justify-center items-center overflow-visible ${phone ? "top-[1%] h-[31.5%]" : etroit ? "top-[22.5%] mt-[calc(var(--am-decal-haut,0px)*0.6)] h-[24%] px-8" : "top-[14%] h-[24%] px-8"}`}
         >
           {/* Enveloppe de la rangée : c'est elle qui rétrécit (zoom) quand la
               rangée est trop garnie pour un téléphone. */}
@@ -2126,7 +2138,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
           onDrop={handleDropOnBoard}
           onDragOver={handleDragOver}
           onDragLeave={handleDragLeave}
-          className={`absolute left-0 right-0 flex items-center justify-center transition-all overflow-visible ${phone ? "top-[33.5%] h-[31.5%]" : etroit ? "top-[48%] h-[24%] px-8" : "top-[46%] h-[24%] px-8"}`}
+          className={`absolute left-0 right-0 flex items-center justify-center transition-all overflow-visible ${phone ? "top-[33.5%] h-[31.5%]" : etroit ? "top-[48%] mt-[calc(var(--am-decal-haut,0px)*0.3)] h-[24%] px-8" : "top-[46%] h-[24%] px-8"}`}
         >
           <div ref={myBoardRef} className="flex justify-center gap-2 min-h-[88px] items-center" style={{ zoom: zoomRangee(myPlayer.board.length, objetsLibres(mesObjets).length) }}>
           {myPlayer.board.length === 0 && pendingPreview ? (
@@ -2874,7 +2886,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
         <div
           data-mention-ordinateur=""
           className="pointer-events-none fixed left-1/2 top-1 z-30 -translate-x-1/2 rounded-full border border-am-gold/40 bg-slate-950/75 px-3 py-0.5 text-[11px] font-semibold tracking-wide text-am-ink"
-          style={{ top: `max(0.25rem, ${MARGE_HAUT_PLATEAU})` }}
+          style={{ top: `max(0.25rem, calc(${MARGE_HAUT_PLATEAU} + var(--am-flou-haut, 0px)))` }}
         >
           {t("solo_adversaire", { deck: solo.adversaire })}
         </div>
