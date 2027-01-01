@@ -38,6 +38,13 @@ export const decksEtFormats: Chapitre = {
 - Tant que le Classique est fermé, on peut déjà **construire** un deck Classique — le deck builder le propose avec la mention « non disponible actuellement » — mais pas le **jouer** : il n'apparaît pas sur l'écran de jeu, et le deck porte la même mention dans la liste des decks.
 - Quand une compétition ouvre le Classique, il devient jouable pour tous les joueurs, avec une recherche de partie propre à ce format.
 
+**Deck au hasard.** Au moment de choisir son deck — en ligne comme contre l'ordinateur — on peut demander un deck tiré au hasard, dans la faction de son choix, dans une alliance, ou dans n'importe quelle faction.
+- Le deck compte ${DECK_SIZE} cartes d'une seule faction, avec un héros de cette faction tiré lui aussi au hasard. Il ne contient ni Mercenaires ni cartes Universel.
+- Il n'utilise que les cartes et les héros que le joueur possède. Une faction où sa collection ne suffit pas à former un deck n'est pas proposée. Le deck de l'ordinateur, lui, est tiré dans tout le catalogue.
+- Il respecte les règles de construction : un exemplaire par carte non commune, trois par Commune, la répartition par rareté (une carte peut occuper un emplacement d'une rareté supérieure à la sienne) et le plafond par capacité.
+- Sa courbe de mana est toujours la même — 6, 9, 9, 8, 6, 5, 3, 2, 1 et 1 cartes pour les coûts 1 à 10 — avec 32 unités et 18 actions. Quand un coût manque de cartes, le tirage prend dans le coût voisin.
+- Le joueur découvre son deck en le jouant : il n'est pas montré avant la partie, ne peut pas être retiré, et n'est pas conservé dans la liste des decks. La partie donne les mêmes récompenses qu'une autre.
+
 **Singulier.** Un deck sans aucune carte en double est dit singulier. Certaines capacités portent la condition Singulier (icône bicolore) : elles n'agissent que si le **deck de départ** de leur contrôleur ne contenait aucun doublon.
 - Cet état est fixé au lancement de la partie et ne change plus : les cartes conquises, générées ou copiées en cours de partie n'y changent rien.
 - Une carte gagnée en partie profite de l'état de son nouveau contrôleur, pas de celui de son ancien propriétaire.

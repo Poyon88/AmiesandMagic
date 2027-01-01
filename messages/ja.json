@@ -370,7 +370,7 @@
       },
       "rassemblement": {
         "label": "集結 X",
-        "desc": "デッキの上からX枚を公開し、{race_pl}を手札に残して残りを捨てる。"
+        "desc": "デッキの上からX枚のカードを公開し、{race_pl}(ユニット)は手札に加え、残りは捨てる。"
       },
       "invocations_multiples": {
         "label": "複数召喚",
@@ -717,7 +717,7 @@
       },
       "rassemblement": {
         "label": "結集 X",
-        "desc": "デッキの上からX枚を公開し、{race_pl}を手札に残して残りを捨てる。"
+        "desc": "デッキの上からX枚のカードを公開し、{race_pl}(ユニット)は手札に加え、残りは捨てる。"
       },
       "rappel": {
         "label": "リコール X",
@@ -3885,6 +3885,7 @@
     "divination_subtitle": "デッキの一番上に置くカードを選んでください",
     "graveyard_select_prompt": "墓地からカードを選んでください",
     "graveyard_hint_touch": "カードをタップして拡大・もう一度タップで説明表示",
+    "graveyard_drag_hint": "ドラッグでウィンドウを移動 · ダブルクリックで中央に戻す",
     "graveyard_hint_hover": "カードにカーソルを合わせて拡大・右クリックでイラスト／説明を切替",
     "seconde_vie_hint": "セカンドライフ：対象となるカードをダブルクリックしてください。",
     "seconde_vie_blocked_turn": "あなたのターンではありません。",
@@ -3927,7 +3928,17 @@
     "solo_titre": "コンピューター戦",
     "solo_sous_titre": "対戦相手を待たずにデッキを試せます。",
     "solo_choisir_adversaire": "対戦相手を選ぶ",
-    "solo_au_hasard": "ランダム",
+    "solo_au_hasard": "ランダムな構築済みデッキ",
+    "hasard_tuile": "ランダムデッキ",
+    "hasard_sous_titre_moi": "あなたのコレクションから、単一の陣営のカードを50枚抽出します",
+    "hasard_sous_titre_ordinateur": "全カードの中から、単一の陣営のカードを50枚抽出します",
+    "hasard_portee": "デッキを抽出する陣営",
+    "hasard_tout": "すべての陣営",
+    "hasard_toute_alliance": "{alliance} — すべての陣営",
+    "hasard_chargement": "選べる陣営を検索中…",
+    "hasard_aucune_faction": "ランダムデッキを作成できません。ヒーローと、同じ陣営のカードが十分に必要です。",
+    "hasard_erreur": "ランダムデッキを抽出できませんでした。もう一度お試しください。",
+    "hasard_tirage": "デッキを抽出中…",
     "solo_lancer": "対戦開始",
     "solo_sans_enjeu": "トレーニング対戦:制限時間も報酬もありません。",
     "solo_aucun_adversaire": "現在、対戦可能な相手がいません。",
@@ -4398,6 +4409,7 @@
     "board_not_for_faction": "このボードは、このデッキの陣営では使用できません。",
     "card_back_not_for_faction": "このカード裏面は、このデッキの陣営では使用できません。",
     "hero_other_faction": "このヒーローは{faction}の所属です。この陣営のカードしか率いることができません。",
+    "deck_cards_other_faction": "このデッキには、ヒーローの陣営({faction})とは異なる陣営のカードが含まれています。ヒーローを変更するか、それらのカードを取り除いてください。",
     "hero_without_faction": "このヒーローにはまだ陣営がないため、デッキを率いることができません。",
     "card_other_faction_than_hero": "ヒーローの陣営({faction})とは別の陣営のカード",
     "choose_hero_first_decor": "先にヒーローを選んでください。ボードと裏面はそのヒーローの陣営のものになります。",
@@ -4451,8 +4463,7 @@
     "items_badge": "{count, plural, other {#個}}のアイテムを含む — 削除が必要",
     "hero_off_faction_badge": "ヒーローとカードの陣営が不一致 — 要修正",
     "unplayable_reason": "このデッキには、所持していない同盟のカードが含まれています:{alliances}。デッキはそのまま保持されます。再プレイするには同盟を取り戻してください。",
-    "unplayable_rebuy": "ショップで入手する",
-    "deck_cards_other_faction": "このデッキには、ヒーローの陣営({faction})とは異なる陣営のカードが含まれています。ヒーローを変更するか、それらのカードを取り除いてください。"
+    "unplayable_rebuy": "ショップで入手する"
   },
   "cardBacks": {
     "eyebrow": "スタイルを見せよう",

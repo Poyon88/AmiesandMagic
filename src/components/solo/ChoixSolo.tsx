@@ -3,7 +3,7 @@
 // Choix d'une partie CONTRE L'ORDINATEUR : mon deck, puis l'adversaire (un deck
 // prédéfini, ou au hasard). Une partie déjà en cours dans ce navigateur est
 // proposée à la reprise.
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useVocab } from "@/i18n/useVocab";
@@ -12,6 +12,7 @@ import AmHeading from "@/components/ui/AmHeading";
 import AmPanel from "@/components/ui/AmPanel";
 import { AmButton } from "@/components/ui/AmButton";
 import type { DeckOrdinateur } from "@/lib/solo/server";
+import ChoixDeckHasard, { creerDeckHasard, type PorteeHasard } from "@/components/game/ChoixDeckHasard";
 import { ecrirePartie, effacerPartie, lirePartie, type PartieSolo } from "@/lib/solo/sauvegarde";
 
 interface Props {
@@ -35,20 +36,51 @@ export default function ChoixSolo({ userId, decks, adversaires, mesAdversaires }
   const tDeck = useTranslations("deck");
   const vocab = useVocab();
   const router = useRouter();
-  const [deckId, setDeckId] = useState<number | null>(decks[0]?.id ?? null);
-  /** `null` = au hasard. */
-  const [botDeckId, setBotDeckId] = useState<number | null>(null);
+  /** "hasard" = deck tiré au hasard dans ma collection. */
+  const [deckId, setDeckId] = useState<number | "hasard" | null>(decks[0]?.id ?? "hasard");
+  /** `null` = un deck prédéfini au hasard ; "hasard" = deck tiré au hasard. */
+  const [botDeckId, setBotDeckId] = useState<number | "hasard" | null>(adversaires.length + mesAdversaires.length > 0 ? null : "hasard");
+  const [maPortee, setMaPortee] = useState<PorteeHasard>({ portee: "tout" });
+  const [saPortee, setSaPortee] = useState<PorteeHasard>({ portee: "tout" });
+  const [monHasardPossible, setMonHasardPossible] = useState(false);
+  const [sonHasardPossible, setSonHasardPossible] = useState(false);
+  const [lancement, setLancement] = useState(false);
+  const [erreur, setErreur] = useState<string | null>(null);
+  const surMonHasard = useCallback((p: boolean) => setMonHasardPossible(p), []);
+  const surSonHasard = useCallback((p: boolean) => setSonHasardPossible(p), []);
   const [enCours, setEnCours] = useState<PartieSolo | null>(null);
 
   // Lu après le montage : `localStorage` n'existe pas au rendu serveur.
   useEffect(() => { setEnCours(lirePartie(userId)); }, [userId]);
 
-  function lancer() {
-    // « Au hasard » tire parmi les decks prédéfinis ; à défaut, parmi les siens.
-    const hasard = adversaires.length ? adversaires : mesAdversaires;
-    if (deckId == null || hasard.length === 0) return;
-    const adv = [...adversaires, ...mesAdversaires].find((d) => d.id === botDeckId) ?? hasard[Math.floor(Math.random() * hasard.length)];
-    ecrirePartie(userId, { partieId: crypto.randomUUID(), deckId, botDeckId: adv.id, adversaire: adv.name });
+  const pret = deckId != null
+    && (deckId !== "hasard" || monHasardPossible)
+    && (botDeckId !== "hasard" || sonHasardPossible)
+    && (botDeckId !== null || adversaires.length + mesAdversaires.length > 0);
+
+  async function lancer() {
+    if (!pret || lancement) return;
+    setLancement(true);
+    setErreur(null);
+    // Decks au hasard : tirés et enregistrés (éphémères) côté serveur, puis
+    // lancés par leur id comme n'importe quel deck.
+    let mien: number;
+    if (deckId === "hasard") {
+      const r = await creerDeckHasard("moi", maPortee);
+      if ("erreur" in r) { setErreur(t(r.erreur === "erreur" ? "hasard_erreur" : "hasard_aucune_faction")); setLancement(false); return; }
+      mien = r.deckId;
+    } else mien = deckId as number;
+    let adv: { id: number; name: string };
+    if (botDeckId === "hasard") {
+      const r = await creerDeckHasard("ordinateur", saPortee);
+      if ("erreur" in r) { setErreur(t(r.erreur === "erreur" ? "hasard_erreur" : "hasard_aucune_faction")); setLancement(false); return; }
+      adv = { id: r.deckId, name: r.nom };
+    } else {
+      // « Un deck prédéfini au hasard » tire parmi les prédéfinis ; à défaut, parmi les siens.
+      const hasard = adversaires.length ? adversaires : mesAdversaires;
+      adv = [...adversaires, ...mesAdversaires].find((d) => d.id === botDeckId) ?? hasard[Math.floor(Math.random() * hasard.length)];
+    }
+    ecrirePartie(userId, { partieId: crypto.randomUUID(), deckId: mien, botDeckId: adv.id, adversaire: adv.name });
     window.location.href = "/solo/partie";
   }
 
@@ -87,14 +119,7 @@ export default function ChoixSolo({ userId, decks, adversaires, mesAdversaires }
             </div>
           )}
 
-          {decks.length === 0 ? (
-            <div className="text-center py-8">
-              <p className="text-am-ink-soft mb-6 font-[family-name:var(--font-crimson),serif] italic text-lg">{t("queue_no_valid_deck")}</p>
-              <AmButton variant="gold" size="md" onClick={() => router.push("/decks/builder")}>{t("queue_create_deck")}</AmButton>
-            </div>
-          ) : adversaires.length + mesAdversaires.length === 0 ? (
-            <p className="text-center py-8 text-am-ink-soft font-[family-name:var(--font-crimson),serif] italic text-lg">{t("solo_aucun_adversaire")}</p>
-          ) : (
+          {(
             <>
               <label className={etiquette}>{t("queue_select_deck_label")}</label>
               <div className="space-y-2 mb-7 max-h-52 overflow-y-auto pr-1">
@@ -103,15 +128,21 @@ export default function ChoixSolo({ userId, decks, adversaires, mesAdversaires }
                     <span className="font-display font-semibold text-am-ink tracking-wide">{d.name}</span>
                   </button>
                 ))}
+                <ChoixDeckHasard pour="moi" choisi={deckId === "hasard"} onChoisir={() => setDeckId("hasard")}
+                  portee={maPortee} onPortee={setMaPortee} onDisponible={surMonHasard} classeTuile={tuile} />
               </div>
 
               <div className="am-rule mb-6" />
 
               <label className={etiquette}>{t("solo_choisir_adversaire")}</label>
               <div className="space-y-2 mb-7 max-h-64 overflow-y-auto pr-1">
-                <button onClick={() => setBotDeckId(null)} className={tuile(botDeckId === null)}>
-                  <span className="font-display font-semibold text-am-ink tracking-wide">{t("solo_au_hasard")}</span>
-                </button>
+                <ChoixDeckHasard pour="ordinateur" choisi={botDeckId === "hasard"} onChoisir={() => setBotDeckId("hasard")}
+                  portee={saPortee} onPortee={setSaPortee} onDisponible={surSonHasard} classeTuile={tuile} />
+                {adversaires.length + mesAdversaires.length > 0 && (
+                  <button onClick={() => setBotDeckId(null)} className={tuile(botDeckId === null)}>
+                    <span className="font-display font-semibold text-am-ink tracking-wide">{t("solo_au_hasard")}</span>
+                  </button>
+                )}
                 {adversaires.map(tuileAdversaire)}
                 {mesAdversaires.length > 0 && (
                   <div className="pt-3 text-[10px] font-display tracking-[0.22em] uppercase text-am-ink-soft" data-solo-mes-decks="">
@@ -121,8 +152,9 @@ export default function ChoixSolo({ userId, decks, adversaires, mesAdversaires }
                 {mesAdversaires.map(tuileAdversaire)}
               </div>
 
-              <AmButton variant="gold" size="lg" onClick={lancer} disabled={deckId == null} className="w-full">
-                {t("solo_lancer")}
+              {erreur && <p className="text-am-ember text-sm mb-4 text-center">{erreur}</p>}
+              <AmButton variant="gold" size="lg" onClick={lancer} disabled={!pret || lancement} className="w-full">
+                {t(lancement ? "hasard_tirage" : "solo_lancer")}
               </AmButton>
               <p className="mt-3 text-center text-xs text-am-ink-soft">{t("solo_sans_enjeu")}</p>
             </>

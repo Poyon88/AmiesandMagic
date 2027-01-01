@@ -45,7 +45,7 @@ export default async function AdminActivitePage() {
       { label: "Lecture des profils" },
     ),
     fetchAllRows<{ user_id: string }>(
-      (from, to) => supabase.from("decks").select("user_id").order("id").range(from, to),
+      (from, to) => supabase.from("decks").select("user_id").eq("is_random", false).order("id").range(from, to),
       { label: "Lecture des decks" },
     ),
     fetchAllRows<PartieLue>(

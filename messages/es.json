@@ -370,7 +370,7 @@
       },
       "rassemblement": {
         "label": "Reunión X",
-        "desc": "Revela las X primeras cartas del mazo; conserva los {race_pl} en la mano y descarta el resto."
+        "desc": "Revela las X primeras cartas del mazo; conserva en la mano las unidades de {race_pl} y descarta el resto."
       },
       "invocations_multiples": {
         "label": "Invocaciones múltiples",
@@ -717,7 +717,7 @@
       },
       "rassemblement": {
         "label": "Reunión X",
-        "desc": "Revela las X primeras cartas del mazo; conserva los {race_pl} en la mano y descarta el resto."
+        "desc": "Revela las X primeras cartas del mazo; conserva en la mano las unidades de {race_pl} y descarta el resto."
       },
       "rappel": {
         "label": "Recuperación X",
@@ -3885,6 +3885,7 @@
     "divination_subtitle": "Elige la carta que colocarás en la cima de tu mazo",
     "graveyard_select_prompt": "Elige una carta del cementerio",
     "graveyard_hint_touch": "Toca una carta para ampliar · toca de nuevo para ver la descripción",
+    "graveyard_drag_hint": "Arrastra para mover la ventana · doble clic para volver a centrarla",
     "graveyard_hint_hover": "Pasa el cursor sobre una carta para ampliar · clic derecho para alternar imagen / descripción",
     "seconde_vie_hint": "Segunda vida: haz doble clic en una carta elegible.",
     "seconde_vie_blocked_turn": "No es tu turno.",
@@ -3927,7 +3928,17 @@
     "solo_titre": "Contra el ordenador",
     "solo_sous_titre": "Prueba un mazo sin esperar a un adversario.",
     "solo_choisir_adversaire": "Elegir adversario",
-    "solo_au_hasard": "Al azar",
+    "solo_au_hasard": "Un mazo predefinido al azar",
+    "hasard_tuile": "Mazo aleatorio",
+    "hasard_sous_titre_moi": "50 cartas extraídas de tu colección, de una sola facción",
+    "hasard_sous_titre_ordinateur": "50 cartas extraídas de todo el catálogo, de una sola facción",
+    "hasard_portee": "En qué facciones extraer el mazo",
+    "hasard_tout": "Cualquier facción",
+    "hasard_toute_alliance": "{alliance} — cualquier facción",
+    "hasard_chargement": "Buscando facciones posibles…",
+    "hasard_aucune_faction": "No es posible ningún mazo aleatorio: se necesita un héroe y suficientes cartas en una misma facción.",
+    "hasard_erreur": "No se ha podido extraer el mazo aleatorio. Inténtalo de nuevo.",
+    "hasard_tirage": "Extrayendo el mazo…",
     "solo_lancer": "Iniciar la partida",
     "solo_sans_enjeu": "Partida de entrenamiento: sin cronómetro ni recompensa.",
     "solo_aucun_adversaire": "No hay ningún adversario disponible por el momento.",
@@ -4398,6 +4409,7 @@
     "board_not_for_faction": "Este tablero no se puede usar con la facción de este mazo.",
     "card_back_not_for_faction": "Este dorso de carta no se puede usar con la facción de este mazo.",
     "hero_other_faction": "Este héroe pertenece a la facción {faction}: solo dirige cartas de esa facción.",
+    "deck_cards_other_faction": "Este mazo contiene cartas de otra facción distinta a la de su héroe ({faction}): cambia de héroe o retira esas cartas.",
     "hero_without_faction": "Este héroe aún no tiene facción: no puede dirigir ningún mazo.",
     "card_other_faction_than_hero": "Carta de una facción distinta a la del héroe ({faction})",
     "choose_hero_first_decor": "Elige primero un héroe: los tableros y dorsos son los de su facción.",
@@ -4451,8 +4463,7 @@
     "items_badge": "Contiene {count, plural, one {# objeto} other {# objetos}} — a retirar",
     "hero_off_faction_badge": "Héroe y cartas de facciones distintas — por corregir",
     "unplayable_reason": "Este mazo contiene cartas de alianzas que ya no posees: {alliances}. Sigue intacto: recupera la alianza para volver a jugarlo.",
-    "unplayable_rebuy": "Recuperar en la tienda",
-    "deck_cards_other_faction": "Este mazo contiene cartas de otra facción distinta a la de su héroe ({faction}): cambia de héroe o retira esas cartas."
+    "unplayable_rebuy": "Recuperar en la tienda"
   },
   "cardBacks": {
     "eyebrow": "Muestra tu estilo",

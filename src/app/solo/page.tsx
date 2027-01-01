@@ -26,7 +26,7 @@ export default async function SoloPage() {
   // carte retirée, format ouvert.
   const admin = getAdminClient();
   const [{ data: decks }, { data: formats }, adversaires, mesAdversaires] = await Promise.all([
-    supabase.from("decks").select("id, name, hero_id, format_id, deck_cards (card_id, quantity)").eq("user_id", user.id).order("updated_at", { ascending: false }),
+    supabase.from("decks").select("id, name, hero_id, format_id, deck_cards (card_id, quantity)").eq("user_id", user.id).eq("is_random", false).order("updated_at", { ascending: false }),
     supabase.from("formats").select("*").order("id"),
     decksOrdinateur(admin),
     // Ses propres decks, que l'ordinateur peut aussi jouer.

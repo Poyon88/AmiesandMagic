@@ -370,7 +370,7 @@
       },
       "rassemblement": {
         "label": "Toplanma X",
-        "desc": "Destenin ilk X kartını gösterir; {race_pl} olanları elinde tut, kalanları at."
+        "desc": "Destenin ilk X kartını açar; {race_pl} (birimler) elinde kalır, gerisi atılır."
       },
       "invocations_multiples": {
         "label": "Çoklu Çağırma",
@@ -717,7 +717,7 @@
       },
       "rassemblement": {
         "label": "Toplanma X",
-        "desc": "Destenin ilk X kartını gösterir; {race_pl} elinizde kalsın, kalanını atın."
+        "desc": "Destenin ilk X kartını açar; {race_pl} (birimler) elinde kalır, gerisi atılır."
       },
       "rappel": {
         "label": "Geri Çağırma X",
@@ -3885,6 +3885,7 @@
     "divination_subtitle": "Çekme destenin üstüne koyacağın kartı seç",
     "graveyard_select_prompt": "Mezarlıktan bir kart seç",
     "graveyard_hint_touch": "Yakınlaştırmak için bir karta dokun · açıklamayı görmek için tekrar dokun",
+    "graveyard_drag_hint": "Pencereyi taşımak için sürükleyin · yeniden ortalamak için çift tıklayın",
     "graveyard_hint_hover": "Yakınlaştırmak için bir kartın üzerine gel · görsel / açıklama arasında geçiş yapmak için sağ tıkla",
     "seconde_vie_hint": "İkinci can: uygun bir karta çift tıklayın.",
     "seconde_vie_blocked_turn": "Sıra sizde değil.",
@@ -3927,7 +3928,17 @@
     "solo_titre": "Bilgisayara karşı",
     "solo_sous_titre": "Rakip beklemeden bir desteyi test edin.",
     "solo_choisir_adversaire": "Rakibi seç",
-    "solo_au_hasard": "Rastgele",
+    "solo_au_hasard": "Önceden hazırlanmış rastgele bir deste",
+    "hasard_tuile": "Rastgele deste",
+    "hasard_sous_titre_moi": "Koleksiyonunuzdan tek bir hizipten çekilen 50 kart",
+    "hasard_sous_titre_ordinateur": "Tüm katalogdan tek bir hizipten çekilen 50 kart",
+    "hasard_portee": "Deste hangi hiziplerden çekilsin",
+    "hasard_tout": "Herhangi bir hizip",
+    "hasard_toute_alliance": "{alliance} — herhangi bir hizip",
+    "hasard_chargement": "Olası hizipler aranıyor…",
+    "hasard_aucune_faction": "Rastgele deste oluşturulamaz: aynı hizipte bir kahraman ve yeterli sayıda kart gerekir.",
+    "hasard_erreur": "Rastgele deste çekilemedi. Tekrar deneyin.",
+    "hasard_tirage": "Deste çekiliyor…",
     "solo_lancer": "Oyunu başlat",
     "solo_sans_enjeu": "Antrenman oyunu: süre sınırı yok, ödül yok.",
     "solo_aucun_adversaire": "Şu anda uygun rakip yok.",
@@ -4398,6 +4409,7 @@
     "board_not_for_faction": "Bu tahta, bu destenin hizbi tarafından kullanılamaz.",
     "card_back_not_for_faction": "Bu kart arkası, bu destenin hizbi tarafından kullanılamaz.",
     "hero_other_faction": "Bu kahraman {faction} hizbine ait: yalnızca bu hizbin kartlarına önderlik edebilir.",
+    "deck_cards_other_faction": "Bu deste, kahramanının hizbi ({faction}) dışında başka bir hizbe ait kartlar içeriyor: kahramanı değiştirin ya da bu kartları çıkarın.",
     "hero_without_faction": "Bu kahramanın henüz bir hizbi yok: hiçbir desteye önderlik edemez.",
     "card_other_faction_than_hero": "Kahramanınkinden ({faction}) farklı bir hizbin kartı",
     "choose_hero_first_decor": "Önce bir kahraman seçin: tahtalar ve kart arkaları onun hizbine aittir.",
@@ -4451,8 +4463,7 @@
     "items_badge": "{count, plural, one {# eşya} other {# eşya}} içeriyor — çıkarılmalı",
     "hero_off_faction_badge": "Kahraman ve kartlar farklı hiziplerden — düzeltilmeli",
     "unplayable_reason": "Bu deste artık sahip olmadığınız ittifak(lar)a ait kartlar içeriyor: {alliances}. Deste olduğu gibi duruyor — yeniden oynamak için ittifakı geri alın.",
-    "unplayable_rebuy": "Mağazadan geri al",
-    "deck_cards_other_faction": "Bu deste, kahramanının hizbi ({faction}) dışında başka bir hizbe ait kartlar içeriyor: kahramanı değiştirin ya da bu kartları çıkarın."
+    "unplayable_rebuy": "Mağazadan geri al"
   },
   "cardBacks": {
     "eyebrow": "Tarzını sergile",

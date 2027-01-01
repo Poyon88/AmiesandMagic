@@ -11,6 +11,8 @@ import AmAtmosphere from "@/components/ui/AmAtmosphere";
 import AmHeading from "@/components/ui/AmHeading";
 import AmPanel from "@/components/ui/AmPanel";
 import { AmButton } from "@/components/ui/AmButton";
+import ChoixDeckHasard, { creerDeckHasard, type PorteeHasard } from "./ChoixDeckHasard";
+import { FEATURED_FORMAT_CODE } from "@/lib/game/format-order";
 
 interface ValidDeck {
   id: number;
@@ -59,9 +61,19 @@ export default function MatchmakingQueue({
     defaultFormatId(formats)
   );
   const formatDecks = validDecks.filter(d => !selectedFormatId || d.format_id === selectedFormatId);
-  const [selectedDeckId, setSelectedDeckId] = useState<number | null>(
+  const [deckChoisi, setSelectedDeckId] = useState<number | null>(
     formatDecks[0]?.id ?? null
   );
+  const selectedDeckId = deckChoisi;
+  // DECK AU HASARD : tiré dans la collection du joueur au moment de rejoindre
+  // la file. Proposé dans le seul format du jeu (Expert · Standard), celui
+  // dont le tirage suit les règles.
+  const [hasard, setHasard] = useState(formatDecks.length === 0);
+  const [porteeHasard, setPorteeHasard] = useState<PorteeHasard>({ portee: "tout" });
+  const [hasardPossible, setHasardPossible] = useState(false);
+  const [tirage, setTirage] = useState(false);
+  const surHasard = useCallback((p: boolean) => setHasardPossible(p), []);
+  const formatDuHasard = formats.find((f) => f.id === selectedFormatId)?.code === FEATURED_FORMAT_CODE;
   const [inQueue, setInQueue] = useState(false);
   const [queueTime, setQueueTime] = useState(0);
   const [error, setError] = useState("");
@@ -168,6 +180,16 @@ export default function MatchmakingQueue({
   );
 
   async function joinQueue() {
+    let selectedDeckId = deckChoisi;
+    if (hasard && formatDuHasard) {
+      if (!hasardPossible || tirage) return;
+      setTirage(true);
+      setError("");
+      const r = await creerDeckHasard("moi", porteeHasard);
+      setTirage(false);
+      if ("erreur" in r) { setError(t(r.erreur === "erreur" ? "hasard_erreur" : "hasard_aucune_faction")); return; }
+      selectedDeckId = r.deckId;
+    }
     if (!selectedDeckId) {
       setError(t('queue_select_deck_error'));
       return;
@@ -292,21 +314,18 @@ export default function MatchmakingQueue({
         <div className="mt-8">
           {!inQueue ? (
             <>
-              {validDecks.length === 0 ? (
-                <div className="text-center py-8">
-                  <p className="text-am-ink-soft mb-6 font-[family-name:var(--font-crimson),serif] italic text-lg">
-                    {t('queue_no_valid_deck')}
-                  </p>
-                  <AmButton
-                    variant="gold"
-                    size="md"
-                    onClick={() => router.push("/decks/builder")}
-                  >
-                    {t('queue_create_deck')}
-                  </AmButton>
-                </div>
-              ) : (
+              {(
                 <>
+                  {validDecks.length === 0 && (
+                    <div className="text-center pb-6">
+                      <p className="text-am-ink-soft mb-4 font-[family-name:var(--font-crimson),serif] italic text-lg">
+                        {t('queue_no_valid_deck')}
+                      </p>
+                      <AmButton variant="gold" size="md" onClick={() => router.push("/decks/builder")}>
+                        {t('queue_create_deck')}
+                      </AmButton>
+                    </div>
+                  )}
                   {/* Un seul format : rien à choisir, on ne montre pas de sélecteur. */}
                   {formats.length > 1 && (
                     <div className="mb-6">
@@ -321,6 +340,7 @@ export default function MatchmakingQueue({
                               setSelectedFormatId(f.id);
                               const firstDeck = validDecks.find(d => d.format_id === f.id);
                               setSelectedDeckId(firstDeck?.id ?? null);
+                              setHasard(!firstDeck && f.code === FEATURED_FORMAT_CODE);
                             }}
                             className={`px-4 py-2 rounded-md border text-sm font-medium transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-am-gold/60 focus-visible:ring-offset-2 focus-visible:ring-offset-am-bg-0 ${
                               selectedFormatId === f.id
@@ -340,7 +360,7 @@ export default function MatchmakingQueue({
                   <label className="block text-[11px] font-display tracking-[0.22em] uppercase text-am-gold/80 mb-3">
                     {t('queue_select_deck_label')}
                   </label>
-                  {formatDecks.length === 0 && selectedFormatId && (
+                  {formatDecks.length === 0 && selectedFormatId && !formatDuHasard && (
                     <p className="text-am-ink-soft text-sm mb-4 font-[family-name:var(--font-crimson),serif] italic">
                       {t('queue_no_deck_for_format')}
                     </p>
@@ -349,9 +369,9 @@ export default function MatchmakingQueue({
                     {formatDecks.map((deck) => (
                       <button
                         key={deck.id}
-                        onClick={() => setSelectedDeckId(deck.id)}
+                        onClick={() => { setSelectedDeckId(deck.id); setHasard(false); }}
                         className={`w-full p-4 rounded-md border text-left transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-am-gold/60 focus-visible:ring-offset-2 focus-visible:ring-offset-am-bg-0 ${
-                          selectedDeckId === deck.id
+                          !hasard && selectedDeckId === deck.id
                             ? "border-am-gold/60 bg-am-gold/10 shadow-[0_0_22px_-8px_rgba(216,178,90,0.55)]"
                             : "border-am-gold/15 bg-am-bg-1 hover:border-am-gold/40 hover:bg-am-bg-3"
                         }`}
@@ -364,6 +384,15 @@ export default function MatchmakingQueue({
                         </div>
                       </button>
                     ))}
+                    {formatDuHasard && (
+                      <ChoixDeckHasard pour="moi" choisi={hasard} onChoisir={() => setHasard(true)}
+                        portee={porteeHasard} onPortee={setPorteeHasard} onDisponible={surHasard}
+                        classeTuile={(choisie) => `w-full p-4 rounded-md border text-left transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-am-gold/60 focus-visible:ring-offset-2 focus-visible:ring-offset-am-bg-0 ${
+                          choisie
+                            ? "border-am-gold/60 bg-am-gold/10 shadow-[0_0_22px_-8px_rgba(216,178,90,0.55)]"
+                            : "border-am-gold/15 bg-am-bg-1 hover:border-am-gold/40 hover:bg-am-bg-3"
+                        }`} />
+                    )}
                   </div>
 
                   {error && (
@@ -374,10 +403,10 @@ export default function MatchmakingQueue({
                     variant="gold"
                     size="lg"
                     onClick={joinQueue}
-                    disabled={!selectedDeckId}
+                    disabled={hasard && formatDuHasard ? !hasardPossible || tirage : !selectedDeckId}
                     className="w-full"
                   >
-                    {t('queue_find_match')}
+                    {t(tirage ? 'hasard_tirage' : 'queue_find_match')}
                   </AmButton>
                 </>
               )}

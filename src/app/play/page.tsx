@@ -29,6 +29,8 @@ export default async function PlayPage() {
       `
       )
       .eq("user_id", user.id)
+      // Les decks au hasard sont éphémères : jamais listés.
+      .eq("is_random", false)
       .order("updated_at", { ascending: false }),
     supabase
       .from("formats")

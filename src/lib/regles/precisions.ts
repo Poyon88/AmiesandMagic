@@ -45,6 +45,37 @@ export const PRECISIONS: Precision[] = [
     sources: ["game/pietinement-action.test.ts"],
   },
   {
+    type: "theme",
+    theme: "Unité à plusieurs capacités de cimetière",
+    regles: [
+      "Une unité qui porte plusieurs capacités d'entrée en jeu prenant une carte de votre cimetière (Exhumation, Héritage du cimetière, Rappel) vous fait choisir une carte pour chacune, dans cet ordre : Exhumation, puis Héritage du cimetière, puis Rappel.",
+      "Une carte déjà choisie pour une capacité n'est pas proposée pour la suivante. Une capacité qui n'a aucune carte possible est sautée.",
+    ],
+    sources: ["game/choix-cimetiere-par-motcle.test.ts"],
+  },
+  {
+    type: "capacite",
+    theme: "Rassemblement X",
+    regles: [
+      "Rassemblement X révèle les X premières cartes de votre deck. Seules les UNITÉS de la race de la carte qui porte Rassemblement vont en main ; tout le reste est défaussé au cimetière.",
+      "Une action rattachée à cette race est défaussée comme les autres : Rassemblement ne garde que des unités.",
+      "Une unité de la bonne race est défaussée elle aussi si votre main est pleine.",
+    ],
+    sources: ["game/rassemblement.test.ts"],
+  },
+  {
+    type: "capacite",
+    theme: "Fureur",
+    regles: [
+      "Fureur se déclenche après TOUT dégât réellement subi par l'unité, si elle y survit : une attaque reçue, la riposte encaissée en attaquant, mais aussi une action, une capacité adverse ou un effet de mort.",
+      "Blessée en combat, elle frappe aussitôt. Blessée autrement, elle frappe une fois l'action ou la capacité en cours entièrement résolue.",
+      "Fureur est une suite d'assauts : l'unité attaque une unité adverse au hasard, encaisse sa riposte, et recommence tant qu'elle est en vie. Quand il n'y a plus d'unité adverse, elle frappe le héros adverse une fois et s'arrête.",
+      "Une seule Fureur par tour et par unité, quelle que soit la cause.",
+      "Un assaut de Fureur est une attaque : avec Piétinement, les dégâts au-delà des PV de l'unité frappée vont au héros adverse.",
+    ],
+    sources: ["game/combat-mots-cles.test.ts"],
+  },
+  {
     type: "capacite",
     theme: "Remontée X",
     regles: [

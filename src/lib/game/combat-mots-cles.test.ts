@@ -6,7 +6,7 @@
 import { describe, expect, it } from "vitest";
 import { applyAction, recalculateAuras } from "./engine";
 import { mkCard, mkInstance, mkState } from "./test-harness";
-import type { CardInstance, GameAction, GameState, Keyword } from "./types";
+import type { Card, CardInstance, GameAction, GameState, Keyword } from "./types";
 
 function unite(name: string, attack: number, health: number, keywords: Keyword[] = []): CardInstance {
   const c = mkInstance(mkCard({ name, attack, health, keywords }));
@@ -69,6 +69,76 @@ describe("Fureur — une fois par tour, pour chaque tour", () => {
     const tourP2 = applyAction(apresAttaque, { type: "end_turn" });
     expect(tourP2.currentPlayerIndex).toBe(1);
     expect(trouver(tourP2, furieux)!.fureurActive).toBe(false);
+  });
+});
+
+describe("Fureur — dégâts hors combat", () => {
+  const impact = (x: number) => mkInstance(mkCard({
+    name: "Éclat", card_type: "spell", mana_cost: 0, attack: null, health: null,
+    spell_keywords: [{ id: "impact", amount: x }],
+  } as Partial<Card>));
+  // La Fureur est une CHAÎNE d'assauts : ATK 1 de part et d'autre et beaucoup
+  // de PV, pour que les deux unités y survivent.
+  function scene(pvFurieux: number) {
+    const s = mkState();
+    const mien = unite("Mien", 1, 100);
+    const furieux = unite("Furieux", 1, pvFurieux, ["fureur"]);
+    s.players[0].board.push(mien);
+    s.players[1].board.push(furieux);
+    const sort = impact(2);
+    s.players[0].hand.push(sort);
+    return { s, mien, furieux, sort };
+  }
+  const lancer = (s: GameState, sort: CardInstance, cible: CardInstance) =>
+    applyAction(s, { type: "play_card", cardInstanceId: sort.instanceId, targetInstanceId: cible.instanceId, targetMap: { kw_0: cible.instanceId } } as GameAction);
+
+  it("blessée par une action, elle attaque l'unité adverse — et encaisse ses ripostes", () => {
+    const { s, mien, furieux, sort } = scene(50);
+    const apres = lancer(s, sort, furieux);
+    const assauts = apres.fureurStrikes ?? [];
+    expect(assauts.length).toBeGreaterThan(0);
+    expect(assauts.every((a) => a.attackerInstanceId === furieux.instanceId && a.victimInstanceId === mien.instanceId)).toBe(true);
+    expect(trouver(apres, mien)!.currentHealth).toBe(100 - assauts.length);
+    expect(trouver(apres, furieux)!.currentHealth).toBe(50 - 2 - assauts.length); // l'action, puis une riposte par assaut
+    expect(trouver(apres, furieux)!.fureurActive).toBe(true);
+  });
+
+  it("tuée par l'action, elle ne frappe pas", () => {
+    const { s, mien, furieux, sort } = scene(2);
+    const apres = lancer(s, sort, furieux);
+    expect(apres.fureurStrikes ?? []).toEqual([]);
+    expect(trouver(apres, mien)!.currentHealth).toBe(100);
+  });
+
+  it("une seule fois par tour : une deuxième action ne la relance pas", () => {
+    const { s, mien, furieux, sort } = scene(50);
+    const apres = lancer(s, sort, furieux);
+    const pv = trouver(apres, mien)!.currentHealth;
+    const second = impact(2);
+    apres.players[0].hand.push(second);
+    apres.fureurStrikes = undefined;
+    const encore = lancer(apres, second, furieux);
+    expect(encore.fureurStrikes ?? []).toEqual([]);
+    expect(trouver(encore, mien)!.currentHealth).toBe(pv);
+  });
+});
+
+describe("Fureur × Piétinement", () => {
+  it("le surplus d'un assaut de Fureur va au héros adverse", () => {
+    const s = mkState();
+    // P1 attaque le furieux (ATK 6, Piétinement) ; sa Fureur frappe l'AUTRE
+    // unité de P1, qui n'a que 1 PV : 5 dégâts débordent sur le héros de P1.
+    const agresseur = unite("Agresseur", 1, 30);
+    const frele = unite("Frêle", 0, 1);
+    const furieux = unite("Furieux", 6, 30, ["fureur", "pietinement"]);
+    s.players[0].board.push(agresseur, frele);
+    s.players[1].board.push(furieux);
+    const pvHeros = s.players[0].hero.hp;
+    // Jusqu'à ce que la chaîne tombe sur l'unité frêle (tirage semé).
+    const apres = attaquer(s, agresseur, furieux);
+    const frappes = (apres.fureurStrikes ?? []).map((f) => f.victimInstanceId);
+    expect(frappes).toContain(frele.instanceId);
+    expect(apres.players[0].hero.hp).toBeLessThanOrEqual(pvHeros - 5);
   });
 });
 

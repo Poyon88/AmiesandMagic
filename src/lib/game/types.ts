@@ -2538,6 +2538,12 @@ export interface PlayCardAction {
   targetMap?: Record<string, string>;  // multi-target: slot -> instanceId
   boardPosition?: number;
   graveyardTargetInstanceId?: string;
+  /** Carte du cimetière choisie PAR mot-clé, quand l'unité en porte plusieurs
+   *  à l'entrée en jeu (« Hiérophante Highantler » : Exhumation puis Rappel).
+   *  Clés : `exhumation`, `heritage_du_cimetiere`, `rappel`. Un mot-clé absent
+   *  retombe sur `graveyardTargetInstanceId` — les actions d'avant, qui n'ont
+   *  que ce champ, se rejouent à l'identique. */
+  graveyardTargets?: Partial<Record<string, string>>;
   divinationChoiceIndex?: number;
   /** Index de choix PAR mot-clé de deck, quand la carte en porte PLUSIEURS à
    *  l'entrée en jeu (« Veilleuse des Étoiles » : Divination puis Présage).

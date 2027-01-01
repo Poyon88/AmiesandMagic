@@ -370,7 +370,7 @@
       },
       "rassemblement": {
         "label": "Zgromadzenie X",
-        "desc": "Odkrywa X pierwszych kart talii; zatrzymaj na ręce karty: {race_pl}, resztę odrzuć."
+        "desc": "Odkrywa X pierwszych kart talii; zachowaj na ręce {race_pl} (jednostki), a resztę odrzuć."
       },
       "invocations_multiples": {
         "label": "Wielokrotne przywołanie",
@@ -717,7 +717,7 @@
       },
       "rassemblement": {
         "label": "Zbiórka X",
-        "desc": "Odkrywa X wierzchnich kart talii; zachowaj na ręce {race_pl}, resztę odrzuć."
+        "desc": "Odkrywa X pierwszych kart talii; zachowaj na ręce {race_pl} (jednostki), a resztę odrzuć."
       },
       "rappel": {
         "label": "Przywołanie X",
@@ -3885,6 +3885,7 @@
     "divination_subtitle": "Wybierz kartę, którą położysz na wierzchu swojego dobieranego stosu",
     "graveyard_select_prompt": "Wybierz kartę z cmentarza",
     "graveyard_hint_touch": "Dotknij karty, aby powiększyć · dotknij ponownie, aby zobaczyć opis",
+    "graveyard_drag_hint": "Przeciągnij, aby przesunąć okno · kliknij dwukrotnie, aby je wyśrodkować",
     "graveyard_hint_hover": "Najedź na kartę, aby powiększyć · kliknij prawym przyciskiem, aby przełączyć obraz / opis",
     "seconde_vie_hint": "Drugie życie: kliknij dwukrotnie kwalifikującą się kartę.",
     "seconde_vie_blocked_turn": "To nie twoja tura.",
@@ -3927,7 +3928,17 @@
     "solo_titre": "Przeciwko komputerowi",
     "solo_sous_titre": "Przetestuj talię, nie czekając na przeciwnika.",
     "solo_choisir_adversaire": "Wybierz przeciwnika",
-    "solo_au_hasard": "Losowo",
+    "solo_au_hasard": "Losowa gotowa talia",
+    "hasard_tuile": "Losowa talia",
+    "hasard_sous_titre_moi": "50 kart wylosowanych z Twojej kolekcji, z jednej frakcji",
+    "hasard_sous_titre_ordinateur": "50 kart wylosowanych z całego katalogu, z jednej frakcji",
+    "hasard_portee": "Z jakich frakcji losować talię",
+    "hasard_tout": "Dowolna frakcja",
+    "hasard_toute_alliance": "{alliance} — dowolna frakcja",
+    "hasard_chargement": "Wyszukiwanie możliwych frakcji…",
+    "hasard_aucune_faction": "Nie można wylosować talii: potrzebny jest bohater i wystarczająca liczba kart w jednej frakcji.",
+    "hasard_erreur": "Nie udało się wylosować talii. Spróbuj ponownie.",
+    "hasard_tirage": "Losowanie talii…",
     "solo_lancer": "Rozpocznij partię",
     "solo_sans_enjeu": "Partia treningowa: bez limitu czasu i bez nagrody.",
     "solo_aucun_adversaire": "Obecnie nie ma dostępnych przeciwników.",
@@ -4398,6 +4409,7 @@
     "board_not_for_faction": "Ta plansza nie może być używana przez frakcję tej talii.",
     "card_back_not_for_faction": "Ten rewers karty nie może być używany przez frakcję tej talii.",
     "hero_other_faction": "Ten bohater należy do frakcji {faction}: prowadzi wyłącznie karty tej frakcji.",
+    "deck_cards_other_faction": "Ta talia zawiera karty innej frakcji niż frakcja jej bohatera ({faction}) – zmień bohatera lub usuń te karty.",
     "hero_without_faction": "Ten bohater nie ma jeszcze frakcji: nie może prowadzić żadnej talii.",
     "card_other_faction_than_hero": "Karta z innej frakcji niż bohater ({faction})",
     "choose_hero_first_decor": "Najpierw wybierz bohatera: plansze i rewersy pochodzą z jego frakcji.",
@@ -4451,8 +4463,7 @@
     "items_badge": "Zawiera {count, plural, one {# przedmiot} few {# przedmioty} many {# przedmiotów} other {# przedmiotu}} — do usunięcia",
     "hero_off_faction_badge": "Bohater i karty z różnych frakcji – wymaga poprawy",
     "unplayable_reason": "Ta talia zawiera karty przymierzy, których już nie posiadasz: {alliances}. Pozostaje nienaruszona — odzyskaj przymierze, aby znów nią zagrać.",
-    "unplayable_rebuy": "Odzyskaj w sklepie",
-    "deck_cards_other_faction": "Ta talia zawiera karty innej frakcji niż frakcja jej bohatera ({faction}) – zmień bohatera lub usuń te karty."
+    "unplayable_rebuy": "Odzyskaj w sklepie"
   },
   "cardBacks": {
     "eyebrow": "Pokaż swój styl",

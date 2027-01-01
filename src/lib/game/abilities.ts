@@ -930,14 +930,14 @@ export const ABILITIES: Record<string, AbilityDef> = {
   },
   rassemblement: {
     id: "rassemblement", label: "Rassemblement X", symbol: "🏴",
-    desc: "Révèle les X premières cartes du deck ; gardez les {race_pl} en main, défaussez le reste.",
+    desc: "Révèle les X premières cartes du deck ; gardez les {race_pl} (unités) en main, défaussez le reste.",
     applicable_to: ["creature", "spell"],
     creature: {
       cost: 14, costPerX: 4, se: 4.0, minTier: 3, scalable: true, zone: "Mixte",
-      desc: "Révèle les X premières cartes du deck ; gardez les {race_pl} en main, défaussez le reste.",
+      desc: "Révèle les X premières cartes du deck ; gardez les {race_pl} (unités) en main, défaussez le reste.",
     },
     spell: {
-      desc: "Révèle les X premières cartes du deck ; gardez les {race_pl} en main, défaussez le reste.",
+      desc: "Révèle les X premières cartes du deck ; gardez les {race_pl} (unités) en main, défaussez le reste.",
       params: ["amount"], needsTarget: false,
     },
   },

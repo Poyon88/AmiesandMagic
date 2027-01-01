@@ -245,6 +245,13 @@ Quand un coût demande de désigner des cartes ou des unités, le joueur le fait
 - Tant que le Classique est fermé, on peut déjà **construire** un deck Classique — le deck builder le propose avec la mention « non disponible actuellement » — mais pas le **jouer** : il n'apparaît pas sur l'écran de jeu, et le deck porte la même mention dans la liste des decks.
 - Quand une compétition ouvre le Classique, il devient jouable pour tous les joueurs, avec une recherche de partie propre à ce format.
 
+**Deck au hasard.** Au moment de choisir son deck — en ligne comme contre l'ordinateur — on peut demander un deck tiré au hasard, dans la faction de son choix, dans une alliance, ou dans n'importe quelle faction.
+- Le deck compte 50 cartes d'une seule faction, avec un héros de cette faction tiré lui aussi au hasard. Il ne contient ni Mercenaires ni cartes Universel.
+- Il n'utilise que les cartes et les héros que le joueur possède. Une faction où sa collection ne suffit pas à former un deck n'est pas proposée. Le deck de l'ordinateur, lui, est tiré dans tout le catalogue.
+- Il respecte les règles de construction : un exemplaire par carte non commune, trois par Commune, la répartition par rareté (une carte peut occuper un emplacement d'une rareté supérieure à la sienne) et le plafond par capacité.
+- Sa courbe de mana est toujours la même — 6, 9, 9, 8, 6, 5, 3, 2, 1 et 1 cartes pour les coûts 1 à 10 — avec 32 unités et 18 actions. Quand un coût manque de cartes, le tirage prend dans le coût voisin.
+- Le joueur découvre son deck en le jouant : il n'est pas montré avant la partie, ne peut pas être retiré, et n'est pas conservé dans la liste des decks. La partie donne les mêmes récompenses qu'une autre.
+
 **Singulier.** Un deck sans aucune carte en double est dit singulier. Certaines capacités portent la condition Singulier (icône bicolore) : elles n'agissent que si le **deck de départ** de leur contrôleur ne contenait aucun doublon.
 - Cet état est fixé au lancement de la partie et ne change plus : les cartes conquises, générées ou copiées en cours de partie n'y changent rien.
 - Une carte gagnée en partie profite de l'état de son nouveau contrôleur, pas de celui de son ancien propriétaire.
@@ -358,7 +365,7 @@ Nom de la capacité, type de carte qui peut la porter, effet. X et Y sont les va
   - sur une action : Met en jeu gratuitement la 1re unité {faction_de} de coût ≤ X de votre deck.
 - **Appel Suprême** (unité et action) — Ajoute en main la carte au coût le plus élevé de votre deck (au hasard si égalité).
 - **Solidarité X** (unité) — Piochez X cartes si vous contrôlez 2 autres unités {race_bare}.
-- **Rassemblement X** (unité et action) — Révèle les X premières cartes du deck ; gardez les {race_pl} en main, défaussez le reste.
+- **Rassemblement X** (unité et action) — Révèle les X premières cartes du deck ; gardez les {race_pl} (unités) en main, défaussez le reste.
 - **Rappel X** (unité et action) — Remettez une carte ciblée de coût ≤ X de votre cimetière dans votre main.
   - sur une action : Renvoie une carte de coût ≤ X de votre cimetière dans votre main
 - **Exhumation X** (unité et action) — Ressuscite une unité de votre cimetière dont le coût en mana est égal ou inférieur à X.
@@ -456,6 +463,22 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Portée par une action, Piétinement s'applique à tous les dégâts que cette action inflige aux unités ennemies : pour chaque unité, les dégâts au-delà de ses PV restants vont au héros adverse.
 - Le surplus se calcule après Bouclier et Résistance : un Bouclier qui absorbe le coup ne laisse rien passer.
 - Les unités du lanceur touchées par sa propre action (Cataclysme) ne font jamais déborder de dégâts sur son héros.
+
+**Unité à plusieurs capacités de cimetière**
+- Une unité qui porte plusieurs capacités d'entrée en jeu prenant une carte de votre cimetière (Exhumation, Héritage du cimetière, Rappel) vous fait choisir une carte pour chacune, dans cet ordre : Exhumation, puis Héritage du cimetière, puis Rappel.
+- Une carte déjà choisie pour une capacité n'est pas proposée pour la suivante. Une capacité qui n'a aucune carte possible est sautée.
+
+**Rassemblement X**
+- Rassemblement X révèle les X premières cartes de votre deck. Seules les UNITÉS de la race de la carte qui porte Rassemblement vont en main ; tout le reste est défaussé au cimetière.
+- Une action rattachée à cette race est défaussée comme les autres : Rassemblement ne garde que des unités.
+- Une unité de la bonne race est défaussée elle aussi si votre main est pleine.
+
+**Fureur**
+- Fureur se déclenche après TOUT dégât réellement subi par l'unité, si elle y survit : une attaque reçue, la riposte encaissée en attaquant, mais aussi une action, une capacité adverse ou un effet de mort.
+- Blessée en combat, elle frappe aussitôt. Blessée autrement, elle frappe une fois l'action ou la capacité en cours entièrement résolue.
+- Fureur est une suite d'assauts : l'unité attaque une unité adverse au hasard, encaisse sa riposte, et recommence tant qu'elle est en vie. Quand il n'y a plus d'unité adverse, elle frappe le héros adverse une fois et s'arrête.
+- Une seule Fureur par tour et par unité, quelle que soit la cause.
+- Un assaut de Fureur est une attaque : avec Piétinement, les dégâts au-delà des PV de l'unité frappée vont au héros adverse.
 
 **Remontée X**
 - Remontée X renvoie X unités dans la main de leur propriétaire d'origine, alliées comme adverses : celles que vous désignez partent d'abord, puis les manquantes sont tirées au hasard.

@@ -370,7 +370,7 @@
       },
       "rassemblement": {
         "label": "Sammlung X",
-        "desc": "Deckt die obersten X Karten des Decks auf; behalte die {race_pl} auf der Hand, wirf den Rest ab."
+        "desc": "Deckt die obersten X Karten des Decks auf; behalte die {race_pl} (Einheiten) auf der Hand, lege den Rest ab."
       },
       "invocations_multiples": {
         "label": "Mehrfachbeschwörungen",
@@ -717,7 +717,7 @@
       },
       "rassemblement": {
         "label": "Sammlung X",
-        "desc": "Deckt die obersten X Karten des Decks auf; behalte die {race_pl} auf der Hand, wirf den Rest ab."
+        "desc": "Deckt die obersten X Karten des Decks auf; behalte die {race_pl} (Einheiten) auf der Hand, lege den Rest ab."
       },
       "rappel": {
         "label": "Rückruf X",
@@ -3885,6 +3885,7 @@
     "divination_subtitle": "Wähle die Karte, die oben auf deinen Nachziehstapel gelegt wird",
     "graveyard_select_prompt": "Wähle eine Karte aus dem Friedhof",
     "graveyard_hint_touch": "Karte antippen zum Zoomen · erneut tippen für die Beschreibung",
+    "graveyard_drag_hint": "Ziehen, um das Fenster zu verschieben · Doppelklick, um es neu zu zentrieren",
     "graveyard_hint_hover": "Karte überfahren zum Zoomen · Rechtsklick für Bild / Beschreibung",
     "seconde_vie_hint": "Zweites Leben: Doppelklickt eine berechtigte Karte.",
     "seconde_vie_blocked_turn": "Sie sind nicht am Zug.",
@@ -3927,7 +3928,17 @@
     "solo_titre": "Gegen den Computer",
     "solo_sous_titre": "Teste ein Deck, ohne auf einen Gegner zu warten.",
     "solo_choisir_adversaire": "Gegner wählen",
-    "solo_au_hasard": "Zufällig",
+    "solo_au_hasard": "Ein zufälliges vorgefertigtes Deck",
+    "hasard_tuile": "Zufälliges Deck",
+    "hasard_sous_titre_moi": "50 Karten aus deiner Sammlung, aus einer einzigen Fraktion",
+    "hasard_sous_titre_ordinateur": "50 Karten aus dem gesamten Katalog, aus einer einzigen Fraktion",
+    "hasard_portee": "Aus welchen Fraktionen das Deck gezogen wird",
+    "hasard_tout": "Beliebige Fraktion",
+    "hasard_toute_alliance": "{alliance} – beliebige Fraktion",
+    "hasard_chargement": "Mögliche Fraktionen werden gesucht …",
+    "hasard_aucune_faction": "Kein zufälliges Deck möglich: Du brauchst einen Helden und genug Karten in derselben Fraktion.",
+    "hasard_erreur": "Das zufällige Deck konnte nicht gezogen werden. Versuche es erneut.",
+    "hasard_tirage": "Deck wird gezogen …",
     "solo_lancer": "Partie starten",
     "solo_sans_enjeu": "Trainingspartie: kein Timer, keine Belohnung.",
     "solo_aucun_adversaire": "Derzeit ist kein Gegner verfügbar.",
@@ -4398,6 +4409,7 @@
     "board_not_for_faction": "Dieses Spielfeld kann von der Fraktion dieses Decks nicht verwendet werden.",
     "card_back_not_for_faction": "Dieser Kartenrücken kann von der Fraktion dieses Decks nicht verwendet werden.",
     "hero_other_faction": "Dieser Held gehört zur Fraktion {faction}: Er führt nur Karten dieser Fraktion an.",
+    "deck_cards_other_faction": "Dieses Deck enthält Karten einer anderen Fraktion als der seines Helden ({faction}): Wechsle den Helden oder entferne diese Karten.",
     "hero_without_faction": "Dieser Held hat noch keine Fraktion: Er kann kein Deck anführen.",
     "card_other_faction_than_hero": "Karte einer anderen Fraktion als der des Helden ({faction})",
     "choose_hero_first_decor": "Wähle zuerst einen Helden: Spielfelder und Kartenrücken sind die seiner Fraktion.",
@@ -4451,8 +4463,7 @@
     "items_badge": "Enthält {count, plural, one {# Objekt} other {# Objekte}} — zu entfernen",
     "hero_off_faction_badge": "Held und Karten gehören zu unterschiedlichen Fraktionen – bitte korrigieren",
     "unplayable_reason": "Dieses Deck enthält Karten von Bündnissen, die du nicht mehr besitzt: {alliances}. Es bleibt unverändert – hol dir das Bündnis zurück, um es wieder zu spielen.",
-    "unplayable_rebuy": "Im Shop zurückholen",
-    "deck_cards_other_faction": "Dieses Deck enthält Karten einer anderen Fraktion als der seines Helden ({faction}): Wechsle den Helden oder entferne diese Karten."
+    "unplayable_rebuy": "Im Shop zurückholen"
   },
   "cardBacks": {
     "eyebrow": "Zeig deinen Stil",

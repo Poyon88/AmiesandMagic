@@ -9,10 +9,14 @@ export type Period = '7d' | '30d' | '90d' | 'all';
 /** Parties RÉELLES (`match_deck_snapshots`) ou SIMULÉES par les bots
  *  (`sim_deck_snapshots`). Jamais mélangées : une ligne simulée parmi les vraies
  *  fausserait en silence les taux des joueurs. */
-export type Source = 'real' | 'sim';
+/** `real` écarte les parties jouées avec un DECK AU HASARD (decks.is_random) :
+ *  tiré sans intention, il fausserait les taux des decks construits.
+ *  `real+hasard` les garde. */
+export type Source = 'real' | 'sim' | 'real+hasard';
 
 export function sourceOf(searchParams: URLSearchParams): Source {
-  return searchParams.get('source') === 'sim' ? 'sim' : 'real';
+  if (searchParams.get('source') === 'sim') return 'sim';
+  return searchParams.get('hasard') === '1' ? 'real+hasard' : 'real';
 }
 
 export function periodStart(period: Period): string | null {
@@ -118,6 +122,19 @@ export async function fetchSnapshots(
     },
     { label: 'Lecture des instantanés de parties' },
   );
+  if (source === 'real') {
+    const auHasard = await fetchAllRows<{ id: number }>(
+      (from, to) => supabase.from('decks').select('id').eq('is_random', true).order('id').range(from, to),
+      { label: 'Lecture des decks au hasard' },
+    );
+    if (auHasard.length > 0) {
+      const ids = new Set(auHasard.map((d) => String(d.id)));
+      // Le MATCH entier sort : garder la seule moitié « deck construit »
+      // compterait une victoire ou une défaite sans adversaire.
+      const matchs = new Set(rows.filter((r) => r.deck_id != null && ids.has(String(r.deck_id))).map((r) => r.match_id));
+      return rows.filter((r) => !matchs.has(r.match_id));
+    }
+  }
   if (cartesDesDecks) {
     for (const r of rows) {
       if ((!r.cards || r.cards.length === 0) && r.deck_id != null) r.cards = cartesDesDecks.get(Number(r.deck_id)) ?? [];

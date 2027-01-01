@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import type { Card, CardInstance } from "@/lib/game/types";
 import GameCard from "@/components/cards/GameCard";
@@ -94,6 +94,34 @@ export default function GraveyardOverlay({
   // it by instanceId so each card remembers its own toggle independently.
   const [detailsForId, setDetailsForId] = useState<string | null>(null);
 
+  // FENÊTRE DÉPLAÇABLE : on la saisit par son en-tête pour dégager le plateau
+  // qu'elle recouvre. Décalage par rapport au centre, borné pour que l'en-tête
+  // reste toujours attrapable ; le fond s'éclaircit dès qu'elle a bougé, sinon
+  // le plateau resterait illisible sous le voile.
+  const [decalage, setDecalage] = useState({ x: 0, y: 0 });
+  const prise = useRef<{ x: number; y: number; dx: number; dy: number } | null>(null);
+  const panneau = useRef<HTMLDivElement | null>(null);
+  const saisir = (e: React.PointerEvent<HTMLDivElement>) => {
+    // Pas depuis un bouton de l'en-tête (Fermer), ni au clic droit.
+    if (e.button !== 0 || (e.target as HTMLElement).closest("button")) return;
+    prise.current = { x: e.clientX, y: e.clientY, dx: decalage.x, dy: decalage.y };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+  const glisser = (e: React.PointerEvent<HTMLDivElement>) => {
+    const p = prise.current;
+    if (!p) return;
+    const r = panneau.current?.getBoundingClientRect();
+    const larg = r?.width ?? 0;
+    // Position de repos (centrée) reconstituée depuis le rectangle courant.
+    const gauche0 = (r?.left ?? 0) - decalage.x, haut0 = (r?.top ?? 0) - decalage.y;
+    const MARGE = 80; // portion de fenêtre qui doit rester visible
+    const x = Math.min(window.innerWidth - MARGE - gauche0, Math.max(MARGE - larg - gauche0, p.dx + e.clientX - p.x));
+    const y = Math.min(window.innerHeight - 56 - haut0, Math.max(-haut0, p.dy + e.clientY - p.y));
+    setDecalage({ x, y });
+  };
+  const lacher = () => { prise.current = null; };
+  const deplacee = decalage.x !== 0 || decalage.y !== 0;
+
   const previewCard = previewInstanceId
     ? cards.find((c) => c.instanceId === previewInstanceId)
     : null;
@@ -109,7 +137,7 @@ export default function GraveyardOverlay({
 
   return (
     <div
-      className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-8"
+      className={`fixed inset-0 z-50 flex items-center justify-center p-8 transition-colors ${deplacee ? "bg-black/20" : "bg-black/70"}`}
       // Sous le bandeau d'effet du haut de l'écran, quand il y en a un.
       style={{ paddingTop: "calc(2rem + var(--am-bandeau-choix, 0px))" }}
       // Clic sur le fond (hors du panneau) : ferme l'aperçu s'il y en a un,
@@ -122,8 +150,9 @@ export default function GraveyardOverlay({
       }}
     >
       <div
-        className="bg-secondary rounded-xl border border-card-border max-w-6xl w-full flex flex-col"
-        style={{ maxHeight: "calc(80vh - var(--am-bandeau-choix, 0px))" }}
+        ref={panneau}
+        className="bg-secondary rounded-xl border border-card-border max-w-6xl w-full flex flex-col shadow-2xl"
+        style={{ maxHeight: "calc(80vh - var(--am-bandeau-choix, 0px))", transform: `translate(${decalage.x}px, ${decalage.y}px)` }}
         // Clic dans le panneau mais hors d'une carte (marges, en-tête, vide
         // sous la grille) : referme l'aperçu. Les cartes stoppent la
         // propagation pour ne pas annuler le tap qui vient de l'ouvrir.
@@ -132,7 +161,15 @@ export default function GraveyardOverlay({
         }}
       >
         {/* Header */}
-        <div className="flex items-center justify-between p-4 border-b border-card-border">
+        <div
+          className="flex items-center justify-between p-4 border-b border-card-border cursor-move select-none touch-none"
+          title={t('graveyard_drag_hint')}
+          onPointerDown={saisir}
+          onPointerMove={glisser}
+          onPointerUp={lacher}
+          onPointerCancel={lacher}
+          onDoubleClick={() => setDecalage({ x: 0, y: 0 })}
+        >
           <h2 className="text-lg font-bold text-foreground">
             {title} ({t('card_count', { count: cards.length })})
           </h2>

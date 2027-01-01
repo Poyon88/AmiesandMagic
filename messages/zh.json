@@ -370,7 +370,7 @@
       },
       "rassemblement": {
         "label": "集结 X",
-        "desc": "展示牌库顶部X张卡；保留{race_pl}至手牌，其余弃置。"
+        "desc": "revealing 翻开牌组顶部的X张牌;将其中的{race_pl}(单位)加入手牌,其余弃掉。"
       },
       "invocations_multiples": {
         "label": "多重召唤",
@@ -717,7 +717,7 @@
       },
       "rassemblement": {
         "label": "集结 X",
-        "desc": "展示牌库顶部X张卡；保留{race_pl}至手牌，其余弃置。"
+        "desc": "翻开牌组顶部的X张牌;将其中的{race_pl}(单位)加入手牌,其余弃掉。"
       },
       "rappel": {
         "label": "回想 X",
@@ -3885,6 +3885,7 @@
     "divination_subtitle": "选择一张牌置于牌库顶",
     "graveyard_select_prompt": "从墓地选择一张牌",
     "graveyard_hint_touch": "点击卡牌放大 · 再次点击查看描述",
+    "graveyard_drag_hint": "拖动可移动窗口 · 双击可重新居中",
     "graveyard_hint_hover": "悬停卡牌放大 · 右键切换图片／描述",
     "seconde_vie_hint": "二次生命：双击一张符合条件的卡牌。",
     "seconde_vie_blocked_turn": "现在不是您的回合。",
@@ -3927,7 +3928,17 @@
     "solo_titre": "对战电脑",
     "solo_sous_titre": "无需等待对手,即可测试你的牌组。",
     "solo_choisir_adversaire": "选择对手",
-    "solo_au_hasard": "随机",
+    "solo_au_hasard": "随机预设卡组",
+    "hasard_tuile": "随机卡组",
+    "hasard_sous_titre_moi": "从你的收藏中抽取50张卡牌，限同一阵营",
+    "hasard_sous_titre_ordinateur": "从全部卡牌中抽取50张，限同一阵营",
+    "hasard_portee": "在哪些阵营中抽取卡组",
+    "hasard_tout": "任意阵营",
+    "hasard_toute_alliance": "{alliance} — 任意阵营",
+    "hasard_chargement": "正在搜索可用阵营…",
+    "hasard_aucune_faction": "无法生成随机卡组：同一阵营中需要有一名英雄和足够的卡牌。",
+    "hasard_erreur": "无法抽取随机卡组，请重试。",
+    "hasard_tirage": "正在抽取卡组…",
     "solo_lancer": "开始对局",
     "solo_sans_enjeu": "训练对局:无计时,无奖励。",
     "solo_aucun_adversaire": "目前没有可用的对手。",
@@ -4398,6 +4409,7 @@
     "board_not_for_faction": "此牌盘无法用于该卡组的阵营。",
     "card_back_not_for_faction": "此卡背无法用于该卡组的阵营。",
     "hero_other_faction": "该英雄属于{faction}阵营:只能带领该阵营的卡牌。",
+    "deck_cards_other_faction": "此卡组包含与其英雄所属阵营（{faction}）不同的卡牌：请更换英雄或移除这些卡牌。",
     "hero_without_faction": "该英雄尚无阵营:无法带领任何卡组。",
     "card_other_faction_than_hero": "卡牌所属阵营与英雄的阵营({faction})不同",
     "choose_hero_first_decor": "请先选择英雄:牌盘和卡背取决于其所属阵营。",
@@ -4451,8 +4463,7 @@
     "items_badge": "包含{count, plural, one {# 个物品} other {# 个物品}} — 待移除",
     "hero_off_faction_badge": "英雄与卡牌阵营不一致——需修正",
     "unplayable_reason": "此卡组包含你已不再拥有的联盟的卡牌:{alliances}。卡组保持原样——重新获得该联盟即可再次使用。",
-    "unplayable_rebuy": "前往商店购买",
-    "deck_cards_other_faction": "此卡组包含与其英雄所属阵营（{faction}）不同的卡牌：请更换英雄或移除这些卡牌。"
+    "unplayable_rebuy": "前往商店购买"
   },
   "cardBacks": {
     "eyebrow": "展示你的风格",

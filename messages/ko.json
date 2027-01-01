@@ -370,7 +370,7 @@
       },
       "rassemblement": {
         "label": "집결 X",
-        "desc": "덱의 맨 위 카드 X장을 공개하고, {race_pl}은(는) 손에 넣고 나머지는 버립니다."
+        "desc": "덱의 상위 X장을 공개하고, {race_pl}(유닛)는 손에 보관하며 나머지는 버립니다."
       },
       "invocations_multiples": {
         "label": "다중 소환",
@@ -717,7 +717,7 @@
       },
       "rassemblement": {
         "label": "결집 X",
-        "desc": "덱 맨 위 카드 X장을 공개합니다. {race_pl}은(는) 패에 가져오고 나머지는 버립니다."
+        "desc": "덱의 상위 X장을 공개하고, {race_pl}(유닛)는 손에 보관하며 나머지는 버립니다."
       },
       "rappel": {
         "label": "귀환 X",
@@ -3885,6 +3885,7 @@
     "divination_subtitle": "덱 맨 위에 놓을 카드를 선택하세요",
     "graveyard_select_prompt": "묘지에서 카드를 선택하세요",
     "graveyard_hint_touch": "카드를 터치하면 확대 · 다시 터치하면 설명 보기",
+    "graveyard_drag_hint": "드래그하여 창을 이동 · 더블클릭하여 중앙으로 되돌리기",
     "graveyard_hint_hover": "카드에 마우스를 올리면 확대 · 오른쪽 클릭으로 이미지 / 설명 전환",
     "seconde_vie_hint": "두 번째 삶: 사용 가능한 카드를 더블클릭하세요.",
     "seconde_vie_blocked_turn": "당신의 차례가 아닙니다.",
@@ -3927,7 +3928,17 @@
     "solo_titre": "컴퓨터와 대전",
     "solo_sous_titre": "상대를 기다리지 않고 덱을 시험해 보세요.",
     "solo_choisir_adversaire": "상대 선택",
-    "solo_au_hasard": "무작위",
+    "solo_au_hasard": "미리 구성된 덱 무작위 선택",
+    "hasard_tuile": "무작위 덱",
+    "hasard_sous_titre_moi": "내 컬렉션에서 단일 진영의 카드 50장을 뽑습니다",
+    "hasard_sous_titre_ordinateur": "전체 카드 목록에서 단일 진영의 카드 50장을 뽑습니다",
+    "hasard_portee": "덱을 뽑을 진영 범위",
+    "hasard_tout": "모든 진영",
+    "hasard_toute_alliance": "{alliance} — 모든 진영",
+    "hasard_chargement": "가능한 진영을 찾는 중…",
+    "hasard_aucune_faction": "무작위 덱을 만들 수 없습니다. 한 진영에 영웅과 충분한 카드가 필요합니다.",
+    "hasard_erreur": "무작위 덱을 뽑지 못했습니다. 다시 시도해 주세요.",
+    "hasard_tirage": "덱을 뽑는 중…",
     "solo_lancer": "게임 시작",
     "solo_sans_enjeu": "연습 게임: 제한 시간도, 보상도 없습니다.",
     "solo_aucun_adversaire": "현재 이용 가능한 상대가 없습니다.",
@@ -4398,6 +4409,7 @@
     "board_not_for_faction": "이 게임판은 이 덱의 진영에서 사용할 수 없습니다.",
     "card_back_not_for_faction": "이 카드 뒷면은 이 덱의 진영에서 사용할 수 없습니다.",
     "hero_other_faction": "이 영웅은 {faction} 진영 소속이며, 해당 진영의 카드만 이끌 수 있습니다.",
+    "deck_cards_other_faction": "이 덱에는 영웅의 진영({faction})이 아닌 다른 진영의 카드가 포함되어 있습니다. 영웅을 변경하거나 해당 카드를 제거하세요.",
     "hero_without_faction": "이 영웅은 아직 진영이 없어 어떤 덱도 이끌 수 없습니다.",
     "card_other_faction_than_hero": "영웅의 진영({faction})과 다른 진영의 카드",
     "choose_hero_first_decor": "먼저 영웅을 선택하세요. 게임판과 카드 뒷면은 영웅의 진영에 따라 정해집니다.",
@@ -4451,8 +4463,7 @@
     "items_badge": "{count, plural, one {아이템 #개 포함} other {아이템 #개 포함}} — 제거 필요",
     "hero_off_faction_badge": "영웅과 카드의 진영이 서로 다름 — 수정 필요",
     "unplayable_reason": "이 덱에는 더 이상 보유하지 않은 동맹의 카드가 포함되어 있습니다: {alliances}. 덱은 그대로 유지되며, 동맹을 되찾으면 다시 사용할 수 있습니다.",
-    "unplayable_rebuy": "상점에서 되찾기",
-    "deck_cards_other_faction": "이 덱에는 영웅의 진영({faction})이 아닌 다른 진영의 카드가 포함되어 있습니다. 영웅을 변경하거나 해당 카드를 제거하세요."
+    "unplayable_rebuy": "상점에서 되찾기"
   },
   "cardBacks": {
     "eyebrow": "나만의 스타일을 뽐내세요",

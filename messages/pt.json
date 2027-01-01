@@ -370,7 +370,7 @@
       },
       "rassemblement": {
         "label": "Reunião X",
-        "desc": "Revela as X primeiras cartas do deck; mantenha os {race_pl} na mão, descarte o resto."
+        "desc": "Revela as X primeiras cartas do baralho; mantenha os {race_pl} (unidades) na mão e descarte o resto."
       },
       "invocations_multiples": {
         "label": "Invocações múltiplas",
@@ -717,7 +717,7 @@
       },
       "rassemblement": {
         "label": "Reunião X",
-        "desc": "Revela as X primeiras cartas do deck; mantenha os {race_pl} na mão, descarte o resto."
+        "desc": "Revela as X primeiras cartas do baralho; mantenha os {race_pl} (unidades) na mão e descarte o resto."
       },
       "rappel": {
         "label": "Retorno X",
@@ -3885,6 +3885,7 @@
     "divination_subtitle": "Escolha a carta a colocar no topo do seu deck",
     "graveyard_select_prompt": "Escolha uma carta do cemitério",
     "graveyard_hint_touch": "Toque em uma carta para ampliar · toque novamente para ver a descrição",
+    "graveyard_drag_hint": "Arraste para mover a janela · clique duas vezes para recentralizá-la",
     "graveyard_hint_hover": "Passe o mouse sobre uma carta para ampliar · clique direito para alternar imagem / descrição",
     "seconde_vie_hint": "Segunda vida: dê um duplo clique numa carta elegível.",
     "seconde_vie_blocked_turn": "Não é o seu turno.",
@@ -3927,7 +3928,17 @@
     "solo_titre": "Contra o computador",
     "solo_sous_titre": "Teste um baralho sem esperar por um adversário.",
     "solo_choisir_adversaire": "Escolher o adversário",
-    "solo_au_hasard": "Aleatório",
+    "solo_au_hasard": "Um deck predefinido, aleatório",
+    "hasard_tuile": "Deck aleatório",
+    "hasard_sous_titre_moi": "50 cartas sorteadas da sua coleção, dentro de uma única facção",
+    "hasard_sous_titre_ordinateur": "50 cartas sorteadas de todo o catálogo, dentro de uma única facção",
+    "hasard_portee": "Em quais facções sortear o deck",
+    "hasard_tout": "Qualquer facção",
+    "hasard_toute_alliance": "{alliance} — qualquer facção",
+    "hasard_chargement": "Buscando facções possíveis…",
+    "hasard_aucune_faction": "Nenhum deck aleatório é possível: é necessário um herói e cartas suficientes em uma mesma facção.",
+    "hasard_erreur": "Não foi possível sortear o deck aleatório. Tente novamente.",
+    "hasard_tirage": "Sorteando o deck…",
     "solo_lancer": "Iniciar a partida",
     "solo_sans_enjeu": "Partida de treino: sem cronómetro nem recompensa.",
     "solo_aucun_adversaire": "Nenhum adversário disponível no momento.",
@@ -4398,6 +4409,7 @@
     "board_not_for_faction": "Este tabuleiro não pode ser usado pela facção deste deck.",
     "card_back_not_for_faction": "Este verso de carta não pode ser usado pela facção deste deck.",
     "hero_other_faction": "Este herói pertence a {faction}: ele só lidera cartas dessa facção.",
+    "deck_cards_other_faction": "Este deck contém cartas de uma facção diferente da de seu herói ({faction}): troque de herói ou remova essas cartas.",
     "hero_without_faction": "Este herói ainda não tem facção: não pode liderar nenhum deck.",
     "card_other_faction_than_hero": "Carta de uma facção diferente da do herói ({faction})",
     "choose_hero_first_decor": "Escolha primeiro um herói: os tabuleiros e versos são os da facção dele.",
@@ -4451,8 +4463,7 @@
     "items_badge": "Contém {count, plural, one {# objeto} other {# objetos}} — a remover",
     "hero_off_faction_badge": "Herói e cartas de facções diferentes — a corrigir",
     "unplayable_reason": "Este deck contém cartas de aliança(s) que você não possui mais: {alliances}. Ele permanece intacto — recupere a aliança para jogá-lo novamente.",
-    "unplayable_rebuy": "Resgatar na loja",
-    "deck_cards_other_faction": "Este deck contém cartas de uma facção diferente da de seu herói ({faction}): troque de herói ou remova essas cartas."
+    "unplayable_rebuy": "Resgatar na loja"
   },
   "cardBacks": {
     "eyebrow": "Mostre seu estilo",

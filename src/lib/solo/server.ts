@@ -43,7 +43,7 @@ export async function decksJouables(db: SupabaseClient, decks: LigneDeck[]): Pro
 
 /** Decks marqués « ordinateur » ET jouables, triés par nom. */
 export async function decksOrdinateur(db: SupabaseClient): Promise<DeckOrdinateur[]> {
-  const { data, error } = await db.from("decks").select(COLONNES).eq("is_bot_deck", true).order("name");
+  const { data, error } = await db.from("decks").select(COLONNES).eq("is_bot_deck", true).eq("is_random", false).order("name");
   if (error) throw new Error(`[solo] decks de l'ordinateur : ${error.message}`);
   const lignes = (data ?? []) as unknown as LigneDeck[];
   const jouables = await decksJouables(db, lignes);
@@ -59,7 +59,7 @@ const enAdversaire = (d: LigneDeck): DeckOrdinateur => ({
 /** Les decks JOUABLES de `userId` : il peut aussi les confier à l'ordinateur,
  *  pour éprouver un de ses decks contre un autre. Récents d'abord. */
 export async function decksDuJoueur(db: SupabaseClient, userId: string): Promise<DeckOrdinateur[]> {
-  const { data, error } = await db.from("decks").select(COLONNES).eq("user_id", userId).order("updated_at", { ascending: false });
+  const { data, error } = await db.from("decks").select(COLONNES).eq("user_id", userId).eq("is_random", false).order("updated_at", { ascending: false });
   if (error) throw new Error(`[solo] decks du joueur : ${error.message}`);
   const lignes = (data ?? []) as unknown as LigneDeck[];
   const jouables = await decksJouables(db, lignes);
@@ -88,7 +88,7 @@ export async function decksDuPersonnel(db: SupabaseClient): Promise<(DeckOrdinat
   const { data: profils } = await db.from("profiles").select("id, username").in("role", ["admin", "testeur"]);
   const noms = new Map((profils ?? []).map((p) => [p.id as string, (p.username as string | null) ?? "?"]));
   if (noms.size === 0) return [];
-  const { data, error } = await db.from("decks").select(COLONNES).in("user_id", [...noms.keys()]).order("name");
+  const { data, error } = await db.from("decks").select(COLONNES).in("user_id", [...noms.keys()]).eq("is_random", false).order("name");
   if (error) throw new Error(`[solo] decks du personnel : ${error.message}`);
   const lignes = (data ?? []) as unknown as LigneDeck[];
   const jouables = await decksJouables(db, lignes);

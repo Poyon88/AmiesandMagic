@@ -370,7 +370,7 @@
       },
       "rassemblement": {
         "label": "Rally X",
-        "desc": "Reveal the top X cards of your deck; keep the {race_pl} in hand, discard the rest."
+        "desc": "Reveals the top X cards of your deck; keep the {race_pl} (units) in your hand and discard the rest."
       },
       "invocations_multiples": {
         "label": "Multiple Summons",
@@ -717,7 +717,7 @@
       },
       "rassemblement": {
         "label": "Rally X",
-        "desc": "Reveal the top X cards of your deck; keep the {race_pl} in hand, discard the rest."
+        "desc": "Reveals the top X cards of your deck; keep the {race_pl} (units) in your hand and discard the rest."
       },
       "rappel": {
         "label": "Recall X",
@@ -3885,6 +3885,7 @@
     "divination_subtitle": "Choose a card to place on top of your deck",
     "graveyard_select_prompt": "Choose a card from the graveyard",
     "graveyard_hint_touch": "Tap a card to zoom · tap again to view description",
+    "graveyard_drag_hint": "Drag to move the window · double-click to recenter it",
     "graveyard_hint_hover": "Hover over a card to zoom · right-click to toggle image / description",
     "seconde_vie_hint": "Second life: double-click an eligible card.",
     "seconde_vie_blocked_turn": "It's not your turn.",
@@ -3927,7 +3928,17 @@
     "solo_titre": "Against the Computer",
     "solo_sous_titre": "Test a deck without waiting for an opponent.",
     "solo_choisir_adversaire": "Choose opponent",
-    "solo_au_hasard": "Random",
+    "solo_au_hasard": "A random preset deck",
+    "hasard_tuile": "Random deck",
+    "hasard_sous_titre_moi": "50 cards drawn from your collection, within a single faction",
+    "hasard_sous_titre_ordinateur": "50 cards drawn from the entire catalog, within a single faction",
+    "hasard_portee": "Which factions to draw the deck from",
+    "hasard_tout": "Any faction",
+    "hasard_toute_alliance": "{alliance} — any faction",
+    "hasard_chargement": "Searching for possible factions…",
+    "hasard_aucune_faction": "No random deck is possible: you need a hero and enough cards in the same faction.",
+    "hasard_erreur": "The random deck could not be drawn. Please try again.",
+    "hasard_tirage": "Drawing deck…",
     "solo_lancer": "Start game",
     "solo_sans_enjeu": "Practice game: no timer, no rewards.",
     "solo_aucun_adversaire": "No opponent is available at the moment.",
@@ -4398,6 +4409,7 @@
     "board_not_for_faction": "This board can't be used by this deck's Faction.",
     "card_back_not_for_faction": "This card back can't be used by this deck's Faction.",
     "hero_other_faction": "This hero belongs to {faction}: they can only lead cards from that Faction.",
+    "deck_cards_other_faction": "This deck contains cards from a different Faction than its hero's ({faction}): change heroes or remove those cards.",
     "hero_without_faction": "This hero has no Faction yet: they can't lead any deck.",
     "card_other_faction_than_hero": "Card from a different Faction than the hero's ({faction})",
     "choose_hero_first_decor": "Choose a hero first: boards and card backs are those of their Faction.",
@@ -4451,8 +4463,7 @@
     "items_badge": "Contains {count, plural, one {# item} other {# items}} — must be removed",
     "hero_off_faction_badge": "Hero and cards from different Factions — needs fixing",
     "unplayable_reason": "This deck contains cards from Alliance(s) you no longer own: {alliances}. It remains intact — get the Alliance back to play it again.",
-    "unplayable_rebuy": "Get it in the shop",
-    "deck_cards_other_faction": "This deck contains cards from a different Faction than its hero's ({faction}): change heroes or remove those cards."
+    "unplayable_rebuy": "Get it in the shop"
   },
   "cardBacks": {
     "eyebrow": "Show your style",

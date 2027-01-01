@@ -34,6 +34,7 @@ import {
   getCreatureTargets,
   getCreatureComposedChoice,
   getOnAttackChoiceSlots,
+  prochainChoixCimetiere,
   getComposedTapTargets,
   creatureNeedsGraveyardTarget,
   getGraveyardTargets,
@@ -877,6 +878,10 @@ interface GameStore {
    *  `enCours` : le choix du cimetière est ouvert en premier ; `cible` : la
    *  carte retenue, jointe à l'action quand le second choix est fait. */
   cimetiereAvantCible: { enCours: boolean; cible: string | null } | null;
+  /** Cartes du cimetière désignées par l'unité en cours de pose, PAR mot-clé
+   *  (cf. prochainChoixCimetiere) : un choix par mot-clé de cimetière. Jointes
+   *  à l'action `play_card` au dispatch, puis vidées. */
+  cimetierePris: Partial<Record<string, string>>;
   tokenTemplates: TokenTemplate[];
   machineTemplates: Card[];
   /** Vivier de Mutation X, chargé par la page de match (cf. buildMutationPool). */
@@ -2099,6 +2104,7 @@ export const useGameStore = create<GameStore>((set, get) => {
       selectedCardInstanceId: card.instanceId, selectedAttackerInstanceId: null, validTargets: gravTargets,
       targetingMode: "graveyard", pendingBoardPosition: boardPosition, pendingComposedGraveyard: null,
       cimetiereAvantCible: { enCours: true, cible: null },
+      cimetierePris: {},
     });
     return true;
   };
@@ -2196,6 +2202,7 @@ export const useGameStore = create<GameStore>((set, get) => {
   attackPowerCollected: [],
   pendingCreatureChain: null,
       cimetiereAvantCible: null,
+      cimetierePris: {},
   tokenTemplates: [],
   machineTemplates: [],
   mutationPool: [],
@@ -2392,6 +2399,16 @@ export const useGameStore = create<GameStore>((set, get) => {
       && !(action.type === "attack" && action.reprise)
       && action.type !== "end_turn") {
       return null;
+    }
+
+    // Choix de cimetière PAR mot-clé d'une unité (cf. cimetierePris) : joints
+    // ici, point de passage unique de toutes les poses.
+    if (action.type === "play_card") {
+      const pris = get().cimetierePris;
+      if (Object.keys(pris).length > 0) {
+        if (action.graveyardTargetInstanceId && !action.graveyardTargets) action = { ...action, graveyardTargets: pris };
+        set({ cimetierePris: {} });
+      }
     }
 
     // Merge any pending alternative-cost selections (discards / sacrifices /
@@ -3999,6 +4016,7 @@ export const useGameStore = create<GameStore>((set, get) => {
         pendingEquipItemId: null,
         pendingCreatureChain: null,
       cimetiereAvantCible: null,
+      cimetierePris: {},
         collectedSelectionChoices: {},
         selectionPickerKeyword: null,
         damageEvents: [],
@@ -4039,6 +4057,7 @@ export const useGameStore = create<GameStore>((set, get) => {
       // l'action qui vient de partir, pas à la suivante.
       pendingCreatureChain: null,
       cimetiereAvantCible: null,
+      cimetierePris: {},
       collectedSelectionChoices: {},
       selectionPickerKeyword: null,
       // Posé avant les phases : la créature jouée monte en phase d'impact avec
@@ -4906,6 +4925,7 @@ export const useGameStore = create<GameStore>((set, get) => {
           selectedAttackerInstanceId: null,
           validTargets: gravTargets,
           targetingMode: "graveyard",
+          cimetierePris: {},
           pendingBoardPosition: boardPosition ?? null,
           creatureComposedCollected: [],
           pendingComposedGraveyard: {
@@ -4930,6 +4950,7 @@ export const useGameStore = create<GameStore>((set, get) => {
           selectedAttackerInstanceId: null,
           validTargets: gravTargets,
           targetingMode: "graveyard",
+          cimetierePris: {},
           pendingBoardPosition: boardPosition ?? null,
         });
         return null;
@@ -5095,6 +5116,7 @@ export const useGameStore = create<GameStore>((set, get) => {
           selectedAttackerInstanceId: null,
           validTargets: gravTargets,
           targetingMode: "graveyard",
+          cimetierePris: {},
           pendingBoardPosition: null,
         });
         return null;
@@ -5699,6 +5721,24 @@ export const useGameStore = create<GameStore>((set, get) => {
           targetMap: newMap,
         });
       }
+      // UN CHOIX PAR MOT-CLÉ DE CIMETIÈRE (Exhumation, Héritage, Rappel) : la
+      // carte cliquée va au mot-clé en cours ; s'il en reste un qui peut encore
+      // prendre une carte, la modale reste ouverte pour lui.
+      if (gs && cardInHand) {
+        const pris = { ...get().cimetierePris };
+        const enCours = prochainChoixCimetiere(gs, cardInHand.card, pris);
+        if (enCours) pris[enCours.kw] = targetId;
+        const suivant = prochainChoixCimetiere(gs, cardInHand.card, pris);
+        set({ cimetierePris: pris });
+        if (suivant) {
+          set({ validTargets: suivant.targets });
+          return null;
+        }
+        // La suite (autre cible, modales, pose) voyage avec le PREMIER choix
+        // dans `graveyardTargetInstanceId` ; le détail par mot-clé est joint
+        // à l'action au dispatch.
+        targetId = Object.values(pris)[0] ?? targetId;
+      }
       // Premier des deux choix d'une unité (cf. ouvrirCimetiereAvantCible) :
       // la carte du cimetière est retenue, on ouvre la cible de l'autre capacité.
       if (get().cimetiereAvantCible?.enCours) {
@@ -6077,6 +6117,7 @@ export const useGameStore = create<GameStore>((set, get) => {
       attackPowerCollected: [],
       pendingCreatureChain: null,
       cimetiereAvantCible: null,
+      cimetierePris: {},
       pendingCostCard: null,
       coutConfirme: null,
       selectedDiscardIds: [],
@@ -6347,6 +6388,7 @@ export const useGameStore = create<GameStore>((set, get) => {
       creatureComposedCollected: [],
       pendingCreatureChain: null,
       cimetiereAvantCible: null,
+      cimetierePris: {},
     });
   },
 

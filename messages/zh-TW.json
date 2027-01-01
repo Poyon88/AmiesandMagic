@@ -370,7 +370,7 @@
       },
       "rassemblement": {
         "label": "集結 X",
-        "desc": "揭示牌組頂端的 X 張牌;{race_pl}留在手中,其餘棄置。"
+        "desc": "揭示牌組頂端的 X 張牌;將其中的{race_pl}(單位)留在手牌,其餘棄掉。"
       },
       "invocations_multiples": {
         "label": "多重召喚",
@@ -717,7 +717,7 @@
       },
       "rassemblement": {
         "label": "集結 X",
-        "desc": "揭示牌組頂端的 X 張牌;{race_pl}留在手牌,其餘棄置。"
+        "desc": "揭示牌組頂端的 X 張牌;將其中的{race_pl}(單位)留在手牌,其餘棄掉。"
       },
       "rappel": {
         "label": "回溯 X",
@@ -3885,6 +3885,7 @@
     "divination_subtitle": "選擇一張卡牌放到你的牌組頂端",
     "graveyard_select_prompt": "選擇墓地中的一張卡牌",
     "graveyard_hint_touch": "點擊卡牌可放大 · 再點一次可查看說明",
+    "graveyard_drag_hint": "拖曳可移動視窗 · 按兩下可重新置中",
     "graveyard_hint_hover": "將游標移到卡牌上可放大 · 按右鍵可切換圖片／說明",
     "seconde_vie_hint": "第二生命:雙擊符合條件的卡牌。",
     "seconde_vie_blocked_turn": "現在不是你的回合。",
@@ -3927,7 +3928,17 @@
     "solo_titre": "對戰電腦",
     "solo_sous_titre": "無需等待對手,即可測試你的牌組。",
     "solo_choisir_adversaire": "選擇對手",
-    "solo_au_hasard": "隨機",
+    "solo_au_hasard": "隨機預組牌組",
+    "hasard_tuile": "隨機牌組",
+    "hasard_sous_titre_moi": "從你的收藏中抽取 50 張卡牌,且皆來自同一陣營",
+    "hasard_sous_titre_ordinateur": "從整個卡牌圖鑑中抽取 50 張卡牌,且皆來自同一陣營",
+    "hasard_portee": "從哪些陣營中抽取牌組",
+    "hasard_tout": "任意陣營",
+    "hasard_toute_alliance": "{alliance} — 任意陣營",
+    "hasard_chargement": "正在搜尋可用的陣營…",
+    "hasard_aucune_faction": "無法產生隨機牌組:同一陣營中需要有一名英雄和足夠的卡牌。",
+    "hasard_erreur": "無法抽取隨機牌組,請再試一次。",
+    "hasard_tirage": "正在抽取牌組…",
     "solo_lancer": "開始對戰",
     "solo_sans_enjeu": "訓練對戰:無計時,無獎勵。",
     "solo_aucun_adversaire": "目前沒有可用的對手。",
@@ -4398,6 +4409,7 @@
     "board_not_for_faction": "此牌盤無法用於這副牌組的陣營。",
     "card_back_not_for_faction": "此卡背無法用於這副牌組的陣營。",
     "hero_other_faction": "此英雄屬於{faction}陣營:只能統領該陣營的卡牌。",
+    "deck_cards_other_faction": "此牌組包含與其英雄所屬陣營（{faction}）不同的卡牌：請更換英雄或移除這些卡牌。",
     "hero_without_faction": "此英雄尚未隸屬任何陣營:無法統領任何牌組。",
     "card_other_faction_than_hero": "卡牌所屬陣營與英雄({faction})不同",
     "choose_hero_first_decor": "請先選擇英雄:牌盤與卡背取決於其所屬陣營。",
@@ -4451,8 +4463,7 @@
     "items_badge": "包含 {count, plural, one {# 張物品} other {# 張物品}} — 需移除",
     "hero_off_faction_badge": "英雄與卡牌陣營不同——需修正",
     "unplayable_reason": "此牌組包含您已不再擁有的聯盟卡牌:{alliances}。牌組仍完整保留,重新取得該聯盟即可再次使用。",
-    "unplayable_rebuy": "前往商店取回",
-    "deck_cards_other_faction": "此牌組包含與其英雄所屬陣營（{faction}）不同的卡牌：請更換英雄或移除這些卡牌。"
+    "unplayable_rebuy": "前往商店取回"
   },
   "cardBacks": {
     "eyebrow": "展現你的風格",

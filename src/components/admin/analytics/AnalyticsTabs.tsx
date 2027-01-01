@@ -53,6 +53,9 @@ export default function AnalyticsTabs() {
   const [period, setPeriod] = useState<Period>("all");
   // Parties réelles ou simulées par les bots : jamais mélangées.
   const [source, setSource] = useState<"real" | "sim">("real");
+  // Parties jouées avec un deck au hasard : écartées par défaut.
+  const [avecHasard, setAvecHasard] = useState(false);
+  const src = `${source}${source === "real" && avecHasard ? "&hasard=1" : ""}`;
   const [minGames, setMinGames] = useState(10);
   const [showLowSample, setShowLowSample] = useState(false);
   const [stats, setStats] = useState<EntityStat[] | null>(null);
@@ -71,20 +74,20 @@ export default function AnalyticsTabs() {
     const effMin = showLowSample ? 1 : minGames;
     try {
       if (tab === "turnOrder") {
-        const r = await fetch(`/api/admin/analytics/turn-order?period=${period}&source=${source}`);
+        const r = await fetch(`/api/admin/analytics/turn-order?period=${period}&source=${src}`);
         const j = await r.json();
         if (!r.ok) throw new Error(j.error ?? `HTTP ${r.status}`);
         setTurnOrder(j as TurnOrderReport);
         setTotalMatches(j.total_matches ?? 0);
       } else if (MATCHUP_TABS.includes(tab)) {
         const by = tab === "matchupsFaction" ? "faction" : "alliance";
-        const r = await fetch(`/api/admin/analytics/matchups?period=${period}&by=${by}&source=${source}`);
+        const r = await fetch(`/api/admin/analytics/matchups?period=${period}&by=${by}&source=${src}`);
         const j = await r.json();
         if (!r.ok) throw new Error(j.error ?? `HTTP ${r.status}`);
         setMatchups(j);
         setTotalMatches(j.total_matches ?? 0);
       } else {
-        const r = await fetch(`/api/admin/analytics/${tab}?period=${period}&minGames=${effMin}&source=${source}`);
+        const r = await fetch(`/api/admin/analytics/${tab}?period=${period}&minGames=${effMin}&source=${src}`);
         const j = await r.json();
         if (!r.ok) throw new Error(j.error ?? `HTTP ${r.status}`);
         setStats(j.stats ?? []);
@@ -93,7 +96,7 @@ export default function AnalyticsTabs() {
     } catch (e) {
       setError((e as Error).message);
     }
-  }, [tab, period, minGames, showLowSample, source]);
+  }, [tab, period, minGames, showLowSample, source, src]);
 
   useEffect(() => { fetchData(); }, [fetchData]);
 
@@ -149,6 +152,13 @@ export default function AnalyticsTabs() {
             >{label}</button>
           ))}
         </div>
+        {source === "real" && (
+          <label style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12, color: "#888", cursor: "pointer" }}
+            title="Un deck au hasard est tiré sans intention : ses parties sont écartées par défaut pour ne pas fausser les taux des decks construits.">
+            <input type="checkbox" checked={avecHasard} onChange={(e) => setAvecHasard(e.target.checked)} />
+            Inclure les decks au hasard
+          </label>
+        )}
         <div style={{ display: "flex", gap: 4 }}>
           {PERIODS.map((p) => (
             <button

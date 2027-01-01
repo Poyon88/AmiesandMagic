@@ -370,7 +370,7 @@
       },
       "rassemblement": {
         "label": "Raduno X",
-        "desc": "Rivela le prime X carte del mazzo; tieni i {race_pl} in mano, scarta il resto."
+        "desc": "Rivela le prime X carte del mazzo; tieni in mano {race_pl} (unità), scarta il resto."
       },
       "invocations_multiples": {
         "label": "Invocazioni multiple",
@@ -717,7 +717,7 @@
       },
       "rassemblement": {
         "label": "Raduno X",
-        "desc": "Rivela le prime X carte del mazzo; tieni i {race_pl} in mano, scarta il resto."
+        "desc": "Rivela le prime X carte del mazzo; tieni in mano {race_pl} (unità), scarta il resto."
       },
       "rappel": {
         "label": "Richiamo X",
@@ -3885,6 +3885,7 @@
     "divination_subtitle": "Scegli la carta da mettere in cima al tuo mazzo",
     "graveyard_select_prompt": "Scegli una carta dal cimitero",
     "graveyard_hint_touch": "Tocca una carta per ingrandirla · toccala di nuovo per vedere la descrizione",
+    "graveyard_drag_hint": "Trascina per spostare la finestra · doppio clic per centrarla di nuovo",
     "graveyard_hint_hover": "Passa su una carta per ingrandirla · clic destro per alternare immagine / descrizione",
     "seconde_vie_hint": "Seconda vita: fai doppio clic su una carta idonea.",
     "seconde_vie_blocked_turn": "Non è il vostro turno.",
@@ -3927,7 +3928,17 @@
     "solo_titre": "Contro il computer",
     "solo_sous_titre": "Prova un mazzo senza aspettare un avversario.",
     "solo_choisir_adversaire": "Scegli l'avversario",
-    "solo_au_hasard": "Casuale",
+    "solo_au_hasard": "Un mazzo predefinito, a caso",
+    "hasard_tuile": "Mazzo casuale",
+    "hasard_sous_titre_moi": "50 carte estratte dalla tua collezione, all'interno di una sola fazione",
+    "hasard_sous_titre_ordinateur": "50 carte estratte dall'intero catalogo, all'interno di una sola fazione",
+    "hasard_portee": "In quali fazioni estrarre il mazzo",
+    "hasard_tout": "Qualsiasi fazione",
+    "hasard_toute_alliance": "{alliance} — qualsiasi fazione",
+    "hasard_chargement": "Ricerca delle fazioni possibili…",
+    "hasard_aucune_faction": "Nessun mazzo casuale è possibile: servono un eroe e abbastanza carte nella stessa fazione.",
+    "hasard_erreur": "Non è stato possibile estrarre il mazzo casuale. Riprova.",
+    "hasard_tirage": "Estrazione del mazzo…",
     "solo_lancer": "Avvia la partita",
     "solo_sans_enjeu": "Partita di allenamento: niente timer, niente ricompense.",
     "solo_aucun_adversaire": "Al momento non è disponibile alcun avversario.",
@@ -4398,6 +4409,7 @@
     "board_not_for_faction": "Questo tavolo da gioco non può essere usato dalla fazione di questo mazzo.",
     "card_back_not_for_faction": "Questo dorso di carta non può essere usato dalla fazione di questo mazzo.",
     "hero_other_faction": "Questo eroe appartiene alla fazione {faction}: guida solo carte di quella fazione.",
+    "deck_cards_other_faction": "Questo mazzo contiene carte di una fazione diversa da quella del suo eroe ({faction}): cambia eroe o rimuovi queste carte.",
     "hero_without_faction": "Questo eroe non ha ancora una fazione: non può guidare alcun mazzo.",
     "card_other_faction_than_hero": "Carta di una fazione diversa da quella dell'eroe ({faction})",
     "choose_hero_first_decor": "Scegli prima un eroe: i tavoli e i dorsi sono quelli della sua fazione.",
@@ -4451,8 +4463,7 @@
     "items_badge": "Contiene {count, plural, one {# oggetto} other {# oggetti}} — da rimuovere",
     "hero_off_faction_badge": "Eroe e carte di fazioni diverse: da correggere",
     "unplayable_reason": "Questo mazzo contiene carte di alleanze che non possiedi più: {alliances}. Resta intatto: recupera l'alleanza per rigiocarlo.",
-    "unplayable_rebuy": "Recupera nel negozio",
-    "deck_cards_other_faction": "Questo mazzo contiene carte di una fazione diversa da quella del suo eroe ({faction}): cambia eroe o rimuovi queste carte."
+    "unplayable_rebuy": "Recupera nel negozio"
   },
   "cardBacks": {
     "eyebrow": "Mostra il tuo stile",

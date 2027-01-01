@@ -112,6 +112,8 @@ export default async function DeckBuilderPage({
       .select("*")
       .eq("id", deckId)
       .eq("user_id", user.id)
+      // Un deck au hasard est éphémère : il ne s'ouvre pas dans le constructeur.
+      .eq("is_random", false)
       .single();
 
     if (deck) {

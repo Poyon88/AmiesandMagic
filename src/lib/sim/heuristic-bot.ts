@@ -200,6 +200,14 @@ function valeurCreature(c: CardInstance, w: Poids): number {
   const forfait = (c.card.keywords?.includes("taunt") ? 1 : 0) + 0.5 * (c.card.keywords?.length ?? 0);
   v += w.bareme > 0 ? (1 - w.bareme) * forfait + w.bareme * valeurCapacites(c) : forfait;
   if (c.hasDivineShield) v += Math.min(atk, 3);
+  // POISON : l'unité empoisonnée perd 1 PV au début de chaque tour de son
+  // contrôleur. À 1 PV elle est condamnée — elle mourra avant d'avoir agi — et
+  // ne garde qu'un reste de valeur (elle bloque encore d'ici là, un soin peut
+  // la sauver). Au-delà, elle a un PV de moins et s'use. Sans ce terme, blesser
+  // une grosse unité avec un porteur de Poison ne valait que le point de dégât
+  // infligé : le bot préférait tuer une petite unité (vu en partie : un 1/1
+  // Poison sacrifié sur une 2/1 plutôt que sur une 7/2).
+  if (c.isPoisoned) v = pv <= 1 ? v * 0.15 : (v - 1) * 0.85;
   return v;
 }
 

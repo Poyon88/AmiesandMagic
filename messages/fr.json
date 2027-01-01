@@ -370,7 +370,7 @@
       },
       "rassemblement": {
         "label": "Rassemblement X",
-        "desc": "Révèle les X premières cartes du deck ; gardez les {race_pl} en main, défaussez le reste."
+        "desc": "Révèle les X premières cartes du deck ; gardez les {race_pl} (unités) en main, défaussez le reste."
       },
       "invocations_multiples": {
         "label": "Invocations multiples",
@@ -717,7 +717,7 @@
       },
       "rassemblement": {
         "label": "Rassemblement X",
-        "desc": "Révèle les X premières cartes du deck ; gardez les {race_pl} en main, défaussez le reste."
+        "desc": "Révèle les X premières cartes du deck ; gardez les {race_pl} (unités) en main, défaussez le reste."
       },
       "rappel": {
         "label": "Rappel X",
@@ -3885,6 +3885,7 @@
     "divination_subtitle": "Choisissez la carte à placer sur le dessus de votre pioche",
     "graveyard_select_prompt": "Choisissez une carte du cimetière",
     "graveyard_hint_touch": "Touche une carte pour zoomer · touche encore pour voir la description",
+    "graveyard_drag_hint": "Glissez pour déplacer la fenêtre · double-clic pour la recentrer",
     "graveyard_hint_hover": "Survole une carte pour zoomer · clic droit pour basculer image / description",
     "seconde_vie_hint": "Seconde vie : double-cliquez une carte éligible.",
     "seconde_vie_blocked_turn": "Ce n'est pas votre tour.",
@@ -3927,7 +3928,17 @@
     "solo_titre": "Contre l'ordinateur",
     "solo_sous_titre": "Testez un deck sans attendre d'adversaire.",
     "solo_choisir_adversaire": "Choisir l'adversaire",
-    "solo_au_hasard": "Au hasard",
+    "solo_au_hasard": "Un deck prédéfini, au hasard",
+    "hasard_tuile": "Deck au hasard",
+    "hasard_sous_titre_moi": "50 cartes tirées dans votre collection, dans une seule faction",
+    "hasard_sous_titre_ordinateur": "50 cartes tirées dans tout le catalogue, dans une seule faction",
+    "hasard_portee": "Dans quelles factions tirer le deck",
+    "hasard_tout": "N'importe quelle faction",
+    "hasard_toute_alliance": "{alliance} — n'importe quelle faction",
+    "hasard_chargement": "Recherche des factions possibles…",
+    "hasard_aucune_faction": "Aucun deck au hasard n'est possible : il faut un héros et assez de cartes dans une même faction.",
+    "hasard_erreur": "Le deck au hasard n'a pas pu être tiré. Réessayez.",
+    "hasard_tirage": "Tirage du deck…",
     "solo_lancer": "Lancer la partie",
     "solo_sans_enjeu": "Partie d'entraînement : ni chrono, ni récompense.",
     "solo_aucun_adversaire": "Aucun adversaire n'est disponible pour le moment.",

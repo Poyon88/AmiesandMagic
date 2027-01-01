@@ -31,6 +31,8 @@ export default async function DecksPage() {
     `
     )
     .eq("user_id", user.id)
+    // Les decks au hasard sont éphémères : jamais listés.
+    .eq("is_random", false)
     .order("updated_at", { ascending: false });
 
   // JOUABILITÉ — un deck n'est construit qu'avec des cartes possédées, mais une

@@ -7114,14 +7114,16 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
       if (hasKwOnPlay(cardInstance, "exhumation") && placeLibreUnite(player)) {
         const x = getKwX(cardInstance, "exhumation", undefined, 0);
         const ranimables = graveCreatures.filter(c => respecteCoutMax(c.card, x));
-        const prise = (action.graveyardTargetInstanceId
-          ? ranimables.find(c => c.instanceId === action.graveyardTargetInstanceId)
+        const idExhume = action.graveyardTargets?.exhumation ?? action.graveyardTargetInstanceId;
+        const prise = (idExhume
+          ? ranimables.find(c => c.instanceId === idExhume)
           : undefined) ?? ranimables[ranimables.length - 1];
         if (prise) graveCreatures = graveCreatures.filter(c => c !== prise);
       }
       if (graveCreatures.length > 0) {
-        const graveTarget = (action.graveyardTargetInstanceId
-          ? graveCreatures.find(c => c.instanceId === action.graveyardTargetInstanceId)
+        const idHerite = action.graveyardTargets?.heritage_du_cimetiere ?? action.graveyardTargetInstanceId;
+        const graveTarget = (idHerite
+          ? graveCreatures.find(c => c.instanceId === idHerite)
           : graveCreatures[graveCreatures.length - 1]) ?? graveCreatures[graveCreatures.length - 1];
         const newKeywords = [...new Set([...cardInstance.card.keywords, ...graveTarget.card.keywords])];
         const newInstances = mergeKeywordInstances(cardInstance.card.keyword_instances, graveTarget.card.keyword_instances);
@@ -7229,8 +7231,9 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
       const x = getKwX(cardInstance, "exhumation", undefined, 0);
       const resurrectable = player.graveyard.filter(c => c.card.card_type === "creature" && respecteCoutMax(c.card, x));
       if (resurrectable.length > 0 && placeLibreUnite(player)) {
-        const target = (action.graveyardTargetInstanceId
-          ? resurrectable.find(c => c.instanceId === action.graveyardTargetInstanceId)
+        const idExhume = action.graveyardTargets?.exhumation ?? action.graveyardTargetInstanceId;
+        const target = (idExhume
+          ? resurrectable.find(c => c.instanceId === idExhume)
           : resurrectable[resurrectable.length - 1]) ?? resurrectable[resurrectable.length - 1];
         player.graveyard = player.graveyard.filter(c => c !== target);
         // Réutilise l'instance du cimetière pour CONSERVER ses bonus accumulés
@@ -7249,8 +7252,9 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
       ? player.graveyard.filter(c => respecteCoutMax(c.card, getKwX(cardInstance, "rappel", undefined, 0)))
       : [];
     if (rappelables.length > 0) {
-      const recallTarget = (action.graveyardTargetInstanceId
-        ? rappelables.find(c => c.instanceId === action.graveyardTargetInstanceId)
+      const idRappel = action.graveyardTargets?.rappel ?? action.graveyardTargetInstanceId;
+      const recallTarget = (idRappel
+        ? rappelables.find(c => c.instanceId === idRappel)
         : rappelables[rappelables.length - 1]) ?? rappelables[rappelables.length - 1];
       if (recallTarget && player.hand.length < MAX_HAND_SIZE) {
         player.graveyard = player.graveyard.filter(c => c !== recallTarget);
@@ -9994,7 +9998,15 @@ function runFureurChain(
     // Assaut Fureur = vrai échange de combat (il nourrit donc Gloire), et lui
     // aussi simultané : la riposte est figée avant les dégâts.
     const victimRetaliation = victim.currentAttack;
+    const pvVictimeAvant = victim.currentHealth;
     dealDamageToCreature(victim, creature.currentAttack, false, false, creature, undefined, true);
+    // Piétinement : un assaut de Fureur est une attaque — le surplus de dégâts
+    // va au héros adverse, comme dans le flux d'attaque (après Bouclier,
+    // Résistance et Armure : un coup entièrement absorbé ne déborde pas).
+    if (hasKw(creature, "pietinement") && victim.currentHealth < 0 && pvVictimeAvant > 0) {
+      noterDeclenchement("pietinement", cleCreature(creature));
+      dealDamageToHero(enemyHero, -victim.currentHealth, creature);
+    }
     if (creature.currentHealth > 0 && victimRetaliation > 0) {
       dealDamageToCreature(creature, victimRetaliation, false, false, victim, undefined, true);
     }
@@ -10004,6 +10016,31 @@ function runFureurChain(
     });
     iteration++;
   }
+}
+
+/** Unités à Fureur blessées HORS combat pendant l'action en cours, dans l'ordre
+ *  des blessures. Vidé au début d'`applyAction`. */
+let fureurEnAttente: string[] = [];
+
+/** Lance la Fureur des unités blessées hors combat (action, capacité, râle) et
+ *  encore en jeu, puis règle les morts de chaque chaîne. Une chaîne peut en
+ *  réveiller une autre (râle d'une victime) : on boucle, sous garde. La garde
+ *  « une fois par tour » (`fureurActive`) est celle du combat. */
+function resoudreFureursEnAttente(state: GameState): void {
+  for (let garde = 0; fureurEnAttente.length > 0 && garde < 20 && state.phase !== "finished"; garde++) {
+    const id = fureurEnAttente.shift()!;
+    const idx = state.players.findIndex(p => p.board.some(c => c.instanceId === id));
+    if (idx === -1) continue;
+    const proprietaire = state.players[idx];
+    const adverse = state.players[idx === 0 ? 1 : 0];
+    const creature = proprietaire.board.find(c => c.instanceId === id)!;
+    if (creature.currentHealth <= 0 || creature.fureurActive || !hasKw(creature, "fureur")) continue;
+    runFureurChain(creature, adverse.board, adverse.hero, `__hero_${idx === 0 ? 1 : 0}__`, null, state);
+    settleDeathsBothSides(proprietaire, adverse);
+    recalculateAuras(proprietaire, adverse);
+    checkWinCondition(state);
+  }
+  fureurEnAttente = [];
 }
 
 /** Clone d'entrée de handler. Identique au `deepClone` qu'il remplace (les
@@ -11118,6 +11155,16 @@ function dealDamageToCreature(
     } else {
       dealDamageToHero(source, creature.riposteX, creature);
     }
+  }
+
+  // FUREUR hors combat : « après avoir subi des dégâts » — une action, une
+  // capacité, un râle d'agonie la réveillent comme une attaque reçue. Le flux
+  // de combat lance sa chaîne lui-même ; ici on ne fait que NOTER l'unité
+  // blessée et survivante : sa chaîne d'assauts part à la fin de l'action
+  // (cf. resoudreFureursEnAttente), une fois l'effet en cours entièrement résolu.
+  if (!isCombatDamage && creature.currentHealth > 0 && !creature.fureurActive && hasKw(creature, "fureur")
+    && !fureurEnAttente.includes(creature.instanceId)) {
+    fureurEnAttente.push(creature.instanceId);
   }
 
   // LIAISON DE VIE : « partage les dégâts subis avec le héros adverse ». Tout
@@ -15057,6 +15104,7 @@ export function applyAction(state: GameState, action: GameAction): GameState {
   emblemFireSink = [];
   disciplineSink = [];
   disciplineEnCours = null;
+  fureurEnAttente = [];
   abilitySfxSink = [];
   exileCostSink = [];
   topdeckCostSink = [];
@@ -15145,6 +15193,9 @@ export function applyAction(state: GameState, action: GameAction): GameState {
   }
 
   if (result !== state && state.regles?.forfaitInactivite && result.finPar !== "inactivite") noterActivite(state, action, result);
+
+  // Fureurs réveillées par des dégâts HORS combat pendant l'action.
+  if (result !== state) resoudreFureursEnAttente(result);
 
   // Pacte du Démon : pactes rompus pendant l'action, et morts qui en découlent.
   // Avant les balayages ci-dessous, pour que leurs effets de mort y passent.
@@ -16184,25 +16235,49 @@ export function creatureNeedsGraveyardTarget(card: Card): boolean {
 }
 
 export function getGraveyardTargets(state: GameState, card: Card): string[] {
+  return prochainChoixCimetiere(state, card)?.targets ?? [];
+}
+
+/** Cartes du cimetière qu'un mot-clé d'entrée en jeu peut prendre. */
+function ciblesCimetiereDe(state: GameState, card: Card, kw: Keyword): string[] {
   const player = state.players[state.currentPlayerIndex];
-  for (const kw of card.keywords) {
-    if (!cardHasKwOnPlay(card, kw)) continue;
-    if (kw === "rappel") {
-      const x = getCardKwX(card, "rappel", undefined, 0);
-      return player.graveyard.filter(c => respecteCoutMax(c.card, x)).map(c => c.instanceId);
-    }
-    if (kw === "heritage_du_cimetiere") {
-      return player.graveyard.filter(c => c.card.card_type === "creature").map(c => c.instanceId);
-    }
-    if (kw === "exhumation") {
-      // Même plafond que la résolution (cf. hasKwOnPlay "exhumation") : un écart
-      // ici proposerait au cimetière des créatures que le moteur refusera, ou
-      // — comme c'était le cas — en proposerait de trop chères.
-      const x = getCardKwX(card, "exhumation", undefined, 0);
-      return player.graveyard.filter(c => c.card.card_type === "creature" && respecteCoutMax(c.card, x)).map(c => c.instanceId);
-    }
+  if (kw === "rappel") {
+    const x = getCardKwX(card, "rappel", undefined, 0);
+    return player.graveyard.filter(c => respecteCoutMax(c.card, x)).map(c => c.instanceId);
+  }
+  if (kw === "heritage_du_cimetiere") {
+    return player.graveyard.filter(c => c.card.card_type === "creature").map(c => c.instanceId);
+  }
+  if (kw === "exhumation") {
+    // Même plafond que la résolution (cf. hasKwOnPlay "exhumation") : un écart
+    // ici proposerait au cimetière des créatures que le moteur refusera, ou
+    // — comme c'était le cas — en proposerait de trop chères.
+    const x = getCardKwX(card, "exhumation", undefined, 0);
+    return player.graveyard.filter(c => c.card.card_type === "creature" && respecteCoutMax(c.card, x)).map(c => c.instanceId);
   }
   return [];
+}
+
+/** Le PROCHAIN choix de cimetière d'une unité : un par mot-clé qu'elle porte
+ *  à l'entrée en jeu, dans l'ordre où le moteur les applique (Exhumation,
+ *  Héritage, Rappel). `pris` : ce qui est déjà désigné (mot-clé → carte) — une
+ *  carte retenue n'est pas reproposée. Un mot-clé sans carte possible est
+ *  sauté. null = plus rien à choisir.
+ *
+ *  Avant, UN seul choix servait tous ces mots-clés : la carte allait au
+ *  premier, et les suivants prenaient d'office la dernière carte du cimetière
+ *  (« Hiérophante Highantler » : on choisissait l'unité ranimée, jamais la
+ *  carte rappelée en main). */
+export function prochainChoixCimetiere(
+  state: GameState, card: Card, pris: Partial<Record<string, string>> = {},
+): { kw: Keyword; targets: string[] } | null {
+  const dejaPrises = new Set(Object.values(pris));
+  for (const kw of effetsDuChoixCimetiere(card)) {
+    if (pris[kw]) continue;
+    const targets = ciblesCimetiereDe(state, card, kw).filter(id => !dejaPrises.has(id));
+    if (targets.length > 0) return { kw, targets };
+  }
+  return null;
 }
 
 // ─── Pour quel(s) effet(s) le joueur choisit-il ? ───────────────────────────

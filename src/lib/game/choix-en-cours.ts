@@ -22,7 +22,7 @@ import type {
 } from "./types";
 import { getCapabilities } from "./capability-adapter";
 import { composedKeywordName, describeComposedCap } from "./composed-display";
-import { carteAvecPrimeDeTempo, effetDuCreneau, effetsDeLaCibleDUnite, effetsDuChoixCimetiere } from "./engine";
+import { carteAvecPrimeDeTempo, effetDuCreneau, effetsDeLaCibleDUnite, effetsDuChoixCimetiere, prochainChoixCimetiere } from "./engine";
 import { effetsDuPouvoir } from "./hero-power";
 import { decrireEffetPouvoir } from "./hero-power-text";
 import { describeKeyword } from "./keyword-display";
@@ -43,6 +43,8 @@ export interface EtatDuChoix {
   spellTargetSlots: SpellTargetSlot[];
   currentTargetSlotIndex: number;
   pendingComposedGraveyard: { caps: { uid: string; count: number }[]; capIndex: number; context: "spell" | "creature" | "hero_power" } | null;
+  /** Cartes du cimetière déjà désignées par l'unité en cours de pose (mot-clé → carte). */
+  cimetierePris?: Partial<Record<string, string>>;
   deckPickerKeyword: string | null;
   learnPickerFor: string | null;
   selectionPickerKeyword: string | null;
@@ -161,7 +163,10 @@ export function effetsDuChoixEnCours(etat: EtatDuChoix, t?: SafeT): EffetDuChoix
       // Créneau d'une action (Rappel, Exhumation en forme action).
       const creneau = etat.spellTargetSlots[etat.currentTargetSlotIndex];
       if (carte.card_type === "spell" && creneau) return effetsDUnCreneau(carte, creneau, tokens, t);
-      // Unité : tous les mots-clés d'entrée que sert ce même choix.
+      // Unité : le mot-clé pour lequel on choisit MAINTENANT (un choix par
+      // mot-clé de cimetière) ; à défaut de pouvoir le dire, tous.
+      const enCours = etat.gameState ? prochainChoixCimetiere(etat.gameState, carte, etat.cimetierePris ?? {}) : null;
+      if (enCours) return [effetDeMotCle(carte, enCours.kw, tokens, t)];
       return effetsDuChoixCimetiere(carte).map(kw => effetDeMotCle(carte, kw, tokens, t));
     }
 
@@ -211,14 +216,14 @@ function effetsDUnCreneau(carte: Card, creneau: SpellTargetSlot, tokens: TokenTe
 
 /** Identité d'un choix, pour reconnaître qu'on y REVIENT (« Retour ») plutôt
  *  que d'en ouvrir un nouveau. Chaîne vide : aucun choix en cours. */
-export function cleDuChoix(etat: Pick<EtatDuChoix, "targetingMode" | "currentTargetSlotIndex" | "spellTargetSlots" | "pendingComposedGraveyard" | "deckPickerKeyword" | "learnPickerFor" | "selectionPickerKeyword">): string {
+export function cleDuChoix(etat: Pick<EtatDuChoix, "targetingMode" | "currentTargetSlotIndex" | "spellTargetSlots" | "pendingComposedGraveyard" | "cimetierePris" | "deckPickerKeyword" | "learnPickerFor" | "selectionPickerKeyword">): string {
   const m = etat.targetingMode;
   if (m === "none" || m === "attack" || m === "attack_power" || m === "pending_trigger" || m === "equip") return "";
   if (m === "cost_payment") return "cout";
   if (m === "spell" || m === "spell_multi") return `cible:${etat.spellTargetSlots[etat.currentTargetSlotIndex]?.slot ?? etat.currentTargetSlotIndex}`;
   if (m === "graveyard") {
     const a = etat.pendingComposedGraveyard;
-    return a ? `cimetiere:${a.caps[a.capIndex]?.uid ?? a.capIndex}` : `cimetiere:${etat.spellTargetSlots[etat.currentTargetSlotIndex]?.slot ?? ""}`;
+    return a ? `cimetiere:${a.caps[a.capIndex]?.uid ?? a.capIndex}` : `cimetiere:${etat.spellTargetSlots[etat.currentTargetSlotIndex]?.slot ?? ""}:${Object.keys(etat.cimetierePris ?? {}).length}`;
   }
   if (m === "divination") return `deck:${etat.learnPickerFor ? "apprentissage" : etat.deckPickerKeyword ?? "traque"}`;
   if (m === "selection") return `selection:${etat.selectionPickerKeyword ?? ""}`;

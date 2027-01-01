@@ -77,3 +77,23 @@ describe("le bot défend quand il perd la course", () => {
     expect(cibleDe(premier(s))).toBe("enemy_hero");
   });
 });
+
+describe("le bot compte le Poison", () => {
+  // Partie du 2027-01-01 : un 1/1 Poison (qui meurt dans les deux cas) s'est
+  // jeté sur une 2/1 au lieu d'empoisonner une 7/2, morte au tour suivant.
+  it("empoisonne la grosse unité à 2 PV plutôt que de tuer la petite", () => {
+    const grosse = unite("Grand Veneur", 7, 2);
+    const petite = unite("Rabatteuse", 2, 1);
+    const chaton = unite("Chaton", 1, 1, ["poison"]);
+    const s = partie([chaton], [grosse, petite], 26);
+    expect(cibleDe(premier(s))).toBe(grosse.instanceId);
+  });
+
+  it("une unité déjà condamnée par le Poison n'est plus une cible prioritaire", () => {
+    const condamnee = unite("Condamnée", 7, 1);
+    condamnee.isPoisoned = true;
+    const saine = unite("Saine", 3, 2);
+    const s = partie([unite("Lame", 3, 4)], [condamnee, saine], 30);
+    expect(cibleDe(premier(s))).toBe(saine.instanceId);
+  });
+});
