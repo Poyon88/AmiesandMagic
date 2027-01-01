@@ -95,11 +95,11 @@
       },
       "lune": {
         "label": "Luna X",
-        "desc": "A partir de la segunda carta jugada en el turno, todos sus valores aumentan en X — de forma permanente."
+        "desc": "A partir de la segunda carta jugada en el turno, los valores de sus habilidades ganan X (ni ATK ni PV), de forma permanente."
       },
       "soleil": {
         "label": "Sol X",
-        "desc": "Si es la primera carta jugada en el turno, todos sus valores aumentan en X — de forma permanente."
+        "desc": "Si es la primera carta jugada en el turno, los valores de sus habilidades ganan X (ni ATK ni PV), de forma permanente."
       },
       "rappel": {
         "label": "Recuperación X",
@@ -1088,6 +1088,8 @@
         "forge_any_min": "mezcla en tu mazo un objeto neutral o de tu alineamiento{filter} de coste {min} como mínimo, al azar",
         "invocation_any": "invoca una unidad aleatoria{filter}",
         "invocation_zone": "pone en juego {who} {zone}{cost}",
+        "invocation_first_one": "la primera unidad",
+        "invocation_first_many": "las {n} primeras unidades",
         "invocation_item_any": "coloca un objeto aleatorio{filter}",
         "exhumation_any": "resucita a {who} de tu cementerio",
         "exhumation_item_any": "vuelve a poner en juego {who} de tu cementerio",
@@ -1102,9 +1104,7 @@
         "appel_any": "pone en juego la 1ª unidad de tu mazo",
         "appel_item_any": "pone en juego el 1er objeto de tu mazo",
         "dechainement_any": "juega {x} acciones aleatorias",
-        "dechainement_one_any": "juega una acción aleatoria",
-        "invocation_first_one": "la primera unidad",
-        "invocation_first_many": "las {n} primeras unidades"
+        "dechainement_one_any": "juega una acción aleatoria"
       },
       "siphon": {
         "heal": "y cura a tu héroe {x} PV",

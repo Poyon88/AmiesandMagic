@@ -2323,6 +2323,14 @@ export interface GameState {
     ownerId: string;
     emblemIndex: number;
   }>;
+  // Transient : Disciplines qui ont PORTÉ pendant l'action — le rang vérifié
+  // (unités du plateau du contrôleur à cet instant) et les unités renforcées.
+  // Le store en tire l'animation du rang ; exclu du hash d'état.
+  disciplineEvents?: Array<{
+    ownerId: string;
+    unitIds: string[];
+    beneficiaryIds: string[];
+  }>;
   // Transient : capacités NOMMÉES ayant résolu pendant l'action, avec leur
   // déclencheur. Le store en tire un bruitage par capacité (table
   // `keyword_sfx`) ; le déclencheur décide de la phase d'animation où le son

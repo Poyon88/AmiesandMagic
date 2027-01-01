@@ -95,11 +95,11 @@
       },
       "lune": {
         "label": "Lune X",
-        "desc": "À partir de la deuxième carte jouée dans le tour, toutes ses valeurs sont augmentées de X — définitivement."
+        "desc": "À partir de la deuxième carte jouée du tour, les valeurs de ses capacités gagnent X (ni ATK ni PV) — définitivement."
       },
       "soleil": {
         "label": "Soleil X",
-        "desc": "Si c'est la première carte jouée dans le tour, toutes ses valeurs sont augmentées de X — définitivement."
+        "desc": "Si c'est la première carte jouée du tour, les valeurs de ses capacités gagnent X (ni ATK ni PV) — définitivement."
       },
       "rappel": {
         "label": "Rappel X",

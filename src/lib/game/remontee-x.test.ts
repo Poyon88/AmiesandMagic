@@ -2,7 +2,7 @@
 // Les cibles désignées partent d'abord ; ce qui manque est tiré au hasard.
 // X absent = 1 : les cartes d'avant le X gardent leur comportement.
 import { describe, expect, it } from "vitest";
-import { applyAction, getCreatureComposedChoice, getSpellTargetSlots, REMONTEE_CHOIX_UID } from "./engine";
+import { applyAction, getCreatureComposedChoice, getOnAttackChoiceSlots, getSpellTargetSlots, REMONTEE_CHOIX_UID } from "./engine";
 import { describeKeyword } from "./keyword-display";
 import { getSpellKeywordBadgeValue, getSpellKeywordDesc, getSpellKeywordLabel } from "./spell-keywords";
 import { applyKeywordValueToLabel, keywordBadgeValue, KEYWORD_LABELS } from "./keyword-labels";
@@ -102,6 +102,38 @@ describe("Remontée X — créature à l'entrée en jeu", () => {
     const a = unite("A"), b = unite("B");
     const st = jouer(etat([], [a, b]), porteuse(), { targetInstanceId: a.instanceId });
     expect(plateau(st, 1)).toEqual(["B"]);
+  });
+});
+
+describe("Remontée X — à l'attaque", () => {
+  function scene(x: number) {
+    const p = porteuse({ mode: "attack", x });
+    p.hasSummoningSickness = false;
+    const [a, b, c, d] = ["A", "B", "C", "D"].map(unite);
+    const s = etat([p, a], [b, c, d]);
+    return { s, p, a, b, c, d };
+  }
+  const attaque = (s: GameState, p: CardInstance, cible: string, targetMap: Record<string, string>) =>
+    applyAction(s, { type: "attack", attackerInstanceId: p.instanceId, targetInstanceId: cible, targetMap } as GameAction);
+
+  it("X = 3 : trois désignations, une par unité ; X = 1 : une seule, clé classique", () => {
+    const { s, p } = scene(3);
+    expect(getOnAttackChoiceSlots(s, p).map((c) => c.key)).toEqual(["kw_0#0", "kw_0#1", "kw_0#2"]);
+    const un = scene(1);
+    expect(getOnAttackChoiceSlots(un.s, un.p).map((c) => c.key)).toEqual(["kw_0"]);
+  });
+
+  it("pas plus de désignations que de cibles possibles", () => {
+    const { s, p } = scene(9);
+    expect(getOnAttackChoiceSlots(s, p)).toHaveLength(4);
+  });
+
+  it("les trois unités désignées sont renvoyées, aucune au hasard", () => {
+    const { s, p, a, b, c, d } = scene(3);
+    const next = attaque(s, p, d.instanceId, { "kw_0#0": a.instanceId, "kw_0#1": b.instanceId, "kw_0#2": c.instanceId });
+    expect(main(next, 0)).toEqual(["A"]);
+    expect(main(next, 1)).toEqual(["B", "C"]);
+    expect(plateau(next, 1)).toEqual(["D"]);
   });
 });
 

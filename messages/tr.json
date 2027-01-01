@@ -95,11 +95,11 @@
       },
       "lune": {
         "label": "Ay X",
-        "desc": "Turda oynanan ikinci karttan itibaren, tüm değerleri X artar — kalıcı olarak."
+        "desc": "Turun oynanan ikinci kartından itibaren, yeteneklerinin değerleri X kazanır (ATK ve CAN hariç) — kalıcı olarak."
       },
       "soleil": {
         "label": "Güneş X",
-        "desc": "Turda oynanan ilk kart ise, tüm değerleri X artar — kalıcı olarak."
+        "desc": "Turda oynanan ilk kart buysa, yeteneklerinin değerleri X kazanır (ATK ve CAN hariç) — kalıcı olarak."
       },
       "rappel": {
         "label": "Geri Çağırma X",
@@ -1088,6 +1088,8 @@
         "forge_any_min": "destenize maliyeti en az {min} olan, nötr veya sizin yönelimden rastgele bir eşya{filter} karıştırır",
         "invocation_any": "rastgele bir birim çağırır{filter}",
         "invocation_zone": "{zone} {who} oyuna sokar{cost}",
+        "invocation_first_one": "ilk birim",
+        "invocation_first_many": "ilk {n} birim",
         "invocation_item_any": "rastgele bir eşya{filter} yerleştirir",
         "exhumation_any": "mezarlığınızdan {who} diriltir",
         "exhumation_item_any": "{who} kartını mezarlığınızdan yeniden oyuna sokar",
@@ -1102,9 +1104,7 @@
         "appel_any": "destenizdeki ilk birimi oyuna sokar",
         "appel_item_any": "destenizdeki ilk eşyayı oyuna sokar",
         "dechainement_any": "rastgele {x} aksiyon oynar",
-        "dechainement_one_any": "rastgele bir aksiyon oynar",
-        "invocation_first_one": "ilk birim",
-        "invocation_first_many": "ilk {n} birim"
+        "dechainement_one_any": "rastgele bir aksiyon oynar"
       },
       "siphon": {
         "heal": "ve kahramanınızı {x} CP iyileştirir",

@@ -308,3 +308,38 @@ describe("un JETON compte pour le coût qu'il AFFICHE", () => {
     expect(boardIsDisciplined(owner, 3)).toBe(false);
   });
 });
+
+// ───────────────────────────────────────────────────────────────────────────
+
+describe("indice d'animation (disciplineEvents)", () => {
+  it("Discipline qui porte : le rang passé en revue et l'unité renforcée sont notés", () => {
+    const s = mkState();
+    const a = figurant(2), b = figurant(4);
+    s.players[0].board.push(a, b);
+    const sergent = disciplinee({ mana_cost: 2, x: 1, y: 1 });
+    const next = applyAction(s, play(s, sergent));
+    expect(next.disciplineEvents).toEqual([{
+      ownerId: "P1",
+      unitIds: expect.arrayContaining([a.instanceId, b.instanceId, sergent.instanceId]),
+      beneficiaryIds: [sergent.instanceId],
+    }]);
+  });
+
+  it("condition rompue : rien n'est noté", () => {
+    const s = mkState();
+    s.players[0].board.push(figurant(2), figurant(3));
+    const next = applyAction(s, play(s, disciplinee({ mana_cost: 2, x: 1, y: 1 })));
+    expect(next.disciplineEvents ?? []).toEqual([]);
+  });
+
+  it("l'indice ne survit pas à l'action suivante", () => {
+    const s = mkState();
+    const next = applyAction(s, play(s, disciplinee({ mana_cost: 2, x: 1, y: 1 })));
+    expect(next.disciplineEvents).toHaveLength(1);
+    // Le store vide le champ après planification ; le moteur, lui, ne le
+    // réémet pas de lui-même sur une action sans Discipline.
+    next.disciplineEvents = undefined;
+    const apres = applyAction(next, play(next, figurant(2)));
+    expect(apres.disciplineEvents ?? []).toEqual([]);
+  });
+});

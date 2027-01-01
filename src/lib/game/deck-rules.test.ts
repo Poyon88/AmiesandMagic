@@ -25,10 +25,25 @@ describe("namedCreatureCapabilityIds", () => {
     const card = mkCard({ capabilities: [cap("a"), cap("b")] });
     expect(namedCreatureCapabilityIds(card)).toEqual(["fureur"]);
   });
-  it("ignore les effets composés (_composed absent du registre ABILITIES)", () => {
+  it("un effet composé compte sous le nom qu'il affiche", () => {
+    const composed = (uid: string, c: Capability["composed"]): Capability =>
+      ({ uid, trigger: "on_play", effectKind: "immediate", abilityId: "_composed", composed: c });
+    const allies = { entity: "unit", count: "all", side: "ally", location: "board", designation: "automatic" } as const;
+    // Soin composé → « Guérison » ; Double Attaque conférée → « Double Attaque ».
+    expect(namedCreatureCapabilityIds(mkCard({ capabilities: [composed("c1", { content: "heal", magnitude: { x: 2 }, target: allies })] }))).toEqual(["guerison"]);
+    expect(namedCreatureCapabilityIds(mkCard({ capabilities: [composed("c2", { content: "grant_keyword", grantAbilityId: "celerite", target: allies })] }))).toEqual(["celerite"]);
+  });
+  it("une capacité simple et son homonyme composé sur la même carte ne comptent qu'une fois", () => {
     const composed: Capability = { uid: "c1", trigger: "on_play", effectKind: "immediate", abilityId: "_composed",
-      composed: { content: "deal_damage", magnitude: { x: 1 }, target: { entity: "unit", count: 1, side: "enemy", location: "board", designation: "random" } } };
-    expect(namedCreatureCapabilityIds(mkCard({ capabilities: [composed] }))).toEqual([]);
+      composed: { content: "invocation", magnitude: { x: 2 } } };
+    const simple: Capability = { uid: "k1", trigger: "on_play", effectKind: "immediate", abilityId: "invocation" };
+    expect(namedCreatureCapabilityIds(mkCard({ capabilities: [simple, composed] }))).toEqual(["invocation"]);
+  });
+  it("15 Invocation simples + 1 Invocation composée → violation", () => {
+    const composed: Capability = { uid: "c1", trigger: "on_play", effectKind: "immediate", abilityId: "_composed",
+      composed: { content: "invocation", magnitude: { x: 2 } } };
+    const entries = [...creatures("invocation", 15), { card: mkCard({ capabilities: [composed] }), quantity: 1 }];
+    expect(capabilityLimitViolations(creatureCapabilityCounts(entries))).toMatchObject([{ id: "invocation", count: 16 }]);
   });
   it("compte aussi les pouvoirs d'une action", () => {
     expect(namedCreatureCapabilityIds(mkCard({ card_type: "spell", attack: null, health: null, spell_keywords: [{ id: "invention" }] as never }))).toEqual(["invention"]);

@@ -46,6 +46,7 @@ const VOLATILE_KEYS = new Set([
   "devorationEvents",
   "explorationEvents",
   "emblemFireEvents",
+  "disciplineEvents",
   "abilitySfxEvents",
   "exileCostEvents",
   "topdeckCostEvents",

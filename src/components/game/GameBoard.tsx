@@ -33,6 +33,7 @@ import SelectionOverlay from "./SelectionOverlay";
 import MutationOverlay from "./MutationOverlay";
 import ChoixOuOverlay from "./ChoixOuOverlay";
 import SynergieOverlay from "./SynergieOverlay";
+import DisciplineOverlay from "./DisciplineOverlay";
 import EtapeCout from "./EtapeCout";
 import { useCardText } from "./CardTextProvider";
 import EffectLog from "./EffectLog";
@@ -242,6 +243,8 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
     clearGraveyardBuffEvent,
     maledictionEvent,
     clearMaledictionEvent,
+    disciplineEvent,
+    clearDisciplineEvent,
     discardFromHandEvent,
     clearDiscardFromHandEvent,
     tempeteEvent,
@@ -3000,6 +3003,7 @@ export default function GameBoard({ onAction, onMulliganRevealDone, opponentMull
       <GraveyardAffectOverlay event={graveyardAffectEvent} onComplete={clearGraveyardAffectEvent} />
       <GraveyardBuffOverlay event={graveyardBuffEvent} onComplete={clearGraveyardBuffEvent} />
       <MaledictionOverlay event={maledictionEvent} onComplete={clearMaledictionEvent} />
+      <DisciplineOverlay event={disciplineEvent} onComplete={clearDisciplineEvent} />
       <DiscardFromHandOverlay event={discardFromHandEvent} onComplete={clearDiscardFromHandEvent} />
       <TempeteOverlay event={tempeteEvent} onComplete={clearTempeteEvent} />
       <ManaReductionOverlay event={manaReductionEvent} onComplete={clearManaReductionEvent} />

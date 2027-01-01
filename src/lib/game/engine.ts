@@ -182,6 +182,24 @@ function noterEmblemeDeclenche(ownerId: string, emblemIndex: number): void {
     emblemFireSink.push({ ownerId, emblemIndex });
   }
 }
+// DISCIPLINE qui a réellement PORTÉ pendant l'action : le rang (les unités du
+// plateau dont la parité a été vérifiée) et celles qui ont reçu le bonus.
+// Aucun diff d'état ne le dit — un +X/+Y ressemble à n'importe quel autre, et
+// une Discipline dont la condition échoue ne laisse aucune trace.
+// Vidé au début d'applyAction, rattaché à state.disciplineEvents ; hors hash.
+let disciplineSink: Array<{ ownerId: string; unitIds: string[]; beneficiaryIds: string[] }> = [];
+let disciplineEnCours: { ownerId: string; unitIds: string[]; beneficiaryIds: string[] } | null = null;
+/** Résout une Discipline dont la condition est DÉJÀ vérifiée, en notant qui
+ *  reçoit le bonus (cf. applyRenforcementSelf). Rien n'est noté si personne
+ *  n'en profite — choix du bénéficiaire différé, cible disparue : l'animation
+ *  partira au moment où le bonus tombera vraiment. */
+function avecDiscipline(owner: PlayerState, resoudre: () => void): void {
+  const note = { ownerId: owner.id, unitIds: owner.board.map(c => c.instanceId), beneficiaryIds: [] as string[] };
+  const precedente = disciplineEnCours;
+  disciplineEnCours = note;
+  try { resoudre(); } finally { disciplineEnCours = precedente; }
+  if (note.beneficiaryIds.length > 0) disciplineSink.push(note);
+}
 // Capacités NOMMÉES qui ont réellement résolu pendant l'action, avec leur
 // déclencheur. Le store en tire un bruitage par capacité (table `keyword_sfx`),
 // et le `trigger` décide de la PHASE d'animation où le son s'enchaîne — après
@@ -1604,6 +1622,7 @@ function applyGrantedKeyword(
   // plus bas), d'où la même clé que le mode par défaut.
   const modeDuDon: KwMode = trigger && !DEATH_NATURE_IDS.has(kwId) ? modeForCreatureTrigger(trigger) : undefined;
   const portaitDeja = list.includes(kwId);
+  const avaitDoubleAttaque = kwId === "celerite" && hasKw(creature, "celerite");
   const propreAvant = lireXYPropre(creature.card, kwId, modeDuDon);
   // POSITIONNEMENT conféré : la place exigée voyage avec le don. Le dernier
   // don reçu la fixe ; une carte qui écrit sa propre position la garde (cf.
@@ -1631,6 +1650,25 @@ function applyGrantedKeyword(
     creature.hasSummoningSickness = false;
   }
   if (rearm) rearmGrantedKeyword(creature, kwId, params?.amount);
+  // DOUBLE ATTAQUE GAGNÉE EN COURS DE TOUR : l'attaque supplémentaire vaut dès
+  // ce tour. `attacksRemaining` n'est recalculé qu'au début du tour : sans ce
+  // geste, le don ne servait qu'à partir du tour suivant. Symptôme vu en partie
+  // avec « Grande Cavalcade » (Double Attaque à tous les alliés) : aucune unité
+  // ne pouvait attaquer une seconde fois le tour où l'action était jouée.
+  //
+  // Une seule fois, au moment où la capacité est réellement GAGNÉE (une unité
+  // qui l'avait déjà ne reçoit rien), et pour les seuls dons ponctuels : une
+  // aura repasse ici à chaque recalcul. Une unité qui avait épuisé son attaque
+  // s'était engagée pour cela : elle se redresse. Engagée par un pouvoir
+  // activé (`hasAttacked` faux), elle le reste. Une unité paralysée ne gagne
+  // rien ce tour-ci.
+  if (rearm && kwId === "celerite" && !avaitDoubleAttaque && !creature.isParalyzed) {
+    creature.attacksRemaining += 1;
+    if (creature.hasAttacked) {
+      creature.hasAttacked = false;
+      creature.tapped = false;
+    }
+  }
   // CAPACITÉ CURÉE CONFÉRÉE — poser son instance dans le sidecar.
   //
   // C'est le geste qui ouvre le don au-delà des passives. Tous les chemins
@@ -6744,7 +6782,9 @@ export function playCard(state: GameState, action: PlayCardAction): GameState {
     // une remise, elle montre son coût plein comme ses voisines.
     if (hasKwOnPlay(cardInstance, "discipline")) bonusOuReport("discipline", () => {
       const { x, y } = disciplineValues(cardInstance, undefined);
-      if (boardIsDisciplined(player, coutVisibleSurPlateau(cardInstance))) bonusOnPlay(cardInstance, "discipline", x, y, action.targetInstanceId, player, opponent);
+      if (boardIsDisciplined(player, coutVisibleSurPlateau(cardInstance))) {
+        avecDiscipline(player, () => bonusOnPlay(cardInstance, "discipline", x, y, action.targetInstanceId, player, opponent));
+      }
     });
 
     // Usurpation (invocation) : +X/+Y par carte adverse déjà jouée, au
@@ -8652,7 +8692,7 @@ function resolveSpellKeywords(
         if (!boardIsDisciplined(ctx.caster, ctx.realManaCost)) break;
         const target = findCreatureOnBoard(ctx.caster, targetId);
         if (!target) break;
-        applyRenforcementSelf(target, kw.attack ?? 0, kw.health ?? 0);
+        avecDiscipline(ctx.caster, () => applyRenforcementSelf(target, kw.attack ?? 0, kw.health ?? 0));
         break;
       }
       // Usurpation (sort) : Renforcement de l'alliée ciblée, multiplié par les
@@ -9651,10 +9691,21 @@ export function attack(state: GameState, action: AttackAction): GameState {
         // ne peut donc pas attendre la fin de l'action. Devenue invalide entre-
         // temps (tuée par un pouvoir composé résolu juste avant) ⇒ undefined,
         // et le mot-clé retombe sur son tirage au hasard.
-        const voulue = action.targetMap?.[`kw_${i}`];
-        const cible = voulue && deferredKwTargetIds(inst.id, player, opponent, attacker.instanceId).includes(voulue)
-          ? voulue : undefined;
-        resolveCuratedKeywordEffect(inst.id, inst.x ?? 1, attacker, player, opponent, cible, inst);
+        const valides = deferredKwTargetIds(inst.id, player, opponent, attacker.instanceId);
+        // Remontée X (X ≥ 2) : X cibles désignées, sous `kw_${i}#k` (cf.
+        // getOnAttackChoiceSlots). Celles qui manquent restent tirées au hasard.
+        const voulues = [
+          action.targetMap?.[`kw_${i}`],
+          ...(inst.id === "remontee"
+            ? Array.from({ length: Math.max(1, inst.x ?? 1) }, (_, k) => action.targetMap?.[`kw_${i}#${k}`])
+            : []),
+        ].filter((id): id is string => !!id && valides.includes(id));
+        remonteeCiblesAttaque = voulues.slice(1);
+        try {
+          resolveCuratedKeywordEffect(inst.id, inst.x ?? 1, attacker, player, opponent, voulues[0], inst);
+        } finally {
+          remonteeCiblesAttaque = [];
+        }
       });
       const pDeadAtk = cleanDeadCreatures(player);
       const oDeadAtk = cleanDeadCreatures(opponent);
@@ -11314,6 +11365,11 @@ function resolveRemonteeMultiple(
   for (let k = designees.length; k < n; k++) resolveRemontee(undefined, sourceInstanceId, controller, other, sourceIsSpell);
 }
 
+/** Cibles désignées EN PLUS de la première par une Remontée X à l'attaque : le
+ *  résolveur curé ne transporte qu'une cible, les autres voyagent ici le temps
+ *  de l'appel. */
+let remonteeCiblesAttaque: string[] = [];
+
 /** Créneaux de cibles d'une Remontée X d'ACTION : `kw_i`, puis `kw_i:1`,
  *  `kw_i:2`… (jamais « # », réservé aux créneaux composés). */
 function creneauxRemontee(slot: string, x: number): string[] {
@@ -12311,6 +12367,9 @@ function applyRenforcementSelf(inst: CardInstance, x: number, y: number): void {
   inst.currentHealth += y;
   inst.maxHealth += y;
   inst.lastBuffMode = composedStrikeMode; // couleur de l'effet → teinte du popup
+  if (disciplineEnCours && !disciplineEnCours.beneficiaryIds.includes(inst.instanceId)) {
+    disciplineEnCours.beneficiaryIds.push(inst.instanceId);
+  }
 }
 
 // Lien du sang X : +X/+X PERMANENT à la créature contre X PV de son
@@ -12700,7 +12759,7 @@ function resolveCuratedKeywordEffect(
       // est relue au moment du choix.
       const v = disciplineValues(source, inst?.mode);
       if (boardIsDisciplined(owner, coutVisibleSurPlateau(source))) {
-        bonusHorsEntree(kw, source, owner, opponent, targetInstanceId, inst, inst?.x ?? v.x, inst?.y ?? v.y);
+        avecDiscipline(owner, () => bonusHorsEntree(kw, source, owner, opponent, targetInstanceId, inst, inst?.x ?? v.x, inst?.y ?? v.y));
       }
       return;
     }
@@ -12777,7 +12836,7 @@ function resolveCuratedKeywordEffect(
         // Portée « toutes » : chaque cible de la boucle, une à une. Sinon
         // Remontée X : la cible désignée, puis X − 1 au hasard.
         if (porteeEnCours) resolveRemontee(targetInstanceId, source.instanceId, owner, opponent, false, false);
-        else resolveRemonteeMultiple([targetInstanceId], inst?.x ?? x, source.instanceId, owner, opponent);
+        else resolveRemonteeMultiple([targetInstanceId, ...remonteeCiblesAttaque], inst?.x ?? x, source.instanceId, owner, opponent);
         return;
       }
       // Mort / retour : s'il existe une cible valide, on DIFFÈRE le choix au
@@ -14996,6 +15055,8 @@ export function applyAction(state: GameState, action: GameAction): GameState {
   devorationSink = [];
   explorationSink = [];
   emblemFireSink = [];
+  disciplineSink = [];
+  disciplineEnCours = null;
   abilitySfxSink = [];
   exileCostSink = [];
   topdeckCostSink = [];
@@ -15169,6 +15230,9 @@ export function applyAction(state: GameState, action: GameAction): GameState {
   }
   if (emblemFireSink.length > 0 && result !== state) {
     result.emblemFireEvents = [...(result.emblemFireEvents ?? []), ...emblemFireSink];
+  }
+  if (disciplineSink.length > 0 && result !== state) {
+    result.disciplineEvents = [...(result.disciplineEvents ?? []), ...disciplineSink];
   }
   // SINGULIER : dernier alignement de l'action. Couvre les changements de
   // contrôle (Conquête, Corruption, Domination) et toute carte créée depuis le
@@ -15887,7 +15951,13 @@ export function getOnAttackChoiceSlots(
     // explicite court-circuiterait la portée et ne frapperait qu'une unité.
     if (porteeValide(inst.targetScope, creatureScopes(inst.id)) || kwInstanceSoi(inst)) return;
     const targets = deferredKwTargetIds(inst.id, player, opponent, attacker.instanceId);
-    if (targets.length > 0) slots.push({ key: `kw_${i}`, targets, kw: inst.id });
+    // Remontée X : un clic par unité à renvoyer (clés `kw_${i}#k`, le « # »
+    // interdit au store de proposer deux fois la même), sans dépasser le
+    // nombre de cibles possibles.
+    const n = inst.id === "remontee" ? Math.min(Math.max(1, inst.x ?? 1), targets.length) : 1;
+    if (n >= 2) {
+      for (let k = 0; k < n; k++) slots.push({ key: `kw_${i}#${k}`, targets, kw: inst.id });
+    } else if (targets.length > 0) slots.push({ key: `kw_${i}`, targets, kw: inst.id });
   });
   return slots;
 }

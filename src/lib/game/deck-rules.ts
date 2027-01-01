@@ -5,12 +5,21 @@
 import type { Card, CardStatus } from "./types";
 import { ABILITIES } from "./abilities";
 import { getCapabilities } from "./capability-adapter";
+import { composedIcon } from "./composed-display";
 import { CAPABILITY_LIMIT_EXEMPT, capabilityLimitFor } from "./constants";
 
 /** Ids de capacités NOMMÉES portées par une carte, dédupliqués. Une capacité est
- *  « nommée » si son `abilityId` existe dans le registre ABILITIES, ce qui
- *  exclut de fait les effets composés sur-mesure (placeholder `_composed`,
- *  absent du registre).
+ *  « nommée » si son `abilityId` existe dans le registre ABILITIES.
+ *
+ *  Un EFFET COMPOSÉ compte sous le nom qu'il AFFICHE (décision de l'auteur,
+ *  2027-01-01). La carte le présente avec l'icône et le nom d'une capacité
+ *  simple — un soin composé s'intitule « Guérison », une Double Attaque
+ *  conférée « Double Attaque » — et c'est ce nom que le joueur lit dans son
+ *  deck. Le laisser hors décompte permettait de dépasser le plafond : 15
+ *  Invocation simples, plus autant d'Invocations composées qu'on voulait.
+ *  L'id vient de `composedIcon`, la source même du nom affiché, donc le
+ *  décompte ne peut pas diverger de ce que montre la carte. Un effet composé
+ *  sans nom résoluble (icône générique) ne compte pour rien.
  *
  *  Les OBJETS comptent, au même titre que les créatures. La limite par capacité
  *  borne combien de fois une même capacité peut apparaître dans un deck ; or un
@@ -28,6 +37,11 @@ export function namedCreatureCapabilityIds(card: Card): string[] {
   const ids = new Set<string>();
   for (const cap of getCapabilities(card)) {
     if (ABILITIES[cap.abilityId]) ids.add(cap.abilityId);
+    else if (cap.composed) {
+      // `spell_guerison` → `guerison` : même capacité, vocabulaire des actions.
+      const id = composedIcon(cap).keyword.replace(/^spell_/, "");
+      if (id && ABILITIES[id]) ids.add(id);
+    }
   }
   return [...ids];
 }

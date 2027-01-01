@@ -95,11 +95,11 @@
       },
       "lune": {
         "label": "Księżyc X",
-        "desc": "Od drugiej karty zagranej w tej turze wszystkie jej wartości zwiększają się o X — na stałe."
+        "desc": "Od drugiej karty zagranej w turze wartości jej zdolności rosną o X (poza ATK i PZ) — na stałe."
       },
       "soleil": {
         "label": "Słońce X",
-        "desc": "Jeśli to pierwsza karta zagrana w tej turze, wszystkie jej wartości zwiększają się o X — na stałe."
+        "desc": "Jeśli jest to pierwsza karta zagrana w turze, wartości jej zdolności rosną o X (poza ATK i PZ) — na stałe."
       },
       "rappel": {
         "label": "Przywołanie X",
@@ -1088,6 +1088,8 @@
         "forge_any_min": "tasuje z twoją talią losowy przedmiot neutralny lub zgodny z twoim charakterem{filter} o koszcie co najmniej {min}",
         "invocation_any": "przyzywa losową jednostkę{filter}",
         "invocation_zone": "wprowadza do gry {who} {zone}{cost}",
+        "invocation_first_one": "pierwszą jednostkę",
+        "invocation_first_many": "{n} pierwszych jednostek",
         "invocation_item_any": "wykłada losowy przedmiot{filter}",
         "exhumation_any": "wskrzesza {who} z twojego cmentarza",
         "exhumation_item_any": "przywraca do gry {who} z waszego cmentarza",
@@ -1102,9 +1104,7 @@
         "appel_any": "wprowadza do gry pierwszą jednostkę z waszej talii",
         "appel_item_any": "wprowadza do gry pierwszy przedmiot z waszej talii",
         "dechainement_any": "zagrywa {x} losowych akcji",
-        "dechainement_one_any": "zagrywa jedną losową akcję",
-        "invocation_first_one": "pierwszą jednostkę",
-        "invocation_first_many": "{n} pierwszych jednostek"
+        "dechainement_one_any": "zagrywa jedną losową akcję"
       },
       "siphon": {
         "heal": "i leczy twojego bohatera o {x} PZ",

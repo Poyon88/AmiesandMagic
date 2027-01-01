@@ -10,13 +10,16 @@ const FACTIONS_BY_ALLIANCE: { alliance: string; factions: string[] }[] = Object.
   .filter((g) => g.factions.length > 0);
 
 /** Sélecteur Race + Faction, chacun optionnel et choisissable SEUL.
- *  Utilisé par le filtre de pool et l'appartenance
- *  d'une cible dans les deux forges. La faction prime sur la race côté moteur.
+ *  Utilisé par le filtre de pool et l'appartenance d'une cible dans les deux
+ *  forges. Côté moteur les deux critères se CUMULENT (race ET faction), sans
+ *  autre contrainte : `matchesPoolFilter` et `composedTargetPool` lisent la
+ *  race et la faction de chaque carte, pas le registre des factions.
  *
- *  - race choisie ⇒ la liste des factions se restreint à ceux de cette race ;
- *  - race vide   ⇒ TOUS les factions du jeu, groupés par alliance. Auparavant le
- *    sélecteur de faction restait verrouillé tant qu'aucune race n'était choisie,
- *    alors que le moteur accepte une faction sans race sur tous ces chemins. */
+ *  La liste propose donc TOUTES les factions du jeu, race choisie ou non : une
+ *  race vit aussi hors des factions où elle est principale (des Humains dans
+ *  d'autres factions que celles des Royaumes Libres). Avec une race, ses
+ *  factions d'origine passent en tête, dans leur propre groupe — c'est le cas
+ *  courant — et les autres suivent, groupées par alliance. */
 export default function RaceFactionPicker({
   race,
   faction,
@@ -36,10 +39,8 @@ export default function RaceFactionPicker({
       <select
         value={race}
         onChange={(e) => {
-          const r = e.target.value;
-          // La faction ne survit au changement de race que s'il reste compatible.
-          const keep = r ? getFactionNamesForRace(getAllianceForRace(r), r).includes(faction) : true;
-          onChange(r, keep ? faction : "");
+          // La faction choisie reste : toute combinaison race + faction est valide.
+          onChange(e.target.value, faction);
         }}
         style={sel}
       >
@@ -49,18 +50,23 @@ export default function RaceFactionPicker({
       <select
         value={faction}
         onChange={(e) => onChange(race, e.target.value)}
-        disabled={!!race && factionsForRace.length === 0}
         style={sel}
-        title="Faction optionnelle — prioritaire sur la race si elle est définie"
+        title="Faction optionnelle — cumulée avec la race si les deux sont définies"
       >
-        <option value="">{race ? (factionsForRace.length === 0 ? "aucune faction" : "(faction optionnelle)") : "— Faction ciblée —"}</option>
-        {race
-          ? factionsForRace.map((c) => <option key={c} value={c}>{c}</option>)
-          : FACTIONS_BY_ALLIANCE.map((g) => (
-              <optgroup key={g.alliance} label={getAllianceDisplayName(g.alliance)}>
-                {g.factions.map((c) => <option key={c} value={c}>{c}</option>)}
-              </optgroup>
-            ))}
+        <option value="">{race ? "(faction optionnelle)" : "— Faction ciblée —"}</option>
+        {factionsForRace.length > 0 && (
+          <optgroup label={`Factions de la race ${race}`}>
+            {factionsForRace.map((c) => <option key={c} value={c}>{c}</option>)}
+          </optgroup>
+        )}
+        {FACTIONS_BY_ALLIANCE.map((g) => {
+          const autres = g.factions.filter((c) => !factionsForRace.includes(c));
+          return autres.length === 0 ? null : (
+            <optgroup key={g.alliance} label={getAllianceDisplayName(g.alliance)}>
+              {autres.map((c) => <option key={c} value={c}>{c}</option>)}
+            </optgroup>
+          );
+        })}
       </select>
     </div>
   );

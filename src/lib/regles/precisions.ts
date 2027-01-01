@@ -49,6 +49,7 @@ export const PRECISIONS: Precision[] = [
     theme: "Remontée X",
     regles: [
       "Remontée X renvoie X unités dans la main de leur propriétaire d'origine, alliées comme adverses : celles que vous désignez partent d'abord, puis les manquantes sont tirées au hasard.",
+      "À l'entrée en jeu, sur une action ou à l'attaque, vous désignez les X unités une à une. Sur un pouvoir activé ou à la mort de l'unité, vous n'en désignez qu'une : les autres sont tirées au hasard.",
       "Remontée ne limite jamais le coût de l'unité visée. Quand elle ne renvoie qu'une unité, la carte n'affiche aucun chiffre ; à partir de deux, le chiffre est le nombre d'unités renvoyées.",
     ],
     sources: ["game/remontee-x.test.ts"],
@@ -120,6 +121,7 @@ export const PRECISIONS: Precision[] = [
     regles: [
       "Soleil X ne renforce une carte que si elle est la PREMIÈRE carte que vous jouez dans le tour ; Lune X ne renforce qu'à partir de la DEUXIÈME. La carte en train d'être jouée ne se compte jamais elle-même.",
       "Le bonus s'ajoute à TOUTES les valeurs de la carte : une action Impact 3 avec Lune 2 inflige 3 dégâts en première carte du tour et 5 ensuite ; un couple +X/+Y gagne le bonus sur ses deux moitiés.",
+      "Sur une unité, le bonus ne touche que les valeurs de ses capacités : son ATK et ses PV imprimés ne changent pas.",
       "Le nombre de répétitions d'un effet (« 2 fois : ») est lui aussi augmenté : avec Soleil 2 en première carte, « 2 fois » devient « 4 fois ».",
       "Le compteur de cartes jouées repart de zéro au début de chacun de vos tours.",
       "Compte comme « carte jouée » toute carte que vous jouez vous-même, y compris une carte jouée depuis le cimetière par Seconde vie.",
@@ -1041,6 +1043,17 @@ export const PRECISIONS: Precision[] = [
       "Un don fait par un pouvoir de héros réarme lui aussi la capacité déjà consommée.",
     ],
     sources: ["game/regrant-rearm.test.ts"],
+  },
+  {
+    type: "capacite",
+    theme: "Double Attaque",
+    regles: [
+      "Une unité qui reçoit Double Attaque par un effet ponctuel (une action, par exemple) gagne son attaque supplémentaire dès ce tour-ci.",
+      "Si elle avait déjà attaqué ce tour-ci, elle se redresse et peut attaquer une seconde fois.",
+      "Une unité qui avait déjà Double Attaque ne gagne pas de troisième attaque.",
+      "Le don ne lève ni le mal d'invocation ni la paralysie, et ne redresse pas une unité engagée par un pouvoir activé.",
+    ],
+    sources: ["game/double-attaque-conferee.test.ts"],
   },
   {
     type: "theme",

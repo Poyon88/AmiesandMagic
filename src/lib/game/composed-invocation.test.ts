@@ -64,6 +64,21 @@ describe("Invocation composée", () => {
     expect(summoned(next)).toEqual(["Loup"]);
   });
 
+  it("race ET faction se cumulent, même quand la race n'est pas principale dans cette faction", () => {
+    // Des Humains vivent hors des factions des Royaumes Libres : le filtre lit
+    // la race et la faction de la CARTE, pas le registre des factions.
+    const s = mkState();
+    s.allianceCardPool = [
+      poolCard("Humain du Lotus", 2, { race: "Humains", alliance: "Empire", faction: "La Dynastie du Lotus" }),
+      poolCard("Humain du Nord", 2, { race: "Humains", alliance: "Humains", faction: "Le Royaume du Nord" }),
+      poolCard("Naga du Lotus", 2, { race: "Nagas", alliance: "Empire", faction: "La Dynastie du Lotus" }),
+    ];
+
+    const next = cast(s, invocationSpell(2, { race: "Humains", faction: "La Dynastie du Lotus" }));
+
+    expect(summoned(next)).toEqual(["Humain du Lotus"]);
+  });
+
   it("restreint par mot-clé porté", () => {
     const s = mkState();
     s.allianceCardPool = [

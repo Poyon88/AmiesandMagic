@@ -632,6 +632,14 @@ export interface MaledictionEvent {
   timestamp: number;
 }
 
+/** DISCIPLINE qui vient de porter : le rang passé en revue (unités du plateau
+ *  du contrôleur) et les unités renforcées. Vient du registre moteur
+ *  `disciplineEvents` — aucun diff d'état ne distingue ce +X/+Y d'un autre. */
+export interface DisciplineEvent {
+  groupes: Array<{ unitIds: string[]; beneficiaryIds: string[] }>;
+  timestamp: number;
+}
+
 export interface GraveyardBuffEvent {
   entries: Array<{ card: Card; attack: number; health: number; ownerIsLocal: boolean }>;
   timestamp: number;
@@ -908,6 +916,7 @@ interface GameStore {
   inventionGainEvent: InventionGainEvent | null;
   explorationGainEvent: ExplorationGainEvent | null;
   emblemFireEvent: EmblemFireEvent | null;
+  disciplineEvent: DisciplineEvent | null;
   heroPowerCastEvent: HeroPowerCastEvent | null;
   graveyardAffectEvent: GraveyardAffectEvent | null;
   graveyardBuffEvent: GraveyardBuffEvent | null;
@@ -1033,6 +1042,7 @@ interface GameStore {
   clearGraveyardAffectEvent: () => void;
   clearGraveyardBuffEvent: () => void;
   clearMaledictionEvent: () => void;
+  clearDisciplineEvent: () => void;
   clearDiscardFromHandEvent: () => void;
   toggleDiscardSelection: (instanceId: string) => void;
   toggleSacrificeSelection: (instanceId: string) => void;
@@ -2216,6 +2226,7 @@ export const useGameStore = create<GameStore>((set, get) => {
   inventionGainEvent: null,
   explorationGainEvent: null,
   emblemFireEvent: null,
+  disciplineEvent: null,
   heroPowerCastEvent: null,
   graveyardAffectEvent: null,
         graveyardBuffEvent: null,
@@ -2344,6 +2355,7 @@ export const useGameStore = create<GameStore>((set, get) => {
   inventionGainEvent: null,
   explorationGainEvent: null,
   emblemFireEvent: null,
+  disciplineEvent: null,
       });
       return action;
     }
@@ -3428,6 +3440,21 @@ export const useGameStore = create<GameStore>((set, get) => {
       if (Object.keys(bySide).length > 0) emblemFireEvent = { bySide, timestamp: Date.now() };
     }
 
+    // Disciplines qui ont porté : registre moteur, tel quel (les ids valent
+    // pour les deux joueurs, l'animation se pose sur les cartes elles-mêmes).
+    let disciplineEvent: DisciplineEvent | null = null;
+    {
+      const bruts = newState.disciplineEvents ?? [];
+      if (newState.disciplineEvents) newState.disciplineEvents = undefined;
+      if (bruts.length > 0) {
+        disciplineEvent = {
+          groupes: bruts.map((e) => ({ unitIds: [...e.unitIds], beneficiaryIds: [...e.beneficiaryIds] })),
+          timestamp: Date.now(),
+        };
+      }
+    }
+
+
     // Historique latéral : construit ICI, une fois toutes les dérivations faites
     // (sort + relances, pouvoir de héros, combat, pouvoirs déclenchés, morts) et
     // AVANT que les champs d'overlay ne soient planifiés puis vidés.
@@ -3768,7 +3795,7 @@ export const useGameStore = create<GameStore>((set, get) => {
     // en éveil ou y verser un point ne fait grossir aucune zone visible — la main
     // RÉTRÉCIT, ce que `drawnCardIds` ne regarde pas. Sans ce drapeau, le seul
     // mouvement du mécanisme n'aurait jamais d'animation.
-    const hasAnything = frontieres.length > 0 || hasOverlay || hasImpacts || hasDeaths || hasSummons || hasDraws || isAttack || !!graveyardAffectEvent || !!graveyardBuffEvent || !!maledictionEvent || !!discardFromHandEvent || !!costDiscardEvent || !!tempeteEvent || !!powerArrowEvent || !!manaReductionEvent || !!epargneGainEvent || !!foiGainEvent || !!conqueteGainEvent || !!inventionGainEvent || !!explorationGainEvent || !!emblemFireEvent || !!exileCostEvent || !!topdeckCostEvent || !!deckEffectEvent || !!cycleEvent || !!compagnonsEvent || !!enterrementEvent || !!eclosionEvent || !!eveilEvent || drawTriggerSpells.length > 0 || faveurSpells.length > 0 || devorationSpells.length > 0;
+    const hasAnything = frontieres.length > 0 || hasOverlay || hasImpacts || hasDeaths || hasSummons || hasDraws || isAttack || !!graveyardAffectEvent || !!graveyardBuffEvent || !!maledictionEvent || !!discardFromHandEvent || !!costDiscardEvent || !!tempeteEvent || !!powerArrowEvent || !!manaReductionEvent || !!epargneGainEvent || !!foiGainEvent || !!conqueteGainEvent || !!inventionGainEvent || !!explorationGainEvent || !!emblemFireEvent || !!disciplineEvent || !!exileCostEvent || !!topdeckCostEvent || !!deckEffectEvent || !!cycleEvent || !!compagnonsEvent || !!enterrementEvent || !!eclosionEvent || !!eveilEvent || drawTriggerSpells.length > 0 || faveurSpells.length > 0 || devorationSpells.length > 0;
 
     // Deep clone helper — allianceCardPool / allSpellsPool carry non-serialisable refs, keep them aside.
     const cloneState = (state: GameState): GameState => {
@@ -4484,6 +4511,8 @@ export const useGameStore = create<GameStore>((set, get) => {
         ...(inventionGainEvent ? { inventionGainEvent } : {}),
         ...(explorationGainEvent ? { explorationGainEvent } : {}),
         ...(emblemFireEvent ? { emblemFireEvent } : {}),
+        // Avec l'état d'impact : c'est là que le +X/+Y devient lisible.
+        ...(disciplineEvent ? { disciplineEvent } : {}),
       });
       playSfxBatch(impactSfx);
     };
@@ -6153,6 +6182,10 @@ export const useGameStore = create<GameStore>((set, get) => {
 
   clearMaledictionEvent: () => {
     set({ maledictionEvent: null });
+  },
+
+  clearDisciplineEvent: () => {
+    set({ disciplineEvent: null });
   },
 
   clearDiscardFromHandEvent: () => {

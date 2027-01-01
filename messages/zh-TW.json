@@ -95,11 +95,11 @@
       },
       "lune": {
         "label": "月 X",
-        "desc": "本回合打出的第二張牌起,其所有數值永久提升 X。"
+        "desc": "從本回合打出的第二張牌開始,其能力的數值提升 X(不含攻擊力與生命值)——永久生效。"
       },
       "soleil": {
         "label": "日 X",
-        "desc": "若這是本回合打出的第一張牌,其所有數值永久提升 X。"
+        "desc": "若這是本回合打出的第一張牌,其能力的數值提升 X(不含攻擊力與生命值)——永久生效。"
       },
       "rappel": {
         "label": "召回 X",
@@ -1088,6 +1088,8 @@
         "forge_any_min": "隨機將一張費用至少為 {min} 的中立或你陣營的物品{filter}洗入你的牌組",
         "invocation_any": "召喚一個隨機單位{filter}",
         "invocation_zone": "從{zone}將{who}放入戰場{cost}",
+        "invocation_first_one": "第一張單位牌",
+        "invocation_first_many": "前 {n} 張單位牌",
         "invocation_item_any": "裝備一個隨機物品{filter}",
         "exhumation_any": "從你的墓地復活{who}",
         "exhumation_item_any": "將 {who} 從你的墓地放回場上",
@@ -1102,9 +1104,7 @@
         "appel_any": "將你牌組的第 1 個單位放入場上",
         "appel_item_any": "將你牌組的第 1 個物品放入場上",
         "dechainement_any": "隨機使用 {x} 個行動",
-        "dechainement_one_any": "隨機使用一個行動",
-        "invocation_first_one": "第一張單位牌",
-        "invocation_first_many": "前 {n} 張單位牌"
+        "dechainement_one_any": "隨機使用一個行動"
       },
       "siphon": {
         "heal": "並為你的英雄恢復 {x} 點生命",

@@ -235,7 +235,7 @@ Quand un coût demande de désigner des cartes ou des unités, le joueur le fait
 - On ne mélange pas une alliance bonne et une alliance maléfique.
 - Répartition par rareté : 2 Uniques, 4 Épiques, 6 Rares, 8 Peu Communes, 30 Communes.
 - Copies : 1 exemplaire par carte non commune, 3 exemplaires par Commune.
-- Une même capacité nommée ne peut pas figurer plus de 15 fois dans le deck. Dispensées de ce plafond : Vol, Chant.
+- Une même capacité nommée ne peut pas figurer plus de 15 fois dans le deck. Dispensées de ce plafond : Vol, Chant. Un effet particulier à une carte compte pour la capacité dont il porte le nom et l'icône : une action qui donne Double Attaque à vos unités compte pour Double Attaque.
 - Les objets ne se mettent pas dans un deck.
 
 **Format.** Le jeu se joue en **Expert · Standard** : la répartition par rareté ci-dessus, avec les cartes des deux dernières années. C'est le format proposé par défaut à la création d'un deck, et le seul dans lequel on joue hors compétition.
@@ -307,8 +307,8 @@ Nom de la capacité, type de carte qui peut la porter, effet. X et Y sont les va
 - **Seuil Sacrificiel +X/+Y** (unité) — Tant que votre deck compte 25 cartes ou moins, gagne +X ATK et +Y PV.
 - **Seuil de colère X** (action) — Si votre deck compte 25 cartes ou moins, cette action inflige X dégâts supplémentaires.
 - **Chant** (unité et action) — Vos actions avec Chant sont renforcées tant que cette unité est en jeu.
-- **Lune X** (unité et action) — À partir de la deuxième carte jouée dans le tour, toutes ses valeurs sont augmentées de X — définitivement.
-- **Soleil X** (unité et action) — Si c'est la première carte jouée dans le tour, toutes ses valeurs sont augmentées de X — définitivement.
+- **Lune X** (unité et action) — À partir de la deuxième carte jouée du tour, les valeurs de ses capacités gagnent X (ni ATK ni PV) — définitivement.
+- **Soleil X** (unité et action) — Si c'est la première carte jouée du tour, les valeurs de ses capacités gagnent X (ni ATK ni PV) — définitivement.
 - **Paralysie** (unité) — Les unités qu'elle blesse ne peuvent ni attaquer ni activer de capacité jusqu'à la fin de leur prochain tour.
 - **Permutation** (unité) — Échange les PV actuels de deux unités ciblées (une alliée et une ennemie).
 - **Persécution X** (unité) — Chaque fois que cette unité attaque, inflige X dégâts au héros adverse.
@@ -457,6 +457,7 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 
 **Remontée X**
 - Remontée X renvoie X unités dans la main de leur propriétaire d'origine, alliées comme adverses : celles que vous désignez partent d'abord, puis les manquantes sont tirées au hasard.
+- À l'entrée en jeu, sur une action ou à l'attaque, vous désignez les X unités une à une. Sur un pouvoir activé ou à la mort de l'unité, vous n'en désignez qu'une : les autres sont tirées au hasard.
 - Remontée ne limite jamais le coût de l'unité visée. Quand elle ne renvoie qu'une unité, la carte n'affiche aucun chiffre ; à partir de deux, le chiffre est le nombre d'unités renvoyées.
 
 **Exécution X**
@@ -498,6 +499,7 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 **Lune X et Soleil X**
 - Soleil X ne renforce une carte que si elle est la PREMIÈRE carte que vous jouez dans le tour ; Lune X ne renforce qu'à partir de la DEUXIÈME. La carte en train d'être jouée ne se compte jamais elle-même.
 - Le bonus s'ajoute à TOUTES les valeurs de la carte : une action Impact 3 avec Lune 2 inflige 3 dégâts en première carte du tour et 5 ensuite ; un couple +X/+Y gagne le bonus sur ses deux moitiés.
+- Sur une unité, le bonus ne touche que les valeurs de ses capacités : son ATK et ses PV imprimés ne changent pas.
 - Le nombre de répétitions d'un effet (« 2 fois : ») est lui aussi augmenté : avec Soleil 2 en première carte, « 2 fois » devient « 4 fois ».
 - Le compteur de cartes jouées repart de zéro au début de chacun de vos tours.
 - Compte comme « carte jouée » toute carte que vous jouez vous-même, y compris une carte jouée depuis le cimetière par Seconde vie.
@@ -1102,6 +1104,12 @@ Cas particuliers, exceptions et arbitrages. Ils complètent le lexique : en cas 
 - Un Contresort X conféré en cours de partie est immédiatement actif.
 - Une aura qui donne Ombre en continu ne renvoie pas dans l'ombre une unité qui vient d'agir.
 - Un don fait par un pouvoir de héros réarme lui aussi la capacité déjà consommée.
+
+**Double Attaque**
+- Une unité qui reçoit Double Attaque par un effet ponctuel (une action, par exemple) gagne son attaque supplémentaire dès ce tour-ci.
+- Si elle avait déjà attaqué ce tour-ci, elle se redresse et peut attaquer une seconde fois.
+- Une unité qui avait déjà Double Attaque ne gagne pas de troisième attaque.
+- Le don ne lève ni le mal d'invocation ni la paralysie, et ne redresse pas une unité engagée par un pouvoir activé.
 
 **Ordre de résolution des effets d'une carte**
 - Sur une action, un effet placé avant une capacité sur la carte se résout avant elle ; les effets se résolvent dans l'ordre où la carte les présente.

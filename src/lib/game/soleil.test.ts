@@ -88,6 +88,12 @@ describe("Soleil X — seule la première carte du tour est renforcée", () => {
     expect(surPlateau(st2, "Griffon d'Aurore").card.keyword_instances!.find(k => k.id === "resistance")!.x).toBe(1);
   });
 
+  it("CRÉATURE : l'ATK et les PV de l'unité ne sont pas majorés", () => {
+    const { s } = table(0);
+    const u = surPlateau(jouer(s, creatureSoleil(2, [{ id: "resistance", x: 1 }])), "Griffon d'Aurore");
+    expect([u.currentAttack, u.currentHealth, u.card.attack, u.card.health]).toEqual([2, 5, 2, 5]);
+  });
+
   it("le compteur repart de zéro : une carte Soleil redevient renforçable chaque tour", () => {
     const { s, cible } = table(1);
     const st = jouer(s, sortSoleil(2, [{ id: "impact", amount: 3 }]), { targetInstanceId: cible.instanceId });

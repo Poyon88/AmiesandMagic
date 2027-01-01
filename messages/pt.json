@@ -95,11 +95,11 @@
       },
       "lune": {
         "label": "Lua X",
-        "desc": "A partir da segunda carta jogada no turno, todos os seus valores são aumentados em X — permanentemente."
+        "desc": "A partir da segunda carta jogada no turno, os valores de suas habilidades ganham X (nem ATK nem PV) — permanentemente."
       },
       "soleil": {
         "label": "Sol X",
-        "desc": "Se for a primeira carta jogada no turno, todos os seus valores são aumentados em X — permanentemente."
+        "desc": "Se for a primeira carta jogada no turno, os valores de suas habilidades ganham X (nem ATK nem PV) — permanentemente."
       },
       "rappel": {
         "label": "Retorno X",
@@ -1088,6 +1088,8 @@
         "forge_any_min": "mistura em seu deck um objeto neutro ou do seu alinhamento{filter} de custo {min} no mínimo, aleatoriamente",
         "invocation_any": "invoca uma unidade aleatória{filter}",
         "invocation_zone": "coloca em jogo {who} {zone}{cost}",
+        "invocation_first_one": "a primeira unidade",
+        "invocation_first_many": "as {n} primeiras unidades",
         "invocation_item_any": "coloca em jogo um objeto aleatório{filter}",
         "exhumation_any": "ressuscita {who} do seu cemitério",
         "exhumation_item_any": "coloca de volta em jogo {who} do seu cemitério",
@@ -1102,9 +1104,7 @@
         "appel_any": "coloca em jogo a 1ª unidade do seu baralho",
         "appel_item_any": "coloca em jogo o 1º objeto do seu baralho",
         "dechainement_any": "joga {x} ações aleatórias",
-        "dechainement_one_any": "joga uma ação aleatória",
-        "invocation_first_one": "a primeira unidade",
-        "invocation_first_many": "as {n} primeiras unidades"
+        "dechainement_one_any": "joga uma ação aleatória"
       },
       "siphon": {
         "heal": "e cura seu herói em {x} PV",

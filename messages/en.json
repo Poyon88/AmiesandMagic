@@ -95,11 +95,11 @@
       },
       "lune": {
         "label": "Moon X",
-        "desc": "Starting from the second card played this turn, all its values are increased by X — permanently."
+        "desc": "Starting from the second card played each turn, the values of its abilities gain X (neither ATK nor HP) — permanently."
       },
       "soleil": {
         "label": "Sun X",
-        "desc": "If this is the first card played this turn, all its values are increased by X — permanently."
+        "desc": "If this is the first card played this turn, the values of its abilities gain X (neither ATK nor HP) — permanently."
       },
       "rappel": {
         "label": "Recall X",
@@ -1088,6 +1088,8 @@
         "forge_any_min": "shuffles a random neutral or your alignment item{filter} costing {min} or more into your deck",
         "invocation_any": "summons a random unit{filter}",
         "invocation_zone": "puts {who} {zone} into play{cost}",
+        "invocation_first_one": "the first unit",
+        "invocation_first_many": "the first {n} units",
         "invocation_item_any": "deploys a random item{filter}",
         "exhumation_any": "resurrects {who} from your graveyard",
         "exhumation_item_any": "returns {who} from your graveyard into play",
@@ -1102,9 +1104,7 @@
         "appel_any": "puts the top unit from your deck into play",
         "appel_item_any": "puts the top item from your deck into play",
         "dechainement_any": "plays {x} random actions",
-        "dechainement_one_any": "plays a random action",
-        "invocation_first_one": "the first unit",
-        "invocation_first_many": "the first {n} units"
+        "dechainement_one_any": "plays a random action"
       },
       "siphon": {
         "heal": "and heals your hero for {x} HP",

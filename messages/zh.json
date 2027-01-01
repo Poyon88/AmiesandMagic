@@ -95,11 +95,11 @@
       },
       "lune": {
         "label": "月 X",
-        "desc": "从本回合打出的第二张牌起，其所有数值永久提升X点。"
+        "desc": "本回合打出的第二张及之后的牌,其技能数值永久+X(不含攻击力和生命值)。"
       },
       "soleil": {
         "label": "日 X",
-        "desc": "若这是本回合打出的第一张牌，其所有数值永久提升X点。"
+        "desc": "若这是本回合打出的第一张牌,其技能数值永久+X(不含攻击力和生命值)。"
       },
       "rappel": {
         "label": "回想 X",
@@ -1088,6 +1088,8 @@
         "forge_any_min": "随机将一件中立或你的阵营{filter}、费用至少为{min}的物品混入你的牌堆",
         "invocation_any": "召唤一个随机单位{filter}",
         "invocation_zone": "从{zone}将{who}投入战场{cost}",
+        "invocation_first_one": "第一个单位",
+        "invocation_first_many": "前{n}个单位",
         "invocation_item_any": "放置一个随机物品{filter}",
         "exhumation_any": "从你的墓地中复活{who}",
         "exhumation_item_any": "从你的墓地中将{who}重新置入场上",
@@ -1102,9 +1104,7 @@
         "appel_any": "将你牌库中的首个单位置入场上",
         "appel_item_any": "将你牌库中的首个物品置入场上",
         "dechainement_any": "打出{x}张随机行动牌",
-        "dechainement_one_any": "打出一张随机行动牌",
-        "invocation_first_one": "第一个单位",
-        "invocation_first_many": "前{n}个单位"
+        "dechainement_one_any": "打出一张随机行动牌"
       },
       "siphon": {
         "heal": "并为你的英雄恢复{x}点生命值",

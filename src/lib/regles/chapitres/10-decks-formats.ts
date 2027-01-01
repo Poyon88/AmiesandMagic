@@ -28,7 +28,7 @@ export const decksEtFormats: Chapitre = {
 - On ne mélange pas une alliance bonne et une alliance maléfique.
 - Répartition par rareté : 2 Uniques, 4 Épiques, 6 Rares, 8 Peu Communes, 30 Communes.
 - Copies : 1 exemplaire par carte non commune, 3 exemplaires par Commune.
-- Une même capacité nommée ne peut pas figurer plus de ${MAX_SAME_CAPABILITY} fois dans le deck. Dispensées de ce plafond : ${exemptees()}.${derogations()}
+- Une même capacité nommée ne peut pas figurer plus de ${MAX_SAME_CAPABILITY} fois dans le deck. Dispensées de ce plafond : ${exemptees()}.${derogations()} Un effet particulier à une carte compte pour la capacité dont il porte le nom et l'icône : une action qui donne Double Attaque à vos unités compte pour Double Attaque.
 - Les objets ne se mettent pas dans un deck.
 
 **Format.** Le jeu se joue en **Expert · Standard** : la répartition par rareté ci-dessus, avec les cartes des deux dernières années. C'est le format proposé par défaut à la création d'un deck, et le seul dans lequel on joue hors compétition.

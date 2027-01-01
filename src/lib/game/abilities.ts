@@ -577,7 +577,7 @@ export const ABILITIES: Record<string, AbilityDef> = {
       cost: 5, costPerX: 3, se: 1.0, minTier: 1, scalable: true, zone: "Terrain",
       // ≤ 120 caractères une fois le X substitué (contrat vérifié par
       // keyword-display.test.ts), et un SEUL « X » comme côté sort.
-      desc: "À partir de la deuxième carte jouée dans le tour, toutes ses valeurs sont augmentées de X — définitivement.",
+      desc: "À partir de la deuxième carte jouée du tour, les valeurs de ses capacités gagnent X (ni ATK ni PV) — définitivement.",
     },
     spell: { params: ["amount"], needsTarget: false },
   },
@@ -602,7 +602,7 @@ export const ABILITIES: Record<string, AbilityDef> = {
       cost: 5, costPerX: 3, se: 1.0, minTier: 1, scalable: true, zone: "Terrain",
       // ≤ 120 caractères une fois le X substitué (contrat vérifié par
       // keyword-display.test.ts), et un SEUL « X » comme côté sort.
-      desc: "Si c'est la première carte jouée dans le tour, toutes ses valeurs sont augmentées de X — définitivement.",
+      desc: "Si c'est la première carte jouée du tour, les valeurs de ses capacités gagnent X (ni ATK ni PV) — définitivement.",
     },
     spell: { params: ["amount"], needsTarget: false },
   },

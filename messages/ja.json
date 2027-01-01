@@ -95,11 +95,11 @@
       },
       "lune": {
         "label": "月X",
-        "desc": "このターン中に2枚目以降に出したカードは、そのすべての数値がXだけ永続的に上昇する。"
+        "desc": "そのターンに2枚目以降にプレイされたカードなら、そのカードの能力の数値がX増加する(ATKとHPは除く)。この効果は永続する。"
       },
       "soleil": {
         "label": "太陽X",
-        "desc": "このターン最初に出したカードなら、そのすべての数値がXだけ永続的に上昇する。"
+        "desc": "そのターンに最初にプレイされたカードなら、そのカードの能力の数値がX増加する(ATKとHPは除く)。この効果は永続する。"
       },
       "rappel": {
         "label": "リコール X",
@@ -1088,6 +1088,8 @@
         "forge_any_min": "中立または自分の陣営のアイテム{filter}を、コスト{min}以上でランダムにデッキに混ぜる",
         "invocation_any": "{filter}ランダムなユニットを1体召喚する",
         "invocation_zone": "{zone}から{who}を場に出す{cost}",
+        "invocation_first_one": "最初のユニット",
+        "invocation_first_many": "最初の{n}体のユニット",
         "invocation_item_any": "ランダムなアイテム{filter}を1つ場に出す",
         "exhumation_any": "墓地から{who}を蘇生する",
         "exhumation_item_any": "墓地から{who}を場に戻す",
@@ -1102,9 +1104,7 @@
         "appel_any": "デッキの最初のユニットを場に出す",
         "appel_item_any": "デッキの最初のアイテムを場に出す",
         "dechainement_any": "ランダムなアクションを{x}枚プレイする",
-        "dechainement_one_any": "ランダムなアクションを1枚プレイする",
-        "invocation_first_one": "最初のユニット",
-        "invocation_first_many": "最初の{n}体のユニット"
+        "dechainement_one_any": "ランダムなアクションを1枚プレイする"
       },
       "siphon": {
         "heal": "さらに自分のヒーローのHPを{x}回復する",
