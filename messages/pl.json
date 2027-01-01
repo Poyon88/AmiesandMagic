@@ -3336,6 +3336,7 @@
     "effects_heading": "Efekty karty",
     "effects_subtitle": "wszystkie efekty akcji na jednej liście",
     "effect_kind_curated": "MECHANIKA",
+    "effect_kind_grant": "PRZYZNANA ZDOLNOŚĆ",
     "group_composed": "Efekty z parametrami",
     "group_curated": "Mechaniki szczególne",
     "content_invocation": "Przyzwanie (kolekcja, ręka lub talia)",
@@ -3814,8 +3815,7 @@
     "label_retard": "Opóźnienie",
     "trigger_on_end_of_turn_in_graveyard": "Na koniec tury, dopóki jest na cmentarzu",
     "content_enterrement": "Pochówek (talia → cmentarz, z filtrem)",
-    "content_divination": "Wróżba (3 z wierzchu, 1 zachowana)",
-    "effect_kind_grant": "PRZYZNANA ZDOLNOŚĆ"
+    "content_divination": "Wróżba (3 z wierzchu, 1 zachowana)"
   },
   "game": {
     "hero_power_grant": "Nadaje {kw} jednostce",
@@ -4395,6 +4395,12 @@
     "mana": "MANA",
     "no_board_available": "Brak dostępnych plansz.",
     "board_other_faction": "Ta plansza jest zarezerwowana dla talii frakcji {faction}.",
+    "board_not_for_faction": "Ta plansza nie może być używana przez frakcję tej talii.",
+    "card_back_not_for_faction": "Ten rewers karty nie może być używany przez frakcję tej talii.",
+    "hero_other_faction": "Ten bohater należy do frakcji {faction}: prowadzi wyłącznie karty tej frakcji.",
+    "hero_without_faction": "Ten bohater nie ma jeszcze frakcji: nie może prowadzić żadnej talii.",
+    "card_other_faction_than_hero": "Karta z innej frakcji niż bohater ({faction})",
+    "choose_hero_first_decor": "Najpierw wybierz bohatera: plansze i rewersy pochodzą z jego frakcji.",
     "boards_other_factions": "Plansze innej frakcji niż frakcja talii nie są dostępne.",
     "no_card_back_available": "Brak dostępnych rewersów.",
     "card_back_other_faction": "Ten rewers karty jest zarezerwowany dla talii frakcji {faction}.",
@@ -4443,8 +4449,10 @@
     "locked_hint": "Pospolite karty z innych przymierzy będą dostępne w ramach pełnej oferty odblokowania.",
     "unplayable_badge": "Brakujące karty: {count}",
     "items_badge": "Zawiera {count, plural, one {# przedmiot} few {# przedmioty} many {# przedmiotów} other {# przedmiotu}} — do usunięcia",
+    "hero_off_faction_badge": "Bohater i karty z różnych frakcji – wymaga poprawy",
     "unplayable_reason": "Ta talia zawiera karty przymierzy, których już nie posiadasz: {alliances}. Pozostaje nienaruszona — odzyskaj przymierze, aby znów nią zagrać.",
-    "unplayable_rebuy": "Odzyskaj w sklepie"
+    "unplayable_rebuy": "Odzyskaj w sklepie",
+    "deck_cards_other_faction": "Ta talia zawiera karty innej frakcji niż frakcja jej bohatera ({faction}) – zmień bohatera lub usuń te karty."
   },
   "cardBacks": {
     "eyebrow": "Pokaż swój styl",

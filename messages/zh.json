@@ -3336,6 +3336,7 @@
     "effects_heading": "卡牌效果",
     "effects_subtitle": "行动的所有效果，列于同一列表",
     "effect_kind_curated": "机制",
+    "effect_kind_grant": "赋予的能力",
     "group_composed": "可配置效果",
     "group_curated": "特殊机制",
     "content_invocation": "召唤(收藏、手牌或牌组)",
@@ -3814,8 +3815,7 @@
     "label_retard": "延迟",
     "trigger_on_end_of_turn_in_graveyard": "回合结束时，只要仍在墓地中",
     "content_enterrement": "埋葬（牌库→墓地，可筛选）",
-    "content_divination": "占卜(查看顶部3张,保留1张)",
-    "effect_kind_grant": "赋予的能力"
+    "content_divination": "占卜(查看顶部3张,保留1张)"
   },
   "game": {
     "hero_power_grant": "赋予一个单位{kw}",
@@ -4395,6 +4395,12 @@
     "mana": "法力",
     "no_board_available": "暂无可用战场。",
     "board_other_faction": "此牌盘仅限{faction}阵营的卡组使用。",
+    "board_not_for_faction": "此牌盘无法用于该卡组的阵营。",
+    "card_back_not_for_faction": "此卡背无法用于该卡组的阵营。",
+    "hero_other_faction": "该英雄属于{faction}阵营:只能带领该阵营的卡牌。",
+    "hero_without_faction": "该英雄尚无阵营:无法带领任何卡组。",
+    "card_other_faction_than_hero": "卡牌所属阵营与英雄的阵营({faction})不同",
+    "choose_hero_first_decor": "请先选择英雄:牌盘和卡背取决于其所属阵营。",
     "boards_other_factions": "不提供与卡组阵营不同的其他阵营的牌盘。",
     "no_card_back_available": "暂无可用卡背。",
     "card_back_other_faction": "此卡背仅限{faction}阵营的卡组使用。",
@@ -4443,8 +4449,10 @@
     "locked_hint": "其他联盟的普通卡可通过完整解锁礼包获得。",
     "unplayable_badge": "缺少 {count} 张卡牌",
     "items_badge": "包含{count, plural, one {# 个物品} other {# 个物品}} — 待移除",
+    "hero_off_faction_badge": "英雄与卡牌阵营不一致——需修正",
     "unplayable_reason": "此卡组包含你已不再拥有的联盟的卡牌:{alliances}。卡组保持原样——重新获得该联盟即可再次使用。",
-    "unplayable_rebuy": "前往商店购买"
+    "unplayable_rebuy": "前往商店购买",
+    "deck_cards_other_faction": "此卡组包含与其英雄所属阵营（{faction}）不同的卡牌：请更换英雄或移除这些卡牌。"
   },
   "cardBacks": {
     "eyebrow": "展示你的风格",

@@ -33,7 +33,7 @@ interface GameBoard {
   max_prints: number | null;
   is_default: boolean;
   alliance: string | null;
-  /** Plateau de faction : réservé aux decks de cette faction (null = toute l'alliance). */
+  /** Faction du plateau : réservé aux decks de cette faction. Sans alliance ni faction = neutre de secours. */
   faction: string | null;
   created_at: string;
   game_board_music_tracks?: { track_id: number }[] | null;
@@ -178,6 +178,12 @@ export default function BoardManager() {
 
   const handleAdd = async () => {
     if (!newName.trim() || !newImage) return;
+    // UNE FACTION, ET ELLE SEULE : sans alliance ni faction, c'est le plateau
+    // neutre de secours ; avec une alliance, la faction est obligatoire.
+    if (newAlliance && !newFaction) {
+      setError("Un plateau doit appartenir à une faction. Laissez l'alliance vide pour un plateau neutre de secours.");
+      return;
+    }
     if (newMois && !newFaction) {
       setError("Un plateau du mois doit avoir une faction : il est réservé aux decks de cette faction.");
       return;
@@ -461,7 +467,7 @@ export default function BoardManager() {
               onChange={(e) => { setNewAlliance(e.target.value); setNewFaction(""); }}
               style={{ width: "100%", padding: "6px 10px", borderRadius: 5, border: "1px solid #e0e0e0", fontSize: 12, marginTop: 4 }}
             >
-              <option value="">— Aucune —</option>
+              <option value="">— Aucune (neutre) —</option>
               {ALLIANCE_IDS.map((f) => <option key={f} value={f}>{getAllianceDisplayName(f)} — {f}</option>)}
             </select>
           </div>
@@ -474,7 +480,7 @@ export default function BoardManager() {
               title="Un plateau de faction n'est utilisable que dans un deck de cette faction."
               style={{ width: "100%", padding: "6px 10px", borderRadius: 5, border: "1px solid #e0e0e0", fontSize: 12, marginTop: 4 }}
             >
-              <option value="">— Toute l'alliance —</option>
+              <option value="">{newAlliance ? "— Choisir une faction —" : "— Neutre (secours) —"}</option>
               {getAllFactionNames(newAlliance).map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </div>
@@ -562,7 +568,7 @@ export default function BoardManager() {
               <span style={STYLE.label}>Faction</span>
               <select value={filterFaction} onChange={(e) => setFilterFaction(e.target.value)} disabled={filterAlliance === SANS} style={champ}>
                 <option value="">Tous</option>
-                <option value={SANS}>— Sans faction (toute l'alliance) —</option>
+                <option value={SANS}>— Sans faction (à rattacher) —</option>
                 {factions.map((c) => <option key={c} value={c}>{c}</option>)}
               </select>
             </label>
@@ -694,10 +700,13 @@ export default function BoardManager() {
                   <span style={STYLE.label}>Alliance :</span>
                   <select
                     value={board.alliance ?? ""}
-                    onChange={(e) => handleUpdateField(board, { alliance: e.target.value || null, faction: null })}
+                    // La faction est obligatoire dès qu'il y a une alliance : en
+                    // changer pose d'office la première faction de la nouvelle,
+                    // à corriger dans la liste voisine. « Aucune » = neutre.
+                    onChange={(e) => handleUpdateField(board, { alliance: e.target.value || null, faction: e.target.value ? getAllFactionNames(e.target.value)[0] ?? null : null })}
                     style={{ padding: "3px 8px", borderRadius: 4, border: "1px solid #e0e0e0", fontSize: 11 }}
                   >
-                    <option value="">— Aucune —</option>
+                    <option value="">— Aucune (neutre) —</option>
                     {/* Nom réel de l'alliance (id technique en infobulle). */}
                     {ALLIANCE_IDS.map((f) => (
                       <option key={f} value={f} title={f}>{getAllianceDisplayName(f)}</option>
@@ -709,11 +718,11 @@ export default function BoardManager() {
                     <span style={STYLE.label}>Faction :</span>
                     <select
                       value={board.faction ?? ""}
-                      onChange={(e) => handleUpdateField(board, { faction: e.target.value || null })}
+                      onChange={(e) => { if (e.target.value) handleUpdateField(board, { faction: e.target.value }); }}
                       title="Un plateau de faction n'est utilisable que dans un deck de cette faction."
                       style={{ padding: "3px 8px", borderRadius: 4, border: "1px solid #e0e0e0", fontSize: 11 }}
                     >
-                      <option value="">— Toute l'alliance —</option>
+                      <option value="" disabled>— À rattacher —</option>
                       {/* La faction en base reste proposé même s'il a quitté la liste. */}
                       {[...new Set([...getAllFactionNames(board.alliance), ...(board.faction ? [board.faction] : [])])].map((c) => (
                         <option key={c} value={c}>{c}</option>

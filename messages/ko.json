@@ -3336,6 +3336,7 @@
     "effects_heading": "카드 효과",
     "effects_subtitle": "액션의 모든 효과를 하나의 목록으로",
     "effect_kind_curated": "메커니즘",
+    "effect_kind_grant": "부여되는 능력",
     "group_composed": "설정 가능한 효과",
     "group_curated": "특수 메커니즘",
     "content_invocation": "소환 (컬렉션, 손 또는 덱)",
@@ -3814,8 +3815,7 @@
     "label_retard": "지연",
     "trigger_on_end_of_turn_in_graveyard": "턴 종료 시, 묘지에 있는 동안",
     "content_enterrement": "매장 (덱 → 묘지, 필터 가능)",
-    "content_divination": "예지 (맨 위 3장, 1장 유지)",
-    "effect_kind_grant": "부여되는 능력"
+    "content_divination": "예지 (맨 위 3장, 1장 유지)"
   },
   "game": {
     "hero_power_grant": "유닛에 {kw} 부여",
@@ -4395,6 +4395,12 @@
     "mana": "마나",
     "no_board_available": "사용 가능한 보드가 없습니다.",
     "board_other_faction": "이 게임판은 {faction} 덱 전용입니다.",
+    "board_not_for_faction": "이 게임판은 이 덱의 진영에서 사용할 수 없습니다.",
+    "card_back_not_for_faction": "이 카드 뒷면은 이 덱의 진영에서 사용할 수 없습니다.",
+    "hero_other_faction": "이 영웅은 {faction} 진영 소속이며, 해당 진영의 카드만 이끌 수 있습니다.",
+    "hero_without_faction": "이 영웅은 아직 진영이 없어 어떤 덱도 이끌 수 없습니다.",
+    "card_other_faction_than_hero": "영웅의 진영({faction})과 다른 진영의 카드",
+    "choose_hero_first_decor": "먼저 영웅을 선택하세요. 게임판과 카드 뒷면은 영웅의 진영에 따라 정해집니다.",
     "boards_other_factions": "덱의 진영과 다른 진영의 게임판은 제공되지 않습니다.",
     "no_card_back_available": "사용 가능한 카드 뒷면이 없습니다.",
     "card_back_other_faction": "이 카드 뒷면은 {faction} 덱 전용입니다.",
@@ -4443,8 +4449,10 @@
     "locked_hint": "다른 동맹의 일반 카드는 전체 잠금 해제 상품을 통해 이용할 수 있습니다.",
     "unplayable_badge": "부족한 카드 {count}장",
     "items_badge": "{count, plural, one {아이템 #개 포함} other {아이템 #개 포함}} — 제거 필요",
+    "hero_off_faction_badge": "영웅과 카드의 진영이 서로 다름 — 수정 필요",
     "unplayable_reason": "이 덱에는 더 이상 보유하지 않은 동맹의 카드가 포함되어 있습니다: {alliances}. 덱은 그대로 유지되며, 동맹을 되찾으면 다시 사용할 수 있습니다.",
-    "unplayable_rebuy": "상점에서 되찾기"
+    "unplayable_rebuy": "상점에서 되찾기",
+    "deck_cards_other_faction": "이 덱에는 영웅의 진영({faction})이 아닌 다른 진영의 카드가 포함되어 있습니다. 영웅을 변경하거나 해당 카드를 제거하세요."
   },
   "cardBacks": {
     "eyebrow": "나만의 스타일을 뽐내세요",

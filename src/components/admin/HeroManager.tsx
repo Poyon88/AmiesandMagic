@@ -904,6 +904,11 @@ export default function HeroManager() {
       setError("Nom requis");
       return;
     }
+    // UNE FACTION, ET ELLE SEULE : un héros sans faction ne mène aucun deck.
+    if (!faction) {
+      setError("Un héros doit appartenir à une faction.");
+      return;
+    }
     // En création, le héros doit avoir au moins un visuel (GLB OU
     // thumbnail) sinon l'in-game tombe sur un placeholder. En édition,
     // le héros existant en base a déjà ces fichiers — on n'exige rien

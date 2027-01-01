@@ -3336,6 +3336,7 @@
     "effects_heading": "カード効果",
     "effects_subtitle": "アクションのすべての効果を1つのリストにまとめる",
     "effect_kind_curated": "メカニクス",
+    "effect_kind_grant": "付与される能力",
     "group_composed": "設定可能な効果",
     "group_curated": "特殊メカニクス",
     "content_invocation": "召喚(コレクション、手札、またはデッキ)",
@@ -3814,8 +3815,7 @@
     "label_retard": "遅延",
     "trigger_on_end_of_turn_in_graveyard": "ターン終了時、墓地にある間",
     "content_enterrement": "埋葬（デッキ→墓地、絞り込み可）",
-    "content_divination": "占術(上から3枚、1枚を残す)",
-    "effect_kind_grant": "付与される能力"
+    "content_divination": "占術(上から3枚、1枚を残す)"
   },
   "game": {
     "hero_power_grant": "ユニット1体に{kw}を付与",
@@ -4395,6 +4395,12 @@
     "mana": "マナ",
     "no_board_available": "利用可能なボードがありません。",
     "board_other_faction": "このボードは{faction}のデッキ専用です。",
+    "board_not_for_faction": "このボードは、このデッキの陣営では使用できません。",
+    "card_back_not_for_faction": "このカード裏面は、このデッキの陣営では使用できません。",
+    "hero_other_faction": "このヒーローは{faction}の所属です。この陣営のカードしか率いることができません。",
+    "hero_without_faction": "このヒーローにはまだ陣営がないため、デッキを率いることができません。",
+    "card_other_faction_than_hero": "ヒーローの陣営({faction})とは別の陣営のカード",
+    "choose_hero_first_decor": "先にヒーローを選んでください。ボードと裏面はそのヒーローの陣営のものになります。",
     "boards_other_factions": "デッキの陣営以外のボードは表示されません。",
     "no_card_back_available": "利用可能な裏面がありません。",
     "card_back_other_faction": "このカード裏面は{faction}のデッキ専用です。",
@@ -4443,8 +4449,10 @@
     "locked_hint": "他の同盟のコモンは、フルアンロックのオファーで入手できます。",
     "unplayable_badge": "{count}枚のカードが不足",
     "items_badge": "{count, plural, other {#個}}のアイテムを含む — 削除が必要",
+    "hero_off_faction_badge": "ヒーローとカードの陣営が不一致 — 要修正",
     "unplayable_reason": "このデッキには、所持していない同盟のカードが含まれています:{alliances}。デッキはそのまま保持されます。再プレイするには同盟を取り戻してください。",
-    "unplayable_rebuy": "ショップで入手する"
+    "unplayable_rebuy": "ショップで入手する",
+    "deck_cards_other_faction": "このデッキには、ヒーローの陣営({faction})とは異なる陣営のカードが含まれています。ヒーローを変更するか、それらのカードを取り除いてください。"
   },
   "cardBacks": {
     "eyebrow": "スタイルを見せよう",

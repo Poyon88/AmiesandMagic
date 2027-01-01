@@ -3336,6 +3336,7 @@
     "effects_heading": "Effetti della carta",
     "effects_subtitle": "tutti gli effetti dell'azione, in un'unica lista",
     "effect_kind_curated": "MECCANICA",
+    "effect_kind_grant": "CAPACITÀ CONFERITA",
     "group_composed": "Effetti configurabili",
     "group_curated": "Meccaniche speciali",
     "content_invocation": "Evocazione (collezione, mano o mazzo)",
@@ -3814,8 +3815,7 @@
     "label_retard": "Ritardo",
     "trigger_on_end_of_turn_in_graveyard": "A fine turno, finché è nel cimitero",
     "content_enterrement": "Sepoltura (mazzo → cimitero, filtrabile)",
-    "content_divination": "Divinazione (3 in cima, 1 tenuta)",
-    "effect_kind_grant": "CAPACITÀ CONFERITA"
+    "content_divination": "Divinazione (3 in cima, 1 tenuta)"
   },
   "game": {
     "hero_power_grant": "Conferisce {kw} a un’unità",
@@ -4395,6 +4395,12 @@
     "mana": "MANA",
     "no_board_available": "Nessun tabellone disponibile.",
     "board_other_faction": "Questo campo è riservato ai mazzi della fazione {faction}.",
+    "board_not_for_faction": "Questo tavolo da gioco non può essere usato dalla fazione di questo mazzo.",
+    "card_back_not_for_faction": "Questo dorso di carta non può essere usato dalla fazione di questo mazzo.",
+    "hero_other_faction": "Questo eroe appartiene alla fazione {faction}: guida solo carte di quella fazione.",
+    "hero_without_faction": "Questo eroe non ha ancora una fazione: non può guidare alcun mazzo.",
+    "card_other_faction_than_hero": "Carta di una fazione diversa da quella dell'eroe ({faction})",
+    "choose_hero_first_decor": "Scegli prima un eroe: i tavoli e i dorsi sono quelli della sua fazione.",
     "boards_other_factions": "I campi di una fazione diversa da quella del mazzo non sono disponibili.",
     "no_card_back_available": "Nessun retro disponibile.",
     "card_back_other_faction": "Questo dorso di carta è riservato ai mazzi della fazione {faction}.",
@@ -4443,8 +4449,10 @@
     "locked_hint": "Le comuni delle altre alleanze saranno accessibili tramite l'offerta di sblocco completo.",
     "unplayable_badge": "{count} carta/e mancante/i",
     "items_badge": "Contiene {count, plural, one {# oggetto} other {# oggetti}} — da rimuovere",
+    "hero_off_faction_badge": "Eroe e carte di fazioni diverse: da correggere",
     "unplayable_reason": "Questo mazzo contiene carte di alleanze che non possiedi più: {alliances}. Resta intatto: recupera l'alleanza per rigiocarlo.",
-    "unplayable_rebuy": "Recupera nel negozio"
+    "unplayable_rebuy": "Recupera nel negozio",
+    "deck_cards_other_faction": "Questo mazzo contiene carte di una fazione diversa da quella del suo eroe ({faction}): cambia eroe o rimuovi queste carte."
   },
   "cardBacks": {
     "eyebrow": "Mostra il tuo stile",

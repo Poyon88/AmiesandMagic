@@ -1,7 +1,7 @@
 "use client";
 
 import ClanOptions from "@/components/cards/ClanOptions";
-import { factionDuDeck, plateauPermis } from "@/lib/game/board-faction";
+import { cartePermise, decorsPermis, estNeutre, factionDuDeck, herosPermis } from "@/lib/game/board-faction";
 import { useState, useMemo, useRef, useEffect } from "react";
 import { pvDeDepart } from "@/lib/game/hero-hp";
 import { useTranslations } from "next-intl";
@@ -61,7 +61,7 @@ interface BoardRow {
   max_prints: number | null;
   is_default: boolean;
   alliance: string | null;
-  /** Plateau de faction : réservé aux decks de cette faction (null = toute l'alliance). */
+  /** Faction du plateau : réservé aux decks de cette faction. Sans alliance ni faction = plateau neutre de secours. */
   faction?: string | null;
 }
 
@@ -80,7 +80,7 @@ interface CardBackRow {
   max_prints: number | null;
   is_default: boolean;
   alliance: string | null;
-  /** Dos de faction : réservé aux decks de cette faction (null = toute l'alliance). */
+  /** Faction du dos : réservé aux decks de cette faction. Sans alliance ni faction = dos neutre de secours. */
   faction?: string | null;
 }
 
@@ -266,10 +266,10 @@ export default function DeckBuilder({
   const [boardPickerOpen, setBoardPickerOpen] = useState(false);
   const ownedBoardIds = useMemo(() => new Set(ownedBoardPrints.map((p) => p.board_id)), [ownedBoardPrints]);
   const boardsDeLaAlliance = useMemo(
-    () => boards.filter((b) =>
-      selectedAlliance != null && b.alliance === selectedAlliance &&
-      ((b.rarity ?? "Commune") === "Commune" || ownedBoardIds.has(b.id))),
-    [boards, ownedBoardIds, selectedAlliance],
+    // Tous ceux que le joueur peut prendre (communs ou possédés) ; le tri par
+    // faction se fait plus bas (`decorsPermis`), neutres de secours compris.
+    () => boards.filter((b) => (b.rarity ?? "Commune") === "Commune" || ownedBoardIds.has(b.id)),
+    [boards, ownedBoardIds],
   );
   const selectedBoard = useMemo(() => boards.find((b) => b.id === selectedBoardId) ?? null, [boards, selectedBoardId]);
 
@@ -280,10 +280,8 @@ export default function DeckBuilder({
   const [cardBackPickerOpen, setCardBackPickerOpen] = useState(false);
   const ownedCardBackIds = useMemo(() => new Set(ownedCardBackPrints.map((p) => p.card_back_id)), [ownedCardBackPrints]);
   const dosDeLaAlliance = useMemo(
-    () => cardBacks.filter((cb) =>
-      selectedAlliance != null && cb.alliance === selectedAlliance &&
-      ((cb.rarity ?? "Commune") === "Commune" || ownedCardBackIds.has(cb.id))),
-    [cardBacks, ownedCardBackIds, selectedAlliance],
+    () => cardBacks.filter((cb) => (cb.rarity ?? "Commune") === "Commune" || ownedCardBackIds.has(cb.id)),
+    [cardBacks, ownedCardBackIds],
   );
   const selectedCardBack = useMemo(() => cardBacks.find((cb) => cb.id === selectedCardBackId) ?? null, [cardBacks, selectedCardBackId]);
   const [saving, setSaving] = useState(false);
@@ -349,11 +347,11 @@ export default function DeckBuilder({
     });
     setSelectedBoardId((id) => {
       const b = boards.find((x) => x.id === id);
-      return b && b.alliance === alliance ? id : null;
+      return b && (b.alliance === alliance || estNeutre(b)) ? id : null;
     });
     setSelectedCardBackId((id) => {
       const cb = cardBacks.find((x) => x.id === id);
-      return cb && cb.alliance === alliance ? id : null;
+      return cb && (cb.alliance === alliance || estNeutre(cb)) ? id : null;
     });
   }
 
@@ -564,13 +562,15 @@ export default function DeckBuilder({
     return { alliances: allianceSet, allAlliances, factions: factionSet, alignments: alignmentSet, violations, alignmentConflict, mercenairesCount, universelCount, maxMercenaires, capabilityCounts };
   }, [deckCards, canUseDrafts, tStatus]);
 
-  // Plateaux et dos de faction : seuls ceux de la faction du deck (héros, à défaut cartes) sont
-  // proposés ; les plateaux sans faction restent ouverts à toute l'alliance.
-  const factionDeck = factionDuDeck(heroes.find((h) => h.id === selectedHeroId)?.faction, deckStats.factions);
-  const accessibleBoards = boardsDeLaAlliance.filter((b) => plateauPermis(b.faction, factionDeck));
+  // UNE FACTION, ET ELLE SEULE (cf. board-faction.ts) : le héros fixe la
+  // faction du deck ; cartes, plateaux et dos sont ceux de cette faction. Une
+  // faction sans plateau (ou sans dos) à elle reçoit le neutre de secours.
+  const factionDuHeros = heroes.find((h) => h.id === selectedHeroId)?.faction ?? null;
+  const factionDesCartes = deckStats.factions.size === 1 ? [...deckStats.factions][0] : null;
+  const factionDeck = factionDuDeck(factionDuHeros, deckStats.factions);
+  const accessibleBoards = decorsPermis(boardsDeLaAlliance, factionDeck);
   const plateauxEcartes = boardsDeLaAlliance.length - accessibleBoards.length;
-  // Même règle pour les dos de carte.
-  const accessibleCardBacks = dosDeLaAlliance.filter((cb) => plateauPermis(cb.faction, factionDeck));
+  const accessibleCardBacks = decorsPermis(dosDeLaAlliance, factionDeck);
   const dosEcartes = dosDeLaAlliance.length - accessibleCardBacks.length;
 
   // Récap des mots-clés (capacités nommées) du deck, trié pour un affichage
@@ -671,6 +671,9 @@ export default function DeckBuilder({
 
     // Faction limit : 1 seul faction (cartes sans faction + Mercenaires toujours autorisés)
     if (card.faction && !estAllianceTransverse(card.alliance) && !deckStats.factions.has(card.faction) && deckStats.factions.size >= MAX_FACTIONS) return t("one_faction_only");
+
+    // Le héros fixe la faction : seules ses cartes entrent.
+    if (!estAllianceTransverse(card.alliance) && !cartePermise(card.faction, factionDuHeros)) return t("card_other_faction_than_hero", { faction: factionDuHeros ?? "" });
 
     // Mercenaires limit
     if (compteCommeMercenaire(card) && deckStats.mercenairesCount >= deckStats.maxMercenaires) return t("max_mercenaires", { max: deckStats.maxMercenaires });
@@ -817,14 +820,18 @@ export default function DeckBuilder({
       }
     }
 
-    // Plateau de faction : réservé aux decks de cette faction. Un deck enregistré avant
-    // la règle garde son plateau tant qu'on ne le change pas.
-    if (selectedBoard && selectedBoardId !== existingDeck?.board_id && !plateauPermis(selectedBoard.faction, factionDeck)) {
-      setError(t("board_other_faction", { faction: selectedBoard.faction ?? "" }));
+    // Héros, plateau et dos : ceux de la faction du deck, sans exception
+    // d'ancienneté (les decks d'avant la règle ont été remis en conformité).
+    if (!herosPermis(factionDuHeros, factionDesCartes) || deckStats.factions.size > 1) {
+      setError(factionDuHeros ? t("deck_cards_other_faction", { faction: factionDuHeros }) : t("hero_without_faction"));
       return;
     }
-    if (selectedCardBack && selectedCardBackId !== existingDeck?.card_back_id && !plateauPermis(selectedCardBack.faction, factionDeck)) {
-      setError(t("card_back_other_faction", { faction: selectedCardBack.faction ?? "" }));
+    if (selectedBoard && !accessibleBoards.some((b) => b.id === selectedBoard.id)) {
+      setError(selectedBoard.faction ? t("board_other_faction", { faction: selectedBoard.faction }) : t("board_not_for_faction"));
+      return;
+    }
+    if (selectedCardBack && !accessibleCardBacks.some((cb) => cb.id === selectedCardBack.id)) {
+      setError(selectedCardBack.faction ? t("card_back_other_faction", { faction: selectedCardBack.faction }) : t("card_back_not_for_faction"));
       return;
     }
 
@@ -1204,25 +1211,26 @@ export default function DeckBuilder({
             <p className="text-[11px] text-am-ink-faint py-2 italic">{t("no_hero_for_alliance")}</p>
           )}
           <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
-            {allianceHeroes.map((hero) => (
+            {allianceHeroes.map((hero) => {
+              // Un héros d'une autre faction que les cartes déjà choisies ne
+              // peut pas mener ce deck : grisé plutôt que de vider le deck.
+              const permis = herosPermis(hero.faction, factionDesCartes) && deckStats.factions.size <= 1;
+              return (
               <button
                 key={hero.id}
+                disabled={!permis}
                 onClick={() => {
                   setSelectedHeroId(hero.id);
-                  // Le héros fixe la faction du deck : un plateau d'une autre faction tombe.
-                  const faction = factionDuDeck(hero.faction, deckStats.factions);
-                  setSelectedBoardId((id) => {
-                    const b = boards.find((x) => x.id === id);
-                    return b && plateauPermis(b.faction, faction) ? id : null;
-                  });
-                  setSelectedCardBackId((id) => {
-                    const cb = cardBacks.find((x) => x.id === id);
-                    return cb && plateauPermis(cb.faction, faction) ? id : null;
-                  });
+                  // Le héros fixe la faction du deck : plateau et dos d'une
+                  // autre faction cèdent la place à ceux de la sienne.
+                  const plateaux = decorsPermis(boardsDeLaAlliance, hero.faction ?? null);
+                  setSelectedBoardId((id) => (plateaux.some((b) => b.id === id) ? id : plateaux[0]?.id ?? null));
+                  const dos = decorsPermis(dosDeLaAlliance, hero.faction ?? null);
+                  setSelectedCardBackId((id) => (dos.some((cb) => cb.id === id) ? id : dos[0]?.id ?? null));
                 }}
                 onContextMenu={(e) => { e.preventDefault(); setPowerPopup({ hero, x: e.clientX, y: e.clientY }); }}
-                title={t("right_click_power")}
-                className={`relative rounded-lg overflow-hidden border-2 transition-all text-left ${
+                title={permis ? t("right_click_power") : hero.faction ? t("hero_other_faction", { faction: hero.faction }) : t("hero_without_faction")}
+                className={`relative rounded-lg overflow-hidden border-2 transition-all text-left ${!permis ? "opacity-35 cursor-not-allowed grayscale " : ""}${
                   selectedHeroId === hero.id
                     ? "border-am-gold shadow-[0_0_14px_rgba(216,178,90,0.5)]"
                     : "border-am-gold/20 hover:border-am-gold/50"
@@ -1241,7 +1249,8 @@ export default function DeckBuilder({
                   <div className="absolute top-1 right-1 w-4 h-4 rounded-full bg-am-gold text-am-bg-0 text-[10px] font-bold flex items-center justify-center">{"\u2713"}</div>
                 )}
               </button>
-            ))}
+              );
+            })}
           </div>
         </div>
 
@@ -1626,7 +1635,7 @@ export default function DeckBuilder({
             <div className="overflow-y-auto p-4 grid grid-cols-2 md:grid-cols-3 gap-3">
               {accessibleBoards.length === 0 ? (
                 <div className="col-span-full text-center text-am-ink-soft py-10 text-sm italic">
-                  {t("no_board_available")}
+                  {factionDeck ? t("no_board_available") : t("choose_hero_first_decor")}
                 </div>
               ) : accessibleBoards.map((b) => {
                 const isCommon = (b.rarity ?? "Commune") === "Commune";
@@ -1694,7 +1703,7 @@ export default function DeckBuilder({
             <div className="overflow-y-auto p-4 grid grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
               {accessibleCardBacks.length === 0 ? (
                 <div className="col-span-full text-center text-am-ink-soft py-10 text-sm italic">
-                  {t("no_card_back_available")}
+                  {factionDeck ? t("no_card_back_available") : t("choose_hero_first_decor")}
                 </div>
               ) : accessibleCardBacks.map((cb) => {
                 const isCommon = (cb.rarity ?? "Commune") === "Commune";

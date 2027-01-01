@@ -3336,6 +3336,7 @@
     "effects_heading": "Card effects",
     "effects_subtitle": "all the action's effects, in a single list",
     "effect_kind_curated": "MECHANIC",
+    "effect_kind_grant": "GRANTED ABILITY",
     "group_composed": "Configurable effects",
     "group_curated": "Special mechanics",
     "content_invocation": "Summon (collection, hand, or deck)",
@@ -3814,8 +3815,7 @@
     "label_retard": "Delay",
     "trigger_on_end_of_turn_in_graveyard": "At end of turn, while in the graveyard",
     "content_enterrement": "Burial (deck → graveyard, filterable)",
-    "content_divination": "Divination (top 3, keep 1)",
-    "effect_kind_grant": "GRANTED ABILITY"
+    "content_divination": "Divination (top 3, keep 1)"
   },
   "game": {
     "hero_power_grant": "Grants {kw} to a unit",
@@ -4395,6 +4395,12 @@
     "mana": "MANA",
     "no_board_available": "No board available.",
     "board_other_faction": "This board is reserved for decks of the {faction} Faction.",
+    "board_not_for_faction": "This board can't be used by this deck's Faction.",
+    "card_back_not_for_faction": "This card back can't be used by this deck's Faction.",
+    "hero_other_faction": "This hero belongs to {faction}: they can only lead cards from that Faction.",
+    "hero_without_faction": "This hero has no Faction yet: they can't lead any deck.",
+    "card_other_faction_than_hero": "Card from a different Faction than the hero's ({faction})",
+    "choose_hero_first_decor": "Choose a hero first: boards and card backs are those of their Faction.",
     "boards_other_factions": "Boards from a Faction other than the deck's are not offered.",
     "no_card_back_available": "No card back available.",
     "card_back_other_faction": "This card back is reserved for decks of the {faction} Faction.",
@@ -4443,8 +4449,10 @@
     "locked_hint": "Commons from other Alliances will be available through the full unlock offer.",
     "unplayable_badge": "{count} missing card(s)",
     "items_badge": "Contains {count, plural, one {# item} other {# items}} — must be removed",
+    "hero_off_faction_badge": "Hero and cards from different Factions — needs fixing",
     "unplayable_reason": "This deck contains cards from Alliance(s) you no longer own: {alliances}. It remains intact — get the Alliance back to play it again.",
-    "unplayable_rebuy": "Get it in the shop"
+    "unplayable_rebuy": "Get it in the shop",
+    "deck_cards_other_faction": "This deck contains cards from a different Faction than its hero's ({faction}): change heroes or remove those cards."
   },
   "cardBacks": {
     "eyebrow": "Show your style",

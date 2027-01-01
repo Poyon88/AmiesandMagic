@@ -3,6 +3,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { getAdminClient, getAuthUser } from "@/lib/admin/requireAdmin";
 import { indisponiblesParDeck } from "@/lib/decks/indisponiblesParDeck";
+import { herosHorsFactionParDeck } from "@/lib/decks/herosHorsFactionParDeck";
 import { objetsParDeck } from "@/lib/decks/objetsParDeck";
 import { DECK_SIZE } from "@/lib/game/constants";
 import { accesSolo } from "./acces";
@@ -33,9 +34,9 @@ const COLONNES = "id, name, user_id, hero_id, is_bot_deck, deck_cards(card_id, q
 /** Ids des decks JOUABLES parmi `decks` : 50 cartes, un héros, ni objet ni
  *  carte retirée — les règles de lancement de /play. */
 export async function decksJouables(db: SupabaseClient, decks: LigneDeck[]): Promise<Set<number>> {
-  const [objets, indisponibles] = await Promise.all([objetsParDeck(db, decks), indisponiblesParDeck(db, decks)]);
+  const [objets, indisponibles, herosHorsFaction] = await Promise.all([objetsParDeck(db, decks), indisponiblesParDeck(db, decks), herosHorsFactionParDeck(db, decks)]);
   return new Set(decks
-    .filter((d) => d.hero_id != null && !objets.has(d.id) && !indisponibles.has(d.id))
+    .filter((d) => d.hero_id != null && !objets.has(d.id) && !indisponibles.has(d.id) && !herosHorsFaction.has(d.id))
     .filter((d) => d.deck_cards.reduce((s, c) => s + c.quantity, 0) === DECK_SIZE)
     .map((d) => d.id));
 }

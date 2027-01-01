@@ -23,6 +23,8 @@ export const decksEtFormats: Chapitre = {
 **Un deck contient exactement ${DECK_SIZE} cartes.**
 - Une seule alliance principale par deck.
 - Une seule faction : c'est elle qui définit le style de jeu.
+- Le héros fixe la faction du deck : une fois choisi, seules les cartes de sa faction entrent (en plus des Mercenaires et des cartes Universel). Un héros ne peut pas mener des cartes d'une autre faction ; un deck enregistré dans ce cas est signalé dans la liste des decks et ne se lance pas tant que son héros n'a pas été changé.
+- Le plateau et le dos de carte du deck sont ceux de sa faction. Une faction qui n'a pas encore de plateau ou de dos à elle utilise un décor neutre à la place.
 - Jusqu'à 4 cartes Mercenaires (sans faction ni allégeance, elles s'ajoutent à n'importe quel deck).
 - Les cartes **Universel** n'appartiennent à aucune alliance : ce sont des actions (les Potions, par exemple) et des objets, jamais des unités. Elles entrent dans n'importe quel deck, sans limite de nombre et quel que soit l'alignement du deck. Elles n'ont ni faction ni alignement, et suivent pour le reste les règles communes (exemplaires, répartition par rareté, plafond par capacité).
 - On ne mélange pas une alliance bonne et une alliance maléfique.

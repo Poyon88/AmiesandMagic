@@ -1,4 +1,4 @@
-import { validateAllianceFaction } from '@/lib/validation/alliance-faction';
+import { refusSansFaction, validateAllianceFaction } from '@/lib/validation/alliance-faction';
 import { NextResponse } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
 import { createClient } from '@supabase/supabase-js';
@@ -57,6 +57,8 @@ export async function POST(request: Request) {
     // Faction : validé contre l'alliance (un dos de faction est réservé aux decks de cette faction).
     const fc = validateAllianceFaction(alliance ?? null, faction ?? null);
     if (!fc.ok) return NextResponse.json({ error: fc.error }, { status: 400 });
+    const refus = refusSansFaction('dos', fc.alliance, fc.faction);
+    if (refus) return NextResponse.json({ error: refus }, { status: 400 });
     if (!name || !imageBase64 || !imageMimeType) {
       return NextResponse.json({ error: 'Nom et image requis' }, { status: 400 });
     }
@@ -130,6 +132,14 @@ export async function PUT(request: Request) {
     if (rarity !== undefined) updates.rarity = rarity;
     if (max_prints !== undefined) updates.max_prints = max_prints;
     if (alliance !== undefined) updates.alliance = alliance;
+    if (alliance !== undefined || faction !== undefined) {
+      // Rattachement modifié : le résultat doit garder une faction (ou être neutre).
+      const { data: actuel } = await supabase.from('card_backs').select('alliance, faction').eq('id', id).single();
+      const refus = refusSansFaction('dos',
+        alliance !== undefined ? alliance : actuel?.alliance,
+        faction !== undefined ? faction : actuel?.faction);
+      if (refus) return NextResponse.json({ error: refus }, { status: 400 });
+    }
     if (faction !== undefined) {
       // Faction envoyé seul : validé contre l'alliance ACTUELLE du dos.
       let allianceDeReference = alliance ?? null;

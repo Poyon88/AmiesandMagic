@@ -14,7 +14,7 @@ interface CardBack {
   max_prints: number | null;
   is_default: boolean;
   alliance: string | null;
-  /** Dos de faction : réservé aux decks de cette faction (null = toute l'alliance). */
+  /** Faction du dos : réservé aux decks de cette faction. Sans alliance ni faction = neutre de secours. */
   faction?: string | null;
   created_at: string;
 }
@@ -132,6 +132,12 @@ export default function CardBackManager() {
 
   const handleAdd = async () => {
     if (!newName.trim() || !newImage) return;
+    // UNE FACTION, ET ELLE SEULE : sans alliance ni faction, c'est le dos
+    // neutre de secours ; avec une alliance, la faction est obligatoire.
+    if (newAlliance && !newFaction) {
+      setError("Un dos doit appartenir à une faction. Laissez l'alliance vide pour un dos neutre de secours.");
+      return;
+    }
     if (newMois && !newFaction) {
       setError("Un dos du mois doit avoir une faction : il est réservé aux decks de cette faction.");
       return;
@@ -325,7 +331,7 @@ export default function CardBackManager() {
               onChange={(e) => { setNewAlliance(e.target.value); setNewFaction(""); }}
               style={{ width: "100%", padding: "6px 10px", borderRadius: 5, border: "1px solid #e0e0e0", fontSize: 12, marginTop: 4 }}
             >
-              <option value="">— Aucune —</option>
+              <option value="">— Aucune (neutre) —</option>
               {ALLIANCE_IDS.map((f) => <option key={f} value={f}>{getAllianceDisplayName(f)} — {f}</option>)}
             </select>
           </div>
@@ -338,7 +344,7 @@ export default function CardBackManager() {
               title="Un dos de faction n'est utilisable que dans un deck de cette faction."
               style={{ width: "100%", padding: "6px 10px", borderRadius: 5, border: "1px solid #e0e0e0", fontSize: 12, marginTop: 4 }}
             >
-              <option value="">— Toute l'alliance —</option>
+              <option value="">{newAlliance ? "— Choisir une faction —" : "— Neutre (secours) —"}</option>
               {getAllFactionNames(newAlliance).map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </div>
@@ -569,10 +575,13 @@ export default function CardBackManager() {
                   <span style={STYLE.label}>Alliance :</span>
                   <select
                     value={cb.alliance ?? ""}
-                    onChange={(e) => handleUpdateField(cb, { alliance: e.target.value || null, faction: null })}
+                    // La faction est obligatoire dès qu'il y a une alliance : en
+                    // changer pose d'office la première faction de la nouvelle,
+                    // à corriger dans la liste voisine. « Aucune » = neutre.
+                    onChange={(e) => handleUpdateField(cb, { alliance: e.target.value || null, faction: e.target.value ? getAllFactionNames(e.target.value)[0] ?? null : null })}
                     style={{ padding: "3px 8px", borderRadius: 4, border: "1px solid #e0e0e0", fontSize: 11 }}
                   >
-                    <option value="">— Aucune —</option>
+                    <option value="">— Aucune (neutre) —</option>
                     {/* Nom réel de l'alliance (l'id technique reste en infobulle
                         pour l'admin) — le formulaire d'ajout plus haut le fait
                         déjà, seule cette liste affichait encore l'id brut. */}
@@ -586,11 +595,11 @@ export default function CardBackManager() {
                     <span style={STYLE.label}>Faction :</span>
                     <select
                       value={cb.faction ?? ""}
-                      onChange={(e) => handleUpdateField(cb, { faction: e.target.value || null })}
+                      onChange={(e) => { if (e.target.value) handleUpdateField(cb, { faction: e.target.value }); }}
                       title="Un dos de faction n'est utilisable que dans un deck de cette faction."
                       style={{ padding: "3px 8px", borderRadius: 4, border: "1px solid #e0e0e0", fontSize: 11 }}
                     >
-                      <option value="">— Toute l'alliance —</option>
+                      <option value="" disabled>— À rattacher —</option>
                       {/* La faction en base reste proposé même s'il a quitté la liste. */}
                       {[...new Set([...getAllFactionNames(cb.alliance), ...(cb.faction ? [cb.faction] : [])])].map((c) => (
                         <option key={c} value={c}>{c}</option>

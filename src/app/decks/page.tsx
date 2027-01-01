@@ -6,6 +6,7 @@ import { readAllianceUnlocks } from "@/lib/game/allianceUnlocks";
 import { deckPlayability } from "@/lib/game/deckPlayability";
 import { objetsParDeck } from "@/lib/decks/objetsParDeck";
 import { indisponiblesParDeck } from "@/lib/decks/indisponiblesParDeck";
+import { herosHorsFactionParDeck } from "@/lib/decks/herosHorsFactionParDeck";
 import { formatEstFerme } from "@/lib/game/format-access";
 
 export const dynamic = "force-dynamic";
@@ -128,10 +129,12 @@ export default async function DecksPage() {
 
   // Decks enregistrés avant la règle « pas d'objets » : signalés, pas modifiés.
   // Et ceux qui contiennent une carte passée Retirée/Exclue depuis.
-  const deckRows = (decks ?? []) as { id: number; deck_cards: { card_id: number; quantity: number }[] }[];
-  const [objetsDesDecks, indisponiblesDesDecks] = await Promise.all([
+  // Et ceux dont le héros n'est pas de la faction de leurs cartes.
+  const deckRows = (decks ?? []) as { id: number; hero_id: number | null; deck_cards: { card_id: number; quantity: number }[] }[];
+  const [objetsDesDecks, indisponiblesDesDecks, herosHorsFaction] = await Promise.all([
     objetsParDeck(supabase, deckRows),
     indisponiblesParDeck(supabase, deckRows),
+    herosHorsFactionParDeck(supabase, deckRows),
   ]);
 
   const decksWithCount = (decks ?? []).map((deck) => {
@@ -154,6 +157,7 @@ export default async function DecksPage() {
       missingCount: playabilityByDeck.get(deck.id as number)?.missingCount ?? 0,
       itemCount: objetsDesDecks.get(deck.id as number) ?? 0,
       unavailableCount: indisponiblesDesDecks.get(deck.id as number) ?? 0,
+      heroOffFaction: herosHorsFaction.has(deck.id as number),
     };
   });
 

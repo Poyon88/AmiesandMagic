@@ -3336,6 +3336,7 @@
     "effects_heading": "Efeitos da carta",
     "effects_subtitle": "todos os efeitos da ação, em uma única lista",
     "effect_kind_curated": "MECÂNICA",
+    "effect_kind_grant": "HABILIDADE CONCEDIDA",
     "group_composed": "Efeitos configuráveis",
     "group_curated": "Mecânicas específicas",
     "content_invocation": "Invocação (coleção, mão ou baralho)",
@@ -3814,8 +3815,7 @@
     "label_retard": "Atraso",
     "trigger_on_end_of_turn_in_graveyard": "No fim do turno, enquanto estiver no cemitério",
     "content_enterrement": "Enterro (baralho → cemitério, filtrável)",
-    "content_divination": "Adivinhação (3 do topo, 1 mantida)",
-    "effect_kind_grant": "HABILIDADE CONCEDIDA"
+    "content_divination": "Adivinhação (3 do topo, 1 mantida)"
   },
   "game": {
     "hero_power_grant": "Confere {kw} a uma unidade",
@@ -4395,6 +4395,12 @@
     "mana": "MANA",
     "no_board_available": "Nenhum tabuleiro disponível.",
     "board_other_faction": "Este tabuleiro é reservado aos decks da facção {faction}.",
+    "board_not_for_faction": "Este tabuleiro não pode ser usado pela facção deste deck.",
+    "card_back_not_for_faction": "Este verso de carta não pode ser usado pela facção deste deck.",
+    "hero_other_faction": "Este herói pertence a {faction}: ele só lidera cartas dessa facção.",
+    "hero_without_faction": "Este herói ainda não tem facção: não pode liderar nenhum deck.",
+    "card_other_faction_than_hero": "Carta de uma facção diferente da do herói ({faction})",
+    "choose_hero_first_decor": "Escolha primeiro um herói: os tabuleiros e versos são os da facção dele.",
     "boards_other_factions": "Tabuleiros de outra facção que não a do deck não são oferecidos.",
     "no_card_back_available": "Nenhum verso disponível.",
     "card_back_other_faction": "Este verso de carta é reservado aos decks da facção {faction}.",
@@ -4443,8 +4449,10 @@
     "locked_hint": "As comuns das outras alianças estarão acessíveis pela oferta de desbloqueio completo.",
     "unplayable_badge": "{count} carta(s) faltando",
     "items_badge": "Contém {count, plural, one {# objeto} other {# objetos}} — a remover",
+    "hero_off_faction_badge": "Herói e cartas de facções diferentes — a corrigir",
     "unplayable_reason": "Este deck contém cartas de aliança(s) que você não possui mais: {alliances}. Ele permanece intacto — recupere a aliança para jogá-lo novamente.",
-    "unplayable_rebuy": "Resgatar na loja"
+    "unplayable_rebuy": "Resgatar na loja",
+    "deck_cards_other_faction": "Este deck contém cartas de uma facção diferente da de seu herói ({faction}): troque de herói ou remova essas cartas."
   },
   "cardBacks": {
     "eyebrow": "Mostre seu estilo",

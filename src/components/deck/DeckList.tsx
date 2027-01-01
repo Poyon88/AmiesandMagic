@@ -32,6 +32,8 @@ interface DeckWithCount {
   /** Exemplaires de cartes passées Retirée/Exclue depuis : le deck ne se lance
    *  pas tant qu'elles n'ont pas été remplacées (ou que la carte revient). */
   unavailableCount?: number;
+  /** Héros d'une autre faction que les cartes du deck : à corriger avant de jouer. */
+  heroOffFaction?: boolean;
 }
 
 const NONE = "__none__";
@@ -193,7 +195,8 @@ export default function DeckList({ decks }: { decks: DeckWithCount[] }) {
             {filteredDecks.map((deck, i) => {
               const objets = deck.itemCount ?? 0;
               const indisponibles = deck.unavailableCount ?? 0;
-              const isValid = deck.cardCount === DECK_SIZE && objets === 0 && indisponibles === 0;
+              const herosHorsFaction = deck.heroOffFaction === true;
+              const isValid = deck.cardCount === DECK_SIZE && objets === 0 && indisponibles === 0 && !herosHorsFaction;
               // Un deck peut être complet ET injouable : la taille et la
               // possession sont deux conditions distinctes, et les confondre
               // afficherait un deck « valide » que le joueur ne peut pas lancer.
@@ -263,6 +266,12 @@ export default function DeckList({ decks }: { decks: DeckWithCount[] }) {
                       <span className="inline-flex items-center gap-1.5 rounded-full border border-red-500/50 bg-red-500/10 px-3 py-1 text-xs font-semibold text-red-300">
                         <span className="h-1.5 w-1.5 rounded-full bg-red-400" />
                         {tStatus("deck_unavailable", { count: indisponibles })}
+                      </span>
+                    )}
+                    {herosHorsFaction && (
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-red-500/50 bg-red-500/10 px-3 py-1 text-xs font-semibold text-red-300">
+                        <span className="h-1.5 w-1.5 rounded-full bg-red-400" />
+                        {t("hero_off_faction_badge")}
                       </span>
                     )}
                   </div>

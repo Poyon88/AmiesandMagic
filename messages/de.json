@@ -3336,6 +3336,7 @@
     "effects_heading": "Karteneffekte",
     "effects_subtitle": "alle Effekte der Aktion in einer einzigen Liste",
     "effect_kind_curated": "MECHANIK",
+    "effect_kind_grant": "VERLIEHENE FÄHIGKEIT",
     "group_composed": "Konfigurierbare Effekte",
     "group_curated": "Besondere Mechaniken",
     "content_invocation": "Beschwörung (Sammlung, Hand oder Deck)",
@@ -3814,8 +3815,7 @@
     "label_retard": "Verzögerung",
     "trigger_on_end_of_turn_in_graveyard": "Am Zugende, solange sie im Friedhof ist",
     "content_enterrement": "Begräbnis (Deck → Friedhof, filterbar)",
-    "content_divination": "Weissagung (oberste 3, 1 behalten)",
-    "effect_kind_grant": "VERLIEHENE FÄHIGKEIT"
+    "content_divination": "Weissagung (oberste 3, 1 behalten)"
   },
   "game": {
     "hero_power_grant": "Verleiht einer Einheit {kw}",
@@ -4395,6 +4395,12 @@
     "mana": "MANA",
     "no_board_available": "Kein Spielfeld verfügbar.",
     "board_other_faction": "Dieses Spielfeld ist Decks der Fraktion {faction} vorbehalten.",
+    "board_not_for_faction": "Dieses Spielfeld kann von der Fraktion dieses Decks nicht verwendet werden.",
+    "card_back_not_for_faction": "Dieser Kartenrücken kann von der Fraktion dieses Decks nicht verwendet werden.",
+    "hero_other_faction": "Dieser Held gehört zur Fraktion {faction}: Er führt nur Karten dieser Fraktion an.",
+    "hero_without_faction": "Dieser Held hat noch keine Fraktion: Er kann kein Deck anführen.",
+    "card_other_faction_than_hero": "Karte einer anderen Fraktion als der des Helden ({faction})",
+    "choose_hero_first_decor": "Wähle zuerst einen Helden: Spielfelder und Kartenrücken sind die seiner Fraktion.",
     "boards_other_factions": "Spielfelder einer anderen Fraktion als der des Decks werden nicht angeboten.",
     "no_card_back_available": "Kein Kartenboden verfügbar.",
     "card_back_other_faction": "Dieser Kartenrücken ist Decks der Fraktion {faction} vorbehalten.",
@@ -4443,8 +4449,10 @@
     "locked_hint": "Die gewöhnlichen Karten der anderen Bündnisse sind über das Komplett-Freischaltangebot erhältlich.",
     "unplayable_badge": "{count} fehlende Karte(n)",
     "items_badge": "Enthält {count, plural, one {# Objekt} other {# Objekte}} — zu entfernen",
+    "hero_off_faction_badge": "Held und Karten gehören zu unterschiedlichen Fraktionen – bitte korrigieren",
     "unplayable_reason": "Dieses Deck enthält Karten von Bündnissen, die du nicht mehr besitzt: {alliances}. Es bleibt unverändert – hol dir das Bündnis zurück, um es wieder zu spielen.",
-    "unplayable_rebuy": "Im Shop zurückholen"
+    "unplayable_rebuy": "Im Shop zurückholen",
+    "deck_cards_other_faction": "Dieses Deck enthält Karten einer anderen Fraktion als der seines Helden ({faction}): Wechsle den Helden oder entferne diese Karten."
   },
   "cardBacks": {
     "eyebrow": "Zeig deinen Stil",

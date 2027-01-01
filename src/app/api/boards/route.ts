@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
 import { createClient } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
-import { validateAllianceFaction, validateRace } from '@/lib/validation/alliance-faction';
+import { refusSansFaction, validateAllianceFaction, validateRace } from '@/lib/validation/alliance-faction';
 import { requireAdmin } from '@/lib/admin/requireAdmin';
 import sharp from 'sharp';
 import { deplierLarge, estLarge } from '@/lib/boards/wide';
@@ -68,6 +68,8 @@ export async function POST(request: Request) {
 
     const fc = validateAllianceFaction(alliance ?? null, faction ?? null);
     if (!fc.ok) return NextResponse.json({ error: fc.error }, { status: 400 });
+    const refus = refusSansFaction('plateau', fc.alliance, fc.faction);
+    if (refus) return NextResponse.json({ error: refus }, { status: 400 });
     const rc = validateRace(race ?? null, fc.alliance);
     if (!rc.ok) return NextResponse.json({ error: rc.error }, { status: 400 });
 
@@ -216,10 +218,11 @@ export async function PUT(request: Request) {
     if (alliance !== undefined || faction !== undefined) {
       // Faction envoyé seul : validé contre l'alliance ACTUELLE du plateau.
       let allianceDeReference = alliance ?? null;
-      if (alliance === undefined) {
-        const { data: actuel } = await supabase.from('game_boards').select('alliance').eq('id', id).single();
-        allianceDeReference = actuel?.alliance ?? null;
-      }
+      const { data: actuel } = await supabase.from('game_boards').select('alliance, faction').eq('id', id).single();
+      if (alliance === undefined) allianceDeReference = actuel?.alliance ?? null;
+      // Rattachement modifié : le résultat doit garder une faction (ou être neutre).
+      const refus = refusSansFaction('plateau', allianceDeReference, faction !== undefined ? faction : actuel?.faction);
+      if (refus) return NextResponse.json({ error: refus }, { status: 400 });
       const fc = validateAllianceFaction(allianceDeReference, faction ?? null);
       if (!fc.ok) return NextResponse.json({ error: fc.error }, { status: 400 });
       if (alliance !== undefined) updates.alliance = fc.alliance;

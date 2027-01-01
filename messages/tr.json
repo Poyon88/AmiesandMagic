@@ -3336,6 +3336,7 @@
     "effects_heading": "Kart Efektleri",
     "effects_subtitle": "aksiyonun tüm efektleri, tek bir listede",
     "effect_kind_curated": "MEKANİK",
+    "effect_kind_grant": "VERİLEN YETENEK",
     "group_composed": "Ayarlanabilir efektler",
     "group_curated": "Özel mekanikler",
     "content_invocation": "Çağırma (koleksiyon, el veya deste)",
@@ -3814,8 +3815,7 @@
     "label_retard": "Gecikme",
     "trigger_on_end_of_turn_in_graveyard": "Turun sonunda, mezarlıkta olduğu sürece",
     "content_enterrement": "Gömme (deste → mezarlık, filtrelenebilir)",
-    "content_divination": "Kehanet (üstteki 3 kart, 1 tanesi saklanır)",
-    "effect_kind_grant": "VERİLEN YETENEK"
+    "content_divination": "Kehanet (üstteki 3 kart, 1 tanesi saklanır)"
   },
   "game": {
     "hero_power_grant": "Bir birime {kw} verir",
@@ -4395,6 +4395,12 @@
     "mana": "MANA",
     "no_board_available": "Kullanılabilir tahta yok.",
     "board_other_faction": "Bu oyun tahtası yalnızca {faction} destelerine özeldir.",
+    "board_not_for_faction": "Bu tahta, bu destenin hizbi tarafından kullanılamaz.",
+    "card_back_not_for_faction": "Bu kart arkası, bu destenin hizbi tarafından kullanılamaz.",
+    "hero_other_faction": "Bu kahraman {faction} hizbine ait: yalnızca bu hizbin kartlarına önderlik edebilir.",
+    "hero_without_faction": "Bu kahramanın henüz bir hizbi yok: hiçbir desteye önderlik edemez.",
+    "card_other_faction_than_hero": "Kahramanınkinden ({faction}) farklı bir hizbin kartı",
+    "choose_hero_first_decor": "Önce bir kahraman seçin: tahtalar ve kart arkaları onun hizbine aittir.",
     "boards_other_factions": "Destenin hizbi dışındaki hizipların oyun tahtaları sunulmaz.",
     "no_card_back_available": "Kullanılabilir kart arkası yok.",
     "card_back_other_faction": "Bu kart arkası yalnızca {faction} destelerine özeldir.",
@@ -4443,8 +4449,10 @@
     "locked_hint": "Diğer ittifakların sıradan kartlarına tam kilit açma teklifi üzerinden erişilebilecek.",
     "unplayable_badge": "{count} eksik kart",
     "items_badge": "{count, plural, one {# eşya} other {# eşya}} içeriyor — çıkarılmalı",
+    "hero_off_faction_badge": "Kahraman ve kartlar farklı hiziplerden — düzeltilmeli",
     "unplayable_reason": "Bu deste artık sahip olmadığınız ittifak(lar)a ait kartlar içeriyor: {alliances}. Deste olduğu gibi duruyor — yeniden oynamak için ittifakı geri alın.",
-    "unplayable_rebuy": "Mağazadan geri al"
+    "unplayable_rebuy": "Mağazadan geri al",
+    "deck_cards_other_faction": "Bu deste, kahramanının hizbi ({faction}) dışında başka bir hizbe ait kartlar içeriyor: kahramanı değiştirin ya da bu kartları çıkarın."
   },
   "cardBacks": {
     "eyebrow": "Tarzını sergile",

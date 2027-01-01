@@ -7,7 +7,7 @@ import { createClient } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
 import { ALLIANCES } from '@/lib/card-engine/constants';
 import { ABILITIES } from '@/lib/game/abilities';
-import { validateAllianceFaction } from '@/lib/validation/alliance-faction';
+import { refusSansFaction, validateAllianceFaction } from '@/lib/validation/alliance-faction';
 import { requireAdmin } from '@/lib/admin/requireAdmin';
 import { HERO_HP_MAX, HERO_HP_MIN, pvDeDepartValides } from '@/lib/game/hero-hp';
 import { MAX_EFFETS_POUVOIR } from '@/lib/game/hero-power';
@@ -256,6 +256,8 @@ export async function POST(request: Request) {
 
     const fc = validateAllianceFaction(alliance, faction);
     if (!fc.ok) return NextResponse.json({ error: fc.error }, { status: 400 });
+    const refus = refusSansFaction('heros', fc.alliance, fc.faction);
+    if (refus) return NextResponse.json({ error: refus }, { status: 400 });
 
     const peVal = validatePowerEffects(power_effect);
     if (!peVal.ok) return NextResponse.json({ error: peVal.error }, { status: 400 });
@@ -418,6 +420,10 @@ export async function PUT(request: Request) {
       if (!fc.ok) return NextResponse.json({ error: fc.error }, { status: 400 });
       if (alliance !== undefined) updates.alliance = fc.alliance;
       if (faction !== undefined) updates.faction = fc.faction;
+      // Rattachement modifié : le héros doit garder une faction.
+      const { data: actuel } = await supabase.from('heroes').select('faction').eq('id', id).single();
+      const refus = refusSansFaction('heros', fc.alliance, faction !== undefined ? fc.faction : actuel?.faction);
+      if (refus) return NextResponse.json({ error: refus }, { status: 400 });
     }
     // Clan du héros (narratif) : accepté s'il appartient à sa faction — celle du
     // corps de la requête, sinon celle déjà en base. Une faction qui change

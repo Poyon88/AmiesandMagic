@@ -3336,6 +3336,7 @@
     "effects_heading": "تأثيرات البطاقة",
     "effects_subtitle": "جميع تأثيرات الإجراء في قائمة واحدة",
     "effect_kind_curated": "آلية",
+    "effect_kind_grant": "قدرة ممنوحة",
     "group_composed": "تأثيرات قابلة للضبط",
     "group_curated": "آليات خاصة",
     "content_invocation": "استدعاء (المجموعة، اليد أو مجموعة الأوراق)",
@@ -3814,8 +3815,7 @@
     "label_retard": "تأخير",
     "trigger_on_end_of_turn_in_graveyard": "في نهاية الدور، ما دامت في المقبرة",
     "content_enterrement": "الدفن (المجموعة ← المقبرة، قابل للتصفية)",
-    "content_divination": "عرافة (أول 3 بطاقات، الاحتفاظ بواحدة)",
-    "effect_kind_grant": "قدرة ممنوحة"
+    "content_divination": "عرافة (أول 3 بطاقات، الاحتفاظ بواحدة)"
   },
   "game": {
     "hero_power_grant": "يمنح {kw} لوحدة",
@@ -4395,6 +4395,12 @@
     "mana": "مانا",
     "no_board_available": "لا توجد ساحة متاحة.",
     "board_other_faction": "هذه الساحة مخصصة لمجموعات الفصيل {faction}.",
+    "board_not_for_faction": "لا يمكن استخدام هذه الرقعة من قبل فصيل هذه المجموعة.",
+    "card_back_not_for_faction": "لا يمكن استخدام ظهر البطاقة هذا من قبل فصيل هذه المجموعة.",
+    "hero_other_faction": "هذا البطل ينتمي إلى {faction}: لا يقود إلا بطاقات هذا الفصيل.",
+    "hero_without_faction": "ليس لهذا البطل فصيل بعد: لا يمكنه قيادة أي مجموعة.",
+    "card_other_faction_than_hero": "بطاقة من فصيل آخر غير فصيل البطل ({faction})",
+    "choose_hero_first_decor": "اختر بطلًا أولًا: الرقع وظهور البطاقات هي الخاصة بفصيله.",
     "boards_other_factions": "لا تُعرض الساحات الخاصة بفصيل غير فصيل المجموعة.",
     "no_card_back_available": "لا يوجد ظهر بطاقة متاح.",
     "card_back_other_faction": "ظهر البطاقة هذا مخصص لمجموعات الفصيل {faction}.",
@@ -4443,8 +4449,10 @@
     "locked_hint": "ستتوفر البطاقات الشائعة من التحالفات الأخرى عبر عرض الفتح الكامل.",
     "unplayable_badge": "{count} بطاقة ناقصة",
     "items_badge": "يحتوي على {count, plural, one {# غرض} other {# أغراض}} — يجب إزالتها",
+    "hero_off_faction_badge": "البطل والبطاقات من فصائل مختلفة — يلزم التصحيح",
     "unplayable_reason": "تحتوي هذه المجموعة على بطاقات من تحالف أو تحالفات لم تعد تملكها: {alliances}. تبقى المجموعة سليمة — استعد التحالف لتلعب بها مجدداً.",
-    "unplayable_rebuy": "استعادة من المتجر"
+    "unplayable_rebuy": "استعادة من المتجر",
+    "deck_cards_other_faction": "يحتوي هذا الديك على بطاقات من فصيل آخر غير فصيل بطله ({faction}): غيّر البطل أو أزل هذه البطاقات."
   },
   "cardBacks": {
     "eyebrow": "أظهر أسلوبك",

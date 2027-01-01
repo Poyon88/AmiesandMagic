@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import MatchmakingQueue from "@/components/game/MatchmakingQueue";
 import { objetsParDeck } from "@/lib/decks/objetsParDeck";
 import { indisponiblesParDeck } from "@/lib/decks/indisponiblesParDeck";
+import { herosHorsFactionParDeck } from "@/lib/decks/herosHorsFactionParDeck";
 import { formatEstFerme, formatsProposes } from "@/lib/game/format-access";
 import type { GameFormat } from "@/lib/game/types";
 import { accesSolo } from "@/lib/solo/acces";
@@ -44,14 +45,16 @@ export default async function PlayPage() {
   // Un deck qui contient encore des objets (enregistré avant la règle) ne se
   // lance pas : la page des decks le signale, le constructeur dit quoi retirer.
   // Idem pour un deck contenant une carte passée Retirée/Exclue.
-  const deckRows = (decks ?? []) as { id: number; deck_cards: { card_id: number; quantity: number }[] }[];
-  const [objets, indisponibles] = await Promise.all([
+  // Idem pour un deck dont le héros n'est pas de la faction de ses cartes.
+  const deckRows = (decks ?? []) as { id: number; hero_id: number | null; deck_cards: { card_id: number; quantity: number }[] }[];
+  const [objets, indisponibles, herosHorsFaction] = await Promise.all([
     objetsParDeck(supabase, deckRows),
     indisponiblesParDeck(supabase, deckRows),
+    herosHorsFactionParDeck(supabase, deckRows),
   ]);
 
   const validDecks = (decks ?? [])
-    .filter((deck) => !objets.has(deck.id as number) && !indisponibles.has(deck.id as number))
+    .filter((deck) => !objets.has(deck.id as number) && !indisponibles.has(deck.id as number) && !herosHorsFaction.has(deck.id as number))
     .filter((deck) => !formatEstFerme(deck.format_id as number | null, formatsConnus, false))
     // Un deck dont le héros a été repris (lot d'abonnement remboursé) n'a plus
     // de héros : il ne se lance pas tant que le joueur n'en a pas choisi un.

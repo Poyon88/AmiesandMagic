@@ -38,6 +38,23 @@ export function validateAllianceFaction(
   return { ok: true, alliance: f, faction: c };
 }
 
+/** UNE FACTION, ET ELLE SEULE (cf. game/board-faction.ts) : un héros, un
+ *  plateau ou un dos de carte appartient à une faction. Seule exception, le
+ *  décor NEUTRE de secours — plateau ou dos sans alliance ni faction ; il
+ *  n'existe pas de héros neutre. Rend le message de refus, ou null. */
+export function refusSansFaction(
+  quoi: 'heros' | 'plateau' | 'dos',
+  alliance: string | null | undefined,
+  faction: string | null | undefined,
+): string | null {
+  if (faction) return null;
+  if (quoi === 'heros') return 'Un héros doit appartenir à une faction.';
+  if (!alliance) return null; // décor neutre de secours
+  return quoi === 'plateau'
+    ? "Un plateau doit appartenir à une faction. Sans alliance ni faction, c'est un plateau neutre de secours."
+    : "Un dos de carte doit appartenir à une faction. Sans alliance ni faction, c'est un dos neutre de secours.";
+}
+
 export type RaceResult =
   | { ok: true; race: string | null }
   | { ok: false; error: string };

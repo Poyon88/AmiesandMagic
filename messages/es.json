@@ -3336,6 +3336,7 @@
     "effects_heading": "Efectos de la carta",
     "effects_subtitle": "todos los efectos de la acción, en una sola lista",
     "effect_kind_curated": "MECÁNICA",
+    "effect_kind_grant": "HABILIDAD CONFERIDA",
     "group_composed": "Efectos configurables",
     "group_curated": "Mecánicas particulares",
     "content_invocation": "Invocación (colección, mano o mazo)",
@@ -3814,8 +3815,7 @@
     "label_retard": "Retraso",
     "trigger_on_end_of_turn_in_graveyard": "Al final del turno, mientras esté en el cementerio",
     "content_enterrement": "Entierro (mazo → cementerio, filtrable)",
-    "content_divination": "Adivinación (3 superiores, 1 conservada)",
-    "effect_kind_grant": "HABILIDAD CONFERIDA"
+    "content_divination": "Adivinación (3 superiores, 1 conservada)"
   },
   "game": {
     "hero_power_grant": "Confiere {kw} a una unidad",
@@ -4395,6 +4395,12 @@
     "mana": "MANA",
     "no_board_available": "Ningún tablero disponible.",
     "board_other_faction": "Este tablero está reservado para los mazos de la facción {faction}.",
+    "board_not_for_faction": "Este tablero no se puede usar con la facción de este mazo.",
+    "card_back_not_for_faction": "Este dorso de carta no se puede usar con la facción de este mazo.",
+    "hero_other_faction": "Este héroe pertenece a la facción {faction}: solo dirige cartas de esa facción.",
+    "hero_without_faction": "Este héroe aún no tiene facción: no puede dirigir ningún mazo.",
+    "card_other_faction_than_hero": "Carta de una facción distinta a la del héroe ({faction})",
+    "choose_hero_first_decor": "Elige primero un héroe: los tableros y dorsos son los de su facción.",
     "boards_other_factions": "No se ofrecen los tableros de una facción distinta a la del mazo.",
     "no_card_back_available": "Ningún dorso disponible.",
     "card_back_other_faction": "Este reverso de carta está reservado para los mazos de la facción {faction}.",
@@ -4443,8 +4449,10 @@
     "locked_hint": "Las comunes de las demás alianzas estarán disponibles con la oferta de desbloqueo completo.",
     "unplayable_badge": "{count} carta(s) faltante(s)",
     "items_badge": "Contiene {count, plural, one {# objeto} other {# objetos}} — a retirar",
+    "hero_off_faction_badge": "Héroe y cartas de facciones distintas — por corregir",
     "unplayable_reason": "Este mazo contiene cartas de alianzas que ya no posees: {alliances}. Sigue intacto: recupera la alianza para volver a jugarlo.",
-    "unplayable_rebuy": "Recuperar en la tienda"
+    "unplayable_rebuy": "Recuperar en la tienda",
+    "deck_cards_other_faction": "Este mazo contiene cartas de otra facción distinta a la de su héroe ({faction}): cambia de héroe o retira esas cartas."
   },
   "cardBacks": {
     "eyebrow": "Muestra tu estilo",
