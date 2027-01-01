@@ -3814,7 +3814,8 @@
     "label_retard": "遅延",
     "trigger_on_end_of_turn_in_graveyard": "ターン終了時、墓地にある間",
     "content_enterrement": "埋葬（デッキ→墓地、絞り込み可）",
-    "content_divination": "占術(上から3枚、1枚を残す)"
+    "content_divination": "占術(上から3枚、1枚を残す)",
+    "effect_kind_grant": "付与される能力"
   },
   "game": {
     "hero_power_grant": "ユニット1体に{kw}を付与",

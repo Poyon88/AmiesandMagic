@@ -3034,6 +3034,7 @@ export default function CardEditor() {
                 {...(editFields.card_type === "spell" ? {
                   curated: (editFields.spell_keywords as SpellKeywordInstance[]) || [],
                   onCuratedChange: (next: SpellKeywordInstance[]) => updateField("spell_keywords", next),
+                  dons: (editFields.keywords as string[] | undefined) ?? [],
                 } : {})}
               />
             </div>

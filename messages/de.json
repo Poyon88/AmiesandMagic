@@ -3814,7 +3814,8 @@
     "label_retard": "Verzögerung",
     "trigger_on_end_of_turn_in_graveyard": "Am Zugende, solange sie im Friedhof ist",
     "content_enterrement": "Begräbnis (Deck → Friedhof, filterbar)",
-    "content_divination": "Weissagung (oberste 3, 1 behalten)"
+    "content_divination": "Weissagung (oberste 3, 1 behalten)",
+    "effect_kind_grant": "VERLIEHENE FÄHIGKEIT"
   },
   "game": {
     "hero_power_grant": "Verleiht einer Einheit {kw}",

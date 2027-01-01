@@ -3814,7 +3814,8 @@
     "label_retard": "Retraso",
     "trigger_on_end_of_turn_in_graveyard": "Al final del turno, mientras esté en el cementerio",
     "content_enterrement": "Entierro (mazo → cementerio, filtrable)",
-    "content_divination": "Adivinación (3 superiores, 1 conservada)"
+    "content_divination": "Adivinación (3 superiores, 1 conservada)",
+    "effect_kind_grant": "HABILIDAD CONFERIDA"
   },
   "game": {
     "hero_power_grant": "Confiere {kw} a una unidad",

@@ -24,6 +24,7 @@ import { neutraliseTantQuEnJeu } from "@/lib/game/composed-display";
 import { ABILITIES, COUT_OPTIONNEL, creatureEngineId, GRANT_COMPOSED_ID, grantTriggersFor, RANDOM_X_ABILITY_IDS, XY_ABILITY_IDS } from "@/lib/game/abilities";
 import { OCCURRENCE_CONTENTS, MAX_OCCURRENCES } from "@/lib/game/composed-occurrences";
 import { DEFAULT_EMBLEM_CADENCE, isEmblemCadence, isItemFiringTrigger, isTokenFiringTrigger } from "@/lib/game/capability-adapter";
+import { KEYWORD_LABELS } from "@/lib/game/keyword-labels";
 import { ALL_SPELL_KEYWORDS, SPELL_KEYWORDS, SPELL_KEYWORD_LABELS, SPELL_KEYWORD_SYMBOLS } from "@/lib/game/spell-keywords";
 import { buildSpellEffectCatalog, instantiatePreset } from "@/lib/card-forge/spell-effect-catalog";
 import { getAllRaces, ALLIANCES, getAllianceDisplayName } from "@/lib/card-engine/constants";
@@ -263,7 +264,7 @@ const DECLENCHEUR_DU_PORTEUR = new Set<CapabilityTrigger>([
 
 export default function ComposedEffectsEditor({
   value, onChange, isUnit, tokenTemplates, singleEffect = false,
-  pourToken = false, pourObjet = false, curated, onCuratedChange, sansDonCompose = false,
+  pourToken = false, pourObjet = false, curated, onCuratedChange, dons, sansDonCompose = false,
 }: {
   // Éditeur IMBRIQUÉ (l'effet composé conféré par un don) : n'offre pas à son
   // tour de conférer un effet composé — un seul niveau.
@@ -287,6 +288,11 @@ export default function ComposedEffectsEditor({
   // effets composés. Absent ⇒ éditeur composé seul (créature, pouvoir de héros).
   curated?: SpellKeywordInstance[];
   onCuratedChange?: (v: SpellKeywordInstance[]) => void;
+  // SORT : capacités CONFÉRÉES (keywords[]), dans leur ordre. Elles occupent
+  // les créneaux qui suivent les mécaniques (cf. authorSlotCount) : sans elles,
+  // la liste ne pouvait pas ranger un composé APRÈS un don — le moteur le
+  // jouait toujours avant.
+  dons?: string[];
 }) {
   const tr = useTranslations("forge");
   const locale = useLocale();
@@ -411,7 +417,7 @@ export default function ComposedEffectsEditor({
   // place APRÈS les mécaniques déjà saisies et AVANT celles qui viendront —
   // « ajouté en premier ⇒ résolu en premier ». Hors mode unifié (créature), le
   // nombre de mots-clés n'est pas connu ici : c'est l'appelant qui positionne.
-  const positionNouveau = unified ? { position: positionAfterExisting((curated ?? []).length) } : {};
+  const positionNouveau = unified ? { position: positionAfterExisting((curated ?? []).length + (dons ?? []).length) } : {};
   const addComposed = () => onChange([...value, {
     ...positionNouveau,
     uid: `c_${Math.random().toString(36).slice(2, 9)}`,
@@ -482,9 +488,22 @@ export default function ComposedEffectsEditor({
 
   // ── Lignes curées (mécaniques de sort sans équivalent composé) ──────────────
   const curatedRows = curated ?? [];
+  const PREFIXE_DON = "don:";
+  const idsDons = unified ? (dons ?? []).map((d) => PREFIXE_DON + d) : [];
   const patchCurated = (idx: number, p: Partial<SpellKeywordInstance>) =>
     onCuratedChange?.(curatedRows.map((k, i) => (i === idx ? { ...k, ...p } : k)));
-  const removeCurated = (idx: number) => onCuratedChange?.(curatedRows.filter((_, i) => i !== idx));
+  // Les dons suivent les mécaniques dans la liste d'auteur : ajouter ou
+  // retirer une mécanique décale leurs créneaux. Un composé rangé par rapport
+  // à un don suit le mouvement, sinon il changerait de côté en silence.
+  const decalerVersDons = (seuil: number, delta: 1 | -1) => {
+    if (idsDons.length === 0) return;
+    if (value.some((c) => c.position != null && c.position >= seuil))
+      onChange(value.map((c) => (c.position != null && c.position >= seuil ? { ...c, position: c.position + delta } : c)));
+  };
+  const removeCurated = (idx: number) => {
+    decalerVersDons(curatedRows.length, -1);
+    onCuratedChange?.(curatedRows.filter((_, i) => i !== idx));
+  };
 
   /** Ajoute une ligne depuis le catalogue : preset composé, ou mécanique curée. */
   const addFromCatalog = (entryId: string) => {
@@ -507,6 +526,7 @@ export default function ComposedEffectsEditor({
     if (def?.params.includes("amount")) init.amount = 1;
     if (def?.params.includes("attack")) init.attack = 1;
     if (def?.params.includes("health")) init.health = 1;
+    decalerVersDons(curatedRows.length, 1);
     onCuratedChange?.([...curatedRows, init]);
   };
 
@@ -515,11 +535,21 @@ export default function ComposedEffectsEditor({
   // CSS (le conteneur est une colonne flex) et des flèches ▲▼ ; le calcul du
   // déplacement vit dans `movePowerUnified` (pur, testé).
   const idsCurated = curatedRows.map((k) => k.id as string);
-  const listeUnifiee = unified ? unifiedPowerList(idsCurated, idsCurated, value) : [];
+  const idsCreneaux = [...idsCurated, ...idsDons];
+  const listeUnifiee = unified ? unifiedPowerList(idsCreneaux, idsCreneaux, value) : [];
+  const estDon = (p: { kind: string; id?: string } | undefined) => p?.kind === "keyword" && !!p.id?.startsWith(PREFIXE_DON);
+  /** Un don ne s'échange pas avec un autre mot-clé (mécaniques d'abord, dons
+   *  dans l'ordre de leurs cases) : seul un composé peut le franchir. */
+  const deplacable = (rang: number, sens: -1 | 1): boolean => {
+    const moi = listeUnifiee[rang], voisin = listeUnifiee[rang + sens];
+    if (!moi || !voisin) return false;
+    return !(moi.kind === "keyword" && voisin.kind === "keyword" && (estDon(moi) || estDon(voisin)));
+  };
   const rangDe = (cible: { kind: "keyword"; id: string } | { kind: "composed"; uid: string }) =>
     listeUnifiee.findIndex((p) => p.kind === cible.kind && (p.kind === "keyword" ? p.id === (cible as { id: string }).id : p.uid === (cible as { uid: string }).uid));
   const deplacer = (cible: { kind: "keyword"; id: string } | { kind: "composed"; uid: string }, sens: -1 | 1) => {
-    const r = movePowerUnified(idsCurated, idsCurated, value, cible, sens);
+    if (!deplacable(rangDe(cible), sens)) return;
+    const r = movePowerUnified(idsCreneaux, idsCreneaux, value, cible, sens);
     const parId = new Map(curatedRows.map((k) => [k.id as string, k] as const));
     onCuratedChange?.(r.keywords.map((id) => parId.get(id)).filter((k): k is SpellKeywordInstance => !!k));
     onChange(r.composed);
@@ -530,7 +560,7 @@ export default function ComposedEffectsEditor({
     return (
       <span style={{ display: "inline-flex", flexDirection: "column", gap: 1, marginRight: 2 }}>
         {([-1, 1] as const).map((sens) => {
-          const possible = sens === -1 ? rang > 0 : rang < listeUnifiee.length - 1;
+          const possible = deplacable(rang, sens);
           return (
             <button key={sens} type="button" disabled={!possible} onClick={() => deplacer(cible, sens)}
               title={sens === -1 ? tr('move_earlier') : tr('move_later')}
@@ -554,6 +584,20 @@ export default function ComposedEffectsEditor({
       {/* Mécaniques curées : rendu volontairement resserré (pas de ciblage
           générique — chacune porte ses propres paramètres et son résolveur
           historique). Elles restent persistées dans spell_keywords. */}
+      {/* Dons : une ligne repère par capacité conférée, pour ranger les
+          composés avant ou après. Le réglage du don lui-même reste dans la
+          grille des capacités. */}
+      {idsDons.map((id, j) => {
+        const kw = id.slice(PREFIXE_DON.length);
+        return (
+          <div key={id} style={{ border: cardBorder, borderRadius: 8, padding: "6px 10px", marginBottom: 8, background: "#f6fbf6", order: spellKeywordDisplayOrder(curatedRows.length + j), display: "flex", alignItems: "center", gap: 6 }}>
+            {fleches({ kind: "keyword", id })}
+            <KeywordIcon symbol={ABILITIES[kw]?.symbol || "✦"} size={16} keyword={kw} />
+            <span style={{ fontFamily: "'Cinzel',serif", fontSize: 11, fontWeight: 700, color: "#3d7a4a", flex: 1 }}>{numero({ kind: "keyword", id })}{(KEYWORD_LABELS as Record<string, string>)[kw] ?? kw}</span>
+            <span style={{ fontSize: 8, color: "#3d7a4a", letterSpacing: 1 }}>{tr('effect_kind_grant')}</span>
+          </div>
+        );
+      })}
       {unified && curatedRows.map((kw, idx) => {
         const def = SPELL_KEYWORDS[kw.id];
         if (!def) return null;
@@ -669,7 +713,7 @@ export default function ComposedEffectsEditor({
         const t = eff.target ?? DEFAULT_TARGET;
         const countMode = t.count === "all" ? "all" : t.count === 1 ? "1" : "N";
         return (
-          <div key={cap.uid} style={{ border: cardBorder, borderRadius: 8, padding: 10, marginBottom: 8, background: "#fffdf6", order: composedDisplayOrder(cap, idsCurated.length) }}>
+          <div key={cap.uid} style={{ border: cardBorder, borderRadius: 8, padding: 10, marginBottom: 8, background: "#fffdf6", order: composedDisplayOrder(cap, idsCreneaux.length) }}>
             <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 8 }}>
               {fleches({ kind: "composed", uid: cap.uid })}
               <span style={{ fontFamily: "'Cinzel',serif", fontSize: 11, fontWeight: 700, color: "#8a6d3b", flex: 1 }}>{numero({ kind: "composed", uid: cap.uid })}{tr('composed_effect_n', { n: idx + 1 })}</span>

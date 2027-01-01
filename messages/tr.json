@@ -3814,7 +3814,8 @@
     "label_retard": "Gecikme",
     "trigger_on_end_of_turn_in_graveyard": "Turun sonunda, mezarlıkta olduğu sürece",
     "content_enterrement": "Gömme (deste → mezarlık, filtrelenebilir)",
-    "content_divination": "Kehanet (üstteki 3 kart, 1 tanesi saklanır)"
+    "content_divination": "Kehanet (üstteki 3 kart, 1 tanesi saklanır)",
+    "effect_kind_grant": "VERİLEN YETENEK"
   },
   "game": {
     "hero_power_grant": "Bir birime {kw} verir",

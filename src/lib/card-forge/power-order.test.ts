@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { movePowerInKeywords } from "./power-order";
+import { movePowerInKeywords, movePowerUnified, unifiedPowerList } from "./power-order";
+import type { Capability } from "@/lib/game/types";
 
 describe("movePowerInKeywords", () => {
   const pouvoirs = ["divination", "preincanter", "inspiration"];
@@ -70,5 +71,34 @@ describe("movePowerInKeywords — entrées douteuses", () => {
   it("une liste d'un seul pouvoir est inerte", () => {
     expect(movePowerInKeywords(["a"], "a", -1, ["a"])).toEqual(["a"]);
     expect(movePowerInKeywords(["a"], "a", 1, ["a"])).toEqual(["a"]);
+  });
+});
+
+// ACTION dont les créneaux sont [mécanique, don] (« Disparition Onibi » :
+// Afflux, puis Traque conférée) : un composé doit pouvoir passer DERRIÈRE le
+// don. L'éditeur ne connaissait que la mécanique — le composé restait en
+// position 1, que le moteur lit « avant le don ».
+describe("liste unifiée d'une action — composé et capacité conférée", () => {
+  const creneaux = ["afflux", "don:charge"];
+  const compose = (position?: number): Capability[] => [{
+    uid: "cx_0", trigger: "spell_resolution", effectKind: "immediate", abilityId: "_composed",
+    ...(position != null ? { position } : {}),
+  } as Capability];
+  const ordre = (caps: Capability[]) =>
+    unifiedPowerList(creneaux, creneaux, caps).map((p) => (p.kind === "keyword" ? p.id : p.uid));
+
+  it("position 1 : le composé est affiché AVANT le don", () => {
+    expect(ordre(compose(1))).toEqual(["afflux", "cx_0", "don:charge"]);
+  });
+
+  it("▼ le fait passer derrière le don, en queue", () => {
+    const r = movePowerUnified(creneaux, creneaux, compose(1), { kind: "composed", uid: "cx_0" }, 1);
+    expect(r.composed[0].position).toBe(2);
+    expect(ordre(r.composed)).toEqual(["afflux", "don:charge", "cx_0"]);
+  });
+
+  it("▲ depuis la queue le ramène devant le don", () => {
+    const r = movePowerUnified(creneaux, creneaux, compose(2), { kind: "composed", uid: "cx_0" }, -1);
+    expect(ordre(r.composed)).toEqual(["afflux", "cx_0", "don:charge"]);
   });
 });

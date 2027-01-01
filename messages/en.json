@@ -3814,7 +3814,8 @@
     "label_retard": "Delay",
     "trigger_on_end_of_turn_in_graveyard": "At end of turn, while in the graveyard",
     "content_enterrement": "Burial (deck → graveyard, filterable)",
-    "content_divination": "Divination (top 3, keep 1)"
+    "content_divination": "Divination (top 3, keep 1)",
+    "effect_kind_grant": "GRANTED ABILITY"
   },
   "game": {
     "hero_power_grant": "Grants {kw} to a unit",

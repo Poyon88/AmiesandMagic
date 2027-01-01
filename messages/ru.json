@@ -3814,7 +3814,8 @@
     "label_retard": "Задержка",
     "trigger_on_end_of_turn_in_graveyard": "В конце хода, пока она на кладбище",
     "content_enterrement": "Погребение (колода → кладбище, с фильтром)",
-    "content_divination": "Предвидение (3 верхние, 1 остаётся)"
+    "content_divination": "Предвидение (3 верхние, 1 остаётся)",
+    "effect_kind_grant": "ПРЕДОСТАВЛЯЕМАЯ СПОСОБНОСТЬ"
   },
   "game": {
     "hero_power_grant": "Даёт {kw} юниту",

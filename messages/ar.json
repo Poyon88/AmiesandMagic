@@ -3814,7 +3814,8 @@
     "label_retard": "تأخير",
     "trigger_on_end_of_turn_in_graveyard": "في نهاية الدور، ما دامت في المقبرة",
     "content_enterrement": "الدفن (المجموعة ← المقبرة، قابل للتصفية)",
-    "content_divination": "عرافة (أول 3 بطاقات، الاحتفاظ بواحدة)"
+    "content_divination": "عرافة (أول 3 بطاقات، الاحتفاظ بواحدة)",
+    "effect_kind_grant": "قدرة ممنوحة"
   },
   "game": {
     "hero_power_grant": "يمنح {kw} لوحدة",

@@ -3814,7 +3814,8 @@
     "label_retard": "延迟",
     "trigger_on_end_of_turn_in_graveyard": "回合结束时，只要仍在墓地中",
     "content_enterrement": "埋葬（牌库→墓地，可筛选）",
-    "content_divination": "占卜(查看顶部3张,保留1张)"
+    "content_divination": "占卜(查看顶部3张,保留1张)",
+    "effect_kind_grant": "赋予的能力"
   },
   "game": {
     "hero_power_grant": "赋予一个单位{kw}",

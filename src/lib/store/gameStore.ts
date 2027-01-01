@@ -1609,13 +1609,12 @@ function buildHistoryEntries(ctx: {
   };
 
   // ── Sort lancé (et chaque relance de « Relancer ») ───────────────────────
-  // Les cibles d'un sort sont déclarées par le LANCEUR : ses sentinelles héros
-  // sont donc en POV lanceur, pas en POV local. On les repasse en absolu.
+  // Les cibles d'un sort (lancé ou relancé) arrivent en repère LOCAL, celui de
+  // l'overlay : "friendly_hero" = notre héros. On les repasse en absolu.
   const casterIdx = oldState.currentPlayerIndex;
-  const oppOfCasterIdx = casterIdx === 0 ? 1 : 0;
   const spellTargetToAbsolute = (id: string): { creatureId: string | null; heroPlayerIdx: number | null } => {
-    if (id === "friendly_hero") return { creatureId: null, heroPlayerIdx: casterIdx };
-    if (id === "enemy_hero") return { creatureId: null, heroPlayerIdx: oppOfCasterIdx };
+    if (id === "friendly_hero") return { creatureId: null, heroPlayerIdx: localIdx };
+    if (id === "enemy_hero") return { creatureId: null, heroPlayerIdx: localIdx === 0 ? 1 : 0 };
     const abs = heroIdxOfSentinel(id);
     if (abs != null) return { creatureId: null, heroPlayerIdx: abs };
     return { creatureId: id, heroPlayerIdx: null };
@@ -2459,14 +2458,25 @@ export const useGameStore = create<GameStore>((set, get) => {
       if (cardInst && cardInst.card.card_type === "spell") {
         // Collect every target this cast references so the overlay can draw
         // arrows from the spell card to each target on the board.
+        // Les sentinelles héros de l'action sont en POV du LANCEUR ; l'overlay
+        // et l'historique lisent le repère LOCAL (`data-target-id`). Sans cette
+        // bascule, l'adversaire qui se soignait voyait sa flèche partir vers
+        // NOTRE héros.
+        const lanceurLocal = player.id === localPlayerId;
+        const enLocal = (id: string): string =>
+          lanceurLocal ? id
+            : id === "friendly_hero" ? "enemy_hero"
+            : id === "enemy_hero" ? "friendly_hero"
+            : id;
         const tgts: string[] = [];
-        if (action.targetInstanceId) tgts.push(action.targetInstanceId);
-        if (action.graveyardTargetInstanceId) tgts.push(action.graveyardTargetInstanceId);
-        if (action.targetMap) {
-          for (const v of Object.values(action.targetMap)) {
-            if (v && !tgts.includes(v)) tgts.push(v);
-          }
-        }
+        const noter = (id: string | undefined) => {
+          if (!id) return;
+          const v = enLocal(id);
+          if (!tgts.includes(v)) tgts.push(v);
+        };
+        noter(action.targetInstanceId);
+        noter(action.graveyardTargetInstanceId);
+        if (action.targetMap) for (const v of Object.values(action.targetMap)) noter(v);
         spellEvent = {
           spellName: cardInst.card.name,
           effectText: cardInst.card.effect_text,

@@ -3814,7 +3814,8 @@
     "label_retard": "Opóźnienie",
     "trigger_on_end_of_turn_in_graveyard": "Na koniec tury, dopóki jest na cmentarzu",
     "content_enterrement": "Pochówek (talia → cmentarz, z filtrem)",
-    "content_divination": "Wróżba (3 z wierzchu, 1 zachowana)"
+    "content_divination": "Wróżba (3 z wierzchu, 1 zachowana)",
+    "effect_kind_grant": "PRZYZNANA ZDOLNOŚĆ"
   },
   "game": {
     "hero_power_grant": "Nadaje {kw} jednostce",

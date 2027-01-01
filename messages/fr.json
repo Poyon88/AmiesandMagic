@@ -3336,6 +3336,7 @@
     "effects_heading": "Effets de la carte",
     "effects_subtitle": "tous les effets de l'action, dans une seule liste",
     "effect_kind_curated": "MÉCANIQUE",
+    "effect_kind_grant": "CAPACITÉ CONFÉRÉE",
     "group_composed": "Effets paramétrables",
     "group_curated": "Mécaniques particulières",
     "content_invocation": "Invocation (collection, main ou deck)",

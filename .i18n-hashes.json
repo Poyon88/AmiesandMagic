@@ -57929,5 +57929,18 @@
   "tr:vocab.composed.content.invocation_first_one": "1uzmkbb",
   "tr:vocab.composed.content.invocation_first_many": "1gfariy",
   "pl:vocab.composed.content.invocation_first_one": "1uzmkbb",
-  "pl:vocab.composed.content.invocation_first_many": "1gfariy"
+  "pl:vocab.composed.content.invocation_first_many": "1gfariy",
+  "en:forge.effect_kind_grant": "17h9fxu",
+  "es:forge.effect_kind_grant": "17h9fxu",
+  "de:forge.effect_kind_grant": "17h9fxu",
+  "it:forge.effect_kind_grant": "17h9fxu",
+  "pt:forge.effect_kind_grant": "17h9fxu",
+  "ja:forge.effect_kind_grant": "17h9fxu",
+  "zh:forge.effect_kind_grant": "17h9fxu",
+  "ru:forge.effect_kind_grant": "17h9fxu",
+  "ar:forge.effect_kind_grant": "17h9fxu",
+  "ko:forge.effect_kind_grant": "17h9fxu",
+  "zh-TW:forge.effect_kind_grant": "17h9fxu",
+  "tr:forge.effect_kind_grant": "17h9fxu",
+  "pl:forge.effect_kind_grant": "17h9fxu"
 }

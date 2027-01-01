@@ -3814,7 +3814,8 @@
     "label_retard": "Ritardo",
     "trigger_on_end_of_turn_in_graveyard": "A fine turno, finché è nel cimitero",
     "content_enterrement": "Sepoltura (mazzo → cimitero, filtrabile)",
-    "content_divination": "Divinazione (3 in cima, 1 tenuta)"
+    "content_divination": "Divinazione (3 in cima, 1 tenuta)",
+    "effect_kind_grant": "CAPACITÀ CONFERITA"
   },
   "game": {
     "hero_power_grant": "Conferisce {kw} a un’unità",

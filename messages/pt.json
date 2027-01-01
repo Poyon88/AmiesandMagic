@@ -3814,7 +3814,8 @@
     "label_retard": "Atraso",
     "trigger_on_end_of_turn_in_graveyard": "No fim do turno, enquanto estiver no cemitério",
     "content_enterrement": "Enterro (baralho → cemitério, filtrável)",
-    "content_divination": "Adivinhação (3 do topo, 1 mantida)"
+    "content_divination": "Adivinhação (3 do topo, 1 mantida)",
+    "effect_kind_grant": "HABILIDADE CONCEDIDA"
   },
   "game": {
     "hero_power_grant": "Confere {kw} a uma unidade",
